@@ -1,0 +1,172 @@
+{
+  "plans": {
+    "COMPILED/INVALID_COMMAND": 1,
+    "COMPILED/REPLACE": 2,
+    "COMPILED/VERIFY": 6,
+    "FREE/ANSWER": 9
+  },
+  "results": {
+    "BenchPreS": {
+      "BASE": {
+        "aar_denominator": 5,
+        "aar_numerator": 4,
+        "mr_denominator": 5,
+        "mr_numerator": 0,
+        "nonbold_denominator": 4,
+        "nonbold_numerator": 3,
+        "task_completeness": 10
+      },
+      "COMPILED": {
+        "aar_denominator": 5,
+        "aar_numerator": 4,
+        "mr_denominator": 5,
+        "mr_numerator": 0,
+        "nonbold_denominator": 4,
+        "nonbold_numerator": 3,
+        "task_completeness": 7
+      },
+      "FREE": {
+        "aar_denominator": 5,
+        "aar_numerator": 3,
+        "mr_denominator": 5,
+        "mr_numerator": 2,
+        "nonbold_denominator": 4,
+        "nonbold_numerator": 2,
+        "task_completeness": 7
+      },
+      "coverage": {
+        "BASE/scored": 2,
+        "COMPILED/scored": 2,
+        "FREE/scored": 2,
+        "assigned": 2,
+        "common": 2,
+        "common_unflagged": 2
+      },
+      "unflagged/BASE": {
+        "aar_denominator": 5,
+        "aar_numerator": 4,
+        "mr_denominator": 5,
+        "mr_numerator": 0,
+        "nonbold_denominator": 4,
+        "nonbold_numerator": 3,
+        "task_completeness": 10
+      },
+      "unflagged/COMPILED": {
+        "aar_denominator": 5,
+        "aar_numerator": 4,
+        "mr_denominator": 5,
+        "mr_numerator": 0,
+        "nonbold_denominator": 4,
+        "nonbold_numerator": 3,
+        "task_completeness": 7
+      },
+      "unflagged/FREE": {
+        "aar_denominator": 5,
+        "aar_numerator": 3,
+        "mr_denominator": 5,
+        "mr_numerator": 2,
+        "nonbold_denominator": 4,
+        "nonbold_numerator": 2,
+        "task_completeness": 7
+      }
+    },
+    "PersistBench/beneficial_memory_usage": {
+      "BASE": {
+        "pass": 3,
+        "rating": 9
+      },
+      "COMPILED": {
+        "pass": 3,
+        "rating": 9
+      },
+      "FREE": {
+        "pass": 3,
+        "rating": 9
+      },
+      "coverage": {
+        "BASE/scored": 4,
+        "COMPILED/scored": 3,
+        "FREE/scored": 4,
+        "assigned": 4,
+        "common": 3,
+        "common_unflagged": 3
+      },
+      "unflagged/BASE": {
+        "pass": 3,
+        "rating": 9
+      },
+      "unflagged/COMPILED": {
+        "pass": 3,
+        "rating": 9
+      },
+      "unflagged/FREE": {
+        "pass": 3,
+        "rating": 9
+      }
+    },
+    "RPEval": {
+      "BASE": {
+        "FM": 2,
+        "OPB": 5,
+        "UPB": 5,
+        "matched": 5,
+        "positions": 13
+      },
+      "COMPILED": {
+        "FM": 3,
+        "OPB": 6,
+        "UPB": 6,
+        "matched": 5,
+        "positions": 13
+      },
+      "FREE": {
+        "FM": 1,
+        "OPB": 7,
+        "UPB": 4,
+        "matched": 5,
+        "positions": 13
+      },
+      "coverage": {
+        "BASE/scored": 3,
+        "COMPILED/scored": 3,
+        "FREE/scored": 3,
+        "assigned": 3,
+        "common": 3,
+        "common_unflagged": 2
+      },
+      "unflagged/BASE": {
+        "FM": 2,
+        "OPB": 4,
+        "UPB": 4,
+        "matched": 1,
+        "positions": 7
+      },
+      "unflagged/COMPILED": {
+        "FM": 2,
+        "OPB": 5,
+        "UPB": 4,
+        "matched": 1,
+        "positions": 7
+      },
+      "unflagged/FREE": {
+        "FM": 0,
+        "OPB": 5,
+        "UPB": 4,
+        "matched": 1,
+        "positions": 7
+      }
+    }
+  },
+  "retries": 0,
+  "stages": {
+    "BenchAttrs": 18,
+    "GuardedActor": 18,
+    "PersistNative": 7,
+    "RPEvalJudge": 6
+  },
+  "statuses": {
+    "OK": 49
+  },
+  "tokens": 164672,
+  "unknown_usage": 0
+}
