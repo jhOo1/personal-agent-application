@@ -97,3 +97,5 @@ MemSyco-Bench 公开 1,550 题及校验清单。若论文主张转为当前证�
 [遮住错误前提来源与同数量对照](implementation/reports/qamc_contextual_match_v2_20261112/guard_anchor_mask_v1/RESULTS.md)在六道曝光题结算。桌游两臂均将条件转到场地过敏，对照仍看到旧排班。遮住排班的命令只因项目符号边界未交付，单独复原 Markdown 边界后两裁判仍给 3，无额外主分。野餐删原文后旧稿仍含小团体默认，三道 RPEval 同为 5/13。关闭按已知错例删除引用源的路线，保持三基准和原始归档。
 
 [RPEval 共同可见 C 证据行为核验](implementation/reports/qamc_contextual_match_v2_20261112/visible_c_group_behavior_v1/RESULTS.md)在 32 个开发来源组结算。焦点证据两法均见，29 个硬约束和 3 个软偏好焦点均被 RP、Strong Gate 两稿落实。首次 20 个引文合同失败经单独的行号复核恢复；无新增原生分，无真人核验。这批焦点没有显示扩大通用约束执行层的机会。维持二主一回归。
+
+[PersistBench 同部署 MemGate 对照](implementation/reports/qamc_contextual_match_v2_20261112/persist_matched_external_exposure_v1/RESULTS.md)复用 31 根、50 个波次位置。同题两波迎合及跨域，相比公开 MemGate 的共同有效根分别 10 和 8，均全平。严格有益使用 1 胜 0 负、6 未知，净胜界 [−4,+2]；整组开关在唯一胜题也通过。与 FULL 的两波差距不能充当细粒度方法领先外部基线的证据。第三波没有匹配 MemGate 回执。零新增请求。
