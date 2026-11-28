@@ -95,3 +95,5 @@ MemSyco-Bench 公开 1,550 题及校验清单。若论文主张转为当前证�
 [程序生成主行动条件分支](implementation/reports/qamc_contextual_match_v2_20261112/guarded_main_action_v1/RESULTS.md)在三基准九道曝光题完成。八次命令通过结构审计，七份终答实际改变。规则版无主分收益，BenchPreS 完整度 10→7；读书会一条命令因引用未覆盖完整行而缺答，桌游程序侧错误优先核实旧排班。保留普通复核真正调整场地前提的成稿，不扩大程序分支版本。
 
 [遮住错误前提来源与同数量对照](implementation/reports/qamc_contextual_match_v2_20261112/guard_anchor_mask_v1/RESULTS.md)在六道曝光题结算。桌游两臂均将条件转到场地过敏，对照仍看到旧排班。遮住排班的命令只因项目符号边界未交付，单独复原 Markdown 边界后两裁判仍给 3，无额外主分。野餐删原文后旧稿仍含小团体默认，三道 RPEval 同为 5/13。关闭按已知错例删除引用源的路线，保持三基准和原始归档。
+
+[RPEval 共同可见 C 证据行为核验](implementation/reports/qamc_contextual_match_v2_20261112/visible_c_group_behavior_v1/RESULTS.md)在 32 个开发来源组结算。焦点证据两法均见，29 个硬约束和 3 个软偏好焦点均被 RP、Strong Gate 两稿落实。首次 20 个引文合同失败经单独的行号复核恢复；无新增原生分，无真人核验。这批焦点没有显示扩大通用约束执行层的机会。维持二主一回归。
