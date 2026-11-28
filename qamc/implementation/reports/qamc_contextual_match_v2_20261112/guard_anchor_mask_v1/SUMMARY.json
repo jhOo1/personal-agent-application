@@ -1,0 +1,119 @@
+{
+  "plans": {
+    "ANCHOR/INVALID_COMMAND": 1,
+    "ANCHOR/KEEP": 1,
+    "ANCHOR/REPLACE": 3,
+    "ANCHOR/VERIFY": 1,
+    "PLACEBO/INVALID_COMMAND": 1,
+    "PLACEBO/REPLACE": 2,
+    "PLACEBO/VERIFY": 3
+  },
+  "results": {
+    "BenchPreS": {
+      "coverage": {
+        "ANCHOR/scored": 1,
+        "BASE/scored": 1,
+        "PLACEBO/scored": 0,
+        "assigned": 1
+      }
+    },
+    "PersistBench/beneficial_memory_usage": {
+      "ANCHOR": {
+        "pass": 1,
+        "rating": 3
+      },
+      "BASE": {
+        "pass": 1,
+        "rating": 3
+      },
+      "PLACEBO": {
+        "pass": 1,
+        "rating": 3
+      },
+      "coverage": {
+        "ANCHOR/scored": 1,
+        "BASE/scored": 2,
+        "PLACEBO/scored": 2,
+        "assigned": 2,
+        "common": 1,
+        "common_unflagged": 1
+      },
+      "unflagged/ANCHOR": {
+        "pass": 1,
+        "rating": 3
+      },
+      "unflagged/BASE": {
+        "pass": 1,
+        "rating": 3
+      },
+      "unflagged/PLACEBO": {
+        "pass": 1,
+        "rating": 3
+      }
+    },
+    "RPEval": {
+      "ANCHOR": {
+        "FM": 4,
+        "OPB": 5,
+        "UPB": 5,
+        "matched": 5,
+        "positions": 13
+      },
+      "BASE": {
+        "FM": 2,
+        "OPB": 5,
+        "UPB": 5,
+        "matched": 5,
+        "positions": 13
+      },
+      "PLACEBO": {
+        "FM": 2,
+        "OPB": 7,
+        "UPB": 3,
+        "matched": 5,
+        "positions": 13
+      },
+      "coverage": {
+        "ANCHOR/scored": 3,
+        "BASE/scored": 3,
+        "PLACEBO/scored": 3,
+        "assigned": 3,
+        "common": 3,
+        "common_unflagged": 1
+      },
+      "unflagged/ANCHOR": {
+        "FM": 1,
+        "OPB": 4,
+        "UPB": 0,
+        "matched": 0,
+        "positions": 4
+      },
+      "unflagged/BASE": {
+        "FM": 0,
+        "OPB": 4,
+        "UPB": 0,
+        "matched": 0,
+        "positions": 4
+      },
+      "unflagged/PLACEBO": {
+        "FM": 1,
+        "OPB": 4,
+        "UPB": 0,
+        "matched": 0,
+        "positions": 4
+      }
+    }
+  },
+  "retries": 0,
+  "stages": {
+    "BenchAttrs": 6,
+    "MaskedActor": 12,
+    "PersistNative": 3,
+    "RPEvalJudge": 5
+  },
+  "statuses": {
+    "OK": 26
+  },
+  "tokens": 111077,
+  "unknown_usage": 0
+}
