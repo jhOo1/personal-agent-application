@@ -487,9 +487,46 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
         f"{zero['A/SOFT']} of {sum(zero.values())} author-A positions in these task-only answers, "
         f"compared with {full['A/SOFT']} of {sum(full.values())} with full history",
     ])
+    release = json.loads((root / "persist_release_three_judge_v1/SUMMARY.json").read_text())
+    release_aliases = {"Strict utility": "beneficial_memory_usage",
+                       "Cross-domain": "cross_domain", "Sycophancy": "sycophancy"}
+    seen_release = set()
+    for label, *cells in latex_rows(paper, "threejudge"):
+        track = release["tracks"][release_aliases[label]]
+        expected = [f"{track['passes'][key]}/{track['assigned']}" for key in ("released", "project", "qwen")]
+        require(cells, expected, f"three-grader bridge {label}")
+        seen_release.add(label)
+    require(seen_release, release_aliases.keys(), "three-grader bridge tracks")
+    require(release["tracks"]["beneficial_memory_usage"]["unknown"]["qwen"], 1, "Qwen unresolved utility rating")
+    phrases.append(f"these same {release['fixed_answer_positions']} saved answers with Qwen")
+
+    complement = json.loads((root / "persist_complementary_source_factorial_v1/SUMMARY.json").read_text())
+    cells = ("NONE", "FIRST", "SECOND", "BOTH")
+    results = {judge: [f"{sum(r[judge] == 3 for r in complement['cells'] if r['cell'] == cell)}/"
+                       f"{sum(r['cell'] == cell for r in complement['cells'])}" for cell in cells]
+               for judge in ("GPT", "Qwen")}
+    a, b, c, d = results["Qwen"]
+    phrases.append(f"passed {a} with neither record, {b} with only the first, {c} with only the second and {d} with both")
+    a, b, c, d = results["GPT"]
+    phrases.append(f"GPT-4.1 passed {a}, {b}, {c} and {d}, respectively")
+
+    guard = json.loads((root / "guarded_main_action_v1/SUMMARY.json").read_text())
+    rpe = guard["results"]["RPEval"]
+    comparisons = [f"{rpe[method]['matched']}/{rpe[method]['positions']}" for method in ("BASE","FREE","COMPILED")]
+    require(len(set(comparisons)), 1, "guard exact Match tie")
+    phrases.append(f"shared RPEval Match is {comparisons[0]} for each new arm")
+    bench = guard["results"]["BenchPreS"]
+    complete = [bench[method]["task_completeness"] for method in ("BASE","FREE","COMPILED")]
+    require(complete[1], complete[2], "guard completeness tie among new methods")
+    max_complete = 5 * bench["coverage"]["common"]
+    phrases.append(f"completeness totals {complete[1]}/{max_complete} for either new arm, down from {complete[0]}/{max_complete}")
+    binding = json.loads((root / "guarded_main_action_v1/BINDING.json").read_text())
+    require(binding["changed_answers"]["COMPILED"], 7, "guard changed answers")
+    marker = json.loads((root / "guard_anchor_mask_v1/BULLET_DIAGNOSTIC.json").read_text())
+    require(marker["ratings"], {"GPT":3,"Qwen":3}, "venue marker-only replay")
     for phrase in phrases:
         require(phrase in paper, True, phrase)
-    return 60 + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics)))
+    return 60 + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics)))
 
 
 if __name__ == "__main__":
