@@ -29,3 +29,13 @@ Simply requiring MLE and IPE to both predict B on the same source would propose 
 These are post-join counts with the author labels added for diagnosis. The proposed sources are obtained only from saved predictions, and nothing new was sent to an Actor. Consensus supplies candidates for further qualification. It gives little evidence that they are appropriate for a particular decision. A development control should test whether the one visible source changes the concrete action at its permitted strength and scope, while exposing the same candidate-generating procedure on all-A tasks.
 
 [Support audit](ROUTE_SUPPORT_AUDIT.json) · Original checkout: rp_estimator_routing_replay_v1/READOUT.md
+
+## Peer review and prior intervention overlap
+
+QAMC-v3.3 withdrew its initial concise-instruction control after checking that both original prompts already request concision. It prioritized an equal-Actor comparison of the same B source used globally or for one concrete decision. This isolates an execution question from changing which source is selected. We challenged its nearest prior implementations before dispatch.
+
+- The prior task-first write-window version locked an editable decision before reading original history, then compiled a bounded edit. It tied IPE-C at 49/70 and incorrectly gave an individual's preference authority over lodging for the entire family. The base could already contain history. Original checkout: task_first_write_window_v1/READOUT.md.
+- In the donor-line comparison, the automatic proposal changed storage in the real bedroom case despite a valid bright-color suggestion in the history-on answer. Both single-line variants lost overall to the incumbent. [Exact line comparison](../ipe_verbatim_action_transfer_v1/RESULTS.md)
+- An analyst supplied a correct soft action and an equally specific general action in an identical line. Only the bedroom showed a unique gain under Qwen. GPT-4.1 tied. Treat that finding as scorer sensitivity and action headroom, without counting it as automatic improvement. [Controlled action intervention](../ipe_soft_action_oracle_v1/RESULTS.md)
+
+The proposed same-source by write-permission comparison does not have a verified exact match in these three archives. Byte-level protection and localized display have already been tested. The question that must distinguish a new treatment is whether it selects the correct existing decision and limits its actual effect on other people. We sent this challenge back to QAMC-v3.3. No new scope treatment was dispatched in this stage.
