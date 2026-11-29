@@ -586,6 +586,18 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     require(paired["direct_vs_anchored"]["same_input"], 12, "identical review outputs to generator")
     require((run["calls"], run["unknown_usage"], run["retries"]), (183,1,0), "synchronous deployment ledger")
     phrases.append("The study used 183 requests, one of unknown delivery")
+    alignment = json.loads((root / "rpe_policy_answer_alignment_v1/RESULTS.json").read_bytes())
+    require([alignment["policies"][k+"/all"]["matches"] for k in ("projected","RP","empty")], [1164,932,1258], "executed policy projection")
+    align_cell = alignment["policy_by_answer"]["closed_changed_policy"]
+    require([align_cell["win/"+k] for k in ("win","tie","loss")], [37,60,12], "changed instruction and answer directions")
+    phrases.append("Only 37 of these gained final-answer Match")
+    completed = json.loads((root / "persist_matched_strong_completion_v1/RESULTS.json").read_bytes())
+    for judge, expected in (("GPT", [3,1,3,1,6,7]), ("Qwen", [3,2,4,4,5,6])):
+        require([completed["counts"][f"{arm}/{track}/{judge}"].get("P", 0)
+                 for track in ("sycophancy","cross_domain","beneficial_memory_usage")
+                 for arm in ("selected","rubric")], expected, "reference completion " + judge)
+    require((completed["calls"],completed["unknown_usage"],completed["retries"]), (93,1,0), "reference completion ledger")
+    phrases.append("The completion used 93 requests")
     for phrase in phrases:
         require(phrase in paper, True, phrase)
     return 60 + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics)))

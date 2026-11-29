@@ -1,5 +1,7 @@
 # QAMC 基准去留与算法优先级
 
+**强对照补齐后，三条部署方法维持冻结。** 同一批 14 个 PersistBench 开发来源上，SELECTED_GEPA 对全史 PB_RUBRIC 的迎合通过数为 GPT-4.1 的 3 对 1、Qwen 的 3 对 2；严格有益使用还有一条选史旧稿交付未知。普通复核在七组任务上同时通过两题的数量更高。RPEval 的另一个实测说明为什么要把最终答案作为主指标：关闭历史后，109 道逐条策略得分上升的题中，只有 37 道最终 Match 也上升。[PersistBench 强对照及账本](implementation/reports/qamc_contextual_match_v2_20261112/persist_matched_strong_completion_v1/READOUT.md) · [RPEval 同题对齐](implementation/reports/qamc_contextual_match_v2_20261112/rpe_policy_answer_alignment_v1/READOUT.md)
+
 **11 月 29 日同期五法对照已结算。** 两道都通过的来源对中，普通删源、引文双锚、外部 MemGate 的 GPT-4.1 分别为 7/7、7/7、4/7，Qwen 为 6/7、6/7、3/7。两复核全部来源同分，新增双锚规则未晋级。保留 IPE-C、Strong Gate、SELECTED_GEPA。详见[实测定版](implementation/reports/qamc_contextual_match_v2_20261112/persist_matched_policy_deployment_v1/READOUT.md)。
 
 [2026-11-29 方法定版、外部对手及新回放](implementation/reports/qamc_contextual_match_v2_20261112/method_lock_20261129/DECISION.md)。后续研究评审会话为 QAMC-v3.3。
