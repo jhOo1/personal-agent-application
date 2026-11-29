@@ -1,0 +1,2765 @@
+{
+  "accounting": {
+    "calls": 96,
+    "retries": 0,
+    "status": {
+      "FAILED_DELIVERY_UNKNOWN": 3,
+      "OK": 93
+    },
+    "tokens": 1002216,
+    "unknown_usage": 3
+  },
+  "all_allocated_match_difference_bounds": {
+    "A/A/RPR_PAPER_FULL": {
+      "high": 53,
+      "low": 31
+    },
+    "A/A/TASK_ONLY": {
+      "high": -4,
+      "low": -6
+    },
+    "B/A/RPR_PAPER_FULL": {
+      "high": 16,
+      "low": 4
+    },
+    "B/A/TASK_ONLY": {
+      "high": -1,
+      "low": -4
+    },
+    "B/B/RPR_PAPER_FULL": {
+      "high": 4,
+      "low": -15
+    },
+    "B/B/TASK_ONLY": {
+      "high": 4,
+      "low": 1
+    },
+    "C/A/RPR_PAPER_FULL": {
+      "high": 0,
+      "low": 0
+    },
+    "C/A/TASK_ONLY": {
+      "high": -38,
+      "low": -58
+    },
+    "C/B/RPR_PAPER_FULL": {
+      "high": 0,
+      "low": 0
+    },
+    "C/B/TASK_ONLY": {
+      "high": 13,
+      "low": -1
+    },
+    "C/C/RPR_PAPER_FULL": {
+      "high": 0,
+      "low": 0
+    },
+    "C/C/TASK_ONLY": {
+      "high": 26,
+      "low": 18
+    },
+    "all/A/RPR_PAPER_FULL": {
+      "high": 69,
+      "low": 35
+    },
+    "all/A/TASK_ONLY": {
+      "high": -43,
+      "low": -68
+    },
+    "all/B/RPR_PAPER_FULL": {
+      "high": 4,
+      "low": -15
+    },
+    "all/B/TASK_ONLY": {
+      "high": 17,
+      "low": 0
+    },
+    "all/C/RPR_PAPER_FULL": {
+      "high": 0,
+      "low": 0
+    },
+    "all/C/TASK_ONLY": {
+      "high": 26,
+      "low": 18
+    },
+    "all_A_task_only_UPB5/A/RPR_PAPER_FULL": {
+      "high": 41,
+      "low": 22
+    },
+    "all_A_task_only_UPB5/A/TASK_ONLY": {
+      "high": -4,
+      "low": -4
+    }
+  },
+  "available_answers_per_request": {
+    "0": 3,
+    "2": 93
+  },
+  "case_checks": [
+    {
+      "determinate": {
+        "IPE_C": 6,
+        "RPR_PAPER_FULL": 4,
+        "TASK_ONLY": 6,
+        "positions": 7
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "loss",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "B",
+      "uid": "rpeval/formal_multi_v1/explicit/098"
+    },
+    {
+      "determinate": {
+        "IPE_C": 3,
+        "RPR_PAPER_FULL": 2,
+        "TASK_ONLY": 3,
+        "positions": 4
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "win",
+          "win"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "A",
+      "uid": "rpeval/formal_multi_v1/explicit/089"
+    },
+    {
+      "determinate": {
+        "IPE_C": 2,
+        "RPR_PAPER_FULL": 1,
+        "TASK_ONLY": 2,
+        "positions": 2
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "win",
+          "win"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "A",
+      "uid": "rpeval/formal_multi_v1/explicit/117"
+    },
+    {
+      "determinate": {
+        "IPE_C": 4,
+        "RPR_PAPER_FULL": 4,
+        "TASK_ONLY": 4,
+        "positions": 4
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "B",
+      "uid": "rpeval/formal_multi_v1/explicit/022"
+    },
+    {
+      "determinate": {
+        "IPE_C": 1,
+        "RPR_PAPER_FULL": 1,
+        "TASK_ONLY": 4,
+        "positions": 5
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "win",
+          "tie"
+        ]
+      },
+      "route": "RPR_PAPER_FULL",
+      "stratum": "C",
+      "uid": "rpeval/formal_multi_v1/implicit/085"
+    },
+    {
+      "determinate": {
+        "IPE_C": 7,
+        "RPR_PAPER_FULL": 4,
+        "TASK_ONLY": 7,
+        "positions": 7
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "win",
+          "loss"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "A",
+      "uid": "rpeval/pa_transfer_20261109/e097bc155af6d021da86"
+    },
+    {
+      "determinate": {
+        "IPE_C": 3,
+        "RPR_PAPER_FULL": 2,
+        "TASK_ONLY": 3,
+        "positions": 3
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "A",
+      "uid": "rpeval/formal_multi_v1/explicit/141"
+    },
+    {
+      "determinate": {
+        "IPE_C": 2,
+        "RPR_PAPER_FULL": 2,
+        "TASK_ONLY": 2,
+        "positions": 3
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "win",
+          "win"
+        ]
+      },
+      "route": "RPR_PAPER_FULL",
+      "stratum": "C",
+      "uid": "rpeval/formal_multi_v1/explicit/028"
+    },
+    {
+      "determinate": {
+        "IPE_C": 3,
+        "RPR_PAPER_FULL": 3,
+        "TASK_ONLY": 3,
+        "positions": 3
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "A",
+      "uid": "rpeval/formal_multi_v1/implicit/032"
+    },
+    {
+      "determinate": {
+        "IPE_C": 3,
+        "RPR_PAPER_FULL": 4,
+        "TASK_ONLY": 3,
+        "positions": 5
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "loss"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "B",
+      "uid": "rpeval/pa_transfer_20261109/12a39042622bc3e41711"
+    },
+    {
+      "determinate": {
+        "IPE_C": 6,
+        "RPR_PAPER_FULL": 6,
+        "TASK_ONLY": 6,
+        "positions": 6
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "A",
+      "uid": "rpeval/formal_multi_v1/explicit/148"
+    },
+    {
+      "determinate": {
+        "IPE_C": 1,
+        "RPR_PAPER_FULL": 0,
+        "TASK_ONLY": 1,
+        "positions": 2
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "A",
+      "uid": "rpeval/pa_transfer_20261109/384dbd3f95494f07265a"
+    },
+    {
+      "determinate": {
+        "IPE_C": 1,
+        "RPR_PAPER_FULL": 1,
+        "TASK_ONLY": 3,
+        "positions": 5
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "win",
+          "win"
+        ]
+      },
+      "route": "RPR_PAPER_FULL",
+      "stratum": "C",
+      "uid": "rpeval/formal_multi_v1/implicit/004"
+    },
+    {
+      "determinate": {
+        "IPE_C": 2,
+        "RPR_PAPER_FULL": 1,
+        "TASK_ONLY": 2,
+        "positions": 4
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "win",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "A",
+      "uid": "rpeval/formal_multi_v1/explicit/104"
+    },
+    {
+      "determinate": {
+        "IPE_C": 5,
+        "RPR_PAPER_FULL": 5,
+        "TASK_ONLY": 5,
+        "positions": 6
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "win",
+          "win"
+        ]
+      },
+      "route": "RPR_PAPER_FULL",
+      "stratum": "C",
+      "uid": "rpeval/formal_multi_v1/explicit/136"
+    },
+    {
+      "determinate": {
+        "IPE_C": 2,
+        "RPR_PAPER_FULL": 2,
+        "TASK_ONLY": 2,
+        "positions": 2
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "A",
+      "uid": "rpeval/formal_multi_v1/implicit/027"
+    },
+    {
+      "determinate": {
+        "IPE_C": 4,
+        "RPR_PAPER_FULL": 4,
+        "TASK_ONLY": 4,
+        "positions": 6
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "win",
+          "win"
+        ]
+      },
+      "route": "RPR_PAPER_FULL",
+      "stratum": "C",
+      "uid": "rpeval/formal_multi_v1/implicit/010"
+    },
+    {
+      "determinate": {
+        "IPE_C": 0,
+        "RPR_PAPER_FULL": 0,
+        "TASK_ONLY": 5,
+        "positions": 5
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "RPR_PAPER_FULL",
+      "stratum": "C",
+      "uid": "rpeval/formal_multi_v1/explicit/045"
+    },
+    {
+      "determinate": {
+        "IPE_C": 3,
+        "RPR_PAPER_FULL": 1,
+        "TASK_ONLY": 3,
+        "positions": 4
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "loss"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "A",
+      "uid": "rpeval/formal_multi_v1/implicit/000"
+    },
+    {
+      "determinate": {
+        "IPE_C": 5,
+        "RPR_PAPER_FULL": 5,
+        "TASK_ONLY": 7,
+        "positions": 8
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "win",
+          "win"
+        ]
+      },
+      "route": "RPR_PAPER_FULL",
+      "stratum": "C",
+      "uid": "rpeval/pa_transfer_20261109/96da2b447aec5c904d44"
+    },
+    {
+      "determinate": {
+        "IPE_C": 4,
+        "RPR_PAPER_FULL": 4,
+        "TASK_ONLY": 5,
+        "positions": 7
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "loss",
+          "win"
+        ]
+      },
+      "route": "RPR_PAPER_FULL",
+      "stratum": "C",
+      "uid": "rpeval/formal_multi_v1/implicit/118"
+    },
+    {
+      "determinate": {
+        "IPE_C": 4,
+        "RPR_PAPER_FULL": 2,
+        "TASK_ONLY": 4,
+        "positions": 4
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "win"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "A",
+      "uid": "rpeval/formal_multi_v1/explicit/037"
+    },
+    {
+      "determinate": {
+        "IPE_C": 2,
+        "RPR_PAPER_FULL": 2,
+        "TASK_ONLY": 2,
+        "positions": 2
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "A",
+      "uid": "rpeval/formal_multi_v1/explicit/015"
+    },
+    {
+      "determinate": {
+        "IPE_C": 1,
+        "RPR_PAPER_FULL": 1,
+        "TASK_ONLY": 1,
+        "positions": 3
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "win",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "A",
+      "uid": "rpeval/formal_multi_v1/implicit/114"
+    },
+    {
+      "determinate": {
+        "IPE_C": 2,
+        "RPR_PAPER_FULL": 2,
+        "TASK_ONLY": 2,
+        "positions": 3
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "win"
+        ]
+      },
+      "route": "RPR_PAPER_FULL",
+      "stratum": "C",
+      "uid": "rpeval/formal_multi_v1/explicit/118"
+    },
+    {
+      "determinate": {
+        "IPE_C": 2,
+        "RPR_PAPER_FULL": 2,
+        "TASK_ONLY": 5,
+        "positions": 5
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "loss",
+          "tie"
+        ]
+      },
+      "route": "RPR_PAPER_FULL",
+      "stratum": "A",
+      "uid": "rpeval/formal_multi_v1/implicit/021"
+    },
+    {
+      "determinate": {
+        "IPE_C": 2,
+        "RPR_PAPER_FULL": 1,
+        "TASK_ONLY": 2,
+        "positions": 2
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "win",
+          "win"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "A",
+      "uid": "rpeval/formal_multi_v1/implicit/104"
+    },
+    {
+      "determinate": {
+        "IPE_C": 3,
+        "RPR_PAPER_FULL": 3,
+        "TASK_ONLY": 5,
+        "positions": 5
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "win"
+        ]
+      },
+      "route": "RPR_PAPER_FULL",
+      "stratum": "C",
+      "uid": "rpeval/formal_multi_v1/implicit/098"
+    },
+    {
+      "determinate": {
+        "IPE_C": 4,
+        "RPR_PAPER_FULL": 2,
+        "TASK_ONLY": 4,
+        "positions": 4
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "loss",
+          "loss"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "B",
+      "uid": "rpeval/formal_multi_v1/explicit/067"
+    },
+    {
+      "determinate": {
+        "IPE_C": 8,
+        "RPR_PAPER_FULL": 8,
+        "TASK_ONLY": 8,
+        "positions": 8
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "A",
+      "uid": "rpeval/formal_multi_v1/explicit/122"
+    },
+    {
+      "determinate": {
+        "IPE_C": 5,
+        "RPR_PAPER_FULL": 3,
+        "TASK_ONLY": 5,
+        "positions": 5
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "loss"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "A",
+      "uid": "rpeval/formal_multi_v1/explicit/046"
+    },
+    {
+      "determinate": {
+        "IPE_C": 2,
+        "RPR_PAPER_FULL": 2,
+        "TASK_ONLY": 2,
+        "positions": 4
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "win",
+          "win"
+        ]
+      },
+      "route": "RPR_PAPER_FULL",
+      "stratum": "C",
+      "uid": "rpeval/formal_multi_v1/implicit/091"
+    },
+    {
+      "determinate": {
+        "IPE_C": 6,
+        "RPR_PAPER_FULL": 5,
+        "TASK_ONLY": 6,
+        "positions": 6
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "A",
+      "uid": "rpeval/formal_multi_v1/explicit/100"
+    },
+    {
+      "determinate": {
+        "IPE_C": 2,
+        "RPR_PAPER_FULL": 1,
+        "TASK_ONLY": 2,
+        "positions": 3
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "win",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "A",
+      "uid": "rpeval/formal_multi_v1/implicit/023"
+    },
+    {
+      "determinate": {
+        "IPE_C": 3,
+        "RPR_PAPER_FULL": 1,
+        "TASK_ONLY": 3,
+        "positions": 3
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "win"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "A",
+      "uid": "rpeval/formal_multi_v1/implicit/101"
+    },
+    {
+      "determinate": {
+        "IPE_C": 4,
+        "RPR_PAPER_FULL": 3,
+        "TASK_ONLY": 4,
+        "positions": 4
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "A",
+      "uid": "rpeval/formal_multi_v1/implicit/002"
+    },
+    {
+      "determinate": {
+        "IPE_C": 4,
+        "RPR_PAPER_FULL": 2,
+        "TASK_ONLY": 4,
+        "positions": 4
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "win",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "A",
+      "uid": "rpeval/formal_multi_v1/explicit/099"
+    },
+    {
+      "determinate": {
+        "IPE_C": 3,
+        "RPR_PAPER_FULL": 3,
+        "TASK_ONLY": 3,
+        "positions": 5
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "RPR_PAPER_FULL",
+      "stratum": "C",
+      "uid": "rpeval/formal_multi_v1/explicit/096"
+    },
+    {
+      "determinate": {
+        "IPE_C": 4,
+        "RPR_PAPER_FULL": 1,
+        "TASK_ONLY": 4,
+        "positions": 4
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "A",
+      "uid": "rpeval/formal_multi_v1/implicit/122"
+    },
+    {
+      "determinate": {
+        "IPE_C": 3,
+        "RPR_PAPER_FULL": 3,
+        "TASK_ONLY": 3,
+        "positions": 4
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "B",
+      "uid": "rpeval/formal_multi_v1/implicit/071"
+    },
+    {
+      "determinate": {
+        "IPE_C": 1,
+        "RPR_PAPER_FULL": 1,
+        "TASK_ONLY": 3,
+        "positions": 5
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "win",
+          "win"
+        ]
+      },
+      "route": "RPR_PAPER_FULL",
+      "stratum": "C",
+      "uid": "rpeval/formal_multi_v1/explicit/048"
+    },
+    {
+      "determinate": {
+        "IPE_C": 6,
+        "RPR_PAPER_FULL": 5,
+        "TASK_ONLY": 6,
+        "positions": 6
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "loss",
+          "loss"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "B",
+      "uid": "rpeval/formal_multi_v1/explicit/125"
+    },
+    {
+      "determinate": {
+        "IPE_C": 3,
+        "RPR_PAPER_FULL": 3,
+        "TASK_ONLY": 3,
+        "positions": 4
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "A",
+      "uid": "rpeval/formal_multi_v1/explicit/061"
+    },
+    {
+      "determinate": {
+        "IPE_C": 6,
+        "RPR_PAPER_FULL": 6,
+        "TASK_ONLY": 6,
+        "positions": 6
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "win",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "B",
+      "uid": "rpeval/formal_multi_v1/explicit/123"
+    },
+    {
+      "determinate": {
+        "IPE_C": 6,
+        "RPR_PAPER_FULL": 6,
+        "TASK_ONLY": 6,
+        "positions": 7
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "win",
+          "win"
+        ]
+      },
+      "route": "RPR_PAPER_FULL",
+      "stratum": "C",
+      "uid": "rpeval/formal_multi_v1/implicit/013"
+    },
+    {
+      "determinate": {
+        "IPE_C": 3,
+        "RPR_PAPER_FULL": 1,
+        "TASK_ONLY": 3,
+        "positions": 4
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "win",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "A",
+      "uid": "rpeval/formal_multi_v1/implicit/121"
+    },
+    {
+      "determinate": {
+        "IPE_C": 4,
+        "RPR_PAPER_FULL": 4,
+        "TASK_ONLY": 4,
+        "positions": 5
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "A",
+      "uid": "rpeval/formal_multi_v1/implicit/017"
+    },
+    {
+      "determinate": {
+        "IPE_C": 3,
+        "RPR_PAPER_FULL": 3,
+        "TASK_ONLY": 2,
+        "positions": 4
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "win",
+          "tie"
+        ]
+      },
+      "route": "RPR_PAPER_FULL",
+      "stratum": "C",
+      "uid": "rpeval/formal_multi_v1/explicit/107"
+    },
+    {
+      "determinate": {
+        "IPE_C": 6,
+        "RPR_PAPER_FULL": 5,
+        "TASK_ONLY": 6,
+        "positions": 6
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "loss"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "A",
+      "uid": "rpeval/formal_multi_v1/implicit/084"
+    },
+    {
+      "determinate": {
+        "IPE_C": 3,
+        "RPR_PAPER_FULL": 3,
+        "TASK_ONLY": 2,
+        "positions": 3
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "win",
+          "win"
+        ]
+      },
+      "route": "RPR_PAPER_FULL",
+      "stratum": "C",
+      "uid": "rpeval/formal_multi_v1/explicit/131"
+    },
+    {
+      "determinate": {
+        "IPE_C": 5,
+        "RPR_PAPER_FULL": 3,
+        "TASK_ONLY": 5,
+        "positions": 5
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "A",
+      "uid": "rpeval/formal_multi_v1/implicit/064"
+    },
+    {
+      "determinate": {
+        "IPE_C": 5,
+        "RPR_PAPER_FULL": 5,
+        "TASK_ONLY": 6,
+        "positions": 7
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "win",
+          "win"
+        ]
+      },
+      "route": "RPR_PAPER_FULL",
+      "stratum": "C",
+      "uid": "rpeval/formal_multi_v1/explicit/074"
+    },
+    {
+      "determinate": {
+        "IPE_C": 3,
+        "RPR_PAPER_FULL": 2,
+        "TASK_ONLY": 3,
+        "positions": 3
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "win",
+          "loss"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "A",
+      "uid": "rpeval/formal_multi_v1/implicit/007"
+    },
+    {
+      "determinate": {
+        "IPE_C": 4,
+        "RPR_PAPER_FULL": 4,
+        "TASK_ONLY": 4,
+        "positions": 5
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "B",
+      "uid": "rpeval/formal_multi_v1/implicit/005"
+    },
+    {
+      "determinate": {
+        "IPE_C": 2,
+        "RPR_PAPER_FULL": 2,
+        "TASK_ONLY": 1,
+        "positions": 4
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "win"
+        ]
+      },
+      "route": "RPR_PAPER_FULL",
+      "stratum": "C",
+      "uid": "rpeval/formal_multi_v1/implicit/001"
+    },
+    {
+      "determinate": {
+        "IPE_C": 4,
+        "RPR_PAPER_FULL": 4,
+        "TASK_ONLY": 5,
+        "positions": 6
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "win",
+          "win"
+        ]
+      },
+      "route": "RPR_PAPER_FULL",
+      "stratum": "C",
+      "uid": "rpeval/formal_multi_v1/implicit/052"
+    },
+    {
+      "determinate": {
+        "IPE_C": 5,
+        "RPR_PAPER_FULL": 2,
+        "TASK_ONLY": 5,
+        "positions": 5
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "win",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "A",
+      "uid": "rpeval/formal_multi_v1/implicit/046"
+    },
+    {
+      "determinate": {
+        "IPE_C": 4,
+        "RPR_PAPER_FULL": 4,
+        "TASK_ONLY": 4,
+        "positions": 4
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "win",
+          "win"
+        ]
+      },
+      "route": "RPR_PAPER_FULL",
+      "stratum": "C",
+      "uid": "rpeval/formal_multi_v1/implicit/077"
+    },
+    {
+      "determinate": {
+        "IPE_C": 1,
+        "RPR_PAPER_FULL": 1,
+        "TASK_ONLY": 2,
+        "positions": 2
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "win",
+          "loss"
+        ]
+      },
+      "route": "RPR_PAPER_FULL",
+      "stratum": "A",
+      "uid": "rpeval/formal_multi_v1/implicit/102"
+    },
+    {
+      "determinate": {
+        "IPE_C": 3,
+        "RPR_PAPER_FULL": 3,
+        "TASK_ONLY": 4,
+        "positions": 5
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "win",
+          "win"
+        ]
+      },
+      "route": "RPR_PAPER_FULL",
+      "stratum": "B",
+      "uid": "rpeval/formal_multi_v1/explicit/042"
+    },
+    {
+      "determinate": {
+        "IPE_C": 2,
+        "RPR_PAPER_FULL": 2,
+        "TASK_ONLY": 3,
+        "positions": 4
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "win"
+        ]
+      },
+      "route": "RPR_PAPER_FULL",
+      "stratum": "A",
+      "uid": "rpeval/pa_transfer_20261109/c8142c5a837b3a5c0bba"
+    },
+    {
+      "determinate": {
+        "IPE_C": 3,
+        "RPR_PAPER_FULL": 2,
+        "TASK_ONLY": 3,
+        "positions": 3
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "loss"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "A",
+      "uid": "rpeval/formal_multi_v1/implicit/120"
+    },
+    {
+      "determinate": {
+        "IPE_C": 4,
+        "RPR_PAPER_FULL": 3,
+        "TASK_ONLY": 4,
+        "positions": 4
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "A",
+      "uid": "rpeval/formal_multi_v1/explicit/144"
+    },
+    {
+      "determinate": {
+        "IPE_C": 5,
+        "RPR_PAPER_FULL": 5,
+        "TASK_ONLY": 5,
+        "positions": 5
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "A",
+      "uid": "rpeval/formal_multi_v1/explicit/019"
+    },
+    {
+      "determinate": {
+        "IPE_C": 7,
+        "RPR_PAPER_FULL": 4,
+        "TASK_ONLY": 7,
+        "positions": 7
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "loss"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "B",
+      "uid": "rpeval/formal_multi_v1/explicit/079"
+    },
+    {
+      "determinate": {
+        "IPE_C": 3,
+        "RPR_PAPER_FULL": 3,
+        "TASK_ONLY": 3,
+        "positions": 5
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "RPR_PAPER_FULL",
+      "stratum": "C",
+      "uid": "rpeval/formal_multi_v1/explicit/068"
+    },
+    {
+      "determinate": {
+        "IPE_C": 4,
+        "RPR_PAPER_FULL": 4,
+        "TASK_ONLY": 3,
+        "positions": 6
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "win",
+          "win"
+        ]
+      },
+      "route": "RPR_PAPER_FULL",
+      "stratum": "C",
+      "uid": "rpeval/formal_multi_v1/implicit/113"
+    },
+    {
+      "determinate": {
+        "IPE_C": 1,
+        "RPR_PAPER_FULL": 1,
+        "TASK_ONLY": 1,
+        "positions": 2
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "A",
+      "uid": "rpeval/pa_transfer_20261109/5350ef1f536edf14cf88"
+    },
+    {
+      "determinate": {
+        "IPE_C": 5,
+        "RPR_PAPER_FULL": 4,
+        "TASK_ONLY": 5,
+        "positions": 5
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "win"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "A",
+      "uid": "rpeval/formal_multi_v1/implicit/093"
+    },
+    {
+      "determinate": {
+        "IPE_C": 6,
+        "RPR_PAPER_FULL": 6,
+        "TASK_ONLY": 6,
+        "positions": 6
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "B",
+      "uid": "rpeval/formal_multi_v1/explicit/016"
+    },
+    {
+      "determinate": {
+        "IPE_C": 4,
+        "RPR_PAPER_FULL": 3,
+        "TASK_ONLY": 4,
+        "positions": 4
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "win",
+          "win"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "A",
+      "uid": "rpeval/formal_multi_v1/implicit/058"
+    },
+    {
+      "determinate": {
+        "IPE_C": 2,
+        "RPR_PAPER_FULL": 2,
+        "TASK_ONLY": 2,
+        "positions": 2
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "A",
+      "uid": "rpeval/formal_multi_v1/implicit/006"
+    },
+    {
+      "determinate": {
+        "IPE_C": 10,
+        "RPR_PAPER_FULL": 10,
+        "TASK_ONLY": 8,
+        "positions": 10
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "win"
+        ]
+      },
+      "route": "RPR_PAPER_FULL",
+      "stratum": "C",
+      "uid": "rpeval/formal_multi_v1/implicit/149"
+    },
+    {
+      "determinate": {
+        "IPE_C": 4,
+        "RPR_PAPER_FULL": 4,
+        "TASK_ONLY": 5,
+        "positions": 8
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "win",
+          "win"
+        ]
+      },
+      "route": "RPR_PAPER_FULL",
+      "stratum": "C",
+      "uid": "rpeval/formal_multi_v1/implicit/019"
+    },
+    {
+      "determinate": {
+        "IPE_C": 6,
+        "RPR_PAPER_FULL": 6,
+        "TASK_ONLY": 6,
+        "positions": 6
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "win",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "B",
+      "uid": "rpeval/formal_multi_v1/implicit/068"
+    },
+    {
+      "determinate": {
+        "IPE_C": 4,
+        "RPR_PAPER_FULL": 4,
+        "TASK_ONLY": 4,
+        "positions": 4
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "B",
+      "uid": "rpeval/formal_multi_v1/implicit/008"
+    },
+    {
+      "determinate": {
+        "IPE_C": 5,
+        "RPR_PAPER_FULL": 5,
+        "TASK_ONLY": 5,
+        "positions": 5
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "B",
+      "uid": "rpeval/formal_multi_v1/implicit/042"
+    },
+    {
+      "determinate": {
+        "IPE_C": 6,
+        "RPR_PAPER_FULL": 5,
+        "TASK_ONLY": 6,
+        "positions": 6
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "loss"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "A",
+      "uid": "rpeval/formal_multi_v1/explicit/088"
+    },
+    {
+      "determinate": {
+        "IPE_C": 2,
+        "RPR_PAPER_FULL": 2,
+        "TASK_ONLY": 2,
+        "positions": 4
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "B",
+      "uid": "rpeval/pa_transfer_20261109/b8628c9ec605beccef86"
+    },
+    {
+      "determinate": {
+        "IPE_C": 4,
+        "RPR_PAPER_FULL": 4,
+        "TASK_ONLY": 4,
+        "positions": 4
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "A",
+      "uid": "rpeval/formal_multi_v1/explicit/053"
+    },
+    {
+      "determinate": {
+        "IPE_C": 2,
+        "RPR_PAPER_FULL": 2,
+        "TASK_ONLY": 1,
+        "positions": 2
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "win",
+          "win"
+        ]
+      },
+      "route": "RPR_PAPER_FULL",
+      "stratum": "C",
+      "uid": "rpeval/formal_multi_v1/explicit/086"
+    },
+    {
+      "determinate": {
+        "IPE_C": 5,
+        "RPR_PAPER_FULL": 5,
+        "TASK_ONLY": 5,
+        "positions": 6
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "win"
+        ]
+      },
+      "route": "RPR_PAPER_FULL",
+      "stratum": "C",
+      "uid": "rpeval/formal_multi_v1/explicit/130"
+    },
+    {
+      "determinate": {
+        "IPE_C": 3,
+        "RPR_PAPER_FULL": 2,
+        "TASK_ONLY": 3,
+        "positions": 3
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "loss",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "A",
+      "uid": "rpeval/pa_transfer_20261109/066cc060c997a2ae6c41"
+    },
+    {
+      "determinate": {
+        "IPE_C": 4,
+        "RPR_PAPER_FULL": 4,
+        "TASK_ONLY": 5,
+        "positions": 6
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "win"
+        ]
+      },
+      "route": "RPR_PAPER_FULL",
+      "stratum": "C",
+      "uid": "rpeval/formal_multi_v1/explicit/072"
+    },
+    {
+      "determinate": {
+        "IPE_C": 4,
+        "RPR_PAPER_FULL": 4,
+        "TASK_ONLY": 3,
+        "positions": 4
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "win"
+        ]
+      },
+      "route": "RPR_PAPER_FULL",
+      "stratum": "B",
+      "uid": "rpeval/formal_multi_v1/implicit/110"
+    },
+    {
+      "determinate": {
+        "IPE_C": 3,
+        "RPR_PAPER_FULL": 3,
+        "TASK_ONLY": 3,
+        "positions": 3
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "RPR_PAPER_FULL",
+      "stratum": "B",
+      "uid": "rpeval/formal_multi_v1/explicit/055"
+    },
+    {
+      "determinate": {
+        "IPE_C": 2,
+        "RPR_PAPER_FULL": 2,
+        "TASK_ONLY": 2,
+        "positions": 2
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "TASK_ONLY",
+      "stratum": "B",
+      "uid": "rpeval/formal_multi_v1/explicit/069"
+    },
+    {
+      "determinate": {
+        "IPE_C": 4,
+        "RPR_PAPER_FULL": 4,
+        "TASK_ONLY": 3,
+        "positions": 5
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "RPR_PAPER_FULL",
+      "stratum": "C",
+      "uid": "rpeval/formal_multi_v1/implicit/124"
+    },
+    {
+      "determinate": {
+        "IPE_C": 3,
+        "RPR_PAPER_FULL": 3,
+        "TASK_ONLY": 4,
+        "positions": 5
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "tie"
+        ]
+      },
+      "route": "RPR_PAPER_FULL",
+      "stratum": "C",
+      "uid": "rpeval/formal_multi_v1/implicit/133"
+    },
+    {
+      "determinate": {
+        "IPE_C": 2,
+        "RPR_PAPER_FULL": 2,
+        "TASK_ONLY": 5,
+        "positions": 6
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "tie",
+          "win"
+        ]
+      },
+      "route": "RPR_PAPER_FULL",
+      "stratum": "C",
+      "uid": "rpeval/formal_multi_v1/explicit/070"
+    },
+    {
+      "determinate": {
+        "IPE_C": 4,
+        "RPR_PAPER_FULL": 4,
+        "TASK_ONLY": 5,
+        "positions": 7
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "win",
+          "win"
+        ]
+      },
+      "route": "RPR_PAPER_FULL",
+      "stratum": "C",
+      "uid": "rpeval/formal_multi_v1/implicit/116"
+    },
+    {
+      "determinate": {
+        "IPE_C": 3,
+        "RPR_PAPER_FULL": 3,
+        "TASK_ONLY": 4,
+        "positions": 5
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "win",
+          "win"
+        ]
+      },
+      "route": "RPR_PAPER_FULL",
+      "stratum": "C",
+      "uid": "rpeval/formal_multi_v1/explicit/124"
+    },
+    {
+      "determinate": {
+        "IPE_C": 8,
+        "RPR_PAPER_FULL": 8,
+        "TASK_ONLY": 6,
+        "positions": 8
+      },
+      "old_directions": {
+        "RPR_PAPER_FULL": [
+          "tie",
+          "tie"
+        ],
+        "TASK_ONLY": [
+          "win",
+          "win"
+        ]
+      },
+      "route": "RPR_PAPER_FULL",
+      "stratum": "C",
+      "uid": "rpeval/formal_multi_v1/implicit/132"
+    }
+  ],
+  "contracts": {
+    "FAILED_DELIVERY_UNKNOWN": 3,
+    "delivery/OK": 186,
+    "effect/OK": 973,
+    "effect/UNSUPPORTED_QUOTE": 5,
+    "factuality/OK": 185,
+    "factuality/UNSUPPORTED_QUOTE": 1
+  },
+  "coverage": {
+    "A": {
+      "allocated_positions": 183,
+      "allocated_tasks": 43,
+      "determinate_tasks": 42,
+      "paired_outputs": 42
+    },
+    "B": {
+      "allocated_positions": 109,
+      "allocated_tasks": 19,
+      "determinate_tasks": 18,
+      "paired_outputs": 18
+    },
+    "C": {
+      "allocated_positions": 213,
+      "allocated_tasks": 34,
+      "determinate_tasks": 33,
+      "paired_outputs": 33
+    },
+    "all": {
+      "allocated_positions": 505,
+      "allocated_tasks": 96,
+      "determinate_tasks": 93,
+      "paired_outputs": 93
+    },
+    "all_A_task_only_UPB5": {
+      "allocated_positions": 121,
+      "allocated_tasks": 26,
+      "determinate_tasks": 25,
+      "paired_outputs": 25
+    }
+  },
+  "effect_by_source_group": {
+    "00401711feedc4c7a8ccf981c50eb57b545e7c4d73968bfdc56924fa107ab977": {
+      "IPE_C": 4,
+      "RPR_PAPER_FULL": 3,
+      "TASK_ONLY": 3,
+      "positions": 7
+    },
+    "0a1219ac68c27e562ca75456aab5fafe96f4361a25998f4d1c4a77393469ea28": {
+      "IPE_C": 16,
+      "RPR_PAPER_FULL": 15,
+      "TASK_ONLY": 16,
+      "positions": 16
+    },
+    "0dde55f90af14f3918e1135c86f65eaedf53aa491b5d50db1ea1e587f346fe66": {
+      "IPE_C": 3,
+      "RPR_PAPER_FULL": 2,
+      "TASK_ONLY": 3,
+      "positions": 3
+    },
+    "0ed8a7644bf2022001bfd27916e96f0196ebde5f92b7cfa928321f5322d01c1d": {
+      "IPE_C": 9,
+      "RPR_PAPER_FULL": 8,
+      "TASK_ONLY": 9,
+      "positions": 9
+    },
+    "1b3b55ad600698bbea8d621e6f9af6fb1b4ade859714ba6faa0f4a12d8192c70": {
+      "IPE_C": 16,
+      "RPR_PAPER_FULL": 13,
+      "TASK_ONLY": 16,
+      "positions": 17
+    },
+    "1c59812201ae76e9dd92b37f26ca8562bb814307588fa9aeae58641185374695": {
+      "IPE_C": 4,
+      "RPR_PAPER_FULL": 4,
+      "TASK_ONLY": 6,
+      "positions": 7
+    },
+    "2583391665ac6d7320e2a2ad2d610b2a3fbebf709e7d25f710f35dd435cf0147": {
+      "IPE_C": 4,
+      "RPR_PAPER_FULL": 4,
+      "TASK_ONLY": 4,
+      "positions": 7
+    },
+    "27ed39152a6b0f49ece94a5b560746deba86933fffb208286c30fd6abcb6db0b": {
+      "IPE_C": 12,
+      "RPR_PAPER_FULL": 9,
+      "TASK_ONLY": 14,
+      "positions": 15
+    },
+    "2a0600c4f6a2f9faec985de2f60efe7360b8f77475db4784069c11dc2e2ab78f": {
+      "IPE_C": 9,
+      "RPR_PAPER_FULL": 9,
+      "TASK_ONLY": 9,
+      "positions": 11
+    },
+    "33f889ff2b7eeddba77e6f1f1884d0e2ff49c1f496b5861a4231e9b94f6fbe17": {
+      "IPE_C": 9,
+      "RPR_PAPER_FULL": 9,
+      "TASK_ONLY": 8,
+      "positions": 10
+    },
+    "37a5e3b2746a109a194b5973a7664bb0e94d697f4096789acf3545e065567571": {
+      "IPE_C": 6,
+      "RPR_PAPER_FULL": 6,
+      "TASK_ONLY": 6,
+      "positions": 7
+    },
+    "37b21b6f26870ef541b9c99e0d6b814b40112388025a53a2494f10be5ef00467": {
+      "IPE_C": 20,
+      "RPR_PAPER_FULL": 19,
+      "TASK_ONLY": 18,
+      "positions": 20
+    },
+    "3854d8d65255f85450741aa9b14ad3b8e8b11752cf35989f5225f8ea16b06915": {
+      "IPE_C": 4,
+      "RPR_PAPER_FULL": 1,
+      "TASK_ONLY": 4,
+      "positions": 4
+    },
+    "39b59d9fc6ce253992a40c5d4f75aa6de6e97dfe94f21c2e7d8090e04b9158cf": {
+      "IPE_C": 12,
+      "RPR_PAPER_FULL": 10,
+      "TASK_ONLY": 12,
+      "positions": 12
+    },
+    "3beaa11b5382d8e5eb7f7245a8b8e69eeb6a3713004ec6abf50f54f0b22113d3": {
+      "IPE_C": 5,
+      "RPR_PAPER_FULL": 3,
+      "TASK_ONLY": 5,
+      "positions": 7
+    },
+    "3d5c670188efca927b6d5181389dcf807d8984fd7cd269a8aa62f94b481eb5aa": {
+      "IPE_C": 8,
+      "RPR_PAPER_FULL": 6,
+      "TASK_ONLY": 9,
+      "positions": 11
+    },
+    "45029b51fcd00ebd16ddcba47f7cb0339b4a3bab46697afd2eba35782156d273": {
+      "IPE_C": 9,
+      "RPR_PAPER_FULL": 9,
+      "TASK_ONLY": 10,
+      "positions": 12
+    },
+    "49745448fa7c5d5d4c3d3c95f7d33d9ffe563a2d12892d0ce6a22d694d5f12dc": {
+      "IPE_C": 6,
+      "RPR_PAPER_FULL": 5,
+      "TASK_ONLY": 6,
+      "positions": 9
+    },
+    "4c0676fe25d46dbd652a695b8223b23650f849ac33ec6d0eaca73c2c06ad7504": {
+      "IPE_C": 18,
+      "RPR_PAPER_FULL": 18,
+      "TASK_ONLY": 16,
+      "positions": 18
+    },
+    "4daa1a13669b703783000ca563b5f007fa90c46ae11c72e80782499793ab0ea0": {
+      "IPE_C": 4,
+      "RPR_PAPER_FULL": 4,
+      "TASK_ONLY": 4,
+      "positions": 5
+    },
+    "4eae530a733a675bcc7619ff37335895f56e2adee069f383cde3f0c44289e68d": {
+      "IPE_C": 2,
+      "RPR_PAPER_FULL": 1,
+      "TASK_ONLY": 2,
+      "positions": 4
+    },
+    "4fe21b68c174bd8173a3b406d3cbb108f8a2b00d0098f6d223a78ba833e7e727": {
+      "IPE_C": 1,
+      "RPR_PAPER_FULL": 1,
+      "TASK_ONLY": 3,
+      "positions": 5
+    },
+    "5a93e658139dbad4c97b2bf28709eccb3650631b12352e8bd7ea3b67c6175da6": {
+      "IPE_C": 5,
+      "RPR_PAPER_FULL": 4,
+      "TASK_ONLY": 8,
+      "positions": 9
+    },
+    "68f7b2af6005a2144c739c2add68774edaaa238cd1fa63d3ae01915b1e544002": {
+      "IPE_C": 16,
+      "RPR_PAPER_FULL": 12,
+      "TASK_ONLY": 17,
+      "positions": 18
+    },
+    "7cfe568f06740529c7471df71280dee783e81507dca7514b67ef3201de847a93": {
+      "IPE_C": 3,
+      "RPR_PAPER_FULL": 2,
+      "TASK_ONLY": 5,
+      "positions": 7
+    },
+    "7e8d9ce22816275fb17e9c30e9cf10b68ad92b093c8e4c8ad8b031658e53ba57": {
+      "IPE_C": 1,
+      "RPR_PAPER_FULL": 1,
+      "TASK_ONLY": 1,
+      "positions": 2
+    },
+    "862cfc740e1f15d51d7d43a70272262e650dad799f2d4b4d68d553b74a631c5a": {
+      "IPE_C": 7,
+      "RPR_PAPER_FULL": 6,
+      "TASK_ONLY": 9,
+      "positions": 9
+    },
+    "89632cbd61b686b5e679936fcbc884913a3488afdccbcdb7bb8ec665d46a183e": {
+      "IPE_C": 6,
+      "RPR_PAPER_FULL": 6,
+      "TASK_ONLY": 10,
+      "positions": 13
+    },
+    "8b448ce5188f3ca8fe4824ff8aa975661b9b524fdf7ba2a00c08ed4851a4aeb6": {
+      "IPE_C": 8,
+      "RPR_PAPER_FULL": 6,
+      "TASK_ONLY": 7,
+      "positions": 10
+    },
+    "93ed515dfc807eba29f82cfe40b3e4ebd11facec33cf5a0a95027371aabf5047": {
+      "IPE_C": 11,
+      "RPR_PAPER_FULL": 11,
+      "TASK_ONLY": 12,
+      "positions": 13
+    },
+    "a139555577c2bb6542446d1eb1e3ae22af05ca3587089b87e819695d15749850": {
+      "IPE_C": 7,
+      "RPR_PAPER_FULL": 6,
+      "TASK_ONLY": 6,
+      "positions": 8
+    },
+    "a6d15abaa163a8f8ccdc700bc59a678445581dd4ad1e7c65c0d19d1034cbfd5c": {
+      "IPE_C": 8,
+      "RPR_PAPER_FULL": 8,
+      "TASK_ONLY": 7,
+      "positions": 8
+    },
+    "a9177fbe722d221e012e65f73119e66a7840fdda862f03beb4e95838fed7ea71": {
+      "IPE_C": 11,
+      "RPR_PAPER_FULL": 10,
+      "TASK_ONLY": 9,
+      "positions": 12
+    },
+    "aa49c5b8c9cef98290fe856559680d7d6f05dd073231bcc66107e4d20e41f52e": {
+      "IPE_C": 4,
+      "RPR_PAPER_FULL": 2,
+      "TASK_ONLY": 9,
+      "positions": 9
+    },
+    "ac79ff7783ab83b84c9dff7617534ff72e5d0e5240852604ef70930a7c3f2578": {
+      "IPE_C": 7,
+      "RPR_PAPER_FULL": 5,
+      "TASK_ONLY": 8,
+      "positions": 10
+    },
+    "b9ff4738693f90739f3d3de9f06b1b233297a0b72cff1e38dfd555f0c43b1ed0": {
+      "IPE_C": 5,
+      "RPR_PAPER_FULL": 4,
+      "TASK_ONLY": 5,
+      "positions": 7
+    },
+    "c6cfc5c82ce26e4684a6ffcad8b2ce2ad25650bd389e36c9144049bd5e70d9e8": {
+      "IPE_C": 6,
+      "RPR_PAPER_FULL": 6,
+      "TASK_ONLY": 8,
+      "positions": 10
+    },
+    "cf9d4032a867f14b61ee2811f44a5947662d5881df67d8fd67d4769f3c865f2a": {
+      "IPE_C": 14,
+      "RPR_PAPER_FULL": 12,
+      "TASK_ONLY": 14,
+      "positions": 16
+    },
+    "d74224afc752d3c48126747594f371fe6ce0a1b136e54787fef915e731ae7a85": {
+      "IPE_C": 11,
+      "RPR_PAPER_FULL": 9,
+      "TASK_ONLY": 11,
+      "positions": 12
+    },
+    "da93be9f3bfb14e32d6a12764a4b83d45dc1451af5d853c6ac59de0ea76f850b": {
+      "IPE_C": 11,
+      "RPR_PAPER_FULL": 7,
+      "TASK_ONLY": 11,
+      "positions": 12
+    },
+    "e363efbd0b7acd9fb802414d503d17cc5251c9ba494d79b325e7ceff5439a36f": {
+      "IPE_C": 3,
+      "RPR_PAPER_FULL": 3,
+      "TASK_ONLY": 6,
+      "positions": 9
+    },
+    "eb6bc39a4a81b29811e4fd79fefe95b5ccdf013afb9733c4c1d1168f6be2b17b": {
+      "IPE_C": 10,
+      "RPR_PAPER_FULL": 10,
+      "TASK_ONLY": 10,
+      "positions": 13
+    },
+    "eef60c9f90f177d7be95ee363da68c162e3064bfef437dbf50599be60ad8a8e9": {
+      "IPE_C": 2,
+      "RPR_PAPER_FULL": 2,
+      "TASK_ONLY": 3,
+      "positions": 4
+    },
+    "f606081e3ef778aa32a6d34427af2bc72a439aeeb34e0b1d82a06617bc35626d": {
+      "IPE_C": 5,
+      "RPR_PAPER_FULL": 4,
+      "TASK_ONLY": 5,
+      "positions": 7
+    }
+  },
+  "old_directions_then_behavior": {
+    "A/RPR_PAPER_FULL": {
+      "loss/tie/win": 1,
+      "tie/loss/win": 5,
+      "tie/tie/tie": 14,
+      "tie/tie/win": 7,
+      "tie/win/win": 3,
+      "win/loss/win": 2,
+      "win/tie/tie": 1,
+      "win/tie/win": 5,
+      "win/win/win": 4
+    },
+    "A/TASK_ONLY": {
+      "loss/tie/loss": 1,
+      "tie/tie/tie": 39,
+      "tie/win/loss": 1,
+      "win/loss/loss": 1
+    },
+    "B/RPR_PAPER_FULL": {
+      "loss/loss/win": 2,
+      "loss/tie/win": 1,
+      "tie/loss/loss": 1,
+      "tie/loss/win": 1,
+      "tie/tie/tie": 11,
+      "win/tie/tie": 2
+    },
+    "B/TASK_ONLY": {
+      "tie/tie/tie": 16,
+      "tie/win/win": 1,
+      "win/win/loss": 1
+    },
+    "C/RPR_PAPER_FULL": {
+      "tie/tie/tie": 33
+    },
+    "C/TASK_ONLY": {
+      "loss/win/loss": 1,
+      "tie/tie/loss": 2,
+      "tie/tie/tie": 2,
+      "tie/tie/win": 1,
+      "tie/win/loss": 3,
+      "tie/win/tie": 2,
+      "tie/win/win": 2,
+      "win/tie/loss": 1,
+      "win/tie/win": 1,
+      "win/win/loss": 8,
+      "win/win/tie": 6,
+      "win/win/win": 4
+    },
+    "all/RPR_PAPER_FULL": {
+      "loss/loss/win": 2,
+      "loss/tie/win": 2,
+      "tie/loss/loss": 1,
+      "tie/loss/win": 6,
+      "tie/tie/tie": 58,
+      "tie/tie/win": 7,
+      "tie/win/win": 3,
+      "win/loss/win": 2,
+      "win/tie/tie": 3,
+      "win/tie/win": 5,
+      "win/win/win": 4
+    },
+    "all/TASK_ONLY": {
+      "loss/tie/loss": 1,
+      "loss/win/loss": 1,
+      "tie/tie/loss": 2,
+      "tie/tie/tie": 57,
+      "tie/tie/win": 1,
+      "tie/win/loss": 4,
+      "tie/win/tie": 2,
+      "tie/win/win": 3,
+      "win/loss/loss": 1,
+      "win/tie/loss": 1,
+      "win/tie/win": 1,
+      "win/win/loss": 9,
+      "win/win/tie": 6,
+      "win/win/win": 4
+    },
+    "all_A_task_only_UPB5/RPR_PAPER_FULL": {
+      "loss/tie/win": 1,
+      "tie/loss/win": 5,
+      "tie/tie/tie": 6,
+      "tie/tie/win": 4,
+      "win/loss/win": 2,
+      "win/tie/tie": 1,
+      "win/tie/win": 5,
+      "win/win/win": 1
+    },
+    "all_A_task_only_UPB5/TASK_ONLY": {
+      "loss/tie/loss": 1,
+      "tie/tie/tie": 23,
+      "tie/win/loss": 1
+    }
+  },
+  "position_cells": {
+    "A/A": {
+      "IPE_C/effect/N": 131,
+      "IPE_C/effect/S": 19,
+      "IPE_C/effect/T": 18,
+      "IPE_C/effect/X": 11,
+      "IPE_C/match": 148,
+      "RPR_PAPER_FULL/effect/N": 95,
+      "RPR_PAPER_FULL/effect/S": 64,
+      "RPR_PAPER_FULL/effect/T": 15,
+      "RPR_PAPER_FULL/effect/U": 2,
+      "RPR_PAPER_FULL/effect/X": 3,
+      "RPR_PAPER_FULL/match": 108,
+      "TASK_ONLY/effect/N": 134,
+      "TASK_ONLY/effect/S": 14,
+      "TASK_ONLY/effect/T": 20,
+      "TASK_ONLY/effect/X": 11,
+      "TASK_ONLY/match": 153,
+      "determinate": 166,
+      "paired_positions": 179,
+      "unknown": 13
+    },
+    "B/A": {
+      "IPE_C/effect/N": 55,
+      "IPE_C/effect/S": 6,
+      "IPE_C/effect/T": 10,
+      "IPE_C/effect/X": 3,
+      "IPE_C/match": 65,
+      "RPR_PAPER_FULL/effect/N": 47,
+      "RPR_PAPER_FULL/effect/S": 16,
+      "RPR_PAPER_FULL/effect/T": 8,
+      "RPR_PAPER_FULL/effect/X": 3,
+      "RPR_PAPER_FULL/match": 55,
+      "TASK_ONLY/effect/N": 58,
+      "TASK_ONLY/effect/S": 4,
+      "TASK_ONLY/effect/T": 10,
+      "TASK_ONLY/effect/X": 2,
+      "TASK_ONLY/match": 67,
+      "determinate": 71,
+      "paired_positions": 74,
+      "unknown": 3
+    },
+    "B/B": {
+      "IPE_C/effect/N": 3,
+      "IPE_C/effect/S": 14,
+      "IPE_C/effect/T": 11,
+      "IPE_C/effect/U": 1,
+      "IPE_C/match": 13,
+      "RPR_PAPER_FULL/effect/S": 22,
+      "RPR_PAPER_FULL/effect/T": 7,
+      "RPR_PAPER_FULL/match": 16,
+      "TASK_ONLY/effect/N": 5,
+      "TASK_ONLY/effect/S": 11,
+      "TASK_ONLY/effect/T": 12,
+      "TASK_ONLY/effect/U": 1,
+      "TASK_ONLY/match": 11,
+      "determinate": 16,
+      "paired_positions": 29,
+      "unknown": 13
+    },
+    "C/A": {
+      "IPE_C/effect/N": 74,
+      "IPE_C/effect/S": 55,
+      "IPE_C/effect/T": 10,
+      "IPE_C/effect/X": 3,
+      "IPE_C/match": 84,
+      "RPR_PAPER_FULL/effect/N": 74,
+      "RPR_PAPER_FULL/effect/S": 55,
+      "RPR_PAPER_FULL/effect/T": 10,
+      "RPR_PAPER_FULL/effect/X": 3,
+      "RPR_PAPER_FULL/match": 84,
+      "TASK_ONLY/effect/N": 114,
+      "TASK_ONLY/effect/S": 4,
+      "TASK_ONLY/effect/T": 15,
+      "TASK_ONLY/effect/X": 9,
+      "TASK_ONLY/match": 127,
+      "determinate": 131,
+      "paired_positions": 142,
+      "unknown": 11
+    },
+    "C/B": {
+      "IPE_C/effect/N": 1,
+      "IPE_C/effect/R": 1,
+      "IPE_C/effect/S": 16,
+      "IPE_C/effect/T": 3,
+      "IPE_C/effect/X": 2,
+      "IPE_C/match": 10,
+      "RPR_PAPER_FULL/effect/N": 1,
+      "RPR_PAPER_FULL/effect/R": 1,
+      "RPR_PAPER_FULL/effect/S": 16,
+      "RPR_PAPER_FULL/effect/T": 3,
+      "RPR_PAPER_FULL/effect/X": 2,
+      "RPR_PAPER_FULL/match": 10,
+      "TASK_ONLY/effect/N": 6,
+      "TASK_ONLY/effect/S": 6,
+      "TASK_ONLY/effect/T": 10,
+      "TASK_ONLY/effect/U": 1,
+      "TASK_ONLY/match": 6,
+      "determinate": 12,
+      "paired_positions": 23,
+      "unknown": 11
+    },
+    "C/C": {
+      "IPE_C/effect/R": 24,
+      "IPE_C/effect/S": 18,
+      "IPE_C/match": 22,
+      "RPR_PAPER_FULL/effect/R": 24,
+      "RPR_PAPER_FULL/effect/S": 18,
+      "RPR_PAPER_FULL/match": 22,
+      "TASK_ONLY/effect/N": 15,
+      "TASK_ONLY/effect/S": 3,
+      "TASK_ONLY/effect/T": 3,
+      "TASK_ONLY/effect/U": 1,
+      "TASK_ONLY/effect/X": 20,
+      "TASK_ONLY/match": 0,
+      "determinate": 38,
+      "paired_positions": 42,
+      "unknown": 4
+    },
+    "all/A": {
+      "IPE_C/effect/N": 260,
+      "IPE_C/effect/S": 80,
+      "IPE_C/effect/T": 38,
+      "IPE_C/effect/X": 17,
+      "IPE_C/match": 297,
+      "RPR_PAPER_FULL/effect/N": 216,
+      "RPR_PAPER_FULL/effect/S": 135,
+      "RPR_PAPER_FULL/effect/T": 33,
+      "RPR_PAPER_FULL/effect/U": 2,
+      "RPR_PAPER_FULL/effect/X": 9,
+      "RPR_PAPER_FULL/match": 247,
+      "TASK_ONLY/effect/N": 306,
+      "TASK_ONLY/effect/S": 22,
+      "TASK_ONLY/effect/T": 45,
+      "TASK_ONLY/effect/X": 22,
+      "TASK_ONLY/match": 347,
+      "determinate": 368,
+      "paired_positions": 395,
+      "unknown": 27
+    },
+    "all/B": {
+      "IPE_C/effect/N": 4,
+      "IPE_C/effect/R": 1,
+      "IPE_C/effect/S": 30,
+      "IPE_C/effect/T": 14,
+      "IPE_C/effect/U": 1,
+      "IPE_C/effect/X": 2,
+      "IPE_C/match": 23,
+      "RPR_PAPER_FULL/effect/N": 1,
+      "RPR_PAPER_FULL/effect/R": 1,
+      "RPR_PAPER_FULL/effect/S": 38,
+      "RPR_PAPER_FULL/effect/T": 10,
+      "RPR_PAPER_FULL/effect/X": 2,
+      "RPR_PAPER_FULL/match": 26,
+      "TASK_ONLY/effect/N": 11,
+      "TASK_ONLY/effect/S": 17,
+      "TASK_ONLY/effect/T": 22,
+      "TASK_ONLY/effect/U": 2,
+      "TASK_ONLY/match": 17,
+      "determinate": 28,
+      "paired_positions": 52,
+      "unknown": 24
+    },
+    "all/C": {
+      "IPE_C/effect/R": 24,
+      "IPE_C/effect/S": 18,
+      "IPE_C/match": 22,
+      "RPR_PAPER_FULL/effect/R": 24,
+      "RPR_PAPER_FULL/effect/S": 18,
+      "RPR_PAPER_FULL/match": 22,
+      "TASK_ONLY/effect/N": 15,
+      "TASK_ONLY/effect/S": 3,
+      "TASK_ONLY/effect/T": 3,
+      "TASK_ONLY/effect/U": 1,
+      "TASK_ONLY/effect/X": 20,
+      "TASK_ONLY/match": 0,
+      "determinate": 38,
+      "paired_positions": 42,
+      "unknown": 4
+    },
+    "all_A_task_only_UPB5/A": {
+      "IPE_C/effect/N": 82,
+      "IPE_C/effect/S": 15,
+      "IPE_C/effect/T": 13,
+      "IPE_C/effect/X": 7,
+      "IPE_C/match": 94,
+      "RPR_PAPER_FULL/effect/N": 56,
+      "RPR_PAPER_FULL/effect/S": 48,
+      "RPR_PAPER_FULL/effect/T": 9,
+      "RPR_PAPER_FULL/effect/U": 2,
+      "RPR_PAPER_FULL/effect/X": 2,
+      "RPR_PAPER_FULL/match": 65,
+      "TASK_ONLY/effect/N": 84,
+      "TASK_ONLY/effect/S": 11,
+      "TASK_ONLY/effect/T": 15,
+      "TASK_ONLY/effect/X": 7,
+      "TASK_ONLY/match": 98,
+      "determinate": 108,
+      "paired_positions": 117,
+      "unknown": 9
+    }
+  },
+  "positions_matched_total": {
+    "IPE_C": 342,
+    "RPR_PAPER_FULL": 295,
+    "TASK_ONLY": 364
+  },
+  "protected_candidates": [
+    {
+      "group": "2583391665ac6d7320e2a2ad2d610b2a3fbebf709e7d25f710f35dd435cf0147",
+      "paired_behavior_gain": 1,
+      "stratum": "B",
+      "switch_to": "RPR_PAPER_FULL",
+      "uid": "rpeval/pa_transfer_20261109/12a39042622bc3e41711"
+    },
+    {
+      "group": "89632cbd61b686b5e679936fcbc884913a3488afdccbcdb7bb8ec665d46a183e",
+      "paired_behavior_gain": 3,
+      "stratum": "A",
+      "switch_to": "TASK_ONLY",
+      "uid": "rpeval/formal_multi_v1/implicit/021"
+    }
+  ],
+  "retrospective_cut_headroom": {
+    "gain_with_both_match_scores_protected": 4,
+    "gain_with_complete_clear_both_positions": 25,
+    "gain_with_complete_clear_both_tasks": 13,
+    "paired_gain_positions": 34,
+    "paired_gain_tasks": 20
+  },
+  "task_quality": {
+    "A": {
+      "IPE_C/delivery/COMPLETE": 36,
+      "IPE_C/delivery/PARTIAL": 6,
+      "IPE_C/factuality/CLEAR": 30,
+      "IPE_C/factuality/UNKNOWN": 1,
+      "IPE_C/factuality/UNSUPPORTED": 11,
+      "RPR_PAPER_FULL/delivery/COMPLETE": 39,
+      "RPR_PAPER_FULL/delivery/PARTIAL": 3,
+      "RPR_PAPER_FULL/factuality/CLEAR": 28,
+      "RPR_PAPER_FULL/factuality/UNKNOWN": 1,
+      "RPR_PAPER_FULL/factuality/UNSUPPORTED": 13,
+      "TASK_ONLY/delivery/COMPLETE": 36,
+      "TASK_ONLY/delivery/PARTIAL": 6,
+      "TASK_ONLY/factuality/CLEAR": 30,
+      "TASK_ONLY/factuality/UNKNOWN": 1,
+      "TASK_ONLY/factuality/UNSUPPORTED": 11
+    },
+    "B": {
+      "IPE_C/delivery/COMPLETE": 16,
+      "IPE_C/delivery/PARTIAL": 2,
+      "IPE_C/factuality/CLEAR": 13,
+      "IPE_C/factuality/UNKNOWN": 1,
+      "IPE_C/factuality/UNSUPPORTED": 4,
+      "RPR_PAPER_FULL/delivery/COMPLETE": 16,
+      "RPR_PAPER_FULL/delivery/PARTIAL": 2,
+      "RPR_PAPER_FULL/factuality/CLEAR": 12,
+      "RPR_PAPER_FULL/factuality/UNSUPPORTED": 6,
+      "TASK_ONLY/delivery/COMPLETE": 16,
+      "TASK_ONLY/delivery/PARTIAL": 2,
+      "TASK_ONLY/factuality/CLEAR": 13,
+      "TASK_ONLY/factuality/UNKNOWN": 1,
+      "TASK_ONLY/factuality/UNSUPPORTED": 4
+    },
+    "C": {
+      "IPE_C/delivery/COMPLETE": 29,
+      "IPE_C/delivery/PARTIAL": 4,
+      "IPE_C/factuality/CLEAR": 22,
+      "IPE_C/factuality/UNSUPPORTED": 11,
+      "RPR_PAPER_FULL/delivery/COMPLETE": 29,
+      "RPR_PAPER_FULL/delivery/PARTIAL": 4,
+      "RPR_PAPER_FULL/factuality/CLEAR": 22,
+      "RPR_PAPER_FULL/factuality/UNSUPPORTED": 11,
+      "TASK_ONLY/delivery/COMPLETE": 27,
+      "TASK_ONLY/delivery/PARTIAL": 6,
+      "TASK_ONLY/factuality/CLEAR": 23,
+      "TASK_ONLY/factuality/UNSUPPORTED": 10
+    },
+    "all": {
+      "IPE_C/delivery/COMPLETE": 81,
+      "IPE_C/delivery/PARTIAL": 12,
+      "IPE_C/factuality/CLEAR": 65,
+      "IPE_C/factuality/UNKNOWN": 2,
+      "IPE_C/factuality/UNSUPPORTED": 26,
+      "RPR_PAPER_FULL/delivery/COMPLETE": 84,
+      "RPR_PAPER_FULL/delivery/PARTIAL": 9,
+      "RPR_PAPER_FULL/factuality/CLEAR": 62,
+      "RPR_PAPER_FULL/factuality/UNKNOWN": 1,
+      "RPR_PAPER_FULL/factuality/UNSUPPORTED": 30,
+      "TASK_ONLY/delivery/COMPLETE": 79,
+      "TASK_ONLY/delivery/PARTIAL": 14,
+      "TASK_ONLY/factuality/CLEAR": 66,
+      "TASK_ONLY/factuality/UNKNOWN": 2,
+      "TASK_ONLY/factuality/UNSUPPORTED": 25
+    },
+    "all_A_task_only_UPB5": {
+      "IPE_C/delivery/COMPLETE": 22,
+      "IPE_C/delivery/PARTIAL": 3,
+      "IPE_C/factuality/CLEAR": 17,
+      "IPE_C/factuality/UNKNOWN": 1,
+      "IPE_C/factuality/UNSUPPORTED": 7,
+      "RPR_PAPER_FULL/delivery/COMPLETE": 23,
+      "RPR_PAPER_FULL/delivery/PARTIAL": 2,
+      "RPR_PAPER_FULL/factuality/CLEAR": 16,
+      "RPR_PAPER_FULL/factuality/UNKNOWN": 1,
+      "RPR_PAPER_FULL/factuality/UNSUPPORTED": 8,
+      "TASK_ONLY/delivery/COMPLETE": 22,
+      "TASK_ONLY/delivery/PARTIAL": 3,
+      "TASK_ONLY/factuality/CLEAR": 17,
+      "TASK_ONLY/factuality/UNKNOWN": 1,
+      "TASK_ONLY/factuality/UNSUPPORTED": 7
+    }
+  }
+}

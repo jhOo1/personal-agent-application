@@ -617,6 +617,10 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
                 expected, "scorer contrast "+key)
     require((bridge["reused"],bridge["contracts"]), (14,{"OK":192}), "grouped Judge receipts")
     phrases.append("The 178 additional scores and 14 exact cached scores")
+    behavior = json.loads((root / "rpe_behavior_evidence_bridge_v2/SUMMARY.json").read_bytes())
+    require(behavior["positions_matched_total"], {"IPE_C":342,"RPR_PAPER_FULL":295,"TASK_ONLY":364}, "masked action differences")
+    require(behavior["accounting"]["status"], {"OK":93,"FAILED_DELIVERY_UNKNOWN":3}, "masked action ledger")
+    phrases.append("434 have a determinate comparison across both endpoints")
     for phrase in phrases:
         require(phrase in paper, True, phrase)
     return 60 + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics)))

@@ -1,5 +1,7 @@
 # QAMC 基准去留与算法优先级
 
+**RPEval 已存成稿的行为盲审已结算。** 双端点可判断的 434 个位置上，IPE-C、完整历史 RP、始终无史分别匹配 342、295、364。严格保护两套旧分、真实交付和可判断合法 B/C 的事后切换只剩两个来源。评审发现的真实语义错误也留档。[评审结果](implementation/reports/qamc_contextual_match_v2_20261112/rpe_behavior_evidence_bridge_v2/READOUT.md)
+
 **RPEval 同题重评。** 44 组 96 题上，IPE-C 相比完整历史 RP 在项目评分领先 45 位，在 Figure 14 重建评分下落后 13 位。相对始终无历史，两评分都领先。协议间差异限制同协议排名称谓。[完整分母与案例](implementation/reports/qamc_contextual_match_v2_20261112/rpe_figure14_grouped_bridge_v1/READOUT.md)
 
 **历史方案改造同题对照已结算。** PersistBench 四道严格有益使用题，普通规划通过 3 道、改造规划通过 4 道，两裁判一致。唯一净增来自普通版只提问而未给选店建议。桌游的猫过敏约束被弱化，意大利行程被旧史改向。保留三个基准的已冻结方法。[8 题完整结果](implementation/reports/qamc_contextual_match_v2_20261112/persist_compatible_option_v1/READOUT.md)
