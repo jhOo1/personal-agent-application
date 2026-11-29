@@ -658,6 +658,15 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     require(same_route["accounting"]["status"], {"OK":95,"FAILED_DELIVERY_UNKNOWN":1}, "same-route behavior ledger")
     phrases.append("Of 453 jointly determinate memory positions, common and Figure~17 align on 363 and 361.")
     phrases.append("For supporting positions, the comparison is 28 versus 25 of 33.")
+    trial = json.loads((root / "rpe_late_choice_v1/SUMMARY.json").read_text())
+    joint_trial = trial["scopes"]["all"]["joint"]
+    require((joint_trial["tasks"], joint_trial["positions"]), (23, 121), "choice-only joint panel")
+    arms = ("baseline", "no_memory_choice", "memory_choice", "memory_free")
+    for track, expected in (("detail", (68, 73, 78, 57)), ("figure", (54, 55, 54, 49))):
+        require(tuple(joint_trial[f"{track}/{a}"] for a in arms), expected, f"choice-only {track}")
+    require(trial["accounting"]["status"], {"OK":182,"FAILED_DELIVERY_UNKNOWN":1}, "choice-only ledger")
+    phrases.append("On 23 jointly scored tasks with 121 positions")
+    phrases.append("Match of 54, 55, 54 and 49")
     for phrase in phrases:
         require(phrase in paper, True, phrase)
     return 60 + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics)))
