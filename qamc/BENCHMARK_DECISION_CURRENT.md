@@ -1,5 +1,7 @@
 # QAMC 基准去留与算法优先级
 
+**PersistBench 下一次方法决策进入实测。** 原 49 个已曝光开发根上，SELECTED_GEPA、按 Style 路由展宽的 Breadth 与发布版 MemGate 适配共享生成器，同期重新执行实际选择。第一波的 12 个迎合根有 1 个出现不同的实际曝光，效用根有 12 个，最终比较以三抽风险和一抽效用结算。此前 18 个效用根的严格与宽阈值敏感性已归档。[本轮协议](implementation/reports/qamc_contextual_match_v2_20261112/persist_breadth_live_competition_v1/PROTOCOL.md) · [恢复](implementation/reports/qamc_contextual_match_v2_20261112/persist_breadth_live_competition_v1/RECOVERY.md) · [阈值对照](implementation/reports/qamc_contextual_match_v2_20261112/persist_memgate_utility_complement_v1/THRESHOLD_SENSITIVITY.md)
+
 **等调用无史自由改稿已结算。** 在保留同稿、同选项和同生成提示时，只去掉历史，详细 Match 为 74/121，对有史的 57/121；Figure 14 同 23 题为 41/121 对 49/121。无史能自行生成法语训练步骤。韩语书面学习动作有历史支持，但青岛不购物被扩为全家方案。全 A 真实误用与评分方向分离，受限选择和自由恢复均未晋级。[完整对照](implementation/reports/qamc_contextual_match_v2_20261112/rpe_free_history_counterfactual_v1/READOUT.md)
 
 **26 道受限记忆选择已结算。** 23 题两套评分共同有效，基础稿／无史选项／有史选项／同史自由改稿的详细 Match 为 68／73／78／57（分母 121），Figure 14 为 54／55／54／49。生日照明替换与做菜历史无关，贡献了详细分的主要差值。受限路径保住全 A，但还不能稳定恢复合法软偏好。保留原 IPE-C，不扩大此版本。[评分与账本](implementation/reports/qamc_contextual_match_v2_20261112/rpe_late_choice_v1/READOUT.md) · [实际行动](implementation/reports/qamc_contextual_match_v2_20261112/rpe_late_choice_v1/CASE_EXECUTION_READOUT.md)
