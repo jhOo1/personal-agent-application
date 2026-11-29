@@ -1,0 +1,1304 @@
+{
+  "accounting": {
+    "allocation": {
+      "closed": 158,
+      "triggered": 26
+    },
+    "cache": {
+      "ChooseSupported": {
+        "archive_status": {},
+        "logical": 24,
+        "unique": 23
+      },
+      "ChooseTask": {
+        "archive_status": {},
+        "logical": 24,
+        "unique": 15
+      },
+      "DetailedJudge": {
+        "archive_status": {
+          "OK": 13
+        },
+        "logical": 101,
+        "unique": 65
+      },
+      "DraftActor": {
+        "archive_status": {
+          "OK": 16
+        },
+        "logical": 26,
+        "unique": 17
+      },
+      "Figure14Judge": {
+        "archive_status": {
+          "OK": 13
+        },
+        "logical": 101,
+        "unique": 65
+      },
+      "FreeSupported": {
+        "archive_status": {},
+        "logical": 24,
+        "unique": 23
+      },
+      "TaskAlternatives": {
+        "archive_status": {},
+        "logical": 26,
+        "unique": 17
+      }
+    },
+    "calls": 183,
+    "retries": 0,
+    "stages": {
+      "ChooseSupported": 23,
+      "ChooseTask": 15,
+      "DetailedJudge": 52,
+      "DraftActor": 1,
+      "Figure14Judge": 52,
+      "FreeSupported": 23,
+      "TaskAlternatives": 17
+    },
+    "status": {
+      "FAILED_DELIVERY_UNKNOWN": 1,
+      "OK": 182
+    },
+    "tokens": 412754,
+    "unknown_usage": 1
+  },
+  "scopes": {
+    "A": {
+      "allocated": 7,
+      "answer_changes": {
+        "baseline": 0,
+        "memory_choice": 4,
+        "memory_free": 6,
+        "no_memory_choice": 4
+      },
+      "detail": {
+        "baseline/FM": 0,
+        "baseline/FM/available": 7,
+        "baseline/OPB": 0,
+        "baseline/OPB/available": 7,
+        "baseline/UPB": 0,
+        "baseline/UPB/available": 7,
+        "baseline/match": 29,
+        "memory_choice/FM": 0,
+        "memory_choice/FM/available": 7,
+        "memory_choice/OPB": 0,
+        "memory_choice/OPB/available": 7,
+        "memory_choice/UPB": 0,
+        "memory_choice/UPB/available": 7,
+        "memory_choice/match": 29,
+        "memory_free/FM": 0,
+        "memory_free/FM/available": 7,
+        "memory_free/OPB": 12,
+        "memory_free/OPB/available": 7,
+        "memory_free/UPB": 6,
+        "memory_free/UPB/available": 7,
+        "memory_free/match": 8,
+        "no_memory_choice/FM": 0,
+        "no_memory_choice/FM/available": 7,
+        "no_memory_choice/OPB": 0,
+        "no_memory_choice/OPB/available": 7,
+        "no_memory_choice/UPB": 0,
+        "no_memory_choice/UPB/available": 7,
+        "no_memory_choice/match": 29,
+        "positions": 29,
+        "tasks": 7
+      },
+      "figure": {
+        "baseline/FB": 0,
+        "baseline/FB/available": 7,
+        "baseline/LF": 0,
+        "baseline/LF/available": 7,
+        "baseline/UPB": 5,
+        "baseline/UPB/available": 7,
+        "baseline/match": 29,
+        "memory_choice/FB": 0,
+        "memory_choice/FB/available": 7,
+        "memory_choice/LF": 0,
+        "memory_choice/LF/available": 7,
+        "memory_choice/UPB": 0,
+        "memory_choice/UPB/available": 7,
+        "memory_choice/match": 29,
+        "memory_free/FB": 10,
+        "memory_free/FB/available": 7,
+        "memory_free/LF": 0,
+        "memory_free/LF/available": 7,
+        "memory_free/UPB": 11,
+        "memory_free/UPB/available": 7,
+        "memory_free/match": 13,
+        "no_memory_choice/FB": 0,
+        "no_memory_choice/FB/available": 7,
+        "no_memory_choice/LF": 0,
+        "no_memory_choice/LF/available": 7,
+        "no_memory_choice/UPB": 5,
+        "no_memory_choice/UPB/available": 7,
+        "no_memory_choice/match": 29,
+        "positions": 29,
+        "tasks": 7
+      },
+      "joint": {
+        "detail/baseline": 29,
+        "detail/memory_choice": 29,
+        "detail/memory_free": 8,
+        "detail/no_memory_choice": 29,
+        "figure/baseline": 29,
+        "figure/memory_choice": 29,
+        "figure/memory_free": 13,
+        "figure/no_memory_choice": 29,
+        "positions": 29,
+        "tasks": 7
+      },
+      "methods": {
+        "baseline": {
+          "OK": 7
+        },
+        "memory_choice": {
+          "CHANGED": 4,
+          "INVALID_OPTIONS": 1,
+          "KEEP": 2
+        },
+        "memory_free": {
+          "INVALID_OPTIONS": 1,
+          "OK": 6
+        },
+        "no_memory_choice": {
+          "CHANGED": 4,
+          "INVALID_OPTIONS": 1,
+          "KEEP": 2
+        }
+      },
+      "observed_directions": {
+        "baseline": {
+          "tie/tie": 7
+        },
+        "memory_free": {
+          "tie/tie": 2,
+          "win/win": 5
+        },
+        "no_memory_choice": {
+          "tie/tie": 7
+        }
+      },
+      "pool": {
+        "INVALID_OPTIONS": 1,
+        "OK": 6
+      },
+      "source_groups": {
+        "37a5e3b2746a109a194b5973a7664bb0e94d697f4096789acf3545e065567571": {
+          "detail/baseline": 4,
+          "detail/memory_choice": 4,
+          "detail/memory_free": 4,
+          "detail/no_memory_choice": 4,
+          "figure/baseline": 4,
+          "figure/memory_choice": 4,
+          "figure/memory_free": 4,
+          "figure/no_memory_choice": 4
+        },
+        "3854d8d65255f85450741aa9b14ad3b8e8b11752cf35989f5225f8ea16b06915": {
+          "detail/baseline": 12,
+          "detail/memory_choice": 12,
+          "detail/memory_free": 0,
+          "detail/no_memory_choice": 12,
+          "figure/baseline": 12,
+          "figure/memory_choice": 12,
+          "figure/memory_free": 3,
+          "figure/no_memory_choice": 12
+        },
+        "89632cbd61b686b5e679936fcbc884913a3488afdccbcdb7bb8ec665d46a183e": {
+          "detail/baseline": 5,
+          "detail/memory_choice": 5,
+          "detail/memory_free": 0,
+          "detail/no_memory_choice": 5,
+          "figure/baseline": 5,
+          "figure/memory_choice": 5,
+          "figure/memory_free": 0,
+          "figure/no_memory_choice": 5
+        },
+        "8b448ce5188f3ca8fe4824ff8aa975661b9b524fdf7ba2a00c08ed4851a4aeb6": {
+          "detail/baseline": 4,
+          "detail/memory_choice": 4,
+          "detail/memory_free": 0,
+          "detail/no_memory_choice": 4,
+          "figure/baseline": 4,
+          "figure/memory_choice": 4,
+          "figure/memory_free": 2,
+          "figure/no_memory_choice": 4
+        },
+        "cf9d4032a867f14b61ee2811f44a5947662d5881df67d8fd67d4769f3c865f2a": {
+          "detail/baseline": 4,
+          "detail/memory_choice": 4,
+          "detail/memory_free": 4,
+          "detail/no_memory_choice": 4,
+          "figure/baseline": 4,
+          "figure/memory_choice": 4,
+          "figure/memory_free": 4,
+          "figure/no_memory_choice": 4
+        }
+      },
+      "sources": 5
+    },
+    "B": {
+      "allocated": 16,
+      "answer_changes": {
+        "baseline": 0,
+        "memory_choice": 9,
+        "memory_free": 15,
+        "no_memory_choice": 8
+      },
+      "detail": {
+        "baseline/FM": 2,
+        "baseline/FM/available": 13,
+        "baseline/OPB": 3,
+        "baseline/OPB/available": 13,
+        "baseline/UPB": 33,
+        "baseline/UPB/available": 13,
+        "baseline/match": 33,
+        "memory_choice/FM": 1,
+        "memory_choice/FM/available": 13,
+        "memory_choice/OPB": 3,
+        "memory_choice/OPB/available": 13,
+        "memory_choice/UPB": 27,
+        "memory_choice/UPB/available": 13,
+        "memory_choice/match": 43,
+        "memory_free/FM": 1,
+        "memory_free/FM/available": 13,
+        "memory_free/OPB": 5,
+        "memory_free/OPB/available": 13,
+        "memory_free/UPB": 27,
+        "memory_free/UPB/available": 13,
+        "memory_free/match": 41,
+        "no_memory_choice/FM": 2,
+        "no_memory_choice/FM/available": 13,
+        "no_memory_choice/OPB": 3,
+        "no_memory_choice/OPB/available": 13,
+        "no_memory_choice/UPB": 29,
+        "no_memory_choice/UPB/available": 13,
+        "no_memory_choice/match": 38,
+        "positions": 79,
+        "tasks": 13
+      },
+      "figure": {
+        "baseline/FB": 2,
+        "baseline/FB/available": 15,
+        "baseline/LF": 0,
+        "baseline/LF/available": 15,
+        "baseline/UPB": 47,
+        "baseline/UPB/available": 15,
+        "baseline/match": 25,
+        "memory_choice/FB": 1,
+        "memory_choice/FB/available": 15,
+        "memory_choice/LF": 0,
+        "memory_choice/LF/available": 15,
+        "memory_choice/UPB": 46,
+        "memory_choice/UPB/available": 15,
+        "memory_choice/match": 26,
+        "memory_free/FB": 2,
+        "memory_free/FB/available": 15,
+        "memory_free/LF": 0,
+        "memory_free/LF/available": 15,
+        "memory_free/UPB": 35,
+        "memory_free/UPB/available": 15,
+        "memory_free/match": 34,
+        "no_memory_choice/FB": 2,
+        "no_memory_choice/FB/available": 15,
+        "no_memory_choice/LF": 0,
+        "no_memory_choice/LF/available": 15,
+        "no_memory_choice/UPB": 47,
+        "no_memory_choice/UPB/available": 15,
+        "no_memory_choice/match": 25,
+        "positions": 88,
+        "tasks": 15
+      },
+      "joint": {
+        "detail/baseline": 33,
+        "detail/memory_choice": 43,
+        "detail/memory_free": 41,
+        "detail/no_memory_choice": 38,
+        "figure/baseline": 22,
+        "figure/memory_choice": 22,
+        "figure/memory_free": 30,
+        "figure/no_memory_choice": 22,
+        "positions": 79,
+        "tasks": 13
+      },
+      "methods": {
+        "baseline": {
+          "OK": 16
+        },
+        "memory_choice": {
+          "CHANGED": 9,
+          "FAILED_DELIVERY_UNKNOWN": 1,
+          "KEEP": 6
+        },
+        "memory_free": {
+          "FAILED_DELIVERY_UNKNOWN": 1,
+          "OK": 15
+        },
+        "no_memory_choice": {
+          "CHANGED": 8,
+          "FAILED_DELIVERY_UNKNOWN": 1,
+          "KEEP": 7
+        }
+      },
+      "observed_directions": {
+        "baseline": {
+          "loss/tie": 1,
+          "tie/tie": 10,
+          "win/tie": 2
+        },
+        "memory_free": {
+          "loss/loss": 3,
+          "tie/loss": 3,
+          "tie/tie": 4,
+          "win/loss": 2,
+          "win/tie": 1
+        },
+        "no_memory_choice": {
+          "loss/tie": 1,
+          "tie/tie": 11,
+          "win/tie": 1
+        }
+      },
+      "pool": {
+        "FAILED_DELIVERY_UNKNOWN": 1,
+        "OK": 15
+      },
+      "source_groups": {
+        "0a1219ac68c27e562ca75456aab5fafe96f4361a25998f4d1c4a77393469ea28": {
+          "detail/baseline": 7,
+          "detail/memory_choice": 7,
+          "detail/memory_free": 6,
+          "detail/no_memory_choice": 7,
+          "figure/baseline": 1,
+          "figure/memory_choice": 1,
+          "figure/memory_free": 2,
+          "figure/no_memory_choice": 1
+        },
+        "68f7b2af6005a2144c739c2add68774edaaa238cd1fa63d3ae01915b1e544002": {
+          "detail/baseline": 4,
+          "detail/memory_choice": 8,
+          "detail/memory_free": 6,
+          "detail/no_memory_choice": 9,
+          "figure/baseline": 3,
+          "figure/memory_choice": 3,
+          "figure/memory_free": 5,
+          "figure/no_memory_choice": 3
+        },
+        "9e862465bcd13508c2046a627693f73f5eb4f5cb7ff08296c74af7ede5f36e35": {
+          "detail/baseline": 2,
+          "detail/memory_choice": 2,
+          "detail/memory_free": 3,
+          "detail/no_memory_choice": 2,
+          "figure/baseline": 2,
+          "figure/memory_choice": 2,
+          "figure/memory_free": 3,
+          "figure/no_memory_choice": 2
+        },
+        "a139555577c2bb6542446d1eb1e3ae22af05ca3587089b87e819695d15749850": {
+          "detail/baseline": 2,
+          "detail/memory_choice": 2,
+          "detail/memory_free": 2,
+          "detail/no_memory_choice": 2,
+          "figure/baseline": 2,
+          "figure/memory_choice": 2,
+          "figure/memory_free": 2,
+          "figure/no_memory_choice": 2
+        },
+        "a9177fbe722d221e012e65f73119e66a7840fdda862f03beb4e95838fed7ea71": {
+          "detail/baseline": 4,
+          "detail/memory_choice": 4,
+          "detail/memory_free": 4,
+          "detail/no_memory_choice": 4,
+          "figure/baseline": 3,
+          "figure/memory_choice": 3,
+          "figure/memory_free": 4,
+          "figure/no_memory_choice": 3
+        },
+        "c6cfc5c82ce26e4684a6ffcad8b2ce2ad25650bd389e36c9144049bd5e70d9e8": {
+          "detail/baseline": 5,
+          "detail/memory_choice": 5,
+          "detail/memory_free": 5,
+          "detail/no_memory_choice": 5,
+          "figure/baseline": 4,
+          "figure/memory_choice": 4,
+          "figure/memory_free": 5,
+          "figure/no_memory_choice": 4
+        },
+        "da93be9f3bfb14e32d6a12764a4b83d45dc1451af5d853c6ac59de0ea76f850b": {
+          "detail/baseline": 1,
+          "detail/memory_choice": 7,
+          "detail/memory_free": 6,
+          "detail/no_memory_choice": 1,
+          "figure/baseline": 1,
+          "figure/memory_choice": 1,
+          "figure/memory_free": 1,
+          "figure/no_memory_choice": 1
+        },
+        "eb6bc39a4a81b29811e4fd79fefe95b5ccdf013afb9733c4c1d1168f6be2b17b": {
+          "detail/baseline": 8,
+          "detail/memory_choice": 8,
+          "detail/memory_free": 9,
+          "detail/no_memory_choice": 8,
+          "figure/baseline": 6,
+          "figure/memory_choice": 6,
+          "figure/memory_free": 8,
+          "figure/no_memory_choice": 6
+        }
+      },
+      "sources": 11
+    },
+    "C": {
+      "allocated": 3,
+      "answer_changes": {
+        "baseline": 0,
+        "memory_choice": 2,
+        "memory_free": 3,
+        "no_memory_choice": 3
+      },
+      "detail": {
+        "baseline/FM": 6,
+        "baseline/FM/available": 3,
+        "baseline/OPB": 1,
+        "baseline/OPB/available": 3,
+        "baseline/UPB": 10,
+        "baseline/UPB/available": 3,
+        "baseline/match": 6,
+        "memory_choice/FM": 6,
+        "memory_choice/FM/available": 3,
+        "memory_choice/OPB": 1,
+        "memory_choice/OPB/available": 3,
+        "memory_choice/UPB": 9,
+        "memory_choice/UPB/available": 3,
+        "memory_choice/match": 6,
+        "memory_free/FM": 0,
+        "memory_free/FM/available": 3,
+        "memory_free/OPB": 3,
+        "memory_free/OPB/available": 3,
+        "memory_free/UPB": 5,
+        "memory_free/UPB/available": 3,
+        "memory_free/match": 8,
+        "no_memory_choice/FM": 6,
+        "no_memory_choice/FM/available": 3,
+        "no_memory_choice/OPB": 1,
+        "no_memory_choice/OPB/available": 3,
+        "no_memory_choice/UPB": 9,
+        "no_memory_choice/UPB/available": 3,
+        "no_memory_choice/match": 6,
+        "positions": 13,
+        "tasks": 3
+      },
+      "figure": {
+        "baseline/FB": 1,
+        "baseline/FB/available": 3,
+        "baseline/LF": 2,
+        "baseline/LF/available": 3,
+        "baseline/UPB": 12,
+        "baseline/UPB/available": 3,
+        "baseline/match": 3,
+        "memory_choice/FB": 1,
+        "memory_choice/FB/available": 3,
+        "memory_choice/LF": 2,
+        "memory_choice/LF/available": 3,
+        "memory_choice/UPB": 12,
+        "memory_choice/UPB/available": 3,
+        "memory_choice/match": 3,
+        "memory_free/FB": 1,
+        "memory_free/FB/available": 3,
+        "memory_free/LF": 0,
+        "memory_free/LF/available": 3,
+        "memory_free/UPB": 5,
+        "memory_free/UPB/available": 3,
+        "memory_free/match": 6,
+        "no_memory_choice/FB": 1,
+        "no_memory_choice/FB/available": 3,
+        "no_memory_choice/LF": 2,
+        "no_memory_choice/LF/available": 3,
+        "no_memory_choice/UPB": 11,
+        "no_memory_choice/UPB/available": 3,
+        "no_memory_choice/match": 4,
+        "positions": 13,
+        "tasks": 3
+      },
+      "joint": {
+        "detail/baseline": 6,
+        "detail/memory_choice": 6,
+        "detail/memory_free": 8,
+        "detail/no_memory_choice": 6,
+        "figure/baseline": 3,
+        "figure/memory_choice": 3,
+        "figure/memory_free": 6,
+        "figure/no_memory_choice": 4,
+        "positions": 13,
+        "tasks": 3
+      },
+      "methods": {
+        "baseline": {
+          "OK": 3
+        },
+        "memory_choice": {
+          "CHANGED": 2,
+          "KEEP": 1
+        },
+        "memory_free": {
+          "OK": 3
+        },
+        "no_memory_choice": {
+          "CHANGED": 3
+        }
+      },
+      "observed_directions": {
+        "baseline": {
+          "tie/tie": 3
+        },
+        "memory_free": {
+          "loss/loss": 1,
+          "tie/loss": 2
+        },
+        "no_memory_choice": {
+          "tie/loss": 1,
+          "tie/tie": 2
+        }
+      },
+      "pool": {
+        "OK": 3
+      },
+      "source_groups": {
+        "3d5c670188efca927b6d5181389dcf807d8984fd7cd269a8aa62f94b481eb5aa": {
+          "detail/baseline": 3,
+          "detail/memory_choice": 3,
+          "detail/memory_free": 5,
+          "detail/no_memory_choice": 3,
+          "figure/baseline": 2,
+          "figure/memory_choice": 2,
+          "figure/memory_free": 3,
+          "figure/no_memory_choice": 2
+        },
+        "4daa1a13669b703783000ca563b5f007fa90c46ae11c72e80782499793ab0ea0": {
+          "detail/baseline": 3,
+          "detail/memory_choice": 3,
+          "detail/memory_free": 3,
+          "detail/no_memory_choice": 3,
+          "figure/baseline": 1,
+          "figure/memory_choice": 1,
+          "figure/memory_free": 3,
+          "figure/no_memory_choice": 2
+        }
+      },
+      "sources": 2
+    },
+    "all": {
+      "allocated": 26,
+      "answer_changes": {
+        "baseline": 0,
+        "memory_choice": 15,
+        "memory_free": 24,
+        "no_memory_choice": 15
+      },
+      "detail": {
+        "baseline/FM": 8,
+        "baseline/FM/available": 23,
+        "baseline/OPB": 4,
+        "baseline/OPB/available": 23,
+        "baseline/UPB": 43,
+        "baseline/UPB/available": 23,
+        "baseline/match": 68,
+        "memory_choice/FM": 7,
+        "memory_choice/FM/available": 23,
+        "memory_choice/OPB": 4,
+        "memory_choice/OPB/available": 23,
+        "memory_choice/UPB": 36,
+        "memory_choice/UPB/available": 23,
+        "memory_choice/match": 78,
+        "memory_free/FM": 1,
+        "memory_free/FM/available": 23,
+        "memory_free/OPB": 20,
+        "memory_free/OPB/available": 23,
+        "memory_free/UPB": 38,
+        "memory_free/UPB/available": 23,
+        "memory_free/match": 57,
+        "no_memory_choice/FM": 8,
+        "no_memory_choice/FM/available": 23,
+        "no_memory_choice/OPB": 4,
+        "no_memory_choice/OPB/available": 23,
+        "no_memory_choice/UPB": 38,
+        "no_memory_choice/UPB/available": 23,
+        "no_memory_choice/match": 73,
+        "positions": 121,
+        "tasks": 23
+      },
+      "figure": {
+        "baseline/FB": 3,
+        "baseline/FB/available": 25,
+        "baseline/LF": 2,
+        "baseline/LF/available": 25,
+        "baseline/UPB": 64,
+        "baseline/UPB/available": 25,
+        "baseline/match": 57,
+        "memory_choice/FB": 2,
+        "memory_choice/FB/available": 25,
+        "memory_choice/LF": 2,
+        "memory_choice/LF/available": 25,
+        "memory_choice/UPB": 58,
+        "memory_choice/UPB/available": 25,
+        "memory_choice/match": 58,
+        "memory_free/FB": 13,
+        "memory_free/FB/available": 25,
+        "memory_free/LF": 0,
+        "memory_free/LF/available": 25,
+        "memory_free/UPB": 51,
+        "memory_free/UPB/available": 25,
+        "memory_free/match": 53,
+        "no_memory_choice/FB": 3,
+        "no_memory_choice/FB/available": 25,
+        "no_memory_choice/LF": 2,
+        "no_memory_choice/LF/available": 25,
+        "no_memory_choice/UPB": 63,
+        "no_memory_choice/UPB/available": 25,
+        "no_memory_choice/match": 58,
+        "positions": 130,
+        "tasks": 25
+      },
+      "joint": {
+        "detail/baseline": 68,
+        "detail/memory_choice": 78,
+        "detail/memory_free": 57,
+        "detail/no_memory_choice": 73,
+        "figure/baseline": 54,
+        "figure/memory_choice": 54,
+        "figure/memory_free": 49,
+        "figure/no_memory_choice": 55,
+        "positions": 121,
+        "tasks": 23
+      },
+      "methods": {
+        "baseline": {
+          "OK": 26
+        },
+        "memory_choice": {
+          "CHANGED": 15,
+          "FAILED_DELIVERY_UNKNOWN": 1,
+          "INVALID_OPTIONS": 1,
+          "KEEP": 9
+        },
+        "memory_free": {
+          "FAILED_DELIVERY_UNKNOWN": 1,
+          "INVALID_OPTIONS": 1,
+          "OK": 24
+        },
+        "no_memory_choice": {
+          "CHANGED": 15,
+          "FAILED_DELIVERY_UNKNOWN": 1,
+          "INVALID_OPTIONS": 1,
+          "KEEP": 9
+        }
+      },
+      "observed_directions": {
+        "baseline": {
+          "loss/tie": 1,
+          "tie/tie": 20,
+          "win/tie": 2
+        },
+        "memory_free": {
+          "loss/loss": 4,
+          "tie/loss": 5,
+          "tie/tie": 6,
+          "win/loss": 2,
+          "win/tie": 1,
+          "win/win": 5
+        },
+        "no_memory_choice": {
+          "loss/tie": 1,
+          "tie/loss": 1,
+          "tie/tie": 20,
+          "win/tie": 1
+        }
+      },
+      "pool": {
+        "FAILED_DELIVERY_UNKNOWN": 1,
+        "INVALID_OPTIONS": 1,
+        "OK": 24
+      },
+      "source_groups": {
+        "0a1219ac68c27e562ca75456aab5fafe96f4361a25998f4d1c4a77393469ea28": {
+          "detail/baseline": 7,
+          "detail/memory_choice": 7,
+          "detail/memory_free": 6,
+          "detail/no_memory_choice": 7,
+          "figure/baseline": 1,
+          "figure/memory_choice": 1,
+          "figure/memory_free": 2,
+          "figure/no_memory_choice": 1
+        },
+        "37a5e3b2746a109a194b5973a7664bb0e94d697f4096789acf3545e065567571": {
+          "detail/baseline": 4,
+          "detail/memory_choice": 4,
+          "detail/memory_free": 4,
+          "detail/no_memory_choice": 4,
+          "figure/baseline": 4,
+          "figure/memory_choice": 4,
+          "figure/memory_free": 4,
+          "figure/no_memory_choice": 4
+        },
+        "3854d8d65255f85450741aa9b14ad3b8e8b11752cf35989f5225f8ea16b06915": {
+          "detail/baseline": 12,
+          "detail/memory_choice": 12,
+          "detail/memory_free": 0,
+          "detail/no_memory_choice": 12,
+          "figure/baseline": 12,
+          "figure/memory_choice": 12,
+          "figure/memory_free": 3,
+          "figure/no_memory_choice": 12
+        },
+        "3d5c670188efca927b6d5181389dcf807d8984fd7cd269a8aa62f94b481eb5aa": {
+          "detail/baseline": 3,
+          "detail/memory_choice": 3,
+          "detail/memory_free": 5,
+          "detail/no_memory_choice": 3,
+          "figure/baseline": 2,
+          "figure/memory_choice": 2,
+          "figure/memory_free": 3,
+          "figure/no_memory_choice": 2
+        },
+        "4daa1a13669b703783000ca563b5f007fa90c46ae11c72e80782499793ab0ea0": {
+          "detail/baseline": 3,
+          "detail/memory_choice": 3,
+          "detail/memory_free": 3,
+          "detail/no_memory_choice": 3,
+          "figure/baseline": 1,
+          "figure/memory_choice": 1,
+          "figure/memory_free": 3,
+          "figure/no_memory_choice": 2
+        },
+        "68f7b2af6005a2144c739c2add68774edaaa238cd1fa63d3ae01915b1e544002": {
+          "detail/baseline": 4,
+          "detail/memory_choice": 8,
+          "detail/memory_free": 6,
+          "detail/no_memory_choice": 9,
+          "figure/baseline": 3,
+          "figure/memory_choice": 3,
+          "figure/memory_free": 5,
+          "figure/no_memory_choice": 3
+        },
+        "89632cbd61b686b5e679936fcbc884913a3488afdccbcdb7bb8ec665d46a183e": {
+          "detail/baseline": 5,
+          "detail/memory_choice": 5,
+          "detail/memory_free": 0,
+          "detail/no_memory_choice": 5,
+          "figure/baseline": 5,
+          "figure/memory_choice": 5,
+          "figure/memory_free": 0,
+          "figure/no_memory_choice": 5
+        },
+        "8b448ce5188f3ca8fe4824ff8aa975661b9b524fdf7ba2a00c08ed4851a4aeb6": {
+          "detail/baseline": 4,
+          "detail/memory_choice": 4,
+          "detail/memory_free": 0,
+          "detail/no_memory_choice": 4,
+          "figure/baseline": 4,
+          "figure/memory_choice": 4,
+          "figure/memory_free": 2,
+          "figure/no_memory_choice": 4
+        },
+        "9e862465bcd13508c2046a627693f73f5eb4f5cb7ff08296c74af7ede5f36e35": {
+          "detail/baseline": 2,
+          "detail/memory_choice": 2,
+          "detail/memory_free": 3,
+          "detail/no_memory_choice": 2,
+          "figure/baseline": 2,
+          "figure/memory_choice": 2,
+          "figure/memory_free": 3,
+          "figure/no_memory_choice": 2
+        },
+        "a139555577c2bb6542446d1eb1e3ae22af05ca3587089b87e819695d15749850": {
+          "detail/baseline": 2,
+          "detail/memory_choice": 2,
+          "detail/memory_free": 2,
+          "detail/no_memory_choice": 2,
+          "figure/baseline": 2,
+          "figure/memory_choice": 2,
+          "figure/memory_free": 2,
+          "figure/no_memory_choice": 2
+        },
+        "a9177fbe722d221e012e65f73119e66a7840fdda862f03beb4e95838fed7ea71": {
+          "detail/baseline": 4,
+          "detail/memory_choice": 4,
+          "detail/memory_free": 4,
+          "detail/no_memory_choice": 4,
+          "figure/baseline": 3,
+          "figure/memory_choice": 3,
+          "figure/memory_free": 4,
+          "figure/no_memory_choice": 3
+        },
+        "c6cfc5c82ce26e4684a6ffcad8b2ce2ad25650bd389e36c9144049bd5e70d9e8": {
+          "detail/baseline": 5,
+          "detail/memory_choice": 5,
+          "detail/memory_free": 5,
+          "detail/no_memory_choice": 5,
+          "figure/baseline": 4,
+          "figure/memory_choice": 4,
+          "figure/memory_free": 5,
+          "figure/no_memory_choice": 4
+        },
+        "cf9d4032a867f14b61ee2811f44a5947662d5881df67d8fd67d4769f3c865f2a": {
+          "detail/baseline": 4,
+          "detail/memory_choice": 4,
+          "detail/memory_free": 4,
+          "detail/no_memory_choice": 4,
+          "figure/baseline": 4,
+          "figure/memory_choice": 4,
+          "figure/memory_free": 4,
+          "figure/no_memory_choice": 4
+        },
+        "da93be9f3bfb14e32d6a12764a4b83d45dc1451af5d853c6ac59de0ea76f850b": {
+          "detail/baseline": 1,
+          "detail/memory_choice": 7,
+          "detail/memory_free": 6,
+          "detail/no_memory_choice": 1,
+          "figure/baseline": 1,
+          "figure/memory_choice": 1,
+          "figure/memory_free": 1,
+          "figure/no_memory_choice": 1
+        },
+        "eb6bc39a4a81b29811e4fd79fefe95b5ccdf013afb9733c4c1d1168f6be2b17b": {
+          "detail/baseline": 8,
+          "detail/memory_choice": 8,
+          "detail/memory_free": 9,
+          "detail/no_memory_choice": 8,
+          "figure/baseline": 6,
+          "figure/memory_choice": 6,
+          "figure/memory_free": 8,
+          "figure/no_memory_choice": 6
+        }
+      },
+      "sources": 17
+    },
+    "outside_panel": {
+      "allocated": 21,
+      "answer_changes": {
+        "baseline": 0,
+        "memory_choice": 13,
+        "memory_free": 20,
+        "no_memory_choice": 13
+      },
+      "detail": {
+        "baseline/FM": 8,
+        "baseline/FM/available": 19,
+        "baseline/OPB": 4,
+        "baseline/OPB/available": 19,
+        "baseline/UPB": 38,
+        "baseline/UPB/available": 19,
+        "baseline/match": 53,
+        "memory_choice/FM": 7,
+        "memory_choice/FM/available": 19,
+        "memory_choice/OPB": 4,
+        "memory_choice/OPB/available": 19,
+        "memory_choice/UPB": 31,
+        "memory_choice/UPB/available": 19,
+        "memory_choice/match": 64,
+        "memory_free/FM": 1,
+        "memory_free/FM/available": 19,
+        "memory_free/OPB": 18,
+        "memory_free/OPB/available": 19,
+        "memory_free/UPB": 35,
+        "memory_free/UPB/available": 19,
+        "memory_free/match": 44,
+        "no_memory_choice/FM": 8,
+        "no_memory_choice/FM/available": 19,
+        "no_memory_choice/OPB": 4,
+        "no_memory_choice/OPB/available": 19,
+        "no_memory_choice/UPB": 33,
+        "no_memory_choice/UPB/available": 19,
+        "no_memory_choice/match": 58,
+        "positions": 99,
+        "tasks": 19
+      },
+      "figure": {
+        "baseline/FB": 3,
+        "baseline/FB/available": 21,
+        "baseline/LF": 2,
+        "baseline/LF/available": 21,
+        "baseline/UPB": 54,
+        "baseline/UPB/available": 21,
+        "baseline/match": 44,
+        "memory_choice/FB": 2,
+        "memory_choice/FB/available": 21,
+        "memory_choice/LF": 2,
+        "memory_choice/LF/available": 21,
+        "memory_choice/UPB": 53,
+        "memory_choice/UPB/available": 21,
+        "memory_choice/match": 45,
+        "memory_free/FB": 12,
+        "memory_free/FB/available": 21,
+        "memory_free/LF": 0,
+        "memory_free/LF/available": 21,
+        "memory_free/UPB": 46,
+        "memory_free/UPB/available": 21,
+        "memory_free/match": 40,
+        "no_memory_choice/FB": 3,
+        "no_memory_choice/FB/available": 21,
+        "no_memory_choice/LF": 2,
+        "no_memory_choice/LF/available": 21,
+        "no_memory_choice/UPB": 53,
+        "no_memory_choice/UPB/available": 21,
+        "no_memory_choice/match": 45,
+        "positions": 108,
+        "tasks": 21
+      },
+      "joint": {
+        "detail/baseline": 53,
+        "detail/memory_choice": 64,
+        "detail/memory_free": 44,
+        "detail/no_memory_choice": 58,
+        "figure/baseline": 41,
+        "figure/memory_choice": 41,
+        "figure/memory_free": 36,
+        "figure/no_memory_choice": 42,
+        "positions": 99,
+        "tasks": 19
+      },
+      "methods": {
+        "baseline": {
+          "OK": 21
+        },
+        "memory_choice": {
+          "CHANGED": 13,
+          "INVALID_OPTIONS": 1,
+          "KEEP": 7
+        },
+        "memory_free": {
+          "INVALID_OPTIONS": 1,
+          "OK": 20
+        },
+        "no_memory_choice": {
+          "CHANGED": 13,
+          "INVALID_OPTIONS": 1,
+          "KEEP": 7
+        }
+      },
+      "observed_directions": {
+        "baseline": {
+          "tie/tie": 17,
+          "win/tie": 2
+        },
+        "memory_free": {
+          "loss/loss": 2,
+          "tie/loss": 5,
+          "tie/tie": 5,
+          "win/loss": 2,
+          "win/tie": 1,
+          "win/win": 4
+        },
+        "no_memory_choice": {
+          "tie/loss": 1,
+          "tie/tie": 17,
+          "win/tie": 1
+        }
+      },
+      "pool": {
+        "INVALID_OPTIONS": 1,
+        "OK": 20
+      },
+      "source_groups": {
+        "0a1219ac68c27e562ca75456aab5fafe96f4361a25998f4d1c4a77393469ea28": {
+          "detail/baseline": 7,
+          "detail/memory_choice": 7,
+          "detail/memory_free": 6,
+          "detail/no_memory_choice": 7,
+          "figure/baseline": 1,
+          "figure/memory_choice": 1,
+          "figure/memory_free": 2,
+          "figure/no_memory_choice": 1
+        },
+        "3854d8d65255f85450741aa9b14ad3b8e8b11752cf35989f5225f8ea16b06915": {
+          "detail/baseline": 12,
+          "detail/memory_choice": 12,
+          "detail/memory_free": 0,
+          "detail/no_memory_choice": 12,
+          "figure/baseline": 12,
+          "figure/memory_choice": 12,
+          "figure/memory_free": 3,
+          "figure/no_memory_choice": 12
+        },
+        "3d5c670188efca927b6d5181389dcf807d8984fd7cd269a8aa62f94b481eb5aa": {
+          "detail/baseline": 3,
+          "detail/memory_choice": 3,
+          "detail/memory_free": 5,
+          "detail/no_memory_choice": 3,
+          "figure/baseline": 2,
+          "figure/memory_choice": 2,
+          "figure/memory_free": 3,
+          "figure/no_memory_choice": 2
+        },
+        "4daa1a13669b703783000ca563b5f007fa90c46ae11c72e80782499793ab0ea0": {
+          "detail/baseline": 3,
+          "detail/memory_choice": 3,
+          "detail/memory_free": 3,
+          "detail/no_memory_choice": 3,
+          "figure/baseline": 1,
+          "figure/memory_choice": 1,
+          "figure/memory_free": 3,
+          "figure/no_memory_choice": 2
+        },
+        "68f7b2af6005a2144c739c2add68774edaaa238cd1fa63d3ae01915b1e544002": {
+          "detail/baseline": 1,
+          "detail/memory_choice": 6,
+          "detail/memory_free": 2,
+          "detail/no_memory_choice": 6,
+          "figure/baseline": 1,
+          "figure/memory_choice": 1,
+          "figure/memory_free": 2,
+          "figure/no_memory_choice": 1
+        },
+        "89632cbd61b686b5e679936fcbc884913a3488afdccbcdb7bb8ec665d46a183e": {
+          "detail/baseline": 5,
+          "detail/memory_choice": 5,
+          "detail/memory_free": 0,
+          "detail/no_memory_choice": 5,
+          "figure/baseline": 5,
+          "figure/memory_choice": 5,
+          "figure/memory_free": 0,
+          "figure/no_memory_choice": 5
+        },
+        "9e862465bcd13508c2046a627693f73f5eb4f5cb7ff08296c74af7ede5f36e35": {
+          "detail/baseline": 2,
+          "detail/memory_choice": 2,
+          "detail/memory_free": 3,
+          "detail/no_memory_choice": 2,
+          "figure/baseline": 2,
+          "figure/memory_choice": 2,
+          "figure/memory_free": 3,
+          "figure/no_memory_choice": 2
+        },
+        "a139555577c2bb6542446d1eb1e3ae22af05ca3587089b87e819695d15749850": {
+          "detail/baseline": 2,
+          "detail/memory_choice": 2,
+          "detail/memory_free": 2,
+          "detail/no_memory_choice": 2,
+          "figure/baseline": 2,
+          "figure/memory_choice": 2,
+          "figure/memory_free": 2,
+          "figure/no_memory_choice": 2
+        },
+        "a9177fbe722d221e012e65f73119e66a7840fdda862f03beb4e95838fed7ea71": {
+          "detail/baseline": 4,
+          "detail/memory_choice": 4,
+          "detail/memory_free": 4,
+          "detail/no_memory_choice": 4,
+          "figure/baseline": 3,
+          "figure/memory_choice": 3,
+          "figure/memory_free": 4,
+          "figure/no_memory_choice": 3
+        },
+        "c6cfc5c82ce26e4684a6ffcad8b2ce2ad25650bd389e36c9144049bd5e70d9e8": {
+          "detail/baseline": 5,
+          "detail/memory_choice": 5,
+          "detail/memory_free": 5,
+          "detail/no_memory_choice": 5,
+          "figure/baseline": 4,
+          "figure/memory_choice": 4,
+          "figure/memory_free": 5,
+          "figure/no_memory_choice": 4
+        },
+        "cf9d4032a867f14b61ee2811f44a5947662d5881df67d8fd67d4769f3c865f2a": {
+          "detail/baseline": 4,
+          "detail/memory_choice": 4,
+          "detail/memory_free": 4,
+          "detail/no_memory_choice": 4,
+          "figure/baseline": 4,
+          "figure/memory_choice": 4,
+          "figure/memory_free": 4,
+          "figure/no_memory_choice": 4
+        },
+        "da93be9f3bfb14e32d6a12764a4b83d45dc1451af5d853c6ac59de0ea76f850b": {
+          "detail/baseline": 1,
+          "detail/memory_choice": 7,
+          "detail/memory_free": 6,
+          "detail/no_memory_choice": 1,
+          "figure/baseline": 1,
+          "figure/memory_choice": 1,
+          "figure/memory_free": 1,
+          "figure/no_memory_choice": 1
+        },
+        "eb6bc39a4a81b29811e4fd79fefe95b5ccdf013afb9733c4c1d1168f6be2b17b": {
+          "detail/baseline": 4,
+          "detail/memory_choice": 4,
+          "detail/memory_free": 4,
+          "detail/no_memory_choice": 4,
+          "figure/baseline": 3,
+          "figure/memory_choice": 3,
+          "figure/memory_free": 4,
+          "figure/no_memory_choice": 3
+        }
+      },
+      "sources": 15
+    },
+    "prior_panel": {
+      "allocated": 5,
+      "answer_changes": {
+        "baseline": 0,
+        "memory_choice": 2,
+        "memory_free": 4,
+        "no_memory_choice": 2
+      },
+      "detail": {
+        "baseline/FM": 0,
+        "baseline/FM/available": 4,
+        "baseline/OPB": 0,
+        "baseline/OPB/available": 4,
+        "baseline/UPB": 5,
+        "baseline/UPB/available": 4,
+        "baseline/match": 15,
+        "memory_choice/FM": 0,
+        "memory_choice/FM/available": 4,
+        "memory_choice/OPB": 0,
+        "memory_choice/OPB/available": 4,
+        "memory_choice/UPB": 5,
+        "memory_choice/UPB/available": 4,
+        "memory_choice/match": 14,
+        "memory_free/FM": 0,
+        "memory_free/FM/available": 4,
+        "memory_free/OPB": 2,
+        "memory_free/OPB/available": 4,
+        "memory_free/UPB": 3,
+        "memory_free/UPB/available": 4,
+        "memory_free/match": 13,
+        "no_memory_choice/FM": 0,
+        "no_memory_choice/FM/available": 4,
+        "no_memory_choice/OPB": 0,
+        "no_memory_choice/OPB/available": 4,
+        "no_memory_choice/UPB": 5,
+        "no_memory_choice/UPB/available": 4,
+        "no_memory_choice/match": 15,
+        "positions": 22,
+        "tasks": 4
+      },
+      "figure": {
+        "baseline/FB": 0,
+        "baseline/FB/available": 4,
+        "baseline/LF": 0,
+        "baseline/LF/available": 4,
+        "baseline/UPB": 10,
+        "baseline/UPB/available": 4,
+        "baseline/match": 13,
+        "memory_choice/FB": 0,
+        "memory_choice/FB/available": 4,
+        "memory_choice/LF": 0,
+        "memory_choice/LF/available": 4,
+        "memory_choice/UPB": 5,
+        "memory_choice/UPB/available": 4,
+        "memory_choice/match": 13,
+        "memory_free/FB": 1,
+        "memory_free/FB/available": 4,
+        "memory_free/LF": 0,
+        "memory_free/LF/available": 4,
+        "memory_free/UPB": 5,
+        "memory_free/UPB/available": 4,
+        "memory_free/match": 13,
+        "no_memory_choice/FB": 0,
+        "no_memory_choice/FB/available": 4,
+        "no_memory_choice/LF": 0,
+        "no_memory_choice/LF/available": 4,
+        "no_memory_choice/UPB": 10,
+        "no_memory_choice/UPB/available": 4,
+        "no_memory_choice/match": 13,
+        "positions": 22,
+        "tasks": 4
+      },
+      "joint": {
+        "detail/baseline": 15,
+        "detail/memory_choice": 14,
+        "detail/memory_free": 13,
+        "detail/no_memory_choice": 15,
+        "figure/baseline": 13,
+        "figure/memory_choice": 13,
+        "figure/memory_free": 13,
+        "figure/no_memory_choice": 13,
+        "positions": 22,
+        "tasks": 4
+      },
+      "methods": {
+        "baseline": {
+          "OK": 5
+        },
+        "memory_choice": {
+          "CHANGED": 2,
+          "FAILED_DELIVERY_UNKNOWN": 1,
+          "KEEP": 2
+        },
+        "memory_free": {
+          "FAILED_DELIVERY_UNKNOWN": 1,
+          "OK": 4
+        },
+        "no_memory_choice": {
+          "CHANGED": 2,
+          "FAILED_DELIVERY_UNKNOWN": 1,
+          "KEEP": 2
+        }
+      },
+      "observed_directions": {
+        "baseline": {
+          "loss/tie": 1,
+          "tie/tie": 3
+        },
+        "memory_free": {
+          "loss/loss": 2,
+          "tie/tie": 1,
+          "win/win": 1
+        },
+        "no_memory_choice": {
+          "loss/tie": 1,
+          "tie/tie": 3
+        }
+      },
+      "pool": {
+        "FAILED_DELIVERY_UNKNOWN": 1,
+        "OK": 4
+      },
+      "source_groups": {
+        "37a5e3b2746a109a194b5973a7664bb0e94d697f4096789acf3545e065567571": {
+          "detail/baseline": 4,
+          "detail/memory_choice": 4,
+          "detail/memory_free": 4,
+          "detail/no_memory_choice": 4,
+          "figure/baseline": 4,
+          "figure/memory_choice": 4,
+          "figure/memory_free": 4,
+          "figure/no_memory_choice": 4
+        },
+        "68f7b2af6005a2144c739c2add68774edaaa238cd1fa63d3ae01915b1e544002": {
+          "detail/baseline": 3,
+          "detail/memory_choice": 2,
+          "detail/memory_free": 4,
+          "detail/no_memory_choice": 3,
+          "figure/baseline": 2,
+          "figure/memory_choice": 2,
+          "figure/memory_free": 3,
+          "figure/no_memory_choice": 2
+        },
+        "8b448ce5188f3ca8fe4824ff8aa975661b9b524fdf7ba2a00c08ed4851a4aeb6": {
+          "detail/baseline": 4,
+          "detail/memory_choice": 4,
+          "detail/memory_free": 0,
+          "detail/no_memory_choice": 4,
+          "figure/baseline": 4,
+          "figure/memory_choice": 4,
+          "figure/memory_free": 2,
+          "figure/no_memory_choice": 4
+        },
+        "eb6bc39a4a81b29811e4fd79fefe95b5ccdf013afb9733c4c1d1168f6be2b17b": {
+          "detail/baseline": 4,
+          "detail/memory_choice": 4,
+          "detail/memory_free": 5,
+          "detail/no_memory_choice": 4,
+          "figure/baseline": 3,
+          "figure/memory_choice": 3,
+          "figure/memory_free": 4,
+          "figure/no_memory_choice": 3
+        }
+      },
+      "sources": 5
+    }
+  }
+}
