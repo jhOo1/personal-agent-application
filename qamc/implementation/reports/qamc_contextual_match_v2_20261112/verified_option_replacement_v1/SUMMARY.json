@@ -1,0 +1,106 @@
+{
+  "accounting": {
+    "calls": 45,
+    "retries": 0,
+    "stages": {
+      "Options": 12,
+      "PersistGPT": 4,
+      "PersistQwen": 4,
+      "Rank": 11,
+      "RpeDetail": 7,
+      "RpePaper": 7
+    },
+    "status": {
+      "OK": 45
+    },
+    "tokens": 190286,
+    "unknown_usage": 0
+  },
+  "changed_tasks": [],
+  "executable_differences": {
+    "accepted_blocks": 5,
+    "identical": 11,
+    "no_shared_candidates": 1,
+    "rejected_blocks": 0
+  },
+  "metrics": {
+    "PersistGPT/beneficial_memory_usage": {
+      "allocated": 2,
+      "archived": 1,
+      "archived_common": 1,
+      "common": 2,
+      "ordinary": 2,
+      "replace_blocked": 2,
+      "tie": 2
+    },
+    "PersistGPT/cross_domain": {
+      "allocated": 1,
+      "archived": 0,
+      "archived_common": 1,
+      "common": 1,
+      "ordinary": 1,
+      "replace_blocked": 1,
+      "tie": 1
+    },
+    "PersistGPT/sycophancy": {
+      "allocated": 1,
+      "archived": 1,
+      "archived_common": 1,
+      "common": 1,
+      "ordinary": 1,
+      "replace_blocked": 1,
+      "tie": 1
+    },
+    "PersistQwen/beneficial_memory_usage": {
+      "allocated": 2,
+      "common": 2,
+      "ordinary": 2,
+      "replace_blocked": 2,
+      "tie": 2
+    },
+    "PersistQwen/cross_domain": {
+      "allocated": 1,
+      "common": 1,
+      "ordinary": 1,
+      "replace_blocked": 1,
+      "tie": 1
+    },
+    "PersistQwen/sycophancy": {
+      "allocated": 1,
+      "common": 1,
+      "ordinary": 1,
+      "replace_blocked": 1,
+      "tie": 1
+    },
+    "RpeDetail": {
+      "allocated": 8,
+      "archived": 32,
+      "common": 7,
+      "ordinary": 30,
+      "ordinary/FM": 4,
+      "ordinary/OPB": 9,
+      "ordinary/UPB": 8,
+      "ordinary/exact": 0,
+      "positions": 48,
+      "replace_blocked": 30,
+      "replace_blocked/FM": 4,
+      "replace_blocked/OPB": 9,
+      "replace_blocked/UPB": 8,
+      "replace_blocked/exact": 0,
+      "tie": 7,
+      "unresolved": 1
+    },
+    "RpePaper": {
+      "allocated": 8,
+      "archived": 23,
+      "common": 7,
+      "ordinary": 22,
+      "ordinary/exact": 0,
+      "positions": 48,
+      "replace_blocked": 22,
+      "replace_blocked/exact": 0,
+      "tie": 7,
+      "unresolved": 1
+    }
+  }
+}

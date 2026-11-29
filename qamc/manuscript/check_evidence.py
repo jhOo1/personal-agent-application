@@ -621,6 +621,22 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     require(behavior["positions_matched_total"], {"IPE_C":342,"RPR_PAPER_FULL":295,"TASK_ONLY":364}, "masked action differences")
     require(behavior["accounting"]["status"], {"OK":93,"FAILED_DELIVERY_UNKNOWN":3}, "masked action ledger")
     phrases.append("434 have a determinate comparison across both endpoints")
+    replacement = json.loads((root / "verified_option_replacement_v1/SUMMARY.json").read_text())
+    require(replacement["executable_differences"],
+            {"accepted_blocks":5,"identical":11,"no_shared_candidates":1,"rejected_blocks":0},
+            "whole-option replacement activations")
+    detail = replacement["metrics"]["RpeDetail"]
+    figure = replacement["metrics"]["RpePaper"]
+    require((detail["common"],detail["ordinary"],detail["replace_blocked"],detail["positions"],
+             figure["ordinary"],figure["replace_blocked"],figure["positions"]),
+            (7,30,30,48,22,22,48), "whole-option replacement paired grades")
+    for judge in ("PersistGPT", "PersistQwen"):
+        require(sum(group["replace_blocked"] for key,group in replacement["metrics"].items()
+                    if key.startswith(judge+"/")), 4, judge+" whole-option replacement passes")
+    require((replacement["accounting"]["calls"],replacement["accounting"]["unknown_usage"]),
+            (45,0), "whole-option replacement receipt totals")
+    phrases.append("All five blocked options were below the delivery cutoff")
+    phrases.append("detailed Match was 30/48 and reconstructed Figure~14 Match was 22/48")
     for phrase in phrases:
         require(phrase in paper, True, phrase)
     return 60 + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics)))

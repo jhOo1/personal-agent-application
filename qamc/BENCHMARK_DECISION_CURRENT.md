@@ -1,5 +1,7 @@
 # QAMC 基准去留与算法优先级
 
+**整项候选替换已结算。** 五个有引文的拦截都在普通排序的交付范围外，11 道有效题的两臂答案逐字相同。海鲜排除题仍在第三个候选推荐鱼，审核没有标出冲突。程序校验无法弥补审核漏检。保留三条现有强方法。核对外部 RP-Reasoner 的 Figure 17 生成接口，现有 96 题的 192 个逻辑位置对应 143 种报文，双归档已确认可复用 4 种，仍需优先完整查重。[实测结果](implementation/reports/qamc_contextual_match_v2_20261112/verified_option_replacement_v1/READOUT.md) · [Figure 17 缓存审计](implementation/reports/qamc_contextual_match_v2_20261112/rpe_generation_contract_crossover_v1/CACHE_AUDIT.md)
+
 **RPEval 已存成稿的行为盲审已结算。** 双端点可判断的 434 个位置上，IPE-C、完整历史 RP、始终无史分别匹配 342、295、364。严格保护两套旧分、真实交付和可判断合法 B/C 的事后切换只剩两个来源。评审发现的真实语义错误也留档。[评审结果](implementation/reports/qamc_contextual_match_v2_20261112/rpe_behavior_evidence_bridge_v2/READOUT.md)
 
 **RPEval 同题重评。** 44 组 96 题上，IPE-C 相比完整历史 RP 在项目评分领先 45 位，在 Figure 14 重建评分下落后 13 位。相对始终无历史，两评分都领先。协议间差异限制同协议排名称谓。[完整分母与案例](implementation/reports/qamc_contextual_match_v2_20261112/rpe_figure14_grouped_bridge_v1/READOUT.md)
