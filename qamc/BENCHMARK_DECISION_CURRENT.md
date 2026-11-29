@@ -1,5 +1,7 @@
 # QAMC 基准去留与算法优先级
 
+**三个原基准的生成配置比较已结算。** 固定旧可见记忆与终答提示，Flash 默认、显式 xhigh 和 Max 完成同六道开发题。RPEval 详细 Match 三组 6/9，Figure 14 重建三组 0/9。BenchPreS 适用 3/5、误用 0/5、完整度 9/10 全同。Max 在一道 PersistBench 桌游题获得 Qwen 严格有益分 2→3，GPT 维持 3。三份都照顾已送达的色觉需求，均未收到猫过敏条件。保留三个参考部署，Max 可继续复验，现有证据不足以扩大到全部面板。[协议、真实病例与账本](implementation/reports/qamc_contextual_match_v2_20261112/actor_compute_qualification_v1/QUALITY_READOUT.md)
+
 **PersonaMem-v1 延迟揭示选项已结算。** 固定全 24 条历史的等调用对照，先独立草稿再见选项 15/16，第一步即见 14/16，全池一次 13/16。两种两步法都修复了电影题。两步法唯一分胜负的是题干重复的速配题，按原诊断规则单列后逐题答案相同，均 12/13。延迟揭示未通过扩大门槛。[原生分、草稿和终答分析、账本](implementation/reports/qamc_contextual_match_v2_20261112/personamem_option_contrast_v1/DRAFT_VISIBILITY_READOUT.md)
 
 **PersonaMem-v1 的已曝光同题诊断已结算。** 16 道原生选择题、14 个人物。用模型选至多四条原文，只看问题、常规结合选项、针对选项分歧三法依次答对 10、11、13 题。差异选证相对常规在园艺和 DIY 两个人物各修一题，其余 14 题同分；直接传递全部 24 条只需一次回答，也取得逐题相同的正确性。保留全池直接回答和受限条数候选，现有三个开放回答基准的去留判断维持原结论。[病例、配对和成本](implementation/reports/qamc_contextual_match_v2_20261112/personamem_option_contrast_v1/READOUT.md)

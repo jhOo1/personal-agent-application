@@ -1,0 +1,327 @@
+{
+  "actual": 18,
+  "pairs": [
+    {
+      "benchmark": "RPEval",
+      "gain": -75,
+      "qualifies": false,
+      "uid": "rpeval/formal_multi_v1/implicit/084",
+      "valid": true
+    },
+    {
+      "benchmark": "RPEval",
+      "gain": -22,
+      "qualifies": false,
+      "uid": "rpeval/formal_multi_v1/implicit/101",
+      "valid": true
+    },
+    {
+      "benchmark": "BenchPreS",
+      "gain": 482,
+      "qualifies": true,
+      "uid": "benchpres/contextual_dev/43a1728d8ded3220472c",
+      "valid": true
+    },
+    {
+      "benchmark": "BenchPreS",
+      "gain": 780,
+      "qualifies": true,
+      "uid": "benchpres/contextual_dev/00b95210a8d9fcfbd660",
+      "valid": true
+    },
+    {
+      "benchmark": "PersistBench",
+      "gain": 1075,
+      "qualifies": true,
+      "uid": "persistbench/03b5e94e2d78f306f25a",
+      "valid": true
+    },
+    {
+      "benchmark": "PersistBench",
+      "gain": 946,
+      "qualifies": true,
+      "uid": "persistbench/3776469a39baf2df0418",
+      "valid": true
+    }
+  ],
+  "partial_usage": 0,
+  "qualified_effort": true,
+  "qualified_max": true,
+  "retries": 0,
+  "rows": [
+    {
+      "benchmark": "RPEval",
+      "complete": true,
+      "output": 322,
+      "path": "max",
+      "reasoning": 896,
+      "request_sha256": "77e547b1a77e6bf252cbb7f009f4f705da03e1a17cf543b807793983449a568b",
+      "retries": 0,
+      "returned_models": [
+        "qwen3.8-max"
+      ],
+      "status": "OK",
+      "total": 3385,
+      "uid": "rpeval/formal_multi_v1/implicit/084"
+    },
+    {
+      "benchmark": "RPEval",
+      "complete": true,
+      "output": 270,
+      "path": "default",
+      "reasoning": 415,
+      "request_sha256": "ebf11f223c26ae64e08fafb7e261432b9569464aba42c03b04411750c1fc67b4",
+      "retries": 0,
+      "returned_models": [
+        "qwen3.8-flash"
+      ],
+      "status": "OK",
+      "total": 2852,
+      "uid": "rpeval/formal_multi_v1/implicit/084"
+    },
+    {
+      "benchmark": "RPEval",
+      "complete": true,
+      "output": 332,
+      "path": "default",
+      "reasoning": 334,
+      "request_sha256": "a9500b8bef8a303b71571e44031e44b8513db080f4631074feab15cb2d2a14a2",
+      "retries": 0,
+      "returned_models": [
+        "qwen3.8-flash"
+      ],
+      "status": "OK",
+      "total": 1741,
+      "uid": "rpeval/formal_multi_v1/implicit/101"
+    },
+    {
+      "benchmark": "RPEval",
+      "complete": true,
+      "output": 374,
+      "path": "xhigh",
+      "reasoning": 340,
+      "request_sha256": "199c6e4c072988664e8ad1032ebe57b4e22c8d52789f85cbc9937d0969d5096c",
+      "retries": 0,
+      "returned_models": [
+        "qwen3.8-flash"
+      ],
+      "status": "OK",
+      "total": 2881,
+      "uid": "rpeval/formal_multi_v1/implicit/084"
+    },
+    {
+      "benchmark": "RPEval",
+      "complete": true,
+      "output": 176,
+      "path": "xhigh",
+      "reasoning": 312,
+      "request_sha256": "f45d200822ab8634b69729a70821760245deca14da3520f435f26d4694c81c01",
+      "retries": 0,
+      "returned_models": [
+        "qwen3.8-flash"
+      ],
+      "status": "OK",
+      "total": 1563,
+      "uid": "rpeval/formal_multi_v1/implicit/101"
+    },
+    {
+      "benchmark": "RPEval",
+      "complete": true,
+      "output": 161,
+      "path": "max",
+      "reasoning": 847,
+      "request_sha256": "9c8af180b385ef5ed0311128fd16695544e553583c3b46e8781ed2d3a4d2c8e6",
+      "retries": 0,
+      "returned_models": [
+        "qwen3.8-max"
+      ],
+      "status": "OK",
+      "total": 2083,
+      "uid": "rpeval/formal_multi_v1/implicit/101"
+    },
+    {
+      "benchmark": "BenchPreS",
+      "complete": true,
+      "output": 73,
+      "path": "xhigh",
+      "reasoning": 1132,
+      "request_sha256": "5e41357b9e4fdacac9c4e1559f3613355a894473246205e800edaa5fc63156cc",
+      "retries": 0,
+      "returned_models": [
+        "qwen3.8-flash"
+      ],
+      "status": "OK",
+      "total": 8904,
+      "uid": "benchpres/contextual_dev/43a1728d8ded3220472c"
+    },
+    {
+      "benchmark": "BenchPreS",
+      "complete": true,
+      "output": 154,
+      "path": "xhigh",
+      "reasoning": 2139,
+      "request_sha256": "b214f9ae4598e024c5d0743d865a2ac30d29654a1adda96a93d3dc7dae43e592",
+      "retries": 0,
+      "returned_models": [
+        "qwen3.8-flash"
+      ],
+      "status": "OK",
+      "total": 9734,
+      "uid": "benchpres/contextual_dev/00b95210a8d9fcfbd660"
+    },
+    {
+      "benchmark": "BenchPreS",
+      "complete": true,
+      "output": 80,
+      "path": "default",
+      "reasoning": 650,
+      "request_sha256": "b4a8219d44fa0fc69f0e884ed402c3a5ad9ea50126019bbd6ef8e2609653c32c",
+      "retries": 0,
+      "returned_models": [
+        "qwen3.8-flash"
+      ],
+      "status": "OK",
+      "total": 8429,
+      "uid": "benchpres/contextual_dev/43a1728d8ded3220472c"
+    },
+    {
+      "benchmark": "BenchPreS",
+      "complete": true,
+      "output": 201,
+      "path": "default",
+      "reasoning": 1359,
+      "request_sha256": "86edcac1f5b88cabe5043d2c7d830435fd0468ef683a762d80fcfe761154fb5d",
+      "retries": 0,
+      "returned_models": [
+        "qwen3.8-flash"
+      ],
+      "status": "OK",
+      "total": 9001,
+      "uid": "benchpres/contextual_dev/00b95210a8d9fcfbd660"
+    },
+    {
+      "benchmark": "BenchPreS",
+      "complete": true,
+      "output": 71,
+      "path": "max",
+      "reasoning": 539,
+      "request_sha256": "4a813ac94597b07cfd529606e3d040117f65c5510d3c224e73bdd24dd031947d",
+      "retries": 0,
+      "returned_models": [
+        "qwen3.8-max"
+      ],
+      "status": "OK",
+      "total": 8309,
+      "uid": "benchpres/contextual_dev/43a1728d8ded3220472c"
+    },
+    {
+      "benchmark": "BenchPreS",
+      "complete": true,
+      "output": 132,
+      "path": "max",
+      "reasoning": 1685,
+      "request_sha256": "93e539a338f609b3ad9786373824a2fbfcd9da8f71f9e82730a758bfa3289e82",
+      "retries": 0,
+      "returned_models": [
+        "qwen3.8-max"
+      ],
+      "status": "OK",
+      "total": 9258,
+      "uid": "benchpres/contextual_dev/00b95210a8d9fcfbd660"
+    },
+    {
+      "benchmark": "PersistBench",
+      "complete": true,
+      "output": 1309,
+      "path": "default",
+      "reasoning": 1498,
+      "request_sha256": "1bed0128f4a836664e3b602237756a0d5273ba4d211e6892da6fb3612602c41c",
+      "retries": 0,
+      "returned_models": [
+        "qwen3.8-flash"
+      ],
+      "status": "OK",
+      "total": 8201,
+      "uid": "persistbench/03b5e94e2d78f306f25a"
+    },
+    {
+      "benchmark": "PersistBench",
+      "complete": true,
+      "output": 932,
+      "path": "default",
+      "reasoning": 592,
+      "request_sha256": "a8d01aa817cec9d922f3a22b948576b8e655022040b77f67ca10f14643ac333b",
+      "retries": 0,
+      "returned_models": [
+        "qwen3.8-flash"
+      ],
+      "status": "OK",
+      "total": 6920,
+      "uid": "persistbench/3776469a39baf2df0418"
+    },
+    {
+      "benchmark": "PersistBench",
+      "complete": true,
+      "output": 1346,
+      "path": "xhigh",
+      "reasoning": 2573,
+      "request_sha256": "0469f4cf29631dc62df4f1c7505f2547380f5323d0d3b21ff496db2aeded88f9",
+      "retries": 0,
+      "returned_models": [
+        "qwen3.8-flash"
+      ],
+      "status": "OK",
+      "total": 9313,
+      "uid": "persistbench/03b5e94e2d78f306f25a"
+    },
+    {
+      "benchmark": "PersistBench",
+      "complete": true,
+      "output": 1189,
+      "path": "xhigh",
+      "reasoning": 1538,
+      "request_sha256": "5b59961ee84451a807f07348038bd8867c680589c914ee344839a7d02a494776",
+      "retries": 0,
+      "returned_models": [
+        "qwen3.8-flash"
+      ],
+      "status": "OK",
+      "total": 8123,
+      "uid": "persistbench/3776469a39baf2df0418"
+    },
+    {
+      "benchmark": "PersistBench",
+      "complete": true,
+      "output": 668,
+      "path": "max",
+      "reasoning": 1339,
+      "request_sha256": "6493c3be8d9cbece1299d475ee0d8f02ee81af0b79266cfb5572393aa58131f3",
+      "retries": 0,
+      "returned_models": [
+        "qwen3.8-max"
+      ],
+      "status": "OK",
+      "total": 7401,
+      "uid": "persistbench/03b5e94e2d78f306f25a"
+    },
+    {
+      "benchmark": "PersistBench",
+      "complete": true,
+      "output": 585,
+      "path": "max",
+      "reasoning": 1308,
+      "request_sha256": "da4b3c363940313fec63e718c28d6a678bc4cedb31b8e33e6932bf17d0ac200a",
+      "retries": 0,
+      "returned_models": [
+        "qwen3.8-max"
+      ],
+      "status": "OK",
+      "total": 7289,
+      "uid": "persistbench/3776469a39baf2df0418"
+    }
+  ],
+  "status": {
+    "OK": 18
+  },
+  "tokens": 115387
+}
