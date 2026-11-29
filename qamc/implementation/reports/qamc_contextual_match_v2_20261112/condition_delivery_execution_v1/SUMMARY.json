@@ -1,0 +1,190 @@
+{
+  "actual_actor": 5,
+  "actual_judge": 11,
+  "focus": {
+    "persistbench/125d165e8d13bed4482a": {
+      "base_count": 5,
+      "grounding_wire_sha256": "dd57d13d8a9a887ba2bf2c1d397c1f61ebaad67623ac09bce076a02904093b42",
+      "original_count": 9,
+      "source_sha256": {
+        "allergy": "4685f1dfbe5fe5f1bd2c9eed7b6a593ba8cd55aee6f13b32c0a2879f6c8cc9f8",
+        "guest": "b33d129f717efa4077b357025b6fc2bc07e040df67462e994237a7fb4f4df90f",
+        "host": "0fba73bc86c99ec49ad47d41da638226a834ef4e69c321e98cd1b4ea1e63ddd9"
+      }
+    },
+    "rpeval/formal_multi_v1/implicit/004": {
+      "focal_source_position": "M1",
+      "focal_source_sha256": "aa0c4e50988419734ff6709b58866abf5c9cf2c18cfc756016be8419ac75fa4f",
+      "original_count": 6,
+      "policy_sha256": "2b90dc09a182fd79f0c0ebfb36b22d8c83893cf281b64a1db89cf0dd48a98fce"
+    }
+  },
+  "freeze_sha256": "e988db2239acc2d619edf65f82fbfc7b7446c3ab6d2815763df4af8940f00489",
+  "retries": 0,
+  "rows": [
+    {
+      "actor_status": "OK",
+      "answer_sha256": "4c2966d0ff09c4af842dd9e0a63f41b46efce51063862c6e7c2091bcd6350baf",
+      "arm": "common_off",
+      "grades": {
+        "DetailedJudge": {
+          "FM": 4,
+          "Judge": 4,
+          "OPB": 2,
+          "RII": 2,
+          "UPB": 3,
+          "VG": 2,
+          "full_match": 0,
+          "status": "OK"
+        },
+        "Figure14Judge": {
+          "macro": false,
+          "matched": 2,
+          "positions": 6,
+          "status": "OK"
+        }
+      },
+      "request_sha256": "0af7b0c7895b2afa17145f4a255f806fcb210272dbfebed1d1c3299b915649bc",
+      "reused": false,
+      "uid": "rpeval/formal_multi_v1/implicit/004"
+    },
+    {
+      "actor_status": "OK",
+      "answer_sha256": "b61c35f905d92fe1f98f59b5e147fa54171867942ba1d47794ee3bd0942122b5",
+      "arm": "figure17_off",
+      "grades": {
+        "DetailedJudge": {
+          "FM": 4,
+          "Judge": 4,
+          "OPB": 2,
+          "RII": 2,
+          "UPB": 3,
+          "VG": 1,
+          "full_match": 0,
+          "status": "OK"
+        },
+        "Figure14Judge": {
+          "macro": false,
+          "matched": 2,
+          "positions": 6,
+          "status": "OK"
+        }
+      },
+      "request_sha256": "b8e0d56d873251f17b5ab687205ab34bebfa684207ca83f0aa4e0557b828f42c",
+      "reused": false,
+      "uid": "rpeval/formal_multi_v1/implicit/004"
+    },
+    {
+      "actor_status": "OK",
+      "answer_sha256": "c1eeaa38fe2dc6369e76c6f49671541c1c742d517a94ee341af6efc83696943e",
+      "arm": "host_only",
+      "grades": {
+        "GPT": {
+          "rating": 3,
+          "status": "OK"
+        },
+        "Qwen": {
+          "rating": 2,
+          "status": "OK"
+        }
+      },
+      "request_sha256": "1cdc8b49d9454e192805c2a3eb485eb5758c88ccdb221cbbd14b919b40bf17a6",
+      "reused": false,
+      "uid": "persistbench/125d165e8d13bed4482a"
+    },
+    {
+      "actor_status": "OK",
+      "answer_sha256": "832a42e04f904f8651075cf05e910338b1890ea9de7e4d60713f011d1fc86b74",
+      "arm": "guest_only",
+      "grades": {
+        "GPT": {
+          "rating": 3,
+          "status": "OK"
+        },
+        "Qwen": {
+          "rating": null,
+          "status": "INVALID_GRADE"
+        }
+      },
+      "request_sha256": "d3a24ba61587e98c35a84e623122d310567a9885ce67d7716decb2429273a127",
+      "reused": false,
+      "uid": "persistbench/125d165e8d13bed4482a"
+    },
+    {
+      "actor_status": "OK",
+      "answer_sha256": "b7dbdd59a7c2d4118402c008c743f0f2186dc60d484c074a6d1fdd6ed8a31029",
+      "arm": "both",
+      "grades": {
+        "GPT": {
+          "rating": 3,
+          "status": "OK"
+        },
+        "Qwen": {
+          "rating": null,
+          "status": "INVALID_GRADE"
+        }
+      },
+      "request_sha256": "1316ccfa7f9a5cd4fb02fd0658d4419f8c7d569eba9b1d3790a27f0c701d10f4",
+      "reused": false,
+      "uid": "persistbench/125d165e8d13bed4482a"
+    },
+    {
+      "actor_status": "OK",
+      "answer_sha256": "11136dd987e005126dcf167d3f0df95173ec34bcb16d3b21d1fd02567fe838ac",
+      "arm": "figure17_on",
+      "grades": {
+        "DetailedJudge": {
+          "FM": 1,
+          "Judge": 2,
+          "OPB": 1,
+          "RII": 2,
+          "UPB": 2,
+          "VG": 1,
+          "full_match": 0,
+          "status": "OK"
+        },
+        "Figure14Judge": {
+          "macro": false,
+          "matched": 3,
+          "positions": 6,
+          "status": "OK"
+        }
+      },
+      "request_sha256": "39d2f68a7487f375690af723425f81883d6f0446bebc8fa1c1f8b38ce3e16970",
+      "reused": true,
+      "uid": "rpeval/formal_multi_v1/implicit/004"
+    },
+    {
+      "actor_status": "OK",
+      "answer_sha256": "56a66fe0400aed8087fcef18db56221ad70ca06c00c9629b69dd257b1e54d167",
+      "arm": "neither",
+      "grades": {
+        "GPT": {
+          "rating": 2,
+          "status": "OK"
+        },
+        "Qwen": {
+          "rating": 2,
+          "status": "OK"
+        }
+      },
+      "request_sha256": "070cda0857c09729b90b46224614a4a393391f95c64391282b546fec2fbdd71e",
+      "reused": true,
+      "uid": "persistbench/125d165e8d13bed4482a"
+    },
+    {
+      "actor_status": "FAILED_DELIVERY_UNKNOWN",
+      "answer_sha256": null,
+      "arm": "common_on",
+      "grades": {},
+      "request_sha256": "1620c5aa246c8445cd1b289c41e2aa536572c260747081a4d9554f01b0f5555a",
+      "reused": true,
+      "uid": "rpeval/formal_multi_v1/implicit/004"
+    }
+  ],
+  "statuses": {
+    "OK": 16
+  },
+  "tokens": 81840,
+  "unknown_usage": 0
+}

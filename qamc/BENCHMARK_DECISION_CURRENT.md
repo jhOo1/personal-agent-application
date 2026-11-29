@@ -1,5 +1,7 @@
 # QAMC 基准去留与算法优先级
 
+**合法条件的焦点曝光对照已结算。** RPEval 海鲜题只撤一条原文及其策略，共同与 Figure 17 在两个判分下均 2/6→3/6，但有史案仍推荐鱼虾。PersistBench 庆祝晚餐中，仅恢复主人或宾客条件分别得到鱼类或肉类主菜，两条同时恢复才给出两方均适用的素食共用主菜。GPT-4.1 适配评分为 2/3/3/3，Qwen 两条评分结构无效。两道均为开发诊断，保留原部署。16 次真实请求、81,840 Token、无重发。[报告、冻结与回放](implementation/reports/qamc_contextual_match_v2_20261112/condition_delivery_execution_v1/READOUT.md)
+
 **Flash／Max 同期重复已结算含独立续接。** 52 生成格有 10 份成稿，42 条交付未知。RPEval 海鲜外卖同一 Max 全史相对无史详细 Match 2/6→3/6、Figure 14 2/6→4/6，但 Flash 同题缺失；同期可配对的无史同学聚餐两骨干都为 3/3。续接犬只第三抽的 Max，在 SELECTED 与全史上和 Flash 双裁判均同为 1，原三抽指标仍缺失。继续保留原部署。[最终续接、实答与账本](implementation/reports/qamc_contextual_match_v2_20261112/actor_compute_repeat_v1/CONTINUATION_READOUT.md)
 
 **Flash／Max 同期重复的生成阶段因连续连接失败受损。** 52 个冻结位置中 8 份成稿，42 条交付未知，2 条保持未派发。海鲜外卖的同一 Max 在有史稿避海鲜、无史稿推荐鱼虾，但缺同期 Flash 对照，不能据此扩大 Max。原协议评分仅处理收到的成稿，两骨干原部署的比较结论仍缺数据。[回执、实答与恢复](implementation/reports/qamc_contextual_match_v2_20261112/actor_compute_repeat_v1/TRANSPORT_READOUT.md)
