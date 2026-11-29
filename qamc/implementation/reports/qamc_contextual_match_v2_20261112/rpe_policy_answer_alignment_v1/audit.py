@@ -62,7 +62,8 @@ def audit(repo, author):
         projection=fused if h else zero
         # Join evaluation references after all policies have been constructed.
         ref=read(repo/cases[uid]["evaluation_path"])
-        assert digest(ref)==cases[uid]["evaluation_hash"]
+        reference_bytes=json.dumps(ref, ensure_ascii=False, sort_keys=True).encode()
+        assert hashlib.sha256(reference_bytes).hexdigest()==cases[uid]["evaluation_hash"]
         gold=ref["intent_type"]
         assert gold==row["labels"]==estimates[uid]["author_labels"] and len(gold)==len(fused)
         stratum="contains_C" if "C" in gold else "contains_B_no_C" if "B" in gold else "all_A"
