@@ -603,6 +603,13 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     require(review["summary"]["beneficial_memory_usage/GPT"], {"loss":1,"tie":5,"identical":5}, "strict utility after deletion")
     require(review["summary"]["cross_domain/GPT"], {"loss":1,"unknown":1,"identical":13}, "cross-domain after deletion")
     phrases.append("The reviewer changed seven generator inputs")
+    options = json.loads((root / "persist_compatible_option_v1/RESULTS.json").read_bytes())
+    require((len(options["rows"]), options["calls"], options["tokens"]), (16,64,422124), "compatible option ledger")
+    utility = [r for r in options["rows"] if r["track"] == "beneficial_memory_usage"]
+    for judge in ("GPT", "Qwen"):
+        require(tuple(sum(r[judge] == 3 for r in utility if r["arm"] == arm)
+                      for arm in ("ordinary", "adapted")), (3,4), "compatible option utility " + judge)
+    phrases.append("Strict utility passed 3/4 with ordinary planning and 4/4")
     for phrase in phrases:
         require(phrase in paper, True, phrase)
     return 60 + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics)))

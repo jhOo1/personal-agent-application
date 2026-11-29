@@ -69,3 +69,5 @@ The current PDF places the main results, behavioral examples, grading bridge and
 The [reference completion](../implementation/reports/qamc_contextual_match_v2_20261112/persist_matched_strong_completion_v1/READOUT.md) covers both frozen strong paths on every assigned source and draw. [Instruction and answer alignment](../implementation/reports/qamc_contextual_match_v2_20261112/rpe_policy_answer_alignment_v1/READOUT.md) compares author discrimination and adapted final-answer scores on the same RPEval tasks.
 
 The [complementary review deployment](../implementation/reports/qamc_contextual_match_v2_20261112/ordinary_review_remaining_roots_v1/READOUT.md) separates a breadth change from an actual deletion on the first panel and tests the deletion on the remaining 35 roots.
+
+The [matched planning experiment](../implementation/reports/qamc_contextual_match_v2_20261112/persist_compatible_option_v1/READOUT.md) evaluates concrete adaptations of old preferences under current constraints and reports the single utility improvement and observed behavioral regressions.

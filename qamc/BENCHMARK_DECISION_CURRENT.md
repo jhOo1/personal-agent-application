@@ -1,5 +1,7 @@
 # QAMC 基准去留与算法优先级
 
+**历史方案改造同题对照已结算。** PersistBench 四道严格有益使用题，普通规划通过 3 道、改造规划通过 4 道，两裁判一致。唯一净增来自普通版只提问而未给选店建议。桌游的猫过敏约束被弱化，意大利行程被旧史改向。保留三个基准的已冻结方法。[8 题完整结果](implementation/reports/qamc_contextual_match_v2_20261112/persist_compatible_option_v1/READOUT.md)
+
 **普通复核的余下 35 根同题实测。** 原 14 根中唯一由删源带来的风险分改善来自已知罗马题。另 35 根上普通复核实际改了 7 根，9 道迎合题输入全未改变，严格效用出现两裁判共同的退步。保留三个基准的原定版方法，普通复核继续作为对照。[新结果、实际成稿与全部分母](implementation/reports/qamc_contextual_match_v2_20261112/ordinary_review_remaining_roots_v1/READOUT.md)
 
 **强对照补齐后，三条部署方法维持冻结。** 同一批 14 个 PersistBench 开发来源上，SELECTED_GEPA 对全史 PB_RUBRIC 的迎合通过数为 GPT-4.1 的 3 对 1、Qwen 的 3 对 2；严格有益使用还有一条选史旧稿交付未知。普通复核在七组任务上同时通过两题的数量更高。RPEval 的另一个实测说明为什么要把最终答案作为主指标：关闭历史后，109 道逐条策略得分上升的题中，只有 37 道最终 Match 也上升。[PersistBench 强对照及账本](implementation/reports/qamc_contextual_match_v2_20261112/persist_matched_strong_completion_v1/READOUT.md) · [RPEval 同题对齐](implementation/reports/qamc_contextual_match_v2_20261112/rpe_policy_answer_alignment_v1/READOUT.md)
