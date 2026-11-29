@@ -667,6 +667,13 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     require(trial["accounting"]["status"], {"OK":182,"FAILED_DELIVERY_UNKNOWN":1}, "choice-only ledger")
     phrases.append("On 23 jointly scored tasks with 121 positions")
     phrases.append("Match of 54, 55, 54 and 49")
+    rewrite = json.loads((root / "rpe_free_history_counterfactual_v1/SUMMARY.json").read_text())
+    for track, expected in (("detail", (68, 74, 57)), ("figure", (54, 41, 49))):
+        totals = rewrite["joint"][track]["totals"]
+        require(tuple(totals[k] for k in ("tasks", "positions", "baseline/match", "task_only/match", "history/match")),
+                (23, 121, *expected), f"same-contract free rewrite {track}")
+    require(rewrite["accounting"]["status"], {"OK":51}, "same-contract free rewrite ledger")
+    phrases.append("this task-only rewrite scores 74 of 121 under the detailed rubric and 41 under Figure~14")
     for phrase in phrases:
         require(phrase in paper, True, phrase)
     return 60 + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics)))
