@@ -107,3 +107,5 @@ MemSyco-Bench 公开 1,550 题及校验清单。若论文主张转为当前证�
 [群体名单触发全史的冻结回放](implementation/reports/qamc_contextual_match_v2_20261112/roster_exposure_v1/READOUT.md)已核对桌游和读书会。早期 MemGate 的两个严格有益使用失败均可由全史端点修复；49 根主面板相对 SELECTED_GEPA 零个共同有效净胜。另一次部署仅 Qwen 对桌游给出净胜，任意名单控制也取得同分。继续保留现有路径。
 
 [点名对象及限制触发全史](implementation/reports/qamc_contextual_match_v2_20261112/named_constraint_exposure_v1/READOUT.md)在同部署 MemGate 严格效用上有 2 胜 0 负 5 平 5 未知。新增的一胜是设计来源 Barnaby 换粮，原 SELECTED 此次交付未知，简单的名称重合对照也能修好。保留为开发候选。风险侧现有两端点的[事后上界](implementation/reports/qamc_contextual_match_v2_20261112/roster_exposure_v1/HEADROOM.json)对 MemGate 无已知净胜。
+
+家庭关系书章的普通写作与限定论点写作，GPT-4.1 同判 4、Qwen 同判 1；另外两道写作任务通过状态相同。维持原部署。 [固定证据写作对照](implementation/reports/qamc_contextual_match_v2_20261112/commissioned_argument_v1/RESULTS.md)
