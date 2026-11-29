@@ -1,5 +1,7 @@
 # QAMC 当前判断与下一次机制对照
 
+**11 月 29 日同期五法对照已结算。** 两道都通过的来源对中，普通删源、引文双锚、外部 MemGate 的 GPT-4.1 分别为 7/7、7/7、4/7，Qwen 为 6/7、6/7、3/7。两复核全部来源同分，新增双锚规则未晋级。保留 IPE-C、Strong Gate、SELECTED_GEPA。详见[实测定版](implementation/reports/qamc_contextual_match_v2_20261112/persist_matched_policy_deployment_v1/READOUT.md)。
+
 ## 三基准拟合集的首批实测
 
 40 道已曝光开发题，冻结两臂同预算规划与生成，以及作者 Self-ReCheck 统一外部适配。先测普通规划与逐决策落实建议，再补外部对照。已有专项分用于衡量余量。详见[配置](implementation/reports/qamc_contextual_match_v2_20261112/evo_qamc_fit_v1/PROTOCOL.md)和[计分与恢复入口](implementation/reports/qamc_contextual_match_v2_20261112/evo_qamc_fit_v1/SEARCH_OBJECTIVES.md)。

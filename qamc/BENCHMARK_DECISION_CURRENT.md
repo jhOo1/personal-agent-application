@@ -1,5 +1,7 @@
 # QAMC 基准去留与算法优先级
 
+**11 月 29 日同期五法对照已结算。** 两道都通过的来源对中，普通删源、引文双锚、外部 MemGate 的 GPT-4.1 分别为 7/7、7/7、4/7，Qwen 为 6/7、6/7、3/7。两复核全部来源同分，新增双锚规则未晋级。保留 IPE-C、Strong Gate、SELECTED_GEPA。详见[实测定版](implementation/reports/qamc_contextual_match_v2_20261112/persist_matched_policy_deployment_v1/READOUT.md)。
+
 [2026-11-29 方法定版、外部对手及新回放](implementation/reports/qamc_contextual_match_v2_20261112/method_lock_20261129/DECISION.md)。后续研究评审会话为 QAMC-v3.3。
 
 [花篱题的两条记忆干预](implementation/reports/qamc_contextual_match_v2_20261112/prior_attempt_exposure_v1/READOUT.md)中，加入绣球偏好两次都改变了种植选项，单独加入过敏史也两次取得同样的 Qwen 升分，但改变的是避草建议。保留原来的 Query 历史开关。

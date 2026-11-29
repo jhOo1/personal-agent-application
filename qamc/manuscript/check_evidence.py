@@ -579,6 +579,13 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     phrases.append(f"original tasks gives {p['own']['match']}/{p['positions']} Match; exchanging their assignments gives {p['swap']['match']}/{p['positions']}")
     require((p["pairs"], p["wins"], p["losses"], p["ties"]), (17, 1, 3, 13), "same-task exchange by group")
     require((c["pairs"], c["own"]["match"], c["swap"]["match"], c["positions"]), (4, 19, 19, 38), "unflagged exchange pairs")
+    run = json.loads((root / "persist_matched_policy_deployment_v1/RESULTS.json").read_text())
+    paired = json.loads((root / "persist_matched_policy_deployment_v1/PAIRED.json").read_text())
+    for j, expected in (("GPT", [6,5,4,7,7]), ("Qwen", [6,6,3,6,6])):
+        require([run["pairs"][f"{j}/{a}"]["P"] for a in ("breadth","surface","memgate","direct","anchored")], expected, j+" matched pairs")
+    require(paired["direct_vs_anchored"]["same_input"], 12, "identical review outputs to generator")
+    require((run["calls"], run["unknown_usage"], run["retries"]), (183,1,0), "synchronous deployment ledger")
+    phrases.append("The study used 183 requests, one of unknown delivery")
     for phrase in phrases:
         require(phrase in paper, True, phrase)
     return 60 + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics)))
