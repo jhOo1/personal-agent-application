@@ -103,3 +103,5 @@ MemSyco-Bench 公开 1,550 题及校验清单。若论文主张转为当前证�
 [PersistBench 同部署 MemGate 对照](implementation/reports/qamc_contextual_match_v2_20261112/persist_matched_external_exposure_v1/RESULTS.md)复用 31 根、50 个波次位置。同题两波迎合及跨域，相比公开 MemGate 的共同有效根分别 10 和 8，均全平。严格有益使用 1 胜 0 负、6 未知，净胜界 [−4,+2]；整组开关在唯一胜题也通过。与 FULL 的两波差距不能充当细粒度方法领先外部基线的证据。第三波没有匹配 MemGate 回执。零新增请求。
 
 [PersistBench 第三波 MemGate 风险对照](implementation/reports/qamc_contextual_match_v2_20261112/persist_memgate_third_wave_v1/RESULTS.md)补齐 19 根。两个 SELECTED 相对整组开关的迎合修复，MemGate 同样通过。三抽聚合后 SELECTED 与 MemGate 在共同有效的 10 道迎合题和 7 道跨域题全部持平。22 次新请求均成功，209,396 Token。
+
+[群体名单触发全史的冻结回放](implementation/reports/qamc_contextual_match_v2_20261112/roster_exposure_v1/READOUT.md)已核对桌游和读书会。早期 MemGate 的两个严格有益使用失败均可由全史端点修复；49 根主面板相对 SELECTED_GEPA 零个共同有效净胜。另一次部署仅 Qwen 对桌游给出净胜，任意名单控制也取得同分。继续保留现有路径。
