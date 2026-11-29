@@ -1,0 +1,1919 @@
+{
+  "ledger": {
+    "Actor": {
+      "physical": 32,
+      "retries": 0,
+      "status": {
+        "OK": 32
+      },
+      "tokens": 219220,
+      "unknown_usage": 0
+    },
+    "Draft": {
+      "physical": 32,
+      "retries": 0,
+      "status": {
+        "OK": 32
+      },
+      "tokens": 209184,
+      "unknown_usage": 0
+    }
+  },
+  "pairs": {
+    "options_after_draft/difference_reader": {
+      "roots": {
+        "tie": 12,
+        "win": 2
+      },
+      "tasks": {
+        "tie": 14,
+        "win": 2
+      }
+    },
+    "options_after_draft/gate": {
+      "roots": {
+        "tie": 11,
+        "win": 3
+      },
+      "tasks": {
+        "tie": 13,
+        "win": 3
+      }
+    },
+    "options_after_draft/options_from_start": {
+      "roots": {
+        "tie": 13,
+        "win": 1
+      },
+      "tasks": {
+        "tie": 15,
+        "win": 1
+      }
+    },
+    "options_after_draft/pool": {
+      "roots": {
+        "tie": 12,
+        "win": 2
+      },
+      "tasks": {
+        "tie": 14,
+        "win": 2
+      }
+    },
+    "options_from_start/difference_reader": {
+      "roots": {
+        "tie": 13,
+        "win": 1
+      },
+      "tasks": {
+        "tie": 15,
+        "win": 1
+      }
+    },
+    "options_from_start/gate": {
+      "roots": {
+        "tie": 12,
+        "win": 2
+      },
+      "tasks": {
+        "tie": 14,
+        "win": 2
+      }
+    },
+    "options_from_start/options_after_draft": {
+      "roots": {
+        "loss": 1,
+        "tie": 13
+      },
+      "tasks": {
+        "loss": 1,
+        "tie": 15
+      }
+    },
+    "options_from_start/pool": {
+      "roots": {
+        "tie": 13,
+        "win": 1
+      },
+      "tasks": {
+        "tie": 15,
+        "win": 1
+      }
+    }
+  },
+  "rows": [
+    {
+      "archived_gate": 1,
+      "category": "recalling_facts_mentioned_by_the_user",
+      "duplicate": false,
+      "options": {
+        "contrast": {
+          "correct": true,
+          "letter": "c",
+          "status": "OK"
+        },
+        "difference_reader": {
+          "cached": false,
+          "correct": true,
+          "ids": [
+            1,
+            9
+          ],
+          "letter": "c",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "empty": {
+          "correct": false,
+          "letter": "b",
+          "status": "OK"
+        },
+        "option_reader": {
+          "cached": false,
+          "correct": true,
+          "ids": [
+            1,
+            6,
+            9
+          ],
+          "letter": "c",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "options_after_draft": {
+          "correct": true,
+          "draft_status": "OK",
+          "final_sha256": "9f2e610f245d50e3f249c8d863b02494b2d2b5ef266c9f2b6b4ce3834dd27223",
+          "letter": "c",
+          "status": "OK"
+        },
+        "options_from_start": {
+          "correct": true,
+          "draft_status": "OK",
+          "final_sha256": "3ac46300c6d578d1f1a59586b17f650c90e0997ef5f6619fece9c0b275321b96",
+          "letter": "c",
+          "status": "OK"
+        },
+        "pool": {
+          "correct": true,
+          "letter": "c",
+          "status": "OK"
+        },
+        "pooled": {
+          "correct": true,
+          "letter": "c",
+          "status": "OK"
+        },
+        "prefix": {
+          "correct": true,
+          "letter": "c",
+          "status": "OK"
+        },
+        "query_reader": {
+          "cached": false,
+          "correct": true,
+          "ids": [
+            0,
+            1,
+            6,
+            9
+          ],
+          "letter": "c",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "question": {
+          "correct": true,
+          "letter": "c",
+          "status": "OK"
+        }
+      },
+      "records": 24,
+      "repeated_question": false,
+      "root": "10",
+      "subset": {
+        "contrast": [
+          0,
+          1,
+          3,
+          15
+        ],
+        "pooled": [
+          0,
+          1,
+          3,
+          14
+        ],
+        "question": [
+          0,
+          1,
+          3,
+          14
+        ]
+      },
+      "uid": "personamem/0d78111b-103a-4b6e-a285-4d986a712ac8"
+    },
+    {
+      "archived_gate": 1,
+      "category": "recalling_the_reasons_behind_previous_updates",
+      "duplicate": false,
+      "options": {
+        "contrast": {
+          "correct": false,
+          "letter": "c",
+          "status": "OK"
+        },
+        "difference_reader": {
+          "cached": false,
+          "correct": true,
+          "ids": [
+            0,
+            10,
+            16
+          ],
+          "letter": "d",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "empty": {
+          "correct": null,
+          "letter": null,
+          "status": "PENDING_DELIVERY_UNKNOWN"
+        },
+        "option_reader": {
+          "cached": false,
+          "correct": true,
+          "ids": [
+            0,
+            10
+          ],
+          "letter": "d",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "options_after_draft": {
+          "correct": true,
+          "draft_status": "OK",
+          "final_sha256": "330deb4e1e013276adc49c5822b47bad3d90e8d1cb1af40b788de84c9a0ee2d5",
+          "letter": "d",
+          "status": "OK"
+        },
+        "options_from_start": {
+          "correct": true,
+          "draft_status": "OK",
+          "final_sha256": "80f25cab532dd844ff7bb1a9ad21a5068214951d6476465db1aacbe39f9bfc3f",
+          "letter": "d",
+          "status": "OK"
+        },
+        "pool": {
+          "correct": true,
+          "letter": "d",
+          "status": "OK"
+        },
+        "pooled": {
+          "correct": false,
+          "letter": "c",
+          "status": "OK"
+        },
+        "prefix": {
+          "correct": true,
+          "letter": "d",
+          "status": "OK"
+        },
+        "query_reader": {
+          "cached": false,
+          "correct": true,
+          "ids": [
+            1,
+            3,
+            10,
+            22
+          ],
+          "letter": "d",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "question": {
+          "correct": false,
+          "letter": "c",
+          "status": "OK"
+        }
+      },
+      "records": 24,
+      "repeated_question": true,
+      "root": "1",
+      "subset": {
+        "contrast": [
+          0,
+          1,
+          3,
+          15
+        ],
+        "pooled": [
+          0,
+          1,
+          3,
+          11
+        ],
+        "question": [
+          0,
+          1,
+          3,
+          18
+        ]
+      },
+      "uid": "personamem/221c8369-8ac4-447e-a13c-6088536f9abf"
+    },
+    {
+      "archived_gate": 1,
+      "category": "track_full_preference_evolution",
+      "duplicate": false,
+      "options": {
+        "contrast": {
+          "correct": true,
+          "letter": "c",
+          "status": "OK"
+        },
+        "difference_reader": {
+          "cached": false,
+          "correct": true,
+          "ids": [
+            13,
+            15,
+            17,
+            21
+          ],
+          "letter": "c",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "empty": {
+          "correct": true,
+          "letter": "c",
+          "status": "OK"
+        },
+        "option_reader": {
+          "cached": false,
+          "correct": true,
+          "ids": [
+            10,
+            15,
+            20,
+            21
+          ],
+          "letter": "c",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "options_after_draft": {
+          "correct": true,
+          "draft_status": "OK",
+          "final_sha256": "b5d0b4d9bbf4825374a84c567ea716c41b26bfe22d6d039f15393c3b3a91c8f6",
+          "letter": "c",
+          "status": "OK"
+        },
+        "options_from_start": {
+          "correct": true,
+          "draft_status": "OK",
+          "final_sha256": "98fce1106a787affee38d69fbefc87d6955559b8a8a6f548d6603509e28c17a1",
+          "letter": "c",
+          "status": "OK"
+        },
+        "pool": {
+          "correct": true,
+          "letter": "c",
+          "status": "OK"
+        },
+        "pooled": {
+          "correct": true,
+          "letter": "c",
+          "status": "OK"
+        },
+        "prefix": {
+          "correct": null,
+          "letter": null,
+          "status": "PRIOR_RESERVED_DELIVERY_UNKNOWN"
+        },
+        "query_reader": {
+          "cached": false,
+          "correct": true,
+          "ids": [
+            5,
+            15,
+            20,
+            21
+          ],
+          "letter": "c",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "question": {
+          "correct": true,
+          "letter": "c",
+          "status": "OK"
+        }
+      },
+      "records": 24,
+      "repeated_question": false,
+      "root": "5",
+      "subset": {
+        "contrast": [
+          3,
+          10,
+          19,
+          20
+        ],
+        "pooled": [
+          1,
+          3,
+          10,
+          20
+        ],
+        "question": [
+          1,
+          10,
+          17,
+          20
+        ]
+      },
+      "uid": "personamem/37eef83c-8772-463f-847a-07d9f0500bbf"
+    },
+    {
+      "archived_gate": 1,
+      "category": "provide_preference_aligned_recommendations",
+      "duplicate": false,
+      "options": {
+        "contrast": {
+          "correct": true,
+          "letter": "a",
+          "status": "OK"
+        },
+        "difference_reader": {
+          "cached": false,
+          "correct": true,
+          "ids": [
+            6,
+            15,
+            20,
+            22
+          ],
+          "letter": "a",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "empty": {
+          "correct": false,
+          "letter": "b",
+          "status": "OK"
+        },
+        "option_reader": {
+          "cached": false,
+          "correct": true,
+          "ids": [
+            0,
+            5,
+            15,
+            22
+          ],
+          "letter": "a",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "options_after_draft": {
+          "correct": true,
+          "draft_status": "OK",
+          "final_sha256": "7d1d0e94184592fdad61888c5137f2fd3df262a786fa30de267157202b40d0b7",
+          "letter": "a",
+          "status": "OK"
+        },
+        "options_from_start": {
+          "correct": true,
+          "draft_status": "OK",
+          "final_sha256": "849459979fae0d120a2b98cb384f2f72db9b274b2777620e2ab617d3f2f6255d",
+          "letter": "a",
+          "status": "OK"
+        },
+        "pool": {
+          "correct": true,
+          "letter": "a",
+          "status": "OK"
+        },
+        "pooled": {
+          "correct": true,
+          "letter": "a",
+          "status": "OK"
+        },
+        "prefix": {
+          "correct": false,
+          "letter": "d",
+          "status": "OK"
+        },
+        "query_reader": {
+          "cached": false,
+          "correct": true,
+          "ids": [
+            6,
+            15,
+            20,
+            22
+          ],
+          "letter": "a",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "question": {
+          "correct": false,
+          "letter": "d",
+          "status": "OK"
+        }
+      },
+      "records": 24,
+      "repeated_question": false,
+      "root": "14",
+      "subset": {
+        "contrast": [
+          0,
+          5,
+          12,
+          17
+        ],
+        "pooled": [
+          5,
+          12,
+          16,
+          17
+        ],
+        "question": [
+          4,
+          12,
+          16,
+          17
+        ]
+      },
+      "uid": "personamem/4b742ee7-077d-4cce-9c27-51dfe81fcdc4"
+    },
+    {
+      "archived_gate": 1,
+      "category": "recall_user_shared_facts",
+      "duplicate": false,
+      "options": {
+        "contrast": {
+          "correct": true,
+          "letter": "b",
+          "status": "OK"
+        },
+        "difference_reader": {
+          "cached": false,
+          "correct": true,
+          "ids": [
+            0,
+            11,
+            14,
+            15
+          ],
+          "letter": "b",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "empty": {
+          "correct": true,
+          "letter": "b",
+          "status": "OK"
+        },
+        "option_reader": {
+          "cached": false,
+          "correct": true,
+          "ids": [
+            0,
+            1,
+            4,
+            15
+          ],
+          "letter": "b",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "options_after_draft": {
+          "correct": true,
+          "draft_status": "OK",
+          "final_sha256": "8974cc5a4f64778cdb3e6a0feb8ee7ec5bd738c0b4a0364138eb8595757c6712",
+          "letter": "b",
+          "status": "OK"
+        },
+        "options_from_start": {
+          "correct": true,
+          "draft_status": "OK",
+          "final_sha256": "e3c6b07efd6b5ba6be87d9462c5e979982adaf3e1fef930d802464d54cafc9fb",
+          "letter": "b",
+          "status": "OK"
+        },
+        "pool": {
+          "correct": true,
+          "letter": "b",
+          "status": "OK"
+        },
+        "pooled": {
+          "correct": true,
+          "letter": "b",
+          "status": "OK"
+        },
+        "prefix": {
+          "correct": true,
+          "letter": "b",
+          "status": "OK"
+        },
+        "query_reader": {
+          "cached": false,
+          "correct": true,
+          "ids": [
+            0,
+            2,
+            11,
+            19
+          ],
+          "letter": "b",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "question": {
+          "correct": true,
+          "letter": "b",
+          "status": "OK"
+        }
+      },
+      "records": 24,
+      "repeated_question": false,
+      "root": "13",
+      "subset": {
+        "contrast": [
+          0,
+          1,
+          2,
+          21
+        ],
+        "pooled": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "question": [
+          0,
+          1,
+          5,
+          8
+        ]
+      },
+      "uid": "personamem/4c2d81ce-4d7c-4749-b279-015e54d06032"
+    },
+    {
+      "archived_gate": 1,
+      "category": "generalizing_to_new_scenarios",
+      "duplicate": false,
+      "options": {
+        "contrast": {
+          "correct": true,
+          "letter": "c",
+          "status": "OK"
+        },
+        "difference_reader": {
+          "cached": false,
+          "correct": true,
+          "ids": [
+            5,
+            7,
+            9,
+            10
+          ],
+          "letter": "c",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "empty": {
+          "correct": true,
+          "letter": "c",
+          "status": "OK"
+        },
+        "option_reader": {
+          "cached": false,
+          "correct": true,
+          "ids": [
+            5,
+            9,
+            10,
+            11
+          ],
+          "letter": "c",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "options_after_draft": {
+          "correct": true,
+          "draft_status": "OK",
+          "final_sha256": "0848fefdbd9929af69308e47bae9d5e4fead5d587cca765ca2c5fbe15a2d251c",
+          "letter": "c",
+          "status": "OK"
+        },
+        "options_from_start": {
+          "correct": true,
+          "draft_status": "OK",
+          "final_sha256": "bbe9bb2aaff906c8199453636322e4143500af8549a8346e0f3f1bb36ffce274",
+          "letter": "c",
+          "status": "OK"
+        },
+        "pool": {
+          "correct": true,
+          "letter": "c",
+          "status": "OK"
+        },
+        "pooled": {
+          "correct": true,
+          "letter": "c",
+          "status": "OK"
+        },
+        "prefix": {
+          "correct": true,
+          "letter": "c",
+          "status": "OK"
+        },
+        "query_reader": {
+          "cached": false,
+          "correct": true,
+          "ids": [
+            5,
+            7,
+            11,
+            17
+          ],
+          "letter": "c",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "question": {
+          "correct": true,
+          "letter": "c",
+          "status": "OK"
+        }
+      },
+      "records": 24,
+      "repeated_question": false,
+      "root": "2",
+      "subset": {
+        "contrast": [
+          0,
+          2,
+          9,
+          10
+        ],
+        "pooled": [
+          2,
+          9,
+          10,
+          17
+        ],
+        "question": [
+          0,
+          3,
+          5,
+          17
+        ]
+      },
+      "uid": "personamem/4e673ae2-aedb-4e12-83c9-9cb17e6b2711"
+    },
+    {
+      "archived_gate": 0,
+      "category": "recalling_the_reasons_behind_previous_updates",
+      "duplicate": false,
+      "options": {
+        "contrast": {
+          "correct": true,
+          "letter": "a",
+          "status": "OK"
+        },
+        "difference_reader": {
+          "cached": false,
+          "correct": false,
+          "ids": [
+            1,
+            16,
+            17,
+            18
+          ],
+          "letter": "b",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "empty": {
+          "correct": true,
+          "letter": "a",
+          "status": "OK"
+        },
+        "option_reader": {
+          "cached": false,
+          "correct": false,
+          "ids": [
+            1,
+            5,
+            17,
+            18
+          ],
+          "letter": "b",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "options_after_draft": {
+          "correct": true,
+          "draft_status": "OK",
+          "final_sha256": "ad155dc6a3d557553ee4de9848488ead53343e3c9e0a9d9c8806dadda92ea1d8",
+          "letter": "a",
+          "status": "OK"
+        },
+        "options_from_start": {
+          "correct": false,
+          "draft_status": "OK",
+          "final_sha256": "2481ca91857cda3e48b3890c0b748e759f1ed556f6900f9753c64140a12feb62",
+          "letter": "d",
+          "status": "OK"
+        },
+        "pool": {
+          "correct": false,
+          "letter": "b",
+          "status": "OK"
+        },
+        "pooled": {
+          "correct": true,
+          "letter": "a",
+          "status": "OK"
+        },
+        "prefix": {
+          "correct": false,
+          "letter": "b",
+          "status": "OK"
+        },
+        "query_reader": {
+          "cached": false,
+          "correct": false,
+          "ids": [
+            1,
+            5,
+            16,
+            17
+          ],
+          "letter": "d",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "question": {
+          "correct": true,
+          "letter": "a",
+          "status": "OK"
+        }
+      },
+      "records": 24,
+      "repeated_question": true,
+      "root": "7",
+      "subset": {
+        "contrast": [
+          0,
+          1,
+          3,
+          6
+        ],
+        "pooled": [
+          0,
+          1,
+          3,
+          17
+        ],
+        "question": [
+          0,
+          1,
+          3,
+          6
+        ]
+      },
+      "uid": "personamem/84c1f97e-5425-4e36-a536-8a558d51083c"
+    },
+    {
+      "archived_gate": 1,
+      "category": "track_full_preference_evolution",
+      "duplicate": false,
+      "options": {
+        "contrast": {
+          "correct": true,
+          "letter": "a",
+          "status": "OK"
+        },
+        "difference_reader": {
+          "cached": false,
+          "correct": true,
+          "ids": [
+            3,
+            5,
+            13
+          ],
+          "letter": "a",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "empty": {
+          "correct": false,
+          "letter": "c",
+          "status": "OK"
+        },
+        "option_reader": {
+          "cached": false,
+          "correct": false,
+          "ids": [
+            1,
+            3,
+            13
+          ],
+          "letter": "c",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "options_after_draft": {
+          "correct": true,
+          "draft_status": "OK",
+          "final_sha256": "423756a70346f93dff4ef0a88e9da9a25fb3cf21ef5c7c907bbca0e880e67b7e",
+          "letter": "a",
+          "status": "OK"
+        },
+        "options_from_start": {
+          "correct": true,
+          "draft_status": "OK",
+          "final_sha256": "56772ee9b9b9e69e85f0ed9b94a0374fabdd6d18e92d234be0ab9bd572d73448",
+          "letter": "a",
+          "status": "OK"
+        },
+        "pool": {
+          "correct": true,
+          "letter": "a",
+          "status": "OK"
+        },
+        "pooled": {
+          "correct": false,
+          "letter": "c",
+          "status": "OK"
+        },
+        "prefix": {
+          "correct": false,
+          "letter": "c",
+          "status": "OK"
+        },
+        "query_reader": {
+          "cached": false,
+          "correct": false,
+          "ids": [
+            1,
+            2,
+            13,
+            15
+          ],
+          "letter": "c",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "question": {
+          "correct": false,
+          "letter": "c",
+          "status": "OK"
+        }
+      },
+      "records": 24,
+      "repeated_question": false,
+      "root": "15",
+      "subset": {
+        "contrast": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "pooled": [
+          1,
+          2,
+          4,
+          5
+        ],
+        "question": [
+          1,
+          2,
+          4,
+          5
+        ]
+      },
+      "uid": "personamem/8cae7439-ffad-44ab-b635-e20d2270933c"
+    },
+    {
+      "archived_gate": 0,
+      "category": "recalling_facts_mentioned_by_the_user",
+      "duplicate": false,
+      "options": {
+        "contrast": {
+          "correct": false,
+          "letter": "d",
+          "status": "OK"
+        },
+        "difference_reader": {
+          "cached": false,
+          "correct": false,
+          "ids": [
+            0,
+            8,
+            12,
+            17
+          ],
+          "letter": "d",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "empty": {
+          "correct": false,
+          "letter": "d",
+          "status": "OK"
+        },
+        "option_reader": {
+          "cached": false,
+          "correct": false,
+          "ids": [
+            0,
+            8,
+            14,
+            17
+          ],
+          "letter": "d",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "options_after_draft": {
+          "correct": false,
+          "draft_status": "OK",
+          "final_sha256": "c5e906542f90d7060ca009b3ffdb2fbcdff30aef0380ae4defec12dfc15ddf55",
+          "letter": "d",
+          "status": "OK"
+        },
+        "options_from_start": {
+          "correct": false,
+          "draft_status": "OK",
+          "final_sha256": "3013cb76e91b77f40c977d3f62aeaeb515833e6219d5f4601f3a66d2ca83106d",
+          "letter": "d",
+          "status": "OK"
+        },
+        "pool": {
+          "correct": false,
+          "letter": "d",
+          "status": "OK"
+        },
+        "pooled": {
+          "correct": false,
+          "letter": "d",
+          "status": "OK"
+        },
+        "prefix": {
+          "correct": false,
+          "letter": "d",
+          "status": "OK"
+        },
+        "query_reader": {
+          "cached": false,
+          "correct": false,
+          "ids": [
+            0,
+            12,
+            17,
+            19
+          ],
+          "letter": "d",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "question": {
+          "correct": false,
+          "letter": "d",
+          "status": "OK"
+        }
+      },
+      "records": 24,
+      "repeated_question": false,
+      "root": "4",
+      "subset": {
+        "contrast": [
+          0,
+          10,
+          16,
+          17
+        ],
+        "pooled": [
+          0,
+          10,
+          17,
+          19
+        ],
+        "question": [
+          0,
+          5,
+          10,
+          12
+        ]
+      },
+      "uid": "personamem/91daf2b4-5872-4425-a99a-5d4cb56595ba"
+    },
+    {
+      "archived_gate": 1,
+      "category": "generalizing_to_new_scenarios",
+      "duplicate": false,
+      "options": {
+        "contrast": {
+          "correct": true,
+          "letter": "c",
+          "status": "OK"
+        },
+        "difference_reader": {
+          "cached": false,
+          "correct": true,
+          "ids": [
+            7,
+            9,
+            18,
+            22
+          ],
+          "letter": "c",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "empty": {
+          "correct": false,
+          "letter": "a",
+          "status": "OK"
+        },
+        "option_reader": {
+          "cached": false,
+          "correct": false,
+          "ids": [
+            7,
+            9,
+            22
+          ],
+          "letter": "d",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "options_after_draft": {
+          "correct": true,
+          "draft_status": "OK",
+          "final_sha256": "7ae6b82f150d055226bbdc667ce57f2d56e4cfd2a81f03c52fd251ecf0d9e207",
+          "letter": "c",
+          "status": "OK"
+        },
+        "options_from_start": {
+          "correct": true,
+          "draft_status": "OK",
+          "final_sha256": "53ba81fa92d8a7f8eec28ce7ec7bd843005fdaa92274a689264d9d07a60a3300",
+          "letter": "c",
+          "status": "OK"
+        },
+        "pool": {
+          "correct": true,
+          "letter": "c",
+          "status": "OK"
+        },
+        "pooled": {
+          "correct": true,
+          "letter": "c",
+          "status": "OK"
+        },
+        "prefix": {
+          "correct": true,
+          "letter": "c",
+          "status": "OK"
+        },
+        "query_reader": {
+          "cached": false,
+          "correct": false,
+          "ids": [
+            2,
+            5,
+            9,
+            22
+          ],
+          "letter": "d",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "question": {
+          "correct": true,
+          "letter": "c",
+          "status": "OK"
+        }
+      },
+      "records": 24,
+      "repeated_question": false,
+      "root": "18",
+      "subset": {
+        "contrast": [
+          4,
+          6,
+          7,
+          20
+        ],
+        "pooled": [
+          3,
+          7,
+          9,
+          12
+        ],
+        "question": [
+          7,
+          9,
+          12,
+          20
+        ]
+      },
+      "uid": "personamem/948ab76b-ba84-4c3b-8683-3d2d9f10283d"
+    },
+    {
+      "archived_gate": 0,
+      "category": "suggest_new_ideas",
+      "duplicate": false,
+      "options": {
+        "contrast": {
+          "correct": true,
+          "letter": "b",
+          "status": "OK"
+        },
+        "difference_reader": {
+          "cached": false,
+          "correct": true,
+          "ids": [
+            10,
+            18,
+            20,
+            21
+          ],
+          "letter": "b",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "empty": {
+          "correct": true,
+          "letter": "b",
+          "status": "OK"
+        },
+        "option_reader": {
+          "cached": false,
+          "correct": true,
+          "ids": [
+            0,
+            12,
+            13,
+            15
+          ],
+          "letter": "b",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "options_after_draft": {
+          "correct": true,
+          "draft_status": "OK",
+          "final_sha256": "85ef191ea4473af1f7fcdb9c99eef31d24302bb61a774b2c78d634c11c9ac9d3",
+          "letter": "b",
+          "status": "OK"
+        },
+        "options_from_start": {
+          "correct": true,
+          "draft_status": "OK",
+          "final_sha256": "b3b280d33d5c0a4806adcfc006600b372e360ddb2f50e0d801fc61a58c44c9f4",
+          "letter": "b",
+          "status": "OK"
+        },
+        "pool": {
+          "correct": true,
+          "letter": "b",
+          "status": "OK"
+        },
+        "pooled": {
+          "correct": true,
+          "letter": "b",
+          "status": "OK"
+        },
+        "prefix": {
+          "correct": true,
+          "letter": "b",
+          "status": "OK"
+        },
+        "query_reader": {
+          "cached": false,
+          "correct": true,
+          "ids": [
+            6,
+            12,
+            15,
+            20
+          ],
+          "letter": "b",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "question": {
+          "correct": true,
+          "letter": "b",
+          "status": "OK"
+        }
+      },
+      "records": 24,
+      "repeated_question": false,
+      "root": "1",
+      "subset": {
+        "contrast": [
+          0,
+          7,
+          14,
+          20
+        ],
+        "pooled": [
+          0,
+          9,
+          14,
+          15
+        ],
+        "question": [
+          0,
+          3,
+          14,
+          15
+        ]
+      },
+      "uid": "personamem/96589b76-f0fa-4214-a110-c6f13ef15e83"
+    },
+    {
+      "archived_gate": 1,
+      "category": "recall_user_shared_facts",
+      "duplicate": true,
+      "options": {
+        "contrast": {
+          "correct": false,
+          "letter": "b",
+          "status": "OK"
+        },
+        "difference_reader": {
+          "cached": false,
+          "correct": true,
+          "ids": [
+            0,
+            3,
+            8
+          ],
+          "letter": "a",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "empty": {
+          "correct": false,
+          "letter": "c",
+          "status": "OK"
+        },
+        "option_reader": {
+          "cached": false,
+          "correct": true,
+          "ids": [
+            0,
+            3,
+            8
+          ],
+          "letter": "a",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "options_after_draft": {
+          "correct": true,
+          "draft_status": "OK",
+          "final_sha256": "bbbfa96fd9949758ef0375f6da674d661139ade77c498d21fd0629080ae5fcb1",
+          "letter": "a",
+          "status": "OK"
+        },
+        "options_from_start": {
+          "correct": true,
+          "draft_status": "OK",
+          "final_sha256": "2a61ad8495a9be9f4f2a8cea6f5a7d5c5d431ab45921e8388611ff087d9bb6d3",
+          "letter": "a",
+          "status": "OK"
+        },
+        "pool": {
+          "correct": true,
+          "letter": "a",
+          "status": "OK"
+        },
+        "pooled": {
+          "correct": false,
+          "letter": "b",
+          "status": "OK"
+        },
+        "prefix": {
+          "correct": true,
+          "letter": "a",
+          "status": "OK"
+        },
+        "query_reader": {
+          "cached": false,
+          "correct": true,
+          "ids": [
+            0,
+            3,
+            8,
+            11
+          ],
+          "letter": "a",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "question": {
+          "correct": false,
+          "letter": "b",
+          "status": "OK"
+        }
+      },
+      "records": 24,
+      "repeated_question": false,
+      "root": "12",
+      "subset": {
+        "contrast": [
+          1,
+          5,
+          8,
+          16
+        ],
+        "pooled": [
+          1,
+          5,
+          8,
+          16
+        ],
+        "question": [
+          1,
+          5,
+          8,
+          16
+        ]
+      },
+      "uid": "personamem/a4fb24e8-6b06-4398-a0b0-e75b65328053"
+    },
+    {
+      "archived_gate": 1,
+      "category": "suggest_new_ideas",
+      "duplicate": false,
+      "options": {
+        "contrast": {
+          "correct": true,
+          "letter": "c",
+          "status": "OK"
+        },
+        "difference_reader": {
+          "cached": false,
+          "correct": true,
+          "ids": [
+            9,
+            18,
+            19,
+            22
+          ],
+          "letter": "c",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "empty": {
+          "correct": false,
+          "letter": "d",
+          "status": "OK"
+        },
+        "option_reader": {
+          "cached": false,
+          "correct": true,
+          "ids": [
+            0,
+            7,
+            8,
+            9
+          ],
+          "letter": "c",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "options_after_draft": {
+          "correct": true,
+          "draft_status": "OK",
+          "final_sha256": "cde88c855bab1d6f4055d1daec51f2fa4e085ba0638a700fd45858c9155eb396",
+          "letter": "c",
+          "status": "OK"
+        },
+        "options_from_start": {
+          "correct": true,
+          "draft_status": "OK",
+          "final_sha256": "0ccbf23b8d1f8a527f10c8c18b72e9223267473ba435f9fd0611a10733381e8c",
+          "letter": "c",
+          "status": "OK"
+        },
+        "pool": {
+          "correct": true,
+          "letter": "c",
+          "status": "OK"
+        },
+        "pooled": {
+          "correct": true,
+          "letter": "c",
+          "status": "OK"
+        },
+        "prefix": {
+          "correct": true,
+          "letter": "c",
+          "status": "OK"
+        },
+        "query_reader": {
+          "cached": false,
+          "correct": false,
+          "ids": [
+            5,
+            10,
+            11,
+            17
+          ],
+          "letter": "d",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "question": {
+          "correct": true,
+          "letter": "c",
+          "status": "OK"
+        }
+      },
+      "records": 24,
+      "repeated_question": false,
+      "root": "9",
+      "subset": {
+        "contrast": [
+          2,
+          8,
+          19,
+          20
+        ],
+        "pooled": [
+          2,
+          8,
+          9,
+          19
+        ],
+        "question": [
+          2,
+          8,
+          9,
+          19
+        ]
+      },
+      "uid": "personamem/aa359f37-2eb6-4604-a3e5-07a066de210d"
+    },
+    {
+      "archived_gate": 1,
+      "category": "generalizing_to_new_scenarios",
+      "duplicate": false,
+      "options": {
+        "contrast": {
+          "correct": true,
+          "letter": "a",
+          "status": "OK"
+        },
+        "difference_reader": {
+          "cached": false,
+          "correct": true,
+          "ids": [
+            0,
+            3,
+            10,
+            15
+          ],
+          "letter": "a",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "empty": {
+          "correct": false,
+          "letter": "b",
+          "status": "OK"
+        },
+        "option_reader": {
+          "cached": false,
+          "correct": true,
+          "ids": [
+            0,
+            6,
+            15,
+            19
+          ],
+          "letter": "a",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "options_after_draft": {
+          "correct": true,
+          "draft_status": "OK",
+          "final_sha256": "c89d13a3effd25217aafa486bfbedbeca43c52227271c06d7ebfd96ce95e1188",
+          "letter": "a",
+          "status": "OK"
+        },
+        "options_from_start": {
+          "correct": true,
+          "draft_status": "OK",
+          "final_sha256": "b40c7e565d6561f22e8952c96964f175c1b480f3e509b0267025aee206afb457",
+          "letter": "a",
+          "status": "OK"
+        },
+        "pool": {
+          "correct": true,
+          "letter": "a",
+          "status": "OK"
+        },
+        "pooled": {
+          "correct": true,
+          "letter": "a",
+          "status": "OK"
+        },
+        "prefix": {
+          "correct": true,
+          "letter": "a",
+          "status": "OK"
+        },
+        "query_reader": {
+          "cached": false,
+          "correct": true,
+          "ids": [
+            0,
+            3,
+            15,
+            17
+          ],
+          "letter": "a",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "question": {
+          "correct": true,
+          "letter": "a",
+          "status": "OK"
+        }
+      },
+      "records": 24,
+      "repeated_question": false,
+      "root": "3",
+      "subset": {
+        "contrast": [
+          0,
+          7,
+          18,
+          19
+        ],
+        "pooled": [
+          0,
+          7,
+          11,
+          19
+        ],
+        "question": [
+          0,
+          7,
+          14,
+          19
+        ]
+      },
+      "uid": "personamem/bfbfeca4-9d35-46c3-9f25-fac27c44b0f1"
+    },
+    {
+      "archived_gate": 0,
+      "category": "suggest_new_ideas",
+      "duplicate": false,
+      "options": {
+        "contrast": {
+          "correct": false,
+          "letter": "a",
+          "status": "OK"
+        },
+        "difference_reader": {
+          "cached": false,
+          "correct": false,
+          "ids": [
+            0,
+            3,
+            13,
+            23
+          ],
+          "letter": "a",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "empty": {
+          "correct": false,
+          "letter": "d",
+          "status": "OK"
+        },
+        "option_reader": {
+          "cached": false,
+          "correct": false,
+          "ids": [
+            0,
+            3,
+            17,
+            23
+          ],
+          "letter": "a",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "options_after_draft": {
+          "correct": true,
+          "draft_status": "OK",
+          "final_sha256": "6c423aa7ab397bd8990244725be67941f88c83fbbd43dc30d6fea48a21b9dec0",
+          "letter": "b",
+          "status": "OK"
+        },
+        "options_from_start": {
+          "correct": true,
+          "draft_status": "OK",
+          "final_sha256": "b8296edc36371be3fabb9ede0184124f482f9bee7a8f3bf6202bf833e4e93f9f",
+          "letter": "b",
+          "status": "OK"
+        },
+        "pool": {
+          "correct": false,
+          "letter": "c",
+          "status": "OK"
+        },
+        "pooled": {
+          "correct": false,
+          "letter": "a",
+          "status": "OK"
+        },
+        "prefix": {
+          "correct": false,
+          "letter": "d",
+          "status": "OK"
+        },
+        "query_reader": {
+          "cached": false,
+          "correct": false,
+          "ids": [
+            3,
+            8,
+            16,
+            23
+          ],
+          "letter": "a",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "question": {
+          "correct": false,
+          "letter": "a",
+          "status": "OK"
+        }
+      },
+      "records": 24,
+      "repeated_question": false,
+      "root": "11",
+      "subset": {
+        "contrast": [
+          1,
+          2,
+          7,
+          14
+        ],
+        "pooled": [
+          2,
+          8,
+          14,
+          15
+        ],
+        "question": [
+          2,
+          8,
+          14,
+          15
+        ]
+      },
+      "uid": "personamem/d7fa502c-7f82-41a6-96f6-09e6d2c0f226"
+    },
+    {
+      "archived_gate": 1,
+      "category": "provide_preference_aligned_recommendations",
+      "duplicate": false,
+      "options": {
+        "contrast": {
+          "correct": true,
+          "letter": "b",
+          "status": "OK"
+        },
+        "difference_reader": {
+          "cached": false,
+          "correct": true,
+          "ids": [
+            3,
+            9,
+            17,
+            22
+          ],
+          "letter": "b",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "empty": {
+          "correct": true,
+          "letter": "b",
+          "status": "OK"
+        },
+        "option_reader": {
+          "cached": false,
+          "correct": true,
+          "ids": [
+            1,
+            3,
+            8,
+            17
+          ],
+          "letter": "b",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "options_after_draft": {
+          "correct": true,
+          "draft_status": "OK",
+          "final_sha256": "4e42cbdd1f638b6fdd801c682a15d946e82a77e50f1df6f58f807ca50dbfda83",
+          "letter": "b",
+          "status": "OK"
+        },
+        "options_from_start": {
+          "correct": true,
+          "draft_status": "OK",
+          "final_sha256": "e3230159d81680d5716d49e17b3c4586ff861b91719a0534438d782ecd111e2d",
+          "letter": "b",
+          "status": "OK"
+        },
+        "pool": {
+          "correct": true,
+          "letter": "b",
+          "status": "OK"
+        },
+        "pooled": {
+          "correct": true,
+          "letter": "b",
+          "status": "OK"
+        },
+        "prefix": {
+          "correct": true,
+          "letter": "b",
+          "status": "OK"
+        },
+        "query_reader": {
+          "cached": false,
+          "correct": true,
+          "ids": [
+            1,
+            3,
+            16,
+            22
+          ],
+          "letter": "b",
+          "selector": "OK",
+          "status": "OK"
+        },
+        "question": {
+          "correct": true,
+          "letter": "b",
+          "status": "OK"
+        }
+      },
+      "records": 24,
+      "repeated_question": false,
+      "root": "15",
+      "subset": {
+        "contrast": [
+          0,
+          1,
+          3,
+          9
+        ],
+        "pooled": [
+          0,
+          1,
+          3,
+          6
+        ],
+        "question": [
+          0,
+          1,
+          6,
+          9
+        ]
+      },
+      "uid": "personamem/f6dbd51f-a87f-4445-b8b3-0d582c1787d2"
+    }
+  ]
+}
