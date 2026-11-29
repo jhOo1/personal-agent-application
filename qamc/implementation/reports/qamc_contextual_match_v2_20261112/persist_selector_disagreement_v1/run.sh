@@ -8,4 +8,7 @@ for name in native_residual_v1 matched_alternative_rpeval_v1 candidate_distribut
     PYTHONPATH="$PYTHONPATH:$b/$name"
 done
 for path in "$b"/*/; do PYTHONPATH="$PYTHONPATH:$path"; done
+if [[ "${1:-}" == "--api-only" ]]; then
+    exec "${QAMC_PYTHON:-../qamc/.venv/bin/python}" "$b/persist_selector_disagreement_v1/api_only.py"
+fi
 exec "${QAMC_PYTHON:-../qamc/.venv/bin/python}" "$b/persist_selector_disagreement_v1/replay.py" "$@"
