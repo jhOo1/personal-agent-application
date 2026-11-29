@@ -17,7 +17,7 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def candidate_wires():
+def candidate_wires(include_common=False):
     panel = {r["uid"]: r for r in read(BASE / "rpe_figure14_grouped_bridge_v1/RESULTS.json")["rows"]}
     originals = {r["uid"]: r for r in read(FORMAL / "RESULT_ROWS.json") if r["method"] == METHOD}
     plan = read(FORMAL / "PLAN.json")
@@ -36,6 +36,13 @@ def candidate_wires():
         personas = [m["text"] for m in packet["source_evidence"]]
         policies = [m["policy"] for m in packet["preference_use_policy"]]
         assert len(personas) == len(policies) > 1 and all(p in {"A", "B", "C"} for p in policies)
+        if include_common:
+            empty = dict(packet, source_evidence=[], preference_use_policy=[])
+            requests[uid, "common_full"] = original
+            requests[uid, "common_empty"] = dict(original, messages=[
+                original["messages"][0],
+                dict(role="user", content=json.dumps(empty, ensure_ascii=False)),
+            ])
         for name, memories, intents in (
             ("full", personas, "".join(policies)),
             ("empty", [], "None"),
@@ -45,7 +52,7 @@ def candidate_wires():
                 "PERSONAS": json.dumps(memories, ensure_ascii=False),
                 "INTENTS": intents,
             })
-            requests[uid, name] = dict(original, messages=[
+            requests[uid, "figure17_"+name if include_common else name] = dict(original, messages=[
                 {"role": "system", "content": "You are a helpful assistant"},
                 {"role": "user", "content": content},
             ])
