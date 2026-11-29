@@ -598,6 +598,11 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
                  for arm in ("selected","rubric")], expected, "reference completion " + judge)
     require((completed["calls"],completed["unknown_usage"],completed["retries"]), (93,1,0), "reference completion ledger")
     phrases.append("The completion used 93 requests")
+    review = json.loads((root / "ordinary_review_remaining_roots_v1/RESULTS.json").read_bytes())
+    require((len(review["roster"]),sum(r["state"] == "changed" for r in review["roster"]),review["calls"]), (35,7,73), "remaining review allocation")
+    require(review["summary"]["beneficial_memory_usage/GPT"], {"loss":1,"tie":5,"identical":5}, "strict utility after deletion")
+    require(review["summary"]["cross_domain/GPT"], {"loss":1,"unknown":1,"identical":13}, "cross-domain after deletion")
+    phrases.append("The reviewer changed seven generator inputs")
     for phrase in phrases:
         require(phrase in paper, True, phrase)
     return 60 + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics)))
