@@ -1,5 +1,7 @@
 # QAMC 基准去留与算法优先级
 
+**RPEval 同证据行为核验已结算。** 原 IPE-C 与 Figure 17 在 95 道匿名评审题中均 83 份交付完整。可判定的记忆行为 363/453 对 361/453，合法软偏好 28/33 对 25/33。保持当前部署参照。另用 26 道触发题验证历史能否只选任务已经提供的选项。[行为核验与真实案例](implementation/reports/qamc_contextual_match_v2_20261112/rpe_generator_behavior_crossover_v1/READOUT.md) · [受限选择协议](implementation/reports/qamc_contextual_match_v2_20261112/rpe_late_choice_v1/PROTOCOL.md)
+
 **RPEval 的 Figure 17 对照已结算。** 固定历史开关和逐条预测，两套评分共同有效的 93 题 495 位上，原 IPE-C、纯 Figure 17、混合提示依次为详细分 323 / 349 / 347、Figure 14 重建分 207 / 254 / 247。收益主要来自全 A，混合的仅 B 仍退步。保留原 IPE-C 作部署参照，两个新提示作开发候选。记忆研究回到何时用、用哪条、强度和范围。[结果和病例](implementation/reports/qamc_contextual_match_v2_20261112/rpe_generation_contract_crossover_v1/READOUT.md) · [四个控制问题](implementation/reports/qamc_contextual_match_v2_20261112/rpe_generation_contract_crossover_v1/MEMORY_CONTROL_NEXT.md)
 
 **整项候选替换已结算。** 五个有引文的拦截都在普通排序的交付范围外，11 道有效题的两臂答案逐字相同。海鲜排除题仍在第三个候选推荐鱼，审核没有标出冲突。程序校验无法弥补审核漏检。保留三条现有强方法。核对外部 RP-Reasoner 的 Figure 17 生成接口，现有 96 题的 192 个逻辑位置对应 143 种报文，双归档已确认可复用 4 种，仍需优先完整查重。[实测结果](implementation/reports/qamc_contextual_match_v2_20261112/verified_option_replacement_v1/READOUT.md) · [Figure 17 缓存审计](implementation/reports/qamc_contextual_match_v2_20261112/rpe_generation_contract_crossover_v1/CACHE_AUDIT.md)

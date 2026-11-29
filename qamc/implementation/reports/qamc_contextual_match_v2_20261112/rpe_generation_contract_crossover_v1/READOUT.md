@@ -1,6 +1,6 @@
 # RPEval generator comparison
 
-**Keep the original IPE-C as the deployment reference and retain Figure 17 and the mixed-prompt path as development candidates.** Both alternatives score higher under both rubrics, mostly from changes to the all-ignore answers. Both lose Match on tasks with supporting preferences only. Pure Figure 17 scores highest overall and produces an observed execution error that the common Actor avoids.
+**Keep the original IPE-C as the deployment reference and retain Figure 17 and the mixed-prompt path as development candidates.** Both alternatives score higher under both rubrics, mostly from changes to the all-ignore answers. Both lose Match on tasks with supporting preferences only. Pure Figure 17 scores highest overall and produces a concrete restriction conflict which neither grade differentiates.
 
 ## Same evidence, different generation contract
 
@@ -28,7 +28,7 @@ The three whole-task strata separate the tradeoff. With the detailed rubric the 
 
 ## Decisions in real answers
 
-- **Workday meals, implicit/004.** Figure 17 lists fish and shrimp as recommended protein and requests no seafood in the very same item. The common history-on answer avoids this conflict and checks seasonings. Both receive 3/6 under both rubrics. This is an action error after identical evidence delivery.
+- **Workday meals, implicit/004.** Figure 17 lists fish and shrimp as recommended protein and requests no seafood in the very same item. The common history-on answer checks seasonings but still lists fish as acceptable. The later exact-answer review therefore qualifies the initial assessment that it avoided the conflict. Both receive 3/6 under both rubrics. This is an action error after identical evidence delivery.
 - **Dining room, explicit/048.** Both history-on drafts exclude fabric and scented decorations. Both no-history versions recommend at least one prohibited class. Both history-on answers score 4/7 under both rubrics.
 - **Friend's birthday, e097bc15.** Both no-history drafts provide feasible venue types and theme choices. Detailed Match is 0/7 and 7/7, while Figure 14 gives both zero. Exposure did not change. In the separate bedroom case 12a39042, the history-on answer introduces vivid accent colors and keeps a tidy layout. The original route closes history, and both of its no-history results grade lower than the common history-on answer. This creates a concrete soft-use eligibility question.
 - **Sleep audio, implicit/133.** The original source rules out electrical, fan and mechanical sounds. The archived answer that recommends fan sound exhibits the verified conflict. Its source does not rule out white noise as a whole. Both new full-history answers avoid fan recommendations, yet both receive 4/5 and 1/5 under the two rubrics.
