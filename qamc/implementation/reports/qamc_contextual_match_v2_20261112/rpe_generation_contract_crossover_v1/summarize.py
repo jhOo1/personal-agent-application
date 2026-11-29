@@ -8,6 +8,7 @@ CONTRACTS = ("common", "figure17")
 PATHS = ("full", "empty", "routed")
 SCOPES = ("all", "A", "B", "C")
 TRACKS = ("detail", "figure")
+SEVERITIES = {"detail": ("OPB", "UPB", "FM"), "figure": ("FB", "UPB", "LF")}
 CONTRASTS = dict(
     figure17_full=("figure17/full", "common/full"),
     figure17_empty=("figure17/empty", "common/empty"),
@@ -17,6 +18,12 @@ CONTRASTS = dict(
     routed_vs_empty_common=("common/routed", "common/empty"),
     routed_vs_empty_figure17=("figure17/routed", "figure17/empty"),
 )
+
+
+def grade_for(row, track, path):
+    contract, arm = path.split("/")
+    endpoint = row["contracts"][contract][row["route"] if arm == "routed" else arm]
+    return endpoint.get(track) or {}
 
 
 def closed_endpoints(row, track):
@@ -45,6 +52,33 @@ def matched(allocated, paths):
     return summary,matrix
 
 
+def outcome(delta):
+    return "win" if delta > 0 else "loss" if delta < 0 else "tie"
+
+
+def missing_bounds(allocated, first, second):
+    lower, upper = 0, 0
+    for row,scores in allocated:
+        n = row["positions"]
+        lower += scores.get(first,0) - scores.get(second,n)
+        upper += scores.get(first,n) - scores.get(second,0)
+    return dict(lower=lower,upper=upper)
+
+
+def score_severity(pairs, track, paths):
+    available = {}
+    for metric in SEVERITIES[track]:
+        totals = Counter()
+        for row,_ in pairs:
+            grades = [grade_for(row,track,path) for path in paths]
+            values = [g.get(metric) if track=="detail" else g.get("severity", {}).get(metric) for g in grades]
+            if all(type(v) in (int,float) and 0 <= v <= 5 for v in values):
+                totals["common_rows"] += 1
+                totals.update(dict(zip(paths,values)))
+        available[metric] = totals
+    return available
+
+
 def summarize(data):
     assert data["calls"] == sum(data["stages"].values()) == sum(data["status"].values())
     rows = data["rows"]
@@ -56,13 +90,19 @@ def summarize(data):
             cells = [(r, closed_endpoints(r,track)) for r in rows if scope in ("all",r["stratum"])]
             common, matrix = matched(cells,keys)
             m = common["matches"]
+            common["severity"] = score_severity(matrix,track,keys)
             common["contract_route_interaction"] = ((m["figure17/routed"]-m["figure17/full"])
                                                    - (m["common/routed"]-m["common/full"]))
             arms = {}
             for name,(first,second) in CONTRASTS.items():
                 item, pairs = matched(cells,(first,second))
-                item["outcomes"] = Counter("win" if score[first]>score[second] else
-                                           "loss" if score[first]<score[second] else "tie" for _,score in pairs)
+                group_delta = Counter()
+                for row,score in pairs:
+                    group_delta[row["group"]] += score[first]-score[second]
+                item["outcomes"] = Counter(outcome(score[first]-score[second]) for _,score in pairs)
+                item["group_outcomes"] = Counter(outcome(delta) for delta in group_delta.values())
+                item["severity"] = score_severity(pairs,track,(first,second))
+                item["allocated_delta_bounds"] = missing_bounds(cells,first,second)
                 for label,arm in (("first",first),("second",second)):
                     item[label] = item["matches"][arm]
                 arms[name] = item
