@@ -20,3 +20,21 @@ QAMC-v3.3 已收到焦点曝光结果。双方接受两项开发观测。RPEval 
 以上数字均来自冻结项目适配评分。原分与行为复核并行记载。当前合格的新搜索正例组数量为 UNKNOWN；本次盘点没有证明旧 census 内存在可供再次组外验收的第二个独立正例。未触碰封存，只复查已存归档。复核结论已送回 QAMC-v3.3，继续问是否存在一项独立操作，或应先对齐官方评分、外部方法和新的公开开发机会再搜索。此次没有冻结或派发新的表达搜索。
 
 [原始送达与盲审](../strong_actor_boundary_audit_v1/READOUT.md) · [两阶段开发对照](../native_residual_v1/BENCH_REALIZATION_RESULTS.md) · [画像组外检验与剩余资格](../native_residual_v1/BENCH_GROUP_OUT_RESULTS.md) · [有限修订与真实病例](../recipient_style_preservation_v1/READOUT.md) · [反馈变异完整分母](../bench_gate_gepa_feedback_v1/FINAL.md)
+
+## 复议后转向外部强对手同评分
+
+QAMC-v3.3 收到反证后撤回 BenchPreS 多代搜索的优先建议，也质疑把 RPEval 的 44 条未送达作者 B 直接当作 44 个可追分。双方先核对现有方法的相同评分和真实行动，保留 Strong Gate 作为 BenchPreS 表达场景的强对照。
+
+对原来固定的 RPEval 96 道已曝光题、44 个保守来源组，读取完整 RP-Reasoner、MemAdapter 和 Des2Gen 项目重建成稿。按同一 Figure 14 重建评分请求及网关配置指纹核查五个相关历史目录：
+
+| 外部方法重建 | 有效成稿 | 已确认可复用的同报文有效评分 | 这五个目录未找到的评分 |
+|---|---:|---:|---:|
+| RP-Reasoner | 96/96 | 96 | 0 |
+| MemAdapter | 94/96 | 0 | 94 |
+| Des2Gen | 96/96 | 0 | 96 |
+
+需要对另外两个重建全量完成评分时，上表给出 190 个尚未匹配的报文，若只定向看含 B/C 则为 104。这还只是有明确范围的缓存清单。未在扫描目录找到的请求没有被标为全库从未派发。两个无成稿位置单列。接续时继续做精确去重，将冻结 IPE-C、不用历史、完整外部方法及两套项目评分放入同题矩阵，保留 A/B/C、来源组和缺失。Figure 14 重建添加了逐位输出格式，不能代替作者发布不含 Match 的短评分。
+
+已知的详细评分比较和真实行为资格不重复运行。对只含 B 不含 C 的旧同题比较，满足 Match 增加且 OPB、UPB、FM 均不退的外部方法位置仅有四个方法—任务对、涉及三个来源根。多个评分理由读反作者标签。西语学习建议出现可用的排序与练习方式变动，单一来源不能支持又一轮整条 B 重入。阶段结论以真实端到端差距决定是否切换基底，不为名称而加新模块。
+
+[精确缓存盘点](EXTERNAL_REUSE.json) · [离线复算](external_inventory.py) · [历史成功与评分争议](../rpe_external_action_qualification_v1/DECISION.md) · [发布协议差别](../rpe_release_comparator_v1/README.md)
