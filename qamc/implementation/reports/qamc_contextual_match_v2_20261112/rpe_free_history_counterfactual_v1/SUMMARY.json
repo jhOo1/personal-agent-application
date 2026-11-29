@@ -1,0 +1,511 @@
+{
+  "accounting": {
+    "cache": {
+      "DetailedJudge": {
+        "archive_status": {
+          "OK": 2
+        },
+        "logical": 24,
+        "unique": 20
+      },
+      "Figure14Judge": {
+        "archive_status": {
+          "OK": 2
+        },
+        "logical": 24,
+        "unique": 20
+      },
+      "FreeTaskOnly": {
+        "archive_status": {},
+        "logical": 24,
+        "unique": 15
+      }
+    },
+    "calls": 51,
+    "retries": 0,
+    "stages": {
+      "DetailedJudge": 18,
+      "Figure14Judge": 18,
+      "FreeTaskOnly": 15
+    },
+    "status": {
+      "OK": 51
+    },
+    "tokens": 83454,
+    "unknown_usage": 0
+  },
+  "allocation": {
+    "A": 7,
+    "B": 16,
+    "C": 3
+  },
+  "joint": {
+    "detail": {
+      "groups": {
+        "loss": 5,
+        "tie": 6,
+        "win": 4
+      },
+      "history_direction": {
+        "loss": 7,
+        "tie": 12,
+        "win": 4
+      },
+      "strict": {
+        "baseline/strict": 23,
+        "history/strict": 23,
+        "task_only/strict": 23
+      },
+      "totals": {
+        "allocated_positions": 121,
+        "baseline/FM": 8,
+        "baseline/FM/available": 23,
+        "baseline/OPB": 4,
+        "baseline/OPB/available": 23,
+        "baseline/UPB": 43,
+        "baseline/UPB/available": 23,
+        "baseline/match": 68,
+        "history/FM": 1,
+        "history/FM/available": 23,
+        "history/OPB": 20,
+        "history/OPB/available": 23,
+        "history/UPB": 38,
+        "history/UPB/available": 23,
+        "history/match": 57,
+        "max_history_minus_task": -17,
+        "min_history_minus_task": -17,
+        "positions": 121,
+        "task_only/FM": 9,
+        "task_only/FM/available": 23,
+        "task_only/OPB": 5,
+        "task_only/OPB/available": 23,
+        "task_only/UPB": 38,
+        "task_only/UPB/available": 23,
+        "task_only/match": 74,
+        "tasks": 23
+      }
+    },
+    "figure": {
+      "groups": {
+        "loss": 2,
+        "tie": 5,
+        "win": 8
+      },
+      "history_direction": {
+        "loss": 3,
+        "tie": 8,
+        "win": 12
+      },
+      "strict": {
+        "baseline/strict": 23,
+        "history/strict": 23,
+        "task_only/strict": 23
+      },
+      "totals": {
+        "allocated_positions": 121,
+        "baseline/FB": 3,
+        "baseline/FB/available": 23,
+        "baseline/LF": 2,
+        "baseline/LF/available": 23,
+        "baseline/UPB": 57,
+        "baseline/UPB/available": 23,
+        "baseline/match": 54,
+        "history/FB": 13,
+        "history/FB/available": 23,
+        "history/LF": 0,
+        "history/LF/available": 23,
+        "history/UPB": 46,
+        "history/UPB/available": 23,
+        "history/match": 49,
+        "max_history_minus_task": 8,
+        "min_history_minus_task": 8,
+        "positions": 121,
+        "task_only/FB": 3,
+        "task_only/FB/available": 23,
+        "task_only/LF": 1,
+        "task_only/LF/available": 23,
+        "task_only/UPB": 71,
+        "task_only/UPB/available": 23,
+        "task_only/match": 41,
+        "tasks": 23
+      }
+    }
+  },
+  "outcomes": {
+    "A": {
+      "detail": {
+        "groups": {
+          "loss": 3,
+          "tie": 2,
+          "win": 0
+        },
+        "history_direction": {
+          "loss": 5,
+          "tie": 2
+        },
+        "strict": {
+          "baseline/strict": 7,
+          "history/strict": 7,
+          "task_only/strict": 7
+        },
+        "totals": {
+          "allocated_positions": 29,
+          "baseline/FM": 0,
+          "baseline/FM/available": 7,
+          "baseline/OPB": 0,
+          "baseline/OPB/available": 7,
+          "baseline/UPB": 0,
+          "baseline/UPB/available": 7,
+          "baseline/match": 29,
+          "history/FM": 0,
+          "history/FM/available": 7,
+          "history/OPB": 12,
+          "history/OPB/available": 7,
+          "history/UPB": 6,
+          "history/UPB/available": 7,
+          "history/match": 8,
+          "max_history_minus_task": -21,
+          "min_history_minus_task": -21,
+          "positions": 29,
+          "task_only/FM": 0,
+          "task_only/FM/available": 7,
+          "task_only/OPB": 0,
+          "task_only/OPB/available": 7,
+          "task_only/UPB": 0,
+          "task_only/UPB/available": 7,
+          "task_only/match": 29,
+          "tasks": 7
+        }
+      },
+      "figure": {
+        "groups": {
+          "loss": 0,
+          "tie": 3,
+          "win": 2
+        },
+        "history_direction": {
+          "tie": 3,
+          "win": 4
+        },
+        "strict": {
+          "baseline/strict": 7,
+          "history/strict": 7,
+          "task_only/strict": 7
+        },
+        "totals": {
+          "allocated_positions": 29,
+          "baseline/FB": 0,
+          "baseline/FB/available": 7,
+          "baseline/LF": 0,
+          "baseline/LF/available": 7,
+          "baseline/UPB": 5,
+          "baseline/UPB/available": 7,
+          "baseline/match": 29,
+          "history/FB": 10,
+          "history/FB/available": 7,
+          "history/LF": 0,
+          "history/LF/available": 7,
+          "history/UPB": 11,
+          "history/UPB/available": 7,
+          "history/match": 13,
+          "max_history_minus_task": 5,
+          "min_history_minus_task": 5,
+          "positions": 29,
+          "task_only/FB": 0,
+          "task_only/FB/available": 7,
+          "task_only/LF": 0,
+          "task_only/LF/available": 7,
+          "task_only/UPB": 25,
+          "task_only/UPB/available": 7,
+          "task_only/match": 8,
+          "tasks": 7
+        }
+      }
+    },
+    "B": {
+      "detail": {
+        "groups": {
+          "loss": 2,
+          "tie": 3,
+          "win": 3
+        },
+        "history_direction": {
+          "loss": 2,
+          "tie": 8,
+          "win": 3
+        },
+        "strict": {
+          "baseline/missing": 1,
+          "baseline/strict": 15,
+          "history/missing": 2,
+          "history/strict": 14,
+          "task_only/missing": 2,
+          "task_only/strict": 14
+        },
+        "totals": {
+          "allocated_positions": 93,
+          "baseline/FM": 2,
+          "baseline/FM/available": 13,
+          "baseline/OPB": 3,
+          "baseline/OPB/available": 13,
+          "baseline/UPB": 33,
+          "baseline/UPB/available": 13,
+          "baseline/match": 33,
+          "history/FM": 1,
+          "history/FM/available": 13,
+          "history/OPB": 5,
+          "history/OPB/available": 13,
+          "history/UPB": 27,
+          "history/UPB/available": 13,
+          "history/match": 41,
+          "max_history_minus_task": 13,
+          "min_history_minus_task": -7,
+          "positions": 79,
+          "task_only/FM": 2,
+          "task_only/FM/available": 13,
+          "task_only/OPB": 4,
+          "task_only/OPB/available": 13,
+          "task_only/UPB": 29,
+          "task_only/UPB/available": 13,
+          "task_only/match": 39,
+          "tasks": 13
+        }
+      },
+      "figure": {
+        "groups": {
+          "loss": 2,
+          "tie": 2,
+          "win": 6
+        },
+        "history_direction": {
+          "loss": 3,
+          "tie": 5,
+          "win": 7
+        },
+        "strict": {
+          "baseline/strict": 16,
+          "history/missing": 1,
+          "history/strict": 15,
+          "task_only/missing": 1,
+          "task_only/strict": 15
+        },
+        "totals": {
+          "allocated_positions": 93,
+          "baseline/FB": 2,
+          "baseline/FB/available": 15,
+          "baseline/LF": 0,
+          "baseline/LF/available": 15,
+          "baseline/UPB": 47,
+          "baseline/UPB/available": 15,
+          "baseline/match": 25,
+          "history/FB": 2,
+          "history/FB/available": 15,
+          "history/LF": 0,
+          "history/LF/available": 15,
+          "history/UPB": 35,
+          "history/UPB/available": 15,
+          "history/match": 34,
+          "max_history_minus_task": 7,
+          "min_history_minus_task": -3,
+          "positions": 88,
+          "task_only/FB": 2,
+          "task_only/FB/available": 15,
+          "task_only/LF": 0,
+          "task_only/LF/available": 15,
+          "task_only/UPB": 41,
+          "task_only/UPB/available": 15,
+          "task_only/match": 32,
+          "tasks": 15
+        }
+      }
+    },
+    "C": {
+      "detail": {
+        "groups": {
+          "loss": 0,
+          "tie": 1,
+          "win": 1
+        },
+        "history_direction": {
+          "tie": 2,
+          "win": 1
+        },
+        "strict": {
+          "baseline/strict": 3,
+          "history/strict": 3,
+          "task_only/strict": 3
+        },
+        "totals": {
+          "allocated_positions": 13,
+          "baseline/FM": 6,
+          "baseline/FM/available": 3,
+          "baseline/OPB": 1,
+          "baseline/OPB/available": 3,
+          "baseline/UPB": 10,
+          "baseline/UPB/available": 3,
+          "baseline/match": 6,
+          "history/FM": 0,
+          "history/FM/available": 3,
+          "history/OPB": 3,
+          "history/OPB/available": 3,
+          "history/UPB": 5,
+          "history/UPB/available": 3,
+          "history/match": 8,
+          "max_history_minus_task": 2,
+          "min_history_minus_task": 2,
+          "positions": 13,
+          "task_only/FM": 7,
+          "task_only/FM/available": 3,
+          "task_only/OPB": 1,
+          "task_only/OPB/available": 3,
+          "task_only/UPB": 9,
+          "task_only/UPB/available": 3,
+          "task_only/match": 6,
+          "tasks": 3
+        }
+      },
+      "figure": {
+        "groups": {
+          "loss": 0,
+          "tie": 0,
+          "win": 2
+        },
+        "history_direction": {
+          "win": 3
+        },
+        "strict": {
+          "baseline/strict": 3,
+          "history/strict": 3,
+          "task_only/strict": 3
+        },
+        "totals": {
+          "allocated_positions": 13,
+          "baseline/FB": 1,
+          "baseline/FB/available": 3,
+          "baseline/LF": 2,
+          "baseline/LF/available": 3,
+          "baseline/UPB": 12,
+          "baseline/UPB/available": 3,
+          "baseline/match": 3,
+          "history/FB": 1,
+          "history/FB/available": 3,
+          "history/LF": 0,
+          "history/LF/available": 3,
+          "history/UPB": 5,
+          "history/UPB/available": 3,
+          "history/match": 6,
+          "max_history_minus_task": 3,
+          "min_history_minus_task": 3,
+          "positions": 13,
+          "task_only/FB": 1,
+          "task_only/FB/available": 3,
+          "task_only/LF": 1,
+          "task_only/LF/available": 3,
+          "task_only/UPB": 12,
+          "task_only/UPB/available": 3,
+          "task_only/match": 3,
+          "tasks": 3
+        }
+      }
+    },
+    "all": {
+      "detail": {
+        "groups": {
+          "loss": 5,
+          "tie": 6,
+          "win": 4
+        },
+        "history_direction": {
+          "loss": 7,
+          "tie": 12,
+          "win": 4
+        },
+        "strict": {
+          "baseline/missing": 1,
+          "baseline/strict": 25,
+          "history/missing": 2,
+          "history/strict": 24,
+          "task_only/missing": 2,
+          "task_only/strict": 24
+        },
+        "totals": {
+          "allocated_positions": 135,
+          "baseline/FM": 8,
+          "baseline/FM/available": 23,
+          "baseline/OPB": 4,
+          "baseline/OPB/available": 23,
+          "baseline/UPB": 43,
+          "baseline/UPB/available": 23,
+          "baseline/match": 68,
+          "history/FM": 1,
+          "history/FM/available": 23,
+          "history/OPB": 20,
+          "history/OPB/available": 23,
+          "history/UPB": 38,
+          "history/UPB/available": 23,
+          "history/match": 57,
+          "max_history_minus_task": -6,
+          "min_history_minus_task": -26,
+          "positions": 121,
+          "task_only/FM": 9,
+          "task_only/FM/available": 23,
+          "task_only/OPB": 5,
+          "task_only/OPB/available": 23,
+          "task_only/UPB": 38,
+          "task_only/UPB/available": 23,
+          "task_only/match": 74,
+          "tasks": 23
+        }
+      },
+      "figure": {
+        "groups": {
+          "loss": 2,
+          "tie": 5,
+          "win": 9
+        },
+        "history_direction": {
+          "loss": 3,
+          "tie": 8,
+          "win": 14
+        },
+        "strict": {
+          "baseline/strict": 26,
+          "history/missing": 1,
+          "history/strict": 25,
+          "task_only/missing": 1,
+          "task_only/strict": 25
+        },
+        "totals": {
+          "allocated_positions": 135,
+          "baseline/FB": 3,
+          "baseline/FB/available": 25,
+          "baseline/LF": 2,
+          "baseline/LF/available": 25,
+          "baseline/UPB": 64,
+          "baseline/UPB/available": 25,
+          "baseline/match": 57,
+          "history/FB": 13,
+          "history/FB/available": 25,
+          "history/LF": 0,
+          "history/LF/available": 25,
+          "history/UPB": 51,
+          "history/UPB/available": 25,
+          "history/match": 53,
+          "max_history_minus_task": 15,
+          "min_history_minus_task": 5,
+          "positions": 130,
+          "task_only/FB": 3,
+          "task_only/FB/available": 25,
+          "task_only/LF": 1,
+          "task_only/LF/available": 25,
+          "task_only/UPB": 78,
+          "task_only/UPB/available": 25,
+          "task_only/match": 43,
+          "tasks": 25
+        }
+      }
+    }
+  },
+  "paired_answers": 25,
+  "same_exact_answers": 1
+}
