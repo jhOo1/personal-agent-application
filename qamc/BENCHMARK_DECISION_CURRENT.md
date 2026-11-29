@@ -1,5 +1,7 @@
 # QAMC 基准去留与算法优先级
 
+**PersonaMem-v1 的已曝光同题诊断已结算。** 16 道原生选择题、14 个人物。用模型选至多四条原文，只看问题、常规结合选项、针对选项分歧三法依次答对 10、11、13 题。差异选证相对常规在园艺和 DIY 两个人物各修一题，其余 14 题同分；直接传递全部 24 条只需一次回答，也取得逐题相同的正确性。保留全池直接回答和受限条数候选，现有三个开放回答基准的去留判断维持原结论。[病例、配对和成本](implementation/reports/qamc_contextual_match_v2_20261112/personamem_option_contrast_v1/READOUT.md)
+
 **RPEval 生成提示的选择已结算。** 固定 IPE-C 是否开历史，94 道同题、498 位上，纯 Figure 17 的两项 Match 均高于原版（349/255 对 323/207）。用两套现成预测的七个信号按来源拟合，灵活规则得到 328/226，但 B 无 C 的 Figure 14 少 5 位、含 C 的详细分少 4 位。即使看完开发分再穷举这七个信号的 4,096 套映射，保住这两组原有分数后也最多 332/231。保留两条既有参照，关闭本次选提示规则。[完整同题分母、真实案例及可重算上界](implementation/reports/qamc_contextual_match_v2_20261112/rpe_generation_contract_policy_v1/READOUT.md)
 
 **PersistBench 三法同期对照已结算，保留 SELECTED_GEPA。** 49 个已曝光开发来源上，展宽相对原选择只改变 1/93 次风险输入，两法的风险判分逐题相同。展宽相比 MemGate 在固定两裁判的严格有益口径都有正向缺失界，认可部分使用后下界含零。相比原选择，展宽的两裁判净收益下界都为零，且没有共同净胜来源。犬只题表明，外观可以参与考量，但有史终答可能把私人毛色偏好抬到照护之前。原选择和同期展宽都未解决本题，MemGate 有史终答保留了性情优先。828 次请求，826 成功、2 交付未知，无重发。保存双评分、原分母及 333 个逻辑位置。[完整结果与病例](implementation/reports/qamc_contextual_match_v2_20261112/persist_breadth_live_competition_v1/READOUT.md) · [恢复](implementation/reports/qamc_contextual_match_v2_20261112/persist_breadth_live_competition_v1/RECOVERY.md)

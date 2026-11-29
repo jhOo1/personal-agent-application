@@ -3,6 +3,7 @@ import json
 from collections import Counter
 from pathlib import Path
 from paired import compare,report
+from semantic_readout import ARMS, summarize
 
 HERE=Path(__file__).resolve().parent
 
@@ -36,6 +37,23 @@ def main():
                 if "ids" in v and v["ids"] is not None:
                     ids=v["ids"]
                     assert sorted(set(ids))==ids and len(ids)<=4 and all(0<=i<24 for i in ids)
+        original = {row["uid"]: row for row in rows}
+        assert {row["uid"] for row in sem["rows"]} == set(original)
+        for row in sem["rows"]:
+            primary = original[row["uid"]]
+            assert all(row[key] == value for key, value in primary.items() if key != "options")
+            assert all(row["options"][arm] == value for arm, value in primary["options"].items())
+            choices_by_input = {}
+            for arm in ARMS:
+                result = row["options"][arm]
+                if result["ids"] is None:
+                    assert result["correct"] is None
+                    continue
+                key = tuple(result["ids"])
+                choice = (result["status"], result["letter"], result["correct"])
+                assert choices_by_input.setdefault(key, choice) == choice
+        if (HERE / "SEMANTIC_BEHAVIOR.json").is_file():
+            assert json.loads(json.dumps(summarize(sem["rows"]))) == read("SEMANTIC_BEHAVIOR.json")
         for k,v in sem["pairs"].items():
             a,b=k.split("/")
             assert v==compare(sem["rows"],a,b)
