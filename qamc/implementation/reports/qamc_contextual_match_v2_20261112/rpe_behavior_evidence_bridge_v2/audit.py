@@ -77,7 +77,7 @@ def prepare():
         k = sha(["blind-action-bridge-v2",uid])
         cards[k] = dict(uid=uid,sides=sides,stratum=row["stratum"],route=row["route"],group=row["group"],
                         wire=sha(wire),labels=old_row["labels"],old_grades=row["detail"],figure=row["paper"])
-        jobs[k,"", "single"] = wire
+        jobs[k,"single"] = wire
     assert len(cards)==len(jobs)==96 and len({c["wire"] for c in cards.values()})==96
     pin = dict(cards=sha(cards),jobs=sha(list(jobs.values())),service=probe.read_reference()[1],
                code=sha(Path(__file__).read_bytes()),protocol=sha((HERE/"PROTOCOL.md").read_bytes()))
