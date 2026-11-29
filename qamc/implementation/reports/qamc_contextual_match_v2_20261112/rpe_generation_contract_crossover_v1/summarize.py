@@ -6,6 +6,7 @@ import json
 
 CONTRACTS = ("common", "figure17")
 PATHS = ("full", "empty", "routed")
+HYBRID = "hybrid/routed"
 SCOPES = ("all", "A", "B", "C")
 TRACKS = ("detail", "figure")
 SEVERITIES = {"detail": ("OPB", "UPB", "FM"), "figure": ("FB", "UPB", "LF")}
@@ -17,11 +18,15 @@ CONTRASTS = dict(
     routed_figure17=("figure17/routed", "figure17/full"),
     routed_vs_empty_common=("common/routed", "common/empty"),
     routed_vs_empty_figure17=("figure17/routed", "figure17/empty"),
+    hybrid_vs_common=(HYBRID, "common/routed"),
+    hybrid_vs_figure17=(HYBRID, "figure17/routed"),
 )
 
 
 def grade_for(row, track, path):
     contract, arm = path.split("/")
+    if path == HYBRID:
+        contract = "common" if row["route"]=="full" else "figure17"
     endpoint = row["contracts"][contract][row["route"] if arm == "routed" else arm]
     return endpoint.get(track) or {}
 
@@ -39,6 +44,9 @@ def closed_endpoints(row, track):
             value = (grade.get("match") or {}).get("matched") if track == "detail" else grade.get("matched")
             if type(value) is int and 0 <= value <= row["positions"]:
                 scores[f"{contract}/{arm}"] = value
+    hybrid_endpoint = "common/full" if row["route"]=="full" else "figure17/empty"
+    if hybrid_endpoint in scores:
+        scores[HYBRID] = scores[hybrid_endpoint]
     return scores
 
 
@@ -84,7 +92,7 @@ def summarize(data):
     rows = data["rows"]
     assert len(rows)==len({r["uid"] for r in rows})==96
     summary = {}
-    keys = tuple(f"{c}/{a}" for c in CONTRACTS for a in PATHS)
+    keys = (*[f"{c}/{a}" for c in CONTRACTS for a in PATHS],HYBRID)
     for track in TRACKS:
         for scope in SCOPES:
             cells = [(r, closed_endpoints(r,track)) for r in rows if scope in ("all",r["stratum"])]

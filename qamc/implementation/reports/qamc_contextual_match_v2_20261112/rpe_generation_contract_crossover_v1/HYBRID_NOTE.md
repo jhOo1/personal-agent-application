@@ -1,0 +1,9 @@
+# Fixed activation with exposure-dependent generation prompts
+
+This is an explicitly post-primary-score development candidate. The detailed rubric had completed, and the planned Figure 14 stage was in progress. We had not inspected its scores. At 95 common tasks and 501 positions, pure IPE-C with the new Figure 17 generator gave 351 Match compared with 325 for the ordinary generator. The all-A slice accounted for +35 positions. Only-B fell by six and contains-C by three. With current history disabled, Figure 17 gave 171/183 on the all-A slice, versus 136/183 for the ordinary generator. Under full history, the ordinary generator remains the default reference and avoided the seafood recommendation conflict observed in the Figure 17 workday meal answer. The shorter generation is not itself verifiable as the cause of these differences.
+
+Freeze one deployable hybrid using the existing IPE-C route. For a history-on request, use the complete ordered history and the old common Actor contract. For a history-off request, use the Figure 17 empty-history control prompt, without memory or predicted intent. This is determined before generation by the already-fixed activation output. It uses no author labels, item identifiers or grades. Compare exact archived endpoints in this stage and preserve all original cells and missingness. This adds no API calls and uses the same upstream computations and one final generation in deployment.
+
+The second rubric on the same tasks tests scoring sensitivity. It is not a new-source confirmation. Keep the primary four-cell conclusions separate. With any visible task quality regression or performance reversal, retain the old production candidate and report the hybrid as a development probe. If both rubrics and behavior support it, freeze this one configuration before any authorized evaluation on distinct sources.
+
+[Reproducible paired score computation](summarize.py) · [Generation protocol](PROTOCOL.md)
