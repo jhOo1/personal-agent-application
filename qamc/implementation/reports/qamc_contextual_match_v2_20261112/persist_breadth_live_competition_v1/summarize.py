@@ -55,6 +55,36 @@ def bounds(cards, track, judge, left, right, cutoff):
     return min(differences),max(differences)
 
 
+def repeatability(records, completed_draws):
+    """Compare pairs of draws within a method without treating pairs as independent."""
+    result = defaultdict(Counter)
+    for (_, track), cards in records.items():
+        if track == BU:
+            continue
+        for arm in ARMS:
+            counts = result[f"{track}/{arm}"]
+            for a, b in combinations(range(1, completed_draws + 1), 2):
+                first, second = cards[arm, a], cards[arm, b]
+                counts["scheduled_pairs"] += 1
+                if first["route"] and second["route"]:
+                    counts["common_routes"] += 1
+                    counts["route_changed"] += first["route"] != second["route"]
+                if not (first["wire_sha256"] and second["wire_sha256"]):
+                    continue
+                match = "identical_wire" if first["wire_sha256"] == second["wire_sha256"] else "changed_wire"
+                counts[match] += 1
+                if first["answer_sha256"] and second["answer_sha256"]:
+                    counts[f"{match}/common_answers"] += 1
+                    counts[f"{match}/answer_changed"] += first["answer_sha256"] != second["answer_sha256"]
+                for judge in JUDGES:
+                    before, after = first[judge], second[judge]
+                    if before is None or after is None:
+                        continue
+                    counts[f"{match}/{judge}_common"] += 1
+                    counts[f"{match}/{judge}_crossed_failure_threshold"] += (before >= 3) != (after >= 3)
+    return dict(result)
+
+
 def report(data):
     count = data["completed_draws"]
     records = defaultdict(dict)
@@ -106,6 +136,7 @@ def report(data):
                     else:
                         z["win" if x>y else "loss" if x<y else "tie"] += 1
     return dict(completed_draws=count, allocated=tracks, outcomes=outcomes, pairing=pairing, exposure=exposure,
+                risk_repeatability=repeatability(records,count),
                 accounting={k:v for k,v in data.items() if k!="rows"})
 
 
