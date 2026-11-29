@@ -19,3 +19,13 @@ New intermediate fields by themselves implement none of these operations. Enforc
 - RPEval meal planning `implicit/004` has a different verified error. Under identical policy input, the Figure 17 answer names fish and shrimp in the same plan that asks for no seafood, and the common answer avoids that specific contradiction. Both score 3/6 under each rubric. This is an execution error after evidence delivery and should not be used to support opening more history.
 
 Prioritize the minimal in-scope comparison after the two-rubric crossover. Keep the on-branch as the strongest confirmed evaluation control, investigate only-B omissions with one applicable source and an actual local choice, and test all-A outcome quality under the plain concise control. The program's ability to propagate exclusions to linked actions is useful only when it improves those delivered actions with valid source and scope. Preserve source-disjoint development distinctions and the sealed boundary.
+
+## What the existing B predictions can support
+
+The fixed activation rule opens full history when any IPE-only prediction is C. The final history-on generator reads the fused per-source policy. In this panel, the rule opens 34/34 contains-C tasks, 3/19 only-B tasks and 3/43 all-A tasks. The 56 closed tasks include 16 only-B and 40 all-A.
+
+Simply requiring MLE and IPE to both predict B on the same source would propose 87 sources in the closed branch. Twenty match author B and 67 match author A. It would reopen 15/16 only-B tasks and 25/40 all-A tasks. Keeping only cases with exactly one jointly B source would reopen two only-B tasks and eight all-A tasks. Reopening full history on broadly corroborated B was already an ineffective policy in the 233-task archive.
+
+These are post-join counts with the author labels added for diagnosis. The proposed sources are obtained only from saved predictions, and nothing new was sent to an Actor. Consensus supplies candidates for further qualification. It gives little evidence that they are appropriate for a particular decision. A development control should test whether the one visible source changes the concrete action at its permitted strength and scope, while exposing the same candidate-generating procedure on all-A tasks.
+
+[Support audit](ROUTE_SUPPORT_AUDIT.json) · Original checkout: rp_estimator_routing_replay_v1/READOUT.md
