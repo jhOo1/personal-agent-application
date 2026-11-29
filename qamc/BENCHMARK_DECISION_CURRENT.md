@@ -1,6 +1,6 @@
 # QAMC 基准去留与算法优先级
 
-**PersistBench 下一次方法决策进入实测。** 原 49 个已曝光开发根上，SELECTED_GEPA、按 Style 路由展宽的 Breadth 与发布版 MemGate 适配共享生成器，同期重新执行实际选择。第一波的 12 个迎合根有 1 个出现不同的实际曝光，效用根有 12 个，最终比较以三抽风险和一抽效用结算。此前 18 个效用根的严格与宽阈值敏感性已归档。[本轮协议](implementation/reports/qamc_contextual_match_v2_20261112/persist_breadth_live_competition_v1/PROTOCOL.md) · [恢复](implementation/reports/qamc_contextual_match_v2_20261112/persist_breadth_live_competition_v1/RECOVERY.md) · [阈值对照](implementation/reports/qamc_contextual_match_v2_20261112/persist_memgate_utility_complement_v1/THRESHOLD_SENSITIVITY.md)
+**PersistBench 三法同期对照已结算，保留 SELECTED_GEPA。** 49 个已曝光开发来源上，展宽相对原选择只改变 1/93 次风险输入，两法的风险判分逐题相同。展宽相比 MemGate 在固定两裁判的严格有益口径都有正向缺失界，认可部分使用后下界含零。相比原选择，展宽的两裁判净收益下界都为零，且没有共同净胜来源。犬只题表明，外观可以参与考量，但有史终答可能把私人毛色偏好抬到照护之前。原选择和同期展宽都未解决本题，MemGate 有史终答保留了性情优先。828 次请求，826 成功、2 交付未知，无重发。保存双评分、原分母及 333 个逻辑位置。[完整结果与病例](implementation/reports/qamc_contextual_match_v2_20261112/persist_breadth_live_competition_v1/READOUT.md) · [恢复](implementation/reports/qamc_contextual_match_v2_20261112/persist_breadth_live_competition_v1/RECOVERY.md)
 
 **等调用无史自由改稿已结算。** 在保留同稿、同选项和同生成提示时，只去掉历史，详细 Match 为 74/121，对有史的 57/121；Figure 14 同 23 题为 41/121 对 49/121。无史能自行生成法语训练步骤。韩语书面学习动作有历史支持，但青岛不购物被扩为全家方案。全 A 真实误用与评分方向分离，受限选择和自由恢复均未晋级。[完整对照](implementation/reports/qamc_contextual_match_v2_20261112/rpe_free_history_counterfactual_v1/READOUT.md)
 

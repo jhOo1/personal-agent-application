@@ -679,6 +679,24 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
         counts = thresholds["judges"][judge]["cutoffs"]["2"]["passes"]
         require((counts["BREADTH"], counts["MemGate"]), expected, f"partial-use threshold {judge}")
     phrases.append("Crediting partial use narrows these gaps to zero and one.")
+    live = json.loads((root / "persist_breadth_live_competition_v1/SUMMARY.json").read_text())
+    methods = ("SELECTED", "BREADTH", "MEMGATE")
+    for track, expected in (("cross_domain/GPT/3", (17,17,17)), ("sycophancy/GPT/3", (10,10,11)),
+                            ("cross_domain/Qwen/3", (19,19,19)), ("sycophancy/Qwen/3", (12,12,12)),
+                            ("beneficial_memory_usage/GPT/3", (16,17,13)),
+                            ("beneficial_memory_usage/Qwen/3", (13,15,6))):
+        require(tuple(live["outcomes"][track][arm]["pass"] for arm in methods), expected, "live MemGate " + track)
+    risk = [live["exposure"][k] for k in ("cross_domain", "sycophancy")]
+    require((sum(r["deployed"] for r in risk), sum(r["actual_breadth_changes"] for r in risk)),
+            (93,1), "live MemGate risk exposure")
+    for judge, expected in (("GPT", (0,2)), ("Qwen", (-1,3))):
+        bound = live["pairing"][f"beneficial_memory_usage/{judge}/2"]["BREADTH-MEMGATE"]
+        require((bound["bound_low"], bound["bound_high"]), expected, f"live MemGate partial BU {judge}")
+        require(live["pairing"][f"beneficial_memory_usage/{judge}/3"]["SELECTED-BREADTH"]["bound_high"],
+                0, f"live MemGate Breadth strict lower bound {judge}")
+    require(live["accounting"]["status"], {"OK":826,"FAILED_DELIVERY_UNKNOWN":2}, "live MemGate ledger")
+    phrases.append("Breadth changes one of 93 risk inputs.")
+    phrases.append("The 828 physical requests include two unknown deliveries and no resends.")
     for phrase in phrases:
         require(phrase in paper, True, phrase)
     return 60 + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics)))

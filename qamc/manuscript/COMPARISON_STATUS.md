@@ -8,6 +8,8 @@ The one-generation comparison and the equal-cap three-deployment study have diff
 
 The fixed-answer sensitivity protocol compares SELECTED and RUBRIC on all 49 roots using the same saved deployments under two adapted graders. It provides a reproducible check on scorer sensitivity. Inspect protocol qualification requires separate evidence. [Frozen sensitivity protocol](../implementation/reports/qamc_contextual_match_v2_20261112/persist_selected_crossjudge_fr3_v1/PROTOCOL.md)
 
+The separate three-wave live comparison re-runs both internal selectors' common upstream and deploys the released MemGate selector with the same GEPA Actor. The Breadth rule leaves the two internal policies' root-level risk outcomes identical and changes only one of 93 risk inputs. Breadth improves strict utility against MemGate under both adapted graders, while the bounds allowing partial use include a tie. The evidence does not meet the requirement for promoting Breadth over SELECTED. [Full 49-root allocation, matched outcomes and cases](../implementation/reports/qamc_contextual_match_v2_20261112/persist_breadth_live_competition_v1/READOUT.md)
+
 ## What the comparisons can support
 
 | Benchmark | Matched comparison completed | Remaining formal gap |
