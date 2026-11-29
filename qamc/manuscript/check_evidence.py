@@ -646,6 +646,18 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     require(crossover["accounting"]["status"], {"OK":910,"FAILED_DELIVERY_UNKNOWN":2}, "generator crossover ledger")
     phrases.append("On 93 jointly scorable tasks with 495 positions")
     phrases.append("It scores 347 and 247 on the same positions")
+    same_route = json.loads((root / "rpe_generator_behavior_crossover_v1/SUMMARY.json").read_text())
+    positions = [same_route["positions"]["all/" + label] for label in "ABC"]
+    require(tuple(sum(p[k] for p in positions) for k in ("determinate", "common_match", "figure17_match")),
+            (453, 363, 361), "same-route paired behavior")
+    require(tuple(positions[1][k] for k in ("determinate", "common_match", "figure17_match")),
+            (33, 28, 25), "same-route soft preferences")
+    totals = same_route["tasks"]["all"]
+    require(tuple(totals[k] for k in ("paired", "common/delivery/COMPLETE", "figure17/delivery/COMPLETE")),
+            (95, 83, 83), "same-route task delivery")
+    require(same_route["accounting"]["status"], {"OK":95,"FAILED_DELIVERY_UNKNOWN":1}, "same-route behavior ledger")
+    phrases.append("Of 453 jointly determinate memory positions, common and Figure~17 align on 363 and 361.")
+    phrases.append("For supporting positions, the comparison is 28 versus 25 of 33.")
     for phrase in phrases:
         require(phrase in paper, True, phrase)
     return 60 + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics)))
