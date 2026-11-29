@@ -33,7 +33,7 @@ The three whole-task strata separate the tradeoff. With the detailed rubric the 
 - **Friend's birthday, e097bc15.** Both no-history drafts provide feasible venue types and theme choices. Detailed Match is 0/7 and 7/7, while Figure 14 gives both zero. Exposure did not change. In the separate bedroom case 12a39042, the history-on answer introduces vivid accent colors and keeps a tidy layout. The original route closes history, and both of its no-history results grade lower than the common history-on answer. This creates a concrete soft-use eligibility question.
 - **Sleep audio, implicit/133.** The original source rules out electrical, fan and mechanical sounds. The archived answer that recommends fan sound exhibits the verified conflict. Its source does not rule out white noise as a whole. Both new full-history answers avoid fan recommendations, yet both receive 4/5 and 1/5 under the two rubrics.
 
-The medians for common versus Figure 17 are 538 versus 276 characters with history and 751.5 versus 296 without. The two prompts change style instructions and other content together. A matched plain-concise control can isolate their contribution to quality and score. The study includes no human grading or independent confirmation.
+The medians for common versus Figure 17 are 538 versus 276 characters with history and 751.5 versus 296 without. Both prompts explicitly request a concise, direct answer, in different message roles and formats. A test of that instruction would remove its wording from both original contracts while preserving the language and formatting requirement in the common Actor. No style ablation has run. The study includes no human grading or independent confirmation.
 
 ## Execution record
 
