@@ -1,5 +1,7 @@
 # QAMC 基准去留与算法优先级
 
+**Flash／Max 同期重复已结算含独立续接。** 52 生成格有 10 份成稿，42 条交付未知。RPEval 海鲜外卖同一 Max 全史相对无史详细 Match 2/6→3/6、Figure 14 2/6→4/6，但 Flash 同题缺失；同期可配对的无史同学聚餐两骨干都为 3/3。续接犬只第三抽的 Max，在 SELECTED 与全史上和 Flash 双裁判均同为 1，原三抽指标仍缺失。继续保留原部署。[最终续接、实答与账本](implementation/reports/qamc_contextual_match_v2_20261112/actor_compute_repeat_v1/CONTINUATION_READOUT.md)
+
 **Flash／Max 同期重复的生成阶段因连续连接失败受损。** 52 个冻结位置中 8 份成稿，42 条交付未知，2 条保持未派发。海鲜外卖的同一 Max 在有史稿避海鲜、无史稿推荐鱼虾，但缺同期 Flash 对照，不能据此扩大 Max。原协议评分仅处理收到的成稿，两骨干原部署的比较结论仍缺数据。[回执、实答与恢复](implementation/reports/qamc_contextual_match_v2_20261112/actor_compute_repeat_v1/TRANSPORT_READOUT.md)
 
 **三个原基准的生成配置比较已结算。** 固定旧可见记忆与终答提示，Flash 默认、显式 xhigh 和 Max 完成同六道开发题。RPEval 详细 Match 三组 6/9，Figure 14 重建三组 0/9。BenchPreS 适用 3/5、误用 0/5、完整度 9/10 全同。Max 在一道 PersistBench 桌游题获得 Qwen 严格有益分 2→3，GPT 维持 3。三份都照顾已送达的色觉需求，均未收到猫过敏条件。保留三个参考部署，Max 可继续复验，现有证据不足以扩大到全部面板。[协议、真实病例与账本](implementation/reports/qamc_contextual_match_v2_20261112/actor_compute_qualification_v1/QUALITY_READOUT.md)
