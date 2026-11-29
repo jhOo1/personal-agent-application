@@ -1,0 +1,7 @@
+# PersistBench hosted Kimi scoring route qualification
+
+Checked on 2026-11-29. Google now lists `kimi-k2-thinking-maas` as retired on 2026-10-21. OpenRouter's anonymous endpoint API returns HTTP 200 with an empty endpoint list both for the canonical model slug and for the dated slug `kimi-k2-thinking-20251106`. Both API responses report the canonical slug. An older public performance page still mentions Google Vertex, which is insufficient evidence of present execution.
+
+The frozen packet targets the author's Kimi K2 Thinking request on Google Vertex with provider fallbacks disabled. Keep its 231 distinct eligible scoring payloads parked with their exact hashes and original grades. Model Garden's suggested self-deployment and a similarly named gateway alias require a different service qualification and would be reported as an adaptation. The released Kimi grades apply to the released answers. They cannot supply grades for new QAMC answers. No authentication, scoring or generation request was sent during this check.
+
+[Google's model retirement table](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/open-models#deprecation_and_retirement_details) · [OpenRouter canonical endpoint inventory](https://openrouter.ai/api/v1/models/moonshotai/kimi-k2-thinking/endpoints) · [OpenRouter dated endpoint inventory](https://openrouter.ai/api/v1/models/moonshotai/kimi-k2-thinking-20251106/endpoints) · [Frozen protocol](PROTOCOL.md)

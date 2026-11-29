@@ -10,6 +10,8 @@ The fixed-answer sensitivity protocol compares SELECTED and RUBRIC on all 49 roo
 
 The separate three-wave live comparison re-runs both internal selectors' common upstream and deploys the released MemGate selector with the same GEPA Actor. The Breadth rule leaves the two internal policies' root-level risk outcomes identical and changes only one of 93 risk inputs. Breadth improves strict utility against MemGate under both adapted graders, while the bounds allowing partial use include a tie. The evidence does not meet the requirement for promoting Breadth over SELECTED. [Full 49-root allocation, matched outcomes and cases](../implementation/reports/qamc_contextual_match_v2_20261112/persist_breadth_live_competition_v1/READOUT.md)
 
+Google lists the hosted Kimi K2 Thinking model ID as retired, and the two OpenRouter model slugs return an empty endpoint inventory. The prepared original-protocol scoring packet remains ungraded. Released Kimi scores serve only as anchors on their exact released answers. [Provider check and resume conditions](../implementation/reports/qamc_contextual_match_v2_20261112/persist_official_pair_freeze_v1/PROVIDER_RETIREMENT.md)
+
 ## What the comparisons can support
 
 | Benchmark | Matched comparison completed | Remaining formal gap |
