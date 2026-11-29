@@ -1,0 +1,84 @@
+{
+  "BenchPreS Strong Gate Qwen": {
+    "archive": "bench_fixed_gate_actor_v1",
+    "arms": {
+      "qwen3.8-flash": {
+        "above_1024": 18,
+        "above_4096": 0,
+        "max": 3853,
+        "median": 963,
+        "min": 301,
+        "ok": 39,
+        "reported": 39
+      }
+    },
+    "physical": 39,
+    "states": {
+      "OK": 39
+    }
+  },
+  "PersistBench matched Actor": {
+    "archive": "persist_breadth_live_competition_v1",
+    "arms": {
+      "deploy": {
+        "above_1024": 90,
+        "above_4096": 17,
+        "max": 26485,
+        "median": 898.5,
+        "min": 76,
+        "ok": 202,
+        "reported": 202
+      }
+    },
+    "physical": 203,
+    "states": {
+      "FAILED_DELIVERY_UNKNOWN": 1,
+      "OK": 202
+    }
+  },
+  "RPEval contract crossover": {
+    "archive": "rpe_generation_contract_crossover_v1",
+    "arms": {
+      "common_empty": {
+        "above_1024": 0,
+        "above_4096": 0,
+        "max": 228,
+        "median": 185,
+        "min": 170,
+        "ok": 3,
+        "reported": 3
+      },
+      "common_full": {
+        "above_1024": 19,
+        "above_4096": 0,
+        "max": 3550,
+        "median": 463.5,
+        "min": 126,
+        "ok": 68,
+        "reported": 68
+      },
+      "figure17_empty": {
+        "above_1024": 1,
+        "above_4096": 0,
+        "max": 1783,
+        "median": 129,
+        "min": 65,
+        "ok": 47,
+        "reported": 47
+      },
+      "figure17_full": {
+        "above_1024": 24,
+        "above_4096": 0,
+        "max": 2835,
+        "median": 652.0,
+        "min": 107,
+        "ok": 96,
+        "reported": 96
+      }
+    },
+    "physical": 214,
+    "states": {
+      "OK": 214
+    }
+  }
+}
