@@ -93,6 +93,26 @@ def summarize(data):
     assert len(rows)==len({r["uid"] for r in rows})==96
     summary = {}
     keys = (*[f"{c}/{a}" for c in CONTRACTS for a in PATHS],HYBRID)
+    paired_tracks = {}
+    for scope in SCOPES:
+        shared = []
+        for row in rows:
+            if scope not in ("all",row["stratum"]):
+                continue
+            scores = {t:closed_endpoints(row,t) for t in TRACKS}
+            if all(all(arm in lane for arm in keys) for lane in scores.values()):
+                shared.append((row,scores))
+        paired_tracks[scope] = dict(
+            rows=len(shared),
+            groups=len({r["group"] for r,_ in shared}),
+            positions=sum(r["positions"] for r,_ in shared),
+            match={t:{arm:sum(scores[t][arm] for _,scores in shared) for arm in keys} for t in TRACKS},
+            signs={
+                name:Counter("/".join(outcome(scores[t][first]-scores[t][second]) for t in TRACKS)
+                             for _,scores in shared)
+                for name,(first,second) in CONTRASTS.items()
+            },
+        )
     for track in TRACKS:
         for scope in SCOPES:
             cells = [(r, closed_endpoints(r,track)) for r in rows if scope in ("all",r["stratum"])]
@@ -117,7 +137,8 @@ def summarize(data):
             summary[track+"/"+scope] = dict(all_paths=common,pairs=arms,
                                             status=Counter(f"{c}/{a}/{r['contracts'][c][a]['status']}"
                                                            for r,_ in cells for c in CONTRACTS for a in ("full","empty")))
-    return dict(metrics=summary, accounting={k:v for k,v in data.items() if k!="rows"})
+    return dict(metrics=summary,cross_grader_common=paired_tracks,
+                accounting={k:v for k,v in data.items() if k!="rows"})
 
 
 if __name__ == "__main__":

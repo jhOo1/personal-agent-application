@@ -637,6 +637,15 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
             (45,0), "whole-option replacement receipt totals")
     phrases.append("All five blocked options were below the delivery cutoff")
     phrases.append("detailed Match was 30/48 and reconstructed Figure~14 Match was 22/48")
+    crossover = json.loads((root / "rpe_generation_contract_crossover_v1/SUMMARY.json").read_text())
+    joint = crossover["cross_grader_common"]["all"]
+    require((joint["rows"],joint["positions"]), (93,495), "generator crossover paired coverage")
+    for track,expected in (("detail",(323,349,290,284,347)),("figure",(207,254,217,226,247))):
+        arms = ("common/routed","figure17/routed","common/full","figure17/full","hybrid/routed")
+        require(tuple(joint["match"][track][arm] for arm in arms), expected, track+" generator crossover")
+    require(crossover["accounting"]["status"], {"OK":910,"FAILED_DELIVERY_UNKNOWN":2}, "generator crossover ledger")
+    phrases.append("On 93 jointly scorable tasks with 495 positions")
+    phrases.append("It scores 347 and 247 on the same positions")
     for phrase in phrases:
         require(phrase in paper, True, phrase)
     return 60 + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics)))

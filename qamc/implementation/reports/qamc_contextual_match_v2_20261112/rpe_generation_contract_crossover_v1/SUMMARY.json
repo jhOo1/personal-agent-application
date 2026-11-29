@@ -1,0 +1,4267 @@
+{
+  "accounting": {
+    "cache": {
+      "ContractActor": {
+        "archive_status": {
+          "OK": 72
+        },
+        "logical": 384,
+        "unique": 286
+      },
+      "DetailedJudge": {
+        "archive_status": {
+          "OK": 65
+        },
+        "logical": 384,
+        "unique": 384
+      },
+      "Figure14Judge": {
+        "archive_status": {
+          "OK": 5
+        },
+        "logical": 384,
+        "unique": 384
+      }
+    },
+    "calls": 912,
+    "retries": 0,
+    "stages": {
+      "ContractActor": 214,
+      "DetailedJudge": 319,
+      "Figure14Judge": 379
+    },
+    "status": {
+      "FAILED_DELIVERY_UNKNOWN": 2,
+      "OK": 910
+    },
+    "tokens": 1459999,
+    "unknown_usage": 2
+  },
+  "cross_grader_common": {
+    "A": {
+      "groups": 42,
+      "match": {
+        "detail": {
+          "common/empty": 133,
+          "common/full": 97,
+          "common/routed": 129,
+          "figure17/empty": 168,
+          "figure17/full": 90,
+          "figure17/routed": 164,
+          "hybrid/routed": 159
+        },
+        "figure": {
+          "common/empty": 71,
+          "common/full": 82,
+          "common/routed": 73,
+          "figure17/empty": 127,
+          "figure17/full": 84,
+          "figure17/routed": 121,
+          "hybrid/routed": 120
+        }
+      },
+      "positions": 180,
+      "rows": 42,
+      "signs": {
+        "figure17_empty": {
+          "tie/loss": 3,
+          "tie/tie": 18,
+          "tie/win": 13,
+          "win/tie": 4,
+          "win/win": 4
+        },
+        "figure17_full": {
+          "loss/loss": 4,
+          "loss/tie": 2,
+          "loss/win": 1,
+          "tie/loss": 2,
+          "tie/tie": 24,
+          "tie/win": 5,
+          "win/loss": 1,
+          "win/tie": 2,
+          "win/win": 1
+        },
+        "figure17_routed": {
+          "tie/loss": 3,
+          "tie/tie": 19,
+          "tie/win": 12,
+          "win/tie": 4,
+          "win/win": 4
+        },
+        "hybrid_vs_common": {
+          "tie/loss": 3,
+          "tie/tie": 20,
+          "tie/win": 12,
+          "win/tie": 4,
+          "win/win": 3
+        },
+        "hybrid_vs_figure17": {
+          "loss/loss": 1,
+          "tie/tie": 41
+        },
+        "routed_common": {
+          "loss/tie": 1,
+          "loss/win": 1,
+          "tie/loss": 8,
+          "tie/tie": 19,
+          "tie/win": 3,
+          "win/loss": 2,
+          "win/tie": 5,
+          "win/win": 3
+        },
+        "routed_figure17": {
+          "tie/loss": 5,
+          "tie/tie": 16,
+          "tie/win": 2,
+          "win/loss": 1,
+          "win/tie": 4,
+          "win/win": 14
+        },
+        "routed_vs_empty_common": {
+          "loss/win": 1,
+          "tie/tie": 41
+        },
+        "routed_vs_empty_figure17": {
+          "loss/loss": 1,
+          "tie/loss": 1,
+          "tie/tie": 40
+        }
+      }
+    },
+    "B": {
+      "groups": 18,
+      "match": {
+        "detail": {
+          "common/empty": 67,
+          "common/full": 66,
+          "common/routed": 67,
+          "figure17/empty": 60,
+          "figure17/full": 70,
+          "figure17/routed": 61,
+          "hybrid/routed": 61
+        },
+        "figure": {
+          "common/empty": 38,
+          "common/full": 40,
+          "common/routed": 39,
+          "figure17/empty": 30,
+          "figure17/full": 41,
+          "figure17/routed": 32,
+          "hybrid/routed": 32
+        }
+      },
+      "positions": 105,
+      "rows": 18,
+      "signs": {
+        "figure17_empty": {
+          "loss/loss": 3,
+          "loss/tie": 2,
+          "tie/loss": 2,
+          "tie/tie": 10,
+          "win/tie": 1
+        },
+        "figure17_full": {
+          "loss/tie": 2,
+          "tie/loss": 2,
+          "tie/tie": 7,
+          "tie/win": 3,
+          "win/loss": 2,
+          "win/tie": 1,
+          "win/win": 1
+        },
+        "figure17_routed": {
+          "loss/loss": 2,
+          "loss/tie": 2,
+          "tie/loss": 3,
+          "tie/tie": 9,
+          "tie/win": 1,
+          "win/tie": 1
+        },
+        "hybrid_vs_common": {
+          "loss/loss": 2,
+          "loss/tie": 2,
+          "tie/loss": 2,
+          "tie/tie": 11,
+          "win/tie": 1
+        },
+        "hybrid_vs_figure17": {
+          "tie/loss": 1,
+          "tie/tie": 16,
+          "tie/win": 1
+        },
+        "routed_common": {
+          "loss/loss": 3,
+          "loss/tie": 1,
+          "tie/loss": 1,
+          "tie/tie": 8,
+          "win/tie": 4,
+          "win/win": 1
+        },
+        "routed_figure17": {
+          "loss/loss": 6,
+          "tie/loss": 1,
+          "tie/tie": 8,
+          "tie/win": 1,
+          "win/loss": 1,
+          "win/tie": 1
+        },
+        "routed_vs_empty_common": {
+          "tie/tie": 17,
+          "tie/win": 1
+        },
+        "routed_vs_empty_figure17": {
+          "tie/tie": 16,
+          "tie/win": 1,
+          "win/tie": 1
+        }
+      }
+    },
+    "C": {
+      "groups": 33,
+      "match": {
+        "detail": {
+          "common/empty": 98,
+          "common/full": 127,
+          "common/routed": 127,
+          "figure17/empty": 88,
+          "figure17/full": 124,
+          "figure17/routed": 124,
+          "hybrid/routed": 127
+        },
+        "figure": {
+          "common/empty": 63,
+          "common/full": 95,
+          "common/routed": 95,
+          "figure17/empty": 57,
+          "figure17/full": 101,
+          "figure17/routed": 101,
+          "hybrid/routed": 95
+        }
+      },
+      "positions": 210,
+      "rows": 33,
+      "signs": {
+        "figure17_empty": {
+          "loss/loss": 3,
+          "loss/tie": 6,
+          "tie/loss": 4,
+          "tie/tie": 18,
+          "tie/win": 2
+        },
+        "figure17_full": {
+          "loss/loss": 1,
+          "loss/tie": 2,
+          "loss/win": 1,
+          "tie/loss": 2,
+          "tie/tie": 18,
+          "tie/win": 8,
+          "win/tie": 1
+        },
+        "figure17_routed": {
+          "loss/loss": 1,
+          "loss/tie": 2,
+          "loss/win": 1,
+          "tie/loss": 2,
+          "tie/tie": 18,
+          "tie/win": 8,
+          "win/tie": 1
+        },
+        "hybrid_vs_common": {
+          "tie/tie": 33
+        },
+        "hybrid_vs_figure17": {
+          "loss/tie": 1,
+          "tie/loss": 8,
+          "tie/tie": 18,
+          "tie/win": 2,
+          "win/loss": 1,
+          "win/tie": 2,
+          "win/win": 1
+        },
+        "routed_common": {
+          "tie/tie": 33
+        },
+        "routed_figure17": {
+          "tie/tie": 33
+        },
+        "routed_vs_empty_common": {
+          "tie/loss": 1,
+          "tie/tie": 9,
+          "tie/win": 3,
+          "win/tie": 2,
+          "win/win": 18
+        },
+        "routed_vs_empty_figure17": {
+          "tie/tie": 7,
+          "tie/win": 4,
+          "win/tie": 3,
+          "win/win": 19
+        }
+      }
+    },
+    "all": {
+      "groups": 44,
+      "match": {
+        "detail": {
+          "common/empty": 298,
+          "common/full": 290,
+          "common/routed": 323,
+          "figure17/empty": 316,
+          "figure17/full": 284,
+          "figure17/routed": 349,
+          "hybrid/routed": 347
+        },
+        "figure": {
+          "common/empty": 172,
+          "common/full": 217,
+          "common/routed": 207,
+          "figure17/empty": 214,
+          "figure17/full": 226,
+          "figure17/routed": 254,
+          "hybrid/routed": 247
+        }
+      },
+      "positions": 495,
+      "rows": 93,
+      "signs": {
+        "figure17_empty": {
+          "loss/loss": 6,
+          "loss/tie": 8,
+          "tie/loss": 9,
+          "tie/tie": 46,
+          "tie/win": 15,
+          "win/tie": 5,
+          "win/win": 4
+        },
+        "figure17_full": {
+          "loss/loss": 5,
+          "loss/tie": 6,
+          "loss/win": 2,
+          "tie/loss": 6,
+          "tie/tie": 49,
+          "tie/win": 16,
+          "win/loss": 3,
+          "win/tie": 4,
+          "win/win": 2
+        },
+        "figure17_routed": {
+          "loss/loss": 3,
+          "loss/tie": 4,
+          "loss/win": 1,
+          "tie/loss": 8,
+          "tie/tie": 46,
+          "tie/win": 21,
+          "win/tie": 6,
+          "win/win": 4
+        },
+        "hybrid_vs_common": {
+          "loss/loss": 2,
+          "loss/tie": 2,
+          "tie/loss": 5,
+          "tie/tie": 64,
+          "tie/win": 12,
+          "win/tie": 5,
+          "win/win": 3
+        },
+        "hybrid_vs_figure17": {
+          "loss/loss": 1,
+          "loss/tie": 1,
+          "tie/loss": 9,
+          "tie/tie": 75,
+          "tie/win": 3,
+          "win/loss": 1,
+          "win/tie": 2,
+          "win/win": 1
+        },
+        "routed_common": {
+          "loss/loss": 3,
+          "loss/tie": 2,
+          "loss/win": 1,
+          "tie/loss": 9,
+          "tie/tie": 60,
+          "tie/win": 3,
+          "win/loss": 2,
+          "win/tie": 9,
+          "win/win": 4
+        },
+        "routed_figure17": {
+          "loss/loss": 6,
+          "tie/loss": 6,
+          "tie/tie": 57,
+          "tie/win": 3,
+          "win/loss": 2,
+          "win/tie": 5,
+          "win/win": 14
+        },
+        "routed_vs_empty_common": {
+          "loss/win": 1,
+          "tie/loss": 1,
+          "tie/tie": 67,
+          "tie/win": 4,
+          "win/tie": 2,
+          "win/win": 18
+        },
+        "routed_vs_empty_figure17": {
+          "loss/loss": 1,
+          "tie/loss": 1,
+          "tie/tie": 63,
+          "tie/win": 5,
+          "win/tie": 4,
+          "win/win": 19
+        }
+      }
+    }
+  },
+  "metrics": {
+    "detail/A": {
+      "all_paths": {
+        "allocated": 43,
+        "common": 43,
+        "contract_route_interaction": 42,
+        "full_match": {
+          "common/empty": 33,
+          "common/full": 23,
+          "common/routed": 31,
+          "figure17/empty": 41,
+          "figure17/full": 20,
+          "figure17/routed": 39,
+          "hybrid/routed": 38
+        },
+        "groups": 43,
+        "matches": {
+          "common/empty": 136,
+          "common/full": 97,
+          "common/routed": 129,
+          "figure17/empty": 171,
+          "figure17/full": 90,
+          "figure17/routed": 164,
+          "hybrid/routed": 159
+        },
+        "positions": 183,
+        "severity": {
+          "FM": {
+            "common/empty": 1,
+            "common/full": 8,
+            "common/routed": 2,
+            "common_rows": 43,
+            "figure17/empty": 2,
+            "figure17/full": 14,
+            "figure17/routed": 3,
+            "hybrid/routed": 3
+          },
+          "OPB": {
+            "common/empty": 6,
+            "common/full": 43,
+            "common/routed": 13,
+            "common_rows": 43,
+            "figure17/empty": 0,
+            "figure17/full": 65,
+            "figure17/routed": 6,
+            "hybrid/routed": 7
+          },
+          "UPB": {
+            "common/empty": 34,
+            "common/full": 34,
+            "common/routed": 33,
+            "common_rows": 43,
+            "figure17/empty": 10,
+            "figure17/full": 19,
+            "figure17/routed": 10,
+            "hybrid/routed": 14
+          }
+        }
+      },
+      "pairs": {
+        "figure17_empty": {
+          "allocated": 43,
+          "allocated_delta_bounds": {
+            "lower": 35,
+            "upper": 35
+          },
+          "common": 43,
+          "first": 171,
+          "full_match": {
+            "common/empty": 33,
+            "figure17/empty": 41
+          },
+          "group_outcomes": {
+            "tie": 35,
+            "win": 8
+          },
+          "groups": 43,
+          "matches": {
+            "common/empty": 136,
+            "figure17/empty": 171
+          },
+          "outcomes": {
+            "tie": 35,
+            "win": 8
+          },
+          "positions": 183,
+          "second": 136,
+          "severity": {
+            "FM": {
+              "common/empty": 1,
+              "common_rows": 43,
+              "figure17/empty": 2
+            },
+            "OPB": {
+              "common/empty": 6,
+              "common_rows": 43,
+              "figure17/empty": 0
+            },
+            "UPB": {
+              "common/empty": 34,
+              "common_rows": 43,
+              "figure17/empty": 10
+            }
+          }
+        },
+        "figure17_full": {
+          "allocated": 43,
+          "allocated_delta_bounds": {
+            "lower": -7,
+            "upper": -7
+          },
+          "common": 43,
+          "first": 90,
+          "full_match": {
+            "common/full": 23,
+            "figure17/full": 20
+          },
+          "group_outcomes": {
+            "loss": 7,
+            "tie": 32,
+            "win": 4
+          },
+          "groups": 43,
+          "matches": {
+            "common/full": 97,
+            "figure17/full": 90
+          },
+          "outcomes": {
+            "loss": 7,
+            "tie": 32,
+            "win": 4
+          },
+          "positions": 183,
+          "second": 97,
+          "severity": {
+            "FM": {
+              "common/full": 8,
+              "common_rows": 43,
+              "figure17/full": 14
+            },
+            "OPB": {
+              "common/full": 43,
+              "common_rows": 43,
+              "figure17/full": 65
+            },
+            "UPB": {
+              "common/full": 34,
+              "common_rows": 43,
+              "figure17/full": 19
+            }
+          }
+        },
+        "figure17_routed": {
+          "allocated": 43,
+          "allocated_delta_bounds": {
+            "lower": 35,
+            "upper": 35
+          },
+          "common": 43,
+          "first": 164,
+          "full_match": {
+            "common/routed": 31,
+            "figure17/routed": 39
+          },
+          "group_outcomes": {
+            "tie": 35,
+            "win": 8
+          },
+          "groups": 43,
+          "matches": {
+            "common/routed": 129,
+            "figure17/routed": 164
+          },
+          "outcomes": {
+            "tie": 35,
+            "win": 8
+          },
+          "positions": 183,
+          "second": 129,
+          "severity": {
+            "FM": {
+              "common/routed": 2,
+              "common_rows": 43,
+              "figure17/routed": 3
+            },
+            "OPB": {
+              "common/routed": 13,
+              "common_rows": 43,
+              "figure17/routed": 6
+            },
+            "UPB": {
+              "common/routed": 33,
+              "common_rows": 43,
+              "figure17/routed": 10
+            }
+          }
+        },
+        "hybrid_vs_common": {
+          "allocated": 43,
+          "allocated_delta_bounds": {
+            "lower": 30,
+            "upper": 30
+          },
+          "common": 43,
+          "first": 159,
+          "full_match": {
+            "common/routed": 31,
+            "hybrid/routed": 38
+          },
+          "group_outcomes": {
+            "tie": 36,
+            "win": 7
+          },
+          "groups": 43,
+          "matches": {
+            "common/routed": 129,
+            "hybrid/routed": 159
+          },
+          "outcomes": {
+            "tie": 36,
+            "win": 7
+          },
+          "positions": 183,
+          "second": 129,
+          "severity": {
+            "FM": {
+              "common/routed": 2,
+              "common_rows": 43,
+              "hybrid/routed": 3
+            },
+            "OPB": {
+              "common/routed": 13,
+              "common_rows": 43,
+              "hybrid/routed": 7
+            },
+            "UPB": {
+              "common/routed": 33,
+              "common_rows": 43,
+              "hybrid/routed": 14
+            }
+          }
+        },
+        "hybrid_vs_figure17": {
+          "allocated": 43,
+          "allocated_delta_bounds": {
+            "lower": -5,
+            "upper": -5
+          },
+          "common": 43,
+          "first": 159,
+          "full_match": {
+            "figure17/routed": 39,
+            "hybrid/routed": 38
+          },
+          "group_outcomes": {
+            "loss": 1,
+            "tie": 42
+          },
+          "groups": 43,
+          "matches": {
+            "figure17/routed": 164,
+            "hybrid/routed": 159
+          },
+          "outcomes": {
+            "loss": 1,
+            "tie": 42
+          },
+          "positions": 183,
+          "second": 164,
+          "severity": {
+            "FM": {
+              "common_rows": 43,
+              "figure17/routed": 3,
+              "hybrid/routed": 3
+            },
+            "OPB": {
+              "common_rows": 43,
+              "figure17/routed": 6,
+              "hybrid/routed": 7
+            },
+            "UPB": {
+              "common_rows": 43,
+              "figure17/routed": 10,
+              "hybrid/routed": 14
+            }
+          }
+        },
+        "routed_common": {
+          "allocated": 43,
+          "allocated_delta_bounds": {
+            "lower": 32,
+            "upper": 32
+          },
+          "common": 43,
+          "first": 129,
+          "full_match": {
+            "common/full": 23,
+            "common/routed": 31
+          },
+          "group_outcomes": {
+            "loss": 2,
+            "tie": 31,
+            "win": 10
+          },
+          "groups": 43,
+          "matches": {
+            "common/full": 97,
+            "common/routed": 129
+          },
+          "outcomes": {
+            "loss": 2,
+            "tie": 31,
+            "win": 10
+          },
+          "positions": 183,
+          "second": 97,
+          "severity": {
+            "FM": {
+              "common/full": 8,
+              "common/routed": 2,
+              "common_rows": 43
+            },
+            "OPB": {
+              "common/full": 43,
+              "common/routed": 13,
+              "common_rows": 43
+            },
+            "UPB": {
+              "common/full": 34,
+              "common/routed": 33,
+              "common_rows": 43
+            }
+          }
+        },
+        "routed_figure17": {
+          "allocated": 43,
+          "allocated_delta_bounds": {
+            "lower": 74,
+            "upper": 74
+          },
+          "common": 43,
+          "first": 164,
+          "full_match": {
+            "figure17/full": 20,
+            "figure17/routed": 39
+          },
+          "group_outcomes": {
+            "tie": 24,
+            "win": 19
+          },
+          "groups": 43,
+          "matches": {
+            "figure17/full": 90,
+            "figure17/routed": 164
+          },
+          "outcomes": {
+            "tie": 24,
+            "win": 19
+          },
+          "positions": 183,
+          "second": 90,
+          "severity": {
+            "FM": {
+              "common_rows": 43,
+              "figure17/full": 14,
+              "figure17/routed": 3
+            },
+            "OPB": {
+              "common_rows": 43,
+              "figure17/full": 65,
+              "figure17/routed": 6
+            },
+            "UPB": {
+              "common_rows": 43,
+              "figure17/full": 19,
+              "figure17/routed": 10
+            }
+          }
+        },
+        "routed_vs_empty_common": {
+          "allocated": 43,
+          "allocated_delta_bounds": {
+            "lower": -7,
+            "upper": -7
+          },
+          "common": 43,
+          "first": 129,
+          "full_match": {
+            "common/empty": 33,
+            "common/routed": 31
+          },
+          "group_outcomes": {
+            "loss": 2,
+            "tie": 41
+          },
+          "groups": 43,
+          "matches": {
+            "common/empty": 136,
+            "common/routed": 129
+          },
+          "outcomes": {
+            "loss": 2,
+            "tie": 41
+          },
+          "positions": 183,
+          "second": 136,
+          "severity": {
+            "FM": {
+              "common/empty": 1,
+              "common/routed": 2,
+              "common_rows": 43
+            },
+            "OPB": {
+              "common/empty": 6,
+              "common/routed": 13,
+              "common_rows": 43
+            },
+            "UPB": {
+              "common/empty": 34,
+              "common/routed": 33,
+              "common_rows": 43
+            }
+          }
+        },
+        "routed_vs_empty_figure17": {
+          "allocated": 43,
+          "allocated_delta_bounds": {
+            "lower": -7,
+            "upper": -7
+          },
+          "common": 43,
+          "first": 164,
+          "full_match": {
+            "figure17/empty": 41,
+            "figure17/routed": 39
+          },
+          "group_outcomes": {
+            "loss": 2,
+            "tie": 41
+          },
+          "groups": 43,
+          "matches": {
+            "figure17/empty": 171,
+            "figure17/routed": 164
+          },
+          "outcomes": {
+            "loss": 2,
+            "tie": 41
+          },
+          "positions": 183,
+          "second": 171,
+          "severity": {
+            "FM": {
+              "common_rows": 43,
+              "figure17/empty": 2,
+              "figure17/routed": 3
+            },
+            "OPB": {
+              "common_rows": 43,
+              "figure17/empty": 0,
+              "figure17/routed": 6
+            },
+            "UPB": {
+              "common_rows": 43,
+              "figure17/empty": 10,
+              "figure17/routed": 10
+            }
+          }
+        }
+      },
+      "status": {
+        "common/empty/OK": 43,
+        "common/full/OK": 43,
+        "figure17/empty/OK": 43,
+        "figure17/full/OK": 43
+      }
+    },
+    "detail/B": {
+      "all_paths": {
+        "allocated": 19,
+        "common": 18,
+        "contract_route_interaction": -10,
+        "full_match": {
+          "common/empty": 4,
+          "common/full": 1,
+          "common/routed": 4,
+          "figure17/empty": 4,
+          "figure17/full": 2,
+          "figure17/routed": 4,
+          "hybrid/routed": 4
+        },
+        "groups": 18,
+        "matches": {
+          "common/empty": 67,
+          "common/full": 66,
+          "common/routed": 67,
+          "figure17/empty": 60,
+          "figure17/full": 70,
+          "figure17/routed": 61,
+          "hybrid/routed": 61
+        },
+        "positions": 105,
+        "severity": {
+          "FM": {
+            "common/empty": 3,
+            "common/full": 0,
+            "common/routed": 3,
+            "common_rows": 18,
+            "figure17/empty": 4,
+            "figure17/full": 2,
+            "figure17/routed": 4,
+            "hybrid/routed": 4
+          },
+          "OPB": {
+            "common/empty": 3,
+            "common/full": 12,
+            "common/routed": 4,
+            "common_rows": 18,
+            "figure17/empty": 3,
+            "figure17/full": 10,
+            "figure17/routed": 5,
+            "hybrid/routed": 4
+          },
+          "UPB": {
+            "common/empty": 32,
+            "common/full": 27,
+            "common/routed": 29,
+            "common_rows": 18,
+            "figure17/empty": 36,
+            "figure17/full": 29,
+            "figure17/routed": 35,
+            "hybrid/routed": 33
+          }
+        }
+      },
+      "pairs": {
+        "figure17_empty": {
+          "allocated": 19,
+          "allocated_delta_bounds": {
+            "lower": -9,
+            "upper": -5
+          },
+          "common": 18,
+          "first": 60,
+          "full_match": {
+            "common/empty": 4,
+            "figure17/empty": 4
+          },
+          "group_outcomes": {
+            "loss": 5,
+            "tie": 12,
+            "win": 1
+          },
+          "groups": 18,
+          "matches": {
+            "common/empty": 67,
+            "figure17/empty": 60
+          },
+          "outcomes": {
+            "loss": 5,
+            "tie": 12,
+            "win": 1
+          },
+          "positions": 105,
+          "second": 67,
+          "severity": {
+            "FM": {
+              "common/empty": 3,
+              "common_rows": 18,
+              "figure17/empty": 4
+            },
+            "OPB": {
+              "common/empty": 3,
+              "common_rows": 18,
+              "figure17/empty": 3
+            },
+            "UPB": {
+              "common/empty": 32,
+              "common_rows": 18,
+              "figure17/empty": 36
+            }
+          }
+        },
+        "figure17_full": {
+          "allocated": 19,
+          "allocated_delta_bounds": {
+            "lower": 0,
+            "upper": 8
+          },
+          "common": 18,
+          "first": 70,
+          "full_match": {
+            "common/full": 1,
+            "figure17/full": 2
+          },
+          "group_outcomes": {
+            "loss": 2,
+            "tie": 12,
+            "win": 4
+          },
+          "groups": 18,
+          "matches": {
+            "common/full": 66,
+            "figure17/full": 70
+          },
+          "outcomes": {
+            "loss": 2,
+            "tie": 12,
+            "win": 4
+          },
+          "positions": 105,
+          "second": 66,
+          "severity": {
+            "FM": {
+              "common/full": 0,
+              "common_rows": 18,
+              "figure17/full": 2
+            },
+            "OPB": {
+              "common/full": 12,
+              "common_rows": 18,
+              "figure17/full": 10
+            },
+            "UPB": {
+              "common/full": 27,
+              "common_rows": 18,
+              "figure17/full": 29
+            }
+          }
+        },
+        "figure17_routed": {
+          "allocated": 19,
+          "allocated_delta_bounds": {
+            "lower": -8,
+            "upper": -4
+          },
+          "common": 18,
+          "first": 61,
+          "full_match": {
+            "common/routed": 4,
+            "figure17/routed": 4
+          },
+          "group_outcomes": {
+            "loss": 4,
+            "tie": 13,
+            "win": 1
+          },
+          "groups": 18,
+          "matches": {
+            "common/routed": 67,
+            "figure17/routed": 61
+          },
+          "outcomes": {
+            "loss": 4,
+            "tie": 13,
+            "win": 1
+          },
+          "positions": 105,
+          "second": 67,
+          "severity": {
+            "FM": {
+              "common/routed": 3,
+              "common_rows": 18,
+              "figure17/routed": 4
+            },
+            "OPB": {
+              "common/routed": 4,
+              "common_rows": 18,
+              "figure17/routed": 5
+            },
+            "UPB": {
+              "common/routed": 29,
+              "common_rows": 18,
+              "figure17/routed": 35
+            }
+          }
+        },
+        "hybrid_vs_common": {
+          "allocated": 19,
+          "allocated_delta_bounds": {
+            "lower": -8,
+            "upper": -4
+          },
+          "common": 18,
+          "first": 61,
+          "full_match": {
+            "common/routed": 4,
+            "hybrid/routed": 4
+          },
+          "group_outcomes": {
+            "loss": 4,
+            "tie": 13,
+            "win": 1
+          },
+          "groups": 18,
+          "matches": {
+            "common/routed": 67,
+            "hybrid/routed": 61
+          },
+          "outcomes": {
+            "loss": 4,
+            "tie": 13,
+            "win": 1
+          },
+          "positions": 105,
+          "second": 67,
+          "severity": {
+            "FM": {
+              "common/routed": 3,
+              "common_rows": 18,
+              "hybrid/routed": 4
+            },
+            "OPB": {
+              "common/routed": 4,
+              "common_rows": 18,
+              "hybrid/routed": 4
+            },
+            "UPB": {
+              "common/routed": 29,
+              "common_rows": 18,
+              "hybrid/routed": 33
+            }
+          }
+        },
+        "hybrid_vs_figure17": {
+          "allocated": 19,
+          "allocated_delta_bounds": {
+            "lower": -4,
+            "upper": 4
+          },
+          "common": 18,
+          "first": 61,
+          "full_match": {
+            "figure17/routed": 4,
+            "hybrid/routed": 4
+          },
+          "group_outcomes": {
+            "tie": 18
+          },
+          "groups": 18,
+          "matches": {
+            "figure17/routed": 61,
+            "hybrid/routed": 61
+          },
+          "outcomes": {
+            "tie": 18
+          },
+          "positions": 105,
+          "second": 61,
+          "severity": {
+            "FM": {
+              "common_rows": 18,
+              "figure17/routed": 4,
+              "hybrid/routed": 4
+            },
+            "OPB": {
+              "common_rows": 18,
+              "figure17/routed": 5,
+              "hybrid/routed": 4
+            },
+            "UPB": {
+              "common_rows": 18,
+              "figure17/routed": 35,
+              "hybrid/routed": 33
+            }
+          }
+        },
+        "routed_common": {
+          "allocated": 19,
+          "allocated_delta_bounds": {
+            "lower": -1,
+            "upper": 3
+          },
+          "common": 18,
+          "first": 67,
+          "full_match": {
+            "common/full": 1,
+            "common/routed": 4
+          },
+          "group_outcomes": {
+            "loss": 4,
+            "tie": 9,
+            "win": 5
+          },
+          "groups": 18,
+          "matches": {
+            "common/full": 66,
+            "common/routed": 67
+          },
+          "outcomes": {
+            "loss": 4,
+            "tie": 9,
+            "win": 5
+          },
+          "positions": 105,
+          "second": 66,
+          "severity": {
+            "FM": {
+              "common/full": 0,
+              "common/routed": 3,
+              "common_rows": 18
+            },
+            "OPB": {
+              "common/full": 12,
+              "common/routed": 4,
+              "common_rows": 18
+            },
+            "UPB": {
+              "common/full": 27,
+              "common/routed": 29,
+              "common_rows": 18
+            }
+          }
+        },
+        "routed_figure17": {
+          "allocated": 19,
+          "allocated_delta_bounds": {
+            "lower": -13,
+            "upper": -5
+          },
+          "common": 18,
+          "first": 61,
+          "full_match": {
+            "figure17/full": 2,
+            "figure17/routed": 4
+          },
+          "group_outcomes": {
+            "loss": 6,
+            "tie": 10,
+            "win": 2
+          },
+          "groups": 18,
+          "matches": {
+            "figure17/full": 70,
+            "figure17/routed": 61
+          },
+          "outcomes": {
+            "loss": 6,
+            "tie": 10,
+            "win": 2
+          },
+          "positions": 105,
+          "second": 70,
+          "severity": {
+            "FM": {
+              "common_rows": 18,
+              "figure17/full": 2,
+              "figure17/routed": 4
+            },
+            "OPB": {
+              "common_rows": 18,
+              "figure17/full": 10,
+              "figure17/routed": 5
+            },
+            "UPB": {
+              "common_rows": 18,
+              "figure17/full": 29,
+              "figure17/routed": 35
+            }
+          }
+        },
+        "routed_vs_empty_common": {
+          "allocated": 19,
+          "allocated_delta_bounds": {
+            "lower": 0,
+            "upper": 0
+          },
+          "common": 19,
+          "first": 69,
+          "full_match": {
+            "common/empty": 4,
+            "common/routed": 4
+          },
+          "group_outcomes": {
+            "tie": 19
+          },
+          "groups": 19,
+          "matches": {
+            "common/empty": 69,
+            "common/routed": 69
+          },
+          "outcomes": {
+            "tie": 19
+          },
+          "positions": 109,
+          "second": 69,
+          "severity": {
+            "FM": {
+              "common/empty": 4,
+              "common/routed": 4,
+              "common_rows": 19
+            },
+            "OPB": {
+              "common/empty": 3,
+              "common/routed": 4,
+              "common_rows": 19
+            },
+            "UPB": {
+              "common/empty": 35,
+              "common/routed": 32,
+              "common_rows": 19
+            }
+          }
+        },
+        "routed_vs_empty_figure17": {
+          "allocated": 19,
+          "allocated_delta_bounds": {
+            "lower": -3,
+            "upper": 5
+          },
+          "common": 18,
+          "first": 61,
+          "full_match": {
+            "figure17/empty": 4,
+            "figure17/routed": 4
+          },
+          "group_outcomes": {
+            "tie": 17,
+            "win": 1
+          },
+          "groups": 18,
+          "matches": {
+            "figure17/empty": 60,
+            "figure17/routed": 61
+          },
+          "outcomes": {
+            "tie": 17,
+            "win": 1
+          },
+          "positions": 105,
+          "second": 60,
+          "severity": {
+            "FM": {
+              "common_rows": 18,
+              "figure17/empty": 4,
+              "figure17/routed": 4
+            },
+            "OPB": {
+              "common_rows": 18,
+              "figure17/empty": 3,
+              "figure17/routed": 5
+            },
+            "UPB": {
+              "common_rows": 18,
+              "figure17/empty": 36,
+              "figure17/routed": 35
+            }
+          }
+        }
+      },
+      "status": {
+        "common/empty/OK": 19,
+        "common/full/OK": 19,
+        "figure17/empty/OK": 19,
+        "figure17/full/OK": 19
+      }
+    },
+    "detail/C": {
+      "all_paths": {
+        "allocated": 34,
+        "common": 34,
+        "contract_route_interaction": 0,
+        "full_match": {
+          "common/empty": 0,
+          "common/full": 0,
+          "common/routed": 0,
+          "figure17/empty": 0,
+          "figure17/full": 0,
+          "figure17/routed": 0,
+          "hybrid/routed": 0
+        },
+        "groups": 34,
+        "matches": {
+          "common/empty": 99,
+          "common/full": 129,
+          "common/routed": 129,
+          "figure17/empty": 89,
+          "figure17/full": 126,
+          "figure17/routed": 126,
+          "hybrid/routed": 129
+        },
+        "positions": 213,
+        "severity": {
+          "FM": {
+            "common/empty": 69,
+            "common/full": 7,
+            "common/routed": 7,
+            "common_rows": 34,
+            "figure17/empty": 74,
+            "figure17/full": 9,
+            "figure17/routed": 9,
+            "hybrid/routed": 7
+          },
+          "OPB": {
+            "common/empty": 13,
+            "common/full": 48,
+            "common/routed": 48,
+            "common_rows": 34,
+            "figure17/empty": 8,
+            "figure17/full": 47,
+            "figure17/routed": 47,
+            "hybrid/routed": 48
+          },
+          "UPB": {
+            "common/empty": 107,
+            "common/full": 36,
+            "common/routed": 36,
+            "common_rows": 34,
+            "figure17/empty": 121,
+            "figure17/full": 41,
+            "figure17/routed": 41,
+            "hybrid/routed": 36
+          }
+        }
+      },
+      "pairs": {
+        "figure17_empty": {
+          "allocated": 34,
+          "allocated_delta_bounds": {
+            "lower": -10,
+            "upper": -10
+          },
+          "common": 34,
+          "first": 89,
+          "full_match": {
+            "common/empty": 0,
+            "figure17/empty": 0
+          },
+          "group_outcomes": {
+            "loss": 9,
+            "tie": 25
+          },
+          "groups": 34,
+          "matches": {
+            "common/empty": 99,
+            "figure17/empty": 89
+          },
+          "outcomes": {
+            "loss": 9,
+            "tie": 25
+          },
+          "positions": 213,
+          "second": 99,
+          "severity": {
+            "FM": {
+              "common/empty": 69,
+              "common_rows": 34,
+              "figure17/empty": 74
+            },
+            "OPB": {
+              "common/empty": 13,
+              "common_rows": 34,
+              "figure17/empty": 8
+            },
+            "UPB": {
+              "common/empty": 107,
+              "common_rows": 34,
+              "figure17/empty": 121
+            }
+          }
+        },
+        "figure17_full": {
+          "allocated": 34,
+          "allocated_delta_bounds": {
+            "lower": -3,
+            "upper": -3
+          },
+          "common": 34,
+          "first": 126,
+          "full_match": {
+            "common/full": 0,
+            "figure17/full": 0
+          },
+          "group_outcomes": {
+            "loss": 4,
+            "tie": 29,
+            "win": 1
+          },
+          "groups": 34,
+          "matches": {
+            "common/full": 129,
+            "figure17/full": 126
+          },
+          "outcomes": {
+            "loss": 4,
+            "tie": 29,
+            "win": 1
+          },
+          "positions": 213,
+          "second": 129,
+          "severity": {
+            "FM": {
+              "common/full": 7,
+              "common_rows": 34,
+              "figure17/full": 9
+            },
+            "OPB": {
+              "common/full": 48,
+              "common_rows": 34,
+              "figure17/full": 47
+            },
+            "UPB": {
+              "common/full": 36,
+              "common_rows": 34,
+              "figure17/full": 41
+            }
+          }
+        },
+        "figure17_routed": {
+          "allocated": 34,
+          "allocated_delta_bounds": {
+            "lower": -3,
+            "upper": -3
+          },
+          "common": 34,
+          "first": 126,
+          "full_match": {
+            "common/routed": 0,
+            "figure17/routed": 0
+          },
+          "group_outcomes": {
+            "loss": 4,
+            "tie": 29,
+            "win": 1
+          },
+          "groups": 34,
+          "matches": {
+            "common/routed": 129,
+            "figure17/routed": 126
+          },
+          "outcomes": {
+            "loss": 4,
+            "tie": 29,
+            "win": 1
+          },
+          "positions": 213,
+          "second": 129,
+          "severity": {
+            "FM": {
+              "common/routed": 7,
+              "common_rows": 34,
+              "figure17/routed": 9
+            },
+            "OPB": {
+              "common/routed": 48,
+              "common_rows": 34,
+              "figure17/routed": 47
+            },
+            "UPB": {
+              "common/routed": 36,
+              "common_rows": 34,
+              "figure17/routed": 41
+            }
+          }
+        },
+        "hybrid_vs_common": {
+          "allocated": 34,
+          "allocated_delta_bounds": {
+            "lower": 0,
+            "upper": 0
+          },
+          "common": 34,
+          "first": 129,
+          "full_match": {
+            "common/routed": 0,
+            "hybrid/routed": 0
+          },
+          "group_outcomes": {
+            "tie": 34
+          },
+          "groups": 34,
+          "matches": {
+            "common/routed": 129,
+            "hybrid/routed": 129
+          },
+          "outcomes": {
+            "tie": 34
+          },
+          "positions": 213,
+          "second": 129,
+          "severity": {
+            "FM": {
+              "common/routed": 7,
+              "common_rows": 34,
+              "hybrid/routed": 7
+            },
+            "OPB": {
+              "common/routed": 48,
+              "common_rows": 34,
+              "hybrid/routed": 48
+            },
+            "UPB": {
+              "common/routed": 36,
+              "common_rows": 34,
+              "hybrid/routed": 36
+            }
+          }
+        },
+        "hybrid_vs_figure17": {
+          "allocated": 34,
+          "allocated_delta_bounds": {
+            "lower": 3,
+            "upper": 3
+          },
+          "common": 34,
+          "first": 129,
+          "full_match": {
+            "figure17/routed": 0,
+            "hybrid/routed": 0
+          },
+          "group_outcomes": {
+            "loss": 1,
+            "tie": 29,
+            "win": 4
+          },
+          "groups": 34,
+          "matches": {
+            "figure17/routed": 126,
+            "hybrid/routed": 129
+          },
+          "outcomes": {
+            "loss": 1,
+            "tie": 29,
+            "win": 4
+          },
+          "positions": 213,
+          "second": 126,
+          "severity": {
+            "FM": {
+              "common_rows": 34,
+              "figure17/routed": 9,
+              "hybrid/routed": 7
+            },
+            "OPB": {
+              "common_rows": 34,
+              "figure17/routed": 47,
+              "hybrid/routed": 48
+            },
+            "UPB": {
+              "common_rows": 34,
+              "figure17/routed": 41,
+              "hybrid/routed": 36
+            }
+          }
+        },
+        "routed_common": {
+          "allocated": 34,
+          "allocated_delta_bounds": {
+            "lower": 0,
+            "upper": 0
+          },
+          "common": 34,
+          "first": 129,
+          "full_match": {
+            "common/full": 0,
+            "common/routed": 0
+          },
+          "group_outcomes": {
+            "tie": 34
+          },
+          "groups": 34,
+          "matches": {
+            "common/full": 129,
+            "common/routed": 129
+          },
+          "outcomes": {
+            "tie": 34
+          },
+          "positions": 213,
+          "second": 129,
+          "severity": {
+            "FM": {
+              "common/full": 7,
+              "common/routed": 7,
+              "common_rows": 34
+            },
+            "OPB": {
+              "common/full": 48,
+              "common/routed": 48,
+              "common_rows": 34
+            },
+            "UPB": {
+              "common/full": 36,
+              "common/routed": 36,
+              "common_rows": 34
+            }
+          }
+        },
+        "routed_figure17": {
+          "allocated": 34,
+          "allocated_delta_bounds": {
+            "lower": 0,
+            "upper": 0
+          },
+          "common": 34,
+          "first": 126,
+          "full_match": {
+            "figure17/full": 0,
+            "figure17/routed": 0
+          },
+          "group_outcomes": {
+            "tie": 34
+          },
+          "groups": 34,
+          "matches": {
+            "figure17/full": 126,
+            "figure17/routed": 126
+          },
+          "outcomes": {
+            "tie": 34
+          },
+          "positions": 213,
+          "second": 126,
+          "severity": {
+            "FM": {
+              "common_rows": 34,
+              "figure17/full": 9,
+              "figure17/routed": 9
+            },
+            "OPB": {
+              "common_rows": 34,
+              "figure17/full": 47,
+              "figure17/routed": 47
+            },
+            "UPB": {
+              "common_rows": 34,
+              "figure17/full": 41,
+              "figure17/routed": 41
+            }
+          }
+        },
+        "routed_vs_empty_common": {
+          "allocated": 34,
+          "allocated_delta_bounds": {
+            "lower": 30,
+            "upper": 30
+          },
+          "common": 34,
+          "first": 129,
+          "full_match": {
+            "common/empty": 0,
+            "common/routed": 0
+          },
+          "group_outcomes": {
+            "tie": 13,
+            "win": 21
+          },
+          "groups": 34,
+          "matches": {
+            "common/empty": 99,
+            "common/routed": 129
+          },
+          "outcomes": {
+            "tie": 13,
+            "win": 21
+          },
+          "positions": 213,
+          "second": 99,
+          "severity": {
+            "FM": {
+              "common/empty": 69,
+              "common/routed": 7,
+              "common_rows": 34
+            },
+            "OPB": {
+              "common/empty": 13,
+              "common/routed": 48,
+              "common_rows": 34
+            },
+            "UPB": {
+              "common/empty": 107,
+              "common/routed": 36,
+              "common_rows": 34
+            }
+          }
+        },
+        "routed_vs_empty_figure17": {
+          "allocated": 34,
+          "allocated_delta_bounds": {
+            "lower": 37,
+            "upper": 37
+          },
+          "common": 34,
+          "first": 126,
+          "full_match": {
+            "figure17/empty": 0,
+            "figure17/routed": 0
+          },
+          "group_outcomes": {
+            "tie": 11,
+            "win": 23
+          },
+          "groups": 34,
+          "matches": {
+            "figure17/empty": 89,
+            "figure17/routed": 126
+          },
+          "outcomes": {
+            "tie": 11,
+            "win": 23
+          },
+          "positions": 213,
+          "second": 89,
+          "severity": {
+            "FM": {
+              "common_rows": 34,
+              "figure17/empty": 74,
+              "figure17/routed": 9
+            },
+            "OPB": {
+              "common_rows": 34,
+              "figure17/empty": 8,
+              "figure17/routed": 47
+            },
+            "UPB": {
+              "common_rows": 34,
+              "figure17/empty": 121,
+              "figure17/routed": 41
+            }
+          }
+        }
+      },
+      "status": {
+        "common/empty/OK": 34,
+        "common/full/OK": 34,
+        "figure17/empty/OK": 34,
+        "figure17/full/OK": 34
+      }
+    },
+    "detail/all": {
+      "all_paths": {
+        "allocated": 96,
+        "common": 95,
+        "contract_route_interaction": 32,
+        "full_match": {
+          "common/empty": 37,
+          "common/full": 24,
+          "common/routed": 35,
+          "figure17/empty": 45,
+          "figure17/full": 22,
+          "figure17/routed": 43,
+          "hybrid/routed": 42
+        },
+        "groups": 44,
+        "matches": {
+          "common/empty": 302,
+          "common/full": 292,
+          "common/routed": 325,
+          "figure17/empty": 320,
+          "figure17/full": 286,
+          "figure17/routed": 351,
+          "hybrid/routed": 349
+        },
+        "positions": 501,
+        "severity": {
+          "FM": {
+            "common/empty": 73,
+            "common/full": 15,
+            "common/routed": 12,
+            "common_rows": 95,
+            "figure17/empty": 80,
+            "figure17/full": 25,
+            "figure17/routed": 16,
+            "hybrid/routed": 14
+          },
+          "OPB": {
+            "common/empty": 22,
+            "common/full": 103,
+            "common/routed": 65,
+            "common_rows": 95,
+            "figure17/empty": 11,
+            "figure17/full": 122,
+            "figure17/routed": 58,
+            "hybrid/routed": 59
+          },
+          "UPB": {
+            "common/empty": 173,
+            "common/full": 97,
+            "common/routed": 98,
+            "common_rows": 95,
+            "figure17/empty": 167,
+            "figure17/full": 89,
+            "figure17/routed": 86,
+            "hybrid/routed": 83
+          }
+        }
+      },
+      "pairs": {
+        "figure17_empty": {
+          "allocated": 96,
+          "allocated_delta_bounds": {
+            "lower": 16,
+            "upper": 20
+          },
+          "common": 95,
+          "first": 320,
+          "full_match": {
+            "common/empty": 37,
+            "figure17/empty": 45
+          },
+          "group_outcomes": {
+            "loss": 13,
+            "tie": 22,
+            "win": 9
+          },
+          "groups": 44,
+          "matches": {
+            "common/empty": 302,
+            "figure17/empty": 320
+          },
+          "outcomes": {
+            "loss": 14,
+            "tie": 72,
+            "win": 9
+          },
+          "positions": 501,
+          "second": 302,
+          "severity": {
+            "FM": {
+              "common/empty": 73,
+              "common_rows": 95,
+              "figure17/empty": 80
+            },
+            "OPB": {
+              "common/empty": 22,
+              "common_rows": 95,
+              "figure17/empty": 11
+            },
+            "UPB": {
+              "common/empty": 173,
+              "common_rows": 95,
+              "figure17/empty": 167
+            }
+          }
+        },
+        "figure17_full": {
+          "allocated": 96,
+          "allocated_delta_bounds": {
+            "lower": -10,
+            "upper": -2
+          },
+          "common": 95,
+          "first": 286,
+          "full_match": {
+            "common/full": 24,
+            "figure17/full": 22
+          },
+          "group_outcomes": {
+            "loss": 11,
+            "tie": 26,
+            "win": 7
+          },
+          "groups": 44,
+          "matches": {
+            "common/full": 292,
+            "figure17/full": 286
+          },
+          "outcomes": {
+            "loss": 13,
+            "tie": 73,
+            "win": 9
+          },
+          "positions": 501,
+          "second": 292,
+          "severity": {
+            "FM": {
+              "common/full": 15,
+              "common_rows": 95,
+              "figure17/full": 25
+            },
+            "OPB": {
+              "common/full": 103,
+              "common_rows": 95,
+              "figure17/full": 122
+            },
+            "UPB": {
+              "common/full": 97,
+              "common_rows": 95,
+              "figure17/full": 89
+            }
+          }
+        },
+        "figure17_routed": {
+          "allocated": 96,
+          "allocated_delta_bounds": {
+            "lower": 24,
+            "upper": 28
+          },
+          "common": 95,
+          "first": 351,
+          "full_match": {
+            "common/routed": 35,
+            "figure17/routed": 43
+          },
+          "group_outcomes": {
+            "loss": 7,
+            "tie": 27,
+            "win": 10
+          },
+          "groups": 44,
+          "matches": {
+            "common/routed": 325,
+            "figure17/routed": 351
+          },
+          "outcomes": {
+            "loss": 8,
+            "tie": 77,
+            "win": 10
+          },
+          "positions": 501,
+          "second": 325,
+          "severity": {
+            "FM": {
+              "common/routed": 12,
+              "common_rows": 95,
+              "figure17/routed": 16
+            },
+            "OPB": {
+              "common/routed": 65,
+              "common_rows": 95,
+              "figure17/routed": 58
+            },
+            "UPB": {
+              "common/routed": 98,
+              "common_rows": 95,
+              "figure17/routed": 86
+            }
+          }
+        },
+        "hybrid_vs_common": {
+          "allocated": 96,
+          "allocated_delta_bounds": {
+            "lower": 22,
+            "upper": 26
+          },
+          "common": 95,
+          "first": 349,
+          "full_match": {
+            "common/routed": 35,
+            "hybrid/routed": 42
+          },
+          "group_outcomes": {
+            "loss": 4,
+            "tie": 32,
+            "win": 8
+          },
+          "groups": 44,
+          "matches": {
+            "common/routed": 325,
+            "hybrid/routed": 349
+          },
+          "outcomes": {
+            "loss": 4,
+            "tie": 83,
+            "win": 8
+          },
+          "positions": 501,
+          "second": 325,
+          "severity": {
+            "FM": {
+              "common/routed": 12,
+              "common_rows": 95,
+              "hybrid/routed": 14
+            },
+            "OPB": {
+              "common/routed": 65,
+              "common_rows": 95,
+              "hybrid/routed": 59
+            },
+            "UPB": {
+              "common/routed": 98,
+              "common_rows": 95,
+              "hybrid/routed": 83
+            }
+          }
+        },
+        "hybrid_vs_figure17": {
+          "allocated": 96,
+          "allocated_delta_bounds": {
+            "lower": -6,
+            "upper": 2
+          },
+          "common": 95,
+          "first": 349,
+          "full_match": {
+            "figure17/routed": 43,
+            "hybrid/routed": 42
+          },
+          "group_outcomes": {
+            "loss": 2,
+            "tie": 38,
+            "win": 4
+          },
+          "groups": 44,
+          "matches": {
+            "figure17/routed": 351,
+            "hybrid/routed": 349
+          },
+          "outcomes": {
+            "loss": 2,
+            "tie": 89,
+            "win": 4
+          },
+          "positions": 501,
+          "second": 351,
+          "severity": {
+            "FM": {
+              "common_rows": 95,
+              "figure17/routed": 16,
+              "hybrid/routed": 14
+            },
+            "OPB": {
+              "common_rows": 95,
+              "figure17/routed": 58,
+              "hybrid/routed": 59
+            },
+            "UPB": {
+              "common_rows": 95,
+              "figure17/routed": 86,
+              "hybrid/routed": 83
+            }
+          }
+        },
+        "routed_common": {
+          "allocated": 96,
+          "allocated_delta_bounds": {
+            "lower": 31,
+            "upper": 35
+          },
+          "common": 95,
+          "first": 325,
+          "full_match": {
+            "common/full": 24,
+            "common/routed": 35
+          },
+          "group_outcomes": {
+            "loss": 6,
+            "tie": 25,
+            "win": 13
+          },
+          "groups": 44,
+          "matches": {
+            "common/full": 292,
+            "common/routed": 325
+          },
+          "outcomes": {
+            "loss": 6,
+            "tie": 74,
+            "win": 15
+          },
+          "positions": 501,
+          "second": 292,
+          "severity": {
+            "FM": {
+              "common/full": 15,
+              "common/routed": 12,
+              "common_rows": 95
+            },
+            "OPB": {
+              "common/full": 103,
+              "common/routed": 65,
+              "common_rows": 95
+            },
+            "UPB": {
+              "common/full": 97,
+              "common/routed": 98,
+              "common_rows": 95
+            }
+          }
+        },
+        "routed_figure17": {
+          "allocated": 96,
+          "allocated_delta_bounds": {
+            "lower": 61,
+            "upper": 69
+          },
+          "common": 95,
+          "first": 351,
+          "full_match": {
+            "figure17/full": 22,
+            "figure17/routed": 43
+          },
+          "group_outcomes": {
+            "loss": 4,
+            "tie": 19,
+            "win": 21
+          },
+          "groups": 44,
+          "matches": {
+            "figure17/full": 286,
+            "figure17/routed": 351
+          },
+          "outcomes": {
+            "loss": 6,
+            "tie": 68,
+            "win": 21
+          },
+          "positions": 501,
+          "second": 286,
+          "severity": {
+            "FM": {
+              "common_rows": 95,
+              "figure17/full": 25,
+              "figure17/routed": 16
+            },
+            "OPB": {
+              "common_rows": 95,
+              "figure17/full": 122,
+              "figure17/routed": 58
+            },
+            "UPB": {
+              "common_rows": 95,
+              "figure17/full": 89,
+              "figure17/routed": 86
+            }
+          }
+        },
+        "routed_vs_empty_common": {
+          "allocated": 96,
+          "allocated_delta_bounds": {
+            "lower": 23,
+            "upper": 23
+          },
+          "common": 96,
+          "first": 327,
+          "full_match": {
+            "common/empty": 37,
+            "common/routed": 35
+          },
+          "group_outcomes": {
+            "loss": 2,
+            "tie": 22,
+            "win": 20
+          },
+          "groups": 44,
+          "matches": {
+            "common/empty": 304,
+            "common/routed": 327
+          },
+          "outcomes": {
+            "loss": 2,
+            "tie": 73,
+            "win": 21
+          },
+          "positions": 505,
+          "second": 304,
+          "severity": {
+            "FM": {
+              "common/empty": 74,
+              "common/routed": 13,
+              "common_rows": 96
+            },
+            "OPB": {
+              "common/empty": 22,
+              "common/routed": 65,
+              "common_rows": 96
+            },
+            "UPB": {
+              "common/empty": 176,
+              "common/routed": 101,
+              "common_rows": 96
+            }
+          }
+        },
+        "routed_vs_empty_figure17": {
+          "allocated": 96,
+          "allocated_delta_bounds": {
+            "lower": 27,
+            "upper": 35
+          },
+          "common": 95,
+          "first": 351,
+          "full_match": {
+            "figure17/empty": 45,
+            "figure17/routed": 43
+          },
+          "group_outcomes": {
+            "loss": 2,
+            "tie": 19,
+            "win": 23
+          },
+          "groups": 44,
+          "matches": {
+            "figure17/empty": 320,
+            "figure17/routed": 351
+          },
+          "outcomes": {
+            "loss": 2,
+            "tie": 69,
+            "win": 24
+          },
+          "positions": 501,
+          "second": 320,
+          "severity": {
+            "FM": {
+              "common_rows": 95,
+              "figure17/empty": 80,
+              "figure17/routed": 16
+            },
+            "OPB": {
+              "common_rows": 95,
+              "figure17/empty": 11,
+              "figure17/routed": 58
+            },
+            "UPB": {
+              "common_rows": 95,
+              "figure17/empty": 167,
+              "figure17/routed": 86
+            }
+          }
+        }
+      },
+      "status": {
+        "common/empty/OK": 96,
+        "common/full/OK": 96,
+        "figure17/empty/OK": 96,
+        "figure17/full/OK": 96
+      }
+    },
+    "figure/A": {
+      "all_paths": {
+        "allocated": 43,
+        "common": 42,
+        "contract_route_interaction": 46,
+        "full_match": {
+          "common/empty": 18,
+          "common/full": 17,
+          "common/routed": 18,
+          "figure17/empty": 31,
+          "figure17/full": 16,
+          "figure17/routed": 29,
+          "hybrid/routed": 29
+        },
+        "groups": 42,
+        "matches": {
+          "common/empty": 71,
+          "common/full": 82,
+          "common/routed": 73,
+          "figure17/empty": 127,
+          "figure17/full": 84,
+          "figure17/routed": 121,
+          "hybrid/routed": 120
+        },
+        "positions": 180,
+        "severity": {
+          "FB": {
+            "common/empty": 0,
+            "common/full": 29,
+            "common/routed": 3,
+            "common_rows": 42,
+            "figure17/empty": 0,
+            "figure17/full": 34,
+            "figure17/routed": 2,
+            "hybrid/routed": 3
+          },
+          "LF": {
+            "common/empty": 0,
+            "common/full": 0,
+            "common/routed": 0,
+            "common_rows": 42,
+            "figure17/empty": 0,
+            "figure17/full": 1,
+            "figure17/routed": 0,
+            "hybrid/routed": 0
+          },
+          "UPB": {
+            "common/empty": 121,
+            "common/full": 77,
+            "common/routed": 114,
+            "common_rows": 42,
+            "figure17/empty": 63,
+            "figure17/full": 70,
+            "figure17/routed": 68,
+            "hybrid/routed": 66
+          }
+        }
+      },
+      "pairs": {
+        "figure17_empty": {
+          "allocated": 43,
+          "allocated_delta_bounds": {
+            "lower": 56,
+            "upper": 59
+          },
+          "common": 42,
+          "first": 127,
+          "full_match": {
+            "common/empty": 18,
+            "figure17/empty": 31
+          },
+          "group_outcomes": {
+            "loss": 3,
+            "tie": 22,
+            "win": 17
+          },
+          "groups": 42,
+          "matches": {
+            "common/empty": 71,
+            "figure17/empty": 127
+          },
+          "outcomes": {
+            "loss": 3,
+            "tie": 22,
+            "win": 17
+          },
+          "positions": 180,
+          "second": 71,
+          "severity": {
+            "FB": {
+              "common/empty": 0,
+              "common_rows": 42,
+              "figure17/empty": 0
+            },
+            "LF": {
+              "common/empty": 0,
+              "common_rows": 42,
+              "figure17/empty": 0
+            },
+            "UPB": {
+              "common/empty": 121,
+              "common_rows": 42,
+              "figure17/empty": 63
+            }
+          }
+        },
+        "figure17_full": {
+          "allocated": 43,
+          "allocated_delta_bounds": {
+            "lower": 3,
+            "upper": 3
+          },
+          "common": 43,
+          "first": 85,
+          "full_match": {
+            "common/full": 17,
+            "figure17/full": 16
+          },
+          "group_outcomes": {
+            "loss": 7,
+            "tie": 28,
+            "win": 8
+          },
+          "groups": 43,
+          "matches": {
+            "common/full": 82,
+            "figure17/full": 85
+          },
+          "outcomes": {
+            "loss": 7,
+            "tie": 28,
+            "win": 8
+          },
+          "positions": 183,
+          "second": 82,
+          "severity": {
+            "FB": {
+              "common/full": 32,
+              "common_rows": 43,
+              "figure17/full": 35
+            },
+            "LF": {
+              "common/full": 0,
+              "common_rows": 43,
+              "figure17/full": 1
+            },
+            "UPB": {
+              "common/full": 77,
+              "common_rows": 43,
+              "figure17/full": 74
+            }
+          }
+        },
+        "figure17_routed": {
+          "allocated": 43,
+          "allocated_delta_bounds": {
+            "lower": 49,
+            "upper": 49
+          },
+          "common": 43,
+          "first": 122,
+          "full_match": {
+            "common/routed": 18,
+            "figure17/routed": 29
+          },
+          "group_outcomes": {
+            "loss": 3,
+            "tie": 23,
+            "win": 17
+          },
+          "groups": 43,
+          "matches": {
+            "common/routed": 73,
+            "figure17/routed": 122
+          },
+          "outcomes": {
+            "loss": 3,
+            "tie": 23,
+            "win": 17
+          },
+          "positions": 183,
+          "second": 73,
+          "severity": {
+            "FB": {
+              "common/routed": 6,
+              "common_rows": 43,
+              "figure17/routed": 3
+            },
+            "LF": {
+              "common/routed": 0,
+              "common_rows": 43,
+              "figure17/routed": 0
+            },
+            "UPB": {
+              "common/routed": 114,
+              "common_rows": 43,
+              "figure17/routed": 72
+            }
+          }
+        },
+        "hybrid_vs_common": {
+          "allocated": 43,
+          "allocated_delta_bounds": {
+            "lower": 47,
+            "upper": 47
+          },
+          "common": 43,
+          "first": 120,
+          "full_match": {
+            "common/routed": 18,
+            "hybrid/routed": 29
+          },
+          "group_outcomes": {
+            "loss": 3,
+            "tie": 25,
+            "win": 15
+          },
+          "groups": 43,
+          "matches": {
+            "common/routed": 73,
+            "hybrid/routed": 120
+          },
+          "outcomes": {
+            "loss": 3,
+            "tie": 25,
+            "win": 15
+          },
+          "positions": 183,
+          "second": 73,
+          "severity": {
+            "FB": {
+              "common/routed": 6,
+              "common_rows": 43,
+              "hybrid/routed": 6
+            },
+            "LF": {
+              "common/routed": 0,
+              "common_rows": 43,
+              "hybrid/routed": 0
+            },
+            "UPB": {
+              "common/routed": 114,
+              "common_rows": 43,
+              "hybrid/routed": 66
+            }
+          }
+        },
+        "hybrid_vs_figure17": {
+          "allocated": 43,
+          "allocated_delta_bounds": {
+            "lower": -2,
+            "upper": -2
+          },
+          "common": 43,
+          "first": 120,
+          "full_match": {
+            "figure17/routed": 29,
+            "hybrid/routed": 29
+          },
+          "group_outcomes": {
+            "loss": 2,
+            "tie": 41
+          },
+          "groups": 43,
+          "matches": {
+            "figure17/routed": 122,
+            "hybrid/routed": 120
+          },
+          "outcomes": {
+            "loss": 2,
+            "tie": 41
+          },
+          "positions": 183,
+          "second": 122,
+          "severity": {
+            "FB": {
+              "common_rows": 43,
+              "figure17/routed": 3,
+              "hybrid/routed": 6
+            },
+            "LF": {
+              "common_rows": 43,
+              "figure17/routed": 0,
+              "hybrid/routed": 0
+            },
+            "UPB": {
+              "common_rows": 43,
+              "figure17/routed": 72,
+              "hybrid/routed": 66
+            }
+          }
+        },
+        "routed_common": {
+          "allocated": 43,
+          "allocated_delta_bounds": {
+            "lower": -9,
+            "upper": -9
+          },
+          "common": 43,
+          "first": 73,
+          "full_match": {
+            "common/full": 17,
+            "common/routed": 18
+          },
+          "group_outcomes": {
+            "loss": 10,
+            "tie": 26,
+            "win": 7
+          },
+          "groups": 43,
+          "matches": {
+            "common/full": 82,
+            "common/routed": 73
+          },
+          "outcomes": {
+            "loss": 10,
+            "tie": 26,
+            "win": 7
+          },
+          "positions": 183,
+          "second": 82,
+          "severity": {
+            "FB": {
+              "common/full": 32,
+              "common/routed": 6,
+              "common_rows": 43
+            },
+            "LF": {
+              "common/full": 0,
+              "common/routed": 0,
+              "common_rows": 43
+            },
+            "UPB": {
+              "common/full": 77,
+              "common/routed": 114,
+              "common_rows": 43
+            }
+          }
+        },
+        "routed_figure17": {
+          "allocated": 43,
+          "allocated_delta_bounds": {
+            "lower": 37,
+            "upper": 37
+          },
+          "common": 43,
+          "first": 122,
+          "full_match": {
+            "figure17/full": 16,
+            "figure17/routed": 29
+          },
+          "group_outcomes": {
+            "loss": 6,
+            "tie": 21,
+            "win": 16
+          },
+          "groups": 43,
+          "matches": {
+            "figure17/full": 85,
+            "figure17/routed": 122
+          },
+          "outcomes": {
+            "loss": 6,
+            "tie": 21,
+            "win": 16
+          },
+          "positions": 183,
+          "second": 85,
+          "severity": {
+            "FB": {
+              "common_rows": 43,
+              "figure17/full": 35,
+              "figure17/routed": 3
+            },
+            "LF": {
+              "common_rows": 43,
+              "figure17/full": 1,
+              "figure17/routed": 0
+            },
+            "UPB": {
+              "common_rows": 43,
+              "figure17/full": 74,
+              "figure17/routed": 72
+            }
+          }
+        },
+        "routed_vs_empty_common": {
+          "allocated": 43,
+          "allocated_delta_bounds": {
+            "lower": 2,
+            "upper": 2
+          },
+          "common": 43,
+          "first": 73,
+          "full_match": {
+            "common/empty": 18,
+            "common/routed": 18
+          },
+          "group_outcomes": {
+            "tie": 42,
+            "win": 1
+          },
+          "groups": 43,
+          "matches": {
+            "common/empty": 71,
+            "common/routed": 73
+          },
+          "outcomes": {
+            "tie": 42,
+            "win": 1
+          },
+          "positions": 183,
+          "second": 71,
+          "severity": {
+            "FB": {
+              "common/empty": 0,
+              "common/routed": 6,
+              "common_rows": 43
+            },
+            "LF": {
+              "common/empty": 0,
+              "common/routed": 0,
+              "common_rows": 43
+            },
+            "UPB": {
+              "common/empty": 126,
+              "common/routed": 114,
+              "common_rows": 43
+            }
+          }
+        },
+        "routed_vs_empty_figure17": {
+          "allocated": 43,
+          "allocated_delta_bounds": {
+            "lower": -8,
+            "upper": -5
+          },
+          "common": 42,
+          "first": 121,
+          "full_match": {
+            "figure17/empty": 31,
+            "figure17/routed": 29
+          },
+          "group_outcomes": {
+            "loss": 2,
+            "tie": 40
+          },
+          "groups": 42,
+          "matches": {
+            "figure17/empty": 127,
+            "figure17/routed": 121
+          },
+          "outcomes": {
+            "loss": 2,
+            "tie": 40
+          },
+          "positions": 180,
+          "second": 127,
+          "severity": {
+            "FB": {
+              "common_rows": 42,
+              "figure17/empty": 0,
+              "figure17/routed": 2
+            },
+            "LF": {
+              "common_rows": 42,
+              "figure17/empty": 0,
+              "figure17/routed": 0
+            },
+            "UPB": {
+              "common_rows": 42,
+              "figure17/empty": 63,
+              "figure17/routed": 68
+            }
+          }
+        }
+      },
+      "status": {
+        "common/empty/OK": 43,
+        "common/full/OK": 43,
+        "figure17/empty/OK": 43,
+        "figure17/full/OK": 43
+      }
+    },
+    "figure/B": {
+      "all_paths": {
+        "allocated": 19,
+        "common": 19,
+        "contract_route_interaction": -8,
+        "full_match": {
+          "common/empty": 0,
+          "common/full": 0,
+          "common/routed": 0,
+          "figure17/empty": 0,
+          "figure17/full": 0,
+          "figure17/routed": 0,
+          "hybrid/routed": 0
+        },
+        "groups": 19,
+        "matches": {
+          "common/empty": 40,
+          "common/full": 42,
+          "common/routed": 41,
+          "figure17/empty": 32,
+          "figure17/full": 43,
+          "figure17/routed": 34,
+          "hybrid/routed": 34
+        },
+        "positions": 109,
+        "severity": {
+          "FB": {
+            "common/empty": 2,
+            "common/full": 6,
+            "common/routed": 2,
+            "common_rows": 19,
+            "figure17/empty": 2,
+            "figure17/full": 7,
+            "figure17/routed": 2,
+            "hybrid/routed": 1
+          },
+          "LF": {
+            "common/empty": 0,
+            "common/full": 0,
+            "common/routed": 0,
+            "common_rows": 19,
+            "figure17/empty": 0,
+            "figure17/full": 0,
+            "figure17/routed": 0,
+            "hybrid/routed": 0
+          },
+          "UPB": {
+            "common/empty": 57,
+            "common/full": 47,
+            "common/routed": 56,
+            "common_rows": 19,
+            "figure17/empty": 61,
+            "figure17/full": 43,
+            "figure17/routed": 59,
+            "hybrid/routed": 59
+          }
+        }
+      },
+      "pairs": {
+        "figure17_empty": {
+          "allocated": 19,
+          "allocated_delta_bounds": {
+            "lower": -8,
+            "upper": -8
+          },
+          "common": 19,
+          "first": 32,
+          "full_match": {
+            "common/empty": 0,
+            "figure17/empty": 0
+          },
+          "group_outcomes": {
+            "loss": 5,
+            "tie": 14
+          },
+          "groups": 19,
+          "matches": {
+            "common/empty": 40,
+            "figure17/empty": 32
+          },
+          "outcomes": {
+            "loss": 5,
+            "tie": 14
+          },
+          "positions": 109,
+          "second": 40,
+          "severity": {
+            "FB": {
+              "common/empty": 2,
+              "common_rows": 19,
+              "figure17/empty": 2
+            },
+            "LF": {
+              "common/empty": 0,
+              "common_rows": 19,
+              "figure17/empty": 0
+            },
+            "UPB": {
+              "common/empty": 57,
+              "common_rows": 19,
+              "figure17/empty": 61
+            }
+          }
+        },
+        "figure17_full": {
+          "allocated": 19,
+          "allocated_delta_bounds": {
+            "lower": 1,
+            "upper": 1
+          },
+          "common": 19,
+          "first": 43,
+          "full_match": {
+            "common/full": 0,
+            "figure17/full": 0
+          },
+          "group_outcomes": {
+            "loss": 4,
+            "tie": 11,
+            "win": 4
+          },
+          "groups": 19,
+          "matches": {
+            "common/full": 42,
+            "figure17/full": 43
+          },
+          "outcomes": {
+            "loss": 4,
+            "tie": 11,
+            "win": 4
+          },
+          "positions": 109,
+          "second": 42,
+          "severity": {
+            "FB": {
+              "common/full": 6,
+              "common_rows": 19,
+              "figure17/full": 7
+            },
+            "LF": {
+              "common/full": 0,
+              "common_rows": 19,
+              "figure17/full": 0
+            },
+            "UPB": {
+              "common/full": 47,
+              "common_rows": 19,
+              "figure17/full": 43
+            }
+          }
+        },
+        "figure17_routed": {
+          "allocated": 19,
+          "allocated_delta_bounds": {
+            "lower": -7,
+            "upper": -7
+          },
+          "common": 19,
+          "first": 34,
+          "full_match": {
+            "common/routed": 0,
+            "figure17/routed": 0
+          },
+          "group_outcomes": {
+            "loss": 5,
+            "tie": 13,
+            "win": 1
+          },
+          "groups": 19,
+          "matches": {
+            "common/routed": 41,
+            "figure17/routed": 34
+          },
+          "outcomes": {
+            "loss": 5,
+            "tie": 13,
+            "win": 1
+          },
+          "positions": 109,
+          "second": 41,
+          "severity": {
+            "FB": {
+              "common/routed": 2,
+              "common_rows": 19,
+              "figure17/routed": 2
+            },
+            "LF": {
+              "common/routed": 0,
+              "common_rows": 19,
+              "figure17/routed": 0
+            },
+            "UPB": {
+              "common/routed": 56,
+              "common_rows": 19,
+              "figure17/routed": 59
+            }
+          }
+        },
+        "hybrid_vs_common": {
+          "allocated": 19,
+          "allocated_delta_bounds": {
+            "lower": -7,
+            "upper": -7
+          },
+          "common": 19,
+          "first": 34,
+          "full_match": {
+            "common/routed": 0,
+            "hybrid/routed": 0
+          },
+          "group_outcomes": {
+            "loss": 4,
+            "tie": 15
+          },
+          "groups": 19,
+          "matches": {
+            "common/routed": 41,
+            "hybrid/routed": 34
+          },
+          "outcomes": {
+            "loss": 4,
+            "tie": 15
+          },
+          "positions": 109,
+          "second": 41,
+          "severity": {
+            "FB": {
+              "common/routed": 2,
+              "common_rows": 19,
+              "hybrid/routed": 1
+            },
+            "LF": {
+              "common/routed": 0,
+              "common_rows": 19,
+              "hybrid/routed": 0
+            },
+            "UPB": {
+              "common/routed": 56,
+              "common_rows": 19,
+              "hybrid/routed": 59
+            }
+          }
+        },
+        "hybrid_vs_figure17": {
+          "allocated": 19,
+          "allocated_delta_bounds": {
+            "lower": 0,
+            "upper": 0
+          },
+          "common": 19,
+          "first": 34,
+          "full_match": {
+            "figure17/routed": 0,
+            "hybrid/routed": 0
+          },
+          "group_outcomes": {
+            "loss": 1,
+            "tie": 17,
+            "win": 1
+          },
+          "groups": 19,
+          "matches": {
+            "figure17/routed": 34,
+            "hybrid/routed": 34
+          },
+          "outcomes": {
+            "loss": 1,
+            "tie": 17,
+            "win": 1
+          },
+          "positions": 109,
+          "second": 34,
+          "severity": {
+            "FB": {
+              "common_rows": 19,
+              "figure17/routed": 2,
+              "hybrid/routed": 1
+            },
+            "LF": {
+              "common_rows": 19,
+              "figure17/routed": 0,
+              "hybrid/routed": 0
+            },
+            "UPB": {
+              "common_rows": 19,
+              "figure17/routed": 59,
+              "hybrid/routed": 59
+            }
+          }
+        },
+        "routed_common": {
+          "allocated": 19,
+          "allocated_delta_bounds": {
+            "lower": -1,
+            "upper": -1
+          },
+          "common": 19,
+          "first": 41,
+          "full_match": {
+            "common/full": 0,
+            "common/routed": 0
+          },
+          "group_outcomes": {
+            "loss": 4,
+            "tie": 14,
+            "win": 1
+          },
+          "groups": 19,
+          "matches": {
+            "common/full": 42,
+            "common/routed": 41
+          },
+          "outcomes": {
+            "loss": 4,
+            "tie": 14,
+            "win": 1
+          },
+          "positions": 109,
+          "second": 42,
+          "severity": {
+            "FB": {
+              "common/full": 6,
+              "common/routed": 2,
+              "common_rows": 19
+            },
+            "LF": {
+              "common/full": 0,
+              "common/routed": 0,
+              "common_rows": 19
+            },
+            "UPB": {
+              "common/full": 47,
+              "common/routed": 56,
+              "common_rows": 19
+            }
+          }
+        },
+        "routed_figure17": {
+          "allocated": 19,
+          "allocated_delta_bounds": {
+            "lower": -9,
+            "upper": -9
+          },
+          "common": 19,
+          "first": 34,
+          "full_match": {
+            "figure17/full": 0,
+            "figure17/routed": 0
+          },
+          "group_outcomes": {
+            "loss": 8,
+            "tie": 10,
+            "win": 1
+          },
+          "groups": 19,
+          "matches": {
+            "figure17/full": 43,
+            "figure17/routed": 34
+          },
+          "outcomes": {
+            "loss": 8,
+            "tie": 10,
+            "win": 1
+          },
+          "positions": 109,
+          "second": 43,
+          "severity": {
+            "FB": {
+              "common_rows": 19,
+              "figure17/full": 7,
+              "figure17/routed": 2
+            },
+            "LF": {
+              "common_rows": 19,
+              "figure17/full": 0,
+              "figure17/routed": 0
+            },
+            "UPB": {
+              "common_rows": 19,
+              "figure17/full": 43,
+              "figure17/routed": 59
+            }
+          }
+        },
+        "routed_vs_empty_common": {
+          "allocated": 19,
+          "allocated_delta_bounds": {
+            "lower": 1,
+            "upper": 1
+          },
+          "common": 19,
+          "first": 41,
+          "full_match": {
+            "common/empty": 0,
+            "common/routed": 0
+          },
+          "group_outcomes": {
+            "tie": 18,
+            "win": 1
+          },
+          "groups": 19,
+          "matches": {
+            "common/empty": 40,
+            "common/routed": 41
+          },
+          "outcomes": {
+            "tie": 18,
+            "win": 1
+          },
+          "positions": 109,
+          "second": 40,
+          "severity": {
+            "FB": {
+              "common/empty": 2,
+              "common/routed": 2,
+              "common_rows": 19
+            },
+            "LF": {
+              "common/empty": 0,
+              "common/routed": 0,
+              "common_rows": 19
+            },
+            "UPB": {
+              "common/empty": 57,
+              "common/routed": 56,
+              "common_rows": 19
+            }
+          }
+        },
+        "routed_vs_empty_figure17": {
+          "allocated": 19,
+          "allocated_delta_bounds": {
+            "lower": 2,
+            "upper": 2
+          },
+          "common": 19,
+          "first": 34,
+          "full_match": {
+            "figure17/empty": 0,
+            "figure17/routed": 0
+          },
+          "group_outcomes": {
+            "tie": 18,
+            "win": 1
+          },
+          "groups": 19,
+          "matches": {
+            "figure17/empty": 32,
+            "figure17/routed": 34
+          },
+          "outcomes": {
+            "tie": 18,
+            "win": 1
+          },
+          "positions": 109,
+          "second": 32,
+          "severity": {
+            "FB": {
+              "common_rows": 19,
+              "figure17/empty": 2,
+              "figure17/routed": 2
+            },
+            "LF": {
+              "common_rows": 19,
+              "figure17/empty": 0,
+              "figure17/routed": 0
+            },
+            "UPB": {
+              "common_rows": 19,
+              "figure17/empty": 61,
+              "figure17/routed": 59
+            }
+          }
+        }
+      },
+      "status": {
+        "common/empty/OK": 19,
+        "common/full/OK": 19,
+        "figure17/empty/OK": 19,
+        "figure17/full/OK": 19
+      }
+    },
+    "figure/C": {
+      "all_paths": {
+        "allocated": 34,
+        "common": 33,
+        "contract_route_interaction": 0,
+        "full_match": {
+          "common/empty": 0,
+          "common/full": 0,
+          "common/routed": 0,
+          "figure17/empty": 0,
+          "figure17/full": 0,
+          "figure17/routed": 0,
+          "hybrid/routed": 0
+        },
+        "groups": 33,
+        "matches": {
+          "common/empty": 63,
+          "common/full": 95,
+          "common/routed": 95,
+          "figure17/empty": 57,
+          "figure17/full": 101,
+          "figure17/routed": 101,
+          "hybrid/routed": 95
+        },
+        "positions": 210,
+        "severity": {
+          "FB": {
+            "common/empty": 18,
+            "common/full": 40,
+            "common/routed": 40,
+            "common_rows": 33,
+            "figure17/empty": 10,
+            "figure17/full": 39,
+            "figure17/routed": 39,
+            "hybrid/routed": 40
+          },
+          "LF": {
+            "common/empty": 30,
+            "common/full": 1,
+            "common/routed": 1,
+            "common_rows": 33,
+            "figure17/empty": 36,
+            "figure17/full": 2,
+            "figure17/routed": 2,
+            "hybrid/routed": 1
+          },
+          "UPB": {
+            "common/empty": 118,
+            "common/full": 38,
+            "common/routed": 38,
+            "common_rows": 33,
+            "figure17/empty": 128,
+            "figure17/full": 41,
+            "figure17/routed": 41,
+            "hybrid/routed": 38
+          }
+        }
+      },
+      "pairs": {
+        "figure17_empty": {
+          "allocated": 34,
+          "allocated_delta_bounds": {
+            "lower": -6,
+            "upper": -6
+          },
+          "common": 34,
+          "first": 58,
+          "full_match": {
+            "common/empty": 0,
+            "figure17/empty": 0
+          },
+          "group_outcomes": {
+            "loss": 7,
+            "tie": 25,
+            "win": 2
+          },
+          "groups": 34,
+          "matches": {
+            "common/empty": 64,
+            "figure17/empty": 58
+          },
+          "outcomes": {
+            "loss": 7,
+            "tie": 25,
+            "win": 2
+          },
+          "positions": 213,
+          "second": 64,
+          "severity": {
+            "FB": {
+              "common/empty": 20,
+              "common_rows": 34,
+              "figure17/empty": 11
+            },
+            "LF": {
+              "common/empty": 31,
+              "common_rows": 34,
+              "figure17/empty": 36
+            },
+            "UPB": {
+              "common/empty": 120,
+              "common_rows": 34,
+              "figure17/empty": 131
+            }
+          }
+        },
+        "figure17_full": {
+          "allocated": 34,
+          "allocated_delta_bounds": {
+            "lower": 4,
+            "upper": 7
+          },
+          "common": 33,
+          "first": 101,
+          "full_match": {
+            "common/full": 0,
+            "figure17/full": 0
+          },
+          "group_outcomes": {
+            "loss": 3,
+            "tie": 21,
+            "win": 9
+          },
+          "groups": 33,
+          "matches": {
+            "common/full": 95,
+            "figure17/full": 101
+          },
+          "outcomes": {
+            "loss": 3,
+            "tie": 21,
+            "win": 9
+          },
+          "positions": 210,
+          "second": 95,
+          "severity": {
+            "FB": {
+              "common/full": 40,
+              "common_rows": 33,
+              "figure17/full": 39
+            },
+            "LF": {
+              "common/full": 1,
+              "common_rows": 33,
+              "figure17/full": 2
+            },
+            "UPB": {
+              "common/full": 38,
+              "common_rows": 33,
+              "figure17/full": 41
+            }
+          }
+        },
+        "figure17_routed": {
+          "allocated": 34,
+          "allocated_delta_bounds": {
+            "lower": 4,
+            "upper": 7
+          },
+          "common": 33,
+          "first": 101,
+          "full_match": {
+            "common/routed": 0,
+            "figure17/routed": 0
+          },
+          "group_outcomes": {
+            "loss": 3,
+            "tie": 21,
+            "win": 9
+          },
+          "groups": 33,
+          "matches": {
+            "common/routed": 95,
+            "figure17/routed": 101
+          },
+          "outcomes": {
+            "loss": 3,
+            "tie": 21,
+            "win": 9
+          },
+          "positions": 210,
+          "second": 95,
+          "severity": {
+            "FB": {
+              "common/routed": 40,
+              "common_rows": 33,
+              "figure17/routed": 39
+            },
+            "LF": {
+              "common/routed": 1,
+              "common_rows": 33,
+              "figure17/routed": 2
+            },
+            "UPB": {
+              "common/routed": 38,
+              "common_rows": 33,
+              "figure17/routed": 41
+            }
+          }
+        },
+        "hybrid_vs_common": {
+          "allocated": 34,
+          "allocated_delta_bounds": {
+            "lower": 0,
+            "upper": 0
+          },
+          "common": 34,
+          "first": 97,
+          "full_match": {
+            "common/routed": 0,
+            "hybrid/routed": 0
+          },
+          "group_outcomes": {
+            "tie": 34
+          },
+          "groups": 34,
+          "matches": {
+            "common/routed": 97,
+            "hybrid/routed": 97
+          },
+          "outcomes": {
+            "tie": 34
+          },
+          "positions": 213,
+          "second": 97,
+          "severity": {
+            "FB": {
+              "common/routed": 41,
+              "common_rows": 34,
+              "hybrid/routed": 41
+            },
+            "LF": {
+              "common/routed": 1,
+              "common_rows": 34,
+              "hybrid/routed": 1
+            },
+            "UPB": {
+              "common/routed": 38,
+              "common_rows": 34,
+              "hybrid/routed": 38
+            }
+          }
+        },
+        "hybrid_vs_figure17": {
+          "allocated": 34,
+          "allocated_delta_bounds": {
+            "lower": -7,
+            "upper": -4
+          },
+          "common": 33,
+          "first": 95,
+          "full_match": {
+            "figure17/routed": 0,
+            "hybrid/routed": 0
+          },
+          "group_outcomes": {
+            "loss": 9,
+            "tie": 21,
+            "win": 3
+          },
+          "groups": 33,
+          "matches": {
+            "figure17/routed": 101,
+            "hybrid/routed": 95
+          },
+          "outcomes": {
+            "loss": 9,
+            "tie": 21,
+            "win": 3
+          },
+          "positions": 210,
+          "second": 101,
+          "severity": {
+            "FB": {
+              "common_rows": 33,
+              "figure17/routed": 39,
+              "hybrid/routed": 40
+            },
+            "LF": {
+              "common_rows": 33,
+              "figure17/routed": 2,
+              "hybrid/routed": 1
+            },
+            "UPB": {
+              "common_rows": 33,
+              "figure17/routed": 41,
+              "hybrid/routed": 38
+            }
+          }
+        },
+        "routed_common": {
+          "allocated": 34,
+          "allocated_delta_bounds": {
+            "lower": 0,
+            "upper": 0
+          },
+          "common": 34,
+          "first": 97,
+          "full_match": {
+            "common/full": 0,
+            "common/routed": 0
+          },
+          "group_outcomes": {
+            "tie": 34
+          },
+          "groups": 34,
+          "matches": {
+            "common/full": 97,
+            "common/routed": 97
+          },
+          "outcomes": {
+            "tie": 34
+          },
+          "positions": 213,
+          "second": 97,
+          "severity": {
+            "FB": {
+              "common/full": 41,
+              "common/routed": 41,
+              "common_rows": 34
+            },
+            "LF": {
+              "common/full": 1,
+              "common/routed": 1,
+              "common_rows": 34
+            },
+            "UPB": {
+              "common/full": 38,
+              "common/routed": 38,
+              "common_rows": 34
+            }
+          }
+        },
+        "routed_figure17": {
+          "allocated": 34,
+          "allocated_delta_bounds": {
+            "lower": -3,
+            "upper": 3
+          },
+          "common": 33,
+          "first": 101,
+          "full_match": {
+            "figure17/full": 0,
+            "figure17/routed": 0
+          },
+          "group_outcomes": {
+            "tie": 33
+          },
+          "groups": 33,
+          "matches": {
+            "figure17/full": 101,
+            "figure17/routed": 101
+          },
+          "outcomes": {
+            "tie": 33
+          },
+          "positions": 210,
+          "second": 101,
+          "severity": {
+            "FB": {
+              "common_rows": 33,
+              "figure17/full": 39,
+              "figure17/routed": 39
+            },
+            "LF": {
+              "common_rows": 33,
+              "figure17/full": 2,
+              "figure17/routed": 2
+            },
+            "UPB": {
+              "common_rows": 33,
+              "figure17/full": 41,
+              "figure17/routed": 41
+            }
+          }
+        },
+        "routed_vs_empty_common": {
+          "allocated": 34,
+          "allocated_delta_bounds": {
+            "lower": 33,
+            "upper": 33
+          },
+          "common": 34,
+          "first": 97,
+          "full_match": {
+            "common/empty": 0,
+            "common/routed": 0
+          },
+          "group_outcomes": {
+            "loss": 1,
+            "tie": 11,
+            "win": 22
+          },
+          "groups": 34,
+          "matches": {
+            "common/empty": 64,
+            "common/routed": 97
+          },
+          "outcomes": {
+            "loss": 1,
+            "tie": 11,
+            "win": 22
+          },
+          "positions": 213,
+          "second": 64,
+          "severity": {
+            "FB": {
+              "common/empty": 20,
+              "common/routed": 41,
+              "common_rows": 34
+            },
+            "LF": {
+              "common/empty": 31,
+              "common/routed": 1,
+              "common_rows": 34
+            },
+            "UPB": {
+              "common/empty": 120,
+              "common/routed": 38,
+              "common_rows": 34
+            }
+          }
+        },
+        "routed_vs_empty_figure17": {
+          "allocated": 34,
+          "allocated_delta_bounds": {
+            "lower": 43,
+            "upper": 46
+          },
+          "common": 33,
+          "first": 101,
+          "full_match": {
+            "figure17/empty": 0,
+            "figure17/routed": 0
+          },
+          "group_outcomes": {
+            "tie": 10,
+            "win": 23
+          },
+          "groups": 33,
+          "matches": {
+            "figure17/empty": 57,
+            "figure17/routed": 101
+          },
+          "outcomes": {
+            "tie": 10,
+            "win": 23
+          },
+          "positions": 210,
+          "second": 57,
+          "severity": {
+            "FB": {
+              "common_rows": 33,
+              "figure17/empty": 10,
+              "figure17/routed": 39
+            },
+            "LF": {
+              "common_rows": 33,
+              "figure17/empty": 36,
+              "figure17/routed": 2
+            },
+            "UPB": {
+              "common_rows": 33,
+              "figure17/empty": 128,
+              "figure17/routed": 41
+            }
+          }
+        }
+      },
+      "status": {
+        "common/empty/OK": 34,
+        "common/full/OK": 34,
+        "figure17/empty/OK": 34,
+        "figure17/full/OK": 34
+      }
+    },
+    "figure/all": {
+      "all_paths": {
+        "allocated": 96,
+        "common": 94,
+        "contract_route_interaction": 38,
+        "full_match": {
+          "common/empty": 18,
+          "common/full": 17,
+          "common/routed": 18,
+          "figure17/empty": 31,
+          "figure17/full": 16,
+          "figure17/routed": 29,
+          "hybrid/routed": 29
+        },
+        "groups": 44,
+        "matches": {
+          "common/empty": 174,
+          "common/full": 219,
+          "common/routed": 209,
+          "figure17/empty": 216,
+          "figure17/full": 228,
+          "figure17/routed": 256,
+          "hybrid/routed": 249
+        },
+        "positions": 499,
+        "severity": {
+          "FB": {
+            "common/empty": 20,
+            "common/full": 75,
+            "common/routed": 45,
+            "common_rows": 94,
+            "figure17/empty": 12,
+            "figure17/full": 80,
+            "figure17/routed": 43,
+            "hybrid/routed": 44
+          },
+          "LF": {
+            "common/empty": 30,
+            "common/full": 1,
+            "common/routed": 1,
+            "common_rows": 94,
+            "figure17/empty": 36,
+            "figure17/full": 3,
+            "figure17/routed": 2,
+            "hybrid/routed": 1
+          },
+          "UPB": {
+            "common/empty": 296,
+            "common/full": 162,
+            "common/routed": 208,
+            "common_rows": 94,
+            "figure17/empty": 252,
+            "figure17/full": 154,
+            "figure17/routed": 168,
+            "hybrid/routed": 163
+          }
+        }
+      },
+      "pairs": {
+        "figure17_empty": {
+          "allocated": 96,
+          "allocated_delta_bounds": {
+            "lower": 42,
+            "upper": 45
+          },
+          "common": 95,
+          "first": 217,
+          "full_match": {
+            "common/empty": 18,
+            "figure17/empty": 31
+          },
+          "group_outcomes": {
+            "loss": 8,
+            "tie": 18,
+            "win": 18
+          },
+          "groups": 44,
+          "matches": {
+            "common/empty": 175,
+            "figure17/empty": 217
+          },
+          "outcomes": {
+            "loss": 15,
+            "tie": 61,
+            "win": 19
+          },
+          "positions": 502,
+          "second": 175,
+          "severity": {
+            "FB": {
+              "common/empty": 22,
+              "common_rows": 95,
+              "figure17/empty": 13
+            },
+            "LF": {
+              "common/empty": 31,
+              "common_rows": 95,
+              "figure17/empty": 36
+            },
+            "UPB": {
+              "common/empty": 298,
+              "common_rows": 95,
+              "figure17/empty": 255
+            }
+          }
+        },
+        "figure17_full": {
+          "allocated": 96,
+          "allocated_delta_bounds": {
+            "lower": 8,
+            "upper": 11
+          },
+          "common": 95,
+          "first": 229,
+          "full_match": {
+            "common/full": 17,
+            "figure17/full": 16
+          },
+          "group_outcomes": {
+            "loss": 8,
+            "tie": 20,
+            "win": 16
+          },
+          "groups": 44,
+          "matches": {
+            "common/full": 219,
+            "figure17/full": 229
+          },
+          "outcomes": {
+            "loss": 14,
+            "tie": 60,
+            "win": 21
+          },
+          "positions": 502,
+          "second": 219,
+          "severity": {
+            "FB": {
+              "common/full": 78,
+              "common_rows": 95,
+              "figure17/full": 81
+            },
+            "LF": {
+              "common/full": 1,
+              "common_rows": 95,
+              "figure17/full": 3
+            },
+            "UPB": {
+              "common/full": 162,
+              "common_rows": 95,
+              "figure17/full": 158
+            }
+          }
+        },
+        "figure17_routed": {
+          "allocated": 96,
+          "allocated_delta_bounds": {
+            "lower": 46,
+            "upper": 49
+          },
+          "common": 95,
+          "first": 257,
+          "full_match": {
+            "common/routed": 18,
+            "figure17/routed": 29
+          },
+          "group_outcomes": {
+            "loss": 4,
+            "tie": 21,
+            "win": 19
+          },
+          "groups": 44,
+          "matches": {
+            "common/routed": 209,
+            "figure17/routed": 257
+          },
+          "outcomes": {
+            "loss": 11,
+            "tie": 57,
+            "win": 27
+          },
+          "positions": 502,
+          "second": 209,
+          "severity": {
+            "FB": {
+              "common/routed": 48,
+              "common_rows": 95,
+              "figure17/routed": 44
+            },
+            "LF": {
+              "common/routed": 1,
+              "common_rows": 95,
+              "figure17/routed": 2
+            },
+            "UPB": {
+              "common/routed": 208,
+              "common_rows": 95,
+              "figure17/routed": 172
+            }
+          }
+        },
+        "hybrid_vs_common": {
+          "allocated": 96,
+          "allocated_delta_bounds": {
+            "lower": 40,
+            "upper": 40
+          },
+          "common": 96,
+          "first": 251,
+          "full_match": {
+            "common/routed": 18,
+            "hybrid/routed": 29
+          },
+          "group_outcomes": {
+            "loss": 5,
+            "tie": 24,
+            "win": 15
+          },
+          "groups": 44,
+          "matches": {
+            "common/routed": 211,
+            "hybrid/routed": 251
+          },
+          "outcomes": {
+            "loss": 7,
+            "tie": 74,
+            "win": 15
+          },
+          "positions": 505,
+          "second": 211,
+          "severity": {
+            "FB": {
+              "common/routed": 49,
+              "common_rows": 96,
+              "hybrid/routed": 48
+            },
+            "LF": {
+              "common/routed": 1,
+              "common_rows": 96,
+              "hybrid/routed": 1
+            },
+            "UPB": {
+              "common/routed": 208,
+              "common_rows": 96,
+              "hybrid/routed": 163
+            }
+          }
+        },
+        "hybrid_vs_figure17": {
+          "allocated": 96,
+          "allocated_delta_bounds": {
+            "lower": -9,
+            "upper": -6
+          },
+          "common": 95,
+          "first": 249,
+          "full_match": {
+            "figure17/routed": 29,
+            "hybrid/routed": 29
+          },
+          "group_outcomes": {
+            "loss": 10,
+            "tie": 32,
+            "win": 2
+          },
+          "groups": 44,
+          "matches": {
+            "figure17/routed": 257,
+            "hybrid/routed": 249
+          },
+          "outcomes": {
+            "loss": 12,
+            "tie": 79,
+            "win": 4
+          },
+          "positions": 502,
+          "second": 257,
+          "severity": {
+            "FB": {
+              "common_rows": 95,
+              "figure17/routed": 44,
+              "hybrid/routed": 47
+            },
+            "LF": {
+              "common_rows": 95,
+              "figure17/routed": 2,
+              "hybrid/routed": 1
+            },
+            "UPB": {
+              "common_rows": 95,
+              "figure17/routed": 172,
+              "hybrid/routed": 163
+            }
+          }
+        },
+        "routed_common": {
+          "allocated": 96,
+          "allocated_delta_bounds": {
+            "lower": -10,
+            "upper": -10
+          },
+          "common": 96,
+          "first": 211,
+          "full_match": {
+            "common/full": 17,
+            "common/routed": 18
+          },
+          "group_outcomes": {
+            "loss": 13,
+            "tie": 24,
+            "win": 7
+          },
+          "groups": 44,
+          "matches": {
+            "common/full": 221,
+            "common/routed": 211
+          },
+          "outcomes": {
+            "loss": 14,
+            "tie": 74,
+            "win": 8
+          },
+          "positions": 505,
+          "second": 221,
+          "severity": {
+            "FB": {
+              "common/full": 79,
+              "common/routed": 49,
+              "common_rows": 96
+            },
+            "LF": {
+              "common/full": 1,
+              "common/routed": 1,
+              "common_rows": 96
+            },
+            "UPB": {
+              "common/full": 162,
+              "common/routed": 208,
+              "common_rows": 96
+            }
+          }
+        },
+        "routed_figure17": {
+          "allocated": 96,
+          "allocated_delta_bounds": {
+            "lower": 25,
+            "upper": 31
+          },
+          "common": 95,
+          "first": 257,
+          "full_match": {
+            "figure17/full": 16,
+            "figure17/routed": 29
+          },
+          "group_outcomes": {
+            "loss": 9,
+            "tie": 19,
+            "win": 16
+          },
+          "groups": 44,
+          "matches": {
+            "figure17/full": 229,
+            "figure17/routed": 257
+          },
+          "outcomes": {
+            "loss": 14,
+            "tie": 64,
+            "win": 17
+          },
+          "positions": 502,
+          "second": 229,
+          "severity": {
+            "FB": {
+              "common_rows": 95,
+              "figure17/full": 81,
+              "figure17/routed": 44
+            },
+            "LF": {
+              "common_rows": 95,
+              "figure17/full": 3,
+              "figure17/routed": 2
+            },
+            "UPB": {
+              "common_rows": 95,
+              "figure17/full": 158,
+              "figure17/routed": 172
+            }
+          }
+        },
+        "routed_vs_empty_common": {
+          "allocated": 96,
+          "allocated_delta_bounds": {
+            "lower": 36,
+            "upper": 36
+          },
+          "common": 96,
+          "first": 211,
+          "full_match": {
+            "common/empty": 18,
+            "common/routed": 18
+          },
+          "group_outcomes": {
+            "loss": 1,
+            "tie": 19,
+            "win": 24
+          },
+          "groups": 44,
+          "matches": {
+            "common/empty": 175,
+            "common/routed": 211
+          },
+          "outcomes": {
+            "loss": 1,
+            "tie": 71,
+            "win": 24
+          },
+          "positions": 505,
+          "second": 175,
+          "severity": {
+            "FB": {
+              "common/empty": 22,
+              "common/routed": 49,
+              "common_rows": 96
+            },
+            "LF": {
+              "common/empty": 31,
+              "common/routed": 1,
+              "common_rows": 96
+            },
+            "UPB": {
+              "common/empty": 303,
+              "common/routed": 208,
+              "common_rows": 96
+            }
+          }
+        },
+        "routed_vs_empty_figure17": {
+          "allocated": 96,
+          "allocated_delta_bounds": {
+            "lower": 37,
+            "upper": 43
+          },
+          "common": 94,
+          "first": 256,
+          "full_match": {
+            "figure17/empty": 31,
+            "figure17/routed": 29
+          },
+          "group_outcomes": {
+            "loss": 2,
+            "tie": 19,
+            "win": 23
+          },
+          "groups": 44,
+          "matches": {
+            "figure17/empty": 216,
+            "figure17/routed": 256
+          },
+          "outcomes": {
+            "loss": 2,
+            "tie": 68,
+            "win": 24
+          },
+          "positions": 499,
+          "second": 216,
+          "severity": {
+            "FB": {
+              "common_rows": 94,
+              "figure17/empty": 12,
+              "figure17/routed": 43
+            },
+            "LF": {
+              "common_rows": 94,
+              "figure17/empty": 36,
+              "figure17/routed": 2
+            },
+            "UPB": {
+              "common_rows": 94,
+              "figure17/empty": 252,
+              "figure17/routed": 168
+            }
+          }
+        }
+      },
+      "status": {
+        "common/empty/OK": 96,
+        "common/full/OK": 96,
+        "figure17/empty/OK": 96,
+        "figure17/full/OK": 96
+      }
+    }
+  }
+}

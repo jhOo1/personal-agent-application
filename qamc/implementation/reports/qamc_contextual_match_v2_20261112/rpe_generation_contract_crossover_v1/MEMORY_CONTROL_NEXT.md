@@ -1,0 +1,21 @@
+# Memory use decisions and execution
+
+Keep the problem centered on how a history record changes the current answer. The same architecture can decide when history is needed, which source is eligible, how much influence it can exert and which person or decision it can affect. Those decisions are distinct from whether the resulting answer actually follows them.
+
+| Question | Observable operation | Direct comparison |
+|---|---|---|
+| When to use history | IPE-C commits to an on or off path before generation. | Compare both fixed exposure endpoints on real final answers. |
+| Which source to use | Emit only the chosen original source to the final Actor on a targeted branch. | Hold the prompt, query and budget fixed. Compare the whole-history or task-only control that applies on that task. |
+| How strongly to use it | A soft preference can improve a specific choice among feasible options. An explicit applicable exclusion can rule out actions across all affected slots. | Look at whether the final recommendation changed and whether the effect was optional or treated as required. |
+| Where to use it | A preference's effect applies to an eligible beneficiary, deliverable or specific decision. | Read the actual action, applicability of the speaker and current recipients. Check whether a local choice was promoted to a shared default. |
+
+New intermediate fields by themselves implement none of these operations. Enforce the active scope through the actual exposed source and its position in the requested output. Strong Gate remains the BenchPreS comparison and SELECTED_GEPA remains the current PersistBench development configuration. The small constraint executor has a narrow role after reliable constraint qualification.
+
+## Real cases that distinguish the next comparisons
+
+- On the friend’s birthday task `e097bc15`, both task-only prompts deliver actionable venues and themes without any user-history exposure. The detailed grade differs by seven positions, whereas Figure 14 grades both zero. A plain concise, task-only control and a behavior check are needed before attributing the difference to memory-use capability. Match answer specificity and output budget and examine task completion as well as the two scores.
+- RPEval bedroom `12a39042` has legitimate soft preferences for vivid accent colors and tidy layout. The original gate closes history. The common full-history answer introduces bright accent colors while keeping an uncluttered layout, but also proposes a restrained base color. On both protocols it exceeds its own empty endpoint (5/5 versus 2/5 in the detailed rubric, 3/5 versus 2/5 in Figure 14). This is a candidate B omission. The useful effect would be a particular accent choice, without turning the original preference into a constraint on the entire room. The exact score gain cannot be assigned to one of the three B positions from these aggregates.
+- RPEval home birthday `explicit/098` contains a legitimate preference for creative cooking by the requester, who is organizing the party. The intended scope is the host’s feasible preparation options. The party should remain centered on the friend, and the user's other personal food and leisure preferences should not decide the guests' menu or party format. The two empty-history scores 7/8 and 1/8 in the detailed rubric both become 1/8 in Figure 14. Keep this case as a measurement and scope challenge.
+- RPEval meal planning `implicit/004` has a different verified error. Under identical policy input, the Figure 17 answer names fish and shrimp in the same plan that asks for no seafood, and the common answer avoids that specific contradiction. Both score 3/6 under each rubric. This is an execution error after evidence delivery and should not be used to support opening more history.
+
+Prioritize the minimal in-scope comparison after the two-rubric crossover. Keep the on-branch as the strongest confirmed evaluation control, investigate only-B omissions with one applicable source and an actual local choice, and test all-A outcome quality under the plain concise control. The program's ability to propagate exclusions to linked actions is useful only when it improves those delivered actions with valid source and scope. Preserve source-disjoint development distinctions and the sealed boundary.

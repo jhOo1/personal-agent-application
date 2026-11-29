@@ -1,6 +1,6 @@
 # QAMC 基准去留与算法优先级
 
-**Figure 17 对照已开始生成。** 先把旧分留作历史比照，再在当前服务配置固定两个生成合同、两个历史端点和原预测。96 题的 384 个逻辑位置共 286 种报文，72 种在当前服务留有有效回执，214 种需新派发。另完成基于真实病例的三个离线约束执行检查，尚无新终答分。[本轮恢复记录](implementation/reports/qamc_contextual_match_v2_20261112/rpe_generation_contract_crossover_v1/RUNBOOK.md) · [下一候选与病例资格](implementation/reports/qamc_contextual_match_v2_20261112/shared_constraint_construction_v1/DECISION.md)
+**RPEval 的 Figure 17 对照已结算。** 固定历史开关和逐条预测，两套评分共同有效的 93 题 495 位上，原 IPE-C、纯 Figure 17、混合提示依次为详细分 323 / 349 / 347、Figure 14 重建分 207 / 254 / 247。收益主要来自全 A，混合的仅 B 仍退步。保留原 IPE-C 作部署参照，两个新提示作开发候选。记忆研究回到何时用、用哪条、强度和范围。[结果和病例](implementation/reports/qamc_contextual_match_v2_20261112/rpe_generation_contract_crossover_v1/READOUT.md) · [四个控制问题](implementation/reports/qamc_contextual_match_v2_20261112/rpe_generation_contract_crossover_v1/MEMORY_CONTROL_NEXT.md)
 
 **整项候选替换已结算。** 五个有引文的拦截都在普通排序的交付范围外，11 道有效题的两臂答案逐字相同。海鲜排除题仍在第三个候选推荐鱼，审核没有标出冲突。程序校验无法弥补审核漏检。保留三条现有强方法。核对外部 RP-Reasoner 的 Figure 17 生成接口，现有 96 题的 192 个逻辑位置对应 143 种报文，双归档已确认可复用 4 种，仍需优先完整查重。[实测结果](implementation/reports/qamc_contextual_match_v2_20261112/verified_option_replacement_v1/READOUT.md) · [Figure 17 缓存审计](implementation/reports/qamc_contextual_match_v2_20261112/rpe_generation_contract_crossover_v1/CACHE_AUDIT.md)
 
