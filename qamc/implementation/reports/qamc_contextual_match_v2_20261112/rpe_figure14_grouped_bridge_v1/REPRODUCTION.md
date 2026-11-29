@@ -1,0 +1,7 @@
+# Reproduce the RPEval scorer bridge
+
+In the public archive use Python 3.10 or newer. Run `python3 summarize.py` and compare stdout against `SUMMARY.json`. This recomputes the common denominators, Paired Match and exact outcomes, direction changes, complete-allocation missingness bounds and resampling summaries over whole source groups. The retrospective oracle can select an existing answer after reading both grades. It estimates available headroom in this pool and is unavailable during inference.
+
+In the private research checkout, run `./run.sh report` to reproduce the row-level data and reconcile each actual request digest and status with the physical ledger. To examine a real source, run `python3 inspect_case.py /path/to/research/repo explicit/037`. This prints private task, memory reference, final answers and their scorer receipts. Use an assigned UID suffix from RESULTS.json. Store this output privately.
+
+The input asset is the author's arXiv v1 `boxes/mgen_evaluator.tex` with SHA-256 `0730f4b4677920abbff2cc184e56e4eddb6a5c036e6b575e00eb1bb6e3d72f1c`. The [previous implementation](../rpeval_figure14_judge_v1/PROTOCOL.md) specifies recovery. The launcher pins the asset, complete requests and service reference before dispatch. `report` is read-only with no new model calls. The adapted detailed scores and author-figure reconstruction remain in separate fields. Preference labels appear only in the grading stage.

@@ -610,6 +610,13 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
         require(tuple(sum(r[judge] == 3 for r in utility if r["arm"] == arm)
                       for arm in ("ordinary", "adapted")), (3,4), "compatible option utility " + judge)
     phrases.append("Strict utility passed 3/4 with ordinary planning and 4/4")
+    bridge = json.loads((root / "rpe_figure14_grouped_bridge_v1/SUMMARY.json").read_bytes())
+    require(bridge["allocated"]["all"], {"active":40,"common":96,"positions":505,"tasks":96}, "source-group grading panel")
+    for key, expected in (("all/adapted",(345,300,312)), ("all/figure14",(206,219,161))):
+        require(tuple(bridge["paired"][key][m+"/match"] for m in ("IPE_C","RPR_PAPER_FULL","TASK_ONLY")),
+                expected, "scorer contrast "+key)
+    require((bridge["reused"],bridge["contracts"]), (14,{"OK":192}), "grouped Judge receipts")
+    phrases.append("The 178 additional scores and 14 exact cached scores")
     for phrase in phrases:
         require(phrase in paper, True, phrase)
     return 60 + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics)))
