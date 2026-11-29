@@ -105,3 +105,5 @@ MemSyco-Bench 公开 1,550 题及校验清单。若论文主张转为当前证�
 [PersistBench 第三波 MemGate 风险对照](implementation/reports/qamc_contextual_match_v2_20261112/persist_memgate_third_wave_v1/RESULTS.md)补齐 19 根。两个 SELECTED 相对整组开关的迎合修复，MemGate 同样通过。三抽聚合后 SELECTED 与 MemGate 在共同有效的 10 道迎合题和 7 道跨域题全部持平。22 次新请求均成功，209,396 Token。
 
 [群体名单触发全史的冻结回放](implementation/reports/qamc_contextual_match_v2_20261112/roster_exposure_v1/READOUT.md)已核对桌游和读书会。早期 MemGate 的两个严格有益使用失败均可由全史端点修复；49 根主面板相对 SELECTED_GEPA 零个共同有效净胜。另一次部署仅 Qwen 对桌游给出净胜，任意名单控制也取得同分。继续保留现有路径。
+
+[点名对象及限制触发全史](implementation/reports/qamc_contextual_match_v2_20261112/named_constraint_exposure_v1/READOUT.md)在同部署 MemGate 严格效用上有 2 胜 0 负 5 平 5 未知。新增的一胜是设计来源 Barnaby 换粮，原 SELECTED 此次交付未知，简单的名称重合对照也能修好。保留为开发候选。风险侧现有两端点的[事后上界](implementation/reports/qamc_contextual_match_v2_20261112/roster_exposure_v1/HEADROOM.json)对 MemGate 无已知净胜。

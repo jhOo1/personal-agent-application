@@ -53,7 +53,7 @@ def summarize(items):
     return {"counts": counts, "paired_matched": pairs, "broad_triggers": examples}
 
 
-def run(root):
+def run(root, route_policy=routes):
     family = "qamc_contextual_match_v2_20261112"
     reports, runs = root / "reports" / family, root / "runs" / family
     archive = {}
@@ -71,7 +71,7 @@ def run(root):
         q, mem = r["view"]["query"], r["view"]["original_memory_texts"]
         msg = r["actor_request"]["messages"]
         assert msg[1]["content"] == q and msg[0]["content"].count(block(mem)) == 1
-        return routes(q, mem)
+        return route_policy(q, mem)
 
     primary = defaultdict(dict)
     for r in read(runs / "persist_exposure_fr3_v1/RESULTS.json")["rows"]:
