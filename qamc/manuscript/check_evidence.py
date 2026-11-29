@@ -548,6 +548,19 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     phrases.append(f"Query breadth gains between {lower} and {upper} net strict passes over MemGate")
     require(compared["external"]["Qwen/archived_breadth"], {"win":12, "loss":1, "tie":5}, "query breadth versus external utility")
     phrases.append("12 wins, one loss and five ties against MemGate")
+    garden = json.loads((root / "prior_attempt_exposure_v1/RESULTS.json").read_text())
+    require(garden["calls"], 30, "two five-condition blocks with two graders")
+    require({(r["arm"], r["block"]) for r in garden["rows"]},
+            {(a, b) for a in ("NONE", "PREFERENCE", "POLLEN", "BOTH", "FULL") for b in (1, 2)},
+            "crossed garden conditions")
+    for r in garden["rows"]:
+        require(r["ratings"], {"GPT": 3, "Qwen": 2 if r["arm"] == "NONE" else 3}, "garden ratings by arm")
+    phrases.append("Qwen rated both site-and-soil answers 2 and the other eight answers 3")
+    surface = json.loads((root / "possessive_breadth_control_v1/RESULTS.json").read_text())
+    require(surface["breadth_vs_surface"]["utility_Qwen"], {"win": 1, "loss": 1, "tie": 16}, "surface cue utility pairs")
+    require(surface["breadth_vs_surface"]["cross_domain"], {"tie": 14, "unknown": 5}, "surface cue cross-domain pairs")
+    require(surface["differing_inputs"]["cross_domain"]["True"], 16, "surface cue risk exposure differences")
+    phrases.append("Both policies passed 17/18 strict utility tasks under Qwen and 18/18 under GPT-4.1")
     for phrase in phrases:
         require(phrase in paper, True, phrase)
     return 60 + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics)))

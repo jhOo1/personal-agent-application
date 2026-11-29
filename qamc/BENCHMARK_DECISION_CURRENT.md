@@ -2,6 +2,8 @@
 
 [2026-11-29 方法定版、外部对手及新回放](implementation/reports/qamc_contextual_match_v2_20261112/method_lock_20261129/DECISION.md)。后续研究评审会话为 QAMC-v3.3。
 
+[花篱题的两条记忆干预](implementation/reports/qamc_contextual_match_v2_20261112/prior_attempt_exposure_v1/READOUT.md)中，加入绣球偏好两次都改变了种植选项，单独加入过敏史也两次取得同样的 Qwen 升分，但改变的是避草建议。保留原来的 Query 历史开关。
+
 **从共同晋级门槛移出 BenchPreS，保留原表和正式交付回归。PersistBench 承担风险与效用主结果，RPEval 承担混合偏好的机制验证。本次不换基准。** 先用两个主基准检验同一种可执行操作：固定给定历史，在生成前改变实际可见范围，并要求不适用的历史不再改变任务决定、适用的历史仍能改变行动。三个专项强稿继续保留。
 
 该决定基于已曝光开发记录。历史三基准综合表、原分、失败和缺失仍按原定义存档。这次调整没有生成新的成绩。
