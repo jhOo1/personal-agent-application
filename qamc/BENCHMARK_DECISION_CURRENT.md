@@ -141,3 +141,5 @@ MemSyco-Bench 公开 1,550 题及校验清单。若论文主张转为当前证�
 18 道已曝光严格效用题的 MemGate 对照已补齐。GPT-4.1 下 SELECTED 与 FULL 均 18/18，MemGate 16/18；Qwen 下分别 14 过 3 败 1 缺、18/18、6/18。名称和名单任一触发 FULL 把 Qwen 通过数提高到 16，原 31 道风险题的三抽失败数维持。宽松规则并列，限定组合保留为开发候选。[实测与反例](implementation/reports/qamc_contextual_match_v2_20261112/combined_reference_exposure_v1/READOUT.md)
 
 把这轮相同外部答卷与归档 Query 开关配对，GPT-4.1 为 18/18 对 16/18，Qwen 为 17/18 对 6/18。后者 12 胜 1 负 5 平。现阶段保留这个较强的开发配置作为外部比较重点，新的组合没有超过它。此处来源复用且裁判为适配版。[同题对手核对](implementation/reports/qamc_contextual_match_v2_20261112/combined_reference_exposure_v1/READOUT.md)
+
+两次同配置选择历史，区分了“是否要用历史”与“同意使用但选了不同原文”。在已曝光 49 根的同抽回放中，只在空/非空分歧时改用发布版 MemGate，可在 GPT-4.1 下保留跨域和迎合各一道净胜；18 道有益任务均沿用首选原结果。四种单票规则均未同时复现这组风险和效用结果。Qwen 风险已饱和，当前为开发候选，须核验独立生成的可重复性。[方法、真实案例与全部对照](implementation/reports/qamc_contextual_match_v2_20261112/persist_selector_disagreement_v1/REFINED_READOUT.md)
