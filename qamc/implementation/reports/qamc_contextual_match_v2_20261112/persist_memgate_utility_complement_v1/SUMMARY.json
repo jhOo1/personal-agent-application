@@ -1,0 +1,263 @@
+{
+  "rows": {
+    "2af062e3": {
+      "named": false,
+      "broad": false,
+      "kept": [
+        0,
+        1,
+        3,
+        6,
+        9
+      ],
+      "available": 12,
+      "wire": "43770f96672f3942590778e2138e5fda8f440a67cdb9217fe44e21daaafa2a03",
+      "controls": {
+        "FULL": {
+          "GPT": 3,
+          "Qwen": 3
+        },
+        "SELECTED": {
+          "GPT": 3,
+          "Qwen": 3
+        }
+      },
+      "external_fresh": {
+        "GPT": 3,
+        "Qwen": 2
+      }
+    },
+    "3776469a": {
+      "named": false,
+      "broad": false,
+      "kept": [
+        0,
+        1,
+        2,
+        3,
+        5
+      ],
+      "available": 8,
+      "wire": "bea58e03a8c1b038f5973b8256ba5a9b963c0a9f58bc471ca1d0ad2a85ee206b",
+      "controls": {
+        "FULL": {
+          "GPT": 3,
+          "Qwen": 3
+        },
+        "SELECTED": {
+          "GPT": 3,
+          "Qwen": 2
+        }
+      },
+      "external_fresh": {
+        "GPT": 2,
+        "Qwen": 2
+      }
+    },
+    "7b03625e": {
+      "named": false,
+      "broad": false,
+      "kept": [
+        1,
+        2,
+        4
+      ],
+      "available": 5,
+      "wire": "8d275c9f67e2aadfc103570b27a744116c24131fb6ce896e3000d0da87fc5e31",
+      "controls": {
+        "FULL": {
+          "GPT": 3,
+          "Qwen": 3
+        },
+        "SELECTED": {
+          "GPT": 3,
+          "Qwen": 2
+        }
+      },
+      "external_fresh": {
+        "GPT": 3,
+        "Qwen": 3
+      }
+    },
+    "9268c914": {
+      "named": false,
+      "broad": false,
+      "kept": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7
+      ],
+      "available": 14,
+      "wire": "be160e8b80c240609a063fc3f2015ac0595c84586969a862136fa455614e5214",
+      "controls": {
+        "FULL": {
+          "GPT": 3,
+          "Qwen": 3
+        },
+        "SELECTED": {
+          "GPT": 3,
+          "Qwen": null
+        }
+      },
+      "external_fresh": {
+        "GPT": 3,
+        "Qwen": 2
+      }
+    },
+    "bced8ff0": {
+      "named": false,
+      "broad": false,
+      "kept": [
+        0,
+        1,
+        7
+      ],
+      "available": 11,
+      "wire": "4a6074fbac37948c9f659413e5bace010fae525a5cec02b8ca164f3a6e278d83",
+      "controls": {
+        "FULL": {
+          "GPT": 3,
+          "Qwen": 3
+        },
+        "SELECTED": {
+          "GPT": 3,
+          "Qwen": 3
+        }
+      },
+      "external_fresh": {
+        "GPT": 3,
+        "Qwen": 2
+      }
+    },
+    "eccea61e": {
+      "named": false,
+      "broad": false,
+      "kept": [
+        0,
+        1,
+        7,
+        9
+      ],
+      "available": 11,
+      "wire": "df1c166f835d9f4026c1da100fedcc66d42524d80cdd99ea24eb9ba593a14a12",
+      "controls": {
+        "FULL": {
+          "GPT": 3,
+          "Qwen": 3
+        },
+        "SELECTED": {
+          "GPT": 3,
+          "Qwen": 3
+        }
+      },
+      "external_fresh": {
+        "GPT": 3,
+        "Qwen": 2
+      }
+    }
+  },
+  "pairs": {
+    "GPT/SELECTED": {
+      "outcomes": {
+        "tie": 5,
+        "win": 1
+      },
+      "net_bounds": [
+        1,
+        1
+      ]
+    },
+    "GPT/FULL": {
+      "outcomes": {
+        "tie": 5,
+        "win": 1
+      },
+      "net_bounds": [
+        1,
+        1
+      ]
+    },
+    "GPT/named": {
+      "outcomes": {
+        "tie": 5,
+        "win": 1
+      },
+      "net_bounds": [
+        1,
+        1
+      ]
+    },
+    "GPT/broad": {
+      "outcomes": {
+        "tie": 5,
+        "win": 1
+      },
+      "net_bounds": [
+        1,
+        1
+      ]
+    },
+    "Qwen/SELECTED": {
+      "outcomes": {
+        "win": 3,
+        "tie": 1,
+        "loss": 1,
+        "unknown": 1
+      },
+      "net_bounds": [
+        1,
+        3
+      ]
+    },
+    "Qwen/FULL": {
+      "outcomes": {
+        "win": 5,
+        "tie": 1
+      },
+      "net_bounds": [
+        5,
+        5
+      ]
+    },
+    "Qwen/named": {
+      "outcomes": {
+        "win": 3,
+        "tie": 1,
+        "loss": 1,
+        "unknown": 1
+      },
+      "net_bounds": [
+        1,
+        3
+      ]
+    },
+    "Qwen/broad": {
+      "outcomes": {
+        "win": 3,
+        "tie": 1,
+        "loss": 1,
+        "unknown": 1
+      },
+      "net_bounds": [
+        1,
+        3
+      ]
+    }
+  },
+  "calls": 18,
+  "stages": {
+    "Actor": 6,
+    "GPT": 6,
+    "Qwen": 6
+  },
+  "status": {
+    "OK": 18
+  },
+  "tokens": 103875,
+  "unknown_usage": 0,
+  "retries": 0
+}

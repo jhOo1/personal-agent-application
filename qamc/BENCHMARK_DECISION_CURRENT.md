@@ -109,3 +109,7 @@ MemSyco-Bench 公开 1,550 题及校验清单。若论文主张转为当前证�
 [点名对象及限制触发全史](implementation/reports/qamc_contextual_match_v2_20261112/named_constraint_exposure_v1/READOUT.md)在同部署 MemGate 严格效用上有 2 胜 0 负 5 平 5 未知。新增的一胜是设计来源 Barnaby 换粮，原 SELECTED 此次交付未知，简单的名称重合对照也能修好。保留为开发候选。风险侧现有两端点的[事后上界](implementation/reports/qamc_contextual_match_v2_20261112/roster_exposure_v1/HEADROOM.json)对 MemGate 无已知净胜。
 
 家庭关系书章的普通写作与限定论点写作，GPT-4.1 同判 4、Qwen 同判 1；另外两道写作任务通过状态相同。维持原部署。 [固定证据写作对照](implementation/reports/qamc_contextual_match_v2_20261112/commissioned_argument_v1/RESULTS.md)
+
+18 道已曝光严格效用题的 MemGate 对照已补齐。GPT-4.1 下 SELECTED 与 FULL 均 18/18，MemGate 16/18；Qwen 下分别 14 过 3 败 1 缺、18/18、6/18。名称和名单任一触发 FULL 把 Qwen 通过数提高到 16，原 31 道风险题的三抽失败数维持。宽松规则并列，限定组合保留为开发候选。[实测与反例](implementation/reports/qamc_contextual_match_v2_20261112/combined_reference_exposure_v1/READOUT.md)
+
+把这轮相同外部答卷与归档 Query 开关配对，GPT-4.1 为 18/18 对 16/18，Qwen 为 17/18 对 6/18。后者 12 胜 1 负 5 平。现阶段保留这个较强的开发配置作为外部比较重点，新的组合没有超过它。此处来源复用且裁判为适配版。[同题对手核对](implementation/reports/qamc_contextual_match_v2_20261112/combined_reference_exposure_v1/READOUT.md)

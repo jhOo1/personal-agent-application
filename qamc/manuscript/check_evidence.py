@@ -524,6 +524,27 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     require(binding["changed_answers"]["COMPILED"], 7, "guard changed answers")
     marker = json.loads((root / "guard_anchor_mask_v1/BULLET_DIAGNOSTIC.json").read_text())
     require(marker["ratings"], {"GPT":3,"Qwen":3}, "venue marker-only replay")
+    # Derive the strict-utility counts from the settled per-root outcomes.
+    external_utility = {}
+    for folder, expected in (("persist_memgate_utility_replication_v1", 12),
+                             ("persist_memgate_utility_complement_v1", 6)):
+        report = json.loads((root / folder / "SUMMARY.json").read_text())
+        rows = report["rows"]
+        require(len(rows), expected, folder + " roster")
+        require(set(rows).isdisjoint(external_utility), True, "distinct utility sources")
+        external_utility.update(rows)
+    for judge, label in (("GPT", "GPT-4.1"), ("Qwen", "Qwen")):
+        methods = {"SELECTED": [], "FULL": [], "MemGate": []}
+        for row in external_utility.values():
+            for arm in ("SELECTED", "FULL"):
+                methods[arm].append(row["controls"][arm][judge])
+            methods["MemGate"].append(row["external_fresh"][judge])
+        values = [f"{sum(x == 3 for x in grades)}/{sum(x is not None for x in grades)}"
+                  for grades in methods.values()]
+        phrases.append(label + " gives " + ", ".join(values[:2]) + ", and " + values[2])
+    compared = json.loads((root / "combined_reference_exposure_v1/RESULTS.json").read_text())
+    require(compared["external"]["Qwen/archived_breadth"], {"win":12, "loss":1, "tie":5}, "query breadth versus external utility")
+    phrases.append("12 wins, one loss and five ties against MemGate")
     for phrase in phrases:
         require(phrase in paper, True, phrase)
     return 60 + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics)))
