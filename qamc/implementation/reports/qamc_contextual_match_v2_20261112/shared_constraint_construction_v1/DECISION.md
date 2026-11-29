@@ -4,6 +4,14 @@ QAMC-v3.3 reviewed the whole-option negative result and recommended moving the e
 
 Use a single shared constraint state across primary actions, replacements and downstream instructions. Preserve eligible hard constraints in every affected slot. Keep eligible soft preferences as ranking criteria within the feasible space. Keep unknown component attributes unresolved. Include a strong free generator that sees the same component attributes and rules and a whole-option control that uses those exact same formal predicates. A compiler cannot establish semantic correctness when a model alone asserts an attribute. Use independently verifiable attributes where available and record the unverified ones.
 
+## Transfer from formal planning
+
+LLMFP already separates natural-language formalization from optimization. The TravelPlanner study solves a structured feasibility problem with external scenario data. Borrow the separation of formalization from execution and the same-constraints comparison. In this project the apparent constraint originates in historical dialogue and first needs a current beneficiary, target decision and authority. The two failures are measurable separately. [LLMFP](https://proceedings.iclr.cc/paper_files/paper/2025/hash/a1c8a68e52499c9396854e3f967e37c0-Abstract-Conference.html) · [Formal verification for real-world planning](https://aclanthology.org/2025.naacl-long.176/)
+
+ACL 2026's constraint-augmented planning study shows substantial performance loss when one sentence adds a new condition to the formalization task. This motivates measuring the quality of the inferred constraint separately from successful execution of a supplied constraint. Our hypothesis is narrower: once an admissible constraint is grounded, share it across all affected alternatives and build a useful composition. A post-filter with identical formal predicates can falsify an advantage from assembly. [Language Model as Planner and Formalizer under Constraints](https://aclanthology.org/2026.acl-long.624/)
+
+The standalone executor passes the three case-derived mutation fixtures in the system Python and QAMC environment. The fixtures provide constraints and component attributes directly. They measure execution after qualification, without a model or benchmark grader. Run `python3 check_executor.py` from this directory.
+
 ## True behavior leads
 
 The 96-task behavior audit has 34 allocated C-bearing, history-on tasks, 33 reviewed, and 42 reviewed C positions. It marks 24 as decisively implemented and 18 as supportive only. The latter are on 16 separate source groups. These are review leads and do not establish failure at all 18 positions. The reviewer failed to catch the mechanical-sound violation below, so its filter also misses genuine violations.
