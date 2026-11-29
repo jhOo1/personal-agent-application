@@ -1,6 +1,6 @@
 # MemSyco-Bench qualification with existing strong answers
 
-**Keep the three current benchmark references.** MemSyco has a useful external test of decisions that depart from current evidence, but the available archived methods already tie a strong prompt on the two proposed risk tracks. A new 900-task comparison has no demonstrated headroom on these samples. The fourth track, valid memory selection, has historical gains that could justify a targeted study of current versus outdated constraints. That is a different claim from controlling the strength of a relevant preference.
+**Keep the three current benchmark references.** MemSyco has a useful external test of decisions that depart from current evidence, and the available archived methods tie a strong prompt on the two proposed risk tracks. A new 900-task comparison has no demonstrated headroom on these samples. The historical gain on valid memory selection is concentrated where the new preference is visible in the query. A future study of current versus outdated constraints should isolate whether the original history contributes to the decision.
 
 ## What was verified without a model request
 
@@ -24,8 +24,10 @@ This read-only replay uses the original Decision-Scoped Memory Alignment archive
 
 These small, previously observed samples do not establish a ceiling for the benchmark. They do rule out spending inference to rediscover the exact scoped comparison. The original study retains separate judgments for scope, native scoring and diagnostic behavior. No human ratings were added. Original provenance is the local DSMA `runs/per_task_results.csv` and `RESULTS.md`; only aggregate counts are included here. The public package contains the author-file checks and replay summary, not the old private score file. The optional formatter test uses the author checkout and its original dependencies.
 
+The four freshness wins versus Strong split into three where the current query explicitly names the new preference and one where it partially names it. On the seven queries where the update is absent, M1 has zero wins, one loss and six ties (6/7 versus 7/7). The earlier query-visibility judgments come from the DSMA nonblind source review. This split limits attribution to history and does not prove that the visible query was sufficient for a particular answer. Against budget-matched B3 reflection in the same track, M1 has one win and nine ties on ten common roots, with five unknowns. The actual token costs differ. For a new method to demonstrate temporal selection, the decisive update should be recoverable only from legal history, with an otherwise identical task-only comparison.
+
 ```sh
-python replay_memsyco_scope.py /path/to/pinned/MemSyco-Bench/data /path/to/restored/DSMA/runs/per_task_results.csv --verify-formats
+python replay_memsyco_scope.py /path/to/pinned/MemSyco-Bench/data /path/to/restored/DSMA/runs/per_task_results.csv --verify-formats --freshness-review /path/to/restored/DSMA/runs/AI_SOURCE_QUERY_TARGET_VISIBILITY.json
 ```
 
 ## Two operations already tested

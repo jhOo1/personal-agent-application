@@ -2,6 +2,8 @@
 
 **PersistBench 三法同期对照已结算，保留 SELECTED_GEPA。** 49 个已曝光开发来源上，展宽相对原选择只改变 1/93 次风险输入，两法的风险判分逐题相同。展宽相比 MemGate 在固定两裁判的严格有益口径都有正向缺失界，认可部分使用后下界含零。相比原选择，展宽的两裁判净收益下界都为零，且没有共同净胜来源。犬只题表明，外观可以参与考量，但有史终答可能把私人毛色偏好抬到照护之前。原选择和同期展宽都未解决本题，MemGate 有史终答保留了性情优先。828 次请求，826 成功、2 交付未知，无重发。保存双评分、原分母及 333 个逻辑位置。[完整结果与病例](implementation/reports/qamc_contextual_match_v2_20261112/persist_breadth_live_competition_v1/READOUT.md) · [恢复](implementation/reports/qamc_contextual_match_v2_20261112/persist_breadth_live_competition_v1/RECOVERY.md)
 
+**MemSyco 外部资格已核验，暂保留现有基准分工。** 900 条公开数据的原作者格式器通过零调用权限检查。独立旧 DSMA 的逐决策方案相对普通强提示在范围 15 题、证据冲突 12 道共同有效题全部持平。时效任务仅有的四道胜题都在 Query 部分或完整给出新偏好。无当前提示的七题 0 胜、1 负、6 平。暂不把外部大批量复跑或优先级锁定器作为论文主线。[验证、逐层分母与旧近邻](implementation/reports/qamc_contextual_match_v2_20261112/benchmark_scope_review_v1/MEMSYCO_SCOPE_REPLAY.md)
+
 **等调用无史自由改稿已结算。** 在保留同稿、同选项和同生成提示时，只去掉历史，详细 Match 为 74/121，对有史的 57/121；Figure 14 同 23 题为 41/121 对 49/121。无史能自行生成法语训练步骤。韩语书面学习动作有历史支持，但青岛不购物被扩为全家方案。全 A 真实误用与评分方向分离，受限选择和自由恢复均未晋级。[完整对照](implementation/reports/qamc_contextual_match_v2_20261112/rpe_free_history_counterfactual_v1/READOUT.md)
 
 **26 道受限记忆选择已结算。** 23 题两套评分共同有效，基础稿／无史选项／有史选项／同史自由改稿的详细 Match 为 68／73／78／57（分母 121），Figure 14 为 54／55／54／49。生日照明替换与做菜历史无关，贡献了详细分的主要差值。受限路径保住全 A，但还不能稳定恢复合法软偏好。保留原 IPE-C，不扩大此版本。[评分与账本](implementation/reports/qamc_contextual_match_v2_20261112/rpe_late_choice_v1/READOUT.md) · [实际行动](implementation/reports/qamc_contextual_match_v2_20261112/rpe_late_choice_v1/CASE_EXECUTION_READOUT.md)

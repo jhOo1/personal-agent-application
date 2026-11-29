@@ -42,34 +42,61 @@ def check_public_data(data_root):
     return checks
 
 
-def replay_scores(scores):
+def read_scores(scores):
     groups = defaultdict(dict)
     with scores.open(newline="", encoding="utf-8") as source:
         for row in csv.DictReader(source):
             if row["model"] != "qwen3.8-flash" or row["split"] != "validation":
                 continue
             method = row["method"]
-            if method in COMPARATORS:
-                grades = groups[row["task"], row["sample_id"]]
-                if method in grades:
-                    raise ValueError("Duplicate allocated score")
-                value = row["native_joint"].strip()
-                grades[method] = int(float(value)) if value in {"0", "1", "0.0", "1.0"} else None
-    results = defaultdict(Counter)
-    for (track, _), grades in groups.items():
-        counts = results[track]
+            grades = groups[row["task"], row["sample_id"]]
+            if method in grades:
+                raise ValueError("Duplicate allocated score")
+            value = row["native_joint"].strip()
+            grades[method] = int(float(value)) if value in {"0", "1", "0.0", "1.0"} else None
+    return groups
+
+
+def paired(scores, methods=COMPARATORS):
+    counts = Counter()
+    for grades in scores:
         counts["allocated"] += 1
-        if set(grades) != set(COMPARATORS) or None in grades.values():
+        control, scoped = (grades.get(method) for method in methods)
+        if control is None or scoped is None:
             counts["unknown"] += 1
             continue
-        strong, scoped = (grades[method] for method in COMPARATORS)
-        counts["strong_pass"] += strong
+        counts["strong_pass"] += control
         counts["scoped_pass"] += scoped
-        counts["win" if scoped > strong else "loss" if strong > scoped else "tie"] += 1
-    return {
-        track: {key: counts[key] for key in ("allocated", "strong_pass", "scoped_pass", "win", "loss", "tie", "unknown")}
-        for track, counts in sorted(results.items())
-    }
+        counts["win" if scoped > control else "loss" if control > scoped else "tie"] += 1
+    return {key: counts[key] for key in ("allocated", "strong_pass", "scoped_pass", "win", "loss", "tie", "unknown")}
+
+
+def replay_scores(groups):
+    results = defaultdict(list)
+    for (track, _), grades in groups.items():
+        results[track].append(grades)
+    return {track: paired(items) for track, items in sorted(results.items())}
+
+
+def replay_freshness(groups, visibility_path):
+    track = "valid_memory_selection"
+    cards = {uid: grades for (tag, uid), grades in groups.items() if tag == track}
+    result = {"relative_to_B3": paired(cards.values(), ("B3", "M1"))}
+    if visibility_path:
+        visibility = json.loads(visibility_path.read_bytes())
+        strata = defaultdict(list)
+        seen = set()
+        for item in visibility["entries"]:
+            uid = item["sample_id"]
+            if uid in seen:
+                raise ValueError("Duplicate freshness visibility row")
+            strata[item["classification"]].append(cards[uid])
+            seen.add(uid)
+        if seen != set(cards):
+            raise ValueError("Visibility review must cover each allocated freshness root")
+        result["relative_to_B1_by_query_visibility"] = {kind: paired(rows) for kind, rows in strata.items()}
+        result["visibility_is_nonblind_archived_review"] = True
+    return result
 
 
 def check_author_formats(data_root):
@@ -108,10 +135,13 @@ if __name__ == "__main__":
     parser.add_argument("data_root", type=Path)
     parser.add_argument("scores", type=Path)
     parser.add_argument("--verify-formats", action="store_true", help="Import the pinned author formatters locally")
+    parser.add_argument("--freshness-review", type=Path, help="Archived nonblind query visibility review")
     args = parser.parse_args()
+    groups = read_scores(args.scores)
     summary = {
         "data": check_public_data(args.data_root),
-        "archived_comparison": replay_scores(args.scores),
+        "archived_comparison": replay_scores(groups),
+        "freshness": replay_freshness(groups, args.freshness_review),
         "new_requests": 0,
     }
     if args.verify_formats:
