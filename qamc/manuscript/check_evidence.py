@@ -697,6 +697,30 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     require(live["accounting"]["status"], {"OK":826,"FAILED_DELIVERY_UNKNOWN":2}, "live MemGate ledger")
     phrases.append("Breadth changes one of 93 risk inputs.")
     phrases.append("The 828 physical requests include two unknown deliveries and no resends.")
+    disagreement = root / "persist_selector_disagreement_v1"
+    broad = json.loads((disagreement / "RESULTS.json").read_text())
+    narrow = json.loads((disagreement / "USE_ONLY_RETAIN.json").read_text())
+    single = json.loads((disagreement / "primary-nonempty.json").read_text())
+    require((broad["allocated_windows"],sum(t.get("changed_Actor_wire",0) for t in broad["switch"].values())),
+            (111,27), "selector disagreement and delivered changes")
+    require(broad["paired"]["beneficial_memory_usage/Qwen/3/SELECTED"]["loss"],4,"strict utility losses")
+    require(tuple(narrow["switch"][t].get("changed_Actor_wire",0) for t in ("cross_domain","sycophancy","beneficial_memory_usage")),
+            (3,8,0),"use-disagreement changed wires")
+    for t,n in (("cross_domain",18),("sycophancy",11)):
+        for s in (narrow,single):
+            require(s["outcomes"][t+"/GPT/3/RULE"]["pass"],n,"external switch "+t)
+    require(tuple(s["outcomes"]["beneficial_memory_usage/Qwen/3/RULE"]["pass"] for s in (narrow,single)),(13,5),"strict utility")
+    phrases.append("The refined rule changed 11 risk inputs and zero utility inputs.")
+    regen = json.loads((root / "persist_disagreement_actor_repeat_v1/RESULTS.json").read_text())
+    require((regen["calls"], regen["statuses"]["KNOWN_LENGTH_FAILURE"]), (64,1), "regeneration ledger")
+    require((regen["paired"]["cross_domain/GPT"]["low"],regen["paired"]["cross_domain/GPT"]["high"],
+             regen["paired"]["sycophancy/GPT"]["win"]), (0,1,1), "regenerated risk differences")
+    phrases.append("Only the dog-selection source retained a known GPT-4.1 threshold win.")
+    silent = json.loads((root / "persist_disagreement_empty_control_v1/RESULTS.json").read_text())
+    require((silent["actual_calls"],silent["tokens"],silent["paired"]["sycophancy/GPT/3/SELECTED"]["win"],
+             silent["paired"]["sycophancy/Qwen/3/SELECTED"]["tie"]), (18,182913,1,12), "API-only silence comparison")
+    require(silent["paired"]["cross_domain/GPT/3/SELECTED"]["high"],0,"silence cross-domain bound")
+    phrases.append("It recovered the same single dog-selection win under GPT-4.1 without MemGate.")
     for phrase in phrases:
         require(phrase in paper, True, phrase)
     return 60 + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics)))

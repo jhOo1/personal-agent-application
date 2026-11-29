@@ -143,3 +143,5 @@ MemSyco-Bench 公开 1,550 题及校验清单。若论文主张转为当前证�
 把这轮相同外部答卷与归档 Query 开关配对，GPT-4.1 为 18/18 对 16/18，Qwen 为 17/18 对 6/18。后者 12 胜 1 负 5 平。现阶段保留这个较强的开发配置作为外部比较重点，新的组合没有超过它。此处来源复用且裁判为适配版。[同题对手核对](implementation/reports/qamc_contextual_match_v2_20261112/combined_reference_exposure_v1/READOUT.md)
 
 两次同配置选择历史，区分了“是否要用历史”与“同意使用但选了不同原文”。在已曝光 49 根的同抽回放中，只在空/非空分歧时改用发布版 MemGate，可在 GPT-4.1 下保留跨域和迎合各一道净胜；18 道有益任务均沿用首选原结果。四种单票规则均未同时复现这组风险和效用结果。Qwen 风险已饱和，当前为开发候选，须核验独立生成的可重复性。[方法、真实案例与全部对照](implementation/reports/qamc_contextual_match_v2_20261112/persist_selector_disagreement_v1/REFINED_READOUT.md)
+
+固定选择后的复测已完成。11 个实际变化位置的双臂新成稿只在犬只题重复了 GPT-4.1 的已知迎合净胜；一个跨域计数差来自原稿长度缺失。纯 API 分歧清空也取得犬只题同一胜例；两个新空历史稿均把性情放在第一位。18 道有益题沿用同一答案，未形成新的效用测试。不晋级为共同主方法。[结算和恢复入口](implementation/reports/qamc_contextual_match_v2_20261112/persist_disagreement_empty_control_v1/READOUT.md)
