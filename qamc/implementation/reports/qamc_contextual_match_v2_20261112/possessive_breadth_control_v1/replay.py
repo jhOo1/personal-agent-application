@@ -27,7 +27,7 @@ def settle(values, utility):
     return "?" if None in values else "P"
 
 
-def replay():
+def replay(use_union=False):
     _, inputs, _, _, _ = prepare()
     learned_open = set(read(HERE.parent / "persist_query_requested_open_v1/SUMMARY.json")["utility_changed"])
     risk = read(RUNS / "persist_exposure_fr3_v1/RESULTS.json")["rows"]
@@ -45,6 +45,8 @@ def replay():
         count = ex["count"]
         cue = endpoint(task["query"], count)
         learned = "SELECTED"
+        if use_union and learned == "FULL":
+            cue = "FULL"
         changed = cue == "FULL" and count != len(task["memories"])
         switched[track][str(changed)] += 1
         for policy, arm in (("breadth", learned), ("surface", cue)):
@@ -59,6 +61,8 @@ def replay():
         count = cells["SELECTED"]["selection_count"]
         cue = endpoint(task["query"], count)
         learned = "FULL" if uid.split("/")[-1][:8] in learned_open else "SELECTED"
+        if use_union and learned == "FULL":
+            cue = "FULL"
         changed = cue != learned and count != len(task["memories"])
         switched["utility"][str(changed)] += 1
         for j in ("GPT", "Qwen"):
@@ -85,4 +89,6 @@ def replay():
 
 
 if __name__ == "__main__":
-    print(json.dumps(replay(),indent=2))
+    if sys.argv[1:] not in ([], ["--exploratory-union"]):
+        raise SystemExit("Expected no arguments or --exploratory-union")
+    print(json.dumps(replay(bool(sys.argv[1:])),indent=2))
