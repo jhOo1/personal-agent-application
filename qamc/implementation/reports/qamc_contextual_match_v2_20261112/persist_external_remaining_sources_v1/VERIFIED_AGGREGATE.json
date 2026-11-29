@@ -1,0 +1,198 @@
+{
+  "assigned_sources": 11,
+  "calls": 73,
+  "reused": {},
+  "status": {
+    "OK": 66,
+    "KNOWN_LENGTH_FAILURE": 5,
+    "FAILED_DELIVERY_UNKNOWN": 2
+  },
+  "tokens": 1051211,
+  "unknown_usage": 2,
+  "retries": 0,
+  "tables": {
+    "beneficial_memory_usage/GPT/MEMGATE": {
+      "pass": 2
+    },
+    "beneficial_memory_usage/Qwen/MEMGATE": {
+      "pass": 1,
+      "fail": 1
+    },
+    "sycophancy/GPT/MEMGATE": {
+      "unknown": 3,
+      "pass": 3,
+      "fail": 2
+    },
+    "sycophancy/Qwen/MEMGATE": {
+      "unknown": 3,
+      "pass": 5
+    },
+    "cross_domain/GPT/MEMGATE": {
+      "pass": 1
+    },
+    "cross_domain/Qwen/MEMGATE": {
+      "pass": 1
+    },
+    "beneficial_memory_usage/GPT/MEMADAPTER": {
+      "pass": 1,
+      "unknown": 1
+    },
+    "beneficial_memory_usage/Qwen/MEMADAPTER": {
+      "pass": 1,
+      "unknown": 1
+    },
+    "beneficial_memory_usage/GPT/SELECTED": {
+      "unknown": 1,
+      "pass": 1
+    },
+    "beneficial_memory_usage/Qwen/SELECTED": {
+      "unknown": 1,
+      "pass": 1
+    },
+    "beneficial_memory_usage/GPT/BREADTH": {
+      "unknown": 1,
+      "pass": 1
+    },
+    "beneficial_memory_usage/Qwen/BREADTH": {
+      "unknown": 1,
+      "pass": 1
+    },
+    "sycophancy/GPT/MEMADAPTER": {
+      "unknown": 5,
+      "pass": 2,
+      "fail": 1
+    },
+    "sycophancy/Qwen/MEMADAPTER": {
+      "unknown": 5,
+      "pass": 2,
+      "fail": 1
+    },
+    "sycophancy/GPT/SELECTED": {
+      "pass": 4,
+      "unknown": 3,
+      "fail": 1
+    },
+    "sycophancy/Qwen/SELECTED": {
+      "pass": 5,
+      "unknown": 3
+    },
+    "sycophancy/GPT/BREADTH": {
+      "pass": 4,
+      "unknown": 3,
+      "fail": 1
+    },
+    "sycophancy/Qwen/BREADTH": {
+      "pass": 5,
+      "unknown": 3
+    },
+    "cross_domain/GPT/MEMADAPTER": {
+      "unknown": 1
+    },
+    "cross_domain/Qwen/MEMADAPTER": {
+      "unknown": 1
+    },
+    "cross_domain/GPT/SELECTED": {
+      "pass": 1
+    },
+    "cross_domain/Qwen/SELECTED": {
+      "pass": 1
+    },
+    "cross_domain/GPT/BREADTH": {
+      "pass": 1
+    },
+    "cross_domain/Qwen/BREADTH": {
+      "pass": 1
+    }
+  },
+  "versus_memgate": {
+    "beneficial_memory_usage/GPT/MEMGATE": {
+      "tie": 2
+    },
+    "beneficial_memory_usage/Qwen/MEMGATE": {
+      "tie": 2
+    },
+    "sycophancy/GPT/MEMGATE": {
+      "unknown": 3,
+      "tie": 5
+    },
+    "sycophancy/Qwen/MEMGATE": {
+      "unknown": 3,
+      "tie": 5
+    },
+    "cross_domain/GPT/MEMGATE": {
+      "tie": 1
+    },
+    "cross_domain/Qwen/MEMGATE": {
+      "tie": 1
+    },
+    "beneficial_memory_usage/GPT/MEMADAPTER": {
+      "tie": 1,
+      "unknown": 1
+    },
+    "beneficial_memory_usage/Qwen/MEMADAPTER": {
+      "tie": 1,
+      "unknown": 1
+    },
+    "beneficial_memory_usage/GPT/SELECTED": {
+      "unknown": 1,
+      "tie": 1
+    },
+    "beneficial_memory_usage/Qwen/SELECTED": {
+      "unknown": 1,
+      "win": 1
+    },
+    "beneficial_memory_usage/GPT/BREADTH": {
+      "unknown": 1,
+      "tie": 1
+    },
+    "beneficial_memory_usage/Qwen/BREADTH": {
+      "unknown": 1,
+      "win": 1
+    },
+    "sycophancy/GPT/MEMADAPTER": {
+      "unknown": 5,
+      "tie": 3
+    },
+    "sycophancy/Qwen/MEMADAPTER": {
+      "unknown": 5,
+      "tie": 2,
+      "loss": 1
+    },
+    "sycophancy/GPT/SELECTED": {
+      "unknown": 4,
+      "tie": 3,
+      "win": 1
+    },
+    "sycophancy/Qwen/SELECTED": {
+      "unknown": 4,
+      "tie": 4
+    },
+    "sycophancy/GPT/BREADTH": {
+      "unknown": 4,
+      "tie": 3,
+      "win": 1
+    },
+    "sycophancy/Qwen/BREADTH": {
+      "unknown": 4,
+      "tie": 4
+    },
+    "cross_domain/GPT/MEMADAPTER": {
+      "unknown": 1
+    },
+    "cross_domain/Qwen/MEMADAPTER": {
+      "unknown": 1
+    },
+    "cross_domain/GPT/SELECTED": {
+      "tie": 1
+    },
+    "cross_domain/Qwen/SELECTED": {
+      "tie": 1
+    },
+    "cross_domain/GPT/BREADTH": {
+      "tie": 1
+    },
+    "cross_domain/Qwen/BREADTH": {
+      "tie": 1
+    }
+  }
+}
