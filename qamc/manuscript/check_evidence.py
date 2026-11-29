@@ -543,6 +543,9 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
                   for grades in methods.values()]
         phrases.append(label + " gives " + ", ".join(values[:2]) + ", and " + values[2])
     compared = json.loads((root / "combined_reference_exposure_v1/RESULTS.json").read_text())
+    sensitivity = json.loads((root / "persist_memgate_utility_complement_v1/GRADER_SENSITIVITY.json").read_text())
+    lower, upper = sensitivity["BREADTH"]["net_range"]
+    phrases.append(f"Query breadth gains between {lower} and {upper} net strict passes over MemGate")
     require(compared["external"]["Qwen/archived_breadth"], {"win":12, "loss":1, "tie":5}, "query breadth versus external utility")
     phrases.append("12 wins, one loss and five ties against MemGate")
     for phrase in phrases:
