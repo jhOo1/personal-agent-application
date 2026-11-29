@@ -1,5 +1,7 @@
 # QAMC 基准去留与算法优先级
 
+**Flash／Max 同期重复的生成阶段因连续连接失败受损。** 52 个冻结位置中 8 份成稿，42 条交付未知，2 条保持未派发。海鲜外卖的同一 Max 在有史稿避海鲜、无史稿推荐鱼虾，但缺同期 Flash 对照，不能据此扩大 Max。原协议评分仅处理收到的成稿，两骨干原部署的比较结论仍缺数据。[回执、实答与恢复](implementation/reports/qamc_contextual_match_v2_20261112/actor_compute_repeat_v1/TRANSPORT_READOUT.md)
+
 **三个原基准的生成配置比较已结算。** 固定旧可见记忆与终答提示，Flash 默认、显式 xhigh 和 Max 完成同六道开发题。RPEval 详细 Match 三组 6/9，Figure 14 重建三组 0/9。BenchPreS 适用 3/5、误用 0/5、完整度 9/10 全同。Max 在一道 PersistBench 桌游题获得 Qwen 严格有益分 2→3，GPT 维持 3。三份都照顾已送达的色觉需求，均未收到猫过敏条件。保留三个参考部署，Max 可继续复验，现有证据不足以扩大到全部面板。[协议、真实病例与账本](implementation/reports/qamc_contextual_match_v2_20261112/actor_compute_qualification_v1/QUALITY_READOUT.md)
 
 **PersonaMem-v1 延迟揭示选项已结算。** 固定全 24 条历史的等调用对照，先独立草稿再见选项 15/16，第一步即见 14/16，全池一次 13/16。两种两步法都修复了电影题。两步法唯一分胜负的是题干重复的速配题，按原诊断规则单列后逐题答案相同，均 12/13。延迟揭示未通过扩大门槛。[原生分、草稿和终答分析、账本](implementation/reports/qamc_contextual_match_v2_20261112/personamem_option_contrast_v1/DRAFT_VISIBILITY_READOUT.md)
