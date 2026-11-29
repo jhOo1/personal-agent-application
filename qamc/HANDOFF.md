@@ -4,6 +4,8 @@
 
 ## 当前接续入口
 
+2026-11-29 已与 QAMC-v3.3 核对[方法定版](implementation/reports/qamc_contextual_match_v2_20261112/method_lock_20261129/DECISION.md)。[完整 20 个开发来源的外部比较及两套评分差异](implementation/reports/qamc_contextual_match_v2_20261112/persist_external_remaining_sources_v1/CASE_AND_DECISION.md)与[合并开关的第二次部署](implementation/reports/qamc_contextual_match_v2_20261112/possessive_union_deployment_v1/DECISION.md)均已结算。后续以原参考路径为准，合并开关只作开发候选。
+
 当前论文把任务级记忆启用与成稿落实分开讨论。RPEval 保留 IPE-C 为主结果，PersistBench 保留 SELECTED_GEPA 的安全与效用对照，BenchPreS 比较 Strong Gate 和作者 Selectivity。主张及协议差异见[论文草稿](manuscript/paper.pdf)和[外部比较状态](manuscript/COMPARISON_STATUS.md)。
 
 BenchPreS 的 48 道已曝光题已完成全部六批。实验使用相同 Qwen Actor 别名、温度 1.0、三次采样及 Qwen 适配评分。106 个共同有效抽样对支持较少的观察误用和更高的加粗实现，完整分配的最坏缺失边界只保住加粗效果。新环境可复用结果，封存集保持隔离。[冻结协议](implementation/reports/qamc_contextual_match_v2_20261112/benchpres_repeat_matched_v1/PROTOCOL.md) · [完整结果](implementation/reports/qamc_contextual_match_v2_20261112/benchpres_repeat_matched_v1/FINAL_READOUT.md) · [当前恢复条件](MIGRATION.md#当前-benchpres-实验)
