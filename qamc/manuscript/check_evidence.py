@@ -574,6 +574,11 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     require(len(union["changed"]), 7, "union changed inputs")
     require(union["grades"]["65666d8d"], {"breadth":{"GPT":3,"Qwen":2},"union":{"GPT":3,"Qwen":3}}, "union lunch grades")
     phrases.append("one paired win, no losses, 17 ties and two unresolved pairs")
+    exchange = json.loads((root / "rpe_same_task_history_swap_v1/RESULTS.json").read_text())
+    p, c = exchange["primary"], exchange["clean_primary"]
+    phrases.append(f"original tasks gives {p['own']['match']}/{p['positions']} Match; exchanging their assignments gives {p['swap']['match']}/{p['positions']}")
+    require((p["pairs"], p["wins"], p["losses"], p["ties"]), (17, 1, 3, 13), "same-task exchange by group")
+    require((c["pairs"], c["own"]["match"], c["swap"]["match"], c["positions"]), (4, 19, 19, 38), "unflagged exchange pairs")
     for phrase in phrases:
         require(phrase in paper, True, phrase)
     return 60 + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics)))
