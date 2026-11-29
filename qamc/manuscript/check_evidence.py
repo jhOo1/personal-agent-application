@@ -674,6 +674,11 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
                 (23, 121, *expected), f"same-contract free rewrite {track}")
     require(rewrite["accounting"]["status"], {"OK":51}, "same-contract free rewrite ledger")
     phrases.append("this task-only rewrite scores 74 of 121 under the detailed rubric and 41 under Figure~14")
+    thresholds = json.loads((root / "persist_memgate_utility_complement_v1/BU_THRESHOLD_SENSITIVITY.json").read_text())
+    for judge, expected in (("GPT", (18, 18)), ("Qwen", (18, 17))):
+        counts = thresholds["judges"][judge]["cutoffs"]["2"]["passes"]
+        require((counts["BREADTH"], counts["MemGate"]), expected, f"partial-use threshold {judge}")
+    phrases.append("Crediting partial use narrows these gaps to zero and one.")
     for phrase in phrases:
         require(phrase in paper, True, phrase)
     return 60 + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics)))

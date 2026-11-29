@@ -32,6 +32,7 @@ The manuscript keeps the three benchmarks on separate scoring protocols. Its tab
 | Masked behavior comparison at identical memory exposure | [Observable actions, delivery, and scorer disagreements](../implementation/reports/qamc_contextual_match_v2_20261112/rpe_generator_behavior_crossover_v1/READOUT.md) |
 | History-only selection within task-generated options | [Matched results and behavioral attribution](../implementation/reports/qamc_contextual_match_v2_20261112/rpe_late_choice_v1/READOUT.md) |
 | History exposure during an identical free rewrite | [Task-only control, paired scores and exact action checks](../implementation/reports/qamc_contextual_match_v2_20261112/rpe_free_history_counterfactual_v1/READOUT.md) |
+| PersistBench utility threshold sensitivity | [Both public thresholds and paired missingness](../implementation/reports/qamc_contextual_match_v2_20261112/persist_memgate_utility_complement_v1/THRESHOLD_SENSITIVITY.md) |
 | Whole-option replacement with an identical ranked pool | [Delivered actions, matched grades and citation misses](../implementation/reports/qamc_contextual_match_v2_20261112/verified_option_replacement_v1/READOUT.md) |
 | Group-level score sensitivity | [Paired source stability](../implementation/reports/qamc_contextual_match_v2_20261112/paired_source_stability_v1/READOUT.md) |
 
