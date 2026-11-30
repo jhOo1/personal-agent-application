@@ -780,6 +780,19 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     require(condition_rows["Satisfied conditions / 8"], (8,7,6,6), "cross-family local behavior")
     phrases.extend(("120 and 114 Detailed matches", "96 and 95 reconstructed Figure~14 matches",
                     "112 versus 109 and 93 versus 92 out of 203", "both Figure~17 arms satisfy six of eight"))
+    reparam = json.loads((root / "role_grounded_reparameterization_v1/RESULTS.json").read_text())
+    role_pairs = [reparam["rpe"][track]["all"] for track in tracks]
+    require(tuple((r["map"], r["inline"], r["matched_positions"], r["matched"]) for r in role_pairs),
+            ((36,40,63,11),(35,31,68,12)), "role substitution RPEval")
+    role_scores = reparam["persist"]
+    role_indices = tuple(f"{category}/{judge}/3" for category in
+                         ("cross_domain", "sycophancy", "beneficial_memory_usage") for judge in ("GPT", "Qwen"))
+    require(tuple((role_scores[t]["map"], role_scores[t]["inline"]) for t in role_indices),
+            ((2,2),(3,3),(2,1),(2,3),(6,6),(6,5)), "role substitution PersistBench")
+    require((reparam["ledger"]["requests"], reparam["ledger"]["status"], role_pairs[0]["missing"]),
+            (240,{"OK":240},[0,1]), "role substitution ledger and missing scores")
+    phrases.extend(("from 36 to 40 out of 63 on 11 valid pairs", "from 35 to 31 out of 68",
+                    "from 2 to 1 of 3 under GPT-4.1 and from 2 to 3 under Qwen", "declines from 6 to 5 under Qwen"))
     thresholds = json.loads((root / "persist_memgate_utility_complement_v1/BU_THRESHOLD_SENSITIVITY.json").read_text())
     for judge, expected in (("GPT", (18, 18)), ("Qwen", (18, 17))):
         counts = thresholds["judges"][judge]["cutoffs"]["2"]["passes"]
@@ -829,7 +842,7 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     phrases.append("It recovered the same single dog-selection win under GPT-4.1 without MemGate.")
     for phrase in phrases:
         require(phrase in paper, True, phrase)
-    return 71 + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    return 74 + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":
