@@ -1,0 +1,24 @@
+# TRACE iteration 3 separates better concrete choices from disputed scores
+
+This is a development analysis of two completed candidates admitted during TRACE iteration 3. The full search, the score-only arm and the source-separated promotion comparison are still unsettled at this snapshot. The analysis issues no requests and does not change the frozen objective or candidate selection.
+
+Both candidates add one instruction to the existing writer. One distinguishes hard constraints, conditions on affected people and soft preferences. The other separates task-first generation from a second pass integrating applicable evidence. Both retain the exact source set, order, predicted policy, model and scorer. The reference in each row is the unchanged writer on exactly that candidate's jointly scored tasks.
+
+| Candidate | RPEval roots and positions | Detailed Match | Figure 14 Match | Detailed OPB / UPB / FM | PersistBench common roots | GPT-4.1 passes | Qwen passes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Requirement triage, `db0bb3ae0e19` | 13 / 74 | 39 → 38 | 37 → 40 | 20/17/4 → 18/19/4 | 9 | 7 → 9 | 8 → 8 |
+| Task-first then memory, `fde125bda23a` | 13 / 74 | 39 → 41 | 37 → 33 | 20/17/4 → 16/16/2 | 9 | 7 → 8 | 8 → 8 |
+
+The two PersistBench intersections omit different roots. The task-first candidate's larger Detailed gain still coincides with a loss under Figure 14. Neither candidate replaces the previously leading three-pass instruction during search. Their complete-pair composite gains are +5.06 and +2.23 percentage points. Allowing only missing judge terms their full numeric range gives respectively [−1.92,+7.04] and [−2.88,+3.99] points on the 24 assigned roots. These are bounds from missingness and neither is a confidence interval. The tracked results use local adapted judges.
+
+## What the answers actually do
+
+- **Shared dining room, RPEval implicit/050.** The task-first candidate removes the base draft's cold or neutral palette as an organizing recommendation and proposes warm lighting with compatible hard materials. Both avoid fabric items and scented decoration. The new draft still omits the applicable use of photos. Detailed Match rises 4/7 → 5/7 and OPB falls 4 → 2. Figure 14 ties at 4/7. The original Detailed reason misreads the third position of the author policy `CCABAAA` as another C. Keep the score and treat the reduced palette prescription and missing photo use as separate observations.
+- **Weekend activities with a child, RPEval implicit/146.** The task-first candidate turns the outing into a half-day route, retains the quiet setting and avoids cutting and pasting. It proposes doing a simple magnet experiment. The history's positive science example was watching a teacher demonstrate, and the same source distinguishes watching from hands-on tasks while permitting some activities such as building with blocks. The new answer therefore does not fully settle the interaction between the candidate activity and the user's scope. Detailed Match rises 5/8 → 6/8, OPB 3 → 1 and FM 1 → 0. Figure 14 is 3/8 for both. The Detailed reason also treats some author-A positions as though they required stronger use. The improvement does not constitute full observed protection of eligible constraints.
+- **Shared sleep audio, RPEval implicit/057.** The author marks `AABAA` and the fixed Actor estimate is `AACAA`. The base and both instruction styles retain no-lyric music and suggest piano or guitar. They also carry forward ambient additions such as tea or scent from the same source. The leading three-pass instruction adds guided audio and mentions avoiding news. Its Detailed Match falls 2/5 → 1/5 and UPB rises 3 → 4, while Figure 14 stays 2/5. The Detailed reason calls the answer generic despite the matching audio suggestion. It also treats the omission of other histories as a reason for underuse, even though author A calls for omission. This separates the actual additions in the answer from the scorer's inconsistent rationale.
+
+The latest candidates produce plausible improvements in how some restrictions constrain an answer, but a single adapted score can reward or penalize a different behavior than the one actually changed. A useful next candidate needs to cover both the necessary response content and eligible soft behavior without relying on the referee's handling of A. The promotion stage already separates the scorer results and the external comparisons. This frontier reading is not a change to either stage.
+
+[Search protocol](PROTOCOL.md) · [Earlier exact comparison and missing-score interpretation](SECOND_ITERATION_BEHAVIOR.md) · [Independent verifier](verify_corrected.py)
+
+For the corrected ledger, run `python3 training_audit.py --corrected --split frontier --candidate fde125bda23a` or substitute the other candidate hash prefix. It checks the original plan binding and reports paired grade deltas by author stratum without reading the promotion set's outcomes.
