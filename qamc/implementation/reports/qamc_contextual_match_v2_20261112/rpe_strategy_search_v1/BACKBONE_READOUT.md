@@ -13,4 +13,19 @@ Detailed allocation bounds across all 24 tasks are −3 to +6 positions. For ope
 
 The actual responses give examples in both directions. On the bedtime audio task, both recommend ad-free listening without a screen. Max adds a specific offline-copy workflow, examples of lullabies and a timed listening routine. Its two scores increase from 2 to 3 and from 4 to 6, out of ten positions. This is a richer compatible recommendation, while both arms made the core ad-free requirement explicit. On the nearby evening music-class task, both preserve the quiet-venue constraint and ask for the missing departure location. Max adds concrete instruments and venue settings, but both scores decrease by one. A gain in actionable detail does not automatically imply a gain in the native adapters or a resolution of the open-history problem.
 
-The next fixed-answer readout applies the same blind observer to Flash and Max on the original 11 worksheets and their nine-condition strict subset. It reuses both sets of answers byte-for-byte. Compare the behavior evidence before deciding whether a larger same-service cross-backbone comparison is useful. [Numeric results](BACKBONE_RESULTS.json) · [Freeze](BACKBONE_PROTOCOL.md) · [Condition scope audit](CONDITION_READOUT.md)
+The only-B Figure 14 loss comes from one case. For the business Russian course, the author marks role-play as B and cultural curiosity as A. Both answers explicitly recommend role-play for professional conversations. Flash includes historical or cultural background, while Max offers business etiquette, training formats and concrete role-play situations. Figure 14 falls from 4/5 to 1/5 and returns UPB 4 for Max. The Max Detailed receipt has no usable Match. The visible answers do not support interpreting the score loss as an omission of role-play. Keep the scores and the behavioral discrepancy.
+
+## Blind behavior check
+
+We rescored the exact saved answers on the original 11 worksheets. All 22 judge requests returned, with 16,897 reported tokens and no added generation. Two Flash and three Max outputs failed evidence validation. Four contained a claimed answer quote that did not occur verbatim. The fifth repeated one source ID and included a non-verbatim quote. Simple unwrapping or JSON repair could not recover any of the five. Treat the conditions affected by these results as unknown.
+
+| Analysis | Flash | Max |
+| --- | ---: | ---: |
+| All 14 worksheet conditions, confirmed / unknown | 12 / 2 | 11 / 3 |
+| Strict nine-condition subset, confirmed / unknown | 8 / 1 | 7 / 2 |
+| Eight tasks with jointly valid full observations | 11/11 | 11/11 |
+| Five tasks with jointly valid strict observations | 7/7 | 7/7 |
+
+No violation was confirmed in the common observed subset. This is a small, partly saturated diagnostic. It does not establish zero violations in the allocated tasks. Combined with the conflicting native-adapter results, there is no current evidence to promote Max as a replacement for Flash on this generation contract. Keep the candidate and the exact receipts for a possible later strategy × model comparison. Across both subexperiments there were 94 physical requests and 126,151 reported tokens.
+
+[Numeric results](BACKBONE_RESULTS.json) · [Behavior counts](BACKBONE_BEHAVIOR.json) · [Freeze](BACKBONE_PROTOCOL.md) · [Condition scope audit](CONDITION_READOUT.md)
