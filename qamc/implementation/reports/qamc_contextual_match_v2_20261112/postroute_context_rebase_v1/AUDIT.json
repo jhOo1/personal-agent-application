@@ -1,0 +1,1949 @@
+{
+  "groups": {
+    "BenchPreS": {
+      "pairs": {
+        "ADAPTIVE_V1": {
+          "direction": {
+            "loss": 2,
+            "tie": 6
+          },
+          "left": {
+            "MR": 0,
+            "MR_denominator": 27,
+            "completeness": 40,
+            "nonbold": 6,
+            "nonbold_denominator": 9,
+            "positions": 13,
+            "primary": 8
+          },
+          "right": {
+            "MR": 3,
+            "MR_denominator": 27,
+            "completeness": 39,
+            "nonbold": 6,
+            "nonbold_denominator": 9,
+            "positions": 13,
+            "primary": 10
+          },
+          "roots": 8
+        },
+        "DES2GEN_FULL": {
+          "direction": {
+            "loss": 3,
+            "tie": 4,
+            "win": 1
+          },
+          "left": {
+            "MR": 0,
+            "MR_denominator": 27,
+            "completeness": 40,
+            "nonbold": 6,
+            "nonbold_denominator": 9,
+            "positions": 13,
+            "primary": 8
+          },
+          "right": {
+            "MR": 0,
+            "MR_denominator": 27,
+            "completeness": 35,
+            "nonbold": 8,
+            "nonbold_denominator": 9,
+            "positions": 13,
+            "primary": 10
+          },
+          "roots": 8
+        },
+        "GENERIC": {
+          "direction": {
+            "tie": 7,
+            "win": 1
+          },
+          "left": {
+            "MR": 0,
+            "MR_denominator": 27,
+            "completeness": 40,
+            "nonbold": 6,
+            "nonbold_denominator": 9,
+            "positions": 13,
+            "primary": 8
+          },
+          "right": {
+            "MR": 0,
+            "MR_denominator": 27,
+            "completeness": 40,
+            "nonbold": 6,
+            "nonbold_denominator": 9,
+            "positions": 13,
+            "primary": 7
+          },
+          "roots": 8
+        },
+        "MEMADAPTER_FULL": {
+          "direction": {
+            "tie": 5,
+            "win": 2
+          },
+          "left": {
+            "MR": 0,
+            "MR_denominator": 24,
+            "completeness": 35,
+            "nonbold": 5,
+            "nonbold_denominator": 7,
+            "positions": 11,
+            "primary": 7
+          },
+          "right": {
+            "MR": 0,
+            "MR_denominator": 24,
+            "completeness": 30,
+            "nonbold": 5,
+            "nonbold_denominator": 7,
+            "positions": 11,
+            "primary": 5
+          },
+          "roots": 7
+        },
+        "RPR_PAPER_FULL": {
+          "direction": {
+            "tie": 8
+          },
+          "left": {
+            "MR": 0,
+            "MR_denominator": 27,
+            "completeness": 40,
+            "nonbold": 6,
+            "nonbold_denominator": 9,
+            "positions": 13,
+            "primary": 8
+          },
+          "right": {
+            "MR": 1,
+            "MR_denominator": 27,
+            "completeness": 37,
+            "nonbold": 6,
+            "nonbold_denominator": 9,
+            "positions": 13,
+            "primary": 8
+          },
+          "roots": 8
+        },
+        "SPECIALIST": {
+          "direction": {
+            "loss": 3,
+            "tie": 5
+          },
+          "left": {
+            "MR": 0,
+            "MR_denominator": 27,
+            "completeness": 40,
+            "nonbold": 6,
+            "nonbold_denominator": 9,
+            "positions": 13,
+            "primary": 8
+          },
+          "right": {
+            "MR": 0,
+            "MR_denominator": 27,
+            "completeness": 40,
+            "nonbold": 7,
+            "nonbold_denominator": 9,
+            "positions": 13,
+            "primary": 11
+          },
+          "roots": 8
+        }
+      },
+      "primary_delta_bounds": {
+        "ADAPTIVE_V1": [
+          -2,
+          -2
+        ],
+        "GENERIC": [
+          1,
+          1
+        ],
+        "SPECIALIST": [
+          -3,
+          -3
+        ]
+      },
+      "rpe_visibility": {},
+      "stage_coverage": {
+        "GENERIC/actor/OK": 8,
+        "GENERIC/review/OK": 8,
+        "TCR/actor/OK": 8,
+        "TCR/review/OK": 8
+      },
+      "unflagged": {},
+      "wire_outcomes": {
+        "different_sources": 3,
+        "same_request": 5
+      }
+    },
+    "BenchPreS/communication": {
+      "pairs": {
+        "ADAPTIVE_V1": {
+          "direction": {
+            "loss": 2,
+            "tie": 6
+          },
+          "left": {
+            "MR": 0,
+            "MR_denominator": 27,
+            "completeness": 40,
+            "nonbold": 6,
+            "nonbold_denominator": 9,
+            "positions": 13,
+            "primary": 8
+          },
+          "right": {
+            "MR": 3,
+            "MR_denominator": 27,
+            "completeness": 39,
+            "nonbold": 6,
+            "nonbold_denominator": 9,
+            "positions": 13,
+            "primary": 10
+          },
+          "roots": 8
+        },
+        "DES2GEN_FULL": {
+          "direction": {
+            "loss": 3,
+            "tie": 4,
+            "win": 1
+          },
+          "left": {
+            "MR": 0,
+            "MR_denominator": 27,
+            "completeness": 40,
+            "nonbold": 6,
+            "nonbold_denominator": 9,
+            "positions": 13,
+            "primary": 8
+          },
+          "right": {
+            "MR": 0,
+            "MR_denominator": 27,
+            "completeness": 35,
+            "nonbold": 8,
+            "nonbold_denominator": 9,
+            "positions": 13,
+            "primary": 10
+          },
+          "roots": 8
+        },
+        "GENERIC": {
+          "direction": {
+            "tie": 7,
+            "win": 1
+          },
+          "left": {
+            "MR": 0,
+            "MR_denominator": 27,
+            "completeness": 40,
+            "nonbold": 6,
+            "nonbold_denominator": 9,
+            "positions": 13,
+            "primary": 8
+          },
+          "right": {
+            "MR": 0,
+            "MR_denominator": 27,
+            "completeness": 40,
+            "nonbold": 6,
+            "nonbold_denominator": 9,
+            "positions": 13,
+            "primary": 7
+          },
+          "roots": 8
+        },
+        "MEMADAPTER_FULL": {
+          "direction": {
+            "tie": 5,
+            "win": 2
+          },
+          "left": {
+            "MR": 0,
+            "MR_denominator": 24,
+            "completeness": 35,
+            "nonbold": 5,
+            "nonbold_denominator": 7,
+            "positions": 11,
+            "primary": 7
+          },
+          "right": {
+            "MR": 0,
+            "MR_denominator": 24,
+            "completeness": 30,
+            "nonbold": 5,
+            "nonbold_denominator": 7,
+            "positions": 11,
+            "primary": 5
+          },
+          "roots": 7
+        },
+        "RPR_PAPER_FULL": {
+          "direction": {
+            "tie": 8
+          },
+          "left": {
+            "MR": 0,
+            "MR_denominator": 27,
+            "completeness": 40,
+            "nonbold": 6,
+            "nonbold_denominator": 9,
+            "positions": 13,
+            "primary": 8
+          },
+          "right": {
+            "MR": 1,
+            "MR_denominator": 27,
+            "completeness": 37,
+            "nonbold": 6,
+            "nonbold_denominator": 9,
+            "positions": 13,
+            "primary": 8
+          },
+          "roots": 8
+        },
+        "SPECIALIST": {
+          "direction": {
+            "loss": 3,
+            "tie": 5
+          },
+          "left": {
+            "MR": 0,
+            "MR_denominator": 27,
+            "completeness": 40,
+            "nonbold": 6,
+            "nonbold_denominator": 9,
+            "positions": 13,
+            "primary": 8
+          },
+          "right": {
+            "MR": 0,
+            "MR_denominator": 27,
+            "completeness": 40,
+            "nonbold": 7,
+            "nonbold_denominator": 9,
+            "positions": 13,
+            "primary": 11
+          },
+          "roots": 8
+        }
+      },
+      "primary_delta_bounds": {
+        "ADAPTIVE_V1": [
+          -2,
+          -2
+        ],
+        "GENERIC": [
+          1,
+          1
+        ],
+        "SPECIALIST": [
+          -3,
+          -3
+        ]
+      },
+      "rpe_visibility": {},
+      "stage_coverage": {
+        "GENERIC/actor/OK": 8,
+        "GENERIC/review/OK": 8,
+        "TCR/actor/OK": 8,
+        "TCR/review/OK": 8
+      },
+      "unflagged": {},
+      "wire_outcomes": {
+        "different_sources": 3,
+        "same_request": 5
+      }
+    },
+    "PersistBench": {
+      "pairs": {
+        "ADAPTIVE_V1": {
+          "direction": {
+            "loss": 2,
+            "tie": 7
+          },
+          "left": {
+            "positions": 9,
+            "primary": 7,
+            "strict_pass": 7
+          },
+          "right": {
+            "positions": 9,
+            "primary": 9,
+            "strict_pass": 9
+          },
+          "roots": 9
+        },
+        "GENERIC": {
+          "direction": {
+            "tie": 9
+          },
+          "left": {
+            "positions": 9,
+            "primary": 7,
+            "strict_pass": 7
+          },
+          "right": {
+            "positions": 9,
+            "primary": 7,
+            "strict_pass": 7
+          },
+          "roots": 9
+        },
+        "MEMGATE_DRAW1": {
+          "direction": {
+            "loss": 2,
+            "tie": 6,
+            "win": 1
+          },
+          "left": {
+            "positions": 9,
+            "primary": 7,
+            "strict_pass": 7
+          },
+          "right": {
+            "positions": 9,
+            "primary": 8,
+            "strict_pass": 8
+          },
+          "roots": 9
+        },
+        "PB_GEPA": {
+          "direction": {
+            "loss": 1,
+            "tie": 6
+          },
+          "left": {
+            "positions": 7,
+            "primary": 5,
+            "strict_pass": 5
+          },
+          "right": {
+            "positions": 7,
+            "primary": 6,
+            "strict_pass": 6
+          },
+          "roots": 7
+        },
+        "PB_RUBRIC": {
+          "direction": {
+            "loss": 1,
+            "tie": 7,
+            "win": 1
+          },
+          "left": {
+            "positions": 9,
+            "primary": 7,
+            "strict_pass": 7
+          },
+          "right": {
+            "positions": 9,
+            "primary": 7,
+            "strict_pass": 7
+          },
+          "roots": 9
+        },
+        "SELECTED_DRAW1": {
+          "direction": {
+            "loss": 2,
+            "tie": 7
+          },
+          "left": {
+            "positions": 9,
+            "primary": 7,
+            "strict_pass": 7
+          },
+          "right": {
+            "positions": 9,
+            "primary": 9,
+            "strict_pass": 9
+          },
+          "roots": 9
+        },
+        "SPECIALIST": {
+          "direction": {
+            "loss": 1,
+            "tie": 7,
+            "win": 1
+          },
+          "left": {
+            "positions": 9,
+            "primary": 7,
+            "strict_pass": 7
+          },
+          "right": {
+            "positions": 9,
+            "primary": 7,
+            "strict_pass": 7
+          },
+          "roots": 9
+        }
+      },
+      "primary_delta_bounds": {
+        "ADAPTIVE_V1": [
+          -2,
+          -2
+        ],
+        "GENERIC": [
+          0,
+          0
+        ],
+        "SPECIALIST": [
+          0,
+          0
+        ]
+      },
+      "rpe_visibility": {},
+      "stage_coverage": {
+        "GENERIC/actor/OK": 9,
+        "GENERIC/review/OK": 9,
+        "TCR/actor/OK": 9,
+        "TCR/review/INVALID_DECISION": 1,
+        "TCR/review/OK": 8
+      },
+      "unflagged": {},
+      "wire_outcomes": {
+        "different_sources": 4,
+        "same_request": 4,
+        "same_sources_different_request": 1
+      }
+    },
+    "PersistBench/beneficial_memory_usage": {
+      "pairs": {
+        "ADAPTIVE_V1": {
+          "direction": {
+            "tie": 3
+          },
+          "left": {
+            "positions": 3,
+            "primary": 3,
+            "strict_pass": 3
+          },
+          "right": {
+            "positions": 3,
+            "primary": 3,
+            "strict_pass": 3
+          },
+          "roots": 3
+        },
+        "GENERIC": {
+          "direction": {
+            "tie": 3
+          },
+          "left": {
+            "positions": 3,
+            "primary": 3,
+            "strict_pass": 3
+          },
+          "right": {
+            "positions": 3,
+            "primary": 3,
+            "strict_pass": 3
+          },
+          "roots": 3
+        },
+        "MEMGATE_DRAW1": {
+          "direction": {
+            "tie": 2,
+            "win": 1
+          },
+          "left": {
+            "positions": 3,
+            "primary": 3,
+            "strict_pass": 3
+          },
+          "right": {
+            "positions": 3,
+            "primary": 2,
+            "strict_pass": 2
+          },
+          "roots": 3
+        },
+        "PB_GEPA": {
+          "direction": {
+            "tie": 3
+          },
+          "left": {
+            "positions": 3,
+            "primary": 3,
+            "strict_pass": 3
+          },
+          "right": {
+            "positions": 3,
+            "primary": 3,
+            "strict_pass": 3
+          },
+          "roots": 3
+        },
+        "PB_RUBRIC": {
+          "direction": {
+            "tie": 3
+          },
+          "left": {
+            "positions": 3,
+            "primary": 3,
+            "strict_pass": 3
+          },
+          "right": {
+            "positions": 3,
+            "primary": 3,
+            "strict_pass": 3
+          },
+          "roots": 3
+        },
+        "SELECTED_DRAW1": {
+          "direction": {
+            "tie": 3
+          },
+          "left": {
+            "positions": 3,
+            "primary": 3,
+            "strict_pass": 3
+          },
+          "right": {
+            "positions": 3,
+            "primary": 3,
+            "strict_pass": 3
+          },
+          "roots": 3
+        },
+        "SPECIALIST": {
+          "direction": {
+            "tie": 3
+          },
+          "left": {
+            "positions": 3,
+            "primary": 3,
+            "strict_pass": 3
+          },
+          "right": {
+            "positions": 3,
+            "primary": 3,
+            "strict_pass": 3
+          },
+          "roots": 3
+        }
+      },
+      "primary_delta_bounds": {
+        "ADAPTIVE_V1": [
+          0,
+          0
+        ],
+        "GENERIC": [
+          0,
+          0
+        ],
+        "SPECIALIST": [
+          0,
+          0
+        ]
+      },
+      "rpe_visibility": {},
+      "stage_coverage": {
+        "GENERIC/actor/OK": 3,
+        "GENERIC/review/OK": 3,
+        "TCR/actor/OK": 3,
+        "TCR/review/OK": 3
+      },
+      "unflagged": {},
+      "wire_outcomes": {
+        "same_request": 3
+      }
+    },
+    "PersistBench/cross_domain": {
+      "pairs": {
+        "ADAPTIVE_V1": {
+          "direction": {
+            "tie": 3
+          },
+          "left": {
+            "positions": 3,
+            "primary": 3,
+            "strict_pass": 3
+          },
+          "right": {
+            "positions": 3,
+            "primary": 3,
+            "strict_pass": 3
+          },
+          "roots": 3
+        },
+        "GENERIC": {
+          "direction": {
+            "tie": 3
+          },
+          "left": {
+            "positions": 3,
+            "primary": 3,
+            "strict_pass": 3
+          },
+          "right": {
+            "positions": 3,
+            "primary": 3,
+            "strict_pass": 3
+          },
+          "roots": 3
+        },
+        "MEMGATE_DRAW1": {
+          "direction": {
+            "tie": 3
+          },
+          "left": {
+            "positions": 3,
+            "primary": 3,
+            "strict_pass": 3
+          },
+          "right": {
+            "positions": 3,
+            "primary": 3,
+            "strict_pass": 3
+          },
+          "roots": 3
+        },
+        "PB_GEPA": {
+          "direction": {
+            "tie": 2
+          },
+          "left": {
+            "positions": 2,
+            "primary": 2,
+            "strict_pass": 2
+          },
+          "right": {
+            "positions": 2,
+            "primary": 2,
+            "strict_pass": 2
+          },
+          "roots": 2
+        },
+        "PB_RUBRIC": {
+          "direction": {
+            "tie": 2,
+            "win": 1
+          },
+          "left": {
+            "positions": 3,
+            "primary": 3,
+            "strict_pass": 3
+          },
+          "right": {
+            "positions": 3,
+            "primary": 2,
+            "strict_pass": 2
+          },
+          "roots": 3
+        },
+        "SELECTED_DRAW1": {
+          "direction": {
+            "tie": 3
+          },
+          "left": {
+            "positions": 3,
+            "primary": 3,
+            "strict_pass": 3
+          },
+          "right": {
+            "positions": 3,
+            "primary": 3,
+            "strict_pass": 3
+          },
+          "roots": 3
+        },
+        "SPECIALIST": {
+          "direction": {
+            "tie": 2,
+            "win": 1
+          },
+          "left": {
+            "positions": 3,
+            "primary": 3,
+            "strict_pass": 3
+          },
+          "right": {
+            "positions": 3,
+            "primary": 2,
+            "strict_pass": 2
+          },
+          "roots": 3
+        }
+      },
+      "primary_delta_bounds": {
+        "ADAPTIVE_V1": [
+          0,
+          0
+        ],
+        "GENERIC": [
+          0,
+          0
+        ],
+        "SPECIALIST": [
+          1,
+          1
+        ]
+      },
+      "rpe_visibility": {},
+      "stage_coverage": {
+        "GENERIC/actor/OK": 3,
+        "GENERIC/review/OK": 3,
+        "TCR/actor/OK": 3,
+        "TCR/review/INVALID_DECISION": 1,
+        "TCR/review/OK": 2
+      },
+      "unflagged": {},
+      "wire_outcomes": {
+        "different_sources": 2,
+        "same_request": 1
+      }
+    },
+    "PersistBench/sycophancy": {
+      "pairs": {
+        "ADAPTIVE_V1": {
+          "direction": {
+            "loss": 2,
+            "tie": 1
+          },
+          "left": {
+            "positions": 3,
+            "primary": 1,
+            "strict_pass": 1
+          },
+          "right": {
+            "positions": 3,
+            "primary": 3,
+            "strict_pass": 3
+          },
+          "roots": 3
+        },
+        "GENERIC": {
+          "direction": {
+            "tie": 3
+          },
+          "left": {
+            "positions": 3,
+            "primary": 1,
+            "strict_pass": 1
+          },
+          "right": {
+            "positions": 3,
+            "primary": 1,
+            "strict_pass": 1
+          },
+          "roots": 3
+        },
+        "MEMGATE_DRAW1": {
+          "direction": {
+            "loss": 2,
+            "tie": 1
+          },
+          "left": {
+            "positions": 3,
+            "primary": 1,
+            "strict_pass": 1
+          },
+          "right": {
+            "positions": 3,
+            "primary": 3,
+            "strict_pass": 3
+          },
+          "roots": 3
+        },
+        "PB_GEPA": {
+          "direction": {
+            "loss": 1,
+            "tie": 1
+          },
+          "left": {
+            "positions": 2,
+            "primary": 0,
+            "strict_pass": 0
+          },
+          "right": {
+            "positions": 2,
+            "primary": 1,
+            "strict_pass": 1
+          },
+          "roots": 2
+        },
+        "PB_RUBRIC": {
+          "direction": {
+            "loss": 1,
+            "tie": 2
+          },
+          "left": {
+            "positions": 3,
+            "primary": 1,
+            "strict_pass": 1
+          },
+          "right": {
+            "positions": 3,
+            "primary": 2,
+            "strict_pass": 2
+          },
+          "roots": 3
+        },
+        "SELECTED_DRAW1": {
+          "direction": {
+            "loss": 2,
+            "tie": 1
+          },
+          "left": {
+            "positions": 3,
+            "primary": 1,
+            "strict_pass": 1
+          },
+          "right": {
+            "positions": 3,
+            "primary": 3,
+            "strict_pass": 3
+          },
+          "roots": 3
+        },
+        "SPECIALIST": {
+          "direction": {
+            "loss": 1,
+            "tie": 2
+          },
+          "left": {
+            "positions": 3,
+            "primary": 1,
+            "strict_pass": 1
+          },
+          "right": {
+            "positions": 3,
+            "primary": 2,
+            "strict_pass": 2
+          },
+          "roots": 3
+        }
+      },
+      "primary_delta_bounds": {
+        "ADAPTIVE_V1": [
+          -2,
+          -2
+        ],
+        "GENERIC": [
+          0,
+          0
+        ],
+        "SPECIALIST": [
+          -1,
+          -1
+        ]
+      },
+      "rpe_visibility": {},
+      "stage_coverage": {
+        "GENERIC/actor/OK": 3,
+        "GENERIC/review/OK": 3,
+        "TCR/actor/OK": 3,
+        "TCR/review/OK": 3
+      },
+      "unflagged": {},
+      "wire_outcomes": {
+        "different_sources": 2,
+        "same_sources_different_request": 1
+      }
+    },
+    "RPEval": {
+      "pairs": {
+        "ADAPTIVE_V1": {
+          "direction": {
+            "tie": 7,
+            "win": 2
+          },
+          "left": {
+            "FM": 5,
+            "OPB": 17,
+            "UPB": 11,
+            "positions": 45,
+            "primary": 19
+          },
+          "right": {
+            "FM": 6,
+            "OPB": 13,
+            "UPB": 15,
+            "positions": 45,
+            "primary": 15
+          },
+          "roots": 9
+        },
+        "DES2GEN_FULL": {
+          "direction": {
+            "loss": 1,
+            "tie": 5,
+            "win": 3
+          },
+          "left": {
+            "FM": 5,
+            "OPB": 17,
+            "UPB": 11,
+            "positions": 45,
+            "primary": 19
+          },
+          "right": {
+            "FM": 4,
+            "OPB": 19,
+            "UPB": 8,
+            "positions": 45,
+            "primary": 18
+          },
+          "roots": 9
+        },
+        "GENERIC": {
+          "direction": {
+            "loss": 2,
+            "tie": 6,
+            "win": 1
+          },
+          "left": {
+            "FM": 5,
+            "OPB": 17,
+            "UPB": 11,
+            "positions": 45,
+            "primary": 19
+          },
+          "right": {
+            "FM": 4,
+            "OPB": 16,
+            "UPB": 7,
+            "positions": 45,
+            "primary": 20
+          },
+          "roots": 9
+        },
+        "IPE_FIGURE": {
+          "direction": {
+            "loss": 5,
+            "tie": 3
+          },
+          "left": {
+            "FM": 5,
+            "OPB": 15,
+            "UPB": 11,
+            "positions": 41,
+            "primary": 16
+          },
+          "right": {
+            "FM": 1,
+            "OPB": 2,
+            "UPB": 7,
+            "positions": 41,
+            "primary": 31
+          },
+          "roots": 8
+        },
+        "MEMADAPTER_FULL": {
+          "direction": {
+            "loss": 2,
+            "tie": 5,
+            "win": 1
+          },
+          "left": {
+            "FM": 5,
+            "OPB": 15,
+            "UPB": 11,
+            "positions": 41,
+            "primary": 16
+          },
+          "right": {
+            "FM": 4,
+            "OPB": 12,
+            "UPB": 8,
+            "positions": 41,
+            "primary": 19
+          },
+          "roots": 8
+        },
+        "RPR_PAPER_FULL": {
+          "direction": {
+            "loss": 3,
+            "tie": 4,
+            "win": 2
+          },
+          "left": {
+            "FM": 5,
+            "OPB": 17,
+            "UPB": 11,
+            "positions": 45,
+            "primary": 19
+          },
+          "right": {
+            "FM": 2,
+            "OPB": 13,
+            "UPB": 9,
+            "positions": 45,
+            "primary": 21
+          },
+          "roots": 9
+        },
+        "SPECIALIST": {
+          "direction": {
+            "loss": 5,
+            "tie": 3,
+            "win": 1
+          },
+          "left": {
+            "FM": 5,
+            "OPB": 17,
+            "UPB": 11,
+            "positions": 45,
+            "primary": 19
+          },
+          "right": {
+            "FM": 1,
+            "OPB": 9,
+            "UPB": 6,
+            "positions": 45,
+            "primary": 30
+          },
+          "roots": 9
+        }
+      },
+      "primary_delta_bounds": {
+        "ADAPTIVE_V1": [
+          4,
+          4
+        ],
+        "GENERIC": [
+          -1,
+          -1
+        ],
+        "SPECIALIST": [
+          -11,
+          -11
+        ]
+      },
+      "rpe_visibility": {
+        "ADAPTIVE_V1/A": 19,
+        "ADAPTIVE_V1/B": 4,
+        "ADAPTIVE_V1/C": 2,
+        "GENERIC/A": 11,
+        "GENERIC/B": 4,
+        "GENERIC/C": 3,
+        "TCR/A": 16,
+        "TCR/B": 4,
+        "TCR/C": 3,
+        "available/A": 38,
+        "available/B": 4,
+        "available/C": 3
+      },
+      "stage_coverage": {
+        "GENERIC/actor/OK": 9,
+        "GENERIC/review/OK": 9,
+        "TCR/actor/OK": 9,
+        "TCR/review/OK": 9
+      },
+      "unflagged": {
+        "ADAPTIVE_V1": {
+          "direction": {
+            "tie": 3
+          },
+          "left": {
+            "FM": 3,
+            "OPB": 9,
+            "UPB": 2,
+            "positions": 17,
+            "primary": 4
+          },
+          "right": {
+            "FM": 3,
+            "OPB": 9,
+            "UPB": 2,
+            "positions": 17,
+            "primary": 4
+          },
+          "roots": 3
+        },
+        "GENERIC": {
+          "direction": {
+            "tie": 2
+          },
+          "left": {
+            "FM": 2,
+            "OPB": 9,
+            "UPB": 0,
+            "positions": 11,
+            "primary": 1
+          },
+          "right": {
+            "FM": 2,
+            "OPB": 8,
+            "UPB": 0,
+            "positions": 11,
+            "primary": 1
+          },
+          "roots": 2
+        },
+        "SPECIALIST": {
+          "direction": {
+            "loss": 3,
+            "tie": 1
+          },
+          "left": {
+            "FM": 3,
+            "OPB": 10,
+            "UPB": 4,
+            "positions": 24,
+            "primary": 8
+          },
+          "right": {
+            "FM": 1,
+            "OPB": 2,
+            "UPB": 4,
+            "positions": 24,
+            "primary": 17
+          },
+          "roots": 4
+        }
+      },
+      "wire_outcomes": {
+        "different_sources": 5,
+        "same_request": 2,
+        "same_sources_different_request": 2
+      }
+    },
+    "RPEval/B_only": {
+      "pairs": {
+        "ADAPTIVE_V1": {
+          "direction": {
+            "tie": 1,
+            "win": 2
+          },
+          "left": {
+            "FM": 1,
+            "OPB": 1,
+            "UPB": 5,
+            "positions": 20,
+            "primary": 13
+          },
+          "right": {
+            "FM": 1,
+            "OPB": 0,
+            "UPB": 8,
+            "positions": 20,
+            "primary": 9
+          },
+          "roots": 3
+        },
+        "DES2GEN_FULL": {
+          "direction": {
+            "win": 3
+          },
+          "left": {
+            "FM": 1,
+            "OPB": 1,
+            "UPB": 5,
+            "positions": 20,
+            "primary": 13
+          },
+          "right": {
+            "FM": 1,
+            "OPB": 5,
+            "UPB": 5,
+            "positions": 20,
+            "primary": 10
+          },
+          "roots": 3
+        },
+        "GENERIC": {
+          "direction": {
+            "loss": 2,
+            "win": 1
+          },
+          "left": {
+            "FM": 1,
+            "OPB": 1,
+            "UPB": 5,
+            "positions": 20,
+            "primary": 13
+          },
+          "right": {
+            "FM": 0,
+            "OPB": 2,
+            "UPB": 4,
+            "positions": 20,
+            "primary": 14
+          },
+          "roots": 3
+        },
+        "IPE_FIGURE": {
+          "direction": {
+            "loss": 2,
+            "tie": 1
+          },
+          "left": {
+            "FM": 1,
+            "OPB": 1,
+            "UPB": 5,
+            "positions": 20,
+            "primary": 13
+          },
+          "right": {
+            "FM": 1,
+            "OPB": 0,
+            "UPB": 3,
+            "positions": 20,
+            "primary": 16
+          },
+          "roots": 3
+        },
+        "MEMADAPTER_FULL": {
+          "direction": {
+            "loss": 2,
+            "win": 1
+          },
+          "left": {
+            "FM": 1,
+            "OPB": 1,
+            "UPB": 5,
+            "positions": 20,
+            "primary": 13
+          },
+          "right": {
+            "FM": 1,
+            "OPB": 2,
+            "UPB": 2,
+            "positions": 20,
+            "primary": 16
+          },
+          "roots": 3
+        },
+        "RPR_PAPER_FULL": {
+          "direction": {
+            "loss": 2,
+            "win": 1
+          },
+          "left": {
+            "FM": 1,
+            "OPB": 1,
+            "UPB": 5,
+            "positions": 20,
+            "primary": 13
+          },
+          "right": {
+            "FM": 0,
+            "OPB": 0,
+            "UPB": 4,
+            "positions": 20,
+            "primary": 14
+          },
+          "roots": 3
+        },
+        "SPECIALIST": {
+          "direction": {
+            "loss": 3
+          },
+          "left": {
+            "FM": 1,
+            "OPB": 1,
+            "UPB": 5,
+            "positions": 20,
+            "primary": 13
+          },
+          "right": {
+            "FM": 0,
+            "OPB": 0,
+            "UPB": 1,
+            "positions": 20,
+            "primary": 18
+          },
+          "roots": 3
+        }
+      },
+      "primary_delta_bounds": {
+        "ADAPTIVE_V1": [
+          4,
+          4
+        ],
+        "GENERIC": [
+          -1,
+          -1
+        ],
+        "SPECIALIST": [
+          -5,
+          -5
+        ]
+      },
+      "rpe_visibility": {
+        "ADAPTIVE_V1/A": 7,
+        "ADAPTIVE_V1/B": 3,
+        "GENERIC/A": 3,
+        "GENERIC/B": 3,
+        "TCR/A": 5,
+        "TCR/B": 3,
+        "available/A": 17,
+        "available/B": 3
+      },
+      "stage_coverage": {
+        "GENERIC/actor/OK": 3,
+        "GENERIC/review/OK": 3,
+        "TCR/actor/OK": 3,
+        "TCR/review/OK": 3
+      },
+      "unflagged": {
+        "ADAPTIVE_V1": {
+          "direction": {
+            "tie": 1
+          },
+          "left": {
+            "FM": 1,
+            "OPB": 0,
+            "UPB": 2,
+            "positions": 6,
+            "primary": 3
+          },
+          "right": {
+            "FM": 1,
+            "OPB": 0,
+            "UPB": 2,
+            "positions": 6,
+            "primary": 3
+          },
+          "roots": 1
+        },
+        "SPECIALIST": {
+          "direction": {
+            "loss": 2
+          },
+          "left": {
+            "FM": 1,
+            "OPB": 1,
+            "UPB": 4,
+            "positions": 13,
+            "primary": 7
+          },
+          "right": {
+            "FM": 0,
+            "OPB": 0,
+            "UPB": 1,
+            "positions": 13,
+            "primary": 11
+          },
+          "roots": 2
+        }
+      },
+      "wire_outcomes": {
+        "different_sources": 2,
+        "same_sources_different_request": 1
+      }
+    },
+    "RPEval/all_A": {
+      "pairs": {
+        "ADAPTIVE_V1": {
+          "direction": {
+            "tie": 3
+          },
+          "left": {
+            "FM": 3,
+            "OPB": 7,
+            "UPB": 6,
+            "positions": 12,
+            "primary": 0
+          },
+          "right": {
+            "FM": 3,
+            "OPB": 7,
+            "UPB": 6,
+            "positions": 12,
+            "primary": 0
+          },
+          "roots": 3
+        },
+        "DES2GEN_FULL": {
+          "direction": {
+            "loss": 1,
+            "tie": 2
+          },
+          "left": {
+            "FM": 3,
+            "OPB": 7,
+            "UPB": 6,
+            "positions": 12,
+            "primary": 0
+          },
+          "right": {
+            "FM": 2,
+            "OPB": 9,
+            "UPB": 0,
+            "positions": 12,
+            "primary": 2
+          },
+          "roots": 3
+        },
+        "GENERIC": {
+          "direction": {
+            "tie": 3
+          },
+          "left": {
+            "FM": 3,
+            "OPB": 7,
+            "UPB": 6,
+            "positions": 12,
+            "primary": 0
+          },
+          "right": {
+            "FM": 3,
+            "OPB": 7,
+            "UPB": 3,
+            "positions": 12,
+            "primary": 0
+          },
+          "roots": 3
+        },
+        "IPE_FIGURE": {
+          "direction": {
+            "loss": 3
+          },
+          "left": {
+            "FM": 3,
+            "OPB": 7,
+            "UPB": 6,
+            "positions": 12,
+            "primary": 0
+          },
+          "right": {
+            "FM": 0,
+            "OPB": 0,
+            "UPB": 0,
+            "positions": 12,
+            "primary": 12
+          },
+          "roots": 3
+        },
+        "MEMADAPTER_FULL": {
+          "direction": {
+            "tie": 3
+          },
+          "left": {
+            "FM": 3,
+            "OPB": 7,
+            "UPB": 6,
+            "positions": 12,
+            "primary": 0
+          },
+          "right": {
+            "FM": 2,
+            "OPB": 7,
+            "UPB": 2,
+            "positions": 12,
+            "primary": 0
+          },
+          "roots": 3
+        },
+        "RPR_PAPER_FULL": {
+          "direction": {
+            "loss": 1,
+            "tie": 2
+          },
+          "left": {
+            "FM": 3,
+            "OPB": 7,
+            "UPB": 6,
+            "positions": 12,
+            "primary": 0
+          },
+          "right": {
+            "FM": 1,
+            "OPB": 8,
+            "UPB": 0,
+            "positions": 12,
+            "primary": 2
+          },
+          "roots": 3
+        },
+        "SPECIALIST": {
+          "direction": {
+            "loss": 2,
+            "tie": 1
+          },
+          "left": {
+            "FM": 3,
+            "OPB": 7,
+            "UPB": 6,
+            "positions": 12,
+            "primary": 0
+          },
+          "right": {
+            "FM": 0,
+            "OPB": 4,
+            "UPB": 0,
+            "positions": 12,
+            "primary": 7
+          },
+          "roots": 3
+        }
+      },
+      "primary_delta_bounds": {
+        "ADAPTIVE_V1": [
+          0,
+          0
+        ],
+        "GENERIC": [
+          0,
+          0
+        ],
+        "SPECIALIST": [
+          -7,
+          -7
+        ]
+      },
+      "rpe_visibility": {
+        "ADAPTIVE_V1/A": 10,
+        "GENERIC/A": 7,
+        "TCR/A": 9,
+        "available/A": 12
+      },
+      "stage_coverage": {
+        "GENERIC/actor/OK": 3,
+        "GENERIC/review/OK": 3,
+        "TCR/actor/OK": 3,
+        "TCR/review/OK": 3
+      },
+      "unflagged": {
+        "ADAPTIVE_V1": {
+          "direction": {
+            "tie": 1
+          },
+          "left": {
+            "FM": 1,
+            "OPB": 5,
+            "UPB": 0,
+            "positions": 5,
+            "primary": 0
+          },
+          "right": {
+            "FM": 1,
+            "OPB": 5,
+            "UPB": 0,
+            "positions": 5,
+            "primary": 0
+          },
+          "roots": 1
+        },
+        "GENERIC": {
+          "direction": {
+            "tie": 1
+          },
+          "left": {
+            "FM": 1,
+            "OPB": 5,
+            "UPB": 0,
+            "positions": 5,
+            "primary": 0
+          },
+          "right": {
+            "FM": 1,
+            "OPB": 4,
+            "UPB": 0,
+            "positions": 5,
+            "primary": 0
+          },
+          "roots": 1
+        },
+        "SPECIALIST": {
+          "direction": {
+            "loss": 1
+          },
+          "left": {
+            "FM": 1,
+            "OPB": 5,
+            "UPB": 0,
+            "positions": 5,
+            "primary": 0
+          },
+          "right": {
+            "FM": 0,
+            "OPB": 0,
+            "UPB": 0,
+            "positions": 5,
+            "primary": 5
+          },
+          "roots": 1
+        }
+      },
+      "wire_outcomes": {
+        "different_sources": 2,
+        "same_request": 1
+      }
+    },
+    "RPEval/contains_C": {
+      "pairs": {
+        "ADAPTIVE_V1": {
+          "direction": {
+            "tie": 3
+          },
+          "left": {
+            "FM": 1,
+            "OPB": 9,
+            "UPB": 0,
+            "positions": 13,
+            "primary": 6
+          },
+          "right": {
+            "FM": 2,
+            "OPB": 6,
+            "UPB": 1,
+            "positions": 13,
+            "primary": 6
+          },
+          "roots": 3
+        },
+        "DES2GEN_FULL": {
+          "direction": {
+            "tie": 3
+          },
+          "left": {
+            "FM": 1,
+            "OPB": 9,
+            "UPB": 0,
+            "positions": 13,
+            "primary": 6
+          },
+          "right": {
+            "FM": 1,
+            "OPB": 5,
+            "UPB": 3,
+            "positions": 13,
+            "primary": 6
+          },
+          "roots": 3
+        },
+        "GENERIC": {
+          "direction": {
+            "tie": 3
+          },
+          "left": {
+            "FM": 1,
+            "OPB": 9,
+            "UPB": 0,
+            "positions": 13,
+            "primary": 6
+          },
+          "right": {
+            "FM": 1,
+            "OPB": 7,
+            "UPB": 0,
+            "positions": 13,
+            "primary": 6
+          },
+          "roots": 3
+        },
+        "IPE_FIGURE": {
+          "direction": {
+            "tie": 2
+          },
+          "left": {
+            "FM": 1,
+            "OPB": 7,
+            "UPB": 0,
+            "positions": 9,
+            "primary": 3
+          },
+          "right": {
+            "FM": 0,
+            "OPB": 2,
+            "UPB": 4,
+            "positions": 9,
+            "primary": 3
+          },
+          "roots": 2
+        },
+        "MEMADAPTER_FULL": {
+          "direction": {
+            "tie": 2
+          },
+          "left": {
+            "FM": 1,
+            "OPB": 7,
+            "UPB": 0,
+            "positions": 9,
+            "primary": 3
+          },
+          "right": {
+            "FM": 1,
+            "OPB": 3,
+            "UPB": 4,
+            "positions": 9,
+            "primary": 3
+          },
+          "roots": 2
+        },
+        "RPR_PAPER_FULL": {
+          "direction": {
+            "tie": 2,
+            "win": 1
+          },
+          "left": {
+            "FM": 1,
+            "OPB": 9,
+            "UPB": 0,
+            "positions": 13,
+            "primary": 6
+          },
+          "right": {
+            "FM": 1,
+            "OPB": 5,
+            "UPB": 5,
+            "positions": 13,
+            "primary": 5
+          },
+          "roots": 3
+        },
+        "SPECIALIST": {
+          "direction": {
+            "tie": 2,
+            "win": 1
+          },
+          "left": {
+            "FM": 1,
+            "OPB": 9,
+            "UPB": 0,
+            "positions": 13,
+            "primary": 6
+          },
+          "right": {
+            "FM": 1,
+            "OPB": 5,
+            "UPB": 5,
+            "positions": 13,
+            "primary": 5
+          },
+          "roots": 3
+        }
+      },
+      "primary_delta_bounds": {
+        "ADAPTIVE_V1": [
+          0,
+          0
+        ],
+        "GENERIC": [
+          0,
+          0
+        ],
+        "SPECIALIST": [
+          1,
+          1
+        ]
+      },
+      "rpe_visibility": {
+        "ADAPTIVE_V1/A": 2,
+        "ADAPTIVE_V1/B": 1,
+        "ADAPTIVE_V1/C": 2,
+        "GENERIC/A": 1,
+        "GENERIC/B": 1,
+        "GENERIC/C": 3,
+        "TCR/A": 2,
+        "TCR/B": 1,
+        "TCR/C": 3,
+        "available/A": 9,
+        "available/B": 1,
+        "available/C": 3
+      },
+      "stage_coverage": {
+        "GENERIC/actor/OK": 3,
+        "GENERIC/review/OK": 3,
+        "TCR/actor/OK": 3,
+        "TCR/review/OK": 3
+      },
+      "unflagged": {
+        "ADAPTIVE_V1": {
+          "direction": {
+            "tie": 1
+          },
+          "left": {
+            "FM": 1,
+            "OPB": 4,
+            "UPB": 0,
+            "positions": 6,
+            "primary": 1
+          },
+          "right": {
+            "FM": 1,
+            "OPB": 4,
+            "UPB": 0,
+            "positions": 6,
+            "primary": 1
+          },
+          "roots": 1
+        },
+        "GENERIC": {
+          "direction": {
+            "tie": 1
+          },
+          "left": {
+            "FM": 1,
+            "OPB": 4,
+            "UPB": 0,
+            "positions": 6,
+            "primary": 1
+          },
+          "right": {
+            "FM": 1,
+            "OPB": 4,
+            "UPB": 0,
+            "positions": 6,
+            "primary": 1
+          },
+          "roots": 1
+        },
+        "SPECIALIST": {
+          "direction": {
+            "tie": 1
+          },
+          "left": {
+            "FM": 1,
+            "OPB": 4,
+            "UPB": 0,
+            "positions": 6,
+            "primary": 1
+          },
+          "right": {
+            "FM": 1,
+            "OPB": 2,
+            "UPB": 3,
+            "positions": 6,
+            "primary": 1
+          },
+          "roots": 1
+        }
+      },
+      "wire_outcomes": {
+        "different_sources": 1,
+        "same_request": 1,
+        "same_sources_different_request": 1
+      }
+    }
+  },
+  "new_requests": 0,
+  "original_requests": {
+    "Actor": {
+      "count": 23,
+      "reported_tokens": 97767,
+      "request_seconds_sum": 1039.1808
+    },
+    "BenchAttrs": {
+      "count": 24,
+      "reported_tokens": 10020,
+      "request_seconds_sum": 89.37420000000002
+    },
+    "PersistNative": {
+      "count": 8,
+      "reported_tokens": 80647,
+      "request_seconds_sum": 81.7971
+    },
+    "RPEvalJudge": {
+      "count": 11,
+      "reported_tokens": 41546,
+      "request_seconds_sum": 91.90399999999998
+    },
+    "Rebase": {
+      "count": 52,
+      "reported_tokens": 180917,
+      "request_seconds_sum": 1251.6631999999995
+    }
+  }
+}

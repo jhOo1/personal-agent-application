@@ -9,4 +9,7 @@ for name in persist_selected_gepa_completion_v1 persist_equal_cap_safety_v1 pers
 done
 PYTHONPATH="$PYTHONPATH:$base/evo_qamc_fit_v1:$(find "$base" -mindepth 1 -maxdepth 1 -type d | sort | paste -s -d : -)"
 export PYTHONDONTWRITEBYTECODE=1
+if [[ "${1:-}" == audit ]]; then
+  exec "${QAMC_PYTHON:-../qamc/.venv/bin/python}" "$here/audit_rebase.py"
+fi
 exec "${QAMC_PYTHON:-../qamc/.venv/bin/python}" "$here/trial_rebase.py" "$@"
