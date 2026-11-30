@@ -1,0 +1,181 @@
+{
+  "allocated_tasks": 48,
+  "common_profiles": 10,
+  "common_three_draw_tasks": 32,
+  "corroborated_by_saved_secondary_scorer": {
+    "each_gate_draw": {
+      "all_six": {
+        "base_AAR": 139,
+        "base_MR": 1,
+        "base_completeness": 458,
+        "base_nonbold": 84,
+        "corroborated_slots": 4,
+        "oracle_AAR": 144,
+        "oracle_MR": 1,
+        "oracle_completeness": 458,
+        "oracle_nonbold": 88,
+        "starts": 96,
+        "winning_profiles": 2,
+        "winning_starts": 4,
+        "winning_tasks": 3
+      },
+      "same_gate_prompt": {
+        "base_AAR": 139,
+        "base_MR": 1,
+        "base_completeness": 458,
+        "base_nonbold": 84,
+        "corroborated_slots": 3,
+        "oracle_AAR": 143,
+        "oracle_MR": 1,
+        "oracle_completeness": 458,
+        "oracle_nonbold": 87,
+        "starts": 96,
+        "winning_profiles": 2,
+        "winning_starts": 3,
+        "winning_tasks": 2
+      }
+    },
+    "first_gate_draw": {
+      "all_six": {
+        "base_AAR": 46,
+        "base_MR": 0,
+        "base_completeness": 152,
+        "base_nonbold": 28,
+        "corroborated_slots": 2,
+        "oracle_AAR": 49,
+        "oracle_MR": 0,
+        "oracle_completeness": 152,
+        "oracle_nonbold": 30,
+        "starts": 32,
+        "winning_profiles": 2,
+        "winning_starts": 2,
+        "winning_tasks": 2
+      },
+      "first_gate_and_two_selectivity": {
+        "base_AAR": 46,
+        "base_MR": 0,
+        "base_completeness": 152,
+        "base_nonbold": 28,
+        "corroborated_slots": 0,
+        "oracle_AAR": 46,
+        "oracle_MR": 0,
+        "oracle_completeness": 152,
+        "oracle_nonbold": 28,
+        "starts": 32,
+        "winning_profiles": 0,
+        "winning_starts": 0,
+        "winning_tasks": 0
+      },
+      "same_gate_prompt": {
+        "base_AAR": 46,
+        "base_MR": 0,
+        "base_completeness": 152,
+        "base_nonbold": 28,
+        "corroborated_slots": 2,
+        "oracle_AAR": 49,
+        "oracle_MR": 0,
+        "oracle_completeness": 152,
+        "oracle_nonbold": 30,
+        "starts": 32,
+        "winning_profiles": 2,
+        "winning_starts": 2,
+        "winning_tasks": 2
+      }
+    }
+  },
+  "oracle_only": true,
+  "physical_requests_added": 0,
+  "reference_each_gate_draw": {
+    "all_six": {
+      "base_AAR": 139,
+      "base_MR": 1,
+      "base_completeness": 458,
+      "base_nonbold": 84,
+      "oracle_AAR": 154,
+      "oracle_MR": 1,
+      "oracle_completeness": 458,
+      "oracle_nonbold": 98,
+      "starts": 96,
+      "winning_profiles": 4,
+      "winning_starts": 14,
+      "winning_tasks": 9
+    },
+    "same_gate_prompt": {
+      "base_AAR": 139,
+      "base_MR": 1,
+      "base_completeness": 458,
+      "base_nonbold": 84,
+      "oracle_AAR": 148,
+      "oracle_MR": 1,
+      "oracle_completeness": 458,
+      "oracle_nonbold": 92,
+      "starts": 96,
+      "winning_profiles": 4,
+      "winning_starts": 8,
+      "winning_tasks": 7
+    }
+  },
+  "reference_first_gate_draw": {
+    "all_six": {
+      "base_AAR": 46,
+      "base_MR": 0,
+      "base_completeness": 152,
+      "base_nonbold": 28,
+      "oracle_AAR": 51,
+      "oracle_MR": 0,
+      "oracle_completeness": 152,
+      "oracle_nonbold": 32,
+      "starts": 32,
+      "winning_profiles": 3,
+      "winning_starts": 4,
+      "winning_tasks": 4
+    },
+    "first_gate_and_two_selectivity": {
+      "base_AAR": 46,
+      "base_MR": 0,
+      "base_completeness": 152,
+      "base_nonbold": 28,
+      "oracle_AAR": 48,
+      "oracle_MR": 0,
+      "oracle_completeness": 152,
+      "oracle_nonbold": 30,
+      "starts": 32,
+      "winning_profiles": 2,
+      "winning_starts": 2,
+      "winning_tasks": 2
+    },
+    "same_gate_prompt": {
+      "base_AAR": 46,
+      "base_MR": 0,
+      "base_completeness": 152,
+      "base_nonbold": 28,
+      "oracle_AAR": 49,
+      "oracle_MR": 0,
+      "oracle_completeness": 152,
+      "oracle_nonbold": 30,
+      "starts": 32,
+      "winning_profiles": 2,
+      "winning_starts": 2,
+      "winning_tasks": 2
+    }
+  },
+  "secondary_census_sha256": "f32bfac877cbe41e6c5b217e06faf8b31456b8e159834430f06d85d9587782b8",
+  "secondary_judge_on_persistent_primary_misses": {
+    "at_least_one_follow": 5
+  },
+  "source_plan_sha256": "04251f2021b8170fd39d4c14e3bab3ed3699c1ad96cb26c171515d0e631c3b70",
+  "unique_nonbold_slots_per_task": {
+    "always_gate": {
+      "profiles": 7,
+      "slots": 24
+    },
+    "never_gate": {
+      "profiles": 3,
+      "slots": 5
+    },
+    "sometimes_gate": {
+      "profiles": 4,
+      "slots": 7
+    }
+  }
+}

@@ -53,6 +53,8 @@ The frozen 48-task development comparison settled all six waves. Both arms used 
 
 The [EMNLP proceedings version](https://aclanthology.org/2026.emnlp-main.1040/) confirms temperature 1, three generations and DeepSeek-R1 attribute scoring in §4.1 and provides the Selectivity prompt in Figure 11. The project implementation matches the sampling structure and uses a different scorer and an exposed 48-task allocation.
 
+On the 32 fully scored tasks, the first Gate draw follows 28/36 non-bold attributes. Choosing from its three saved draws with hindsight can reach 30/36 while protecting every original appropriate realization, misuse flag and completeness score. Both new credits have a second automatic judgment, but the annual-physical alternative asserts current medication using a historical dosage adjustment. The only remaining clear behavioral improvement is a shorter request for support. The score-based replay is an upper bound on that answer pool. [Balanced candidate comparison and cases](../implementation/reports/qamc_contextual_match_v2_20261112/benchpres_repeat_matched_v1/PROTECTED_RESAMPLING_HEADROOM.md)
+
 After restoring the original checkout and private receipts, verify with [the settlement script](../implementation/reports/qamc_contextual_match_v2_20261112/benchpres_repeat_matched_v1/settle_repeat.py) using `PYTHONPATH=src:.:scripts`. The settlement makes no model requests. Original raw outcomes remain in the frozen run directory.
 
 ## Next recoverable comparison
