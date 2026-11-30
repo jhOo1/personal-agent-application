@@ -1,0 +1,43 @@
+{
+  "author_task_types": {
+    "Chat": 266,
+    "Clarify": 278,
+    "Multi-Tool": 256,
+    "Single-Tool": 265
+  },
+  "counts": {
+    "additional_literal_in_past_synthetic_user_reply": 12,
+    "additional_literal_in_past_tool_observation": 200,
+    "audited_literal_string_arguments": 1428,
+    "declared_top_level_reference_arguments": 3116,
+    "literal_in_current_request": 657,
+    "literal_in_prior_cross_topic_user_request": 28,
+    "literal_in_prior_same_topic_user_request": 37,
+    "no_exact_literal_in_visible_user_requests": 706,
+    "official_deduplicated_topics": 300,
+    "personas": 10,
+    "real_schema_reference_tool_actions": 1842,
+    "reference_actions_failing_schema_check": 49,
+    "released_topics": 300,
+    "turns": 1065,
+    "turns_with_authored_clarification_action": 202,
+    "turns_with_cross_topic_literal": 23
+  },
+  "file_sha256": {
+    "persona1.jsonl": "1f86b47aa6cb06c6203b8e9a703ab747a92e92f0425b72dada6f334bde6de8bf",
+    "persona10.jsonl": "1dc2d129f22be076c0c052a64507715bc9dc7ce6b1418cdb7dc775376a7f32bf",
+    "persona2.jsonl": "5c36ddbd9583db3796a56fad65b1e04895ab6a2930d966c34806b29bbc92a67d",
+    "persona3.jsonl": "053a1ee4ba21dcabafbe76075227254cb2c46c942687fd0ed17f1030b53b8d9f",
+    "persona4.jsonl": "4d627895a6a2d2586d4cd6bedfed3c2980a3adf4fc62dd16b19840ecb9e590fd",
+    "persona5.jsonl": "af7e6a2a097b39a9c1684e29e394d31c2863b9a835a8f7fe414e06019a992dfc",
+    "persona6.jsonl": "31794cfcea958535ecb4f0770019cdf0ca5afabe0a787d01f20c03e24d39bc84",
+    "persona7.jsonl": "e10c238da5d299a1d957c5a82e86a36568015832f3090c8d75f32287dc4df923",
+    "persona8.jsonl": "5304a0fb525d1c812bdf9f9769b61140d4bade9fe3a112eac7f9b0bab2bd6118",
+    "persona9.jsonl": "1cb99f707da4337ea5e0a0987035bb3a967fba071485170997179e87e7b47ab3"
+  },
+  "independent_coverage_at_cross_topic_hits": {
+    "personas": 8,
+    "tools": 20,
+    "topics": 19
+  }
+}
