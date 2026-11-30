@@ -31,17 +31,18 @@ def costs(records):
     }
 
 
-def summarize(require_complete):
+def summarize(require_complete, run=RUN):
+    private = run / "private"
     out = {"stages": {}}
     combined = []
     for stage in STAGES:
-        records = [read(path) for path in (RUN / stage).glob("*/visible/*/record.json")]
+        records = [read(path) for path in (run / stage).glob("*/visible/*/record.json")]
         combined.extend(records)
         item = costs(records)
-        items = (PRIVATE / stage / "cells").glob("*/*.json")
+        items = (private / stage / "cells").glob("*/*.json")
         item["stored_cells"] = dict(Counter("both_valid" if all(v is not None for v in row["scores"].values())
                                              else "missing_evaluation" for path in items for row in [read(path)]))
-        found = PRIVATE / stage / "GEPA_RESULT.json"
+        found = private / stage / "GEPA_RESULT.json"
         if found.exists():
             result = read(found)
             index = result["best_index"]
@@ -52,7 +53,7 @@ def summarize(require_complete):
                               "score_gain_on_frontier": result["frontier_scores"][index] - result["frontier_scores"][0]}
         out["stages"][stage] = item
     out["physical_overall"] = costs(combined)
-    final = PRIVATE / "PROMOTION_RESULTS.json"
+    final = private / "PROMOTION_RESULTS.json"
     if final.exists():
         out["paired_promotion"] = read(final)["metrics"]
     if require_complete and (not final.exists() or any(row["status"] == PENDING for row in combined)
@@ -64,8 +65,13 @@ def summarize(require_complete):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--require-complete", action="store_true")
+    parser.add_argument("--corrected", action="store_true", help="Read the version with disjoint cache IDs")
     args = parser.parse_args()
-    print(json.dumps(summarize(args.require_complete), indent=2, sort_keys=True))
+    run = RUN.with_name("native_contract_evolution_v2") if args.corrected else RUN
+    report = summarize(args.require_complete, run)
+    if args.corrected:
+        report["legacy_physical_cost"] = summarize(False)["physical_overall"]
+    print(json.dumps(report, indent=2, sort_keys=True))
 
 
 if __name__ == "__main__":
