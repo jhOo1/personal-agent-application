@@ -15,3 +15,9 @@ An offline diagnostic was frozen while shared role proposals were running and be
 The private assignment records nine cases and 26 logical answers. Scope SHA-256 `48810ef5a7cef7316c2589a33c4b028cc885bf4f6bd447e14b97472ac4cccdc1`. `behavior_packet.py packet` verifies Actor receipt hashes and retains missing records. It puts the original evidence, checklist and anonymous answers in the packet, and arm identities and draw numbers in a separate key. Identical wires can point to the same answer within a draw. Record a literal witness for each consequential difference, then open the key and compare existing scores. Reviewers may know the design and case history. Call this method-masked diagnostic reading and disclose any answers already seen. The packet and witnesses stay outside the public archive. No additional cloud calls.
 
 [Frozen generation protocol](PROTOCOL.md) · [Local packet builder](behavior_packet.py)
+
+## Relation to prior work
+
+Expanding references before generation has direct precedents. Chinese dialogue context reconstruction replaces pronouns and omitted referents with nouns. The zero-shot data-to-text pipeline uses antecedent replacement in its synthetic source sentences. QAMC's narrower hypothesis concerns the downstream use of the same visible memory when both arms know the role map, with delivered decisions and task quality as outcomes. Neither string substitution nor an entity label can by itself support a novelty claim. [Yang et al., 2019](https://aclanthology.org/W19-4108/) · [Kasner and Dušek, 2022, §4.3](https://aclanthology.org/2022.acl-long.271.pdf)
+
+Correct-Detect documents a trade-off between resolving references and recognizing ambiguity in LLMs. A source quote licenses the location of a proposed edit, while the referent could remain wrongly resolved. The checklist therefore looks for new recipient attribution mistakes as well as repairs. [Shore et al., 2025](https://aclanthology.org/2025.emnlp-main.1527/)
