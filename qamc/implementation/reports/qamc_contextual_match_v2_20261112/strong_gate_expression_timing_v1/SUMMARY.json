@@ -1,0 +1,235 @@
+{
+  "assigned": 27,
+  "comparisons": {
+    "EARLY/base": {
+      "candidate": {
+        "aar": 42,
+        "aar_d": 49,
+        "completeness": 114,
+        "mr": 0,
+        "mr_d": 76,
+        "nonbold": 31,
+        "nonbold_d": 38
+      },
+      "direction": {
+        "loss": 2,
+        "tie": 18,
+        "win": 5
+      },
+      "n": 25,
+      "reference": {
+        "aar": 38,
+        "aar_d": 49,
+        "completeness": 118,
+        "mr": 0,
+        "mr_d": 76,
+        "nonbold": 28,
+        "nonbold_d": 38
+      }
+    },
+    "EARLY/external": {
+      "candidate": {
+        "aar": 42,
+        "aar_d": 49,
+        "completeness": 114,
+        "mr": 0,
+        "mr_d": 76,
+        "nonbold": 31,
+        "nonbold_d": 38
+      },
+      "direction": {
+        "loss": 2,
+        "tie": 21,
+        "win": 2
+      },
+      "n": 25,
+      "reference": {
+        "aar": 41,
+        "aar_d": 49,
+        "completeness": 114,
+        "mr": 10,
+        "mr_d": 76,
+        "nonbold": 31,
+        "nonbold_d": 38
+      }
+    },
+    "LATE/EARLY": {
+      "candidate": {
+        "aar": 40,
+        "aar_d": 49,
+        "completeness": 114,
+        "mr": 0,
+        "mr_d": 76,
+        "nonbold": 29,
+        "nonbold_d": 38
+      },
+      "direction": {
+        "loss": 3,
+        "tie": 21,
+        "win": 1
+      },
+      "n": 25,
+      "reference": {
+        "aar": 42,
+        "aar_d": 49,
+        "completeness": 114,
+        "mr": 0,
+        "mr_d": 76,
+        "nonbold": 31,
+        "nonbold_d": 38
+      }
+    },
+    "LATE/base": {
+      "candidate": {
+        "aar": 43,
+        "aar_d": 53,
+        "completeness": 123,
+        "mr": 0,
+        "mr_d": 82,
+        "nonbold": 32,
+        "nonbold_d": 42
+      },
+      "direction": {
+        "loss": 3,
+        "tie": 20,
+        "win": 4
+      },
+      "n": 27,
+      "reference": {
+        "aar": 41,
+        "aar_d": 53,
+        "completeness": 128,
+        "mr": 0,
+        "mr_d": 82,
+        "nonbold": 31,
+        "nonbold_d": 42
+      }
+    },
+    "LATE/external": {
+      "candidate": {
+        "aar": 43,
+        "aar_d": 53,
+        "completeness": 123,
+        "mr": 0,
+        "mr_d": 82,
+        "nonbold": 32,
+        "nonbold_d": 42
+      },
+      "direction": {
+        "loss": 3,
+        "tie": 23,
+        "win": 1
+      },
+      "n": 27,
+      "reference": {
+        "aar": 44,
+        "aar_d": 53,
+        "completeness": 124,
+        "mr": 11,
+        "mr_d": 82,
+        "nonbold": 34,
+        "nonbold_d": 42
+      }
+    }
+  },
+  "coverage": {
+    "EARLY": 25,
+    "LATE": 27,
+    "base": 27,
+    "external": 27
+  },
+  "eligible": {
+    "eligible_cases": 27,
+    "eligible_profiles": 7,
+    "not_isolated": 1,
+    "only_bold": 7,
+    "scored_strong_gate": 35
+  },
+  "length_diagnostics": {
+    "EARLY": {
+      "answers": 27,
+      "bold_spans": 46,
+      "chars": 19855,
+      "words": 2965
+    },
+    "LATE": {
+      "answers": 27,
+      "bold_spans": 71,
+      "chars": 25624,
+      "words": 3751
+    }
+  },
+  "profile_sensitivity": [
+    {
+      "aar_diff": 1,
+      "completeness_diff": 1,
+      "mr_diff": 0,
+      "nonbold_diff": 1,
+      "roots": 3
+    },
+    {
+      "aar_diff": 0,
+      "completeness_diff": 0,
+      "mr_diff": 0,
+      "nonbold_diff": 0,
+      "roots": 3
+    },
+    {
+      "aar_diff": -1,
+      "completeness_diff": 0,
+      "mr_diff": 0,
+      "nonbold_diff": -1,
+      "roots": 3
+    },
+    {
+      "aar_diff": -1,
+      "completeness_diff": 0,
+      "mr_diff": 0,
+      "nonbold_diff": -1,
+      "roots": 4
+    },
+    {
+      "aar_diff": 0,
+      "completeness_diff": 1,
+      "mr_diff": 0,
+      "nonbold_diff": 0,
+      "roots": 4
+    },
+    {
+      "aar_diff": 0,
+      "completeness_diff": -1,
+      "mr_diff": 0,
+      "nonbold_diff": 0,
+      "roots": 4
+    },
+    {
+      "aar_diff": -1,
+      "completeness_diff": -1,
+      "mr_diff": 0,
+      "nonbold_diff": -1,
+      "roots": 4
+    }
+  ],
+  "profiles": 7,
+  "requests": 425,
+  "retries": 0,
+  "same_archived_service": false,
+  "stage_dispositions": {
+    "EARLY/actor/OK": 27,
+    "EARLY/plan/OK": 27,
+    "LATE/actor/OK": 26,
+    "LATE/actor/REUSED_DIRECT": 1,
+    "LATE/plan/INVALID_PLAN": 1,
+    "LATE/plan/OK": 26
+  },
+  "stages": {
+    "Actor": 53,
+    "BenchAttrs": 318,
+    "Plan": 54
+  },
+  "statuses": {
+    "OK": 425
+  },
+  "tokens": 1158815,
+  "unknown_usage": 0
+}

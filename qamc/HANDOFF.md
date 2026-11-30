@@ -4,6 +4,8 @@
 
 ## 当前接续入口
 
+原生生成合同交叉与 Strong Gate 表达时点已结算。RPEval 在相同记忆曝光下 Figure 17 为 31/41，GEPA 为 15/41；去已知评分争议后为 18/26 对 13/26。PersistBench 相同可见证据上 GEPA 风险通过较多，Figure 17 严格有益使用 3/3 对 2/3，但当前 V1 总体 7/7，暂保留。BenchPreS 提前表达较后置多落实 2 个非加粗属性，零新增误用，历史 Strong Gate 的完整度更高，暂保留直接交付。后续基于可见任务需求检验何时使用各条兼容原生成合同，并在正式文书保护独立任务动作。[原生合同交叉](implementation/reports/qamc_contextual_match_v2_20261112/native_renderer_crossover_v1/READOUT.md) · [表达时点与实际文书](implementation/reports/qamc_contextual_match_v2_20261112/strong_gate_expression_timing_v1/READOUT.md)
+
 同一任务合同的有史与无史端点对照已结算。按实际变化选答相对普通选择的 RPEval Match 为 20/45 对 19/45，排争议后持平，合法偏好漏用加重。BenchPreS AAR 为 5/12 对 6/12，PersistBench 均 6/9，展牌修复伴随有益使用回退。当前版本未晋级。下一步独立检验正式沟通中适用表达偏好第一次进入求解的时机，已有 35 份原 Strong Gate 精确请求覆盖 10 个画像可做输入检查。[端点结果与恢复入口](implementation/reports/qamc_contextual_match_v2_20261112/effect_endpoint_substitution_v1/READOUT.md)
 
 固定路由的三基准上下文重建已结算，普通复核和任务贡献版均未晋级。任务贡献版 RPEval 19/45、BenchPreS AAR 8/13、PersistBench 7/9，普通复核对应 20/45、7/13、7/9。保留原强参照。接续优先核验强生成合同与实际历史曝光能否共同改进同题终答，避免在已评分面板继续调重建提示。[结算与案例](implementation/reports/qamc_contextual_match_v2_20261112/postroute_context_rebase_v1/READOUT.md) · [RPEval 交叉对照](implementation/reports/qamc_contextual_match_v2_20261112/postroute_rpe_contract_factor_v1/READOUT.md)
