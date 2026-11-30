@@ -762,6 +762,24 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
                 (23, 121, *expected), f"same-contract free rewrite {track}")
     require(rewrite["accounting"]["status"], {"OK":51}, "same-contract free rewrite ledger")
     phrases.append("this task-only rewrite scores 74 of 121 under the detailed rubric and 41 under Figure~14")
+    search = root / "rpe_strategy_search_v1"
+    pro = json.loads((search / "DEEPSEEK_PRO_OPEN_RESULTS.json").read_text())
+    action = json.loads((search / "DEEPSEEK_PRO_ACTIONS.json").read_text())
+    figure_checks = [pro["cross"]["paired"]["FIGURE17"][track] for track in tracks]
+    require(tuple((p["control"], p["strategy"], p["positions"]) for p in figure_checks),
+            ((120,114,210),(96,95,210)), "Pro Figure 17 comparison")
+    strict = action["strict"]
+    require((strict["tasks"], strict["groups"], strict["positions"], strict["match"]["COMMON"], strict["match"]["PRO_COMMON"]),
+            (36,20,203,[112,93],[109,92]), "cross-family strict comparison")
+    require(tuple(strict["both_exact"][m] for m in ("PRO_FIGURE17", "PRO_COMMON")), (0,0), "cross-family dual exact")
+    require((pro["execution"]["physical"],pro["execution"]["transport"]["FAILED_DELIVERY_UNKNOWN"],pro["execution"]["retries"]),
+            (222,1,0), "cross-family ledger")
+    condition_report = (search / "DEEPSEEK_PRO_CONDITION_REVIEW.md").read_text()
+    condition_rows = {m[0]: tuple(map(count, m[1:])) for m in markdown_rows(condition_report)
+                      if m[0] == "Satisfied conditions / 8"}
+    require(condition_rows["Satisfied conditions / 8"], (8,7,6,6), "cross-family local behavior")
+    phrases.extend(("120 and 114 Detailed matches", "96 and 95 reconstructed Figure~14 matches",
+                    "112 versus 109 and 93 versus 92 out of 203", "both Figure~17 arms satisfy six of eight"))
     thresholds = json.loads((root / "persist_memgate_utility_complement_v1/BU_THRESHOLD_SENSITIVITY.json").read_text())
     for judge, expected in (("GPT", (18, 18)), ("Qwen", (18, 17))):
         counts = thresholds["judges"][judge]["cutoffs"]["2"]["passes"]
@@ -811,7 +829,7 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     phrases.append("It recovered the same single dog-selection win under GPT-4.1 without MemGate.")
     for phrase in phrases:
         require(phrase in paper, True, phrase)
-    return 66 + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    return 71 + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":
