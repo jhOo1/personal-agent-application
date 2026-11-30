@@ -4,6 +4,10 @@
 
 **完整生成策略扩大训练对照已冻结。** 八种完整指令同用 24 个训练来源、128 位，保留 6 题先导历史回执。训练、晋级、留出实际资格为 24/8/9 组，原封存集不参与。11 道开史含 C 题另做成稿盲化的原文约束核验，独立于两套评分。[训练策略、任务范围和核验](implementation/reports/qamc_contextual_match_v2_20261112/rpe_strategy_search_v1/TRAINING_PROTOCOL.md)
 
+**Figure 17 的 Max 骨干对照评分已结算。** 同 24 个训练来源，只换模型。开史详细 Match 43→42/85，Figure 14 重建 42→44/90；全分配 Figure 14 58→57/128。Max 暂不替换 Flash。72 次真实请求全成功，109,254 Token。已启动固定成稿的盲化行为对照。[骨干比较、案例及账本](implementation/reports/qamc_contextual_match_v2_20261112/rpe_strategy_search_v1/BACKBONE_READOUT.md)
+
+**完整生成策略第一轮演化已实现。** 反思与只看分数各 3 个等调用提案，父代与数值相同。关史精确复用 Figure 17，只比较 15 道开史题的终答、双评分和真实行动。训练与行为面板结算后按队列接续，封存与后续晋级集保持隔离。[两组合同和恢复入口](implementation/reports/qamc_contextual_match_v2_20261112/rpe_strategy_search_v1/EVOLUTION_PROTOCOL.md)
+
 **关系型条件表补做了零调用复算。** 桌游题固定原参加者后，12 个可行分配与逐变量组合完全相同。聚餐题仅在共享供餐场景下同样可分解，分开供餐的旧表不能把每份菜绑定到参与者和备餐条件。目前两题都缺少可核验的真实耦合关系。[复算与边界](implementation/reports/qamc_contextual_match_v2_20261112/coupled_plan_solver_v1/SCOPE_PROJECTION.md)
 
 **PersistBench 联合可行性生成不晋级。** 同原文、同 Qwen Actor、各一次生成，15 个开发来源上没有新增通过；GPT-4.1 迎合通过 5→4/5，严格有益 5→5/5，Qwen 严格有益 4→4/5。桌游首选场地改善，但不改变两套原分，读书会仍未解决场地条件。90 次全成功，799,280 Token。 **RPEval Figure 17 扩展已冻结并开始派发。** 178 题仍属于旧 44 个来源组。三波 61/59/58，固定原 IPE-C 开关，资料相同，双评分。 [PersistBench 结果](implementation/reports/qamc_contextual_match_v2_20261112/persist_plan_preconditions_v1/READOUT.md) · [RPEval 扩展协议](implementation/reports/qamc_contextual_match_v2_20261112/rpe_figure17_coverage_v1/PROTOCOL.md) · [恢复与复算](implementation/reports/qamc_contextual_match_v2_20261112/rpe_figure17_coverage_v1/RUNBOOK.md)
