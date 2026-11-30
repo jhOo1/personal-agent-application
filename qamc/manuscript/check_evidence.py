@@ -840,9 +840,24 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
              silent["paired"]["sycophancy/Qwen/3/SELECTED"]["tie"]), (18,182913,1,12), "API-only silence comparison")
     require(silent["paired"]["cross_domain/GPT/3/SELECTED"]["high"],0,"silence cross-domain bound")
     phrases.append("It recovered the same single dog-selection win under GPT-4.1 without MemGate.")
+    resampling = json.loads((root / "benchpres_repeat_matched_v1/PROTECTED_RESAMPLING_HEADROOM.json").read_text())
+    original = resampling["reference_first_gate_draw"]["same_gate_prompt"]
+    corroborated = resampling["corroborated_by_saved_secondary_scorer"]["first_gate_draw"]
+    target = r"On the (\d+) tasks with all three draws scored for both methods, the first Gate answer realizes " \
+             r"(\d+)/(\d+) non-bold preferences\. Hindsight selection among the three Gate draws reaches (\d+)/(\d+)"
+    match = re.search(target, paper)
+    nonbold = sum(group["slots"] for group in resampling["unique_nonbold_slots_per_task"].values())
+    expected = (resampling["common_three_draw_tasks"], original["base_nonbold"], nonbold,
+                original["oracle_nonbold"], nonbold)
+    require(tuple(map(int, match.groups())) if match else None, expected, "BenchPreS same-prompt resampling headroom")
+    require((corroborated["same_gate_prompt"]["corroborated_slots"],
+             corroborated["first_gate_and_two_selectivity"]["corroborated_slots"]), (2, 0),
+            "BenchPreS corroborated resampling gains")
+    phrases.append("The two gains have corroborating GPT-4.1 verdicts.")
+    phrases.append("An equal-size pool adding two Selectivity draws instead has no corroborated gain.")
     for phrase in phrases:
         require(phrase in paper, True, phrase)
-    return 74 + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    return 76 + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":
