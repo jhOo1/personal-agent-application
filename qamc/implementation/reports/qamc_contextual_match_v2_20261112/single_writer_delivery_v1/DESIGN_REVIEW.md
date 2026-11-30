@@ -9,3 +9,5 @@ Copying one generated value into multiple positions has direct precedents. Fan e
 The frozen inventory and local acceptance confirm six guarded RPEval and six exposed PersistBench roots, one distinct source per task within each benchmark. The full original input and decoder parameters agree within each pair. The checked resolver rejects missing, undefined and duplicate writers, stray text and an invalid order. A deliberate offline contradiction passes structural parsing, as expected. There were zero new API requests for this candidate. Its dispatch remains conditional on the ongoing generator and cross-source results.
 
 [Frozen protocol](PROTOCOL.md) · [Inventory](INVENTORY.json) · [Renderer tests](test_delivery.py)
+
+An offline end-to-end smoke exercised all 72 possible logical paths with synthetic transport replies and the actual frozen manifests, rendering both the RPEval and the PersistBench response before calling the established grader parsers. The unresolved branch prevented scoring, and the invalid delivery branch scored only its ordinary counterpart. No live calls were made.
