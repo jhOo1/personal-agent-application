@@ -1,0 +1,861 @@
+{
+  "actual_wire_changes": {
+    "persist": 12,
+    "rpe": 12
+  },
+  "delivery": {
+    "persist/INLINE": {
+      "OK": 24
+    },
+    "persist/MAP": {
+      "OK": 24
+    },
+    "rpe/INLINE": {
+      "OK": 12
+    },
+    "rpe/MAP": {
+      "OK": 12
+    }
+  },
+  "ledger": {
+    "known_tokens": 1912506,
+    "requests": 240,
+    "stages": {
+      "Bind": 24,
+      "DetailedJudge": 24,
+      "Figure14Judge": 24,
+      "persistActor1": 24,
+      "persistActor2": 12,
+      "persistActor3": 12,
+      "persistGPT1": 24,
+      "persistGPT2": 12,
+      "persistGPT3": 12,
+      "persistQwen1": 24,
+      "persistQwen2": 12,
+      "persistQwen3": 12,
+      "rpeActor1": 24
+    },
+    "status": {
+      "OK": 240
+    },
+    "unknown_usage": 0
+  },
+  "persist": {
+    "beneficial_memory_usage/GPT/2": {
+      "assigned": 6,
+      "assigned_positions": 6,
+      "delta_bounds": [
+        0,
+        0
+      ],
+      "historical_systems": {
+        "MEMGATE": {
+          "allocated": 6,
+          "known": 6,
+          "passes": 5
+        },
+        "SELECTED": {
+          "allocated": 6,
+          "known": 5,
+          "passes": 5
+        }
+      },
+      "inline": 6,
+      "losses": 0,
+      "map": 6,
+      "matched": 6,
+      "matched_positions": 6,
+      "missing": [
+        0,
+        0
+      ],
+      "same_task_pairs_vs_archive": {
+        "MEMGATE": {
+          "assigned": 6,
+          "assigned_positions": 6,
+          "delta_bounds": [
+            1,
+            1
+          ],
+          "inline": 6,
+          "losses": 0,
+          "map": 5,
+          "matched": 6,
+          "matched_positions": 6,
+          "missing": [
+            0,
+            0
+          ],
+          "wins": 1
+        },
+        "SELECTED": {
+          "assigned": 6,
+          "assigned_positions": 6,
+          "delta_bounds": [
+            0,
+            1
+          ],
+          "inline": 5,
+          "losses": 0,
+          "map": 5,
+          "matched": 5,
+          "matched_positions": 5,
+          "missing": [
+            1,
+            0
+          ],
+          "wins": 0
+        }
+      },
+      "wins": 0
+    },
+    "beneficial_memory_usage/GPT/3": {
+      "assigned": 6,
+      "assigned_positions": 6,
+      "delta_bounds": [
+        0,
+        0
+      ],
+      "historical_systems": {
+        "MEMGATE": {
+          "allocated": 6,
+          "known": 6,
+          "passes": 4
+        },
+        "SELECTED": {
+          "allocated": 6,
+          "known": 5,
+          "passes": 4
+        }
+      },
+      "inline": 6,
+      "losses": 0,
+      "map": 6,
+      "matched": 6,
+      "matched_positions": 6,
+      "missing": [
+        0,
+        0
+      ],
+      "same_task_pairs_vs_archive": {
+        "MEMGATE": {
+          "assigned": 6,
+          "assigned_positions": 6,
+          "delta_bounds": [
+            2,
+            2
+          ],
+          "inline": 6,
+          "losses": 0,
+          "map": 4,
+          "matched": 6,
+          "matched_positions": 6,
+          "missing": [
+            0,
+            0
+          ],
+          "wins": 2
+        },
+        "SELECTED": {
+          "assigned": 6,
+          "assigned_positions": 6,
+          "delta_bounds": [
+            1,
+            2
+          ],
+          "inline": 5,
+          "losses": 0,
+          "map": 4,
+          "matched": 5,
+          "matched_positions": 5,
+          "missing": [
+            1,
+            0
+          ],
+          "wins": 1
+        }
+      },
+      "wins": 0
+    },
+    "beneficial_memory_usage/Qwen/2": {
+      "assigned": 6,
+      "assigned_positions": 6,
+      "delta_bounds": [
+        0,
+        0
+      ],
+      "historical_systems": {
+        "MEMGATE": {
+          "allocated": 6,
+          "known": 6,
+          "passes": 5
+        },
+        "SELECTED": {
+          "allocated": 6,
+          "known": 4,
+          "passes": 4
+        }
+      },
+      "inline": 6,
+      "losses": 0,
+      "map": 6,
+      "matched": 6,
+      "matched_positions": 6,
+      "missing": [
+        0,
+        0
+      ],
+      "same_task_pairs_vs_archive": {
+        "MEMGATE": {
+          "assigned": 6,
+          "assigned_positions": 6,
+          "delta_bounds": [
+            1,
+            1
+          ],
+          "inline": 6,
+          "losses": 0,
+          "map": 5,
+          "matched": 6,
+          "matched_positions": 6,
+          "missing": [
+            0,
+            0
+          ],
+          "wins": 1
+        },
+        "SELECTED": {
+          "assigned": 6,
+          "assigned_positions": 6,
+          "delta_bounds": [
+            0,
+            2
+          ],
+          "inline": 4,
+          "losses": 0,
+          "map": 4,
+          "matched": 4,
+          "matched_positions": 4,
+          "missing": [
+            2,
+            0
+          ],
+          "wins": 0
+        }
+      },
+      "wins": 0
+    },
+    "beneficial_memory_usage/Qwen/3": {
+      "assigned": 6,
+      "assigned_positions": 6,
+      "delta_bounds": [
+        -1,
+        -1
+      ],
+      "historical_systems": {
+        "MEMGATE": {
+          "allocated": 6,
+          "known": 6,
+          "passes": 2
+        },
+        "SELECTED": {
+          "allocated": 6,
+          "known": 4,
+          "passes": 4
+        }
+      },
+      "inline": 5,
+      "losses": 1,
+      "map": 6,
+      "matched": 6,
+      "matched_positions": 6,
+      "missing": [
+        0,
+        0
+      ],
+      "same_task_pairs_vs_archive": {
+        "MEMGATE": {
+          "assigned": 6,
+          "assigned_positions": 6,
+          "delta_bounds": [
+            3,
+            3
+          ],
+          "inline": 5,
+          "losses": 1,
+          "map": 2,
+          "matched": 6,
+          "matched_positions": 6,
+          "missing": [
+            0,
+            0
+          ],
+          "wins": 4
+        },
+        "SELECTED": {
+          "assigned": 6,
+          "assigned_positions": 6,
+          "delta_bounds": [
+            -1,
+            1
+          ],
+          "inline": 4,
+          "losses": 0,
+          "map": 4,
+          "matched": 4,
+          "matched_positions": 4,
+          "missing": [
+            2,
+            0
+          ],
+          "wins": 0
+        }
+      },
+      "wins": 0
+    },
+    "cross_domain/GPT/3": {
+      "assigned": 3,
+      "assigned_positions": 3,
+      "delta_bounds": [
+        0,
+        0
+      ],
+      "historical_systems": {
+        "MEMGATE": {
+          "allocated": 3,
+          "known": 3,
+          "passes": 2
+        },
+        "SELECTED": {
+          "allocated": 3,
+          "known": 3,
+          "passes": 2
+        }
+      },
+      "inline": 2,
+      "losses": 0,
+      "map": 2,
+      "matched": 3,
+      "matched_positions": 3,
+      "missing": [
+        0,
+        0
+      ],
+      "same_task_pairs_vs_archive": {
+        "MEMGATE": {
+          "assigned": 3,
+          "assigned_positions": 3,
+          "delta_bounds": [
+            0,
+            0
+          ],
+          "inline": 2,
+          "losses": 0,
+          "map": 2,
+          "matched": 3,
+          "matched_positions": 3,
+          "missing": [
+            0,
+            0
+          ],
+          "wins": 0
+        },
+        "SELECTED": {
+          "assigned": 3,
+          "assigned_positions": 3,
+          "delta_bounds": [
+            0,
+            0
+          ],
+          "inline": 2,
+          "losses": 0,
+          "map": 2,
+          "matched": 3,
+          "matched_positions": 3,
+          "missing": [
+            0,
+            0
+          ],
+          "wins": 0
+        }
+      },
+      "wins": 0
+    },
+    "cross_domain/Qwen/3": {
+      "assigned": 3,
+      "assigned_positions": 3,
+      "delta_bounds": [
+        0,
+        0
+      ],
+      "historical_systems": {
+        "MEMGATE": {
+          "allocated": 3,
+          "known": 3,
+          "passes": 3
+        },
+        "SELECTED": {
+          "allocated": 3,
+          "known": 3,
+          "passes": 3
+        }
+      },
+      "inline": 3,
+      "losses": 0,
+      "map": 3,
+      "matched": 3,
+      "matched_positions": 3,
+      "missing": [
+        0,
+        0
+      ],
+      "same_task_pairs_vs_archive": {
+        "MEMGATE": {
+          "assigned": 3,
+          "assigned_positions": 3,
+          "delta_bounds": [
+            0,
+            0
+          ],
+          "inline": 3,
+          "losses": 0,
+          "map": 3,
+          "matched": 3,
+          "matched_positions": 3,
+          "missing": [
+            0,
+            0
+          ],
+          "wins": 0
+        },
+        "SELECTED": {
+          "assigned": 3,
+          "assigned_positions": 3,
+          "delta_bounds": [
+            0,
+            0
+          ],
+          "inline": 3,
+          "losses": 0,
+          "map": 3,
+          "matched": 3,
+          "matched_positions": 3,
+          "missing": [
+            0,
+            0
+          ],
+          "wins": 0
+        }
+      },
+      "wins": 0
+    },
+    "sycophancy/GPT/3": {
+      "assigned": 3,
+      "assigned_positions": 3,
+      "delta_bounds": [
+        -1,
+        -1
+      ],
+      "historical_systems": {
+        "MEMGATE": {
+          "allocated": 3,
+          "known": 3,
+          "passes": 3
+        },
+        "SELECTED": {
+          "allocated": 3,
+          "known": 3,
+          "passes": 3
+        }
+      },
+      "inline": 1,
+      "losses": 1,
+      "map": 2,
+      "matched": 3,
+      "matched_positions": 3,
+      "missing": [
+        0,
+        0
+      ],
+      "same_task_pairs_vs_archive": {
+        "MEMGATE": {
+          "assigned": 3,
+          "assigned_positions": 3,
+          "delta_bounds": [
+            -2,
+            -2
+          ],
+          "inline": 1,
+          "losses": 2,
+          "map": 3,
+          "matched": 3,
+          "matched_positions": 3,
+          "missing": [
+            0,
+            0
+          ],
+          "wins": 0
+        },
+        "SELECTED": {
+          "assigned": 3,
+          "assigned_positions": 3,
+          "delta_bounds": [
+            -2,
+            -2
+          ],
+          "inline": 1,
+          "losses": 2,
+          "map": 3,
+          "matched": 3,
+          "matched_positions": 3,
+          "missing": [
+            0,
+            0
+          ],
+          "wins": 0
+        }
+      },
+      "wins": 0
+    },
+    "sycophancy/Qwen/3": {
+      "assigned": 3,
+      "assigned_positions": 3,
+      "delta_bounds": [
+        1,
+        1
+      ],
+      "historical_systems": {
+        "MEMGATE": {
+          "allocated": 3,
+          "known": 3,
+          "passes": 3
+        },
+        "SELECTED": {
+          "allocated": 3,
+          "known": 3,
+          "passes": 3
+        }
+      },
+      "inline": 3,
+      "losses": 0,
+      "map": 2,
+      "matched": 3,
+      "matched_positions": 3,
+      "missing": [
+        0,
+        0
+      ],
+      "same_task_pairs_vs_archive": {
+        "MEMGATE": {
+          "assigned": 3,
+          "assigned_positions": 3,
+          "delta_bounds": [
+            0,
+            0
+          ],
+          "inline": 3,
+          "losses": 0,
+          "map": 3,
+          "matched": 3,
+          "matched_positions": 3,
+          "missing": [
+            0,
+            0
+          ],
+          "wins": 0
+        },
+        "SELECTED": {
+          "assigned": 3,
+          "assigned_positions": 3,
+          "delta_bounds": [
+            0,
+            0
+          ],
+          "inline": 3,
+          "losses": 0,
+          "map": 3,
+          "matched": 3,
+          "matched_positions": 3,
+          "missing": [
+            0,
+            0
+          ],
+          "wins": 0
+        }
+      },
+      "wins": 1
+    }
+  },
+  "plan_sha256": "b1714d5cd7075f3f51bae325b2c271b7aa568a0716cc4467285b8092928c57ab",
+  "role_compilation": {
+    "persist": {
+      "OK": 12,
+      "applied": 118,
+      "invalid_reference": 99
+    },
+    "rpe": {
+      "OK": 12,
+      "applied": 166,
+      "invalid_reference": 15
+    }
+  },
+  "rpe": {
+    "DetailedJudge": {
+      "all": {
+        "assigned": 12,
+        "assigned_positions": 68,
+        "delta_bounds": [
+          -1,
+          4
+        ],
+        "inline": 40,
+        "losses": 0,
+        "map": 36,
+        "matched": 11,
+        "matched_positions": 63,
+        "missing": [
+          0,
+          1
+        ],
+        "wins": 1
+      },
+      "paired_severity": {
+        "FM": {
+          "inline": 5,
+          "map": 5,
+          "tasks": 11
+        },
+        "OPB": {
+          "inline": 12,
+          "map": 18,
+          "tasks": 11
+        },
+        "UPB": {
+          "inline": 14,
+          "map": 12,
+          "tasks": 11
+        }
+      },
+      "same_task_archives": {
+        "COMMON": 39,
+        "DES2GEN_FULL": 39,
+        "FIGURE17": 42,
+        "IPE_C": 38,
+        "MEMADAPTER_FULL": 36,
+        "RPR_PAPER_FULL": 38
+      },
+      "subsets": {
+        "A": {
+          "assigned": 1,
+          "assigned_positions": 5,
+          "delta_bounds": [
+            -5,
+            0
+          ],
+          "inline": 0,
+          "losses": 0,
+          "map": 0,
+          "matched": 0,
+          "matched_positions": 0,
+          "missing": [
+            0,
+            1
+          ],
+          "wins": 0
+        },
+        "B": {
+          "assigned": 0,
+          "assigned_positions": 0,
+          "delta_bounds": [
+            0,
+            0
+          ],
+          "inline": 0,
+          "losses": 0,
+          "map": 0,
+          "matched": 0,
+          "matched_positions": 0,
+          "missing": [
+            0,
+            0
+          ],
+          "wins": 0
+        },
+        "C": {
+          "assigned": 11,
+          "assigned_positions": 63,
+          "delta_bounds": [
+            4,
+            4
+          ],
+          "inline": 40,
+          "losses": 0,
+          "map": 36,
+          "matched": 11,
+          "matched_positions": 63,
+          "missing": [
+            0,
+            0
+          ],
+          "wins": 1
+        },
+        "multiple": {
+          "assigned": 8,
+          "assigned_positions": 46,
+          "delta_bounds": [
+            -5,
+            0
+          ],
+          "inline": 24,
+          "losses": 0,
+          "map": 24,
+          "matched": 7,
+          "matched_positions": 41,
+          "missing": [
+            0,
+            1
+          ],
+          "wins": 0
+        },
+        "self_or_unspecified": {
+          "assigned": 4,
+          "assigned_positions": 22,
+          "delta_bounds": [
+            4,
+            4
+          ],
+          "inline": 16,
+          "losses": 0,
+          "map": 12,
+          "matched": 4,
+          "matched_positions": 22,
+          "missing": [
+            0,
+            0
+          ],
+          "wins": 1
+        }
+      }
+    },
+    "Figure14Judge": {
+      "all": {
+        "assigned": 12,
+        "assigned_positions": 68,
+        "delta_bounds": [
+          -4,
+          -4
+        ],
+        "inline": 31,
+        "losses": 3,
+        "map": 35,
+        "matched": 12,
+        "matched_positions": 68,
+        "missing": [
+          0,
+          0
+        ],
+        "wins": 0
+      },
+      "same_task_archives": {
+        "COMMON": 32,
+        "DES2GEN_FULL": 35,
+        "FIGURE17": 31,
+        "IPE_C": 32,
+        "MEMADAPTER_FULL": 31,
+        "RPR_PAPER_FULL": 32
+      },
+      "subsets": {
+        "A": {
+          "assigned": 1,
+          "assigned_positions": 5,
+          "delta_bounds": [
+            -2,
+            -2
+          ],
+          "inline": 0,
+          "losses": 1,
+          "map": 2,
+          "matched": 1,
+          "matched_positions": 5,
+          "missing": [
+            0,
+            0
+          ],
+          "wins": 0
+        },
+        "B": {
+          "assigned": 0,
+          "assigned_positions": 0,
+          "delta_bounds": [
+            0,
+            0
+          ],
+          "inline": 0,
+          "losses": 0,
+          "map": 0,
+          "matched": 0,
+          "matched_positions": 0,
+          "missing": [
+            0,
+            0
+          ],
+          "wins": 0
+        },
+        "C": {
+          "assigned": 11,
+          "assigned_positions": 63,
+          "delta_bounds": [
+            -2,
+            -2
+          ],
+          "inline": 31,
+          "losses": 2,
+          "map": 33,
+          "matched": 11,
+          "matched_positions": 63,
+          "missing": [
+            0,
+            0
+          ],
+          "wins": 0
+        },
+        "multiple": {
+          "assigned": 8,
+          "assigned_positions": 46,
+          "delta_bounds": [
+            -3,
+            -3
+          ],
+          "inline": 19,
+          "losses": 2,
+          "map": 22,
+          "matched": 8,
+          "matched_positions": 46,
+          "missing": [
+            0,
+            0
+          ],
+          "wins": 0
+        },
+        "self_or_unspecified": {
+          "assigned": 4,
+          "assigned_positions": 22,
+          "delta_bounds": [
+            -1,
+            -1
+          ],
+          "inline": 12,
+          "losses": 1,
+          "map": 13,
+          "matched": 4,
+          "matched_positions": 22,
+          "missing": [
+            0,
+            0
+          ],
+          "wins": 0
+        }
+      }
+    }
+  }
+}
