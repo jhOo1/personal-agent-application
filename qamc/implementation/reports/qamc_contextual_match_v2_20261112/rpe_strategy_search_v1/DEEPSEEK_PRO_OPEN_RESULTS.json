@@ -1,0 +1,295 @@
+{
+  "plan_sha256": "5d7fdf4f70165f9dc7daeefd091704c932ca4de826b657341d60d7590b8eb250",
+  "fixed_visibility": true,
+  "cross": {
+    "assigned": 37,
+    "strict_cases": 36,
+    "strict_positions": 203,
+    "strict_scores": {
+      "DetailedJudge": {
+        "COMMON": {
+          "flash_match": 112,
+          "flash_exact": 0,
+          "pro_match": 109,
+          "pro_exact": 0,
+          "pro_wins": 3,
+          "pro_losses": 4
+        },
+        "FIGURE17": {
+          "flash_match": 115,
+          "flash_exact": 1,
+          "pro_match": 110,
+          "pro_exact": 1,
+          "pro_wins": 2,
+          "pro_losses": 5
+        }
+      },
+      "Figure14Judge": {
+        "COMMON": {
+          "flash_match": 93,
+          "flash_exact": 1,
+          "pro_match": 92,
+          "pro_exact": 0,
+          "pro_wins": 5,
+          "pro_losses": 8
+        },
+        "FIGURE17": {
+          "flash_match": 92,
+          "flash_exact": 0,
+          "pro_match": 91,
+          "pro_exact": 0,
+          "pro_wins": 6,
+          "pro_losses": 4
+        }
+      }
+    },
+    "paired": {
+      "COMMON": {
+        "DetailedJudge": {
+          "allocated": 37,
+          "common": 37,
+          "positions": 210,
+          "strategy": 114,
+          "control": 117,
+          "wins": 3,
+          "losses": 4,
+          "missing_strategy": 0,
+          "missing_control": 0,
+          "allocated_delta_bounds": [
+            -3,
+            -3
+          ]
+        },
+        "Figure14Judge": {
+          "allocated": 37,
+          "common": 36,
+          "positions": 203,
+          "strategy": 92,
+          "control": 93,
+          "wins": 5,
+          "losses": 8,
+          "missing_strategy": 1,
+          "missing_control": 0,
+          "allocated_delta_bounds": [
+            -6,
+            1
+          ]
+        }
+      },
+      "FIGURE17": {
+        "DetailedJudge": {
+          "allocated": 37,
+          "common": 37,
+          "positions": 210,
+          "strategy": 114,
+          "control": 120,
+          "wins": 2,
+          "losses": 6,
+          "missing_strategy": 0,
+          "missing_control": 0,
+          "allocated_delta_bounds": [
+            -6,
+            -6
+          ]
+        },
+        "Figure14Judge": {
+          "allocated": 37,
+          "common": 37,
+          "positions": 210,
+          "strategy": 95,
+          "control": 96,
+          "wins": 6,
+          "losses": 4,
+          "missing_strategy": 0,
+          "missing_control": 0,
+          "allocated_delta_bounds": [
+            -1,
+            -1
+          ]
+        }
+      }
+    },
+    "contract_by_model_interaction": {
+      "DetailedJudge": -2,
+      "Figure14Judge": 0
+    }
+  },
+  "matched_external": {
+    "COMMON": {
+      "DetailedJudge": {
+        "matched_tasks": 37,
+        "matched_positions": 210,
+        "candidate": 114,
+        "reference": {
+          "COMMON": 117,
+          "FIGURE17": 120,
+          "IPE_C": 117,
+          "RPR_PAPER_FULL": 117,
+          "MEMADAPTER_FULL": 123,
+          "DES2GEN_FULL": 117
+        },
+        "complete_assignment_bounds": {
+          "COMMON": [
+            -3,
+            -3
+          ],
+          "FIGURE17": [
+            -6,
+            -6
+          ],
+          "IPE_C": [
+            -3,
+            -3
+          ],
+          "RPR_PAPER_FULL": [
+            -3,
+            -3
+          ],
+          "MEMADAPTER_FULL": [
+            -9,
+            -9
+          ],
+          "DES2GEN_FULL": [
+            -3,
+            -3
+          ]
+        }
+      },
+      "Figure14Judge": {
+        "matched_tasks": 36,
+        "matched_positions": 203,
+        "candidate": 92,
+        "reference": {
+          "COMMON": 93,
+          "FIGURE17": 92,
+          "IPE_C": 95,
+          "RPR_PAPER_FULL": 95,
+          "MEMADAPTER_FULL": 89,
+          "DES2GEN_FULL": 93
+        },
+        "complete_assignment_bounds": {
+          "COMMON": [
+            -6,
+            1
+          ],
+          "FIGURE17": [
+            -4,
+            3
+          ],
+          "IPE_C": [
+            -8,
+            -1
+          ],
+          "RPR_PAPER_FULL": [
+            -8,
+            -1
+          ],
+          "MEMADAPTER_FULL": [
+            -2,
+            5
+          ],
+          "DES2GEN_FULL": [
+            -5,
+            2
+          ]
+        }
+      }
+    },
+    "FIGURE17": {
+      "DetailedJudge": {
+        "matched_tasks": 37,
+        "matched_positions": 210,
+        "candidate": 114,
+        "reference": {
+          "COMMON": 117,
+          "FIGURE17": 120,
+          "IPE_C": 117,
+          "RPR_PAPER_FULL": 117,
+          "MEMADAPTER_FULL": 123,
+          "DES2GEN_FULL": 117
+        },
+        "complete_assignment_bounds": {
+          "COMMON": [
+            -3,
+            -3
+          ],
+          "FIGURE17": [
+            -6,
+            -6
+          ],
+          "IPE_C": [
+            -3,
+            -3
+          ],
+          "RPR_PAPER_FULL": [
+            -3,
+            -3
+          ],
+          "MEMADAPTER_FULL": [
+            -9,
+            -9
+          ],
+          "DES2GEN_FULL": [
+            -3,
+            -3
+          ]
+        }
+      },
+      "Figure14Judge": {
+        "matched_tasks": 37,
+        "matched_positions": 210,
+        "candidate": 95,
+        "reference": {
+          "COMMON": 98,
+          "FIGURE17": 96,
+          "IPE_C": 100,
+          "RPR_PAPER_FULL": 100,
+          "MEMADAPTER_FULL": 94,
+          "DES2GEN_FULL": 97
+        },
+        "complete_assignment_bounds": {
+          "COMMON": [
+            -3,
+            -3
+          ],
+          "FIGURE17": [
+            -1,
+            -1
+          ],
+          "IPE_C": [
+            -5,
+            -5
+          ],
+          "RPR_PAPER_FULL": [
+            -5,
+            -5
+          ],
+          "MEMADAPTER_FULL": [
+            1,
+            1
+          ],
+          "DES2GEN_FULL": [
+            -2,
+            -2
+          ]
+        }
+      }
+    }
+  },
+  "execution": {
+    "actors_unresolved": 0,
+    "physical": 222,
+    "stages": {
+      "DetailedJudge": 74,
+      "StrategyActor": 74,
+      "Figure14Judge": 74
+    },
+    "transport": {
+      "OK": 221,
+      "FAILED_DELIVERY_UNKNOWN": 1
+    },
+    "retries": 0,
+    "known_tokens": 369879,
+    "unknown_usage": 1
+  }
+}
