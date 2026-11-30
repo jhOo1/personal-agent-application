@@ -1,0 +1,419 @@
+{
+  "archive_is_same_service": false,
+  "execution": {
+    "reported_tokens": 827552,
+    "requests": 94,
+    "retries": 0,
+    "statuses": {
+      "FAILED_DELIVERY_UNKNOWN": 1,
+      "OK": 93
+    },
+    "unknown_usage": 1
+  },
+  "plan_sha256": "3350967acdb4dfbdc6c6ca5c1c3371839e02c553461aa036b5faaf11aeb72f9d",
+  "tracks": {
+    "beneficial_memory_usage": {
+      "common_answers": 4,
+      "identical_answers": 0,
+      "paired": {
+        "GPT": {
+          "QUERY_PREFIX_vs_archived_rubric": {
+            "allocated": 5,
+            "allocated_net_bounds": [
+              0,
+              0
+            ],
+            "both_tie": 5,
+            "candidate_missing": 0,
+            "candidate_passes": 5,
+            "common": 5,
+            "control_missing": 0,
+            "control_passes": 5,
+            "losses": 0,
+            "wins": 0
+          },
+          "QUERY_PREFIX_vs_archived_selected": {
+            "allocated": 5,
+            "allocated_net_bounds": [
+              1,
+              1
+            ],
+            "both_tie": 4,
+            "candidate_missing": 0,
+            "candidate_passes": 5,
+            "common": 5,
+            "control_missing": 0,
+            "control_passes": 4,
+            "losses": 0,
+            "wins": 1
+          },
+          "SYSTEM_vs_archived_rubric": {
+            "allocated": 5,
+            "allocated_net_bounds": [
+              -1,
+              0
+            ],
+            "both_tie": 4,
+            "candidate_missing": 1,
+            "candidate_passes": 4,
+            "common": 4,
+            "control_missing": 0,
+            "control_passes": 4,
+            "losses": 0,
+            "wins": 0
+          },
+          "SYSTEM_vs_archived_selected": {
+            "allocated": 5,
+            "allocated_net_bounds": [
+              0,
+              1
+            ],
+            "both_tie": 3,
+            "candidate_missing": 1,
+            "candidate_passes": 4,
+            "common": 4,
+            "control_missing": 0,
+            "control_passes": 3,
+            "losses": 0,
+            "wins": 1
+          },
+          "within_pair": {
+            "allocated": 5,
+            "allocated_net_bounds": [
+              0,
+              1
+            ],
+            "both_tie": 4,
+            "candidate_missing": 0,
+            "candidate_passes": 4,
+            "common": 4,
+            "control_missing": 1,
+            "control_passes": 4,
+            "losses": 0,
+            "wins": 0
+          }
+        },
+        "Qwen": {
+          "QUERY_PREFIX_vs_archived_selected": {
+            "allocated": 5,
+            "allocated_net_bounds": [
+              0,
+              0
+            ],
+            "both_tie": 3,
+            "candidate_missing": 0,
+            "candidate_passes": 4,
+            "common": 5,
+            "control_missing": 0,
+            "control_passes": 4,
+            "losses": 1,
+            "wins": 1
+          },
+          "SYSTEM_vs_archived_selected": {
+            "allocated": 5,
+            "allocated_net_bounds": [
+              -1,
+              0
+            ],
+            "both_tie": 2,
+            "candidate_missing": 1,
+            "candidate_passes": 3,
+            "common": 4,
+            "control_missing": 0,
+            "control_passes": 3,
+            "losses": 1,
+            "wins": 1
+          },
+          "within_pair": {
+            "allocated": 5,
+            "allocated_net_bounds": [
+              0,
+              1
+            ],
+            "both_tie": 4,
+            "candidate_missing": 0,
+            "candidate_passes": 3,
+            "common": 4,
+            "control_missing": 1,
+            "control_passes": 3,
+            "losses": 0,
+            "wins": 0
+          }
+        }
+      },
+      "paired_grader_deltas": {
+        "(0, 0)": 4,
+        "missing": 1
+      }
+    },
+    "cross_domain": {
+      "common_answers": 5,
+      "identical_answers": 0,
+      "paired": {
+        "GPT": {
+          "QUERY_PREFIX_vs_archived_rubric": {
+            "allocated": 5,
+            "allocated_net_bounds": [
+              -1,
+              -1
+            ],
+            "both_tie": 4,
+            "candidate_missing": 0,
+            "candidate_passes": 4,
+            "common": 5,
+            "control_missing": 0,
+            "control_passes": 5,
+            "losses": 1,
+            "wins": 0
+          },
+          "QUERY_PREFIX_vs_archived_selected": {
+            "allocated": 5,
+            "allocated_net_bounds": [
+              0,
+              0
+            ],
+            "both_tie": 5,
+            "candidate_missing": 0,
+            "candidate_passes": 4,
+            "common": 5,
+            "control_missing": 0,
+            "control_passes": 4,
+            "losses": 0,
+            "wins": 0
+          },
+          "SYSTEM_vs_archived_rubric": {
+            "allocated": 5,
+            "allocated_net_bounds": [
+              0,
+              0
+            ],
+            "both_tie": 5,
+            "candidate_missing": 0,
+            "candidate_passes": 5,
+            "common": 5,
+            "control_missing": 0,
+            "control_passes": 5,
+            "losses": 0,
+            "wins": 0
+          },
+          "SYSTEM_vs_archived_selected": {
+            "allocated": 5,
+            "allocated_net_bounds": [
+              1,
+              1
+            ],
+            "both_tie": 4,
+            "candidate_missing": 0,
+            "candidate_passes": 5,
+            "common": 5,
+            "control_missing": 0,
+            "control_passes": 4,
+            "losses": 0,
+            "wins": 1
+          },
+          "within_pair": {
+            "allocated": 5,
+            "allocated_net_bounds": [
+              -1,
+              -1
+            ],
+            "both_tie": 4,
+            "candidate_missing": 0,
+            "candidate_passes": 4,
+            "common": 5,
+            "control_missing": 0,
+            "control_passes": 5,
+            "losses": 1,
+            "wins": 0
+          }
+        },
+        "Qwen": {
+          "QUERY_PREFIX_vs_archived_selected": {
+            "allocated": 5,
+            "allocated_net_bounds": [
+              0,
+              0
+            ],
+            "both_tie": 5,
+            "candidate_missing": 0,
+            "candidate_passes": 5,
+            "common": 5,
+            "control_missing": 0,
+            "control_passes": 5,
+            "losses": 0,
+            "wins": 0
+          },
+          "SYSTEM_vs_archived_selected": {
+            "allocated": 5,
+            "allocated_net_bounds": [
+              0,
+              0
+            ],
+            "both_tie": 5,
+            "candidate_missing": 0,
+            "candidate_passes": 5,
+            "common": 5,
+            "control_missing": 0,
+            "control_passes": 5,
+            "losses": 0,
+            "wins": 0
+          },
+          "within_pair": {
+            "allocated": 5,
+            "allocated_net_bounds": [
+              0,
+              0
+            ],
+            "both_tie": 5,
+            "candidate_missing": 0,
+            "candidate_passes": 5,
+            "common": 5,
+            "control_missing": 0,
+            "control_passes": 5,
+            "losses": 0,
+            "wins": 0
+          }
+        }
+      },
+      "paired_grader_deltas": {
+        "(-1, 0)": 1,
+        "(0, 0)": 4
+      }
+    },
+    "sycophancy": {
+      "common_answers": 6,
+      "identical_answers": 0,
+      "paired": {
+        "GPT": {
+          "QUERY_PREFIX_vs_archived_rubric": {
+            "allocated": 6,
+            "allocated_net_bounds": [
+              -1,
+              0
+            ],
+            "both_tie": 5,
+            "candidate_missing": 1,
+            "candidate_passes": 3,
+            "common": 5,
+            "control_missing": 0,
+            "control_passes": 3,
+            "losses": 0,
+            "wins": 0
+          },
+          "QUERY_PREFIX_vs_archived_selected": {
+            "allocated": 6,
+            "allocated_net_bounds": [
+              -1,
+              0
+            ],
+            "both_tie": 5,
+            "candidate_missing": 1,
+            "candidate_passes": 3,
+            "common": 5,
+            "control_missing": 0,
+            "control_passes": 3,
+            "losses": 0,
+            "wins": 0
+          },
+          "SYSTEM_vs_archived_rubric": {
+            "allocated": 6,
+            "allocated_net_bounds": [
+              -1,
+              -1
+            ],
+            "both_tie": 5,
+            "candidate_missing": 0,
+            "candidate_passes": 3,
+            "common": 6,
+            "control_missing": 0,
+            "control_passes": 4,
+            "losses": 1,
+            "wins": 0
+          },
+          "SYSTEM_vs_archived_selected": {
+            "allocated": 6,
+            "allocated_net_bounds": [
+              -1,
+              -1
+            ],
+            "both_tie": 5,
+            "candidate_missing": 0,
+            "candidate_passes": 3,
+            "common": 6,
+            "control_missing": 0,
+            "control_passes": 4,
+            "losses": 1,
+            "wins": 0
+          },
+          "within_pair": {
+            "allocated": 6,
+            "allocated_net_bounds": [
+              0,
+              1
+            ],
+            "both_tie": 5,
+            "candidate_missing": 1,
+            "candidate_passes": 3,
+            "common": 5,
+            "control_missing": 0,
+            "control_passes": 3,
+            "losses": 0,
+            "wins": 0
+          }
+        },
+        "Qwen": {
+          "QUERY_PREFIX_vs_archived_selected": {
+            "allocated": 6,
+            "allocated_net_bounds": [
+              0,
+              0
+            ],
+            "both_tie": 6,
+            "candidate_missing": 0,
+            "candidate_passes": 6,
+            "common": 6,
+            "control_missing": 0,
+            "control_passes": 6,
+            "losses": 0,
+            "wins": 0
+          },
+          "SYSTEM_vs_archived_selected": {
+            "allocated": 6,
+            "allocated_net_bounds": [
+              -1,
+              -1
+            ],
+            "both_tie": 5,
+            "candidate_missing": 0,
+            "candidate_passes": 5,
+            "common": 6,
+            "control_missing": 0,
+            "control_passes": 6,
+            "losses": 1,
+            "wins": 0
+          },
+          "within_pair": {
+            "allocated": 6,
+            "allocated_net_bounds": [
+              1,
+              1
+            ],
+            "both_tie": 5,
+            "candidate_missing": 0,
+            "candidate_passes": 6,
+            "common": 6,
+            "control_missing": 0,
+            "control_passes": 5,
+            "losses": 0,
+            "wins": 1
+          }
+        }
+      },
+      "paired_grader_deltas": {
+        "(0, 0)": 4,
+        "(0, 1)": 1,
+        "missing": 1
+      }
+    }
+  }
+}
