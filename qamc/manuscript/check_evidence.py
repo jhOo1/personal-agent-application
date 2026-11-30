@@ -646,6 +646,53 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     require(crossover["accounting"]["status"], {"OK":910,"FAILED_DELIVERY_UNKNOWN":2}, "generator crossover ledger")
     phrases.append("On 93 jointly scorable tasks with 495 positions")
     phrases.append("It scores 347 and 247 on the same positions")
+    coverage = json.loads((root / "rpe_external_coverage_v1/MATCHED.json").read_text())
+    strict = coverage["common_methods"]["all"]["dual"]
+    require((coverage["allocated_in_join"], strict["tasks"], strict["positions"]),
+            (178, 145, 792), "generator coverage allocation and dual intersection")
+    labels = {"Figure~17":"FIGURE17", "Archived IPE-C":"IPE_C", "Fresh Common":"COMMON",
+              "RP-Reasoner":"RPR_PAPER_FULL", "Des2Gen":"DES2GEN_FULL", "MemAdapter":"MEMADAPTER_FULL"}
+    tracks = ("DetailedJudge","Figure14Judge")
+    coverage_names = set()
+    for name, *points in latex_rows(paper, "coverage_generator"):
+        require(tuple(map(count,points)), tuple(strict["counts"][t][labels[name]] for t in tracks),
+                f"generator coverage {name}")
+        coverage_names.add(name)
+    require(coverage_names, labels.keys(), "generator coverage methods")
+    require(coverage["pairwise"]["all"][tracks[0]]["IPE_C"]["bounds"], [-6,28],
+            "generator coverage Detailed missing allocations")
+    require(tuple(coverage["pairwise"]["open"][t]["IPE_C"]["figure17"]
+                  - coverage["pairwise"]["open"][t]["IPE_C"]["archival_or_common"] for t in tracks),
+            (-3,-4), "generator coverage open history differences")
+    phrases.extend(("Strict intersection of 145 development tasks and 792 positions",
+                    "from $-6$ to $+28$ across all assignments",
+                    "loses three Detailed and four reconstructed Figure~14 positions"))
+    interaction = json.loads((root/"rpe_strategy_search_v1/EXPOSURE_INTERACTION.json").read_text())
+    labels = {"All A":"A", "B without C":"B", "Contains C":"C"}
+    interaction_names = set()
+    for name,positions,detailed,figure in latex_rows(paper,"generator_interaction"):
+        rows = [interaction["crossover_factorial"][t][labels[name]] for t in tracks]
+        require(tuple(count(s.strip("$")) for s in (positions,detailed,figure)),
+                (rows[0]["positions"],*(r["contrasts"]["interaction"] for r in rows)),
+                f"generator interaction {name}")
+        interaction_names.add(name)
+    require(interaction_names,labels.keys(),"generator interaction strata")
+    a_check = interaction["coverage_closed"][tracks[0]]["A"]
+    require((a_check["common"],a_check["positions"],a_check["matches"],a_check["positive"]),
+            (57,261,{"COMMON":213,"FIGURE17":243},{"COMMON":0,"FIGURE17":1}),
+            "generator coverage no-history control")
+    phrases.extend(("increases Match by 35 (Detailed) and 56 (Figure~14) of 180 positions",
+                    "57 all-A tasks have a paired Detailed grade",
+                    "get 213 and 243 of 261 points"))
+    active = json.loads((root/"rpe_strategy_search_v1/ACTIVATION_CONTROL_RESULTS.json").read_text())
+    require(len(active["rows"]),18,"local activation assignment")
+    for label, expected in (("A",((0,17,17),(2,0,17))),("C",((39,28,73),(34,20,73)))):
+        pairs = [active["paired"][label][t] for t in tracks]
+        require(tuple((p["control"],p["strategy"],p["positions"]) for p in pairs),expected,
+                f"local activation {label} contrasts")
+    phrases.extend(("On 18 open-history training cases",
+                    "from 0 to 17 in four all-A tasks, while reconstructed Figure~14 changes from 2 to 0",
+                    "from 39 to 28 of 73 and Figure~14 from 34 to 20"))
     same_route = json.loads((root / "rpe_generator_behavior_crossover_v1/SUMMARY.json").read_text())
     positions = [same_route["positions"]["all/" + label] for label in "ABC"]
     require(tuple(sum(p[k] for p in positions) for k in ("determinate", "common_match", "figure17_match")),
@@ -723,7 +770,7 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     phrases.append("It recovered the same single dog-selection win under GPT-4.1 without MemGate.")
     for phrase in phrases:
         require(phrase in paper, True, phrase)
-    return 60 + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics)))
+    return 60 + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":

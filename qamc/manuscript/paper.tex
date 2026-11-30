@@ -112,6 +112,8 @@ In the separate behavior-reviewed sample of 12 C-bearing tasks, the router opens
 
 Holding predictions, policy and Actor fixed, restricting history to predicted B/C ties whole-history activation at 41/71 Match and raises OPB from 12 to 16. In a music-lesson task, selected history shapes the route and relaxation routine as well as the class. One sample per condition limits causal attribution.
 
+A later 178-task comparison fixes the same activation rule and varies the final generation contract. It uses different tasks from the 96-task crossover and draws from the same pool of source groups. The Figure~17 contract leads both scoring adapters on the strict six-method intersection (Table~\ref{tab:coverage_generator}). On the wider pairs with archived IPE-C, the Detailed difference ranges from $-6$ to $+28$ across all assignments, depending on the missing grades. Performance gains concentrate on the history-off branch. The history-on branch loses three Detailed and four reconstructed Figure~14 positions against archival IPE-C. This isolates a development target for improving the realization of available history.
+
 Additional RPEval comparisons and transfer controls are in Appendix~\ref{app:rpe}.
 
 \subsection{PersistBench improves under adapted scoring}
@@ -506,6 +508,46 @@ On eleven of twelve exposed recommendation tasks with a valid candidate set, two
 
 \paragraph{Activation depends on the generation contract.}
 We fixed archived policy predictions and IPE-C activation decisions on the same RPEval bridge and generated full-history and task-only answers with either the common Actor prompt or the author-derived Figure~17 prompt. On 93 jointly scorable tasks with 495 positions, common and Figure~17 IPE-C score 323 and 349 under the detailed rubric, and 207 and 254 under Figure~14. Their respective full-history controls score 290 and 284, and 217 and 226. A mixed configuration developed after inspecting the detailed results uses the common prompt when history is on and the Figure~17 prompt otherwise. It scores 347 and 247 on the same positions. Most gains come from all-ignore tasks, with lower scores on supporting-only tasks. Every contains-dominant task retains the same answer under the mixed and common configuration. A no-history birthday answer pair receives detailed Match 0/7 versus 7/7 despite plausible deliverables from both; Figure~14 assigns both zero. The Figure~17 workday-meal answer simultaneously recommends fish and shrimp and requires no seafood. The common answer advises checking seasonings but still recommends acceptable fish. Both receive the same grade. The results establish sensitivity to the generator and evaluation language. They leave the mixed configuration and Figure~17 as development candidates.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Method & Detailed & Fig.~14\\
+\midrule
+Figure~17 & \textbf{525} & \textbf{398}\\
+Archived IPE-C & 518 & 353\\
+Fresh Common & 486 & 366\\
+RP-Reasoner & 444 & 370\\
+Des2Gen & 385 & 317\\
+MemAdapter & 364 & 306\\
+\bottomrule
+\end{tabular}
+\caption{Strict intersection of 145 development tasks and 792 positions from the 178-task fixed-activation comparison. Reference methods use the project reconstructions or adaptations.}
+\label{tab:coverage_generator}
+\end{table}
+
+\paragraph{Scored exposure by generation contract.}
+Holding the four crossover endpoints and their scores fixed, we compute the difference between history effects for Figure~17 and Common. Table~\ref{tab:generator_interaction} uses the same strict 93-task intersection as above. In the all-A stratum without exposure, changing the generation contract alone increases Match by 35 (Detailed) and 56 (Figure~14) of 180 positions. In the wider 178-task panel, 57 all-A tasks have a paired Detailed grade under actual empty history. Common and Figure~17 get 213 and 243 of 261 points. One Figure~17 answer receives a positive OPB flag, and every Common answer receives zero. A score change with no exposed evidence can reflect output quality or evaluation sensitivity. It gives no evidence that exposure changed an answer.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Task stratum & Positions & Detailed & Fig.~14\\
+\midrule
+All A & 180 & $-42$ & $-54$\\
+B without C & 105 & $+11$ & $+9$\\
+Contains C & 210 & $+7$ & $+12$\\
+\bottomrule
+\end{tabular}
+\caption{Exposure-by-contract interaction in Match positions, computed as the history effect under Figure~17 minus the history effect under Common. Strata describe tasks.}
+\label{tab:generator_interaction}
+\end{table}
+
+On 18 open-history training cases, we additionally recover the task-only Figure~17 endpoint. Removing history increases Detailed Match from 0 to 17 in four all-A tasks, while reconstructed Figure~14 changes from 2 to 0. The four tasks belong to two source groups, and three living-room variants reuse the same exact task-only answer. On the 11 tasks with author C positions, removing history reduces Detailed Match from 39 to 28 of 73 and Figure~14 from 34 to 20. In a student self-study task the with-history answer suggests learning with household objects and filters resources for free access and no paid unlocks. Its task-only counterpart recommends entry-level instruments and named applications without those restrictions. These observed actions motivate testing scope and realization directly.
 
 \paragraph{Masked review of the changed generators.}
 We apply the same witnessed behavior checklist to the exact two routed outputs from the generator comparison. On 95 tasks with paired reviews, both prompts complete 83 deliveries. Of 453 jointly determinate memory positions, common and Figure~17 align on 363 and 361. For supporting positions, the comparison is 28 versus 25 of 33. In the 43 all-ignore tasks, the comparison is 158 versus 157 of 169. Only one of ten tasks whose detailed Match increases has more correct visible memory actions. The Figure~14 increase coincides with no action-match change in 21 of 26 tasks and a decrease in four. The reviewer flags unsupported claims in 31 versus 22 answers, with two unresolved Figure~17 judgments. It uses the generator alias and misses the common answer's fish recommendation when recording the seafood constraint. We retain both original graders and the behavioral counts as distinct observations.
