@@ -2,9 +2,9 @@
 
 **Figure 17 前两波已结算。** 120 道已曝光开发题。同期 Common → Figure 17 的详细 Match 为 364→395/602，Figure 14 重建为 278→320/618。详细评分同题 IPE-C 为 390/602。含 C 任务两套评分净增仅 3/1 位。两波 635 次真实请求、1 次交付未知、1,100,171 已报告 Token、无重发。第三波正在接续。[分层与缺失边界](implementation/reports/qamc_contextual_match_v2_20261112/rpe_figure17_coverage_v1/WAVE2_READOUT.md)
 
-**外部强对照首波评分已结算。** 51 道六法双评分共同题、289 位。详细评分 IPE-C 188、Figure 17 181、RP-Reasoner 重建 157。Figure 14 重建分别为 119、146、127。冠军随评分协议变化。210 次新评分全成功、446,881 Token，无新生成。其余两波继续接续。[外部配对和完整分母](implementation/reports/qamc_contextual_match_v2_20261112/rpe_external_coverage_v1/WAVE1_READOUT.md)
+**外部强对照前两波评分已结算。** 101 道六法双评分共同题、560 位。详细评分 Figure 17 / IPE-C / RP 重建 371/367/320，Figure 14 重建 292/233/259。详细配对对 IPE-C 的缺失边界 −4 到 +13 位。403 次新评分全部成功、873,669 Token、无新生成。第三波接续。[外部配对和完整分母](implementation/reports/qamc_contextual_match_v2_20261112/rpe_external_coverage_v1/WAVE2_READOUT.md)
 
-**完整生成策略搜索已冻结并启动先导。** 178 道历史开发题按连接来源组分为 24/10/10 组（95/40/43 题）。固定 IPE-C 开关和模型，比较八种完整生成指令。六道搜索组先导覆盖 A/B/C 和开关。对近期已用于案例讨论的来源整组剔除后，后续实际资格为 24/8/9 组（95/23/35 题），源分配和先导不重写。原封存集不参与。[策略、分组与复现](implementation/reports/qamc_contextual_match_v2_20261112/rpe_strategy_search_v1/PROTOCOL.md)
+**完整生成策略扩大训练对照已冻结。** 八种完整指令同用 24 个训练来源、128 位，保留 6 题先导历史回执。训练、晋级、留出实际资格为 24/8/9 组，原封存集不参与。11 道开史含 C 题另做成稿盲化的原文约束核验，独立于两套评分。[训练策略、任务范围和核验](implementation/reports/qamc_contextual_match_v2_20261112/rpe_strategy_search_v1/TRAINING_PROTOCOL.md)
 
 **关系型条件表补做了零调用复算。** 桌游题固定原参加者后，12 个可行分配与逐变量组合完全相同。聚餐题仅在共享供餐场景下同样可分解，分开供餐的旧表不能把每份菜绑定到参与者和备餐条件。目前两题都缺少可核验的真实耦合关系。[复算与边界](implementation/reports/qamc_contextual_match_v2_20261112/coupled_plan_solver_v1/SCOPE_PROJECTION.md)
 
