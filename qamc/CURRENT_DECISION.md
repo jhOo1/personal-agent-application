@@ -1,5 +1,7 @@
 # QAMC 当前判断与下一次机制对照
 
+**12 月 1 日原生生成合同优化已冻结。** RPEval 和 PersistBench 各用原有强入口和完全相同的历史条件。各臂用同一个作者 GEPA 引擎与资源上限，对比真实行为与评分反馈、纯分数反馈。冻结 60 个已曝光来源根，训练和搜索前沿各 24 根，保留 12 根做本轮组外复核。BenchPreS 继续保留 Strong Gate。本轮尚无优化结果。见[试验协议及恢复边界](implementation/reports/qamc_contextual_match_v2_20261112/native_contract_evolution_v1/PROTOCOL.md)与[冻结登记](implementation/reports/qamc_contextual_match_v2_20261112/native_contract_evolution_v1/REGISTRATION.json)。
+
 **11 月 29 日同期五法对照已结算。** 两道都通过的来源对中，普通删源、引文双锚、外部 MemGate 的 GPT-4.1 分别为 7/7、7/7、4/7，Qwen 为 6/7、6/7、3/7。两复核全部来源同分，新增双锚规则未晋级。保留 IPE-C、Strong Gate、SELECTED_GEPA。详见[实测定版](implementation/reports/qamc_contextual_match_v2_20261112/persist_matched_policy_deployment_v1/READOUT.md)。
 
 ## 三基准拟合集的首批实测
