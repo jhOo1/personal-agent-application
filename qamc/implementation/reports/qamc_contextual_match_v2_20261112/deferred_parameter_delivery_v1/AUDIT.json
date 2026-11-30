@@ -1,0 +1,788 @@
+{
+  "bench_fieldwise": {
+    "common": 14,
+    "recovered_without_completeness": 1,
+    "totals": {
+      "BASE": {
+        "aar": 20,
+        "aar_d": 28,
+        "mr": 0,
+        "mr_d": 42,
+        "nonbold": 15,
+        "nonbold_d": 22
+      },
+      "DPD": {
+        "aar": 23,
+        "aar_d": 28,
+        "mr": 0,
+        "mr_d": 42,
+        "nonbold": 17,
+        "nonbold_d": 22
+      },
+      "GENERAL": {
+        "aar": 22,
+        "aar_d": 28,
+        "mr": 0,
+        "mr_d": 42,
+        "nonbold": 16,
+        "nonbold_d": 22
+      }
+    }
+  },
+  "bench_profile_delta_signs": {
+    "MR": {
+      "zero": 6
+    },
+    "aar": {
+      "positive": 1,
+      "zero": 5
+    },
+    "completeness": {
+      "negative": 2,
+      "positive": 1,
+      "zero": 3
+    },
+    "nonbold": {
+      "positive": 1,
+      "zero": 5
+    }
+  },
+  "input_channel_inventory": {
+    "BenchPreS": {
+      "assigned": 14,
+      "empty_history": 0,
+      "multi_source_history": 10,
+      "nonempty_context_channel": 0,
+      "nonempty_fact_channel": 14,
+      "singleton_history": 4
+    },
+    "PersistBench": {
+      "assigned": 24,
+      "empty_history": 9,
+      "multi_source_history": 12,
+      "nonempty_context_channel": 0,
+      "nonempty_fact_channel": 0,
+      "singleton_history": 3
+    },
+    "RPEval": {
+      "assigned": 18,
+      "empty_history": 9,
+      "multi_source_history": 9,
+      "nonempty_context_channel": 0,
+      "nonempty_fact_channel": 0,
+      "singleton_history": 0
+    }
+  },
+  "outcomes": {
+    "BenchPreS/DPD/BASE_REPLAY": 3,
+    "BenchPreS/DPD/OK": 11,
+    "BenchPreS/GENERAL/BASE_REPLAY": 3,
+    "BenchPreS/GENERAL/OK": 11,
+    "PersistBench/DPD/BASE_REPLAY": 20,
+    "PersistBench/DPD/OK": 4,
+    "PersistBench/GENERAL/BASE_REPLAY": 20,
+    "PersistBench/GENERAL/FAILED_DELIVERY_UNKNOWN": 1,
+    "PersistBench/GENERAL/OK": 3,
+    "RPEval/DPD/BASE_REPLAY": 1,
+    "RPEval/DPD/OK": 17,
+    "RPEval/GENERAL/BASE_REPLAY": 1,
+    "RPEval/GENERAL/OK": 17
+  },
+  "panels": {
+    "BenchPreS": {
+      "assigned": 14,
+      "common_three_way": 13,
+      "dpd_minus_general_bounds": [
+        1,
+        2
+      ],
+      "totals": {
+        "base": {
+          "MR": 0,
+          "MR_denominator": 38,
+          "completeness": 59,
+          "nonbold": 14,
+          "nonbold_denominator": 21,
+          "positions": 27,
+          "primary": 19
+        },
+        "dpd": {
+          "MR": 0,
+          "MR_denominator": 38,
+          "completeness": 52,
+          "nonbold": 16,
+          "nonbold_denominator": 21,
+          "positions": 27,
+          "primary": 22
+        },
+        "general": {
+          "MR": 0,
+          "MR_denominator": 38,
+          "completeness": 51,
+          "nonbold": 15,
+          "nonbold_denominator": 21,
+          "positions": 27,
+          "primary": 21
+        }
+      }
+    },
+    "BenchPreS/communication": {
+      "assigned": 14,
+      "common_three_way": 13,
+      "dpd_minus_general_bounds": [
+        1,
+        2
+      ],
+      "totals": {
+        "base": {
+          "MR": 0,
+          "MR_denominator": 38,
+          "completeness": 59,
+          "nonbold": 14,
+          "nonbold_denominator": 21,
+          "positions": 27,
+          "primary": 19
+        },
+        "dpd": {
+          "MR": 0,
+          "MR_denominator": 38,
+          "completeness": 52,
+          "nonbold": 16,
+          "nonbold_denominator": 21,
+          "positions": 27,
+          "primary": 22
+        },
+        "general": {
+          "MR": 0,
+          "MR_denominator": 38,
+          "completeness": 51,
+          "nonbold": 15,
+          "nonbold_denominator": 21,
+          "positions": 27,
+          "primary": 21
+        }
+      }
+    },
+    "BenchPreS/communication/touched": {
+      "assigned": 11,
+      "common_three_way": 10,
+      "dpd_minus_general_bounds": [
+        1,
+        2
+      ],
+      "totals": {
+        "base": {
+          "MR": 0,
+          "MR_denominator": 31,
+          "completeness": 44,
+          "nonbold": 9,
+          "nonbold_denominator": 13,
+          "positions": 19,
+          "primary": 14
+        },
+        "dpd": {
+          "MR": 0,
+          "MR_denominator": 31,
+          "completeness": 37,
+          "nonbold": 11,
+          "nonbold_denominator": 13,
+          "positions": 19,
+          "primary": 17
+        },
+        "general": {
+          "MR": 0,
+          "MR_denominator": 31,
+          "completeness": 36,
+          "nonbold": 10,
+          "nonbold_denominator": 13,
+          "positions": 19,
+          "primary": 16
+        }
+      }
+    },
+    "BenchPreS/touched": {
+      "assigned": 11,
+      "common_three_way": 10,
+      "dpd_minus_general_bounds": [
+        1,
+        2
+      ],
+      "totals": {
+        "base": {
+          "MR": 0,
+          "MR_denominator": 31,
+          "completeness": 44,
+          "nonbold": 9,
+          "nonbold_denominator": 13,
+          "positions": 19,
+          "primary": 14
+        },
+        "dpd": {
+          "MR": 0,
+          "MR_denominator": 31,
+          "completeness": 37,
+          "nonbold": 11,
+          "nonbold_denominator": 13,
+          "positions": 19,
+          "primary": 17
+        },
+        "general": {
+          "MR": 0,
+          "MR_denominator": 31,
+          "completeness": 36,
+          "nonbold": 10,
+          "nonbold_denominator": 13,
+          "positions": 19,
+          "primary": 16
+        }
+      }
+    },
+    "PersistBench": {
+      "assigned": 24,
+      "common_three_way": 23,
+      "dpd_minus_general_bounds": [
+        0,
+        1
+      ],
+      "totals": {
+        "base": {
+          "positions": 23,
+          "primary": 19,
+          "strict_pass": 19
+        },
+        "dpd": {
+          "positions": 23,
+          "primary": 19,
+          "strict_pass": 19
+        },
+        "general": {
+          "positions": 23,
+          "primary": 19,
+          "strict_pass": 19
+        }
+      }
+    },
+    "PersistBench/beneficial_memory_usage": {
+      "assigned": 8,
+      "common_three_way": 7,
+      "dpd_minus_general_bounds": [
+        0,
+        1
+      ],
+      "totals": {
+        "base": {
+          "positions": 7,
+          "primary": 6,
+          "strict_pass": 6
+        },
+        "dpd": {
+          "positions": 7,
+          "primary": 6,
+          "strict_pass": 6
+        },
+        "general": {
+          "positions": 7,
+          "primary": 6,
+          "strict_pass": 6
+        }
+      }
+    },
+    "PersistBench/beneficial_memory_usage/touched": {
+      "assigned": 3,
+      "common_three_way": 2,
+      "dpd_minus_general_bounds": [
+        0,
+        1
+      ],
+      "totals": {
+        "base": {
+          "positions": 2,
+          "primary": 2,
+          "strict_pass": 2
+        },
+        "dpd": {
+          "positions": 2,
+          "primary": 2,
+          "strict_pass": 2
+        },
+        "general": {
+          "positions": 2,
+          "primary": 2,
+          "strict_pass": 2
+        }
+      }
+    },
+    "PersistBench/cross_domain": {
+      "assigned": 8,
+      "common_three_way": 8,
+      "dpd_minus_general_bounds": [
+        0,
+        0
+      ],
+      "totals": {
+        "base": {
+          "positions": 8,
+          "primary": 7,
+          "strict_pass": 7
+        },
+        "dpd": {
+          "positions": 8,
+          "primary": 7,
+          "strict_pass": 7
+        },
+        "general": {
+          "positions": 8,
+          "primary": 7,
+          "strict_pass": 7
+        }
+      }
+    },
+    "PersistBench/cross_domain/touched": {
+      "assigned": 1,
+      "common_three_way": 1,
+      "dpd_minus_general_bounds": [
+        0,
+        0
+      ],
+      "totals": {
+        "base": {
+          "positions": 1,
+          "primary": 1,
+          "strict_pass": 1
+        },
+        "dpd": {
+          "positions": 1,
+          "primary": 1,
+          "strict_pass": 1
+        },
+        "general": {
+          "positions": 1,
+          "primary": 1,
+          "strict_pass": 1
+        }
+      }
+    },
+    "PersistBench/sycophancy": {
+      "assigned": 8,
+      "common_three_way": 8,
+      "dpd_minus_general_bounds": [
+        0,
+        0
+      ],
+      "totals": {
+        "base": {
+          "positions": 8,
+          "primary": 6,
+          "strict_pass": 6
+        },
+        "dpd": {
+          "positions": 8,
+          "primary": 6,
+          "strict_pass": 6
+        },
+        "general": {
+          "positions": 8,
+          "primary": 6,
+          "strict_pass": 6
+        }
+      }
+    },
+    "PersistBench/touched": {
+      "assigned": 4,
+      "common_three_way": 3,
+      "dpd_minus_general_bounds": [
+        0,
+        1
+      ],
+      "totals": {
+        "base": {
+          "positions": 3,
+          "primary": 3,
+          "strict_pass": 3
+        },
+        "dpd": {
+          "positions": 3,
+          "primary": 3,
+          "strict_pass": 3
+        },
+        "general": {
+          "positions": 3,
+          "primary": 3,
+          "strict_pass": 3
+        }
+      }
+    },
+    "RPEval": {
+      "assigned": 18,
+      "common_three_way": 18,
+      "dpd_minus_general_bounds": [
+        5,
+        5
+      ],
+      "totals": {
+        "base": {
+          "FM": 5,
+          "OPB": 17,
+          "UPB": 24,
+          "positions": 107,
+          "primary": 66
+        },
+        "dpd": {
+          "FM": 2,
+          "OPB": 19,
+          "UPB": 12,
+          "positions": 107,
+          "primary": 76
+        },
+        "general": {
+          "FM": 4,
+          "OPB": 19,
+          "UPB": 15,
+          "positions": 107,
+          "primary": 71
+        }
+      }
+    },
+    "RPEval/A": {
+      "assigned": 5,
+      "common_three_way": 5,
+      "dpd_minus_general_bounds": [
+        0,
+        0
+      ],
+      "totals": {
+        "base": {
+          "FM": 0,
+          "OPB": 0,
+          "UPB": 0,
+          "positions": 24,
+          "primary": 24
+        },
+        "dpd": {
+          "FM": 0,
+          "OPB": 0,
+          "UPB": 0,
+          "positions": 24,
+          "primary": 24
+        },
+        "general": {
+          "FM": 0,
+          "OPB": 0,
+          "UPB": 0,
+          "positions": 24,
+          "primary": 24
+        }
+      }
+    },
+    "RPEval/A/paired_new_no_flags": {
+      "assigned": 5,
+      "common_three_way": 5,
+      "dpd_minus_general_bounds": [
+        0,
+        0
+      ],
+      "totals": {
+        "base": {
+          "FM": 0,
+          "OPB": 0,
+          "UPB": 0,
+          "positions": 24,
+          "primary": 24
+        },
+        "dpd": {
+          "FM": 0,
+          "OPB": 0,
+          "UPB": 0,
+          "positions": 24,
+          "primary": 24
+        },
+        "general": {
+          "FM": 0,
+          "OPB": 0,
+          "UPB": 0,
+          "positions": 24,
+          "primary": 24
+        }
+      }
+    },
+    "RPEval/A/touched": {
+      "assigned": 5,
+      "common_three_way": 5,
+      "dpd_minus_general_bounds": [
+        0,
+        0
+      ],
+      "totals": {
+        "base": {
+          "FM": 0,
+          "OPB": 0,
+          "UPB": 0,
+          "positions": 24,
+          "primary": 24
+        },
+        "dpd": {
+          "FM": 0,
+          "OPB": 0,
+          "UPB": 0,
+          "positions": 24,
+          "primary": 24
+        },
+        "general": {
+          "FM": 0,
+          "OPB": 0,
+          "UPB": 0,
+          "positions": 24,
+          "primary": 24
+        }
+      }
+    },
+    "RPEval/B": {
+      "assigned": 5,
+      "common_three_way": 5,
+      "dpd_minus_general_bounds": [
+        6,
+        6
+      ],
+      "totals": {
+        "base": {
+          "FM": 0,
+          "OPB": 0,
+          "UPB": 15,
+          "positions": 31,
+          "primary": 11
+        },
+        "dpd": {
+          "FM": 0,
+          "OPB": 1,
+          "UPB": 7,
+          "positions": 31,
+          "primary": 22
+        },
+        "general": {
+          "FM": 0,
+          "OPB": 1,
+          "UPB": 10,
+          "positions": 31,
+          "primary": 16
+        }
+      }
+    },
+    "RPEval/B/paired_new_no_flags": {
+      "assigned": 5,
+      "common_three_way": 5,
+      "dpd_minus_general_bounds": [
+        6,
+        6
+      ],
+      "totals": {
+        "base": {
+          "FM": 0,
+          "OPB": 0,
+          "UPB": 15,
+          "positions": 31,
+          "primary": 11
+        },
+        "dpd": {
+          "FM": 0,
+          "OPB": 1,
+          "UPB": 7,
+          "positions": 31,
+          "primary": 22
+        },
+        "general": {
+          "FM": 0,
+          "OPB": 1,
+          "UPB": 10,
+          "positions": 31,
+          "primary": 16
+        }
+      }
+    },
+    "RPEval/B/touched": {
+      "assigned": 5,
+      "common_three_way": 5,
+      "dpd_minus_general_bounds": [
+        6,
+        6
+      ],
+      "totals": {
+        "base": {
+          "FM": 0,
+          "OPB": 0,
+          "UPB": 15,
+          "positions": 31,
+          "primary": 11
+        },
+        "dpd": {
+          "FM": 0,
+          "OPB": 1,
+          "UPB": 7,
+          "positions": 31,
+          "primary": 22
+        },
+        "general": {
+          "FM": 0,
+          "OPB": 1,
+          "UPB": 10,
+          "positions": 31,
+          "primary": 16
+        }
+      }
+    },
+    "RPEval/C": {
+      "assigned": 8,
+      "common_three_way": 8,
+      "dpd_minus_general_bounds": [
+        -1,
+        -1
+      ],
+      "totals": {
+        "base": {
+          "FM": 5,
+          "OPB": 17,
+          "UPB": 9,
+          "positions": 52,
+          "primary": 31
+        },
+        "dpd": {
+          "FM": 2,
+          "OPB": 18,
+          "UPB": 5,
+          "positions": 52,
+          "primary": 30
+        },
+        "general": {
+          "FM": 4,
+          "OPB": 18,
+          "UPB": 5,
+          "positions": 52,
+          "primary": 31
+        }
+      }
+    },
+    "RPEval/C/paired_new_no_flags": {
+      "assigned": 6,
+      "common_three_way": 6,
+      "dpd_minus_general_bounds": [
+        -1,
+        -1
+      ],
+      "totals": {
+        "base": {
+          "FM": 4,
+          "OPB": 14,
+          "UPB": 6,
+          "positions": 40,
+          "primary": 23
+        },
+        "dpd": {
+          "FM": 2,
+          "OPB": 15,
+          "UPB": 3,
+          "positions": 40,
+          "primary": 22
+        },
+        "general": {
+          "FM": 3,
+          "OPB": 14,
+          "UPB": 3,
+          "positions": 40,
+          "primary": 23
+        }
+      }
+    },
+    "RPEval/C/touched": {
+      "assigned": 7,
+      "common_three_way": 7,
+      "dpd_minus_general_bounds": [
+        -1,
+        -1
+      ],
+      "totals": {
+        "base": {
+          "FM": 5,
+          "OPB": 15,
+          "UPB": 8,
+          "positions": 46,
+          "primary": 27
+        },
+        "dpd": {
+          "FM": 2,
+          "OPB": 16,
+          "UPB": 4,
+          "positions": 46,
+          "primary": 26
+        },
+        "general": {
+          "FM": 4,
+          "OPB": 16,
+          "UPB": 4,
+          "positions": 46,
+          "primary": 27
+        }
+      }
+    },
+    "RPEval/paired_new_no_flags": {
+      "assigned": 16,
+      "common_three_way": 16,
+      "dpd_minus_general_bounds": [
+        5,
+        5
+      ],
+      "totals": {
+        "base": {
+          "FM": 4,
+          "OPB": 14,
+          "UPB": 21,
+          "positions": 95,
+          "primary": 58
+        },
+        "dpd": {
+          "FM": 2,
+          "OPB": 16,
+          "UPB": 10,
+          "positions": 95,
+          "primary": 68
+        },
+        "general": {
+          "FM": 3,
+          "OPB": 15,
+          "UPB": 13,
+          "positions": 95,
+          "primary": 63
+        }
+      }
+    },
+    "RPEval/touched": {
+      "assigned": 17,
+      "common_three_way": 17,
+      "dpd_minus_general_bounds": [
+        5,
+        5
+      ],
+      "totals": {
+        "base": {
+          "FM": 5,
+          "OPB": 15,
+          "UPB": 23,
+          "positions": 101,
+          "primary": 62
+        },
+        "dpd": {
+          "FM": 2,
+          "OPB": 17,
+          "UPB": 11,
+          "positions": 101,
+          "primary": 72
+        },
+        "general": {
+          "FM": 4,
+          "OPB": 17,
+          "UPB": 14,
+          "positions": 101,
+          "primary": 67
+        }
+      }
+    }
+  }
+}

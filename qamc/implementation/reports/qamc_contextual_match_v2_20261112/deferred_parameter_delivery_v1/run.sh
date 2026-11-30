@@ -11,4 +11,17 @@ PYTHONPATH="$PYTHONPATH:$base/evo_qamc_fit_v1:$(find "$base" -mindepth 1 -maxdep
 export PYTHONDONTWRITEBYTECODE=1
 export PYTHONPATH="$base/bench_relation_compiler_v1:$base/benchpres_repeat_matched_v1:$PYTHONPATH"
 export PYTHONPATH="$base/strong_gate_expression_timing_v1:$base/persist_exposure_fr3_v1:$base/persist_selected_gepa_completion_v1:$PYTHONPATH"
+case "${1:-}" in
+  resume|replay-resumed)
+    exec "${QAMC_PYTHON:-../qamc/.venv/bin/python}" "$here/resume_delivery.py" "$@"
+    ;;
+  audit|contract-coverage)
+    if [[ "$1" == audit ]]; then
+      script=audit_delivery.py
+    else
+      script=contract_coverage.py
+    fi
+    exec "${QAMC_PYTHON:-../qamc/.venv/bin/python}" "$here/$script"
+    ;;
+esac
 exec "${QAMC_PYTHON:-../qamc/.venv/bin/python}" "$here/trial_delivery.py" "$@"
