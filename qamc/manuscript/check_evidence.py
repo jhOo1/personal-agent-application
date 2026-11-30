@@ -683,6 +683,28 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
                   for s in ("all", "history_open") for method in ("FIGURE17", "IPE_C")),
             "whole-answer exact counts in main Results")
 
+    screen = json.loads((root / "rpe_strategy_search_v1/SOURCE_GROUP_PROMOTION.json").read_text())
+    inventory = json.loads((root / "rpe_strategy_search_v1/SOURCE_GROUP_INVENTORY.json").read_text())
+    passage = re.search(
+        r"settings scored on the same (\d+) open tasks and (\d+) positions in the promotion fold\. "
+        r"Figure~17, optional raw history, optional history with predicted intents, and the reflective shared-basis instruction scored "
+        r"(\d+), (\d+), (\d+), and (\d+) under Detailed and (\d+), (\d+), (\d+), and (\d+) under Figure~14\.",
+        paper,
+    )
+    if passage is None:
+        raise ValueError("Open-history promotion evidence is missing from main Results")
+    open_tasks, open_positions, *main_scores = map(int, passage.groups())
+    arms = ("OPTIONAL_RAW", "OPTIONAL_POLICY", "REFLECTIVE/shared_basis")
+    matched = [[screen["paired"][m]["scores"][t] for m in arms] for t in tracks]
+    require({(item["common"], item["positions"]) for group in matched for item in group},
+            {(open_tasks, open_positions)}, "open-history promotion matched denominator")
+    require(main_scores, [s for group in matched for s in [group[0]["control"], *(a["strategy"] for a in group)]],
+            "open-history promotion Match counts")
+    held = inventory["held_development"]["tasks"]
+    require((screen["selected"], f"left all {held} further held-development tasks unused" in paper),
+            ("FIGURE17", True), "retained control and unused follow-up assignment")
+
+
     phrases.extend(("Strict intersection of 145 development tasks and 792 positions",
                     "from $-6$ to $+28$ across all assignments",
                     "loses three Detailed and four reconstructed Figure~14 positions"))
@@ -789,7 +811,7 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     phrases.append("It recovered the same single dog-selection win under GPT-4.1 without MemGate.")
     for phrase in phrases:
         require(phrase in paper, True, phrase)
-    return 63 + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    return 66 + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":
