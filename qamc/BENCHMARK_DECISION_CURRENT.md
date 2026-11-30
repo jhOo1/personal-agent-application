@@ -1,5 +1,9 @@
 # QAMC 基准去留与算法优先级
 
+**RPEval 外部强对照共同评分已开始。** 固定原 178 题及归档终答，对 IPE-C、RP-Reasoner 重建、MemAdapter 适配和 Des2Gen 重建补相同 Figure 14 评分。699 个可评分位置合并成 596 条唯一请求，3 条可精确复用。没有重生成外部成稿。原详细评分保留，同时报告严格共同样本与缺失边界。[冻结协议与实现](implementation/reports/qamc_contextual_match_v2_20261112/rpe_external_coverage_v1/PROTOCOL.md)
+
+**关系型条件表补做了零调用复算。** 桌游题固定原参加者后，12 个可行分配与逐变量组合完全相同。聚餐题仅在共享供餐场景下同样可分解，分开供餐的旧表不能把每份菜绑定到参与者和备餐条件。目前两题都缺少可核验的真实耦合关系。[复算与边界](implementation/reports/qamc_contextual_match_v2_20261112/coupled_plan_solver_v1/SCOPE_PROJECTION.md)
+
 **Figure 17 扩展第一波已结算。** 61 道已曝光题。相比同期 Common，详细 Match 169→194/315，Figure 14 重建 140→165/324；同题归档 IPE-C 详细 200/315。主要增益在关史题，两个生日目标共享一组成稿。339 次真实请求，一次评分交付未知，另两份详细回执缺 Match。第二波已开始，第三波仍按原冻结接续。[第一波结果、复用敏感性及案例](implementation/reports/qamc_contextual_match_v2_20261112/rpe_figure17_coverage_v1/WAVE1_READOUT.md)
 
 **关系型求解器已实现，当前只结算到条件表。** 15 个开发根有 8 份有效回执、4 条流中断交付未知、2 个无可见派发记录的已认领单元及 1 个未认领单元。只有两份出现非平凡组合，均含上游语义缺陷。未派发终答与评分，不报告模型收益。[算法、运行账本与案例](implementation/reports/qamc_contextual_match_v2_20261112/coupled_plan_solver_v1/READOUT.md)
