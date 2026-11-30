@@ -4,7 +4,7 @@
 
 **外部强对照首波评分已结算。** 51 道六法双评分共同题、289 位。详细评分 IPE-C 188、Figure 17 181、RP-Reasoner 重建 157。Figure 14 重建分别为 119、146、127。冠军随评分协议变化。210 次新评分全成功、446,881 Token，无新生成。其余两波继续接续。[外部配对和完整分母](implementation/reports/qamc_contextual_match_v2_20261112/rpe_external_coverage_v1/WAVE1_READOUT.md)
 
-**完整生成策略搜索已冻结并启动先导。** 178 道历史开发题按连接来源组分为 24/10/10 组（95/40/43 题）。固定 IPE-C 开关和模型，比较八种完整生成指令。六道搜索组先导覆盖 A/B/C 和开关，晋级组及本次留出开发组当前未进入搜索。原封存集不参与。[策略、分组与复现](implementation/reports/qamc_contextual_match_v2_20261112/rpe_strategy_search_v1/PROTOCOL.md)
+**完整生成策略搜索已冻结并启动先导。** 178 道历史开发题按连接来源组分为 24/10/10 组（95/40/43 题）。固定 IPE-C 开关和模型，比较八种完整生成指令。六道搜索组先导覆盖 A/B/C 和开关。对近期已用于案例讨论的来源整组剔除后，后续实际资格为 24/8/9 组（95/23/35 题），源分配和先导不重写。原封存集不参与。[策略、分组与复现](implementation/reports/qamc_contextual_match_v2_20261112/rpe_strategy_search_v1/PROTOCOL.md)
 
 **关系型条件表补做了零调用复算。** 桌游题固定原参加者后，12 个可行分配与逐变量组合完全相同。聚餐题仅在共享供餐场景下同样可分解，分开供餐的旧表不能把每份菜绑定到参与者和备餐条件。目前两题都缺少可核验的真实耦合关系。[复算与边界](implementation/reports/qamc_contextual_match_v2_20261112/coupled_plan_solver_v1/SCOPE_PROJECTION.md)
 

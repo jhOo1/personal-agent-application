@@ -8,6 +8,12 @@ Keep the 44 connected source groups intact. Connect groups sharing a complete ex
 
 The first rung uses six training cases, one from each label/activation cell and six different source groups. Assign all eight seeds, keeping raw results and both scores, including non-deliveries. The ceiling is 48 generation plus 96 grading requests before exact cache sharing. Deduplicate identical bodies against same-service archives and reuse prior successful outputs. Missing transport and parse results stay missing. A score manifest is written once all Actor assignments have a recorded disposition. The original holdout and all previous results remain separate.
 
+### Case-level exposure before later candidate selection
+
+The Wave 1 report and this stage's review discussed individual cases in the provisional promotion and held-development groups. A source-level exclusion is now frozen in [ELIGIBLE_FOLDS.json](ELIGIBLE_FOLDS.json). The two affected promotion groups (including both picnic cases and the shopping-district outing) and one affected held-development group (including the family outing and the duplicate birthday results) cannot enter later candidate selection or held-development scoring. The actual eligible counts are 24/8/9 groups, or 95/23/35 tasks. No new candidate score was read in order to choose the exclusions. We preserve the initial manifests, the entire 178-task coverage experiment and the running six-case pilot. There is no promotion all-A open or C closed example left. Report this limitation rather than treating the surviving folds as a balanced or independent evaluation.
+
+Use `guard_folds.py` to reproduce this post-pilot eligibility file from the exact two private frozen manifests. Future search software must use the guarded eligibility assignments. The removed tasks can be discussed for diagnostic purposes. They do not become additional training records in this version.
+
 Common and Figure 17 are controls drawn from the existing exact coverage experiment on these tasks. Compare strategies to these controls using both fixed GPT-4.1 adapters, separate A/B/C and open/closed cells, and report allocated bounds. This rung screens execution and diversity. Six cases cannot establish a winning model, justify discarding a strategy on a single case, or support a publication ranking.
 
 ## Next search stages
