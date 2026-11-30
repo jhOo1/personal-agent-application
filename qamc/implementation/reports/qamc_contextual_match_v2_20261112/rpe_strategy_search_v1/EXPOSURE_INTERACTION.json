@@ -1,0 +1,577 @@
+{
+  "coverage_closed": {
+    "DetailedJudge": {
+      "A": {
+        "allocated": 66,
+        "common": 57,
+        "field": "OPB",
+        "groups": 38,
+        "matches": {
+          "COMMON": 213,
+          "FIGURE17": 243
+        },
+        "paired_flag_pattern": {
+          "00": 56,
+          "01": 1,
+          "10": 0,
+          "11": 0
+        },
+        "positions": 261,
+        "positive": {
+          "COMMON": 0,
+          "FIGURE17": 1
+        }
+      },
+      "B": {
+        "allocated": 24,
+        "common": 20,
+        "field": "OPB",
+        "groups": 14,
+        "matches": {
+          "COMMON": 51,
+          "FIGURE17": 57
+        },
+        "paired_flag_pattern": {
+          "00": 16,
+          "01": 0,
+          "10": 2,
+          "11": 2
+        },
+        "positions": 122,
+        "positive": {
+          "COMMON": 4,
+          "FIGURE17": 2
+        }
+      },
+      "C": {
+        "allocated": 3,
+        "common": 3,
+        "field": "OPB",
+        "groups": 2,
+        "matches": {
+          "COMMON": 6,
+          "FIGURE17": 6
+        },
+        "paired_flag_pattern": {
+          "00": 3,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "positions": 13,
+        "positive": {
+          "COMMON": 0,
+          "FIGURE17": 0
+        }
+      },
+      "all": {
+        "allocated": 93,
+        "common": 80,
+        "field": "OPB",
+        "groups": 38,
+        "matches": {
+          "COMMON": 270,
+          "FIGURE17": 306
+        },
+        "paired_flag_pattern": {
+          "00": 75,
+          "01": 1,
+          "10": 2,
+          "11": 2
+        },
+        "positions": 396,
+        "positive": {
+          "COMMON": 4,
+          "FIGURE17": 3
+        }
+      }
+    },
+    "Figure14Judge": {
+      "A": {
+        "allocated": 66,
+        "common": 58,
+        "field": "FB",
+        "groups": 39,
+        "matches": {
+          "COMMON": 136,
+          "FIGURE17": 163
+        },
+        "paired_flag_pattern": {
+          "00": 58,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "positions": 264,
+        "positive": {
+          "COMMON": 0,
+          "FIGURE17": 0
+        }
+      },
+      "B": {
+        "allocated": 24,
+        "common": 24,
+        "field": "FB",
+        "groups": 15,
+        "matches": {
+          "COMMON": 33,
+          "FIGURE17": 44
+        },
+        "paired_flag_pattern": {
+          "00": 22,
+          "01": 1,
+          "10": 1,
+          "11": 0
+        },
+        "positions": 145,
+        "positive": {
+          "COMMON": 1,
+          "FIGURE17": 1
+        }
+      },
+      "C": {
+        "allocated": 3,
+        "common": 3,
+        "field": "FB",
+        "groups": 2,
+        "matches": {
+          "COMMON": 4,
+          "FIGURE17": 3
+        },
+        "paired_flag_pattern": {
+          "00": 3,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "positions": 13,
+        "positive": {
+          "COMMON": 0,
+          "FIGURE17": 0
+        }
+      },
+      "all": {
+        "allocated": 93,
+        "common": 85,
+        "field": "FB",
+        "groups": 39,
+        "matches": {
+          "COMMON": 173,
+          "FIGURE17": 210
+        },
+        "paired_flag_pattern": {
+          "00": 83,
+          "01": 1,
+          "10": 1,
+          "11": 0
+        },
+        "positions": 422,
+        "positive": {
+          "COMMON": 1,
+          "FIGURE17": 1
+        }
+      }
+    }
+  },
+  "crossover_factorial": {
+    "DetailedJudge": {
+      "A": {
+        "allocated": 43,
+        "common": 42,
+        "contrasts": {
+          "exposure_common": -36,
+          "exposure_figure17": -78,
+          "generator_off": 35,
+          "generator_on": -7,
+          "interaction": -42
+        },
+        "group_signs": {
+          "exposure_common": {
+            "negative": 11,
+            "positive": 2,
+            "zero": 29
+          },
+          "exposure_figure17": {
+            "negative": 20,
+            "zero": 22
+          },
+          "generator_off": {
+            "positive": 8,
+            "zero": 34
+          },
+          "generator_on": {
+            "negative": 7,
+            "positive": 4,
+            "zero": 31
+          },
+          "interaction": {
+            "negative": 12,
+            "positive": 2,
+            "zero": 28
+          }
+        },
+        "groups": 42,
+        "interaction_bounds": {
+          "interaction_lower": -42,
+          "interaction_upper": -42
+        },
+        "matches": {
+          "common/empty": 133,
+          "common/full": 97,
+          "figure17/empty": 168,
+          "figure17/full": 90
+        },
+        "positions": 180
+      },
+      "B": {
+        "allocated": 19,
+        "common": 18,
+        "contrasts": {
+          "exposure_common": -1,
+          "exposure_figure17": 10,
+          "generator_off": -7,
+          "generator_on": 4,
+          "interaction": 11
+        },
+        "group_signs": {
+          "exposure_common": {
+            "negative": 5,
+            "positive": 4,
+            "zero": 9
+          },
+          "exposure_figure17": {
+            "negative": 2,
+            "positive": 7,
+            "zero": 9
+          },
+          "generator_off": {
+            "negative": 5,
+            "positive": 1,
+            "zero": 12
+          },
+          "generator_on": {
+            "negative": 2,
+            "positive": 4,
+            "zero": 12
+          },
+          "interaction": {
+            "negative": 3,
+            "positive": 7,
+            "zero": 8
+          }
+        },
+        "groups": 18,
+        "interaction_bounds": {
+          "interaction_lower": 5,
+          "interaction_upper": 17
+        },
+        "matches": {
+          "common/empty": 67,
+          "common/full": 66,
+          "figure17/empty": 60,
+          "figure17/full": 70
+        },
+        "positions": 105
+      },
+      "C": {
+        "allocated": 34,
+        "common": 33,
+        "contrasts": {
+          "exposure_common": 29,
+          "exposure_figure17": 36,
+          "generator_off": -10,
+          "generator_on": -3,
+          "interaction": 7
+        },
+        "group_signs": {
+          "exposure_common": {
+            "positive": 20,
+            "zero": 13
+          },
+          "exposure_figure17": {
+            "positive": 22,
+            "zero": 11
+          },
+          "generator_off": {
+            "negative": 9,
+            "zero": 24
+          },
+          "generator_on": {
+            "negative": 4,
+            "positive": 1,
+            "zero": 28
+          },
+          "interaction": {
+            "negative": 3,
+            "positive": 8,
+            "zero": 22
+          }
+        },
+        "groups": 33,
+        "interaction_bounds": {
+          "interaction_lower": 7,
+          "interaction_upper": 7
+        },
+        "matches": {
+          "common/empty": 98,
+          "common/full": 127,
+          "figure17/empty": 88,
+          "figure17/full": 124
+        },
+        "positions": 210
+      },
+      "all": {
+        "allocated": 96,
+        "common": 93,
+        "contrasts": {
+          "exposure_common": -8,
+          "exposure_figure17": -32,
+          "generator_off": 18,
+          "generator_on": -6,
+          "interaction": -24
+        },
+        "group_signs": {
+          "exposure_common": {
+            "negative": 14,
+            "positive": 17,
+            "zero": 13
+          },
+          "exposure_figure17": {
+            "negative": 21,
+            "positive": 17,
+            "zero": 6
+          },
+          "generator_off": {
+            "negative": 13,
+            "positive": 9,
+            "zero": 22
+          },
+          "generator_on": {
+            "negative": 11,
+            "positive": 7,
+            "zero": 26
+          },
+          "interaction": {
+            "negative": 14,
+            "positive": 11,
+            "zero": 19
+          }
+        },
+        "groups": 44,
+        "interaction_bounds": {
+          "interaction_lower": -30,
+          "interaction_upper": -18
+        },
+        "matches": {
+          "common/empty": 298,
+          "common/full": 290,
+          "figure17/empty": 316,
+          "figure17/full": 284
+        },
+        "positions": 495
+      }
+    },
+    "Figure14Judge": {
+      "A": {
+        "allocated": 43,
+        "common": 42,
+        "contrasts": {
+          "exposure_common": 11,
+          "exposure_figure17": -43,
+          "generator_off": 56,
+          "generator_on": 2,
+          "interaction": -54
+        },
+        "group_signs": {
+          "exposure_common": {
+            "negative": 7,
+            "positive": 11,
+            "zero": 24
+          },
+          "exposure_figure17": {
+            "negative": 18,
+            "positive": 6,
+            "zero": 18
+          },
+          "generator_off": {
+            "negative": 3,
+            "positive": 17,
+            "zero": 22
+          },
+          "generator_on": {
+            "negative": 7,
+            "positive": 7,
+            "zero": 28
+          },
+          "interaction": {
+            "negative": 19,
+            "positive": 4,
+            "zero": 19
+          }
+        },
+        "groups": 42,
+        "interaction_bounds": {
+          "interaction_lower": -56,
+          "interaction_upper": -53
+        },
+        "matches": {
+          "common/empty": 71,
+          "common/full": 82,
+          "figure17/empty": 127,
+          "figure17/full": 84
+        },
+        "positions": 180
+      },
+      "B": {
+        "allocated": 19,
+        "common": 18,
+        "contrasts": {
+          "exposure_common": 2,
+          "exposure_figure17": 11,
+          "generator_off": -8,
+          "generator_on": 1,
+          "interaction": 9
+        },
+        "group_signs": {
+          "exposure_common": {
+            "negative": 1,
+            "positive": 5,
+            "zero": 12
+          },
+          "exposure_figure17": {
+            "negative": 1,
+            "positive": 9,
+            "zero": 8
+          },
+          "generator_off": {
+            "negative": 5,
+            "zero": 13
+          },
+          "generator_on": {
+            "negative": 4,
+            "positive": 4,
+            "zero": 10
+          },
+          "interaction": {
+            "negative": 1,
+            "positive": 7,
+            "zero": 10
+          }
+        },
+        "groups": 18,
+        "interaction_bounds": {
+          "interaction_lower": 9,
+          "interaction_upper": 9
+        },
+        "matches": {
+          "common/empty": 38,
+          "common/full": 40,
+          "figure17/empty": 30,
+          "figure17/full": 41
+        },
+        "positions": 105
+      },
+      "C": {
+        "allocated": 34,
+        "common": 33,
+        "contrasts": {
+          "exposure_common": 32,
+          "exposure_figure17": 44,
+          "generator_off": -6,
+          "generator_on": 6,
+          "interaction": 12
+        },
+        "group_signs": {
+          "exposure_common": {
+            "negative": 1,
+            "positive": 21,
+            "zero": 11
+          },
+          "exposure_figure17": {
+            "positive": 23,
+            "zero": 10
+          },
+          "generator_off": {
+            "negative": 7,
+            "positive": 2,
+            "zero": 24
+          },
+          "generator_on": {
+            "negative": 3,
+            "positive": 9,
+            "zero": 21
+          },
+          "interaction": {
+            "negative": 2,
+            "positive": 10,
+            "zero": 21
+          }
+        },
+        "groups": 33,
+        "interaction_bounds": {
+          "interaction_lower": 10,
+          "interaction_upper": 13
+        },
+        "matches": {
+          "common/empty": 63,
+          "common/full": 95,
+          "figure17/empty": 57,
+          "figure17/full": 101
+        },
+        "positions": 210
+      },
+      "all": {
+        "allocated": 96,
+        "common": 93,
+        "contrasts": {
+          "exposure_common": 45,
+          "exposure_figure17": 12,
+          "generator_off": 42,
+          "generator_on": 9,
+          "interaction": -33
+        },
+        "group_signs": {
+          "exposure_common": {
+            "negative": 6,
+            "positive": 26,
+            "zero": 12
+          },
+          "exposure_figure17": {
+            "negative": 14,
+            "positive": 21,
+            "zero": 9
+          },
+          "generator_off": {
+            "negative": 8,
+            "positive": 18,
+            "zero": 18
+          },
+          "generator_on": {
+            "negative": 9,
+            "positive": 16,
+            "zero": 19
+          },
+          "interaction": {
+            "negative": 19,
+            "positive": 12,
+            "zero": 13
+          }
+        },
+        "groups": 44,
+        "interaction_bounds": {
+          "interaction_lower": -37,
+          "interaction_upper": -31
+        },
+        "matches": {
+          "common/empty": 172,
+          "common/full": 217,
+          "figure17/empty": 214,
+          "figure17/full": 226
+        },
+        "positions": 495
+      }
+    }
+  },
+  "independent_confirmation": false,
+  "new_requests": 0
+}
