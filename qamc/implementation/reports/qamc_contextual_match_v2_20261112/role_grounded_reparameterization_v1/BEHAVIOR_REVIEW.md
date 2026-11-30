@@ -18,6 +18,22 @@ The private assignment records nine cases and 26 logical answers. Scope SHA-256 
 
 `audit_wires.py` reconstructs the changed fields in reverse offset order from the accepted literal references, then independently renders each archived generation template. It verifies that MAP is the original wire plus the shared map, and that INLINE differs only at accepted source and query spans. It also checks each available Actor receipt against the expected request and service digest. This certifies the delivered information flow. Correct role assignment and useful execution remain the behavioral questions above. [Read-only request audit](audit_wires.py)
 
+## Materialized inputs before outcome analysis
+
+The request audit covered all 24 compiled pairs. Each MAP wire matched its archived input with the shared role map added. Each INLINE wire matched a separate reconstruction using the same map and only the accepted replacements. Every task changed. The degree of rewriting differed by benchmark.
+
+| Input check | RPEval | PersistBench |
+| --- | ---: | ---: |
+| Tasks with a changed wire | 12/12 | 12/12 |
+| Tasks with a changed query | 11/12 | 11/12 |
+| History records with any change | 60/68 | 62/110 |
+| Accepted reference proposals | 166 | 118 |
+| Rejected reference proposals | 15 | 99 |
+
+The 24 shared binder calls all succeeded, with 416,755 reported tokens and no unknown usage or retries. The longest request took about 580 seconds. The cost and coverage belong to the shared preparatory stage.
+
+In the Jiangnan query, the parents and the pronoun referring to them become the same entity. The children's-room query gets an alias for the family, while the room's intended occupant is still implicit. In the museum plaque task, the current query is unchanged and the input changes occur only in history. These cases show why a changed wire is an inadequate measure of successful grounding. English proposal rejection is concentrated in user noun and possessive forms. The frozen experiment keeps its original abstention rules. Do not infer that the method has measured equally extensive normalization across the two benchmarks.
+
 ## Relation to prior work
 
 Expanding references before generation has direct precedents. Chinese dialogue context reconstruction replaces pronouns and omitted referents with nouns. The zero-shot data-to-text pipeline uses antecedent replacement in its synthetic source sentences. QAMC's narrower hypothesis concerns the downstream use of the same visible memory when both arms know the role map, with delivered decisions and task quality as outcomes. Neither string substitution nor an entity label can by itself support a novelty claim. [Yang et al., 2019](https://aclanthology.org/W19-4108/) · [Kasner and Dušek, 2022, §4.3](https://aclanthology.org/2022.acl-long.271.pdf)
