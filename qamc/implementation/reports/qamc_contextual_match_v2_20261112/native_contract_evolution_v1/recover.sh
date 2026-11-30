@@ -15,4 +15,7 @@ fi
 if [[ ${1:-} == readout ]]; then
   exec "${QAMC_PYTHON:-../qamc/.venv/bin/python}" "$here/promotion_readout.py"
 fi
+if [[ ${1:-} == wire-audit ]]; then
+  exec "${QAMC_PYTHON:-../qamc/.venv/bin/python}" "$here/optimizer_wire_audit.py"
+fi
 exec "${QAMC_PYTHON:-../qamc/.venv/bin/python}" "$here/recover_partition_cache.py" "$@"
