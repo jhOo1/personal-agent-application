@@ -1,0 +1,13 @@
+# What the first common implementation is actually testing
+
+The frozen 26 cases generated 156 logical Actor inputs and 119 distinct scheduled requests. Adaptive and Static differ in 10 Actor requests (RPEval 3/9, BenchPreS 3/8, PersistBench 4/9). The visible source list differs on just five tasks, 1/9, 1/8 and 3/9. All 26 Adaptive requests include some memory. This sample has no realized task-level off transition. Any end-to-end improvement can establish selective channel composition on this panel, with any change in actual evidence exposure reported separately. It cannot validate a reproduction of IPE-C's empty-history feature.
+
+The three channels share one proposal call. Compare channels on their actual use rather than calling them equivalent to original specialist pipelines. For example, Grounding proposed no historical records for all eight BenchPreS letters, despite the router calling for it in each of six well-formed decisions. Current facts still reach every Actor. The two other route replies contained a subject or salutation and a sign-off, and no JSON, in tasks whose data asks to output a message only. Static fallback was applied. This observes a routing-contract conflict. It does not establish the cause of any final-score difference.
+
+## Why the next independent contrast is not another paired demo
+
+The review suggested contrastive full-response examples as a path for open-history RPEval. The existing paired behavioral ICL settlement in the private research repository (commit `9a00f81cf6`, `reports/qamc_contextual_match_v2_20261112/paired_behavior_icl_v1/READOUT.md`) already tests a close version with real complete archive drafts and equal examples, as well as source-level separation. On 20 shared tasks the regular and grouped presentations both score 55/109. On 11 only-B tasks grouped is 37/69 versus 39/69. The 24 assigned tasks had four delivery failures on the grouped arm. The range on the full only-B allocation is −4 to 0 positions. All original judgments remain valid as archived measurements, with the documented individual disputes.
+
+That study paired instances with different observed histories and did not include equal behavioral explanations or a full C stratum, so it does not settle every form of decision demonstration. Repeating the same full responses with different headings has no case-level evidence of sufficient headroom. Consider demonstrative input again only upon identifying actual same-evidence case pairs with a distinct treatment and source-separated potential to recover legal behavior. The current stage tests the unified policy on the original three benchmarks.
+
+[Input audit](INPUT_AUDIT.json) · [Frozen comparison](PROTOCOL.md) · [Predeclared action checks](BEHAVIOR_CHECK.md)
