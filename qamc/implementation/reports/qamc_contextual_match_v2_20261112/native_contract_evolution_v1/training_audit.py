@@ -1,5 +1,6 @@
-"""Compare settled training cells with their exact seed. Never read promotion outcomes."""
+"""Compare settled search cells with their exact seed. Never read promotion outcomes."""
 
+import argparse
 from collections import Counter, defaultdict
 import json
 
@@ -27,18 +28,20 @@ def persist_delta(base, candidate, track):
             for judge in ("GPT", "Qwen")}
 
 
-def audit():
+def audit(split):
+    if split not in ("train", "frontier"):
+        raise ValueError("audit only supports exposed search partitions")
     frozen = read(PRIVATE / "FROZEN.json")
-    train = {card["uid"]: card for card in frozen["splits"]["train"]}
+    cards = {card["uid"]: card for card in frozen["splits"][split]}
     baseline = {row["uid"]: row for path in (PRIVATE / "BASE" / "cells").glob("*/*.json")
-                for row in [read(path)] if row["uid"] in train}
+                for row in [read(path)] if row["uid"] in cards}
     totals = defaultdict(Counter)
     for mode in ("TRACE", "SCORE"):
         for path in sorted((PRIVATE / mode / "cells").glob("*/*.json")):
             row = read(path)
-            if row["uid"] not in train:
+            if row["uid"] not in cards:
                 continue
-            card = train[row["uid"]]
+            card = cards[row["uid"]]
             base = baseline[row["uid"]]
             domain, stratum = card["domain"], card["stratum"]
             cell = totals[mode, path.parent.name[:12], domain, stratum]
@@ -63,4 +66,6 @@ def audit():
 
 
 if __name__ == "__main__":
-    print(json.dumps(audit(), sort_keys=True, indent=2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--split", choices=("train", "frontier"), default="train")
+    print(json.dumps(audit(parser.parse_args().split), sort_keys=True, indent=2))
