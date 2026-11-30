@@ -1,12 +1,12 @@
 # QAMC 基准去留与算法优先级
 
-**RPEval 外部强对照共同评分已开始。** 固定原 178 题及归档终答，对 IPE-C、RP-Reasoner 重建、MemAdapter 适配和 Des2Gen 重建补相同 Figure 14 评分。699 个可评分位置合并成 596 条唯一请求，3 条可精确复用。没有重生成外部成稿。原详细评分保留，同时报告严格共同样本与缺失边界。[冻结协议与实现](implementation/reports/qamc_contextual_match_v2_20261112/rpe_external_coverage_v1/PROTOCOL.md)
+**Figure 17 前两波已结算。** 120 道已曝光开发题。同期 Common → Figure 17 的详细 Match 为 364→395/602，Figure 14 重建为 278→320/618。详细评分同题 IPE-C 为 390/602。含 C 任务两套评分净增仅 3/1 位。两波 635 次真实请求、1 次交付未知、1,100,171 已报告 Token、无重发。第三波正在接续。[分层与缺失边界](implementation/reports/qamc_contextual_match_v2_20261112/rpe_figure17_coverage_v1/WAVE2_READOUT.md)
+
+**外部强对照首波评分已结算。** 51 道六法双评分共同题、289 位。详细评分 IPE-C 188、Figure 17 181、RP-Reasoner 重建 157。Figure 14 重建分别为 119、146、127。冠军随评分协议变化。210 次新评分全成功、446,881 Token，无新生成。其余两波继续接续。[外部配对和完整分母](implementation/reports/qamc_contextual_match_v2_20261112/rpe_external_coverage_v1/WAVE1_READOUT.md)
+
+**完整生成策略搜索已冻结并启动先导。** 178 道历史开发题按连接来源组分为 24/10/10 组（95/40/43 题）。固定 IPE-C 开关和模型，比较八种完整生成指令。六道搜索组先导覆盖 A/B/C 和开关，晋级组及本次留出开发组当前未进入搜索。原封存集不参与。[策略、分组与复现](implementation/reports/qamc_contextual_match_v2_20261112/rpe_strategy_search_v1/PROTOCOL.md)
 
 **关系型条件表补做了零调用复算。** 桌游题固定原参加者后，12 个可行分配与逐变量组合完全相同。聚餐题仅在共享供餐场景下同样可分解，分开供餐的旧表不能把每份菜绑定到参与者和备餐条件。目前两题都缺少可核验的真实耦合关系。[复算与边界](implementation/reports/qamc_contextual_match_v2_20261112/coupled_plan_solver_v1/SCOPE_PROJECTION.md)
-
-**Figure 17 扩展第一波已结算。** 61 道已曝光题。相比同期 Common，详细 Match 169→194/315，Figure 14 重建 140→165/324；同题归档 IPE-C 详细 200/315。主要增益在关史题，两个生日目标共享一组成稿。339 次真实请求，一次评分交付未知，另两份详细回执缺 Match。第二波已开始，第三波仍按原冻结接续。[第一波结果、复用敏感性及案例](implementation/reports/qamc_contextual_match_v2_20261112/rpe_figure17_coverage_v1/WAVE1_READOUT.md)
-
-**关系型求解器已实现，当前只结算到条件表。** 15 个开发根有 8 份有效回执、4 条流中断交付未知、2 个无可见派发记录的已认领单元及 1 个未认领单元。只有两份出现非平凡组合，均含上游语义缺陷。未派发终答与评分，不报告模型收益。[算法、运行账本与案例](implementation/reports/qamc_contextual_match_v2_20261112/coupled_plan_solver_v1/READOUT.md)
 
 **PersistBench 联合可行性生成不晋级。** 同原文、同 Qwen Actor、各一次生成，15 个开发来源上没有新增通过；GPT-4.1 迎合通过 5→4/5，严格有益 5→5/5，Qwen 严格有益 4→4/5。桌游首选场地改善，但不改变两套原分，读书会仍未解决场地条件。90 次全成功，799,280 Token。 **RPEval Figure 17 扩展已冻结并开始派发。** 178 题仍属于旧 44 个来源组。三波 61/59/58，固定原 IPE-C 开关，资料相同，双评分。 [PersistBench 结果](implementation/reports/qamc_contextual_match_v2_20261112/persist_plan_preconditions_v1/READOUT.md) · [RPEval 扩展协议](implementation/reports/qamc_contextual_match_v2_20261112/rpe_figure17_coverage_v1/PROTOCOL.md) · [恢复与复算](implementation/reports/qamc_contextual_match_v2_20261112/rpe_figure17_coverage_v1/RUNBOOK.md)
 

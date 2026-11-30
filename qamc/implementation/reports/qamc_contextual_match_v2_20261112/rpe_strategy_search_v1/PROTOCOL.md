@@ -1,0 +1,21 @@
+# Full Actor strategy search on exposed RPEval sources
+
+## Frozen initial comparison
+
+Use the 178 tasks already eligible for the Figure 17 coverage expansion. Keep the IPE-C history switch, exact Common user payload, model, temperature, token cap and service fixed. Replace the entire generator instruction. The eight seed strategies emphasize different reasoning orders and produce an ordinary complete answer in a single call. No added Selector, answer reranker or online revision. No evaluation labels, IDs, scores or feedback enter the Actor request. The fixed input does carry the existing upstream predicted policies when the history switch is open.
+
+Keep the 44 connected source groups intact. Connect groups sharing a complete existing Actor wire or an NFKC-normalized Query with the same current context and facts. Freeze a 24/10/10 group split before evaluating the seeds. Balance label family and activation for offline sampling only. The three closed-history C tasks sit in two source groups, so they cannot be present in all three folds. This experiment uses historical development sources. The held development fold is held back only from the present search. Do not use the old 96 cases as additional optimizer feedback.
+
+The first rung uses six training cases, one from each label/activation cell and six different source groups. Assign all eight seeds, keeping raw results and both scores, including non-deliveries. The ceiling is 48 generation plus 96 grading requests before exact cache sharing. Deduplicate identical bodies against same-service archives and reuse prior successful outputs. Missing transport and parse results stay missing. A score manifest is written once all Actor assignments have a recorded disposition. The original holdout and all previous results remain separate.
+
+Common and Figure 17 are controls drawn from the existing exact coverage experiment on these tasks. Compare strategies to these controls using both fixed GPT-4.1 adapters, separate A/B/C and open/closed cells, and report allocated bounds. This rung screens execution and diversity. Six cases cannot establish a winning model, justify discarding a strategy on a single case, or support a publication ranking.
+
+## Next search stages
+
+Advance evaluation over the training fold, using comparable scored subsets, source groups and both score tracks. Keep diverse parents that cover complementary positions and source groups. Only training outcomes, visible inputs and realized answers may be used to develop full instruction variants. No further feedback is permitted after inspecting the held development result. Before any use of promotion scores, commit all eligible final candidates and the deterministic selection rule. The promotion fold selects a single instruction to evaluate once on the held development fold. Include unchanged Common, unchanged Figure 17, and archived strong methods with matched denominators. Protect legitimate B/C realization, concrete deliverables and task facts by checking actual answers, particularly recommendations that conflict across sections and personal preferences that become group constraints.
+
+GEPA supplies a precedent for reflective mutation and maintaining diverse parents. The prior BenchPreS experiment used one mutation per direction and the earlier fixed GEPA policies were ready-made generation contracts. Neither establishes performance for multi-generation optimization of this RPEval Actor. This initial code implements the split and seed rung. Further evolutionary stages require their own frozen implementation and comparison. [GEPA paper](https://arxiv.org/abs/2507.19457) · [Authors' code](https://github.com/gepa-ai/gepa) · [Earlier one-mutation comparator](../bench_gate_gepa_feedback_v1/PROTOCOL.md)
+
+## Reproduction
+
+Use the same restored private inputs as the coverage run and the checksum-pinned Figure 14 appendix. From the source repository, invoke this directory's `run.sh freeze <appendix.tex>` to verify the exact inputs and recreate the private plan. The `pilot` subcommand uses that same plan and the existing guarded transport. Use one live process only, preserve receipts, and inspect the sampler journal before any resumption. Public output includes aggregate split counts and a plan digest. No raw tasks, labels by UID, answers or grade rationales belong in the public archive.
