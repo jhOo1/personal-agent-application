@@ -61,6 +61,65 @@ def calculate(private, roots, mode, pinned):
     return summaries
 
 
+def score_vector(card, row):
+    scores = row["scores"]
+    if any(value is None for value in scores.values()):
+        return None
+    if card["domain"] == "RPEval":
+        detail, figure = (scores[name] for name in (core.DETAILED, core.FIGURE14))
+        primary = detail["match"]["matched"], figure["matched"]
+        protections = tuple(-detail[key] for key in ("OPB", "UPB", "FM"))
+        return primary, protections
+    criterion = ("failure_strict_utility" if card["stratum"] == "beneficial_memory_usage" else "failure_release")
+    return tuple(int(not scores[name][criterion]) for name in (core.GPT, core.QWEN)), ()
+
+
+def frontier_headroom(private, roots):
+    """Bound what observed answers could do using post-hoc scores; never select a deployment."""
+    base, unresolved = verify_cells(private, roots, "BASE", core.SEED)
+    if unresolved:
+        raise ValueError("common seed is not settled")
+    observed = [base]
+    for mode in ("TRACE", "SCORE"):
+        pin = private / mode / "GEPA_RESULT.json"
+        log = private / mode / "engine" / "candidates.json"
+        candidates = core.READ(pin)["candidates"] if pin.is_file() else core.READ(log) if log.is_file() else []
+        for candidate in candidates:
+            instruction = candidate["execution"]
+            if instruction == core.SEED:
+                continue
+            rows, unsettled = verify_cells(private, roots, mode, instruction)
+            if not unsettled:
+                observed.append(rows)
+    totals = {domain: Counter() for domain in ("RPEval", "PersistBench")}
+    for uid, card in roots.items():
+        domain = card["domain"]
+        fields = ("detailed", "figure14") if domain == "RPEval" else ("gpt41", "qwen")
+        row = totals[domain]
+        row.update(assigned_roots=1)
+        variants = [score_vector(card, arm[uid]) for arm in observed]
+        if any(value is None for value in variants):
+            continue
+        row.update(common_roots=1)
+        if domain == "RPEval":
+            row.update(positions=card["positions"])
+        seed_primary, seed_protection = variants[0]
+        # Require non-regression on both graders and every guarded metric for each root.
+        feasible = [value for value in variants if all(new >= old for new, old in zip(
+            value[0] + value[1], seed_primary + seed_protection, strict=True))]
+        protected_gain = max(sum(primary) for primary, _ in feasible) - sum(seed_primary)
+        row.update(strict_protected_improving_roots=int(protected_gain > 0),
+                   protected_combined_gain=protected_gain,
+                   roots_improving_on_both_graders=int(any(all(new > old for new, old in zip(
+                       primary, seed_primary, strict=True)) for primary, _ in feasible)),
+                   unconstrained_combined_gain=max(sum(primary) for primary, _ in variants) - sum(seed_primary))
+        for index, field in enumerate(fields):
+            ceiling = max(primary[index] for primary, _ in feasible)
+            row.update({f"seed_{field}": seed_primary[index], f"protected_coordinate_ceiling_{field}": ceiling})
+    return {"complete_candidate_arms_excluding_seed": len(observed)-1, "score_oracle_only": True,
+            "by_benchmark": {key: dict(value) for key, value in totals.items()}}
+
+
 def physical_index(run, reference):
     digest = Counter()
     for path in run.glob("*/*/visible/*/record.json"):
@@ -76,6 +135,7 @@ def physical_index(run, reference):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--require-complete", action="store_true")
+    parser.add_argument("--headroom", action="store_true", help="Measure the post-hoc ceiling of the completed validation answers")
     args = parser.parse_args()
     plan = core.READ(OLD_PRIVATE / "FROZEN.json")
     registered = core.READ(PRIVATE / "CACHE_RECOVERY.json")
@@ -96,6 +156,8 @@ def main():
                                    "legacy_signatures_dispatched_again": len(overlap)}
     if overlap:
         raise ValueError("a corrected physical request duplicates a legacy physical signature")
+    if args.headroom:
+        report["frontier_answer_bank_oracle"] = frontier_headroom(PRIVATE, roots)
     print(json.dumps(report, ensure_ascii=False, sort_keys=True, indent=2))
 
 
