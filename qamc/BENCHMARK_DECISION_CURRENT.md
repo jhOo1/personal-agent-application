@@ -1,5 +1,7 @@
 # QAMC 基准去留与算法优先级
 
+**RPEval 96 道外部双评分对照已结算。** 五法共同88题467位。IPE-C / RP / MemAdapter / Des2Gen 在详细评分为323 / 285 / 213 / 232，在 Figure 14 重建评分为192 / 205 / 192 / 196。两协议未支持同一领先策略。190次评分、零新生成、485,336 Token。新一轮从已冻结的12个独立来源比较共同候选下的 R0、R1、F1。新策略仍待实测。[结算报告](implementation/reports/qamc_contextual_match_v2_20261112/rpe_external_dual_grade_v1/READOUT.md) · [在途实验协议](implementation/reports/qamc_contextual_match_v2_20261112/scoped_choice_supply_v1/PROTOCOL.md)
+
 **合法条件的焦点曝光对照已结算。** RPEval 海鲜题只撤一条原文及其策略，共同与 Figure 17 在两个判分下均 2/6→3/6，但有史案仍推荐鱼虾。PersistBench 庆祝晚餐中，仅恢复主人或宾客条件分别得到鱼类或肉类主菜，两条同时恢复才给出两方均适用的素食共用主菜。GPT-4.1 适配评分为 2/3/3/3，Qwen 两条评分结构无效。两道均为开发诊断，保留原部署。16 次真实请求、81,840 Token、无重发。[报告、冻结与回放](implementation/reports/qamc_contextual_match_v2_20261112/condition_delivery_execution_v1/READOUT.md)
 
 **Flash／Max 同期重复已结算含独立续接。** 52 生成格有 10 份成稿，42 条交付未知。RPEval 海鲜外卖同一 Max 全史相对无史详细 Match 2/6→3/6、Figure 14 2/6→4/6，但 Flash 同题缺失；同期可配对的无史同学聚餐两骨干都为 3/3。续接犬只第三抽的 Max，在 SELECTED 与全史上和 Flash 双裁判均同为 1，原三抽指标仍缺失。继续保留原部署。[最终续接、实答与账本](implementation/reports/qamc_contextual_match_v2_20261112/actor_compute_repeat_v1/CONTINUATION_READOUT.md)

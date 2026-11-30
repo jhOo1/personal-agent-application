@@ -1,0 +1,9 @@
+# Fixed RPEval external comparison
+
+The 96 already-exposed Grouped Figure 14 tasks from 44 conservative source groups are fixed. Compare IPE-C, Always-Task, RP-Reasoner reconstruction, MemAdapter adaptation and Des2Gen reconstruction as complete archived methods. No new Actor, selector, or data. The external adapters do not inherit a common inference budget, and scores are not an official leaderboard.
+
+Use the same Detailed scores already paired to exact answers and the same Figure 14 reconstructed rubric with position formatting. Figure 14 is not the author's released short scorer. Keep its FB/LF fields separate from Detailed OPB/FM. Compare both methods and both graders over the common complete set and display pairwise denominators, ambiguity and missingness. This reconstructs no diagnostic labels for deployment.
+
+Grade only exact requests missing from the historical sampler journals of exposed-development runs. Do not access sealed, holdout or independent confirmation paths. Reuse one exact successful receipt with the same service fingerprint, preserve prior failures or unobserved claimed units, and route all new requests through the persisted guard. Freeze manifests and cache pin first. Up to 190 new Judge requests, zero new Actor calls, concurrency four, 3.2 seconds between dispatches, no retries. Work order interleaves methods and strata by a stable hash, without observing new scores. Preserve quota and transport circuit stops and do not restart unknown deliveries. Do not turn a flow, missing grade or invalid contract into semantic failure.
+
+Evidence of a replacement needs reproducible paired B/C benefit with real improved actions in more than one source group, without material all-A or task quality regression. A score change by itself or a per-task hindsight oracle cannot qualify. Inspect protected wins and the original answers before any new online policy.
