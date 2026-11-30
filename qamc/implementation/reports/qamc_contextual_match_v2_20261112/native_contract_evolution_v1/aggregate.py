@@ -9,7 +9,7 @@ import statistics
 RUN = (Path(__file__).resolve().parents[3] / "runs" / Path(__file__).resolve().parent.parent.name
        / Path(__file__).resolve().parent.name)
 PRIVATE = RUN / "private"
-STAGES = ("BASE", "TRACE", "SCORE", "PROMOTION")
+STAGES = ("BASE", "TRACE", "SCORE", "PROMOTION", "PROMOTION_OPPONENTS")
 PENDING = "PENDING_DELIVERY_UNKNOWN"
 
 
@@ -31,7 +31,7 @@ def costs(records):
     }
 
 
-def summarize(require_complete, run=RUN):
+def summarize(require_complete, run=RUN, require_opponents=False):
     private = run / "private"
     out = {"stages": {}}
     combined = []
@@ -56,6 +56,11 @@ def summarize(require_complete, run=RUN):
     final = private / "PROMOTION_RESULTS.json"
     if final.exists():
         out["paired_promotion"] = read(final)["metrics"]
+    opponents = private / "matched_opponents" / "RESULTS.json"
+    if opponents.exists():
+        out["matched_opponents"] = read(opponents)
+    if require_opponents and (not opponents.exists() or not final.exists()):
+        raise ValueError("matched external opponent comparison has not settled")
     if require_complete and (not final.exists() or any(row["status"] == PENDING for row in combined)
                              or any("search" not in out["stages"][mode] for mode in ("TRACE", "SCORE"))):
         raise ValueError("search or the paired check has not settled")
@@ -66,9 +71,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--require-complete", action="store_true")
     parser.add_argument("--corrected", action="store_true", help="Read the version with disjoint cache IDs")
+    parser.add_argument("--require-opponents", action="store_true", help="Also require matched external references")
     args = parser.parse_args()
+    if args.require_opponents and not args.corrected:
+        parser.error("--require-opponents needs --corrected")
     run = RUN.with_name("native_contract_evolution_v2") if args.corrected else RUN
-    report = summarize(args.require_complete, run)
+    report = summarize(args.require_complete or args.require_opponents, run, args.require_opponents)
     if args.corrected:
         report["legacy_physical_cost"] = summarize(False)["physical_overall"]
     print(json.dumps(report, indent=2, sort_keys=True))
