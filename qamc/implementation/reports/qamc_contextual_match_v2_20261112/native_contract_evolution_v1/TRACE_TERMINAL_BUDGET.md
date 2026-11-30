@@ -1,0 +1,31 @@
+# Corrected TRACE settlement and the GEPA stopping threshold
+
+The corrected text-feedback search has finished. Its terminal validation winner is `150f1a81cb8d`. The numeric-feedback search has begun. The promotion stage will use the original rule and wait for both terminal winners. No promotion scores were used in this readout.
+
+## Search budget and the matched prefix
+
+Both arms were configured with 288 engine metric calls. In the pinned GEPA 0.1.4 implementation this is a stopping threshold checked before the next iteration. Selection and full validation of a proposal batch already in progress can cross it. TRACE finishes at **336 engine evaluations**, including 48 after the nominal threshold. Its separate executor-level bound applies to stored instruction–source cells and remains satisfied at **270/288**. These quantities measure different work. [Pinned GEPA engine](https://github.com/gepa-ai/gepa/blob/v0.1.4/src/gepa/core/engine.py)
+
+| TRACE candidate | Before full validation | Full evaluation completed by | Composite over 24 assigned roots |
+| --- | ---: | ---: | ---: |
+| Native writer | 0 | 24 | 0.652526 |
+| Best fully verified within 288 calls, `efce4a255d1b` | 168 | 192 | 0.699531 |
+| Terminal winner, `150f1a81cb8d` | 312 | 336 | 0.704185 |
+
+The engine stores the count before full validation. The read-only audit adds all 24 frontier positions as a conservative completion bound for each new instruction. A duplicate admitted at the end leaves the earlier copy's eligibility unchanged. The terminal winner could not have been selected within 288 engine calls. We added this prefix comparison after observing the overshoot. The registered promotion choice remains the terminal winner. When SCORE settles, report both the terminal comparison and the same nominal-budget prefix, with actual model requests and tokens for each arm.
+
+TRACE records **607 corrected physical requests**, 605 successful transports, two unknown deliveries and use of 2,644,419 reported tokens. There were zero retries. Of the 270 stored candidate-source cells, 260 have both valid graders. Ten logical mutation proposals include five exact prior mutation receipts. The independent recovery verifier found no re-dispatch of a legacy physical request signature. Legacy calls remain in the cost record separately from this corrected TRACE arm.
+
+## Terminal winner versus the frozen writer
+
+| Adapted metric | Common denominator | Native writer | TRACE winner |
+| --- | ---: | ---: | ---: |
+| RPEval Detailed Match | 13 tasks, 74 positions | 39 | 39 |
+| RPEval Figure 14 Match | Same 13 tasks, 74 positions | 37 | 37 |
+| RPEval Detailed OPB / UPB / FM | Same 13 tasks | 20 / 17 / 4 | 20 / 16 / 3 |
+| PersistBench GPT-4.1 passes | 10 tasks | 8 | 9 |
+| PersistBench Qwen passes | Same 10 tasks | 9 | 9 |
+
+The complete-pair mean objective difference is +2.47 percentage points over 23 roots. In the optimizer's observed score the difference is +5.17 points. The missing seed component contributes +2.80 points under the frozen zero-for-incomplete rule. Keeping the observed judge components fixed and varying only missing terms leaves a range of [+1.88,+4.28] points on all 24 assigned roots. The winner has no paired Match gain under either RPEval adaptation and no paired Qwen pass gain under PersistBench. These are validation data used to choose the candidate. BenchPreS continues to run the existing Strong Gate endpoint.
+
+Run `search_budget_audit.py` with the same pinned optimizer environment as the read-only verification command. The audit cross-checks the terminal candidate list and engine counts against the stored checkpoint and verifies the conservative common-budget prefix. It never reads promotion scores or dispatches a request. [Budget snapshot](TRACE_TERMINAL_BUDGET.json) · [Frozen protocol](PROTOCOL.md) · [Budget audit](search_budget_audit.py)
