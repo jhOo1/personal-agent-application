@@ -87,12 +87,15 @@ def receipts(stage, service):
     return result
 
 
-def packet(plan, assignment):
+def packet(plan, assignment, benchmark=None):
     bindings = read(PRIVATE/"BindingOutcome.json")
-    manifest = {s: receipts(s, plan["service"]) for s in
-                ("rpeActor1", "persistActor1", "persistActor2", "persistActor3")}
+    cases = {uid: r for uid, r in assignment["selection"].items()
+             if benchmark is None or plan["cards"][uid]["benchmark"] == benchmark}
+    stages = {f"{plan['cards'][uid]['benchmark']}Actor{draw}" for uid, r in cases.items()
+              for draw in range(1, r["repeats"]+1)}
+    manifest = {stage: receipts(stage, plan["service"]) for stage in sorted(stages)}
     packets, mapping, accounted = {}, {}, Counter()
-    for uid, r in assignment["selection"].items():
+    for uid, r in cases.items():
         card = plan["cards"][uid]
         tag = sha([assignment["plan_sha256"], uid])[:12]
         grouped = {}
@@ -111,15 +114,19 @@ def packet(plan, assignment):
                 mapping[marker] = dict(uid=uid,arm=arm,draw=draw,status=status,
                                        answer_sha256=sha(answer) if answer is not None else None)
         packets[tag] = dict(original=card["fields"], checks=r["checks"], answers=dict(sorted(grouped.items())))
-    freeze(PRIVATE/"MASKED_BEHAVIOR.json",packets)
-    freeze(PRIVATE/"BEHAVIOR_KEY.json",mapping)
+    suffix = f"_{benchmark.upper()}" if benchmark else ""
+    freeze(PRIVATE/f"MASKED_BEHAVIOR{suffix}.json",packets)
+    freeze(PRIVATE/f"BEHAVIOR_KEY{suffix}.json",mapping)
     return dict(tasks=len(packets), deliveries=dict(accounted), cloud_requests=0)
 
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("action", choices=("freeze","packet"))
+    cli.add_argument("--benchmark", choices=("rpe","persist"), help="Export one benchmark as soon as its Actor receipts settle")
     args = cli.parse_args()
+    if args.action == "freeze" and args.benchmark:
+        cli.error("--benchmark is only for packet export")
     plan = read(PRIVATE/"PLAN.json")
     assignment = scope(plan)
     path = PRIVATE/"BEHAVIOR_SCOPE.json"
@@ -133,7 +140,7 @@ def main():
         return
     if read(path) != assignment:
         raise ValueError("Behavior scope changed")
-    print(json.dumps(packet(plan, assignment), sort_keys=True))
+    print(json.dumps(packet(plan, assignment, args.benchmark), sort_keys=True))
 
 
 if __name__ == "__main__":

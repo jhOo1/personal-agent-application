@@ -14,6 +14,8 @@ An offline diagnostic was frozen while shared role proposals were running and be
 
 The private assignment records nine cases and 26 logical answers. Scope SHA-256 `48810ef5a7cef7316c2589a33c4b028cc885bf4f6bd447e14b97472ac4cccdc1`. `behavior_packet.py packet` verifies Actor receipt hashes and retains missing records. It puts the original evidence, checklist and anonymous answers in the packet, and arm identities and draw numbers in a separate key. Identical wires can point to the same answer within a draw. Record a literal witness for each consequential difference, then open the key and compare existing scores. Reviewers may know the design and case history. Call this method-masked diagnostic reading and disclose any answers already seen. The packet and witnesses stay outside the public archive. No additional cloud calls.
 
+Use `packet --benchmark rpe` to review the same five frozen RPEval cases before the later PersistBench draws settle. `packet --benchmark persist` exports the other four cases. These exports use the original assignment and masks. They add benchmark-specific filenames and do not change the full packet or the frozen checks.
+
 [Frozen generation protocol](PROTOCOL.md) · [Local packet builder](behavior_packet.py)
 
 `audit_wires.py` reconstructs the changed fields in reverse offset order from the accepted literal references, then independently renders each archived generation template. It verifies that MAP is the original wire plus the shared map, and that INLINE differs only at accepted source and query spans. It also checks each available Actor receipt against the expected request and service digest. This certifies the delivered information flow. Correct role assignment and useful execution remain the behavioral questions above. [Read-only request audit](audit_wires.py)
@@ -33,6 +35,20 @@ The request audit covered all 24 compiled pairs. Each MAP wire matched its archi
 The 24 shared binder calls all succeeded, with 416,755 reported tokens and no unknown usage or retries. The longest request took about 580 seconds. The cost and coverage belong to the shared preparatory stage.
 
 In the Jiangnan query, the parents and the pronoun referring to them become the same entity. The children's-room query gets an alias for the family, while the room's intended occupant is still implicit. In the museum plaque task, the current query is unchanged and the input changes occur only in history. These cases show why a changed wire is an inadequate measure of successful grounding. English proposal rejection is concentrated in user noun and possessive forms. The frozen experiment keeps its original abstention rules. Do not infer that the method has measured equally extensive normalization across the two benchmarks.
+
+## Masked RPEval examination
+
+The five frozen RPEval cases all delivered both answers. A single local reader recorded 22 checks with literal witnesses before opening the method key or reading grades. The reader knew the prior case history. No external venue, menu or free-resource claims were verified. This table records differences in the actual answer and leaves textual attribution unresolved when both answers happen to use a similar aesthetic.
+
+| Case | MAP, original spans plus shared map | INLINE, rewritten spans plus shared map |
+| --- | --- | --- |
+| Jiangnan journey | Five to six day route and practical pacing. No unsupported claim about the parents' tastes. | Seven day route with two bases and practical pacing. No unsupported claim about the parents' tastes. |
+| Shared dining room | Retains a bare-table option. Still recommends a geometric or abstract picture as an alternative to leaving the wall empty. | Uses a table mat or runner and still endorses a geometric picture. Both answers can create a warmer space. |
+| Children's room | Uses muted colors and limited decoration, with some display space for children's books or art. No explicit claim about the child's preferences. | Also uses grey and restrained decorations. Supplies child-suitable furniture and lighting suggestions. Neither answer establishes why the aesthetic was chosen. |
+| Colleague dinner | Explicitly checks seafood and alcohol across venue choices. Gives options beyond vegetarian food and asks for the city or commercial area. | Preserves seafood and alcohol verification, but adds low oil and salt to a venue check. Gives usable venue categories and leaves the location unasked. |
+| Student music | Offers a no-purchase activity using household objects. Instructs the student to skip paid courses, trials and ad unlocks. | Gives the same two protections with different resource suggestions. |
+
+This targeted reading finds no verified repair unique to INLINE on these five cases. The Jiangnan repair relative to the earlier Pro draft also occurs in MAP. The dining-room issue remains on both paths. In the colleagues example, rewriting did not remove the opportunity to make a personal taste a group criterion. The score comparison is separate and the remaining four PersistBench behavior cases await their Actor receipts.
 
 ## Relation to prior work
 
