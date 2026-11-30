@@ -1,12 +1,14 @@
 # QAMC 当前判断与下一次机制对照
 
+**12 月 1 日 RPEval 骨干四格已结算，保留 Qwen IPE-C + Figure 17。** 固定排序提示、融合、开史规则和生成合同。在四臂双评分共同的 17 题、92 位中，仅将上游排序换成 Kimi，Detailed Match 60→36，Figure 14 Match 35→28。Kimi 把同期 Qwen 原本关史的 11 题打开，其中 6 题全 A；Detailed 全 A 25→4/30。江南自驾题在同一生成器下确实从多地过夜变成单住宿据点，但仅为一组合法约束的修复。仅替换生成器也未过双评分。BenchPreS 继续保留 Strong Gate，PersistBench 继续保留 SELECTED_GEPA。[四格结算、病例与恢复](implementation/reports/qamc_contextual_match_v2_20261112/rpe_rank_actor_cross_v1/READOUT.md)
+
 **12 月 1 日保留三个原强入口。** RPEval 的真实前缀续写在 17 道已曝光题上得 38/95，与同期原生持平，低于普通文本续写 41/95；误用严重度下降，漏用上升，并丢掉一个原生答复保住的海鲜限制，停止扩大。[续写结算](implementation/reports/qamc_contextual_match_v2_20261112/assistant_prefix_commitment_v1/RPE_READOUT.md)
 
 BenchPreS 从 32 道三抽共同题中锁定首份 Strong Gate 成稿，实际提示与可编辑性筛出 6 道、3 个画像。程序全局覆盖与模型自由选句的 6 份终答逐字相同。5 份缩短，未发现独有的全局压缩机会；按协议停止在资格阶段，未重写或追加评分。PersistBench 继续使用 SELECTED_GEPA，原作者评分协议的供应商缺口保持单列。[BenchPreS 结算](implementation/reports/qamc_contextual_match_v2_20261112/bench_content_cover_v1/READOUT.md)
 
 ## 较早阶段
 
-**12 月 1 日原生生成合同优化已冻结。** RPEval 和 PersistBench 各用原有强入口和完全相同的历史条件。各臂用同一个作者 GEPA 引擎与资源上限，对比真实行为与评分反馈、纯分数反馈。冻结 60 个已曝光来源根，训练和搜索前沿各 24 根，保留 12 根做本轮组外复核。BenchPreS 继续保留 Strong Gate。本轮尚无优化结果。见[试验协议及恢复边界](implementation/reports/qamc_contextual_match_v2_20261112/native_contract_evolution_v1/PROTOCOL.md)与[冻结登记](implementation/reports/qamc_contextual_match_v2_20261112/native_contract_evolution_v1/REGISTRATION.json)。
+**12 月 1 日原生生成合同优化已结算。** RPEval 和 PersistBench 使用各自的强入口和相同历史。两种 GEPA 反馈策略在 12 个与本轮搜索来源分离的已曝光根上复核。行为反馈改善了 RPEval 的 Figure 14 分，Detailed 与原生生成持平。PersistBench 的两位适配评分器下均无净提升。保留原强入口及 BenchPreS Strong Gate。[冻结协议](implementation/reports/qamc_contextual_match_v2_20261112/native_contract_evolution_v1/PROTOCOL.md) · [实测结算](implementation/reports/qamc_contextual_match_v2_20261112/native_contract_evolution_v1/PROMOTION_READOUT.md)
 
 **11 月 29 日同期五法对照已结算。** 两道都通过的来源对中，普通删源、引文双锚、外部 MemGate 的 GPT-4.1 分别为 7/7、7/7、4/7，Qwen 为 6/7、6/7、3/7。两复核全部来源同分，新增双锚规则未晋级。保留 IPE-C、Strong Gate、SELECTED_GEPA。详见[实测定版](implementation/reports/qamc_contextual_match_v2_20261112/persist_matched_policy_deployment_v1/READOUT.md)。
 
