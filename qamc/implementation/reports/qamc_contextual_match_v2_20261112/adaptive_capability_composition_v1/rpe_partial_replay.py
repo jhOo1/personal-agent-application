@@ -10,7 +10,7 @@ from qamc.common import sha
 from trial_reassembly import grading
 
 
-def replay():
+def read_partial():
     PROBE.RUN, PROBE.OUT, ENGINE.OUT, ENGINE.CAP = RUN, PRIVATE, PRIVATE, CAP
     plan = json.loads((PRIVATE / "FROZEN.json").read_text())
     ledger = []
@@ -48,11 +48,16 @@ def replay():
     grading(rpe, stage)
     rpe_plan = {"rows": [r for r in plan["rows"] if r["domain"] == "RPEval"]}
     result = {"rows": rpe, "ledger": ledger, "decisions": decisions}
+    return rpe_plan, result
+
+
+def replay():
+    rpe_plan, result = read_partial()
     bridge = summary(rpe_plan, result)["groups"]
     diagnostics = diagnose(rpe_plan, result)
     external = compare_archive(rpe_plan, reference_scores(rpe_plan), result)
     return {"scope": "RPEval interim only", "model_requests": 0,
-            "counts_from_saved_receipts": Counter(r["unit"]["stage"] for r in ledger),
+            "counts_from_saved_receipts": Counter(r["unit"]["stage"] for r in result["ledger"]),
             "groups": bridge, "diagnostics": diagnostics["groups"], "archive": external}
 
 

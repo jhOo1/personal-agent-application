@@ -14,4 +14,5 @@ if [[ ${1:-} == archive ]]; then entry=compare_archive.py; shift; fi
 if [[ ${1:-} == inputs ]]; then entry=audit_packets.py; shift; fi
 if [[ ${1:-} == diagnostics ]]; then entry=paired_diagnostics.py; shift; fi
 if [[ ${1:-} == rpe-partial ]]; then entry=rpe_partial_replay.py; shift; fi
+if [[ ${1:-} == activation-audit ]]; then entry=history_activation_audit.py; shift; fi
 exec "${QAMC_PYTHON:-../qamc/.venv/bin/python}" "$here/$entry" "$@"
