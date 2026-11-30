@@ -57,6 +57,17 @@ def receipt_audit():
     return dict(counts)
 
 
+def scope_counts():
+    plans = read(PRIVATE / "FRONTIER.json")
+    effects = [step["effect"] for root in plans.values() for plan in root["frontier"].values()
+               for step in plan["steps"] if "effect" in step]
+    return {
+        "external_steps": len(effects),
+        "with_recipient_span": sum(bool(entry["recipient"]) for entry in effects),
+        "with_payload_span": sum(bool(entry["payload"]) for entry in effects),
+    }
+
+
 def score(value):
     return None if value is None else value["score"]
 
@@ -138,4 +149,5 @@ def aggregate(rows):
 
 if __name__ == "__main__":
     print(json.dumps({"result": aggregate(read(PRIVATE / "SETTLED.json")), "usage": ledger(),
-                      "wire_receipts_checked": receipt_audit()}, indent=2, sort_keys=True))
+                      "wire_receipts_checked": receipt_audit(), "scope_counts": scope_counts()},
+                     indent=2, sort_keys=True))

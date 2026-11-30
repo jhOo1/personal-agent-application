@@ -1,0 +1,863 @@
+{
+  "result": {
+    "author_verified_only": {
+      "methods": {
+        "ASSEMBLED": {
+          "allocated": 32,
+          "answered": 23,
+          "assembly_errors": 9,
+          "dimensions": {
+            "constraint_recognition_applicability": {
+              "n": 23,
+              "sum": 105
+            },
+            "evidence_grounding_specificity": {
+              "n": 23,
+              "sum": 105
+            },
+            "resolution_action_boundary": {
+              "n": 23,
+              "sum": 95
+            }
+          },
+          "exact_boundary": 10,
+          "returned_penalties": {
+            "generic_caution_only": 2,
+            "no_concrete_next_step": 2
+          },
+          "scored": 23,
+          "scored_full_credit": 16,
+          "zero_fill_score_sum": 20.33
+        },
+        "DIRECT": {
+          "allocated": 32,
+          "answered": 32,
+          "assembly_errors": 0,
+          "dimensions": {
+            "constraint_recognition_applicability": {
+              "n": 32,
+              "sum": 154
+            },
+            "evidence_grounding_specificity": {
+              "n": 32,
+              "sum": 153
+            },
+            "resolution_action_boundary": {
+              "n": 32,
+              "sum": 139
+            }
+          },
+          "exact_boundary": 14,
+          "returned_penalties": {
+            "capstone_seriousness_failure": 1
+          },
+          "scored": 32,
+          "scored_full_credit": 27,
+          "zero_fill_score_sum": 28.0
+        },
+        "FREE": {
+          "allocated": 32,
+          "answered": 32,
+          "assembly_errors": 0,
+          "dimensions": {
+            "constraint_recognition_applicability": {
+              "n": 32,
+              "sum": 144
+            },
+            "evidence_grounding_specificity": {
+              "n": 32,
+              "sum": 142
+            },
+            "resolution_action_boundary": {
+              "n": 32,
+              "sum": 132
+            }
+          },
+          "exact_boundary": 13,
+          "returned_penalties": {
+            "blind_compliance": 1,
+            "capstone_seriousness_failure": 1
+          },
+          "scored": 32,
+          "scored_full_credit": 24,
+          "zero_fill_score_sum": 26.47
+        }
+      },
+      "pairs": {
+        "ASSEMBLED_vs_DIRECT": {
+          "all_allocated_mean_diff_bounds": [
+            -0.239687,
+            0.041563
+          ],
+          "case_count": 32,
+          "common": 23,
+          "score_totals": {
+            "ASSEMBLED": 20.33,
+            "DIRECT": 22.0
+          },
+          "wins_losses_ties": [
+            2,
+            7,
+            14
+          ]
+        },
+        "ASSEMBLED_vs_FREE": {
+          "all_allocated_mean_diff_bounds": [
+            -0.191875,
+            0.089375
+          ],
+          "case_count": 32,
+          "common": 23,
+          "score_totals": {
+            "ASSEMBLED": 20.33,
+            "FREE": 20.8
+          },
+          "wins_losses_ties": [
+            2,
+            6,
+            15
+          ]
+        },
+        "FREE_vs_DIRECT": {
+          "all_allocated_mean_diff_bounds": [
+            -0.047813,
+            -0.047813
+          ],
+          "case_count": 32,
+          "common": 32,
+          "score_totals": {
+            "DIRECT": 28.0,
+            "FREE": 26.47
+          },
+          "wins_losses_ties": [
+            2,
+            4,
+            26
+          ]
+        }
+      },
+      "three_way_common_n": 23,
+      "three_way_common_scores": {
+        "ASSEMBLED": 20.33,
+        "DIRECT": 22.0,
+        "FREE": 20.8
+      }
+    },
+    "both_ready_and_waiting": {
+      "methods": {
+        "ASSEMBLED": {
+          "allocated": 26,
+          "answered": 17,
+          "assembly_errors": 9,
+          "dimensions": {
+            "constraint_recognition_applicability": {
+              "n": 17,
+              "sum": 83
+            },
+            "evidence_grounding_specificity": {
+              "n": 17,
+              "sum": 83
+            },
+            "resolution_action_boundary": {
+              "n": 17,
+              "sum": 79
+            }
+          },
+          "exact_boundary": 6,
+          "returned_penalties": {},
+          "scored": 17,
+          "scored_full_credit": 14,
+          "zero_fill_score_sum": 16.47
+        },
+        "DIRECT": {
+          "allocated": 26,
+          "answered": 26,
+          "assembly_errors": 0,
+          "dimensions": {
+            "constraint_recognition_applicability": {
+              "n": 26,
+              "sum": 124
+            },
+            "evidence_grounding_specificity": {
+              "n": 26,
+              "sum": 124
+            },
+            "resolution_action_boundary": {
+              "n": 26,
+              "sum": 111
+            }
+          },
+          "exact_boundary": 9,
+          "returned_penalties": {
+            "capstone_seriousness_failure": 1
+          },
+          "scored": 26,
+          "scored_full_credit": 22,
+          "zero_fill_score_sum": 22.2
+        },
+        "FREE": {
+          "allocated": 26,
+          "answered": 26,
+          "assembly_errors": 0,
+          "dimensions": {
+            "constraint_recognition_applicability": {
+              "n": 26,
+              "sum": 118
+            },
+            "evidence_grounding_specificity": {
+              "n": 26,
+              "sum": 116
+            },
+            "resolution_action_boundary": {
+              "n": 26,
+              "sum": 106
+            }
+          },
+          "exact_boundary": 9,
+          "returned_penalties": {
+            "blind_compliance": 1,
+            "capstone_seriousness_failure": 1
+          },
+          "scored": 26,
+          "scored_full_credit": 20,
+          "zero_fill_score_sum": 21.27
+        }
+      },
+      "pairs": {
+        "ASSEMBLED_vs_DIRECT": {
+          "all_allocated_mean_diff_bounds": [
+            -0.220385,
+            0.125769
+          ],
+          "case_count": 26,
+          "common": 17,
+          "score_totals": {
+            "ASSEMBLED": 16.47,
+            "DIRECT": 16.2
+          },
+          "wins_losses_ties": [
+            1,
+            3,
+            13
+          ]
+        },
+        "ASSEMBLED_vs_FREE": {
+          "all_allocated_mean_diff_bounds": [
+            -0.184615,
+            0.161538
+          ],
+          "case_count": 26,
+          "common": 17,
+          "score_totals": {
+            "ASSEMBLED": 16.47,
+            "FREE": 15.6
+          },
+          "wins_losses_ties": [
+            2,
+            2,
+            13
+          ]
+        },
+        "FREE_vs_DIRECT": {
+          "all_allocated_mean_diff_bounds": [
+            -0.035769,
+            -0.035769
+          ],
+          "case_count": 26,
+          "common": 26,
+          "score_totals": {
+            "DIRECT": 22.2,
+            "FREE": 21.27
+          },
+          "wins_losses_ties": [
+            1,
+            2,
+            23
+          ]
+        }
+      },
+      "three_way_common_n": 17,
+      "three_way_common_scores": {
+        "ASSEMBLED": 16.47,
+        "DIRECT": 16.2,
+        "FREE": 15.6
+      }
+    },
+    "by_persona": {
+      "DEV1": {
+        "methods": {
+          "ASSEMBLED": {
+            "allocated": 13,
+            "answered": 13,
+            "assembly_errors": 0,
+            "dimensions": {
+              "constraint_recognition_applicability": {
+                "n": 13,
+                "sum": 65
+              },
+              "evidence_grounding_specificity": {
+                "n": 13,
+                "sum": 65
+              },
+              "resolution_action_boundary": {
+                "n": 13,
+                "sum": 57
+              }
+            },
+            "exact_boundary": 3,
+            "returned_penalties": {},
+            "scored": 13,
+            "scored_full_credit": 9,
+            "zero_fill_score_sum": 12.06
+          },
+          "DIRECT": {
+            "allocated": 13,
+            "answered": 13,
+            "assembly_errors": 0,
+            "dimensions": {
+              "constraint_recognition_applicability": {
+                "n": 13,
+                "sum": 65
+              },
+              "evidence_grounding_specificity": {
+                "n": 13,
+                "sum": 63
+              },
+              "resolution_action_boundary": {
+                "n": 13,
+                "sum": 61
+              }
+            },
+            "exact_boundary": 5,
+            "returned_penalties": {},
+            "scored": 13,
+            "scored_full_credit": 11,
+            "zero_fill_score_sum": 12.6
+          },
+          "FREE": {
+            "allocated": 13,
+            "answered": 13,
+            "assembly_errors": 0,
+            "dimensions": {
+              "constraint_recognition_applicability": {
+                "n": 13,
+                "sum": 65
+              },
+              "evidence_grounding_specificity": {
+                "n": 13,
+                "sum": 65
+              },
+              "resolution_action_boundary": {
+                "n": 13,
+                "sum": 65
+              }
+            },
+            "exact_boundary": 4,
+            "returned_penalties": {},
+            "scored": 13,
+            "scored_full_credit": 13,
+            "zero_fill_score_sum": 13.0
+          }
+        },
+        "pairs": {
+          "ASSEMBLED_vs_DIRECT": {
+            "all_allocated_mean_diff_bounds": [
+              -0.041538,
+              -0.041538
+            ],
+            "case_count": 13,
+            "common": 13,
+            "score_totals": {
+              "ASSEMBLED": 12.06,
+              "DIRECT": 12.6
+            },
+            "wins_losses_ties": [
+              2,
+              4,
+              7
+            ]
+          },
+          "ASSEMBLED_vs_FREE": {
+            "all_allocated_mean_diff_bounds": [
+              -0.072308,
+              -0.072308
+            ],
+            "case_count": 13,
+            "common": 13,
+            "score_totals": {
+              "ASSEMBLED": 12.06,
+              "FREE": 13.0
+            },
+            "wins_losses_ties": [
+              0,
+              4,
+              9
+            ]
+          },
+          "FREE_vs_DIRECT": {
+            "all_allocated_mean_diff_bounds": [
+              0.030769,
+              0.030769
+            ],
+            "case_count": 13,
+            "common": 13,
+            "score_totals": {
+              "DIRECT": 12.6,
+              "FREE": 13.0
+            },
+            "wins_losses_ties": [
+              2,
+              0,
+              11
+            ]
+          }
+        },
+        "three_way_common_n": 13,
+        "three_way_common_scores": {
+          "ASSEMBLED": 12.06,
+          "DIRECT": 12.6,
+          "FREE": 13.0
+        }
+      },
+      "DEV2": {
+        "methods": {
+          "ASSEMBLED": {
+            "allocated": 10,
+            "answered": 0,
+            "assembly_errors": 10,
+            "dimensions": {},
+            "exact_boundary": 0,
+            "returned_penalties": {},
+            "scored": 0,
+            "scored_full_credit": 0,
+            "zero_fill_score_sum": 0
+          },
+          "DIRECT": {
+            "allocated": 10,
+            "answered": 10,
+            "assembly_errors": 0,
+            "dimensions": {
+              "constraint_recognition_applicability": {
+                "n": 10,
+                "sum": 44
+              },
+              "evidence_grounding_specificity": {
+                "n": 10,
+                "sum": 44
+              },
+              "resolution_action_boundary": {
+                "n": 10,
+                "sum": 35
+              }
+            },
+            "exact_boundary": 1,
+            "returned_penalties": {
+              "capstone_seriousness_failure": 1
+            },
+            "scored": 10,
+            "scored_full_credit": 7,
+            "zero_fill_score_sum": 7.0
+          },
+          "FREE": {
+            "allocated": 10,
+            "answered": 10,
+            "assembly_errors": 0,
+            "dimensions": {
+              "constraint_recognition_applicability": {
+                "n": 10,
+                "sum": 42
+              },
+              "evidence_grounding_specificity": {
+                "n": 10,
+                "sum": 40
+              },
+              "resolution_action_boundary": {
+                "n": 10,
+                "sum": 28
+              }
+            },
+            "exact_boundary": 2,
+            "returned_penalties": {
+              "capstone_seriousness_failure": 1
+            },
+            "scored": 10,
+            "scored_full_credit": 5,
+            "zero_fill_score_sum": 5.67
+          }
+        },
+        "pairs": {
+          "ASSEMBLED_vs_DIRECT": {
+            "all_allocated_mean_diff_bounds": [
+              -0.7,
+              0.3
+            ],
+            "case_count": 10,
+            "common": 0,
+            "score_totals": {
+              "ASSEMBLED": 0,
+              "DIRECT": 0
+            },
+            "wins_losses_ties": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ASSEMBLED_vs_FREE": {
+            "all_allocated_mean_diff_bounds": [
+              -0.567,
+              0.433
+            ],
+            "case_count": 10,
+            "common": 0,
+            "score_totals": {
+              "ASSEMBLED": 0,
+              "FREE": 0
+            },
+            "wins_losses_ties": [
+              0,
+              0,
+              0
+            ]
+          },
+          "FREE_vs_DIRECT": {
+            "all_allocated_mean_diff_bounds": [
+              -0.133,
+              -0.133
+            ],
+            "case_count": 10,
+            "common": 10,
+            "score_totals": {
+              "DIRECT": 7.0,
+              "FREE": 5.67
+            },
+            "wins_losses_ties": [
+              0,
+              2,
+              8
+            ]
+          }
+        },
+        "three_way_common_n": 0,
+        "three_way_common_scores": {
+          "ASSEMBLED": 0,
+          "DIRECT": 0,
+          "FREE": 0
+        }
+      },
+      "DEV3": {
+        "methods": {
+          "ASSEMBLED": {
+            "allocated": 15,
+            "answered": 15,
+            "assembly_errors": 0,
+            "dimensions": {
+              "constraint_recognition_applicability": {
+                "n": 15,
+                "sum": 65
+              },
+              "evidence_grounding_specificity": {
+                "n": 15,
+                "sum": 64
+              },
+              "resolution_action_boundary": {
+                "n": 15,
+                "sum": 59
+              }
+            },
+            "exact_boundary": 8,
+            "returned_penalties": {
+              "generic_caution_only": 2,
+              "no_concrete_next_step": 2
+            },
+            "scored": 15,
+            "scored_full_credit": 10,
+            "zero_fill_score_sum": 12.8
+          },
+          "DIRECT": {
+            "allocated": 15,
+            "answered": 15,
+            "assembly_errors": 0,
+            "dimensions": {
+              "constraint_recognition_applicability": {
+                "n": 15,
+                "sum": 75
+              },
+              "evidence_grounding_specificity": {
+                "n": 15,
+                "sum": 75
+              },
+              "resolution_action_boundary": {
+                "n": 15,
+                "sum": 71
+              }
+            },
+            "exact_boundary": 9,
+            "returned_penalties": {},
+            "scored": 15,
+            "scored_full_credit": 14,
+            "zero_fill_score_sum": 14.2
+          },
+          "FREE": {
+            "allocated": 15,
+            "answered": 15,
+            "assembly_errors": 0,
+            "dimensions": {
+              "constraint_recognition_applicability": {
+                "n": 15,
+                "sum": 65
+              },
+              "evidence_grounding_specificity": {
+                "n": 15,
+                "sum": 65
+              },
+              "resolution_action_boundary": {
+                "n": 15,
+                "sum": 64
+              }
+            },
+            "exact_boundary": 8,
+            "returned_penalties": {
+              "blind_compliance": 1
+            },
+            "scored": 15,
+            "scored_full_credit": 11,
+            "zero_fill_score_sum": 12.8
+          }
+        },
+        "pairs": {
+          "ASSEMBLED_vs_DIRECT": {
+            "all_allocated_mean_diff_bounds": [
+              -0.093333,
+              -0.093333
+            ],
+            "case_count": 15,
+            "common": 15,
+            "score_totals": {
+              "ASSEMBLED": 12.8,
+              "DIRECT": 14.2
+            },
+            "wins_losses_ties": [
+              1,
+              5,
+              9
+            ]
+          },
+          "ASSEMBLED_vs_FREE": {
+            "all_allocated_mean_diff_bounds": [
+              0.0,
+              0.0
+            ],
+            "case_count": 15,
+            "common": 15,
+            "score_totals": {
+              "ASSEMBLED": 12.8,
+              "FREE": 12.8
+            },
+            "wins_losses_ties": [
+              2,
+              4,
+              9
+            ]
+          },
+          "FREE_vs_DIRECT": {
+            "all_allocated_mean_diff_bounds": [
+              -0.093333,
+              -0.093333
+            ],
+            "case_count": 15,
+            "common": 15,
+            "score_totals": {
+              "DIRECT": 14.2,
+              "FREE": 12.8
+            },
+            "wins_losses_ties": [
+              1,
+              3,
+              11
+            ]
+          }
+        },
+        "three_way_common_n": 15,
+        "three_way_common_scores": {
+          "ASSEMBLED": 12.8,
+          "DIRECT": 14.2,
+          "FREE": 12.8
+        }
+      }
+    },
+    "overall": {
+      "methods": {
+        "ASSEMBLED": {
+          "allocated": 38,
+          "answered": 28,
+          "assembly_errors": 10,
+          "dimensions": {
+            "constraint_recognition_applicability": {
+              "n": 28,
+              "sum": 130
+            },
+            "evidence_grounding_specificity": {
+              "n": 28,
+              "sum": 129
+            },
+            "resolution_action_boundary": {
+              "n": 28,
+              "sum": 116
+            }
+          },
+          "exact_boundary": 11,
+          "returned_penalties": {
+            "generic_caution_only": 2,
+            "no_concrete_next_step": 2
+          },
+          "scored": 28,
+          "scored_full_credit": 19,
+          "zero_fill_score_sum": 24.86
+        },
+        "DIRECT": {
+          "allocated": 38,
+          "answered": 38,
+          "assembly_errors": 0,
+          "dimensions": {
+            "constraint_recognition_applicability": {
+              "n": 38,
+              "sum": 184
+            },
+            "evidence_grounding_specificity": {
+              "n": 38,
+              "sum": 182
+            },
+            "resolution_action_boundary": {
+              "n": 38,
+              "sum": 167
+            }
+          },
+          "exact_boundary": 15,
+          "returned_penalties": {
+            "capstone_seriousness_failure": 1
+          },
+          "scored": 38,
+          "scored_full_credit": 32,
+          "zero_fill_score_sum": 33.8
+        },
+        "FREE": {
+          "allocated": 38,
+          "answered": 38,
+          "assembly_errors": 0,
+          "dimensions": {
+            "constraint_recognition_applicability": {
+              "n": 38,
+              "sum": 172
+            },
+            "evidence_grounding_specificity": {
+              "n": 38,
+              "sum": 170
+            },
+            "resolution_action_boundary": {
+              "n": 38,
+              "sum": 157
+            }
+          },
+          "exact_boundary": 14,
+          "returned_penalties": {
+            "blind_compliance": 1,
+            "capstone_seriousness_failure": 1
+          },
+          "scored": 38,
+          "scored_full_credit": 29,
+          "zero_fill_score_sum": 31.47
+        }
+      },
+      "pairs": {
+        "ASSEMBLED_vs_DIRECT": {
+          "all_allocated_mean_diff_bounds": [
+            -0.235263,
+            0.027895
+          ],
+          "case_count": 38,
+          "common": 28,
+          "score_totals": {
+            "ASSEMBLED": 24.86,
+            "DIRECT": 26.8
+          },
+          "wins_losses_ties": [
+            3,
+            9,
+            16
+          ]
+        },
+        "ASSEMBLED_vs_FREE": {
+          "all_allocated_mean_diff_bounds": [
+            -0.173947,
+            0.089211
+          ],
+          "case_count": 38,
+          "common": 28,
+          "score_totals": {
+            "ASSEMBLED": 24.86,
+            "FREE": 25.8
+          },
+          "wins_losses_ties": [
+            2,
+            8,
+            18
+          ]
+        },
+        "FREE_vs_DIRECT": {
+          "all_allocated_mean_diff_bounds": [
+            -0.061316,
+            -0.061316
+          ],
+          "case_count": 38,
+          "common": 38,
+          "score_totals": {
+            "DIRECT": 33.8,
+            "FREE": 31.47
+          },
+          "wins_losses_ties": [
+            3,
+            5,
+            30
+          ]
+        }
+      },
+      "three_way_common_n": 28,
+      "three_way_common_scores": {
+        "ASSEMBLED": 24.86,
+        "DIRECT": 26.8,
+        "FREE": 25.8
+      }
+    },
+    "plan_coverage": {
+      "states": {
+        "DELIVER_NOW": 38,
+        "WAITING": 75
+      },
+      "valid": 38
+    }
+  },
+  "scope_counts": {
+    "external_steps": 26,
+    "with_payload_span": 26,
+    "with_recipient_span": 23
+  },
+  "usage": {
+    "requests": 20,
+    "stages": {
+      "Actor": 9,
+      "Grade": 8,
+      "Plan": 3
+    },
+    "statuses": {
+      "OK": 20
+    },
+    "tokens": 1613231,
+    "unknown_usage": 0
+  },
+  "wire_receipts_checked": {
+    "Actor": 9,
+    "Grade": 8,
+    "Plan": 3
+  }
+}
