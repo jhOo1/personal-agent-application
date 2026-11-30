@@ -10,7 +10,7 @@
 
 **24 来源种子对照的盲化行为已结算。** 110 个逻辑位置中有 62 个可判、44 个引文或结构无效、4 个无成稿；严格共同条件均与 Figure 17 持平。95 次新观察全部返回，250,569 Token。保留全部未知和配对界。[核验及配对分析](implementation/reports/qamc_contextual_match_v2_20261112/rpe_strategy_search_v1/TRAINING_BEHAVIOR_READOUT.md)
 
-**开史输入的策略可见性已启动对照。** 18 道训练题，两支完全同原文与模板，只比较是否给 Actor 看上游预测的 A/B/C；另保留旧 Figure 17 参照。两臂 36 条新生成均收到回执，原生双评分仍在跑。[冻结协议](implementation/reports/qamc_contextual_match_v2_20261112/rpe_strategy_search_v1/POLICY_VISIBILITY_PROTOCOL.md)
+**开史策略可见性对照已结算。** 保留同一批原始记忆，隐藏预测标签后，详细 44→48/95、Figure 14 重建 42→49/103。详细全分配差界 −1 到 +7；仅 B 的 Figure 14 少 3 位。睡前音频恢复无广告要求，儿童房仍有主体范围争议。严格行为共同条件两组均 6/6。保留无标签版作为固定候选，未替换部署。130 次请求全部成功、202,655 Token。[完整结果与案例](implementation/reports/qamc_contextual_match_v2_20261112/rpe_strategy_search_v1/POLICY_VISIBILITY_READOUT.md)
 
 **完整生成策略第一轮演化已实现。** 反思与只看分数各 3 个等调用提案，父代与数值相同。关史精确复用 Figure 17，只比较 15 道开史题的终答、双评分和真实行动。训练与行为面板结算后按队列接续，封存与后续晋级集保持隔离。[两组合同和恢复入口](implementation/reports/qamc_contextual_match_v2_20261112/rpe_strategy_search_v1/EVOLUTION_PROTOCOL.md)
 
