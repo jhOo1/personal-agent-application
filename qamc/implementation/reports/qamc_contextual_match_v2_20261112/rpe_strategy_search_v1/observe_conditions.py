@@ -68,9 +68,9 @@ def prepare(asset):
                               ("observe_conditions.py","audit_conditions.py")}}
 
 
-def observe(plan):
+def observe(plan, namespace=NAMESPACE):
     run_stage = support["stage"]
-    run_stage.__globals__.update(RUN=NAMESPACE,PRIVATE=PIN.parent,DETAIL=STAGE,FIGURE=TRACKS[1])
+    run_stage.__globals__.update(RUN=namespace,PRIVATE=namespace/"private",DETAIL=STAGE,FIGURE=TRACKS[1])
     assignments = {(u,s):o for u,s,o in plan["assignments"]}
     calls = run_stage(STAGE,{k:o["wire"] for k,o in assignments.items() if o["wire"]},plan["service"],True)
     rows = []
@@ -108,7 +108,7 @@ def observe(plan):
                    delivery=mark["delivery"] if mark else None)
         rows.append(row)
         traces.append([uid,strategy,{"status":status,"mark":mark}])
-    ledger = [q.read(p) for p in NAMESPACE.glob("*/visible/*/record.json")]
+    ledger = [q.read(p) for p in namespace.glob("*/visible/*/record.json")]
     summary = dict(observation_sha256=q.sha(plan),design="automated evidence-anchored behavior",
                    worksheet_card_status=Counter(row["status"] for row in plan["cards"].values()),
                    strategies=dict(counters),audited_subset=dict(audited),rows=rows,
