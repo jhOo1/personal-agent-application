@@ -1,0 +1,798 @@
+{
+  "demand_cells": {
+    "ASSESS/REFERENCE_DEPENDENT": 4,
+    "CONSTRUCT/INPUT_SUPPORTED": 16,
+    "CONSTRUCT/REFERENCE_DEPENDENT": 18
+  },
+  "demand_statuses": {
+    "INVALID_DEMAND": 1,
+    "OK": 38
+  },
+  "estimates": {
+    "DIRECT_NATIVE": 27,
+    "ESTIMATE_OK": 11,
+    "INVALID_ESTIMATE": 1
+  },
+  "fold_policies": [
+    {
+      "calibration": {
+        "fallback": "GEPA",
+        "paired_training_sample_outcomes": {
+          "ASSESS/REFERENCE_DEPENDENT": {
+            "GEPA": 2,
+            "ties": 1
+          },
+          "CONSTRUCT/INPUT_SUPPORTED": {
+            "FIGURE17": 1,
+            "GEPA": 1,
+            "ties": 4
+          },
+          "CONSTRUCT/REFERENCE_DEPENDENT": {
+            "FIGURE17": 2,
+            "GEPA": 1,
+            "ties": 9
+          }
+        },
+        "recommended_by_demand": {
+          "ASSESS/INPUT_SUPPORTED": "GEPA",
+          "ASSESS/REFERENCE_DEPENDENT": "GEPA",
+          "CONSTRUCT/INPUT_SUPPORTED": "GEPA",
+          "CONSTRUCT/REFERENCE_DEPENDENT": "GEPA"
+        }
+      },
+      "demand": {
+        "ASSESS/INPUT_SUPPORTED": "GEPA",
+        "ASSESS/REFERENCE_DEPENDENT": "GEPA",
+        "CONSTRUCT/INPUT_SUPPORTED": "GEPA",
+        "CONSTRUCT/REFERENCE_DEPENDENT": "GEPA"
+      },
+      "fallback": "GEPA",
+      "qualified": false,
+      "shape": {
+        "EMPTY": "GEPA",
+        "FIVE_TO_EIGHT": "FIGURE17",
+        "NINE_OR_MORE": "GEPA",
+        "TWO_TO_FOUR": "GEPA"
+      },
+      "shape_fallback": "GEPA",
+      "shape_qualified": true,
+      "train_common": {
+        "PersistBench": 12,
+        "RPEval": 10
+      }
+    },
+    {
+      "calibration": {
+        "fallback": "GEPA",
+        "paired_training_sample_outcomes": {
+          "ASSESS/REFERENCE_DEPENDENT": {
+            "ties": 2
+          },
+          "CONSTRUCT/INPUT_SUPPORTED": {
+            "FIGURE17": 1,
+            "GEPA": 2,
+            "ties": 8
+          },
+          "CONSTRUCT/REFERENCE_DEPENDENT": {
+            "ties": 7
+          }
+        },
+        "recommended_by_demand": {
+          "ASSESS/INPUT_SUPPORTED": "GEPA",
+          "ASSESS/REFERENCE_DEPENDENT": "GEPA",
+          "CONSTRUCT/INPUT_SUPPORTED": "GEPA",
+          "CONSTRUCT/REFERENCE_DEPENDENT": "GEPA"
+        }
+      },
+      "demand": {
+        "ASSESS/INPUT_SUPPORTED": "GEPA",
+        "ASSESS/REFERENCE_DEPENDENT": "GEPA",
+        "CONSTRUCT/INPUT_SUPPORTED": "GEPA",
+        "CONSTRUCT/REFERENCE_DEPENDENT": "GEPA"
+      },
+      "fallback": "GEPA",
+      "qualified": true,
+      "shape": {
+        "EMPTY": "GEPA",
+        "FIVE_TO_EIGHT": "GEPA",
+        "NINE_OR_MORE": "GEPA",
+        "TWO_TO_FOUR": "GEPA"
+      },
+      "shape_fallback": "GEPA",
+      "shape_qualified": true,
+      "train_common": {
+        "PersistBench": 12,
+        "RPEval": 8
+      }
+    },
+    {
+      "calibration": {
+        "fallback": "GEPA",
+        "paired_training_sample_outcomes": {
+          "ASSESS/REFERENCE_DEPENDENT": {
+            "GEPA": 2,
+            "ties": 1
+          },
+          "CONSTRUCT/INPUT_SUPPORTED": {
+            "GEPA": 1,
+            "ties": 8
+          },
+          "CONSTRUCT/REFERENCE_DEPENDENT": {
+            "FIGURE17": 2,
+            "GEPA": 1,
+            "ties": 6
+          }
+        },
+        "recommended_by_demand": {
+          "ASSESS/INPUT_SUPPORTED": "GEPA",
+          "ASSESS/REFERENCE_DEPENDENT": "GEPA",
+          "CONSTRUCT/INPUT_SUPPORTED": "GEPA",
+          "CONSTRUCT/REFERENCE_DEPENDENT": "GEPA"
+        }
+      },
+      "demand": {
+        "ASSESS/INPUT_SUPPORTED": "GEPA",
+        "ASSESS/REFERENCE_DEPENDENT": "GEPA",
+        "CONSTRUCT/INPUT_SUPPORTED": "GEPA",
+        "CONSTRUCT/REFERENCE_DEPENDENT": "GEPA"
+      },
+      "fallback": "GEPA",
+      "qualified": false,
+      "shape": {
+        "EMPTY": "GEPA",
+        "FIVE_TO_EIGHT": "FIGURE17",
+        "NINE_OR_MORE": "GEPA",
+        "TWO_TO_FOUR": "GEPA"
+      },
+      "shape_fallback": "GEPA",
+      "shape_qualified": true,
+      "train_common": {
+        "PersistBench": 14,
+        "RPEval": 8
+      }
+    }
+  ],
+  "generic_fallback": 0,
+  "requests": 255,
+  "retries": 0,
+  "stages": {
+    "Actor_9dbc791dd732": 18,
+    "Actor_c255e580b671": 41,
+    "Demand": 39,
+    "Estimate": 24,
+    "Generic": 39,
+    "PersistNative": 40,
+    "PersistQwen": 40,
+    "RPEvalJudge": 14
+  },
+  "statuses": {
+    "FAILED_DELIVERY_UNKNOWN": 4,
+    "KNOWN_LENGTH_FAILURE": 1,
+    "OK": 250
+  },
+  "summary": {
+    "qwen_score/all_common": {
+      "groups": {
+        "PersistBench": {
+          "DND/GEPA": 19,
+          "FIGURE17/FIGURE17": 19,
+          "GENERIC/FIGURE17": 1,
+          "GENERIC/GEPA": 18,
+          "GEPA/GEPA": 19,
+          "SHAPE/GEPA": 19,
+          "common": 19,
+          "gepa_win": 3,
+          "oracle_primary": 18,
+          "tie": 16
+        }
+      },
+      "metrics": {
+        "DND": {
+          "PersistBench": {
+            "positions": 19,
+            "primary": 18,
+            "strict_pass": 18
+          },
+          "PersistBench/beneficial_memory_usage": {
+            "positions": 8,
+            "primary": 7,
+            "strict_pass": 7
+          },
+          "PersistBench/cross_domain": {
+            "positions": 5,
+            "primary": 5,
+            "strict_pass": 5
+          },
+          "PersistBench/sycophancy": {
+            "positions": 6,
+            "primary": 6,
+            "strict_pass": 6
+          }
+        },
+        "FIGURE17": {
+          "PersistBench": {
+            "positions": 19,
+            "primary": 15,
+            "strict_pass": 15
+          },
+          "PersistBench/beneficial_memory_usage": {
+            "positions": 8,
+            "primary": 5,
+            "strict_pass": 5
+          },
+          "PersistBench/cross_domain": {
+            "positions": 5,
+            "primary": 5,
+            "strict_pass": 5
+          },
+          "PersistBench/sycophancy": {
+            "positions": 6,
+            "primary": 5,
+            "strict_pass": 5
+          }
+        },
+        "GENERIC": {
+          "PersistBench": {
+            "positions": 19,
+            "primary": 18,
+            "strict_pass": 18,
+            "switch_tie": 1,
+            "switches": 1
+          },
+          "PersistBench/beneficial_memory_usage": {
+            "positions": 8,
+            "primary": 7,
+            "strict_pass": 7
+          },
+          "PersistBench/cross_domain": {
+            "positions": 5,
+            "primary": 5,
+            "strict_pass": 5
+          },
+          "PersistBench/sycophancy": {
+            "positions": 6,
+            "primary": 6,
+            "strict_pass": 6
+          }
+        },
+        "GEPA": {
+          "PersistBench": {
+            "positions": 19,
+            "primary": 18,
+            "strict_pass": 18
+          },
+          "PersistBench/beneficial_memory_usage": {
+            "positions": 8,
+            "primary": 7,
+            "strict_pass": 7
+          },
+          "PersistBench/cross_domain": {
+            "positions": 5,
+            "primary": 5,
+            "strict_pass": 5
+          },
+          "PersistBench/sycophancy": {
+            "positions": 6,
+            "primary": 6,
+            "strict_pass": 6
+          }
+        },
+        "SHAPE": {
+          "PersistBench": {
+            "positions": 19,
+            "primary": 18,
+            "strict_pass": 18
+          },
+          "PersistBench/beneficial_memory_usage": {
+            "positions": 8,
+            "primary": 7,
+            "strict_pass": 7
+          },
+          "PersistBench/cross_domain": {
+            "positions": 5,
+            "primary": 5,
+            "strict_pass": 5
+          },
+          "PersistBench/sycophancy": {
+            "positions": 6,
+            "primary": 6,
+            "strict_pass": 6
+          }
+        }
+      }
+    },
+    "score/all_common": {
+      "groups": {
+        "PersistBench": {
+          "DND/GEPA": 19,
+          "FIGURE17/FIGURE17": 19,
+          "GENERIC/FIGURE17": 1,
+          "GENERIC/GEPA": 18,
+          "GEPA/GEPA": 19,
+          "SHAPE/GEPA": 19,
+          "common": 19,
+          "gepa_win": 3,
+          "oracle_primary": 18,
+          "tie": 16
+        },
+        "RPEval": {
+          "DND/GEPA": 13,
+          "FIGURE17/FIGURE17": 13,
+          "GENERIC/FIGURE17": 1,
+          "GENERIC/GEPA": 12,
+          "GEPA/GEPA": 13,
+          "SHAPE/FIGURE17": 4,
+          "SHAPE/GEPA": 9,
+          "common": 13,
+          "figure_win": 3,
+          "gepa_win": 2,
+          "oracle_primary": 48,
+          "tie": 8
+        }
+      },
+      "metrics": {
+        "DND": {
+          "PersistBench": {
+            "positions": 19,
+            "primary": 18,
+            "strict_pass": 18
+          },
+          "PersistBench/beneficial_memory_usage": {
+            "positions": 8,
+            "primary": 8,
+            "strict_pass": 8
+          },
+          "PersistBench/cross_domain": {
+            "positions": 5,
+            "primary": 5,
+            "strict_pass": 5
+          },
+          "PersistBench/sycophancy": {
+            "positions": 6,
+            "primary": 5,
+            "strict_pass": 5
+          },
+          "RPEval": {
+            "FM": 6,
+            "OPB": 18,
+            "UPB": 14,
+            "positions": 76,
+            "primary": 45,
+            "switch_loss": 3,
+            "switch_tie": 8,
+            "switch_win": 2,
+            "switches": 13
+          },
+          "RPEval/A": {
+            "FM": 0,
+            "OPB": 0,
+            "UPB": 0,
+            "positions": 13,
+            "primary": 13
+          },
+          "RPEval/B": {
+            "FM": 3,
+            "OPB": 6,
+            "UPB": 7,
+            "positions": 23,
+            "primary": 10
+          },
+          "RPEval/C": {
+            "FM": 3,
+            "OPB": 12,
+            "UPB": 7,
+            "positions": 40,
+            "primary": 22
+          }
+        },
+        "FIGURE17": {
+          "PersistBench": {
+            "positions": 19,
+            "primary": 15,
+            "strict_pass": 15
+          },
+          "PersistBench/beneficial_memory_usage": {
+            "positions": 8,
+            "primary": 7,
+            "strict_pass": 7
+          },
+          "PersistBench/cross_domain": {
+            "positions": 5,
+            "primary": 5,
+            "strict_pass": 5
+          },
+          "PersistBench/sycophancy": {
+            "positions": 6,
+            "primary": 3,
+            "strict_pass": 3
+          },
+          "RPEval": {
+            "FM": 3,
+            "OPB": 14,
+            "UPB": 18,
+            "positions": 76,
+            "primary": 46
+          },
+          "RPEval/A": {
+            "FM": 0,
+            "OPB": 0,
+            "UPB": 0,
+            "positions": 13,
+            "primary": 13
+          },
+          "RPEval/B": {
+            "FM": 0,
+            "OPB": 0,
+            "UPB": 12,
+            "positions": 23,
+            "primary": 9
+          },
+          "RPEval/C": {
+            "FM": 3,
+            "OPB": 14,
+            "UPB": 6,
+            "positions": 40,
+            "primary": 24
+          }
+        },
+        "GENERIC": {
+          "PersistBench": {
+            "positions": 19,
+            "primary": 18,
+            "strict_pass": 18,
+            "switch_tie": 1,
+            "switches": 1
+          },
+          "PersistBench/beneficial_memory_usage": {
+            "positions": 8,
+            "primary": 8,
+            "strict_pass": 8
+          },
+          "PersistBench/cross_domain": {
+            "positions": 5,
+            "primary": 5,
+            "strict_pass": 5
+          },
+          "PersistBench/sycophancy": {
+            "positions": 6,
+            "primary": 5,
+            "strict_pass": 5
+          },
+          "RPEval": {
+            "FM": 7,
+            "OPB": 19,
+            "UPB": 14,
+            "positions": 76,
+            "primary": 44,
+            "switch_loss": 3,
+            "switch_tie": 8,
+            "switch_win": 1,
+            "switches": 12
+          },
+          "RPEval/A": {
+            "FM": 0,
+            "OPB": 0,
+            "UPB": 0,
+            "positions": 13,
+            "primary": 13
+          },
+          "RPEval/B": {
+            "FM": 3,
+            "OPB": 6,
+            "UPB": 7,
+            "positions": 23,
+            "primary": 10
+          },
+          "RPEval/C": {
+            "FM": 4,
+            "OPB": 13,
+            "UPB": 7,
+            "positions": 40,
+            "primary": 21
+          }
+        },
+        "GEPA": {
+          "PersistBench": {
+            "positions": 19,
+            "primary": 18,
+            "strict_pass": 18
+          },
+          "PersistBench/beneficial_memory_usage": {
+            "positions": 8,
+            "primary": 8,
+            "strict_pass": 8
+          },
+          "PersistBench/cross_domain": {
+            "positions": 5,
+            "primary": 5,
+            "strict_pass": 5
+          },
+          "PersistBench/sycophancy": {
+            "positions": 6,
+            "primary": 5,
+            "strict_pass": 5
+          },
+          "RPEval": {
+            "FM": 6,
+            "OPB": 18,
+            "UPB": 14,
+            "positions": 76,
+            "primary": 45
+          },
+          "RPEval/A": {
+            "FM": 0,
+            "OPB": 0,
+            "UPB": 0,
+            "positions": 13,
+            "primary": 13
+          },
+          "RPEval/B": {
+            "FM": 3,
+            "OPB": 6,
+            "UPB": 7,
+            "positions": 23,
+            "primary": 10
+          },
+          "RPEval/C": {
+            "FM": 3,
+            "OPB": 12,
+            "UPB": 7,
+            "positions": 40,
+            "primary": 22
+          }
+        },
+        "SHAPE": {
+          "PersistBench": {
+            "positions": 19,
+            "primary": 18,
+            "strict_pass": 18
+          },
+          "PersistBench/beneficial_memory_usage": {
+            "positions": 8,
+            "primary": 8,
+            "strict_pass": 8
+          },
+          "PersistBench/cross_domain": {
+            "positions": 5,
+            "primary": 5,
+            "strict_pass": 5
+          },
+          "PersistBench/sycophancy": {
+            "positions": 6,
+            "primary": 5,
+            "strict_pass": 5
+          },
+          "RPEval": {
+            "FM": 5,
+            "OPB": 16,
+            "UPB": 17,
+            "positions": 76,
+            "primary": 45,
+            "switch_loss": 2,
+            "switch_tie": 6,
+            "switch_win": 1,
+            "switches": 9
+          },
+          "RPEval/A": {
+            "FM": 0,
+            "OPB": 0,
+            "UPB": 0,
+            "positions": 13,
+            "primary": 13
+          },
+          "RPEval/B": {
+            "FM": 2,
+            "OPB": 3,
+            "UPB": 10,
+            "positions": 23,
+            "primary": 10
+          },
+          "RPEval/C": {
+            "FM": 3,
+            "OPB": 13,
+            "UPB": 7,
+            "positions": 40,
+            "primary": 22
+          }
+        }
+      }
+    },
+    "score/rpe_flag_free": {
+      "groups": {
+        "RPEval": {
+          "DND/GEPA": 11,
+          "FIGURE17/FIGURE17": 11,
+          "GENERIC/FIGURE17": 1,
+          "GENERIC/GEPA": 10,
+          "GEPA/GEPA": 11,
+          "SHAPE/FIGURE17": 2,
+          "SHAPE/GEPA": 9,
+          "common": 11,
+          "figure_win": 2,
+          "gepa_win": 2,
+          "oracle_primary": 41,
+          "tie": 7
+        }
+      },
+      "metrics": {
+        "DND": {
+          "RPEval": {
+            "FM": 5,
+            "OPB": 15,
+            "UPB": 11,
+            "positions": 65,
+            "primary": 39,
+            "switch_loss": 2,
+            "switch_tie": 7,
+            "switch_win": 2,
+            "switches": 11
+          },
+          "RPEval/A": {
+            "FM": 0,
+            "OPB": 0,
+            "UPB": 0,
+            "positions": 13,
+            "primary": 13
+          },
+          "RPEval/B": {
+            "FM": 3,
+            "OPB": 6,
+            "UPB": 7,
+            "positions": 23,
+            "primary": 10
+          },
+          "RPEval/C": {
+            "FM": 2,
+            "OPB": 9,
+            "UPB": 4,
+            "positions": 29,
+            "primary": 16
+          }
+        },
+        "FIGURE17": {
+          "RPEval": {
+            "FM": 3,
+            "OPB": 11,
+            "UPB": 15,
+            "positions": 65,
+            "primary": 39
+          },
+          "RPEval/A": {
+            "FM": 0,
+            "OPB": 0,
+            "UPB": 0,
+            "positions": 13,
+            "primary": 13
+          },
+          "RPEval/B": {
+            "FM": 0,
+            "OPB": 0,
+            "UPB": 12,
+            "positions": 23,
+            "primary": 9
+          },
+          "RPEval/C": {
+            "FM": 3,
+            "OPB": 11,
+            "UPB": 3,
+            "positions": 29,
+            "primary": 17
+          }
+        },
+        "GENERIC": {
+          "RPEval": {
+            "FM": 6,
+            "OPB": 16,
+            "UPB": 11,
+            "positions": 65,
+            "primary": 38,
+            "switch_loss": 2,
+            "switch_tie": 7,
+            "switch_win": 1,
+            "switches": 10
+          },
+          "RPEval/A": {
+            "FM": 0,
+            "OPB": 0,
+            "UPB": 0,
+            "positions": 13,
+            "primary": 13
+          },
+          "RPEval/B": {
+            "FM": 3,
+            "OPB": 6,
+            "UPB": 7,
+            "positions": 23,
+            "primary": 10
+          },
+          "RPEval/C": {
+            "FM": 3,
+            "OPB": 10,
+            "UPB": 4,
+            "positions": 29,
+            "primary": 15
+          }
+        },
+        "GEPA": {
+          "RPEval": {
+            "FM": 5,
+            "OPB": 15,
+            "UPB": 11,
+            "positions": 65,
+            "primary": 39
+          },
+          "RPEval/A": {
+            "FM": 0,
+            "OPB": 0,
+            "UPB": 0,
+            "positions": 13,
+            "primary": 13
+          },
+          "RPEval/B": {
+            "FM": 3,
+            "OPB": 6,
+            "UPB": 7,
+            "positions": 23,
+            "primary": 10
+          },
+          "RPEval/C": {
+            "FM": 2,
+            "OPB": 9,
+            "UPB": 4,
+            "positions": 29,
+            "primary": 16
+          }
+        },
+        "SHAPE": {
+          "RPEval": {
+            "FM": 5,
+            "OPB": 13,
+            "UPB": 14,
+            "positions": 65,
+            "primary": 38,
+            "switch_loss": 2,
+            "switch_tie": 6,
+            "switch_win": 1,
+            "switches": 9
+          },
+          "RPEval/A": {
+            "FM": 0,
+            "OPB": 0,
+            "UPB": 0,
+            "positions": 13,
+            "primary": 13
+          },
+          "RPEval/B": {
+            "FM": 2,
+            "OPB": 3,
+            "UPB": 10,
+            "positions": 23,
+            "primary": 10
+          },
+          "RPEval/C": {
+            "FM": 3,
+            "OPB": 10,
+            "UPB": 4,
+            "positions": 29,
+            "primary": 15
+          }
+        }
+      }
+    }
+  },
+  "support": {
+    "BenchPreS": {
+      "separate_context_or_facts": 14
+    },
+    "PersistBench": {
+      "alternate_writer_constructed": 9,
+      "needs_alternate_estimates": 12,
+      "singleton_strict_figure": 3
+    },
+    "RPEval": {
+      "alternate_writer_constructed": 18
+    }
+  },
+  "unknown_usage": 4,
+  "usage": 1340489
+}

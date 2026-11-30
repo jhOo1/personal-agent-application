@@ -4,6 +4,8 @@
 
 ## 当前接续入口
 
+原生 Figure 17 / GEPA 合同交叉和两条任务路由均已结算。RPEval 的 13 个共同端点为 46/76 对 45/76，GEPA 的两个一位胜例含人工发现的评分理由冲突；PersistBench 19 个共同端点在 GPT-4.1 和 Qwen 两套适配均为 15/19 对 18/19，GEPA 已达本组事后上界。需求校准路由与固定决策依据路由均未超过各自基准的固定强合同。BenchPreS 14 题的无损事实桥接逐字节复原 Strong Gate 旧报文，保留直接路径。下一窗口优先寻找有真实终答增益的执行差异，再扩路由。[原生合同结算](implementation/reports/qamc_contextual_match_v2_20261112/demand_conditioned_native_dispatch_v1/READOUT.md) · [正式事实通道](implementation/reports/qamc_contextual_match_v2_20261112/decision_basis_native_dispatch_v1/FORMAL_BRIDGE.md)
+
 条件交付已结算，当前版本未晋级。RPEval 同预算的表面 +5 位 Match 来自单个无历史且裁判理由与得分矛盾的亲子游案例。BenchPreS 14 道恢复后属性 AAR 为 23/28 对普通 22/28，完整度在 13 道共同题低于旧直接 Strong Gate。PersistBench 的两套适配评审均无配对净增。已离线核实最多 39 道 RPEval/PersistBench 开发题可供后续原生合同路由验证，其中 12 道仍需估计器结算。正式文书先保留原独立事实通道和直接交付。[结算与恢复入口](implementation/reports/qamc_contextual_match_v2_20261112/deferred_parameter_delivery_v1/READOUT.md)
 
 原生生成合同交叉与 Strong Gate 表达时点已结算。RPEval 在相同记忆曝光下 Figure 17 为 31/41，GEPA 为 15/41；去已知评分争议后为 18/26 对 13/26。PersistBench 相同可见证据上 GEPA 风险通过较多，Figure 17 严格有益使用 3/3 对 2/3，但当前 V1 总体 7/7，暂保留。BenchPreS 提前表达较后置多落实 2 个非加粗属性，零新增误用，历史 Strong Gate 的完整度更高，暂保留直接交付。后续基于可见任务需求检验何时使用各条兼容原生成合同，并在正式文书保护独立任务动作。[原生合同交叉](implementation/reports/qamc_contextual_match_v2_20261112/native_renderer_crossover_v1/READOUT.md) · [表达时点与实际文书](implementation/reports/qamc_contextual_match_v2_20261112/strong_gate_expression_timing_v1/READOUT.md)
