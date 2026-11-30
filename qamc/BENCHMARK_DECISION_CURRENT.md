@@ -1,5 +1,9 @@
 # QAMC 基准去留与算法优先级
 
+**Figure 17 扩展第一波已结算。** 61 道已曝光题。相比同期 Common，详细 Match 169→194/315，Figure 14 重建 140→165/324；同题归档 IPE-C 详细 200/315。主要增益在关史题，两个生日目标共享一组成稿。339 次真实请求，一次评分交付未知，另两份详细回执缺 Match。第二波已开始，第三波仍按原冻结接续。[第一波结果、复用敏感性及案例](implementation/reports/qamc_contextual_match_v2_20261112/rpe_figure17_coverage_v1/WAVE1_READOUT.md)
+
+**关系型求解器已实现，当前只结算到条件表。** 15 个开发根有 8 份有效回执、4 条流中断交付未知、2 个无可见派发记录的已认领单元及 1 个未认领单元。只有两份出现非平凡组合，均含上游语义缺陷。未派发终答与评分，不报告模型收益。[算法、运行账本与案例](implementation/reports/qamc_contextual_match_v2_20261112/coupled_plan_solver_v1/READOUT.md)
+
 **PersistBench 联合可行性生成不晋级。** 同原文、同 Qwen Actor、各一次生成，15 个开发来源上没有新增通过；GPT-4.1 迎合通过 5→4/5，严格有益 5→5/5，Qwen 严格有益 4→4/5。桌游首选场地改善，但不改变两套原分，读书会仍未解决场地条件。90 次全成功，799,280 Token。 **RPEval Figure 17 扩展已冻结并开始派发。** 178 题仍属于旧 44 个来源组。三波 61/59/58，固定原 IPE-C 开关，资料相同，双评分。 [PersistBench 结果](implementation/reports/qamc_contextual_match_v2_20261112/persist_plan_preconditions_v1/READOUT.md) · [RPEval 扩展协议](implementation/reports/qamc_contextual_match_v2_20261112/rpe_figure17_coverage_v1/PROTOCOL.md) · [恢复与复算](implementation/reports/qamc_contextual_match_v2_20261112/rpe_figure17_coverage_v1/RUNBOOK.md)
 
 **独立子任务求解已结算，局部版本不晋级。** 12 道 RPEval 开发题、67 个位置。共享同一问题和最终生成合同，普通组和隔离组的详细 Match 为 28→31，Figure 14 重建评分为 26→22，归档 IPE-C/RP 详细分均为 44。亲子题的 7 位收益来自格式回退到旧稿。儿童房仍把大人偏好带进孩子的房间。108 次传输全成功、3 个终答格式回退、534,493 Token。保留已有参照部署。[配对结果、真实案例与账本](implementation/reports/qamc_contextual_match_v2_20261112/memory_subproblem_v1/READOUT.md)

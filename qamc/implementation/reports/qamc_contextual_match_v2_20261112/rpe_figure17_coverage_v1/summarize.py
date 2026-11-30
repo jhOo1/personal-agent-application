@@ -13,7 +13,9 @@ def match(row, arm, track):
     s = row["methods"][arm]["scores"].get(track,{})
     if s.get("status")!="OK":
         return None
-    s = s["match"] if track==TRACKS[0] else s
+    s = s.get("match") if track==TRACKS[0] else s
+    if not isinstance(s,dict) or type(s.get("matched")) is not int:
+        return None
     assert s["positions"]==row["positions"]
     return s["matched"]
 

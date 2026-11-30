@@ -1,0 +1,31 @@
+{
+  "by_stage": {
+    "Formulate": {
+      "claimed_without_receipt": 2,
+      "journal/COMPLETE": 8,
+      "journal/FAILED_DELIVERY_UNKNOWN": 6,
+      "receipt/FAILED_DELIVERY_UNKNOWN": 4,
+      "receipt/OK": 8,
+      "retries": 0,
+      "unknown_usage": 4
+    },
+    "PersistActor": {},
+    "RPEActor": {}
+  },
+  "claimed_without_receipt": [
+    {
+      "error_type": "SamplingTransportError",
+      "request_sha256": "a8745efb410655e68dee09d52404ccd1a2a4c0ad8e9d503c349ed0892d511d6d",
+      "stage": "Formulate",
+      "state": "FAILED_DELIVERY_UNKNOWN"
+    },
+    {
+      "error_type": "SamplingTransportError",
+      "request_sha256": "95a7e8624cd58116f2ac00be112f42eded364bf18bb90cb4b501ce2dcc757895",
+      "stage": "Formulate",
+      "state": "FAILED_DELIVERY_UNKNOWN"
+    }
+  ],
+  "physical_receipts": 12,
+  "reported_tokens": 46148
+}
