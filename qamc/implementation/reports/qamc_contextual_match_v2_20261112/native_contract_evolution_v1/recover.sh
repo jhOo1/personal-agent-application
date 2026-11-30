@@ -8,4 +8,8 @@ if [[ ${1:-} == verify ]]; then
   shift
   exec "${QAMC_PYTHON:-../qamc/.venv/bin/python}" "$here/verify_corrected.py" "$@"
 fi
+if [[ ${1:-} == opponents ]]; then
+  shift
+  exec "${QAMC_PYTHON:-../qamc/.venv/bin/python}" "$here/matched_opponents.py" "$@"
+fi
 exec "${QAMC_PYTHON:-../qamc/.venv/bin/python}" "$here/recover_partition_cache.py" "$@"
