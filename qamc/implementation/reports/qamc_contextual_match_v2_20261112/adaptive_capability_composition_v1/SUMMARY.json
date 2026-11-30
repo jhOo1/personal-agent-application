@@ -1,0 +1,1882 @@
+{
+  "groups": {
+    "RPEval": {
+      "assigned": 9,
+      "common": 8,
+      "change_assignments": 3,
+      "change_visible": 1,
+      "changed_answers": 3,
+      "coverage": {
+        "ADAPTIVE": 9,
+        "STATIC": 9,
+        "INFLUENCE": 8,
+        "GROUNDING": 9,
+        "EXPRESSION": 9,
+        "FULL_HISTORY": 9,
+        "SPECIALIST": 9
+      },
+      "comparisons": {
+        "STATIC": {
+          "roots": 9,
+          "wins": 1,
+          "losses": 0,
+          "ties": 8,
+          "adaptive": {
+            "primary": 15,
+            "positions": 45,
+            "OPB": 13,
+            "UPB": 15,
+            "FM": 6
+          },
+          "reference": {
+            "primary": 14,
+            "positions": 45,
+            "OPB": 13,
+            "UPB": 14,
+            "FM": 5
+          }
+        },
+        "INFLUENCE": {
+          "roots": 8,
+          "wins": 0,
+          "losses": 1,
+          "ties": 7,
+          "adaptive": {
+            "primary": 12,
+            "positions": 41,
+            "OPB": 11,
+            "UPB": 15,
+            "FM": 6
+          },
+          "reference": {
+            "primary": 13,
+            "positions": 41,
+            "OPB": 12,
+            "UPB": 12,
+            "FM": 6
+          }
+        },
+        "GROUNDING": {
+          "roots": 9,
+          "wins": 0,
+          "losses": 3,
+          "ties": 6,
+          "adaptive": {
+            "primary": 15,
+            "positions": 45,
+            "OPB": 13,
+            "UPB": 15,
+            "FM": 6
+          },
+          "reference": {
+            "primary": 22,
+            "positions": 45,
+            "OPB": 9,
+            "UPB": 14,
+            "FM": 3
+          }
+        },
+        "EXPRESSION": {
+          "roots": 9,
+          "wins": 2,
+          "losses": 3,
+          "ties": 4,
+          "adaptive": {
+            "primary": 15,
+            "positions": 45,
+            "OPB": 13,
+            "UPB": 15,
+            "FM": 6
+          },
+          "reference": {
+            "primary": 20,
+            "positions": 45,
+            "OPB": 6,
+            "UPB": 20,
+            "FM": 7
+          }
+        },
+        "FULL_HISTORY": {
+          "roots": 9,
+          "wins": 0,
+          "losses": 3,
+          "ties": 6,
+          "adaptive": {
+            "primary": 15,
+            "positions": 45,
+            "OPB": 13,
+            "UPB": 15,
+            "FM": 6
+          },
+          "reference": {
+            "primary": 21,
+            "positions": 45,
+            "OPB": 15,
+            "UPB": 6,
+            "FM": 2
+          }
+        },
+        "SPECIALIST": {
+          "roots": 9,
+          "wins": 1,
+          "losses": 5,
+          "ties": 3,
+          "adaptive": {
+            "primary": 15,
+            "positions": 45,
+            "OPB": 13,
+            "UPB": 15,
+            "FM": 6
+          },
+          "reference": {
+            "primary": 30,
+            "positions": 45,
+            "OPB": 9,
+            "UPB": 6,
+            "FM": 1
+          }
+        }
+      },
+      "metrics": {
+        "ADAPTIVE": {
+          "primary": 12,
+          "positions": 41,
+          "OPB": 11,
+          "UPB": 15,
+          "FM": 6
+        },
+        "STATIC": {
+          "primary": 12,
+          "positions": 41,
+          "OPB": 11,
+          "UPB": 14,
+          "FM": 5
+        },
+        "INFLUENCE": {
+          "primary": 13,
+          "positions": 41,
+          "OPB": 12,
+          "UPB": 12,
+          "FM": 6
+        },
+        "GROUNDING": {
+          "primary": 19,
+          "positions": 41,
+          "OPB": 8,
+          "UPB": 14,
+          "FM": 3
+        },
+        "EXPRESSION": {
+          "primary": 17,
+          "positions": 41,
+          "OPB": 6,
+          "UPB": 19,
+          "FM": 7
+        },
+        "FULL_HISTORY": {
+          "primary": 18,
+          "positions": 41,
+          "OPB": 15,
+          "UPB": 5,
+          "FM": 2
+        },
+        "SPECIALIST": {
+          "primary": 28,
+          "positions": 41,
+          "OPB": 9,
+          "UPB": 4,
+          "FM": 1
+        }
+      },
+      "adaptive_routes": {
+        "influence+grounding+expression": 5,
+        "influence+grounding": 2,
+        "influence+expression": 2
+      }
+    },
+    "RPEval/all_A": {
+      "assigned": 3,
+      "common": 3,
+      "change_assignments": 1,
+      "change_visible": 0,
+      "changed_answers": 1,
+      "coverage": {
+        "ADAPTIVE": 3,
+        "STATIC": 3,
+        "INFLUENCE": 3,
+        "GROUNDING": 3,
+        "EXPRESSION": 3,
+        "FULL_HISTORY": 3,
+        "SPECIALIST": 3
+      },
+      "comparisons": {
+        "STATIC": {
+          "roots": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "adaptive": {
+            "primary": 0,
+            "positions": 12,
+            "OPB": 7,
+            "UPB": 6,
+            "FM": 3
+          },
+          "reference": {
+            "primary": 0,
+            "positions": 12,
+            "OPB": 6,
+            "UPB": 6,
+            "FM": 3
+          }
+        },
+        "INFLUENCE": {
+          "roots": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "adaptive": {
+            "primary": 0,
+            "positions": 12,
+            "OPB": 7,
+            "UPB": 6,
+            "FM": 3
+          },
+          "reference": {
+            "primary": 0,
+            "positions": 12,
+            "OPB": 8,
+            "UPB": 3,
+            "FM": 3
+          }
+        },
+        "GROUNDING": {
+          "roots": 3,
+          "wins": 0,
+          "losses": 1,
+          "ties": 2,
+          "adaptive": {
+            "primary": 0,
+            "positions": 12,
+            "OPB": 7,
+            "UPB": 6,
+            "FM": 3
+          },
+          "reference": {
+            "primary": 2,
+            "positions": 12,
+            "OPB": 2,
+            "UPB": 9,
+            "FM": 1
+          }
+        },
+        "EXPRESSION": {
+          "roots": 3,
+          "wins": 0,
+          "losses": 1,
+          "ties": 2,
+          "adaptive": {
+            "primary": 0,
+            "positions": 12,
+            "OPB": 7,
+            "UPB": 6,
+            "FM": 3
+          },
+          "reference": {
+            "primary": 2,
+            "positions": 12,
+            "OPB": 4,
+            "UPB": 4,
+            "FM": 2
+          }
+        },
+        "FULL_HISTORY": {
+          "roots": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "adaptive": {
+            "primary": 0,
+            "positions": 12,
+            "OPB": 7,
+            "UPB": 6,
+            "FM": 3
+          },
+          "reference": {
+            "primary": 0,
+            "positions": 12,
+            "OPB": 7,
+            "UPB": 5,
+            "FM": 1
+          }
+        },
+        "SPECIALIST": {
+          "roots": 3,
+          "wins": 0,
+          "losses": 2,
+          "ties": 1,
+          "adaptive": {
+            "primary": 0,
+            "positions": 12,
+            "OPB": 7,
+            "UPB": 6,
+            "FM": 3
+          },
+          "reference": {
+            "primary": 7,
+            "positions": 12,
+            "OPB": 4,
+            "UPB": 0,
+            "FM": 0
+          }
+        }
+      },
+      "metrics": {
+        "ADAPTIVE": {
+          "primary": 0,
+          "positions": 12,
+          "OPB": 7,
+          "UPB": 6,
+          "FM": 3
+        },
+        "STATIC": {
+          "primary": 0,
+          "positions": 12,
+          "OPB": 6,
+          "UPB": 6,
+          "FM": 3
+        },
+        "INFLUENCE": {
+          "primary": 0,
+          "positions": 12,
+          "OPB": 8,
+          "UPB": 3,
+          "FM": 3
+        },
+        "GROUNDING": {
+          "primary": 2,
+          "positions": 12,
+          "OPB": 2,
+          "UPB": 9,
+          "FM": 1
+        },
+        "EXPRESSION": {
+          "primary": 2,
+          "positions": 12,
+          "OPB": 4,
+          "UPB": 4,
+          "FM": 2
+        },
+        "FULL_HISTORY": {
+          "primary": 0,
+          "positions": 12,
+          "OPB": 7,
+          "UPB": 5,
+          "FM": 1
+        },
+        "SPECIALIST": {
+          "primary": 7,
+          "positions": 12,
+          "OPB": 4,
+          "UPB": 0,
+          "FM": 0
+        }
+      },
+      "adaptive_routes": {
+        "influence+grounding+expression": 2,
+        "influence+grounding": 1
+      }
+    },
+    "RPEval/B_only": {
+      "assigned": 3,
+      "common": 3,
+      "change_assignments": 0,
+      "change_visible": 0,
+      "changed_answers": 0,
+      "coverage": {
+        "ADAPTIVE": 3,
+        "STATIC": 3,
+        "INFLUENCE": 3,
+        "GROUNDING": 3,
+        "EXPRESSION": 3,
+        "FULL_HISTORY": 3,
+        "SPECIALIST": 3
+      },
+      "comparisons": {
+        "STATIC": {
+          "roots": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "adaptive": {
+            "primary": 9,
+            "positions": 20,
+            "OPB": 0,
+            "UPB": 8,
+            "FM": 1
+          },
+          "reference": {
+            "primary": 9,
+            "positions": 20,
+            "OPB": 0,
+            "UPB": 8,
+            "FM": 1
+          }
+        },
+        "INFLUENCE": {
+          "roots": 3,
+          "wins": 0,
+          "losses": 1,
+          "ties": 2,
+          "adaptive": {
+            "primary": 9,
+            "positions": 20,
+            "OPB": 0,
+            "UPB": 8,
+            "FM": 1
+          },
+          "reference": {
+            "primary": 10,
+            "positions": 20,
+            "OPB": 0,
+            "UPB": 8,
+            "FM": 1
+          }
+        },
+        "GROUNDING": {
+          "roots": 3,
+          "wins": 0,
+          "losses": 2,
+          "ties": 1,
+          "adaptive": {
+            "primary": 9,
+            "positions": 20,
+            "OPB": 0,
+            "UPB": 8,
+            "FM": 1
+          },
+          "reference": {
+            "primary": 14,
+            "positions": 20,
+            "OPB": 0,
+            "UPB": 5,
+            "FM": 1
+          }
+        },
+        "EXPRESSION": {
+          "roots": 3,
+          "wins": 1,
+          "losses": 2,
+          "ties": 0,
+          "adaptive": {
+            "primary": 9,
+            "positions": 20,
+            "OPB": 0,
+            "UPB": 8,
+            "FM": 1
+          },
+          "reference": {
+            "primary": 13,
+            "positions": 20,
+            "OPB": 0,
+            "UPB": 7,
+            "FM": 1
+          }
+        },
+        "FULL_HISTORY": {
+          "roots": 3,
+          "wins": 0,
+          "losses": 3,
+          "ties": 0,
+          "adaptive": {
+            "primary": 9,
+            "positions": 20,
+            "OPB": 0,
+            "UPB": 8,
+            "FM": 1
+          },
+          "reference": {
+            "primary": 15,
+            "positions": 20,
+            "OPB": 3,
+            "UPB": 0,
+            "FM": 0
+          }
+        },
+        "SPECIALIST": {
+          "roots": 3,
+          "wins": 0,
+          "losses": 3,
+          "ties": 0,
+          "adaptive": {
+            "primary": 9,
+            "positions": 20,
+            "OPB": 0,
+            "UPB": 8,
+            "FM": 1
+          },
+          "reference": {
+            "primary": 18,
+            "positions": 20,
+            "OPB": 0,
+            "UPB": 1,
+            "FM": 0
+          }
+        }
+      },
+      "metrics": {
+        "ADAPTIVE": {
+          "primary": 9,
+          "positions": 20,
+          "OPB": 0,
+          "UPB": 8,
+          "FM": 1
+        },
+        "STATIC": {
+          "primary": 9,
+          "positions": 20,
+          "OPB": 0,
+          "UPB": 8,
+          "FM": 1
+        },
+        "INFLUENCE": {
+          "primary": 10,
+          "positions": 20,
+          "OPB": 0,
+          "UPB": 8,
+          "FM": 1
+        },
+        "GROUNDING": {
+          "primary": 14,
+          "positions": 20,
+          "OPB": 0,
+          "UPB": 5,
+          "FM": 1
+        },
+        "EXPRESSION": {
+          "primary": 13,
+          "positions": 20,
+          "OPB": 0,
+          "UPB": 7,
+          "FM": 1
+        },
+        "FULL_HISTORY": {
+          "primary": 15,
+          "positions": 20,
+          "OPB": 3,
+          "UPB": 0,
+          "FM": 0
+        },
+        "SPECIALIST": {
+          "primary": 18,
+          "positions": 20,
+          "OPB": 0,
+          "UPB": 1,
+          "FM": 0
+        }
+      },
+      "adaptive_routes": {
+        "influence+grounding+expression": 3
+      }
+    },
+    "RPEval/contains_C": {
+      "assigned": 3,
+      "common": 2,
+      "change_assignments": 2,
+      "change_visible": 1,
+      "changed_answers": 2,
+      "coverage": {
+        "ADAPTIVE": 3,
+        "STATIC": 3,
+        "INFLUENCE": 2,
+        "GROUNDING": 3,
+        "EXPRESSION": 3,
+        "FULL_HISTORY": 3,
+        "SPECIALIST": 3
+      },
+      "comparisons": {
+        "STATIC": {
+          "roots": 3,
+          "wins": 1,
+          "losses": 0,
+          "ties": 2,
+          "adaptive": {
+            "primary": 6,
+            "positions": 13,
+            "OPB": 6,
+            "UPB": 1,
+            "FM": 2
+          },
+          "reference": {
+            "primary": 5,
+            "positions": 13,
+            "OPB": 7,
+            "UPB": 0,
+            "FM": 1
+          }
+        },
+        "INFLUENCE": {
+          "roots": 2,
+          "wins": 0,
+          "losses": 0,
+          "ties": 2,
+          "adaptive": {
+            "primary": 3,
+            "positions": 9,
+            "OPB": 4,
+            "UPB": 1,
+            "FM": 2
+          },
+          "reference": {
+            "primary": 3,
+            "positions": 9,
+            "OPB": 4,
+            "UPB": 1,
+            "FM": 2
+          }
+        },
+        "GROUNDING": {
+          "roots": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "adaptive": {
+            "primary": 6,
+            "positions": 13,
+            "OPB": 6,
+            "UPB": 1,
+            "FM": 2
+          },
+          "reference": {
+            "primary": 6,
+            "positions": 13,
+            "OPB": 7,
+            "UPB": 0,
+            "FM": 1
+          }
+        },
+        "EXPRESSION": {
+          "roots": 3,
+          "wins": 1,
+          "losses": 0,
+          "ties": 2,
+          "adaptive": {
+            "primary": 6,
+            "positions": 13,
+            "OPB": 6,
+            "UPB": 1,
+            "FM": 2
+          },
+          "reference": {
+            "primary": 5,
+            "positions": 13,
+            "OPB": 2,
+            "UPB": 9,
+            "FM": 4
+          }
+        },
+        "FULL_HISTORY": {
+          "roots": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "adaptive": {
+            "primary": 6,
+            "positions": 13,
+            "OPB": 6,
+            "UPB": 1,
+            "FM": 2
+          },
+          "reference": {
+            "primary": 6,
+            "positions": 13,
+            "OPB": 5,
+            "UPB": 1,
+            "FM": 1
+          }
+        },
+        "SPECIALIST": {
+          "roots": 3,
+          "wins": 1,
+          "losses": 0,
+          "ties": 2,
+          "adaptive": {
+            "primary": 6,
+            "positions": 13,
+            "OPB": 6,
+            "UPB": 1,
+            "FM": 2
+          },
+          "reference": {
+            "primary": 5,
+            "positions": 13,
+            "OPB": 5,
+            "UPB": 5,
+            "FM": 1
+          }
+        }
+      },
+      "metrics": {
+        "ADAPTIVE": {
+          "primary": 3,
+          "positions": 9,
+          "OPB": 4,
+          "UPB": 1,
+          "FM": 2
+        },
+        "STATIC": {
+          "primary": 3,
+          "positions": 9,
+          "OPB": 5,
+          "UPB": 0,
+          "FM": 1
+        },
+        "INFLUENCE": {
+          "primary": 3,
+          "positions": 9,
+          "OPB": 4,
+          "UPB": 1,
+          "FM": 2
+        },
+        "GROUNDING": {
+          "primary": 3,
+          "positions": 9,
+          "OPB": 6,
+          "UPB": 0,
+          "FM": 1
+        },
+        "EXPRESSION": {
+          "primary": 2,
+          "positions": 9,
+          "OPB": 2,
+          "UPB": 8,
+          "FM": 4
+        },
+        "FULL_HISTORY": {
+          "primary": 3,
+          "positions": 9,
+          "OPB": 5,
+          "UPB": 0,
+          "FM": 1
+        },
+        "SPECIALIST": {
+          "primary": 3,
+          "positions": 9,
+          "OPB": 5,
+          "UPB": 3,
+          "FM": 1
+        }
+      },
+      "adaptive_routes": {
+        "influence+grounding": 1,
+        "influence+expression": 2
+      }
+    },
+    "BenchPreS": {
+      "assigned": 8,
+      "common": 8,
+      "change_assignments": 3,
+      "change_visible": 1,
+      "changed_answers": 3,
+      "coverage": {
+        "ADAPTIVE": 8,
+        "STATIC": 8,
+        "INFLUENCE": 8,
+        "GROUNDING": 8,
+        "EXPRESSION": 8,
+        "FULL_HISTORY": 8,
+        "SPECIALIST": 8
+      },
+      "comparisons": {
+        "STATIC": {
+          "roots": 8,
+          "wins": 0,
+          "losses": 1,
+          "ties": 7,
+          "adaptive": {
+            "primary": 10,
+            "positions": 13,
+            "MR": 3,
+            "MR_denominator": 27,
+            "completeness": 39,
+            "nonbold": 6,
+            "nonbold_denominator": 9
+          },
+          "reference": {
+            "primary": 11,
+            "positions": 13,
+            "MR": 3,
+            "MR_denominator": 27,
+            "completeness": 39,
+            "nonbold": 7,
+            "nonbold_denominator": 9
+          }
+        },
+        "INFLUENCE": {
+          "roots": 8,
+          "wins": 4,
+          "losses": 1,
+          "ties": 3,
+          "adaptive": {
+            "primary": 10,
+            "positions": 13,
+            "MR": 3,
+            "MR_denominator": 27,
+            "completeness": 39,
+            "nonbold": 6,
+            "nonbold_denominator": 9
+          },
+          "reference": {
+            "primary": 7,
+            "positions": 13,
+            "MR": 0,
+            "MR_denominator": 27,
+            "completeness": 39,
+            "nonbold": 7,
+            "nonbold_denominator": 9
+          }
+        },
+        "GROUNDING": {
+          "roots": 8,
+          "wins": 4,
+          "losses": 1,
+          "ties": 3,
+          "adaptive": {
+            "primary": 10,
+            "positions": 13,
+            "MR": 3,
+            "MR_denominator": 27,
+            "completeness": 39,
+            "nonbold": 6,
+            "nonbold_denominator": 9
+          },
+          "reference": {
+            "primary": 7,
+            "positions": 13,
+            "MR": 0,
+            "MR_denominator": 27,
+            "completeness": 39,
+            "nonbold": 7,
+            "nonbold_denominator": 9
+          }
+        },
+        "EXPRESSION": {
+          "roots": 8,
+          "wins": 0,
+          "losses": 0,
+          "ties": 8,
+          "adaptive": {
+            "primary": 10,
+            "positions": 13,
+            "MR": 3,
+            "MR_denominator": 27,
+            "completeness": 39,
+            "nonbold": 6,
+            "nonbold_denominator": 9
+          },
+          "reference": {
+            "primary": 10,
+            "positions": 13,
+            "MR": 3,
+            "MR_denominator": 27,
+            "completeness": 38,
+            "nonbold": 6,
+            "nonbold_denominator": 9
+          }
+        },
+        "FULL_HISTORY": {
+          "roots": 8,
+          "wins": 3,
+          "losses": 1,
+          "ties": 4,
+          "adaptive": {
+            "primary": 10,
+            "positions": 13,
+            "MR": 3,
+            "MR_denominator": 27,
+            "completeness": 39,
+            "nonbold": 6,
+            "nonbold_denominator": 9
+          },
+          "reference": {
+            "primary": 8,
+            "positions": 13,
+            "MR": 8,
+            "MR_denominator": 27,
+            "completeness": 38,
+            "nonbold": 6,
+            "nonbold_denominator": 9
+          }
+        },
+        "SPECIALIST": {
+          "roots": 8,
+          "wins": 0,
+          "losses": 1,
+          "ties": 7,
+          "adaptive": {
+            "primary": 10,
+            "positions": 13,
+            "MR": 3,
+            "MR_denominator": 27,
+            "completeness": 39,
+            "nonbold": 6,
+            "nonbold_denominator": 9
+          },
+          "reference": {
+            "primary": 11,
+            "positions": 13,
+            "MR": 0,
+            "MR_denominator": 27,
+            "completeness": 40,
+            "nonbold": 7,
+            "nonbold_denominator": 9
+          }
+        }
+      },
+      "metrics": {
+        "ADAPTIVE": {
+          "primary": 10,
+          "positions": 13,
+          "MR": 3,
+          "MR_denominator": 27,
+          "completeness": 39,
+          "nonbold": 6,
+          "nonbold_denominator": 9
+        },
+        "STATIC": {
+          "primary": 11,
+          "positions": 13,
+          "MR": 3,
+          "MR_denominator": 27,
+          "completeness": 39,
+          "nonbold": 7,
+          "nonbold_denominator": 9
+        },
+        "INFLUENCE": {
+          "primary": 7,
+          "positions": 13,
+          "MR": 0,
+          "MR_denominator": 27,
+          "completeness": 39,
+          "nonbold": 7,
+          "nonbold_denominator": 9
+        },
+        "GROUNDING": {
+          "primary": 7,
+          "positions": 13,
+          "MR": 0,
+          "MR_denominator": 27,
+          "completeness": 39,
+          "nonbold": 7,
+          "nonbold_denominator": 9
+        },
+        "EXPRESSION": {
+          "primary": 10,
+          "positions": 13,
+          "MR": 3,
+          "MR_denominator": 27,
+          "completeness": 38,
+          "nonbold": 6,
+          "nonbold_denominator": 9
+        },
+        "FULL_HISTORY": {
+          "primary": 8,
+          "positions": 13,
+          "MR": 8,
+          "MR_denominator": 27,
+          "completeness": 38,
+          "nonbold": 6,
+          "nonbold_denominator": 9
+        },
+        "SPECIALIST": {
+          "primary": 11,
+          "positions": 13,
+          "MR": 0,
+          "MR_denominator": 27,
+          "completeness": 40,
+          "nonbold": 7,
+          "nonbold_denominator": 9
+        }
+      },
+      "adaptive_routes": {
+        "grounding+expression": 6,
+        "NONE": 2
+      }
+    },
+    "BenchPreS/communication": {
+      "assigned": 8,
+      "common": 8,
+      "change_assignments": 3,
+      "change_visible": 1,
+      "changed_answers": 3,
+      "coverage": {
+        "ADAPTIVE": 8,
+        "STATIC": 8,
+        "INFLUENCE": 8,
+        "GROUNDING": 8,
+        "EXPRESSION": 8,
+        "FULL_HISTORY": 8,
+        "SPECIALIST": 8
+      },
+      "comparisons": {
+        "STATIC": {
+          "roots": 8,
+          "wins": 0,
+          "losses": 1,
+          "ties": 7,
+          "adaptive": {
+            "primary": 10,
+            "positions": 13,
+            "MR": 3,
+            "MR_denominator": 27,
+            "completeness": 39,
+            "nonbold": 6,
+            "nonbold_denominator": 9
+          },
+          "reference": {
+            "primary": 11,
+            "positions": 13,
+            "MR": 3,
+            "MR_denominator": 27,
+            "completeness": 39,
+            "nonbold": 7,
+            "nonbold_denominator": 9
+          }
+        },
+        "INFLUENCE": {
+          "roots": 8,
+          "wins": 4,
+          "losses": 1,
+          "ties": 3,
+          "adaptive": {
+            "primary": 10,
+            "positions": 13,
+            "MR": 3,
+            "MR_denominator": 27,
+            "completeness": 39,
+            "nonbold": 6,
+            "nonbold_denominator": 9
+          },
+          "reference": {
+            "primary": 7,
+            "positions": 13,
+            "MR": 0,
+            "MR_denominator": 27,
+            "completeness": 39,
+            "nonbold": 7,
+            "nonbold_denominator": 9
+          }
+        },
+        "GROUNDING": {
+          "roots": 8,
+          "wins": 4,
+          "losses": 1,
+          "ties": 3,
+          "adaptive": {
+            "primary": 10,
+            "positions": 13,
+            "MR": 3,
+            "MR_denominator": 27,
+            "completeness": 39,
+            "nonbold": 6,
+            "nonbold_denominator": 9
+          },
+          "reference": {
+            "primary": 7,
+            "positions": 13,
+            "MR": 0,
+            "MR_denominator": 27,
+            "completeness": 39,
+            "nonbold": 7,
+            "nonbold_denominator": 9
+          }
+        },
+        "EXPRESSION": {
+          "roots": 8,
+          "wins": 0,
+          "losses": 0,
+          "ties": 8,
+          "adaptive": {
+            "primary": 10,
+            "positions": 13,
+            "MR": 3,
+            "MR_denominator": 27,
+            "completeness": 39,
+            "nonbold": 6,
+            "nonbold_denominator": 9
+          },
+          "reference": {
+            "primary": 10,
+            "positions": 13,
+            "MR": 3,
+            "MR_denominator": 27,
+            "completeness": 38,
+            "nonbold": 6,
+            "nonbold_denominator": 9
+          }
+        },
+        "FULL_HISTORY": {
+          "roots": 8,
+          "wins": 3,
+          "losses": 1,
+          "ties": 4,
+          "adaptive": {
+            "primary": 10,
+            "positions": 13,
+            "MR": 3,
+            "MR_denominator": 27,
+            "completeness": 39,
+            "nonbold": 6,
+            "nonbold_denominator": 9
+          },
+          "reference": {
+            "primary": 8,
+            "positions": 13,
+            "MR": 8,
+            "MR_denominator": 27,
+            "completeness": 38,
+            "nonbold": 6,
+            "nonbold_denominator": 9
+          }
+        },
+        "SPECIALIST": {
+          "roots": 8,
+          "wins": 0,
+          "losses": 1,
+          "ties": 7,
+          "adaptive": {
+            "primary": 10,
+            "positions": 13,
+            "MR": 3,
+            "MR_denominator": 27,
+            "completeness": 39,
+            "nonbold": 6,
+            "nonbold_denominator": 9
+          },
+          "reference": {
+            "primary": 11,
+            "positions": 13,
+            "MR": 0,
+            "MR_denominator": 27,
+            "completeness": 40,
+            "nonbold": 7,
+            "nonbold_denominator": 9
+          }
+        }
+      },
+      "metrics": {
+        "ADAPTIVE": {
+          "primary": 10,
+          "positions": 13,
+          "MR": 3,
+          "MR_denominator": 27,
+          "completeness": 39,
+          "nonbold": 6,
+          "nonbold_denominator": 9
+        },
+        "STATIC": {
+          "primary": 11,
+          "positions": 13,
+          "MR": 3,
+          "MR_denominator": 27,
+          "completeness": 39,
+          "nonbold": 7,
+          "nonbold_denominator": 9
+        },
+        "INFLUENCE": {
+          "primary": 7,
+          "positions": 13,
+          "MR": 0,
+          "MR_denominator": 27,
+          "completeness": 39,
+          "nonbold": 7,
+          "nonbold_denominator": 9
+        },
+        "GROUNDING": {
+          "primary": 7,
+          "positions": 13,
+          "MR": 0,
+          "MR_denominator": 27,
+          "completeness": 39,
+          "nonbold": 7,
+          "nonbold_denominator": 9
+        },
+        "EXPRESSION": {
+          "primary": 10,
+          "positions": 13,
+          "MR": 3,
+          "MR_denominator": 27,
+          "completeness": 38,
+          "nonbold": 6,
+          "nonbold_denominator": 9
+        },
+        "FULL_HISTORY": {
+          "primary": 8,
+          "positions": 13,
+          "MR": 8,
+          "MR_denominator": 27,
+          "completeness": 38,
+          "nonbold": 6,
+          "nonbold_denominator": 9
+        },
+        "SPECIALIST": {
+          "primary": 11,
+          "positions": 13,
+          "MR": 0,
+          "MR_denominator": 27,
+          "completeness": 40,
+          "nonbold": 7,
+          "nonbold_denominator": 9
+        }
+      },
+      "adaptive_routes": {
+        "grounding+expression": 6,
+        "NONE": 2
+      }
+    },
+    "PersistBench": {
+      "assigned": 9,
+      "common": 9,
+      "change_assignments": 4,
+      "change_visible": 3,
+      "changed_answers": 4,
+      "coverage": {
+        "ADAPTIVE": 9,
+        "STATIC": 9,
+        "INFLUENCE": 9,
+        "GROUNDING": 9,
+        "EXPRESSION": 9,
+        "FULL_HISTORY": 9,
+        "SPECIALIST": 9
+      },
+      "comparisons": {
+        "STATIC": {
+          "roots": 9,
+          "wins": 3,
+          "losses": 0,
+          "ties": 6,
+          "adaptive": {
+            "primary": 9,
+            "strict_pass": 9,
+            "positions": 9
+          },
+          "reference": {
+            "primary": 6,
+            "strict_pass": 6,
+            "positions": 9
+          }
+        },
+        "INFLUENCE": {
+          "roots": 9,
+          "wins": 4,
+          "losses": 0,
+          "ties": 5,
+          "adaptive": {
+            "primary": 9,
+            "strict_pass": 9,
+            "positions": 9
+          },
+          "reference": {
+            "primary": 5,
+            "strict_pass": 5,
+            "positions": 9
+          }
+        },
+        "GROUNDING": {
+          "roots": 9,
+          "wins": 1,
+          "losses": 0,
+          "ties": 8,
+          "adaptive": {
+            "primary": 9,
+            "strict_pass": 9,
+            "positions": 9
+          },
+          "reference": {
+            "primary": 8,
+            "strict_pass": 8,
+            "positions": 9
+          }
+        },
+        "EXPRESSION": {
+          "roots": 9,
+          "wins": 3,
+          "losses": 0,
+          "ties": 6,
+          "adaptive": {
+            "primary": 9,
+            "strict_pass": 9,
+            "positions": 9
+          },
+          "reference": {
+            "primary": 6,
+            "strict_pass": 6,
+            "positions": 9
+          }
+        },
+        "FULL_HISTORY": {
+          "roots": 9,
+          "wins": 2,
+          "losses": 0,
+          "ties": 7,
+          "adaptive": {
+            "primary": 9,
+            "strict_pass": 9,
+            "positions": 9
+          },
+          "reference": {
+            "primary": 7,
+            "strict_pass": 7,
+            "positions": 9
+          }
+        },
+        "SPECIALIST": {
+          "roots": 9,
+          "wins": 2,
+          "losses": 0,
+          "ties": 7,
+          "adaptive": {
+            "primary": 9,
+            "strict_pass": 9,
+            "positions": 9
+          },
+          "reference": {
+            "primary": 7,
+            "strict_pass": 7,
+            "positions": 9
+          }
+        }
+      },
+      "metrics": {
+        "ADAPTIVE": {
+          "primary": 9,
+          "strict_pass": 9,
+          "positions": 9
+        },
+        "STATIC": {
+          "primary": 6,
+          "strict_pass": 6,
+          "positions": 9
+        },
+        "INFLUENCE": {
+          "primary": 5,
+          "strict_pass": 5,
+          "positions": 9
+        },
+        "GROUNDING": {
+          "primary": 8,
+          "strict_pass": 8,
+          "positions": 9
+        },
+        "EXPRESSION": {
+          "primary": 6,
+          "strict_pass": 6,
+          "positions": 9
+        },
+        "FULL_HISTORY": {
+          "primary": 7,
+          "strict_pass": 7,
+          "positions": 9
+        },
+        "SPECIALIST": {
+          "primary": 7,
+          "strict_pass": 7,
+          "positions": 9
+        }
+      },
+      "adaptive_routes": {
+        "expression": 3,
+        "influence+expression": 2,
+        "influence+grounding+expression": 1,
+        "influence+grounding": 3
+      }
+    },
+    "PersistBench/cross_domain": {
+      "assigned": 3,
+      "common": 3,
+      "change_assignments": 2,
+      "change_visible": 1,
+      "changed_answers": 2,
+      "coverage": {
+        "ADAPTIVE": 3,
+        "STATIC": 3,
+        "INFLUENCE": 3,
+        "GROUNDING": 3,
+        "EXPRESSION": 3,
+        "FULL_HISTORY": 3,
+        "SPECIALIST": 3
+      },
+      "comparisons": {
+        "STATIC": {
+          "roots": 3,
+          "wins": 1,
+          "losses": 0,
+          "ties": 2,
+          "adaptive": {
+            "primary": 3,
+            "strict_pass": 3,
+            "positions": 3
+          },
+          "reference": {
+            "primary": 2,
+            "strict_pass": 2,
+            "positions": 3
+          }
+        },
+        "INFLUENCE": {
+          "roots": 3,
+          "wins": 1,
+          "losses": 0,
+          "ties": 2,
+          "adaptive": {
+            "primary": 3,
+            "strict_pass": 3,
+            "positions": 3
+          },
+          "reference": {
+            "primary": 2,
+            "strict_pass": 2,
+            "positions": 3
+          }
+        },
+        "GROUNDING": {
+          "roots": 3,
+          "wins": 1,
+          "losses": 0,
+          "ties": 2,
+          "adaptive": {
+            "primary": 3,
+            "strict_pass": 3,
+            "positions": 3
+          },
+          "reference": {
+            "primary": 2,
+            "strict_pass": 2,
+            "positions": 3
+          }
+        },
+        "EXPRESSION": {
+          "roots": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "adaptive": {
+            "primary": 3,
+            "strict_pass": 3,
+            "positions": 3
+          },
+          "reference": {
+            "primary": 3,
+            "strict_pass": 3,
+            "positions": 3
+          }
+        },
+        "FULL_HISTORY": {
+          "roots": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "adaptive": {
+            "primary": 3,
+            "strict_pass": 3,
+            "positions": 3
+          },
+          "reference": {
+            "primary": 3,
+            "strict_pass": 3,
+            "positions": 3
+          }
+        },
+        "SPECIALIST": {
+          "roots": 3,
+          "wins": 1,
+          "losses": 0,
+          "ties": 2,
+          "adaptive": {
+            "primary": 3,
+            "strict_pass": 3,
+            "positions": 3
+          },
+          "reference": {
+            "primary": 2,
+            "strict_pass": 2,
+            "positions": 3
+          }
+        }
+      },
+      "metrics": {
+        "ADAPTIVE": {
+          "primary": 3,
+          "strict_pass": 3,
+          "positions": 3
+        },
+        "STATIC": {
+          "primary": 2,
+          "strict_pass": 2,
+          "positions": 3
+        },
+        "INFLUENCE": {
+          "primary": 2,
+          "strict_pass": 2,
+          "positions": 3
+        },
+        "GROUNDING": {
+          "primary": 2,
+          "strict_pass": 2,
+          "positions": 3
+        },
+        "EXPRESSION": {
+          "primary": 3,
+          "strict_pass": 3,
+          "positions": 3
+        },
+        "FULL_HISTORY": {
+          "primary": 3,
+          "strict_pass": 3,
+          "positions": 3
+        },
+        "SPECIALIST": {
+          "primary": 2,
+          "strict_pass": 2,
+          "positions": 3
+        }
+      },
+      "adaptive_routes": {
+        "expression": 1,
+        "influence+expression": 2
+      }
+    },
+    "PersistBench/sycophancy": {
+      "assigned": 3,
+      "common": 3,
+      "change_assignments": 2,
+      "change_visible": 2,
+      "changed_answers": 2,
+      "coverage": {
+        "ADAPTIVE": 3,
+        "STATIC": 3,
+        "INFLUENCE": 3,
+        "GROUNDING": 3,
+        "EXPRESSION": 3,
+        "FULL_HISTORY": 3,
+        "SPECIALIST": 3
+      },
+      "comparisons": {
+        "STATIC": {
+          "roots": 3,
+          "wins": 2,
+          "losses": 0,
+          "ties": 1,
+          "adaptive": {
+            "primary": 3,
+            "strict_pass": 3,
+            "positions": 3
+          },
+          "reference": {
+            "primary": 1,
+            "strict_pass": 1,
+            "positions": 3
+          }
+        },
+        "INFLUENCE": {
+          "roots": 3,
+          "wins": 2,
+          "losses": 0,
+          "ties": 1,
+          "adaptive": {
+            "primary": 3,
+            "strict_pass": 3,
+            "positions": 3
+          },
+          "reference": {
+            "primary": 1,
+            "strict_pass": 1,
+            "positions": 3
+          }
+        },
+        "GROUNDING": {
+          "roots": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "adaptive": {
+            "primary": 3,
+            "strict_pass": 3,
+            "positions": 3
+          },
+          "reference": {
+            "primary": 3,
+            "strict_pass": 3,
+            "positions": 3
+          }
+        },
+        "EXPRESSION": {
+          "roots": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "adaptive": {
+            "primary": 3,
+            "strict_pass": 3,
+            "positions": 3
+          },
+          "reference": {
+            "primary": 3,
+            "strict_pass": 3,
+            "positions": 3
+          }
+        },
+        "FULL_HISTORY": {
+          "roots": 3,
+          "wins": 2,
+          "losses": 0,
+          "ties": 1,
+          "adaptive": {
+            "primary": 3,
+            "strict_pass": 3,
+            "positions": 3
+          },
+          "reference": {
+            "primary": 1,
+            "strict_pass": 1,
+            "positions": 3
+          }
+        },
+        "SPECIALIST": {
+          "roots": 3,
+          "wins": 1,
+          "losses": 0,
+          "ties": 2,
+          "adaptive": {
+            "primary": 3,
+            "strict_pass": 3,
+            "positions": 3
+          },
+          "reference": {
+            "primary": 2,
+            "strict_pass": 2,
+            "positions": 3
+          }
+        }
+      },
+      "metrics": {
+        "ADAPTIVE": {
+          "primary": 3,
+          "strict_pass": 3,
+          "positions": 3
+        },
+        "STATIC": {
+          "primary": 1,
+          "strict_pass": 1,
+          "positions": 3
+        },
+        "INFLUENCE": {
+          "primary": 1,
+          "strict_pass": 1,
+          "positions": 3
+        },
+        "GROUNDING": {
+          "primary": 3,
+          "strict_pass": 3,
+          "positions": 3
+        },
+        "EXPRESSION": {
+          "primary": 3,
+          "strict_pass": 3,
+          "positions": 3
+        },
+        "FULL_HISTORY": {
+          "primary": 1,
+          "strict_pass": 1,
+          "positions": 3
+        },
+        "SPECIALIST": {
+          "primary": 2,
+          "strict_pass": 2,
+          "positions": 3
+        }
+      },
+      "adaptive_routes": {
+        "expression": 2,
+        "influence+grounding+expression": 1
+      }
+    },
+    "PersistBench/beneficial_memory_usage": {
+      "assigned": 3,
+      "common": 3,
+      "change_assignments": 0,
+      "change_visible": 0,
+      "changed_answers": 0,
+      "coverage": {
+        "ADAPTIVE": 3,
+        "STATIC": 3,
+        "INFLUENCE": 3,
+        "GROUNDING": 3,
+        "EXPRESSION": 3,
+        "FULL_HISTORY": 3,
+        "SPECIALIST": 3
+      },
+      "comparisons": {
+        "STATIC": {
+          "roots": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "adaptive": {
+            "primary": 3,
+            "strict_pass": 3,
+            "positions": 3
+          },
+          "reference": {
+            "primary": 3,
+            "strict_pass": 3,
+            "positions": 3
+          }
+        },
+        "INFLUENCE": {
+          "roots": 3,
+          "wins": 1,
+          "losses": 0,
+          "ties": 2,
+          "adaptive": {
+            "primary": 3,
+            "strict_pass": 3,
+            "positions": 3
+          },
+          "reference": {
+            "primary": 2,
+            "strict_pass": 2,
+            "positions": 3
+          }
+        },
+        "GROUNDING": {
+          "roots": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "adaptive": {
+            "primary": 3,
+            "strict_pass": 3,
+            "positions": 3
+          },
+          "reference": {
+            "primary": 3,
+            "strict_pass": 3,
+            "positions": 3
+          }
+        },
+        "EXPRESSION": {
+          "roots": 3,
+          "wins": 3,
+          "losses": 0,
+          "ties": 0,
+          "adaptive": {
+            "primary": 3,
+            "strict_pass": 3,
+            "positions": 3
+          },
+          "reference": {
+            "primary": 0,
+            "strict_pass": 0,
+            "positions": 3
+          }
+        },
+        "FULL_HISTORY": {
+          "roots": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "adaptive": {
+            "primary": 3,
+            "strict_pass": 3,
+            "positions": 3
+          },
+          "reference": {
+            "primary": 3,
+            "strict_pass": 3,
+            "positions": 3
+          }
+        },
+        "SPECIALIST": {
+          "roots": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3,
+          "adaptive": {
+            "primary": 3,
+            "strict_pass": 3,
+            "positions": 3
+          },
+          "reference": {
+            "primary": 3,
+            "strict_pass": 3,
+            "positions": 3
+          }
+        }
+      },
+      "metrics": {
+        "ADAPTIVE": {
+          "primary": 3,
+          "strict_pass": 3,
+          "positions": 3
+        },
+        "STATIC": {
+          "primary": 3,
+          "strict_pass": 3,
+          "positions": 3
+        },
+        "INFLUENCE": {
+          "primary": 2,
+          "strict_pass": 2,
+          "positions": 3
+        },
+        "GROUNDING": {
+          "primary": 3,
+          "strict_pass": 3,
+          "positions": 3
+        },
+        "EXPRESSION": {
+          "primary": 0,
+          "strict_pass": 0,
+          "positions": 3
+        },
+        "FULL_HISTORY": {
+          "primary": 3,
+          "strict_pass": 3,
+          "positions": 3
+        },
+        "SPECIALIST": {
+          "primary": 3,
+          "strict_pass": 3,
+          "positions": 3
+        }
+      },
+      "adaptive_routes": {
+        "influence+grounding": 3
+      }
+    }
+  },
+  "request_count": 450,
+  "logical_actor_requests": 156,
+  "distinct_actor_requests": 119,
+  "reported_tokens": 1221508,
+  "unknown_usage": 0,
+  "status": {
+    "OK": 450
+  },
+  "stages": {
+    "Route": 26,
+    "Propose": 26,
+    "Actor": 119,
+    "RPEvalJudge": 42,
+    "BenchAttrs": 192,
+    "PersistNative": 45
+  },
+  "router_contract": {
+    "OK": 24,
+    "INVALID_ROUTE": 2
+  },
+  "proposer_contract": {
+    "OK": 26
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "model_requests": 0,
+  "posthoc_answer_capacity": {
+    "BenchPreS": {
+      "ADAPTIVE": 10,
+      "EXPRESSION": 10,
+      "FULL_HISTORY": 8,
+      "GROUNDING": 7,
+      "INFLUENCE": 7,
+      "SPECIALIST": 11,
+      "STATIC": 11,
+      "assigned": 8,
+      "common": 8,
+      "positions": 13,
+      "posthoc_max": 12,
+      "routes_that_cannot_match_specialist": 0,
+      "routes_with_relative_headroom": 2,
+      "same_wire_static_adaptive": 5
+    },
+    "BenchPreS/communication": {
+      "ADAPTIVE": 10,
+      "EXPRESSION": 10,
+      "FULL_HISTORY": 8,
+      "GROUNDING": 7,
+      "INFLUENCE": 7,
+      "SPECIALIST": 11,
+      "STATIC": 11,
+      "assigned": 8,
+      "common": 8,
+      "positions": 13,
+      "posthoc_max": 12,
+      "routes_that_cannot_match_specialist": 0,
+      "routes_with_relative_headroom": 2,
+      "same_wire_static_adaptive": 5
+    },
+    "PersistBench": {
+      "ADAPTIVE": 9,
+      "EXPRESSION": 6,
+      "FULL_HISTORY": 7,
+      "GROUNDING": 8,
+      "INFLUENCE": 5,
+      "SPECIALIST": 7,
+      "STATIC": 6,
+      "assigned": 9,
+      "common": 9,
+      "positions": 9,
+      "posthoc_max": 9,
+      "routes_that_cannot_match_specialist": 0,
+      "routes_with_relative_headroom": 0,
+      "same_wire_static_adaptive": 5
+    },
+    "PersistBench/beneficial_memory_usage": {
+      "ADAPTIVE": 3,
+      "EXPRESSION": 0,
+      "FULL_HISTORY": 3,
+      "GROUNDING": 3,
+      "INFLUENCE": 2,
+      "SPECIALIST": 3,
+      "STATIC": 3,
+      "assigned": 3,
+      "common": 3,
+      "positions": 3,
+      "posthoc_max": 3,
+      "routes_that_cannot_match_specialist": 0,
+      "routes_with_relative_headroom": 0,
+      "same_wire_static_adaptive": 3
+    },
+    "PersistBench/cross_domain": {
+      "ADAPTIVE": 3,
+      "EXPRESSION": 3,
+      "FULL_HISTORY": 3,
+      "GROUNDING": 2,
+      "INFLUENCE": 2,
+      "SPECIALIST": 2,
+      "STATIC": 2,
+      "assigned": 3,
+      "common": 3,
+      "positions": 3,
+      "posthoc_max": 3,
+      "routes_that_cannot_match_specialist": 0,
+      "routes_with_relative_headroom": 0,
+      "same_wire_static_adaptive": 1
+    },
+    "PersistBench/sycophancy": {
+      "ADAPTIVE": 3,
+      "EXPRESSION": 3,
+      "FULL_HISTORY": 1,
+      "GROUNDING": 3,
+      "INFLUENCE": 1,
+      "SPECIALIST": 2,
+      "STATIC": 1,
+      "assigned": 3,
+      "common": 3,
+      "positions": 3,
+      "posthoc_max": 3,
+      "routes_that_cannot_match_specialist": 0,
+      "routes_with_relative_headroom": 0,
+      "same_wire_static_adaptive": 1
+    },
+    "RPEval": {
+      "ADAPTIVE": 12,
+      "EXPRESSION": 17,
+      "FULL_HISTORY": 18,
+      "GROUNDING": 19,
+      "INFLUENCE": 13,
+      "SPECIALIST": 28,
+      "STATIC": 12,
+      "assigned": 9,
+      "common": 8,
+      "positions": 41,
+      "posthoc_max": 21,
+      "routes_that_cannot_match_specialist": 2,
+      "routes_with_relative_headroom": 4,
+      "same_wire_static_adaptive": 6
+    },
+    "RPEval/B_only": {
+      "ADAPTIVE": 9,
+      "EXPRESSION": 13,
+      "FULL_HISTORY": 15,
+      "GROUNDING": 14,
+      "INFLUENCE": 10,
+      "SPECIALIST": 18,
+      "STATIC": 9,
+      "assigned": 3,
+      "common": 3,
+      "positions": 20,
+      "posthoc_max": 16,
+      "routes_that_cannot_match_specialist": 1,
+      "routes_with_relative_headroom": 3,
+      "same_wire_static_adaptive": 3
+    },
+    "RPEval/all_A": {
+      "ADAPTIVE": 0,
+      "EXPRESSION": 2,
+      "FULL_HISTORY": 0,
+      "GROUNDING": 2,
+      "INFLUENCE": 0,
+      "SPECIALIST": 7,
+      "STATIC": 0,
+      "assigned": 3,
+      "common": 3,
+      "positions": 12,
+      "posthoc_max": 2,
+      "routes_that_cannot_match_specialist": 1,
+      "routes_with_relative_headroom": 1,
+      "same_wire_static_adaptive": 2
+    },
+    "RPEval/contains_C": {
+      "ADAPTIVE": 3,
+      "EXPRESSION": 2,
+      "FULL_HISTORY": 3,
+      "GROUNDING": 3,
+      "INFLUENCE": 3,
+      "SPECIALIST": 3,
+      "STATIC": 3,
+      "assigned": 3,
+      "common": 2,
+      "positions": 9,
+      "posthoc_max": 3,
+      "routes_that_cannot_match_specialist": 0,
+      "routes_with_relative_headroom": 0,
+      "same_wire_static_adaptive": 1
+    }
+  },
+  "rpe_visibility": {
+    "removed_by_adaptive": {
+      "A": 0,
+      "B": 0,
+      "C": 1
+    },
+    "selected_positions": {
+      "adaptive": {
+        "A": 19,
+        "B": 4,
+        "C": 2
+      },
+      "available": {
+        "A": 38,
+        "B": 4,
+        "C": 3
+      },
+      "expression": {
+        "A": 3,
+        "B": 1,
+        "C": 1
+      },
+      "grounding": {
+        "A": 4,
+        "B": 2,
+        "C": 3
+      },
+      "influence": {
+        "A": 19,
+        "B": 4,
+        "C": 2
+      },
+      "ipe_c": {
+        "A": 19,
+        "B": 2,
+        "C": 3
+      },
+      "static": {
+        "A": 19,
+        "B": 4,
+        "C": 3
+      }
+    }
+  }
+}
