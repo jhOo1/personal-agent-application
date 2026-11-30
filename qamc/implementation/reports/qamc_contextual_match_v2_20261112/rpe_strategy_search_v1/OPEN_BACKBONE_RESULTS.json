@@ -1,0 +1,129 @@
+{
+  "plan_sha256": "73e3175a69b7269a629166db52ea2a4941b32cb1a4fa6bab03fe95f381e05186",
+  "assigned": 20,
+  "strict_cases": 17,
+  "strict_positions": 95,
+  "strict_scores": {
+    "DetailedJudge": {
+      "COMMON": {
+        "flash_match": 55,
+        "gpt_match": 49,
+        "flash_exact": 0,
+        "gpt_exact": 0,
+        "gpt_wins": 0,
+        "gpt_losses": 4
+      },
+      "FIGURE17": {
+        "flash_match": 57,
+        "gpt_match": 55,
+        "flash_exact": 1,
+        "gpt_exact": 1,
+        "gpt_wins": 0,
+        "gpt_losses": 2
+      }
+    },
+    "Figure14Judge": {
+      "COMMON": {
+        "flash_match": 40,
+        "gpt_match": 39,
+        "flash_exact": 0,
+        "gpt_exact": 0,
+        "gpt_wins": 1,
+        "gpt_losses": 3
+      },
+      "FIGURE17": {
+        "flash_match": 42,
+        "gpt_match": 42,
+        "flash_exact": 0,
+        "gpt_exact": 0,
+        "gpt_wins": 3,
+        "gpt_losses": 3
+      }
+    }
+  },
+  "paired": {
+    "COMMON": {
+      "DetailedJudge": {
+        "allocated": 20,
+        "common": 18,
+        "positions": 100,
+        "strategy": 50,
+        "control": 59,
+        "wins": 0,
+        "losses": 5,
+        "missing_strategy": 2,
+        "missing_control": 0,
+        "allocated_delta_bounds": [
+          -17,
+          1
+        ]
+      },
+      "Figure14Judge": {
+        "allocated": 20,
+        "common": 20,
+        "positions": 118,
+        "strategy": 47,
+        "control": 49,
+        "wins": 1,
+        "losses": 4,
+        "missing_strategy": 0,
+        "missing_control": 0,
+        "allocated_delta_bounds": [
+          -2,
+          -2
+        ]
+      }
+    },
+    "FIGURE17": {
+      "DetailedJudge": {
+        "allocated": 20,
+        "common": 19,
+        "positions": 113,
+        "strategy": 62,
+        "control": 64,
+        "wins": 1,
+        "losses": 3,
+        "missing_strategy": 1,
+        "missing_control": 0,
+        "allocated_delta_bounds": [
+          -6,
+          -1
+        ]
+      },
+      "Figure14Judge": {
+        "allocated": 20,
+        "common": 20,
+        "positions": 118,
+        "strategy": 52,
+        "control": 51,
+        "wins": 4,
+        "losses": 5,
+        "missing_strategy": 0,
+        "missing_control": 0,
+        "allocated_delta_bounds": [
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "contract_by_model_interaction": {
+    "DetailedJudge": 4,
+    "Figure14Judge": 1
+  },
+  "execution": {
+    "actors_unresolved": 0,
+    "physical": 120,
+    "stages": {
+      "DetailedJudge": 40,
+      "StrategyActor": 40,
+      "Figure14Judge": 40
+    },
+    "transport": {
+      "OK": 120
+    },
+    "retries": 0,
+    "known_tokens": 167173,
+    "unknown_usage": 0
+  }
+}
