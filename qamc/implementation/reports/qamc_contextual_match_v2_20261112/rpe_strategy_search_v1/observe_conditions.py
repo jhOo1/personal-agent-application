@@ -23,9 +23,6 @@ def prepare(asset):
     train, info, source, judge = setup(asset)
     if train != q.read(TRAIN_PIN):
         raise ValueError("Training input drift")
-    summary = q.read(HERE/"TRAINING_SEEDS.json")
-    if summary["actor_unresolved"]:
-        raise ValueError("Training Actors lack terminal receipts")
     sheet_plan = q.read(SHEET_PIN)
     sheets = q.read(SHEET_PIN.parent/"SETTLED.json")
     if (sheet_plan["training"] != info["training_sha256"] or sheet_plan["cards"].keys() != sheets.keys()):
@@ -35,10 +32,16 @@ def prepare(asset):
     run_stage.__globals__.update(RUN=TRAINING,PRIVATE=TRAIN_PIN.parent,DETAIL=ACTOR,FIGURE=TRACKS[1])
     wires = {(u,s):w for u,s,w in train["wires"]}
     realized = run_stage(ACTOR,wires,train["service"],False)
+    if any(x["status"] in ("UNISSUED","PENDING_DELIVERY_UNKNOWN") for x in realized.values()):
+        raise ValueError("Training Actors lack terminal receipts")
     seeds = sorted({s for _,s in wires})
-    expected = {(r["task_sha256"],r["strategy"]):r["status"] for r in summary["rows"]}
-    if any(x["status"] != expected[q.sha([HERE.name,u]),s] for (u,s),x in realized.items()):
-        raise ValueError("Training Actor ledger differs from settled report")
+    report_path = HERE/"TRAINING_SEEDS.json"
+    if report_path.exists():
+        summary = q.read(report_path)
+        expected = {(r["task_sha256"],r["strategy"]):r["status"] for r in summary["rows"]}
+        if summary["actor_unresolved"] or any(
+                x["status"] != expected[q.sha([HERE.name,u]),s] for (u,s),x in realized.items()):
+            raise ValueError("Training Actor ledger differs from settled report")
 
     control = {}
     for wave in sorted({source["cards"][u]["wave"] for u in sheets}):
@@ -133,6 +136,13 @@ def main():
         if q.read(PIN)!=plan:
             raise ValueError("Observation roster drift")
         with q.probe.runner_lock(NAMESPACE/"runner.lock"):
+            readout = HERE/"TRAINING_BEHAVIOR.json"
+            if (PIN.parent/"SETTLED.json").exists() and readout.exists():
+                snapshot = q.read(readout)
+                if snapshot["observation_sha256"]!=q.sha(plan):
+                    raise ValueError("Settled observation is for a different manifest")
+                print(json.dumps({k:v for k,v in snapshot.items() if k!="rows"},sort_keys=True))
+                return
             traces, summary = observe(plan)
             if not any(r["status"] in ("UNISSUED","PENDING_DELIVERY_UNKNOWN") for r in summary["rows"]):
                 q.probe.freeze(PIN.parent/"SETTLED.json",traces)
