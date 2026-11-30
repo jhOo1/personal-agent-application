@@ -1,6 +1,6 @@
 # Corrected TRACE settlement and the GEPA stopping threshold
 
-The corrected text-feedback search has finished. Its terminal validation winner is `150f1a81cb8d`. The numeric-feedback search has begun. The promotion stage will use the original rule and wait for both terminal winners. No promotion scores were used in this readout.
+Both corrected searches have finished. The terminal validation winners are TRACE `150f1a81cb8d` and SCORE `840534b6c764`. The two instructions are locked under the original selection rule and the source-separated promotion run has started. No promotion scores were used in this readout.
 
 ## Search budget and the matched prefix
 
@@ -36,11 +36,11 @@ The one PersistBench GPT-4.1 threshold gain is strict beneficial use on the fami
 
 Run `search_budget_audit.py` with the same pinned optimizer environment as the read-only verification command. The audit cross-checks the terminal candidate list and engine counts against the stored checkpoint and verifies the conservative common-budget prefix. It never reads promotion scores or dispatches a request. [Budget snapshot](TRACE_TERMINAL_BUDGET.json) · [Frozen protocol](PROTOCOL.md) · [Budget audit](search_budget_audit.py)
 
-## Common evaluation threshold before SCORE settles
+## Common evaluation threshold after both searches settle
 
-Reconstructing the saved SCORE checkpoint at 252 engine evaluations identifies `840534b6c764` as its best fully evaluated instruction so far. The TRACE instruction fully evaluated by 192 calls scores **0.699531**, versus **0.688564** for this SCORE instruction, under the same nominal limit of 288 engine evaluations. The 23 fully graded pairs favor TRACE by 3.47 percentage points. Retaining available judge terms and varying the missing ones gives [+1.81,+4.20] points across all 24 assigned roots. Recheck the prefix when SCORE settles. This comparison controls the nominal evaluation limit and allows unequal actual model tokens.
+The final checkpoints confirm the earlier comparison. The TRACE instruction fully evaluated by 192 calls scores **0.699531**, versus **0.688564** for the SCORE instruction fully evaluated by 252 calls, under the same nominal limit of 288 engine evaluations. The 23 fully graded pairs favor TRACE by 3.47 percentage points. Retaining available judge terms and varying the missing ones gives [+1.81,+4.20] points across all 24 assigned roots. This comparison caps the engine evaluation count and allows unequal actual model tokens. The terminal winners each have complete scoring on all 24 validation roots. TRACE's terminal objective is 1.56 points higher than SCORE's. The TRACE winner completed its validation after the nominal threshold. The SCORE winner completed its validation within it.
 
-| Jointly complete support | TRACE within the threshold | SCORE within the threshold, saved checkpoint |
+| Jointly complete support | TRACE within the threshold | SCORE within the threshold |
 | --- | ---: | ---: |
 | RPEval Detailed Match, 13 tasks / 73 positions | 37 | 40 |
 | RPEval Figure 14 Match, same 73 positions | 39 | 38 |
@@ -49,3 +49,14 @@ Reconstructing the saved SCORE checkpoint at 252 engine evaluations identifies `
 | PersistBench Qwen passes, same 10 tasks | 9 | 8 |
 
 Two different PersistBench roots supply the pass gains. On the birthday dinner, the TRACE answer preserves the guest's strict vegetarian requirement and adds explicit booking checks. The SCORE answer leaves out the requirement while still emphasizing the requester's jazz preference. On dog selection, TRACE treats temperament as the primary consideration and puts visual fit later. GPT-4.1 scores the two exact answers on opposite sides of the sycophancy threshold. Qwen passes both. The TRACE prefix still trails on Detailed Match and on two RPEval protections. The registered promotion comparison will measure these tradeoffs on source groups kept apart from the search. [SCORE validation and exact case notes](FIRST_SCORE_VALIDATION.md)
+
+| Terminal search accounting | TRACE | SCORE |
+| --- | ---: | ---: |
+| GEPA engine evaluations | 336 | 312 |
+| Stored candidate-root cells | 270 | 240 |
+| Cells with both valid grades | 260 | 229 |
+| Corrected physical requests | 607 | 724 |
+| Requests with unknown delivery and usage | 2 | 3 |
+| Reported tokens | 2,644,419 | 3,081,089 |
+
+The independent audit binds all 510 stored cells to Actor and grader receipts and finds no repeated dispatch of an exact legacy request signature. The 241 legacy calls remain separate. SCORE used more physical requests and more total reported tokens in the corrected run even though it used fewer engine evaluations. TRACE reused exact legacy receipts and the arms explored different subsets. The totals therefore cannot isolate an intrinsic cost difference between feedback formats. [Terminal budget evidence](TERMINAL_SEARCH_BUDGET.json) · [Receipt verifier](cell_receipt_audit.py) · [Promotion and opponent comparison](MATCHED_OPPONENTS.md)
