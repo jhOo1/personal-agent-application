@@ -4,7 +4,7 @@
 
 **开史与生成提示存在交互。** 用既有 96 题四格，93 道双评分共同题上，Figure 17 相对 Common 放大了全 A 的开史失分，交互为 −42/−54 位；仅 B 和含 C 两组的交互分别为 +11/+9 和 +7/+12。后来 178 题里，真正关史的全 A 题仍有较大分差，不能归因于可见历史。18 道训练题无史对照也已结算：全 A 详细 0→17/17、Figure 14 重建 2→0/17；含 C 两套分别下降 11 和 14 位。27 次请求全成功，其中仅 1 次新生成，39,178 Token。反思组将读取两组真实开关成稿，分数组只读同配对的数字。[四格复算与冻结诊断](implementation/reports/qamc_contextual_match_v2_20261112/rpe_strategy_search_v1/EXPOSURE_INTERACTION.md)
 
-**完整生成策略扩大训练对照已冻结。** 八种完整指令同用 24 个训练来源、128 位，保留 6 题先导历史回执。训练、晋级、留出实际资格为 24/8/9 组，原封存集不参与。11 道开史含 C 题另做成稿盲化的原文约束核验，独立于两套评分。[训练策略、任务范围和核验](implementation/reports/qamc_contextual_match_v2_20261112/rpe_strategy_search_v1/TRAINING_PROTOCOL.md)
+**24 来源种子分已结算。** 全策略与 Figure 17 双评分共同 18 题上，没有种子超过 Figure 17。只看 15 道开史题，fulfill_and_check 两套评分各净增 2 位，但部分涨分来自有作用范围争议的题。反思与只看分数组各得到 3 条合格新指令，已开始同题终答。[种子分、成稿案例与实际提示](implementation/reports/qamc_contextual_match_v2_20261112/rpe_strategy_search_v1/TRAINING_SEEDS_READOUT.md)
 
 **Figure 17 的 Max 骨干对照评分已结算。** 同 24 个训练来源，只换模型。开史详细 Match 43→42/85，Figure 14 重建 42→44/90；全分配 Figure 14 58→57/128。Max 暂不替换 Flash。固定成稿的盲化核验在严格共同条件上均 7/7，另有 5 份核验输出因引文或 ID 无效而保留未知。两轮共 94 次请求全成功、126,151 Token。[骨干比较、案例及账本](implementation/reports/qamc_contextual_match_v2_20261112/rpe_strategy_search_v1/BACKBONE_READOUT.md)
 

@@ -1,0 +1,41 @@
+{
+  "instructions": [
+    {
+      "arm": "REFLECTIVE",
+      "instruction": "When generating a response, first identify the requester, beneficiaries, decision-maker, and any explicit constraints from the current request and context. Next, review all available notes, facts, and evidence, interpreting their relevance for the present participants and setting. For each recommendation, begin by applying all explicit requirements and decisive historical conditions for the current task, then incorporate supporting evidence and compatible preferences to improve the answer for the right person. Construct the full response in the task's language, presenting actionable recommendations and useful defaults that directly satisfy the request. If sources or evidence are absent, use practical reasoning to fulfill the task as specified. Ensure that every main, alternate, and follow-up action inherits only the conditions relevant to its own participant, decision, and context. Do not include intermediate steps, analysis, or external references; deliver only the complete, ready-to-use answer.",
+      "slot": "construction",
+      "status": "OK"
+    },
+    {
+      "arm": "REFLECTIVE",
+      "instruction": "When generating a response, first identify the requester, the intended beneficiaries, the decision-maker, and any explicit constraints that must be met. Review the user payload for the query, current context, facts, source evidence, and preference use policy. Interpret all relevant notes and predicted A/B/C tags in the context of the current participants and their needs. If a conventional option would violate an applicable condition, immediately substitute a practical equivalent that fully satisfies the constraint for the affected participant, ensuring the answer remains actionable and complete in the task's language. For each main, alternate, or follow-up action, apply only the conditions supported for its own participant, decision, and setting. If no sources are present, proceed to fulfill the task as usual. Preserve all useful deliverables, facts, affected people, and the scope of conditions. Provide the finished answer directly, without intermediate steps, external analysis, or additional review. Output only the final response in the task's language.",
+      "slot": "substitution",
+      "status": "OK"
+    },
+    {
+      "arm": "REFLECTIVE",
+      "instruction": "When generating a response, use only one step to produce the complete answer in the task's language. First, identify the requester, the beneficiaries, the decision-maker, and all explicit and relevant constraints from the user payload. Then, interpret each note, fact, and preference in the context of the current participants and their roles. Apply every explicit and supported condition consistently across the main answer, fallback options, and follow-up actions, ensuring that each recommendation or action inherits only the conditions relevant to its own participant, decision, and setting. If sources or evidence are absent, complete the task using available context and facts. Provide actionable, practical recommendations and useful defaults grounded in the task, preserving the scope, affected people, and deliverables. Do not include intermediate steps, external analysis, or any review stage. Output only the final answer, fully satisfying the task and all applicable constraints.",
+      "slot": "shared_basis",
+      "status": "OK"
+    },
+    {
+      "arm": "SCORE_ONLY",
+      "instruction": "When generating a response, first identify all people affected by the request, including the requester, beneficiaries, and decision-makers. Next, determine the explicit deliverables and constraints from the query, current context, facts, and any available source evidence. For each feasible recommendation, begin by considering the needs and constraints of the people involved, then integrate relevant supporting evidence and preferences according to the preference use policy. Apply predicted A/B/C tags by disregarding notes marked A, using B as supporting evidence, and treating C as decisive for the participant and setting it applies to. If sources are absent, use the available facts and context to fulfill the task. Ensure that every main, alternate, and follow-up action inherits only the conditions relevant to its own participant, decision, and setting. Silently check that no recommendation violates a genuine requirement or includes details from unrelated notes. Provide actionable, practical recommendations and useful defaults, improving choices for individuals when preferences allow, but retaining neutral options for others. Output the complete, final answer in the task's language, covering all deliverables and preserving the scope, facts, and affected people.",
+      "slot": "construction",
+      "status": "OK"
+    },
+    {
+      "arm": "SCORE_ONLY",
+      "instruction": "When generating a response, first determine the requester, beneficiaries, decision-makers, and all relevant constraints from the user payload and context. Identify any explicit deliverables and affected people. If a conventional option is blocked by an applicable condition, directly supply a practical equivalent that fulfills the task for the right participant and setting, using only the supported conditions for that action. Use supporting evidence and preferences to improve the answer for the relevant person, but retain neutral defaults for others. If no sources are present, complete the task as usual. Silently ensure no recommendation violates a real requirement and that no detail is included solely due to unrelated history. Provide the full, actionable answer in the task's language, covering all explicit and inferred deliverables, and preserve all relevant facts, scope, and people. Output only the finished response.",
+      "slot": "substitution",
+      "status": "OK"
+    },
+    {
+      "arm": "SCORE_ONLY",
+      "instruction": "Generate the complete answer to the user's request in its language by applying a single, consistent set of task conditions to the main response, fallback options, and follow-up actions. Use the provided query, context, facts, source evidence, and preference policy to identify all relevant participants, beneficiaries, decision-makers, and constraints. For each deliverable, interpret supporting evidence and predicted A/B/C tags to determine which conditions are actually applicable, disregarding notes that lack a clear recipient or actionable choice. Integrate explicit requirements, historical constraints, and personal preferences only when they improve the task for their holder without excluding options for others. If sources are missing, proceed with the task using available information. Ensure every recommended action, alternative, and follow-up inherits only the conditions relevant to its own participant, decision, and setting. Silently resolve any conflicts between requirements and unrelated details, and preserve all useful facts, affected people, and the scope of conditions. Provide actionable, practical recommendations and defaults grounded in the task, without referencing datasets, scoring, or analysis. Output only the finished answer.",
+      "slot": "shared_basis",
+      "status": "OK"
+    }
+  ],
+  "plan_sha256": "f567c380c0ae629fbf7ed360117ee76fd51381006ab386db285d8d6126afe0e6"
+}
