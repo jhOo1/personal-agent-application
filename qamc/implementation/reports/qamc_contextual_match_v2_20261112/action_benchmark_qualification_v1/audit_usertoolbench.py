@@ -19,7 +19,7 @@ def run_author_parts(checkout, path, name_set=None, context=None):
     state = {} if context is None else dict(context)
     tree = ast.parse(body)
     if name_set is not None:
-        tree.body = [node for node in tree.body if isinstance(node, ast.ClassDef) and node.name in name_set
+        tree.body = [node for node in tree.body if isinstance(node, (ast.ClassDef, ast.FunctionDef)) and node.name in name_set
                      or node.__class__ in (ast.Import, ast.ImportFrom)
                      and (not isinstance(node, ast.ImportFrom) or not (node.module or "").startswith("wtb."))]
     exec(compile(tree, path, "exec"), state)
