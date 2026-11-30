@@ -1,8 +1,6 @@
 # QAMC 基准去留与算法优先级
 
-**Figure 17 前两波已结算。** 120 道已曝光开发题。同期 Common → Figure 17 的详细 Match 为 364→395/602，Figure 14 重建为 278→320/618。详细评分同题 IPE-C 为 390/602。含 C 任务两套评分净增仅 3/1 位。两波 635 次真实请求、1 次交付未知、1,100,171 已报告 Token、无重发。第三波正在接续。[分层与缺失边界](implementation/reports/qamc_contextual_match_v2_20261112/rpe_figure17_coverage_v1/WAVE2_READOUT.md)
-
-**外部强对照前两波评分已结算。** 101 道六法双评分共同题、560 位。详细评分 Figure 17 / IPE-C / RP 重建 371/367/320，Figure 14 重建 292/233/259。详细配对对 IPE-C 的缺失边界 −4 到 +13 位。403 次新评分全部成功、873,669 Token、无新生成。第三波接续。[外部配对和完整分母](implementation/reports/qamc_contextual_match_v2_20261112/rpe_external_coverage_v1/WAVE2_READOUT.md)
+**178 题 Figure 17 与外部强对照全部结算。** 六法双评分共同的 145 题、792 位中，Figure 17 / IPE-C / RP 重建，详细 525/518/444，Figure 14 重建 398/353/370。Figure 17 对 IPE-C 的收益来自关史，开史少 3/4 位。改为开史用同期 Common 两套分都略降，复用归档 IPE-C 开史稿略升，但涉及不同采样时点。1,492 次真实请求、2,902,237 已报告 Token、3 次交付未知、零重发。[完整同题结果、误差和激活回放](implementation/reports/qamc_contextual_match_v2_20261112/rpe_external_coverage_v1/FINAL_READOUT.md)
 
 **完整生成策略扩大训练对照已冻结。** 八种完整指令同用 24 个训练来源、128 位，保留 6 题先导历史回执。训练、晋级、留出实际资格为 24/8/9 组，原封存集不参与。11 道开史含 C 题另做成稿盲化的原文约束核验，独立于两套评分。[训练策略、任务范围和核验](implementation/reports/qamc_contextual_match_v2_20261112/rpe_strategy_search_v1/TRAINING_PROTOCOL.md)
 
