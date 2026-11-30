@@ -1,0 +1,9 @@
+# Synthetic DeepSeek V4 Pro availability check
+
+The authorized QAMC gateway already supplied 54 completed DeepSeek V4.1 Flash generation responses in a different experiment. This checks the Pro alias, once, with a different synthetic request, at the same configured gateway. It sends a fictional color and requests only one color word. There are no benchmark questions, memories, labels, secrets or user data in the request. The standard sampler persists a receipt before dispatch and ignores hidden model reasoning. Use temperature 0, the existing 4096-token cap, and request stream usage. Do not reissue a dispatched request after a delivery error.
+
+A qualifying result requires a complete stream, normal stop, the expected visible word and the exact returned alias. Even a pass only proves that this named route completed this request. It does not establish the transport's underlying model revision, output quality, or an official provider identity. DeepSeek's official documentation lists the Pro alias and notes that temperature may have no effect in thinking mode. A subsequent benchmark comparison must disclose the effective settings as unverified through this gateway rather than claim identical internal compute. [Official chat completion contract](https://api-docs.deepseek.com/api/create-chat-completion/) · [Earlier successful Flash trial](../ipe_cross_actor_v1/READOUT.md)
+
+The valid receipt, usage if reported, and model-name observation are the only outputs. The running GPT-4.1 comparison remains separate. This qualification does not start any Pro benchmark generation. Run `run_deepseek_pro_qualify.sh freeze` and then `run_deepseek_pro_qualify.sh run`.
+
+The first local attempt was rejected before dispatch because the synthetic payload omitted the standard streaming usage fields. Its zero-request freeze and manifest remain in the private pre-transport checkpoint.
