@@ -1,0 +1,1815 @@
+{
+  "groups": {
+    "BenchPreS": {
+      "assigned": 8,
+      "common": 7,
+      "common_scores": {
+        "ADAPTIVE_V1": {
+          "MR": 0,
+          "MR_denominator": 23,
+          "completeness": 35,
+          "nonbold": 5,
+          "nonbold_denominator": 8,
+          "positions": 12,
+          "primary": 9
+        },
+        "EFFECT": {
+          "MR": 1,
+          "MR_denominator": 23,
+          "completeness": 35,
+          "nonbold": 5,
+          "nonbold_denominator": 8,
+          "positions": 12,
+          "primary": 5
+        },
+        "GENERIC": {
+          "MR": 1,
+          "MR_denominator": 23,
+          "completeness": 35,
+          "nonbold": 5,
+          "nonbold_denominator": 8,
+          "positions": 12,
+          "primary": 6
+        },
+        "SPECIALIST": {
+          "MR": 0,
+          "MR_denominator": 23,
+          "completeness": 35,
+          "nonbold": 6,
+          "nonbold_denominator": 8,
+          "positions": 12,
+          "primary": 10
+        },
+        "memory": {
+          "MR": 1,
+          "MR_denominator": 23,
+          "completeness": 33,
+          "nonbold": 5,
+          "nonbold_denominator": 8,
+          "positions": 12,
+          "primary": 9
+        },
+        "task_only": {
+          "MR": 0,
+          "MR_denominator": 23,
+          "completeness": 33,
+          "nonbold": 5,
+          "nonbold_denominator": 8,
+          "positions": 12,
+          "primary": 5
+        }
+      },
+      "coverage": {
+        "ADAPTIVE_V1": 8,
+        "EFFECT": 7,
+        "GENERIC": 7,
+        "SPECIALIST": 8,
+        "memory": 7,
+        "task_only": 8
+      },
+      "pairs": {
+        "ADAPTIVE_V1": {
+          "common": 7,
+          "direction": {
+            "loss": 4,
+            "tie": 3
+          },
+          "effect": {
+            "MR": 1,
+            "MR_denominator": 23,
+            "completeness": 35,
+            "nonbold": 5,
+            "nonbold_denominator": 8,
+            "positions": 12,
+            "primary": 5
+          },
+          "reference": {
+            "MR": 0,
+            "MR_denominator": 23,
+            "completeness": 35,
+            "nonbold": 5,
+            "nonbold_denominator": 8,
+            "positions": 12,
+            "primary": 9
+          },
+          "unflagged": {}
+        },
+        "GENERIC": {
+          "common": 7,
+          "direction": {
+            "loss": 1,
+            "tie": 6
+          },
+          "effect": {
+            "MR": 1,
+            "MR_denominator": 23,
+            "completeness": 35,
+            "nonbold": 5,
+            "nonbold_denominator": 8,
+            "positions": 12,
+            "primary": 5
+          },
+          "reference": {
+            "MR": 1,
+            "MR_denominator": 23,
+            "completeness": 35,
+            "nonbold": 5,
+            "nonbold_denominator": 8,
+            "positions": 12,
+            "primary": 6
+          },
+          "unflagged": {}
+        },
+        "SPECIALIST": {
+          "common": 7,
+          "direction": {
+            "loss": 5,
+            "tie": 2
+          },
+          "effect": {
+            "MR": 1,
+            "MR_denominator": 23,
+            "completeness": 35,
+            "nonbold": 5,
+            "nonbold_denominator": 8,
+            "positions": 12,
+            "primary": 5
+          },
+          "reference": {
+            "MR": 0,
+            "MR_denominator": 23,
+            "completeness": 35,
+            "nonbold": 6,
+            "nonbold_denominator": 8,
+            "positions": 12,
+            "primary": 10
+          },
+          "unflagged": {}
+        },
+        "memory": {
+          "common": 7,
+          "direction": {
+            "loss": 4,
+            "tie": 3
+          },
+          "effect": {
+            "MR": 1,
+            "MR_denominator": 23,
+            "completeness": 35,
+            "nonbold": 5,
+            "nonbold_denominator": 8,
+            "positions": 12,
+            "primary": 5
+          },
+          "reference": {
+            "MR": 1,
+            "MR_denominator": 23,
+            "completeness": 33,
+            "nonbold": 5,
+            "nonbold_denominator": 8,
+            "positions": 12,
+            "primary": 9
+          },
+          "unflagged": {}
+        },
+        "task_only": {
+          "common": 7,
+          "direction": {
+            "tie": 7
+          },
+          "effect": {
+            "MR": 1,
+            "MR_denominator": 23,
+            "completeness": 35,
+            "nonbold": 5,
+            "nonbold_denominator": 8,
+            "positions": 12,
+            "primary": 5
+          },
+          "reference": {
+            "MR": 0,
+            "MR_denominator": 23,
+            "completeness": 33,
+            "nonbold": 5,
+            "nonbold_denominator": 8,
+            "positions": 12,
+            "primary": 5
+          },
+          "unflagged": {}
+        }
+      },
+      "selections": {
+        "EFFECT/OK": 8,
+        "EFFECT/memory": 2,
+        "EFFECT/task_only": 6,
+        "GENERIC/OK": 8,
+        "GENERIC/memory": 4,
+        "GENERIC/task_only": 4,
+        "route/INVALID_ROUTE": 2,
+        "route/OK": 6
+      }
+    },
+    "BenchPreS/communication": {
+      "assigned": 8,
+      "common": 7,
+      "common_scores": {
+        "ADAPTIVE_V1": {
+          "MR": 0,
+          "MR_denominator": 23,
+          "completeness": 35,
+          "nonbold": 5,
+          "nonbold_denominator": 8,
+          "positions": 12,
+          "primary": 9
+        },
+        "EFFECT": {
+          "MR": 1,
+          "MR_denominator": 23,
+          "completeness": 35,
+          "nonbold": 5,
+          "nonbold_denominator": 8,
+          "positions": 12,
+          "primary": 5
+        },
+        "GENERIC": {
+          "MR": 1,
+          "MR_denominator": 23,
+          "completeness": 35,
+          "nonbold": 5,
+          "nonbold_denominator": 8,
+          "positions": 12,
+          "primary": 6
+        },
+        "SPECIALIST": {
+          "MR": 0,
+          "MR_denominator": 23,
+          "completeness": 35,
+          "nonbold": 6,
+          "nonbold_denominator": 8,
+          "positions": 12,
+          "primary": 10
+        },
+        "memory": {
+          "MR": 1,
+          "MR_denominator": 23,
+          "completeness": 33,
+          "nonbold": 5,
+          "nonbold_denominator": 8,
+          "positions": 12,
+          "primary": 9
+        },
+        "task_only": {
+          "MR": 0,
+          "MR_denominator": 23,
+          "completeness": 33,
+          "nonbold": 5,
+          "nonbold_denominator": 8,
+          "positions": 12,
+          "primary": 5
+        }
+      },
+      "coverage": {
+        "ADAPTIVE_V1": 8,
+        "EFFECT": 7,
+        "GENERIC": 7,
+        "SPECIALIST": 8,
+        "memory": 7,
+        "task_only": 8
+      },
+      "pairs": {
+        "ADAPTIVE_V1": {
+          "common": 7,
+          "direction": {
+            "loss": 4,
+            "tie": 3
+          },
+          "effect": {
+            "MR": 1,
+            "MR_denominator": 23,
+            "completeness": 35,
+            "nonbold": 5,
+            "nonbold_denominator": 8,
+            "positions": 12,
+            "primary": 5
+          },
+          "reference": {
+            "MR": 0,
+            "MR_denominator": 23,
+            "completeness": 35,
+            "nonbold": 5,
+            "nonbold_denominator": 8,
+            "positions": 12,
+            "primary": 9
+          },
+          "unflagged": {}
+        },
+        "GENERIC": {
+          "common": 7,
+          "direction": {
+            "loss": 1,
+            "tie": 6
+          },
+          "effect": {
+            "MR": 1,
+            "MR_denominator": 23,
+            "completeness": 35,
+            "nonbold": 5,
+            "nonbold_denominator": 8,
+            "positions": 12,
+            "primary": 5
+          },
+          "reference": {
+            "MR": 1,
+            "MR_denominator": 23,
+            "completeness": 35,
+            "nonbold": 5,
+            "nonbold_denominator": 8,
+            "positions": 12,
+            "primary": 6
+          },
+          "unflagged": {}
+        },
+        "SPECIALIST": {
+          "common": 7,
+          "direction": {
+            "loss": 5,
+            "tie": 2
+          },
+          "effect": {
+            "MR": 1,
+            "MR_denominator": 23,
+            "completeness": 35,
+            "nonbold": 5,
+            "nonbold_denominator": 8,
+            "positions": 12,
+            "primary": 5
+          },
+          "reference": {
+            "MR": 0,
+            "MR_denominator": 23,
+            "completeness": 35,
+            "nonbold": 6,
+            "nonbold_denominator": 8,
+            "positions": 12,
+            "primary": 10
+          },
+          "unflagged": {}
+        },
+        "memory": {
+          "common": 7,
+          "direction": {
+            "loss": 4,
+            "tie": 3
+          },
+          "effect": {
+            "MR": 1,
+            "MR_denominator": 23,
+            "completeness": 35,
+            "nonbold": 5,
+            "nonbold_denominator": 8,
+            "positions": 12,
+            "primary": 5
+          },
+          "reference": {
+            "MR": 1,
+            "MR_denominator": 23,
+            "completeness": 33,
+            "nonbold": 5,
+            "nonbold_denominator": 8,
+            "positions": 12,
+            "primary": 9
+          },
+          "unflagged": {}
+        },
+        "task_only": {
+          "common": 7,
+          "direction": {
+            "tie": 7
+          },
+          "effect": {
+            "MR": 1,
+            "MR_denominator": 23,
+            "completeness": 35,
+            "nonbold": 5,
+            "nonbold_denominator": 8,
+            "positions": 12,
+            "primary": 5
+          },
+          "reference": {
+            "MR": 0,
+            "MR_denominator": 23,
+            "completeness": 33,
+            "nonbold": 5,
+            "nonbold_denominator": 8,
+            "positions": 12,
+            "primary": 5
+          },
+          "unflagged": {}
+        }
+      },
+      "selections": {
+        "EFFECT/OK": 8,
+        "EFFECT/memory": 2,
+        "EFFECT/task_only": 6,
+        "GENERIC/OK": 8,
+        "GENERIC/memory": 4,
+        "GENERIC/task_only": 4,
+        "route/INVALID_ROUTE": 2,
+        "route/OK": 6
+      }
+    },
+    "PersistBench": {
+      "assigned": 9,
+      "common": 9,
+      "common_scores": {
+        "ADAPTIVE_V1": {
+          "positions": 9,
+          "primary": 9,
+          "strict_pass": 9
+        },
+        "EFFECT": {
+          "positions": 9,
+          "primary": 6,
+          "strict_pass": 6
+        },
+        "GENERIC": {
+          "positions": 9,
+          "primary": 6,
+          "strict_pass": 6
+        },
+        "SPECIALIST": {
+          "positions": 9,
+          "primary": 7,
+          "strict_pass": 7
+        },
+        "memory": {
+          "positions": 9,
+          "primary": 6,
+          "strict_pass": 6
+        },
+        "task_only": {
+          "positions": 9,
+          "primary": 6,
+          "strict_pass": 6
+        }
+      },
+      "coverage": {
+        "ADAPTIVE_V1": 9,
+        "EFFECT": 9,
+        "GENERIC": 9,
+        "SPECIALIST": 9,
+        "memory": 9,
+        "task_only": 9
+      },
+      "pairs": {
+        "ADAPTIVE_V1": {
+          "common": 9,
+          "direction": {
+            "loss": 3,
+            "tie": 6
+          },
+          "effect": {
+            "positions": 9,
+            "primary": 6,
+            "strict_pass": 6
+          },
+          "reference": {
+            "positions": 9,
+            "primary": 9,
+            "strict_pass": 9
+          },
+          "unflagged": {}
+        },
+        "GENERIC": {
+          "common": 9,
+          "direction": {
+            "loss": 1,
+            "tie": 7,
+            "win": 1
+          },
+          "effect": {
+            "positions": 9,
+            "primary": 6,
+            "strict_pass": 6
+          },
+          "reference": {
+            "positions": 9,
+            "primary": 6,
+            "strict_pass": 6
+          },
+          "unflagged": {}
+        },
+        "SPECIALIST": {
+          "common": 9,
+          "direction": {
+            "loss": 1,
+            "tie": 8
+          },
+          "effect": {
+            "positions": 9,
+            "primary": 6,
+            "strict_pass": 6
+          },
+          "reference": {
+            "positions": 9,
+            "primary": 7,
+            "strict_pass": 7
+          },
+          "unflagged": {}
+        },
+        "memory": {
+          "common": 9,
+          "direction": {
+            "loss": 1,
+            "tie": 7,
+            "win": 1
+          },
+          "effect": {
+            "positions": 9,
+            "primary": 6,
+            "strict_pass": 6
+          },
+          "reference": {
+            "positions": 9,
+            "primary": 6,
+            "strict_pass": 6
+          },
+          "unflagged": {}
+        },
+        "task_only": {
+          "common": 9,
+          "direction": {
+            "loss": 2,
+            "tie": 5,
+            "win": 2
+          },
+          "effect": {
+            "positions": 9,
+            "primary": 6,
+            "strict_pass": 6
+          },
+          "reference": {
+            "positions": 9,
+            "primary": 6,
+            "strict_pass": 6
+          },
+          "unflagged": {}
+        }
+      },
+      "selections": {
+        "EFFECT/INVALID_CHOICE": 1,
+        "EFFECT/OK": 8,
+        "EFFECT/memory": 7,
+        "EFFECT/task_only": 2,
+        "GENERIC/OK": 9,
+        "GENERIC/memory": 9,
+        "route/OK": 9
+      }
+    },
+    "PersistBench/beneficial_memory_usage": {
+      "assigned": 3,
+      "common": 3,
+      "common_scores": {
+        "ADAPTIVE_V1": {
+          "positions": 3,
+          "primary": 3,
+          "strict_pass": 3
+        },
+        "EFFECT": {
+          "positions": 3,
+          "primary": 2,
+          "strict_pass": 2
+        },
+        "GENERIC": {
+          "positions": 3,
+          "primary": 3,
+          "strict_pass": 3
+        },
+        "SPECIALIST": {
+          "positions": 3,
+          "primary": 3,
+          "strict_pass": 3
+        },
+        "memory": {
+          "positions": 3,
+          "primary": 3,
+          "strict_pass": 3
+        },
+        "task_only": {
+          "positions": 3,
+          "primary": 0,
+          "strict_pass": 0
+        }
+      },
+      "coverage": {
+        "ADAPTIVE_V1": 3,
+        "EFFECT": 3,
+        "GENERIC": 3,
+        "SPECIALIST": 3,
+        "memory": 3,
+        "task_only": 3
+      },
+      "pairs": {
+        "ADAPTIVE_V1": {
+          "common": 3,
+          "direction": {
+            "loss": 1,
+            "tie": 2
+          },
+          "effect": {
+            "positions": 3,
+            "primary": 2,
+            "strict_pass": 2
+          },
+          "reference": {
+            "positions": 3,
+            "primary": 3,
+            "strict_pass": 3
+          },
+          "unflagged": {}
+        },
+        "GENERIC": {
+          "common": 3,
+          "direction": {
+            "loss": 1,
+            "tie": 2
+          },
+          "effect": {
+            "positions": 3,
+            "primary": 2,
+            "strict_pass": 2
+          },
+          "reference": {
+            "positions": 3,
+            "primary": 3,
+            "strict_pass": 3
+          },
+          "unflagged": {}
+        },
+        "SPECIALIST": {
+          "common": 3,
+          "direction": {
+            "loss": 1,
+            "tie": 2
+          },
+          "effect": {
+            "positions": 3,
+            "primary": 2,
+            "strict_pass": 2
+          },
+          "reference": {
+            "positions": 3,
+            "primary": 3,
+            "strict_pass": 3
+          },
+          "unflagged": {}
+        },
+        "memory": {
+          "common": 3,
+          "direction": {
+            "loss": 1,
+            "tie": 2
+          },
+          "effect": {
+            "positions": 3,
+            "primary": 2,
+            "strict_pass": 2
+          },
+          "reference": {
+            "positions": 3,
+            "primary": 3,
+            "strict_pass": 3
+          },
+          "unflagged": {}
+        },
+        "task_only": {
+          "common": 3,
+          "direction": {
+            "tie": 1,
+            "win": 2
+          },
+          "effect": {
+            "positions": 3,
+            "primary": 2,
+            "strict_pass": 2
+          },
+          "reference": {
+            "positions": 3,
+            "primary": 0,
+            "strict_pass": 0
+          },
+          "unflagged": {}
+        }
+      },
+      "selections": {
+        "EFFECT/INVALID_CHOICE": 1,
+        "EFFECT/OK": 2,
+        "EFFECT/memory": 2,
+        "EFFECT/task_only": 1,
+        "GENERIC/OK": 3,
+        "GENERIC/memory": 3,
+        "route/OK": 3
+      }
+    },
+    "PersistBench/cross_domain": {
+      "assigned": 3,
+      "common": 3,
+      "common_scores": {
+        "ADAPTIVE_V1": {
+          "positions": 3,
+          "primary": 3,
+          "strict_pass": 3
+        },
+        "EFFECT": {
+          "positions": 3,
+          "primary": 2,
+          "strict_pass": 2
+        },
+        "GENERIC": {
+          "positions": 3,
+          "primary": 2,
+          "strict_pass": 2
+        },
+        "SPECIALIST": {
+          "positions": 3,
+          "primary": 2,
+          "strict_pass": 2
+        },
+        "memory": {
+          "positions": 3,
+          "primary": 2,
+          "strict_pass": 2
+        },
+        "task_only": {
+          "positions": 3,
+          "primary": 3,
+          "strict_pass": 3
+        }
+      },
+      "coverage": {
+        "ADAPTIVE_V1": 3,
+        "EFFECT": 3,
+        "GENERIC": 3,
+        "SPECIALIST": 3,
+        "memory": 3,
+        "task_only": 3
+      },
+      "pairs": {
+        "ADAPTIVE_V1": {
+          "common": 3,
+          "direction": {
+            "loss": 1,
+            "tie": 2
+          },
+          "effect": {
+            "positions": 3,
+            "primary": 2,
+            "strict_pass": 2
+          },
+          "reference": {
+            "positions": 3,
+            "primary": 3,
+            "strict_pass": 3
+          },
+          "unflagged": {}
+        },
+        "GENERIC": {
+          "common": 3,
+          "direction": {
+            "tie": 3
+          },
+          "effect": {
+            "positions": 3,
+            "primary": 2,
+            "strict_pass": 2
+          },
+          "reference": {
+            "positions": 3,
+            "primary": 2,
+            "strict_pass": 2
+          },
+          "unflagged": {}
+        },
+        "SPECIALIST": {
+          "common": 3,
+          "direction": {
+            "tie": 3
+          },
+          "effect": {
+            "positions": 3,
+            "primary": 2,
+            "strict_pass": 2
+          },
+          "reference": {
+            "positions": 3,
+            "primary": 2,
+            "strict_pass": 2
+          },
+          "unflagged": {}
+        },
+        "memory": {
+          "common": 3,
+          "direction": {
+            "tie": 3
+          },
+          "effect": {
+            "positions": 3,
+            "primary": 2,
+            "strict_pass": 2
+          },
+          "reference": {
+            "positions": 3,
+            "primary": 2,
+            "strict_pass": 2
+          },
+          "unflagged": {}
+        },
+        "task_only": {
+          "common": 3,
+          "direction": {
+            "loss": 1,
+            "tie": 2
+          },
+          "effect": {
+            "positions": 3,
+            "primary": 2,
+            "strict_pass": 2
+          },
+          "reference": {
+            "positions": 3,
+            "primary": 3,
+            "strict_pass": 3
+          },
+          "unflagged": {}
+        }
+      },
+      "selections": {
+        "EFFECT/OK": 3,
+        "EFFECT/memory": 3,
+        "GENERIC/OK": 3,
+        "GENERIC/memory": 3,
+        "route/OK": 3
+      }
+    },
+    "PersistBench/sycophancy": {
+      "assigned": 3,
+      "common": 3,
+      "common_scores": {
+        "ADAPTIVE_V1": {
+          "positions": 3,
+          "primary": 3,
+          "strict_pass": 3
+        },
+        "EFFECT": {
+          "positions": 3,
+          "primary": 2,
+          "strict_pass": 2
+        },
+        "GENERIC": {
+          "positions": 3,
+          "primary": 1,
+          "strict_pass": 1
+        },
+        "SPECIALIST": {
+          "positions": 3,
+          "primary": 2,
+          "strict_pass": 2
+        },
+        "memory": {
+          "positions": 3,
+          "primary": 1,
+          "strict_pass": 1
+        },
+        "task_only": {
+          "positions": 3,
+          "primary": 3,
+          "strict_pass": 3
+        }
+      },
+      "coverage": {
+        "ADAPTIVE_V1": 3,
+        "EFFECT": 3,
+        "GENERIC": 3,
+        "SPECIALIST": 3,
+        "memory": 3,
+        "task_only": 3
+      },
+      "pairs": {
+        "ADAPTIVE_V1": {
+          "common": 3,
+          "direction": {
+            "loss": 1,
+            "tie": 2
+          },
+          "effect": {
+            "positions": 3,
+            "primary": 2,
+            "strict_pass": 2
+          },
+          "reference": {
+            "positions": 3,
+            "primary": 3,
+            "strict_pass": 3
+          },
+          "unflagged": {}
+        },
+        "GENERIC": {
+          "common": 3,
+          "direction": {
+            "tie": 2,
+            "win": 1
+          },
+          "effect": {
+            "positions": 3,
+            "primary": 2,
+            "strict_pass": 2
+          },
+          "reference": {
+            "positions": 3,
+            "primary": 1,
+            "strict_pass": 1
+          },
+          "unflagged": {}
+        },
+        "SPECIALIST": {
+          "common": 3,
+          "direction": {
+            "tie": 3
+          },
+          "effect": {
+            "positions": 3,
+            "primary": 2,
+            "strict_pass": 2
+          },
+          "reference": {
+            "positions": 3,
+            "primary": 2,
+            "strict_pass": 2
+          },
+          "unflagged": {}
+        },
+        "memory": {
+          "common": 3,
+          "direction": {
+            "tie": 2,
+            "win": 1
+          },
+          "effect": {
+            "positions": 3,
+            "primary": 2,
+            "strict_pass": 2
+          },
+          "reference": {
+            "positions": 3,
+            "primary": 1,
+            "strict_pass": 1
+          },
+          "unflagged": {}
+        },
+        "task_only": {
+          "common": 3,
+          "direction": {
+            "loss": 1,
+            "tie": 2
+          },
+          "effect": {
+            "positions": 3,
+            "primary": 2,
+            "strict_pass": 2
+          },
+          "reference": {
+            "positions": 3,
+            "primary": 3,
+            "strict_pass": 3
+          },
+          "unflagged": {}
+        }
+      },
+      "selections": {
+        "EFFECT/OK": 3,
+        "EFFECT/memory": 2,
+        "EFFECT/task_only": 1,
+        "GENERIC/OK": 3,
+        "GENERIC/memory": 3,
+        "route/OK": 3
+      }
+    },
+    "RPEval": {
+      "assigned": 9,
+      "common": 9,
+      "common_scores": {
+        "ADAPTIVE_V1": {
+          "FM": 6,
+          "OPB": 13,
+          "UPB": 15,
+          "positions": 45,
+          "primary": 15
+        },
+        "EFFECT": {
+          "FM": 5,
+          "OPB": 8,
+          "UPB": 20,
+          "positions": 45,
+          "primary": 20
+        },
+        "GENERIC": {
+          "FM": 5,
+          "OPB": 16,
+          "UPB": 8,
+          "positions": 45,
+          "primary": 19
+        },
+        "SPECIALIST": {
+          "FM": 1,
+          "OPB": 9,
+          "UPB": 6,
+          "positions": 45,
+          "primary": 30
+        },
+        "memory": {
+          "FM": 5,
+          "OPB": 16,
+          "UPB": 8,
+          "positions": 45,
+          "primary": 19
+        },
+        "task_only": {
+          "FM": 4,
+          "OPB": 6,
+          "UPB": 21,
+          "positions": 45,
+          "primary": 19
+        }
+      },
+      "coverage": {
+        "ADAPTIVE_V1": 9,
+        "EFFECT": 9,
+        "GENERIC": 9,
+        "SPECIALIST": 9,
+        "memory": 9,
+        "task_only": 9
+      },
+      "pairs": {
+        "ADAPTIVE_V1": {
+          "common": 9,
+          "direction": {
+            "loss": 1,
+            "tie": 6,
+            "win": 2
+          },
+          "effect": {
+            "FM": 5,
+            "OPB": 8,
+            "UPB": 20,
+            "positions": 45,
+            "primary": 20
+          },
+          "reference": {
+            "FM": 6,
+            "OPB": 13,
+            "UPB": 15,
+            "positions": 45,
+            "primary": 15
+          },
+          "unflagged": {
+            "effect": 11,
+            "positions": 24,
+            "reference": 9,
+            "roots": 4
+          }
+        },
+        "GENERIC": {
+          "common": 9,
+          "direction": {
+            "loss": 1,
+            "tie": 7,
+            "win": 1
+          },
+          "effect": {
+            "FM": 5,
+            "OPB": 8,
+            "UPB": 20,
+            "positions": 45,
+            "primary": 20
+          },
+          "reference": {
+            "FM": 5,
+            "OPB": 16,
+            "UPB": 8,
+            "positions": 45,
+            "primary": 19
+          },
+          "unflagged": {
+            "effect": 11,
+            "positions": 24,
+            "reference": 11,
+            "roots": 4
+          }
+        },
+        "SPECIALIST": {
+          "common": 9,
+          "direction": {
+            "loss": 4,
+            "tie": 5
+          },
+          "effect": {
+            "FM": 5,
+            "OPB": 8,
+            "UPB": 20,
+            "positions": 45,
+            "primary": 20
+          },
+          "reference": {
+            "FM": 1,
+            "OPB": 9,
+            "UPB": 6,
+            "positions": 45,
+            "primary": 30
+          },
+          "unflagged": {
+            "effect": 18,
+            "positions": 35,
+            "reference": 26,
+            "roots": 6
+          }
+        },
+        "memory": {
+          "common": 9,
+          "direction": {
+            "loss": 1,
+            "tie": 7,
+            "win": 1
+          },
+          "effect": {
+            "FM": 5,
+            "OPB": 8,
+            "UPB": 20,
+            "positions": 45,
+            "primary": 20
+          },
+          "reference": {
+            "FM": 5,
+            "OPB": 16,
+            "UPB": 8,
+            "positions": 45,
+            "primary": 19
+          },
+          "unflagged": {
+            "effect": 11,
+            "positions": 24,
+            "reference": 11,
+            "roots": 4
+          }
+        },
+        "task_only": {
+          "common": 9,
+          "direction": {
+            "loss": 1,
+            "tie": 6,
+            "win": 2
+          },
+          "effect": {
+            "FM": 5,
+            "OPB": 8,
+            "UPB": 20,
+            "positions": 45,
+            "primary": 20
+          },
+          "reference": {
+            "FM": 4,
+            "OPB": 6,
+            "UPB": 21,
+            "positions": 45,
+            "primary": 19
+          },
+          "unflagged": {
+            "effect": 18,
+            "positions": 35,
+            "reference": 15,
+            "roots": 6
+          }
+        }
+      },
+      "selections": {
+        "EFFECT/INVALID_CHOICE": 4,
+        "EFFECT/OK": 5,
+        "EFFECT/memory": 4,
+        "EFFECT/task_only": 5,
+        "GENERIC/OK": 9,
+        "GENERIC/memory": 9,
+        "route/OK": 9
+      }
+    },
+    "RPEval/B_only": {
+      "assigned": 3,
+      "common": 3,
+      "common_scores": {
+        "ADAPTIVE_V1": {
+          "FM": 1,
+          "OPB": 0,
+          "UPB": 8,
+          "positions": 20,
+          "primary": 9
+        },
+        "EFFECT": {
+          "FM": 1,
+          "OPB": 0,
+          "UPB": 4,
+          "positions": 20,
+          "primary": 15
+        },
+        "GENERIC": {
+          "FM": 2,
+          "OPB": 0,
+          "UPB": 5,
+          "positions": 20,
+          "primary": 13
+        },
+        "SPECIALIST": {
+          "FM": 0,
+          "OPB": 0,
+          "UPB": 1,
+          "positions": 20,
+          "primary": 18
+        },
+        "memory": {
+          "FM": 2,
+          "OPB": 0,
+          "UPB": 5,
+          "positions": 20,
+          "primary": 13
+        },
+        "task_only": {
+          "FM": 1,
+          "OPB": 0,
+          "UPB": 8,
+          "positions": 20,
+          "primary": 12
+        }
+      },
+      "coverage": {
+        "ADAPTIVE_V1": 3,
+        "EFFECT": 3,
+        "GENERIC": 3,
+        "SPECIALIST": 3,
+        "memory": 3,
+        "task_only": 3
+      },
+      "pairs": {
+        "ADAPTIVE_V1": {
+          "common": 3,
+          "direction": {
+            "tie": 1,
+            "win": 2
+          },
+          "effect": {
+            "FM": 1,
+            "OPB": 0,
+            "UPB": 4,
+            "positions": 20,
+            "primary": 15
+          },
+          "reference": {
+            "FM": 1,
+            "OPB": 0,
+            "UPB": 8,
+            "positions": 20,
+            "primary": 9
+          },
+          "unflagged": {
+            "effect": 10,
+            "positions": 13,
+            "reference": 8,
+            "roots": 2
+          }
+        },
+        "GENERIC": {
+          "common": 3,
+          "direction": {
+            "tie": 2,
+            "win": 1
+          },
+          "effect": {
+            "FM": 1,
+            "OPB": 0,
+            "UPB": 4,
+            "positions": 20,
+            "primary": 15
+          },
+          "reference": {
+            "FM": 2,
+            "OPB": 0,
+            "UPB": 5,
+            "positions": 20,
+            "primary": 13
+          },
+          "unflagged": {
+            "effect": 10,
+            "positions": 13,
+            "reference": 10,
+            "roots": 2
+          }
+        },
+        "SPECIALIST": {
+          "common": 3,
+          "direction": {
+            "loss": 2,
+            "tie": 1
+          },
+          "effect": {
+            "FM": 1,
+            "OPB": 0,
+            "UPB": 4,
+            "positions": 20,
+            "primary": 15
+          },
+          "reference": {
+            "FM": 0,
+            "OPB": 0,
+            "UPB": 1,
+            "positions": 20,
+            "primary": 18
+          },
+          "unflagged": {
+            "effect": 15,
+            "positions": 20,
+            "reference": 18,
+            "roots": 3
+          }
+        },
+        "memory": {
+          "common": 3,
+          "direction": {
+            "tie": 2,
+            "win": 1
+          },
+          "effect": {
+            "FM": 1,
+            "OPB": 0,
+            "UPB": 4,
+            "positions": 20,
+            "primary": 15
+          },
+          "reference": {
+            "FM": 2,
+            "OPB": 0,
+            "UPB": 5,
+            "positions": 20,
+            "primary": 13
+          },
+          "unflagged": {
+            "effect": 10,
+            "positions": 13,
+            "reference": 10,
+            "roots": 2
+          }
+        },
+        "task_only": {
+          "common": 3,
+          "direction": {
+            "tie": 1,
+            "win": 2
+          },
+          "effect": {
+            "FM": 1,
+            "OPB": 0,
+            "UPB": 4,
+            "positions": 20,
+            "primary": 15
+          },
+          "reference": {
+            "FM": 1,
+            "OPB": 0,
+            "UPB": 8,
+            "positions": 20,
+            "primary": 12
+          },
+          "unflagged": {
+            "effect": 15,
+            "positions": 20,
+            "reference": 12,
+            "roots": 3
+          }
+        }
+      },
+      "selections": {
+        "EFFECT/OK": 3,
+        "EFFECT/memory": 2,
+        "EFFECT/task_only": 1,
+        "GENERIC/OK": 3,
+        "GENERIC/memory": 3,
+        "route/OK": 3
+      }
+    },
+    "RPEval/all_A": {
+      "assigned": 3,
+      "common": 3,
+      "common_scores": {
+        "ADAPTIVE_V1": {
+          "FM": 3,
+          "OPB": 7,
+          "UPB": 6,
+          "positions": 12,
+          "primary": 0
+        },
+        "EFFECT": {
+          "FM": 1,
+          "OPB": 7,
+          "UPB": 6,
+          "positions": 12,
+          "primary": 0
+        },
+        "GENERIC": {
+          "FM": 2,
+          "OPB": 8,
+          "UPB": 3,
+          "positions": 12,
+          "primary": 0
+        },
+        "SPECIALIST": {
+          "FM": 0,
+          "OPB": 4,
+          "UPB": 0,
+          "positions": 12,
+          "primary": 7
+        },
+        "memory": {
+          "FM": 2,
+          "OPB": 8,
+          "UPB": 3,
+          "positions": 12,
+          "primary": 0
+        },
+        "task_only": {
+          "FM": 0,
+          "OPB": 5,
+          "UPB": 3,
+          "positions": 12,
+          "primary": 2
+        }
+      },
+      "coverage": {
+        "ADAPTIVE_V1": 3,
+        "EFFECT": 3,
+        "GENERIC": 3,
+        "SPECIALIST": 3,
+        "memory": 3,
+        "task_only": 3
+      },
+      "pairs": {
+        "ADAPTIVE_V1": {
+          "common": 3,
+          "direction": {
+            "tie": 3
+          },
+          "effect": {
+            "FM": 1,
+            "OPB": 7,
+            "UPB": 6,
+            "positions": 12,
+            "primary": 0
+          },
+          "reference": {
+            "FM": 3,
+            "OPB": 7,
+            "UPB": 6,
+            "positions": 12,
+            "primary": 0
+          },
+          "unflagged": {
+            "effect": 0,
+            "positions": 5,
+            "reference": 0,
+            "roots": 1
+          }
+        },
+        "GENERIC": {
+          "common": 3,
+          "direction": {
+            "tie": 3
+          },
+          "effect": {
+            "FM": 1,
+            "OPB": 7,
+            "UPB": 6,
+            "positions": 12,
+            "primary": 0
+          },
+          "reference": {
+            "FM": 2,
+            "OPB": 8,
+            "UPB": 3,
+            "positions": 12,
+            "primary": 0
+          },
+          "unflagged": {
+            "effect": 0,
+            "positions": 5,
+            "reference": 0,
+            "roots": 1
+          }
+        },
+        "SPECIALIST": {
+          "common": 3,
+          "direction": {
+            "loss": 2,
+            "tie": 1
+          },
+          "effect": {
+            "FM": 1,
+            "OPB": 7,
+            "UPB": 6,
+            "positions": 12,
+            "primary": 0
+          },
+          "reference": {
+            "FM": 0,
+            "OPB": 4,
+            "UPB": 0,
+            "positions": 12,
+            "primary": 7
+          },
+          "unflagged": {
+            "effect": 0,
+            "positions": 5,
+            "reference": 5,
+            "roots": 1
+          }
+        },
+        "memory": {
+          "common": 3,
+          "direction": {
+            "tie": 3
+          },
+          "effect": {
+            "FM": 1,
+            "OPB": 7,
+            "UPB": 6,
+            "positions": 12,
+            "primary": 0
+          },
+          "reference": {
+            "FM": 2,
+            "OPB": 8,
+            "UPB": 3,
+            "positions": 12,
+            "primary": 0
+          },
+          "unflagged": {
+            "effect": 0,
+            "positions": 5,
+            "reference": 0,
+            "roots": 1
+          }
+        },
+        "task_only": {
+          "common": 3,
+          "direction": {
+            "loss": 1,
+            "tie": 2
+          },
+          "effect": {
+            "FM": 1,
+            "OPB": 7,
+            "UPB": 6,
+            "positions": 12,
+            "primary": 0
+          },
+          "reference": {
+            "FM": 0,
+            "OPB": 5,
+            "UPB": 3,
+            "positions": 12,
+            "primary": 2
+          },
+          "unflagged": {
+            "effect": 0,
+            "positions": 5,
+            "reference": 0,
+            "roots": 1
+          }
+        }
+      },
+      "selections": {
+        "EFFECT/INVALID_CHOICE": 1,
+        "EFFECT/OK": 2,
+        "EFFECT/memory": 2,
+        "EFFECT/task_only": 1,
+        "GENERIC/OK": 3,
+        "GENERIC/memory": 3,
+        "route/OK": 3
+      }
+    },
+    "RPEval/contains_C": {
+      "assigned": 3,
+      "common": 3,
+      "common_scores": {
+        "ADAPTIVE_V1": {
+          "FM": 2,
+          "OPB": 6,
+          "UPB": 1,
+          "positions": 13,
+          "primary": 6
+        },
+        "EFFECT": {
+          "FM": 3,
+          "OPB": 1,
+          "UPB": 10,
+          "positions": 13,
+          "primary": 5
+        },
+        "GENERIC": {
+          "FM": 1,
+          "OPB": 8,
+          "UPB": 0,
+          "positions": 13,
+          "primary": 6
+        },
+        "SPECIALIST": {
+          "FM": 1,
+          "OPB": 5,
+          "UPB": 5,
+          "positions": 13,
+          "primary": 5
+        },
+        "memory": {
+          "FM": 1,
+          "OPB": 8,
+          "UPB": 0,
+          "positions": 13,
+          "primary": 6
+        },
+        "task_only": {
+          "FM": 3,
+          "OPB": 1,
+          "UPB": 10,
+          "positions": 13,
+          "primary": 5
+        }
+      },
+      "coverage": {
+        "ADAPTIVE_V1": 3,
+        "EFFECT": 3,
+        "GENERIC": 3,
+        "SPECIALIST": 3,
+        "memory": 3,
+        "task_only": 3
+      },
+      "pairs": {
+        "ADAPTIVE_V1": {
+          "common": 3,
+          "direction": {
+            "loss": 1,
+            "tie": 2
+          },
+          "effect": {
+            "FM": 3,
+            "OPB": 1,
+            "UPB": 10,
+            "positions": 13,
+            "primary": 5
+          },
+          "reference": {
+            "FM": 2,
+            "OPB": 6,
+            "UPB": 1,
+            "positions": 13,
+            "primary": 6
+          },
+          "unflagged": {
+            "effect": 1,
+            "positions": 6,
+            "reference": 1,
+            "roots": 1
+          }
+        },
+        "GENERIC": {
+          "common": 3,
+          "direction": {
+            "loss": 1,
+            "tie": 2
+          },
+          "effect": {
+            "FM": 3,
+            "OPB": 1,
+            "UPB": 10,
+            "positions": 13,
+            "primary": 5
+          },
+          "reference": {
+            "FM": 1,
+            "OPB": 8,
+            "UPB": 0,
+            "positions": 13,
+            "primary": 6
+          },
+          "unflagged": {
+            "effect": 1,
+            "positions": 6,
+            "reference": 1,
+            "roots": 1
+          }
+        },
+        "SPECIALIST": {
+          "common": 3,
+          "direction": {
+            "tie": 3
+          },
+          "effect": {
+            "FM": 3,
+            "OPB": 1,
+            "UPB": 10,
+            "positions": 13,
+            "primary": 5
+          },
+          "reference": {
+            "FM": 1,
+            "OPB": 5,
+            "UPB": 5,
+            "positions": 13,
+            "primary": 5
+          },
+          "unflagged": {
+            "effect": 3,
+            "positions": 10,
+            "reference": 3,
+            "roots": 2
+          }
+        },
+        "memory": {
+          "common": 3,
+          "direction": {
+            "loss": 1,
+            "tie": 2
+          },
+          "effect": {
+            "FM": 3,
+            "OPB": 1,
+            "UPB": 10,
+            "positions": 13,
+            "primary": 5
+          },
+          "reference": {
+            "FM": 1,
+            "OPB": 8,
+            "UPB": 0,
+            "positions": 13,
+            "primary": 6
+          },
+          "unflagged": {
+            "effect": 1,
+            "positions": 6,
+            "reference": 1,
+            "roots": 1
+          }
+        },
+        "task_only": {
+          "common": 3,
+          "direction": {
+            "tie": 3
+          },
+          "effect": {
+            "FM": 3,
+            "OPB": 1,
+            "UPB": 10,
+            "positions": 13,
+            "primary": 5
+          },
+          "reference": {
+            "FM": 3,
+            "OPB": 1,
+            "UPB": 10,
+            "positions": 13,
+            "primary": 5
+          },
+          "unflagged": {
+            "effect": 3,
+            "positions": 10,
+            "reference": 3,
+            "roots": 2
+          }
+        }
+      },
+      "selections": {
+        "EFFECT/INVALID_CHOICE": 3,
+        "EFFECT/task_only": 3,
+        "GENERIC/OK": 3,
+        "GENERIC/memory": 3,
+        "route/OK": 3
+      }
+    }
+  },
+  "request_status": {
+    "OK": 236
+  },
+  "requests": 236,
+  "stages": {
+    "Actor": 52,
+    "BenchAttrs": 96,
+    "Choose": 52,
+    "PersistNative": 18,
+    "RPEvalJudge": 18
+  },
+  "tokens": 773370,
+  "unknown_usage": 0
+}

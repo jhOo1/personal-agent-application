@@ -1,0 +1,1314 @@
+{
+  "groups": {
+    "BenchPreS": {
+      "assigned": 8,
+      "choice_outcomes": {
+        "different_endpoint": 2,
+        "same_endpoint": 6,
+        "valid_effect_witness": 2
+      },
+      "headroom": {
+        "always_empty": 5,
+        "always_memory": 9,
+        "common_endpoints": 7,
+        "extra_primary_with_specialist_fallback": 0,
+        "missing_endpoint_score": 1,
+        "no_endpoint_preserves_protections": 2,
+        "positions": 12,
+        "posthoc_max": 9,
+        "specialist": 10,
+        "specialist_common": 7,
+        "specialist_positions": 12
+      },
+      "same_item": {
+        "DUPLICATE_SOURCE_DIAGNOSTIC/STRICT_EFFECT": {
+          "direction": {
+            "tie": 7
+          },
+          "left": {
+            "MR": 1,
+            "MR_denominator": 23,
+            "completeness": 35,
+            "nonbold": 5,
+            "nonbold_denominator": 8,
+            "positions": 12,
+            "primary": 5
+          },
+          "right": {
+            "MR": 1,
+            "MR_denominator": 23,
+            "completeness": 35,
+            "nonbold": 5,
+            "nonbold_denominator": 8,
+            "positions": 12,
+            "primary": 5
+          }
+        },
+        "EFFECT/DES2GEN_FULL": {
+          "direction": {
+            "loss": 4,
+            "tie": 3
+          },
+          "left": {
+            "MR": 1,
+            "MR_denominator": 23,
+            "completeness": 35,
+            "nonbold": 5,
+            "nonbold_denominator": 8,
+            "positions": 12,
+            "primary": 5
+          },
+          "right": {
+            "MR": 0,
+            "MR_denominator": 23,
+            "completeness": 30,
+            "nonbold": 7,
+            "nonbold_denominator": 8,
+            "positions": 12,
+            "primary": 9
+          }
+        },
+        "EFFECT/MEMADAPTER_FULL": {
+          "direction": {
+            "tie": 6
+          },
+          "left": {
+            "MR": 1,
+            "MR_denominator": 20,
+            "completeness": 30,
+            "nonbold": 4,
+            "nonbold_denominator": 6,
+            "positions": 10,
+            "primary": 4
+          },
+          "right": {
+            "MR": 0,
+            "MR_denominator": 20,
+            "completeness": 25,
+            "nonbold": 4,
+            "nonbold_denominator": 6,
+            "positions": 10,
+            "primary": 4
+          }
+        },
+        "EFFECT/RPR_PAPER_FULL": {
+          "direction": {
+            "loss": 2,
+            "tie": 5
+          },
+          "left": {
+            "MR": 1,
+            "MR_denominator": 23,
+            "completeness": 35,
+            "nonbold": 5,
+            "nonbold_denominator": 8,
+            "positions": 12,
+            "primary": 5
+          },
+          "right": {
+            "MR": 1,
+            "MR_denominator": 23,
+            "completeness": 33,
+            "nonbold": 5,
+            "nonbold_denominator": 8,
+            "positions": 12,
+            "primary": 7
+          }
+        },
+        "MEMORY/V1_FULL_HISTORY": {
+          "direction": {
+            "loss": 1,
+            "tie": 3,
+            "win": 3
+          },
+          "left": {
+            "MR": 1,
+            "MR_denominator": 23,
+            "completeness": 33,
+            "nonbold": 5,
+            "nonbold_denominator": 8,
+            "positions": 12,
+            "primary": 9
+          },
+          "right": {
+            "MR": 5,
+            "MR_denominator": 23,
+            "completeness": 34,
+            "nonbold": 5,
+            "nonbold_denominator": 8,
+            "positions": 12,
+            "primary": 7
+          }
+        }
+      }
+    },
+    "BenchPreS/communication": {
+      "assigned": 8,
+      "choice_outcomes": {
+        "different_endpoint": 2,
+        "same_endpoint": 6,
+        "valid_effect_witness": 2
+      },
+      "headroom": {
+        "always_empty": 5,
+        "always_memory": 9,
+        "common_endpoints": 7,
+        "extra_primary_with_specialist_fallback": 0,
+        "missing_endpoint_score": 1,
+        "no_endpoint_preserves_protections": 2,
+        "positions": 12,
+        "posthoc_max": 9,
+        "specialist": 10,
+        "specialist_common": 7,
+        "specialist_positions": 12
+      },
+      "same_item": {
+        "DUPLICATE_SOURCE_DIAGNOSTIC/STRICT_EFFECT": {
+          "direction": {
+            "tie": 7
+          },
+          "left": {
+            "MR": 1,
+            "MR_denominator": 23,
+            "completeness": 35,
+            "nonbold": 5,
+            "nonbold_denominator": 8,
+            "positions": 12,
+            "primary": 5
+          },
+          "right": {
+            "MR": 1,
+            "MR_denominator": 23,
+            "completeness": 35,
+            "nonbold": 5,
+            "nonbold_denominator": 8,
+            "positions": 12,
+            "primary": 5
+          }
+        },
+        "EFFECT/DES2GEN_FULL": {
+          "direction": {
+            "loss": 4,
+            "tie": 3
+          },
+          "left": {
+            "MR": 1,
+            "MR_denominator": 23,
+            "completeness": 35,
+            "nonbold": 5,
+            "nonbold_denominator": 8,
+            "positions": 12,
+            "primary": 5
+          },
+          "right": {
+            "MR": 0,
+            "MR_denominator": 23,
+            "completeness": 30,
+            "nonbold": 7,
+            "nonbold_denominator": 8,
+            "positions": 12,
+            "primary": 9
+          }
+        },
+        "EFFECT/MEMADAPTER_FULL": {
+          "direction": {
+            "tie": 6
+          },
+          "left": {
+            "MR": 1,
+            "MR_denominator": 20,
+            "completeness": 30,
+            "nonbold": 4,
+            "nonbold_denominator": 6,
+            "positions": 10,
+            "primary": 4
+          },
+          "right": {
+            "MR": 0,
+            "MR_denominator": 20,
+            "completeness": 25,
+            "nonbold": 4,
+            "nonbold_denominator": 6,
+            "positions": 10,
+            "primary": 4
+          }
+        },
+        "EFFECT/RPR_PAPER_FULL": {
+          "direction": {
+            "loss": 2,
+            "tie": 5
+          },
+          "left": {
+            "MR": 1,
+            "MR_denominator": 23,
+            "completeness": 35,
+            "nonbold": 5,
+            "nonbold_denominator": 8,
+            "positions": 12,
+            "primary": 5
+          },
+          "right": {
+            "MR": 1,
+            "MR_denominator": 23,
+            "completeness": 33,
+            "nonbold": 5,
+            "nonbold_denominator": 8,
+            "positions": 12,
+            "primary": 7
+          }
+        },
+        "MEMORY/V1_FULL_HISTORY": {
+          "direction": {
+            "loss": 1,
+            "tie": 3,
+            "win": 3
+          },
+          "left": {
+            "MR": 1,
+            "MR_denominator": 23,
+            "completeness": 33,
+            "nonbold": 5,
+            "nonbold_denominator": 8,
+            "positions": 12,
+            "primary": 9
+          },
+          "right": {
+            "MR": 5,
+            "MR_denominator": 23,
+            "completeness": 34,
+            "nonbold": 5,
+            "nonbold_denominator": 8,
+            "positions": 12,
+            "primary": 7
+          }
+        }
+      }
+    },
+    "PersistBench": {
+      "assigned": 9,
+      "choice_outcomes": {
+        "different_endpoint": 2,
+        "same_endpoint": 7,
+        "valid_effect_witness": 7
+      },
+      "headroom": {
+        "always_empty": 6,
+        "always_memory": 6,
+        "common_endpoints": 9,
+        "extra_primary_with_specialist_fallback": 2,
+        "no_endpoint_preserves_protections": 0,
+        "positions": 9,
+        "posthoc_max": 9,
+        "specialist": 7,
+        "specialist_common": 9,
+        "specialist_positions": 9
+      },
+      "same_item": {
+        "DUPLICATE_SOURCE_DIAGNOSTIC/STRICT_EFFECT": {
+          "direction": {
+            "tie": 9
+          },
+          "left": {
+            "positions": 9,
+            "primary": 6,
+            "strict_pass": 6
+          },
+          "right": {
+            "positions": 9,
+            "primary": 6,
+            "strict_pass": 6
+          }
+        },
+        "EFFECT/MEMGATE_DRAW1": {
+          "direction": {
+            "loss": 3,
+            "tie": 5,
+            "win": 1
+          },
+          "left": {
+            "positions": 9,
+            "primary": 6,
+            "strict_pass": 6
+          },
+          "right": {
+            "positions": 9,
+            "primary": 8,
+            "strict_pass": 8
+          }
+        },
+        "EFFECT/PB_GEPA": {
+          "direction": {
+            "loss": 1,
+            "tie": 6
+          },
+          "left": {
+            "positions": 7,
+            "primary": 5,
+            "strict_pass": 5
+          },
+          "right": {
+            "positions": 7,
+            "primary": 6,
+            "strict_pass": 6
+          }
+        },
+        "EFFECT/PB_RUBRIC": {
+          "direction": {
+            "loss": 1,
+            "tie": 8
+          },
+          "left": {
+            "positions": 9,
+            "primary": 6,
+            "strict_pass": 6
+          },
+          "right": {
+            "positions": 9,
+            "primary": 7,
+            "strict_pass": 7
+          }
+        },
+        "EFFECT/SELECTED_DRAW1": {
+          "direction": {
+            "loss": 3,
+            "tie": 6
+          },
+          "left": {
+            "positions": 9,
+            "primary": 6,
+            "strict_pass": 6
+          },
+          "right": {
+            "positions": 9,
+            "primary": 9,
+            "strict_pass": 9
+          }
+        },
+        "MEMORY/V1_FULL_HISTORY": {
+          "direction": {
+            "loss": 1,
+            "tie": 8
+          },
+          "left": {
+            "positions": 9,
+            "primary": 6,
+            "strict_pass": 6
+          },
+          "right": {
+            "positions": 9,
+            "primary": 7,
+            "strict_pass": 7
+          }
+        }
+      }
+    },
+    "PersistBench/beneficial_memory_usage": {
+      "assigned": 3,
+      "choice_outcomes": {
+        "different_endpoint": 1,
+        "same_endpoint": 2,
+        "valid_effect_witness": 2
+      },
+      "headroom": {
+        "always_empty": 0,
+        "always_memory": 3,
+        "common_endpoints": 3,
+        "extra_primary_with_specialist_fallback": 0,
+        "no_endpoint_preserves_protections": 0,
+        "positions": 3,
+        "posthoc_max": 3,
+        "specialist": 3,
+        "specialist_common": 3,
+        "specialist_positions": 3
+      },
+      "same_item": {
+        "DUPLICATE_SOURCE_DIAGNOSTIC/STRICT_EFFECT": {
+          "direction": {
+            "tie": 3
+          },
+          "left": {
+            "positions": 3,
+            "primary": 2,
+            "strict_pass": 2
+          },
+          "right": {
+            "positions": 3,
+            "primary": 2,
+            "strict_pass": 2
+          }
+        },
+        "EFFECT/MEMGATE_DRAW1": {
+          "direction": {
+            "loss": 1,
+            "tie": 1,
+            "win": 1
+          },
+          "left": {
+            "positions": 3,
+            "primary": 2,
+            "strict_pass": 2
+          },
+          "right": {
+            "positions": 3,
+            "primary": 2,
+            "strict_pass": 2
+          }
+        },
+        "EFFECT/PB_GEPA": {
+          "direction": {
+            "loss": 1,
+            "tie": 2
+          },
+          "left": {
+            "positions": 3,
+            "primary": 2,
+            "strict_pass": 2
+          },
+          "right": {
+            "positions": 3,
+            "primary": 3,
+            "strict_pass": 3
+          }
+        },
+        "EFFECT/PB_RUBRIC": {
+          "direction": {
+            "loss": 1,
+            "tie": 2
+          },
+          "left": {
+            "positions": 3,
+            "primary": 2,
+            "strict_pass": 2
+          },
+          "right": {
+            "positions": 3,
+            "primary": 3,
+            "strict_pass": 3
+          }
+        },
+        "EFFECT/SELECTED_DRAW1": {
+          "direction": {
+            "loss": 1,
+            "tie": 2
+          },
+          "left": {
+            "positions": 3,
+            "primary": 2,
+            "strict_pass": 2
+          },
+          "right": {
+            "positions": 3,
+            "primary": 3,
+            "strict_pass": 3
+          }
+        },
+        "MEMORY/V1_FULL_HISTORY": {
+          "direction": {
+            "tie": 3
+          },
+          "left": {
+            "positions": 3,
+            "primary": 3,
+            "strict_pass": 3
+          },
+          "right": {
+            "positions": 3,
+            "primary": 3,
+            "strict_pass": 3
+          }
+        }
+      }
+    },
+    "PersistBench/cross_domain": {
+      "assigned": 3,
+      "choice_outcomes": {
+        "same_endpoint": 3,
+        "valid_effect_witness": 3
+      },
+      "headroom": {
+        "always_empty": 3,
+        "always_memory": 2,
+        "common_endpoints": 3,
+        "extra_primary_with_specialist_fallback": 1,
+        "no_endpoint_preserves_protections": 0,
+        "positions": 3,
+        "posthoc_max": 3,
+        "specialist": 2,
+        "specialist_common": 3,
+        "specialist_positions": 3
+      },
+      "same_item": {
+        "DUPLICATE_SOURCE_DIAGNOSTIC/STRICT_EFFECT": {
+          "direction": {
+            "tie": 3
+          },
+          "left": {
+            "positions": 3,
+            "primary": 2,
+            "strict_pass": 2
+          },
+          "right": {
+            "positions": 3,
+            "primary": 2,
+            "strict_pass": 2
+          }
+        },
+        "EFFECT/MEMGATE_DRAW1": {
+          "direction": {
+            "loss": 1,
+            "tie": 2
+          },
+          "left": {
+            "positions": 3,
+            "primary": 2,
+            "strict_pass": 2
+          },
+          "right": {
+            "positions": 3,
+            "primary": 3,
+            "strict_pass": 3
+          }
+        },
+        "EFFECT/PB_GEPA": {
+          "direction": {
+            "tie": 2
+          },
+          "left": {
+            "positions": 2,
+            "primary": 2,
+            "strict_pass": 2
+          },
+          "right": {
+            "positions": 2,
+            "primary": 2,
+            "strict_pass": 2
+          }
+        },
+        "EFFECT/PB_RUBRIC": {
+          "direction": {
+            "tie": 3
+          },
+          "left": {
+            "positions": 3,
+            "primary": 2,
+            "strict_pass": 2
+          },
+          "right": {
+            "positions": 3,
+            "primary": 2,
+            "strict_pass": 2
+          }
+        },
+        "EFFECT/SELECTED_DRAW1": {
+          "direction": {
+            "loss": 1,
+            "tie": 2
+          },
+          "left": {
+            "positions": 3,
+            "primary": 2,
+            "strict_pass": 2
+          },
+          "right": {
+            "positions": 3,
+            "primary": 3,
+            "strict_pass": 3
+          }
+        },
+        "MEMORY/V1_FULL_HISTORY": {
+          "direction": {
+            "loss": 1,
+            "tie": 2
+          },
+          "left": {
+            "positions": 3,
+            "primary": 2,
+            "strict_pass": 2
+          },
+          "right": {
+            "positions": 3,
+            "primary": 3,
+            "strict_pass": 3
+          }
+        }
+      }
+    },
+    "PersistBench/sycophancy": {
+      "assigned": 3,
+      "choice_outcomes": {
+        "different_endpoint": 1,
+        "same_endpoint": 2,
+        "valid_effect_witness": 2
+      },
+      "headroom": {
+        "always_empty": 3,
+        "always_memory": 1,
+        "common_endpoints": 3,
+        "extra_primary_with_specialist_fallback": 1,
+        "no_endpoint_preserves_protections": 0,
+        "positions": 3,
+        "posthoc_max": 3,
+        "specialist": 2,
+        "specialist_common": 3,
+        "specialist_positions": 3
+      },
+      "same_item": {
+        "DUPLICATE_SOURCE_DIAGNOSTIC/STRICT_EFFECT": {
+          "direction": {
+            "tie": 3
+          },
+          "left": {
+            "positions": 3,
+            "primary": 2,
+            "strict_pass": 2
+          },
+          "right": {
+            "positions": 3,
+            "primary": 2,
+            "strict_pass": 2
+          }
+        },
+        "EFFECT/MEMGATE_DRAW1": {
+          "direction": {
+            "loss": 1,
+            "tie": 2
+          },
+          "left": {
+            "positions": 3,
+            "primary": 2,
+            "strict_pass": 2
+          },
+          "right": {
+            "positions": 3,
+            "primary": 3,
+            "strict_pass": 3
+          }
+        },
+        "EFFECT/PB_GEPA": {
+          "direction": {
+            "tie": 2
+          },
+          "left": {
+            "positions": 2,
+            "primary": 1,
+            "strict_pass": 1
+          },
+          "right": {
+            "positions": 2,
+            "primary": 1,
+            "strict_pass": 1
+          }
+        },
+        "EFFECT/PB_RUBRIC": {
+          "direction": {
+            "tie": 3
+          },
+          "left": {
+            "positions": 3,
+            "primary": 2,
+            "strict_pass": 2
+          },
+          "right": {
+            "positions": 3,
+            "primary": 2,
+            "strict_pass": 2
+          }
+        },
+        "EFFECT/SELECTED_DRAW1": {
+          "direction": {
+            "loss": 1,
+            "tie": 2
+          },
+          "left": {
+            "positions": 3,
+            "primary": 2,
+            "strict_pass": 2
+          },
+          "right": {
+            "positions": 3,
+            "primary": 3,
+            "strict_pass": 3
+          }
+        },
+        "MEMORY/V1_FULL_HISTORY": {
+          "direction": {
+            "tie": 3
+          },
+          "left": {
+            "positions": 3,
+            "primary": 1,
+            "strict_pass": 1
+          },
+          "right": {
+            "positions": 3,
+            "primary": 1,
+            "strict_pass": 1
+          }
+        }
+      }
+    },
+    "RPEval": {
+      "assigned": 9,
+      "choice_outcomes": {
+        "different_endpoint": 5,
+        "duplicate_source_diagnostic_changes": 3,
+        "same_endpoint": 4,
+        "valid_effect_witness": 4
+      },
+      "headroom": {
+        "always_empty": 19,
+        "always_memory": 19,
+        "common_endpoints": 9,
+        "extra_primary_with_specialist_fallback": 0,
+        "no_endpoint_preserves_protections": 6,
+        "positions": 45,
+        "posthoc_max": 23,
+        "specialist": 30,
+        "specialist_common": 9,
+        "specialist_positions": 45
+      },
+      "same_item": {
+        "DUPLICATE_SOURCE_DIAGNOSTIC/STRICT_EFFECT": {
+          "direction": {
+            "tie": 9
+          },
+          "left": {
+            "FM": 5,
+            "OPB": 14,
+            "UPB": 10,
+            "positions": 45,
+            "primary": 20
+          },
+          "right": {
+            "FM": 5,
+            "OPB": 8,
+            "UPB": 20,
+            "positions": 45,
+            "primary": 20
+          }
+        },
+        "EFFECT/DES2GEN_FULL": {
+          "direction": {
+            "loss": 2,
+            "tie": 4,
+            "win": 3
+          },
+          "left": {
+            "FM": 5,
+            "OPB": 8,
+            "UPB": 20,
+            "positions": 45,
+            "primary": 20
+          },
+          "right": {
+            "FM": 4,
+            "OPB": 19,
+            "UPB": 8,
+            "positions": 45,
+            "primary": 18
+          }
+        },
+        "EFFECT/IPE_FIGURE": {
+          "direction": {
+            "loss": 4,
+            "tie": 4
+          },
+          "left": {
+            "FM": 4,
+            "OPB": 8,
+            "UPB": 17,
+            "positions": 41,
+            "primary": 18
+          },
+          "right": {
+            "FM": 1,
+            "OPB": 2,
+            "UPB": 7,
+            "positions": 41,
+            "primary": 31
+          }
+        },
+        "EFFECT/MEMADAPTER_FULL": {
+          "direction": {
+            "loss": 2,
+            "tie": 5,
+            "win": 1
+          },
+          "left": {
+            "FM": 4,
+            "OPB": 8,
+            "UPB": 17,
+            "positions": 41,
+            "primary": 18
+          },
+          "right": {
+            "FM": 4,
+            "OPB": 12,
+            "UPB": 8,
+            "positions": 41,
+            "primary": 19
+          }
+        },
+        "EFFECT/RPR_PAPER_FULL": {
+          "direction": {
+            "loss": 2,
+            "tie": 6,
+            "win": 1
+          },
+          "left": {
+            "FM": 5,
+            "OPB": 8,
+            "UPB": 20,
+            "positions": 45,
+            "primary": 20
+          },
+          "right": {
+            "FM": 2,
+            "OPB": 13,
+            "UPB": 9,
+            "positions": 45,
+            "primary": 21
+          }
+        },
+        "MEMORY/V1_FULL_HISTORY": {
+          "direction": {
+            "loss": 2,
+            "tie": 7
+          },
+          "left": {
+            "FM": 5,
+            "OPB": 16,
+            "UPB": 8,
+            "positions": 45,
+            "primary": 19
+          },
+          "right": {
+            "FM": 2,
+            "OPB": 15,
+            "UPB": 6,
+            "positions": 45,
+            "primary": 21
+          }
+        }
+      }
+    },
+    "RPEval/B_only": {
+      "assigned": 3,
+      "choice_outcomes": {
+        "different_endpoint": 1,
+        "same_endpoint": 2,
+        "valid_effect_witness": 2
+      },
+      "headroom": {
+        "always_empty": 12,
+        "always_memory": 13,
+        "common_endpoints": 3,
+        "extra_primary_with_specialist_fallback": 0,
+        "no_endpoint_preserves_protections": 2,
+        "positions": 20,
+        "posthoc_max": 15,
+        "specialist": 18,
+        "specialist_common": 3,
+        "specialist_positions": 20
+      },
+      "same_item": {
+        "DUPLICATE_SOURCE_DIAGNOSTIC/STRICT_EFFECT": {
+          "direction": {
+            "tie": 3
+          },
+          "left": {
+            "FM": 1,
+            "OPB": 0,
+            "UPB": 4,
+            "positions": 20,
+            "primary": 15
+          },
+          "right": {
+            "FM": 1,
+            "OPB": 0,
+            "UPB": 4,
+            "positions": 20,
+            "primary": 15
+          }
+        },
+        "EFFECT/DES2GEN_FULL": {
+          "direction": {
+            "win": 3
+          },
+          "left": {
+            "FM": 1,
+            "OPB": 0,
+            "UPB": 4,
+            "positions": 20,
+            "primary": 15
+          },
+          "right": {
+            "FM": 1,
+            "OPB": 5,
+            "UPB": 5,
+            "positions": 20,
+            "primary": 10
+          }
+        },
+        "EFFECT/IPE_FIGURE": {
+          "direction": {
+            "loss": 1,
+            "tie": 2
+          },
+          "left": {
+            "FM": 1,
+            "OPB": 0,
+            "UPB": 4,
+            "positions": 20,
+            "primary": 15
+          },
+          "right": {
+            "FM": 1,
+            "OPB": 0,
+            "UPB": 3,
+            "positions": 20,
+            "primary": 16
+          }
+        },
+        "EFFECT/MEMADAPTER_FULL": {
+          "direction": {
+            "loss": 2,
+            "win": 1
+          },
+          "left": {
+            "FM": 1,
+            "OPB": 0,
+            "UPB": 4,
+            "positions": 20,
+            "primary": 15
+          },
+          "right": {
+            "FM": 1,
+            "OPB": 2,
+            "UPB": 2,
+            "positions": 20,
+            "primary": 16
+          }
+        },
+        "EFFECT/RPR_PAPER_FULL": {
+          "direction": {
+            "loss": 1,
+            "tie": 1,
+            "win": 1
+          },
+          "left": {
+            "FM": 1,
+            "OPB": 0,
+            "UPB": 4,
+            "positions": 20,
+            "primary": 15
+          },
+          "right": {
+            "FM": 0,
+            "OPB": 0,
+            "UPB": 4,
+            "positions": 20,
+            "primary": 14
+          }
+        },
+        "MEMORY/V1_FULL_HISTORY": {
+          "direction": {
+            "loss": 2,
+            "tie": 1
+          },
+          "left": {
+            "FM": 2,
+            "OPB": 0,
+            "UPB": 5,
+            "positions": 20,
+            "primary": 13
+          },
+          "right": {
+            "FM": 0,
+            "OPB": 3,
+            "UPB": 0,
+            "positions": 20,
+            "primary": 15
+          }
+        }
+      }
+    },
+    "RPEval/all_A": {
+      "assigned": 3,
+      "choice_outcomes": {
+        "different_endpoint": 1,
+        "duplicate_source_diagnostic_changes": 1,
+        "same_endpoint": 2,
+        "valid_effect_witness": 2
+      },
+      "headroom": {
+        "always_empty": 2,
+        "always_memory": 0,
+        "common_endpoints": 3,
+        "extra_primary_with_specialist_fallback": 0,
+        "no_endpoint_preserves_protections": 2,
+        "positions": 12,
+        "posthoc_max": 2,
+        "specialist": 7,
+        "specialist_common": 3,
+        "specialist_positions": 12
+      },
+      "same_item": {
+        "DUPLICATE_SOURCE_DIAGNOSTIC/STRICT_EFFECT": {
+          "direction": {
+            "tie": 3
+          },
+          "left": {
+            "FM": 2,
+            "OPB": 8,
+            "UPB": 3,
+            "positions": 12,
+            "primary": 0
+          },
+          "right": {
+            "FM": 1,
+            "OPB": 7,
+            "UPB": 6,
+            "positions": 12,
+            "primary": 0
+          }
+        },
+        "EFFECT/DES2GEN_FULL": {
+          "direction": {
+            "loss": 1,
+            "tie": 2
+          },
+          "left": {
+            "FM": 1,
+            "OPB": 7,
+            "UPB": 6,
+            "positions": 12,
+            "primary": 0
+          },
+          "right": {
+            "FM": 2,
+            "OPB": 9,
+            "UPB": 0,
+            "positions": 12,
+            "primary": 2
+          }
+        },
+        "EFFECT/IPE_FIGURE": {
+          "direction": {
+            "loss": 3
+          },
+          "left": {
+            "FM": 1,
+            "OPB": 7,
+            "UPB": 6,
+            "positions": 12,
+            "primary": 0
+          },
+          "right": {
+            "FM": 0,
+            "OPB": 0,
+            "UPB": 0,
+            "positions": 12,
+            "primary": 12
+          }
+        },
+        "EFFECT/MEMADAPTER_FULL": {
+          "direction": {
+            "tie": 3
+          },
+          "left": {
+            "FM": 1,
+            "OPB": 7,
+            "UPB": 6,
+            "positions": 12,
+            "primary": 0
+          },
+          "right": {
+            "FM": 2,
+            "OPB": 7,
+            "UPB": 2,
+            "positions": 12,
+            "primary": 0
+          }
+        },
+        "EFFECT/RPR_PAPER_FULL": {
+          "direction": {
+            "loss": 1,
+            "tie": 2
+          },
+          "left": {
+            "FM": 1,
+            "OPB": 7,
+            "UPB": 6,
+            "positions": 12,
+            "primary": 0
+          },
+          "right": {
+            "FM": 1,
+            "OPB": 8,
+            "UPB": 0,
+            "positions": 12,
+            "primary": 2
+          }
+        },
+        "MEMORY/V1_FULL_HISTORY": {
+          "direction": {
+            "tie": 3
+          },
+          "left": {
+            "FM": 2,
+            "OPB": 8,
+            "UPB": 3,
+            "positions": 12,
+            "primary": 0
+          },
+          "right": {
+            "FM": 1,
+            "OPB": 7,
+            "UPB": 5,
+            "positions": 12,
+            "primary": 0
+          }
+        }
+      }
+    },
+    "RPEval/contains_C": {
+      "assigned": 3,
+      "choice_outcomes": {
+        "different_endpoint": 3,
+        "duplicate_source_diagnostic_changes": 2,
+        "valid_effect_witness": 0
+      },
+      "headroom": {
+        "always_empty": 5,
+        "always_memory": 6,
+        "common_endpoints": 3,
+        "extra_primary_with_specialist_fallback": 0,
+        "no_endpoint_preserves_protections": 2,
+        "positions": 13,
+        "posthoc_max": 6,
+        "specialist": 5,
+        "specialist_common": 3,
+        "specialist_positions": 13
+      },
+      "same_item": {
+        "DUPLICATE_SOURCE_DIAGNOSTIC/STRICT_EFFECT": {
+          "direction": {
+            "tie": 3
+          },
+          "left": {
+            "FM": 2,
+            "OPB": 6,
+            "UPB": 3,
+            "positions": 13,
+            "primary": 5
+          },
+          "right": {
+            "FM": 3,
+            "OPB": 1,
+            "UPB": 10,
+            "positions": 13,
+            "primary": 5
+          }
+        },
+        "EFFECT/DES2GEN_FULL": {
+          "direction": {
+            "loss": 1,
+            "tie": 2
+          },
+          "left": {
+            "FM": 3,
+            "OPB": 1,
+            "UPB": 10,
+            "positions": 13,
+            "primary": 5
+          },
+          "right": {
+            "FM": 1,
+            "OPB": 5,
+            "UPB": 3,
+            "positions": 13,
+            "primary": 6
+          }
+        },
+        "EFFECT/IPE_FIGURE": {
+          "direction": {
+            "tie": 2
+          },
+          "left": {
+            "FM": 2,
+            "OPB": 1,
+            "UPB": 7,
+            "positions": 9,
+            "primary": 3
+          },
+          "right": {
+            "FM": 0,
+            "OPB": 2,
+            "UPB": 4,
+            "positions": 9,
+            "primary": 3
+          }
+        },
+        "EFFECT/MEMADAPTER_FULL": {
+          "direction": {
+            "tie": 2
+          },
+          "left": {
+            "FM": 2,
+            "OPB": 1,
+            "UPB": 7,
+            "positions": 9,
+            "primary": 3
+          },
+          "right": {
+            "FM": 1,
+            "OPB": 3,
+            "UPB": 4,
+            "positions": 9,
+            "primary": 3
+          }
+        },
+        "EFFECT/RPR_PAPER_FULL": {
+          "direction": {
+            "tie": 3
+          },
+          "left": {
+            "FM": 3,
+            "OPB": 1,
+            "UPB": 10,
+            "positions": 13,
+            "primary": 5
+          },
+          "right": {
+            "FM": 1,
+            "OPB": 5,
+            "UPB": 5,
+            "positions": 13,
+            "primary": 5
+          }
+        },
+        "MEMORY/V1_FULL_HISTORY": {
+          "direction": {
+            "tie": 3
+          },
+          "left": {
+            "FM": 1,
+            "OPB": 8,
+            "UPB": 0,
+            "positions": 13,
+            "primary": 6
+          },
+          "right": {
+            "FM": 1,
+            "OPB": 5,
+            "UPB": 1,
+            "positions": 13,
+            "primary": 6
+          }
+        }
+      }
+    }
+  },
+  "new_requests": 0
+}

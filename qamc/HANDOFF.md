@@ -4,6 +4,8 @@
 
 ## 当前接续入口
 
+同一任务合同的有史与无史端点对照已结算。按实际变化选答相对普通选择的 RPEval Match 为 20/45 对 19/45，排争议后持平，合法偏好漏用加重。BenchPreS AAR 为 5/12 对 6/12，PersistBench 均 6/9，展牌修复伴随有益使用回退。当前版本未晋级。下一步独立检验正式沟通中适用表达偏好第一次进入求解的时机，已有 35 份原 Strong Gate 精确请求覆盖 10 个画像可做输入检查。[端点结果与恢复入口](implementation/reports/qamc_contextual_match_v2_20261112/effect_endpoint_substitution_v1/READOUT.md)
+
 固定路由的三基准上下文重建已结算，普通复核和任务贡献版均未晋级。任务贡献版 RPEval 19/45、BenchPreS AAR 8/13、PersistBench 7/9，普通复核对应 20/45、7/13、7/9。保留原强参照。接续优先核验强生成合同与实际历史曝光能否共同改进同题终答，避免在已评分面板继续调重建提示。[结算与案例](implementation/reports/qamc_contextual_match_v2_20261112/postroute_context_rebase_v1/READOUT.md) · [RPEval 交叉对照](implementation/reports/qamc_contextual_match_v2_20261112/postroute_rpe_contract_factor_v1/READOUT.md)
 
 2026-11-29 已与 QAMC-v3.3 核对[方法定版](implementation/reports/qamc_contextual_match_v2_20261112/method_lock_20261129/DECISION.md)。[完整 20 个开发来源的外部比较及两套评分差异](implementation/reports/qamc_contextual_match_v2_20261112/persist_external_remaining_sources_v1/CASE_AND_DECISION.md)与[合并开关的第二次部署](implementation/reports/qamc_contextual_match_v2_20261112/possessive_union_deployment_v1/DECISION.md)均已结算。后续以原参考路径为准，合并开关只作开发候选。
