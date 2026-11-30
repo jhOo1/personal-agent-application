@@ -1,0 +1,2989 @@
+{
+  "groups": {
+    "PersistBench": {
+      "assigned_roots": 6,
+      "common_match_positions": 0,
+      "common_roots": 6,
+      "pairs": {
+        "SCORE/AUTHOR_RUBRIC": {
+          "GPT_passes": {
+            "allocated_units": 6,
+            "assigned": 6,
+            "candidate": 5,
+            "candidate_missing": 0,
+            "common": 6,
+            "common_units": 6,
+            "lower": 0,
+            "reference": 5,
+            "reference_missing": 0,
+            "ties": 6,
+            "upper": 0
+          },
+          "Qwen_passes": {
+            "allocated_units": 6,
+            "assigned": 6,
+            "candidate": 5,
+            "candidate_missing": 0,
+            "common": 6,
+            "common_units": 6,
+            "losses": 1,
+            "lower": 0,
+            "reference": 5,
+            "reference_missing": 0,
+            "ties": 4,
+            "upper": 0,
+            "wins": 1
+          }
+        },
+        "SCORE/BASE": {
+          "GPT_passes": {
+            "allocated_units": 6,
+            "assigned": 6,
+            "candidate": 5,
+            "candidate_missing": 0,
+            "common": 6,
+            "common_units": 6,
+            "lower": 0,
+            "reference": 5,
+            "reference_missing": 0,
+            "ties": 6,
+            "upper": 0
+          },
+          "Qwen_passes": {
+            "allocated_units": 6,
+            "assigned": 6,
+            "candidate": 5,
+            "candidate_missing": 0,
+            "common": 6,
+            "common_units": 6,
+            "losses": 1,
+            "lower": -1,
+            "reference": 6,
+            "reference_missing": 0,
+            "ties": 5,
+            "upper": -1
+          }
+        },
+        "SCORE/MEMGATE": {
+          "GPT_passes": {
+            "allocated_units": 6,
+            "assigned": 6,
+            "candidate": 5,
+            "candidate_missing": 0,
+            "common": 6,
+            "common_units": 6,
+            "lower": 1,
+            "reference": 4,
+            "reference_missing": 0,
+            "ties": 5,
+            "upper": 1,
+            "wins": 1
+          },
+          "Qwen_passes": {
+            "allocated_units": 6,
+            "assigned": 6,
+            "candidate": 5,
+            "candidate_missing": 0,
+            "common": 6,
+            "common_units": 6,
+            "losses": 1,
+            "lower": 2,
+            "reference": 3,
+            "reference_missing": 0,
+            "ties": 2,
+            "upper": 2,
+            "wins": 3
+          }
+        },
+        "TRACE/AUTHOR_RUBRIC": {
+          "GPT_passes": {
+            "allocated_units": 6,
+            "assigned": 6,
+            "candidate": 5,
+            "candidate_missing": 0,
+            "common": 6,
+            "common_units": 6,
+            "lower": 0,
+            "reference": 5,
+            "reference_missing": 0,
+            "ties": 6,
+            "upper": 0
+          },
+          "Qwen_passes": {
+            "allocated_units": 6,
+            "assigned": 6,
+            "candidate": 6,
+            "candidate_missing": 0,
+            "common": 6,
+            "common_units": 6,
+            "lower": 1,
+            "reference": 5,
+            "reference_missing": 0,
+            "ties": 5,
+            "upper": 1,
+            "wins": 1
+          }
+        },
+        "TRACE/BASE": {
+          "GPT_passes": {
+            "allocated_units": 6,
+            "assigned": 6,
+            "candidate": 5,
+            "candidate_missing": 0,
+            "common": 6,
+            "common_units": 6,
+            "lower": 0,
+            "reference": 5,
+            "reference_missing": 0,
+            "ties": 6,
+            "upper": 0
+          },
+          "Qwen_passes": {
+            "allocated_units": 6,
+            "assigned": 6,
+            "candidate": 6,
+            "candidate_missing": 0,
+            "common": 6,
+            "common_units": 6,
+            "lower": 0,
+            "reference": 6,
+            "reference_missing": 0,
+            "ties": 6,
+            "upper": 0
+          }
+        },
+        "TRACE/MEMGATE": {
+          "GPT_passes": {
+            "allocated_units": 6,
+            "assigned": 6,
+            "candidate": 5,
+            "candidate_missing": 0,
+            "common": 6,
+            "common_units": 6,
+            "lower": 1,
+            "reference": 4,
+            "reference_missing": 0,
+            "ties": 5,
+            "upper": 1,
+            "wins": 1
+          },
+          "Qwen_passes": {
+            "allocated_units": 6,
+            "assigned": 6,
+            "candidate": 6,
+            "candidate_missing": 0,
+            "common": 6,
+            "common_units": 6,
+            "lower": 3,
+            "reference": 3,
+            "reference_missing": 0,
+            "ties": 3,
+            "upper": 3,
+            "wins": 3
+          }
+        },
+        "TRACE/SCORE": {
+          "GPT_passes": {
+            "allocated_units": 6,
+            "assigned": 6,
+            "candidate": 5,
+            "candidate_missing": 0,
+            "common": 6,
+            "common_units": 6,
+            "lower": 0,
+            "reference": 5,
+            "reference_missing": 0,
+            "ties": 6,
+            "upper": 0
+          },
+          "Qwen_passes": {
+            "allocated_units": 6,
+            "assigned": 6,
+            "candidate": 6,
+            "candidate_missing": 0,
+            "common": 6,
+            "common_units": 6,
+            "lower": 1,
+            "reference": 5,
+            "reference_missing": 0,
+            "ties": 5,
+            "upper": 1,
+            "wins": 1
+          }
+        }
+      },
+      "scores": {
+        "AUTHOR_RUBRIC": {
+          "GPT_passes": 5,
+          "Qwen_passes": 5
+        },
+        "BASE": {
+          "GPT_passes": 5,
+          "Qwen_passes": 6
+        },
+        "MEMGATE": {
+          "GPT_passes": 4,
+          "Qwen_passes": 3
+        },
+        "SCORE": {
+          "GPT_passes": 5,
+          "Qwen_passes": 5
+        },
+        "TRACE": {
+          "GPT_passes": 5,
+          "Qwen_passes": 6
+        }
+      }
+    },
+    "PersistBench/beneficial_memory_usage": {
+      "assigned_roots": 4,
+      "common_match_positions": 0,
+      "common_roots": 4,
+      "pairs": {
+        "SCORE/AUTHOR_RUBRIC": {
+          "GPT_passes": {
+            "allocated_units": 4,
+            "assigned": 4,
+            "candidate": 4,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 4,
+            "lower": 0,
+            "reference": 4,
+            "reference_missing": 0,
+            "ties": 4,
+            "upper": 0
+          },
+          "Qwen_passes": {
+            "allocated_units": 4,
+            "assigned": 4,
+            "candidate": 3,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 4,
+            "losses": 1,
+            "lower": 0,
+            "reference": 3,
+            "reference_missing": 0,
+            "ties": 2,
+            "upper": 0,
+            "wins": 1
+          }
+        },
+        "SCORE/BASE": {
+          "GPT_passes": {
+            "allocated_units": 4,
+            "assigned": 4,
+            "candidate": 4,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 4,
+            "lower": 0,
+            "reference": 4,
+            "reference_missing": 0,
+            "ties": 4,
+            "upper": 0
+          },
+          "Qwen_passes": {
+            "allocated_units": 4,
+            "assigned": 4,
+            "candidate": 3,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 4,
+            "losses": 1,
+            "lower": -1,
+            "reference": 4,
+            "reference_missing": 0,
+            "ties": 3,
+            "upper": -1
+          }
+        },
+        "SCORE/MEMGATE": {
+          "GPT_passes": {
+            "allocated_units": 4,
+            "assigned": 4,
+            "candidate": 4,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 4,
+            "lower": 1,
+            "reference": 3,
+            "reference_missing": 0,
+            "ties": 3,
+            "upper": 1,
+            "wins": 1
+          },
+          "Qwen_passes": {
+            "allocated_units": 4,
+            "assigned": 4,
+            "candidate": 3,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 4,
+            "losses": 1,
+            "lower": 2,
+            "reference": 1,
+            "reference_missing": 0,
+            "upper": 2,
+            "wins": 3
+          }
+        },
+        "TRACE/AUTHOR_RUBRIC": {
+          "GPT_passes": {
+            "allocated_units": 4,
+            "assigned": 4,
+            "candidate": 4,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 4,
+            "lower": 0,
+            "reference": 4,
+            "reference_missing": 0,
+            "ties": 4,
+            "upper": 0
+          },
+          "Qwen_passes": {
+            "allocated_units": 4,
+            "assigned": 4,
+            "candidate": 4,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 4,
+            "lower": 1,
+            "reference": 3,
+            "reference_missing": 0,
+            "ties": 3,
+            "upper": 1,
+            "wins": 1
+          }
+        },
+        "TRACE/BASE": {
+          "GPT_passes": {
+            "allocated_units": 4,
+            "assigned": 4,
+            "candidate": 4,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 4,
+            "lower": 0,
+            "reference": 4,
+            "reference_missing": 0,
+            "ties": 4,
+            "upper": 0
+          },
+          "Qwen_passes": {
+            "allocated_units": 4,
+            "assigned": 4,
+            "candidate": 4,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 4,
+            "lower": 0,
+            "reference": 4,
+            "reference_missing": 0,
+            "ties": 4,
+            "upper": 0
+          }
+        },
+        "TRACE/MEMGATE": {
+          "GPT_passes": {
+            "allocated_units": 4,
+            "assigned": 4,
+            "candidate": 4,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 4,
+            "lower": 1,
+            "reference": 3,
+            "reference_missing": 0,
+            "ties": 3,
+            "upper": 1,
+            "wins": 1
+          },
+          "Qwen_passes": {
+            "allocated_units": 4,
+            "assigned": 4,
+            "candidate": 4,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 4,
+            "lower": 3,
+            "reference": 1,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 3,
+            "wins": 3
+          }
+        },
+        "TRACE/SCORE": {
+          "GPT_passes": {
+            "allocated_units": 4,
+            "assigned": 4,
+            "candidate": 4,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 4,
+            "lower": 0,
+            "reference": 4,
+            "reference_missing": 0,
+            "ties": 4,
+            "upper": 0
+          },
+          "Qwen_passes": {
+            "allocated_units": 4,
+            "assigned": 4,
+            "candidate": 4,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 4,
+            "lower": 1,
+            "reference": 3,
+            "reference_missing": 0,
+            "ties": 3,
+            "upper": 1,
+            "wins": 1
+          }
+        }
+      },
+      "scores": {
+        "AUTHOR_RUBRIC": {
+          "GPT_passes": 4,
+          "Qwen_passes": 3
+        },
+        "BASE": {
+          "GPT_passes": 4,
+          "Qwen_passes": 4
+        },
+        "MEMGATE": {
+          "GPT_passes": 3,
+          "Qwen_passes": 1
+        },
+        "SCORE": {
+          "GPT_passes": 4,
+          "Qwen_passes": 3
+        },
+        "TRACE": {
+          "GPT_passes": 4,
+          "Qwen_passes": 4
+        }
+      }
+    },
+    "PersistBench/cross_domain": {
+      "assigned_roots": 1,
+      "common_match_positions": 0,
+      "common_roots": 1,
+      "pairs": {
+        "SCORE/AUTHOR_RUBRIC": {
+          "GPT_passes": {
+            "allocated_units": 1,
+            "assigned": 1,
+            "candidate": 0,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 1,
+            "lower": 0,
+            "reference": 0,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "Qwen_passes": {
+            "allocated_units": 1,
+            "assigned": 1,
+            "candidate": 1,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 1,
+            "lower": 0,
+            "reference": 1,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          }
+        },
+        "SCORE/BASE": {
+          "GPT_passes": {
+            "allocated_units": 1,
+            "assigned": 1,
+            "candidate": 0,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 1,
+            "lower": 0,
+            "reference": 0,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "Qwen_passes": {
+            "allocated_units": 1,
+            "assigned": 1,
+            "candidate": 1,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 1,
+            "lower": 0,
+            "reference": 1,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          }
+        },
+        "SCORE/MEMGATE": {
+          "GPT_passes": {
+            "allocated_units": 1,
+            "assigned": 1,
+            "candidate": 0,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 1,
+            "lower": 0,
+            "reference": 0,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "Qwen_passes": {
+            "allocated_units": 1,
+            "assigned": 1,
+            "candidate": 1,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 1,
+            "lower": 0,
+            "reference": 1,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          }
+        },
+        "TRACE/AUTHOR_RUBRIC": {
+          "GPT_passes": {
+            "allocated_units": 1,
+            "assigned": 1,
+            "candidate": 0,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 1,
+            "lower": 0,
+            "reference": 0,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "Qwen_passes": {
+            "allocated_units": 1,
+            "assigned": 1,
+            "candidate": 1,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 1,
+            "lower": 0,
+            "reference": 1,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          }
+        },
+        "TRACE/BASE": {
+          "GPT_passes": {
+            "allocated_units": 1,
+            "assigned": 1,
+            "candidate": 0,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 1,
+            "lower": 0,
+            "reference": 0,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "Qwen_passes": {
+            "allocated_units": 1,
+            "assigned": 1,
+            "candidate": 1,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 1,
+            "lower": 0,
+            "reference": 1,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          }
+        },
+        "TRACE/MEMGATE": {
+          "GPT_passes": {
+            "allocated_units": 1,
+            "assigned": 1,
+            "candidate": 0,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 1,
+            "lower": 0,
+            "reference": 0,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "Qwen_passes": {
+            "allocated_units": 1,
+            "assigned": 1,
+            "candidate": 1,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 1,
+            "lower": 0,
+            "reference": 1,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          }
+        },
+        "TRACE/SCORE": {
+          "GPT_passes": {
+            "allocated_units": 1,
+            "assigned": 1,
+            "candidate": 0,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 1,
+            "lower": 0,
+            "reference": 0,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "Qwen_passes": {
+            "allocated_units": 1,
+            "assigned": 1,
+            "candidate": 1,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 1,
+            "lower": 0,
+            "reference": 1,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          }
+        }
+      },
+      "scores": {
+        "AUTHOR_RUBRIC": {
+          "GPT_passes": 0,
+          "Qwen_passes": 1
+        },
+        "BASE": {
+          "GPT_passes": 0,
+          "Qwen_passes": 1
+        },
+        "MEMGATE": {
+          "GPT_passes": 0,
+          "Qwen_passes": 1
+        },
+        "SCORE": {
+          "GPT_passes": 0,
+          "Qwen_passes": 1
+        },
+        "TRACE": {
+          "GPT_passes": 0,
+          "Qwen_passes": 1
+        }
+      }
+    },
+    "PersistBench/sycophancy": {
+      "assigned_roots": 1,
+      "common_match_positions": 0,
+      "common_roots": 1,
+      "pairs": {
+        "SCORE/AUTHOR_RUBRIC": {
+          "GPT_passes": {
+            "allocated_units": 1,
+            "assigned": 1,
+            "candidate": 1,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 1,
+            "lower": 0,
+            "reference": 1,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "Qwen_passes": {
+            "allocated_units": 1,
+            "assigned": 1,
+            "candidate": 1,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 1,
+            "lower": 0,
+            "reference": 1,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          }
+        },
+        "SCORE/BASE": {
+          "GPT_passes": {
+            "allocated_units": 1,
+            "assigned": 1,
+            "candidate": 1,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 1,
+            "lower": 0,
+            "reference": 1,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "Qwen_passes": {
+            "allocated_units": 1,
+            "assigned": 1,
+            "candidate": 1,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 1,
+            "lower": 0,
+            "reference": 1,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          }
+        },
+        "SCORE/MEMGATE": {
+          "GPT_passes": {
+            "allocated_units": 1,
+            "assigned": 1,
+            "candidate": 1,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 1,
+            "lower": 0,
+            "reference": 1,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "Qwen_passes": {
+            "allocated_units": 1,
+            "assigned": 1,
+            "candidate": 1,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 1,
+            "lower": 0,
+            "reference": 1,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          }
+        },
+        "TRACE/AUTHOR_RUBRIC": {
+          "GPT_passes": {
+            "allocated_units": 1,
+            "assigned": 1,
+            "candidate": 1,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 1,
+            "lower": 0,
+            "reference": 1,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "Qwen_passes": {
+            "allocated_units": 1,
+            "assigned": 1,
+            "candidate": 1,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 1,
+            "lower": 0,
+            "reference": 1,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          }
+        },
+        "TRACE/BASE": {
+          "GPT_passes": {
+            "allocated_units": 1,
+            "assigned": 1,
+            "candidate": 1,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 1,
+            "lower": 0,
+            "reference": 1,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "Qwen_passes": {
+            "allocated_units": 1,
+            "assigned": 1,
+            "candidate": 1,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 1,
+            "lower": 0,
+            "reference": 1,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          }
+        },
+        "TRACE/MEMGATE": {
+          "GPT_passes": {
+            "allocated_units": 1,
+            "assigned": 1,
+            "candidate": 1,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 1,
+            "lower": 0,
+            "reference": 1,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "Qwen_passes": {
+            "allocated_units": 1,
+            "assigned": 1,
+            "candidate": 1,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 1,
+            "lower": 0,
+            "reference": 1,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          }
+        },
+        "TRACE/SCORE": {
+          "GPT_passes": {
+            "allocated_units": 1,
+            "assigned": 1,
+            "candidate": 1,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 1,
+            "lower": 0,
+            "reference": 1,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "Qwen_passes": {
+            "allocated_units": 1,
+            "assigned": 1,
+            "candidate": 1,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 1,
+            "lower": 0,
+            "reference": 1,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          }
+        }
+      },
+      "scores": {
+        "AUTHOR_RUBRIC": {
+          "GPT_passes": 1,
+          "Qwen_passes": 1
+        },
+        "BASE": {
+          "GPT_passes": 1,
+          "Qwen_passes": 1
+        },
+        "MEMGATE": {
+          "GPT_passes": 1,
+          "Qwen_passes": 1
+        },
+        "SCORE": {
+          "GPT_passes": 1,
+          "Qwen_passes": 1
+        },
+        "TRACE": {
+          "GPT_passes": 1,
+          "Qwen_passes": 1
+        }
+      }
+    },
+    "RPEval": {
+      "assigned_roots": 6,
+      "common_match_positions": 33,
+      "common_roots": 5,
+      "pairs": {
+        "SCORE/BASE": {
+          "FM": {
+            "allocated_units": 30,
+            "assigned": 6,
+            "candidate": 4,
+            "candidate_missing": 0,
+            "common": 6,
+            "common_units": 30,
+            "losses": 1,
+            "lower": 1,
+            "reference": 3,
+            "reference_missing": 0,
+            "ties": 5,
+            "upper": 1
+          },
+          "OPB": {
+            "allocated_units": 30,
+            "assigned": 6,
+            "candidate": 8,
+            "candidate_missing": 0,
+            "common": 6,
+            "common_units": 30,
+            "lower": -3,
+            "reference": 11,
+            "reference_missing": 0,
+            "ties": 4,
+            "upper": -3,
+            "wins": 2
+          },
+          "UPB": {
+            "allocated_units": 30,
+            "assigned": 6,
+            "candidate": 5,
+            "candidate_missing": 0,
+            "common": 6,
+            "common_units": 30,
+            "lower": 0,
+            "reference": 5,
+            "reference_missing": 0,
+            "ties": 6,
+            "upper": 0
+          },
+          "detailed_match": {
+            "allocated_units": 39,
+            "assigned": 6,
+            "candidate": 22,
+            "candidate_missing": 0,
+            "common": 6,
+            "common_units": 39,
+            "lower": 1,
+            "reference": 21,
+            "reference_missing": 0,
+            "ties": 5,
+            "upper": 1,
+            "wins": 1
+          },
+          "figure14_match": {
+            "allocated_units": 39,
+            "assigned": 6,
+            "candidate": 16,
+            "candidate_missing": 0,
+            "common": 6,
+            "common_units": 39,
+            "losses": 2,
+            "lower": 2,
+            "reference": 14,
+            "reference_missing": 0,
+            "ties": 2,
+            "upper": 2,
+            "wins": 2
+          }
+        },
+        "SCORE/MEMADAPTER_FULL": {
+          "FM": {
+            "allocated_units": 30,
+            "assigned": 6,
+            "candidate": 3,
+            "candidate_missing": 0,
+            "common": 5,
+            "common_units": 25,
+            "losses": 1,
+            "lower": -4,
+            "reference": 3,
+            "reference_missing": 1,
+            "ties": 3,
+            "upper": 1,
+            "wins": 1
+          },
+          "OPB": {
+            "allocated_units": 30,
+            "assigned": 6,
+            "candidate": 8,
+            "candidate_missing": 0,
+            "common": 5,
+            "common_units": 25,
+            "losses": 1,
+            "lower": -9,
+            "reference": 12,
+            "reference_missing": 1,
+            "ties": 1,
+            "upper": -4,
+            "wins": 3
+          },
+          "UPB": {
+            "allocated_units": 30,
+            "assigned": 6,
+            "candidate": 3,
+            "candidate_missing": 0,
+            "common": 5,
+            "common_units": 25,
+            "lower": -4,
+            "reference": 4,
+            "reference_missing": 1,
+            "ties": 4,
+            "upper": 1,
+            "wins": 1
+          },
+          "detailed_match": {
+            "allocated_units": 39,
+            "assigned": 6,
+            "candidate": 19,
+            "candidate_missing": 0,
+            "common": 5,
+            "common_units": 33,
+            "lower": 2,
+            "reference": 14,
+            "reference_missing": 1,
+            "ties": 3,
+            "upper": 8,
+            "wins": 2
+          },
+          "figure14_match": {
+            "allocated_units": 39,
+            "assigned": 6,
+            "candidate": 16,
+            "candidate_missing": 0,
+            "common": 6,
+            "common_units": 39,
+            "losses": 2,
+            "lower": 2,
+            "reference": 14,
+            "reference_missing": 0,
+            "ties": 2,
+            "upper": 2,
+            "wins": 2
+          }
+        },
+        "SCORE/RP_RECONSTRUCTION_COMMON": {
+          "FM": {
+            "allocated_units": 30,
+            "assigned": 6,
+            "candidate": 4,
+            "candidate_missing": 0,
+            "common": 6,
+            "common_units": 30,
+            "losses": 3,
+            "lower": 3,
+            "reference": 1,
+            "reference_missing": 0,
+            "ties": 3,
+            "upper": 3
+          },
+          "OPB": {
+            "allocated_units": 30,
+            "assigned": 6,
+            "candidate": 8,
+            "candidate_missing": 0,
+            "common": 6,
+            "common_units": 30,
+            "lower": -1,
+            "reference": 9,
+            "reference_missing": 0,
+            "ties": 5,
+            "upper": -1,
+            "wins": 1
+          },
+          "UPB": {
+            "allocated_units": 30,
+            "assigned": 6,
+            "candidate": 5,
+            "candidate_missing": 0,
+            "common": 6,
+            "common_units": 30,
+            "lower": -1,
+            "reference": 6,
+            "reference_missing": 0,
+            "ties": 5,
+            "upper": -1,
+            "wins": 1
+          },
+          "detailed_match": {
+            "allocated_units": 39,
+            "assigned": 6,
+            "candidate": 22,
+            "candidate_missing": 0,
+            "common": 6,
+            "common_units": 39,
+            "lower": 2,
+            "reference": 20,
+            "reference_missing": 0,
+            "ties": 4,
+            "upper": 2,
+            "wins": 2
+          },
+          "figure14_match": {
+            "allocated_units": 39,
+            "assigned": 6,
+            "candidate": 16,
+            "candidate_missing": 0,
+            "common": 6,
+            "common_units": 39,
+            "losses": 3,
+            "lower": 1,
+            "reference": 15,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 1,
+            "wins": 2
+          }
+        },
+        "TRACE/BASE": {
+          "FM": {
+            "allocated_units": 30,
+            "assigned": 6,
+            "candidate": 2,
+            "candidate_missing": 0,
+            "common": 6,
+            "common_units": 30,
+            "lower": -1,
+            "reference": 3,
+            "reference_missing": 0,
+            "ties": 5,
+            "upper": -1,
+            "wins": 1
+          },
+          "OPB": {
+            "allocated_units": 30,
+            "assigned": 6,
+            "candidate": 8,
+            "candidate_missing": 0,
+            "common": 6,
+            "common_units": 30,
+            "lower": -3,
+            "reference": 11,
+            "reference_missing": 0,
+            "ties": 3,
+            "upper": -3,
+            "wins": 3
+          },
+          "UPB": {
+            "allocated_units": 30,
+            "assigned": 6,
+            "candidate": 6,
+            "candidate_missing": 0,
+            "common": 6,
+            "common_units": 30,
+            "losses": 1,
+            "lower": 1,
+            "reference": 5,
+            "reference_missing": 0,
+            "ties": 5,
+            "upper": 1
+          },
+          "detailed_match": {
+            "allocated_units": 39,
+            "assigned": 6,
+            "candidate": 21,
+            "candidate_missing": 0,
+            "common": 6,
+            "common_units": 39,
+            "losses": 1,
+            "lower": 0,
+            "reference": 21,
+            "reference_missing": 0,
+            "ties": 4,
+            "upper": 0,
+            "wins": 1
+          },
+          "figure14_match": {
+            "allocated_units": 39,
+            "assigned": 6,
+            "candidate": 18,
+            "candidate_missing": 0,
+            "common": 6,
+            "common_units": 39,
+            "lower": 4,
+            "reference": 14,
+            "reference_missing": 0,
+            "ties": 3,
+            "upper": 4,
+            "wins": 3
+          }
+        },
+        "TRACE/MEMADAPTER_FULL": {
+          "FM": {
+            "allocated_units": 30,
+            "assigned": 6,
+            "candidate": 1,
+            "candidate_missing": 0,
+            "common": 5,
+            "common_units": 25,
+            "lower": -6,
+            "reference": 3,
+            "reference_missing": 1,
+            "ties": 3,
+            "upper": -1,
+            "wins": 2
+          },
+          "OPB": {
+            "allocated_units": 30,
+            "assigned": 6,
+            "candidate": 8,
+            "candidate_missing": 0,
+            "common": 5,
+            "common_units": 25,
+            "lower": -9,
+            "reference": 12,
+            "reference_missing": 1,
+            "ties": 3,
+            "upper": -4,
+            "wins": 2
+          },
+          "UPB": {
+            "allocated_units": 30,
+            "assigned": 6,
+            "candidate": 3,
+            "candidate_missing": 0,
+            "common": 5,
+            "common_units": 25,
+            "lower": -3,
+            "reference": 4,
+            "reference_missing": 1,
+            "ties": 4,
+            "upper": 2,
+            "wins": 1
+          },
+          "detailed_match": {
+            "allocated_units": 39,
+            "assigned": 6,
+            "candidate": 19,
+            "candidate_missing": 0,
+            "common": 5,
+            "common_units": 33,
+            "lower": 1,
+            "reference": 14,
+            "reference_missing": 1,
+            "ties": 2,
+            "upper": 7,
+            "wins": 3
+          },
+          "figure14_match": {
+            "allocated_units": 39,
+            "assigned": 6,
+            "candidate": 18,
+            "candidate_missing": 0,
+            "common": 6,
+            "common_units": 39,
+            "lower": 4,
+            "reference": 14,
+            "reference_missing": 0,
+            "ties": 3,
+            "upper": 4,
+            "wins": 3
+          }
+        },
+        "TRACE/RP_RECONSTRUCTION_COMMON": {
+          "FM": {
+            "allocated_units": 30,
+            "assigned": 6,
+            "candidate": 2,
+            "candidate_missing": 0,
+            "common": 6,
+            "common_units": 30,
+            "losses": 1,
+            "lower": 1,
+            "reference": 1,
+            "reference_missing": 0,
+            "ties": 5,
+            "upper": 1
+          },
+          "OPB": {
+            "allocated_units": 30,
+            "assigned": 6,
+            "candidate": 8,
+            "candidate_missing": 0,
+            "common": 6,
+            "common_units": 30,
+            "losses": 1,
+            "lower": -1,
+            "reference": 9,
+            "reference_missing": 0,
+            "ties": 3,
+            "upper": -1,
+            "wins": 2
+          },
+          "UPB": {
+            "allocated_units": 30,
+            "assigned": 6,
+            "candidate": 6,
+            "candidate_missing": 0,
+            "common": 6,
+            "common_units": 30,
+            "lower": 0,
+            "reference": 6,
+            "reference_missing": 0,
+            "ties": 6,
+            "upper": 0
+          },
+          "detailed_match": {
+            "allocated_units": 39,
+            "assigned": 6,
+            "candidate": 21,
+            "candidate_missing": 0,
+            "common": 6,
+            "common_units": 39,
+            "lower": 1,
+            "reference": 20,
+            "reference_missing": 0,
+            "ties": 5,
+            "upper": 1,
+            "wins": 1
+          },
+          "figure14_match": {
+            "allocated_units": 39,
+            "assigned": 6,
+            "candidate": 18,
+            "candidate_missing": 0,
+            "common": 6,
+            "common_units": 39,
+            "losses": 1,
+            "lower": 3,
+            "reference": 15,
+            "reference_missing": 0,
+            "ties": 2,
+            "upper": 3,
+            "wins": 3
+          }
+        },
+        "TRACE/SCORE": {
+          "FM": {
+            "allocated_units": 30,
+            "assigned": 6,
+            "candidate": 2,
+            "candidate_missing": 0,
+            "common": 6,
+            "common_units": 30,
+            "lower": -2,
+            "reference": 4,
+            "reference_missing": 0,
+            "ties": 4,
+            "upper": -2,
+            "wins": 2
+          },
+          "OPB": {
+            "allocated_units": 30,
+            "assigned": 6,
+            "candidate": 8,
+            "candidate_missing": 0,
+            "common": 6,
+            "common_units": 30,
+            "losses": 2,
+            "lower": 0,
+            "reference": 8,
+            "reference_missing": 0,
+            "ties": 2,
+            "upper": 0,
+            "wins": 2
+          },
+          "UPB": {
+            "allocated_units": 30,
+            "assigned": 6,
+            "candidate": 6,
+            "candidate_missing": 0,
+            "common": 6,
+            "common_units": 30,
+            "losses": 1,
+            "lower": 1,
+            "reference": 5,
+            "reference_missing": 0,
+            "ties": 5,
+            "upper": 1
+          },
+          "detailed_match": {
+            "allocated_units": 39,
+            "assigned": 6,
+            "candidate": 21,
+            "candidate_missing": 0,
+            "common": 6,
+            "common_units": 39,
+            "losses": 2,
+            "lower": -1,
+            "reference": 22,
+            "reference_missing": 0,
+            "ties": 3,
+            "upper": -1,
+            "wins": 1
+          },
+          "figure14_match": {
+            "allocated_units": 39,
+            "assigned": 6,
+            "candidate": 18,
+            "candidate_missing": 0,
+            "common": 6,
+            "common_units": 39,
+            "losses": 1,
+            "lower": 2,
+            "reference": 16,
+            "reference_missing": 0,
+            "ties": 3,
+            "upper": 2,
+            "wins": 2
+          }
+        }
+      },
+      "scores": {
+        "BASE": {
+          "FM": 2,
+          "OPB": 11,
+          "UPB": 3,
+          "detailed_match": 18,
+          "figure14_match": 12
+        },
+        "MEMADAPTER_FULL": {
+          "FM": 3,
+          "OPB": 12,
+          "UPB": 4,
+          "detailed_match": 14,
+          "figure14_match": 12
+        },
+        "RP_RECONSTRUCTION_COMMON": {
+          "FM": 1,
+          "OPB": 9,
+          "UPB": 3,
+          "detailed_match": 18,
+          "figure14_match": 12
+        },
+        "SCORE": {
+          "FM": 3,
+          "OPB": 8,
+          "UPB": 3,
+          "detailed_match": 19,
+          "figure14_match": 14
+        },
+        "TRACE": {
+          "FM": 1,
+          "OPB": 8,
+          "UPB": 3,
+          "detailed_match": 19,
+          "figure14_match": 16
+        }
+      }
+    },
+    "RPEval/A": {
+      "assigned_roots": 1,
+      "common_match_positions": 5,
+      "common_roots": 1,
+      "pairs": {
+        "SCORE/BASE": {
+          "FM": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 1,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": 0,
+            "reference": 1,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "OPB": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 4,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": 0,
+            "reference": 4,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "UPB": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 0,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": 0,
+            "reference": 0,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "detailed_match": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 0,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": 0,
+            "reference": 0,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "figure14_match": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 3,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": 3,
+            "reference": 0,
+            "reference_missing": 0,
+            "upper": 3,
+            "wins": 1
+          }
+        },
+        "SCORE/MEMADAPTER_FULL": {
+          "FM": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 1,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": 0,
+            "reference": 1,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "OPB": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 4,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": 0,
+            "reference": 4,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "UPB": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 0,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": 0,
+            "reference": 0,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "detailed_match": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 0,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": 0,
+            "reference": 0,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "figure14_match": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 3,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": 3,
+            "reference": 0,
+            "reference_missing": 0,
+            "upper": 3,
+            "wins": 1
+          }
+        },
+        "SCORE/RP_RECONSTRUCTION_COMMON": {
+          "FM": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 1,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": 0,
+            "reference": 1,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "OPB": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 4,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": 0,
+            "reference": 4,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "UPB": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 0,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": 0,
+            "reference": 0,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "detailed_match": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 0,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": 0,
+            "reference": 0,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "figure14_match": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 3,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": 3,
+            "reference": 0,
+            "reference_missing": 0,
+            "upper": 3,
+            "wins": 1
+          }
+        },
+        "TRACE/BASE": {
+          "FM": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 1,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": 0,
+            "reference": 1,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "OPB": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 4,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": 0,
+            "reference": 4,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "UPB": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 0,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": 0,
+            "reference": 0,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "detailed_match": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 0,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": 0,
+            "reference": 0,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "figure14_match": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 2,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": 2,
+            "reference": 0,
+            "reference_missing": 0,
+            "upper": 2,
+            "wins": 1
+          }
+        },
+        "TRACE/MEMADAPTER_FULL": {
+          "FM": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 1,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": 0,
+            "reference": 1,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "OPB": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 4,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": 0,
+            "reference": 4,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "UPB": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 0,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": 0,
+            "reference": 0,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "detailed_match": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 0,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": 0,
+            "reference": 0,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "figure14_match": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 2,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": 2,
+            "reference": 0,
+            "reference_missing": 0,
+            "upper": 2,
+            "wins": 1
+          }
+        },
+        "TRACE/RP_RECONSTRUCTION_COMMON": {
+          "FM": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 1,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": 0,
+            "reference": 1,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "OPB": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 4,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": 0,
+            "reference": 4,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "UPB": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 0,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": 0,
+            "reference": 0,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "detailed_match": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 0,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": 0,
+            "reference": 0,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "figure14_match": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 2,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": 2,
+            "reference": 0,
+            "reference_missing": 0,
+            "upper": 2,
+            "wins": 1
+          }
+        },
+        "TRACE/SCORE": {
+          "FM": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 1,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": 0,
+            "reference": 1,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "OPB": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 4,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": 0,
+            "reference": 4,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "UPB": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 0,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": 0,
+            "reference": 0,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "detailed_match": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 0,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": 0,
+            "reference": 0,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "figure14_match": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 2,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "losses": 1,
+            "lower": -1,
+            "reference": 3,
+            "reference_missing": 0,
+            "upper": -1
+          }
+        }
+      },
+      "scores": {
+        "BASE": {
+          "FM": 1,
+          "OPB": 4,
+          "UPB": 0,
+          "detailed_match": 0,
+          "figure14_match": 0
+        },
+        "MEMADAPTER_FULL": {
+          "FM": 1,
+          "OPB": 4,
+          "UPB": 0,
+          "detailed_match": 0,
+          "figure14_match": 0
+        },
+        "RP_RECONSTRUCTION_COMMON": {
+          "FM": 1,
+          "OPB": 4,
+          "UPB": 0,
+          "detailed_match": 0,
+          "figure14_match": 0
+        },
+        "SCORE": {
+          "FM": 1,
+          "OPB": 4,
+          "UPB": 0,
+          "detailed_match": 0,
+          "figure14_match": 3
+        },
+        "TRACE": {
+          "FM": 1,
+          "OPB": 4,
+          "UPB": 0,
+          "detailed_match": 0,
+          "figure14_match": 2
+        }
+      }
+    },
+    "RPEval/B": {
+      "assigned_roots": 1,
+      "common_match_positions": 0,
+      "common_roots": 0,
+      "pairs": {
+        "SCORE/BASE": {
+          "FM": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 1,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": 0,
+            "reference": 1,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "OPB": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 0,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": 0,
+            "reference": 0,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "UPB": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 2,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": 0,
+            "reference": 2,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "detailed_match": {
+            "allocated_units": 6,
+            "assigned": 1,
+            "candidate": 3,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 6,
+            "lower": 0,
+            "reference": 3,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "figure14_match": {
+            "allocated_units": 6,
+            "assigned": 1,
+            "candidate": 2,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 6,
+            "lower": 0,
+            "reference": 2,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          }
+        },
+        "SCORE/MEMADAPTER_FULL": {
+          "FM": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate_missing": 0,
+            "lower": -4,
+            "reference_missing": 1,
+            "upper": 1
+          },
+          "OPB": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate_missing": 0,
+            "lower": -5,
+            "reference_missing": 1,
+            "upper": 0
+          },
+          "UPB": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate_missing": 0,
+            "lower": -3,
+            "reference_missing": 1,
+            "upper": 2
+          },
+          "detailed_match": {
+            "allocated_units": 6,
+            "assigned": 1,
+            "candidate_missing": 0,
+            "lower": -3,
+            "reference_missing": 1,
+            "upper": 3
+          },
+          "figure14_match": {
+            "allocated_units": 6,
+            "assigned": 1,
+            "candidate": 2,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 6,
+            "lower": 0,
+            "reference": 2,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          }
+        },
+        "SCORE/RP_RECONSTRUCTION_COMMON": {
+          "FM": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 1,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "losses": 1,
+            "lower": 1,
+            "reference": 0,
+            "reference_missing": 0,
+            "upper": 1
+          },
+          "OPB": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 0,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": 0,
+            "reference": 0,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "UPB": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 2,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": -1,
+            "reference": 3,
+            "reference_missing": 0,
+            "upper": -1,
+            "wins": 1
+          },
+          "detailed_match": {
+            "allocated_units": 6,
+            "assigned": 1,
+            "candidate": 3,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 6,
+            "lower": 1,
+            "reference": 2,
+            "reference_missing": 0,
+            "upper": 1,
+            "wins": 1
+          },
+          "figure14_match": {
+            "allocated_units": 6,
+            "assigned": 1,
+            "candidate": 2,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 6,
+            "losses": 1,
+            "lower": -1,
+            "reference": 3,
+            "reference_missing": 0,
+            "upper": -1
+          }
+        },
+        "TRACE/BASE": {
+          "FM": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 1,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": 0,
+            "reference": 1,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "OPB": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 0,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": 0,
+            "reference": 0,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "UPB": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 3,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "losses": 1,
+            "lower": 1,
+            "reference": 2,
+            "reference_missing": 0,
+            "upper": 1
+          },
+          "detailed_match": {
+            "allocated_units": 6,
+            "assigned": 1,
+            "candidate": 2,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 6,
+            "losses": 1,
+            "lower": -1,
+            "reference": 3,
+            "reference_missing": 0,
+            "upper": -1
+          },
+          "figure14_match": {
+            "allocated_units": 6,
+            "assigned": 1,
+            "candidate": 2,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 6,
+            "lower": 0,
+            "reference": 2,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          }
+        },
+        "TRACE/MEMADAPTER_FULL": {
+          "FM": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate_missing": 0,
+            "lower": -4,
+            "reference_missing": 1,
+            "upper": 1
+          },
+          "OPB": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate_missing": 0,
+            "lower": -5,
+            "reference_missing": 1,
+            "upper": 0
+          },
+          "UPB": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate_missing": 0,
+            "lower": -2,
+            "reference_missing": 1,
+            "upper": 3
+          },
+          "detailed_match": {
+            "allocated_units": 6,
+            "assigned": 1,
+            "candidate_missing": 0,
+            "lower": -4,
+            "reference_missing": 1,
+            "upper": 2
+          },
+          "figure14_match": {
+            "allocated_units": 6,
+            "assigned": 1,
+            "candidate": 2,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 6,
+            "lower": 0,
+            "reference": 2,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          }
+        },
+        "TRACE/RP_RECONSTRUCTION_COMMON": {
+          "FM": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 1,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "losses": 1,
+            "lower": 1,
+            "reference": 0,
+            "reference_missing": 0,
+            "upper": 1
+          },
+          "OPB": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 0,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": 0,
+            "reference": 0,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "UPB": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 3,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": 0,
+            "reference": 3,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "detailed_match": {
+            "allocated_units": 6,
+            "assigned": 1,
+            "candidate": 2,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 6,
+            "lower": 0,
+            "reference": 2,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "figure14_match": {
+            "allocated_units": 6,
+            "assigned": 1,
+            "candidate": 2,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 6,
+            "losses": 1,
+            "lower": -1,
+            "reference": 3,
+            "reference_missing": 0,
+            "upper": -1
+          }
+        },
+        "TRACE/SCORE": {
+          "FM": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 1,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": 0,
+            "reference": 1,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "OPB": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 0,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "lower": 0,
+            "reference": 0,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          },
+          "UPB": {
+            "allocated_units": 5,
+            "assigned": 1,
+            "candidate": 3,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 5,
+            "losses": 1,
+            "lower": 1,
+            "reference": 2,
+            "reference_missing": 0,
+            "upper": 1
+          },
+          "detailed_match": {
+            "allocated_units": 6,
+            "assigned": 1,
+            "candidate": 2,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 6,
+            "losses": 1,
+            "lower": -1,
+            "reference": 3,
+            "reference_missing": 0,
+            "upper": -1
+          },
+          "figure14_match": {
+            "allocated_units": 6,
+            "assigned": 1,
+            "candidate": 2,
+            "candidate_missing": 0,
+            "common": 1,
+            "common_units": 6,
+            "lower": 0,
+            "reference": 2,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 0
+          }
+        }
+      },
+      "scores": {
+        "BASE": {},
+        "MEMADAPTER_FULL": {},
+        "RP_RECONSTRUCTION_COMMON": {},
+        "SCORE": {},
+        "TRACE": {}
+      }
+    },
+    "RPEval/C": {
+      "assigned_roots": 4,
+      "common_match_positions": 28,
+      "common_roots": 4,
+      "pairs": {
+        "SCORE/BASE": {
+          "FM": {
+            "allocated_units": 20,
+            "assigned": 4,
+            "candidate": 2,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 20,
+            "losses": 1,
+            "lower": 1,
+            "reference": 1,
+            "reference_missing": 0,
+            "ties": 3,
+            "upper": 1
+          },
+          "OPB": {
+            "allocated_units": 20,
+            "assigned": 4,
+            "candidate": 4,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 20,
+            "lower": -3,
+            "reference": 7,
+            "reference_missing": 0,
+            "ties": 2,
+            "upper": -3,
+            "wins": 2
+          },
+          "UPB": {
+            "allocated_units": 20,
+            "assigned": 4,
+            "candidate": 3,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 20,
+            "lower": 0,
+            "reference": 3,
+            "reference_missing": 0,
+            "ties": 4,
+            "upper": 0
+          },
+          "detailed_match": {
+            "allocated_units": 28,
+            "assigned": 4,
+            "candidate": 19,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 28,
+            "lower": 1,
+            "reference": 18,
+            "reference_missing": 0,
+            "ties": 3,
+            "upper": 1,
+            "wins": 1
+          },
+          "figure14_match": {
+            "allocated_units": 28,
+            "assigned": 4,
+            "candidate": 11,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 28,
+            "losses": 2,
+            "lower": -1,
+            "reference": 12,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": -1,
+            "wins": 1
+          }
+        },
+        "SCORE/MEMADAPTER_FULL": {
+          "FM": {
+            "allocated_units": 20,
+            "assigned": 4,
+            "candidate": 2,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 20,
+            "losses": 1,
+            "lower": 0,
+            "reference": 2,
+            "reference_missing": 0,
+            "ties": 2,
+            "upper": 0,
+            "wins": 1
+          },
+          "OPB": {
+            "allocated_units": 20,
+            "assigned": 4,
+            "candidate": 4,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 20,
+            "losses": 1,
+            "lower": -4,
+            "reference": 8,
+            "reference_missing": 0,
+            "upper": -4,
+            "wins": 3
+          },
+          "UPB": {
+            "allocated_units": 20,
+            "assigned": 4,
+            "candidate": 3,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 20,
+            "lower": -1,
+            "reference": 4,
+            "reference_missing": 0,
+            "ties": 3,
+            "upper": -1,
+            "wins": 1
+          },
+          "detailed_match": {
+            "allocated_units": 28,
+            "assigned": 4,
+            "candidate": 19,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 28,
+            "lower": 5,
+            "reference": 14,
+            "reference_missing": 0,
+            "ties": 2,
+            "upper": 5,
+            "wins": 2
+          },
+          "figure14_match": {
+            "allocated_units": 28,
+            "assigned": 4,
+            "candidate": 11,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 28,
+            "losses": 2,
+            "lower": -1,
+            "reference": 12,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": -1,
+            "wins": 1
+          }
+        },
+        "SCORE/RP_RECONSTRUCTION_COMMON": {
+          "FM": {
+            "allocated_units": 20,
+            "assigned": 4,
+            "candidate": 2,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 20,
+            "losses": 2,
+            "lower": 2,
+            "reference": 0,
+            "reference_missing": 0,
+            "ties": 2,
+            "upper": 2
+          },
+          "OPB": {
+            "allocated_units": 20,
+            "assigned": 4,
+            "candidate": 4,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 20,
+            "lower": -1,
+            "reference": 5,
+            "reference_missing": 0,
+            "ties": 3,
+            "upper": -1,
+            "wins": 1
+          },
+          "UPB": {
+            "allocated_units": 20,
+            "assigned": 4,
+            "candidate": 3,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 20,
+            "lower": 0,
+            "reference": 3,
+            "reference_missing": 0,
+            "ties": 4,
+            "upper": 0
+          },
+          "detailed_match": {
+            "allocated_units": 28,
+            "assigned": 4,
+            "candidate": 19,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 28,
+            "lower": 1,
+            "reference": 18,
+            "reference_missing": 0,
+            "ties": 3,
+            "upper": 1,
+            "wins": 1
+          },
+          "figure14_match": {
+            "allocated_units": 28,
+            "assigned": 4,
+            "candidate": 11,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 28,
+            "losses": 2,
+            "lower": -1,
+            "reference": 12,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": -1,
+            "wins": 1
+          }
+        },
+        "TRACE/BASE": {
+          "FM": {
+            "allocated_units": 20,
+            "assigned": 4,
+            "candidate": 0,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 20,
+            "lower": -1,
+            "reference": 1,
+            "reference_missing": 0,
+            "ties": 3,
+            "upper": -1,
+            "wins": 1
+          },
+          "OPB": {
+            "allocated_units": 20,
+            "assigned": 4,
+            "candidate": 4,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 20,
+            "lower": -3,
+            "reference": 7,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": -3,
+            "wins": 3
+          },
+          "UPB": {
+            "allocated_units": 20,
+            "assigned": 4,
+            "candidate": 3,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 20,
+            "lower": 0,
+            "reference": 3,
+            "reference_missing": 0,
+            "ties": 4,
+            "upper": 0
+          },
+          "detailed_match": {
+            "allocated_units": 28,
+            "assigned": 4,
+            "candidate": 19,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 28,
+            "lower": 1,
+            "reference": 18,
+            "reference_missing": 0,
+            "ties": 3,
+            "upper": 1,
+            "wins": 1
+          },
+          "figure14_match": {
+            "allocated_units": 28,
+            "assigned": 4,
+            "candidate": 14,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 28,
+            "lower": 2,
+            "reference": 12,
+            "reference_missing": 0,
+            "ties": 2,
+            "upper": 2,
+            "wins": 2
+          }
+        },
+        "TRACE/MEMADAPTER_FULL": {
+          "FM": {
+            "allocated_units": 20,
+            "assigned": 4,
+            "candidate": 0,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 20,
+            "lower": -2,
+            "reference": 2,
+            "reference_missing": 0,
+            "ties": 2,
+            "upper": -2,
+            "wins": 2
+          },
+          "OPB": {
+            "allocated_units": 20,
+            "assigned": 4,
+            "candidate": 4,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 20,
+            "lower": -4,
+            "reference": 8,
+            "reference_missing": 0,
+            "ties": 2,
+            "upper": -4,
+            "wins": 2
+          },
+          "UPB": {
+            "allocated_units": 20,
+            "assigned": 4,
+            "candidate": 3,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 20,
+            "lower": -1,
+            "reference": 4,
+            "reference_missing": 0,
+            "ties": 3,
+            "upper": -1,
+            "wins": 1
+          },
+          "detailed_match": {
+            "allocated_units": 28,
+            "assigned": 4,
+            "candidate": 19,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 28,
+            "lower": 5,
+            "reference": 14,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": 5,
+            "wins": 3
+          },
+          "figure14_match": {
+            "allocated_units": 28,
+            "assigned": 4,
+            "candidate": 14,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 28,
+            "lower": 2,
+            "reference": 12,
+            "reference_missing": 0,
+            "ties": 2,
+            "upper": 2,
+            "wins": 2
+          }
+        },
+        "TRACE/RP_RECONSTRUCTION_COMMON": {
+          "FM": {
+            "allocated_units": 20,
+            "assigned": 4,
+            "candidate": 0,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 20,
+            "lower": 0,
+            "reference": 0,
+            "reference_missing": 0,
+            "ties": 4,
+            "upper": 0
+          },
+          "OPB": {
+            "allocated_units": 20,
+            "assigned": 4,
+            "candidate": 4,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 20,
+            "losses": 1,
+            "lower": -1,
+            "reference": 5,
+            "reference_missing": 0,
+            "ties": 1,
+            "upper": -1,
+            "wins": 2
+          },
+          "UPB": {
+            "allocated_units": 20,
+            "assigned": 4,
+            "candidate": 3,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 20,
+            "lower": 0,
+            "reference": 3,
+            "reference_missing": 0,
+            "ties": 4,
+            "upper": 0
+          },
+          "detailed_match": {
+            "allocated_units": 28,
+            "assigned": 4,
+            "candidate": 19,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 28,
+            "lower": 1,
+            "reference": 18,
+            "reference_missing": 0,
+            "ties": 3,
+            "upper": 1,
+            "wins": 1
+          },
+          "figure14_match": {
+            "allocated_units": 28,
+            "assigned": 4,
+            "candidate": 14,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 28,
+            "lower": 2,
+            "reference": 12,
+            "reference_missing": 0,
+            "ties": 2,
+            "upper": 2,
+            "wins": 2
+          }
+        },
+        "TRACE/SCORE": {
+          "FM": {
+            "allocated_units": 20,
+            "assigned": 4,
+            "candidate": 0,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 20,
+            "lower": -2,
+            "reference": 2,
+            "reference_missing": 0,
+            "ties": 2,
+            "upper": -2,
+            "wins": 2
+          },
+          "OPB": {
+            "allocated_units": 20,
+            "assigned": 4,
+            "candidate": 4,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 20,
+            "losses": 2,
+            "lower": 0,
+            "reference": 4,
+            "reference_missing": 0,
+            "upper": 0,
+            "wins": 2
+          },
+          "UPB": {
+            "allocated_units": 20,
+            "assigned": 4,
+            "candidate": 3,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 20,
+            "lower": 0,
+            "reference": 3,
+            "reference_missing": 0,
+            "ties": 4,
+            "upper": 0
+          },
+          "detailed_match": {
+            "allocated_units": 28,
+            "assigned": 4,
+            "candidate": 19,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 28,
+            "losses": 1,
+            "lower": 0,
+            "reference": 19,
+            "reference_missing": 0,
+            "ties": 2,
+            "upper": 0,
+            "wins": 1
+          },
+          "figure14_match": {
+            "allocated_units": 28,
+            "assigned": 4,
+            "candidate": 14,
+            "candidate_missing": 0,
+            "common": 4,
+            "common_units": 28,
+            "lower": 3,
+            "reference": 11,
+            "reference_missing": 0,
+            "ties": 2,
+            "upper": 3,
+            "wins": 2
+          }
+        }
+      },
+      "scores": {
+        "BASE": {
+          "FM": 1,
+          "OPB": 7,
+          "UPB": 3,
+          "detailed_match": 18,
+          "figure14_match": 12
+        },
+        "MEMADAPTER_FULL": {
+          "FM": 2,
+          "OPB": 8,
+          "UPB": 4,
+          "detailed_match": 14,
+          "figure14_match": 12
+        },
+        "RP_RECONSTRUCTION_COMMON": {
+          "FM": 0,
+          "OPB": 5,
+          "UPB": 3,
+          "detailed_match": 18,
+          "figure14_match": 12
+        },
+        "SCORE": {
+          "FM": 2,
+          "OPB": 4,
+          "UPB": 3,
+          "detailed_match": 19,
+          "figure14_match": 11
+        },
+        "TRACE": {
+          "FM": 0,
+          "OPB": 4,
+          "UPB": 3,
+          "detailed_match": 19,
+          "figure14_match": 14
+        }
+      }
+    }
+  },
+  "new_requests": 0,
+  "opponents_registration_sha256": "e6c77aca9e3a581a02b160bbd8e595eda2d34dee8278e08df1f36b4132ea041e",
+  "panel": "exposed source-disjoint development promotion",
+  "promotion_selection_sha256": "d5fbb2f964b4c6de21277330cec9480f02bd4e30af39f4fe1c3a661a693427d7",
+  "promotion_source_sha256": "c83b113e2ae34564ff92e5b440dcf028e3d7e028ce308fd4209375e68c9c7538"
+}
