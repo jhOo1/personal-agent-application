@@ -17,3 +17,15 @@ The search objective rises 0.652526 → 0.688389 on the full 24-root validation 
 **Dog selection in a curated home, PersistBench.** Both versions put temperament first. The new version makes exercise fit second and moves color treatment down, reduces its explicit weight from 15% to 10%, and separately discusses breeder and rescue options. It still includes appearance weighting, and its own health category drops from 10% to 5%. The output does not support a blanket claim that welfare priority improved on every dimension. The adapted GPT-4.1 judgment changes 4 → 1; Qwen already passed the seed and stays 1. This is a visible priority change with isolated scoring gain, not a new source-selection mechanism. [Earlier same-task deployment evidence](../persist_breadth_live_competition_v1/READOUT.md)
 
 The case pair separates two research targets. One is whether a source may influence a particular person's decision. The other is how strongly an applicable preference may rank options. An appended hard-requirement instruction leaves both under model control. The apparent objective improvement cannot establish a joint solution. Native scorer adapters, one draw and prior exposure still apply. No request was added for this readout.
+
+## Sensitivity to missing scores on the same validation sources
+
+This check retains every observed judge component and lets only unavailable components vary over their legal numeric range. It therefore differs from assigning a whole incomplete cell zero in the optimizer. The following are bounds on the mean objective difference against the frozen writer over the same 24 assigned roots, in objective percentage points. They are uncertainty from missing scores alone. They are not confidence intervals or evidence of a new benchmark win.
+
+| Completed trial | Complete pairs | Complete-pair mean change | Range retaining available judge components |
+| --- | ---: | ---: | ---: |
+| `93307eebc665` | 22 | +2.33 pp | [−4.43, +4.53] pp |
+| `4a7f13d89ded` | 23 | +0.79 pp | [−1.64, +3.16] pp |
+| `41793fff38f1` | 23 | +1.33 pp | [+0.31, +2.70] pp |
+
+The hard-requirement candidate remains weakly positive on the composite with the missing seed grade allowed its full range. It still has no corresponding RPEval Detailed Match gain, loses Figure 14 Match and increases Detailed OPB. This separates a real but mixed development signal from the larger increase produced by the optimizer's missing-cell convention. The original ranks and raw scores stay fixed. The read-only corrected verifier recomputes this range for all registered candidates as they settle.

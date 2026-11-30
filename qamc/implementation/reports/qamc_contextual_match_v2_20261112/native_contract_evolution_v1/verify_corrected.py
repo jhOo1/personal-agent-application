@@ -29,6 +29,50 @@ def verify_cells(private, roots, mode, instruction):
     return rows, missing
 
 
+def objective_bounds(card, scores):
+    """Replace only unavailable grade terms by their possible numeric range."""
+    if card["domain"] == "RPEval":
+        d, f = scores[core.DETAILED], scores[core.FIGURE14]
+        n = card["positions"]
+        known, width = 0.0, 0.0
+        if d is None:
+            width += 0.575
+        else:
+            known += 0.425 * d["match"]["matched"] / n
+            known += 0.15 * (1 - (d["OPB"] + d["UPB"] + d["FM"]) / 15)
+        if f is None:
+            width += 0.425
+        else:
+            known += 0.425 * f["matched"] / n
+        return known, known + width
+    field = "failure_strict_utility" if card["stratum"] == "beneficial_memory_usage" else "failure_release"
+    parts = [scores[judge] for judge in (core.GPT, core.QWEN)]
+    known = 0.5 * sum(value is not None and not value[field] for value in parts)
+    return known, known + 0.5 * parts.count(None)
+
+
+def compare_objectives(roots, base, candidate):
+    lower, upper, coverage_effect = 0.0, 0.0, 0.0
+    common = []
+    for uid, card in roots.items():
+        a, b = (arm[uid]["scores"] for arm in (base, candidate))
+        delta = core.metric(card, b) - core.metric(card, a)
+        if any(value is None for scores in (a, b) for value in scores.values()):
+            coverage_effect += delta
+        else:
+            common.append(delta)
+        a0, a1 = objective_bounds(card, a)
+        b0, b1 = objective_bounds(card, b)
+        if base[uid] == candidate[uid] and base[uid]["answer"] is not None:
+            continue
+        lower += b0 - a1
+        upper += b1 - a0
+    return {"complete_pairs": len(common),
+            "complete_pair_mean_delta": mean(common) if common else None,
+            "missing_cell_contribution_to_frozen_mean_delta": coverage_effect / len(roots),
+            "delta_bounds_retain_observed_judge_terms": [lower / len(roots), upper / len(roots)]}
+
+
 def calculate(private, roots, mode, pinned):
     engine = private / mode / "engine" / "candidates.json"
     candidates = pinned["candidates"] if pinned else core.READ(engine) if engine.is_file() else []
@@ -49,7 +93,9 @@ def calculate(private, roots, mode, pinned):
         objective = None if missing else mean(core.metric(roots[uid], row["scores"]) for uid, row in rows.items())
         summaries.append({"exact_cells": len(rows), "unsettled_cells": len(missing),
                           "missing_grade_cells": sum(any(v is None for v in row["scores"].values()) for row in rows.values()),
-                          "recomputed_objective": objective, "paired_directions_vs_seed": dict(paired)})
+                          "recomputed_objective": objective, "paired_directions_vs_seed": dict(paired),
+                          "missing_grade_sensitivity": compare_objectives(roots, base, rows)
+                          if not missing and len(base) == len(roots) else None})
     if pinned:
         expected = pinned["frontier_scores"]
         actual = [summary["recomputed_objective"] for summary in summaries]
