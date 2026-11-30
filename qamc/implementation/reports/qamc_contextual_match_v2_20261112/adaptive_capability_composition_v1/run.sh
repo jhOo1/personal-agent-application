@@ -11,4 +11,5 @@ PYTHONPATH="$PYTHONPATH:$base/evo_qamc_fit_v1:$(find "$base" -mindepth 1 -maxdep
 export PYTHONDONTWRITEBYTECODE=1
 entry=capability_trial.py
 if [[ ${1:-} == archive ]]; then entry=compare_archive.py; shift; fi
+if [[ ${1:-} == inputs ]]; then entry=audit_packets.py; shift; fi
 exec "${QAMC_PYTHON:-../qamc/.venv/bin/python}" "$here/$entry" "$@"
