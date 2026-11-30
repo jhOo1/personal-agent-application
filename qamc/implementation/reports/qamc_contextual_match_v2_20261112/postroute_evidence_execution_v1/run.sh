@@ -9,4 +9,7 @@ for name in persist_selected_gepa_completion_v1 persist_equal_cap_safety_v1 pers
 done
 PYTHONPATH="$PYTHONPATH:$base/evo_qamc_fit_v1:$(find "$base" -mindepth 1 -maxdepth 1 -type d | sort | paste -s -d : -)"
 export PYTHONDONTWRITEBYTECODE=1
-exec "${QAMC_PYTHON:-../qamc/.venv/bin/python}" "$here/trial_postroute.py" "$@"
+entry=trial_postroute.py
+if [[ ${1:-} == normalized ]]; then entry=trial_normalized.py; shift; fi
+if [[ ${1:-} == verified-replay ]]; then entry=replay_json.py; shift; fi
+exec "${QAMC_PYTHON:-../qamc/.venv/bin/python}" "$here/$entry" "$@"
