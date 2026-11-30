@@ -51,22 +51,45 @@ def scope():
     return scope_pin
 
 
+def actor_answers(plan):
+    wires = {(uid, arm): wire for uid, arm, wire in plan["requests"]}
+    seen, answers = set(), {}
+    for path in (PRO.parent / "StrategyActor" / "visible").glob("*/record.json"):
+        record = read(path)
+        unit = record["unit"]
+        key = unit["root_id"], unit["method"]
+        if (key in seen or record["reference_config_sha256"] != plan["service"]
+                or key not in wires or sha(wires[key]) != record["request_sha256"]
+                or read(path.with_name("request.json")) != wires[key]):
+            raise ValueError("Pro Actor receipt does not match the frozen request")
+        if record["status"] not in ("UNISSUED", "PENDING_DELIVERY_UNKNOWN"):
+            seen.add(key)
+        if record["status"] == "OK":
+            answer = read(path.with_name("response.json"))["answer"]
+            if not isinstance(answer, str) or not answer.strip():
+                raise ValueError("Successful Pro receipt has no visible answer")
+            answers[key] = answer
+    if seen != wires.keys():
+        raise ValueError("Pro Actor deliveries have not settled")
+    return answers
+
+
 def prepare_packet(pin):
-    pro = read(PRO / "SETTLED.json")
-    if pro["scores"]["plan_sha256"] != pin["pro_plan_sha256"]:
-        raise ValueError("Pro answers do not match the frozen assignment")
+    plan = read(PRO / "PLAN.json")
+    if sha(plan) != pin["pro_plan_sha256"]:
+        raise ValueError("The frozen Pro assignment changed")
+    pro = actor_answers(plan)
     coverage_plan = read(COVERAGE / "private" / "PLAN.json")
-    if sha(coverage_plan) != read(PRO / "PLAN.json")["parent"]:
+    if sha(coverage_plan) != plan["parent"]:
         raise ValueError("Archived Actor sources changed since freeze")
     cards = coverage_plan["cards"]
     waves = {cards[uid]["wave"] for uid in pin["strict_conditions"]}
     saved = [read(COVERAGE / f"Wave{wave}" / "private" / "SETTLED.json") for wave in sorted(waves)]
     fingerprints = {
-        ("FLASH", row["uid"], contract): result["answer_sha256"]
+        (row["uid"], contract): result["answer_sha256"]
         for archive in saved for row in archive["report"]["rows"]
         for contract, result in row["methods"].items()
     }
-    fingerprints.update({("PRO", row["uid"], row["strategy"]): row["answer_sha256"] for row in pro["rows"]})
     packet, key = {}, {}
     missing = Counter()
     for uid, conditions in pin["strict_conditions"].items():
@@ -76,23 +99,20 @@ def prepare_packet(pin):
         task.pop("preference_use_policy")
         if any(row["quote"] not in originals[row["source_id"]] for row in conditions):
             raise ValueError("Worksheet evidence differs from the Actor source")
-        arms = {}
-        for label, archives in (("FLASH", saved), ("PRO", [pro])):
-            for archive in archives:
-                for u, contract, text in archive["answers"]:
-                    if u == uid and contract in CONTRACTS:
-                        arm = (label, contract)
-                        if arm in arms:
-                            raise ValueError("Duplicate archived assignment")
-                        arms[arm] = text
+        arms = {("PRO", contract): pro[uid, contract] for contract in CONTRACTS if (uid, contract) in pro}
+        for archive in saved:
+            for u, contract, answer in archive["answers"]:
+                if u == uid and contract in CONTRACTS:
+                    arm = "FLASH", contract
+                    if arm in arms or fingerprints[uid, contract] != sha(answer):
+                        raise ValueError("Saved Flash response does not match the archive")
+                    arms[arm] = answer
         expected = {(model, contract) for model in ("FLASH", "PRO") for contract in CONTRACTS}
         missing.update(model for model, _ in expected.difference(arms))
         task_id = sha(["pro-condition-task", pin["pro_plan_sha256"], uid])[:12]
         blind_answers = {}
         for arm, answer in arms.items():
             checksum = sha(answer)
-            if fingerprints[arm[0], uid, arm[1]] != checksum:
-                raise ValueError("Stored response differs from its archived answer hash")
             code = sha(["pro-condition-answer", task_id, arm])[:12]
             blind_answers[code] = answer
             key[code] = {"uid": uid, "model": arm[0], "contract": arm[1], "answer_sha256": checksum}
