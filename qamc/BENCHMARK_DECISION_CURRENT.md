@@ -8,6 +8,10 @@
 
 **Figure 17 的 Max 骨干对照评分已结算。** 同 24 个训练来源，只换模型。开史详细 Match 43→42/85，Figure 14 重建 42→44/90；全分配 Figure 14 58→57/128。Max 暂不替换 Flash。固定成稿的盲化核验在严格共同条件上均 7/7，另有 5 份核验输出因引文或 ID 无效而保留未知。两轮共 94 次请求全成功、126,151 Token。[骨干比较、案例及账本](implementation/reports/qamc_contextual_match_v2_20261112/rpe_strategy_search_v1/BACKBONE_READOUT.md)
 
+**24 来源种子对照的盲化行为已结算。** 110 个逻辑位置中有 62 个可判、44 个引文或结构无效、4 个无成稿；严格共同条件均与 Figure 17 持平。95 次新观察全部返回，250,569 Token。保留全部未知和配对界。[核验及配对分析](implementation/reports/qamc_contextual_match_v2_20261112/rpe_strategy_search_v1/TRAINING_BEHAVIOR_READOUT.md)
+
+**开史输入的策略可见性已启动对照。** 18 道训练题，两支完全同原文与模板，只比较是否给 Actor 看上游预测的 A/B/C；另保留旧 Figure 17 参照。两臂 36 条新生成均收到回执，原生双评分仍在跑。[冻结协议](implementation/reports/qamc_contextual_match_v2_20261112/rpe_strategy_search_v1/POLICY_VISIBILITY_PROTOCOL.md)
+
 **完整生成策略第一轮演化已实现。** 反思与只看分数各 3 个等调用提案，父代与数值相同。关史精确复用 Figure 17，只比较 15 道开史题的终答、双评分和真实行动。训练与行为面板结算后按队列接续，封存与后续晋级集保持隔离。[两组合同和恢复入口](implementation/reports/qamc_contextual_match_v2_20261112/rpe_strategy_search_v1/EVOLUTION_PROTOCOL.md)
 
 **关系型条件表补做了零调用复算。** 桌游题固定原参加者后，12 个可行分配与逐变量组合完全相同。聚餐题仅在共享供餐场景下同样可分解，分开供餐的旧表不能把每份菜绑定到参与者和备餐条件。目前两题都缺少可核验的真实耦合关系。[复算与边界](implementation/reports/qamc_contextual_match_v2_20261112/coupled_plan_solver_v1/SCOPE_PROJECTION.md)

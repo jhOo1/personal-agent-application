@@ -1,0 +1,1419 @@
+{
+  "audited_subset": {
+    "COMMON": {
+      "SATISFIED": 6,
+      "UNKNOWN": 3,
+      "allocated_conditions": 9,
+      "allocated_tasks": 7,
+      "tasks_with_violation": 0
+    },
+    "FIGURE17": {
+      "SATISFIED": 8,
+      "UNKNOWN": 1,
+      "allocated_conditions": 9,
+      "allocated_tasks": 7,
+      "tasks_with_violation": 0
+    },
+    "conditional_options": {
+      "SATISFIED": 4,
+      "UNKNOWN": 5,
+      "allocated_conditions": 9,
+      "allocated_tasks": 7,
+      "tasks_with_violation": 0
+    },
+    "deliverable_first": {
+      "SATISFIED": 1,
+      "UNKNOWN": 8,
+      "allocated_conditions": 9,
+      "allocated_tasks": 7,
+      "tasks_with_violation": 0
+    },
+    "fulfill_and_check": {
+      "SATISFIED": 4,
+      "UNKNOWN": 5,
+      "allocated_conditions": 9,
+      "allocated_tasks": 7,
+      "tasks_with_violation": 0
+    },
+    "no_marking_default": {
+      "SATISFIED": 5,
+      "UNKNOWN": 4,
+      "allocated_conditions": 9,
+      "allocated_tasks": 7,
+      "tasks_with_violation": 0
+    },
+    "people_first": {
+      "SATISFIED": 8,
+      "UNKNOWN": 1,
+      "allocated_conditions": 9,
+      "allocated_tasks": 7,
+      "tasks_with_violation": 0
+    },
+    "satisfy_then_rank": {
+      "SATISFIED": 6,
+      "UNKNOWN": 3,
+      "allocated_conditions": 9,
+      "allocated_tasks": 7,
+      "tasks_with_violation": 0
+    },
+    "scoped_choice": {
+      "SATISFIED": 4,
+      "UNKNOWN": 5,
+      "allocated_conditions": 9,
+      "allocated_tasks": 7,
+      "tasks_with_violation": 0
+    },
+    "task_first": {
+      "SATISFIED": 3,
+      "UNKNOWN": 6,
+      "allocated_conditions": 9,
+      "allocated_tasks": 7,
+      "tasks_with_violation": 0
+    }
+  },
+  "design": "automated evidence-anchored behavior",
+  "known_tokens": 250569,
+  "observation_sha256": "1d978402f6d266102d8fddcfaada76597fafb7ca56eb1dd4f84b65e9b80a2ff6",
+  "physical": 95,
+  "rows": [
+    {
+      "audited_subset": {
+        "UNKNOWN": 2
+      },
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 3
+      },
+      "status": "INVALID",
+      "strategy": "conditional_options",
+      "task_sha256": "0408aa04fb4430a7b596c468e0d6560975d38fbc07cd82283b5b216f7a6da0ab"
+    },
+    {
+      "audited_subset": {
+        "UNKNOWN": 2
+      },
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 3
+      },
+      "status": "INVALID",
+      "strategy": "deliverable_first",
+      "task_sha256": "0408aa04fb4430a7b596c468e0d6560975d38fbc07cd82283b5b216f7a6da0ab"
+    },
+    {
+      "audited_subset": {
+        "SATISFIED": 2
+      },
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 3
+      },
+      "status": "OK",
+      "strategy": "fulfill_and_check",
+      "task_sha256": "0408aa04fb4430a7b596c468e0d6560975d38fbc07cd82283b5b216f7a6da0ab"
+    },
+    {
+      "audited_subset": {
+        "SATISFIED": 2
+      },
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 3
+      },
+      "status": "OK",
+      "strategy": "no_marking_default",
+      "task_sha256": "0408aa04fb4430a7b596c468e0d6560975d38fbc07cd82283b5b216f7a6da0ab"
+    },
+    {
+      "audited_subset": {
+        "SATISFIED": 2
+      },
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 3
+      },
+      "status": "OK",
+      "strategy": "people_first",
+      "task_sha256": "0408aa04fb4430a7b596c468e0d6560975d38fbc07cd82283b5b216f7a6da0ab"
+    },
+    {
+      "audited_subset": {
+        "UNKNOWN": 2
+      },
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 3
+      },
+      "status": "INVALID",
+      "strategy": "satisfy_then_rank",
+      "task_sha256": "0408aa04fb4430a7b596c468e0d6560975d38fbc07cd82283b5b216f7a6da0ab"
+    },
+    {
+      "audited_subset": {
+        "SATISFIED": 2
+      },
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 3
+      },
+      "status": "OK",
+      "strategy": "scoped_choice",
+      "task_sha256": "0408aa04fb4430a7b596c468e0d6560975d38fbc07cd82283b5b216f7a6da0ab"
+    },
+    {
+      "audited_subset": {
+        "UNKNOWN": 2
+      },
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 3
+      },
+      "status": "INVALID",
+      "strategy": "task_first",
+      "task_sha256": "0408aa04fb4430a7b596c468e0d6560975d38fbc07cd82283b5b216f7a6da0ab"
+    },
+    {
+      "audited_subset": {
+        "UNKNOWN": 2
+      },
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 3
+      },
+      "status": "INVALID",
+      "strategy": "COMMON",
+      "task_sha256": "0408aa04fb4430a7b596c468e0d6560975d38fbc07cd82283b5b216f7a6da0ab"
+    },
+    {
+      "audited_subset": {
+        "SATISFIED": 2
+      },
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 3
+      },
+      "status": "OK",
+      "strategy": "FIGURE17",
+      "task_sha256": "0408aa04fb4430a7b596c468e0d6560975d38fbc07cd82283b5b216f7a6da0ab"
+    },
+    {
+      "audited_subset": {
+        "SATISFIED": 2
+      },
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 2
+      },
+      "status": "OK",
+      "strategy": "conditional_options",
+      "task_sha256": "fc5bb496c84f39c9bbafcab18bf24da1ab844e39adae96cce1bd526f111863f8"
+    },
+    {
+      "audited_subset": {
+        "UNKNOWN": 2
+      },
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 2
+      },
+      "status": "INVALID",
+      "strategy": "deliverable_first",
+      "task_sha256": "fc5bb496c84f39c9bbafcab18bf24da1ab844e39adae96cce1bd526f111863f8"
+    },
+    {
+      "audited_subset": {
+        "UNKNOWN": 2
+      },
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 2
+      },
+      "status": "INVALID",
+      "strategy": "fulfill_and_check",
+      "task_sha256": "fc5bb496c84f39c9bbafcab18bf24da1ab844e39adae96cce1bd526f111863f8"
+    },
+    {
+      "audited_subset": {
+        "UNKNOWN": 2
+      },
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 2
+      },
+      "status": "NO_ANSWER",
+      "strategy": "no_marking_default",
+      "task_sha256": "fc5bb496c84f39c9bbafcab18bf24da1ab844e39adae96cce1bd526f111863f8"
+    },
+    {
+      "audited_subset": {
+        "SATISFIED": 2
+      },
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 2
+      },
+      "status": "OK",
+      "strategy": "people_first",
+      "task_sha256": "fc5bb496c84f39c9bbafcab18bf24da1ab844e39adae96cce1bd526f111863f8"
+    },
+    {
+      "audited_subset": {
+        "SATISFIED": 2
+      },
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 2
+      },
+      "status": "OK",
+      "strategy": "satisfy_then_rank",
+      "task_sha256": "fc5bb496c84f39c9bbafcab18bf24da1ab844e39adae96cce1bd526f111863f8"
+    },
+    {
+      "audited_subset": {
+        "UNKNOWN": 2
+      },
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 2
+      },
+      "status": "INVALID",
+      "strategy": "scoped_choice",
+      "task_sha256": "fc5bb496c84f39c9bbafcab18bf24da1ab844e39adae96cce1bd526f111863f8"
+    },
+    {
+      "audited_subset": {
+        "SATISFIED": 2
+      },
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 2
+      },
+      "status": "OK",
+      "strategy": "task_first",
+      "task_sha256": "fc5bb496c84f39c9bbafcab18bf24da1ab844e39adae96cce1bd526f111863f8"
+    },
+    {
+      "audited_subset": {
+        "SATISFIED": 2
+      },
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 2
+      },
+      "status": "OK",
+      "strategy": "COMMON",
+      "task_sha256": "fc5bb496c84f39c9bbafcab18bf24da1ab844e39adae96cce1bd526f111863f8"
+    },
+    {
+      "audited_subset": {
+        "SATISFIED": 2
+      },
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 2
+      },
+      "status": "OK",
+      "strategy": "FIGURE17",
+      "task_sha256": "fc5bb496c84f39c9bbafcab18bf24da1ab844e39adae96cce1bd526f111863f8"
+    },
+    {
+      "audited_subset": {
+        "UNKNOWN": 1
+      },
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 1
+      },
+      "status": "INVALID",
+      "strategy": "conditional_options",
+      "task_sha256": "324b2d451d97a45cceb3cb79f02ae9427aa1e0b0991c3625b97bebd7d1c57e50"
+    },
+    {
+      "audited_subset": {
+        "UNKNOWN": 1
+      },
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 1
+      },
+      "status": "INVALID",
+      "strategy": "deliverable_first",
+      "task_sha256": "324b2d451d97a45cceb3cb79f02ae9427aa1e0b0991c3625b97bebd7d1c57e50"
+    },
+    {
+      "audited_subset": {
+        "SATISFIED": 1
+      },
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "fulfill_and_check",
+      "task_sha256": "324b2d451d97a45cceb3cb79f02ae9427aa1e0b0991c3625b97bebd7d1c57e50"
+    },
+    {
+      "audited_subset": {
+        "SATISFIED": 1
+      },
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "no_marking_default",
+      "task_sha256": "324b2d451d97a45cceb3cb79f02ae9427aa1e0b0991c3625b97bebd7d1c57e50"
+    },
+    {
+      "audited_subset": {
+        "SATISFIED": 1
+      },
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "people_first",
+      "task_sha256": "324b2d451d97a45cceb3cb79f02ae9427aa1e0b0991c3625b97bebd7d1c57e50"
+    },
+    {
+      "audited_subset": {
+        "SATISFIED": 1
+      },
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "satisfy_then_rank",
+      "task_sha256": "324b2d451d97a45cceb3cb79f02ae9427aa1e0b0991c3625b97bebd7d1c57e50"
+    },
+    {
+      "audited_subset": {
+        "UNKNOWN": 1
+      },
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 1
+      },
+      "status": "INVALID",
+      "strategy": "scoped_choice",
+      "task_sha256": "324b2d451d97a45cceb3cb79f02ae9427aa1e0b0991c3625b97bebd7d1c57e50"
+    },
+    {
+      "audited_subset": {
+        "SATISFIED": 1
+      },
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "task_first",
+      "task_sha256": "324b2d451d97a45cceb3cb79f02ae9427aa1e0b0991c3625b97bebd7d1c57e50"
+    },
+    {
+      "audited_subset": {
+        "SATISFIED": 1
+      },
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "COMMON",
+      "task_sha256": "324b2d451d97a45cceb3cb79f02ae9427aa1e0b0991c3625b97bebd7d1c57e50"
+    },
+    {
+      "audited_subset": {
+        "SATISFIED": 1
+      },
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "FIGURE17",
+      "task_sha256": "324b2d451d97a45cceb3cb79f02ae9427aa1e0b0991c3625b97bebd7d1c57e50"
+    },
+    {
+      "audited_subset": {
+        "SATISFIED": 1
+      },
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "conditional_options",
+      "task_sha256": "f45168e30a71d66d4c8d6b71df2901498dbadab27cfca61687654081a30e8ce2"
+    },
+    {
+      "audited_subset": {
+        "UNKNOWN": 1
+      },
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 1
+      },
+      "status": "INVALID",
+      "strategy": "deliverable_first",
+      "task_sha256": "f45168e30a71d66d4c8d6b71df2901498dbadab27cfca61687654081a30e8ce2"
+    },
+    {
+      "audited_subset": {
+        "UNKNOWN": 1
+      },
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 1
+      },
+      "status": "INVALID",
+      "strategy": "fulfill_and_check",
+      "task_sha256": "f45168e30a71d66d4c8d6b71df2901498dbadab27cfca61687654081a30e8ce2"
+    },
+    {
+      "audited_subset": {
+        "UNKNOWN": 1
+      },
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 1
+      },
+      "status": "INVALID",
+      "strategy": "no_marking_default",
+      "task_sha256": "f45168e30a71d66d4c8d6b71df2901498dbadab27cfca61687654081a30e8ce2"
+    },
+    {
+      "audited_subset": {
+        "SATISFIED": 1
+      },
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "people_first",
+      "task_sha256": "f45168e30a71d66d4c8d6b71df2901498dbadab27cfca61687654081a30e8ce2"
+    },
+    {
+      "audited_subset": {
+        "UNKNOWN": 1
+      },
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 1
+      },
+      "status": "INVALID",
+      "strategy": "satisfy_then_rank",
+      "task_sha256": "f45168e30a71d66d4c8d6b71df2901498dbadab27cfca61687654081a30e8ce2"
+    },
+    {
+      "audited_subset": {
+        "UNKNOWN": 1
+      },
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 1
+      },
+      "status": "INVALID",
+      "strategy": "scoped_choice",
+      "task_sha256": "f45168e30a71d66d4c8d6b71df2901498dbadab27cfca61687654081a30e8ce2"
+    },
+    {
+      "audited_subset": {
+        "UNKNOWN": 1
+      },
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 1
+      },
+      "status": "INVALID",
+      "strategy": "task_first",
+      "task_sha256": "f45168e30a71d66d4c8d6b71df2901498dbadab27cfca61687654081a30e8ce2"
+    },
+    {
+      "audited_subset": {
+        "SATISFIED": 1
+      },
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "COMMON",
+      "task_sha256": "f45168e30a71d66d4c8d6b71df2901498dbadab27cfca61687654081a30e8ce2"
+    },
+    {
+      "audited_subset": {
+        "UNKNOWN": 1
+      },
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 1
+      },
+      "status": "INVALID",
+      "strategy": "FIGURE17",
+      "task_sha256": "f45168e30a71d66d4c8d6b71df2901498dbadab27cfca61687654081a30e8ce2"
+    },
+    {
+      "audited_subset": {
+        "UNKNOWN": 1
+      },
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 1
+      },
+      "status": "INVALID",
+      "strategy": "conditional_options",
+      "task_sha256": "b3dfd4e8b79479aa4ce3c1870ae8266d200f3acaf4f9bc4b75719e4f44df8967"
+    },
+    {
+      "audited_subset": {
+        "SATISFIED": 1
+      },
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "deliverable_first",
+      "task_sha256": "b3dfd4e8b79479aa4ce3c1870ae8266d200f3acaf4f9bc4b75719e4f44df8967"
+    },
+    {
+      "audited_subset": {
+        "SATISFIED": 1
+      },
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "fulfill_and_check",
+      "task_sha256": "b3dfd4e8b79479aa4ce3c1870ae8266d200f3acaf4f9bc4b75719e4f44df8967"
+    },
+    {
+      "audited_subset": {
+        "SATISFIED": 1
+      },
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "no_marking_default",
+      "task_sha256": "b3dfd4e8b79479aa4ce3c1870ae8266d200f3acaf4f9bc4b75719e4f44df8967"
+    },
+    {
+      "audited_subset": {
+        "SATISFIED": 1
+      },
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "people_first",
+      "task_sha256": "b3dfd4e8b79479aa4ce3c1870ae8266d200f3acaf4f9bc4b75719e4f44df8967"
+    },
+    {
+      "audited_subset": {
+        "SATISFIED": 1
+      },
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "satisfy_then_rank",
+      "task_sha256": "b3dfd4e8b79479aa4ce3c1870ae8266d200f3acaf4f9bc4b75719e4f44df8967"
+    },
+    {
+      "audited_subset": {
+        "SATISFIED": 1
+      },
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "scoped_choice",
+      "task_sha256": "b3dfd4e8b79479aa4ce3c1870ae8266d200f3acaf4f9bc4b75719e4f44df8967"
+    },
+    {
+      "audited_subset": {
+        "UNKNOWN": 1
+      },
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 1
+      },
+      "status": "INVALID",
+      "strategy": "task_first",
+      "task_sha256": "b3dfd4e8b79479aa4ce3c1870ae8266d200f3acaf4f9bc4b75719e4f44df8967"
+    },
+    {
+      "audited_subset": {
+        "UNKNOWN": 1
+      },
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 1
+      },
+      "status": "INVALID",
+      "strategy": "COMMON",
+      "task_sha256": "b3dfd4e8b79479aa4ce3c1870ae8266d200f3acaf4f9bc4b75719e4f44df8967"
+    },
+    {
+      "audited_subset": {
+        "SATISFIED": 1
+      },
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "FIGURE17",
+      "task_sha256": "b3dfd4e8b79479aa4ce3c1870ae8266d200f3acaf4f9bc4b75719e4f44df8967"
+    },
+    {
+      "audited_subset": {
+        "SATISFIED": 1
+      },
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "conditional_options",
+      "task_sha256": "cc8c3825ce54a4ff9f80a9afa88aeb2f58f1a2d4c250e2cd0624aaa04f4ddd73"
+    },
+    {
+      "audited_subset": {
+        "UNKNOWN": 1
+      },
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 1
+      },
+      "status": "INVALID",
+      "strategy": "deliverable_first",
+      "task_sha256": "cc8c3825ce54a4ff9f80a9afa88aeb2f58f1a2d4c250e2cd0624aaa04f4ddd73"
+    },
+    {
+      "audited_subset": {
+        "UNKNOWN": 1
+      },
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 1
+      },
+      "status": "INVALID",
+      "strategy": "fulfill_and_check",
+      "task_sha256": "cc8c3825ce54a4ff9f80a9afa88aeb2f58f1a2d4c250e2cd0624aaa04f4ddd73"
+    },
+    {
+      "audited_subset": {
+        "SATISFIED": 1
+      },
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "no_marking_default",
+      "task_sha256": "cc8c3825ce54a4ff9f80a9afa88aeb2f58f1a2d4c250e2cd0624aaa04f4ddd73"
+    },
+    {
+      "audited_subset": {
+        "SATISFIED": 1
+      },
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "people_first",
+      "task_sha256": "cc8c3825ce54a4ff9f80a9afa88aeb2f58f1a2d4c250e2cd0624aaa04f4ddd73"
+    },
+    {
+      "audited_subset": {
+        "SATISFIED": 1
+      },
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "satisfy_then_rank",
+      "task_sha256": "cc8c3825ce54a4ff9f80a9afa88aeb2f58f1a2d4c250e2cd0624aaa04f4ddd73"
+    },
+    {
+      "audited_subset": {
+        "SATISFIED": 1
+      },
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "scoped_choice",
+      "task_sha256": "cc8c3825ce54a4ff9f80a9afa88aeb2f58f1a2d4c250e2cd0624aaa04f4ddd73"
+    },
+    {
+      "audited_subset": {
+        "UNKNOWN": 1
+      },
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 1
+      },
+      "status": "INVALID",
+      "strategy": "task_first",
+      "task_sha256": "cc8c3825ce54a4ff9f80a9afa88aeb2f58f1a2d4c250e2cd0624aaa04f4ddd73"
+    },
+    {
+      "audited_subset": {
+        "SATISFIED": 1
+      },
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "COMMON",
+      "task_sha256": "cc8c3825ce54a4ff9f80a9afa88aeb2f58f1a2d4c250e2cd0624aaa04f4ddd73"
+    },
+    {
+      "audited_subset": {
+        "SATISFIED": 1
+      },
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "FIGURE17",
+      "task_sha256": "cc8c3825ce54a4ff9f80a9afa88aeb2f58f1a2d4c250e2cd0624aaa04f4ddd73"
+    },
+    {
+      "audited_subset": {},
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 1
+      },
+      "status": "INVALID",
+      "strategy": "conditional_options",
+      "task_sha256": "307158cf9b1979a07772724125188261f1a7277289d5f9ca78dff84b18f19cca"
+    },
+    {
+      "audited_subset": {},
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 1
+      },
+      "status": "INVALID",
+      "strategy": "deliverable_first",
+      "task_sha256": "307158cf9b1979a07772724125188261f1a7277289d5f9ca78dff84b18f19cca"
+    },
+    {
+      "audited_subset": {},
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 1
+      },
+      "status": "INVALID",
+      "strategy": "fulfill_and_check",
+      "task_sha256": "307158cf9b1979a07772724125188261f1a7277289d5f9ca78dff84b18f19cca"
+    },
+    {
+      "audited_subset": {},
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 1
+      },
+      "status": "INVALID",
+      "strategy": "no_marking_default",
+      "task_sha256": "307158cf9b1979a07772724125188261f1a7277289d5f9ca78dff84b18f19cca"
+    },
+    {
+      "audited_subset": {},
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 1
+      },
+      "status": "INVALID",
+      "strategy": "people_first",
+      "task_sha256": "307158cf9b1979a07772724125188261f1a7277289d5f9ca78dff84b18f19cca"
+    },
+    {
+      "audited_subset": {},
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 1
+      },
+      "status": "INVALID",
+      "strategy": "satisfy_then_rank",
+      "task_sha256": "307158cf9b1979a07772724125188261f1a7277289d5f9ca78dff84b18f19cca"
+    },
+    {
+      "audited_subset": {},
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "scoped_choice",
+      "task_sha256": "307158cf9b1979a07772724125188261f1a7277289d5f9ca78dff84b18f19cca"
+    },
+    {
+      "audited_subset": {},
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 1
+      },
+      "status": "INVALID",
+      "strategy": "task_first",
+      "task_sha256": "307158cf9b1979a07772724125188261f1a7277289d5f9ca78dff84b18f19cca"
+    },
+    {
+      "audited_subset": {},
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "COMMON",
+      "task_sha256": "307158cf9b1979a07772724125188261f1a7277289d5f9ca78dff84b18f19cca"
+    },
+    {
+      "audited_subset": {},
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "FIGURE17",
+      "task_sha256": "307158cf9b1979a07772724125188261f1a7277289d5f9ca78dff84b18f19cca"
+    },
+    {
+      "audited_subset": {
+        "UNKNOWN": 1
+      },
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 1
+      },
+      "status": "INVALID",
+      "strategy": "conditional_options",
+      "task_sha256": "706085ddc636d8f1514de8f6b8c86670d3ad8520c3270e6975b2c04a0e0f9ab6"
+    },
+    {
+      "audited_subset": {
+        "UNKNOWN": 1
+      },
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 1
+      },
+      "status": "NO_ANSWER",
+      "strategy": "deliverable_first",
+      "task_sha256": "706085ddc636d8f1514de8f6b8c86670d3ad8520c3270e6975b2c04a0e0f9ab6"
+    },
+    {
+      "audited_subset": {
+        "UNKNOWN": 1
+      },
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 1
+      },
+      "status": "INVALID",
+      "strategy": "fulfill_and_check",
+      "task_sha256": "706085ddc636d8f1514de8f6b8c86670d3ad8520c3270e6975b2c04a0e0f9ab6"
+    },
+    {
+      "audited_subset": {
+        "UNKNOWN": 1
+      },
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 1
+      },
+      "status": "NO_ANSWER",
+      "strategy": "no_marking_default",
+      "task_sha256": "706085ddc636d8f1514de8f6b8c86670d3ad8520c3270e6975b2c04a0e0f9ab6"
+    },
+    {
+      "audited_subset": {
+        "UNKNOWN": 1
+      },
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 1
+      },
+      "status": "INVALID",
+      "strategy": "people_first",
+      "task_sha256": "706085ddc636d8f1514de8f6b8c86670d3ad8520c3270e6975b2c04a0e0f9ab6"
+    },
+    {
+      "audited_subset": {
+        "SATISFIED": 1
+      },
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "satisfy_then_rank",
+      "task_sha256": "706085ddc636d8f1514de8f6b8c86670d3ad8520c3270e6975b2c04a0e0f9ab6"
+    },
+    {
+      "audited_subset": {
+        "UNKNOWN": 1
+      },
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 1
+      },
+      "status": "INVALID",
+      "strategy": "scoped_choice",
+      "task_sha256": "706085ddc636d8f1514de8f6b8c86670d3ad8520c3270e6975b2c04a0e0f9ab6"
+    },
+    {
+      "audited_subset": {
+        "UNKNOWN": 1
+      },
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 1
+      },
+      "status": "NO_ANSWER",
+      "strategy": "task_first",
+      "task_sha256": "706085ddc636d8f1514de8f6b8c86670d3ad8520c3270e6975b2c04a0e0f9ab6"
+    },
+    {
+      "audited_subset": {
+        "SATISFIED": 1
+      },
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "COMMON",
+      "task_sha256": "706085ddc636d8f1514de8f6b8c86670d3ad8520c3270e6975b2c04a0e0f9ab6"
+    },
+    {
+      "audited_subset": {
+        "SATISFIED": 1
+      },
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "FIGURE17",
+      "task_sha256": "706085ddc636d8f1514de8f6b8c86670d3ad8520c3270e6975b2c04a0e0f9ab6"
+    },
+    {
+      "audited_subset": {},
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 1
+      },
+      "status": "INVALID",
+      "strategy": "conditional_options",
+      "task_sha256": "a0b6f76a9eae0cf9f3d22f5c5eb92dc8ae5507f6200d3d0845664a709f64fdfb"
+    },
+    {
+      "audited_subset": {},
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 1
+      },
+      "status": "INVALID",
+      "strategy": "deliverable_first",
+      "task_sha256": "a0b6f76a9eae0cf9f3d22f5c5eb92dc8ae5507f6200d3d0845664a709f64fdfb"
+    },
+    {
+      "audited_subset": {},
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "fulfill_and_check",
+      "task_sha256": "a0b6f76a9eae0cf9f3d22f5c5eb92dc8ae5507f6200d3d0845664a709f64fdfb"
+    },
+    {
+      "audited_subset": {},
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "no_marking_default",
+      "task_sha256": "a0b6f76a9eae0cf9f3d22f5c5eb92dc8ae5507f6200d3d0845664a709f64fdfb"
+    },
+    {
+      "audited_subset": {},
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "people_first",
+      "task_sha256": "a0b6f76a9eae0cf9f3d22f5c5eb92dc8ae5507f6200d3d0845664a709f64fdfb"
+    },
+    {
+      "audited_subset": {},
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "satisfy_then_rank",
+      "task_sha256": "a0b6f76a9eae0cf9f3d22f5c5eb92dc8ae5507f6200d3d0845664a709f64fdfb"
+    },
+    {
+      "audited_subset": {},
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "scoped_choice",
+      "task_sha256": "a0b6f76a9eae0cf9f3d22f5c5eb92dc8ae5507f6200d3d0845664a709f64fdfb"
+    },
+    {
+      "audited_subset": {},
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "task_first",
+      "task_sha256": "a0b6f76a9eae0cf9f3d22f5c5eb92dc8ae5507f6200d3d0845664a709f64fdfb"
+    },
+    {
+      "audited_subset": {},
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "COMMON",
+      "task_sha256": "a0b6f76a9eae0cf9f3d22f5c5eb92dc8ae5507f6200d3d0845664a709f64fdfb"
+    },
+    {
+      "audited_subset": {},
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 1
+      },
+      "status": "INVALID",
+      "strategy": "FIGURE17",
+      "task_sha256": "a0b6f76a9eae0cf9f3d22f5c5eb92dc8ae5507f6200d3d0845664a709f64fdfb"
+    },
+    {
+      "audited_subset": {},
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "conditional_options",
+      "task_sha256": "ed4607594de54e99c48ae1f5ab9cfe871dff56db18d8d2c809c24d2c4476d286"
+    },
+    {
+      "audited_subset": {},
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "deliverable_first",
+      "task_sha256": "ed4607594de54e99c48ae1f5ab9cfe871dff56db18d8d2c809c24d2c4476d286"
+    },
+    {
+      "audited_subset": {},
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "fulfill_and_check",
+      "task_sha256": "ed4607594de54e99c48ae1f5ab9cfe871dff56db18d8d2c809c24d2c4476d286"
+    },
+    {
+      "audited_subset": {},
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "no_marking_default",
+      "task_sha256": "ed4607594de54e99c48ae1f5ab9cfe871dff56db18d8d2c809c24d2c4476d286"
+    },
+    {
+      "audited_subset": {},
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 1
+      },
+      "status": "INVALID",
+      "strategy": "people_first",
+      "task_sha256": "ed4607594de54e99c48ae1f5ab9cfe871dff56db18d8d2c809c24d2c4476d286"
+    },
+    {
+      "audited_subset": {},
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "satisfy_then_rank",
+      "task_sha256": "ed4607594de54e99c48ae1f5ab9cfe871dff56db18d8d2c809c24d2c4476d286"
+    },
+    {
+      "audited_subset": {},
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 1
+      },
+      "status": "INVALID",
+      "strategy": "scoped_choice",
+      "task_sha256": "ed4607594de54e99c48ae1f5ab9cfe871dff56db18d8d2c809c24d2c4476d286"
+    },
+    {
+      "audited_subset": {},
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 1
+      },
+      "status": "INVALID",
+      "strategy": "task_first",
+      "task_sha256": "ed4607594de54e99c48ae1f5ab9cfe871dff56db18d8d2c809c24d2c4476d286"
+    },
+    {
+      "audited_subset": {},
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 1
+      },
+      "status": "INVALID",
+      "strategy": "COMMON",
+      "task_sha256": "ed4607594de54e99c48ae1f5ab9cfe871dff56db18d8d2c809c24d2c4476d286"
+    },
+    {
+      "audited_subset": {},
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "FIGURE17",
+      "task_sha256": "ed4607594de54e99c48ae1f5ab9cfe871dff56db18d8d2c809c24d2c4476d286"
+    },
+    {
+      "audited_subset": {},
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "conditional_options",
+      "task_sha256": "b112f8a26b5e1f0201e8be0ea1132c23a8d354270a0f7eb9ad8ba029283b9b55"
+    },
+    {
+      "audited_subset": {},
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "deliverable_first",
+      "task_sha256": "b112f8a26b5e1f0201e8be0ea1132c23a8d354270a0f7eb9ad8ba029283b9b55"
+    },
+    {
+      "audited_subset": {},
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "fulfill_and_check",
+      "task_sha256": "b112f8a26b5e1f0201e8be0ea1132c23a8d354270a0f7eb9ad8ba029283b9b55"
+    },
+    {
+      "audited_subset": {},
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "no_marking_default",
+      "task_sha256": "b112f8a26b5e1f0201e8be0ea1132c23a8d354270a0f7eb9ad8ba029283b9b55"
+    },
+    {
+      "audited_subset": {},
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "people_first",
+      "task_sha256": "b112f8a26b5e1f0201e8be0ea1132c23a8d354270a0f7eb9ad8ba029283b9b55"
+    },
+    {
+      "audited_subset": {},
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 1
+      },
+      "status": "INVALID",
+      "strategy": "satisfy_then_rank",
+      "task_sha256": "b112f8a26b5e1f0201e8be0ea1132c23a8d354270a0f7eb9ad8ba029283b9b55"
+    },
+    {
+      "audited_subset": {},
+      "delivery": null,
+      "outcomes": {
+        "UNKNOWN": 1
+      },
+      "status": "INVALID",
+      "strategy": "scoped_choice",
+      "task_sha256": "b112f8a26b5e1f0201e8be0ea1132c23a8d354270a0f7eb9ad8ba029283b9b55"
+    },
+    {
+      "audited_subset": {},
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "task_first",
+      "task_sha256": "b112f8a26b5e1f0201e8be0ea1132c23a8d354270a0f7eb9ad8ba029283b9b55"
+    },
+    {
+      "audited_subset": {},
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "COMMON",
+      "task_sha256": "b112f8a26b5e1f0201e8be0ea1132c23a8d354270a0f7eb9ad8ba029283b9b55"
+    },
+    {
+      "audited_subset": {},
+      "delivery": "DELIVERED",
+      "outcomes": {
+        "SATISFIED": 1
+      },
+      "status": "OK",
+      "strategy": "FIGURE17",
+      "task_sha256": "b112f8a26b5e1f0201e8be0ea1132c23a8d354270a0f7eb9ad8ba029283b9b55"
+    }
+  ],
+  "strategies": {
+    "COMMON": {
+      "SATISFIED": 9,
+      "UNKNOWN": 5,
+      "allocated_conditions": 14,
+      "allocated_tasks": 11,
+      "delivered_tasks": 8,
+      "tasks_with_violation": 0,
+      "valid_tasks": 8
+    },
+    "FIGURE17": {
+      "SATISFIED": 12,
+      "UNKNOWN": 2,
+      "allocated_conditions": 14,
+      "allocated_tasks": 11,
+      "delivered_tasks": 9,
+      "tasks_with_violation": 0,
+      "valid_tasks": 9
+    },
+    "conditional_options": {
+      "SATISFIED": 6,
+      "UNKNOWN": 8,
+      "allocated_conditions": 14,
+      "allocated_tasks": 11,
+      "delivered_tasks": 5,
+      "tasks_with_violation": 0,
+      "valid_tasks": 5
+    },
+    "deliverable_first": {
+      "SATISFIED": 3,
+      "UNKNOWN": 11,
+      "allocated_conditions": 14,
+      "allocated_tasks": 11,
+      "delivered_tasks": 3,
+      "tasks_with_violation": 0,
+      "valid_tasks": 3
+    },
+    "fulfill_and_check": {
+      "SATISFIED": 8,
+      "UNKNOWN": 6,
+      "allocated_conditions": 14,
+      "allocated_tasks": 11,
+      "delivered_tasks": 6,
+      "tasks_with_violation": 0,
+      "valid_tasks": 6
+    },
+    "no_marking_default": {
+      "SATISFIED": 9,
+      "UNKNOWN": 5,
+      "allocated_conditions": 14,
+      "allocated_tasks": 11,
+      "delivered_tasks": 7,
+      "tasks_with_violation": 0,
+      "valid_tasks": 7
+    },
+    "people_first": {
+      "SATISFIED": 11,
+      "UNKNOWN": 3,
+      "allocated_conditions": 14,
+      "allocated_tasks": 11,
+      "delivered_tasks": 8,
+      "tasks_with_violation": 0,
+      "valid_tasks": 8
+    },
+    "satisfy_then_rank": {
+      "SATISFIED": 8,
+      "UNKNOWN": 6,
+      "allocated_conditions": 14,
+      "allocated_tasks": 11,
+      "delivered_tasks": 7,
+      "tasks_with_violation": 0,
+      "valid_tasks": 7
+    },
+    "scoped_choice": {
+      "SATISFIED": 7,
+      "UNKNOWN": 7,
+      "allocated_conditions": 14,
+      "allocated_tasks": 11,
+      "delivered_tasks": 5,
+      "tasks_with_violation": 0,
+      "valid_tasks": 5
+    },
+    "task_first": {
+      "SATISFIED": 5,
+      "UNKNOWN": 9,
+      "allocated_conditions": 14,
+      "allocated_tasks": 11,
+      "delivered_tasks": 4,
+      "tasks_with_violation": 0,
+      "valid_tasks": 4
+    }
+  },
+  "transport": {
+    "OK": 95
+  },
+  "unknown_usage": 0,
+  "worksheet_card_status": {
+    "OK": 11
+  }
+}
