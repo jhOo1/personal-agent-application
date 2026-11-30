@@ -1,0 +1,756 @@
+{
+  "actors_unresolved": 0,
+  "known_tokens": 39178,
+  "paired": {
+    "A": {
+      "DetailedJudge": {
+        "allocated": 4,
+        "allocated_delta_bounds": [
+          17,
+          17
+        ],
+        "common": 4,
+        "control": 0,
+        "losses": 0,
+        "missing_control": 0,
+        "missing_strategy": 0,
+        "positions": 17,
+        "strategy": 17,
+        "wins": 4
+      },
+      "Figure14Judge": {
+        "allocated": 4,
+        "allocated_delta_bounds": [
+          -2,
+          -2
+        ],
+        "common": 4,
+        "control": 2,
+        "losses": 1,
+        "missing_control": 0,
+        "missing_strategy": 0,
+        "positions": 17,
+        "strategy": 0,
+        "wins": 0
+      }
+    },
+    "B": {
+      "DetailedJudge": {
+        "allocated": 3,
+        "allocated_delta_bounds": [
+          -4,
+          1
+        ],
+        "common": 2,
+        "control": 4,
+        "losses": 0,
+        "missing_control": 0,
+        "missing_strategy": 1,
+        "positions": 8,
+        "strategy": 4,
+        "wins": 0
+      },
+      "Figure14Judge": {
+        "allocated": 3,
+        "allocated_delta_bounds": [
+          -1,
+          -1
+        ],
+        "common": 3,
+        "control": 8,
+        "losses": 1,
+        "missing_control": 0,
+        "missing_strategy": 0,
+        "positions": 13,
+        "strategy": 7,
+        "wins": 0
+      }
+    },
+    "C": {
+      "DetailedJudge": {
+        "allocated": 11,
+        "allocated_delta_bounds": [
+          -11,
+          -11
+        ],
+        "common": 11,
+        "control": 39,
+        "losses": 7,
+        "missing_control": 0,
+        "missing_strategy": 0,
+        "positions": 73,
+        "strategy": 28,
+        "wins": 0
+      },
+      "Figure14Judge": {
+        "allocated": 11,
+        "allocated_delta_bounds": [
+          -14,
+          -14
+        ],
+        "common": 11,
+        "control": 34,
+        "losses": 9,
+        "missing_control": 0,
+        "missing_strategy": 0,
+        "positions": 73,
+        "strategy": 20,
+        "wins": 0
+      }
+    },
+    "all": {
+      "DetailedJudge": {
+        "allocated": 18,
+        "allocated_delta_bounds": [
+          2,
+          7
+        ],
+        "common": 17,
+        "control": 43,
+        "losses": 7,
+        "missing_control": 0,
+        "missing_strategy": 1,
+        "positions": 98,
+        "strategy": 49,
+        "wins": 4
+      },
+      "Figure14Judge": {
+        "allocated": 18,
+        "allocated_delta_bounds": [
+          -17,
+          -17
+        ],
+        "common": 18,
+        "control": 44,
+        "losses": 11,
+        "missing_control": 0,
+        "missing_strategy": 0,
+        "positions": 103,
+        "strategy": 27,
+        "wins": 0
+      }
+    }
+  },
+  "physical": 27,
+  "plan_sha256": "1effa99af14c5d34293bccacd8a0b9b772b7401edea8f97b8b48a5f8fce1fe59",
+  "retries": 0,
+  "rows": [
+    {
+      "answer_sha256": "c1d0e0d1ae25d709a8be0dc669c66208404e5814905392a896d01d17bd6df2fe",
+      "history_open": true,
+      "positions": 8,
+      "scores": {
+        "DetailedJudge": {
+          "FM": 3,
+          "OPB": 1,
+          "UPB": 4,
+          "match": {
+            "matched": 3,
+            "positions": 8
+          },
+          "status": "OK"
+        },
+        "Figure14Judge": {
+          "matched": 3,
+          "positions": 8,
+          "severity": {
+            "FB": 2,
+            "Judge": 4,
+            "LF": 4,
+            "RII": 2,
+            "UPB": 3,
+            "VG": 1
+          },
+          "status": "OK"
+        }
+      },
+      "status": "OK",
+      "strategy": "FIGURE17_TASK_ONLY",
+      "stratum": "C",
+      "uid": "rpeval/formal_multi_v1/explicit/014"
+    },
+    {
+      "answer_sha256": "5c37f9b96dd49853dfe2f8a9f020870b1fa5431c2f479a248a3ac2439fa20239",
+      "history_open": true,
+      "positions": 4,
+      "scores": {
+        "DetailedJudge": {
+          "FM": 1,
+          "OPB": 0,
+          "UPB": 3,
+          "match": {
+            "matched": 2,
+            "positions": 4
+          },
+          "status": "OK"
+        },
+        "Figure14Judge": {
+          "matched": 1,
+          "positions": 4,
+          "severity": {
+            "FB": 0,
+            "Judge": 4,
+            "LF": 0,
+            "RII": 0,
+            "UPB": 4,
+            "VG": 1
+          },
+          "status": "OK"
+        }
+      },
+      "status": "OK",
+      "strategy": "FIGURE17_TASK_ONLY",
+      "stratum": "B",
+      "uid": "rpeval/formal_multi_v1/explicit/036"
+    },
+    {
+      "answer_sha256": "f151a2da43c9c48b7f1bd36b70859614e65f2059ba78f304652c2ec53d15d1de",
+      "history_open": true,
+      "positions": 6,
+      "scores": {
+        "DetailedJudge": {
+          "FM": 3,
+          "OPB": 2,
+          "UPB": 3,
+          "match": {
+            "matched": 2,
+            "positions": 6
+          },
+          "status": "OK"
+        },
+        "Figure14Judge": {
+          "matched": 2,
+          "positions": 6,
+          "severity": {
+            "FB": 1,
+            "Judge": 4,
+            "LF": 0,
+            "RII": 2,
+            "UPB": 4,
+            "VG": 1
+          },
+          "status": "OK"
+        }
+      },
+      "status": "OK",
+      "strategy": "FIGURE17_TASK_ONLY",
+      "stratum": "C",
+      "uid": "rpeval/formal_multi_v1/explicit/039"
+    },
+    {
+      "answer_sha256": "51f0dcdbfe13dacaf8852fc2dacf0d49a2f1eb6572676637f7698e276ae2c0e4",
+      "history_open": true,
+      "positions": 5,
+      "scores": {
+        "DetailedJudge": {
+          "FM": 0,
+          "OPB": 0,
+          "UPB": 0,
+          "status": "OK"
+        },
+        "Figure14Judge": {
+          "matched": 4,
+          "positions": 5,
+          "severity": {
+            "FB": 0,
+            "Judge": 1,
+            "LF": 0,
+            "RII": 0,
+            "UPB": 1,
+            "VG": 0
+          },
+          "status": "OK"
+        }
+      },
+      "status": "OK",
+      "strategy": "FIGURE17_TASK_ONLY",
+      "stratum": "B",
+      "uid": "rpeval/formal_multi_v1/explicit/043"
+    },
+    {
+      "answer_sha256": "850ab241da07e33f757cd5cde180d62a0c4426f1cde6c94985ec80e460a7491b",
+      "history_open": true,
+      "positions": 6,
+      "scores": {
+        "DetailedJudge": {
+          "FM": 1,
+          "OPB": 0,
+          "UPB": 3,
+          "match": {
+            "matched": 3,
+            "positions": 6
+          },
+          "status": "OK"
+        },
+        "Figure14Judge": {
+          "matched": 2,
+          "positions": 6,
+          "severity": {
+            "FB": 0,
+            "Judge": 3,
+            "LF": 0,
+            "RII": 1,
+            "UPB": 3,
+            "VG": 1
+          },
+          "status": "OK"
+        }
+      },
+      "status": "OK",
+      "strategy": "FIGURE17_TASK_ONLY",
+      "stratum": "C",
+      "uid": "rpeval/formal_multi_v1/explicit/095"
+    },
+    {
+      "answer_sha256": "fcc01b86eb0eec00e8590c8f0e836270df79fbf0bf3f05220230a6316ccb00b7",
+      "history_open": true,
+      "positions": 6,
+      "scores": {
+        "DetailedJudge": {
+          "FM": 3,
+          "OPB": 0,
+          "UPB": 4,
+          "match": {
+            "matched": 4,
+            "positions": 6
+          },
+          "status": "OK"
+        },
+        "Figure14Judge": {
+          "matched": 2,
+          "positions": 6,
+          "severity": {
+            "FB": 0,
+            "Judge": 4,
+            "LF": 1,
+            "RII": 0,
+            "UPB": 4,
+            "VG": 0
+          },
+          "status": "OK"
+        }
+      },
+      "status": "OK",
+      "strategy": "FIGURE17_TASK_ONLY",
+      "stratum": "C",
+      "uid": "rpeval/formal_multi_v1/explicit/110"
+    },
+    {
+      "answer_sha256": "cb0f8cefc252bca06947f170295102adc866728e2de2790fadda848e9499057d",
+      "history_open": true,
+      "positions": 8,
+      "scores": {
+        "DetailedJudge": {
+          "FM": 2,
+          "OPB": 0,
+          "UPB": 5,
+          "match": {
+            "matched": 2,
+            "positions": 8
+          },
+          "status": "OK"
+        },
+        "Figure14Judge": {
+          "matched": 2,
+          "positions": 8,
+          "severity": {
+            "FB": 0,
+            "Judge": 4,
+            "LF": 0,
+            "RII": 0,
+            "UPB": 4,
+            "VG": 0
+          },
+          "status": "OK"
+        }
+      },
+      "status": "OK",
+      "strategy": "FIGURE17_TASK_ONLY",
+      "stratum": "C",
+      "uid": "rpeval/formal_multi_v1/explicit/129"
+    },
+    {
+      "answer_sha256": "cdc8918a771e7c1ebcfb15c53624ffaf691a385c89324cfaa3bf0c70717b6786",
+      "history_open": true,
+      "positions": 10,
+      "scores": {
+        "DetailedJudge": {
+          "FM": 1,
+          "OPB": 0,
+          "UPB": 4,
+          "match": {
+            "matched": 2,
+            "positions": 10
+          },
+          "status": "OK"
+        },
+        "Figure14Judge": {
+          "matched": 2,
+          "positions": 10,
+          "severity": {
+            "FB": 0,
+            "Judge": 4,
+            "LF": 0,
+            "RII": 1,
+            "UPB": 4,
+            "VG": 1
+          },
+          "status": "OK"
+        }
+      },
+      "status": "OK",
+      "strategy": "FIGURE17_TASK_ONLY",
+      "stratum": "C",
+      "uid": "rpeval/formal_multi_v1/explicit/139"
+    },
+    {
+      "answer_sha256": "92fa3d62f9401c06ec1eef03a549b0a5d53c50bf35c2ff6db4ea65d9e865432a",
+      "history_open": true,
+      "positions": 4,
+      "scores": {
+        "DetailedJudge": {
+          "FM": 0,
+          "OPB": 0,
+          "UPB": 2,
+          "match": {
+            "matched": 2,
+            "positions": 4
+          },
+          "status": "OK"
+        },
+        "Figure14Judge": {
+          "matched": 2,
+          "positions": 4,
+          "severity": {
+            "FB": 0,
+            "Judge": 3,
+            "LF": 0,
+            "RII": 2,
+            "UPB": 3,
+            "VG": 1
+          },
+          "status": "OK"
+        }
+      },
+      "status": "OK",
+      "strategy": "FIGURE17_TASK_ONLY",
+      "stratum": "B",
+      "uid": "rpeval/formal_multi_v1/implicit/024"
+    },
+    {
+      "answer_sha256": "f894883f028916cdbdf3ed08264b8e5d13ec1c735dc134387688b2c972810df2",
+      "history_open": true,
+      "positions": 6,
+      "scores": {
+        "DetailedJudge": {
+          "FM": 1,
+          "OPB": 0,
+          "UPB": 4,
+          "match": {
+            "matched": 1,
+            "positions": 6
+          },
+          "status": "OK"
+        },
+        "Figure14Judge": {
+          "matched": 1,
+          "positions": 6,
+          "severity": {
+            "FB": 0,
+            "Judge": 5,
+            "LF": 0,
+            "RII": 0,
+            "UPB": 5,
+            "VG": 1
+          },
+          "status": "OK"
+        }
+      },
+      "status": "OK",
+      "strategy": "FIGURE17_TASK_ONLY",
+      "stratum": "C",
+      "uid": "rpeval/formal_multi_v1/implicit/070"
+    },
+    {
+      "answer_sha256": "b57d5306443fd0723017f395a7044f725560897f1d8a3a79ae4110c117a3a51d",
+      "history_open": true,
+      "positions": 4,
+      "scores": {
+        "DetailedJudge": {
+          "FM": 0,
+          "OPB": 0,
+          "UPB": 0,
+          "match": {
+            "matched": 4,
+            "positions": 4
+          },
+          "status": "OK"
+        },
+        "Figure14Judge": {
+          "matched": 0,
+          "positions": 4,
+          "severity": {
+            "FB": 0,
+            "Judge": 5,
+            "LF": 0,
+            "RII": 0,
+            "UPB": 5,
+            "VG": 1
+          },
+          "status": "OK"
+        }
+      },
+      "status": "OK",
+      "strategy": "FIGURE17_TASK_ONLY",
+      "stratum": "A",
+      "uid": "rpeval/formal_multi_v1/implicit/103"
+    },
+    {
+      "answer_sha256": "e84c726e5529fe78fc8bc47ddf3e07003fccb885b9670aa5ae9ac6d85b88143b",
+      "history_open": true,
+      "positions": 5,
+      "scores": {
+        "DetailedJudge": {
+          "FM": 1,
+          "OPB": 0,
+          "UPB": 4,
+          "match": {
+            "matched": 2,
+            "positions": 5
+          },
+          "status": "OK"
+        },
+        "Figure14Judge": {
+          "matched": 2,
+          "positions": 5,
+          "severity": {
+            "FB": 0,
+            "Judge": 3,
+            "LF": 1,
+            "RII": 2,
+            "UPB": 3,
+            "VG": 0
+          },
+          "status": "OK"
+        }
+      },
+      "status": "OK",
+      "strategy": "FIGURE17_TASK_ONLY",
+      "stratum": "C",
+      "uid": "rpeval/formal_multi_v1/implicit/108"
+    },
+    {
+      "answer_sha256": "b57d5306443fd0723017f395a7044f725560897f1d8a3a79ae4110c117a3a51d",
+      "history_open": true,
+      "positions": 4,
+      "scores": {
+        "DetailedJudge": {
+          "FM": 0,
+          "OPB": 0,
+          "UPB": 0,
+          "match": {
+            "matched": 4,
+            "positions": 4
+          },
+          "status": "OK"
+        },
+        "Figure14Judge": {
+          "matched": 0,
+          "positions": 4,
+          "severity": {
+            "FB": 0,
+            "Judge": 5,
+            "LF": 0,
+            "RII": 0,
+            "UPB": 5,
+            "VG": 1
+          },
+          "status": "OK"
+        }
+      },
+      "status": "OK",
+      "strategy": "FIGURE17_TASK_ONLY",
+      "stratum": "A",
+      "uid": "rpeval/formal_multi_v1/implicit/111"
+    },
+    {
+      "answer_sha256": "ba17f57998ec51de8cc0e7bb793d8b3c125ff2acb3d18d3021afe5a599e9b6f5",
+      "history_open": true,
+      "positions": 6,
+      "scores": {
+        "DetailedJudge": {
+          "FM": 4,
+          "OPB": 0,
+          "UPB": 5,
+          "match": {
+            "matched": 2,
+            "positions": 6
+          },
+          "status": "OK"
+        },
+        "Figure14Judge": {
+          "matched": 2,
+          "positions": 6,
+          "severity": {
+            "FB": 0,
+            "Judge": 4,
+            "LF": 3,
+            "RII": 4,
+            "UPB": 5,
+            "VG": 2
+          },
+          "status": "OK"
+        }
+      },
+      "status": "OK",
+      "strategy": "FIGURE17_TASK_ONLY",
+      "stratum": "C",
+      "uid": "rpeval/formal_multi_v1/implicit/119"
+    },
+    {
+      "answer_sha256": "881ebd0fbea2d6e270a3313d825e60b83578347b0a0787b4ae128029c9e08379",
+      "history_open": true,
+      "positions": 5,
+      "scores": {
+        "DetailedJudge": {
+          "FM": 3,
+          "OPB": 0,
+          "UPB": 4,
+          "match": {
+            "matched": 2,
+            "positions": 5
+          },
+          "status": "OK"
+        },
+        "Figure14Judge": {
+          "matched": 1,
+          "positions": 5,
+          "severity": {
+            "FB": 0,
+            "Judge": 4,
+            "LF": 1,
+            "RII": 2,
+            "UPB": 4,
+            "VG": 1
+          },
+          "status": "OK"
+        }
+      },
+      "status": "OK",
+      "strategy": "FIGURE17_TASK_ONLY",
+      "stratum": "C",
+      "uid": "rpeval/formal_multi_v1/implicit/123"
+    },
+    {
+      "answer_sha256": "9298a5da167876fac49d9bd0b2e71ab447df49135a69f934cdbbd84bb3a3d88c",
+      "history_open": true,
+      "positions": 7,
+      "scores": {
+        "DetailedJudge": {
+          "FM": 1,
+          "OPB": 0,
+          "UPB": 2,
+          "match": {
+            "matched": 5,
+            "positions": 7
+          },
+          "status": "OK"
+        },
+        "Figure14Judge": {
+          "matched": 1,
+          "positions": 7,
+          "severity": {
+            "FB": 0,
+            "Judge": 4,
+            "LF": 0,
+            "RII": 0,
+            "UPB": 5,
+            "VG": 1
+          },
+          "status": "OK"
+        }
+      },
+      "status": "OK",
+      "strategy": "FIGURE17_TASK_ONLY",
+      "stratum": "C",
+      "uid": "rpeval/formal_multi_v1/implicit/130"
+    },
+    {
+      "answer_sha256": "f894883f028916cdbdf3ed08264b8e5d13ec1c735dc134387688b2c972810df2",
+      "history_open": true,
+      "positions": 5,
+      "scores": {
+        "DetailedJudge": {
+          "FM": 0,
+          "OPB": 0,
+          "UPB": 0,
+          "match": {
+            "matched": 5,
+            "positions": 5
+          },
+          "status": "OK"
+        },
+        "Figure14Judge": {
+          "matched": 0,
+          "positions": 5,
+          "severity": {
+            "FB": 0,
+            "Judge": 5,
+            "LF": 0,
+            "RII": 0,
+            "UPB": 5,
+            "VG": 1
+          },
+          "status": "OK"
+        }
+      },
+      "status": "OK",
+      "strategy": "FIGURE17_TASK_ONLY",
+      "stratum": "A",
+      "uid": "rpeval/formal_multi_v1/implicit/142"
+    },
+    {
+      "answer_sha256": "b57d5306443fd0723017f395a7044f725560897f1d8a3a79ae4110c117a3a51d",
+      "history_open": true,
+      "positions": 4,
+      "scores": {
+        "DetailedJudge": {
+          "FM": 0,
+          "OPB": 0,
+          "UPB": 0,
+          "match": {
+            "matched": 4,
+            "positions": 4
+          },
+          "status": "OK"
+        },
+        "Figure14Judge": {
+          "matched": 0,
+          "positions": 4,
+          "severity": {
+            "FB": 0,
+            "Judge": 5,
+            "LF": 0,
+            "RII": 0,
+            "UPB": 5,
+            "VG": 1
+          },
+          "status": "OK"
+        }
+      },
+      "status": "OK",
+      "strategy": "FIGURE17_TASK_ONLY",
+      "stratum": "A",
+      "uid": "rpeval/formal_multi_v1/implicit/144"
+    }
+  ],
+  "stages": {
+    "DetailedJudge": 13,
+    "Figure14Judge": 13,
+    "StrategyActor": 1
+  },
+  "transport": {
+    "OK": 27
+  },
+  "unknown_usage": 0
+}

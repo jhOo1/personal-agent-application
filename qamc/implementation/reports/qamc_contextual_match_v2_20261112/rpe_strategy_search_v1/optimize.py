@@ -4,6 +4,7 @@ from collections import Counter
 import json
 from pathlib import Path
 
+from activation_feedback import feedback
 from behavior import OBSERVE, request
 from evaluate_actors import evaluate
 from observe_conditions import PIN as OBSERVATION, observe
@@ -85,8 +86,10 @@ def prepare(asset):
     numeric = parent_metrics(data["rows"],controls(roster),behavior["audited_subset"])
     role = parents(numeric,seed)
     examples = build_examples(obs,checked,role,set(roster))
+    activation,activation_scores,activation_text,activation_sha = feedback(corpus,info["training_sha256"])
     safe_originals = [value for x in examples for value in
                       (x["task"]["query"],x["source_excerpt"],x["answer_excerpt"]) if value]
+    safe_originals.extend(activation_text)
     numeric["FIXED_BASELINE"] = numeric.pop("FIXED_FIGURE17")
     evidence = {("FIXED_BASELINE" if x["strategy"]=="FIGURE17" else x["strategy"]) for x in examples}
     template = judge(roster[0],"<answer>",TRACKS[0])
@@ -94,20 +97,27 @@ def prepare(asset):
     for arm in ARMS:
         for slot,objective in SLOTS.items():
             payload = dict(design_objective=objective, selected_parents={r:seed[s] for r,s in role.items()},
-                           parent_index=role, training_scores=numeric)
+                           parent_index=role, training_scores=numeric,
+                           activation_score_contrast=activation_scores)
             if arm=="REFLECTIVE":
                 payload["observed_actions"] = [{**x,"strategy":"FIXED_BASELINE"
                                                 if x["strategy"]=="FIGURE17" else x["strategy"]}
                                                for x in examples]
+                payload["provided_vs_absent_history_pairs"] = {
+                    "interpretation":"Single observed answer per endpoint. Compare what actions are changed. "
+                                     "Do not assume a generic overlapping choice was caused by memory.",
+                    "pairs":activation,
+                }
             wires.append([arm,slot,request(template,OPTIMIZE,payload)])
     active = [u for u in roster if corpus["cards"][u]["history_open"]]
     pin = dict(training=info["training_sha256"], behavior=q.sha(obs), seed_measurements=q.sha(data),
+               activation=activation_sha, activation_groups=len(activation),
                optimizer_wires=wires, authorship=role, examples=len(examples), evidence_strategies=sorted(evidence),
                evaluation_uids=roster, active_uids=active, disallow_copy=safe_originals,
                seed_prompts=list(seed.values()),
                code={f:q.sha((HERE/f).read_bytes()) for f in
                      ("optimize.py","strategy_optimizer.py","evaluate_actors.py","observe_conditions.py",
-                      "behavior.py","run_optimization.sh")})
+                      "behavior.py","activation_feedback.py","run_optimization.sh")})
     return pin,train,corpus,judge
 
 
@@ -128,6 +138,7 @@ def propose(plan, service):
         proposals.append(dict(arm=arm,slot=slot,status=status,instruction=instruction))
     records = [q.read(p) for p in (ROOT/META).glob("visible/*/record.json")]
     summary = dict(plan_sha256=q.sha(plan), parent_roles=plan["authorship"], behavior_examples=plan["examples"],
+                   activation_source_pairs=plan["activation_groups"],
                    stages=Counter(r["status"] for r in records), physical=len(records),
                    known_tokens=sum((r.get("usage") or {}).get("total_tokens",0) for r in records),
                    outcomes=[{k:v for k,v in p.items() if k!="instruction"} for p in proposals])
