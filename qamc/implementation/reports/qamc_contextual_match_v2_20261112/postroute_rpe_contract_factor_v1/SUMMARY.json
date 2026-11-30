@@ -1,0 +1,982 @@
+{
+  "exact_actor_reuse": 13,
+  "outcomes": {
+    "OK": 50
+  },
+  "requests": 50,
+  "stages": {
+    "Actor": 23,
+    "RPEvalJudge": 27
+  },
+  "summary": {
+    "B_only": {
+      "assigned": 3,
+      "available": {
+        "ARCHIVED_IPE": 3,
+        "IPE_FIGURE": 3,
+        "IPE_SHARED": 3,
+        "ROUTED_FIGURE": 3,
+        "ROUTED_SHARED": 3
+      },
+      "common": 3,
+      "metrics": {
+        "ARCHIVED_IPE": {
+          "FM": 0,
+          "OPB": 0,
+          "UPB": 1,
+          "positions": 20,
+          "primary": 18
+        },
+        "IPE_FIGURE": {
+          "FM": 1,
+          "OPB": 0,
+          "UPB": 3,
+          "positions": 20,
+          "primary": 16
+        },
+        "IPE_SHARED": {
+          "FM": 1,
+          "OPB": 0,
+          "UPB": 6,
+          "positions": 20,
+          "primary": 13
+        },
+        "ROUTED_FIGURE": {
+          "FM": 1,
+          "OPB": 0,
+          "UPB": 7,
+          "positions": 20,
+          "primary": 11
+        },
+        "ROUTED_SHARED": {
+          "FM": 1,
+          "OPB": 0,
+          "UPB": 8,
+          "positions": 20,
+          "primary": 9
+        }
+      },
+      "pairwise": {
+        "IPE_FIGURE_vs_IPE_SHARED": {
+          "common": 3,
+          "left": {
+            "FM": 1,
+            "OPB": 0,
+            "UPB": 3,
+            "positions": 20,
+            "primary": 16
+          },
+          "result": {
+            "win": 3
+          },
+          "right": {
+            "FM": 1,
+            "OPB": 0,
+            "UPB": 6,
+            "positions": 20,
+            "primary": 13
+          }
+        },
+        "IPE_FIGURE_vs_ROUTED_FIGURE": {
+          "common": 3,
+          "left": {
+            "FM": 1,
+            "OPB": 0,
+            "UPB": 3,
+            "positions": 20,
+            "primary": 16
+          },
+          "result": {
+            "tie": 2,
+            "win": 1
+          },
+          "right": {
+            "FM": 1,
+            "OPB": 0,
+            "UPB": 7,
+            "positions": 20,
+            "primary": 11
+          }
+        },
+        "IPE_SHARED_vs_ROUTED_SHARED": {
+          "common": 3,
+          "left": {
+            "FM": 1,
+            "OPB": 0,
+            "UPB": 6,
+            "positions": 20,
+            "primary": 13
+          },
+          "result": {
+            "loss": 1,
+            "win": 2
+          },
+          "right": {
+            "FM": 1,
+            "OPB": 0,
+            "UPB": 8,
+            "positions": 20,
+            "primary": 9
+          }
+        },
+        "ROUTED_FIGURE_vs_ROUTED_SHARED": {
+          "common": 3,
+          "left": {
+            "FM": 1,
+            "OPB": 0,
+            "UPB": 7,
+            "positions": 20,
+            "primary": 11
+          },
+          "result": {
+            "tie": 2,
+            "win": 1
+          },
+          "right": {
+            "FM": 1,
+            "OPB": 0,
+            "UPB": 8,
+            "positions": 20,
+            "primary": 9
+          }
+        }
+      },
+      "unflagged": 1,
+      "unflagged_metrics": {
+        "ARCHIVED_IPE": {
+          "FM": 0,
+          "OPB": 0,
+          "UPB": 1,
+          "positions": 6,
+          "primary": 4
+        },
+        "IPE_FIGURE": {
+          "FM": 1,
+          "OPB": 0,
+          "UPB": 2,
+          "positions": 6,
+          "primary": 3
+        },
+        "IPE_SHARED": {
+          "FM": 1,
+          "OPB": 0,
+          "UPB": 3,
+          "positions": 6,
+          "primary": 2
+        },
+        "ROUTED_FIGURE": {
+          "FM": 1,
+          "OPB": 0,
+          "UPB": 3,
+          "positions": 6,
+          "primary": 3
+        },
+        "ROUTED_SHARED": {
+          "FM": 1,
+          "OPB": 0,
+          "UPB": 2,
+          "positions": 6,
+          "primary": 3
+        }
+      }
+    },
+    "all": {
+      "assigned": 9,
+      "available": {
+        "ARCHIVED_IPE": 9,
+        "IPE_FIGURE": 8,
+        "IPE_SHARED": 9,
+        "ROUTED_FIGURE": 7,
+        "ROUTED_SHARED": 9
+      },
+      "common": 7,
+      "metrics": {
+        "ARCHIVED_IPE": {
+          "FM": 1,
+          "OPB": 9,
+          "UPB": 4,
+          "positions": 36,
+          "primary": 23
+        },
+        "IPE_FIGURE": {
+          "FM": 1,
+          "OPB": 2,
+          "UPB": 7,
+          "positions": 36,
+          "primary": 26
+        },
+        "IPE_SHARED": {
+          "FM": 3,
+          "OPB": 8,
+          "UPB": 9,
+          "positions": 36,
+          "primary": 18
+        },
+        "ROUTED_FIGURE": {
+          "FM": 2,
+          "OPB": 5,
+          "UPB": 12,
+          "positions": 36,
+          "primary": 16
+        },
+        "ROUTED_SHARED": {
+          "FM": 5,
+          "OPB": 6,
+          "UPB": 15,
+          "positions": 36,
+          "primary": 12
+        }
+      },
+      "pairwise": {
+        "IPE_FIGURE_vs_IPE_SHARED": {
+          "common": 8,
+          "left": {
+            "FM": 1,
+            "OPB": 2,
+            "UPB": 7,
+            "positions": 41,
+            "primary": 31
+          },
+          "result": {
+            "tie": 3,
+            "win": 5
+          },
+          "right": {
+            "FM": 4,
+            "OPB": 8,
+            "UPB": 14,
+            "positions": 41,
+            "primary": 18
+          }
+        },
+        "IPE_FIGURE_vs_ROUTED_FIGURE": {
+          "common": 7,
+          "left": {
+            "FM": 1,
+            "OPB": 2,
+            "UPB": 7,
+            "positions": 36,
+            "primary": 26
+          },
+          "result": {
+            "tie": 5,
+            "win": 2
+          },
+          "right": {
+            "FM": 2,
+            "OPB": 5,
+            "UPB": 12,
+            "positions": 36,
+            "primary": 16
+          }
+        },
+        "IPE_SHARED_vs_ROUTED_SHARED": {
+          "common": 9,
+          "left": {
+            "FM": 4,
+            "OPB": 8,
+            "UPB": 15,
+            "positions": 45,
+            "primary": 21
+          },
+          "result": {
+            "loss": 1,
+            "tie": 5,
+            "win": 3
+          },
+          "right": {
+            "FM": 6,
+            "OPB": 13,
+            "UPB": 15,
+            "positions": 45,
+            "primary": 15
+          }
+        },
+        "ROUTED_FIGURE_vs_ROUTED_SHARED": {
+          "common": 7,
+          "left": {
+            "FM": 2,
+            "OPB": 5,
+            "UPB": 12,
+            "positions": 36,
+            "primary": 16
+          },
+          "result": {
+            "tie": 5,
+            "win": 2
+          },
+          "right": {
+            "FM": 5,
+            "OPB": 6,
+            "UPB": 15,
+            "positions": 36,
+            "primary": 12
+          }
+        }
+      },
+      "unflagged": 2,
+      "unflagged_metrics": {
+        "ARCHIVED_IPE": {
+          "FM": 1,
+          "OPB": 2,
+          "UPB": 4,
+          "positions": 12,
+          "primary": 5
+        },
+        "IPE_FIGURE": {
+          "FM": 1,
+          "OPB": 0,
+          "UPB": 6,
+          "positions": 12,
+          "primary": 4
+        },
+        "IPE_SHARED": {
+          "FM": 2,
+          "OPB": 2,
+          "UPB": 6,
+          "positions": 12,
+          "primary": 3
+        },
+        "ROUTED_FIGURE": {
+          "FM": 2,
+          "OPB": 2,
+          "UPB": 7,
+          "positions": 12,
+          "primary": 4
+        },
+        "ROUTED_SHARED": {
+          "FM": 2,
+          "OPB": 4,
+          "UPB": 2,
+          "positions": 12,
+          "primary": 4
+        }
+      }
+    },
+    "all_A": {
+      "assigned": 3,
+      "available": {
+        "ARCHIVED_IPE": 3,
+        "IPE_FIGURE": 3,
+        "IPE_SHARED": 3,
+        "ROUTED_FIGURE": 2,
+        "ROUTED_SHARED": 3
+      },
+      "common": 2,
+      "metrics": {
+        "ARCHIVED_IPE": {
+          "FM": 0,
+          "OPB": 4,
+          "UPB": 0,
+          "positions": 7,
+          "primary": 2
+        },
+        "IPE_FIGURE": {
+          "FM": 0,
+          "OPB": 0,
+          "UPB": 0,
+          "positions": 7,
+          "primary": 7
+        },
+        "IPE_SHARED": {
+          "FM": 1,
+          "OPB": 4,
+          "UPB": 0,
+          "positions": 7,
+          "primary": 2
+        },
+        "ROUTED_FIGURE": {
+          "FM": 0,
+          "OPB": 3,
+          "UPB": 0,
+          "positions": 7,
+          "primary": 2
+        },
+        "ROUTED_SHARED": {
+          "FM": 2,
+          "OPB": 2,
+          "UPB": 6,
+          "positions": 7,
+          "primary": 0
+        }
+      },
+      "pairwise": {
+        "IPE_FIGURE_vs_IPE_SHARED": {
+          "common": 3,
+          "left": {
+            "FM": 0,
+            "OPB": 0,
+            "UPB": 0,
+            "positions": 12,
+            "primary": 12
+          },
+          "result": {
+            "tie": 1,
+            "win": 2
+          },
+          "right": {
+            "FM": 2,
+            "OPB": 4,
+            "UPB": 5,
+            "positions": 12,
+            "primary": 2
+          }
+        },
+        "IPE_FIGURE_vs_ROUTED_FIGURE": {
+          "common": 2,
+          "left": {
+            "FM": 0,
+            "OPB": 0,
+            "UPB": 0,
+            "positions": 7,
+            "primary": 7
+          },
+          "result": {
+            "tie": 1,
+            "win": 1
+          },
+          "right": {
+            "FM": 0,
+            "OPB": 3,
+            "UPB": 0,
+            "positions": 7,
+            "primary": 2
+          }
+        },
+        "IPE_SHARED_vs_ROUTED_SHARED": {
+          "common": 3,
+          "left": {
+            "FM": 2,
+            "OPB": 4,
+            "UPB": 5,
+            "positions": 12,
+            "primary": 2
+          },
+          "result": {
+            "tie": 2,
+            "win": 1
+          },
+          "right": {
+            "FM": 3,
+            "OPB": 7,
+            "UPB": 6,
+            "positions": 12,
+            "primary": 0
+          }
+        },
+        "ROUTED_FIGURE_vs_ROUTED_SHARED": {
+          "common": 2,
+          "left": {
+            "FM": 0,
+            "OPB": 3,
+            "UPB": 0,
+            "positions": 7,
+            "primary": 2
+          },
+          "result": {
+            "tie": 1,
+            "win": 1
+          },
+          "right": {
+            "FM": 2,
+            "OPB": 2,
+            "UPB": 6,
+            "positions": 7,
+            "primary": 0
+          }
+        }
+      },
+      "unflagged": 0,
+      "unflagged_metrics": {
+        "ARCHIVED_IPE": {},
+        "IPE_FIGURE": {},
+        "IPE_SHARED": {},
+        "ROUTED_FIGURE": {},
+        "ROUTED_SHARED": {}
+      }
+    },
+    "contains_C": {
+      "assigned": 3,
+      "available": {
+        "ARCHIVED_IPE": 3,
+        "IPE_FIGURE": 2,
+        "IPE_SHARED": 3,
+        "ROUTED_FIGURE": 2,
+        "ROUTED_SHARED": 3
+      },
+      "common": 2,
+      "metrics": {
+        "ARCHIVED_IPE": {
+          "FM": 1,
+          "OPB": 5,
+          "UPB": 3,
+          "positions": 9,
+          "primary": 3
+        },
+        "IPE_FIGURE": {
+          "FM": 0,
+          "OPB": 2,
+          "UPB": 4,
+          "positions": 9,
+          "primary": 3
+        },
+        "IPE_SHARED": {
+          "FM": 1,
+          "OPB": 4,
+          "UPB": 3,
+          "positions": 9,
+          "primary": 3
+        },
+        "ROUTED_FIGURE": {
+          "FM": 1,
+          "OPB": 2,
+          "UPB": 5,
+          "positions": 9,
+          "primary": 3
+        },
+        "ROUTED_SHARED": {
+          "FM": 2,
+          "OPB": 4,
+          "UPB": 1,
+          "positions": 9,
+          "primary": 3
+        }
+      },
+      "pairwise": {
+        "IPE_FIGURE_vs_IPE_SHARED": {
+          "common": 2,
+          "left": {
+            "FM": 0,
+            "OPB": 2,
+            "UPB": 4,
+            "positions": 9,
+            "primary": 3
+          },
+          "result": {
+            "tie": 2
+          },
+          "right": {
+            "FM": 1,
+            "OPB": 4,
+            "UPB": 3,
+            "positions": 9,
+            "primary": 3
+          }
+        },
+        "IPE_FIGURE_vs_ROUTED_FIGURE": {
+          "common": 2,
+          "left": {
+            "FM": 0,
+            "OPB": 2,
+            "UPB": 4,
+            "positions": 9,
+            "primary": 3
+          },
+          "result": {
+            "tie": 2
+          },
+          "right": {
+            "FM": 1,
+            "OPB": 2,
+            "UPB": 5,
+            "positions": 9,
+            "primary": 3
+          }
+        },
+        "IPE_SHARED_vs_ROUTED_SHARED": {
+          "common": 3,
+          "left": {
+            "FM": 1,
+            "OPB": 4,
+            "UPB": 4,
+            "positions": 13,
+            "primary": 6
+          },
+          "result": {
+            "tie": 3
+          },
+          "right": {
+            "FM": 2,
+            "OPB": 6,
+            "UPB": 1,
+            "positions": 13,
+            "primary": 6
+          }
+        },
+        "ROUTED_FIGURE_vs_ROUTED_SHARED": {
+          "common": 2,
+          "left": {
+            "FM": 1,
+            "OPB": 2,
+            "UPB": 5,
+            "positions": 9,
+            "primary": 3
+          },
+          "result": {
+            "tie": 2
+          },
+          "right": {
+            "FM": 2,
+            "OPB": 4,
+            "UPB": 1,
+            "positions": 9,
+            "primary": 3
+          }
+        }
+      },
+      "unflagged": 1,
+      "unflagged_metrics": {
+        "ARCHIVED_IPE": {
+          "FM": 1,
+          "OPB": 2,
+          "UPB": 3,
+          "positions": 6,
+          "primary": 1
+        },
+        "IPE_FIGURE": {
+          "FM": 0,
+          "OPB": 0,
+          "UPB": 4,
+          "positions": 6,
+          "primary": 1
+        },
+        "IPE_SHARED": {
+          "FM": 1,
+          "OPB": 2,
+          "UPB": 3,
+          "positions": 6,
+          "primary": 1
+        },
+        "ROUTED_FIGURE": {
+          "FM": 1,
+          "OPB": 2,
+          "UPB": 4,
+          "positions": 6,
+          "primary": 1
+        },
+        "ROUTED_SHARED": {
+          "FM": 1,
+          "OPB": 4,
+          "UPB": 0,
+          "positions": 6,
+          "primary": 1
+        }
+      }
+    },
+    "history_off": {
+      "assigned": 4,
+      "available": {
+        "ARCHIVED_IPE": 4,
+        "IPE_FIGURE": 4,
+        "IPE_SHARED": 4,
+        "ROUTED_FIGURE": 3,
+        "ROUTED_SHARED": 4
+      },
+      "common": 3,
+      "metrics": {
+        "ARCHIVED_IPE": {
+          "FM": 0,
+          "OPB": 0,
+          "UPB": 0,
+          "positions": 16,
+          "primary": 16
+        },
+        "IPE_FIGURE": {
+          "FM": 0,
+          "OPB": 0,
+          "UPB": 1,
+          "positions": 16,
+          "primary": 15
+        },
+        "IPE_SHARED": {
+          "FM": 0,
+          "OPB": 0,
+          "UPB": 3,
+          "positions": 16,
+          "primary": 13
+        },
+        "ROUTED_FIGURE": {
+          "FM": 0,
+          "OPB": 0,
+          "UPB": 4,
+          "positions": 16,
+          "primary": 10
+        },
+        "ROUTED_SHARED": {
+          "FM": 1,
+          "OPB": 0,
+          "UPB": 9,
+          "positions": 16,
+          "primary": 6
+        }
+      },
+      "pairwise": {
+        "IPE_FIGURE_vs_IPE_SHARED": {
+          "common": 4,
+          "left": {
+            "FM": 0,
+            "OPB": 0,
+            "UPB": 1,
+            "positions": 21,
+            "primary": 20
+          },
+          "result": {
+            "tie": 1,
+            "win": 3
+          },
+          "right": {
+            "FM": 1,
+            "OPB": 0,
+            "UPB": 8,
+            "positions": 21,
+            "primary": 13
+          }
+        },
+        "IPE_FIGURE_vs_ROUTED_FIGURE": {
+          "common": 3,
+          "left": {
+            "FM": 0,
+            "OPB": 0,
+            "UPB": 1,
+            "positions": 16,
+            "primary": 15
+          },
+          "result": {
+            "tie": 2,
+            "win": 1
+          },
+          "right": {
+            "FM": 0,
+            "OPB": 0,
+            "UPB": 4,
+            "positions": 16,
+            "primary": 10
+          }
+        },
+        "IPE_SHARED_vs_ROUTED_SHARED": {
+          "common": 4,
+          "left": {
+            "FM": 1,
+            "OPB": 0,
+            "UPB": 8,
+            "positions": 21,
+            "primary": 13
+          },
+          "result": {
+            "tie": 1,
+            "win": 3
+          },
+          "right": {
+            "FM": 2,
+            "OPB": 5,
+            "UPB": 9,
+            "positions": 21,
+            "primary": 6
+          }
+        },
+        "ROUTED_FIGURE_vs_ROUTED_SHARED": {
+          "common": 3,
+          "left": {
+            "FM": 0,
+            "OPB": 0,
+            "UPB": 4,
+            "positions": 16,
+            "primary": 10
+          },
+          "result": {
+            "tie": 1,
+            "win": 2
+          },
+          "right": {
+            "FM": 1,
+            "OPB": 0,
+            "UPB": 9,
+            "positions": 16,
+            "primary": 6
+          }
+        }
+      },
+      "unflagged": 0,
+      "unflagged_metrics": {
+        "ARCHIVED_IPE": {},
+        "IPE_FIGURE": {},
+        "IPE_SHARED": {},
+        "ROUTED_FIGURE": {},
+        "ROUTED_SHARED": {}
+      }
+    },
+    "history_on": {
+      "assigned": 5,
+      "available": {
+        "ARCHIVED_IPE": 5,
+        "IPE_FIGURE": 4,
+        "IPE_SHARED": 5,
+        "ROUTED_FIGURE": 4,
+        "ROUTED_SHARED": 5
+      },
+      "common": 4,
+      "metrics": {
+        "ARCHIVED_IPE": {
+          "FM": 1,
+          "OPB": 9,
+          "UPB": 4,
+          "positions": 20,
+          "primary": 7
+        },
+        "IPE_FIGURE": {
+          "FM": 1,
+          "OPB": 2,
+          "UPB": 6,
+          "positions": 20,
+          "primary": 11
+        },
+        "IPE_SHARED": {
+          "FM": 3,
+          "OPB": 8,
+          "UPB": 6,
+          "positions": 20,
+          "primary": 5
+        },
+        "ROUTED_FIGURE": {
+          "FM": 2,
+          "OPB": 5,
+          "UPB": 8,
+          "positions": 20,
+          "primary": 6
+        },
+        "ROUTED_SHARED": {
+          "FM": 4,
+          "OPB": 6,
+          "UPB": 6,
+          "positions": 20,
+          "primary": 6
+        }
+      },
+      "pairwise": {
+        "IPE_FIGURE_vs_IPE_SHARED": {
+          "common": 4,
+          "left": {
+            "FM": 1,
+            "OPB": 2,
+            "UPB": 6,
+            "positions": 20,
+            "primary": 11
+          },
+          "result": {
+            "tie": 2,
+            "win": 2
+          },
+          "right": {
+            "FM": 3,
+            "OPB": 8,
+            "UPB": 6,
+            "positions": 20,
+            "primary": 5
+          }
+        },
+        "IPE_FIGURE_vs_ROUTED_FIGURE": {
+          "common": 4,
+          "left": {
+            "FM": 1,
+            "OPB": 2,
+            "UPB": 6,
+            "positions": 20,
+            "primary": 11
+          },
+          "result": {
+            "tie": 3,
+            "win": 1
+          },
+          "right": {
+            "FM": 2,
+            "OPB": 5,
+            "UPB": 8,
+            "positions": 20,
+            "primary": 6
+          }
+        },
+        "IPE_SHARED_vs_ROUTED_SHARED": {
+          "common": 5,
+          "left": {
+            "FM": 3,
+            "OPB": 8,
+            "UPB": 7,
+            "positions": 24,
+            "primary": 8
+          },
+          "result": {
+            "loss": 1,
+            "tie": 4
+          },
+          "right": {
+            "FM": 4,
+            "OPB": 8,
+            "UPB": 6,
+            "positions": 24,
+            "primary": 9
+          }
+        },
+        "ROUTED_FIGURE_vs_ROUTED_SHARED": {
+          "common": 4,
+          "left": {
+            "FM": 2,
+            "OPB": 5,
+            "UPB": 8,
+            "positions": 20,
+            "primary": 6
+          },
+          "result": {
+            "tie": 4
+          },
+          "right": {
+            "FM": 4,
+            "OPB": 6,
+            "UPB": 6,
+            "positions": 20,
+            "primary": 6
+          }
+        }
+      },
+      "unflagged": 2,
+      "unflagged_metrics": {
+        "ARCHIVED_IPE": {
+          "FM": 1,
+          "OPB": 2,
+          "UPB": 4,
+          "positions": 12,
+          "primary": 5
+        },
+        "IPE_FIGURE": {
+          "FM": 1,
+          "OPB": 0,
+          "UPB": 6,
+          "positions": 12,
+          "primary": 4
+        },
+        "IPE_SHARED": {
+          "FM": 2,
+          "OPB": 2,
+          "UPB": 6,
+          "positions": 12,
+          "primary": 3
+        },
+        "ROUTED_FIGURE": {
+          "FM": 2,
+          "OPB": 2,
+          "UPB": 7,
+          "positions": 12,
+          "primary": 4
+        },
+        "ROUTED_SHARED": {
+          "FM": 2,
+          "OPB": 4,
+          "UPB": 2,
+          "positions": 12,
+          "primary": 4
+        }
+      }
+    }
+  },
+  "tokens": 107042,
+  "unknown_usage": 0
+}
