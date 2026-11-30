@@ -664,6 +664,25 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     require(tuple(coverage["pairwise"]["open"][t]["IPE_C"]["figure17"]
                   - coverage["pairwise"]["open"][t]["IPE_C"]["archival_or_common"] for t in tracks),
             (-3,-4), "generator coverage open history differences")
+
+    whole = json.loads((root / "rpe_external_coverage_v1/WHOLE_ANSWER.json").read_text())
+    require(whole["strict"], strict, "whole-answer common scoring roster")
+    panels = whole["exact_panels"]
+    passage = re.search(
+        r"On the (\d+)-task strict intersection, Figure~17 matches every position on (\d+) tasks "
+        r"under Detailed and (\d+) under Figure~14, compared with (\d+) and (\d+) for IPE-C\. "
+        r"Of the (\d+) open-history tasks, Figure~17 is exact on (\d+) under Detailed and "
+        r"(\d+) under Figure~14, while IPE-C is exact on (\d+) under each\.", paper)
+    if passage is None:
+        raise ValueError("Whole-answer comparison is missing from main Results")
+    all_tasks, all_d, all_f, ipe_d, ipe_f, open_tasks, open_d, open_f, ipe_open = map(int, passage.groups())
+    require((all_tasks, open_tasks), tuple(panels[s]["tasks"] for s in ("all", "history_open")),
+            "whole-answer overall and open-history task counts")
+    require(((all_d, all_f), (ipe_d, ipe_f), (open_d, open_f), (ipe_open, ipe_open)),
+            tuple(tuple(panels[s]["exact"][method][t] for t in tracks)
+                  for s in ("all", "history_open") for method in ("FIGURE17", "IPE_C")),
+            "whole-answer exact counts in main Results")
+
     phrases.extend(("Strict intersection of 145 development tasks and 792 positions",
                     "from $-6$ to $+28$ across all assignments",
                     "loses three Detailed and four reconstructed Figure~14 positions"))
@@ -770,7 +789,7 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     phrases.append("It recovered the same single dog-selection win under GPT-4.1 without MemGate.")
     for phrase in phrases:
         require(phrase in paper, True, phrase)
-    return 60 + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    return 63 + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":
