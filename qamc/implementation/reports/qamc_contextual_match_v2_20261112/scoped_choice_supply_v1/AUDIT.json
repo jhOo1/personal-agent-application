@@ -1,0 +1,209 @@
+{
+  "behavior": {
+    "F1": {
+      "CHANGED": 8,
+      "KEEP": 1,
+      "NEW_OPTION": 2,
+      "NO_OPTIONS": 1
+    },
+    "R0": {
+      "CHANGED": 11,
+      "NO_OPTIONS": 1
+    },
+    "R1": {
+      "CHANGED": 10,
+      "KEEP": 1,
+      "NO_OPTIONS": 1
+    }
+  },
+  "common_severity": {
+    "F1/DetailedJudge": {
+      "FM": 3,
+      "FM_count": 12,
+      "OPB": 16,
+      "OPB_count": 12,
+      "UPB": 11,
+      "UPB_count": 12
+    },
+    "F1/Figure14Judge": {
+      "FB": 11,
+      "FB_count": 12,
+      "Judge": 30,
+      "Judge_count": 12,
+      "LF": 0,
+      "LF_count": 12,
+      "RII": 18,
+      "RII_count": 12,
+      "UPB": 22,
+      "UPB_count": 12,
+      "VG": 16,
+      "VG_count": 12
+    },
+    "R0/DetailedJudge": {
+      "FM": 4,
+      "FM_count": 12,
+      "OPB": 14,
+      "OPB_count": 12,
+      "UPB": 13,
+      "UPB_count": 12
+    },
+    "R0/Figure14Judge": {
+      "FB": 10,
+      "FB_count": 12,
+      "Judge": 31,
+      "Judge_count": 12,
+      "LF": 0,
+      "LF_count": 12,
+      "RII": 18,
+      "RII_count": 12,
+      "UPB": 24,
+      "UPB_count": 12,
+      "VG": 17,
+      "VG_count": 12
+    },
+    "R1/DetailedJudge": {
+      "FM": 4,
+      "FM_count": 12,
+      "OPB": 15,
+      "OPB_count": 12,
+      "UPB": 14,
+      "UPB_count": 12
+    },
+    "R1/Figure14Judge": {
+      "FB": 10,
+      "FB_count": 12,
+      "Judge": 30,
+      "Judge_count": 12,
+      "LF": 0,
+      "LF_count": 12,
+      "RII": 18,
+      "RII_count": 12,
+      "UPB": 24,
+      "UPB_count": 12,
+      "VG": 17,
+      "VG_count": 12
+    }
+  },
+  "model_calls": 0,
+  "pairs": {
+    "F1_minus_R1/A": {
+      "changed_answer": 2,
+      "detail_net": 0,
+      "detail_tie": 4,
+      "figure_net": 0,
+      "figure_tie": 4,
+      "joint_win": 0,
+      "positions": 18,
+      "tasks": 4
+    },
+    "F1_minus_R1/B": {
+      "changed_answer": 3,
+      "detail_net": 2,
+      "detail_tie": 3,
+      "detail_win": 1,
+      "figure_net": 0,
+      "figure_tie": 4,
+      "joint_win": 0,
+      "positions": 21,
+      "tasks": 4
+    },
+    "F1_minus_R1/C": {
+      "changed_answer": 0,
+      "detail_net": 0,
+      "detail_tie": 4,
+      "figure_net": 0,
+      "figure_tie": 4,
+      "joint_win": 0,
+      "positions": 26,
+      "tasks": 4
+    },
+    "F1_minus_R1/all": {
+      "changed_answer": 5,
+      "detail_net": 2,
+      "detail_tie": 11,
+      "detail_win": 1,
+      "figure_net": 0,
+      "figure_tie": 12,
+      "joint_win": 0,
+      "positions": 65,
+      "tasks": 12
+    },
+    "R1_minus_R0/A": {
+      "changed_answer": 1,
+      "detail_net": 0,
+      "detail_tie": 4,
+      "figure_net": 0,
+      "figure_tie": 4,
+      "joint_win": 0,
+      "positions": 18,
+      "tasks": 4
+    },
+    "R1_minus_R0/B": {
+      "changed_answer": 3,
+      "detail_loss": 1,
+      "detail_net": -2,
+      "detail_tie": 3,
+      "figure_net": 0,
+      "figure_tie": 4,
+      "joint_win": 0,
+      "positions": 21,
+      "tasks": 4
+    },
+    "R1_minus_R0/C": {
+      "changed_answer": 1,
+      "detail_net": 0,
+      "detail_tie": 4,
+      "figure_net": 0,
+      "figure_tie": 4,
+      "joint_win": 0,
+      "positions": 26,
+      "tasks": 4
+    },
+    "R1_minus_R0/all": {
+      "changed_answer": 5,
+      "detail_loss": 1,
+      "detail_net": -2,
+      "detail_tie": 11,
+      "figure_net": 0,
+      "figure_tie": 12,
+      "joint_win": 0,
+      "positions": 65,
+      "tasks": 12
+    }
+  },
+  "routing_matrix": {
+    "A": {
+      "binding": 6,
+      "drop": 28,
+      "soft": 15
+    },
+    "B": {
+      "binding": 1,
+      "soft": 9
+    },
+    "C": {
+      "binding": 6
+    }
+  },
+  "scope": "Author labels for post-hoc routing audit only. No position labels inferred from Match.",
+  "scoring_status": {
+    "F1/DetailedJudge": {
+      "OK": 12
+    },
+    "F1/Figure14Judge": {
+      "OK": 12
+    },
+    "R0/DetailedJudge": {
+      "OK": 12
+    },
+    "R0/Figure14Judge": {
+      "OK": 12
+    },
+    "R1/DetailedJudge": {
+      "OK": 12
+    },
+    "R1/Figure14Judge": {
+      "OK": 12
+    }
+  }
+}

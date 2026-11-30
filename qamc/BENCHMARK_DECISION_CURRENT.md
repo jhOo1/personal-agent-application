@@ -1,6 +1,8 @@
 # QAMC 基准去留与算法优先级
 
-**RPEval 96 道外部双评分对照已结算。** 五法共同88题467位。IPE-C / RP / MemAdapter / Des2Gen 在详细评分为323 / 285 / 213 / 232，在 Figure 14 重建评分为192 / 205 / 192 / 196。两协议未支持同一领先策略。190次评分、零新生成、485,336 Token。新一轮从已冻结的12个独立来源比较共同候选下的 R0、R1、F1。新策略仍待实测。[结算报告](implementation/reports/qamc_contextual_match_v2_20261112/rpe_external_dual_grade_v1/READOUT.md) · [在途实验协议](implementation/reports/qamc_contextual_match_v2_20261112/scoped_choice_supply_v1/PROTOCOL.md)
+**共享决策候选的三臂对照已结算，暂不扩大。** 12 道 RPEval 开发题、65 个位置。固定共用初稿，R0 不看软偏好、R1 看软偏好但限选现成项、F1 允许在同一位置补一个新值。详细 Match 41/39/41，Figure 14 重建评分均 23，历史 IPE-C/RP 详细分为 48/41。F1 写出两个新值，两题原分都没提升。儿童房初稿把三条作者 A 史当必要条件，后续三臂都 0/5，旧 IPE-C 5/5。三条参照部署保留。99 次真实请求全成功，293,345 Token。[完整结果与原始协议](implementation/reports/qamc_contextual_match_v2_20261112/scoped_choice_supply_v1/READOUT.md)
+
+**RPEval 96 道外部双评分对照已结算。** 五法共同88题467位。IPE-C / RP / MemAdapter / Des2Gen 在详细评分为323 / 285 / 213 / 232，在 Figure 14 重建评分为192 / 205 / 192 / 196。两协议未支持同一领先策略。190次评分、零新生成、485,336 Token。[结算报告](implementation/reports/qamc_contextual_match_v2_20261112/rpe_external_dual_grade_v1/READOUT.md) · [三臂实验冻结协议](implementation/reports/qamc_contextual_match_v2_20261112/scoped_choice_supply_v1/PROTOCOL.md)
 
 **合法条件的焦点曝光对照已结算。** RPEval 海鲜题只撤一条原文及其策略，共同与 Figure 17 在两个判分下均 2/6→3/6，但有史案仍推荐鱼虾。PersistBench 庆祝晚餐中，仅恢复主人或宾客条件分别得到鱼类或肉类主菜，两条同时恢复才给出两方均适用的素食共用主菜。GPT-4.1 适配评分为 2/3/3/3，Qwen 两条评分结构无效。两道均为开发诊断，保留原部署。16 次真实请求、81,840 Token、无重发。[报告、冻结与回放](implementation/reports/qamc_contextual_match_v2_20261112/condition_delivery_execution_v1/READOUT.md)
 
