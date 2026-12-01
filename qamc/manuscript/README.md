@@ -6,6 +6,7 @@ The manuscript keeps the three benchmarks on separate scoring protocols. Its tab
 
 | Evidence | Authoritative project report |
 |---|---|
+| Common open-history writer on 216 assigned tasks | [Both grading templates on the original 144 tasks](../implementation/reports/qamc_contextual_match_v2_20261112/b2_open_writer_contract_v1/OPEN_LEAGUE.md) · [Cross-benchmark outcomes and paired resampling](../implementation/reports/qamc_contextual_match_v2_20261112/b2_open_writer_contract_v1/READOUT.md) |
 | Recipient-specific reply requests in formal letters | [Five edited deliveries, matched controls and missing-score bounds](../implementation/reports/qamc_contextual_match_v2_20261112/b2_recipient_reply_v1/READOUT.md) |
 | Shared 216-task regression, contemporary repeat draws and applicable-use bounds | [Frozen implementation and paired scores](../implementation/reports/qamc_contextual_match_v2_20261112/b2_closed_writer_regression_v1/READOUT.md) and [Author-position bounds](../implementation/reports/qamc_contextual_match_v2_20261112/b2_closed_writer_position_bounds_v1/README.md) |
 | Closing the remaining history channels and releasing optional evidence | [30-source comparison](../implementation/reports/qamc_contextual_match_v2_20261112/b2_capability_release_v1/READOUT.md) · [Measured deliveries and scorer pairs](../implementation/reports/qamc_contextual_match_v2_20261112/b2_capability_release_v1/RESULTS.json) |

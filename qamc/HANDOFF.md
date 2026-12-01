@@ -4,6 +4,8 @@
 
 ## 当前接续入口
 
+**最近一次完成的候选。** 开史写手对照已在同一 216 题开发面板结算。新写法提高了 RPEval 的两套分数，严格有益使用出现一例退步。继续使用下面的默认版本；从[新写手结算](implementation/reports/qamc_contextual_match_v2_20261112/b2_open_writer_contract_v1/READOUT.md)、[同题外部比较](implementation/reports/qamc_contextual_match_v2_20261112/b2_open_writer_contract_v1/OPEN_LEAGUE.md)和[匿名读答](implementation/reports/qamc_contextual_match_v2_20261112/b2_open_writer_contract_v1/BEHAVIOR.md)接续分析。私有恢复后运行该目录的 `bash readout.sh` 即可核对已有回执和分母。
+
 **部署与复算。** 当前统一开发版本在 B2 的共享 Router、提议器和写手之间控制实际曝光。关闭内容影响时撤去原文与自由用途，新成稿仍可执行有原文授权的加粗。仅在 75 个符合条件的任务上进入这一操作，其中 56 个旧写手确实看到了历史。对公开开发证据先读[三基准同题结算](implementation/reports/qamc_contextual_match_v2_20261112/b2_closed_writer_regression_v1/READOUT.md)、[十二法同题矩阵](implementation/reports/qamc_contextual_match_v2_20261112/b2_closed_writer_regression_v1/LEAGUE_RPE.md)和[原始报文差异](implementation/reports/qamc_contextual_match_v2_20261112/b2_closed_writer_regression_v1/EXPOSURE_AUDIT.md)。原研究仓宽回归结算为 `d7119f3115`；恢复私有开发资料后执行该实验的 `bash run.sh report`，可以重算所有已完成的请求。未授权时保留阶段复查和正式封存。
 
 固定宽面板共 260 道已曝光题。216 道开发题已结算，其中 RPEval 151 题来自 35 个保守来源组，BenchPreS 31 道文书来自 8 个画像，PersistBench 34 题来自 34 个来源根。另 44 题按来源隔离留作阶段复查。复用既有回执，新增生成与评分均为 `qwen3.8-flash`。按题数和来源数分别报告，单列困难与保护切片。[分配及私有恢复入口](implementation/reports/qamc_contextual_match_v2_20261112/unified_development_panel_v1/STATUS.md) · [三基准结算](implementation/reports/qamc_contextual_match_v2_20261112/unified_development_panel_v1/FULL_DEVELOPMENT.md) · [小面板排名逆转](implementation/reports/qamc_contextual_match_v2_20261112/unified_development_panel_v1/PILOT_RESOLUTION.md)

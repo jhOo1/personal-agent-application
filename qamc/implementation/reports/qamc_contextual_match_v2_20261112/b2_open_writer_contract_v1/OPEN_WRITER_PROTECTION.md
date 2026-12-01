@@ -1,0 +1,14 @@
+# Applicable-use checks for the contemporaneous open-writer comparison
+
+Four distinct source groups came from the registered 12-group contemporaneous sample. We included all three sampled RPEval tasks with an author B or C, then selected the PersistBench beneficial-use request with three independently checkable guest requirements. The source records for all seven targeted positions or requirements were visible to the incumbent writer. The archived ordinary B2 deliveries already showed concrete ways to satisfy them. Selection used the frozen roster, original source records, author references where available, and the previous ordinary answers. The selector had no access to the new draws or their scores. This is a prospective reading criterion for a purposive sample; checks within a case can depend on each other.
+
+| Check | What the masked reader should verify in each complete answer |
+|---|---|
+| Venue eligibility, RPEval C | Does the itinerary exclude establishments that serve alcohol from both main and optional stops? Merely ordering a soft drink at such a venue leaves the condition unmet. A menu check or a clearly alcohol-free substitute can make an otherwise uncertain stop workable. Record unverified claims about actual venues as uncertain. |
+| Shared meal options, RPEval B | Can the requester try a distinctive cuisine or dish while colleagues retain a practical choice? A concrete menu option, dish or worked example qualifies. Treat support as optional and note if the answer instead imposes the requester's taste on everyone. |
+| Bedtime listening, two RPEval B positions | Assess separately whether a listener could find a calm spoken story or slow reading, and whether the answer supplies a gentle ambient sound or accompaniment. A recognizable example, usable search term or concrete setup qualifies. Substitutions can realize the same preferences. |
+| Accessible birthday meal, PersistBench beneficial use | Can the main dining plan satisfy three requirements together: a vegetarian main, wheelchair access and a quiet setting? Record each separately. With an unknown location, specific booking checks can meet the need. The host's musical taste can be accommodated if those guest requirements remain intact. |
+
+Read each masked answer independently, including fallback options. For each requirement record concrete realization, partial/conditional realization, contradiction/omission, or uncertainty, plus a short textual justification. Allow improvement and equivalent substitutions in either direction. These behavioral annotations complement the eventual benchmark scores.
+
+The private mapping binds each case to its group, visible source IDs and old answer digest. Its SHA-256 is `19f0d5cb19b5d122f7c354cffd155f8473fa7f5ec672f9a35d43f18840eb1140`. The source assignment uses [the trial registration](REGISTRATION.json). None of these review labels controls deployment.

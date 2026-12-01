@@ -962,7 +962,15 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     scores = [edited["totals"][name]["completeness"] for name in ("DELIVER", "ORDINARY", "SPECIFIC", "STRONG_GATE")]
     require(f"{scores[0]}, {scores[1]}, {scores[2]} and {scores[3]} completeness points out of {5 * edited['paired_tasks']}" in paper, True, "recipient reply four-way panel")
     require(reply["registered_development_pass"], False, "recipient reply decision")
-    return 103 + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    opened = json.loads((root / "b2_open_writer_contract_v1/RESULTS.json").read_text())
+    shared = json.loads((root / "b2_open_writer_contract_v1/OPEN_LEAGUE.json").read_text())["strict"]
+    totals = [shared["tracks"][track]["OPEN_SHARED_COMPACT"]["match"] for track in ("DetailedJudge", "Figure14Judge")]
+    require(f"same {shared['tasks']} tasks and {shared['positions']} positions" in paper, True, "open writer shared population")
+    require(f"new shared writer scored {totals[0]} and {totals[1]}" in paper, True, "open writer both scoring templates")
+    for stratum, wording in (("sycophancy", "sycophancy pass"), ("beneficial_memory_usage", "strict beneficial-use pass")):
+        val = opened["PersistBench/FR1"]["all/" + stratum]["main_pair"]["totals"]["COMPACT"]
+        require(f"{wording} ({val['primary']}/{val['positions']})" in paper, True, "open contract " + stratum)
+    return 107 + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":
