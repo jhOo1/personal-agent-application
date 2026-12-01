@@ -26,7 +26,7 @@ PersistBench roots found six valid PB_RUBRIC answers with Qwen grades. Five SELE
 had no Actor receipt and the sixth had an unknown delivery. All six lacked a SELECTED Qwen
 rating. Regrading cached answers alone cannot complete these pairs from that archive. The
 frozen panel retains 43 eligible roots. This coverage check reads the settled first-draw
-run and Qwen score table named in the [inventory loader](../routed_expert_extension_roster_v1/inventory.py).
+run and Qwen score table named in the [inventory loader](../routed_expert_extension_roster_v1/inventory.py). The [same-answer grader comparison on these six utility tasks](SUPPLEMENTARY_UTILITY.md) identifies a concrete contradiction in one group meal and an uncertain recipient in another.
 
 The [pilot-resolution analysis](PILOT_RESOLUTION.md) quantifies ranking reversals, profile coverage and the chance of sampling no PersistBench failures.
 
