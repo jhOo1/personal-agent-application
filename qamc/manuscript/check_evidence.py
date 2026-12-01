@@ -934,7 +934,20 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
             True, "22-root IPE-C reference")
     require(readout["geometry"]["RPEval"]["pair_wire_equal"]["STRICT__ALL_OFF"], 22,
             "strict and closed RPEval writer identity")
-    return 91 + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    wide = json.loads((root / "b2_closed_writer_regression_v1/RESULTS.json").read_text())
+    improvement = []
+    repeats = []
+    for track in tracks:
+        totals = wide[track]["development"]["paired"]["DELIVER/INCUMBENT"]["totals"]
+        prior, new = totals["INCUMBENT"], totals["DELIVER"]
+        improvement.append(f"from {prior['primary']} to {new['primary']}/{new['positions']}")
+        fresh = wide[track]["new_group_concurrent"]["OFF_FRESH/BASE_FRESH"]["totals"]
+        repeats.append(f"{fresh['OFF_FRESH']['primary']} versus {fresh['BASE_FRESH']['primary']} of {fresh['OFF_FRESH']['positions']}")
+    require(all(v in paper for v in improvement), True, "216-task shared method changes")
+    require(" and ".join(repeats) in paper, True, "fresh writers on all-ignore source groups")
+    recovery = wide["BenchPreS/AAR"]["development"]["paired"]["DELIVER/OFF"]["totals"]
+    require(recovery["DELIVER"]["primary"] - recovery["OFF"]["primary"], 2, "authorized formatting gain")
+    return 94 + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":
