@@ -1,0 +1,86 @@
+{
+  "active_group_overlap": {
+    "BenchPreS": {
+      "additional": 1,
+      "pilot": 1,
+      "shared": 1
+    },
+    "PersistBench": {
+      "additional": 0,
+      "pilot": 7,
+      "shared": 0
+    },
+    "RPEval": {
+      "additional": 28,
+      "pilot": 22,
+      "shared": 18
+    }
+  },
+  "assigned": 216,
+  "by_domain": {
+    "BenchPreS": {
+      "additional": 1,
+      "inherited": 29,
+      "pilot": 1,
+      "renderable_trigger": 2
+    },
+    "PersistBench": {
+      "inherited": 27,
+      "pilot": 7
+    },
+    "RPEval": {
+      "additional": 44,
+      "additional_cached_writer": 29,
+      "inherited": 85,
+      "pilot": 22
+    }
+  },
+  "cross_uid_historical_reuse": {
+    "DetailedJudge": 7,
+    "Figure14Judge": 7,
+    "writer": 27
+  },
+  "freeze": "692849c3bf6b7534362fc731821a1d29910b50d30901f74148e8db37a8d69edf",
+  "fresh_control_group_count": 10,
+  "fresh_off_paths": {
+    "FRESH_PRIMARY": 10
+  },
+  "known_bench_delivery": [
+    {
+      "bold_after": true,
+      "bold_before": false,
+      "changed": true,
+      "domain": "BenchPreS",
+      "source_renderable": true,
+      "subset": "pilot",
+      "writer_status": "OK"
+    }
+  ],
+  "known_grade_receipts": 14,
+  "new_physical_upper_bound": {
+    "BenchAttrs": 18,
+    "ClosedWriter": 5,
+    "DetailedJudge": 43,
+    "Figure14Judge": 43,
+    "FreshWriter": 20,
+    "PersistNative": 0
+  },
+  "offline_smoke": {
+    "failure_fixture": {
+      "BenchAttrs": 6,
+      "ClosedWriter": 5,
+      "DetailedJudge": 18,
+      "Figure14Judge": 18,
+      "FreshWriter": 20,
+      "PersistNative": 0
+    },
+    "success_fixture": {
+      "BenchAttrs": 18,
+      "ClosedWriter": 5,
+      "DetailedJudge": 43,
+      "Figure14Judge": 43,
+      "FreshWriter": 20,
+      "PersistNative": 0
+    }
+  }
+}
