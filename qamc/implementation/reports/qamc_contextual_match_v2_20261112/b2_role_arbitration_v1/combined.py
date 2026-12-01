@@ -9,7 +9,8 @@ import summarize_extension as metrics
 previous = run_path(str(HERE.parent/"b2_internal_composition_v1/replay.py"))
 
 
-def main():
+def measured_rows():
+    """Reconstruct the deployed composition from exact measured requests and deliveries."""
     origins, wires, cards, _ = previous["read_inputs"]()
     _, prior, _ = previous["compose"](READ(previous["STUDY"]/"SETTLED.json"))
     freeze = READ(PRIVATE/"FROZEN.json")
@@ -40,6 +41,11 @@ def main():
             updated[uid,output]=r
     if hits!=set(freeze["jobs"]):
         raise ValueError("Coverage mismatch")
+    return cards, updated
+
+
+def main():
+    cards, updated = measured_rows()
     report={}
     mapping={"ORIGINAL":"original_B2","BASE":"previous_two_operations",
              "MASK":"three_operations","COUNT":"matched_ordinary_repeat"}
