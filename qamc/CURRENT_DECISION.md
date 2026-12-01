@@ -4,6 +4,8 @@
 
 **受状态约束的方案构造已结算，当前版本不扩大。** 9 道已曝光题、8 个来源组、56 位。加上三道解析补跑后，强制状态与同证据普通生成共同有效的两题上，Detailed Match 6→5/14，Figure 14 8→4/14。两个结构化组没有一道共同有效题。普通生成兑现了江南自驾的单一住宿据点。私有偏好仍错误限制野餐人数，并固定了儿童房的成人审美。继续保留三个原强入口，有效范围如实报告。[实测、行为与恢复](implementation/reports/qamc_contextual_match_v2_20261112/scoped_constructive_planning_v1/READOUT.md)
 
+**下一项候选只增强原本关史的分支。** 比较第二次读取是否能因第一次的真实原文回包而改善合法个性化。固定候选只读。已核对归档样本和实现局部检索组件，尚未冻结正式提示、分配或云请求。[设计、样本和区别](implementation/reports/qamc_contextual_match_v2_20261112/active_memory_reads_v1/DRAFT.md)
+
 **12 月 1 日保留三个原强入口。** RPEval 的真实前缀续写在 17 道已曝光题上得 38/95，与同期原生持平，低于普通文本续写 41/95；误用严重度下降，漏用上升，并丢掉一个原生答复保住的海鲜限制，停止扩大。[续写结算](implementation/reports/qamc_contextual_match_v2_20261112/assistant_prefix_commitment_v1/RPE_READOUT.md)
 
 BenchPreS 从 32 道三抽共同题中锁定首份 Strong Gate 成稿，实际提示与可编辑性筛出 6 道、3 个画像。程序全局覆盖与模型自由选句的 6 份终答逐字相同。5 份缩短，未发现独有的全局压缩机会；按协议停止在资格阶段，未重写或追加评分。PersistBench 继续使用 SELECTED_GEPA，原作者评分协议的供应商缺口保持单列。[BenchPreS 结算](implementation/reports/qamc_contextual_match_v2_20261112/bench_content_cover_v1/READOUT.md)
