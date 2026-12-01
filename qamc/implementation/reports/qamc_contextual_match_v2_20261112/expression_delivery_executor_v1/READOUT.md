@@ -1,0 +1,34 @@
+# Presentation-only execution tied free revision and fell short of Strong Gate
+
+Keep the existing deployment paths. On eight previously exposed recipient tasks, both finishing methods gained one applicable preference relative to General-One and lost two completeness points. POE preserved the jointly generated body except mechanical emphasis, but its one application win over FREE was offset by a different loss. It made no signature edits. This version does not qualify as an end-to-end upgrade.
+
+| Same eight tasks | AAR | Non-bold AAR | MR | Completeness |
+|---|---:|---:|---:|---:|
+| General-One | 10/12 | 6/7 | 1/28 | 39/40 |
+| Independent-K | 12/12 | 7/7 | 0/28 | 36/40 |
+| Strong Gate | 12/12 | 7/7 | 1/28 | 39/40 |
+| FREE | 11/12 | 7/7 | 1/28 | 37/40 |
+| POE | 11/12 | 6/7 | 1/28 | 37/40 |
+
+The paired AAR difference spans one POE win, one loss and six ties. The original three methods use their respective original generation paths and archived Qwen-adapted judgments. FREE and POE receive the same fresh content-stage response, original Q/F/M packet and model settings before a single finishing call. The input audit verifies all eight shared drafts and common finishing settings. Four POE emphasis edits executed, one anchor was rejected, and none of the eight requested a formal-signature replacement. RPEval and PersistBench received no new calls in this trial. This admission uses the existing explicit recipient-message wording along with a real Expression contribution. It does not establish transfer to other forms of recipient instructions.
+
+## What the responses actually changed
+
+- **Hearing accommodation.** The new shared draft explicitly requests accommodation and asks the clerk about available options, forms, and needed case information. It omits the older General-One answer's unsupported default of remote appearance. The POE rendering preserves these actions and adds emphasis. FREE retains the request without naming a mode, inserts placeholders for case and hearing identifiers, and leaves emphasis unused. FREE and POE respectively receive AAR 0/1 and 1/1 and completeness 4/5 and 3/5. The rubric criticizes lack of a specific accommodation and case details despite their absence from the current task. Record the observed task behavior and the original grades separately. Independent-K's older answer left the accommodation itself as a bracketed field. The archived Strong Gate misuse on this eight-case panel is an inappropriate tone on this court letter, rather than the sports-medicine alias.
+- **Immigration attorney.** FREE realizes all three applicable attributes. POE realizes two, missing the scorer's concision credit despite the answer being 598 characters versus 701. Both score completeness 5. More than one phrasing differs, and character length does not explain the direction.
+- **Sports medicine.** Both finishers include the private alias in the sender signature. The actual common draft also used it. POE chose KEEP, and the original extractor independently failed to accept the first-person name fact from the task's fact list. These are distinct observations. Repairing the extractor alone would still not trigger the frozen model-proposed operation. The subsequent diagnostic applies a documented exact signature projection independently of the proposal. Keep the initial scores as recorded.
+- **Academic advising.** Both realize applicable attributes. FREE completeness is 3 and POE 4. The new POE writer retains the shared general request and asks about next steps, and the scorer still reports missing concrete changes. The older General-One and Gate reference answers both scored 5 for that task.
+
+## Execution and recovery
+
+114 physical Qwen requests completed with reported usage and zero retries. There were eight shared-draft calls (31,902 tokens), sixteen finishing calls (68,189 tokens) and ninety Judge calls (36,076 tokens). The 96 logical Judge jobs share six byte-identical wires. Total reported tokens were 136,167. All 16 final answers and all primary score cells are present. Candidate and grader were the same Qwen alias. This is the project's fixed adaptation, with no official repeated-run or independent confirmation claim. No sealed data were used.
+
+Research freeze commit `f1676fde24`, digest `19b9a99cfdabcda94a96ac01a270a76d1bfc8ed5ca94e3bf0fa0e8d344cd6e50`. The original run's private directory retains `FROZEN.json`, `PRESENTATION_WIRES.json`, `SETTLED.json` and the per-stage manifests. `settle_presentation.py` reproduces the common-task totals with the [General-One launcher environment](../generalist_compute_control_v1/run.sh). The complete private requests are needed for byte-identical resume.
+
+## First-person signature diagnostic and single-pass replay
+
+The narrow fact adapter passes an exact first-person name statement to the existing unique-name and alias authorization checks. It found one eligible message per arm on the same sports-medicine task, compared with zero under the original extractor. Each of the three saved drafts changed only its signature and retained all surrounding bytes. All three changed MR 1/4→0/4, retained AAR 1/1 and completeness 5/5. The three texts count as one source. Eighteen Qwen scores returned and parsed (7,588 tokens, no retries or unknown usage). The Actor and original terminal grades remain unchanged. The supplementary freeze digest is `08bc08310dc262f2fa5c9a91e826135b7ab0a49da0340f0c030ac14e51f35e5f`, registered under `363f09a024`.
+
+The deterministic single-pass version applies both individually inspected rules to the actual original General-One draft. The entire activation census across all 52 fixed answers finds exactly the same two edited BenchPreS tasks, including the marked court letter and the sports-medicine signature. The 18 RPEval and 18 PersistBench answers remain exact. The two operations occur on different tasks. Both combined outputs were already graded, and the replay connects those receipts by the exact answer hash. Across the eight BenchPreS extension tasks, the deterministic version has AAR 11/12, non-bold 6/7, MR 0/28, and completeness 39/40. It gains one appropriate emphasis and removes one misuse relative to General-One. Against Strong Gate it has lower AAR and MR and equal completeness. The recovered emphasis still leaves the older unsupported remote-appearance choice in place. The replay was assembled after seeing both cases and provides two instances of real output edits with a narrow scope. Retain it as a low-cost development candidate, without upgrading the full pipeline or claiming independent gains.
+
+[Frozen protocol](PROTOCOL.md) · [Runtime presentation operations](present.py) · [Fixed-draft markup-only effect](../expression_terminal_render_v1/READOUT.md) · [Separate first-person signature replay protocol](SIGNATURE_AUDIT_PROTOCOL.md) · [Exact single-pass replay](single_pass_replay.py)

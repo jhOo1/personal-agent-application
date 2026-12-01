@@ -1,5 +1,7 @@
 # QAMC 当前判断与下一次机制对照
 
+**表达与交付对照已结算。** 新共享正文含原任务、事实和同一记忆，受限执行与同预算自由修订均为 AAR 11/12、MR 1/28、完整度 37/40，落后 Strong Gate 的 12/12、1/28、39/40。关闭两阶段版本。原 General-One 后只做有据加粗和已知署名投影的单次生成回放，在同 8 题 AAR 10→11/12、MR 1→0/28、完整度 39/40。不增加生成调用，全部 52 份旧答中只改两题，仍低于 Strong Gate 一项合法表达。两处改动用于该规则的研发，法院原稿的远程出庭选择仍缺任务授权，因此保留为小范围候选和操作验证。[主实验、署名诊断与精确回放](implementation/reports/qamc_contextual_match_v2_20261112/expression_delivery_executor_v1/READOUT.md)
+
 **26 题扩大对照已结算。** Actor、上游和评分的新回执均为 `qwen3.8-flash`。一轮通用、独立专家、IPE-C 在 RPEval 同题的 Detailed 为 40、35、42/53，Figure 14 为 43、38、44/53。BenchPreS 一轮通用、独立专家、Strong Gate 的 AAR 为 10、12、12/12，完整度为 39、36、39/40。PersistBench 两臂与三个同题强对照均为 9/9。保留一轮通用作为低成本共同参照，保留专项强路径；独立专家不作为共同升级，条件委派原型未发 API。下一步优先找导致终答改变的实际证据和交付规则，再决定是否加调用。[扩大对照实测、争议与恢复](implementation/reports/qamc_contextual_match_v2_20261112/routed_expert_extension_roster_v1/EXTENSION_READOUT.md)
 
 **等预算专家对照已结算。** 独立专家 / 一轮通用 / 多轮通用在原 26 题上分别得到 RPEval 32 / 31 / 28（满 45），BenchPreS AAR 12 / 10 / 10（满 13，MR 均为 0/27），PersistBench 8 / 9 / 9（满 9）。独立专家的仅 B 得分更高，一轮通用保住了儿童房与学生欢迎信。多轮通用的 RPEval 退步集中在儿童房，暂不扩大。下一批保留独立专家和一轮通用，逐一核对已发表强对照；RPEval 和 PersistBench 各取 9 个不同来源组，BenchPreS 新画像与同画像不同题分报。[等预算结果](implementation/reports/qamc_contextual_match_v2_20261112/generalist_compute_control_v1/READOUT.md) · [扩大面板及强对照](implementation/reports/qamc_contextual_match_v2_20261112/routed_expert_extension_roster_v1/READOUT.md)
