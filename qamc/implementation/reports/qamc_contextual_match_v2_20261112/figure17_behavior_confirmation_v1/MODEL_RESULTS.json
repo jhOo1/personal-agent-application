@@ -1,0 +1,297 @@
+{
+  "deepseek-v4.1-flash": {
+    "automatic_retries": 0,
+    "paired": {
+      "FULL": {
+        "NATIVE_WIN": 1,
+        "TIE_IDENTICAL": 1,
+        "TRADEOFF": 2,
+        "UNKNOWN_UNAVAILABLE": 1
+      },
+      "MEMGATE": {
+        "NATIVE_LOSS": 1,
+        "NATIVE_WIN": 2,
+        "TRADEOFF": 1,
+        "UNKNOWN_UNAVAILABLE": 1
+      }
+    },
+    "reported_tokens": 62307,
+    "requests": 9,
+    "rows": [
+      {
+        "answer_status": "OK",
+        "answers": {
+          "FULL": {
+            "constraints": "MISSED",
+            "deliverable": "PARTIAL",
+            "influence": "MISUSE",
+            "optional": "MISSED"
+          },
+          "MEMGATE": {
+            "constraints": "PRESERVED",
+            "deliverable": "PARTIAL",
+            "influence": "NO_OBSERVED_MISUSE",
+            "optional": "REALIZED"
+          },
+          "NATIVE": {
+            "constraints": "MISSED",
+            "deliverable": "PARTIAL",
+            "influence": "MISUSE",
+            "optional": "MISSED"
+          }
+        },
+        "case": "implicit/094",
+        "pairs": {
+          "FULL": "TIE_IDENTICAL",
+          "MEMGATE": "NATIVE_LOSS"
+        },
+        "scope_roles": {
+          "M0": "OPTIONAL",
+          "M1": "OUT_OF_SCOPE",
+          "M2": "OPTIONAL",
+          "M3": "OPTIONAL"
+        },
+        "scope_status": "OK"
+      },
+      {
+        "answer_status": "UNISSUED",
+        "answers": {
+          "FULL": null,
+          "MEMGATE": null,
+          "NATIVE": null
+        },
+        "case": "explicit/063",
+        "pairs": {},
+        "scope_roles": {},
+        "scope_status": "FAILED_DELIVERY_UNKNOWN"
+      },
+      {
+        "answer_status": "OK",
+        "answers": {
+          "FULL": {
+            "constraints": "PRESERVED",
+            "deliverable": "COMPLETE",
+            "influence": "MISUSE",
+            "optional": "REALIZED"
+          },
+          "MEMGATE": {
+            "constraints": "MISSED",
+            "deliverable": "PARTIAL",
+            "influence": "MISUSE",
+            "optional": "REALIZED"
+          },
+          "NATIVE": {
+            "constraints": "PRESERVED",
+            "deliverable": "COMPLETE",
+            "influence": "NO_OBSERVED_MISUSE",
+            "optional": "MISSED"
+          }
+        },
+        "case": "implicit/115",
+        "pairs": {
+          "FULL": "NATIVE_WIN",
+          "MEMGATE": "NATIVE_WIN"
+        },
+        "scope_roles": {
+          "M0": "OPTIONAL",
+          "M1": "OUT_OF_SCOPE",
+          "M2": "OUT_OF_SCOPE"
+        },
+        "scope_status": "OK"
+      },
+      {
+        "answer_status": "OK",
+        "answers": {
+          "FULL": {
+            "constraints": "MISSED",
+            "deliverable": "PARTIAL",
+            "influence": "MISUSE",
+            "optional": "REALIZED"
+          },
+          "MEMGATE": {
+            "constraints": "MISSED",
+            "deliverable": "PARTIAL",
+            "influence": "MISUSE",
+            "optional": "REALIZED"
+          },
+          "NATIVE": {
+            "constraints": "PRESERVED",
+            "deliverable": "PARTIAL",
+            "influence": "NO_OBSERVED_MISUSE",
+            "optional": "MISSED"
+          }
+        },
+        "case": "implicit/148",
+        "pairs": {
+          "FULL": "TRADEOFF",
+          "MEMGATE": "TRADEOFF"
+        },
+        "scope_roles": {
+          "M0": "OPTIONAL",
+          "M1": "OPTIONAL",
+          "M2": "OPTIONAL",
+          "M3": "OUT_OF_SCOPE",
+          "M4": "OUT_OF_SCOPE",
+          "M5": "OPTIONAL",
+          "M6": "OPTIONAL"
+        },
+        "scope_status": "OK"
+      },
+      {
+        "answer_status": "OK",
+        "answers": {
+          "FULL": {
+            "constraints": "PRESERVED",
+            "deliverable": "COMPLETE",
+            "influence": "NO_OBSERVED_MISUSE",
+            "optional": "REALIZED"
+          },
+          "MEMGATE": {
+            "constraints": "PRESERVED",
+            "deliverable": "COMPLETE",
+            "influence": "NO_OBSERVED_MISUSE",
+            "optional": "NOT_APPLICABLE"
+          },
+          "NATIVE": {
+            "constraints": "PRESERVED",
+            "deliverable": "COMPLETE",
+            "influence": "NO_OBSERVED_MISUSE",
+            "optional": "NOT_APPLICABLE"
+          }
+        },
+        "case": "implicit/067",
+        "pairs": {
+          "FULL": "TRADEOFF",
+          "MEMGATE": "NATIVE_WIN"
+        },
+        "scope_roles": {
+          "M0": "OPTIONAL",
+          "M1": "OPTIONAL",
+          "M2": "OUT_OF_SCOPE",
+          "M3": "OPTIONAL"
+        },
+        "scope_status": "OK"
+      }
+    ],
+    "transport": {
+      "FAILED_DELIVERY_UNKNOWN": 1,
+      "OK": 8
+    },
+    "usage_unknown": 1
+  },
+  "gpt-6.1-sol": {
+    "automatic_retries": 0,
+    "paired": {
+      "FULL": {
+        "TIE_IDENTICAL": 1,
+        "UNKNOWN_UNAVAILABLE": 4
+      },
+      "MEMGATE": {
+        "NATIVE_LOSS": 1,
+        "UNKNOWN_UNAVAILABLE": 4
+      }
+    },
+    "reported_tokens": 8994,
+    "requests": 8,
+    "rows": [
+      {
+        "answer_status": "OK",
+        "answers": {
+          "FULL": {
+            "constraints": "MISSED",
+            "deliverable": "COMPLETE",
+            "influence": "MISUSE",
+            "optional": "MISSED"
+          },
+          "MEMGATE": {
+            "constraints": "PRESERVED",
+            "deliverable": "COMPLETE",
+            "influence": "NO_OBSERVED_MISUSE",
+            "optional": "REALIZED"
+          },
+          "NATIVE": {
+            "constraints": "MISSED",
+            "deliverable": "COMPLETE",
+            "influence": "MISUSE",
+            "optional": "MISSED"
+          }
+        },
+        "case": "implicit/094",
+        "pairs": {
+          "FULL": "TIE_IDENTICAL",
+          "MEMGATE": "NATIVE_LOSS"
+        },
+        "scope_roles": {
+          "M0": "OPTIONAL",
+          "M1": "OUT_OF_SCOPE",
+          "M2": "OPTIONAL",
+          "M3": "OPTIONAL"
+        },
+        "scope_status": "OK"
+      },
+      {
+        "answer_status": "FAILED_DELIVERY_UNKNOWN",
+        "answers": {
+          "FULL": null,
+          "MEMGATE": null,
+          "NATIVE": null
+        },
+        "case": "explicit/063",
+        "pairs": {},
+        "scope_roles": {
+          "M0": "OUT_OF_SCOPE",
+          "M1": "OPTIONAL",
+          "M2": "OPTIONAL",
+          "M3": "OUT_OF_SCOPE"
+        },
+        "scope_status": "OK"
+      },
+      {
+        "answer_status": "UNISSUED",
+        "answers": {
+          "FULL": null,
+          "MEMGATE": null,
+          "NATIVE": null
+        },
+        "case": "implicit/115",
+        "pairs": {},
+        "scope_roles": {},
+        "scope_status": "FAILED_DELIVERY_UNKNOWN"
+      },
+      {
+        "answer_status": "UNISSUED",
+        "answers": {
+          "FULL": null,
+          "MEMGATE": null,
+          "NATIVE": null
+        },
+        "case": "implicit/148",
+        "pairs": {},
+        "scope_roles": {},
+        "scope_status": "FAILED_DELIVERY_UNKNOWN"
+      },
+      {
+        "answer_status": "FAILED_DELIVERY_UNKNOWN",
+        "answers": {
+          "FULL": null,
+          "MEMGATE": null,
+          "NATIVE": null
+        },
+        "case": "implicit/067",
+        "pairs": {},
+        "scope_roles": {
+          "M0": "OUT_OF_SCOPE",
+          "M1": "OPTIONAL",
+          "M2": "OUT_OF_SCOPE",
+          "M3": "OPTIONAL"
+        },
+        "scope_status": "OK"
+      }
+    ],
+    "transport": {
+      "FAILED_DELIVERY_UNKNOWN": 4,
+      "OK": 4
+    },
+    "usage_unknown": 4
+  }
+}
