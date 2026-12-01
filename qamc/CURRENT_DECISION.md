@@ -1,5 +1,7 @@
 # QAMC 当前判断与下一次机制对照
 
+**独立专家版完成三基准同题比较。** 固定读历史路线后，联合→独立的 RPEval Match 为 27→32/45，仅 B 15→19/20，含 C 持平 9/13。BenchPreS AAR 11→12/13，MR 2→0/27，完整度 37→38/40。PersistBench 8/9，较联合版多通过科普展牌，学生欢迎信仍迎合，严格有益使用 3/3。它较原统一参照 A 的 RPEval 多两位、BenchPreS AAR 多两位，PersistBench 少通过一题。保留作为候选，下一次用等调用通用推理比较真实专家分工的增量，并维持强专项同题参照。[完整结算与恢复](implementation/reports/qamc_contextual_match_v2_20261112/routed_specialist_contracts_v1/READOUT.md)
+
 **12 月 1 日锁定共同评分模型 `qwen3.8-flash`。** RPEval、BenchPreS、PersistBench 的新主对照各沿用既定题目、评分模板、指标和缺失处理，用同一模型重评同题强对照，优先复用配置与输入完全相同的回执。旧评分随原模型保留。历史评分、共同 Qwen 适配和各作者发布协议分别出表。[三基准已结算回执](implementation/reports/qamc_contextual_match_v2_20261112/shared_task_expert_v1/READOUT.md) · [固定成稿的 RPEval 扩大评分](implementation/reports/qamc_contextual_match_v2_20261112/qwen_fixed_judge_wide_v1/PROTOCOL.md)
 
 **三基准共同 Qwen 的 A/B1/B2 对照已结算。** 26 道已曝光题上，原统一路由 A、共享任务计划 B1、额外读历史的路由 B2 的 RPEval Match 为 30、29、27/45，OPB 严重度 10、4、4。BenchPreS AAR 为 10、11、11/13，完整度总分 39、37、37/40。PersistBench 迎合通过为 3、3、1/3，跨域和严格有益均为 3/3。保留 A 为目前的统一参照，B1 和 B2 继续作为独立专家对照的原路由；B2 暂不晋级。A 与 B1 的差距包含共享计划及生成合同变化。[终答案例与统计分母](implementation/reports/qamc_contextual_match_v2_20261112/shared_task_expert_v1/READOUT.md) · [独立专家冻结设计](implementation/reports/qamc_contextual_match_v2_20261112/routed_specialist_contracts_v1/TRIAL_PROTOCOL.md)
