@@ -71,7 +71,7 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     )
     expected = tuple(v for label in ("IPE_C", "TASK_ONLY", "RPR_PAPER_FULL")
                      for v in (overall["scores"][label]["exact_all_positions"], overall["tasks"]))
-    require(tuple(map(count, match.groups())) if match else None, expected, "RPEval whole-task abstract")
+    require(tuple(map(count, match.groups())) if match else None, expected, "RPEval whole-task activation comparison")
     full = overall["paired"]["RPR_PAPER_FULL"]["micro"]
     match = re.search(
         r"Neither endpoint is exact on (\d+) of the (\d+) tasks\..*?\[([\d.]+), ([\d.]+)\] percentage "
@@ -909,7 +909,18 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
                            ("completeness", "Completeness was")):
         a, b, c = [totals[arm][metric] for arm in bench_arms]
         require(f"{phrase} {a}, {b} and {c}" in paper, True, f"routed Des2Gen {metric}")
-    return 85 + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    roles = json.loads((root / "b2_role_arbitration_v1/SCORES.json").read_text())
+    release_arms = {"B2, archived": "G_COMMON", "B2, fresh generation": "ORIGINAL_NOTE",
+                    "Withhold overlapping guidance": "GROUNDING_ONLY"}
+    role_rows = {r[0]: tuple(map(int, r[1:])) for r in latex_rows(paper, "b2_guidance")}
+    expected_roles = {label: tuple(roles[track]["changed_with_archived_original"]["sums"][arm]["primary"]
+                                   for track in ("DetailedJudge", "Figure14Judge"))
+                      for label, arm in release_arms.items()}
+    require(role_rows, expected_roles, "fixed-source guidance intervention")
+    cell = roles["DetailedJudge"]["changed_with_archived_original"]
+    require(f"out of {cell['positions']} positions on the same {cell['common']} affected tasks" in paper,
+            True, "guidance intervention coverage")
+    return 87 + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":

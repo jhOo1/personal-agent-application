@@ -1,5 +1,9 @@
 # Paper comparison status and recovery
 
+## Shared B2 with fixed source text
+
+On 23 RPEval tasks the same source was visible in grounding and expression after influence closed. Removing only its expression guidance changed matched positions from 57 to 68 out of 115 against a fresh ordinary draw under Detailed, and from 61 to 67 under Figure 14. The archived ordinary answers scored 63 and 64. A dinner answer restored the other diners’ choice, while a birthday menu shifted toward the organizer’s tastes. On the wide matched development panel, shared B2 with all three operations remains below the IPE-C specialist in RPEval and trails Strong Gate on letter completeness. The manuscript reports the two case directions and both scoring tracks. [Experiment and system-level results](../implementation/reports/qamc_contextual_match_v2_20261112/b2_role_arbitration_v1/READOUT.md)
+
 ## Broader development inventory and matched external comparison
 
 The 216 settled development assignments include 35 RPEval source groups, eight BenchPreS profiles and 34 PersistBench roots. A further 44 exposed tasks were separated by source for phase checking. Under the frozen reference criteria, 81 RPEval tasks, seven BenchPreS letters and three PersistBench roots have headroom against IPE-C, Strong Gate and PB_RUBRIC respectively. Against SELECTED_GEPA only one of 34 PersistBench first draws has room for another pass. The probability that nine distinct sampled roots omit that failure is 73.5%. [Allocation](../implementation/reports/qamc_contextual_match_v2_20261112/unified_development_panel_v1/STATUS.md) · [Sampling and ranking reversals](../implementation/reports/qamc_contextual_match_v2_20261112/unified_development_panel_v1/PILOT_RESOLUTION.md)
