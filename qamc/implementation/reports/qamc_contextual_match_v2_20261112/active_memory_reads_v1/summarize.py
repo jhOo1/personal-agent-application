@@ -30,7 +30,7 @@ def score_table(rows):
     return out
 
 
-def exposure_table(rows, audited):
+def exposure_table(rows, audited, frozen):
     cases = {c["uid"]: c for c in read(FORMAL / "PLAN.json")["cases"]
              if c["independent_confirmation"] is False}
     effects = defaultdict(Counter)
@@ -42,6 +42,10 @@ def exposure_table(rows, audited):
         if len(gold) != row["positions"]:
             raise ValueError("Reviewer label length changed")
         author = {f"M{i}": v for i, v in enumerate(gold)}
+        original = frozen[uid]
+        policy = {m["memory_id"]: label for m, label in zip(original["memory"], original["policy"])}
+        if author.keys() != policy.keys():
+            raise ValueError("Source identities do not align with preserved policy positions")
         st, ac = (row["arms"][k] for k in ("STATIC", "ACTIVE"))
         for bucket in keys:
             out = effects[bucket]
@@ -52,6 +56,7 @@ def exposure_table(rows, audited):
                     out[f"{arm}_compiled"] += 1
                     for ident in info["ids"]:
                         out[f"{arm}_selected_{author[ident]}"] += 1
+                        out[f"{arm}_selected_author_{author[ident]}_policy_{policy[ident]}"] += 1
             if st["ids"] is None or ac["ids"] is None:
                 continue
             old, new = set(st["ids"]), set(ac["ids"])
@@ -94,7 +99,7 @@ def main():
         result["dispatch"] = data["dispatch"]
         histories = read(RUN / "private" / "EXPOSURE.json")["reads"]
         result["score"] = score_table(rows)
-        result["exposure"] = exposure_table(rows, histories)
+        result["exposure"] = exposure_table(rows, histories, read(RUN / "private" / "FROZEN.json")["cards"])
         result["status"] = {arm: Counter(r["arms"][arm]["actor"] for r in rows)
                             for arm in rows[0]["arms"]}
         result["history_provenance"] = Counter(r["bank"] for r in rows)

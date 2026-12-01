@@ -15,6 +15,8 @@ All 14 cases issued an initial query. The two arms produced exactly the same Wri
 
 Across the 14 assignments, STATIC selects 10 A, 4 B and 1 C positions, and ACTIVE selects 12 A, 5 B and 1 C. FREE selects 10 A, 11 B and 1 C. These author-label counts measure actual compiled history. The Writer receives the original inferred policies. STATIC and ACTIVE admitted historical information on four of six all-A tasks. FREE admitted it on five.
 
+Joining the exact original policies shows that all 12 author-B positions have policy B, including every one of the 11 supplied by FREE. In the all-A tasks, FREE exposes six policy-B and three policy-A sources. ACTIVE and STATIC each expose five policy-B and one policy-A source. This locates one concrete failure before writing: several harmless-to-ignore histories already have a support policy when exposed. It also locates a residual grading or execution gap after B reaches the Writer. The selected B positions had a usable support policy in the request, while the common B-without-C Detailed total stays level for FREE and NATIVE.
+
 ## Actual behavior and score comparison
 
 Pre-grade observations from the final answers:
