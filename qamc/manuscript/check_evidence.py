@@ -984,7 +984,17 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     ceiling = json.loads((depth / "REACHABLE.json").read_text())["rpe"]["all"]["pareto"]
     require(f"at most {max(d for d, f in ceiling)} Detailed or {max(f for d, f in ceiling)} Figure~14" in paper,
             True, "two-writer retrospective envelope")
-    return 110 + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    empty = root / "b2_empty_task_compiler_v1"
+    raw = json.loads((empty / "COMPOSITION.json").read_text())["strict_both_rpe_frames"]["strict"]
+    require(f"common {raw['tasks']} tasks ({raw['positions']} positions)" in paper, True, "joint task compiler roster")
+    marks = lambda a: "/".join(str(raw["tracks"][t][a]["primary"]) for t in ("DetailedJudge", "Figure14Judge"))
+    require(f"scored {marks('DEPLOYED_INCUMBENT')}, {marks('OPEN_COMPACT_ONLY')} and {marks('COMPOSED')}" in paper, True, "joint B2 measured arms")
+    require(f"scored {marks('RPR_PAPER_FULL')} and {marks('MEMGATE')}" in paper, True, "joint external comparisons")
+    measures = json.loads((empty / "MEASUREMENTS.json").read_text())["panels"]
+    breadth = [measures["RPEval/" + t]["old_league_empty_all_A/pooled"]["common_totals"] for t in ("DetailedJudge", "Figure14Judge")]
+    points = ["/".join(str(x[a]["match"]) for x in breadth) for a in ("INCUMBENT", "DIRECT")]
+    require(f"scored {points[0]} and {points[1]} on {breadth[0]['DIRECT']['positions']} positions" in paper, True, "empty all A source gap")
+    return 114 + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":

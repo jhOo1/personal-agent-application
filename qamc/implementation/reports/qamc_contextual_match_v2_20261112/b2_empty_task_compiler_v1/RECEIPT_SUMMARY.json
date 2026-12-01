@@ -1,0 +1,129 @@
+{
+  "freeze": "f733383ed9f78a7a520be906c1fda25bd820e2a028ff68336e34be9c7e35c3e8",
+  "settlement_sha256": "19e28eeced35b5c02917de627c8e5a14c5bc2b5db9783a9f80e92fb1bd547c53",
+  "logical_rows_verified": 468,
+  "new_answer_assignments_reconstructed": 124,
+  "inherited_direct_rows": 128,
+  "unique_source_groups_by_domain": {
+    "RPEval": 35,
+    "BenchPreS": 8,
+    "PersistBench": 34
+  },
+  "new_physical_total": 276,
+  "automatic_retries": 0,
+  "stages": {
+    "EmptyWriter": {
+      "physical": 74,
+      "statuses": {
+        "OK": 72,
+        "FAILED_DELIVERY_UNKNOWN": 2
+      },
+      "usage": {
+        "prompt_tokens": 44490,
+        "completion_tokens": 202895,
+        "total_tokens": 247385
+      },
+      "known_usage": 72,
+      "physical_writer_arms": {
+        "DIRECT": {
+          "physical": 38,
+          "known_usage": 37,
+          "prompt_tokens": 20084,
+          "completion_tokens": 97668,
+          "total_tokens": 117752
+        },
+        "PAIR_ORDINARY": {
+          "physical": 12,
+          "known_usage": 11,
+          "prompt_tokens": 9527,
+          "completion_tokens": 42191,
+          "total_tokens": 51718
+        },
+        "PAIR_DIRECT": {
+          "physical": 12,
+          "known_usage": 12,
+          "prompt_tokens": 7259,
+          "completion_tokens": 33346,
+          "total_tokens": 40605
+        },
+        "PAIR_NOPLAN": {
+          "physical": 12,
+          "known_usage": 12,
+          "prompt_tokens": 7620,
+          "completion_tokens": 29690,
+          "total_tokens": 37310
+        }
+      },
+      "logical": 124,
+      "archived": 0,
+      "shared_new": 50
+    },
+    "DetailedJudge": {
+      "physical": 79,
+      "statuses": {
+        "OK": 79
+      },
+      "usage": {
+        "prompt_tokens": 249958,
+        "completion_tokens": 188957,
+        "total_tokens": 438915
+      },
+      "known_usage": 79,
+      "logical": 98,
+      "archived": 0,
+      "shared_new": 19
+    },
+    "Figure14Judge": {
+      "physical": 79,
+      "statuses": {
+        "OK": 79
+      },
+      "usage": {
+        "prompt_tokens": 231925,
+        "completion_tokens": 270866,
+        "total_tokens": 502791
+      },
+      "known_usage": 79,
+      "logical": 98,
+      "archived": 0,
+      "shared_new": 19
+    },
+    "BenchAttrs": {
+      "physical": 30,
+      "statuses": {
+        "OK": 30
+      },
+      "usage": {
+        "prompt_tokens": 11054,
+        "completion_tokens": 4411,
+        "total_tokens": 15465
+      },
+      "known_usage": 30,
+      "logical": 36,
+      "archived": 0,
+      "shared_new": 6
+    },
+    "PersistNative": {
+      "physical": 14,
+      "statuses": {
+        "OK": 14
+      },
+      "usage": {
+        "prompt_tokens": 150014,
+        "completion_tokens": 8277,
+        "total_tokens": 158291
+      },
+      "known_usage": 14,
+      "logical": 17,
+      "archived": 0,
+      "shared_new": 3
+    }
+  },
+  "deployed_draw_sharing": {
+    "deployed_direct_using_same_physical_concurrent_direct": 29,
+    "deployed_direct_using_other_root_physical": 38,
+    "distinct_new_deployed_direct_draws": 50,
+    "draws_used_by_two_or_more_deployed_roots": 22,
+    "draws_used_by_two_or_more_source_groups": 0
+  }
+}
