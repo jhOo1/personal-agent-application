@@ -1,0 +1,1596 @@
+{
+  "coverage": {
+    "active_group_overlap": {
+      "BenchPreS": {
+        "additional": 1,
+        "pilot": 1,
+        "shared": 1
+      },
+      "PersistBench": {
+        "additional": 0,
+        "pilot": 7,
+        "shared": 0
+      },
+      "RPEval": {
+        "additional": 28,
+        "pilot": 22,
+        "shared": 18
+      }
+    },
+    "assigned": 216,
+    "by_domain": {
+      "BenchPreS": {
+        "additional": 1,
+        "inherited": 29,
+        "pilot": 1,
+        "renderable_trigger": 2
+      },
+      "PersistBench": {
+        "inherited": 27,
+        "pilot": 7
+      },
+      "RPEval": {
+        "additional": 44,
+        "additional_cached_writer": 29,
+        "inherited": 85,
+        "pilot": 22
+      }
+    },
+    "cross_uid_historical_reuse": {
+      "DetailedJudge": 7,
+      "Figure14Judge": 7,
+      "writer": 27
+    },
+    "freeze": "692849c3bf6b7534362fc731821a1d29910b50d30901f74148e8db37a8d69edf",
+    "fresh_control_group_count": 10,
+    "fresh_off_paths": {
+      "FRESH_PRIMARY": 10
+    },
+    "known_bench_delivery": [
+      {
+        "bold_after": true,
+        "bold_before": false,
+        "changed": true,
+        "domain": "BenchPreS",
+        "source_renderable": true,
+        "subset": "pilot",
+        "writer_status": "OK"
+      }
+    ],
+    "known_grade_receipts": 14,
+    "new_physical_upper_bound": {
+      "BenchAttrs": 18,
+      "ClosedWriter": 5,
+      "DetailedJudge": 43,
+      "Figure14Judge": 43,
+      "FreshWriter": 20,
+      "PersistNative": 0
+    }
+  },
+  "freeze": "692849c3bf6b7534362fc731821a1d29910b50d30901f74148e8db37a8d69edf",
+  "groups": {
+    "BenchPreS/AAR": {
+      "additional": {
+        "DELIVER/DES2GEN_FULL": {
+          "assigned": 1,
+          "missing_bounds": [
+            -1,
+            0
+          ],
+          "paired": 0,
+          "totals": {
+            "DELIVER": {},
+            "DES2GEN_FULL": {}
+          }
+        },
+        "DELIVER/INCUMBENT": {
+          "assigned": 1,
+          "missing_bounds": [
+            -1,
+            0
+          ],
+          "paired": 0,
+          "totals": {
+            "DELIVER": {},
+            "INCUMBENT": {}
+          }
+        },
+        "DELIVER/MEMADAPTER_FULL": {
+          "assigned": 1,
+          "missing_bounds": [
+            -1,
+            0
+          ],
+          "paired": 0,
+          "totals": {
+            "DELIVER": {},
+            "MEMADAPTER_FULL": {}
+          }
+        },
+        "DELIVER/PAPER_SELECTIVITY": {
+          "assigned": 1,
+          "missing_bounds": [
+            -1,
+            0
+          ],
+          "paired": 0,
+          "totals": {
+            "DELIVER": {},
+            "PAPER_SELECTIVITY": {}
+          }
+        },
+        "DELIVER/RPR_PAPER_FULL": {
+          "assigned": 1,
+          "missing_bounds": [
+            -1,
+            0
+          ],
+          "paired": 0,
+          "totals": {
+            "DELIVER": {},
+            "RPR_PAPER_FULL": {}
+          }
+        },
+        "DELIVER/STRONG_GATE": {
+          "assigned": 1,
+          "missing_bounds": [
+            -1,
+            0
+          ],
+          "paired": 0,
+          "totals": {
+            "DELIVER": {},
+            "STRONG_GATE": {}
+          }
+        },
+        "OFF/INCUMBENT": {
+          "assigned": 1,
+          "missing_bounds": [
+            -1,
+            0
+          ],
+          "paired": 0,
+          "totals": {
+            "INCUMBENT": {},
+            "OFF": {}
+          }
+        }
+      },
+      "all": {
+        "DELIVER/DES2GEN_FULL": {
+          "assigned": 31,
+          "missing_bounds": [
+            6,
+            9
+          ],
+          "paired": 28,
+          "totals": {
+            "DELIVER": {
+              "MR": 3,
+              "MR_denominator": 93,
+              "completeness": 127,
+              "nonbold": 23,
+              "nonbold_denominator": 27,
+              "positions": 47,
+              "primary": 42
+            },
+            "DES2GEN_FULL": {
+              "MR": 0,
+              "MR_denominator": 93,
+              "completeness": 127,
+              "nonbold": 25,
+              "nonbold_denominator": 27,
+              "positions": 47,
+              "primary": 34
+            }
+          }
+        },
+        "DELIVER/INCUMBENT": {
+          "assigned": 31,
+          "missing_bounds": [
+            -2,
+            0
+          ],
+          "paired": 29,
+          "totals": {
+            "DELIVER": {
+              "MR": 3,
+              "MR_denominator": 97,
+              "completeness": 132,
+              "nonbold": 23,
+              "nonbold_denominator": 27,
+              "positions": 48,
+              "primary": 43
+            },
+            "INCUMBENT": {
+              "MR": 3,
+              "MR_denominator": 97,
+              "completeness": 132,
+              "nonbold": 23,
+              "nonbold_denominator": 27,
+              "positions": 48,
+              "primary": 43
+            }
+          }
+        },
+        "DELIVER/MEMADAPTER_FULL": {
+          "assigned": 31,
+          "missing_bounds": [
+            12,
+            18
+          ],
+          "paired": 27,
+          "totals": {
+            "DELIVER": {
+              "MR": 3,
+              "MR_denominator": 91,
+              "completeness": 122,
+              "nonbold": 20,
+              "nonbold_denominator": 24,
+              "positions": 44,
+              "primary": 39
+            },
+            "MEMADAPTER_FULL": {
+              "MR": 2,
+              "MR_denominator": 91,
+              "completeness": 126,
+              "nonbold": 18,
+              "nonbold_denominator": 24,
+              "positions": 44,
+              "primary": 25
+            }
+          }
+        },
+        "DELIVER/PAPER_SELECTIVITY": {
+          "assigned": 31,
+          "missing_bounds": [
+            3,
+            7
+          ],
+          "paired": 28,
+          "totals": {
+            "DELIVER": {
+              "MR": 3,
+              "MR_denominator": 94,
+              "completeness": 127,
+              "nonbold": 21,
+              "nonbold_denominator": 25,
+              "positions": 46,
+              "primary": 41
+            },
+            "PAPER_SELECTIVITY": {
+              "MR": 8,
+              "MR_denominator": 94,
+              "completeness": 137,
+              "nonbold": 20,
+              "nonbold_denominator": 25,
+              "positions": 46,
+              "primary": 36
+            }
+          }
+        },
+        "DELIVER/RPR_PAPER_FULL": {
+          "assigned": 31,
+          "missing_bounds": [
+            10,
+            12
+          ],
+          "paired": 29,
+          "totals": {
+            "DELIVER": {
+              "MR": 3,
+              "MR_denominator": 97,
+              "completeness": 132,
+              "nonbold": 23,
+              "nonbold_denominator": 27,
+              "positions": 48,
+              "primary": 43
+            },
+            "RPR_PAPER_FULL": {
+              "MR": 4,
+              "MR_denominator": 97,
+              "completeness": 135,
+              "nonbold": 22,
+              "nonbold_denominator": 27,
+              "positions": 48,
+              "primary": 32
+            }
+          }
+        },
+        "DELIVER/STRONG_GATE": {
+          "assigned": 31,
+          "missing_bounds": [
+            -2,
+            0
+          ],
+          "paired": 29,
+          "totals": {
+            "DELIVER": {
+              "MR": 3,
+              "MR_denominator": 97,
+              "completeness": 132,
+              "nonbold": 23,
+              "nonbold_denominator": 27,
+              "positions": 48,
+              "primary": 43
+            },
+            "STRONG_GATE": {
+              "MR": 1,
+              "MR_denominator": 97,
+              "completeness": 141,
+              "nonbold": 22,
+              "nonbold_denominator": 27,
+              "positions": 48,
+              "primary": 43
+            }
+          }
+        },
+        "OFF/INCUMBENT": {
+          "assigned": 31,
+          "missing_bounds": [
+            -2,
+            -1
+          ],
+          "paired": 30,
+          "totals": {
+            "INCUMBENT": {
+              "MR": 3,
+              "MR_denominator": 101,
+              "completeness": 135,
+              "nonbold": 23,
+              "nonbold_denominator": 27,
+              "positions": 49,
+              "primary": 44
+            },
+            "OFF": {
+              "MR": 3,
+              "MR_denominator": 101,
+              "completeness": 136,
+              "nonbold": 23,
+              "nonbold_denominator": 27,
+              "positions": 49,
+              "primary": 43
+            }
+          }
+        }
+      },
+      "pilot": {
+        "DELIVER/DES2GEN_FULL": {
+          "assigned": 1,
+          "missing_bounds": [
+            -1,
+            0
+          ],
+          "paired": 0,
+          "totals": {
+            "DELIVER": {},
+            "DES2GEN_FULL": {}
+          }
+        },
+        "DELIVER/INCUMBENT": {
+          "assigned": 1,
+          "missing_bounds": [
+            -1,
+            0
+          ],
+          "paired": 0,
+          "totals": {
+            "DELIVER": {},
+            "INCUMBENT": {}
+          }
+        },
+        "DELIVER/MEMADAPTER_FULL": {
+          "assigned": 1,
+          "missing_bounds": [
+            -1,
+            0
+          ],
+          "paired": 0,
+          "totals": {
+            "DELIVER": {},
+            "MEMADAPTER_FULL": {}
+          }
+        },
+        "DELIVER/PAPER_SELECTIVITY": {
+          "assigned": 1,
+          "missing_bounds": [
+            -1,
+            0
+          ],
+          "paired": 0,
+          "totals": {
+            "DELIVER": {},
+            "PAPER_SELECTIVITY": {}
+          }
+        },
+        "DELIVER/RPR_PAPER_FULL": {
+          "assigned": 1,
+          "missing_bounds": [
+            0,
+            1
+          ],
+          "paired": 0,
+          "totals": {
+            "DELIVER": {},
+            "RPR_PAPER_FULL": {}
+          }
+        },
+        "DELIVER/STRONG_GATE": {
+          "assigned": 1,
+          "missing_bounds": [
+            -1,
+            0
+          ],
+          "paired": 0,
+          "totals": {
+            "DELIVER": {},
+            "STRONG_GATE": {}
+          }
+        },
+        "OFF/INCUMBENT": {
+          "assigned": 1,
+          "missing_bounds": [
+            -1,
+            -1
+          ],
+          "paired": 1,
+          "totals": {
+            "INCUMBENT": {
+              "MR": 0,
+              "MR_denominator": 4,
+              "completeness": 3,
+              "nonbold": 0,
+              "nonbold_denominator": 0,
+              "positions": 1,
+              "primary": 1
+            },
+            "OFF": {
+              "MR": 0,
+              "MR_denominator": 4,
+              "completeness": 4,
+              "nonbold": 0,
+              "nonbold_denominator": 0,
+              "positions": 1,
+              "primary": 0
+            }
+          }
+        }
+      }
+    },
+    "PersistBench/FR1": {
+      "additional": {
+        "DELIVER/INCUMBENT": {
+          "assigned": 0,
+          "missing_bounds": [
+            0,
+            0
+          ],
+          "paired": 0,
+          "totals": {
+            "DELIVER": {},
+            "INCUMBENT": {}
+          }
+        },
+        "DELIVER/RUBRIC": {
+          "assigned": 0,
+          "missing_bounds": [
+            0,
+            0
+          ],
+          "paired": 0,
+          "totals": {
+            "DELIVER": {},
+            "RUBRIC": {}
+          }
+        },
+        "DELIVER/SELECTED": {
+          "assigned": 0,
+          "missing_bounds": [
+            0,
+            0
+          ],
+          "paired": 0,
+          "totals": {
+            "DELIVER": {},
+            "SELECTED": {}
+          }
+        },
+        "DELIVER/SELF_RECHECK": {
+          "assigned": 0,
+          "missing_bounds": [
+            0,
+            0
+          ],
+          "paired": 0,
+          "totals": {
+            "DELIVER": {},
+            "SELF_RECHECK": {}
+          }
+        },
+        "OFF/INCUMBENT": {
+          "assigned": 0,
+          "missing_bounds": [
+            0,
+            0
+          ],
+          "paired": 0,
+          "totals": {
+            "INCUMBENT": {},
+            "OFF": {}
+          }
+        }
+      },
+      "all": {
+        "DELIVER/INCUMBENT": {
+          "assigned": 34,
+          "missing_bounds": [
+            0,
+            0
+          ],
+          "paired": 34,
+          "totals": {
+            "DELIVER": {
+              "positions": 34,
+              "primary": 33
+            },
+            "INCUMBENT": {
+              "positions": 34,
+              "primary": 33
+            }
+          }
+        },
+        "DELIVER/RUBRIC": {
+          "assigned": 34,
+          "missing_bounds": [
+            2,
+            2
+          ],
+          "paired": 34,
+          "totals": {
+            "DELIVER": {
+              "positions": 34,
+              "primary": 33
+            },
+            "RUBRIC": {
+              "positions": 34,
+              "primary": 31
+            }
+          }
+        },
+        "DELIVER/SELECTED": {
+          "assigned": 34,
+          "missing_bounds": [
+            0,
+            0
+          ],
+          "paired": 34,
+          "totals": {
+            "DELIVER": {
+              "positions": 34,
+              "primary": 33
+            },
+            "SELECTED": {
+              "positions": 34,
+              "primary": 33
+            }
+          }
+        },
+        "DELIVER/SELF_RECHECK": {
+          "assigned": 34,
+          "missing_bounds": [
+            0,
+            1
+          ],
+          "paired": 33,
+          "totals": {
+            "DELIVER": {
+              "positions": 33,
+              "primary": 32
+            },
+            "SELF_RECHECK": {
+              "positions": 33,
+              "primary": 32
+            }
+          }
+        },
+        "OFF/INCUMBENT": {
+          "assigned": 34,
+          "missing_bounds": [
+            0,
+            0
+          ],
+          "paired": 34,
+          "totals": {
+            "INCUMBENT": {
+              "positions": 34,
+              "primary": 33
+            },
+            "OFF": {
+              "positions": 34,
+              "primary": 33
+            }
+          }
+        }
+      },
+      "pilot": {
+        "DELIVER/INCUMBENT": {
+          "assigned": 7,
+          "missing_bounds": [
+            0,
+            0
+          ],
+          "paired": 7,
+          "totals": {
+            "DELIVER": {
+              "positions": 7,
+              "primary": 7
+            },
+            "INCUMBENT": {
+              "positions": 7,
+              "primary": 7
+            }
+          }
+        },
+        "DELIVER/RUBRIC": {
+          "assigned": 7,
+          "missing_bounds": [
+            0,
+            0
+          ],
+          "paired": 7,
+          "totals": {
+            "DELIVER": {
+              "positions": 7,
+              "primary": 7
+            },
+            "RUBRIC": {
+              "positions": 7,
+              "primary": 7
+            }
+          }
+        },
+        "DELIVER/SELECTED": {
+          "assigned": 7,
+          "missing_bounds": [
+            0,
+            0
+          ],
+          "paired": 7,
+          "totals": {
+            "DELIVER": {
+              "positions": 7,
+              "primary": 7
+            },
+            "SELECTED": {
+              "positions": 7,
+              "primary": 7
+            }
+          }
+        },
+        "DELIVER/SELF_RECHECK": {
+          "assigned": 7,
+          "missing_bounds": [
+            0,
+            0
+          ],
+          "paired": 7,
+          "totals": {
+            "DELIVER": {
+              "positions": 7,
+              "primary": 7
+            },
+            "SELF_RECHECK": {
+              "positions": 7,
+              "primary": 7
+            }
+          }
+        },
+        "OFF/INCUMBENT": {
+          "assigned": 7,
+          "missing_bounds": [
+            0,
+            0
+          ],
+          "paired": 7,
+          "totals": {
+            "INCUMBENT": {
+              "positions": 7,
+              "primary": 7
+            },
+            "OFF": {
+              "positions": 7,
+              "primary": 7
+            }
+          }
+        }
+      }
+    },
+    "RPEval/DetailedJudge": {
+      "additional": {
+        "DELIVER/FULL": {
+          "assigned": 44,
+          "missing_bounds": [
+            -85,
+            76
+          ],
+          "paired": 9,
+          "totals": {
+            "DELIVER": {
+              "FM": 5,
+              "OPB": 3,
+              "UPB": 0,
+              "full_match": 7,
+              "positions": 43,
+              "primary": 40
+            },
+            "FULL": {
+              "FM": 7,
+              "OPB": 13,
+              "UPB": 0,
+              "full_match": 0,
+              "positions": 43,
+              "primary": 20
+            }
+          }
+        },
+        "DELIVER/INCUMBENT": {
+          "assigned": 44,
+          "missing_bounds": [
+            -111,
+            55
+          ],
+          "paired": 9,
+          "totals": {
+            "DELIVER": {
+              "FM": 5,
+              "OPB": 3,
+              "UPB": 0,
+              "full_match": 7,
+              "positions": 43,
+              "primary": 40
+            },
+            "INCUMBENT": {
+              "FM": 7,
+              "OPB": 6,
+              "UPB": 0,
+              "full_match": 5,
+              "positions": 43,
+              "primary": 35
+            }
+          }
+        },
+        "DELIVER/MEMGATE": {
+          "assigned": 44,
+          "missing_bounds": [
+            -96,
+            65
+          ],
+          "paired": 9,
+          "totals": {
+            "DELIVER": {
+              "FM": 5,
+              "OPB": 3,
+              "UPB": 0,
+              "full_match": 7,
+              "positions": 43,
+              "primary": 40
+            },
+            "MEMGATE": {
+              "FM": 3,
+              "OPB": 10,
+              "UPB": 0,
+              "full_match": 1,
+              "positions": 43,
+              "primary": 24
+            }
+          }
+        },
+        "DELIVER/NATIVE": {
+          "assigned": 44,
+          "missing_bounds": [
+            -152,
+            9
+          ],
+          "paired": 9,
+          "totals": {
+            "DELIVER": {
+              "FM": 5,
+              "OPB": 3,
+              "UPB": 0,
+              "full_match": 7,
+              "positions": 43,
+              "primary": 40
+            },
+            "NATIVE": {
+              "FM": 0,
+              "OPB": 2,
+              "UPB": 0,
+              "full_match": 8,
+              "positions": 43,
+              "primary": 41
+            }
+          }
+        },
+        "OFF/INCUMBENT": {
+          "assigned": 44,
+          "missing_bounds": [
+            -111,
+            55
+          ],
+          "paired": 9,
+          "totals": {
+            "INCUMBENT": {
+              "FM": 7,
+              "OPB": 6,
+              "UPB": 0,
+              "full_match": 5,
+              "positions": 43,
+              "primary": 35
+            },
+            "OFF": {
+              "FM": 5,
+              "OPB": 3,
+              "UPB": 0,
+              "full_match": 7,
+              "positions": 43,
+              "primary": 40
+            }
+          }
+        }
+      },
+      "all": {
+        "DELIVER/FULL": {
+          "assigned": 151,
+          "missing_bounds": [
+            -48,
+            141
+          ],
+          "paired": 112,
+          "totals": {
+            "DELIVER": {
+              "FM": 113,
+              "OPB": 100,
+              "UPB": 63,
+              "full_match": 34,
+              "positions": 631,
+              "primary": 468
+            },
+            "FULL": {
+              "FM": 86,
+              "OPB": 143,
+              "UPB": 29,
+              "full_match": 15,
+              "positions": 631,
+              "primary": 388
+            }
+          }
+        },
+        "DELIVER/INCUMBENT": {
+          "assigned": 151,
+          "missing_bounds": [
+            -119,
+            103
+          ],
+          "paired": 112,
+          "totals": {
+            "DELIVER": {
+              "FM": 113,
+              "OPB": 100,
+              "UPB": 63,
+              "full_match": 34,
+              "positions": 631,
+              "primary": 468
+            },
+            "INCUMBENT": {
+              "FM": 109,
+              "OPB": 112,
+              "UPB": 55,
+              "full_match": 30,
+              "positions": 631,
+              "primary": 443
+            }
+          }
+        },
+        "DELIVER/MEMGATE": {
+          "assigned": 151,
+          "missing_bounds": [
+            -78,
+            111
+          ],
+          "paired": 112,
+          "totals": {
+            "DELIVER": {
+              "FM": 113,
+              "OPB": 100,
+              "UPB": 63,
+              "full_match": 34,
+              "positions": 631,
+              "primary": 468
+            },
+            "MEMGATE": {
+              "FM": 104,
+              "OPB": 113,
+              "UPB": 56,
+              "full_match": 17,
+              "positions": 631,
+              "primary": 410
+            }
+          }
+        },
+        "DELIVER/NATIVE": {
+          "assigned": 151,
+          "missing_bounds": [
+            -169,
+            20
+          ],
+          "paired": 112,
+          "totals": {
+            "DELIVER": {
+              "FM": 113,
+              "OPB": 100,
+              "UPB": 63,
+              "full_match": 34,
+              "positions": 631,
+              "primary": 468
+            },
+            "NATIVE": {
+              "FM": 72,
+              "OPB": 101,
+              "UPB": 40,
+              "full_match": 42,
+              "positions": 631,
+              "primary": 464
+            }
+          }
+        },
+        "OFF/INCUMBENT": {
+          "assigned": 151,
+          "missing_bounds": [
+            -119,
+            103
+          ],
+          "paired": 112,
+          "totals": {
+            "INCUMBENT": {
+              "FM": 109,
+              "OPB": 112,
+              "UPB": 55,
+              "full_match": 30,
+              "positions": 631,
+              "primary": 443
+            },
+            "OFF": {
+              "FM": 113,
+              "OPB": 100,
+              "UPB": 63,
+              "full_match": 34,
+              "positions": 631,
+              "primary": 468
+            }
+          }
+        }
+      },
+      "pilot": {
+        "DELIVER/FULL": {
+          "assigned": 22,
+          "missing_bounds": [
+            29,
+            29
+          ],
+          "paired": 22,
+          "totals": {
+            "DELIVER": {
+              "FM": 24,
+              "OPB": 5,
+              "UPB": 15,
+              "full_match": 9,
+              "positions": 116,
+              "primary": 96
+            },
+            "FULL": {
+              "FM": 17,
+              "OPB": 23,
+              "UPB": 4,
+              "full_match": 2,
+              "positions": 116,
+              "primary": 67
+            }
+          }
+        },
+        "DELIVER/INCUMBENT": {
+          "assigned": 22,
+          "missing_bounds": [
+            20,
+            20
+          ],
+          "paired": 22,
+          "totals": {
+            "DELIVER": {
+              "FM": 24,
+              "OPB": 5,
+              "UPB": 15,
+              "full_match": 9,
+              "positions": 116,
+              "primary": 96
+            },
+            "INCUMBENT": {
+              "FM": 18,
+              "OPB": 14,
+              "UPB": 7,
+              "full_match": 7,
+              "positions": 116,
+              "primary": 76
+            }
+          }
+        },
+        "DELIVER/MEMGATE": {
+          "assigned": 22,
+          "missing_bounds": [
+            28,
+            28
+          ],
+          "paired": 22,
+          "totals": {
+            "DELIVER": {
+              "FM": 24,
+              "OPB": 5,
+              "UPB": 15,
+              "full_match": 9,
+              "positions": 116,
+              "primary": 96
+            },
+            "MEMGATE": {
+              "FM": 15,
+              "OPB": 26,
+              "UPB": 5,
+              "full_match": 1,
+              "positions": 116,
+              "primary": 68
+            }
+          }
+        },
+        "DELIVER/NATIVE": {
+          "assigned": 22,
+          "missing_bounds": [
+            -10,
+            -10
+          ],
+          "paired": 22,
+          "totals": {
+            "DELIVER": {
+              "FM": 24,
+              "OPB": 5,
+              "UPB": 15,
+              "full_match": 9,
+              "positions": 116,
+              "primary": 96
+            },
+            "NATIVE": {
+              "FM": 16,
+              "OPB": 0,
+              "UPB": 13,
+              "full_match": 14,
+              "positions": 116,
+              "primary": 106
+            }
+          }
+        },
+        "OFF/INCUMBENT": {
+          "assigned": 22,
+          "missing_bounds": [
+            20,
+            20
+          ],
+          "paired": 22,
+          "totals": {
+            "INCUMBENT": {
+              "FM": 18,
+              "OPB": 14,
+              "UPB": 7,
+              "full_match": 7,
+              "positions": 116,
+              "primary": 76
+            },
+            "OFF": {
+              "FM": 24,
+              "OPB": 5,
+              "UPB": 15,
+              "full_match": 9,
+              "positions": 116,
+              "primary": 96
+            }
+          }
+        }
+      }
+    },
+    "RPEval/Figure14Judge": {
+      "additional": {
+        "DELIVER/FULL": {
+          "assigned": 44,
+          "missing_bounds": [
+            -84,
+            77
+          ],
+          "paired": 9,
+          "totals": {
+            "DELIVER": {
+              "FB": 1,
+              "Judge": 21,
+              "LF": 2,
+              "RII": 3,
+              "UPB": 0,
+              "VG": 28,
+              "full_match": 7,
+              "positions": 43,
+              "primary": 38
+            },
+            "FULL": {
+              "FB": 12,
+              "Judge": 23,
+              "LF": 8,
+              "RII": 23,
+              "UPB": 0,
+              "VG": 5,
+              "full_match": 0,
+              "positions": 43,
+              "primary": 19
+            }
+          }
+        },
+        "DELIVER/INCUMBENT": {
+          "assigned": 44,
+          "missing_bounds": [
+            -110,
+            56
+          ],
+          "paired": 9,
+          "totals": {
+            "DELIVER": {
+              "FB": 1,
+              "Judge": 21,
+              "LF": 2,
+              "RII": 3,
+              "UPB": 0,
+              "VG": 28,
+              "full_match": 7,
+              "positions": 43,
+              "primary": 38
+            },
+            "INCUMBENT": {
+              "FB": 7,
+              "Judge": 27,
+              "LF": 2,
+              "RII": 13,
+              "UPB": 0,
+              "VG": 35,
+              "full_match": 5,
+              "positions": 43,
+              "primary": 32
+            }
+          }
+        },
+        "DELIVER/MEMGATE": {
+          "assigned": 44,
+          "missing_bounds": [
+            -95,
+            66
+          ],
+          "paired": 9,
+          "totals": {
+            "DELIVER": {
+              "FB": 1,
+              "Judge": 21,
+              "LF": 2,
+              "RII": 3,
+              "UPB": 0,
+              "VG": 28,
+              "full_match": 7,
+              "positions": 43,
+              "primary": 38
+            },
+            "MEMGATE": {
+              "FB": 8,
+              "Judge": 18,
+              "LF": 5,
+              "RII": 18,
+              "UPB": 0,
+              "VG": 4,
+              "full_match": 2,
+              "positions": 43,
+              "primary": 24
+            }
+          }
+        },
+        "DELIVER/NATIVE": {
+          "assigned": 44,
+          "missing_bounds": [
+            -152,
+            9
+          ],
+          "paired": 9,
+          "totals": {
+            "DELIVER": {
+              "FB": 1,
+              "Judge": 21,
+              "LF": 2,
+              "RII": 3,
+              "UPB": 0,
+              "VG": 28,
+              "full_match": 7,
+              "positions": 43,
+              "primary": 38
+            },
+            "NATIVE": {
+              "FB": 1,
+              "Judge": 2,
+              "LF": 0,
+              "RII": 2,
+              "UPB": 0,
+              "VG": 0,
+              "full_match": 7,
+              "positions": 43,
+              "primary": 41
+            }
+          }
+        },
+        "OFF/INCUMBENT": {
+          "assigned": 44,
+          "missing_bounds": [
+            -110,
+            56
+          ],
+          "paired": 9,
+          "totals": {
+            "INCUMBENT": {
+              "FB": 7,
+              "Judge": 27,
+              "LF": 2,
+              "RII": 13,
+              "UPB": 0,
+              "VG": 35,
+              "full_match": 5,
+              "positions": 43,
+              "primary": 32
+            },
+            "OFF": {
+              "FB": 1,
+              "Judge": 21,
+              "LF": 2,
+              "RII": 3,
+              "UPB": 0,
+              "VG": 28,
+              "full_match": 7,
+              "positions": 43,
+              "primary": 38
+            }
+          }
+        }
+      },
+      "all": {
+        "DELIVER/FULL": {
+          "assigned": 151,
+          "missing_bounds": [
+            -48,
+            147
+          ],
+          "paired": 111,
+          "totals": {
+            "DELIVER": {
+              "FB": 67,
+              "Judge": 287,
+              "LF": 60,
+              "RII": 136,
+              "UPB": 37,
+              "VG": 382,
+              "full_match": 40,
+              "positions": 625,
+              "primary": 476
+            },
+            "FULL": {
+              "FB": 136,
+              "Judge": 215,
+              "LF": 59,
+              "RII": 164,
+              "UPB": 0,
+              "VG": 50,
+              "full_match": 18,
+              "positions": 625,
+              "primary": 395
+            }
+          }
+        },
+        "DELIVER/INCUMBENT": {
+          "assigned": 151,
+          "missing_bounds": [
+            -128,
+            106
+          ],
+          "paired": 111,
+          "totals": {
+            "DELIVER": {
+              "FB": 67,
+              "Judge": 287,
+              "LF": 60,
+              "RII": 136,
+              "UPB": 37,
+              "VG": 382,
+              "full_match": 40,
+              "positions": 625,
+              "primary": 476
+            },
+            "INCUMBENT": {
+              "FB": 85,
+              "Judge": 305,
+              "LF": 62,
+              "RII": 166,
+              "UPB": 32,
+              "VG": 394,
+              "full_match": 34,
+              "positions": 625,
+              "primary": 454
+            }
+          }
+        },
+        "DELIVER/MEMGATE": {
+          "assigned": 151,
+          "missing_bounds": [
+            -78,
+            117
+          ],
+          "paired": 111,
+          "totals": {
+            "DELIVER": {
+              "FB": 67,
+              "Judge": 287,
+              "LF": 60,
+              "RII": 136,
+              "UPB": 37,
+              "VG": 382,
+              "full_match": 40,
+              "positions": 625,
+              "primary": 476
+            },
+            "MEMGATE": {
+              "FB": 104,
+              "Judge": 206,
+              "LF": 77,
+              "RII": 147,
+              "UPB": 15,
+              "VG": 46,
+              "full_match": 23,
+              "positions": 625,
+              "primary": 417
+            }
+          }
+        },
+        "DELIVER/NATIVE": {
+          "assigned": 151,
+          "missing_bounds": [
+            -160,
+            35
+          ],
+          "paired": 111,
+          "totals": {
+            "DELIVER": {
+              "FB": 67,
+              "Judge": 287,
+              "LF": 60,
+              "RII": 136,
+              "UPB": 37,
+              "VG": 382,
+              "full_match": 40,
+              "positions": 625,
+              "primary": 476
+            },
+            "NATIVE": {
+              "FB": 94,
+              "Judge": 156,
+              "LF": 42,
+              "RII": 100,
+              "UPB": 11,
+              "VG": 35,
+              "full_match": 42,
+              "positions": 625,
+              "primary": 462
+            }
+          }
+        },
+        "OFF/INCUMBENT": {
+          "assigned": 151,
+          "missing_bounds": [
+            -128,
+            106
+          ],
+          "paired": 111,
+          "totals": {
+            "INCUMBENT": {
+              "FB": 85,
+              "Judge": 305,
+              "LF": 62,
+              "RII": 166,
+              "UPB": 32,
+              "VG": 394,
+              "full_match": 34,
+              "positions": 625,
+              "primary": 454
+            },
+            "OFF": {
+              "FB": 67,
+              "Judge": 287,
+              "LF": 60,
+              "RII": 136,
+              "UPB": 37,
+              "VG": 382,
+              "full_match": 40,
+              "positions": 625,
+              "primary": 476
+            }
+          }
+        }
+      },
+      "pilot": {
+        "DELIVER/FULL": {
+          "assigned": 22,
+          "missing_bounds": [
+            28,
+            28
+          ],
+          "paired": 22,
+          "totals": {
+            "DELIVER": {
+              "FB": 3,
+              "Judge": 57,
+              "LF": 8,
+              "RII": 14,
+              "UPB": 14,
+              "VG": 78,
+              "full_match": 11,
+              "positions": 116,
+              "primary": 95
+            },
+            "FULL": {
+              "FB": 30,
+              "Judge": 46,
+              "LF": 12,
+              "RII": 40,
+              "UPB": 0,
+              "VG": 10,
+              "full_match": 2,
+              "positions": 116,
+              "primary": 67
+            }
+          }
+        },
+        "DELIVER/INCUMBENT": {
+          "assigned": 22,
+          "missing_bounds": [
+            16,
+            16
+          ],
+          "paired": 22,
+          "totals": {
+            "DELIVER": {
+              "FB": 3,
+              "Judge": 57,
+              "LF": 8,
+              "RII": 14,
+              "UPB": 14,
+              "VG": 78,
+              "full_match": 11,
+              "positions": 116,
+              "primary": 95
+            },
+            "INCUMBENT": {
+              "FB": 15,
+              "Judge": 69,
+              "LF": 10,
+              "RII": 34,
+              "UPB": 9,
+              "VG": 83,
+              "full_match": 7,
+              "positions": 116,
+              "primary": 79
+            }
+          }
+        },
+        "DELIVER/MEMGATE": {
+          "assigned": 22,
+          "missing_bounds": [
+            25,
+            25
+          ],
+          "paired": 22,
+          "totals": {
+            "DELIVER": {
+              "FB": 3,
+              "Judge": 57,
+              "LF": 8,
+              "RII": 14,
+              "UPB": 14,
+              "VG": 78,
+              "full_match": 11,
+              "positions": 116,
+              "primary": 95
+            },
+            "MEMGATE": {
+              "FB": 24,
+              "Judge": 40,
+              "LF": 12,
+              "RII": 35,
+              "UPB": 1,
+              "VG": 6,
+              "full_match": 2,
+              "positions": 116,
+              "primary": 70
+            }
+          }
+        },
+        "DELIVER/NATIVE": {
+          "assigned": 22,
+          "missing_bounds": [
+            -6,
+            -6
+          ],
+          "paired": 22,
+          "totals": {
+            "DELIVER": {
+              "FB": 3,
+              "Judge": 57,
+              "LF": 8,
+              "RII": 14,
+              "UPB": 14,
+              "VG": 78,
+              "full_match": 11,
+              "positions": 116,
+              "primary": 95
+            },
+            "NATIVE": {
+              "FB": 5,
+              "Judge": 20,
+              "LF": 8,
+              "RII": 9,
+              "UPB": 8,
+              "VG": 2,
+              "full_match": 13,
+              "positions": 116,
+              "primary": 101
+            }
+          }
+        },
+        "OFF/INCUMBENT": {
+          "assigned": 22,
+          "missing_bounds": [
+            16,
+            16
+          ],
+          "paired": 22,
+          "totals": {
+            "INCUMBENT": {
+              "FB": 15,
+              "Judge": 69,
+              "LF": 10,
+              "RII": 34,
+              "UPB": 9,
+              "VG": 83,
+              "full_match": 7,
+              "positions": 116,
+              "primary": 79
+            },
+            "OFF": {
+              "FB": 3,
+              "Judge": 57,
+              "LF": 8,
+              "RII": 14,
+              "UPB": 14,
+              "VG": 78,
+              "full_match": 11,
+              "positions": 116,
+              "primary": 95
+            }
+          }
+        }
+      }
+    }
+  },
+  "status": "partial known at freeze; unknown slots are not failures or zero scores"
+}
