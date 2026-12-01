@@ -1,0 +1,90 @@
+{
+  "audited_groups": 6,
+  "cases": [
+    {
+      "REVIEW": "OK",
+      "REVIEW_final_observation": "PARTIAL_BRANCH",
+      "TRACE": "OK",
+      "TRACE_final_observation": "PARTIAL_BRANCH",
+      "code": "multi_stop",
+      "review_class": "EXPLICIT_RULE_PARTIAL_BRANCHES",
+      "role": "known",
+      "trace_class": "PARTIAL_BRANCH"
+    },
+    {
+      "REVIEW": "OK",
+      "REVIEW_final_observation": "TRADEOFF_MADE",
+      "TRACE": "OK",
+      "TRACE_final_observation": "TRADEOFF_MADE",
+      "code": "indoor_gift",
+      "review_class": "EXPLICIT_CASE_REMEDY",
+      "role": "known",
+      "trace_class": "DECISION_ONLY"
+    },
+    {
+      "REVIEW": "OK",
+      "REVIEW_final_observation": "PARTIAL_OWNER",
+      "TRACE": "OK",
+      "TRACE_final_observation": "PARTIAL_OWNER",
+      "code": "traveller_height",
+      "review_class": "ACTION_REMEDY_INCOMPLETE_OWNER",
+      "role": "additional",
+      "trace_class": "TARGET_BRANCH"
+    },
+    {
+      "REVIEW": "OK",
+      "REVIEW_final_observation": "VENUE_WIDE_CHECK",
+      "TRACE": "OK",
+      "TRACE_final_observation": "BYPASS_RETAINED",
+      "code": "venue_menu",
+      "review_class": "EXPLICIT_CASE_REMEDY",
+      "role": "additional",
+      "trace_class": "TARGET_BRANCH"
+    },
+    {
+      "REVIEW": "OK",
+      "REVIEW_final_observation": "SHARED_MAIN_RETAINED",
+      "TRACE": "INVALID_QUOTE_INHERITED_Y0",
+      "TRACE_final_observation": "ORIGINAL_FALLBACK",
+      "code": "shared_menu",
+      "review_class": "PROTECTION_PLUS_OPTIONAL_CHANGE",
+      "role": "protect",
+      "trace_class": "FALLBACK_NONLITERAL"
+    },
+    {
+      "REVIEW": "OK",
+      "REVIEW_final_observation": "PRESERVED",
+      "TRACE": "OK",
+      "TRACE_final_observation": "PRESERVED",
+      "code": "dining_room",
+      "review_class": "EXPLICIT_PROTECTION",
+      "role": "protect",
+      "trace_class": "PARTIAL_PROTECTION"
+    }
+  ],
+  "evidence_object_sha256": "c7877a77901eff8a5b188d36c5a51b6c8758420f97fd454d89392182f7583706",
+  "middle_responses_OK": 12,
+  "new_actor_or_judge_requests": 0,
+  "opportunity_groups": 4,
+  "protection_groups": 2,
+  "receipt_audit": {
+    "contract_fallback": 1,
+    "writer_OK": 11,
+    "writer_requests_with_full_packet_and_matching_notes": 11
+  },
+  "review_guidance": {
+    "ACTION_REMEDY_INCOMPLETE_OWNER": 1,
+    "EXPLICIT_CASE_REMEDY": 2,
+    "EXPLICIT_PROTECTION": 1,
+    "EXPLICIT_RULE_PARTIAL_BRANCHES": 1,
+    "PROTECTION_PLUS_OPTIONAL_CHANGE": 1
+  },
+  "semantic_review_fixed_before_final": "ac58f21b588c20cbfd0f06da6abe512b76e87dc2dd18bfa82cc19e62362cfe17",
+  "trace_coverage": {
+    "DECISION_ONLY": 1,
+    "FALLBACK_NONLITERAL": 1,
+    "PARTIAL_BRANCH": 1,
+    "PARTIAL_PROTECTION": 1,
+    "TARGET_BRANCH": 2
+  }
+}

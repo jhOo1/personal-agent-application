@@ -994,7 +994,14 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     breadth = [measures["RPEval/" + t]["old_league_empty_all_A/pooled"]["common_totals"] for t in ("DetailedJudge", "Figure14Judge")]
     points = ["/".join(str(x[a]["match"]) for x in breadth) for a in ("INCUMBENT", "DIRECT")]
     require(f"scored {points[0]} and {points[1]} on {breadth[0]['DIRECT']['positions']} positions" in paper, True, "empty all A source gap")
-    return 114 + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    trace = json.loads((root / "b2_execution_trace_replanning_v1/PRIMARY.json").read_text())
+    cells = [trace["domains"]["RPEval/" + t]["deployed"]["all"]["common_four"] for t in ("DetailedJudge", "Figure14Judge")]
+    contrasts = ["/".join(str(c["totals"][arm]["primary"]) for c in cells) for arm in ("Y0", "REVIEW", "TRACE")]
+    require(f"scored {contrasts[0]}, {contrasts[1]} and {contrasts[2]} under Detailed/Figure~14" in paper, True, "replanning scores on identical tasks")
+    require(all(v["full_match"] == 0 for c in cells for v in c["totals"].values()) and "No answer matched all positions" in paper, True, "replanning whole-task Match")
+    reg = trace["registration"]
+    require(f"On {reg['enrolled_tasks']} development tasks from {reg['enrolled_groups']} source groups" in paper, True, "selected replanning population")
+    return 117 + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":
