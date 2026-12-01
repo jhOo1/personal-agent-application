@@ -857,7 +857,20 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     phrases.append("An equal-size pool adding two Selectivity draws instead has no corroborated gain.")
     for phrase in phrases:
         require(phrase in paper, True, phrase)
-    return 76 + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    wide_report = (root / "admission_rp_reference_v1/READOUT.md").read_text()
+    wide_section = wide_report.split("| Frozen answer path", 1)[1].split("Compared with RP", 1)[0]
+    wide_names = {
+        "Admission + concise B2": "IPE admission, concise B2 on nonempty open packets, native recovery",
+        "Native IPE-C / Fig.~17": "Native IPE-C / Figure 17",
+        "RP-Reasoner (recon.)": "RP-Reasoner reconstruction",
+        "MemGate + shared Actor": "Released MemGate selector with project Actor",
+        "Full-history Fig.~17": "Full-history Figure 17",
+    }
+    public_wide = {row[0]: row[1:4] for row in markdown_rows(wide_section) if row[0] in wide_names.values()}
+    actual_wide = {wide_names[row[0]]: row[1:] for row in latex_rows(paper, "wide_admission")}
+    require(actual_wide.keys(), set(wide_names.values()), "wide panel coverage")
+    require(actual_wide, public_wide, "wide panel paired scores")
+    return 76 + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":

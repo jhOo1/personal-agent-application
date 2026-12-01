@@ -118,6 +118,8 @@ A later 178-task comparison fixes the same activation rule and varies the final 
 
 The open-history generation screen used disjoint development source groups after training. All three candidate settings scored on the same 10 open tasks and 58 positions in the promotion fold. Figure~17, optional raw history, optional history with predicted intents, and the reflective shared-basis instruction scored 35, 36, 35, and 32 under Detailed and 34, 32, 31, and 32 under Figure~14. No candidate gained on two or more source groups without a regression across the two scoring tracks. We retained Figure~17 and left all 35 further held-development tasks unused. Nine of the 10 open promotion tasks contain an author C label, so this screen provides little evidence about other open tasks.
 
+We also tested how much a nine-task pilot can establish. Two nine-task batches reversed the ranking of the same two generation strategies. On the broader admitted-writer development comparison (Appendix~\ref{app:wide}), most of the advantage over the reconstructed RP-Reasoner came from tasks where all history should be ignored. A much smaller advantage on C-bearing tasks coexisted with higher underuse severity.
+
 Additional RPEval comparisons and transfer controls are in Appendix~\ref{app:rpe}.
 
 \subsection{PersistBench improves under adapted scoring}
@@ -306,6 +308,32 @@ A Spanish travel-app task illustrates why a full-history win cannot identify a b
 
 \paragraph{Does a selector transfer across benchmarks?}
 On 12 exposed RPEval tasks where IPE-C already enabled history, we compared full history, the top $k$ sources by RP policy, and the frozen PersistBench selector under the same RP Actor. Here $k$ is the transferred selector's output size. Two empty selections reused the incumbent; ten proper subsets yielded four tasks where the two subset methods exposed different sources. The transfer retained eight of nine supporting preferences versus six under count-matched RP; both retained all eight decision-driving sources. Full, count-matched RP, and transfer matched 43, 44, and 43 of 75 positions on the first draw and 40, 42, and 40 of 75 on the second. In the Xi'an family outing, transfer replaced a night-activity preference with an outdoor preference. The count-matched answer already suggested parks. Better source coverage did not yield a measurable answer advantage on this panel.
+
+\subsection{A wider development comparison}
+\label{app:wide}
+
+The fixed inventory contains 260 previously exposed tasks. We used 151 RPEval tasks from 35 conservative source groups, 31 BenchPreS letters from eight profiles and 34 distinct PersistBench roots for development. The remaining 44 tasks come from separate sources reserved for a later within-project check. On RPEval, an IPE estimate first controls history admission. Closed admission uses the task-only specialist. Open admission uses a generalist writer with routed evidence; a valid empty evidence packet recovers the original history-enabled specialist. The 151 assignments used those three paths 77, 67 and seven times. We analyzed the exact archived responses, including their original delivery failures, and graded the reconstructed RP answers under the same two Qwen templates. Table~\ref{tab:wide_admission} reports the common intersection.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrr}
+\toprule
+Answer path & Detailed & Fig.~14 & Exact D. \\
+\midrule
+Admission + concise B2 & 656 & 671 & 77 \\
+Native IPE-C / Fig.~17 & 637 & 636 & 70 \\
+RP-Reasoner (recon.) & 539 & 544 & 30 \\
+MemGate + shared Actor & 546 & 554 & 30 \\
+Full-history Fig.~17 & 516 & 524 & 23 \\
+\bottomrule
+\end{tabular}
+\caption{Matched development results. Both Match columns count 815 preference positions. Detailed exact counts 150 whole answers. One of 151 assignments lacked an admission-policy answer. Preparation costs differ across methods.}
+\label{tab:wide_admission}
+\end{table}
+
+Of the 117 extra Detailed matches over reconstructed RP, 93 came from all-A tasks, 21 from tasks containing B but no C, and three from C-bearing tasks. On the latter, underuse and feasibility severity rose from 35 and 53 with RP to 53 and 87 with the new path. On a shopping-district outing, the source excluded every venue with alcohol on the menu. The concise writer allowed one stop if participants abstained, whereas the specialist excluded the venue. A second case involving seafood also distinguished a menu restriction from a diner's order, yet correcting its scope left the grade unchanged. These are actionable generation errors with an imperfect mapping to position totals. The 40 tasks evaluated after registering the admission rule shared sources with discovery and contained no B-only tasks. This comparison uses exposed development examples and local Qwen scoring adaptations.
+
+A later trial kept the exact user packet on all 67 nonempty open branches. It added a flexible length target and asked the writer to prioritize the requested actions and preserve restrictions at the level of a venue, person or whole option. The paired median fell from 1,623 to 622 characters. Compared with the admission row in Table~\ref{tab:wide_admission}, Detailed Match rose from 656 to 682 and exact tasks from 77 to 83, while Figure~14 Match fell from 671 to 669 with exact tasks unchanged at 76. Verbose-generation severity fell from 166 to 74. The new writer excluded venues serving alcohol in the shopping-district example but imposed a private small-group preference on a separate group picnic. Only three rewritten tasks were B-only. The trial missed its registered two-rubric promotion condition. These single draws leave the effects of the length target, scope instruction and resampling unresolved.
 
 \subsection{Activation controls on RPEval}
 
