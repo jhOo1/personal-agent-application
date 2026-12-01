@@ -33,11 +33,18 @@ def collect(pin):
         if [sha(original), sha(combined)] != pin["diagonal"][uid]:
             raise ValueError("Previously frozen endpoints changed")
         endpoints[uid, "ORIGINAL"], endpoints[uid, "COMBINED"] = original, combined
+        ordinary_wire = wires["REPEAT"]
+        if original["actor_request_sha256"] != sha(ordinary_wire):
+            raise ValueError("Archived ordinary request differs from the registered packet")
+        packet = json.loads(ordinary_wire["messages"][1]["content"])
+        visible = [entry["memory_id"] for entry in packet["history"]]
+        if "visible_ids" in original and original["visible_ids"] != visible:
+            raise ValueError("Archived visibility record differs from the Actor request")
         for arm in CELLS:
             row = fresh[uid, arm]
             if row["actor_request_sha256"] != sha(wires[arm]):
                 raise ValueError("Fresh request digest differs from registration")
-            if row["visible_ids"] != original["visible_ids"]:
+            if row["visible_ids"] != visible:
                 raise ValueError("Visible source IDs differ across writers")
             endpoints[uid, arm] = row
     for (uid, _), row in endpoints.items():
@@ -122,6 +129,7 @@ def main():
     for c in cards:
         subsets.setdefault(c["stratum"], []).append(c)
     results = {}
+    scored_frames = {}
     for track in metrics.RPE_METRICS["TRACKS"]:
         cells = rpe_cells(cards, prior, track)
         for c in cards:
@@ -134,6 +142,7 @@ def main():
                     cells[uid, arm] = cells[uid, "NATIVE"]
             cells[uid, "RPR_PAPER_FULL"] = aggregate_cell(rp[track]["cells"][uid], n, "RPR_PAPER_FULL", track)
 
+        scored_frames[track] = cells
         scopes = {}
         comparisons = [(a, b) for a in WRITERS for b in ("ORIGINAL", "REPEAT") if a != b]
         comparisons += [(a, b) for a in WRITERS for b in REFERENCES]
@@ -149,12 +158,41 @@ def main():
             f"{base}_{cohort}": factorial(active, cells, base, cohort == "five")
             for base in ("ORIGINAL", "REPEAT") for cohort in ("four", "five")},
             "visible_B_native_bounds": supported_position_bounds(active, cells, audit["visible_B_per_task"])}
+    arms = (*WRITERS, *REFERENCES)
+    joint = {}
+    for name, members in (("all", cards), ("active", active)):
+        eligible = [c for c in members if all(cells[c["uid"], a] is not None
+                    for cells in scored_frames.values() for a in arms)]
+        joint[name] = {"tasks": len(eligible), "groups": len({c["group"] for c in eligible}),
+                       "positions": sum(c["positions"] for c in eligible),
+                       "grades": {track: metrics.common(eligible, cells, arms)["totals"]
+                                  for track, cells in scored_frames.items()}}
+        directions = {}
+        for arm in ("COMPACT", "SCOPE", "COMBINED", "ORIGINAL"):
+            changes = Counter()
+            for c in eligible:
+                signs = []
+                for track in ("DetailedJudge", "Figure14Judge"):
+                    cells = scored_frames[track]
+                    diff = cells[c["uid"], arm]["primary"] - cells[c["uid"], "REPEAT"]["primary"]
+                    signs.append("up" if diff > 0 else "down" if diff < 0 else "tie")
+                changes["/".join(signs)] += 1
+            directions[arm] = changes
+        joint[name]["directions_vs_repeat"] = directions
     common = [c["uid"] for c in active if all(ends[c["uid"], a]["actor_status"] == "OK" for a in WRITERS)]
     lengths = {a: median(len(ends[u, a]["answer"]) for u in common) for a in WRITERS}
+    repeated = [c["uid"] for c in active if all(ends[c["uid"], a]["actor_status"] == "OK"
+                                                  for a in ("ORIGINAL", "REPEAT"))]
+    if any(ends[u, "ORIGINAL"]["actor_request_sha256"] != ends[u, "REPEAT"]["actor_request_sha256"]
+           for u in repeated):
+        raise ValueError("Sampling control did not repeat the prior writer request")
+    repeat = {"paired_outputs": len(repeated),
+              "identical_answers": sum(ends[u, "ORIGINAL"]["answer"] == ends[u, "REPEAT"]["answer"]
+                                       for u in repeated)}
     ledger = study["ledger"]
     states = {a: Counter(ends[c["uid"], a]["actor_status"] for c in active) for a in WRITERS}
-    print(json.dumps({"results": results, "dispatch": study["dispatch"], "actor_cache": study["generation_reuse"],
-                      "generation": states, "common_lengths": {"answers": len(common), "medians": lengths},
+    print(json.dumps({"results": results, "common_across_graders": joint, "dispatch": study["dispatch"], "actor_cache": study["generation_reuse"],
+                      "generation": states, "same_request_sampling": repeat, "common_lengths": {"answers": len(common), "medians": lengths},
                       "physical_status": Counter(r["status"] for r in ledger),
                       "reported_tokens": sum((r.get("usage") or {}).get("total_tokens", 0) for r in ledger),
                       "unknown_usage": sum("total_tokens" not in (r.get("usage") or {}) for r in ledger),

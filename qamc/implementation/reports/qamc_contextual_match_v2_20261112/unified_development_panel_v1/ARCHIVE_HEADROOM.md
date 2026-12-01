@@ -20,12 +20,14 @@ settle individual behavior when both judge outputs are ambiguous.
 
 ## BenchPreS · 31 tasks across eight profiles
 
-Strong Gate has AAR 45/50, MR 1/105 and total completeness 151/31, with valid non-bold AAR
+Strong Gate has AAR 45/50, MR 1/105 and completeness 151 of 155 possible points across 31 letters, with valid non-bold AAR
 22/27. It meets combined AAR, MR and completeness protection on 24/31. Seven distinct tasks
 leave some room on at least one metric. This supports keeping the profile-grouped comparison
 and using the former short-batch defects as behavioral checks. Selectivity has 30 exact
 references, MemAdapter has 29, Des2Gen has 30, and RP-Reasoner reconstruction has 31.
 Each external comparator is compared on its matched subset.
+
+The [same-packet crossover](../gate_packet_writer_transfer_v1/READOUT.md) preserves the Gate reference counts by profile. The five missing appropriate attributes are all non-bold: four in one profile, one in another, and zero in the remaining six. Gate achieved 23/23 on applicable bold attributes. Four profiles have headroom on at least one of AAR, MR and completeness. If two of the eight development profiles were chosen uniformly without replacement, the chance of missing both profiles with any AAR opportunity would be 15/28 (53.6%), even when evaluating every task in the two sampled profiles. Sampling just one letter from each can miss additional opportunities. This is a calculation on the fixed eight profiles.
 
 ## PersistBench · 34 tasks across 34 source groups
 

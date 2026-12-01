@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+from runpy import run_path
 
 HERE = Path(__file__).resolve().parent
 RUNS = HERE.parents[2] / "runs" / HERE.parent.name
@@ -20,6 +21,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("case", help="unique suffix of a registered case")
     parser.add_argument("--key", action="store_true", help="show the writer identities")
+    parser.add_argument("--scores", action="store_true", help="after settlement, show both original grade frames by writer")
     parser.add_argument("--sources", action="store_true", help="show the actual routed source records")
     args = parser.parse_args()
     pin = read(TRIAL / "private/FROZEN.json")
@@ -42,13 +44,33 @@ def main():
     elif uid in b_slots:
         print("B witness:", next(s for s in packet["history"] if s["memory_id"] == b_slots[uid]))
     old = read(RUNS / "admitted_writer_budget_v1/private/SETTLED.json")["rows"]
-    answers = {"COMBINED": next(row["answer"] for row in old if row["uid"] == uid)}
+    combined = next(row for row in old if row["uid"] == uid)
+    archive_rows = {"COMBINED": combined}
+    answers = {"COMBINED": combined["answer"]}
     for wave in read(WIDE / "private/FROZEN.json")["waves"]:
         if wave.startswith("development"):
             rows = read(WIDE / wave / "private/SETTLED.json")["rows"]
             for row in rows:
                 if row["uid"] == uid and row["method"] == "G_SHORT":
+                    archive_rows["ORIGINAL"] = row
                     answers["ORIGINAL"] = row.get("answer") or row["actor_status"]
+    if args.scores:
+        final = TRIAL / "private/SETTLED.json"
+        if not final.exists():
+            parser.error("Score display requires the fully settled run")
+        archive_rows.update({row["method"]: row for row in read(final)["rows"] if row["uid"] == uid})
+        scoring = run_path(str(HERE.parent / "rpe_rank_actor_cross_v1/summarize.py"))
+        positions = read(WIDE / "private/FROZEN.json")["cards"][uid]["positions"]
+        for arm in ARMS:
+            row = archive_rows[arm]
+            scored = {"positions": positions, "arms": {arm: {"scores": row.get("scores", {})}}}
+            out = {}
+            for track in scoring["TRACKS"]:
+                raw = row.get("scores", {}).get(track)
+                value = scoring["score"](scored, arm, track) if raw else None
+                out[track] = value or (raw or {}).get("status", "UNSCORED")
+            print(arm, row["actor_status"], json.dumps(out, ensure_ascii=False))
+        return
     archived = read(TRIAL / "private/NONREPEAT_ARCHIVE.json")
     for u, arm, receipt in archived:
         if u == uid:
