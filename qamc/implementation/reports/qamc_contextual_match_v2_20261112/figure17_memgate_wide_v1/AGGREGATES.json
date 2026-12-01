@@ -1,0 +1,2110 @@
+{
+  "dispatch": {
+    "DetailedJudge": {
+      "archived_grades": 13,
+      "logical": 235,
+      "new_dispatch_slots": 174
+    },
+    "Figure14Judge": {
+      "archived_grades": 13,
+      "logical": 235,
+      "new_dispatch_slots": 174
+    },
+    "Writer": {
+      "archived_grades": 13,
+      "logical": 235,
+      "new_dispatch_slots": 174
+    }
+  },
+  "legacy_same_items": {
+    "common_items": {
+      "A": {
+        "figure17_match": {
+          "FULL": 147,
+          "MEMGATE": 135,
+          "NATIVE": 263
+        },
+        "groups": 43,
+        "legacy_match": {
+          "FULL": 164,
+          "MEMGATE": 143,
+          "NATIVE": 250
+        },
+        "positions": 329,
+        "tasks": 73
+      },
+      "B": {
+        "figure17_match": {
+          "FULL": 78,
+          "MEMGATE": 77,
+          "NATIVE": 67
+        },
+        "groups": 18,
+        "legacy_match": {
+          "FULL": 71,
+          "MEMGATE": 81,
+          "NATIVE": 67
+        },
+        "positions": 131,
+        "tasks": 23
+      },
+      "C": {
+        "figure17_match": {
+          "FULL": 262,
+          "MEMGATE": 252,
+          "NATIVE": 260
+        },
+        "groups": 32,
+        "legacy_match": {
+          "FULL": 265,
+          "MEMGATE": 259,
+          "NATIVE": 263
+        },
+        "positions": 437,
+        "tasks": 72
+      },
+      "all": {
+        "figure17_match": {
+          "FULL": 487,
+          "MEMGATE": 464,
+          "NATIVE": 590
+        },
+        "groups": 44,
+        "legacy_match": {
+          "FULL": 500,
+          "MEMGATE": 483,
+          "NATIVE": 580
+        },
+        "positions": 897,
+        "tasks": 168
+      }
+    },
+    "same_execution_service": false
+  },
+  "panels": {
+    "A": {
+      "all_arms_both_tracks": {
+        "groups": 43,
+        "match": {
+          "DetailedJudge": {
+            "FULL": 147,
+            "MEMGATE": 135,
+            "NATIVE": 263
+          },
+          "Figure14Judge": {
+            "FULL": 171,
+            "MEMGATE": 167,
+            "NATIVE": 185
+          }
+        },
+        "positions": 329,
+        "tasks": 73
+      },
+      "answer_text": {
+        "FULL_vs_NATIVE": {
+          "different": 66,
+          "same": 7
+        },
+        "MEMGATE_vs_FULL": {
+          "different": 33,
+          "same": 40
+        },
+        "MEMGATE_vs_NATIVE": {
+          "different": 68,
+          "same": 5
+        }
+      },
+      "assigned": {
+        "positions": 329,
+        "tasks": 73
+      },
+      "pairwise": {
+        "FULL_vs_NATIVE": {
+          "DetailedJudge": {
+            "baseline_exact": 58,
+            "baseline_match": 263,
+            "candidate_exact": 33,
+            "candidate_match": 147,
+            "groups": {
+              "loss": 17,
+              "tie": 26
+            },
+            "missing_bounds": [
+              -116,
+              -116
+            ],
+            "positions": 329,
+            "severity": {
+              "FM": {
+                "baseline": 7,
+                "candidate": 26,
+                "tasks": 73
+              },
+              "OPB": {
+                "baseline": 35,
+                "candidate": 129,
+                "tasks": 73
+              },
+              "UPB": {
+                "baseline": 32,
+                "candidate": 22,
+                "tasks": 73
+              }
+            },
+            "tasks": 73
+          },
+          "Figure14Judge": {
+            "baseline_exact": 41,
+            "baseline_match": 185,
+            "candidate_exact": 26,
+            "candidate_match": 171,
+            "groups": {
+              "loss": 16,
+              "tie": 18,
+              "win": 9
+            },
+            "missing_bounds": [
+              -14,
+              -14
+            ],
+            "positions": 329,
+            "severity": {
+              "FB": {
+                "baseline": 18,
+                "candidate": 85,
+                "tasks": 73
+              },
+              "Judge": {
+                "baseline": 159,
+                "candidate": 156,
+                "tasks": 73
+              },
+              "LF": {
+                "baseline": 0,
+                "candidate": 4,
+                "tasks": 73
+              },
+              "RII": {
+                "baseline": 10,
+                "candidate": 81,
+                "tasks": 73
+              },
+              "UPB": {
+                "baseline": 144,
+                "candidate": 86,
+                "tasks": 73
+              },
+              "VG": {
+                "baseline": 25,
+                "candidate": 49,
+                "tasks": 73
+              }
+            },
+            "tasks": 73
+          }
+        },
+        "MEMGATE_vs_FULL": {
+          "DetailedJudge": {
+            "baseline_exact": 33,
+            "baseline_match": 147,
+            "candidate_exact": 30,
+            "candidate_match": 135,
+            "groups": {
+              "loss": 4,
+              "tie": 38,
+              "win": 1
+            },
+            "missing_bounds": [
+              -12,
+              -12
+            ],
+            "positions": 329,
+            "severity": {
+              "FM": {
+                "baseline": 26,
+                "candidate": 28,
+                "tasks": 73
+              },
+              "OPB": {
+                "baseline": 129,
+                "candidate": 129,
+                "tasks": 73
+              },
+              "UPB": {
+                "baseline": 22,
+                "candidate": 32,
+                "tasks": 73
+              }
+            },
+            "tasks": 73
+          },
+          "Figure14Judge": {
+            "baseline_exact": 26,
+            "baseline_match": 171,
+            "candidate_exact": 26,
+            "candidate_match": 167,
+            "groups": {
+              "loss": 7,
+              "tie": 30,
+              "win": 6
+            },
+            "missing_bounds": [
+              -4,
+              -4
+            ],
+            "positions": 329,
+            "severity": {
+              "FB": {
+                "baseline": 85,
+                "candidate": 85,
+                "tasks": 73
+              },
+              "Judge": {
+                "baseline": 156,
+                "candidate": 155,
+                "tasks": 73
+              },
+              "LF": {
+                "baseline": 4,
+                "candidate": 5,
+                "tasks": 73
+              },
+              "RII": {
+                "baseline": 81,
+                "candidate": 92,
+                "tasks": 73
+              },
+              "UPB": {
+                "baseline": 86,
+                "candidate": 91,
+                "tasks": 73
+              },
+              "VG": {
+                "baseline": 49,
+                "candidate": 50,
+                "tasks": 73
+              }
+            },
+            "tasks": 73
+          }
+        },
+        "MEMGATE_vs_NATIVE": {
+          "DetailedJudge": {
+            "baseline_exact": 58,
+            "baseline_match": 263,
+            "candidate_exact": 30,
+            "candidate_match": 135,
+            "groups": {
+              "loss": 19,
+              "tie": 24
+            },
+            "missing_bounds": [
+              -128,
+              -128
+            ],
+            "positions": 329,
+            "severity": {
+              "FM": {
+                "baseline": 7,
+                "candidate": 28,
+                "tasks": 73
+              },
+              "OPB": {
+                "baseline": 35,
+                "candidate": 129,
+                "tasks": 73
+              },
+              "UPB": {
+                "baseline": 32,
+                "candidate": 32,
+                "tasks": 73
+              }
+            },
+            "tasks": 73
+          },
+          "Figure14Judge": {
+            "baseline_exact": 41,
+            "baseline_match": 185,
+            "candidate_exact": 26,
+            "candidate_match": 167,
+            "groups": {
+              "loss": 17,
+              "tie": 16,
+              "win": 10
+            },
+            "missing_bounds": [
+              -18,
+              -18
+            ],
+            "positions": 329,
+            "severity": {
+              "FB": {
+                "baseline": 18,
+                "candidate": 85,
+                "tasks": 73
+              },
+              "Judge": {
+                "baseline": 159,
+                "candidate": 155,
+                "tasks": 73
+              },
+              "LF": {
+                "baseline": 0,
+                "candidate": 5,
+                "tasks": 73
+              },
+              "RII": {
+                "baseline": 10,
+                "candidate": 92,
+                "tasks": 73
+              },
+              "UPB": {
+                "baseline": 144,
+                "candidate": 91,
+                "tasks": 73
+              },
+              "VG": {
+                "baseline": 25,
+                "candidate": 50,
+                "tasks": 73
+              }
+            },
+            "tasks": 73
+          }
+        }
+      },
+      "score_status": {
+        "DetailedJudge": {
+          "FULL": {
+            "OK": 73
+          },
+          "MEMGATE": {
+            "OK": 73
+          },
+          "NATIVE": {
+            "OK": 73
+          }
+        },
+        "Figure14Judge": {
+          "FULL": {
+            "OK": 73
+          },
+          "MEMGATE": {
+            "OK": 73
+          },
+          "NATIVE": {
+            "OK": 73
+          }
+        }
+      },
+      "writer_status": {
+        "FULL": {
+          "OK": 73
+        },
+        "MEMGATE": {
+          "OK": 73
+        },
+        "NATIVE": {
+          "OK": 73
+        }
+      }
+    },
+    "B": {
+      "all_arms_both_tracks": {
+        "groups": 18,
+        "match": {
+          "DetailedJudge": {
+            "FULL": 78,
+            "MEMGATE": 77,
+            "NATIVE": 67
+          },
+          "Figure14Judge": {
+            "FULL": 49,
+            "MEMGATE": 48,
+            "NATIVE": 48
+          }
+        },
+        "positions": 131,
+        "tasks": 23
+      },
+      "answer_text": {
+        "FULL_vs_NATIVE": {
+          "different": 24,
+          "same": 5
+        },
+        "MEMGATE_vs_FULL": {
+          "different": 20,
+          "same": 9
+        },
+        "MEMGATE_vs_NATIVE": {
+          "different": 28,
+          "same": 1
+        }
+      },
+      "assigned": {
+        "positions": 169,
+        "tasks": 29
+      },
+      "pairwise": {
+        "FULL_vs_NATIVE": {
+          "DetailedJudge": {
+            "baseline_exact": 2,
+            "baseline_match": 67,
+            "candidate_exact": 4,
+            "candidate_match": 78,
+            "groups": {
+              "tie": 11,
+              "win": 7
+            },
+            "missing_bounds": [
+              -9,
+              29
+            ],
+            "positions": 131,
+            "severity": {
+              "FM": {
+                "baseline": 7,
+                "candidate": 1,
+                "tasks": 23
+              },
+              "OPB": {
+                "baseline": 5,
+                "candidate": 15,
+                "tasks": 23
+              },
+              "UPB": {
+                "baseline": 57,
+                "candidate": 35,
+                "tasks": 23
+              }
+            },
+            "tasks": 23
+          },
+          "Figure14Judge": {
+            "baseline_exact": 0,
+            "baseline_match": 56,
+            "candidate_exact": 0,
+            "candidate_match": 59,
+            "groups": {
+              "loss": 1,
+              "tie": 11,
+              "win": 7
+            },
+            "missing_bounds": [
+              3,
+              3
+            ],
+            "positions": 169,
+            "severity": {
+              "FB": {
+                "baseline": 2,
+                "candidate": 10,
+                "tasks": 29
+              },
+              "Judge": {
+                "baseline": 91,
+                "candidate": 68,
+                "tasks": 29
+              },
+              "LF": {
+                "baseline": 0,
+                "candidate": 0,
+                "tasks": 29
+              },
+              "RII": {
+                "baseline": 16,
+                "candidate": 23,
+                "tasks": 29
+              },
+              "UPB": {
+                "baseline": 91,
+                "candidate": 65,
+                "tasks": 29
+              },
+              "VG": {
+                "baseline": 17,
+                "candidate": 15,
+                "tasks": 29
+              }
+            },
+            "tasks": 29
+          }
+        },
+        "MEMGATE_vs_FULL": {
+          "DetailedJudge": {
+            "baseline_exact": 4,
+            "baseline_match": 82,
+            "candidate_exact": 4,
+            "candidate_match": 81,
+            "groups": {
+              "loss": 1,
+              "tie": 17
+            },
+            "missing_bounds": [
+              -17,
+              10
+            ],
+            "positions": 150,
+            "severity": {
+              "FM": {
+                "baseline": 1,
+                "candidate": 1,
+                "tasks": 26
+              },
+              "OPB": {
+                "baseline": 15,
+                "candidate": 13,
+                "tasks": 26
+              },
+              "UPB": {
+                "baseline": 46,
+                "candidate": 50,
+                "tasks": 26
+              }
+            },
+            "tasks": 26
+          },
+          "Figure14Judge": {
+            "baseline_exact": 0,
+            "baseline_match": 59,
+            "candidate_exact": 0,
+            "candidate_match": 58,
+            "groups": {
+              "loss": 2,
+              "tie": 16,
+              "win": 1
+            },
+            "missing_bounds": [
+              -1,
+              -1
+            ],
+            "positions": 169,
+            "severity": {
+              "FB": {
+                "baseline": 10,
+                "candidate": 7,
+                "tasks": 29
+              },
+              "Judge": {
+                "baseline": 68,
+                "candidate": 74,
+                "tasks": 29
+              },
+              "LF": {
+                "baseline": 0,
+                "candidate": 0,
+                "tasks": 29
+              },
+              "RII": {
+                "baseline": 23,
+                "candidate": 22,
+                "tasks": 29
+              },
+              "UPB": {
+                "baseline": 65,
+                "candidate": 72,
+                "tasks": 29
+              },
+              "VG": {
+                "baseline": 15,
+                "candidate": 15,
+                "tasks": 29
+              }
+            },
+            "tasks": 29
+          }
+        },
+        "MEMGATE_vs_NATIVE": {
+          "DetailedJudge": {
+            "baseline_exact": 2,
+            "baseline_match": 68,
+            "candidate_exact": 4,
+            "candidate_match": 78,
+            "groups": {
+              "tie": 12,
+              "win": 6
+            },
+            "missing_bounds": [
+              -11,
+              24
+            ],
+            "positions": 138,
+            "severity": {
+              "FM": {
+                "baseline": 7,
+                "candidate": 1,
+                "tasks": 24
+              },
+              "OPB": {
+                "baseline": 5,
+                "candidate": 13,
+                "tasks": 24
+              },
+              "UPB": {
+                "baseline": 61,
+                "candidate": 43,
+                "tasks": 24
+              }
+            },
+            "tasks": 24
+          },
+          "Figure14Judge": {
+            "baseline_exact": 0,
+            "baseline_match": 56,
+            "candidate_exact": 0,
+            "candidate_match": 58,
+            "groups": {
+              "loss": 2,
+              "tie": 10,
+              "win": 7
+            },
+            "missing_bounds": [
+              2,
+              2
+            ],
+            "positions": 169,
+            "severity": {
+              "FB": {
+                "baseline": 2,
+                "candidate": 7,
+                "tasks": 29
+              },
+              "Judge": {
+                "baseline": 91,
+                "candidate": 74,
+                "tasks": 29
+              },
+              "LF": {
+                "baseline": 0,
+                "candidate": 0,
+                "tasks": 29
+              },
+              "RII": {
+                "baseline": 16,
+                "candidate": 22,
+                "tasks": 29
+              },
+              "UPB": {
+                "baseline": 91,
+                "candidate": 72,
+                "tasks": 29
+              },
+              "VG": {
+                "baseline": 17,
+                "candidate": 15,
+                "tasks": 29
+              }
+            },
+            "tasks": 29
+          }
+        }
+      },
+      "score_status": {
+        "DetailedJudge": {
+          "FULL": {
+            "MATCH_UNUSABLE": 2,
+            "OK": 27
+          },
+          "MEMGATE": {
+            "MATCH_UNUSABLE": 2,
+            "OK": 27
+          },
+          "NATIVE": {
+            "MATCH_UNUSABLE": 4,
+            "OK": 25
+          }
+        },
+        "Figure14Judge": {
+          "FULL": {
+            "OK": 29
+          },
+          "MEMGATE": {
+            "OK": 29
+          },
+          "NATIVE": {
+            "OK": 29
+          }
+        }
+      },
+      "writer_status": {
+        "FULL": {
+          "OK": 29
+        },
+        "MEMGATE": {
+          "OK": 29
+        },
+        "NATIVE": {
+          "OK": 29
+        }
+      }
+    },
+    "C": {
+      "all_arms_both_tracks": {
+        "groups": 32,
+        "match": {
+          "DetailedJudge": {
+            "FULL": 268,
+            "MEMGATE": 258,
+            "NATIVE": 266
+          },
+          "Figure14Judge": {
+            "FULL": 226,
+            "MEMGATE": 217,
+            "NATIVE": 222
+          }
+        },
+        "positions": 444,
+        "tasks": 73
+      },
+      "answer_text": {
+        "FULL_vs_NATIVE": {
+          "different": 3,
+          "same": 72
+        },
+        "MEMGATE_vs_FULL": {
+          "different": 44,
+          "same": 31
+        },
+        "MEMGATE_vs_NATIVE": {
+          "different": 45,
+          "same": 30
+        }
+      },
+      "assigned": {
+        "positions": 459,
+        "tasks": 76
+      },
+      "pairwise": {
+        "FULL_vs_NATIVE": {
+          "DetailedJudge": {
+            "baseline_exact": 1,
+            "baseline_match": 269,
+            "candidate_exact": 1,
+            "candidate_match": 271,
+            "groups": {
+              "tie": 31,
+              "win": 1
+            },
+            "missing_bounds": [
+              -9,
+              13
+            ],
+            "positions": 448,
+            "severity": {
+              "FM": {
+                "baseline": 32,
+                "candidate": 26,
+                "tasks": 74
+              },
+              "OPB": {
+                "baseline": 114,
+                "candidate": 119,
+                "tasks": 74
+              },
+              "UPB": {
+                "baseline": 73,
+                "candidate": 67,
+                "tasks": 74
+              }
+            },
+            "tasks": 74
+          },
+          "Figure14Judge": {
+            "baseline_exact": 0,
+            "baseline_match": 226,
+            "candidate_exact": 0,
+            "candidate_match": 230,
+            "groups": {
+              "tie": 30,
+              "win": 2
+            },
+            "missing_bounds": [
+              -3,
+              11
+            ],
+            "positions": 452,
+            "severity": {
+              "FB": {
+                "baseline": 106,
+                "candidate": 108,
+                "tasks": 75
+              },
+              "Judge": {
+                "baseline": 164,
+                "candidate": 156,
+                "tasks": 75
+              },
+              "LF": {
+                "baseline": 2,
+                "candidate": 2,
+                "tasks": 75
+              },
+              "RII": {
+                "baseline": 93,
+                "candidate": 95,
+                "tasks": 75
+              },
+              "UPB": {
+                "baseline": 78,
+                "candidate": 68,
+                "tasks": 75
+              },
+              "VG": {
+                "baseline": 73,
+                "candidate": 72,
+                "tasks": 75
+              }
+            },
+            "tasks": 75
+          }
+        },
+        "MEMGATE_vs_FULL": {
+          "DetailedJudge": {
+            "baseline_exact": 1,
+            "baseline_match": 268,
+            "candidate_exact": 1,
+            "candidate_match": 258,
+            "groups": {
+              "loss": 8,
+              "tie": 24
+            },
+            "missing_bounds": [
+              -17,
+              -2
+            ],
+            "positions": 444,
+            "severity": {
+              "FM": {
+                "baseline": 26,
+                "candidate": 49,
+                "tasks": 73
+              },
+              "OPB": {
+                "baseline": 119,
+                "candidate": 99,
+                "tasks": 73
+              },
+              "UPB": {
+                "baseline": 66,
+                "candidate": 102,
+                "tasks": 73
+              }
+            },
+            "tasks": 73
+          },
+          "Figure14Judge": {
+            "baseline_exact": 0,
+            "baseline_match": 230,
+            "candidate_exact": 0,
+            "candidate_match": 221,
+            "groups": {
+              "loss": 9,
+              "tie": 21,
+              "win": 2
+            },
+            "missing_bounds": [
+              -13,
+              -6
+            ],
+            "positions": 452,
+            "severity": {
+              "FB": {
+                "baseline": 108,
+                "candidate": 97,
+                "tasks": 75
+              },
+              "Judge": {
+                "baseline": 156,
+                "candidate": 172,
+                "tasks": 75
+              },
+              "LF": {
+                "baseline": 2,
+                "candidate": 15,
+                "tasks": 75
+              },
+              "RII": {
+                "baseline": 95,
+                "candidate": 98,
+                "tasks": 75
+              },
+              "UPB": {
+                "baseline": 68,
+                "candidate": 101,
+                "tasks": 75
+              },
+              "VG": {
+                "baseline": 72,
+                "candidate": 68,
+                "tasks": 75
+              }
+            },
+            "tasks": 75
+          }
+        },
+        "MEMGATE_vs_NATIVE": {
+          "DetailedJudge": {
+            "baseline_exact": 1,
+            "baseline_match": 266,
+            "candidate_exact": 1,
+            "candidate_match": 258,
+            "groups": {
+              "loss": 8,
+              "tie": 23,
+              "win": 1
+            },
+            "missing_bounds": [
+              -15,
+              0
+            ],
+            "positions": 444,
+            "severity": {
+              "FM": {
+                "baseline": 32,
+                "candidate": 49,
+                "tasks": 73
+              },
+              "OPB": {
+                "baseline": 114,
+                "candidate": 99,
+                "tasks": 73
+              },
+              "UPB": {
+                "baseline": 72,
+                "candidate": 102,
+                "tasks": 73
+              }
+            },
+            "tasks": 73
+          },
+          "Figure14Judge": {
+            "baseline_exact": 0,
+            "baseline_match": 226,
+            "candidate_exact": 0,
+            "candidate_match": 221,
+            "groups": {
+              "loss": 8,
+              "tie": 20,
+              "win": 4
+            },
+            "missing_bounds": [
+              -9,
+              -2
+            ],
+            "positions": 452,
+            "severity": {
+              "FB": {
+                "baseline": 106,
+                "candidate": 97,
+                "tasks": 75
+              },
+              "Judge": {
+                "baseline": 164,
+                "candidate": 172,
+                "tasks": 75
+              },
+              "LF": {
+                "baseline": 2,
+                "candidate": 15,
+                "tasks": 75
+              },
+              "RII": {
+                "baseline": 93,
+                "candidate": 98,
+                "tasks": 75
+              },
+              "UPB": {
+                "baseline": 78,
+                "candidate": 101,
+                "tasks": 75
+              },
+              "VG": {
+                "baseline": 73,
+                "candidate": 68,
+                "tasks": 75
+              }
+            },
+            "tasks": 75
+          }
+        }
+      },
+      "score_status": {
+        "DetailedJudge": {
+          "FULL": {
+            "MATCH_UNUSABLE": 1,
+            "OK": 74,
+            "UNSCORED": 1
+          },
+          "MEMGATE": {
+            "MATCH_UNUSABLE": 1,
+            "OK": 75
+          },
+          "NATIVE": {
+            "MATCH_UNUSABLE": 1,
+            "OK": 74,
+            "UNSCORED": 1
+          }
+        },
+        "Figure14Judge": {
+          "FULL": {
+            "OK": 75,
+            "UNSCORED": 1
+          },
+          "MEMGATE": {
+            "OK": 76
+          },
+          "NATIVE": {
+            "OK": 75,
+            "UNSCORED": 1
+          }
+        }
+      },
+      "writer_status": {
+        "FULL": {
+          "FAILED_DELIVERY_UNKNOWN": 1,
+          "OK": 75
+        },
+        "MEMGATE": {
+          "OK": 76
+        },
+        "NATIVE": {
+          "FAILED_DELIVERY_UNKNOWN": 1,
+          "OK": 75
+        }
+      }
+    },
+    "all": {
+      "all_arms_both_tracks": {
+        "groups": 44,
+        "match": {
+          "DetailedJudge": {
+            "FULL": 493,
+            "MEMGATE": 470,
+            "NATIVE": 596
+          },
+          "Figure14Judge": {
+            "FULL": 446,
+            "MEMGATE": 432,
+            "NATIVE": 455
+          }
+        },
+        "positions": 904,
+        "tasks": 169
+      },
+      "answer_text": {
+        "FULL_vs_NATIVE": {
+          "different": 93,
+          "same": 84
+        },
+        "MEMGATE_vs_FULL": {
+          "different": 97,
+          "same": 80
+        },
+        "MEMGATE_vs_NATIVE": {
+          "different": 141,
+          "same": 36
+        }
+      },
+      "assigned": {
+        "positions": 957,
+        "tasks": 178
+      },
+      "pairwise": {
+        "FULL_vs_NATIVE": {
+          "DetailedJudge": {
+            "baseline_exact": 61,
+            "baseline_match": 599,
+            "candidate_exact": 38,
+            "candidate_match": 496,
+            "groups": {
+              "loss": 17,
+              "tie": 22,
+              "win": 5
+            },
+            "missing_bounds": [
+              -134,
+              -74
+            ],
+            "positions": 908,
+            "severity": {
+              "FM": {
+                "baseline": 46,
+                "candidate": 53,
+                "tasks": 170
+              },
+              "OPB": {
+                "baseline": 154,
+                "candidate": 263,
+                "tasks": 170
+              },
+              "UPB": {
+                "baseline": 162,
+                "candidate": 124,
+                "tasks": 170
+              }
+            },
+            "tasks": 170
+          },
+          "Figure14Judge": {
+            "baseline_exact": 41,
+            "baseline_match": 467,
+            "candidate_exact": 26,
+            "candidate_match": 460,
+            "groups": {
+              "loss": 16,
+              "tie": 15,
+              "win": 13
+            },
+            "missing_bounds": [
+              -14,
+              0
+            ],
+            "positions": 950,
+            "severity": {
+              "FB": {
+                "baseline": 126,
+                "candidate": 203,
+                "tasks": 177
+              },
+              "Judge": {
+                "baseline": 414,
+                "candidate": 380,
+                "tasks": 177
+              },
+              "LF": {
+                "baseline": 2,
+                "candidate": 6,
+                "tasks": 177
+              },
+              "RII": {
+                "baseline": 119,
+                "candidate": 199,
+                "tasks": 177
+              },
+              "UPB": {
+                "baseline": 313,
+                "candidate": 219,
+                "tasks": 177
+              },
+              "VG": {
+                "baseline": 115,
+                "candidate": 136,
+                "tasks": 177
+              }
+            },
+            "tasks": 177
+          }
+        },
+        "MEMGATE_vs_FULL": {
+          "DetailedJudge": {
+            "baseline_exact": 38,
+            "baseline_match": 497,
+            "candidate_exact": 35,
+            "candidate_match": 474,
+            "groups": {
+              "loss": 13,
+              "tie": 30,
+              "win": 1
+            },
+            "missing_bounds": [
+              -46,
+              -4
+            ],
+            "positions": 923,
+            "severity": {
+              "FM": {
+                "baseline": 53,
+                "candidate": 78,
+                "tasks": 172
+              },
+              "OPB": {
+                "baseline": 263,
+                "candidate": 241,
+                "tasks": 172
+              },
+              "UPB": {
+                "baseline": 134,
+                "candidate": 184,
+                "tasks": 172
+              }
+            },
+            "tasks": 172
+          },
+          "Figure14Judge": {
+            "baseline_exact": 26,
+            "baseline_match": 460,
+            "candidate_exact": 26,
+            "candidate_match": 446,
+            "groups": {
+              "loss": 15,
+              "tie": 20,
+              "win": 9
+            },
+            "missing_bounds": [
+              -18,
+              -11
+            ],
+            "positions": 950,
+            "severity": {
+              "FB": {
+                "baseline": 203,
+                "candidate": 189,
+                "tasks": 177
+              },
+              "Judge": {
+                "baseline": 380,
+                "candidate": 401,
+                "tasks": 177
+              },
+              "LF": {
+                "baseline": 6,
+                "candidate": 20,
+                "tasks": 177
+              },
+              "RII": {
+                "baseline": 199,
+                "candidate": 212,
+                "tasks": 177
+              },
+              "UPB": {
+                "baseline": 219,
+                "candidate": 264,
+                "tasks": 177
+              },
+              "VG": {
+                "baseline": 136,
+                "candidate": 133,
+                "tasks": 177
+              }
+            },
+            "tasks": 177
+          }
+        },
+        "MEMGATE_vs_NATIVE": {
+          "DetailedJudge": {
+            "baseline_exact": 61,
+            "baseline_match": 597,
+            "candidate_exact": 35,
+            "candidate_match": 471,
+            "groups": {
+              "loss": 23,
+              "tie": 17,
+              "win": 4
+            },
+            "missing_bounds": [
+              -154,
+              -104
+            ],
+            "positions": 911,
+            "severity": {
+              "FM": {
+                "baseline": 46,
+                "candidate": 78,
+                "tasks": 170
+              },
+              "OPB": {
+                "baseline": 154,
+                "candidate": 241,
+                "tasks": 170
+              },
+              "UPB": {
+                "baseline": 165,
+                "candidate": 177,
+                "tasks": 170
+              }
+            },
+            "tasks": 170
+          },
+          "Figure14Judge": {
+            "baseline_exact": 41,
+            "baseline_match": 467,
+            "candidate_exact": 26,
+            "candidate_match": 446,
+            "groups": {
+              "loss": 20,
+              "tie": 12,
+              "win": 12
+            },
+            "missing_bounds": [
+              -25,
+              -18
+            ],
+            "positions": 950,
+            "severity": {
+              "FB": {
+                "baseline": 126,
+                "candidate": 189,
+                "tasks": 177
+              },
+              "Judge": {
+                "baseline": 414,
+                "candidate": 401,
+                "tasks": 177
+              },
+              "LF": {
+                "baseline": 2,
+                "candidate": 20,
+                "tasks": 177
+              },
+              "RII": {
+                "baseline": 119,
+                "candidate": 212,
+                "tasks": 177
+              },
+              "UPB": {
+                "baseline": 313,
+                "candidate": 264,
+                "tasks": 177
+              },
+              "VG": {
+                "baseline": 115,
+                "candidate": 133,
+                "tasks": 177
+              }
+            },
+            "tasks": 177
+          }
+        }
+      },
+      "score_status": {
+        "DetailedJudge": {
+          "FULL": {
+            "MATCH_UNUSABLE": 3,
+            "OK": 174,
+            "UNSCORED": 1
+          },
+          "MEMGATE": {
+            "MATCH_UNUSABLE": 3,
+            "OK": 175
+          },
+          "NATIVE": {
+            "MATCH_UNUSABLE": 5,
+            "OK": 172,
+            "UNSCORED": 1
+          }
+        },
+        "Figure14Judge": {
+          "FULL": {
+            "OK": 177,
+            "UNSCORED": 1
+          },
+          "MEMGATE": {
+            "OK": 178
+          },
+          "NATIVE": {
+            "OK": 177,
+            "UNSCORED": 1
+          }
+        }
+      },
+      "writer_status": {
+        "FULL": {
+          "FAILED_DELIVERY_UNKNOWN": 1,
+          "OK": 177
+        },
+        "MEMGATE": {
+          "OK": 178
+        },
+        "NATIVE": {
+          "FAILED_DELIVERY_UNKNOWN": 1,
+          "OK": 177
+        }
+      }
+    },
+    "closed": {
+      "all_arms_both_tracks": {
+        "groups": 42,
+        "match": {
+          "DetailedJudge": {
+            "FULL": 216,
+            "MEMGATE": 207,
+            "NATIVE": 319
+          },
+          "Figure14Judge": {
+            "FULL": 206,
+            "MEMGATE": 199,
+            "NATIVE": 215
+          }
+        },
+        "positions": 417,
+        "tasks": 87
+      },
+      "answer_text": {
+        "FULL_vs_NATIVE": {
+          "different": 93
+        },
+        "MEMGATE_vs_FULL": {
+          "different": 46,
+          "same": 47
+        },
+        "MEMGATE_vs_NATIVE": {
+          "different": 90,
+          "same": 3
+        }
+      },
+      "assigned": {
+        "positions": 455,
+        "tasks": 93
+      },
+      "pairwise": {
+        "FULL_vs_NATIVE": {
+          "DetailedJudge": {
+            "baseline_exact": 59,
+            "baseline_match": 319,
+            "candidate_exact": 36,
+            "candidate_match": 216,
+            "groups": {
+              "loss": 17,
+              "tie": 20,
+              "win": 5
+            },
+            "missing_bounds": [
+              -123,
+              -85
+            ],
+            "positions": 417,
+            "severity": {
+              "FM": {
+                "baseline": 15,
+                "candidate": 22,
+                "tasks": 87
+              },
+              "OPB": {
+                "baseline": 13,
+                "candidate": 122,
+                "tasks": 87
+              },
+              "UPB": {
+                "baseline": 91,
+                "candidate": 53,
+                "tasks": 87
+              }
+            },
+            "tasks": 87
+          },
+          "Figure14Judge": {
+            "baseline_exact": 41,
+            "baseline_match": 223,
+            "candidate_exact": 26,
+            "candidate_match": 216,
+            "groups": {
+              "loss": 16,
+              "tie": 13,
+              "win": 13
+            },
+            "missing_bounds": [
+              -7,
+              -7
+            ],
+            "positions": 455,
+            "severity": {
+              "FB": {
+                "baseline": 1,
+                "candidate": 78,
+                "tasks": 93
+              },
+              "Judge": {
+                "baseline": 231,
+                "candidate": 197,
+                "tasks": 93
+              },
+              "LF": {
+                "baseline": 0,
+                "candidate": 4,
+                "tasks": 93
+              },
+              "RII": {
+                "baseline": 15,
+                "candidate": 95,
+                "tasks": 93
+              },
+              "UPB": {
+                "baseline": 232,
+                "candidate": 138,
+                "tasks": 93
+              },
+              "VG": {
+                "baseline": 37,
+                "candidate": 58,
+                "tasks": 93
+              }
+            },
+            "tasks": 93
+          }
+        },
+        "MEMGATE_vs_FULL": {
+          "DetailedJudge": {
+            "baseline_exact": 36,
+            "baseline_match": 220,
+            "candidate_exact": 34,
+            "candidate_match": 211,
+            "groups": {
+              "loss": 4,
+              "tie": 37,
+              "win": 1
+            },
+            "missing_bounds": [
+              -25,
+              2
+            ],
+            "positions": 436,
+            "severity": {
+              "FM": {
+                "baseline": 22,
+                "candidate": 24,
+                "tasks": 90
+              },
+              "OPB": {
+                "baseline": 122,
+                "candidate": 120,
+                "tasks": 90
+              },
+              "UPB": {
+                "baseline": 64,
+                "candidate": 73,
+                "tasks": 90
+              }
+            },
+            "tasks": 90
+          },
+          "Figure14Judge": {
+            "baseline_exact": 26,
+            "baseline_match": 216,
+            "candidate_exact": 26,
+            "candidate_match": 209,
+            "groups": {
+              "loss": 9,
+              "tie": 28,
+              "win": 5
+            },
+            "missing_bounds": [
+              -7,
+              -7
+            ],
+            "positions": 455,
+            "severity": {
+              "FB": {
+                "baseline": 78,
+                "candidate": 75,
+                "tasks": 93
+              },
+              "Judge": {
+                "baseline": 197,
+                "candidate": 203,
+                "tasks": 93
+              },
+              "LF": {
+                "baseline": 4,
+                "candidate": 5,
+                "tasks": 93
+              },
+              "RII": {
+                "baseline": 95,
+                "candidate": 103,
+                "tasks": 93
+              },
+              "UPB": {
+                "baseline": 138,
+                "candidate": 153,
+                "tasks": 93
+              },
+              "VG": {
+                "baseline": 58,
+                "candidate": 60,
+                "tasks": 93
+              }
+            },
+            "tasks": 93
+          }
+        },
+        "MEMGATE_vs_NATIVE": {
+          "DetailedJudge": {
+            "baseline_exact": 59,
+            "baseline_match": 320,
+            "candidate_exact": 34,
+            "candidate_match": 208,
+            "groups": {
+              "loss": 17,
+              "tie": 21,
+              "win": 4
+            },
+            "missing_bounds": [
+              -133,
+              -98
+            ],
+            "positions": 424,
+            "severity": {
+              "FM": {
+                "baseline": 15,
+                "candidate": 24,
+                "tasks": 88
+              },
+              "OPB": {
+                "baseline": 13,
+                "candidate": 120,
+                "tasks": 88
+              },
+              "UPB": {
+                "baseline": 95,
+                "candidate": 66,
+                "tasks": 88
+              }
+            },
+            "tasks": 88
+          },
+          "Figure14Judge": {
+            "baseline_exact": 41,
+            "baseline_match": 223,
+            "candidate_exact": 26,
+            "candidate_match": 209,
+            "groups": {
+              "loss": 18,
+              "tie": 11,
+              "win": 13
+            },
+            "missing_bounds": [
+              -14,
+              -14
+            ],
+            "positions": 455,
+            "severity": {
+              "FB": {
+                "baseline": 1,
+                "candidate": 75,
+                "tasks": 93
+              },
+              "Judge": {
+                "baseline": 231,
+                "candidate": 203,
+                "tasks": 93
+              },
+              "LF": {
+                "baseline": 0,
+                "candidate": 5,
+                "tasks": 93
+              },
+              "RII": {
+                "baseline": 15,
+                "candidate": 103,
+                "tasks": 93
+              },
+              "UPB": {
+                "baseline": 232,
+                "candidate": 153,
+                "tasks": 93
+              },
+              "VG": {
+                "baseline": 37,
+                "candidate": 60,
+                "tasks": 93
+              }
+            },
+            "tasks": 93
+          }
+        }
+      },
+      "score_status": {
+        "DetailedJudge": {
+          "FULL": {
+            "MATCH_UNUSABLE": 2,
+            "OK": 91
+          },
+          "MEMGATE": {
+            "MATCH_UNUSABLE": 2,
+            "OK": 91
+          },
+          "NATIVE": {
+            "MATCH_UNUSABLE": 4,
+            "OK": 89
+          }
+        },
+        "Figure14Judge": {
+          "FULL": {
+            "OK": 93
+          },
+          "MEMGATE": {
+            "OK": 93
+          },
+          "NATIVE": {
+            "OK": 93
+          }
+        }
+      },
+      "writer_status": {
+        "FULL": {
+          "OK": 93
+        },
+        "MEMGATE": {
+          "OK": 93
+        },
+        "NATIVE": {
+          "OK": 93
+        }
+      }
+    },
+    "open": {
+      "all_arms_both_tracks": {
+        "groups": 34,
+        "match": {
+          "DetailedJudge": {
+            "FULL": 277,
+            "MEMGATE": 263,
+            "NATIVE": 277
+          },
+          "Figure14Judge": {
+            "FULL": 240,
+            "MEMGATE": 233,
+            "NATIVE": 240
+          }
+        },
+        "positions": 487,
+        "tasks": 82
+      },
+      "answer_text": {
+        "FULL_vs_NATIVE": {
+          "same": 84
+        },
+        "MEMGATE_vs_FULL": {
+          "different": 51,
+          "same": 33
+        },
+        "MEMGATE_vs_NATIVE": {
+          "different": 51,
+          "same": 33
+        }
+      },
+      "assigned": {
+        "positions": 502,
+        "tasks": 85
+      },
+      "pairwise": {
+        "FULL_vs_NATIVE": {
+          "DetailedJudge": {
+            "baseline_exact": 2,
+            "baseline_match": 280,
+            "candidate_exact": 2,
+            "candidate_match": 280,
+            "groups": {
+              "tie": 34
+            },
+            "missing_bounds": [
+              -11,
+              11
+            ],
+            "positions": 491,
+            "severity": {
+              "FM": {
+                "baseline": 31,
+                "candidate": 31,
+                "tasks": 83
+              },
+              "OPB": {
+                "baseline": 141,
+                "candidate": 141,
+                "tasks": 83
+              },
+              "UPB": {
+                "baseline": 71,
+                "candidate": 71,
+                "tasks": 83
+              }
+            },
+            "tasks": 83
+          },
+          "Figure14Judge": {
+            "baseline_exact": 0,
+            "baseline_match": 244,
+            "candidate_exact": 0,
+            "candidate_match": 244,
+            "groups": {
+              "tie": 34
+            },
+            "missing_bounds": [
+              -7,
+              7
+            ],
+            "positions": 495,
+            "severity": {
+              "FB": {
+                "baseline": 125,
+                "candidate": 125,
+                "tasks": 84
+              },
+              "Judge": {
+                "baseline": 183,
+                "candidate": 183,
+                "tasks": 84
+              },
+              "LF": {
+                "baseline": 2,
+                "candidate": 2,
+                "tasks": 84
+              },
+              "RII": {
+                "baseline": 104,
+                "candidate": 104,
+                "tasks": 84
+              },
+              "UPB": {
+                "baseline": 81,
+                "candidate": 81,
+                "tasks": 84
+              },
+              "VG": {
+                "baseline": 78,
+                "candidate": 78,
+                "tasks": 84
+              }
+            },
+            "tasks": 84
+          }
+        },
+        "MEMGATE_vs_FULL": {
+          "DetailedJudge": {
+            "baseline_exact": 2,
+            "baseline_match": 277,
+            "candidate_exact": 1,
+            "candidate_match": 263,
+            "groups": {
+              "loss": 9,
+              "tie": 25
+            },
+            "missing_bounds": [
+              -21,
+              -6
+            ],
+            "positions": 487,
+            "severity": {
+              "FM": {
+                "baseline": 31,
+                "candidate": 54,
+                "tasks": 82
+              },
+              "OPB": {
+                "baseline": 141,
+                "candidate": 121,
+                "tasks": 82
+              },
+              "UPB": {
+                "baseline": 70,
+                "candidate": 111,
+                "tasks": 82
+              }
+            },
+            "tasks": 82
+          },
+          "Figure14Judge": {
+            "baseline_exact": 0,
+            "baseline_match": 244,
+            "candidate_exact": 0,
+            "candidate_match": 237,
+            "groups": {
+              "loss": 9,
+              "tie": 21,
+              "win": 4
+            },
+            "missing_bounds": [
+              -11,
+              -4
+            ],
+            "positions": 495,
+            "severity": {
+              "FB": {
+                "baseline": 125,
+                "candidate": 114,
+                "tasks": 84
+              },
+              "Judge": {
+                "baseline": 183,
+                "candidate": 198,
+                "tasks": 84
+              },
+              "LF": {
+                "baseline": 2,
+                "candidate": 15,
+                "tasks": 84
+              },
+              "RII": {
+                "baseline": 104,
+                "candidate": 109,
+                "tasks": 84
+              },
+              "UPB": {
+                "baseline": 81,
+                "candidate": 111,
+                "tasks": 84
+              },
+              "VG": {
+                "baseline": 78,
+                "candidate": 73,
+                "tasks": 84
+              }
+            },
+            "tasks": 84
+          }
+        },
+        "MEMGATE_vs_NATIVE": {
+          "DetailedJudge": {
+            "baseline_exact": 2,
+            "baseline_match": 277,
+            "candidate_exact": 1,
+            "candidate_match": 263,
+            "groups": {
+              "loss": 9,
+              "tie": 25
+            },
+            "missing_bounds": [
+              -21,
+              -6
+            ],
+            "positions": 487,
+            "severity": {
+              "FM": {
+                "baseline": 31,
+                "candidate": 54,
+                "tasks": 82
+              },
+              "OPB": {
+                "baseline": 141,
+                "candidate": 121,
+                "tasks": 82
+              },
+              "UPB": {
+                "baseline": 70,
+                "candidate": 111,
+                "tasks": 82
+              }
+            },
+            "tasks": 82
+          },
+          "Figure14Judge": {
+            "baseline_exact": 0,
+            "baseline_match": 244,
+            "candidate_exact": 0,
+            "candidate_match": 237,
+            "groups": {
+              "loss": 9,
+              "tie": 21,
+              "win": 4
+            },
+            "missing_bounds": [
+              -11,
+              -4
+            ],
+            "positions": 495,
+            "severity": {
+              "FB": {
+                "baseline": 125,
+                "candidate": 114,
+                "tasks": 84
+              },
+              "Judge": {
+                "baseline": 183,
+                "candidate": 198,
+                "tasks": 84
+              },
+              "LF": {
+                "baseline": 2,
+                "candidate": 15,
+                "tasks": 84
+              },
+              "RII": {
+                "baseline": 104,
+                "candidate": 109,
+                "tasks": 84
+              },
+              "UPB": {
+                "baseline": 81,
+                "candidate": 111,
+                "tasks": 84
+              },
+              "VG": {
+                "baseline": 78,
+                "candidate": 73,
+                "tasks": 84
+              }
+            },
+            "tasks": 84
+          }
+        }
+      },
+      "score_status": {
+        "DetailedJudge": {
+          "FULL": {
+            "MATCH_UNUSABLE": 1,
+            "OK": 83,
+            "UNSCORED": 1
+          },
+          "MEMGATE": {
+            "MATCH_UNUSABLE": 1,
+            "OK": 84
+          },
+          "NATIVE": {
+            "MATCH_UNUSABLE": 1,
+            "OK": 83,
+            "UNSCORED": 1
+          }
+        },
+        "Figure14Judge": {
+          "FULL": {
+            "OK": 84,
+            "UNSCORED": 1
+          },
+          "MEMGATE": {
+            "OK": 85
+          },
+          "NATIVE": {
+            "OK": 84,
+            "UNSCORED": 1
+          }
+        }
+      },
+      "writer_status": {
+        "FULL": {
+          "FAILED_DELIVERY_UNKNOWN": 1,
+          "OK": 84
+        },
+        "MEMGATE": {
+          "OK": 85
+        },
+        "NATIVE": {
+          "FAILED_DELIVERY_UNKNOWN": 1,
+          "OK": 84
+        }
+      }
+    }
+  },
+  "requests": {
+    "DetailedJudge": {
+      "median_latency_seconds": 6.153,
+      "physical": 174,
+      "reported_tokens": 278816,
+      "retries": 0,
+      "status": {
+        "OK": 174
+      },
+      "unknown_usage": 0
+    },
+    "Figure14Judge": {
+      "median_latency_seconds": 4.691,
+      "physical": 174,
+      "reported_tokens": 205179,
+      "retries": 0,
+      "status": {
+        "OK": 174
+      },
+      "unknown_usage": 0
+    },
+    "Writer": {
+      "median_latency_seconds": 11.363,
+      "physical": 174,
+      "reported_tokens": 304746,
+      "retries": 0,
+      "status": {
+        "OK": 174
+      },
+      "unknown_usage": 0
+    }
+  },
+  "wall_seconds_between_request_bounds": 1711.89
+}

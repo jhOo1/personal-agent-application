@@ -3,6 +3,7 @@ from collections import Counter
 import json
 from pathlib import Path
 from runpy import run_path
+from statistics import median
 
 
 HERE = Path(__file__).resolve().parent
@@ -63,21 +64,39 @@ def legacy_slice(rows, service):
 def main():
     private = RUN / "private"
     settled = read(private / "SETTLED.json")
+    answers = {(u, a): body for u, a, body in read(private / "ANSWERS.json")}
     rows = settled["rows"]
     panels = {"all": rows, **{label: [r for r in rows if r["stratum"] == label] for label in "ABC"},
               "open": [r for r in rows if r["history_open"]],
               "closed": [r for r in rows if not r["history_open"]]}
     requests = {}
+    time_bounds = []
     for stage in ("Writer", *TRACKS):
         ledger = [read(f) for f in (RUN / stage / "visible").glob("*/record.json")]
         usages = [(r.get("usage") or {}).get("total_tokens") for r in ledger]
+        durations = [r["elapsed_seconds"] for r in ledger
+                     if isinstance(r.get("elapsed_seconds"), (int, float))]
+        time_bounds.extend((r["started_unix"], r["started_unix"] + r["elapsed_seconds"])
+                           for r in ledger if isinstance(r.get("started_unix"), (int, float))
+                           and isinstance(r.get("elapsed_seconds"), (int, float)))
         requests[stage] = {"physical": len(ledger), "status": Counter(r["status"] for r in ledger),
                            "reported_tokens": sum(n for n in usages if n is not None),
                            "unknown_usage": usages.count(None),
+                           "median_latency_seconds": round(median(durations), 3) if durations else None,
                            "retries": sum(r.get("automatic_retries", 0) for r in ledger)}
-    print(json.dumps({"panels": {key: score_table(seq) for key, seq in panels.items()},
+    elapsed = max(t[1] for t in time_bounds) - min(t[0] for t in time_bounds) if time_bounds else None
+    tables = {}
+    for label, panel in panels.items():
+        tables[label] = score_table(panel)
+        tables[label]["answer_text"] = {
+            f"{a}_vs_{b}": Counter("same" if answers[r["uid"], a] == answers[r["uid"], b] else "different"
+                                  for r in panel if (r["uid"], a) in answers and (r["uid"], b) in answers)
+            for a, b in PAIRS}
+    print(json.dumps({"panels": tables,
                       "legacy_same_items": legacy_slice(rows, read(private / "FROZEN.json")["service"]),
-                      "dispatch": settled["dispatch"], "requests": requests}, sort_keys=True, indent=2))
+                      "dispatch": settled["dispatch"], "requests": requests,
+                      "wall_seconds_between_request_bounds": round(elapsed, 3) if elapsed is not None else None},
+                     sort_keys=True, indent=2))
 
 
 if __name__ == "__main__":
