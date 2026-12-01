@@ -1,5 +1,7 @@
 # QAMC 当前判断与下一次机制对照
 
+**26 题扩大对照已结算。** Actor、上游和评分的新回执均为 `qwen3.8-flash`。一轮通用、独立专家、IPE-C 在 RPEval 同题的 Detailed 为 40、35、42/53，Figure 14 为 43、38、44/53。BenchPreS 一轮通用、独立专家、Strong Gate 的 AAR 为 10、12、12/12，完整度为 39、36、39/40。PersistBench 两臂与三个同题强对照均为 9/9。保留一轮通用作为低成本共同参照，保留专项强路径；独立专家不作为共同升级，条件委派原型未发 API。下一步优先找导致终答改变的实际证据和交付规则，再决定是否加调用。[扩大对照实测、争议与恢复](implementation/reports/qamc_contextual_match_v2_20261112/routed_expert_extension_roster_v1/EXTENSION_READOUT.md)
+
 **等预算专家对照已结算。** 独立专家 / 一轮通用 / 多轮通用在原 26 题上分别得到 RPEval 32 / 31 / 28（满 45），BenchPreS AAR 12 / 10 / 10（满 13，MR 均为 0/27），PersistBench 8 / 9 / 9（满 9）。独立专家的仅 B 得分更高，一轮通用保住了儿童房与学生欢迎信。多轮通用的 RPEval 退步集中在儿童房，暂不扩大。下一批保留独立专家和一轮通用，逐一核对已发表强对照；RPEval 和 PersistBench 各取 9 个不同来源组，BenchPreS 新画像与同画像不同题分报。[等预算结果](implementation/reports/qamc_contextual_match_v2_20261112/generalist_compute_control_v1/READOUT.md) · [扩大面板及强对照](implementation/reports/qamc_contextual_match_v2_20261112/routed_expert_extension_roster_v1/READOUT.md)
 
 **178 道 RPEval 固定成稿的共同 Qwen 复评已结算。** IPE-C + Figure 17、MemGate 适配、全史在 Detailed 同题分别为 744、622、596/950，在 Figure 14 同题为 741、637、601/946。IPE-C 的总优势主要来自关史题。MemGate 在 IPE-C 已开史的子集领先，但候选替换同时满足双模板、双评分模型与误用漏用保护的只有 4 个来源。保留 IPE-C，继续用已发起的等预算通用对照检验独立专家增量。[复评、出处和缺失](implementation/reports/qamc_contextual_match_v2_20261112/qwen_fixed_judge_wide_v1/READOUT.md) · [等预算控制](implementation/reports/qamc_contextual_match_v2_20261112/generalist_compute_control_v1/PROTOCOL.md)
