@@ -1,0 +1,7 @@
+# Shared task planning controls for adaptive memory routing
+
+Development freeze `a435587736ce9bc2ab56d908de29dc6c705b406347fec1809e74ad5bdc34d4e3`, research commit `12574c5d17`. Nine RPEval, eight BenchPreS, and nine PersistBench tasks with one fixed history and original archived A answer per task. The gateway fingerprint matches A. Qwen is used for the new planner, memory-aware route and all new grades. [Frozen protocol](PROTOCOL.md) · [Previous A results](../adaptive_capability_composition_v1/READOUT.md)
+
+This first controlled phase holds the joint Proposer constant. It estimates the effect of adding task-only shared planning, then compares a task-only route and a memory-aware route under otherwise matched B implementations. The research review separately recommended letting each routed capability use its own specialist computation and retaining the specialist's generation contract. That factor is outside this frozen phase. The pre-existing A baseline and controlled B variants do not establish the effect of independent specialist execution.
+
+The original A receipts, its two complete frame types, current provider access, and full runtime module chain belong to the research checkout. There, run `run.sh freeze` to verify the source bindings, `run.sh run` to resume the frozen schedule, and `summarize.py` after settlement. The raw inputs and scores, provider settings and sealed data stay private. No new outcome is reported at freeze publication.
