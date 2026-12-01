@@ -54,7 +54,7 @@ def main():
         for c in assigned:
             uid = c["uid"]
             scores = rows[uid,FIG].get("scores",{})
-            s = metrics.RPE_METRICS["score"]({"positions":c["positions"], "arms":{FIG:{"scores":scores}}},FIG,frame)
+            s = metrics.RPE_METRICS["score"]({"positions":c["positions"], "arms":{FIG:{"scores":{frame:scores.get(frame)}}}},FIG,frame)
             cells[uid,FIG] = None if s is None else {"primary":s["matched"], "positions":c["positions"],
                                                      "full_match":int(s["exact"]), **s["metrics"]}
         for key,scope in groups.items():
