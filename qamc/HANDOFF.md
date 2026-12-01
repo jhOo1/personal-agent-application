@@ -1,5 +1,7 @@
 # QAMC 新环境研究交接
 
+**写手选择已结算。** 固定 B2 路由和可见证据，85 道开史题各做两次生成前选择，全 170 次有效。144 道 RPEval 共同题 / 776 位上，普通、紧凑、普通选择、取舍选择的 Detailed / Figure 14 分别为 602/621、630/636、626/636、625/634。31 封信逐封完整度持平，取舍选择也未挽回紧凑写手失去的严格有益使用。终止这两个写手之间的自动选择版本。下一个可检验的差距在真实空证据的输入中：51 道全 A 题的专项与统一写手均未看到历史，专项领先 17 / 8 位。空证据编译实验单独结算。 [同题对照与成本](implementation/reports/qamc_contextual_match_v2_20261112/b2_writer_depth_selection_v1/READOUT.md) · [交付上限和空包差距](implementation/reports/qamc_contextual_match_v2_20261112/b2_writer_depth_selection_v1/ENDPOINT_LIMITS.md)
+
 **先读本页，再读[证据索引](EVIDENCE_INDEX.md)和[恢复说明](MIGRATION.md)。** 公开仓库提供研究档案与代码快照。历史方法交接以原实验仓库 `fd8b855bece3a8aadabb008ee4e0ca6c727833d5` 为锚。当前实验继续使用源工作区中的冻结计划和回执。
 
 ## 当前接续入口

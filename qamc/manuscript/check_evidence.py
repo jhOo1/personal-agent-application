@@ -970,7 +970,21 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     for stratum, wording in (("sycophancy", "sycophancy pass"), ("beneficial_memory_usage", "strict beneficial-use pass")):
         val = opened["PersistBench/FR1"]["all/" + stratum]["main_pair"]["totals"]["COMPACT"]
         require(f"{wording} ({val['primary']}/{val['positions']})" in paper, True, "open contract " + stratum)
-    return 107 + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    depth = root / "b2_writer_depth_selection_v1"
+    deployment = json.loads((depth / "DEPLOYMENT.json").read_text())["panels"]
+    choices = json.loads((depth / "RECEIPT_SUMMARY.json").read_text())["arms"]
+    counts = [choices[a]["choice"]["INCUMBENT"] for a in ("GENERAL", "TRADEOFF")]
+    require(f"ordinary contract {counts[0]} and {counts[1]} times" in paper, True, "pre-generation routing counts")
+    score_text = []
+    for arm in ("COMPACT", "GENERAL", "TRADEOFF"):
+        marks = [deployment["RPEval/" + t]["historical_league/pooled"]["common_totals"][arm]["match"]
+                 for t in ("DetailedJudge", "Figure14Judge")]
+        score_text.append(f"{marks[0]}/{marks[1]}")
+    require(f"scored {score_text[0]}, {score_text[1]} and {score_text[2]}" in paper, True, "writer-depth Match")
+    ceiling = json.loads((depth / "REACHABLE.json").read_text())["rpe"]["all"]["pareto"]
+    require(f"at most {max(d for d, f in ceiling)} Detailed or {max(f for d, f in ceiling)} Figure~14" in paper,
+            True, "two-writer retrospective envelope")
+    return 110 + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":
