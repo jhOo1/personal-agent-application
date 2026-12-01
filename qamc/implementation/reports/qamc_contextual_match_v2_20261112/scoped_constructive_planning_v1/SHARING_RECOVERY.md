@@ -1,0 +1,7 @@
+# Secondary completion of three omitted construction cases
+
+The original parser allows at most three sharing proposals and the shared prompt states no such count limit. Three of nine successful raw responses supplied four or five entries. The original exact citation validation accepts all three when the entries are checked in two groups of at most three. No model score or Actor output from these three affected cases was available at registration.
+
+Keep the original six-case terminal analysis and all assigned missing cells. The supplement admits up to six sharing proposals with the same exact citations, source check, original order and upper-plan choice semantics. It uses saved raw Proposal and NATIVE receipts on all three affected cases, with no new Proposal or NATIVE call. No original answer, receipt or missing label is altered. Dispatch only the three previously unissued Upper cells, nine previously unissued final writers, and at most 18 grades. Distinguish scores on the original frozen version, the secondary three-case completion, and the combined nine-case sensitivity under the fixed repair. Only the last applies a different intake bound to previously omitted cases.
+
+No other schema limits, evidence acceptance rules, route parameters, Actor prompts or scorer instructions change. Wait for the live primary comparison to settle before issuing the supplemental requests. Preserve run and score lineage separately. The uncommunicated limit is an implementation defect and the supplement cannot be presented as a prespecified primary outcome.

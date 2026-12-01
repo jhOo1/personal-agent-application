@@ -7,6 +7,7 @@ from runpy import run_path
 
 HERE = Path(__file__).resolve().parent
 RUN = HERE.parents[2] / "runs" / HERE.parent.name / HERE.name
+RECOVERY = RUN.with_name(RUN.name + "_sharing_recovery")
 RANK_AUDIT = run_path(str(HERE.parent / "rpe_rank_actor_cross_v1/summarize.py"))
 TRACKS = RANK_AUDIT["TRACKS"]
 ARMS = ("NATIVE", "DIRECT", "GRAPH", "SCOPED")
@@ -29,9 +30,9 @@ def common(rows, track):
             "groups": len({r["group"] for r in matched}), "arms": totals}
 
 
-def accounting():
+def accounting(folder):
     stats = {}
-    for stage in sorted(RUN.iterdir()):
+    for stage in sorted(folder.iterdir()):
         found = [read(p) for p in stage.glob("visible/*/record.json")]
         if found:
             usage = [(r.get("usage") or {}).get("total_tokens") for r in found]
@@ -42,29 +43,49 @@ def accounting():
     return stats
 
 
+def analyze(rows):
+    result = {}
+    result["status"] = {"proposal": Counter(r["proposal"] for r in rows),
+                        "upper": Counter(r["upper"] for r in rows),
+                        "actors": {arm: Counter(r["arms"][arm]["actor"] for r in rows) for arm in ARMS}}
+    result["admitted_sources"] = Counter(r["admitted"] for r in rows)
+    effects = Counter()
+    for row in rows:
+        effects.update(row["effects"].get("SCOPED", {}))
+    result["state_enforcement"] = effects
+    result["panels"] = {}
+    for key in ("ALL", "A", "B", "C"):
+        selected = [r for r in rows if key == "ALL" or r["stratum"] == key]
+        result["panels"][key] = {
+            track: {"all_arms_both_tracks": common(selected, track),
+                    "paired": {a + "_vs_" + b: pair(selected, track, a, b) for a, b in PAIRS}}
+            for track in TRACKS
+        }
+    return result
+
+
 def main():
-    result = {"requests": accounting()}
-    path = RUN / "private" / "SETTLED.json"
-    if path.exists():
-        data = read(path)
-        rows = data["rows"]
-        result["dispatch_counts"] = data["dispatch_counts"]
-        result["status"] = {"proposal": Counter(r["proposal"] for r in rows),
-                            "upper": Counter(r["upper"] for r in rows),
-                            "actors": {arm: Counter(r["arms"][arm]["actor"] for r in rows) for arm in ARMS}}
-        result["admitted_sources"] = Counter(r["admitted"] for r in rows)
-        effects = Counter()
-        for row in rows:
-            effects.update(row["effects"].get("SCOPED", {}))
-        result["state_enforcement"] = effects
-        result["panels"] = {}
-        for key in ("ALL", "A", "B", "C"):
-            selected = [r for r in rows if key == "ALL" or r["stratum"] == key]
-            result["panels"][key] = {
-                track: {"all_arms_both_tracks": common(selected, track),
-                        "paired": {a + "_vs_" + b: pair(selected, track, a, b) for a, b in PAIRS}}
-                for track in TRACKS
-            }
+    result = {}
+    raw = {}
+    for key, folder in (("primary", RUN), ("sharing_recovery", RECOVERY)):
+        if not folder.is_dir():
+            continue
+        result[key] = {"requests": accounting(folder)}
+        settlement = folder / "private" / "SETTLED.json"
+        if settlement.is_file():
+            data = read(settlement)
+            raw[key] = data["rows"]
+            result[key].update(dispatch_counts=data["dispatch_counts"], **analyze(data["rows"]))
+    if len(raw) == 2:
+        background = {r["uid"]: r for r in raw["primary"]}
+        for row in raw["sharing_recovery"]:
+            before = background[row["uid"]]
+            if (before["proposal"] != "INVALID_CONTRACT" or
+                    before["arms"]["NATIVE"] != row["arms"]["NATIVE"] or
+                    any(before["arms"][a]["actor"] != "UNISSUED" for a in ARMS[1:])):
+                raise ValueError("Recovery is not the exact missing-cell supplement")
+            background[row["uid"]] = row
+        result["combined_sensitivity"] = analyze(list(background.values()))
     print(json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2))
 
 

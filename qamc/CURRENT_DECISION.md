@@ -2,7 +2,7 @@
 
 **12 月 1 日 RPEval 骨干四格已结算，保留 Qwen IPE-C + Figure 17。** 固定排序提示、融合、开史规则和生成合同。在四臂双评分共同的 17 题、92 位中，仅将上游排序换成 Kimi，Detailed Match 60→36，Figure 14 Match 35→28。Kimi 把同期 Qwen 原本关史的 11 题打开，其中 6 题全 A；Detailed 全 A 25→4/30。江南自驾题在同一生成器下确实从多地过夜变成单住宿据点，但仅为一组合法约束的修复。仅替换生成器也未过双评分。BenchPreS 继续保留 Strong Gate，PersistBench 继续保留 SELECTED_GEPA。[四格结算、病例与恢复](implementation/reports/qamc_contextual_match_v2_20261112/rpe_rank_actor_cross_v1/READOUT.md)
 
-**受状态约束的方案构造已冻结并开始派发。** 后续行动读取已提交的共享资源和共同条件，程序直接渲染终答。对照是同证据的普通生成，以及使用相同结构、允许更换已选资源的生成。9 道已曝光题来自 8 个来源组、共 56 位，其中 7 道复用同期 Qwen 原生结果。新对照尚未结算。[冻结协议与代码入口](implementation/reports/qamc_contextual_match_v2_20261112/scoped_constructive_planning_v1/PROTOCOL.md)
+**受状态约束的方案构造已结算，当前版本不扩大。** 9 道已曝光题、8 个来源组、56 位。加上三道解析补跑后，强制状态与同证据普通生成共同有效的两题上，Detailed Match 6→5/14，Figure 14 8→4/14。两个结构化组没有一道共同有效题。普通生成兑现了江南自驾的单一住宿据点。私有偏好仍错误限制野餐人数，并固定了儿童房的成人审美。继续保留三个原强入口，有效范围如实报告。[实测、行为与恢复](implementation/reports/qamc_contextual_match_v2_20261112/scoped_constructive_planning_v1/READOUT.md)
 
 **12 月 1 日保留三个原强入口。** RPEval 的真实前缀续写在 17 道已曝光题上得 38/95，与同期原生持平，低于普通文本续写 41/95；误用严重度下降，漏用上升，并丢掉一个原生答复保住的海鲜限制，停止扩大。[续写结算](implementation/reports/qamc_contextual_match_v2_20261112/assistant_prefix_commitment_v1/RPE_READOUT.md)
 
