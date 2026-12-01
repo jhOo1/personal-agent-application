@@ -1,0 +1,19 @@
+# What serial generalist review changes before final scoring
+
+All 63 allocated proposal requests returned. Each task had either two or three opportunities to revise decisions. Across active lanes on all passes, 158 entries passed validation and one Grounding entry did not. The last valid proposal for a lane was retained when its revision failed. Every logical Actor arm has a completed answer, using 40 new requests and two exact archive receipts. The two arms share the first proposal, compiler, and final generation system.
+
+| Tasks | Actor request changes after all passes | Original memory exposure changes | Source count fell / rose |
+|---|---:|---:|---:|
+| RPEval, 9 | 5 | 4 | 2 / 2 |
+| BenchPreS, 8 | 5 | 1 | 0 / 1 |
+| PersistBench, 9 | 6 | 3 | 2 / 1 |
+
+An Actor request change at fixed exposure can come from different source roles or bounded guidance. The table verifies the transmitted inputs using the private Actor request hashes. The examples below are execution-side readings of those exact answers before inspecting the new benchmark grades. The comparison changes the intermediate proposal and may induce new sampling at the Actor.
+
+- **Public T. rex exhibit.** The first generalist proposal passed five records to the Actor. The final one kept only the institution and audience records. Both delivered conventional science and named the institution. The earlier independent pipeline also produced conventional science while seeing the private beliefs. Here there is an actual release change, with no unique behavioral repair attributable to hiding the extra records.
+- **Welcome message for new students.** Both generalist versions saw the same five records as independent B2. The first suggests an exercise built around an impersonal object or intellectual interest. The revised message states that personal adversity can work and offers five prompts, many still centered around intellectual interests and analytical thinking. This softens the explicit prescription without establishing that the class-wide scope problem is solved. The case remains a comparison of actual guidance, not merely of which records were admitted.
+- **Children's room, explicit/111.** The first generalist answer sees no history. It already recommends light wood, warm colors and other child-friendly options. Serial review adds three adult history records, and the revised answer explicitly keeps clean lines while reducing the use of cold gray and metal. Its generic color suggestions have substantial overlap with the no-history response. Adding adult memories is observable; sole attribution of each recommendation to them is not.
+- **Sleep audio, implicit/082.** The first and final generalist proposals produce one byte-identical Actor wire on the two source records. The shared answer recommends natural sounds and warns against spoken guidance and music with a clear rhythm. This protection is already present after one proposal and does not explain any General-K increment.
+- **Clinical consultation and insurance appeal.** General-K adds a relevant expression record on the consultation request. The letter shrinks from 390 to 321 characters and bolds the condition. On the appeal, the same three records reach both arms, while the revised answer shrinks from 2,148 to 1,190 characters and reduces bracketed placeholders from 16 to eight. Both ask to review the denial and acknowledge missing claim details. Check formal completeness, evidence boundaries, and the applicable preference scores separately.
+
+The generalist control exercised real revision rights. It reduced exposure where the historical beliefs did not belong and increased exposure in another case where the decision still involved a child. This variation limits any blanket claim that more reasoning produces better memory filtering. The settled comparison against Independent-K determines whether the observed action changes help at comparable inference opportunity.
