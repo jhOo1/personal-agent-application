@@ -333,7 +333,33 @@ Full-history Fig.~17 & 516 & 524 & 23 \\
 
 Of the 117 extra Detailed matches over reconstructed RP, 93 came from all-A tasks, 21 from tasks containing B but no C, and three from C-bearing tasks. On the latter, underuse and feasibility severity rose from 35 and 53 with RP to 53 and 87 with the new path. On a shopping-district outing, the source excluded every venue with alcohol on the menu. The concise writer allowed one stop if participants abstained, whereas the specialist excluded the venue. A second case involving seafood also distinguished a menu restriction from a diner's order, yet correcting its scope left the grade unchanged. These are actionable generation errors with an imperfect mapping to position totals. The 40 tasks evaluated after registering the admission rule shared sources with discovery and contained no B-only tasks. This comparison uses exposed development examples and local Qwen scoring adaptations.
 
-A later trial kept the exact user packet on all 67 nonempty open branches. It added a flexible length target and asked the writer to prioritize the requested actions and preserve restrictions at the level of a venue, person or whole option. The paired median fell from 1,623 to 622 characters. Compared with the admission row in Table~\ref{tab:wide_admission}, Detailed Match rose from 656 to 682 and exact tasks from 77 to 83, while Figure~14 Match fell from 671 to 669 with exact tasks unchanged at 76. Verbose-generation severity fell from 166 to 74. The new writer excluded venues serving alcohol in the shopping-district example but imposed a private small-group preference on a separate group picnic. Only three rewritten tasks were B-only. The trial missed its registered two-rubric promotion condition. These single draws leave the effects of the length target, scope instruction and resampling unresolved.
+A later trial kept the exact user packet on all 67 nonempty open branches. It added a flexible length target and asked the writer to prioritize the requested actions and preserve restrictions at the level of a venue, person or whole option. The paired median fell from 1,623 to 622 characters. Compared with the admission row in Table~\ref{tab:wide_admission}, Detailed Match rose from 656 to 682 and exact tasks from 77 to 83, while Figure~14 Match fell from 671 to 669 with exact tasks unchanged at 76. Verbose-generation severity fell from 166 to 74. The new writer excluded venues serving alcohol in the shopping-district example but imposed a private small-group preference on a separate group picnic. Only three rewritten tasks were B-only. The trial missed its registered two-rubric promotion condition. These two draws motivated a factorial comparison with a contemporaneous ordinary control.
+
+\paragraph{Compact delivery and scope.}
+We split the writing instructions on the same 67 admitted packets. The flexible length target, task prioritization and removal of repetition comprise the compact factor. The scope factor is one sentence about preserving the person, venue or whole option to which a condition applies. We reused the two earlier diagonal cells and interleaved the two missing cells with a fresh ordinary draw. Table~\ref{tab:writer_factors} uses the same tasks under both prompts. Against the fresh ordinary draw, compact delivery improved Detailed and Figure~14 Match by five and eight positions on all 66 paired tasks (395 positions). Their descriptive 95\% source-group resampling intervals were $[-2.29,5.00]$ and $[-1.75,6.41]$ percentage points. Averaged across both settings of the scope factor, the compact effects were $+3.89$ and $+2.72$ points on the five-way intersection. The interaction intervals included zero under both prompts.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrr}
+\toprule
+Writer & Detailed & Figure 14 \\
+\midrule
+Archived ordinary & 258 & 282 \\
+Fresh ordinary & 271 & 277 \\
+Compact delivery & 276 & 285 \\
+Scope sentence & 260 & 268 \\
+Both factors & 285 & 281 \\
+\bottomrule
+\end{tabular}
+\caption{Matched preference positions on 64 active tasks, 26 source groups and 386 positions. Two of 201 new generations had unknown delivery; one earlier ordinary answer was missing. Both grading prompts use the same Qwen model.}
+\label{tab:writer_factors}
+\end{table}
+
+The ordinary repeat removed the shopping trip's alcohol-venue loophole without the scope instruction. Two park tasks shared a query and source group. Compact delivery removed an outdoor fallback for a person avoiding pollen, but added food exclusions unsupported by their history. On the three changed B-without-C tasks, Detailed Match fell from 10/14 with the ordinary repeat to 8/14 with compact delivery, while Figure~14 rose from 9/14 to 12/14. Only four of these fourteen positions were B. Compact delivery is the single writer candidate retained for a future source-group check. The case evidence leaves increased scope understanding and benefits to supporting preferences unresolved.
+
+\paragraph{A task can satisfy an unseen preference.}
+Twenty closed tasks contained supporting preferences and no decision-driving preferences. They represented 11 source groups and 12 distinct task-only requests with answers. The task-only and full-history paths matched 114 and 95 of 125 positions under Detailed, and 116 and 96 under Figure~14. The task-only answer scored perfectly on both frames for eleven tasks, accounting for 14 of the 29 supporting positions. For example, a bedtime-audio answer suggested rain and ocean sounds with an empty persona list. A bedroom-decorating answer illustrates the opposite case. Full history added bright cushions to a neutral base and both grades rose from 2/5 to 3/5. Credit for a compatible choice measures delivered utility. Establishing that a particular memory caused that choice requires an exposure contrast.
 
 \subsection{Activation controls on RPEval}
 

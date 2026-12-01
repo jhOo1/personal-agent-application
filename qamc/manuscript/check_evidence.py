@@ -870,7 +870,26 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     actual_wide = {wide_names[row[0]]: row[1:] for row in latex_rows(paper, "wide_admission")}
     require(actual_wide.keys(), set(wide_names.values()), "wide panel coverage")
     require(actual_wide, public_wide, "wide panel paired scores")
-    return 76 + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    closed = json.loads((root / "admitted_writer_factor_v1/CLOSED_OPPORTUNITIES.json").read_text())
+    bd = closed["comparison"]["DetailedJudge/B_only"]
+    bf = closed["comparison"]["Figure14Judge/B_only"]
+    joint = closed["joint_tracks_on_B_tasks"]["B_only"]
+    closed_scores = (f"matched {bd['empty']} and {bd['full']} of {bd['positions']} positions under Detailed, "
+                     f"and {bf['empty']} and {bf['full']} under Figure~14")
+    require(closed_scores in paper, True, "matched empty and full writers on closed B-bearing tasks")
+    credit = f"accounting for {joint['B_on_both_exact']} of the {joint['B']} supporting positions"
+    require(credit in paper, True, "supporting positions on exact empty-history drafts")
+    writer = json.loads((root / "admitted_writer_factor_v1/AGGREGATE.json").read_text())
+    active = writer["matched_across_graders"]["active"]
+    arms = {"Archived ordinary": "ORIGINAL", "Fresh ordinary": "REPEAT", "Compact delivery": "COMPACT",
+            "Scope sentence": "SCOPE", "Both factors": "COMBINED"}
+    observed = {row[0]: tuple(map(int, row[1:])) for row in latex_rows(paper, "writer_factors")}
+    expected = {name: tuple(active["grades"][t][arm]["primary"] for t in ("DetailedJudge", "Figure14Judge"))
+                for name, arm in arms.items()}
+    require(observed, expected, "two writer factors and fresh ordinary draw")
+    coverage = f"{active['tasks']} active tasks, {active['groups']} source groups and {active['positions']} positions"
+    require(coverage in paper, True, "common two-grader writer coverage")
+    return 80 + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":
