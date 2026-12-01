@@ -4,6 +4,8 @@
 
 ## 当前接续入口
 
+开发面板已冻结 260 题，216 题用于开发，44 题按来源隔离留作阶段复查。RPEval 正在分别检验生成合同与记忆准入。后者使用既有 IPE 排序决定开启历史，开启时交给 B2；若 B2 最终没有提供任何历史，另有恢复原生历史路径的保护版本。前 111 题用于发现此策略，之后 40 题单列。首批 12 题两种评分均比原专项多匹配 3 个位置，保护分支在这批没有触发。BenchPreS 的完整度仍是主要差距。全部新增调用为 `qwen3.8-flash`。[面板恢复](implementation/reports/qamc_contextual_match_v2_20261112/unified_development_panel_v1/STATUS.md) · [三基准共同生成器](implementation/reports/qamc_contextual_match_v2_20261112/common_writer_composition_v1/READOUT.md) · [准入策略比较](implementation/reports/qamc_contextual_match_v2_20261112/ipe_admitted_generalist_v1/FIRST_FOLLOW_UP.md) · [文书执行对照](implementation/reports/qamc_contextual_match_v2_20261112/recipient_request_execution_v1/PROTOCOL.md)
+
 当前统一架构从 B2 / General-One 继续。已冻结 260 道可比的已曝光开发题，包括 RPEval 176 题、BenchPreS 41 题、PersistBench 43 题。其中 216 题用于本阶段开发，44 题按来源组或画像留作阶段确认，49 题已有 General-One 生成回执可以复用。RPEval 比较共享证据的原共同 Actor 和简洁直接 Actor，三基准新请求统一使用 qwen3.8-flash。固定名单本身不构成新成绩。[宽面板名单口径与恢复入口](implementation/reports/qamc_contextual_match_v2_20261112/unified_development_panel_v1/STATUS.md) · [固定证据生成交叉结果](implementation/reports/qamc_contextual_match_v2_20261112/routed_native_actor_v1/READOUT.md)
 
 原生 Figure 17 / GEPA 合同交叉和两条任务路由均已结算。RPEval 的 13 个共同端点为 46/76 对 45/76，GEPA 的两个一位胜例含人工发现的评分理由冲突；PersistBench 19 个共同端点在 GPT-4.1 和 Qwen 两套适配均为 15/19 对 18/19，GEPA 已达本组事后上界。需求校准路由与固定决策依据路由均未超过各自基准的固定强合同。BenchPreS 14 题的无损事实桥接逐字节复原 Strong Gate 旧报文，保留直接路径。下一窗口优先寻找有真实终答增益的执行差异，再扩路由。[原生合同结算](implementation/reports/qamc_contextual_match_v2_20261112/demand_conditioned_native_dispatch_v1/READOUT.md) · [正式事实通道](implementation/reports/qamc_contextual_match_v2_20261112/decision_basis_native_dispatch_v1/FORMAL_BRIDGE.md)
