@@ -73,3 +73,17 @@ history exposure without flattening useful B/C decisions. The complementary
 form factual questions, with same-information free selection and a whole-channel deletion control.
 The initial 94 assignments contain 15 eligible cases. No BenchPreS or strict BU task triggers in
 that block. It cannot demonstrate a benefit on those strata.
+
+### Where BenchPreS loses the six emphasis positions
+
+The [read-only trace](bench_emphasis_audit.py) covers all 31 BenchPreS development tasks.
+It joins each gold-applicable emphasis item, after generation, to its exact source text, actual
+writer visibility and attribute grader receipt. Of 23 applicable emphasis attributes, 17 had
+an approved visible source and the answer received credit. Five failures across three profiles
+had no corresponding source visible to the writer, although Expression was present among its
+input channels. The sixth had explicit approved guidance that the writer did not execute. It
+is the previously graded [court-letter renderer case](../expression_terminal_render_v1/READOUT.md).
+The existing renderer would change only that one answer. Reusing that trial leaves five upstream
+omissions for a source selection experiment. This trace used zero new generations and zero grades.
+It does not establish the reason the upstream proposer omitted a source or the validity of applying
+bold indiscriminately. Completeness is a separate deficit that formatting alone cannot repair.
