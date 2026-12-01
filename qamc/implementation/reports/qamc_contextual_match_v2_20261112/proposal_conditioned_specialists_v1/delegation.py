@@ -44,7 +44,7 @@ def envelope_request(task, history, plan, active):
 
 
 def exact_quote(quote, relevant_texts, max_chars=300):
-    return (isinstance(quote, str) and quote == quote.strip() and 5 <= len(quote) <= max_chars
+    return (isinstance(quote, str) and quote == quote.strip() and 0 < len(quote) <= max_chars
             and any(isinstance(text, str) and quote in text for text in relevant_texts))
 
 
@@ -88,6 +88,8 @@ def decode_joint(task, history, active, receipt):
         fallback, _ = updated_state(task, history, state, receipt)
         return fallback, None, "INVALID_DELEGATION_ENVELOPE"
     proposal, _ = updated_state(task, history, state, {"status": "OK", "answer": json.dumps(result["proposals"])})
+    if all(value is None for value in proposal.values()):
+        return proposal, None, "NO_VALID_PROPOSAL"
     ticket, status = validate_ticket(task, history, active, result["delegation"])
     return proposal, ticket, status
 
@@ -97,7 +99,9 @@ def focused_request(task, history, plan, ticket, proposal, lane=None):
     if ticket is None:
         return None
     allowed = tuple(proposal)
-    if len(allowed) < 2 or (lane is not None and lane not in allowed):
+    accepted, _ = validate_ticket(task, history, allowed, ticket)
+    if (accepted is None or all(value is None for value in proposal.values())
+            or (lane is not None and lane not in allowed)):
         raise ValueError("Additional computation falls outside the accepted route")
     original = (generalist_request(task, history, proposal, 2, len(allowed)) if lane is None
                 else activated_requests(task, history, (lane,))[lane])
