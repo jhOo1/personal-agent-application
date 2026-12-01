@@ -1,5 +1,7 @@
 # QAMC 当前判断与下一次机制对照
 
+**本轮结算。** 在 22 个有资格的 RPEval 开发根上，关闭 Influence 后一起撤去历史原文和自由指导，同题两套 Match 为 96/116、95/116，三项 B2 为 76/116、79/116，专项 IPE-C 为 106/116、101/116。额外释放软偏好胜过同预算普通适用性，仍在两套评分上落后于整组关闭。关闭历史在一封正式申诉中丢失适用加粗，七个 PersistBench 风险根均通过且没有严格 BU 触发。先验证低成本关门是否能保住独立的表达操作，再决定是否替换宽面板版本。另一次同证据信函字段补全没有通过完整度和误用标准。[能力释放结算](implementation/reports/qamc_contextual_match_v2_20261112/b2_capability_release_v1/READOUT.md) · [完整信函对照](implementation/reports/qamc_contextual_match_v2_20261112/b2_letter_completion_v1/OUTCOME.md) · [论文工作稿](manuscript/paper.pdf)
+
 **固定原文后，重叠的表达指导会改变终答。** 23 题同期对照的 Detailed Match 57→68/115、Figure 14 为 61→67/115。统一三项操作的 RPEval 宽面板为 554/787、565/781；仍落后 IPE-C。下一版固定同一 B2 比较按能力释放历史与普通适用性裁决。[行为、分母、基线和下一版入口](implementation/reports/qamc_contextual_match_v2_20261112/b2_role_arbitration_v1/READOUT.md)
 
 **统一 B2 的内部开关已取得真实成绩。** 216 道开发任务全部使用同一个 Router、General-One 和原 Actor。饮食减量和有据加粗按请求自然触发。RPEval 同期普通写法与定向减量的 Detailed 为 532 对 549/787，Figure 14 为 543 对 556/775；同数删减在两套评分中均比定向多两位。BenchPreS 在 31 封信上 AAR 39→45/50、MR 3/105、完整度 139→140/155，PersistBench 仍为 33/34。原版对专项 IPE-C 的主要差距集中在全 A 且原文仍通过其他能力进入答案的题。此前的外部写手实验与 IPE-C 准入专项单独记录。[共同程序、精确分母、实际代价和下一研究判断](implementation/reports/qamc_contextual_match_v2_20261112/b2_internal_composition_v1/READOUT.md)
