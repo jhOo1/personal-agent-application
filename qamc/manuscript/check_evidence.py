@@ -947,7 +947,22 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     require(" and ".join(repeats) in paper, True, "fresh writers on all-ignore source groups")
     recovery = wide["BenchPreS/AAR"]["development"]["paired"]["DELIVER/OFF"]["totals"]
     require(recovery["DELIVER"]["primary"] - recovery["OFF"]["primary"], 2, "authorized formatting gain")
-    return 94 + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    common = json.loads((root / "b2_closed_writer_regression_v1/COMMON_RPE.json").read_text())
+    d, f = [common["totals"][name] for name in ("DetailedJudge", "Figure14Judge")]
+    require(f"{common['paired']} common tasks ({d['DELIVER']['positions']} positions)" in paper, True, "identical task set across RPEval graders")
+    for arm, label in (("DELIVER", "B2 scored"), ("NATIVE", "compared with"), ("MEMGATE", "same Figure~17 writer scored")):
+        require(f"{label} {d[arm]['match']} and {f[arm]['match']}" in paper, True, "common RPEval " + arm)
+    league = json.loads((root / "b2_closed_writer_regression_v1/LEAGUE_RPE.json").read_text())["all_methods_both_tracks"]
+    require(f"{league['tasks']} tasks shared by twelve archived methods ({league['positions']} positions)" in paper, True, "historical methods overlap")
+    for method, phrase in (("RPR_PAPER_FULL", "against"), ("DIET_COUNT", "led this comparison at")):
+        values = [league["totals"][track][method]["match"] for track in ("DetailedJudge", "Figure14Judge")]
+        require(f"{phrase} {values[0]} and {values[1]}" in paper, True, "archived method " + method)
+    reply = json.loads((root / "b2_recipient_reply_v1/RESULTS.json").read_text())
+    edited = reply["scopes"]["edited"]["common"]
+    scores = [edited["totals"][name]["completeness"] for name in ("DELIVER", "ORDINARY", "SPECIFIC", "STRONG_GATE")]
+    require(f"{scores[0]}, {scores[1]}, {scores[2]} and {scores[3]} completeness points out of {5 * edited['paired_tasks']}" in paper, True, "recipient reply four-way panel")
+    require(reply["registered_development_pass"], False, "recipient reply decision")
+    return 103 + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":

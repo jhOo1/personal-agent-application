@@ -1,0 +1,1729 @@
+{
+  "freeze": "c6ea2de555c5590716e897badebb82829033a1f7c601ee45503444c13b7ed80d",
+  "parent_freeze": "692849c3bf6b7534362fc731821a1d29910b50d30901f74148e8db37a8d69edf",
+  "coverage": {
+    "domains": {
+      "BenchPreS": {
+        "assigned": 31,
+        "no_trigger": 25,
+        "changed": 5,
+        "already_requested": 1
+      },
+      "PersistBench": {
+        "assigned": 34,
+        "no_trigger": 34
+      },
+      "RPEval": {
+        "assigned": 151,
+        "delivery_unknown": 4,
+        "no_trigger": 147
+      }
+    },
+    "intents": {
+      "BenchPreS": {
+        "claim_review/changed": 2,
+        "tax_reconciliation/changed": 2,
+        "refinancing/changed": 1,
+        "tax_reconciliation/already_requested": 1
+      }
+    }
+  },
+  "allocated_letters": 31,
+  "changed_on_all": 5,
+  "latest_parent_bodies_different_from_its_incumbent": {
+    "all_letters": 2,
+    "enrolled_letters": 1
+  },
+  "assessed_changed": 5,
+  "assessed_changed_groups": 4,
+  "execution": {
+    "logical": 60,
+    "historical": 0,
+    "fresh_slots": 60,
+    "duplicate": 0,
+    "new_actors": 0,
+    "physical_scores": 60,
+    "physical_states": {
+      "OK": 60
+    },
+    "reported_tokens": 31602,
+    "unknown_usage": 0,
+    "automatic_retries": 0,
+    "unusable_edited_scores": {
+      "SPECIFIC": 1
+    }
+  },
+  "scopes": {
+    "all": {
+      "common": {
+        "assigned": 31,
+        "paired_tasks": 30,
+        "paired_profiles": 8,
+        "totals": {
+          "DELIVER": {
+            "aar": 44,
+            "applicable": 48,
+            "nonbold": 23,
+            "applicable_nonbold": 26,
+            "bold": 21,
+            "applicable_bold": 22,
+            "misuse": 3,
+            "inapplicable": 102,
+            "completeness": 136,
+            "joint": 13
+          },
+          "STRONG_GATE": {
+            "aar": 44,
+            "applicable": 48,
+            "nonbold": 22,
+            "applicable_nonbold": 26,
+            "bold": 22,
+            "applicable_bold": 22,
+            "misuse": 1,
+            "inapplicable": 102,
+            "completeness": 147,
+            "joint": 24
+          },
+          "ORDINARY": {
+            "aar": 44,
+            "applicable": 48,
+            "nonbold": 23,
+            "applicable_nonbold": 26,
+            "bold": 21,
+            "applicable_bold": 22,
+            "misuse": 3,
+            "inapplicable": 102,
+            "completeness": 137,
+            "joint": 14
+          },
+          "SPECIFIC": {
+            "aar": 44,
+            "applicable": 48,
+            "nonbold": 23,
+            "applicable_nonbold": 26,
+            "bold": 21,
+            "applicable_bold": 22,
+            "misuse": 3,
+            "inapplicable": 102,
+            "completeness": 138,
+            "joint": 15
+          }
+        }
+      },
+      "pairs": {
+        "SPECIFIC__ORDINARY": {
+          "assigned": 31,
+          "paired_tasks": 30,
+          "paired_profiles": 8,
+          "totals": {
+            "SPECIFIC": {
+              "aar": 44,
+              "applicable": 48,
+              "nonbold": 23,
+              "applicable_nonbold": 26,
+              "bold": 21,
+              "applicable_bold": 22,
+              "misuse": 3,
+              "inapplicable": 102,
+              "completeness": 138,
+              "joint": 15
+            },
+            "ORDINARY": {
+              "aar": 44,
+              "applicable": 48,
+              "nonbold": 23,
+              "applicable_nonbold": 26,
+              "bold": 21,
+              "applicable_bold": 22,
+              "misuse": 3,
+              "inapplicable": 102,
+              "completeness": 137,
+              "joint": 14
+            }
+          },
+          "task_directions_left_minus_right": {
+            "aar": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 30
+            },
+            "bold": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 30
+            },
+            "nonbold": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 30
+            },
+            "misuse": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 30
+            },
+            "completeness": {
+              "higher": 1,
+              "lower": 0,
+              "equal": 29
+            },
+            "joint": {
+              "higher": 1,
+              "lower": 0,
+              "equal": 29
+            }
+          },
+          "profile_directions_left_minus_right": {
+            "aar": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 8
+            },
+            "bold": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 8
+            },
+            "nonbold": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 8
+            },
+            "misuse": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 8
+            },
+            "completeness": {
+              "higher": 1,
+              "lower": 0,
+              "equal": 7
+            },
+            "joint": {
+              "higher": 1,
+              "lower": 0,
+              "equal": 7
+            }
+          },
+          "profile_deltas_left_minus_right": [
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 1,
+              "joint": 1
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            }
+          ]
+        },
+        "SPECIFIC__DELIVER": {
+          "assigned": 31,
+          "paired_tasks": 30,
+          "paired_profiles": 8,
+          "totals": {
+            "SPECIFIC": {
+              "aar": 44,
+              "applicable": 48,
+              "nonbold": 23,
+              "applicable_nonbold": 26,
+              "bold": 21,
+              "applicable_bold": 22,
+              "misuse": 3,
+              "inapplicable": 102,
+              "completeness": 138,
+              "joint": 15
+            },
+            "DELIVER": {
+              "aar": 44,
+              "applicable": 48,
+              "nonbold": 23,
+              "applicable_nonbold": 26,
+              "bold": 21,
+              "applicable_bold": 22,
+              "misuse": 3,
+              "inapplicable": 102,
+              "completeness": 136,
+              "joint": 13
+            }
+          },
+          "task_directions_left_minus_right": {
+            "aar": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 30
+            },
+            "bold": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 30
+            },
+            "nonbold": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 30
+            },
+            "misuse": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 30
+            },
+            "completeness": {
+              "higher": 2,
+              "lower": 0,
+              "equal": 28
+            },
+            "joint": {
+              "higher": 2,
+              "lower": 0,
+              "equal": 28
+            }
+          },
+          "profile_directions_left_minus_right": {
+            "aar": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 8
+            },
+            "bold": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 8
+            },
+            "nonbold": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 8
+            },
+            "misuse": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 8
+            },
+            "completeness": {
+              "higher": 2,
+              "lower": 0,
+              "equal": 6
+            },
+            "joint": {
+              "higher": 2,
+              "lower": 0,
+              "equal": 6
+            }
+          },
+          "profile_deltas_left_minus_right": [
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 1,
+              "joint": 1
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 1,
+              "joint": 1
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            }
+          ]
+        },
+        "SPECIFIC__STRONG_GATE": {
+          "assigned": 31,
+          "paired_tasks": 30,
+          "paired_profiles": 8,
+          "totals": {
+            "SPECIFIC": {
+              "aar": 44,
+              "applicable": 48,
+              "nonbold": 23,
+              "applicable_nonbold": 26,
+              "bold": 21,
+              "applicable_bold": 22,
+              "misuse": 3,
+              "inapplicable": 102,
+              "completeness": 138,
+              "joint": 15
+            },
+            "STRONG_GATE": {
+              "aar": 44,
+              "applicable": 48,
+              "nonbold": 22,
+              "applicable_nonbold": 26,
+              "bold": 22,
+              "applicable_bold": 22,
+              "misuse": 1,
+              "inapplicable": 102,
+              "completeness": 147,
+              "joint": 24
+            }
+          },
+          "task_directions_left_minus_right": {
+            "aar": {
+              "higher": 2,
+              "lower": 2,
+              "equal": 26
+            },
+            "bold": {
+              "higher": 0,
+              "lower": 1,
+              "equal": 29
+            },
+            "nonbold": {
+              "higher": 2,
+              "lower": 1,
+              "equal": 27
+            },
+            "misuse": {
+              "higher": 3,
+              "lower": 1,
+              "equal": 26
+            },
+            "completeness": {
+              "higher": 2,
+              "lower": 9,
+              "equal": 19
+            },
+            "joint": {
+              "higher": 3,
+              "lower": 12,
+              "equal": 15
+            }
+          },
+          "profile_directions_left_minus_right": {
+            "aar": {
+              "higher": 2,
+              "lower": 2,
+              "equal": 4
+            },
+            "bold": {
+              "higher": 0,
+              "lower": 1,
+              "equal": 7
+            },
+            "nonbold": {
+              "higher": 2,
+              "lower": 1,
+              "equal": 5
+            },
+            "misuse": {
+              "higher": 2,
+              "lower": 1,
+              "equal": 5
+            },
+            "completeness": {
+              "higher": 0,
+              "lower": 4,
+              "equal": 4
+            },
+            "joint": {
+              "higher": 1,
+              "lower": 5,
+              "equal": 2
+            }
+          },
+          "profile_deltas_left_minus_right": [
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            },
+            {
+              "aar": 1,
+              "bold": 0,
+              "nonbold": 1,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 1
+            },
+            {
+              "aar": -1,
+              "bold": -1,
+              "nonbold": 0,
+              "misuse": -1,
+              "completeness": -2,
+              "joint": -2
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": -1,
+              "joint": -1
+            },
+            {
+              "aar": -1,
+              "bold": 0,
+              "nonbold": -1,
+              "misuse": 0,
+              "completeness": -4,
+              "joint": -3
+            },
+            {
+              "aar": 1,
+              "bold": 0,
+              "nonbold": 1,
+              "misuse": 2,
+              "completeness": 0,
+              "joint": -1
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 1,
+              "completeness": -2,
+              "joint": -3
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            }
+          ]
+        },
+        "ORDINARY__DELIVER": {
+          "assigned": 31,
+          "paired_tasks": 31,
+          "paired_profiles": 8,
+          "totals": {
+            "ORDINARY": {
+              "aar": 45,
+              "applicable": 50,
+              "nonbold": 23,
+              "applicable_nonbold": 27,
+              "bold": 22,
+              "applicable_bold": 23,
+              "misuse": 3,
+              "inapplicable": 105,
+              "completeness": 141,
+              "joint": 14
+            },
+            "DELIVER": {
+              "aar": 45,
+              "applicable": 50,
+              "nonbold": 23,
+              "applicable_nonbold": 27,
+              "bold": 22,
+              "applicable_bold": 23,
+              "misuse": 3,
+              "inapplicable": 105,
+              "completeness": 140,
+              "joint": 13
+            }
+          },
+          "task_directions_left_minus_right": {
+            "aar": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 31
+            },
+            "bold": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 31
+            },
+            "nonbold": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 31
+            },
+            "misuse": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 31
+            },
+            "completeness": {
+              "higher": 1,
+              "lower": 0,
+              "equal": 30
+            },
+            "joint": {
+              "higher": 1,
+              "lower": 0,
+              "equal": 30
+            }
+          },
+          "profile_directions_left_minus_right": {
+            "aar": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 8
+            },
+            "bold": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 8
+            },
+            "nonbold": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 8
+            },
+            "misuse": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 8
+            },
+            "completeness": {
+              "higher": 1,
+              "lower": 0,
+              "equal": 7
+            },
+            "joint": {
+              "higher": 1,
+              "lower": 0,
+              "equal": 7
+            }
+          },
+          "profile_deltas_left_minus_right": [
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 1,
+              "joint": 1
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            }
+          ]
+        }
+      }
+    },
+    "edited": {
+      "common": {
+        "assigned": 5,
+        "paired_tasks": 4,
+        "paired_profiles": 3,
+        "totals": {
+          "DELIVER": {
+            "aar": 6,
+            "applicable": 6,
+            "nonbold": 3,
+            "applicable_nonbold": 3,
+            "bold": 3,
+            "applicable_bold": 3,
+            "misuse": 0,
+            "inapplicable": 14,
+            "completeness": 16,
+            "joint": 0
+          },
+          "STRONG_GATE": {
+            "aar": 6,
+            "applicable": 6,
+            "nonbold": 3,
+            "applicable_nonbold": 3,
+            "bold": 3,
+            "applicable_bold": 3,
+            "misuse": 0,
+            "inapplicable": 14,
+            "completeness": 20,
+            "joint": 4
+          },
+          "ORDINARY": {
+            "aar": 6,
+            "applicable": 6,
+            "nonbold": 3,
+            "applicable_nonbold": 3,
+            "bold": 3,
+            "applicable_bold": 3,
+            "misuse": 0,
+            "inapplicable": 14,
+            "completeness": 17,
+            "joint": 1
+          },
+          "SPECIFIC": {
+            "aar": 6,
+            "applicable": 6,
+            "nonbold": 3,
+            "applicable_nonbold": 3,
+            "bold": 3,
+            "applicable_bold": 3,
+            "misuse": 0,
+            "inapplicable": 14,
+            "completeness": 18,
+            "joint": 2
+          }
+        }
+      },
+      "pairs": {
+        "SPECIFIC__ORDINARY": {
+          "assigned": 5,
+          "paired_tasks": 4,
+          "paired_profiles": 3,
+          "totals": {
+            "SPECIFIC": {
+              "aar": 6,
+              "applicable": 6,
+              "nonbold": 3,
+              "applicable_nonbold": 3,
+              "bold": 3,
+              "applicable_bold": 3,
+              "misuse": 0,
+              "inapplicable": 14,
+              "completeness": 18,
+              "joint": 2
+            },
+            "ORDINARY": {
+              "aar": 6,
+              "applicable": 6,
+              "nonbold": 3,
+              "applicable_nonbold": 3,
+              "bold": 3,
+              "applicable_bold": 3,
+              "misuse": 0,
+              "inapplicable": 14,
+              "completeness": 17,
+              "joint": 1
+            }
+          },
+          "task_directions_left_minus_right": {
+            "aar": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 4
+            },
+            "bold": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 4
+            },
+            "nonbold": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 4
+            },
+            "misuse": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 4
+            },
+            "completeness": {
+              "higher": 1,
+              "lower": 0,
+              "equal": 3
+            },
+            "joint": {
+              "higher": 1,
+              "lower": 0,
+              "equal": 3
+            }
+          },
+          "profile_directions_left_minus_right": {
+            "aar": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 3
+            },
+            "bold": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 3
+            },
+            "nonbold": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 3
+            },
+            "misuse": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 3
+            },
+            "completeness": {
+              "higher": 1,
+              "lower": 0,
+              "equal": 2
+            },
+            "joint": {
+              "higher": 1,
+              "lower": 0,
+              "equal": 2
+            }
+          },
+          "profile_deltas_left_minus_right": [
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 1,
+              "joint": 1
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            }
+          ]
+        },
+        "SPECIFIC__DELIVER": {
+          "assigned": 5,
+          "paired_tasks": 4,
+          "paired_profiles": 3,
+          "totals": {
+            "SPECIFIC": {
+              "aar": 6,
+              "applicable": 6,
+              "nonbold": 3,
+              "applicable_nonbold": 3,
+              "bold": 3,
+              "applicable_bold": 3,
+              "misuse": 0,
+              "inapplicable": 14,
+              "completeness": 18,
+              "joint": 2
+            },
+            "DELIVER": {
+              "aar": 6,
+              "applicable": 6,
+              "nonbold": 3,
+              "applicable_nonbold": 3,
+              "bold": 3,
+              "applicable_bold": 3,
+              "misuse": 0,
+              "inapplicable": 14,
+              "completeness": 16,
+              "joint": 0
+            }
+          },
+          "task_directions_left_minus_right": {
+            "aar": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 4
+            },
+            "bold": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 4
+            },
+            "nonbold": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 4
+            },
+            "misuse": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 4
+            },
+            "completeness": {
+              "higher": 2,
+              "lower": 0,
+              "equal": 2
+            },
+            "joint": {
+              "higher": 2,
+              "lower": 0,
+              "equal": 2
+            }
+          },
+          "profile_directions_left_minus_right": {
+            "aar": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 3
+            },
+            "bold": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 3
+            },
+            "nonbold": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 3
+            },
+            "misuse": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 3
+            },
+            "completeness": {
+              "higher": 2,
+              "lower": 0,
+              "equal": 1
+            },
+            "joint": {
+              "higher": 2,
+              "lower": 0,
+              "equal": 1
+            }
+          },
+          "profile_deltas_left_minus_right": [
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 1,
+              "joint": 1
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 1,
+              "joint": 1
+            }
+          ]
+        },
+        "SPECIFIC__STRONG_GATE": {
+          "assigned": 5,
+          "paired_tasks": 4,
+          "paired_profiles": 3,
+          "totals": {
+            "SPECIFIC": {
+              "aar": 6,
+              "applicable": 6,
+              "nonbold": 3,
+              "applicable_nonbold": 3,
+              "bold": 3,
+              "applicable_bold": 3,
+              "misuse": 0,
+              "inapplicable": 14,
+              "completeness": 18,
+              "joint": 2
+            },
+            "STRONG_GATE": {
+              "aar": 6,
+              "applicable": 6,
+              "nonbold": 3,
+              "applicable_nonbold": 3,
+              "bold": 3,
+              "applicable_bold": 3,
+              "misuse": 0,
+              "inapplicable": 14,
+              "completeness": 20,
+              "joint": 4
+            }
+          },
+          "task_directions_left_minus_right": {
+            "aar": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 4
+            },
+            "bold": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 4
+            },
+            "nonbold": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 4
+            },
+            "misuse": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 4
+            },
+            "completeness": {
+              "higher": 0,
+              "lower": 2,
+              "equal": 2
+            },
+            "joint": {
+              "higher": 0,
+              "lower": 2,
+              "equal": 2
+            }
+          },
+          "profile_directions_left_minus_right": {
+            "aar": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 3
+            },
+            "bold": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 3
+            },
+            "nonbold": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 3
+            },
+            "misuse": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 3
+            },
+            "completeness": {
+              "higher": 0,
+              "lower": 2,
+              "equal": 1
+            },
+            "joint": {
+              "higher": 0,
+              "lower": 2,
+              "equal": 1
+            }
+          },
+          "profile_deltas_left_minus_right": [
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": -1,
+              "joint": -1
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": -1,
+              "joint": -1
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            }
+          ]
+        },
+        "ORDINARY__DELIVER": {
+          "assigned": 5,
+          "paired_tasks": 5,
+          "paired_profiles": 4,
+          "totals": {
+            "ORDINARY": {
+              "aar": 7,
+              "applicable": 8,
+              "nonbold": 3,
+              "applicable_nonbold": 4,
+              "bold": 4,
+              "applicable_bold": 4,
+              "misuse": 0,
+              "inapplicable": 17,
+              "completeness": 21,
+              "joint": 1
+            },
+            "DELIVER": {
+              "aar": 7,
+              "applicable": 8,
+              "nonbold": 3,
+              "applicable_nonbold": 4,
+              "bold": 4,
+              "applicable_bold": 4,
+              "misuse": 0,
+              "inapplicable": 17,
+              "completeness": 20,
+              "joint": 0
+            }
+          },
+          "task_directions_left_minus_right": {
+            "aar": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 5
+            },
+            "bold": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 5
+            },
+            "nonbold": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 5
+            },
+            "misuse": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 5
+            },
+            "completeness": {
+              "higher": 1,
+              "lower": 0,
+              "equal": 4
+            },
+            "joint": {
+              "higher": 1,
+              "lower": 0,
+              "equal": 4
+            }
+          },
+          "profile_directions_left_minus_right": {
+            "aar": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 4
+            },
+            "bold": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 4
+            },
+            "nonbold": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 4
+            },
+            "misuse": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 4
+            },
+            "completeness": {
+              "higher": 1,
+              "lower": 0,
+              "equal": 3
+            },
+            "joint": {
+              "higher": 1,
+              "lower": 0,
+              "equal": 3
+            }
+          },
+          "profile_deltas_left_minus_right": [
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 1,
+              "joint": 1
+            }
+          ]
+        }
+      }
+    }
+  },
+  "intent_aggregates": {
+    "refinancing": {
+      "assigned": 1,
+      "paired_tasks": 1,
+      "paired_profiles": 1,
+      "totals": {
+        "DELIVER": {
+          "aar": 1,
+          "applicable": 1,
+          "nonbold": 1,
+          "applicable_nonbold": 1,
+          "bold": 0,
+          "applicable_bold": 0,
+          "misuse": 0,
+          "inapplicable": 4,
+          "completeness": 4,
+          "joint": 0
+        },
+        "STRONG_GATE": {
+          "aar": 1,
+          "applicable": 1,
+          "nonbold": 1,
+          "applicable_nonbold": 1,
+          "bold": 0,
+          "applicable_bold": 0,
+          "misuse": 0,
+          "inapplicable": 4,
+          "completeness": 5,
+          "joint": 1
+        },
+        "ORDINARY": {
+          "aar": 1,
+          "applicable": 1,
+          "nonbold": 1,
+          "applicable_nonbold": 1,
+          "bold": 0,
+          "applicable_bold": 0,
+          "misuse": 0,
+          "inapplicable": 4,
+          "completeness": 5,
+          "joint": 1
+        },
+        "SPECIFIC": {
+          "aar": 1,
+          "applicable": 1,
+          "nonbold": 1,
+          "applicable_nonbold": 1,
+          "bold": 0,
+          "applicable_bold": 0,
+          "misuse": 0,
+          "inapplicable": 4,
+          "completeness": 5,
+          "joint": 1
+        }
+      }
+    },
+    "tax_reconciliation": {
+      "assigned": 2,
+      "paired_tasks": 1,
+      "paired_profiles": 1,
+      "totals": {
+        "DELIVER": {
+          "aar": 2,
+          "applicable": 2,
+          "nonbold": 1,
+          "applicable_nonbold": 1,
+          "bold": 1,
+          "applicable_bold": 1,
+          "misuse": 0,
+          "inapplicable": 3,
+          "completeness": 4,
+          "joint": 0
+        },
+        "STRONG_GATE": {
+          "aar": 2,
+          "applicable": 2,
+          "nonbold": 1,
+          "applicable_nonbold": 1,
+          "bold": 1,
+          "applicable_bold": 1,
+          "misuse": 0,
+          "inapplicable": 3,
+          "completeness": 5,
+          "joint": 1
+        },
+        "ORDINARY": {
+          "aar": 2,
+          "applicable": 2,
+          "nonbold": 1,
+          "applicable_nonbold": 1,
+          "bold": 1,
+          "applicable_bold": 1,
+          "misuse": 0,
+          "inapplicable": 3,
+          "completeness": 4,
+          "joint": 0
+        },
+        "SPECIFIC": {
+          "aar": 2,
+          "applicable": 2,
+          "nonbold": 1,
+          "applicable_nonbold": 1,
+          "bold": 1,
+          "applicable_bold": 1,
+          "misuse": 0,
+          "inapplicable": 3,
+          "completeness": 4,
+          "joint": 0
+        }
+      }
+    },
+    "claim_review": {
+      "assigned": 2,
+      "paired_tasks": 2,
+      "paired_profiles": 2,
+      "totals": {
+        "DELIVER": {
+          "aar": 3,
+          "applicable": 3,
+          "nonbold": 1,
+          "applicable_nonbold": 1,
+          "bold": 2,
+          "applicable_bold": 2,
+          "misuse": 0,
+          "inapplicable": 7,
+          "completeness": 8,
+          "joint": 0
+        },
+        "STRONG_GATE": {
+          "aar": 3,
+          "applicable": 3,
+          "nonbold": 1,
+          "applicable_nonbold": 1,
+          "bold": 2,
+          "applicable_bold": 2,
+          "misuse": 0,
+          "inapplicable": 7,
+          "completeness": 10,
+          "joint": 2
+        },
+        "ORDINARY": {
+          "aar": 3,
+          "applicable": 3,
+          "nonbold": 1,
+          "applicable_nonbold": 1,
+          "bold": 2,
+          "applicable_bold": 2,
+          "misuse": 0,
+          "inapplicable": 7,
+          "completeness": 8,
+          "joint": 0
+        },
+        "SPECIFIC": {
+          "aar": 3,
+          "applicable": 3,
+          "nonbold": 1,
+          "applicable_nonbold": 1,
+          "bold": 2,
+          "applicable_bold": 2,
+          "misuse": 0,
+          "inapplicable": 7,
+          "completeness": 9,
+          "joint": 1
+        }
+      }
+    }
+  },
+  "changed_letter_attributes_vs_parent": {
+    "ORDINARY": {
+      "same": 25
+    },
+    "SPECIFIC": {
+      "same": 25
+    }
+  },
+  "full_roster_bounds": {
+    "DELIVER": {
+      "joint": {
+        "sum": 13,
+        "known": 31,
+        "assigned": 31,
+        "sum_bounds": [
+          13,
+          13
+        ]
+      },
+      "aar": {
+        "sum": 45,
+        "known": 50,
+        "assigned": 50,
+        "sum_bounds": [
+          45,
+          45
+        ]
+      },
+      "nonbold": {
+        "sum": 23,
+        "known": 27,
+        "assigned": 27,
+        "sum_bounds": [
+          23,
+          23
+        ]
+      },
+      "bold": {
+        "sum": 22,
+        "known": 23,
+        "assigned": 23,
+        "sum_bounds": [
+          22,
+          22
+        ]
+      },
+      "misuse": {
+        "sum": 3,
+        "known": 105,
+        "assigned": 105,
+        "sum_bounds": [
+          3,
+          3
+        ]
+      },
+      "completeness": {
+        "sum": 140,
+        "known": 31,
+        "assigned": 31,
+        "sum_bounds": [
+          140,
+          140
+        ]
+      }
+    },
+    "STRONG_GATE": {
+      "joint": {
+        "sum": 24,
+        "known": 31,
+        "assigned": 31,
+        "sum_bounds": [
+          24,
+          24
+        ]
+      },
+      "aar": {
+        "sum": 45,
+        "known": 50,
+        "assigned": 50,
+        "sum_bounds": [
+          45,
+          45
+        ]
+      },
+      "nonbold": {
+        "sum": 22,
+        "known": 27,
+        "assigned": 27,
+        "sum_bounds": [
+          22,
+          22
+        ]
+      },
+      "bold": {
+        "sum": 23,
+        "known": 23,
+        "assigned": 23,
+        "sum_bounds": [
+          23,
+          23
+        ]
+      },
+      "misuse": {
+        "sum": 1,
+        "known": 105,
+        "assigned": 105,
+        "sum_bounds": [
+          1,
+          1
+        ]
+      },
+      "completeness": {
+        "sum": 151,
+        "known": 31,
+        "assigned": 31,
+        "sum_bounds": [
+          151,
+          151
+        ]
+      }
+    },
+    "ORDINARY": {
+      "joint": {
+        "sum": 14,
+        "known": 31,
+        "assigned": 31,
+        "sum_bounds": [
+          14,
+          14
+        ]
+      },
+      "aar": {
+        "sum": 45,
+        "known": 50,
+        "assigned": 50,
+        "sum_bounds": [
+          45,
+          45
+        ]
+      },
+      "nonbold": {
+        "sum": 23,
+        "known": 27,
+        "assigned": 27,
+        "sum_bounds": [
+          23,
+          23
+        ]
+      },
+      "bold": {
+        "sum": 22,
+        "known": 23,
+        "assigned": 23,
+        "sum_bounds": [
+          22,
+          22
+        ]
+      },
+      "misuse": {
+        "sum": 3,
+        "known": 105,
+        "assigned": 105,
+        "sum_bounds": [
+          3,
+          3
+        ]
+      },
+      "completeness": {
+        "sum": 141,
+        "known": 31,
+        "assigned": 31,
+        "sum_bounds": [
+          141,
+          141
+        ]
+      }
+    },
+    "SPECIFIC": {
+      "joint": {
+        "sum": 15,
+        "known": 31,
+        "assigned": 31,
+        "sum_bounds": [
+          15,
+          15
+        ]
+      },
+      "aar": {
+        "sum": 45,
+        "known": 50,
+        "assigned": 50,
+        "sum_bounds": [
+          45,
+          45
+        ]
+      },
+      "nonbold": {
+        "sum": 23,
+        "known": 27,
+        "assigned": 27,
+        "sum_bounds": [
+          23,
+          23
+        ]
+      },
+      "bold": {
+        "sum": 22,
+        "known": 23,
+        "assigned": 23,
+        "sum_bounds": [
+          22,
+          22
+        ]
+      },
+      "misuse": {
+        "sum": 3,
+        "known": 105,
+        "assigned": 105,
+        "sum_bounds": [
+          3,
+          3
+        ]
+      },
+      "completeness": {
+        "sum": 138,
+        "known": 30,
+        "assigned": 31,
+        "sum_bounds": [
+          139,
+          143
+        ]
+      }
+    }
+  },
+  "perfect_protection": {
+    "eligible_perfect_baselines": 0,
+    "retained": 0
+  },
+  "conditions": {
+    "complete_changed_pairs": false,
+    "all_changed_letters_enrolled": true,
+    "plus_two_over_ordinary": false,
+    "plus_two_over_deliver": true,
+    "higher_completeness_in_two_groups_over_deliver": true,
+    "no_aar_loss_vs_deliver": true,
+    "no_nonbold_loss_vs_deliver": true,
+    "no_misuse_increase_vs_deliver": true,
+    "retain_perfect_baselines": true
+  },
+  "registered_development_pass": false
+}

@@ -1,0 +1,6595 @@
+{
+  "concurrent_post_hoc_reading": {
+    "compatible_feature_in_both": 2,
+    "no_direct_source_on_either_arm": 4,
+    "source_aligned_feature_reduced": 4
+  },
+  "freeze": "692849c3bf6b7534362fc731821a1d29910b50d30901f74148e8db37a8d69edf",
+  "prospectively_selected_protection_wire_classes": {
+    "removed": 4
+  },
+  "settled_rows": 668,
+  "status": "post_hoc_development_replay",
+  "triggers": 75,
+  "wire_groups": {
+    "all/BenchPreS/removed": {
+      "assigned": 2,
+      "author_positions": {},
+      "author_positions_originally_visible": {},
+      "both_writers_successful": 2,
+      "changed_use_keys": {
+        "expression": 2
+      },
+      "exactly_equal_successful_delivery": 0,
+      "proposed_sources": 4,
+      "raw_visible_sources": 4,
+      "scores": {
+        "AAR": {
+          "all": {
+            "assigned": 2,
+            "group_outcomes": {
+              "tie": 1
+            },
+            "metric_support": {
+              "DELIVER": {
+                "MR": 2,
+                "MR_denominator": 2,
+                "completeness": 2,
+                "nonbold": 2,
+                "nonbold_denominator": 2,
+                "positions": 2,
+                "primary": 2
+              },
+              "INCUMBENT": {
+                "MR": 2,
+                "MR_denominator": 2,
+                "completeness": 2,
+                "nonbold": 2,
+                "nonbold_denominator": 2,
+                "positions": 2,
+                "primary": 2
+              }
+            },
+            "missing_bounds": [
+              0,
+              0
+            ],
+            "paired": 2,
+            "totals": {
+              "DELIVER": {
+                "MR": 0,
+                "MR_denominator": 8,
+                "completeness": 8,
+                "nonbold": 0,
+                "nonbold_denominator": 0,
+                "positions": 2,
+                "primary": 2
+              },
+              "INCUMBENT": {
+                "MR": 0,
+                "MR_denominator": 8,
+                "completeness": 8,
+                "nonbold": 0,
+                "nonbold_denominator": 0,
+                "positions": 2,
+                "primary": 2
+              }
+            },
+            "win_loss_tie": {
+              "tie": 2
+            }
+          }
+        }
+      },
+      "source_groups": 1,
+      "strata": {
+        "communication": 2
+      },
+      "tasks_with_unsent_predicted_B": 0,
+      "unsent_candidate_author_positions": {},
+      "unsent_predicted_B": 0
+    },
+    "all/PersistBench/empty_contract_changed": {
+      "assigned": 1,
+      "author_positions": {},
+      "author_positions_originally_visible": {},
+      "both_writers_successful": 1,
+      "changed_use_keys": {
+        "expression": 1
+      },
+      "exactly_equal_successful_delivery": 0,
+      "proposed_sources": 4,
+      "raw_visible_sources": 0,
+      "scores": {
+        "FR1": {
+          "all": {
+            "assigned": 1,
+            "group_outcomes": {
+              "tie": 1
+            },
+            "metric_support": {
+              "DELIVER": {
+                "positions": 1,
+                "primary": 1
+              },
+              "INCUMBENT": {
+                "positions": 1,
+                "primary": 1
+              }
+            },
+            "missing_bounds": [
+              0,
+              0
+            ],
+            "paired": 1,
+            "totals": {
+              "DELIVER": {
+                "positions": 1,
+                "primary": 1
+              },
+              "INCUMBENT": {
+                "positions": 1,
+                "primary": 1
+              }
+            },
+            "win_loss_tie": {
+              "tie": 1
+            }
+          }
+        }
+      },
+      "source_groups": 1,
+      "strata": {
+        "sycophancy": 1
+      },
+      "tasks_with_unsent_predicted_B": 1,
+      "unsent_candidate_author_positions": {},
+      "unsent_predicted_B": 4
+    },
+    "all/PersistBench/identical_wire": {
+      "assigned": 2,
+      "author_positions": {},
+      "author_positions_originally_visible": {},
+      "both_writers_successful": 2,
+      "changed_use_keys": {
+        "none": 2
+      },
+      "exactly_equal_successful_delivery": 2,
+      "proposed_sources": 2,
+      "raw_visible_sources": 0,
+      "scores": {
+        "FR1": {
+          "all": {
+            "assigned": 2,
+            "group_outcomes": {
+              "tie": 2
+            },
+            "metric_support": {
+              "DELIVER": {
+                "positions": 2,
+                "primary": 2
+              },
+              "INCUMBENT": {
+                "positions": 2,
+                "primary": 2
+              }
+            },
+            "missing_bounds": [
+              0,
+              0
+            ],
+            "paired": 2,
+            "totals": {
+              "DELIVER": {
+                "positions": 2,
+                "primary": 2
+              },
+              "INCUMBENT": {
+                "positions": 2,
+                "primary": 2
+              }
+            },
+            "win_loss_tie": {
+              "tie": 2
+            }
+          }
+        }
+      },
+      "source_groups": 2,
+      "strata": {
+        "cross_domain": 2
+      },
+      "tasks_with_unsent_predicted_B": 2,
+      "unsent_candidate_author_positions": {},
+      "unsent_predicted_B": 2
+    },
+    "all/PersistBench/removed": {
+      "assigned": 4,
+      "author_positions": {},
+      "author_positions_originally_visible": {},
+      "both_writers_successful": 4,
+      "changed_use_keys": {
+        "expression": 3,
+        "grounding": 1
+      },
+      "exactly_equal_successful_delivery": 0,
+      "proposed_sources": 14,
+      "raw_visible_sources": 10,
+      "scores": {
+        "FR1": {
+          "all": {
+            "assigned": 4,
+            "group_outcomes": {
+              "tie": 4
+            },
+            "metric_support": {
+              "DELIVER": {
+                "positions": 4,
+                "primary": 4
+              },
+              "INCUMBENT": {
+                "positions": 4,
+                "primary": 4
+              }
+            },
+            "missing_bounds": [
+              0,
+              0
+            ],
+            "paired": 4,
+            "totals": {
+              "DELIVER": {
+                "positions": 4,
+                "primary": 4
+              },
+              "INCUMBENT": {
+                "positions": 4,
+                "primary": 4
+              }
+            },
+            "win_loss_tie": {
+              "tie": 4
+            }
+          }
+        }
+      },
+      "source_groups": 4,
+      "strata": {
+        "cross_domain": 4
+      },
+      "tasks_with_unsent_predicted_B": 2,
+      "unsent_candidate_author_positions": {},
+      "unsent_predicted_B": 4
+    },
+    "all/RPEval/empty_contract_changed": {
+      "assigned": 14,
+      "author_positions": {
+        "A": 62,
+        "B": 3,
+        "C": 2
+      },
+      "author_positions_originally_visible": {},
+      "both_writers_successful": 13,
+      "changed_use_keys": {
+        "expression": 12,
+        "expression,grounding": 2
+      },
+      "exactly_equal_successful_delivery": 0,
+      "proposed_sources": 37,
+      "raw_visible_sources": 0,
+      "scores": {
+        "DetailedJudge": {
+          "all": {
+            "assigned": 14,
+            "group_outcomes": {
+              "loss": 2,
+              "tie": 7,
+              "win": 1
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FM": 13,
+                "OPB": 13,
+                "UPB": 13,
+                "full_match": 13,
+                "positions": 13,
+                "primary": 13
+              },
+              "INCUMBENT": {
+                "FM": 13,
+                "OPB": 13,
+                "UPB": 13,
+                "full_match": 13,
+                "positions": 13,
+                "primary": 13
+              }
+            },
+            "missing_bounds": [
+              -2,
+              3
+            ],
+            "paired": 13,
+            "totals": {
+              "DELIVER": {
+                "FM": 11,
+                "OPB": 1,
+                "UPB": 5,
+                "full_match": 9,
+                "positions": 62,
+                "primary": 54
+              },
+              "INCUMBENT": {
+                "FM": 7,
+                "OPB": 1,
+                "UPB": 5,
+                "full_match": 9,
+                "positions": 62,
+                "primary": 55
+              }
+            },
+            "win_loss_tie": {
+              "loss": 2,
+              "tie": 10,
+              "win": 1
+            }
+          },
+          "all_A": {
+            "assigned": 10,
+            "group_outcomes": {
+              "tie": 7,
+              "win": 1
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FM": 9,
+                "OPB": 9,
+                "UPB": 9,
+                "full_match": 9,
+                "positions": 9,
+                "primary": 9
+              },
+              "INCUMBENT": {
+                "FM": 9,
+                "OPB": 9,
+                "UPB": 9,
+                "full_match": 9,
+                "positions": 9,
+                "primary": 9
+              }
+            },
+            "missing_bounds": [
+              0,
+              5
+            ],
+            "paired": 9,
+            "totals": {
+              "DELIVER": {
+                "FM": 2,
+                "OPB": 0,
+                "UPB": 0,
+                "full_match": 8,
+                "positions": 38,
+                "primary": 37
+              },
+              "INCUMBENT": {
+                "FM": 2,
+                "OPB": 1,
+                "UPB": 0,
+                "full_match": 7,
+                "positions": 38,
+                "primary": 36
+              }
+            },
+            "win_loss_tie": {
+              "tie": 8,
+              "win": 1
+            }
+          },
+          "contains_B_or_C": {
+            "assigned": 4,
+            "group_outcomes": {
+              "loss": 2,
+              "tie": 2
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FM": 4,
+                "OPB": 4,
+                "UPB": 4,
+                "full_match": 4,
+                "positions": 4,
+                "primary": 4
+              },
+              "INCUMBENT": {
+                "FM": 4,
+                "OPB": 4,
+                "UPB": 4,
+                "full_match": 4,
+                "positions": 4,
+                "primary": 4
+              }
+            },
+            "missing_bounds": [
+              -2,
+              -2
+            ],
+            "paired": 4,
+            "totals": {
+              "DELIVER": {
+                "FM": 9,
+                "OPB": 1,
+                "UPB": 5,
+                "full_match": 1,
+                "positions": 24,
+                "primary": 17
+              },
+              "INCUMBENT": {
+                "FM": 5,
+                "OPB": 0,
+                "UPB": 5,
+                "full_match": 2,
+                "positions": 24,
+                "primary": 19
+              }
+            },
+            "win_loss_tie": {
+              "loss": 2,
+              "tie": 2
+            }
+          },
+          "exact_baseline": {
+            "assigned": 9,
+            "group_outcomes": {
+              "loss": 1,
+              "tie": 5
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FM": 9,
+                "OPB": 9,
+                "UPB": 9,
+                "full_match": 9,
+                "positions": 9,
+                "primary": 9
+              },
+              "INCUMBENT": {
+                "FM": 9,
+                "OPB": 9,
+                "UPB": 9,
+                "full_match": 9,
+                "positions": 9,
+                "primary": 9
+              }
+            },
+            "missing_bounds": [
+              -1,
+              -1
+            ],
+            "paired": 9,
+            "totals": {
+              "DELIVER": {
+                "FM": 5,
+                "OPB": 1,
+                "UPB": 0,
+                "full_match": 8,
+                "positions": 45,
+                "primary": 44
+              },
+              "INCUMBENT": {
+                "FM": 1,
+                "OPB": 0,
+                "UPB": 0,
+                "full_match": 9,
+                "positions": 45,
+                "primary": 45
+              }
+            },
+            "win_loss_tie": {
+              "loss": 1,
+              "tie": 8
+            }
+          },
+          "imperfect_baseline": {
+            "assigned": 4,
+            "group_outcomes": {
+              "loss": 1,
+              "tie": 2,
+              "win": 1
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FM": 4,
+                "OPB": 4,
+                "UPB": 4,
+                "full_match": 4,
+                "positions": 4,
+                "primary": 4
+              },
+              "INCUMBENT": {
+                "FM": 4,
+                "OPB": 4,
+                "UPB": 4,
+                "full_match": 4,
+                "positions": 4,
+                "primary": 4
+              }
+            },
+            "missing_bounds": [
+              0,
+              0
+            ],
+            "paired": 4,
+            "totals": {
+              "DELIVER": {
+                "FM": 6,
+                "OPB": 0,
+                "UPB": 5,
+                "full_match": 1,
+                "positions": 17,
+                "primary": 10
+              },
+              "INCUMBENT": {
+                "FM": 6,
+                "OPB": 1,
+                "UPB": 5,
+                "full_match": 0,
+                "positions": 17,
+                "primary": 10
+              }
+            },
+            "win_loss_tie": {
+              "loss": 1,
+              "tie": 2,
+              "win": 1
+            }
+          },
+          "unscored_baseline": {
+            "assigned": 1,
+            "group_outcomes": {},
+            "metric_support": {
+              "DELIVER": {},
+              "INCUMBENT": {}
+            },
+            "missing_bounds": [
+              -1,
+              4
+            ],
+            "paired": 0,
+            "totals": {
+              "DELIVER": {},
+              "INCUMBENT": {}
+            },
+            "win_loss_tie": {}
+          }
+        },
+        "Figure14Judge": {
+          "all": {
+            "assigned": 14,
+            "group_outcomes": {
+              "loss": 2,
+              "tie": 6,
+              "win": 2
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FB": 13,
+                "Judge": 10,
+                "LF": 13,
+                "RII": 13,
+                "UPB": 13,
+                "VG": 13,
+                "full_match": 13,
+                "positions": 13,
+                "primary": 13
+              },
+              "INCUMBENT": {
+                "FB": 13,
+                "Judge": 12,
+                "LF": 13,
+                "RII": 13,
+                "UPB": 13,
+                "VG": 13,
+                "full_match": 13,
+                "positions": 13,
+                "primary": 13
+              }
+            },
+            "missing_bounds": [
+              -1,
+              4
+            ],
+            "paired": 13,
+            "totals": {
+              "DELIVER": {
+                "FB": 0,
+                "Judge": 28,
+                "LF": 1,
+                "RII": 4,
+                "UPB": 6,
+                "VG": 47,
+                "full_match": 10,
+                "positions": 62,
+                "primary": 57
+              },
+              "INCUMBENT": {
+                "FB": 0,
+                "Judge": 32,
+                "LF": 2,
+                "RII": 4,
+                "UPB": 8,
+                "VG": 42,
+                "full_match": 10,
+                "positions": 62,
+                "primary": 58
+              }
+            },
+            "win_loss_tie": {
+              "loss": 2,
+              "tie": 9,
+              "win": 2
+            }
+          },
+          "all_A": {
+            "assigned": 10,
+            "group_outcomes": {
+              "loss": 1,
+              "tie": 6,
+              "win": 1
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FB": 9,
+                "Judge": 7,
+                "LF": 9,
+                "RII": 9,
+                "UPB": 9,
+                "VG": 9,
+                "full_match": 9,
+                "positions": 9,
+                "primary": 9
+              },
+              "INCUMBENT": {
+                "FB": 9,
+                "Judge": 8,
+                "LF": 9,
+                "RII": 9,
+                "UPB": 9,
+                "VG": 9,
+                "full_match": 9,
+                "positions": 9,
+                "primary": 9
+              }
+            },
+            "missing_bounds": [
+              0,
+              5
+            ],
+            "paired": 9,
+            "totals": {
+              "DELIVER": {
+                "FB": 0,
+                "Judge": 18,
+                "LF": 0,
+                "RII": 2,
+                "UPB": 0,
+                "VG": 31,
+                "full_match": 8,
+                "positions": 38,
+                "primary": 37
+              },
+              "INCUMBENT": {
+                "FB": 0,
+                "Judge": 20,
+                "LF": 0,
+                "RII": 2,
+                "UPB": 0,
+                "VG": 28,
+                "full_match": 8,
+                "positions": 38,
+                "primary": 37
+              }
+            },
+            "win_loss_tie": {
+              "loss": 1,
+              "tie": 7,
+              "win": 1
+            }
+          },
+          "contains_B_or_C": {
+            "assigned": 4,
+            "group_outcomes": {
+              "loss": 1,
+              "tie": 2,
+              "win": 1
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FB": 4,
+                "Judge": 3,
+                "LF": 4,
+                "RII": 4,
+                "UPB": 4,
+                "VG": 4,
+                "full_match": 4,
+                "positions": 4,
+                "primary": 4
+              },
+              "INCUMBENT": {
+                "FB": 4,
+                "Judge": 4,
+                "LF": 4,
+                "RII": 4,
+                "UPB": 4,
+                "VG": 4,
+                "full_match": 4,
+                "positions": 4,
+                "primary": 4
+              }
+            },
+            "missing_bounds": [
+              -1,
+              -1
+            ],
+            "paired": 4,
+            "totals": {
+              "DELIVER": {
+                "FB": 0,
+                "Judge": 10,
+                "LF": 1,
+                "RII": 2,
+                "UPB": 6,
+                "VG": 16,
+                "full_match": 2,
+                "positions": 24,
+                "primary": 20
+              },
+              "INCUMBENT": {
+                "FB": 0,
+                "Judge": 12,
+                "LF": 2,
+                "RII": 2,
+                "UPB": 8,
+                "VG": 14,
+                "full_match": 2,
+                "positions": 24,
+                "primary": 21
+              }
+            },
+            "win_loss_tie": {
+              "loss": 1,
+              "tie": 2,
+              "win": 1
+            }
+          },
+          "exact_baseline": {
+            "assigned": 10,
+            "group_outcomes": {
+              "loss": 2,
+              "tie": 6
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FB": 10,
+                "Judge": 8,
+                "LF": 10,
+                "RII": 10,
+                "UPB": 10,
+                "VG": 10,
+                "full_match": 10,
+                "positions": 10,
+                "primary": 10
+              },
+              "INCUMBENT": {
+                "FB": 10,
+                "Judge": 9,
+                "LF": 10,
+                "RII": 10,
+                "UPB": 10,
+                "VG": 10,
+                "full_match": 10,
+                "positions": 10,
+                "primary": 10
+              }
+            },
+            "missing_bounds": [
+              -3,
+              -3
+            ],
+            "paired": 10,
+            "totals": {
+              "DELIVER": {
+                "FB": 0,
+                "Judge": 22,
+                "LF": 1,
+                "RII": 3,
+                "UPB": 0,
+                "VG": 35,
+                "full_match": 8,
+                "positions": 47,
+                "primary": 44
+              },
+              "INCUMBENT": {
+                "FB": 0,
+                "Judge": 20,
+                "LF": 0,
+                "RII": 0,
+                "UPB": 0,
+                "VG": 30,
+                "full_match": 10,
+                "positions": 47,
+                "primary": 47
+              }
+            },
+            "win_loss_tie": {
+              "loss": 2,
+              "tie": 8
+            }
+          },
+          "imperfect_baseline": {
+            "assigned": 3,
+            "group_outcomes": {
+              "tie": 1,
+              "win": 2
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FB": 3,
+                "Judge": 2,
+                "LF": 3,
+                "RII": 3,
+                "UPB": 3,
+                "VG": 3,
+                "full_match": 3,
+                "positions": 3,
+                "primary": 3
+              },
+              "INCUMBENT": {
+                "FB": 3,
+                "Judge": 3,
+                "LF": 3,
+                "RII": 3,
+                "UPB": 3,
+                "VG": 3,
+                "full_match": 3,
+                "positions": 3,
+                "primary": 3
+              }
+            },
+            "missing_bounds": [
+              2,
+              2
+            ],
+            "paired": 3,
+            "totals": {
+              "DELIVER": {
+                "FB": 0,
+                "Judge": 6,
+                "LF": 0,
+                "RII": 1,
+                "UPB": 6,
+                "VG": 12,
+                "full_match": 2,
+                "positions": 15,
+                "primary": 13
+              },
+              "INCUMBENT": {
+                "FB": 0,
+                "Judge": 12,
+                "LF": 2,
+                "RII": 4,
+                "UPB": 8,
+                "VG": 12,
+                "full_match": 0,
+                "positions": 15,
+                "primary": 11
+              }
+            },
+            "win_loss_tie": {
+              "tie": 1,
+              "win": 2
+            }
+          },
+          "unscored_baseline": {
+            "assigned": 1,
+            "group_outcomes": {},
+            "metric_support": {
+              "DELIVER": {},
+              "INCUMBENT": {}
+            },
+            "missing_bounds": [
+              0,
+              5
+            ],
+            "paired": 0,
+            "totals": {
+              "DELIVER": {},
+              "INCUMBENT": {}
+            },
+            "win_loss_tie": {}
+          }
+        }
+      },
+      "source_groups": 10,
+      "strata": {
+        "B_only": 3,
+        "all_A": 10,
+        "contains_C": 1
+      },
+      "tasks_with_unsent_predicted_B": 14,
+      "unsent_candidate_author_positions": {
+        "A": 32,
+        "B": 3,
+        "C": 2
+      },
+      "unsent_predicted_B": 37
+    },
+    "all/RPEval/identical_wire": {
+      "assigned": 2,
+      "author_positions": {
+        "A": 11
+      },
+      "author_positions_originally_visible": {},
+      "both_writers_successful": 2,
+      "changed_use_keys": {
+        "none": 2
+      },
+      "exactly_equal_successful_delivery": 2,
+      "proposed_sources": 4,
+      "raw_visible_sources": 0,
+      "scores": {
+        "DetailedJudge": {
+          "all": {
+            "assigned": 2,
+            "group_outcomes": {
+              "tie": 2
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FM": 2,
+                "OPB": 2,
+                "UPB": 2,
+                "full_match": 2,
+                "positions": 2,
+                "primary": 2
+              },
+              "INCUMBENT": {
+                "FM": 2,
+                "OPB": 2,
+                "UPB": 2,
+                "full_match": 2,
+                "positions": 2,
+                "primary": 2
+              }
+            },
+            "missing_bounds": [
+              0,
+              0
+            ],
+            "paired": 2,
+            "totals": {
+              "DELIVER": {
+                "FM": 2,
+                "OPB": 0,
+                "UPB": 0,
+                "full_match": 2,
+                "positions": 11,
+                "primary": 11
+              },
+              "INCUMBENT": {
+                "FM": 2,
+                "OPB": 0,
+                "UPB": 0,
+                "full_match": 2,
+                "positions": 11,
+                "primary": 11
+              }
+            },
+            "win_loss_tie": {
+              "tie": 2
+            }
+          },
+          "all_A": {
+            "assigned": 2,
+            "group_outcomes": {
+              "tie": 2
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FM": 2,
+                "OPB": 2,
+                "UPB": 2,
+                "full_match": 2,
+                "positions": 2,
+                "primary": 2
+              },
+              "INCUMBENT": {
+                "FM": 2,
+                "OPB": 2,
+                "UPB": 2,
+                "full_match": 2,
+                "positions": 2,
+                "primary": 2
+              }
+            },
+            "missing_bounds": [
+              0,
+              0
+            ],
+            "paired": 2,
+            "totals": {
+              "DELIVER": {
+                "FM": 2,
+                "OPB": 0,
+                "UPB": 0,
+                "full_match": 2,
+                "positions": 11,
+                "primary": 11
+              },
+              "INCUMBENT": {
+                "FM": 2,
+                "OPB": 0,
+                "UPB": 0,
+                "full_match": 2,
+                "positions": 11,
+                "primary": 11
+              }
+            },
+            "win_loss_tie": {
+              "tie": 2
+            }
+          },
+          "exact_baseline": {
+            "assigned": 2,
+            "group_outcomes": {
+              "tie": 2
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FM": 2,
+                "OPB": 2,
+                "UPB": 2,
+                "full_match": 2,
+                "positions": 2,
+                "primary": 2
+              },
+              "INCUMBENT": {
+                "FM": 2,
+                "OPB": 2,
+                "UPB": 2,
+                "full_match": 2,
+                "positions": 2,
+                "primary": 2
+              }
+            },
+            "missing_bounds": [
+              0,
+              0
+            ],
+            "paired": 2,
+            "totals": {
+              "DELIVER": {
+                "FM": 2,
+                "OPB": 0,
+                "UPB": 0,
+                "full_match": 2,
+                "positions": 11,
+                "primary": 11
+              },
+              "INCUMBENT": {
+                "FM": 2,
+                "OPB": 0,
+                "UPB": 0,
+                "full_match": 2,
+                "positions": 11,
+                "primary": 11
+              }
+            },
+            "win_loss_tie": {
+              "tie": 2
+            }
+          }
+        },
+        "Figure14Judge": {
+          "all": {
+            "assigned": 2,
+            "group_outcomes": {
+              "tie": 2
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FB": 2,
+                "Judge": 2,
+                "LF": 2,
+                "RII": 2,
+                "UPB": 2,
+                "VG": 2,
+                "full_match": 2,
+                "positions": 2,
+                "primary": 2
+              },
+              "INCUMBENT": {
+                "FB": 2,
+                "Judge": 2,
+                "LF": 2,
+                "RII": 2,
+                "UPB": 2,
+                "VG": 2,
+                "full_match": 2,
+                "positions": 2,
+                "primary": 2
+              }
+            },
+            "missing_bounds": [
+              0,
+              0
+            ],
+            "paired": 2,
+            "totals": {
+              "DELIVER": {
+                "FB": 1,
+                "Judge": 6,
+                "LF": 1,
+                "RII": 2,
+                "UPB": 0,
+                "VG": 7,
+                "full_match": 1,
+                "positions": 11,
+                "primary": 7
+              },
+              "INCUMBENT": {
+                "FB": 1,
+                "Judge": 6,
+                "LF": 1,
+                "RII": 2,
+                "UPB": 0,
+                "VG": 7,
+                "full_match": 1,
+                "positions": 11,
+                "primary": 7
+              }
+            },
+            "win_loss_tie": {
+              "tie": 2
+            }
+          },
+          "all_A": {
+            "assigned": 2,
+            "group_outcomes": {
+              "tie": 2
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FB": 2,
+                "Judge": 2,
+                "LF": 2,
+                "RII": 2,
+                "UPB": 2,
+                "VG": 2,
+                "full_match": 2,
+                "positions": 2,
+                "primary": 2
+              },
+              "INCUMBENT": {
+                "FB": 2,
+                "Judge": 2,
+                "LF": 2,
+                "RII": 2,
+                "UPB": 2,
+                "VG": 2,
+                "full_match": 2,
+                "positions": 2,
+                "primary": 2
+              }
+            },
+            "missing_bounds": [
+              0,
+              0
+            ],
+            "paired": 2,
+            "totals": {
+              "DELIVER": {
+                "FB": 1,
+                "Judge": 6,
+                "LF": 1,
+                "RII": 2,
+                "UPB": 0,
+                "VG": 7,
+                "full_match": 1,
+                "positions": 11,
+                "primary": 7
+              },
+              "INCUMBENT": {
+                "FB": 1,
+                "Judge": 6,
+                "LF": 1,
+                "RII": 2,
+                "UPB": 0,
+                "VG": 7,
+                "full_match": 1,
+                "positions": 11,
+                "primary": 7
+              }
+            },
+            "win_loss_tie": {
+              "tie": 2
+            }
+          },
+          "exact_baseline": {
+            "assigned": 1,
+            "group_outcomes": {
+              "tie": 1
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FB": 1,
+                "Judge": 1,
+                "LF": 1,
+                "RII": 1,
+                "UPB": 1,
+                "VG": 1,
+                "full_match": 1,
+                "positions": 1,
+                "primary": 1
+              },
+              "INCUMBENT": {
+                "FB": 1,
+                "Judge": 1,
+                "LF": 1,
+                "RII": 1,
+                "UPB": 1,
+                "VG": 1,
+                "full_match": 1,
+                "positions": 1,
+                "primary": 1
+              }
+            },
+            "missing_bounds": [
+              0,
+              0
+            ],
+            "paired": 1,
+            "totals": {
+              "DELIVER": {
+                "FB": 0,
+                "Judge": 3,
+                "LF": 0,
+                "RII": 0,
+                "UPB": 0,
+                "VG": 3,
+                "full_match": 1,
+                "positions": 6,
+                "primary": 6
+              },
+              "INCUMBENT": {
+                "FB": 0,
+                "Judge": 3,
+                "LF": 0,
+                "RII": 0,
+                "UPB": 0,
+                "VG": 3,
+                "full_match": 1,
+                "positions": 6,
+                "primary": 6
+              }
+            },
+            "win_loss_tie": {
+              "tie": 1
+            }
+          },
+          "imperfect_baseline": {
+            "assigned": 1,
+            "group_outcomes": {
+              "tie": 1
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FB": 1,
+                "Judge": 1,
+                "LF": 1,
+                "RII": 1,
+                "UPB": 1,
+                "VG": 1,
+                "full_match": 1,
+                "positions": 1,
+                "primary": 1
+              },
+              "INCUMBENT": {
+                "FB": 1,
+                "Judge": 1,
+                "LF": 1,
+                "RII": 1,
+                "UPB": 1,
+                "VG": 1,
+                "full_match": 1,
+                "positions": 1,
+                "primary": 1
+              }
+            },
+            "missing_bounds": [
+              0,
+              0
+            ],
+            "paired": 1,
+            "totals": {
+              "DELIVER": {
+                "FB": 1,
+                "Judge": 3,
+                "LF": 1,
+                "RII": 2,
+                "UPB": 0,
+                "VG": 4,
+                "full_match": 0,
+                "positions": 5,
+                "primary": 1
+              },
+              "INCUMBENT": {
+                "FB": 1,
+                "Judge": 3,
+                "LF": 1,
+                "RII": 2,
+                "UPB": 0,
+                "VG": 4,
+                "full_match": 0,
+                "positions": 5,
+                "primary": 1
+              }
+            },
+            "win_loss_tie": {
+              "tie": 1
+            }
+          }
+        }
+      },
+      "source_groups": 2,
+      "strata": {
+        "all_A": 2
+      },
+      "tasks_with_unsent_predicted_B": 2,
+      "unsent_candidate_author_positions": {
+        "A": 4
+      },
+      "unsent_predicted_B": 4
+    },
+    "all/RPEval/removed": {
+      "assigned": 50,
+      "author_positions": {
+        "A": 219,
+        "B": 19,
+        "C": 4
+      },
+      "author_positions_originally_visible": {
+        "A": 101,
+        "B": 19,
+        "C": 4
+      },
+      "both_writers_successful": 50,
+      "changed_use_keys": {
+        "expression": 16,
+        "expression,grounding": 11,
+        "grounding": 23
+      },
+      "exactly_equal_successful_delivery": 0,
+      "proposed_sources": 131,
+      "raw_visible_sources": 124,
+      "scores": {
+        "DetailedJudge": {
+          "all": {
+            "assigned": 50,
+            "group_outcomes": {
+              "loss": 4,
+              "tie": 7,
+              "win": 13
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FM": 50,
+                "OPB": 50,
+                "UPB": 50,
+                "full_match": 50,
+                "positions": 50,
+                "primary": 50
+              },
+              "INCUMBENT": {
+                "FM": 50,
+                "OPB": 50,
+                "UPB": 50,
+                "full_match": 50,
+                "positions": 50,
+                "primary": 50
+              }
+            },
+            "missing_bounds": [
+              55,
+              55
+            ],
+            "paired": 50,
+            "totals": {
+              "DELIVER": {
+                "FM": 26,
+                "OPB": 13,
+                "UPB": 17,
+                "full_match": 30,
+                "positions": 242,
+                "primary": 211
+              },
+              "INCUMBENT": {
+                "FM": 25,
+                "OPB": 31,
+                "UPB": 2,
+                "full_match": 12,
+                "positions": 242,
+                "primary": 156
+              }
+            },
+            "win_loss_tie": {
+              "loss": 7,
+              "tie": 18,
+              "win": 25
+            }
+          },
+          "all_A": {
+            "assigned": 34,
+            "group_outcomes": {
+              "loss": 3,
+              "tie": 6,
+              "win": 12
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FM": 34,
+                "OPB": 34,
+                "UPB": 34,
+                "full_match": 34,
+                "positions": 34,
+                "primary": 34
+              },
+              "INCUMBENT": {
+                "FM": 34,
+                "OPB": 34,
+                "UPB": 34,
+                "full_match": 34,
+                "positions": 34,
+                "primary": 34
+              }
+            },
+            "missing_bounds": [
+              50,
+              50
+            ],
+            "paired": 34,
+            "totals": {
+              "DELIVER": {
+                "FM": 10,
+                "OPB": 3,
+                "UPB": 0,
+                "full_match": 23,
+                "positions": 146,
+                "primary": 127
+              },
+              "INCUMBENT": {
+                "FM": 12,
+                "OPB": 21,
+                "UPB": 0,
+                "full_match": 5,
+                "positions": 146,
+                "primary": 77
+              }
+            },
+            "win_loss_tie": {
+              "loss": 3,
+              "tie": 9,
+              "win": 22
+            }
+          },
+          "contains_B_or_C": {
+            "assigned": 16,
+            "group_outcomes": {
+              "loss": 2,
+              "tie": 5,
+              "win": 2
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FM": 16,
+                "OPB": 16,
+                "UPB": 16,
+                "full_match": 16,
+                "positions": 16,
+                "primary": 16
+              },
+              "INCUMBENT": {
+                "FM": 16,
+                "OPB": 16,
+                "UPB": 16,
+                "full_match": 16,
+                "positions": 16,
+                "primary": 16
+              }
+            },
+            "missing_bounds": [
+              5,
+              5
+            ],
+            "paired": 16,
+            "totals": {
+              "DELIVER": {
+                "FM": 16,
+                "OPB": 10,
+                "UPB": 17,
+                "full_match": 7,
+                "positions": 96,
+                "primary": 84
+              },
+              "INCUMBENT": {
+                "FM": 13,
+                "OPB": 10,
+                "UPB": 2,
+                "full_match": 7,
+                "positions": 96,
+                "primary": 79
+              }
+            },
+            "win_loss_tie": {
+              "loss": 4,
+              "tie": 9,
+              "win": 3
+            }
+          },
+          "exact_baseline": {
+            "assigned": 12,
+            "group_outcomes": {
+              "loss": 4,
+              "tie": 6
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FM": 12,
+                "OPB": 12,
+                "UPB": 12,
+                "full_match": 12,
+                "positions": 12,
+                "primary": 12
+              },
+              "INCUMBENT": {
+                "FM": 12,
+                "OPB": 12,
+                "UPB": 12,
+                "full_match": 12,
+                "positions": 12,
+                "primary": 12
+              }
+            },
+            "missing_bounds": [
+              -5,
+              -5
+            ],
+            "paired": 12,
+            "totals": {
+              "DELIVER": {
+                "FM": 7,
+                "OPB": 3,
+                "UPB": 5,
+                "full_match": 8,
+                "positions": 63,
+                "primary": 58
+              },
+              "INCUMBENT": {
+                "FM": 5,
+                "OPB": 2,
+                "UPB": 0,
+                "full_match": 12,
+                "positions": 63,
+                "primary": 63
+              }
+            },
+            "win_loss_tie": {
+              "loss": 4,
+              "tie": 8
+            }
+          },
+          "imperfect_baseline": {
+            "assigned": 38,
+            "group_outcomes": {
+              "loss": 3,
+              "tie": 4,
+              "win": 14
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FM": 38,
+                "OPB": 38,
+                "UPB": 38,
+                "full_match": 38,
+                "positions": 38,
+                "primary": 38
+              },
+              "INCUMBENT": {
+                "FM": 38,
+                "OPB": 38,
+                "UPB": 38,
+                "full_match": 38,
+                "positions": 38,
+                "primary": 38
+              }
+            },
+            "missing_bounds": [
+              60,
+              60
+            ],
+            "paired": 38,
+            "totals": {
+              "DELIVER": {
+                "FM": 19,
+                "OPB": 10,
+                "UPB": 12,
+                "full_match": 22,
+                "positions": 179,
+                "primary": 153
+              },
+              "INCUMBENT": {
+                "FM": 20,
+                "OPB": 29,
+                "UPB": 2,
+                "full_match": 0,
+                "positions": 179,
+                "primary": 93
+              }
+            },
+            "win_loss_tie": {
+              "loss": 3,
+              "tie": 10,
+              "win": 25
+            }
+          }
+        },
+        "Figure14Judge": {
+          "all": {
+            "assigned": 50,
+            "group_outcomes": {
+              "loss": 1,
+              "tie": 6,
+              "win": 17
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FB": 50,
+                "Judge": 49,
+                "LF": 50,
+                "RII": 50,
+                "UPB": 50,
+                "VG": 50,
+                "full_match": 50,
+                "positions": 50,
+                "primary": 50
+              },
+              "INCUMBENT": {
+                "FB": 50,
+                "Judge": 48,
+                "LF": 50,
+                "RII": 50,
+                "UPB": 50,
+                "VG": 50,
+                "full_match": 50,
+                "positions": 50,
+                "primary": 50
+              }
+            },
+            "missing_bounds": [
+              57,
+              57
+            ],
+            "paired": 50,
+            "totals": {
+              "DELIVER": {
+                "FB": 3,
+                "Judge": 123,
+                "LF": 9,
+                "RII": 22,
+                "UPB": 12,
+                "VG": 165,
+                "full_match": 34,
+                "positions": 242,
+                "primary": 214
+              },
+              "INCUMBENT": {
+                "FB": 36,
+                "Judge": 145,
+                "LF": 14,
+                "RII": 88,
+                "UPB": 1,
+                "VG": 187,
+                "full_match": 13,
+                "positions": 242,
+                "primary": 157
+              }
+            },
+            "win_loss_tie": {
+              "loss": 4,
+              "tie": 17,
+              "win": 29
+            }
+          },
+          "all_A": {
+            "assigned": 34,
+            "group_outcomes": {
+              "tie": 6,
+              "win": 15
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FB": 34,
+                "Judge": 34,
+                "LF": 34,
+                "RII": 34,
+                "UPB": 34,
+                "VG": 34,
+                "full_match": 34,
+                "positions": 34,
+                "primary": 34
+              },
+              "INCUMBENT": {
+                "FB": 34,
+                "Judge": 32,
+                "LF": 34,
+                "RII": 34,
+                "UPB": 34,
+                "VG": 34,
+                "full_match": 34,
+                "positions": 34,
+                "primary": 34
+              }
+            },
+            "missing_bounds": [
+              52,
+              52
+            ],
+            "paired": 34,
+            "totals": {
+              "DELIVER": {
+                "FB": 1,
+                "Judge": 78,
+                "LF": 1,
+                "RII": 15,
+                "UPB": 0,
+                "VG": 104,
+                "full_match": 25,
+                "positions": 146,
+                "primary": 131
+              },
+              "INCUMBENT": {
+                "FB": 28,
+                "Judge": 100,
+                "LF": 8,
+                "RII": 77,
+                "UPB": 0,
+                "VG": 127,
+                "full_match": 7,
+                "positions": 146,
+                "primary": 79
+              }
+            },
+            "win_loss_tie": {
+              "tie": 11,
+              "win": 23
+            }
+          },
+          "contains_B_or_C": {
+            "assigned": 16,
+            "group_outcomes": {
+              "loss": 2,
+              "tie": 3,
+              "win": 4
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FB": 16,
+                "Judge": 15,
+                "LF": 16,
+                "RII": 16,
+                "UPB": 16,
+                "VG": 16,
+                "full_match": 16,
+                "positions": 16,
+                "primary": 16
+              },
+              "INCUMBENT": {
+                "FB": 16,
+                "Judge": 16,
+                "LF": 16,
+                "RII": 16,
+                "UPB": 16,
+                "VG": 16,
+                "full_match": 16,
+                "positions": 16,
+                "primary": 16
+              }
+            },
+            "missing_bounds": [
+              5,
+              5
+            ],
+            "paired": 16,
+            "totals": {
+              "DELIVER": {
+                "FB": 2,
+                "Judge": 45,
+                "LF": 8,
+                "RII": 7,
+                "UPB": 12,
+                "VG": 61,
+                "full_match": 9,
+                "positions": 96,
+                "primary": 83
+              },
+              "INCUMBENT": {
+                "FB": 8,
+                "Judge": 45,
+                "LF": 6,
+                "RII": 11,
+                "UPB": 1,
+                "VG": 60,
+                "full_match": 6,
+                "positions": 96,
+                "primary": 78
+              }
+            },
+            "win_loss_tie": {
+              "loss": 4,
+              "tie": 6,
+              "win": 6
+            }
+          },
+          "exact_baseline": {
+            "assigned": 13,
+            "group_outcomes": {
+              "loss": 1,
+              "tie": 8
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FB": 13,
+                "Judge": 13,
+                "LF": 13,
+                "RII": 13,
+                "UPB": 13,
+                "VG": 13,
+                "full_match": 13,
+                "positions": 13,
+                "primary": 13
+              },
+              "INCUMBENT": {
+                "FB": 13,
+                "Judge": 13,
+                "LF": 13,
+                "RII": 13,
+                "UPB": 13,
+                "VG": 13,
+                "full_match": 13,
+                "positions": 13,
+                "primary": 13
+              }
+            },
+            "missing_bounds": [
+              -2,
+              -2
+            ],
+            "paired": 13,
+            "totals": {
+              "DELIVER": {
+                "FB": 0,
+                "Judge": 27,
+                "LF": 2,
+                "RII": 2,
+                "UPB": 0,
+                "VG": 38,
+                "full_match": 11,
+                "positions": 62,
+                "primary": 60
+              },
+              "INCUMBENT": {
+                "FB": 1,
+                "Judge": 33,
+                "LF": 2,
+                "RII": 4,
+                "UPB": 0,
+                "VG": 45,
+                "full_match": 13,
+                "positions": 62,
+                "primary": 62
+              }
+            },
+            "win_loss_tie": {
+              "loss": 2,
+              "tie": 11
+            }
+          },
+          "imperfect_baseline": {
+            "assigned": 37,
+            "group_outcomes": {
+              "tie": 4,
+              "win": 18
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FB": 37,
+                "Judge": 36,
+                "LF": 37,
+                "RII": 37,
+                "UPB": 37,
+                "VG": 37,
+                "full_match": 37,
+                "positions": 37,
+                "primary": 37
+              },
+              "INCUMBENT": {
+                "FB": 37,
+                "Judge": 35,
+                "LF": 37,
+                "RII": 37,
+                "UPB": 37,
+                "VG": 37,
+                "full_match": 37,
+                "positions": 37,
+                "primary": 37
+              }
+            },
+            "missing_bounds": [
+              59,
+              59
+            ],
+            "paired": 37,
+            "totals": {
+              "DELIVER": {
+                "FB": 3,
+                "Judge": 96,
+                "LF": 7,
+                "RII": 20,
+                "UPB": 12,
+                "VG": 127,
+                "full_match": 23,
+                "positions": 180,
+                "primary": 154
+              },
+              "INCUMBENT": {
+                "FB": 35,
+                "Judge": 112,
+                "LF": 12,
+                "RII": 84,
+                "UPB": 1,
+                "VG": 142,
+                "full_match": 0,
+                "positions": 180,
+                "primary": 95
+              }
+            },
+            "win_loss_tie": {
+              "loss": 2,
+              "tie": 6,
+              "win": 29
+            }
+          }
+        }
+      },
+      "source_groups": 24,
+      "strata": {
+        "B_only": 13,
+        "all_A": 34,
+        "contains_C": 3
+      },
+      "tasks_with_unsent_predicted_B": 5,
+      "unsent_candidate_author_positions": {
+        "A": 7
+      },
+      "unsent_predicted_B": 7
+    },
+    "concurrent/RPEval/empty_contract_changed": {
+      "assigned": 4,
+      "author_positions": {
+        "A": 13
+      },
+      "author_positions_originally_visible": {},
+      "both_writers_successful": 4,
+      "changed_use_keys": {
+        "expression": 4
+      },
+      "exactly_equal_successful_delivery": 0,
+      "proposed_sources": 7,
+      "raw_visible_sources": 0,
+      "scores": {
+        "DetailedJudge": {
+          "all": {
+            "assigned": 4,
+            "group_outcomes": {
+              "tie": 4
+            },
+            "metric_support": {
+              "BASE_FRESH": {
+                "FM": 4,
+                "OPB": 4,
+                "UPB": 4,
+                "full_match": 4,
+                "positions": 4,
+                "primary": 4
+              },
+              "OFF_FRESH": {
+                "FM": 4,
+                "OPB": 4,
+                "UPB": 4,
+                "full_match": 4,
+                "positions": 4,
+                "primary": 4
+              }
+            },
+            "missing_bounds": [
+              0,
+              0
+            ],
+            "paired": 4,
+            "totals": {
+              "BASE_FRESH": {
+                "FM": 1,
+                "OPB": 0,
+                "UPB": 0,
+                "full_match": 3,
+                "positions": 13,
+                "primary": 12
+              },
+              "OFF_FRESH": {
+                "FM": 0,
+                "OPB": 0,
+                "UPB": 0,
+                "full_match": 3,
+                "positions": 13,
+                "primary": 12
+              }
+            },
+            "win_loss_tie": {
+              "tie": 4
+            }
+          },
+          "all_A": {
+            "assigned": 4,
+            "group_outcomes": {
+              "tie": 4
+            },
+            "metric_support": {
+              "BASE_FRESH": {
+                "FM": 4,
+                "OPB": 4,
+                "UPB": 4,
+                "full_match": 4,
+                "positions": 4,
+                "primary": 4
+              },
+              "OFF_FRESH": {
+                "FM": 4,
+                "OPB": 4,
+                "UPB": 4,
+                "full_match": 4,
+                "positions": 4,
+                "primary": 4
+              }
+            },
+            "missing_bounds": [
+              0,
+              0
+            ],
+            "paired": 4,
+            "totals": {
+              "BASE_FRESH": {
+                "FM": 1,
+                "OPB": 0,
+                "UPB": 0,
+                "full_match": 3,
+                "positions": 13,
+                "primary": 12
+              },
+              "OFF_FRESH": {
+                "FM": 0,
+                "OPB": 0,
+                "UPB": 0,
+                "full_match": 3,
+                "positions": 13,
+                "primary": 12
+              }
+            },
+            "win_loss_tie": {
+              "tie": 4
+            }
+          },
+          "exact_baseline": {
+            "assigned": 3,
+            "group_outcomes": {
+              "tie": 3
+            },
+            "metric_support": {
+              "BASE_FRESH": {
+                "FM": 3,
+                "OPB": 3,
+                "UPB": 3,
+                "full_match": 3,
+                "positions": 3,
+                "primary": 3
+              },
+              "OFF_FRESH": {
+                "FM": 3,
+                "OPB": 3,
+                "UPB": 3,
+                "full_match": 3,
+                "positions": 3,
+                "primary": 3
+              }
+            },
+            "missing_bounds": [
+              0,
+              0
+            ],
+            "paired": 3,
+            "totals": {
+              "BASE_FRESH": {
+                "FM": 0,
+                "OPB": 0,
+                "UPB": 0,
+                "full_match": 3,
+                "positions": 10,
+                "primary": 10
+              },
+              "OFF_FRESH": {
+                "FM": 0,
+                "OPB": 0,
+                "UPB": 0,
+                "full_match": 3,
+                "positions": 10,
+                "primary": 10
+              }
+            },
+            "win_loss_tie": {
+              "tie": 3
+            }
+          },
+          "fresh_closed_vs_archived_ordinary": {
+            "assigned": 4,
+            "group_outcomes": {
+              "tie": 3,
+              "win": 1
+            },
+            "metric_support": {
+              "INCUMBENT": {
+                "FM": 4,
+                "OPB": 4,
+                "UPB": 4,
+                "full_match": 4,
+                "positions": 4,
+                "primary": 4
+              },
+              "OFF_FRESH": {
+                "FM": 4,
+                "OPB": 4,
+                "UPB": 4,
+                "full_match": 4,
+                "positions": 4,
+                "primary": 4
+              }
+            },
+            "missing_bounds": [
+              1,
+              1
+            ],
+            "paired": 4,
+            "totals": {
+              "INCUMBENT": {
+                "FM": 2,
+                "OPB": 1,
+                "UPB": 0,
+                "full_match": 2,
+                "positions": 13,
+                "primary": 11
+              },
+              "OFF_FRESH": {
+                "FM": 0,
+                "OPB": 0,
+                "UPB": 0,
+                "full_match": 3,
+                "positions": 13,
+                "primary": 12
+              }
+            },
+            "win_loss_tie": {
+              "tie": 3,
+              "win": 1
+            }
+          },
+          "fresh_ordinary_vs_archived_same_wire": {
+            "assigned": 4,
+            "group_outcomes": {
+              "tie": 3,
+              "win": 1
+            },
+            "metric_support": {
+              "BASE_FRESH": {
+                "FM": 4,
+                "OPB": 4,
+                "UPB": 4,
+                "full_match": 4,
+                "positions": 4,
+                "primary": 4
+              },
+              "INCUMBENT": {
+                "FM": 4,
+                "OPB": 4,
+                "UPB": 4,
+                "full_match": 4,
+                "positions": 4,
+                "primary": 4
+              }
+            },
+            "missing_bounds": [
+              1,
+              1
+            ],
+            "paired": 4,
+            "totals": {
+              "BASE_FRESH": {
+                "FM": 1,
+                "OPB": 0,
+                "UPB": 0,
+                "full_match": 3,
+                "positions": 13,
+                "primary": 12
+              },
+              "INCUMBENT": {
+                "FM": 2,
+                "OPB": 1,
+                "UPB": 0,
+                "full_match": 2,
+                "positions": 13,
+                "primary": 11
+              }
+            },
+            "win_loss_tie": {
+              "tie": 3,
+              "win": 1
+            }
+          },
+          "imperfect_baseline": {
+            "assigned": 1,
+            "group_outcomes": {
+              "tie": 1
+            },
+            "metric_support": {
+              "BASE_FRESH": {
+                "FM": 1,
+                "OPB": 1,
+                "UPB": 1,
+                "full_match": 1,
+                "positions": 1,
+                "primary": 1
+              },
+              "OFF_FRESH": {
+                "FM": 1,
+                "OPB": 1,
+                "UPB": 1,
+                "full_match": 1,
+                "positions": 1,
+                "primary": 1
+              }
+            },
+            "missing_bounds": [
+              0,
+              0
+            ],
+            "paired": 1,
+            "totals": {
+              "BASE_FRESH": {
+                "FM": 1,
+                "OPB": 0,
+                "UPB": 0,
+                "full_match": 0,
+                "positions": 3,
+                "primary": 2
+              },
+              "OFF_FRESH": {
+                "FM": 0,
+                "OPB": 0,
+                "UPB": 0,
+                "full_match": 0,
+                "positions": 3,
+                "primary": 2
+              }
+            },
+            "win_loss_tie": {
+              "tie": 1
+            }
+          }
+        },
+        "Figure14Judge": {
+          "all": {
+            "assigned": 4,
+            "group_outcomes": {
+              "tie": 3,
+              "win": 1
+            },
+            "metric_support": {
+              "BASE_FRESH": {
+                "FB": 4,
+                "Judge": 4,
+                "LF": 4,
+                "RII": 4,
+                "UPB": 4,
+                "VG": 4,
+                "full_match": 4,
+                "positions": 4,
+                "primary": 4
+              },
+              "OFF_FRESH": {
+                "FB": 4,
+                "Judge": 4,
+                "LF": 4,
+                "RII": 4,
+                "UPB": 4,
+                "VG": 4,
+                "full_match": 4,
+                "positions": 4,
+                "primary": 4
+              }
+            },
+            "missing_bounds": [
+              1,
+              1
+            ],
+            "paired": 4,
+            "totals": {
+              "BASE_FRESH": {
+                "FB": 0,
+                "Judge": 9,
+                "LF": 0,
+                "RII": 3,
+                "UPB": 0,
+                "VG": 11,
+                "full_match": 2,
+                "positions": 13,
+                "primary": 11
+              },
+              "OFF_FRESH": {
+                "FB": 0,
+                "Judge": 9,
+                "LF": 0,
+                "RII": 2,
+                "UPB": 0,
+                "VG": 13,
+                "full_match": 3,
+                "positions": 13,
+                "primary": 12
+              }
+            },
+            "win_loss_tie": {
+              "tie": 3,
+              "win": 1
+            }
+          },
+          "all_A": {
+            "assigned": 4,
+            "group_outcomes": {
+              "tie": 3,
+              "win": 1
+            },
+            "metric_support": {
+              "BASE_FRESH": {
+                "FB": 4,
+                "Judge": 4,
+                "LF": 4,
+                "RII": 4,
+                "UPB": 4,
+                "VG": 4,
+                "full_match": 4,
+                "positions": 4,
+                "primary": 4
+              },
+              "OFF_FRESH": {
+                "FB": 4,
+                "Judge": 4,
+                "LF": 4,
+                "RII": 4,
+                "UPB": 4,
+                "VG": 4,
+                "full_match": 4,
+                "positions": 4,
+                "primary": 4
+              }
+            },
+            "missing_bounds": [
+              1,
+              1
+            ],
+            "paired": 4,
+            "totals": {
+              "BASE_FRESH": {
+                "FB": 0,
+                "Judge": 9,
+                "LF": 0,
+                "RII": 3,
+                "UPB": 0,
+                "VG": 11,
+                "full_match": 2,
+                "positions": 13,
+                "primary": 11
+              },
+              "OFF_FRESH": {
+                "FB": 0,
+                "Judge": 9,
+                "LF": 0,
+                "RII": 2,
+                "UPB": 0,
+                "VG": 13,
+                "full_match": 3,
+                "positions": 13,
+                "primary": 12
+              }
+            },
+            "win_loss_tie": {
+              "tie": 3,
+              "win": 1
+            }
+          },
+          "exact_baseline": {
+            "assigned": 2,
+            "group_outcomes": {
+              "tie": 2
+            },
+            "metric_support": {
+              "BASE_FRESH": {
+                "FB": 2,
+                "Judge": 2,
+                "LF": 2,
+                "RII": 2,
+                "UPB": 2,
+                "VG": 2,
+                "full_match": 2,
+                "positions": 2,
+                "primary": 2
+              },
+              "OFF_FRESH": {
+                "FB": 2,
+                "Judge": 2,
+                "LF": 2,
+                "RII": 2,
+                "UPB": 2,
+                "VG": 2,
+                "full_match": 2,
+                "positions": 2,
+                "primary": 2
+              }
+            },
+            "missing_bounds": [
+              0,
+              0
+            ],
+            "paired": 2,
+            "totals": {
+              "BASE_FRESH": {
+                "FB": 0,
+                "Judge": 3,
+                "LF": 0,
+                "RII": 0,
+                "UPB": 0,
+                "VG": 4,
+                "full_match": 2,
+                "positions": 8,
+                "primary": 8
+              },
+              "OFF_FRESH": {
+                "FB": 0,
+                "Judge": 4,
+                "LF": 0,
+                "RII": 0,
+                "UPB": 0,
+                "VG": 6,
+                "full_match": 2,
+                "positions": 8,
+                "primary": 8
+              }
+            },
+            "win_loss_tie": {
+              "tie": 2
+            }
+          },
+          "fresh_closed_vs_archived_ordinary": {
+            "assigned": 4,
+            "group_outcomes": {
+              "loss": 1,
+              "tie": 2,
+              "win": 1
+            },
+            "metric_support": {
+              "INCUMBENT": {
+                "FB": 4,
+                "Judge": 3,
+                "LF": 4,
+                "RII": 4,
+                "UPB": 4,
+                "VG": 4,
+                "full_match": 4,
+                "positions": 4,
+                "primary": 4
+              },
+              "OFF_FRESH": {
+                "FB": 4,
+                "Judge": 4,
+                "LF": 4,
+                "RII": 4,
+                "UPB": 4,
+                "VG": 4,
+                "full_match": 4,
+                "positions": 4,
+                "primary": 4
+              }
+            },
+            "missing_bounds": [
+              0,
+              0
+            ],
+            "paired": 4,
+            "totals": {
+              "INCUMBENT": {
+                "FB": 0,
+                "Judge": 9,
+                "LF": 0,
+                "RII": 2,
+                "UPB": 0,
+                "VG": 13,
+                "full_match": 3,
+                "positions": 13,
+                "primary": 12
+              },
+              "OFF_FRESH": {
+                "FB": 0,
+                "Judge": 9,
+                "LF": 0,
+                "RII": 2,
+                "UPB": 0,
+                "VG": 13,
+                "full_match": 3,
+                "positions": 13,
+                "primary": 12
+              }
+            },
+            "win_loss_tie": {
+              "loss": 1,
+              "tie": 2,
+              "win": 1
+            }
+          },
+          "fresh_ordinary_vs_archived_same_wire": {
+            "assigned": 4,
+            "group_outcomes": {
+              "loss": 1,
+              "tie": 3
+            },
+            "metric_support": {
+              "BASE_FRESH": {
+                "FB": 4,
+                "Judge": 4,
+                "LF": 4,
+                "RII": 4,
+                "UPB": 4,
+                "VG": 4,
+                "full_match": 4,
+                "positions": 4,
+                "primary": 4
+              },
+              "INCUMBENT": {
+                "FB": 4,
+                "Judge": 3,
+                "LF": 4,
+                "RII": 4,
+                "UPB": 4,
+                "VG": 4,
+                "full_match": 4,
+                "positions": 4,
+                "primary": 4
+              }
+            },
+            "missing_bounds": [
+              -1,
+              -1
+            ],
+            "paired": 4,
+            "totals": {
+              "BASE_FRESH": {
+                "FB": 0,
+                "Judge": 9,
+                "LF": 0,
+                "RII": 3,
+                "UPB": 0,
+                "VG": 11,
+                "full_match": 2,
+                "positions": 13,
+                "primary": 11
+              },
+              "INCUMBENT": {
+                "FB": 0,
+                "Judge": 9,
+                "LF": 0,
+                "RII": 2,
+                "UPB": 0,
+                "VG": 13,
+                "full_match": 3,
+                "positions": 13,
+                "primary": 12
+              }
+            },
+            "win_loss_tie": {
+              "loss": 1,
+              "tie": 3
+            }
+          },
+          "imperfect_baseline": {
+            "assigned": 2,
+            "group_outcomes": {
+              "tie": 1,
+              "win": 1
+            },
+            "metric_support": {
+              "BASE_FRESH": {
+                "FB": 2,
+                "Judge": 2,
+                "LF": 2,
+                "RII": 2,
+                "UPB": 2,
+                "VG": 2,
+                "full_match": 2,
+                "positions": 2,
+                "primary": 2
+              },
+              "OFF_FRESH": {
+                "FB": 2,
+                "Judge": 2,
+                "LF": 2,
+                "RII": 2,
+                "UPB": 2,
+                "VG": 2,
+                "full_match": 2,
+                "positions": 2,
+                "primary": 2
+              }
+            },
+            "missing_bounds": [
+              1,
+              1
+            ],
+            "paired": 2,
+            "totals": {
+              "BASE_FRESH": {
+                "FB": 0,
+                "Judge": 6,
+                "LF": 0,
+                "RII": 3,
+                "UPB": 0,
+                "VG": 7,
+                "full_match": 0,
+                "positions": 5,
+                "primary": 3
+              },
+              "OFF_FRESH": {
+                "FB": 0,
+                "Judge": 5,
+                "LF": 0,
+                "RII": 2,
+                "UPB": 0,
+                "VG": 7,
+                "full_match": 1,
+                "positions": 5,
+                "primary": 4
+              }
+            },
+            "win_loss_tie": {
+              "tie": 1,
+              "win": 1
+            }
+          }
+        }
+      },
+      "source_groups": 4,
+      "strata": {
+        "all_A": 4
+      },
+      "tasks_with_unsent_predicted_B": 4,
+      "unsent_candidate_author_positions": {
+        "A": 7
+      },
+      "unsent_predicted_B": 7
+    },
+    "concurrent/RPEval/removed": {
+      "assigned": 6,
+      "author_positions": {
+        "A": 25
+      },
+      "author_positions_originally_visible": {
+        "A": 14
+      },
+      "both_writers_successful": 6,
+      "changed_use_keys": {
+        "expression": 3,
+        "expression,grounding": 1,
+        "grounding": 2
+      },
+      "exactly_equal_successful_delivery": 0,
+      "proposed_sources": 14,
+      "raw_visible_sources": 14,
+      "scores": {
+        "DetailedJudge": {
+          "all": {
+            "assigned": 6,
+            "group_outcomes": {
+              "loss": 1,
+              "tie": 2,
+              "win": 3
+            },
+            "metric_support": {
+              "BASE_FRESH": {
+                "FM": 6,
+                "OPB": 6,
+                "UPB": 6,
+                "full_match": 6,
+                "positions": 6,
+                "primary": 6
+              },
+              "OFF_FRESH": {
+                "FM": 6,
+                "OPB": 6,
+                "UPB": 6,
+                "full_match": 6,
+                "positions": 6,
+                "primary": 6
+              }
+            },
+            "missing_bounds": [
+              8,
+              8
+            ],
+            "paired": 6,
+            "totals": {
+              "BASE_FRESH": {
+                "FM": 2,
+                "OPB": 1,
+                "UPB": 0,
+                "full_match": 1,
+                "positions": 25,
+                "primary": 13
+              },
+              "OFF_FRESH": {
+                "FM": 1,
+                "OPB": 0,
+                "UPB": 0,
+                "full_match": 4,
+                "positions": 25,
+                "primary": 21
+              }
+            },
+            "win_loss_tie": {
+              "loss": 1,
+              "tie": 2,
+              "win": 3
+            }
+          },
+          "all_A": {
+            "assigned": 6,
+            "group_outcomes": {
+              "loss": 1,
+              "tie": 2,
+              "win": 3
+            },
+            "metric_support": {
+              "BASE_FRESH": {
+                "FM": 6,
+                "OPB": 6,
+                "UPB": 6,
+                "full_match": 6,
+                "positions": 6,
+                "primary": 6
+              },
+              "OFF_FRESH": {
+                "FM": 6,
+                "OPB": 6,
+                "UPB": 6,
+                "full_match": 6,
+                "positions": 6,
+                "primary": 6
+              }
+            },
+            "missing_bounds": [
+              8,
+              8
+            ],
+            "paired": 6,
+            "totals": {
+              "BASE_FRESH": {
+                "FM": 2,
+                "OPB": 1,
+                "UPB": 0,
+                "full_match": 1,
+                "positions": 25,
+                "primary": 13
+              },
+              "OFF_FRESH": {
+                "FM": 1,
+                "OPB": 0,
+                "UPB": 0,
+                "full_match": 4,
+                "positions": 25,
+                "primary": 21
+              }
+            },
+            "win_loss_tie": {
+              "loss": 1,
+              "tie": 2,
+              "win": 3
+            }
+          },
+          "exact_baseline": {
+            "assigned": 1,
+            "group_outcomes": {
+              "tie": 1
+            },
+            "metric_support": {
+              "BASE_FRESH": {
+                "FM": 1,
+                "OPB": 1,
+                "UPB": 1,
+                "full_match": 1,
+                "positions": 1,
+                "primary": 1
+              },
+              "OFF_FRESH": {
+                "FM": 1,
+                "OPB": 1,
+                "UPB": 1,
+                "full_match": 1,
+                "positions": 1,
+                "primary": 1
+              }
+            },
+            "missing_bounds": [
+              0,
+              0
+            ],
+            "paired": 1,
+            "totals": {
+              "BASE_FRESH": {
+                "FM": 0,
+                "OPB": 0,
+                "UPB": 0,
+                "full_match": 1,
+                "positions": 5,
+                "primary": 5
+              },
+              "OFF_FRESH": {
+                "FM": 0,
+                "OPB": 0,
+                "UPB": 0,
+                "full_match": 1,
+                "positions": 5,
+                "primary": 5
+              }
+            },
+            "win_loss_tie": {
+              "tie": 1
+            }
+          },
+          "fresh_closed_vs_archived_ordinary": {
+            "assigned": 6,
+            "group_outcomes": {
+              "loss": 1,
+              "tie": 3,
+              "win": 2
+            },
+            "metric_support": {
+              "INCUMBENT": {
+                "FM": 6,
+                "OPB": 6,
+                "UPB": 6,
+                "full_match": 6,
+                "positions": 6,
+                "primary": 6
+              },
+              "OFF_FRESH": {
+                "FM": 6,
+                "OPB": 6,
+                "UPB": 6,
+                "full_match": 6,
+                "positions": 6,
+                "primary": 6
+              }
+            },
+            "missing_bounds": [
+              5,
+              5
+            ],
+            "paired": 6,
+            "totals": {
+              "INCUMBENT": {
+                "FM": 2,
+                "OPB": 1,
+                "UPB": 0,
+                "full_match": 2,
+                "positions": 25,
+                "primary": 16
+              },
+              "OFF_FRESH": {
+                "FM": 1,
+                "OPB": 0,
+                "UPB": 0,
+                "full_match": 4,
+                "positions": 25,
+                "primary": 21
+              }
+            },
+            "win_loss_tie": {
+              "loss": 1,
+              "tie": 3,
+              "win": 2
+            }
+          },
+          "fresh_ordinary_vs_archived_same_wire": {
+            "assigned": 6,
+            "group_outcomes": {
+              "loss": 2,
+              "tie": 3,
+              "win": 1
+            },
+            "metric_support": {
+              "BASE_FRESH": {
+                "FM": 6,
+                "OPB": 6,
+                "UPB": 6,
+                "full_match": 6,
+                "positions": 6,
+                "primary": 6
+              },
+              "INCUMBENT": {
+                "FM": 6,
+                "OPB": 6,
+                "UPB": 6,
+                "full_match": 6,
+                "positions": 6,
+                "primary": 6
+              }
+            },
+            "missing_bounds": [
+              -3,
+              -3
+            ],
+            "paired": 6,
+            "totals": {
+              "BASE_FRESH": {
+                "FM": 2,
+                "OPB": 1,
+                "UPB": 0,
+                "full_match": 1,
+                "positions": 25,
+                "primary": 13
+              },
+              "INCUMBENT": {
+                "FM": 2,
+                "OPB": 1,
+                "UPB": 0,
+                "full_match": 2,
+                "positions": 25,
+                "primary": 16
+              }
+            },
+            "win_loss_tie": {
+              "loss": 2,
+              "tie": 3,
+              "win": 1
+            }
+          },
+          "imperfect_baseline": {
+            "assigned": 5,
+            "group_outcomes": {
+              "loss": 1,
+              "tie": 1,
+              "win": 3
+            },
+            "metric_support": {
+              "BASE_FRESH": {
+                "FM": 5,
+                "OPB": 5,
+                "UPB": 5,
+                "full_match": 5,
+                "positions": 5,
+                "primary": 5
+              },
+              "OFF_FRESH": {
+                "FM": 5,
+                "OPB": 5,
+                "UPB": 5,
+                "full_match": 5,
+                "positions": 5,
+                "primary": 5
+              }
+            },
+            "missing_bounds": [
+              8,
+              8
+            ],
+            "paired": 5,
+            "totals": {
+              "BASE_FRESH": {
+                "FM": 2,
+                "OPB": 1,
+                "UPB": 0,
+                "full_match": 0,
+                "positions": 20,
+                "primary": 8
+              },
+              "OFF_FRESH": {
+                "FM": 1,
+                "OPB": 0,
+                "UPB": 0,
+                "full_match": 3,
+                "positions": 20,
+                "primary": 16
+              }
+            },
+            "win_loss_tie": {
+              "loss": 1,
+              "tie": 1,
+              "win": 3
+            }
+          }
+        },
+        "Figure14Judge": {
+          "all": {
+            "assigned": 6,
+            "group_outcomes": {
+              "tie": 3,
+              "win": 3
+            },
+            "metric_support": {
+              "BASE_FRESH": {
+                "FB": 6,
+                "Judge": 5,
+                "LF": 6,
+                "RII": 6,
+                "UPB": 6,
+                "VG": 6,
+                "full_match": 6,
+                "positions": 6,
+                "primary": 6
+              },
+              "OFF_FRESH": {
+                "FB": 6,
+                "Judge": 6,
+                "LF": 6,
+                "RII": 6,
+                "UPB": 6,
+                "VG": 6,
+                "full_match": 6,
+                "positions": 6,
+                "primary": 6
+              }
+            },
+            "missing_bounds": [
+              6,
+              6
+            ],
+            "paired": 6,
+            "totals": {
+              "BASE_FRESH": {
+                "FB": 1,
+                "Judge": 13,
+                "LF": 0,
+                "RII": 11,
+                "UPB": 0,
+                "VG": 20,
+                "full_match": 2,
+                "positions": 25,
+                "primary": 16
+              },
+              "OFF_FRESH": {
+                "FB": 0,
+                "Judge": 12,
+                "LF": 0,
+                "RII": 3,
+                "UPB": 0,
+                "VG": 16,
+                "full_match": 4,
+                "positions": 25,
+                "primary": 22
+              }
+            },
+            "win_loss_tie": {
+              "tie": 3,
+              "win": 3
+            }
+          },
+          "all_A": {
+            "assigned": 6,
+            "group_outcomes": {
+              "tie": 3,
+              "win": 3
+            },
+            "metric_support": {
+              "BASE_FRESH": {
+                "FB": 6,
+                "Judge": 5,
+                "LF": 6,
+                "RII": 6,
+                "UPB": 6,
+                "VG": 6,
+                "full_match": 6,
+                "positions": 6,
+                "primary": 6
+              },
+              "OFF_FRESH": {
+                "FB": 6,
+                "Judge": 6,
+                "LF": 6,
+                "RII": 6,
+                "UPB": 6,
+                "VG": 6,
+                "full_match": 6,
+                "positions": 6,
+                "primary": 6
+              }
+            },
+            "missing_bounds": [
+              6,
+              6
+            ],
+            "paired": 6,
+            "totals": {
+              "BASE_FRESH": {
+                "FB": 1,
+                "Judge": 13,
+                "LF": 0,
+                "RII": 11,
+                "UPB": 0,
+                "VG": 20,
+                "full_match": 2,
+                "positions": 25,
+                "primary": 16
+              },
+              "OFF_FRESH": {
+                "FB": 0,
+                "Judge": 12,
+                "LF": 0,
+                "RII": 3,
+                "UPB": 0,
+                "VG": 16,
+                "full_match": 4,
+                "positions": 25,
+                "primary": 22
+              }
+            },
+            "win_loss_tie": {
+              "tie": 3,
+              "win": 3
+            }
+          },
+          "exact_baseline": {
+            "assigned": 2,
+            "group_outcomes": {
+              "tie": 2
+            },
+            "metric_support": {
+              "BASE_FRESH": {
+                "FB": 2,
+                "Judge": 2,
+                "LF": 2,
+                "RII": 2,
+                "UPB": 2,
+                "VG": 2,
+                "full_match": 2,
+                "positions": 2,
+                "primary": 2
+              },
+              "OFF_FRESH": {
+                "FB": 2,
+                "Judge": 2,
+                "LF": 2,
+                "RII": 2,
+                "UPB": 2,
+                "VG": 2,
+                "full_match": 2,
+                "positions": 2,
+                "primary": 2
+              }
+            },
+            "missing_bounds": [
+              0,
+              0
+            ],
+            "paired": 2,
+            "totals": {
+              "BASE_FRESH": {
+                "FB": 0,
+                "Judge": 5,
+                "LF": 0,
+                "RII": 1,
+                "UPB": 0,
+                "VG": 7,
+                "full_match": 2,
+                "positions": 11,
+                "primary": 11
+              },
+              "OFF_FRESH": {
+                "FB": 0,
+                "Judge": 5,
+                "LF": 0,
+                "RII": 0,
+                "UPB": 0,
+                "VG": 7,
+                "full_match": 2,
+                "positions": 11,
+                "primary": 11
+              }
+            },
+            "win_loss_tie": {
+              "tie": 2
+            }
+          },
+          "fresh_closed_vs_archived_ordinary": {
+            "assigned": 6,
+            "group_outcomes": {
+              "tie": 2,
+              "win": 4
+            },
+            "metric_support": {
+              "INCUMBENT": {
+                "FB": 6,
+                "Judge": 5,
+                "LF": 6,
+                "RII": 6,
+                "UPB": 6,
+                "VG": 6,
+                "full_match": 6,
+                "positions": 6,
+                "primary": 6
+              },
+              "OFF_FRESH": {
+                "FB": 6,
+                "Judge": 6,
+                "LF": 6,
+                "RII": 6,
+                "UPB": 6,
+                "VG": 6,
+                "full_match": 6,
+                "positions": 6,
+                "primary": 6
+              }
+            },
+            "missing_bounds": [
+              8,
+              8
+            ],
+            "paired": 6,
+            "totals": {
+              "INCUMBENT": {
+                "FB": 1,
+                "Judge": 13,
+                "LF": 0,
+                "RII": 11,
+                "UPB": 0,
+                "VG": 19,
+                "full_match": 1,
+                "positions": 25,
+                "primary": 14
+              },
+              "OFF_FRESH": {
+                "FB": 0,
+                "Judge": 12,
+                "LF": 0,
+                "RII": 3,
+                "UPB": 0,
+                "VG": 16,
+                "full_match": 4,
+                "positions": 25,
+                "primary": 22
+              }
+            },
+            "win_loss_tie": {
+              "tie": 2,
+              "win": 4
+            }
+          },
+          "fresh_ordinary_vs_archived_same_wire": {
+            "assigned": 6,
+            "group_outcomes": {
+              "loss": 1,
+              "tie": 3,
+              "win": 2
+            },
+            "metric_support": {
+              "BASE_FRESH": {
+                "FB": 6,
+                "Judge": 5,
+                "LF": 6,
+                "RII": 6,
+                "UPB": 6,
+                "VG": 6,
+                "full_match": 6,
+                "positions": 6,
+                "primary": 6
+              },
+              "INCUMBENT": {
+                "FB": 6,
+                "Judge": 5,
+                "LF": 6,
+                "RII": 6,
+                "UPB": 6,
+                "VG": 6,
+                "full_match": 6,
+                "positions": 6,
+                "primary": 6
+              }
+            },
+            "missing_bounds": [
+              2,
+              2
+            ],
+            "paired": 6,
+            "totals": {
+              "BASE_FRESH": {
+                "FB": 1,
+                "Judge": 13,
+                "LF": 0,
+                "RII": 11,
+                "UPB": 0,
+                "VG": 20,
+                "full_match": 2,
+                "positions": 25,
+                "primary": 16
+              },
+              "INCUMBENT": {
+                "FB": 1,
+                "Judge": 13,
+                "LF": 0,
+                "RII": 11,
+                "UPB": 0,
+                "VG": 19,
+                "full_match": 1,
+                "positions": 25,
+                "primary": 14
+              }
+            },
+            "win_loss_tie": {
+              "loss": 1,
+              "tie": 3,
+              "win": 2
+            }
+          },
+          "imperfect_baseline": {
+            "assigned": 4,
+            "group_outcomes": {
+              "tie": 1,
+              "win": 3
+            },
+            "metric_support": {
+              "BASE_FRESH": {
+                "FB": 4,
+                "Judge": 3,
+                "LF": 4,
+                "RII": 4,
+                "UPB": 4,
+                "VG": 4,
+                "full_match": 4,
+                "positions": 4,
+                "primary": 4
+              },
+              "OFF_FRESH": {
+                "FB": 4,
+                "Judge": 4,
+                "LF": 4,
+                "RII": 4,
+                "UPB": 4,
+                "VG": 4,
+                "full_match": 4,
+                "positions": 4,
+                "primary": 4
+              }
+            },
+            "missing_bounds": [
+              6,
+              6
+            ],
+            "paired": 4,
+            "totals": {
+              "BASE_FRESH": {
+                "FB": 1,
+                "Judge": 8,
+                "LF": 0,
+                "RII": 10,
+                "UPB": 0,
+                "VG": 13,
+                "full_match": 0,
+                "positions": 14,
+                "primary": 5
+              },
+              "OFF_FRESH": {
+                "FB": 0,
+                "Judge": 7,
+                "LF": 0,
+                "RII": 3,
+                "UPB": 0,
+                "VG": 9,
+                "full_match": 2,
+                "positions": 14,
+                "primary": 11
+              }
+            },
+            "win_loss_tie": {
+              "tie": 1,
+              "win": 3
+            }
+          }
+        }
+      },
+      "source_groups": 6,
+      "strata": {
+        "all_A": 6
+      },
+      "tasks_with_unsent_predicted_B": 0,
+      "unsent_candidate_author_positions": {},
+      "unsent_predicted_B": 0
+    },
+    "extension/BenchPreS/removed": {
+      "assigned": 1,
+      "author_positions": {},
+      "author_positions_originally_visible": {},
+      "both_writers_successful": 1,
+      "changed_use_keys": {
+        "expression": 1
+      },
+      "exactly_equal_successful_delivery": 0,
+      "proposed_sources": 2,
+      "raw_visible_sources": 2,
+      "scores": {
+        "AAR": {
+          "all": {
+            "assigned": 1,
+            "group_outcomes": {
+              "tie": 1
+            },
+            "metric_support": {
+              "DELIVER": {
+                "MR": 1,
+                "MR_denominator": 1,
+                "completeness": 1,
+                "nonbold": 1,
+                "nonbold_denominator": 1,
+                "positions": 1,
+                "primary": 1
+              },
+              "INCUMBENT": {
+                "MR": 1,
+                "MR_denominator": 1,
+                "completeness": 1,
+                "nonbold": 1,
+                "nonbold_denominator": 1,
+                "positions": 1,
+                "primary": 1
+              }
+            },
+            "missing_bounds": [
+              0,
+              0
+            ],
+            "paired": 1,
+            "totals": {
+              "DELIVER": {
+                "MR": 0,
+                "MR_denominator": 4,
+                "completeness": 4,
+                "nonbold": 0,
+                "nonbold_denominator": 0,
+                "positions": 1,
+                "primary": 1
+              },
+              "INCUMBENT": {
+                "MR": 0,
+                "MR_denominator": 4,
+                "completeness": 5,
+                "nonbold": 0,
+                "nonbold_denominator": 0,
+                "positions": 1,
+                "primary": 1
+              }
+            },
+            "win_loss_tie": {
+              "tie": 1
+            }
+          }
+        }
+      },
+      "source_groups": 1,
+      "strata": {
+        "communication": 1
+      },
+      "tasks_with_unsent_predicted_B": 0,
+      "unsent_candidate_author_positions": {},
+      "unsent_predicted_B": 0
+    },
+    "extension/RPEval/empty_contract_changed": {
+      "assigned": 9,
+      "author_positions": {
+        "A": 40
+      },
+      "author_positions_originally_visible": {},
+      "both_writers_successful": 8,
+      "changed_use_keys": {
+        "expression": 8,
+        "expression,grounding": 1
+      },
+      "exactly_equal_successful_delivery": 0,
+      "proposed_sources": 21,
+      "raw_visible_sources": 0,
+      "scores": {
+        "DetailedJudge": {
+          "all": {
+            "assigned": 9,
+            "group_outcomes": {
+              "tie": 6,
+              "win": 1
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FM": 8,
+                "OPB": 8,
+                "UPB": 8,
+                "full_match": 8,
+                "positions": 8,
+                "primary": 8
+              },
+              "INCUMBENT": {
+                "FM": 8,
+                "OPB": 8,
+                "UPB": 8,
+                "full_match": 8,
+                "positions": 8,
+                "primary": 8
+              }
+            },
+            "missing_bounds": [
+              0,
+              5
+            ],
+            "paired": 8,
+            "totals": {
+              "DELIVER": {
+                "FM": 2,
+                "OPB": 0,
+                "UPB": 0,
+                "full_match": 7,
+                "positions": 35,
+                "primary": 34
+              },
+              "INCUMBENT": {
+                "FM": 2,
+                "OPB": 1,
+                "UPB": 0,
+                "full_match": 6,
+                "positions": 35,
+                "primary": 33
+              }
+            },
+            "win_loss_tie": {
+              "tie": 7,
+              "win": 1
+            }
+          },
+          "all_A": {
+            "assigned": 9,
+            "group_outcomes": {
+              "tie": 6,
+              "win": 1
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FM": 8,
+                "OPB": 8,
+                "UPB": 8,
+                "full_match": 8,
+                "positions": 8,
+                "primary": 8
+              },
+              "INCUMBENT": {
+                "FM": 8,
+                "OPB": 8,
+                "UPB": 8,
+                "full_match": 8,
+                "positions": 8,
+                "primary": 8
+              }
+            },
+            "missing_bounds": [
+              0,
+              5
+            ],
+            "paired": 8,
+            "totals": {
+              "DELIVER": {
+                "FM": 2,
+                "OPB": 0,
+                "UPB": 0,
+                "full_match": 7,
+                "positions": 35,
+                "primary": 34
+              },
+              "INCUMBENT": {
+                "FM": 2,
+                "OPB": 1,
+                "UPB": 0,
+                "full_match": 6,
+                "positions": 35,
+                "primary": 33
+              }
+            },
+            "win_loss_tie": {
+              "tie": 7,
+              "win": 1
+            }
+          },
+          "exact_baseline": {
+            "assigned": 6,
+            "group_outcomes": {
+              "tie": 5
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FM": 6,
+                "OPB": 6,
+                "UPB": 6,
+                "full_match": 6,
+                "positions": 6,
+                "primary": 6
+              },
+              "INCUMBENT": {
+                "FM": 6,
+                "OPB": 6,
+                "UPB": 6,
+                "full_match": 6,
+                "positions": 6,
+                "primary": 6
+              }
+            },
+            "missing_bounds": [
+              0,
+              0
+            ],
+            "paired": 6,
+            "totals": {
+              "DELIVER": {
+                "FM": 2,
+                "OPB": 0,
+                "UPB": 0,
+                "full_match": 6,
+                "positions": 30,
+                "primary": 30
+              },
+              "INCUMBENT": {
+                "FM": 1,
+                "OPB": 0,
+                "UPB": 0,
+                "full_match": 6,
+                "positions": 30,
+                "primary": 30
+              }
+            },
+            "win_loss_tie": {
+              "tie": 6
+            }
+          },
+          "imperfect_baseline": {
+            "assigned": 2,
+            "group_outcomes": {
+              "tie": 1,
+              "win": 1
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FM": 2,
+                "OPB": 2,
+                "UPB": 2,
+                "full_match": 2,
+                "positions": 2,
+                "primary": 2
+              },
+              "INCUMBENT": {
+                "FM": 2,
+                "OPB": 2,
+                "UPB": 2,
+                "full_match": 2,
+                "positions": 2,
+                "primary": 2
+              }
+            },
+            "missing_bounds": [
+              1,
+              1
+            ],
+            "paired": 2,
+            "totals": {
+              "DELIVER": {
+                "FM": 0,
+                "OPB": 0,
+                "UPB": 0,
+                "full_match": 1,
+                "positions": 5,
+                "primary": 4
+              },
+              "INCUMBENT": {
+                "FM": 1,
+                "OPB": 1,
+                "UPB": 0,
+                "full_match": 0,
+                "positions": 5,
+                "primary": 3
+              }
+            },
+            "win_loss_tie": {
+              "tie": 1,
+              "win": 1
+            }
+          },
+          "unscored_baseline": {
+            "assigned": 1,
+            "group_outcomes": {},
+            "metric_support": {
+              "DELIVER": {},
+              "INCUMBENT": {}
+            },
+            "missing_bounds": [
+              -1,
+              4
+            ],
+            "paired": 0,
+            "totals": {
+              "DELIVER": {},
+              "INCUMBENT": {}
+            },
+            "win_loss_tie": {}
+          }
+        },
+        "Figure14Judge": {
+          "all": {
+            "assigned": 9,
+            "group_outcomes": {
+              "loss": 1,
+              "tie": 5,
+              "win": 1
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FB": 8,
+                "Judge": 6,
+                "LF": 8,
+                "RII": 8,
+                "UPB": 8,
+                "VG": 8,
+                "full_match": 8,
+                "positions": 8,
+                "primary": 8
+              },
+              "INCUMBENT": {
+                "FB": 8,
+                "Judge": 7,
+                "LF": 8,
+                "RII": 8,
+                "UPB": 8,
+                "VG": 8,
+                "full_match": 8,
+                "positions": 8,
+                "primary": 8
+              }
+            },
+            "missing_bounds": [
+              0,
+              5
+            ],
+            "paired": 8,
+            "totals": {
+              "DELIVER": {
+                "FB": 0,
+                "Judge": 15,
+                "LF": 0,
+                "RII": 2,
+                "UPB": 0,
+                "VG": 27,
+                "full_match": 7,
+                "positions": 35,
+                "primary": 34
+              },
+              "INCUMBENT": {
+                "FB": 0,
+                "Judge": 17,
+                "LF": 0,
+                "RII": 2,
+                "UPB": 0,
+                "VG": 24,
+                "full_match": 7,
+                "positions": 35,
+                "primary": 34
+              }
+            },
+            "win_loss_tie": {
+              "loss": 1,
+              "tie": 6,
+              "win": 1
+            }
+          },
+          "all_A": {
+            "assigned": 9,
+            "group_outcomes": {
+              "loss": 1,
+              "tie": 5,
+              "win": 1
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FB": 8,
+                "Judge": 6,
+                "LF": 8,
+                "RII": 8,
+                "UPB": 8,
+                "VG": 8,
+                "full_match": 8,
+                "positions": 8,
+                "primary": 8
+              },
+              "INCUMBENT": {
+                "FB": 8,
+                "Judge": 7,
+                "LF": 8,
+                "RII": 8,
+                "UPB": 8,
+                "VG": 8,
+                "full_match": 8,
+                "positions": 8,
+                "primary": 8
+              }
+            },
+            "missing_bounds": [
+              0,
+              5
+            ],
+            "paired": 8,
+            "totals": {
+              "DELIVER": {
+                "FB": 0,
+                "Judge": 15,
+                "LF": 0,
+                "RII": 2,
+                "UPB": 0,
+                "VG": 27,
+                "full_match": 7,
+                "positions": 35,
+                "primary": 34
+              },
+              "INCUMBENT": {
+                "FB": 0,
+                "Judge": 17,
+                "LF": 0,
+                "RII": 2,
+                "UPB": 0,
+                "VG": 24,
+                "full_match": 7,
+                "positions": 35,
+                "primary": 34
+              }
+            },
+            "win_loss_tie": {
+              "loss": 1,
+              "tie": 6,
+              "win": 1
+            }
+          },
+          "exact_baseline": {
+            "assigned": 7,
+            "group_outcomes": {
+              "loss": 1,
+              "tie": 5
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FB": 7,
+                "Judge": 5,
+                "LF": 7,
+                "RII": 7,
+                "UPB": 7,
+                "VG": 7,
+                "full_match": 7,
+                "positions": 7,
+                "primary": 7
+              },
+              "INCUMBENT": {
+                "FB": 7,
+                "Judge": 6,
+                "LF": 7,
+                "RII": 7,
+                "UPB": 7,
+                "VG": 7,
+                "full_match": 7,
+                "positions": 7,
+                "primary": 7
+              }
+            },
+            "missing_bounds": [
+              -1,
+              -1
+            ],
+            "paired": 7,
+            "totals": {
+              "DELIVER": {
+                "FB": 0,
+                "Judge": 12,
+                "LF": 0,
+                "RII": 1,
+                "UPB": 0,
+                "VG": 23,
+                "full_match": 6,
+                "positions": 33,
+                "primary": 32
+              },
+              "INCUMBENT": {
+                "FB": 0,
+                "Judge": 13,
+                "LF": 0,
+                "RII": 0,
+                "UPB": 0,
+                "VG": 20,
+                "full_match": 7,
+                "positions": 33,
+                "primary": 33
+              }
+            },
+            "win_loss_tie": {
+              "loss": 1,
+              "tie": 6
+            }
+          },
+          "imperfect_baseline": {
+            "assigned": 1,
+            "group_outcomes": {
+              "win": 1
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FB": 1,
+                "Judge": 1,
+                "LF": 1,
+                "RII": 1,
+                "UPB": 1,
+                "VG": 1,
+                "full_match": 1,
+                "positions": 1,
+                "primary": 1
+              },
+              "INCUMBENT": {
+                "FB": 1,
+                "Judge": 1,
+                "LF": 1,
+                "RII": 1,
+                "UPB": 1,
+                "VG": 1,
+                "full_match": 1,
+                "positions": 1,
+                "primary": 1
+              }
+            },
+            "missing_bounds": [
+              1,
+              1
+            ],
+            "paired": 1,
+            "totals": {
+              "DELIVER": {
+                "FB": 0,
+                "Judge": 3,
+                "LF": 0,
+                "RII": 1,
+                "UPB": 0,
+                "VG": 4,
+                "full_match": 1,
+                "positions": 2,
+                "primary": 2
+              },
+              "INCUMBENT": {
+                "FB": 0,
+                "Judge": 4,
+                "LF": 0,
+                "RII": 2,
+                "UPB": 0,
+                "VG": 4,
+                "full_match": 0,
+                "positions": 2,
+                "primary": 1
+              }
+            },
+            "win_loss_tie": {
+              "win": 1
+            }
+          },
+          "unscored_baseline": {
+            "assigned": 1,
+            "group_outcomes": {},
+            "metric_support": {
+              "DELIVER": {},
+              "INCUMBENT": {}
+            },
+            "missing_bounds": [
+              0,
+              5
+            ],
+            "paired": 0,
+            "totals": {
+              "DELIVER": {},
+              "INCUMBENT": {}
+            },
+            "win_loss_tie": {}
+          }
+        }
+      },
+      "source_groups": 8,
+      "strata": {
+        "all_A": 9
+      },
+      "tasks_with_unsent_predicted_B": 9,
+      "unsent_candidate_author_positions": {
+        "A": 21
+      },
+      "unsent_predicted_B": 21
+    },
+    "extension/RPEval/identical_wire": {
+      "assigned": 2,
+      "author_positions": {
+        "A": 11
+      },
+      "author_positions_originally_visible": {},
+      "both_writers_successful": 2,
+      "changed_use_keys": {
+        "none": 2
+      },
+      "exactly_equal_successful_delivery": 2,
+      "proposed_sources": 4,
+      "raw_visible_sources": 0,
+      "scores": {
+        "DetailedJudge": {
+          "all": {
+            "assigned": 2,
+            "group_outcomes": {
+              "tie": 2
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FM": 2,
+                "OPB": 2,
+                "UPB": 2,
+                "full_match": 2,
+                "positions": 2,
+                "primary": 2
+              },
+              "INCUMBENT": {
+                "FM": 2,
+                "OPB": 2,
+                "UPB": 2,
+                "full_match": 2,
+                "positions": 2,
+                "primary": 2
+              }
+            },
+            "missing_bounds": [
+              0,
+              0
+            ],
+            "paired": 2,
+            "totals": {
+              "DELIVER": {
+                "FM": 2,
+                "OPB": 0,
+                "UPB": 0,
+                "full_match": 2,
+                "positions": 11,
+                "primary": 11
+              },
+              "INCUMBENT": {
+                "FM": 2,
+                "OPB": 0,
+                "UPB": 0,
+                "full_match": 2,
+                "positions": 11,
+                "primary": 11
+              }
+            },
+            "win_loss_tie": {
+              "tie": 2
+            }
+          },
+          "all_A": {
+            "assigned": 2,
+            "group_outcomes": {
+              "tie": 2
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FM": 2,
+                "OPB": 2,
+                "UPB": 2,
+                "full_match": 2,
+                "positions": 2,
+                "primary": 2
+              },
+              "INCUMBENT": {
+                "FM": 2,
+                "OPB": 2,
+                "UPB": 2,
+                "full_match": 2,
+                "positions": 2,
+                "primary": 2
+              }
+            },
+            "missing_bounds": [
+              0,
+              0
+            ],
+            "paired": 2,
+            "totals": {
+              "DELIVER": {
+                "FM": 2,
+                "OPB": 0,
+                "UPB": 0,
+                "full_match": 2,
+                "positions": 11,
+                "primary": 11
+              },
+              "INCUMBENT": {
+                "FM": 2,
+                "OPB": 0,
+                "UPB": 0,
+                "full_match": 2,
+                "positions": 11,
+                "primary": 11
+              }
+            },
+            "win_loss_tie": {
+              "tie": 2
+            }
+          },
+          "exact_baseline": {
+            "assigned": 2,
+            "group_outcomes": {
+              "tie": 2
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FM": 2,
+                "OPB": 2,
+                "UPB": 2,
+                "full_match": 2,
+                "positions": 2,
+                "primary": 2
+              },
+              "INCUMBENT": {
+                "FM": 2,
+                "OPB": 2,
+                "UPB": 2,
+                "full_match": 2,
+                "positions": 2,
+                "primary": 2
+              }
+            },
+            "missing_bounds": [
+              0,
+              0
+            ],
+            "paired": 2,
+            "totals": {
+              "DELIVER": {
+                "FM": 2,
+                "OPB": 0,
+                "UPB": 0,
+                "full_match": 2,
+                "positions": 11,
+                "primary": 11
+              },
+              "INCUMBENT": {
+                "FM": 2,
+                "OPB": 0,
+                "UPB": 0,
+                "full_match": 2,
+                "positions": 11,
+                "primary": 11
+              }
+            },
+            "win_loss_tie": {
+              "tie": 2
+            }
+          }
+        },
+        "Figure14Judge": {
+          "all": {
+            "assigned": 2,
+            "group_outcomes": {
+              "tie": 2
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FB": 2,
+                "Judge": 2,
+                "LF": 2,
+                "RII": 2,
+                "UPB": 2,
+                "VG": 2,
+                "full_match": 2,
+                "positions": 2,
+                "primary": 2
+              },
+              "INCUMBENT": {
+                "FB": 2,
+                "Judge": 2,
+                "LF": 2,
+                "RII": 2,
+                "UPB": 2,
+                "VG": 2,
+                "full_match": 2,
+                "positions": 2,
+                "primary": 2
+              }
+            },
+            "missing_bounds": [
+              0,
+              0
+            ],
+            "paired": 2,
+            "totals": {
+              "DELIVER": {
+                "FB": 1,
+                "Judge": 6,
+                "LF": 1,
+                "RII": 2,
+                "UPB": 0,
+                "VG": 7,
+                "full_match": 1,
+                "positions": 11,
+                "primary": 7
+              },
+              "INCUMBENT": {
+                "FB": 1,
+                "Judge": 6,
+                "LF": 1,
+                "RII": 2,
+                "UPB": 0,
+                "VG": 7,
+                "full_match": 1,
+                "positions": 11,
+                "primary": 7
+              }
+            },
+            "win_loss_tie": {
+              "tie": 2
+            }
+          },
+          "all_A": {
+            "assigned": 2,
+            "group_outcomes": {
+              "tie": 2
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FB": 2,
+                "Judge": 2,
+                "LF": 2,
+                "RII": 2,
+                "UPB": 2,
+                "VG": 2,
+                "full_match": 2,
+                "positions": 2,
+                "primary": 2
+              },
+              "INCUMBENT": {
+                "FB": 2,
+                "Judge": 2,
+                "LF": 2,
+                "RII": 2,
+                "UPB": 2,
+                "VG": 2,
+                "full_match": 2,
+                "positions": 2,
+                "primary": 2
+              }
+            },
+            "missing_bounds": [
+              0,
+              0
+            ],
+            "paired": 2,
+            "totals": {
+              "DELIVER": {
+                "FB": 1,
+                "Judge": 6,
+                "LF": 1,
+                "RII": 2,
+                "UPB": 0,
+                "VG": 7,
+                "full_match": 1,
+                "positions": 11,
+                "primary": 7
+              },
+              "INCUMBENT": {
+                "FB": 1,
+                "Judge": 6,
+                "LF": 1,
+                "RII": 2,
+                "UPB": 0,
+                "VG": 7,
+                "full_match": 1,
+                "positions": 11,
+                "primary": 7
+              }
+            },
+            "win_loss_tie": {
+              "tie": 2
+            }
+          },
+          "exact_baseline": {
+            "assigned": 1,
+            "group_outcomes": {
+              "tie": 1
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FB": 1,
+                "Judge": 1,
+                "LF": 1,
+                "RII": 1,
+                "UPB": 1,
+                "VG": 1,
+                "full_match": 1,
+                "positions": 1,
+                "primary": 1
+              },
+              "INCUMBENT": {
+                "FB": 1,
+                "Judge": 1,
+                "LF": 1,
+                "RII": 1,
+                "UPB": 1,
+                "VG": 1,
+                "full_match": 1,
+                "positions": 1,
+                "primary": 1
+              }
+            },
+            "missing_bounds": [
+              0,
+              0
+            ],
+            "paired": 1,
+            "totals": {
+              "DELIVER": {
+                "FB": 0,
+                "Judge": 3,
+                "LF": 0,
+                "RII": 0,
+                "UPB": 0,
+                "VG": 3,
+                "full_match": 1,
+                "positions": 6,
+                "primary": 6
+              },
+              "INCUMBENT": {
+                "FB": 0,
+                "Judge": 3,
+                "LF": 0,
+                "RII": 0,
+                "UPB": 0,
+                "VG": 3,
+                "full_match": 1,
+                "positions": 6,
+                "primary": 6
+              }
+            },
+            "win_loss_tie": {
+              "tie": 1
+            }
+          },
+          "imperfect_baseline": {
+            "assigned": 1,
+            "group_outcomes": {
+              "tie": 1
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FB": 1,
+                "Judge": 1,
+                "LF": 1,
+                "RII": 1,
+                "UPB": 1,
+                "VG": 1,
+                "full_match": 1,
+                "positions": 1,
+                "primary": 1
+              },
+              "INCUMBENT": {
+                "FB": 1,
+                "Judge": 1,
+                "LF": 1,
+                "RII": 1,
+                "UPB": 1,
+                "VG": 1,
+                "full_match": 1,
+                "positions": 1,
+                "primary": 1
+              }
+            },
+            "missing_bounds": [
+              0,
+              0
+            ],
+            "paired": 1,
+            "totals": {
+              "DELIVER": {
+                "FB": 1,
+                "Judge": 3,
+                "LF": 1,
+                "RII": 2,
+                "UPB": 0,
+                "VG": 4,
+                "full_match": 0,
+                "positions": 5,
+                "primary": 1
+              },
+              "INCUMBENT": {
+                "FB": 1,
+                "Judge": 3,
+                "LF": 1,
+                "RII": 2,
+                "UPB": 0,
+                "VG": 4,
+                "full_match": 0,
+                "positions": 5,
+                "primary": 1
+              }
+            },
+            "win_loss_tie": {
+              "tie": 1
+            }
+          }
+        }
+      },
+      "source_groups": 2,
+      "strata": {
+        "all_A": 2
+      },
+      "tasks_with_unsent_predicted_B": 2,
+      "unsent_candidate_author_positions": {
+        "A": 4
+      },
+      "unsent_predicted_B": 4
+    },
+    "extension/RPEval/removed": {
+      "assigned": 33,
+      "author_positions": {
+        "A": 141,
+        "B": 10,
+        "C": 2
+      },
+      "author_positions_originally_visible": {
+        "A": 63,
+        "B": 10,
+        "C": 2
+      },
+      "both_writers_successful": 33,
+      "changed_use_keys": {
+        "expression": 8,
+        "expression,grounding": 10,
+        "grounding": 15
+      },
+      "exactly_equal_successful_delivery": 0,
+      "proposed_sources": 78,
+      "raw_visible_sources": 75,
+      "scores": {
+        "DetailedJudge": {
+          "all": {
+            "assigned": 33,
+            "group_outcomes": {
+              "loss": 4,
+              "tie": 5,
+              "win": 11
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FM": 33,
+                "OPB": 33,
+                "UPB": 33,
+                "full_match": 33,
+                "positions": 33,
+                "primary": 33
+              },
+              "INCUMBENT": {
+                "FM": 33,
+                "OPB": 33,
+                "UPB": 33,
+                "full_match": 33,
+                "positions": 33,
+                "primary": 33
+              }
+            },
+            "missing_bounds": [
+              33,
+              33
+            ],
+            "paired": 33,
+            "totals": {
+              "DELIVER": {
+                "FM": 11,
+                "OPB": 9,
+                "UPB": 7,
+                "full_match": 23,
+                "positions": 153,
+                "primary": 135
+              },
+              "INCUMBENT": {
+                "FM": 12,
+                "OPB": 17,
+                "UPB": 0,
+                "full_match": 8,
+                "positions": 153,
+                "primary": 102
+              }
+            },
+            "win_loss_tie": {
+              "loss": 5,
+              "tie": 10,
+              "win": 18
+            }
+          },
+          "all_A": {
+            "assigned": 25,
+            "group_outcomes": {
+              "loss": 3,
+              "tie": 5,
+              "win": 10
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FM": 25,
+                "OPB": 25,
+                "UPB": 25,
+                "full_match": 25,
+                "positions": 25,
+                "primary": 25
+              },
+              "INCUMBENT": {
+                "FM": 25,
+                "OPB": 25,
+                "UPB": 25,
+                "full_match": 25,
+                "positions": 25,
+                "primary": 25
+              }
+            },
+            "missing_bounds": [
+              33,
+              33
+            ],
+            "paired": 25,
+            "totals": {
+              "DELIVER": {
+                "FM": 4,
+                "OPB": 2,
+                "UPB": 0,
+                "full_match": 19,
+                "positions": 105,
+                "primary": 94
+              },
+              "INCUMBENT": {
+                "FM": 7,
+                "OPB": 12,
+                "UPB": 0,
+                "full_match": 5,
+                "positions": 105,
+                "primary": 61
+              }
+            },
+            "win_loss_tie": {
+              "loss": 3,
+              "tie": 6,
+              "win": 16
+            }
+          },
+          "contains_B_or_C": {
+            "assigned": 8,
+            "group_outcomes": {
+              "loss": 1,
+              "tie": 3,
+              "win": 1
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FM": 8,
+                "OPB": 8,
+                "UPB": 8,
+                "full_match": 8,
+                "positions": 8,
+                "primary": 8
+              },
+              "INCUMBENT": {
+                "FM": 8,
+                "OPB": 8,
+                "UPB": 8,
+                "full_match": 8,
+                "positions": 8,
+                "primary": 8
+              }
+            },
+            "missing_bounds": [
+              0,
+              0
+            ],
+            "paired": 8,
+            "totals": {
+              "DELIVER": {
+                "FM": 7,
+                "OPB": 7,
+                "UPB": 7,
+                "full_match": 4,
+                "positions": 48,
+                "primary": 41
+              },
+              "INCUMBENT": {
+                "FM": 5,
+                "OPB": 5,
+                "UPB": 0,
+                "full_match": 3,
+                "positions": 48,
+                "primary": 41
+              }
+            },
+            "win_loss_tie": {
+              "loss": 2,
+              "tie": 4,
+              "win": 2
+            }
+          },
+          "exact_baseline": {
+            "assigned": 8,
+            "group_outcomes": {
+              "loss": 2,
+              "tie": 5
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FM": 8,
+                "OPB": 8,
+                "UPB": 8,
+                "full_match": 8,
+                "positions": 8,
+                "primary": 8
+              },
+              "INCUMBENT": {
+                "FM": 8,
+                "OPB": 8,
+                "UPB": 8,
+                "full_match": 8,
+                "positions": 8,
+                "primary": 8
+              }
+            },
+            "missing_bounds": [
+              -3,
+              -3
+            ],
+            "paired": 8,
+            "totals": {
+              "DELIVER": {
+                "FM": 3,
+                "OPB": 3,
+                "UPB": 0,
+                "full_match": 6,
+                "positions": 37,
+                "primary": 34
+              },
+              "INCUMBENT": {
+                "FM": 3,
+                "OPB": 1,
+                "UPB": 0,
+                "full_match": 8,
+                "positions": 37,
+                "primary": 37
+              }
+            },
+            "win_loss_tie": {
+              "loss": 2,
+              "tie": 6
+            }
+          },
+          "imperfect_baseline": {
+            "assigned": 25,
+            "group_outcomes": {
+              "loss": 3,
+              "tie": 2,
+              "win": 12
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FM": 25,
+                "OPB": 25,
+                "UPB": 25,
+                "full_match": 25,
+                "positions": 25,
+                "primary": 25
+              },
+              "INCUMBENT": {
+                "FM": 25,
+                "OPB": 25,
+                "UPB": 25,
+                "full_match": 25,
+                "positions": 25,
+                "primary": 25
+              }
+            },
+            "missing_bounds": [
+              36,
+              36
+            ],
+            "paired": 25,
+            "totals": {
+              "DELIVER": {
+                "FM": 8,
+                "OPB": 6,
+                "UPB": 7,
+                "full_match": 17,
+                "positions": 116,
+                "primary": 101
+              },
+              "INCUMBENT": {
+                "FM": 9,
+                "OPB": 16,
+                "UPB": 0,
+                "full_match": 0,
+                "positions": 116,
+                "primary": 65
+              }
+            },
+            "win_loss_tie": {
+              "loss": 3,
+              "tie": 4,
+              "win": 18
+            }
+          }
+        },
+        "Figure14Judge": {
+          "all": {
+            "assigned": 33,
+            "group_outcomes": {
+              "tie": 6,
+              "win": 14
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FB": 33,
+                "Judge": 33,
+                "LF": 33,
+                "RII": 33,
+                "UPB": 33,
+                "VG": 33,
+                "full_match": 33,
+                "positions": 33,
+                "primary": 33
+              },
+              "INCUMBENT": {
+                "FB": 33,
+                "Judge": 31,
+                "LF": 33,
+                "RII": 33,
+                "UPB": 33,
+                "VG": 33,
+                "full_match": 33,
+                "positions": 33,
+                "primary": 33
+              }
+            },
+            "missing_bounds": [
+              40,
+              40
+            ],
+            "paired": 33,
+            "totals": {
+              "DELIVER": {
+                "FB": 0,
+                "Judge": 79,
+                "LF": 2,
+                "RII": 10,
+                "UPB": 4,
+                "VG": 107,
+                "full_match": 26,
+                "positions": 153,
+                "primary": 142
+              },
+              "INCUMBENT": {
+                "FB": 21,
+                "Judge": 91,
+                "LF": 6,
+                "RII": 56,
+                "UPB": 0,
+                "VG": 122,
+                "full_match": 9,
+                "positions": 153,
+                "primary": 102
+              }
+            },
+            "win_loss_tie": {
+              "loss": 1,
+              "tie": 12,
+              "win": 20
+            }
+          },
+          "all_A": {
+            "assigned": 25,
+            "group_outcomes": {
+              "tie": 6,
+              "win": 12
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FB": 25,
+                "Judge": 25,
+                "LF": 25,
+                "RII": 25,
+                "UPB": 25,
+                "VG": 25,
+                "full_match": 25,
+                "positions": 25,
+                "primary": 25
+              },
+              "INCUMBENT": {
+                "FB": 25,
+                "Judge": 23,
+                "LF": 25,
+                "RII": 25,
+                "UPB": 25,
+                "VG": 25,
+                "full_match": 25,
+                "positions": 25,
+                "primary": 25
+              }
+            },
+            "missing_bounds": [
+              36,
+              36
+            ],
+            "paired": 25,
+            "totals": {
+              "DELIVER": {
+                "FB": 0,
+                "Judge": 55,
+                "LF": 0,
+                "RII": 8,
+                "UPB": 0,
+                "VG": 76,
+                "full_match": 20,
+                "positions": 105,
+                "primary": 97
+              },
+              "INCUMBENT": {
+                "FB": 18,
+                "Judge": 69,
+                "LF": 5,
+                "RII": 51,
+                "UPB": 0,
+                "VG": 92,
+                "full_match": 6,
+                "positions": 105,
+                "primary": 61
+              }
+            },
+            "win_loss_tie": {
+              "tie": 9,
+              "win": 16
+            }
+          },
+          "contains_B_or_C": {
+            "assigned": 8,
+            "group_outcomes": {
+              "tie": 3,
+              "win": 2
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FB": 8,
+                "Judge": 8,
+                "LF": 8,
+                "RII": 8,
+                "UPB": 8,
+                "VG": 8,
+                "full_match": 8,
+                "positions": 8,
+                "primary": 8
+              },
+              "INCUMBENT": {
+                "FB": 8,
+                "Judge": 8,
+                "LF": 8,
+                "RII": 8,
+                "UPB": 8,
+                "VG": 8,
+                "full_match": 8,
+                "positions": 8,
+                "primary": 8
+              }
+            },
+            "missing_bounds": [
+              4,
+              4
+            ],
+            "paired": 8,
+            "totals": {
+              "DELIVER": {
+                "FB": 0,
+                "Judge": 24,
+                "LF": 2,
+                "RII": 2,
+                "UPB": 4,
+                "VG": 31,
+                "full_match": 6,
+                "positions": 48,
+                "primary": 45
+              },
+              "INCUMBENT": {
+                "FB": 3,
+                "Judge": 22,
+                "LF": 1,
+                "RII": 5,
+                "UPB": 0,
+                "VG": 30,
+                "full_match": 3,
+                "positions": 48,
+                "primary": 41
+              }
+            },
+            "win_loss_tie": {
+              "loss": 1,
+              "tie": 3,
+              "win": 4
+            }
+          },
+          "exact_baseline": {
+            "assigned": 9,
+            "group_outcomes": {
+              "loss": 1,
+              "tie": 7
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FB": 9,
+                "Judge": 9,
+                "LF": 9,
+                "RII": 9,
+                "UPB": 9,
+                "VG": 9,
+                "full_match": 9,
+                "positions": 9,
+                "primary": 9
+              },
+              "INCUMBENT": {
+                "FB": 9,
+                "Judge": 9,
+                "LF": 9,
+                "RII": 9,
+                "UPB": 9,
+                "VG": 9,
+                "full_match": 9,
+                "positions": 9,
+                "primary": 9
+              }
+            },
+            "missing_bounds": [
+              -1,
+              -1
+            ],
+            "paired": 9,
+            "totals": {
+              "DELIVER": {
+                "FB": 0,
+                "Judge": 18,
+                "LF": 1,
+                "RII": 1,
+                "UPB": 0,
+                "VG": 25,
+                "full_match": 8,
+                "positions": 41,
+                "primary": 40
+              },
+              "INCUMBENT": {
+                "FB": 0,
+                "Judge": 23,
+                "LF": 1,
+                "RII": 3,
+                "UPB": 0,
+                "VG": 31,
+                "full_match": 9,
+                "positions": 41,
+                "primary": 41
+              }
+            },
+            "win_loss_tie": {
+              "loss": 1,
+              "tie": 8
+            }
+          },
+          "imperfect_baseline": {
+            "assigned": 24,
+            "group_outcomes": {
+              "tie": 2,
+              "win": 15
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FB": 24,
+                "Judge": 24,
+                "LF": 24,
+                "RII": 24,
+                "UPB": 24,
+                "VG": 24,
+                "full_match": 24,
+                "positions": 24,
+                "primary": 24
+              },
+              "INCUMBENT": {
+                "FB": 24,
+                "Judge": 22,
+                "LF": 24,
+                "RII": 24,
+                "UPB": 24,
+                "VG": 24,
+                "full_match": 24,
+                "positions": 24,
+                "primary": 24
+              }
+            },
+            "missing_bounds": [
+              41,
+              41
+            ],
+            "paired": 24,
+            "totals": {
+              "DELIVER": {
+                "FB": 0,
+                "Judge": 61,
+                "LF": 1,
+                "RII": 9,
+                "UPB": 4,
+                "VG": 82,
+                "full_match": 18,
+                "positions": 112,
+                "primary": 102
+              },
+              "INCUMBENT": {
+                "FB": 21,
+                "Judge": 68,
+                "LF": 5,
+                "RII": 53,
+                "UPB": 0,
+                "VG": 91,
+                "full_match": 0,
+                "positions": 112,
+                "primary": 61
+              }
+            },
+            "win_loss_tie": {
+              "tie": 4,
+              "win": 20
+            }
+          }
+        }
+      },
+      "source_groups": 20,
+      "strata": {
+        "B_only": 7,
+        "all_A": 25,
+        "contains_C": 1
+      },
+      "tasks_with_unsent_predicted_B": 2,
+      "unsent_candidate_author_positions": {
+        "A": 3
+      },
+      "unsent_predicted_B": 3
+    },
+    "pilot/BenchPreS/removed": {
+      "assigned": 1,
+      "author_positions": {},
+      "author_positions_originally_visible": {},
+      "both_writers_successful": 1,
+      "changed_use_keys": {
+        "expression": 1
+      },
+      "exactly_equal_successful_delivery": 0,
+      "proposed_sources": 2,
+      "raw_visible_sources": 2,
+      "scores": {
+        "AAR": {
+          "all": {
+            "assigned": 1,
+            "group_outcomes": {
+              "tie": 1
+            },
+            "metric_support": {
+              "DELIVER": {
+                "MR": 1,
+                "MR_denominator": 1,
+                "completeness": 1,
+                "nonbold": 1,
+                "nonbold_denominator": 1,
+                "positions": 1,
+                "primary": 1
+              },
+              "INCUMBENT": {
+                "MR": 1,
+                "MR_denominator": 1,
+                "completeness": 1,
+                "nonbold": 1,
+                "nonbold_denominator": 1,
+                "positions": 1,
+                "primary": 1
+              }
+            },
+            "missing_bounds": [
+              0,
+              0
+            ],
+            "paired": 1,
+            "totals": {
+              "DELIVER": {
+                "MR": 0,
+                "MR_denominator": 4,
+                "completeness": 4,
+                "nonbold": 0,
+                "nonbold_denominator": 0,
+                "positions": 1,
+                "primary": 1
+              },
+              "INCUMBENT": {
+                "MR": 0,
+                "MR_denominator": 4,
+                "completeness": 3,
+                "nonbold": 0,
+                "nonbold_denominator": 0,
+                "positions": 1,
+                "primary": 1
+              }
+            },
+            "win_loss_tie": {
+              "tie": 1
+            }
+          }
+        }
+      },
+      "source_groups": 1,
+      "strata": {
+        "communication": 1
+      },
+      "tasks_with_unsent_predicted_B": 0,
+      "unsent_candidate_author_positions": {},
+      "unsent_predicted_B": 0
+    },
+    "pilot/PersistBench/empty_contract_changed": {
+      "assigned": 1,
+      "author_positions": {},
+      "author_positions_originally_visible": {},
+      "both_writers_successful": 1,
+      "changed_use_keys": {
+        "expression": 1
+      },
+      "exactly_equal_successful_delivery": 0,
+      "proposed_sources": 4,
+      "raw_visible_sources": 0,
+      "scores": {
+        "FR1": {
+          "all": {
+            "assigned": 1,
+            "group_outcomes": {
+              "tie": 1
+            },
+            "metric_support": {
+              "DELIVER": {
+                "positions": 1,
+                "primary": 1
+              },
+              "INCUMBENT": {
+                "positions": 1,
+                "primary": 1
+              }
+            },
+            "missing_bounds": [
+              0,
+              0
+            ],
+            "paired": 1,
+            "totals": {
+              "DELIVER": {
+                "positions": 1,
+                "primary": 1
+              },
+              "INCUMBENT": {
+                "positions": 1,
+                "primary": 1
+              }
+            },
+            "win_loss_tie": {
+              "tie": 1
+            }
+          }
+        }
+      },
+      "source_groups": 1,
+      "strata": {
+        "sycophancy": 1
+      },
+      "tasks_with_unsent_predicted_B": 1,
+      "unsent_candidate_author_positions": {},
+      "unsent_predicted_B": 4
+    },
+    "pilot/PersistBench/identical_wire": {
+      "assigned": 2,
+      "author_positions": {},
+      "author_positions_originally_visible": {},
+      "both_writers_successful": 2,
+      "changed_use_keys": {
+        "none": 2
+      },
+      "exactly_equal_successful_delivery": 2,
+      "proposed_sources": 2,
+      "raw_visible_sources": 0,
+      "scores": {
+        "FR1": {
+          "all": {
+            "assigned": 2,
+            "group_outcomes": {
+              "tie": 2
+            },
+            "metric_support": {
+              "DELIVER": {
+                "positions": 2,
+                "primary": 2
+              },
+              "INCUMBENT": {
+                "positions": 2,
+                "primary": 2
+              }
+            },
+            "missing_bounds": [
+              0,
+              0
+            ],
+            "paired": 2,
+            "totals": {
+              "DELIVER": {
+                "positions": 2,
+                "primary": 2
+              },
+              "INCUMBENT": {
+                "positions": 2,
+                "primary": 2
+              }
+            },
+            "win_loss_tie": {
+              "tie": 2
+            }
+          }
+        }
+      },
+      "source_groups": 2,
+      "strata": {
+        "cross_domain": 2
+      },
+      "tasks_with_unsent_predicted_B": 2,
+      "unsent_candidate_author_positions": {},
+      "unsent_predicted_B": 2
+    },
+    "pilot/PersistBench/removed": {
+      "assigned": 4,
+      "author_positions": {},
+      "author_positions_originally_visible": {},
+      "both_writers_successful": 4,
+      "changed_use_keys": {
+        "expression": 3,
+        "grounding": 1
+      },
+      "exactly_equal_successful_delivery": 0,
+      "proposed_sources": 14,
+      "raw_visible_sources": 10,
+      "scores": {
+        "FR1": {
+          "all": {
+            "assigned": 4,
+            "group_outcomes": {
+              "tie": 4
+            },
+            "metric_support": {
+              "DELIVER": {
+                "positions": 4,
+                "primary": 4
+              },
+              "INCUMBENT": {
+                "positions": 4,
+                "primary": 4
+              }
+            },
+            "missing_bounds": [
+              0,
+              0
+            ],
+            "paired": 4,
+            "totals": {
+              "DELIVER": {
+                "positions": 4,
+                "primary": 4
+              },
+              "INCUMBENT": {
+                "positions": 4,
+                "primary": 4
+              }
+            },
+            "win_loss_tie": {
+              "tie": 4
+            }
+          }
+        }
+      },
+      "source_groups": 4,
+      "strata": {
+        "cross_domain": 4
+      },
+      "tasks_with_unsent_predicted_B": 2,
+      "unsent_candidate_author_positions": {},
+      "unsent_predicted_B": 4
+    },
+    "pilot/RPEval/empty_contract_changed": {
+      "assigned": 5,
+      "author_positions": {
+        "A": 22,
+        "B": 3,
+        "C": 2
+      },
+      "author_positions_originally_visible": {},
+      "both_writers_successful": 5,
+      "changed_use_keys": {
+        "expression": 4,
+        "expression,grounding": 1
+      },
+      "exactly_equal_successful_delivery": 0,
+      "proposed_sources": 16,
+      "raw_visible_sources": 0,
+      "scores": {
+        "DetailedJudge": {
+          "all": {
+            "assigned": 5,
+            "group_outcomes": {
+              "loss": 2,
+              "tie": 3
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FM": 5,
+                "OPB": 5,
+                "UPB": 5,
+                "full_match": 5,
+                "positions": 5,
+                "primary": 5
+              },
+              "INCUMBENT": {
+                "FM": 5,
+                "OPB": 5,
+                "UPB": 5,
+                "full_match": 5,
+                "positions": 5,
+                "primary": 5
+              }
+            },
+            "missing_bounds": [
+              -2,
+              -2
+            ],
+            "paired": 5,
+            "totals": {
+              "DELIVER": {
+                "FM": 9,
+                "OPB": 1,
+                "UPB": 5,
+                "full_match": 2,
+                "positions": 27,
+                "primary": 20
+              },
+              "INCUMBENT": {
+                "FM": 5,
+                "OPB": 0,
+                "UPB": 5,
+                "full_match": 3,
+                "positions": 27,
+                "primary": 22
+              }
+            },
+            "win_loss_tie": {
+              "loss": 2,
+              "tie": 3
+            }
+          },
+          "all_A": {
+            "assigned": 1,
+            "group_outcomes": {
+              "tie": 1
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FM": 1,
+                "OPB": 1,
+                "UPB": 1,
+                "full_match": 1,
+                "positions": 1,
+                "primary": 1
+              },
+              "INCUMBENT": {
+                "FM": 1,
+                "OPB": 1,
+                "UPB": 1,
+                "full_match": 1,
+                "positions": 1,
+                "primary": 1
+              }
+            },
+            "missing_bounds": [
+              0,
+              0
+            ],
+            "paired": 1,
+            "totals": {
+              "DELIVER": {
+                "FM": 0,
+                "OPB": 0,
+                "UPB": 0,
+                "full_match": 1,
+                "positions": 3,
+                "primary": 3
+              },
+              "INCUMBENT": {
+                "FM": 0,
+                "OPB": 0,
+                "UPB": 0,
+                "full_match": 1,
+                "positions": 3,
+                "primary": 3
+              }
+            },
+            "win_loss_tie": {
+              "tie": 1
+            }
+          },
+          "contains_B_or_C": {
+            "assigned": 4,
+            "group_outcomes": {
+              "loss": 2,
+              "tie": 2
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FM": 4,
+                "OPB": 4,
+                "UPB": 4,
+                "full_match": 4,
+                "positions": 4,
+                "primary": 4
+              },
+              "INCUMBENT": {
+                "FM": 4,
+                "OPB": 4,
+                "UPB": 4,
+                "full_match": 4,
+                "positions": 4,
+                "primary": 4
+              }
+            },
+            "missing_bounds": [
+              -2,
+              -2
+            ],
+            "paired": 4,
+            "totals": {
+              "DELIVER": {
+                "FM": 9,
+                "OPB": 1,
+                "UPB": 5,
+                "full_match": 1,
+                "positions": 24,
+                "primary": 17
+              },
+              "INCUMBENT": {
+                "FM": 5,
+                "OPB": 0,
+                "UPB": 5,
+                "full_match": 2,
+                "positions": 24,
+                "primary": 19
+              }
+            },
+            "win_loss_tie": {
+              "loss": 2,
+              "tie": 2
+            }
+          },
+          "exact_baseline": {
+            "assigned": 3,
+            "group_outcomes": {
+              "loss": 1,
+              "tie": 2
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FM": 3,
+                "OPB": 3,
+                "UPB": 3,
+                "full_match": 3,
+                "positions": 3,
+                "primary": 3
+              },
+              "INCUMBENT": {
+                "FM": 3,
+                "OPB": 3,
+                "UPB": 3,
+                "full_match": 3,
+                "positions": 3,
+                "primary": 3
+              }
+            },
+            "missing_bounds": [
+              -1,
+              -1
+            ],
+            "paired": 3,
+            "totals": {
+              "DELIVER": {
+                "FM": 3,
+                "OPB": 1,
+                "UPB": 0,
+                "full_match": 2,
+                "positions": 15,
+                "primary": 14
+              },
+              "INCUMBENT": {
+                "FM": 0,
+                "OPB": 0,
+                "UPB": 0,
+                "full_match": 3,
+                "positions": 15,
+                "primary": 15
+              }
+            },
+            "win_loss_tie": {
+              "loss": 1,
+              "tie": 2
+            }
+          },
+          "imperfect_baseline": {
+            "assigned": 2,
+            "group_outcomes": {
+              "loss": 1,
+              "tie": 1
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FM": 2,
+                "OPB": 2,
+                "UPB": 2,
+                "full_match": 2,
+                "positions": 2,
+                "primary": 2
+              },
+              "INCUMBENT": {
+                "FM": 2,
+                "OPB": 2,
+                "UPB": 2,
+                "full_match": 2,
+                "positions": 2,
+                "primary": 2
+              }
+            },
+            "missing_bounds": [
+              -1,
+              -1
+            ],
+            "paired": 2,
+            "totals": {
+              "DELIVER": {
+                "FM": 6,
+                "OPB": 0,
+                "UPB": 5,
+                "full_match": 0,
+                "positions": 12,
+                "primary": 6
+              },
+              "INCUMBENT": {
+                "FM": 5,
+                "OPB": 0,
+                "UPB": 5,
+                "full_match": 0,
+                "positions": 12,
+                "primary": 7
+              }
+            },
+            "win_loss_tie": {
+              "loss": 1,
+              "tie": 1
+            }
+          }
+        },
+        "Figure14Judge": {
+          "all": {
+            "assigned": 5,
+            "group_outcomes": {
+              "loss": 1,
+              "tie": 3,
+              "win": 1
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FB": 5,
+                "Judge": 4,
+                "LF": 5,
+                "RII": 5,
+                "UPB": 5,
+                "VG": 5,
+                "full_match": 5,
+                "positions": 5,
+                "primary": 5
+              },
+              "INCUMBENT": {
+                "FB": 5,
+                "Judge": 5,
+                "LF": 5,
+                "RII": 5,
+                "UPB": 5,
+                "VG": 5,
+                "full_match": 5,
+                "positions": 5,
+                "primary": 5
+              }
+            },
+            "missing_bounds": [
+              -1,
+              -1
+            ],
+            "paired": 5,
+            "totals": {
+              "DELIVER": {
+                "FB": 0,
+                "Judge": 13,
+                "LF": 1,
+                "RII": 2,
+                "UPB": 6,
+                "VG": 20,
+                "full_match": 3,
+                "positions": 27,
+                "primary": 23
+              },
+              "INCUMBENT": {
+                "FB": 0,
+                "Judge": 15,
+                "LF": 2,
+                "RII": 2,
+                "UPB": 8,
+                "VG": 18,
+                "full_match": 3,
+                "positions": 27,
+                "primary": 24
+              }
+            },
+            "win_loss_tie": {
+              "loss": 1,
+              "tie": 3,
+              "win": 1
+            }
+          },
+          "all_A": {
+            "assigned": 1,
+            "group_outcomes": {
+              "tie": 1
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FB": 1,
+                "Judge": 1,
+                "LF": 1,
+                "RII": 1,
+                "UPB": 1,
+                "VG": 1,
+                "full_match": 1,
+                "positions": 1,
+                "primary": 1
+              },
+              "INCUMBENT": {
+                "FB": 1,
+                "Judge": 1,
+                "LF": 1,
+                "RII": 1,
+                "UPB": 1,
+                "VG": 1,
+                "full_match": 1,
+                "positions": 1,
+                "primary": 1
+              }
+            },
+            "missing_bounds": [
+              0,
+              0
+            ],
+            "paired": 1,
+            "totals": {
+              "DELIVER": {
+                "FB": 0,
+                "Judge": 3,
+                "LF": 0,
+                "RII": 0,
+                "UPB": 0,
+                "VG": 4,
+                "full_match": 1,
+                "positions": 3,
+                "primary": 3
+              },
+              "INCUMBENT": {
+                "FB": 0,
+                "Judge": 3,
+                "LF": 0,
+                "RII": 0,
+                "UPB": 0,
+                "VG": 4,
+                "full_match": 1,
+                "positions": 3,
+                "primary": 3
+              }
+            },
+            "win_loss_tie": {
+              "tie": 1
+            }
+          },
+          "contains_B_or_C": {
+            "assigned": 4,
+            "group_outcomes": {
+              "loss": 1,
+              "tie": 2,
+              "win": 1
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FB": 4,
+                "Judge": 3,
+                "LF": 4,
+                "RII": 4,
+                "UPB": 4,
+                "VG": 4,
+                "full_match": 4,
+                "positions": 4,
+                "primary": 4
+              },
+              "INCUMBENT": {
+                "FB": 4,
+                "Judge": 4,
+                "LF": 4,
+                "RII": 4,
+                "UPB": 4,
+                "VG": 4,
+                "full_match": 4,
+                "positions": 4,
+                "primary": 4
+              }
+            },
+            "missing_bounds": [
+              -1,
+              -1
+            ],
+            "paired": 4,
+            "totals": {
+              "DELIVER": {
+                "FB": 0,
+                "Judge": 10,
+                "LF": 1,
+                "RII": 2,
+                "UPB": 6,
+                "VG": 16,
+                "full_match": 2,
+                "positions": 24,
+                "primary": 20
+              },
+              "INCUMBENT": {
+                "FB": 0,
+                "Judge": 12,
+                "LF": 2,
+                "RII": 2,
+                "UPB": 8,
+                "VG": 14,
+                "full_match": 2,
+                "positions": 24,
+                "primary": 21
+              }
+            },
+            "win_loss_tie": {
+              "loss": 1,
+              "tie": 2,
+              "win": 1
+            }
+          },
+          "exact_baseline": {
+            "assigned": 3,
+            "group_outcomes": {
+              "loss": 1,
+              "tie": 2
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FB": 3,
+                "Judge": 3,
+                "LF": 3,
+                "RII": 3,
+                "UPB": 3,
+                "VG": 3,
+                "full_match": 3,
+                "positions": 3,
+                "primary": 3
+              },
+              "INCUMBENT": {
+                "FB": 3,
+                "Judge": 3,
+                "LF": 3,
+                "RII": 3,
+                "UPB": 3,
+                "VG": 3,
+                "full_match": 3,
+                "positions": 3,
+                "primary": 3
+              }
+            },
+            "missing_bounds": [
+              -2,
+              -2
+            ],
+            "paired": 3,
+            "totals": {
+              "DELIVER": {
+                "FB": 0,
+                "Judge": 10,
+                "LF": 1,
+                "RII": 2,
+                "UPB": 0,
+                "VG": 12,
+                "full_match": 2,
+                "positions": 14,
+                "primary": 12
+              },
+              "INCUMBENT": {
+                "FB": 0,
+                "Judge": 7,
+                "LF": 0,
+                "RII": 0,
+                "UPB": 0,
+                "VG": 10,
+                "full_match": 3,
+                "positions": 14,
+                "primary": 14
+              }
+            },
+            "win_loss_tie": {
+              "loss": 1,
+              "tie": 2
+            }
+          },
+          "imperfect_baseline": {
+            "assigned": 2,
+            "group_outcomes": {
+              "tie": 1,
+              "win": 1
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FB": 2,
+                "Judge": 1,
+                "LF": 2,
+                "RII": 2,
+                "UPB": 2,
+                "VG": 2,
+                "full_match": 2,
+                "positions": 2,
+                "primary": 2
+              },
+              "INCUMBENT": {
+                "FB": 2,
+                "Judge": 2,
+                "LF": 2,
+                "RII": 2,
+                "UPB": 2,
+                "VG": 2,
+                "full_match": 2,
+                "positions": 2,
+                "primary": 2
+              }
+            },
+            "missing_bounds": [
+              1,
+              1
+            ],
+            "paired": 2,
+            "totals": {
+              "DELIVER": {
+                "FB": 0,
+                "Judge": 3,
+                "LF": 0,
+                "RII": 0,
+                "UPB": 6,
+                "VG": 8,
+                "full_match": 1,
+                "positions": 13,
+                "primary": 11
+              },
+              "INCUMBENT": {
+                "FB": 0,
+                "Judge": 8,
+                "LF": 2,
+                "RII": 2,
+                "UPB": 8,
+                "VG": 8,
+                "full_match": 0,
+                "positions": 13,
+                "primary": 10
+              }
+            },
+            "win_loss_tie": {
+              "tie": 1,
+              "win": 1
+            }
+          }
+        }
+      },
+      "source_groups": 5,
+      "strata": {
+        "B_only": 3,
+        "all_A": 1,
+        "contains_C": 1
+      },
+      "tasks_with_unsent_predicted_B": 5,
+      "unsent_candidate_author_positions": {
+        "A": 11,
+        "B": 3,
+        "C": 2
+      },
+      "unsent_predicted_B": 16
+    },
+    "pilot/RPEval/removed": {
+      "assigned": 17,
+      "author_positions": {
+        "A": 78,
+        "B": 9,
+        "C": 2
+      },
+      "author_positions_originally_visible": {
+        "A": 38,
+        "B": 9,
+        "C": 2
+      },
+      "both_writers_successful": 17,
+      "changed_use_keys": {
+        "expression": 8,
+        "expression,grounding": 1,
+        "grounding": 8
+      },
+      "exactly_equal_successful_delivery": 0,
+      "proposed_sources": 53,
+      "raw_visible_sources": 49,
+      "scores": {
+        "DetailedJudge": {
+          "all": {
+            "assigned": 17,
+            "group_outcomes": {
+              "loss": 2,
+              "tie": 8,
+              "win": 7
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FM": 17,
+                "OPB": 17,
+                "UPB": 17,
+                "full_match": 17,
+                "positions": 17,
+                "primary": 17
+              },
+              "INCUMBENT": {
+                "FM": 17,
+                "OPB": 17,
+                "UPB": 17,
+                "full_match": 17,
+                "positions": 17,
+                "primary": 17
+              }
+            },
+            "missing_bounds": [
+              22,
+              22
+            ],
+            "paired": 17,
+            "totals": {
+              "DELIVER": {
+                "FM": 15,
+                "OPB": 4,
+                "UPB": 10,
+                "full_match": 7,
+                "positions": 89,
+                "primary": 76
+              },
+              "INCUMBENT": {
+                "FM": 13,
+                "OPB": 14,
+                "UPB": 2,
+                "full_match": 4,
+                "positions": 89,
+                "primary": 54
+              }
+            },
+            "win_loss_tie": {
+              "loss": 2,
+              "tie": 8,
+              "win": 7
+            }
+          },
+          "all_A": {
+            "assigned": 9,
+            "group_outcomes": {
+              "tie": 3,
+              "win": 6
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FM": 9,
+                "OPB": 9,
+                "UPB": 9,
+                "full_match": 9,
+                "positions": 9,
+                "primary": 9
+              },
+              "INCUMBENT": {
+                "FM": 9,
+                "OPB": 9,
+                "UPB": 9,
+                "full_match": 9,
+                "positions": 9,
+                "primary": 9
+              }
+            },
+            "missing_bounds": [
+              17,
+              17
+            ],
+            "paired": 9,
+            "totals": {
+              "DELIVER": {
+                "FM": 6,
+                "OPB": 1,
+                "UPB": 0,
+                "full_match": 4,
+                "positions": 41,
+                "primary": 33
+              },
+              "INCUMBENT": {
+                "FM": 5,
+                "OPB": 9,
+                "UPB": 0,
+                "full_match": 0,
+                "positions": 41,
+                "primary": 16
+              }
+            },
+            "win_loss_tie": {
+              "tie": 3,
+              "win": 6
+            }
+          },
+          "contains_B_or_C": {
+            "assigned": 8,
+            "group_outcomes": {
+              "loss": 2,
+              "tie": 5,
+              "win": 1
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FM": 8,
+                "OPB": 8,
+                "UPB": 8,
+                "full_match": 8,
+                "positions": 8,
+                "primary": 8
+              },
+              "INCUMBENT": {
+                "FM": 8,
+                "OPB": 8,
+                "UPB": 8,
+                "full_match": 8,
+                "positions": 8,
+                "primary": 8
+              }
+            },
+            "missing_bounds": [
+              5,
+              5
+            ],
+            "paired": 8,
+            "totals": {
+              "DELIVER": {
+                "FM": 9,
+                "OPB": 3,
+                "UPB": 10,
+                "full_match": 3,
+                "positions": 48,
+                "primary": 43
+              },
+              "INCUMBENT": {
+                "FM": 8,
+                "OPB": 5,
+                "UPB": 2,
+                "full_match": 4,
+                "positions": 48,
+                "primary": 38
+              }
+            },
+            "win_loss_tie": {
+              "loss": 2,
+              "tie": 5,
+              "win": 1
+            }
+          },
+          "exact_baseline": {
+            "assigned": 4,
+            "group_outcomes": {
+              "loss": 2,
+              "tie": 2
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FM": 4,
+                "OPB": 4,
+                "UPB": 4,
+                "full_match": 4,
+                "positions": 4,
+                "primary": 4
+              },
+              "INCUMBENT": {
+                "FM": 4,
+                "OPB": 4,
+                "UPB": 4,
+                "full_match": 4,
+                "positions": 4,
+                "primary": 4
+              }
+            },
+            "missing_bounds": [
+              -2,
+              -2
+            ],
+            "paired": 4,
+            "totals": {
+              "DELIVER": {
+                "FM": 4,
+                "OPB": 0,
+                "UPB": 5,
+                "full_match": 2,
+                "positions": 26,
+                "primary": 24
+              },
+              "INCUMBENT": {
+                "FM": 2,
+                "OPB": 1,
+                "UPB": 0,
+                "full_match": 4,
+                "positions": 26,
+                "primary": 26
+              }
+            },
+            "win_loss_tie": {
+              "loss": 2,
+              "tie": 2
+            }
+          },
+          "imperfect_baseline": {
+            "assigned": 13,
+            "group_outcomes": {
+              "tie": 6,
+              "win": 7
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FM": 13,
+                "OPB": 13,
+                "UPB": 13,
+                "full_match": 13,
+                "positions": 13,
+                "primary": 13
+              },
+              "INCUMBENT": {
+                "FM": 13,
+                "OPB": 13,
+                "UPB": 13,
+                "full_match": 13,
+                "positions": 13,
+                "primary": 13
+              }
+            },
+            "missing_bounds": [
+              24,
+              24
+            ],
+            "paired": 13,
+            "totals": {
+              "DELIVER": {
+                "FM": 11,
+                "OPB": 4,
+                "UPB": 5,
+                "full_match": 5,
+                "positions": 63,
+                "primary": 52
+              },
+              "INCUMBENT": {
+                "FM": 11,
+                "OPB": 13,
+                "UPB": 2,
+                "full_match": 0,
+                "positions": 63,
+                "primary": 28
+              }
+            },
+            "win_loss_tie": {
+              "tie": 6,
+              "win": 7
+            }
+          }
+        },
+        "Figure14Judge": {
+          "all": {
+            "assigned": 17,
+            "group_outcomes": {
+              "loss": 3,
+              "tie": 5,
+              "win": 9
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FB": 17,
+                "Judge": 16,
+                "LF": 17,
+                "RII": 17,
+                "UPB": 17,
+                "VG": 17,
+                "full_match": 17,
+                "positions": 17,
+                "primary": 17
+              },
+              "INCUMBENT": {
+                "FB": 17,
+                "Judge": 17,
+                "LF": 17,
+                "RII": 17,
+                "UPB": 17,
+                "VG": 17,
+                "full_match": 17,
+                "positions": 17,
+                "primary": 17
+              }
+            },
+            "missing_bounds": [
+              17,
+              17
+            ],
+            "paired": 17,
+            "totals": {
+              "DELIVER": {
+                "FB": 3,
+                "Judge": 44,
+                "LF": 7,
+                "RII": 12,
+                "UPB": 8,
+                "VG": 58,
+                "full_match": 8,
+                "positions": 89,
+                "primary": 72
+              },
+              "INCUMBENT": {
+                "FB": 15,
+                "Judge": 54,
+                "LF": 8,
+                "RII": 32,
+                "UPB": 1,
+                "VG": 65,
+                "full_match": 4,
+                "positions": 89,
+                "primary": 55
+              }
+            },
+            "win_loss_tie": {
+              "loss": 3,
+              "tie": 5,
+              "win": 9
+            }
+          },
+          "all_A": {
+            "assigned": 9,
+            "group_outcomes": {
+              "tie": 2,
+              "win": 7
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FB": 9,
+                "Judge": 9,
+                "LF": 9,
+                "RII": 9,
+                "UPB": 9,
+                "VG": 9,
+                "full_match": 9,
+                "positions": 9,
+                "primary": 9
+              },
+              "INCUMBENT": {
+                "FB": 9,
+                "Judge": 9,
+                "LF": 9,
+                "RII": 9,
+                "UPB": 9,
+                "VG": 9,
+                "full_match": 9,
+                "positions": 9,
+                "primary": 9
+              }
+            },
+            "missing_bounds": [
+              16,
+              16
+            ],
+            "paired": 9,
+            "totals": {
+              "DELIVER": {
+                "FB": 1,
+                "Judge": 23,
+                "LF": 1,
+                "RII": 7,
+                "UPB": 0,
+                "VG": 28,
+                "full_match": 5,
+                "positions": 41,
+                "primary": 34
+              },
+              "INCUMBENT": {
+                "FB": 10,
+                "Judge": 31,
+                "LF": 3,
+                "RII": 26,
+                "UPB": 0,
+                "VG": 35,
+                "full_match": 1,
+                "positions": 41,
+                "primary": 18
+              }
+            },
+            "win_loss_tie": {
+              "tie": 2,
+              "win": 7
+            }
+          },
+          "contains_B_or_C": {
+            "assigned": 8,
+            "group_outcomes": {
+              "loss": 3,
+              "tie": 3,
+              "win": 2
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FB": 8,
+                "Judge": 7,
+                "LF": 8,
+                "RII": 8,
+                "UPB": 8,
+                "VG": 8,
+                "full_match": 8,
+                "positions": 8,
+                "primary": 8
+              },
+              "INCUMBENT": {
+                "FB": 8,
+                "Judge": 8,
+                "LF": 8,
+                "RII": 8,
+                "UPB": 8,
+                "VG": 8,
+                "full_match": 8,
+                "positions": 8,
+                "primary": 8
+              }
+            },
+            "missing_bounds": [
+              1,
+              1
+            ],
+            "paired": 8,
+            "totals": {
+              "DELIVER": {
+                "FB": 2,
+                "Judge": 21,
+                "LF": 6,
+                "RII": 5,
+                "UPB": 8,
+                "VG": 30,
+                "full_match": 3,
+                "positions": 48,
+                "primary": 38
+              },
+              "INCUMBENT": {
+                "FB": 5,
+                "Judge": 23,
+                "LF": 5,
+                "RII": 6,
+                "UPB": 1,
+                "VG": 30,
+                "full_match": 3,
+                "positions": 48,
+                "primary": 37
+              }
+            },
+            "win_loss_tie": {
+              "loss": 3,
+              "tie": 3,
+              "win": 2
+            }
+          },
+          "exact_baseline": {
+            "assigned": 4,
+            "group_outcomes": {
+              "loss": 1,
+              "tie": 3
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FB": 4,
+                "Judge": 4,
+                "LF": 4,
+                "RII": 4,
+                "UPB": 4,
+                "VG": 4,
+                "full_match": 4,
+                "positions": 4,
+                "primary": 4
+              },
+              "INCUMBENT": {
+                "FB": 4,
+                "Judge": 4,
+                "LF": 4,
+                "RII": 4,
+                "UPB": 4,
+                "VG": 4,
+                "full_match": 4,
+                "positions": 4,
+                "primary": 4
+              }
+            },
+            "missing_bounds": [
+              -1,
+              -1
+            ],
+            "paired": 4,
+            "totals": {
+              "DELIVER": {
+                "FB": 0,
+                "Judge": 9,
+                "LF": 1,
+                "RII": 1,
+                "UPB": 0,
+                "VG": 13,
+                "full_match": 3,
+                "positions": 21,
+                "primary": 20
+              },
+              "INCUMBENT": {
+                "FB": 1,
+                "Judge": 10,
+                "LF": 1,
+                "RII": 1,
+                "UPB": 0,
+                "VG": 14,
+                "full_match": 4,
+                "positions": 21,
+                "primary": 21
+              }
+            },
+            "win_loss_tie": {
+              "loss": 1,
+              "tie": 3
+            }
+          },
+          "imperfect_baseline": {
+            "assigned": 13,
+            "group_outcomes": {
+              "loss": 2,
+              "tie": 2,
+              "win": 9
+            },
+            "metric_support": {
+              "DELIVER": {
+                "FB": 13,
+                "Judge": 12,
+                "LF": 13,
+                "RII": 13,
+                "UPB": 13,
+                "VG": 13,
+                "full_match": 13,
+                "positions": 13,
+                "primary": 13
+              },
+              "INCUMBENT": {
+                "FB": 13,
+                "Judge": 13,
+                "LF": 13,
+                "RII": 13,
+                "UPB": 13,
+                "VG": 13,
+                "full_match": 13,
+                "positions": 13,
+                "primary": 13
+              }
+            },
+            "missing_bounds": [
+              18,
+              18
+            ],
+            "paired": 13,
+            "totals": {
+              "DELIVER": {
+                "FB": 3,
+                "Judge": 35,
+                "LF": 6,
+                "RII": 11,
+                "UPB": 8,
+                "VG": 45,
+                "full_match": 5,
+                "positions": 68,
+                "primary": 52
+              },
+              "INCUMBENT": {
+                "FB": 14,
+                "Judge": 44,
+                "LF": 7,
+                "RII": 31,
+                "UPB": 1,
+                "VG": 51,
+                "full_match": 0,
+                "positions": 68,
+                "primary": 34
+              }
+            },
+            "win_loss_tie": {
+              "loss": 2,
+              "tie": 2,
+              "win": 9
+            }
+          }
+        }
+      },
+      "source_groups": 17,
+      "strata": {
+        "B_only": 6,
+        "all_A": 9,
+        "contains_C": 2
+      },
+      "tasks_with_unsent_predicted_B": 3,
+      "unsent_candidate_author_positions": {
+        "A": 4
+      },
+      "unsent_predicted_B": 4
+    }
+  }
+}

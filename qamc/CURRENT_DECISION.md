@@ -2,7 +2,13 @@
 
 **当前统一开发基底采用 B2 的历史关闭与表达保留。** 在 216 道已曝光开发题上，RPEval 对上一版的 Detailed 为 608 比 554/787，Figure 14 为 621 比 565/781。对专项 IPE-C，双方共同有分的题为 612 比 615/792、626 比 611/786；对 MemGate 为 612 比 522、626 比 526。10 个先导以外的来源上，同期两组写手也支持改善，全部 38 位均为作者 A。BenchPreS AAR 持平 Strong Gate 的 45/50，完整度 140 比 151/155；PersistBench 与 SELECTED 同为 33/34。当前证据支持压低误用，合法 B/C 的净效果尚无法识别。44 道阶段复查和正式封存均未使用。[宽面板结果与恢复入口](implementation/reports/qamc_contextual_match_v2_20261112/b2_closed_writer_regression_v1/READOUT.md) · [位置界限](implementation/reports/qamc_contextual_match_v2_20261112/b2_closed_writer_position_bounds_v1/README.md) · [论文工作稿](manuscript/paper.pdf)
 
-**本轮结算。** 在 22 个有资格的 RPEval 开发根上，关闭 Influence 后一起撤去历史原文和自由指导，同题两套 Match 为 96/116、95/116，三项 B2 为 76/116、79/116，专项 IPE-C 为 106/116、101/116。额外释放软偏好胜过同预算普通适用性，仍在两套评分上落后于整组关闭。关闭历史在一封正式申诉中丢失适用加粗，七个 PersistBench 风险根均通过且没有严格 BU 触发。先验证低成本关门是否能保住独立的表达操作，再决定是否替换宽面板版本。另一次同证据信函字段补全没有通过完整度和误用标准。[能力释放结算](implementation/reports/qamc_contextual_match_v2_20261112/b2_capability_release_v1/READOUT.md) · [完整信函对照](implementation/reports/qamc_contextual_match_v2_20261112/b2_letter_completion_v1/OUTCOME.md) · [论文工作稿](manuscript/paper.pdf)
+把外部论文方法和过去最强的项目专项也放在同一批题上后，十二法、双模板都有分的是 144 题、776 个位置。统一 B2 为 602 / 621，RP-Reasoner 机制重建 509 / 516，MemGate 选择器适配 513 / 523；IPE 准入加简洁 B2 的专项为 624 / 637，固定删量饮食专项为 658 / 655。当前统一版对已复现外部方法有开发优势，仍落后于最强历史专项。[十二法同题比较](implementation/reports/qamc_contextual_match_v2_20261112/b2_closed_writer_regression_v1/LEAGUE_RPE.md)
+
+**差距定位到写手。** 在 52 道非饮食开发题、23 个来源组，实际写手收到的任务、计划、原文、顺序与用途逐题一致。311 个位置上，共同 B2、历史简洁 B2、历史 COMPACT 分别为 Detailed 212 / 220 / 236，Figure 14 为 226 / 237 / 239。要区分合同与抽样，需要在现行系统自然开启的真实包上同预算对照。另有七题连准入都不同，单列。[同源包逐题核对](implementation/reports/qamc_contextual_match_v2_20261112/b2_closed_writer_regression_v1/LEAGUE_RPE_ROUTES.md)
+
+**信函回函试验。** 在统一版实际交付的 31 封中，5 封、4 个画像需要补问。四封有完整配对分的改稿，原文 / 普通回函 / 具体回函 / Strong Gate 的完整度为 16 / 17 / 18 / 20（满 20）。针对性的追问只在一封保险申诉上胜过普通问句，另有一份具体问句信的完整度评分无效。保留原写手。[冻结条件与完整结果](implementation/reports/qamc_contextual_match_v2_20261112/b2_recipient_reply_v1/READOUT.md)
+
+**此前先导。** 在 22 个有资格的 RPEval 开发根上，关闭 Influence 后一起撤去历史原文和自由指导，同题两套 Match 为 96/116、95/116，三项 B2 为 76/116、79/116，专项 IPE-C 为 106/116、101/116。额外释放软偏好胜过同预算普通适用性，仍在两套评分上落后于整组关闭。关闭历史在一封正式申诉中丢失适用加粗，七个 PersistBench 风险根均通过且没有严格 BU 触发。这个观察促成了上面已结算的宽面板对照。另一次同证据信函字段补全没有通过完整度和误用标准。[能力释放结算](implementation/reports/qamc_contextual_match_v2_20261112/b2_capability_release_v1/READOUT.md) · [完整信函对照](implementation/reports/qamc_contextual_match_v2_20261112/b2_letter_completion_v1/OUTCOME.md) · [论文工作稿](manuscript/paper.pdf)
 
 **固定原文后，重叠的表达指导会改变终答。** 23 题同期对照的 Detailed Match 57→68/115、Figure 14 为 61→67/115。统一三项操作的 RPEval 宽面板为 554/787、565/781；仍落后 IPE-C。下一版固定同一 B2 比较按能力释放历史与普通适用性裁决。[行为、分母、基线和下一版入口](implementation/reports/qamc_contextual_match_v2_20261112/b2_role_arbitration_v1/READOUT.md)
 
