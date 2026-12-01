@@ -19,12 +19,7 @@ identical words. Strong Gate still scored higher on completeness and had lower m
 substantive claims and facts in the original letters did not change.
 [Formatting study](../implementation/reports/qamc_contextual_match_v2_20261112/routed_presentation_permission_v1/READOUT.md)
 
-The early RPEval results used a concise terminal instruction, and the early transfer results
-used the pre-existing common writer. A four-policy comparison now fixes the same concise writer
-contract in all three benchmarks and crosses Grounding exposure with mechanical style delivery.
-Evaluate results under this contract before giving a unified-method score. No source-disjoint
-phase check or official-protocol SOTA claim follows from the component results.
-[Common-writer protocol](../implementation/reports/qamc_contextual_match_v2_20261112/common_writer_composition_v1/PROTOCOL.md)
+The four-policy study has now used one concise writer contract across all 116 exposed tasks. The combined policy reached 215/275 on RPEval Detailed versus IPE-C at 221/275, and 228/279 on Figure 14 versus 223/279. In BenchPreS it reached 44/50 AAR and 1/105 MR, with completeness 139/155 against Gate's 151/155. PersistBench gave 30/32 passes versus SELECTED_GEPA's 31/32, with two additional strict-utility tasks lacking valid numeric grades. All 321 new calls succeeded at transport level. Ranking, utility and task completion remain separate claims. [Common-writer trial and paired external comparisons](../implementation/reports/qamc_contextual_match_v2_20261112/common_writer_composition_v1/READOUT.md)
 
 ## Historical specialist comparisons
 
