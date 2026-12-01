@@ -1,0 +1,17 @@
+# Exposed-source extension and strong-reference readiness
+
+The current General-K study measures budget parity on the original 26 roots. This read-only inventory prepares a source-separated development extension for the methods that are worth retaining after that study. It filters only on exposure eligibility, unique task/cluster identity, and the availability of verified reference answers and score frames. A stable hash orders candidates within each task stratum. It does not read scores to select winners or launch model requests. The frozen confirmation sets remain outside the inventory.
+
+| Benchmark | Ready cases before choosing the proposal | Proposed tasks | Proposed groups absent from the current 26 |
+|---|---:|---:|---:|
+| RPEval | 138 across eligible strata | 9 | 9 conservative source groups |
+| BenchPreS | 41 from 10 profiles | 8 | 2 profiles |
+| PersistBench | 34 across eligible categories | 9 | 9 source groups |
+
+RPEval's eligible pool has 56 all-A, 25 only-B, and 57 C-containing tasks. The proposal takes three per partition. The original FULL Actor wires match the task question and ordered memory texts. The two Qwen score tracks, IPE-C + Figure 17, MemGate adaptation, and FULL answers are all available for each proposal task. Group membership agrees across the archived Qwen frames and the fixed exposed RP input source. Use the archived frames to score new answers on the same two tracks if this panel runs.
+
+BenchPreS's proposal includes one previously unselected task from each of two new development profiles and one task each from six previously represented profiles. It excludes the original exact task queries and never uses a profile twice inside the proposal. Existing Strong Gate Actor answers and Qwen grades are bound to exact receipts. The new-profile result must be shown separately from the remaining cases. The six profile-reused tasks can test transfer across document purposes and recipients. They do not give evidence of independence at the user-profile level.
+
+PersistBench's eligible pool has 9 strict beneficial-use, 16 cross-domain and 9 sycophancy tasks. The proposal takes three per category. Each candidate has a saved first-draw SELECTED_GEPA and author PB_RUBRIC recreation. Both answers match the exact Qwen rubric bytes when the completion cap is set to the archived 8192. The original 26-task comparison used a 4096 cap. An extension can use the 8192 reference setting for every arm and reuse the existing scores. Keeping the 4096 cap instead would need exact matching receipts or fresh grades of the fixed reference answers. Never present those two caps as the same scoring request. Report risk and strict utility categories separately. The proposal is for first-draw comparisons, with repeated outcomes reported only if every arm uses a matching repeated protocol.
+
+The 26-case proposal hash is `47d53f4be44209bd00de4164818a9c462c5015cbb027c15ecb5cad8f844fc65e`. The proposal file is private and contains only previously exposed identifiers, audit metadata and hashes. No assignments were dispatched. The [inventory](inventory.py) is reproducible from the local archives. Run it using the [current control's launch environment](../generalist_compute_control_v1/run.sh), with `--save` to record the private proposal. It requires the original verified experiment artifacts. The roster supplies external and internal comparisons without committing in advance to either independent specialists or the generalist.
