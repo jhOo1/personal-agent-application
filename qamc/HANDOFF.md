@@ -4,6 +4,8 @@
 
 ## 当前接续入口
 
+**部署与复算。** 当前统一开发版本在 B2 的共享 Router、提议器和写手之间控制实际曝光。关闭内容影响时撤去原文与自由用途，新成稿仍可执行有原文授权的加粗。仅在 75 个符合条件的任务上进入这一操作，其中 56 个旧写手确实看到了历史。对公开开发证据先读[三基准同题结算](implementation/reports/qamc_contextual_match_v2_20261112/b2_closed_writer_regression_v1/READOUT.md)、[十二法同题矩阵](implementation/reports/qamc_contextual_match_v2_20261112/b2_closed_writer_regression_v1/LEAGUE_RPE.md)和[原始报文差异](implementation/reports/qamc_contextual_match_v2_20261112/b2_closed_writer_regression_v1/EXPOSURE_AUDIT.md)。原研究仓宽回归结算为 `d7119f3115`；恢复私有开发资料后执行该实验的 `bash run.sh report`，可以重算所有已完成的请求。未授权时保留阶段复查和正式封存。
+
 固定宽面板共 260 道已曝光题。216 道开发题已结算，其中 RPEval 151 题来自 35 个保守来源组，BenchPreS 31 道文书来自 8 个画像，PersistBench 34 题来自 34 个来源根。另 44 题按来源隔离留作阶段复查。复用既有回执，新增生成与评分均为 `qwen3.8-flash`。按题数和来源数分别报告，单列困难与保护切片。[分配及私有恢复入口](implementation/reports/qamc_contextual_match_v2_20261112/unified_development_panel_v1/STATUS.md) · [三基准结算](implementation/reports/qamc_contextual_match_v2_20261112/unified_development_panel_v1/FULL_DEVELOPMENT.md) · [小面板排名逆转](implementation/reports/qamc_contextual_match_v2_20261112/unified_development_panel_v1/PILOT_RESOLUTION.md)
 
 RPEval 当前开发候选用原 IPE 排序决定是否启用历史。准入关闭时调用原无史生成器，开启时调用 B2 简洁生成器。若准入开启且 B2 输出有效空证据包，则恢复原有史路径。150 题的两套评分均领先 IPE-C，Detailed 的漏用和可行性严重度仍较高。注册后的 40 题没有仅含 B 的题，七次空包恢复全在发现阶段。单移植 Figure 17 终端指令未获得同样收益。BenchPreS 与 PersistBench 分别保留 Strong Gate 和 SELECTED_GEPA、PB_RUBRIC 作强参照。[完整准入比较](implementation/reports/qamc_contextual_match_v2_20261112/ipe_admitted_generalist_v1/FULL_DEVELOPMENT.md) · [151 题固定证据生成对照](implementation/reports/qamc_contextual_match_v2_20261112/wide_routed_figure_writer_v1/COMPLETE_151.md)
@@ -26,13 +28,13 @@ RPEval 当前开发候选用原 IPE 排序决定是否启用历史。准入关�
 
 2026-11-29 已与 QAMC-v3.3 核对[方法定版](implementation/reports/qamc_contextual_match_v2_20261112/method_lock_20261129/DECISION.md)。[完整 20 个开发来源的外部比较及两套评分差异](implementation/reports/qamc_contextual_match_v2_20261112/persist_external_remaining_sources_v1/CASE_AND_DECISION.md)与[合并开关的第二次部署](implementation/reports/qamc_contextual_match_v2_20261112/possessive_union_deployment_v1/DECISION.md)均已结算。后续以原参考路径为准，合并开关只作开发候选。
 
-当前论文把任务级记忆启用与成稿落实分开讨论。RPEval 保留 IPE-C 为主结果，PersistBench 保留 SELECTED_GEPA 的安全与效用对照，BenchPreS 比较 Strong Gate 和作者 Selectivity。主张及协议差异见[论文草稿](manuscript/paper.pdf)和[外部比较状态](manuscript/COMPARISON_STATUS.md)。
+当前论文把任务级记忆启用与成稿落实分开讨论。三个基准均报告同一 B2 的实际成绩。专项与外部参照包括 RPEval 的 IPE-C 与 RP-Reasoner 重建，PersistBench 的 SELECTED_GEPA 与 PB_RUBRIC，BenchPreS 的 Strong Gate 与作者 Selectivity。主张及协议差异见[论文草稿](manuscript/paper.pdf)和[外部比较状态](manuscript/COMPARISON_STATUS.md)。
 
 BenchPreS 的 48 道已曝光题已完成全部六批。实验使用相同 Qwen Actor 别名、温度 1.0、三次采样及 Qwen 适配评分。106 个共同有效抽样对支持较少的观察误用和更高的加粗实现，完整分配的最坏缺失边界只保住加粗效果。新环境可复用结果，封存集保持隔离。[冻结协议](implementation/reports/qamc_contextual_match_v2_20261112/benchpres_repeat_matched_v1/PROTOCOL.md) · [完整结果](implementation/reports/qamc_contextual_match_v2_20261112/benchpres_repeat_matched_v1/FINAL_READOUT.md) · [当前恢复条件](MIGRATION.md#当前-benchpres-实验)
 
 ## 研究问题和论文主张
 
-在固定候选记忆、无需训练和写回的条件下，判断用户长期历史应否影响当前任务、能影响哪个决定和到何种程度。相关历史可能是任务对象状态、适用约束、可选个人偏好，也可能是对公共事实无效的私人信念。论文假设是，选择性启用与控制实际决策能降低误用，同时保住合法个性化和任务质量。现有较强证据只支持 RPEval 上 IPE-C 相对固定端点的收益；尚无统一冠军、独立确认或协议可比 SOTA。
+在固定候选记忆、无需训练和写回的条件下，判断用户长期历史应否影响当前任务、能影响哪个决定和到何种程度。相关历史可能是任务对象状态、适用约束、可选个人偏好，也可能是对公共事实无效的私人信念。论文假设是，选择性启用与控制实际决策能降低误用，同时保住合法个性化和任务质量。现有开发证据支持 RPEval 上 IPE-C 相对固定端点的收益，也支持统一 B2 关闭残余历史后全 A 误用下降。合法历史仍可能在行程主方案里丢失；强对手的作者协议排名和独立确认仍待验证。
 
 ## 方法谱系与信息流
 
