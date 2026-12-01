@@ -1,5 +1,33 @@
 # Paper comparison status and recovery
 
+## Development evidence for the unified writer
+
+Two capabilities now have separable end-to-end effects on the exposed development inputs.
+Controlling Grounding exposure changes what a writer can use as evidence; admitting a
+presentation operation can change formatting while preserving the underlying text. The former
+improved RPEval Match in the first 116-task study and the next 24 RPEval assignments. Its
+cost was visible in the under-use severity scores. The Qingdao family-trip condition really
+did lose its source, whereas the Zhangjiajie height restriction remained available and was
+not fully respected. These cases distinguish evidence access from execution of a known
+condition. [Grounding study](../implementation/reports/qamc_contextual_match_v2_20261112/demand_first_grounding_v1/READOUT.md)
+· [Subsequent development waves](../implementation/reports/qamc_contextual_match_v2_20261112/grounding_endpoint_extension_v1/FIRST_24.md)
+
+On 31 BenchPreS tasks the original writer scored 39/50 AAR and the deterministic scoped
+formatting path scored 45/50, matching Strong Gate. Five new emphasis spans account for five
+additional realized format attributes. A sixth credit concerns brevity in an answer with
+identical words. Strong Gate still scored higher on completeness and had lower misuse. The
+substantive claims and facts in the original letters did not change.
+[Formatting study](../implementation/reports/qamc_contextual_match_v2_20261112/routed_presentation_permission_v1/READOUT.md)
+
+The early RPEval results used a concise terminal instruction, and the early transfer results
+used the pre-existing common writer. A four-policy comparison now fixes the same concise writer
+contract in all three benchmarks and crosses Grounding exposure with mechanical style delivery.
+Evaluate results under this contract before giving a unified-method score. No source-disjoint
+phase check or official-protocol SOTA claim follows from the component results.
+[Common-writer protocol](../implementation/reports/qamc_contextual_match_v2_20261112/common_writer_composition_v1/PROTOCOL.md)
+
+## Historical specialist comparisons
+
 **Freeze the current contenders for paper evaluation.** IPE-C is the RPEval contender. Strong Gate is the BenchPreS reference. SELECTED_GEPA is a PersistBench development contender against PB_RUBRIC and the matched full-history GEPA pipeline. This is a decision after development, not an independent ranking. The next value comes from scoring-protocol verification and source-disjoint evaluation, while preserving the adapted tables. Continue design review in the [current QAMC-v3.4 conversation](https://chatgpt.com/c/6b0d7363-d190-83ec-a51b-9547c39a540d). Earlier experiment reports retain their original review links.
 
 The latest RPEval development evidence now also includes a frozen 178-task generator comparison and a same-answer external scoring bridge. On 145 tasks and 792 positions with complete scores for all six methods and both tracks, Figure 17 with unchanged IPE-C activation scores 525 Detailed and 398 reconstructed Figure 14, compared with archived IPE-C's 518 and 353 and RP-Reasoner's 444 and 370. The broader Detailed missingness bound against IPE-C crosses zero. The gain concentrates on closed history while the open branch slightly regresses against IPE-C. This constrains the paper claim to generation contract performance on this panel. Necessary-history use and the externally hosted protocol remain open. [Matched results and activation replay](../implementation/reports/qamc_contextual_match_v2_20261112/rpe_external_coverage_v1/FINAL_READOUT.md)
