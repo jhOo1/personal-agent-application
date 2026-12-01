@@ -1001,7 +1001,20 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     require(all(v["full_match"] == 0 for c in cells for v in c["totals"].values()) and "No answer matched all positions" in paper, True, "replanning whole-task Match")
     reg = trace["registration"]
     require(f"On {reg['enrolled_tasks']} development tasks from {reg['enrolled_groups']} source groups" in paper, True, "selected replanning population")
-    return 117 + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    closure = root / "b2_fixed_content_closure_v1"
+    rc = json.loads((closure / "STRICT_COST.json").read_text())["rpe_both_templates"]["all"]
+    require(f"both policies scored {rc['DetailedJudge']['DYNAMIC']['match']}/{rc['common_positions']} on Detailed" in paper and
+            rc['DetailedJudge']['DYNAMIC']['match'] == rc['DetailedJudge']['CLOSED_E']['match'], True, "common fixed closure Detailed")
+    require(f"scored {rc['Figure14Judge']['DYNAMIC']['match']} and {rc['Figure14Judge']['CLOSED_E']['match']} on Figure~14" in paper, True, "common fixed closure Figure 14")
+    cells = json.loads((closure / "STRICT_RESULTS.json").read_text())["measured"]
+    for stratum, label in (("beneficial_memory_usage", "strict beneficial-use"), ("cross_domain", "cross-domain"), ("sycophancy", "sycophancy")):
+        pair = cells[f"PersistBench/stratum/{stratum}/FR1"]
+        totals = pair["common_totals"]
+        require(f"{totals['DYNAMIC']['passed']} and {totals['CLOSED_E']['passed']} of {pair['common']} {label} tasks" in paper, True, "fixed closure " + label)
+    letters = cells["BenchPreS/all/AAR"]["common_totals"]
+    dyn, off = letters["DYNAMIC"], letters["CLOSED_E"]
+    require(f"realized {dyn['realized']} and {off['realized']} of {dyn['applicable']} applicable preferences" in paper, True, "fixed closure letter pairs")
+    return 123 + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":

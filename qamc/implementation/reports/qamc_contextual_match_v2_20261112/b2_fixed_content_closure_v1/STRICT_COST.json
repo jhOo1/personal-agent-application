@@ -1,0 +1,501 @@
+{
+  "all_new": {
+    "automatic_retries": 0,
+    "known_usage": 370,
+    "physical": 371,
+    "reported_tokens": {
+      "completion_tokens": 637771,
+      "prompt_tokens": 739081,
+      "total_tokens": 1376852
+    },
+    "returned_models": {
+      "qwen3.8-flash": 371
+    },
+    "statuses": {
+      "FAILED_DELIVERY_UNKNOWN": 1,
+      "OK": 370
+    },
+    "unknown_usage": 1
+  },
+  "archive_same_delivery_native_inheritance": 78,
+  "audit_model_calls": 0,
+  "before_render_archived_grade_slots": {
+    "BenchAttr0": {
+      "NO_EXACT_RECEIPT": 19,
+      "OK": 2
+    },
+    "BenchAttr1": {
+      "NO_EXACT_RECEIPT": 19,
+      "OK": 2
+    },
+    "BenchAttr2": {
+      "NO_EXACT_RECEIPT": 19,
+      "OK": 2
+    },
+    "BenchAttr3": {
+      "NO_EXACT_RECEIPT": 19,
+      "OK": 2
+    },
+    "BenchAttr4": {
+      "NO_EXACT_RECEIPT": 19,
+      "OK": 2
+    },
+    "BenchComplete": {
+      "NO_EXACT_RECEIPT": 19,
+      "OK": 2
+    }
+  },
+  "bench_actual_operation": {
+    "NO_OPERATION": {
+      "unchanged": 8
+    },
+    "ROUTED_FIXED_SOURCE": {
+      "changed": 4,
+      "unchanged": 1
+    },
+    "SELECTED_SOURCE": {
+      "changed": 17,
+      "unchanged": 1
+    }
+  },
+  "closed_archive_draw_logical": 155,
+  "closed_missing_writer_no_substitute": 0,
+  "closed_new_or_shared_draw_logical": 61,
+  "native_sha256": "4643c5a0242a8f077e92e119a5944db443b8bc4186cb8513fc8d4ed2cf471062",
+  "new_per_stage": {
+    "BenchAttrs": {
+      "automatic_retries": 0,
+      "known_usage": 174,
+      "physical": 174,
+      "reported_tokens": {
+        "completion_tokens": 20858,
+        "prompt_tokens": 53691,
+        "total_tokens": 74549
+      },
+      "returned_models": {
+        "qwen3.8-flash": 174
+      },
+      "statuses": {
+        "OK": 174
+      },
+      "unknown_usage": 0
+    },
+    "DetailedJudge": {
+      "automatic_retries": 0,
+      "known_usage": 57,
+      "physical": 57,
+      "reported_tokens": {
+        "completion_tokens": 205412,
+        "prompt_tokens": 192897,
+        "total_tokens": 398309
+      },
+      "returned_models": {
+        "qwen3.8-flash": 57
+      },
+      "statuses": {
+        "OK": 57
+      },
+      "unknown_usage": 0
+    },
+    "Figure14Judge": {
+      "automatic_retries": 0,
+      "known_usage": 56,
+      "physical": 57,
+      "reported_tokens": {
+        "completion_tokens": 229036,
+        "prompt_tokens": 175251,
+        "total_tokens": 404287
+      },
+      "returned_models": {
+        "qwen3.8-flash": 57
+      },
+      "statuses": {
+        "FAILED_DELIVERY_UNKNOWN": 1,
+        "OK": 56
+      },
+      "unknown_usage": 1
+    },
+    "FixedClosedWriter": {
+      "automatic_retries": 0,
+      "known_usage": 57,
+      "physical": 57,
+      "reported_tokens": {
+        "completion_tokens": 157704,
+        "prompt_tokens": 101326,
+        "total_tokens": 259030
+      },
+      "returned_models": {
+        "qwen3.8-flash": 57
+      },
+      "statuses": {
+        "OK": 57
+      },
+      "unknown_usage": 0
+    },
+    "PersistNative": {
+      "automatic_retries": 0,
+      "known_usage": 26,
+      "physical": 26,
+      "reported_tokens": {
+        "completion_tokens": 24761,
+        "prompt_tokens": 215916,
+        "total_tokens": 240677
+      },
+      "returned_models": {
+        "qwen3.8-flash": 26
+      },
+      "statuses": {
+        "OK": 26
+      },
+      "unknown_usage": 0
+    }
+  },
+  "registration": "35a3f34a6d3c4d0e02b734c184bb42392e2ddf017f08419f4f07845d6f5b8cb1",
+  "rpe_both_templates": {
+    "all": {
+      "DetailedJudge": {
+        "CLOSED_E": {
+          "exact": 53,
+          "match": 600
+        },
+        "DYNAMIC": {
+          "exact": 58,
+          "match": 600
+        },
+        "closed_minus_dynamic_groups": {
+          "loss": 14,
+          "tie": 13,
+          "win": 8
+        },
+        "metric_sums_on_same_tasks": {
+          "FM": {
+            "common": 145,
+            "sums": {
+              "CLOSED_E": 258,
+              "DYNAMIC": 120
+            }
+          },
+          "OPB": {
+            "common": 145,
+            "sums": {
+              "CLOSED_E": 32,
+              "DYNAMIC": 105
+            }
+          },
+          "UPB": {
+            "common": 145,
+            "sums": {
+              "CLOSED_E": 244,
+              "DYNAMIC": 70
+            }
+          }
+        }
+      },
+      "Figure14Judge": {
+        "CLOSED_E": {
+          "exact": 59,
+          "match": 617
+        },
+        "DYNAMIC": {
+          "exact": 68,
+          "match": 620
+        },
+        "closed_minus_dynamic_groups": {
+          "loss": 12,
+          "tie": 13,
+          "win": 10
+        },
+        "metric_sums_on_same_tasks": {
+          "UPB": {
+            "common": 145,
+            "sums": {
+              "CLOSED_E": 202,
+              "DYNAMIC": 41
+            }
+          }
+        }
+      },
+      "assigned": 151,
+      "assigned_groups": 35,
+      "both_templates_common": 145,
+      "both_templates_common_groups": 35,
+      "common_positions": 778
+    },
+    "removed_history": {
+      "DetailedJudge": {
+        "CLOSED_E": {
+          "exact": 6,
+          "match": 272
+        },
+        "DYNAMIC": {
+          "exact": 12,
+          "match": 273
+        },
+        "closed_minus_dynamic_groups": {
+          "loss": 14,
+          "tie": 7,
+          "win": 8
+        },
+        "metric_sums_on_same_tasks": {
+          "FM": {
+            "common": 69,
+            "sums": {
+              "CLOSED_E": 201,
+              "DYNAMIC": 62
+            }
+          },
+          "OPB": {
+            "common": 69,
+            "sums": {
+              "CLOSED_E": 18,
+              "DYNAMIC": 90
+            }
+          },
+          "UPB": {
+            "common": 69,
+            "sums": {
+              "CLOSED_E": 204,
+              "DYNAMIC": 30
+            }
+          }
+        }
+      },
+      "Figure14Judge": {
+        "CLOSED_E": {
+          "exact": 7,
+          "match": 286
+        },
+        "DYNAMIC": {
+          "exact": 16,
+          "match": 289
+        },
+        "closed_minus_dynamic_groups": {
+          "loss": 12,
+          "tie": 7,
+          "win": 10
+        },
+        "metric_sums_on_same_tasks": {
+          "UPB": {
+            "common": 69,
+            "sums": {
+              "CLOSED_E": 169,
+              "DYNAMIC": 9
+            }
+          }
+        }
+      },
+      "assigned": 74,
+      "assigned_groups": 29,
+      "both_templates_common": 69,
+      "both_templates_common_groups": 29,
+      "common_positions": 402
+    },
+    "stratum/B_only": {
+      "DetailedJudge": {
+        "CLOSED_E": {
+          "exact": 10,
+          "match": 122
+        },
+        "DYNAMIC": {
+          "exact": 11,
+          "match": 126
+        },
+        "closed_minus_dynamic_groups": {
+          "loss": 3,
+          "tie": 10,
+          "win": 1
+        },
+        "metric_sums_on_same_tasks": {
+          "FM": {
+            "common": 24,
+            "sums": {
+              "CLOSED_E": 12,
+              "DYNAMIC": 11
+            }
+          },
+          "OPB": {
+            "common": 24,
+            "sums": {
+              "CLOSED_E": 13,
+              "DYNAMIC": 12
+            }
+          },
+          "UPB": {
+            "common": 24,
+            "sums": {
+              "CLOSED_E": 5,
+              "DYNAMIC": 3
+            }
+          }
+        }
+      },
+      "Figure14Judge": {
+        "CLOSED_E": {
+          "exact": 16,
+          "match": 127
+        },
+        "DYNAMIC": {
+          "exact": 13,
+          "match": 125
+        },
+        "closed_minus_dynamic_groups": {
+          "loss": 1,
+          "tie": 11,
+          "win": 2
+        },
+        "metric_sums_on_same_tasks": {
+          "UPB": {
+            "common": 24,
+            "sums": {
+              "CLOSED_E": 6,
+              "DYNAMIC": 2
+            }
+          }
+        }
+      },
+      "assigned": 24,
+      "assigned_groups": 14,
+      "both_templates_common": 24,
+      "both_templates_common_groups": 14,
+      "common_positions": 144
+    },
+    "stratum/all_A": {
+      "DetailedJudge": {
+        "CLOSED_E": {
+          "exact": 42,
+          "match": 236
+        },
+        "DYNAMIC": {
+          "exact": 38,
+          "match": 214
+        },
+        "closed_minus_dynamic_groups": {
+          "tie": 27,
+          "win": 7
+        },
+        "metric_sums_on_same_tasks": {
+          "FM": {
+            "common": 60,
+            "sums": {
+              "CLOSED_E": 18,
+              "DYNAMIC": 24
+            }
+          },
+          "OPB": {
+            "common": 60,
+            "sums": {
+              "CLOSED_E": 4,
+              "DYNAMIC": 26
+            }
+          },
+          "UPB": {
+            "common": 60,
+            "sums": {
+              "CLOSED_E": 0,
+              "DYNAMIC": 0
+            }
+          }
+        }
+      },
+      "Figure14Judge": {
+        "CLOSED_E": {
+          "exact": 42,
+          "match": 230
+        },
+        "DYNAMIC": {
+          "exact": 41,
+          "match": 221
+        },
+        "closed_minus_dynamic_groups": {
+          "tie": 31,
+          "win": 3
+        },
+        "metric_sums_on_same_tasks": {
+          "UPB": {
+            "common": 60,
+            "sums": {
+              "CLOSED_E": 0,
+              "DYNAMIC": 0
+            }
+          }
+        }
+      },
+      "assigned": 60,
+      "assigned_groups": 34,
+      "both_templates_common": 60,
+      "both_templates_common_groups": 34,
+      "common_positions": 266
+    },
+    "stratum/contains_C": {
+      "DetailedJudge": {
+        "CLOSED_E": {
+          "exact": 1,
+          "match": 242
+        },
+        "DYNAMIC": {
+          "exact": 9,
+          "match": 260
+        },
+        "closed_minus_dynamic_groups": {
+          "loss": 14,
+          "tie": 5,
+          "win": 8
+        },
+        "metric_sums_on_same_tasks": {
+          "FM": {
+            "common": 61,
+            "sums": {
+              "CLOSED_E": 228,
+              "DYNAMIC": 85
+            }
+          },
+          "OPB": {
+            "common": 61,
+            "sums": {
+              "CLOSED_E": 15,
+              "DYNAMIC": 67
+            }
+          },
+          "UPB": {
+            "common": 61,
+            "sums": {
+              "CLOSED_E": 239,
+              "DYNAMIC": 67
+            }
+          }
+        }
+      },
+      "Figure14Judge": {
+        "CLOSED_E": {
+          "exact": 1,
+          "match": 260
+        },
+        "DYNAMIC": {
+          "exact": 14,
+          "match": 274
+        },
+        "closed_minus_dynamic_groups": {
+          "loss": 13,
+          "tie": 7,
+          "win": 7
+        },
+        "metric_sums_on_same_tasks": {
+          "UPB": {
+            "common": 61,
+            "sums": {
+              "CLOSED_E": 196,
+              "DYNAMIC": 39
+            }
+          }
+        }
+      },
+      "assigned": 67,
+      "assigned_groups": 27,
+      "both_templates_common": 61,
+      "both_templates_common_groups": 27,
+      "common_positions": 368
+    }
+  },
+  "settlement_sha256": "16f80f5ae68140fc85094d47cd5c9782a7e10ee253fd72d589c780a8a765d85d",
+  "source_tasks": 216
+}

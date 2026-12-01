@@ -45,7 +45,7 @@ def load_rows(smoke):
     require(rows.keys() == {(u, a) for u in cards for a in POLICIES}, 'Incomplete closure assignment')
     for u in cards:
         require(rows[u, 'DYNAMIC'] == {**deployed[u], 'method': 'DYNAMIC'}, 'Original delivery changed')
-        for a, key in zip(POLICIES, ('dynamic_wire', 'closed_wire'), strict=True):
+        for a, key in zip(POLICIES, ('dynamic', 'fixed'), strict=True):
             r = rows[u, a]
             require(r['benchmark'] == cards[u]['domain'] and r['actor_request_sha256'] == pin['inputs'][u][key],
                     'Endpoint request or domain changed')

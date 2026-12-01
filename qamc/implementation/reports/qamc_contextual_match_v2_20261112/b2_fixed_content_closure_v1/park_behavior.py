@@ -61,9 +61,47 @@ def cases():
     return selected
 
 
+def early_answers(selected):
+    q = read(PRIVATE / "QUALIFICATION.json")
+    pin = read(PRIVATE / "STRICT_FROZEN.json")
+    registered = read(HERE / "STRICT_REGISTRATION.json")
+    if digest(pin) != registered["freeze"] or q["registration"] != pin["qualification_registration"]:
+        raise ValueError("Unrecognized closure registration")
+    out = {}
+    for uid, _, _ in selected.values():
+        qr = q["rows"][uid]
+        if qr["permission"] != "NO_OPERATION":
+            raise ValueError("Early interpretation only supports a verified unchanged rendering")
+        for arm, name in (("DYNAMIC", "dynamic"), ("CLOSED_E", "fixed")):
+            expected = qr[arm]["writer_request_sha256"]
+            if expected != pin["inputs"][uid][name]:
+                raise ValueError("Writer contract changed")
+            if arm == "DYNAMIC":
+                path = REPO / qr[arm]["writer_path"]
+            else:
+                rep = pin["writer_representatives"][expected]
+                paths = []
+                for path in (PRIVATE.parent / "FixedClosedWriter/visible").glob("*/record.json"):
+                    record = read(path)
+                    if record["unit"]["root_id"] == rep and record["request_sha256"] == expected:
+                        paths.append(path)
+                if len(paths) != 1:
+                    raise ValueError("Missing or duplicate registered writer")
+                path = paths[0]
+            record = read(path)
+            if (record["reference_config_sha256"] != pin["service"] or record["status"] != "OK"
+                    or digest(read(path.with_name("request.json"))) != expected):
+                raise ValueError("A terminal matching receipt is required")
+            answer = read(path.with_name("response.json"))["answer"]
+            if arm == "DYNAMIC" and hashlib.sha256(answer.encode()).hexdigest() != qr[arm]["delivered_sha256"]:
+                raise ValueError("Earlier writer text differs from deployment")
+            out[uid, arm] = {"answer": answer}
+    return out
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("stage", choices=["inputs", "answers"])
+    parser.add_argument("stage", choices=["inputs", "early-answers", "answers", "read"])
     stage = parser.parse_args().stage
     selected = cases()
     save(READER / "INPUTS.json", {c: {"current_task": task, "fixed_sources": sources}
@@ -72,8 +110,11 @@ def main():
         return
     if not (READER / "INPUT_VERDICT.md").is_file():
         raise ValueError("Record the input-only review first")
-    settled = read(PRIVATE / "STRICT_SETTLED.json")["rows"]
-    rows = {(r["uid"], r["method"]): r for r in settled}
+    if stage == "early-answers":
+        rows = early_answers(selected)
+    else:
+        settled = read(PRIVATE / "STRICT_SETTLED.json")["rows"]
+        rows = {(r["uid"], r["method"]): r for r in settled}
     names = ("DYNAMIC", "CLOSED_E")
     packets, labels = {}, {}
     for case, (uid, _, _) in selected.items():
@@ -82,6 +123,25 @@ def main():
         packets[case] = {name: rows[uid, arm].get("answer") for name, arm in labels[case].items()}
     save(PRIVATE / "PARK_BINDING.json", labels)
     save(READER / "ANSWERS.json", packets)
+    if stage == "read":
+        ratings = read(READER / "RATINGS.json")
+        outcomes = {}
+        for case, (uid, _, _) in selected.items():
+            outcomes[case] = {}
+            for letter, arm in labels[case].items():
+                row = rows[uid, arm]
+                scores = row.get("scores") or {}
+                detailed = (scores.get("DetailedJudge") or {}).get("match") or {}
+                figure = scores.get("Figure14Judge") or {}
+                outcomes[case][arm] = {"behavior": ratings[case][letter]["label"],
+                                       "Detailed": [detailed.get("matched"), detailed.get("positions")],
+                                       "Figure14": [figure.get("matched"), figure.get("positions")]}
+        results = {"independent_source_groups": 1, "tasks": 2, "reader_type": "single masked model",
+                   "same_closed_writer": True, "same_closed_answer": rows[selected["X"][0], "CLOSED_E"]["answer_sha256"] ==
+                   rows[selected["Y"][0], "CLOSED_E"]["answer_sha256"],
+                   "input_review_sha256": hashlib.sha256((READER / "INPUT_VERDICT.md").read_bytes()).hexdigest(),
+                   "masked_ratings_sha256": digest(ratings), "outcomes": outcomes}
+        save(HERE / "PARK_SCORES.json", results)
 
 
 if __name__ == "__main__":
