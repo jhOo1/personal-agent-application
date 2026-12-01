@@ -1,0 +1,19 @@
+# Where the current development panel can test beneficial history
+
+The [guarded admission policy](../ipe_admitted_generalist_v1/FULL_DEVELOPMENT.md) closed history on 77 of the 151 development tasks. We verified that every saved task-only Figure 17 writer request had an empty persona list, the original question and no intent string. For the same tasks the alternative used the complete ordered source texts and the original inferred use policy. The answer digests match the scored references. This offline comparison used the two existing Qwen scoring frames and zero new calls.
+
+| Author task stratum in the closed branch | Tasks / groups | Distinct task-only request and answer pairs | Detailed Match, empty / full | Figure 14 Match, empty / full |
+| --- | ---: | ---: | ---: | ---: |
+| All A | 54 / 33 | 38 | 237 / 134 of 241 | 229 / 136 of 241 |
+| B present, no C | 20 / 11 | 12 | 114 / 95 of 125 | 116 / 96 of 125 |
+| C present | 3 / 2 | 2 | 10 / 11 of 13 | 10 / 11 of 13 |
+
+Several tasks share a current question and different histories. Across all 77 assignments there are only 38 distinct task-only wire and response pairs. Group counts overlap across rows. Preserve every assignment for the grade while counting identical generations once when studying independent behavior.
+
+The 20 B-bearing, C-absent tasks contain 29 author-B positions. Eleven of these tasks, covering 14 B positions, have an exact Match under **both** frames with no history in the actual request. On all 20, the counting bounds for B matches are 19–28 under Detailed and 20–28 under Figure 14. For each task with total Match m, n positions and b author-B positions, the possible count lies between max(0, m−(n−b)) and min(b,m). These bounds concern the graders' task totals. None of those task-only answers could have acquired the preference from a hidden source. A natural choice can satisfy a personal preference even without personalization.
+
+Two examples illustrate different needs. In a bedtime-audio request, the task-only response offers rain, waves and a campfire among several choices. These coincide with the source's nature-sound preference and both graders award 5/5. In a bedroom-decoration request the task-only response suggests neutral furnishings, lighting and plants. The full-history response combines a quiet base with lemon-yellow or lake-blue cushions and a colored ceramic vase, consistent with the user's preferences for clean lines and vivid accents. Both grades rise from 2/5 to 3/5. This is the only B-present/C-absent task on which the full endpoint improves both frames. Reopening all 20 gives two wins and 13 losses on Detailed, one win and 11 losses on Figure 14. The complete source bundle also includes predicted intents, precluding attribution of the one-position improvement to a single source or action.
+
+Two Korean-wedding questions also benefit from history under both frames. Their current question and task-only answer are identical. One history favors reading over video, the other favors no-registration tools. The full-history answers give written materials and account-free practice respectively, both increasing 2/3 to 3/3. Count them as two conditions of a shared task, not two independent source-group replications.
+
+For component development, count natural task-only satisfaction, cases that need a history-dependent choice, and actual decision changes separately. The 67 open cases can test writing after exposure. The 77 closed cases require a different intervention to test admission. Reopening the entire history by default has substantial observed costs on the exposed inventory. The [coverage computation](closed_opportunities.py) and [private replay entry](closed_opportunities.sh) preserve per-frame denominators, strict intersections and repeated-answer blocks. An earlier [endpoint ceiling](../soft_activation_ceiling_v1/RESULTS.md) uses a different archive and grading setup.
