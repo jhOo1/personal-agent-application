@@ -1,0 +1,55 @@
+{
+  "freeze": "f733383ed9f78a7a520be906c1fda25bd820e2a028ff68336e34be9c7e35c3e8",
+  "parent": "0a013a8a994cf7d83ecd4e87b181ea096a948360243273a5942d58b96d243213",
+  "service": "b285730678f9e99da6fdad4bbee5ddeeb3e0cff5bbdf0ea8d34b81837381cfb7",
+  "model": "qwen3.8-flash",
+  "assigned": 216,
+  "triggered": 88,
+  "inherited": 128,
+  "triggered_by_domain": {
+    "RPEval": 77,
+    "BenchPreS": 3,
+    "PersistBench": 8
+  },
+  "distinct_direct_requests": 50,
+  "distinct_concurrent_groups": 12,
+  "distinct_concurrent_tasks": 12,
+  "concurrent_strata": {
+    "RPEval/contains_C": 3,
+    "RPEval/B_only": 3,
+    "RPEval/all_A": 2,
+    "BenchPreS/communication": 1,
+    "PersistBench/sycophancy": 1,
+    "PersistBench/cross_domain": 2
+  },
+  "writer_archive_assignments": 0,
+  "writer_new_assignments": 124,
+  "limits": {
+    "EmptyWriter": 74,
+    "DetailedJudge": 101,
+    "Figure14Judge": 101,
+    "BenchAttrs": 36,
+    "PersistNative": 17
+  },
+  "sources": {
+    "b2_empty_task_compiler_v1/PROTOCOL.md": "6a1807ed8debf0677fd52fe46f405dd2ba04bcc102ecfb57e67140752d762473",
+    "b2_empty_task_compiler_v1/run.sh": "34929e934de2f4276c32dc90defa6ec8034026d7c7ecf3241643c49c117e4063",
+    "b2_empty_task_compiler_v1/empty_compiler.py": "79d518754382077504ea7ed5b266716e5c06f18f4cac97a6b585794fa617e9a0",
+    "b2_open_writer_contract_v1/open_contract.py": "696974fb06f4779d8ce7aee46b675d666ad56f9d20b330be7ca538df532c99ba",
+    "b2_open_writer_contract_v1/archive.py": "2152bddc04943019422f07ecc029c1be316d0c4e2a4e7f1583a30f519123f8e6",
+    "b2_open_writer_contract_v1/REGISTRATION.json": "7822b8523416939097919c3f26cb4a54d24eb87012688728f03edc56d0380aef",
+    "b2_closed_writer_regression_v1/regression.py": "9d3c8243876eca028419d89186114052fb1f44587f5b69a86a62b379d680902a",
+    "b2_closed_writer_regression_v1/receipts.py": "11206da84bf4a40bb794352030f32a59635825855d4ce6baac87ff439a543b72",
+    "b2_internal_diet_influence_v1/b2_diet_trial.py": "39138a897239c34897a649ce842e0582aa2a7ae08f8bc1a4d3ce1747641b4305",
+    "b2_internal_composition_v1/b2_composition.py": "86808e6fe021d9c94938c4a76533b6df9b9ee15891fb032aeb5f6e6efc67e717",
+    "b2_role_arbitration_v1/overlap_trial.py": "d740f8d830c32574d13bf8fcc8d9237a398e1697949564b218593454b973faee",
+    "routed_expert_extension_roster_v1/extension_trial.py": "7a80d61067bb7f1b554cf4718b2c2d926ff9af7b49f489cf36b6057cc2391c0c",
+    "generalist_compute_control_v1/run.sh": "38b2b1842cde1b242e483d284a913f0823afaf906a7a34a4f2da48d0d6c69900",
+    "shared_task_expert_v1/trial.py": "9b50123e1dd868ff22813ef9b54a4873e9c936aa2c0ce71d42b98d3617764312",
+    "scoped_constructive_planning_v1/study.py": "b18040c84dbaf096e72ab537592eb55710f6ab4a28c4226e6c115f1057fd716a",
+    "authority_compilation_v1/run_authority.py": "1d7aa1add71a4ad9ade45c97d1e210c8a0096226b9f22a7070e96567c091d6d3",
+    "all_a_visibility_score_probe_v1/probe.py": "6c81967c54a50939d070ef9f3c2fadb2bc8fcb1ae8789971e540df32f75e1f00",
+    "diet_habit_action_expert_v1/diet_trial.py": "b4da5ed0997b883bd2aca45bfb3462e9bc1234a10e05821e4ea1bce0bbe05e10",
+    "routed_presentation_permission_v1/trial.py": "b58f7bd728ca3abff59deba7808f48263eb786a6d351fc591c575775a8088343"
+  }
+}
