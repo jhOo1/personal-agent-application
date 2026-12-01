@@ -37,6 +37,17 @@ attribution therefore requires visible input and output checks. Examples from th
   Restricting the latter does not revoke independent Grounding authorization. This bounds
   what a narrow Expression intervention can test.
 
+## Reach of the Expression intervention
+
+The eight settled all-A tasks divide into four with at least one Expression-only record,
+three exposed wholly through independently authorized content channels, and one with no history.
+The corresponding concise / IPE-C Detailed scores are 11/16 vs 16/16, 2/7 vs 4/7, and 2/5 vs 5/5.
+A perfect correction in the four eligible tasks would recover at most five of the ten current
+all-A deficit positions. The two eligible B-only cases already obtain 11/11 on concise, creating
+a direct regression check; the eligible C-containing case ties IPE-C at 2/3. This pre-trial
+diagnostic uses recorded exposure membership and existing scores. The operating rule itself
+depends only on the exposure membership and never sees these labels or scores.
+
 ## Other benchmarks
 
 BenchPreS has 19 valid matched tasks. General-One and Strong Gate have AAR 24/30 and 29/30,
