@@ -920,7 +920,21 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     cell = roles["DetailedJudge"]["changed_with_archived_original"]
     require(f"out of {cell['positions']} positions on the same {cell['common']} affected tasks" in paper,
             True, "guidance intervention coverage")
-    return 87 + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    readout = json.loads((root / "b2_capability_release_v1/RESULTS.json").read_text())
+    inc = json.loads((root / "b2_capability_release_v1/INCUMBENT.json").read_text())
+    tracks = ("RPEval/DetailedJudge", "RPEval/Figure14Judge")
+    closure = [readout["grades"][t]["all"]["pairs"]["ALL_OFF_vs_NATIVE"]["totals"] for t in tracks]
+    shared = [inc["grades"][t]["ALL"]["vs_incumbent"]["ALL_OFF"]["totals"]["B2_THREE_OPERATIONS"] for t in tracks]
+    closed_score = " and ".join(f"{r['ALL_OFF']['primary']}/{r['ALL_OFF']['positions']}" for r in closure)
+    paper_phrase = closed_score.replace(" and ", " and Figure~14 Match to ")
+    require("raised Detailed Match to "+paper_phrase in paper, True, "closed B2 writer")
+    require(f"against {shared[0]['primary']} and {shared[1]['primary']} for the three-operation B2" in paper,
+            True, "same-root composed B2")
+    require(f"IPE-C scored {closure[0]['NATIVE']['primary']} and {closure[1]['NATIVE']['primary']}" in paper,
+            True, "22-root IPE-C reference")
+    require(readout["geometry"]["RPEval"]["pair_wire_equal"]["STRICT__ALL_OFF"], 22,
+            "strict and closed RPEval writer identity")
+    return 91 + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":
