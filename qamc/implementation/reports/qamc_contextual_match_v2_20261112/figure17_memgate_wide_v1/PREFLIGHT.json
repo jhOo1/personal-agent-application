@@ -1,0 +1,72 @@
+{
+  "actor": {
+    "FULL": {
+      "logical": 178,
+      "no_exact_receipt": 86,
+      "retained_failure": 1,
+      "success_reusable": 91
+    },
+    "MEMGATE": {
+      "logical": 178,
+      "no_exact_receipt": 135,
+      "retained_failure": 0,
+      "success_reusable": 43
+    },
+    "NATIVE": {
+      "logical": 178,
+      "no_exact_receipt": 0,
+      "retained_failure": 1,
+      "success_reusable": 177
+    }
+  },
+  "allocated": 178,
+  "by_stratum": {
+    "A": {
+      "FULL_wire_equals_full": 73,
+      "FULL_wire_equals_native": 7,
+      "MEMGATE_wire_equals_full": 40,
+      "MEMGATE_wire_equals_native": 5,
+      "NATIVE_wire_equals_full": 7,
+      "NATIVE_wire_equals_native": 73,
+      "memgate_closed": 3,
+      "native_open": 7,
+      "paired_frames": 62,
+      "tasks": 73
+    },
+    "B": {
+      "FULL_wire_equals_full": 29,
+      "FULL_wire_equals_native": 5,
+      "MEMGATE_wire_equals_full": 9,
+      "MEMGATE_wire_equals_native": 1,
+      "NATIVE_wire_equals_full": 5,
+      "NATIVE_wire_equals_native": 29,
+      "memgate_closed": 0,
+      "native_open": 5,
+      "paired_frames": 25,
+      "tasks": 29
+    },
+    "C": {
+      "FULL_wire_equals_full": 76,
+      "FULL_wire_equals_native": 73,
+      "MEMGATE_wire_equals_full": 31,
+      "MEMGATE_wire_equals_native": 30,
+      "NATIVE_wire_equals_full": 73,
+      "NATIVE_wire_equals_native": 76,
+      "memgate_closed": 0,
+      "native_open": 73,
+      "paired_frames": 76,
+      "tasks": 76
+    }
+  },
+  "new_requests": 0,
+  "physical_actor_requests": {
+    "no_exact_receipt": 174,
+    "retained_failure": 1,
+    "success_reusable": 144,
+    "unique": 319
+  },
+  "source_groups": 44,
+  "unavailability": {
+    "native_grading_frame_partial": 15
+  }
+}
