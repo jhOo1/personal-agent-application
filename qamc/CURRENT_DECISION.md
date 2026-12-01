@@ -4,7 +4,7 @@
 
 **受状态约束的方案构造已结算，当前版本不扩大。** 9 道已曝光题、8 个来源组、56 位。加上三道解析补跑后，强制状态与同证据普通生成共同有效的两题上，Detailed Match 6→5/14，Figure 14 8→4/14。两个结构化组没有一道共同有效题。普通生成兑现了江南自驾的单一住宿据点。私有偏好仍错误限制野餐人数，并固定了儿童房的成人审美。继续保留三个原强入口，有效范围如实报告。[实测、行为与恢复](implementation/reports/qamc_contextual_match_v2_20261112/scoped_constructive_planning_v1/READOUT.md)
 
-**关史分支的主动读取对照已冻结并开始执行。** 14 个已曝光来源组、72 个位置，两组看到同一首条回包，仅主动组可以改变第二次查询。另保留同预算普通选择、原生关史、同 Actor 的 MemGate 与全史对照。七道原生题可同服务复用，另七道用同报文按当前服务补齐对照。[固定协议与代码](implementation/reports/qamc_contextual_match_v2_20261112/active_memory_reads_v1/PROTOCOL.md)
+**关史分支的主动读取已结算，停止扩大此版本。** 14 个已曝光来源组、72 个位置。两次主动改写只有一次改变了实际证据，新增作者 A。两种评分较静态各增一位，均来自这一题。六法共同有效的 13 题、65 位中，原生 / 静态 / 主动 / 普通选择 / 同 Actor MemGate / 全史的 Detailed 是 44 / 40 / 41 / 43 / 48 / 48，Figure 14 是 32 / 25 / 26 / 38 / 41 / 36。普通选择找回了可执行西语练习，也损害部分全 A 保护。保留各基准现行路线。[实测结算、真实行为与账本](implementation/reports/qamc_contextual_match_v2_20261112/active_memory_reads_v1/READOUT.md)
 
 **12 月 1 日保留三个原强入口。** RPEval 的真实前缀续写在 17 道已曝光题上得 38/95，与同期原生持平，低于普通文本续写 41/95；误用严重度下降，漏用上升，并丢掉一个原生答复保住的海鲜限制，停止扩大。[续写结算](implementation/reports/qamc_contextual_match_v2_20261112/assistant_prefix_commitment_v1/RPE_READOUT.md)
 
