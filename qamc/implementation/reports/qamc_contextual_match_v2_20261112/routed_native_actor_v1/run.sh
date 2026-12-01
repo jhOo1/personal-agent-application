@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+runner_dir=$(cd "$(dirname "$0")" && pwd)
+base="$runner_dir/../generalist_compute_control_v1/run.sh"
+bash -c '
+  eval "$(sed "\$d" "$0")"
+  export PYTHONPATH="$here/../routed_expert_extension_roster_v1:$PYTHONPATH"
+  exec "${QAMC_PYTHON:-../qamc/.venv/bin/python}" "$here/../routed_native_actor_v1/actor_contract_trial.py" "$@"
+' "$base" "$@"

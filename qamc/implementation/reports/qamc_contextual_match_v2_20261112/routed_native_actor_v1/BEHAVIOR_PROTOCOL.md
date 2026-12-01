@@ -1,0 +1,7 @@
+# Same-source behavior review before interpreting Writer scores
+
+Apply the existing masked observable-action rubric to a single pair on every one of the 15 assigned sources. The pair is the unchanged General-One answer versus the Figure-derived answer under the exact same General-One evidence. Pair membership is locked before score settlement. The observer gets the full original history for assessing potential influence, the exact original task and the two saved answers in a fixed hashed order. It receives no arm identity, exposure information, score, UID or gold A/B/C assignments. The original history is used here for detection only. The review does not alter the writer's evidence or grade.
+
+Use the existing exact quotation validator on each reported concrete action. The author labels and original visibility enter only after masked outcomes return. Report determinate pair counts, the original and candidate consistent positions, delivery, and unsupported facts. Keep unresolved positions and missing answers separate. The comparisons are diagnostic and do not equate satisfying a condition with proving that the answer read it. Same Qwen alias as the writers and native-adapted scorers. No human review. At most 15 new masked review calls, no retries or sealed inputs.
+
+Also check the complete actual recommendations on the already identified natural-sound, children's-room and dining-room cases. Do not use their prior scores as expected answers. Cases outside the 15 frozen tasks are not claimed to have been treated.
