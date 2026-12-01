@@ -1,0 +1,3 @@
+# Separate model after partial primary outage
+
+The GPT-6.1-sol review remains on its frozen allocation. Two first-stage requests returned transport failures after earlier successful requests. The DeepSeek v4.1 Flash alias now runs the identical five masked witness tasks as a separate reviewer. Each reviewer sees only its own earlier scope analysis. There is no cross-model imputation, pooled voting or retry of a failed GPT request. Each of the two models can contribute up to ten requests and has a separate accounting and result table. The secondary launch was triggered by partial service availability before reading any model verdicts. This operational change does not affect the 44-source independent-human protocol.

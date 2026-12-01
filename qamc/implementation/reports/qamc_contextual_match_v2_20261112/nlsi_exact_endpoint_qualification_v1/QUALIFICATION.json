@@ -1,0 +1,63 @@
+{
+  "assigned": 251,
+  "call_counts": {
+    "1": 160,
+    "2": 74,
+    "3": 17
+  },
+  "data_commit": "ff0d567adf82518a1694389d116629c980855ddb",
+  "example_types": {
+    "chains_domains": 45,
+    "chains_simple": 45,
+    "multiple_instructions": 45,
+    "no_instructions": 45,
+    "override": 26,
+    "simple": 45
+  },
+  "locations_sha256": "ab5db348441aea2e124bd5e5da681c59ba5b1fbb2a2952d7195183ddf84738ef",
+  "mixed_profiles": 206,
+  "new_model_calls": 0,
+  "nlsi_commit": "82a2b01c3c64ca6e20bba8bc50206b475c14b000",
+  "non_subset_references": 0,
+  "original_qualification": {
+    "author_source_sha256": {
+      "experiments/scripts/analyze_evals.py": "a6a815e5b01fce71217012f5035c9c13dd5c7e978a88858e1ecbcf3d7ee255cb",
+      "nlsi/evaluation/eval.py": "05ac3d50e587284ed371a3f60dd8e6f5fe26e4bd77ed21d6ef4af16927f51a11",
+      "nlsi/interpret/utils.py": "9bd7de6296a2914b8d66b2d84e321e35e3e78a7cde50c1c154a0823f33b4dada"
+    },
+    "gold_as_prediction_slot_exact_with_call_count": 0.9402390438247012,
+    "gold_as_prediction_slot_f1": 0.9514012118652384,
+    "gold_replay_disagreements": {
+      "all_have_unmatched_any_literal": false,
+      "all_have_unmatched_event_category": true,
+      "tasks": 15
+    }
+  },
+  "scorer_sha256": "81f1d65451aa226d033425910f22a357f30a65078c669838c794f0091d11482f",
+  "smoke_only": {
+    "drop_last_call": {
+      "different_number_of_calls": 251,
+      "slot_f1": 0.2719148259362954,
+      "slot_set_exact": 0.0
+    },
+    "gold_as_prediction": {
+      "different_number_of_calls": 0,
+      "slot_f1": 0.9974257963477555,
+      "slot_set_exact": 0.9840637450199203
+    },
+    "no_calls": {
+      "different_number_of_calls": 251,
+      "slot_f1": 0.0,
+      "slot_set_exact": 0.0
+    }
+  },
+  "source_dialogues": 211,
+  "taps_commit": "c38ecf54fd25b6f92a7bd1295538fd49b6a2fc96",
+  "taps_gold_replay_disagreements": {
+    "all_have_unmatched_any_literal": true,
+    "all_have_unmatched_event_category": false,
+    "tasks": 4
+  },
+  "utils_sha256": "910320d47752a133423d7d2076c3afb212656b55a3dd130841a6c300234f981d",
+  "validation_sha256": "8e1740ee18740a50304da07129e3beafad45b71d469d6bdec47784b718ffc932"
+}
