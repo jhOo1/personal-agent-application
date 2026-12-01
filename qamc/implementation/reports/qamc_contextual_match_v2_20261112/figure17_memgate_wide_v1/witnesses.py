@@ -19,9 +19,9 @@ def main():
     args = cli.parse_args()
     private = RUN / "private"
     plan = read(private / "FROZEN.json")["cards"]
+    if not (private / "ANSWERS.json").is_file():
+        raise SystemExit("wait for the full writer batch to finish")
     answers = {(uid, arm): body for uid, arm, body in read(private / "ANSWERS.json")}
-    if not (private / "SETTLED.json").is_file():
-        raise SystemExit("wait for the frozen comparison to settle")
     source_cases = {r["uid"]: r for r in read(FORMAL / "PLAN.json")["cases"]
                     if r["independent_confirmation"] is False}
     rows = []

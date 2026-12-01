@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 from runpy import run_path
 
+from qamc.common import sha
+
 
 HERE = Path(__file__).resolve().parent
 summary = run_path(str(HERE / "summarize.py"))
@@ -14,7 +16,10 @@ MEMGATE = RUN.with_name("rpe_memgate_matched_actor_v1") / "PREFLIGHT_PRIVATE.jso
 
 def build():
     panel = READ(RUN / "private" / "FROZEN.json")["cards"]
-    gate = READ(MEMGATE)["selection"]
+    gate_plan = READ(MEMGATE)
+    gate = gate_plan["selection"]
+    if sha(gate) != gate_plan["pins"]["selection_sha256"]:
+        raise ValueError("Published-selector snapshot digest changed")
     exposed = {r["uid"]: r for r in READ(FORMAL / "PLAN.json")["cases"]
                if r["uid"] in panel and r["independent_confirmation"] is False}
     assert exposed.keys() == panel.keys()
@@ -29,8 +34,15 @@ def build():
         policies = request["preference_use_policy"]
         assert len(author) == len(policies) == case["positions"]
         candidates = {p["memory_id"] for p in policies}
+        selected = set(gate[uid]["kept"])
+        old_wire = gate_plan["requests"][gate[uid]["request_sha256"]]
+        expected = {**request, **{k: [item for item in request[k] if item["memory_id"] in selected]
+                                 for k in ("source_evidence", "preference_use_policy")}}
+        if (sha(old_wire) != gate[uid]["request_sha256"]
+                or json.loads(old_wire["messages"][-1]["content"]) != expected):
+            raise ValueError("Published-selector snapshot was compiled against different inputs")
         included = {"NATIVE": candidates if case["history_open"] else set(),
-                    "MEMGATE": set(gate[uid]["kept"]), "FULL": candidates}
+                    "MEMGATE": selected, "FULL": candidates}
         for arm, visible in included.items():
             assert visible <= candidates
             for policy, gold in zip(policies, author):

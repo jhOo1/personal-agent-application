@@ -13,6 +13,8 @@ read, score, pair, grade_status = (COMPARE[k] for k in ("read", "score", "pair",
 TRACKS = COMPARE["TRACKS"]
 ARMS = ("NATIVE", "MEMGATE", "FULL")
 PAIRS = (("MEMGATE", "NATIVE"), ("MEMGATE", "FULL"), ("FULL", "NATIVE"))
+LEGACY = RUN.with_name("rpe_memgate_matched_actor_v1")
+LEGACY_ARMS = {"NATIVE": "IPE_C", "MEMGATE": "MEMGATE_RP_ACTOR", "FULL": "RPR_PAPER_FULL"}
 
 
 def score_table(rows):
@@ -31,6 +33,33 @@ def score_table(rows):
     }
 
 
+def legacy_slice(rows, service):
+    """Compare old and new within-arm gaps only on identical usable items."""
+    old = {r["uid"]: r for r in read(LEGACY / "RESULTS.json")["rows"]}
+    same_service = service == read(LEGACY / "EXECUTION.json")["service_reference_sha256"]
+    cohorts = {name: [] for name in ("all", "A", "B", "C")}
+    for row in rows:
+        before = old[row["uid"]]
+        if before["source_group"] != row["group"] or len(before["labels"]) != row["positions"]:
+            raise ValueError("Legacy bank does not bind to the same task and positions")
+        prior = {a: (before["scores"].get(source) or {}).get("grade") or {}
+                 for a, source in LEGACY_ARMS.items()}
+        legacy_row = {**row, "arms": {
+            a: {"scores": {"DetailedJudge": {"status": "OK", **g}}} for a, g in prior.items()}}
+        track = "DetailedJudge"
+        if all(score(item, a, track) is not None for item in (legacy_row, row) for a in ARMS):
+            for name in ("all", row["stratum"]):
+                cohorts[name].append((legacy_row, row))
+    return {"same_execution_service": same_service, "common_items": {name: {
+        "tasks": len(items), "positions": sum(x["positions"] for x, _ in items),
+        "groups": len({x["group"] for x, _ in items}),
+        "legacy_match": {a: sum(score(x, a, "DetailedJudge")["matched"] for x, _ in items)
+                         for a in ARMS},
+        "figure17_match": {a: sum(score(y, a, "DetailedJudge")["matched"] for _, y in items)
+                           for a in ARMS},
+    } for name, items in cohorts.items()}}
+
+
 def main():
     private = RUN / "private"
     settled = read(private / "SETTLED.json")
@@ -47,6 +76,7 @@ def main():
                            "unknown_usage": usages.count(None),
                            "retries": sum(r.get("automatic_retries", 0) for r in ledger)}
     print(json.dumps({"panels": {key: score_table(seq) for key, seq in panels.items()},
+                      "legacy_same_items": legacy_slice(rows, read(private / "FROZEN.json")["service"]),
                       "dispatch": settled["dispatch"], "requests": requests}, sort_keys=True, indent=2))
 
 
