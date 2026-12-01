@@ -1,0 +1,53 @@
+{
+  "adjudicator_output_token_cap": 4096,
+  "budget": {
+    "BenchPreS": {
+      "adjudicator_logical": 4,
+      "distinct_adjudicator_requests": 4,
+      "grade_max": 48,
+      "source_groups": 1,
+      "writer_max": 8
+    },
+    "PersistBench": {
+      "adjudicator_logical": 14,
+      "distinct_adjudicator_requests": 14,
+      "grade_max": 28,
+      "source_groups": 7,
+      "writer_max": 28
+    },
+    "RPEval": {
+      "adjudicator_logical": 132,
+      "distinct_adjudicator_requests": 130,
+      "grade_max": 528,
+      "source_groups": 32,
+      "writer_max": 264
+    }
+  },
+  "coverage": {
+    "BenchPreS": {
+      "active": 2,
+      "candidates": 4,
+      "closed": 2,
+      "development_tasks": 31,
+      "previously_unseen_B": 0
+    },
+    "PersistBench": {
+      "active": 7,
+      "candidates": 20,
+      "closed": 8,
+      "development_tasks": 34,
+      "previously_unseen_B": 10
+    },
+    "RPEval": {
+      "active": 66,
+      "candidates": 172,
+      "closed": 70,
+      "development_tasks": 151,
+      "previously_unseen_B": 48
+    }
+  },
+  "largest_adjudicator_request_bytes": 15294,
+  "model_adjudications_observed": 0,
+  "new_model_scores": 0,
+  "new_physical_requests": 0
+}

@@ -1,5 +1,7 @@
 # QAMC 当前判断与下一次机制对照
 
+**固定原文后，重叠的表达指导会改变终答。** 23 题同期对照的 Detailed Match 57→68/115、Figure 14 为 61→67/115。统一三项操作的 RPEval 宽面板为 554/787、565/781；仍落后 IPE-C。下一版固定同一 B2 比较按能力释放历史与普通适用性裁决。[行为、分母、基线和下一版入口](implementation/reports/qamc_contextual_match_v2_20261112/b2_role_arbitration_v1/READOUT.md)
+
 **统一 B2 的内部开关已取得真实成绩。** 216 道开发任务全部使用同一个 Router、General-One 和原 Actor。饮食减量和有据加粗按请求自然触发。RPEval 同期普通写法与定向减量的 Detailed 为 532 对 549/787，Figure 14 为 543 对 556/775；同数删减在两套评分中均比定向多两位。BenchPreS 在 31 封信上 AAR 39→45/50、MR 3/105、完整度 139→140/155，PersistBench 仍为 33/34。原版对专项 IPE-C 的主要差距集中在全 A 且原文仍通过其他能力进入答案的题。此前的外部写手实验与 IPE-C 准入专项单独记录。[共同程序、精确分母、实际代价和下一研究判断](implementation/reports/qamc_contextual_match_v2_20261112/b2_internal_composition_v1/READOUT.md)
 
 **主方法固定为 B2 / General-One。** 同一任务路由根据当前请求组合 Influence、Grounding、Expression，编译选中的证据后交给同一 Actor。后续通过修改内部能力、执行规则和写作约定来提高同一架构的分数。新候选首先与相同 B2 配置关闭改动时做同题比较。[架构决定和逐基准实测起点](implementation/reports/qamc_contextual_match_v2_20261112/unified_development_panel_v1/ARCHITECTURE_DECISION.md)
