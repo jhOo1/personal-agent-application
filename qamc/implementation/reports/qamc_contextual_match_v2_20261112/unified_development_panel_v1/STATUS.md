@@ -3,7 +3,7 @@
 The exposure-qualified inventory is frozen in the research worktree. The private manifest SHA-256
 is `993dc0c0fe4215f21ebecf8225f3d465b057bdeb8c19205843685c1657723721`.
 The original runtime freeze is research commit `767b37e7ed`. This document records allocation
-and recovery. Assigned tasks are distinct from generated and valid-scored tasks.
+and recovery. Assigned tasks are distinct from generated and valid-scored tasks. The first 24 tasks have settled. See the [first-wave readout](WAVE_01_READOUT.md).
 
 | Benchmark | Fixed inventory | Grouping | Development tasks | Phase-check tasks | Existing General-One Actor records |
 | --- | ---: | --- | ---: | ---: | ---: |
