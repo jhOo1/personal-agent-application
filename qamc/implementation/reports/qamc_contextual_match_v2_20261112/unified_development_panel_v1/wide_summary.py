@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter, defaultdict
 import json
+from random import Random
 from statistics import median
 
 import extension_trial as ext
@@ -69,6 +70,34 @@ def native_cells(domain, cards, live):
     return cells
 
 
+def paired_source_robustness(cards, cells, candidate, reference):
+    groups = defaultdict(Counter)
+    for card in cards:
+        uid = card["uid"]
+        x, y = cells.get((uid, candidate)), cells.get((uid, reference))
+        if x and y:
+            groups[card["group"]].update(delta=x["primary"] - y["primary"], positions=x["positions"])
+    rows = [value for _, value in sorted(groups.items()) if value["positions"]]
+    if not rows:
+        return None
+    delta = sum(row["delta"] for row in rows)
+    positions = sum(row["positions"] for row in rows)
+    beneficial = max(rows, key=lambda row: row["delta"])
+    remainder = positions - beneficial["positions"]
+    result = {"paired_groups_with_positions": len(rows), "paired_delta_pp": 100 * delta / positions,
+              "without_largest_positive_group_pp":
+                  100 * (delta - beneficial["delta"]) / remainder if remainder and beneficial["delta"] > 0 else None}
+    if len(rows) >= 5:
+        generator = Random(20261201)
+        draws = []
+        for _ in range(2000):
+            sample = generator.choices(rows, k=len(rows))
+            draws.append(100 * sum(row["delta"] for row in sample) / sum(row["positions"] for row in sample))
+        draws.sort()
+        result["exposed_source_bootstrap_central_95_pp"] = [draws[50], draws[1949]]
+    return result
+
+
 def compare_scopes(cards, cells, live, contenders, references):
     incumbent = references[0]
     caps = {c["uid"]: cells[c["uid"], incumbent]["positions"] for c in cards}
@@ -91,7 +120,9 @@ def compare_scopes(cards, cells, live, contenders, references):
                             else "ACTOR_OK_GRADE_MISSING" if not cells[c["uid"], a] else "GRADED"
                             for c in subset)) for a in contenders},
         "common_incumbent": metrics.common(subset, cells, (*contenders, incumbent)),
-        "pairs": {f"{a}_vs_{b}": metrics.compare(subset, cells, caps, a, b) for a, b in pairs},
+        "pairs": {f"{a}_vs_{b}": {**metrics.compare(subset, cells, caps, a, b),
+                                  "source_robustness": paired_source_robustness(subset, cells, a, b)}
+                  for a, b in pairs},
     } for label, subset in scopes.items()}
 
 

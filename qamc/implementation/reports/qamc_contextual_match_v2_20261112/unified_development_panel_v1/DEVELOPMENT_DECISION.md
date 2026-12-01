@@ -16,7 +16,9 @@ wide results. Cohort and score choices are pinned in the private freeze.
   percentage points or more on at least one track, with no material reverse change on the other
   track or in Exact. Inspect the signed paired effect by conservative source group, by author
   all-A, B-only and contains-C strata, and under omission of the most favorable source group.
-  Treat missingness separately and give the all-assignment comparison bounds.
+  Report a descriptive paired cluster interval by resampling whole source groups on this
+  exposed panel. The interval is conditional on paired available scores. Treat missingness
+  separately and give the all-assignment comparison bounds.
 - Inspect direct text changes before calling a gain a memory-use improvement. Review actual
   existence of each protected hard condition in the recommended plan and relevant alternatives,
   useful B behavior, core deliverable, introduced factual assumptions and visible historical
