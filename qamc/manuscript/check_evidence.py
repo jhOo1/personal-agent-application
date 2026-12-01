@@ -889,7 +889,27 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     require(observed, expected, "two writer factors and fresh ordinary draw")
     coverage = f"{active['tasks']} active tasks, {active['groups']} source groups and {active['positions']} positions"
     require(coverage in paper, True, "common two-grader writer coverage")
-    return 80 + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    support = json.loads((root / "admitted_writer_factor_v1/SUPPORT_REVIEW.json").read_text())
+    concrete = [support["arm_readings"][a]["concrete"] for a in ("ORIGINAL", "REPEAT", "COMPACT")]
+    require(f"for {concrete[0]}, {concrete[1]} and {concrete[2]} of the {support['coverage']['sources']} items" in paper,
+            True, "masked readings of visible supporting preferences")
+
+    diet = json.loads((root / "diet_habit_action_expert_v1/AGGREGATE.json").read_text())
+    arms = ("BASE", "MASK", "COUNT", "CONTEXT")
+    scores = [[diet["results"][track]["triggered_common"][a]["primary"] for a in arms]
+              for track in ("DetailedJudge", "Figure14Judge")]
+    numbers = r"(\d+), (\d+), (\d+) and (\d+)"
+    match = re.search("conditions scored " + numbers + " under Detailed and " + numbers + r" under Figure~14", paper)
+    require(list(map(int, match.groups())) if match else [], scores[0] + scores[1], "dietary policy matched grades")
+
+    bench = json.loads((root / "des2gen_routed_expression_v1/AGGREGATE.json").read_text())
+    totals = bench["grading"]["all"]["common"]["totals"]
+    bench_arms = ("DES2GEN_FULL", "DES2GEN_FORMATTED", "STRONG_GATE")
+    for metric, phrase in (("aar", "Strong Gate earned"), ("nonbold", "Non-bold implementation was"),
+                           ("completeness", "Completeness was")):
+        a, b, c = [totals[arm][metric] for arm in bench_arms]
+        require(f"{phrase} {a}, {b} and {c}" in paper, True, f"routed Des2Gen {metric}")
+    return 85 + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":

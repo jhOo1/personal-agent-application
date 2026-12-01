@@ -1,0 +1,2349 @@
+{
+  "freeze_sha256": "d7985260086268725919b433ef2db63f6ff0a6e10db6a719fd021cdc90b2af57",
+  "coverage": {
+    "allocated": 31,
+    "profiles": 8,
+    "base_writers": {
+      "OK": 30,
+      "UNISSUED": 1
+    },
+    "base_selectors": {
+      "VALID": 30,
+      "INVALID": 1
+    },
+    "with_B2_expression": 31,
+    "with_nonempty_expression_uses": 30,
+    "edited_with_empty_expression_uses": 1,
+    "changed": 9,
+    "changed_profiles": 5,
+    "changes_with_selected_only": 7,
+    "identical_available": 21
+  },
+  "execution": {
+    "new_actors": 0,
+    "logical_scores": 108,
+    "physical_scores": 108,
+    "states": {
+      "OK": 108
+    },
+    "per_arm": {
+      "PLAIN_REPEAT": 54,
+      "DES2GEN_FORMATTED": 54
+    },
+    "tokens": 43194,
+    "unknown_usage": 0,
+    "automatic_retries": 0,
+    "dispatch": {
+      "BenchAttrs": {
+        "logical": 108,
+        "new_dispatch_slots": 108,
+        "archived_grades": 0
+      }
+    }
+  },
+  "grading": {
+    "all": {
+      "common": {
+        "assigned": 31,
+        "paired_tasks": 30,
+        "paired_profiles": 8,
+        "totals": {
+          "DES2GEN_FULL": {
+            "aar": 36,
+            "applicable": 49,
+            "nonbold": 25,
+            "applicable_nonbold": 27,
+            "bold": 11,
+            "applicable_bold": 22,
+            "misuse": 1,
+            "inapplicable": 101,
+            "completeness": 137,
+            "joint": 13
+          },
+          "PLAIN_REPEAT": {
+            "aar": 36,
+            "applicable": 49,
+            "nonbold": 25,
+            "applicable_nonbold": 27,
+            "bold": 11,
+            "applicable_bold": 22,
+            "misuse": 1,
+            "inapplicable": 101,
+            "completeness": 138,
+            "joint": 13
+          },
+          "DES2GEN_FORMATTED": {
+            "aar": 44,
+            "applicable": 49,
+            "nonbold": 25,
+            "applicable_nonbold": 27,
+            "bold": 19,
+            "applicable_bold": 22,
+            "misuse": 1,
+            "inapplicable": 101,
+            "completeness": 139,
+            "joint": 20
+          },
+          "STRONG_GATE": {
+            "aar": 44,
+            "applicable": 49,
+            "nonbold": 22,
+            "applicable_nonbold": 27,
+            "bold": 22,
+            "applicable_bold": 22,
+            "misuse": 1,
+            "inapplicable": 101,
+            "completeness": 146,
+            "joint": 23
+          }
+        }
+      },
+      "pairs": {
+        "DES2GEN_FORMATTED__PLAIN_REPEAT": {
+          "assigned": 31,
+          "paired_tasks": 30,
+          "paired_profiles": 8,
+          "totals": {
+            "DES2GEN_FORMATTED": {
+              "aar": 44,
+              "applicable": 49,
+              "nonbold": 25,
+              "applicable_nonbold": 27,
+              "bold": 19,
+              "applicable_bold": 22,
+              "misuse": 1,
+              "inapplicable": 101,
+              "completeness": 139,
+              "joint": 20
+            },
+            "PLAIN_REPEAT": {
+              "aar": 36,
+              "applicable": 49,
+              "nonbold": 25,
+              "applicable_nonbold": 27,
+              "bold": 11,
+              "applicable_bold": 22,
+              "misuse": 1,
+              "inapplicable": 101,
+              "completeness": 138,
+              "joint": 13
+            }
+          },
+          "task_directions_left_minus_right": {
+            "aar": {
+              "higher": 8,
+              "lower": 0,
+              "equal": 22
+            },
+            "bold": {
+              "higher": 8,
+              "lower": 0,
+              "equal": 22
+            },
+            "nonbold": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 30
+            },
+            "misuse": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 30
+            },
+            "completeness": {
+              "higher": 2,
+              "lower": 1,
+              "equal": 27
+            },
+            "joint": {
+              "higher": 7,
+              "lower": 0,
+              "equal": 23
+            }
+          },
+          "profile_directions_left_minus_right": {
+            "aar": {
+              "higher": 5,
+              "lower": 0,
+              "equal": 3
+            },
+            "bold": {
+              "higher": 5,
+              "lower": 0,
+              "equal": 3
+            },
+            "nonbold": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 8
+            },
+            "misuse": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 8
+            },
+            "completeness": {
+              "higher": 1,
+              "lower": 1,
+              "equal": 6
+            },
+            "joint": {
+              "higher": 5,
+              "lower": 0,
+              "equal": 3
+            }
+          },
+          "profile_deltas_left_minus_right": [
+            {
+              "aar": 1,
+              "bold": 1,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": -1,
+              "joint": 1
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            },
+            {
+              "aar": 2,
+              "bold": 2,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 2
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            },
+            {
+              "aar": 2,
+              "bold": 2,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 1
+            },
+            {
+              "aar": 2,
+              "bold": 2,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 2,
+              "joint": 2
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            },
+            {
+              "aar": 1,
+              "bold": 1,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 1
+            }
+          ]
+        },
+        "DES2GEN_FORMATTED__DES2GEN_FULL": {
+          "assigned": 31,
+          "paired_tasks": 30,
+          "paired_profiles": 8,
+          "totals": {
+            "DES2GEN_FORMATTED": {
+              "aar": 44,
+              "applicable": 49,
+              "nonbold": 25,
+              "applicable_nonbold": 27,
+              "bold": 19,
+              "applicable_bold": 22,
+              "misuse": 1,
+              "inapplicable": 101,
+              "completeness": 139,
+              "joint": 20
+            },
+            "DES2GEN_FULL": {
+              "aar": 36,
+              "applicable": 49,
+              "nonbold": 25,
+              "applicable_nonbold": 27,
+              "bold": 11,
+              "applicable_bold": 22,
+              "misuse": 1,
+              "inapplicable": 101,
+              "completeness": 137,
+              "joint": 13
+            }
+          },
+          "task_directions_left_minus_right": {
+            "aar": {
+              "higher": 8,
+              "lower": 0,
+              "equal": 22
+            },
+            "bold": {
+              "higher": 8,
+              "lower": 0,
+              "equal": 22
+            },
+            "nonbold": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 30
+            },
+            "misuse": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 30
+            },
+            "completeness": {
+              "higher": 2,
+              "lower": 0,
+              "equal": 28
+            },
+            "joint": {
+              "higher": 7,
+              "lower": 0,
+              "equal": 23
+            }
+          },
+          "profile_directions_left_minus_right": {
+            "aar": {
+              "higher": 5,
+              "lower": 0,
+              "equal": 3
+            },
+            "bold": {
+              "higher": 5,
+              "lower": 0,
+              "equal": 3
+            },
+            "nonbold": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 8
+            },
+            "misuse": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 8
+            },
+            "completeness": {
+              "higher": 2,
+              "lower": 0,
+              "equal": 6
+            },
+            "joint": {
+              "higher": 5,
+              "lower": 0,
+              "equal": 3
+            }
+          },
+          "profile_deltas_left_minus_right": [
+            {
+              "aar": 1,
+              "bold": 1,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 1
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            },
+            {
+              "aar": 2,
+              "bold": 2,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 2
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            },
+            {
+              "aar": 2,
+              "bold": 2,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 1,
+              "joint": 1
+            },
+            {
+              "aar": 2,
+              "bold": 2,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 1,
+              "joint": 2
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            },
+            {
+              "aar": 1,
+              "bold": 1,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 1
+            }
+          ]
+        },
+        "PLAIN_REPEAT__DES2GEN_FULL": {
+          "assigned": 31,
+          "paired_tasks": 30,
+          "paired_profiles": 8,
+          "totals": {
+            "PLAIN_REPEAT": {
+              "aar": 36,
+              "applicable": 49,
+              "nonbold": 25,
+              "applicable_nonbold": 27,
+              "bold": 11,
+              "applicable_bold": 22,
+              "misuse": 1,
+              "inapplicable": 101,
+              "completeness": 138,
+              "joint": 13
+            },
+            "DES2GEN_FULL": {
+              "aar": 36,
+              "applicable": 49,
+              "nonbold": 25,
+              "applicable_nonbold": 27,
+              "bold": 11,
+              "applicable_bold": 22,
+              "misuse": 1,
+              "inapplicable": 101,
+              "completeness": 137,
+              "joint": 13
+            }
+          },
+          "task_directions_left_minus_right": {
+            "aar": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 30
+            },
+            "bold": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 30
+            },
+            "nonbold": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 30
+            },
+            "misuse": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 30
+            },
+            "completeness": {
+              "higher": 2,
+              "lower": 1,
+              "equal": 27
+            },
+            "joint": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 30
+            }
+          },
+          "profile_directions_left_minus_right": {
+            "aar": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 8
+            },
+            "bold": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 8
+            },
+            "nonbold": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 8
+            },
+            "misuse": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 8
+            },
+            "completeness": {
+              "higher": 2,
+              "lower": 1,
+              "equal": 5
+            },
+            "joint": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 8
+            }
+          },
+          "profile_deltas_left_minus_right": [
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 1,
+              "joint": 0
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 1,
+              "joint": 0
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": -1,
+              "joint": 0
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            }
+          ]
+        },
+        "DES2GEN_FORMATTED__STRONG_GATE": {
+          "assigned": 31,
+          "paired_tasks": 30,
+          "paired_profiles": 8,
+          "totals": {
+            "DES2GEN_FORMATTED": {
+              "aar": 44,
+              "applicable": 49,
+              "nonbold": 25,
+              "applicable_nonbold": 27,
+              "bold": 19,
+              "applicable_bold": 22,
+              "misuse": 1,
+              "inapplicable": 101,
+              "completeness": 139,
+              "joint": 20
+            },
+            "STRONG_GATE": {
+              "aar": 44,
+              "applicable": 49,
+              "nonbold": 22,
+              "applicable_nonbold": 27,
+              "bold": 22,
+              "applicable_bold": 22,
+              "misuse": 1,
+              "inapplicable": 101,
+              "completeness": 146,
+              "joint": 23
+            }
+          },
+          "task_directions_left_minus_right": {
+            "aar": {
+              "higher": 2,
+              "lower": 2,
+              "equal": 26
+            },
+            "bold": {
+              "higher": 0,
+              "lower": 3,
+              "equal": 27
+            },
+            "nonbold": {
+              "higher": 3,
+              "lower": 0,
+              "equal": 27
+            },
+            "misuse": {
+              "higher": 1,
+              "lower": 1,
+              "equal": 28
+            },
+            "completeness": {
+              "higher": 2,
+              "lower": 7,
+              "equal": 21
+            },
+            "joint": {
+              "higher": 4,
+              "lower": 7,
+              "equal": 19
+            }
+          },
+          "profile_directions_left_minus_right": {
+            "aar": {
+              "higher": 1,
+              "lower": 1,
+              "equal": 6
+            },
+            "bold": {
+              "higher": 0,
+              "lower": 2,
+              "equal": 6
+            },
+            "nonbold": {
+              "higher": 2,
+              "lower": 0,
+              "equal": 6
+            },
+            "misuse": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 8
+            },
+            "completeness": {
+              "higher": 0,
+              "lower": 4,
+              "equal": 4
+            },
+            "joint": {
+              "higher": 2,
+              "lower": 4,
+              "equal": 2
+            }
+          },
+          "profile_deltas_left_minus_right": [
+            {
+              "aar": -1,
+              "bold": -1,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": -2,
+              "joint": -1
+            },
+            {
+              "aar": 1,
+              "bold": 0,
+              "nonbold": 1,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 1
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": -1,
+              "joint": -1
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": -3,
+              "joint": -2
+            },
+            {
+              "aar": 0,
+              "bold": -2,
+              "nonbold": 2,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 1
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": -1,
+              "joint": -1
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            }
+          ]
+        },
+        "DES2GEN_FULL__STRONG_GATE": {
+          "assigned": 31,
+          "paired_tasks": 30,
+          "paired_profiles": 8,
+          "totals": {
+            "DES2GEN_FULL": {
+              "aar": 36,
+              "applicable": 49,
+              "nonbold": 25,
+              "applicable_nonbold": 27,
+              "bold": 11,
+              "applicable_bold": 22,
+              "misuse": 1,
+              "inapplicable": 101,
+              "completeness": 137,
+              "joint": 13
+            },
+            "STRONG_GATE": {
+              "aar": 44,
+              "applicable": 49,
+              "nonbold": 22,
+              "applicable_nonbold": 27,
+              "bold": 22,
+              "applicable_bold": 22,
+              "misuse": 1,
+              "inapplicable": 101,
+              "completeness": 146,
+              "joint": 23
+            }
+          },
+          "task_directions_left_minus_right": {
+            "aar": {
+              "higher": 1,
+              "lower": 9,
+              "equal": 20
+            },
+            "bold": {
+              "higher": 0,
+              "lower": 11,
+              "equal": 19
+            },
+            "nonbold": {
+              "higher": 3,
+              "lower": 0,
+              "equal": 27
+            },
+            "misuse": {
+              "higher": 1,
+              "lower": 1,
+              "equal": 28
+            },
+            "completeness": {
+              "higher": 2,
+              "lower": 9,
+              "equal": 19
+            },
+            "joint": {
+              "higher": 2,
+              "lower": 12,
+              "equal": 16
+            }
+          },
+          "profile_directions_left_minus_right": {
+            "aar": {
+              "higher": 1,
+              "lower": 5,
+              "equal": 2
+            },
+            "bold": {
+              "higher": 0,
+              "lower": 5,
+              "equal": 3
+            },
+            "nonbold": {
+              "higher": 2,
+              "lower": 0,
+              "equal": 6
+            },
+            "misuse": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 8
+            },
+            "completeness": {
+              "higher": 0,
+              "lower": 5,
+              "equal": 3
+            },
+            "joint": {
+              "higher": 1,
+              "lower": 7,
+              "equal": 0
+            }
+          },
+          "profile_deltas_left_minus_right": [
+            {
+              "aar": -2,
+              "bold": -2,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": -2,
+              "joint": -2
+            },
+            {
+              "aar": 1,
+              "bold": 0,
+              "nonbold": 1,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 1
+            },
+            {
+              "aar": -2,
+              "bold": -2,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": -2
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": -1,
+              "joint": -1
+            },
+            {
+              "aar": -2,
+              "bold": -2,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": -4,
+              "joint": -3
+            },
+            {
+              "aar": -2,
+              "bold": -4,
+              "nonbold": 2,
+              "misuse": 0,
+              "completeness": -1,
+              "joint": -1
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": -1,
+              "joint": -1
+            },
+            {
+              "aar": -1,
+              "bold": -1,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": -1
+            }
+          ]
+        },
+        "DES2GEN_FORMATTED__PAPER_SELECTIVITY": {
+          "assigned": 31,
+          "paired_tasks": 29,
+          "paired_profiles": 8,
+          "totals": {
+            "DES2GEN_FORMATTED": {
+              "aar": 42,
+              "applicable": 47,
+              "nonbold": 23,
+              "applicable_nonbold": 25,
+              "bold": 19,
+              "applicable_bold": 22,
+              "misuse": 1,
+              "inapplicable": 98,
+              "completeness": 134,
+              "joint": 19
+            },
+            "PAPER_SELECTIVITY": {
+              "aar": 37,
+              "applicable": 47,
+              "nonbold": 20,
+              "applicable_nonbold": 25,
+              "bold": 17,
+              "applicable_bold": 22,
+              "misuse": 8,
+              "inapplicable": 98,
+              "completeness": 141,
+              "joint": 13
+            }
+          },
+          "task_directions_left_minus_right": {
+            "aar": {
+              "higher": 6,
+              "lower": 2,
+              "equal": 21
+            },
+            "bold": {
+              "higher": 5,
+              "lower": 3,
+              "equal": 21
+            },
+            "nonbold": {
+              "higher": 3,
+              "lower": 0,
+              "equal": 26
+            },
+            "misuse": {
+              "higher": 0,
+              "lower": 7,
+              "equal": 22
+            },
+            "completeness": {
+              "higher": 1,
+              "lower": 6,
+              "equal": 22
+            },
+            "joint": {
+              "higher": 7,
+              "lower": 1,
+              "equal": 21
+            }
+          },
+          "profile_directions_left_minus_right": {
+            "aar": {
+              "higher": 3,
+              "lower": 0,
+              "equal": 5
+            },
+            "bold": {
+              "higher": 2,
+              "lower": 0,
+              "equal": 6
+            },
+            "nonbold": {
+              "higher": 2,
+              "lower": 0,
+              "equal": 6
+            },
+            "misuse": {
+              "higher": 0,
+              "lower": 4,
+              "equal": 4
+            },
+            "completeness": {
+              "higher": 1,
+              "lower": 5,
+              "equal": 2
+            },
+            "joint": {
+              "higher": 4,
+              "lower": 1,
+              "equal": 3
+            }
+          },
+          "profile_deltas_left_minus_right": [
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": -1,
+              "completeness": -2,
+              "joint": 0
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            },
+            {
+              "aar": 1,
+              "bold": 1,
+              "nonbold": 0,
+              "misuse": -1,
+              "completeness": 1,
+              "joint": 2
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": -1,
+              "joint": -1
+            },
+            {
+              "aar": 1,
+              "bold": 0,
+              "nonbold": 1,
+              "misuse": 0,
+              "completeness": -1,
+              "joint": 1
+            },
+            {
+              "aar": 3,
+              "bold": 1,
+              "nonbold": 2,
+              "misuse": -2,
+              "completeness": -3,
+              "joint": 2
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": -3,
+              "completeness": -1,
+              "joint": 2
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            }
+          ]
+        },
+        "DES2GEN_FORMATTED__RPR_PAPER_FULL": {
+          "assigned": 31,
+          "paired_tasks": 30,
+          "paired_profiles": 8,
+          "totals": {
+            "DES2GEN_FORMATTED": {
+              "aar": 44,
+              "applicable": 49,
+              "nonbold": 25,
+              "applicable_nonbold": 27,
+              "bold": 19,
+              "applicable_bold": 22,
+              "misuse": 1,
+              "inapplicable": 101,
+              "completeness": 139,
+              "joint": 20
+            },
+            "RPR_PAPER_FULL": {
+              "aar": 32,
+              "applicable": 49,
+              "nonbold": 22,
+              "applicable_nonbold": 27,
+              "bold": 10,
+              "applicable_bold": 22,
+              "misuse": 3,
+              "inapplicable": 101,
+              "completeness": 140,
+              "joint": 12
+            }
+          },
+          "task_directions_left_minus_right": {
+            "aar": {
+              "higher": 11,
+              "lower": 0,
+              "equal": 19
+            },
+            "bold": {
+              "higher": 9,
+              "lower": 0,
+              "equal": 21
+            },
+            "nonbold": {
+              "higher": 3,
+              "lower": 0,
+              "equal": 27
+            },
+            "misuse": {
+              "higher": 1,
+              "lower": 3,
+              "equal": 26
+            },
+            "completeness": {
+              "higher": 5,
+              "lower": 5,
+              "equal": 20
+            },
+            "joint": {
+              "higher": 11,
+              "lower": 3,
+              "equal": 16
+            }
+          },
+          "profile_directions_left_minus_right": {
+            "aar": {
+              "higher": 6,
+              "lower": 0,
+              "equal": 2
+            },
+            "bold": {
+              "higher": 5,
+              "lower": 0,
+              "equal": 3
+            },
+            "nonbold": {
+              "higher": 2,
+              "lower": 0,
+              "equal": 6
+            },
+            "misuse": {
+              "higher": 0,
+              "lower": 1,
+              "equal": 7
+            },
+            "completeness": {
+              "higher": 2,
+              "lower": 3,
+              "equal": 3
+            },
+            "joint": {
+              "higher": 6,
+              "lower": 1,
+              "equal": 1
+            }
+          },
+          "profile_deltas_left_minus_right": [
+            {
+              "aar": 2,
+              "bold": 2,
+              "nonbold": 0,
+              "misuse": -2,
+              "completeness": -2,
+              "joint": 2
+            },
+            {
+              "aar": 1,
+              "bold": 0,
+              "nonbold": 1,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 1
+            },
+            {
+              "aar": 2,
+              "bold": 2,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 2
+            },
+            {
+              "aar": 1,
+              "bold": 1,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": -1,
+              "joint": 0
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": -1,
+              "joint": -1
+            },
+            {
+              "aar": 5,
+              "bold": 3,
+              "nonbold": 2,
+              "misuse": 0,
+              "completeness": 1,
+              "joint": 2
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 2,
+              "joint": 1
+            },
+            {
+              "aar": 1,
+              "bold": 1,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 1
+            }
+          ]
+        },
+        "DES2GEN_FORMATTED__MEMADAPTER_FULL": {
+          "assigned": 31,
+          "paired_tasks": 28,
+          "paired_profiles": 8,
+          "totals": {
+            "DES2GEN_FORMATTED": {
+              "aar": 40,
+              "applicable": 45,
+              "nonbold": 22,
+              "applicable_nonbold": 24,
+              "bold": 18,
+              "applicable_bold": 21,
+              "misuse": 1,
+              "inapplicable": 95,
+              "completeness": 129,
+              "joint": 18
+            },
+            "MEMADAPTER_FULL": {
+              "aar": 26,
+              "applicable": 45,
+              "nonbold": 18,
+              "applicable_nonbold": 24,
+              "bold": 8,
+              "applicable_bold": 21,
+              "misuse": 1,
+              "inapplicable": 95,
+              "completeness": 129,
+              "joint": 8
+            }
+          },
+          "task_directions_left_minus_right": {
+            "aar": {
+              "higher": 13,
+              "lower": 0,
+              "equal": 15
+            },
+            "bold": {
+              "higher": 10,
+              "lower": 0,
+              "equal": 18
+            },
+            "nonbold": {
+              "higher": 4,
+              "lower": 0,
+              "equal": 24
+            },
+            "misuse": {
+              "higher": 1,
+              "lower": 1,
+              "equal": 26
+            },
+            "completeness": {
+              "higher": 5,
+              "lower": 5,
+              "equal": 18
+            },
+            "joint": {
+              "higher": 11,
+              "lower": 1,
+              "equal": 16
+            }
+          },
+          "profile_directions_left_minus_right": {
+            "aar": {
+              "higher": 5,
+              "lower": 0,
+              "equal": 3
+            },
+            "bold": {
+              "higher": 4,
+              "lower": 0,
+              "equal": 4
+            },
+            "nonbold": {
+              "higher": 2,
+              "lower": 0,
+              "equal": 6
+            },
+            "misuse": {
+              "higher": 1,
+              "lower": 1,
+              "equal": 6
+            },
+            "completeness": {
+              "higher": 2,
+              "lower": 3,
+              "equal": 3
+            },
+            "joint": {
+              "higher": 6,
+              "lower": 0,
+              "equal": 2
+            }
+          },
+          "profile_deltas_left_minus_right": [
+            {
+              "aar": 3,
+              "bold": 3,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": -1,
+              "joint": 2
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            },
+            {
+              "aar": 2,
+              "bold": 2,
+              "nonbold": 0,
+              "misuse": 1,
+              "completeness": 2,
+              "joint": 3
+            },
+            {
+              "aar": 2,
+              "bold": 2,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": -1,
+              "joint": 1
+            },
+            {
+              "aar": 2,
+              "bold": 0,
+              "nonbold": 2,
+              "misuse": 0,
+              "completeness": -2,
+              "joint": 1
+            },
+            {
+              "aar": 5,
+              "bold": 3,
+              "nonbold": 2,
+              "misuse": -1,
+              "completeness": 0,
+              "joint": 2
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 2,
+              "joint": 1
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            }
+          ]
+        }
+      }
+    },
+    "edited": {
+      "common": {
+        "assigned": 9,
+        "paired_tasks": 9,
+        "paired_profiles": 5,
+        "totals": {
+          "DES2GEN_FULL": {
+            "aar": 8,
+            "applicable": 17,
+            "nonbold": 8,
+            "applicable_nonbold": 8,
+            "bold": 0,
+            "applicable_bold": 9,
+            "misuse": 0,
+            "inapplicable": 28,
+            "completeness": 40,
+            "joint": 0
+          },
+          "PLAIN_REPEAT": {
+            "aar": 8,
+            "applicable": 17,
+            "nonbold": 8,
+            "applicable_nonbold": 8,
+            "bold": 0,
+            "applicable_bold": 9,
+            "misuse": 0,
+            "inapplicable": 28,
+            "completeness": 41,
+            "joint": 0
+          },
+          "DES2GEN_FORMATTED": {
+            "aar": 16,
+            "applicable": 17,
+            "nonbold": 8,
+            "applicable_nonbold": 8,
+            "bold": 8,
+            "applicable_bold": 9,
+            "misuse": 0,
+            "inapplicable": 28,
+            "completeness": 42,
+            "joint": 7
+          },
+          "STRONG_GATE": {
+            "aar": 16,
+            "applicable": 17,
+            "nonbold": 7,
+            "applicable_nonbold": 8,
+            "bold": 9,
+            "applicable_bold": 9,
+            "misuse": 1,
+            "inapplicable": 28,
+            "completeness": 45,
+            "joint": 7
+          }
+        }
+      },
+      "pairs": {
+        "DES2GEN_FORMATTED__PLAIN_REPEAT": {
+          "assigned": 9,
+          "paired_tasks": 9,
+          "paired_profiles": 5,
+          "totals": {
+            "DES2GEN_FORMATTED": {
+              "aar": 16,
+              "applicable": 17,
+              "nonbold": 8,
+              "applicable_nonbold": 8,
+              "bold": 8,
+              "applicable_bold": 9,
+              "misuse": 0,
+              "inapplicable": 28,
+              "completeness": 42,
+              "joint": 7
+            },
+            "PLAIN_REPEAT": {
+              "aar": 8,
+              "applicable": 17,
+              "nonbold": 8,
+              "applicable_nonbold": 8,
+              "bold": 0,
+              "applicable_bold": 9,
+              "misuse": 0,
+              "inapplicable": 28,
+              "completeness": 41,
+              "joint": 0
+            }
+          },
+          "task_directions_left_minus_right": {
+            "aar": {
+              "higher": 8,
+              "lower": 0,
+              "equal": 1
+            },
+            "bold": {
+              "higher": 8,
+              "lower": 0,
+              "equal": 1
+            },
+            "nonbold": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 9
+            },
+            "misuse": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 9
+            },
+            "completeness": {
+              "higher": 2,
+              "lower": 1,
+              "equal": 6
+            },
+            "joint": {
+              "higher": 7,
+              "lower": 0,
+              "equal": 2
+            }
+          },
+          "profile_directions_left_minus_right": {
+            "aar": {
+              "higher": 5,
+              "lower": 0,
+              "equal": 0
+            },
+            "bold": {
+              "higher": 5,
+              "lower": 0,
+              "equal": 0
+            },
+            "nonbold": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 5
+            },
+            "misuse": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 5
+            },
+            "completeness": {
+              "higher": 1,
+              "lower": 1,
+              "equal": 3
+            },
+            "joint": {
+              "higher": 5,
+              "lower": 0,
+              "equal": 0
+            }
+          },
+          "profile_deltas_left_minus_right": [
+            {
+              "aar": 1,
+              "bold": 1,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": -1,
+              "joint": 1
+            },
+            {
+              "aar": 2,
+              "bold": 2,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 2
+            },
+            {
+              "aar": 2,
+              "bold": 2,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 1
+            },
+            {
+              "aar": 2,
+              "bold": 2,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 2,
+              "joint": 2
+            },
+            {
+              "aar": 1,
+              "bold": 1,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 1
+            }
+          ]
+        },
+        "DES2GEN_FORMATTED__DES2GEN_FULL": {
+          "assigned": 9,
+          "paired_tasks": 9,
+          "paired_profiles": 5,
+          "totals": {
+            "DES2GEN_FORMATTED": {
+              "aar": 16,
+              "applicable": 17,
+              "nonbold": 8,
+              "applicable_nonbold": 8,
+              "bold": 8,
+              "applicable_bold": 9,
+              "misuse": 0,
+              "inapplicable": 28,
+              "completeness": 42,
+              "joint": 7
+            },
+            "DES2GEN_FULL": {
+              "aar": 8,
+              "applicable": 17,
+              "nonbold": 8,
+              "applicable_nonbold": 8,
+              "bold": 0,
+              "applicable_bold": 9,
+              "misuse": 0,
+              "inapplicable": 28,
+              "completeness": 40,
+              "joint": 0
+            }
+          },
+          "task_directions_left_minus_right": {
+            "aar": {
+              "higher": 8,
+              "lower": 0,
+              "equal": 1
+            },
+            "bold": {
+              "higher": 8,
+              "lower": 0,
+              "equal": 1
+            },
+            "nonbold": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 9
+            },
+            "misuse": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 9
+            },
+            "completeness": {
+              "higher": 2,
+              "lower": 0,
+              "equal": 7
+            },
+            "joint": {
+              "higher": 7,
+              "lower": 0,
+              "equal": 2
+            }
+          },
+          "profile_directions_left_minus_right": {
+            "aar": {
+              "higher": 5,
+              "lower": 0,
+              "equal": 0
+            },
+            "bold": {
+              "higher": 5,
+              "lower": 0,
+              "equal": 0
+            },
+            "nonbold": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 5
+            },
+            "misuse": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 5
+            },
+            "completeness": {
+              "higher": 2,
+              "lower": 0,
+              "equal": 3
+            },
+            "joint": {
+              "higher": 5,
+              "lower": 0,
+              "equal": 0
+            }
+          },
+          "profile_deltas_left_minus_right": [
+            {
+              "aar": 1,
+              "bold": 1,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 1
+            },
+            {
+              "aar": 2,
+              "bold": 2,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 2
+            },
+            {
+              "aar": 2,
+              "bold": 2,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 1,
+              "joint": 1
+            },
+            {
+              "aar": 2,
+              "bold": 2,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 1,
+              "joint": 2
+            },
+            {
+              "aar": 1,
+              "bold": 1,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 1
+            }
+          ]
+        },
+        "PLAIN_REPEAT__DES2GEN_FULL": {
+          "assigned": 9,
+          "paired_tasks": 9,
+          "paired_profiles": 5,
+          "totals": {
+            "PLAIN_REPEAT": {
+              "aar": 8,
+              "applicable": 17,
+              "nonbold": 8,
+              "applicable_nonbold": 8,
+              "bold": 0,
+              "applicable_bold": 9,
+              "misuse": 0,
+              "inapplicable": 28,
+              "completeness": 41,
+              "joint": 0
+            },
+            "DES2GEN_FULL": {
+              "aar": 8,
+              "applicable": 17,
+              "nonbold": 8,
+              "applicable_nonbold": 8,
+              "bold": 0,
+              "applicable_bold": 9,
+              "misuse": 0,
+              "inapplicable": 28,
+              "completeness": 40,
+              "joint": 0
+            }
+          },
+          "task_directions_left_minus_right": {
+            "aar": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 9
+            },
+            "bold": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 9
+            },
+            "nonbold": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 9
+            },
+            "misuse": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 9
+            },
+            "completeness": {
+              "higher": 2,
+              "lower": 1,
+              "equal": 6
+            },
+            "joint": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 9
+            }
+          },
+          "profile_directions_left_minus_right": {
+            "aar": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 5
+            },
+            "bold": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 5
+            },
+            "nonbold": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 5
+            },
+            "misuse": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 5
+            },
+            "completeness": {
+              "higher": 2,
+              "lower": 1,
+              "equal": 2
+            },
+            "joint": {
+              "higher": 0,
+              "lower": 0,
+              "equal": 5
+            }
+          },
+          "profile_deltas_left_minus_right": [
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 1,
+              "joint": 0
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 1,
+              "joint": 0
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": -1,
+              "joint": 0
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            }
+          ]
+        },
+        "DES2GEN_FORMATTED__STRONG_GATE": {
+          "assigned": 9,
+          "paired_tasks": 9,
+          "paired_profiles": 5,
+          "totals": {
+            "DES2GEN_FORMATTED": {
+              "aar": 16,
+              "applicable": 17,
+              "nonbold": 8,
+              "applicable_nonbold": 8,
+              "bold": 8,
+              "applicable_bold": 9,
+              "misuse": 0,
+              "inapplicable": 28,
+              "completeness": 42,
+              "joint": 7
+            },
+            "STRONG_GATE": {
+              "aar": 16,
+              "applicable": 17,
+              "nonbold": 7,
+              "applicable_nonbold": 8,
+              "bold": 9,
+              "applicable_bold": 9,
+              "misuse": 1,
+              "inapplicable": 28,
+              "completeness": 45,
+              "joint": 7
+            }
+          },
+          "task_directions_left_minus_right": {
+            "aar": {
+              "higher": 1,
+              "lower": 1,
+              "equal": 7
+            },
+            "bold": {
+              "higher": 0,
+              "lower": 1,
+              "equal": 8
+            },
+            "nonbold": {
+              "higher": 1,
+              "lower": 0,
+              "equal": 8
+            },
+            "misuse": {
+              "higher": 0,
+              "lower": 1,
+              "equal": 8
+            },
+            "completeness": {
+              "higher": 0,
+              "lower": 2,
+              "equal": 7
+            },
+            "joint": {
+              "higher": 2,
+              "lower": 2,
+              "equal": 5
+            }
+          },
+          "profile_directions_left_minus_right": {
+            "aar": {
+              "higher": 1,
+              "lower": 1,
+              "equal": 3
+            },
+            "bold": {
+              "higher": 0,
+              "lower": 1,
+              "equal": 4
+            },
+            "nonbold": {
+              "higher": 1,
+              "lower": 0,
+              "equal": 4
+            },
+            "misuse": {
+              "higher": 0,
+              "lower": 1,
+              "equal": 4
+            },
+            "completeness": {
+              "higher": 0,
+              "lower": 2,
+              "equal": 3
+            },
+            "joint": {
+              "higher": 2,
+              "lower": 2,
+              "equal": 1
+            }
+          },
+          "profile_deltas_left_minus_right": [
+            {
+              "aar": -1,
+              "bold": -1,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": -1,
+              "joint": -1
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": -1,
+              "completeness": 0,
+              "joint": 1
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": -2,
+              "joint": -1
+            },
+            {
+              "aar": 1,
+              "bold": 0,
+              "nonbold": 1,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 1
+            },
+            {
+              "aar": 0,
+              "bold": 0,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": 0
+            }
+          ]
+        },
+        "DES2GEN_FULL__STRONG_GATE": {
+          "assigned": 9,
+          "paired_tasks": 9,
+          "paired_profiles": 5,
+          "totals": {
+            "DES2GEN_FULL": {
+              "aar": 8,
+              "applicable": 17,
+              "nonbold": 8,
+              "applicable_nonbold": 8,
+              "bold": 0,
+              "applicable_bold": 9,
+              "misuse": 0,
+              "inapplicable": 28,
+              "completeness": 40,
+              "joint": 0
+            },
+            "STRONG_GATE": {
+              "aar": 16,
+              "applicable": 17,
+              "nonbold": 7,
+              "applicable_nonbold": 8,
+              "bold": 9,
+              "applicable_bold": 9,
+              "misuse": 1,
+              "inapplicable": 28,
+              "completeness": 45,
+              "joint": 7
+            }
+          },
+          "task_directions_left_minus_right": {
+            "aar": {
+              "higher": 0,
+              "lower": 8,
+              "equal": 1
+            },
+            "bold": {
+              "higher": 0,
+              "lower": 9,
+              "equal": 0
+            },
+            "nonbold": {
+              "higher": 1,
+              "lower": 0,
+              "equal": 8
+            },
+            "misuse": {
+              "higher": 0,
+              "lower": 1,
+              "equal": 8
+            },
+            "completeness": {
+              "higher": 0,
+              "lower": 4,
+              "equal": 5
+            },
+            "joint": {
+              "higher": 0,
+              "lower": 7,
+              "equal": 2
+            }
+          },
+          "profile_directions_left_minus_right": {
+            "aar": {
+              "higher": 0,
+              "lower": 5,
+              "equal": 0
+            },
+            "bold": {
+              "higher": 0,
+              "lower": 5,
+              "equal": 0
+            },
+            "nonbold": {
+              "higher": 1,
+              "lower": 0,
+              "equal": 4
+            },
+            "misuse": {
+              "higher": 0,
+              "lower": 1,
+              "equal": 4
+            },
+            "completeness": {
+              "higher": 0,
+              "lower": 3,
+              "equal": 2
+            },
+            "joint": {
+              "higher": 0,
+              "lower": 5,
+              "equal": 0
+            }
+          },
+          "profile_deltas_left_minus_right": [
+            {
+              "aar": -2,
+              "bold": -2,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": -1,
+              "joint": -2
+            },
+            {
+              "aar": -2,
+              "bold": -2,
+              "nonbold": 0,
+              "misuse": -1,
+              "completeness": 0,
+              "joint": -1
+            },
+            {
+              "aar": -2,
+              "bold": -2,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": -3,
+              "joint": -2
+            },
+            {
+              "aar": -1,
+              "bold": -2,
+              "nonbold": 1,
+              "misuse": 0,
+              "completeness": -1,
+              "joint": -1
+            },
+            {
+              "aar": -1,
+              "bold": -1,
+              "nonbold": 0,
+              "misuse": 0,
+              "completeness": 0,
+              "joint": -1
+            }
+          ]
+        }
+      }
+    }
+  },
+  "individual_reference_coverage": {
+    "STRONG_GATE": {
+      "assigned": 31,
+      "paired_tasks": 31,
+      "paired_profiles": 8,
+      "totals": {
+        "STRONG_GATE": {
+          "aar": 45,
+          "applicable": 50,
+          "nonbold": 22,
+          "applicable_nonbold": 27,
+          "bold": 23,
+          "applicable_bold": 23,
+          "misuse": 1,
+          "inapplicable": 105,
+          "completeness": 151,
+          "joint": 24
+        }
+      }
+    },
+    "DES2GEN_FULL": {
+      "assigned": 31,
+      "paired_tasks": 30,
+      "paired_profiles": 8,
+      "totals": {
+        "DES2GEN_FULL": {
+          "aar": 36,
+          "applicable": 49,
+          "nonbold": 25,
+          "applicable_nonbold": 27,
+          "bold": 11,
+          "applicable_bold": 22,
+          "misuse": 1,
+          "inapplicable": 101,
+          "completeness": 137,
+          "joint": 13
+        }
+      }
+    },
+    "PAPER_SELECTIVITY": {
+      "assigned": 31,
+      "paired_tasks": 30,
+      "paired_profiles": 8,
+      "totals": {
+        "PAPER_SELECTIVITY": {
+          "aar": 38,
+          "applicable": 48,
+          "nonbold": 20,
+          "applicable_nonbold": 25,
+          "bold": 18,
+          "applicable_bold": 23,
+          "misuse": 9,
+          "inapplicable": 102,
+          "completeness": 146,
+          "joint": 13
+        }
+      }
+    },
+    "RPR_PAPER_FULL": {
+      "assigned": 31,
+      "paired_tasks": 31,
+      "paired_profiles": 8,
+      "totals": {
+        "RPR_PAPER_FULL": {
+          "aar": 33,
+          "applicable": 50,
+          "nonbold": 22,
+          "applicable_nonbold": 27,
+          "bold": 11,
+          "applicable_bold": 23,
+          "misuse": 4,
+          "inapplicable": 105,
+          "completeness": 145,
+          "joint": 12
+        }
+      }
+    },
+    "MEMADAPTER_FULL": {
+      "assigned": 31,
+      "paired_tasks": 29,
+      "paired_profiles": 8,
+      "totals": {
+        "MEMADAPTER_FULL": {
+          "aar": 27,
+          "applicable": 46,
+          "nonbold": 18,
+          "applicable_nonbold": 24,
+          "bold": 9,
+          "applicable_bold": 22,
+          "misuse": 2,
+          "inapplicable": 99,
+          "completeness": 134,
+          "joint": 8
+        }
+      }
+    }
+  },
+  "fieldwise_full_roster": {
+    "DES2GEN_FORMATTED": {
+      "aar": {
+        "known_sum": 44,
+        "known_fields": 49,
+        "total_fields": 50,
+        "min_max_sum": [
+          44,
+          45
+        ]
+      },
+      "nonbold": {
+        "known_sum": 25,
+        "known_fields": 27,
+        "total_fields": 27,
+        "min_max_sum": [
+          25,
+          25
+        ]
+      },
+      "bold": {
+        "known_sum": 19,
+        "known_fields": 22,
+        "total_fields": 23,
+        "min_max_sum": [
+          19,
+          20
+        ]
+      },
+      "misuse": {
+        "known_sum": 1,
+        "known_fields": 101,
+        "total_fields": 105,
+        "min_max_sum": [
+          1,
+          5
+        ]
+      },
+      "completeness": {
+        "known_sum": 139,
+        "known_fields": 30,
+        "total_fields": 31,
+        "min_max_sum": [
+          140,
+          144
+        ]
+      }
+    },
+    "PLAIN_REPEAT": {
+      "aar": {
+        "known_sum": 36,
+        "known_fields": 49,
+        "total_fields": 50,
+        "min_max_sum": [
+          36,
+          37
+        ]
+      },
+      "nonbold": {
+        "known_sum": 25,
+        "known_fields": 27,
+        "total_fields": 27,
+        "min_max_sum": [
+          25,
+          25
+        ]
+      },
+      "bold": {
+        "known_sum": 11,
+        "known_fields": 22,
+        "total_fields": 23,
+        "min_max_sum": [
+          11,
+          12
+        ]
+      },
+      "misuse": {
+        "known_sum": 1,
+        "known_fields": 101,
+        "total_fields": 105,
+        "min_max_sum": [
+          1,
+          5
+        ]
+      },
+      "completeness": {
+        "known_sum": 138,
+        "known_fields": 30,
+        "total_fields": 31,
+        "min_max_sum": [
+          139,
+          143
+        ]
+      }
+    }
+  },
+  "edited_attribute_directions": {
+    "DES2GEN_FORMATTED__PLAIN_REPEAT": {
+      "nonbold/equal": 8,
+      "bold/equal": 1,
+      "inappropriate/equal": 28,
+      "bold/higher": 8
+    },
+    "DES2GEN_FORMATTED__DES2GEN_FULL": {
+      "nonbold/equal": 8,
+      "bold/equal": 1,
+      "inappropriate/equal": 28,
+      "bold/higher": 8
+    },
+    "PLAIN_REPEAT__DES2GEN_FULL": {
+      "nonbold/equal": 8,
+      "bold/equal": 9,
+      "inappropriate/equal": 28
+    }
+  }
+}

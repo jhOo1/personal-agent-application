@@ -1,0 +1,5 @@
+# Reserved RPEval metadata projection
+
+The first authorized metadata pass stopped while validating identifier namespaces. The original implementation inferred its two permitted namespaces from the 67 exposed writer-development packets. The registered, unchanged 25-task partition contains sixteen tasks under the covered namespace and nine under a third RPEval namespace, `pa_transfer_20261109`. The first pass stopped before returning an opportunity count or joining an IPE bit to a task. The follow-up diagnostic read only the namespace, benchmark and partition.
+
+The [native archive producer](../figure17_memgate_wide_v1/wide_inventory.py) checks each case against its development inventory and rejects independent-confirmation cases. The narrow [namespace adapter](phase_namespace.py) adds that third namespace to the original allowlist and records the amendment in the same access ledger before resuming. Every source file, original registration, threshold, stopping condition, actor and scoring contract is preserved. Run `python3 phase_namespace.py --development-pass` in the restored private checkout to resume the registered upper-bound check.

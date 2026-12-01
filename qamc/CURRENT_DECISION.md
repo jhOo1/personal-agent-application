@@ -1,5 +1,15 @@
 # QAMC 当前判断与下一次机制对照
 
+**主方法固定为 B2 / General-One。** 同一任务路由根据当前请求组合 Influence、Grounding、Expression，编译选中的证据后交给同一 Actor。后续通过修改内部能力、执行规则和写作约定来提高同一架构的分数。新候选首先与相同 B2 配置关闭改动时做同题比较。[架构决定和逐基准实测起点](implementation/reports/qamc_contextual_match_v2_20261112/unified_development_panel_v1/ARCHITECTURE_DECISION.md)
+
+**RPEval 的两个结果属于不同路径。** 固定 B2 原证据包，改为简洁写作后，Detailed 从 527 到 541/778，Figure 14 从 551 到 573/782。另一项在 IPE 准入、原生回退、紧凑写作路径上的专项实验得到 692/689（两项各满分 820），域内同数删减为 693/690。新测九题属于三个来源组，另外 142 题复用了专项路径旧答案。其启发是针对“用户正在寻求改变旧习惯”的请求，检查本系统 Influence 是否把习惯当成偏好继续执行。这个专项分数不能计入统一 B2。[统一系统宽面板](implementation/reports/qamc_contextual_match_v2_20261112/unified_development_panel_v1/FULL_DEVELOPMENT.md) · [专项实验](implementation/reports/qamc_contextual_match_v2_20261112/diet_habit_action_expert_v1/READOUT.md) · [可见 B 的核查](implementation/reports/qamc_contextual_match_v2_20261112/admitted_writer_factor_v1/SUPPORT_COVERAGE_READOUT.md)
+
+**BenchPreS 的内部重点是原写手的实际交付。** 原版 B2 在 31 封信上 AAR 39/50、误用 3/105、完整度 139/155。Strong Gate 为 45/50、1/105、151/155。Des2Gen 外部正文经表达组件加粗，在另一个 30 封同题交集取得 44/49，与该交集上的 Gate 持平。它为检查原系统的表达执行提供证据。跨写手交叉建议已撤回。优先检查 B2 自己的成稿怎样遗漏有据请求，或把不同事件和金额错误绑定。[外部正文诊断](implementation/reports/qamc_contextual_match_v2_20261112/des2gen_routed_expression_v1/READOUT.md)
+
+**PersistBench** 原版统一 B2 在 34 个来源通过 33 项，严格有益使用 10/10。SELECTED_GEPA 同为 33/34，错误落在不同题，PB_RUBRIC 为 31/34。这些成绩使用项目评分适配。[逐类结果](implementation/reports/qamc_contextual_match_v2_20261112/unified_development_panel_v1/FULL_DEVELOPMENT.md)
+
+## 此前的研究记录
+
 **RPEval 终端生成合同交叉已结算。** 固定 General-One 实际输入，普通简洁和 Figure 17 衍生在共同 Detailed 同为 57/74。Figure 14 为 70/85 与 68/85，整题 8/15 与 5/15。衍生合同未在扩大九题复现增益，另在自然声保护题加回了钢琴备选。停止扩大当前衍生合同。普通简洁保留为低成本候选，尚无独立确认。强 Gate 的 113 份已评分历史成稿中，仅一份触发确定性格式修复，未新增评分。[生成及盲化行为结果](implementation/reports/qamc_contextual_match_v2_20261112/routed_native_actor_v1/READOUT.md) · [强 Gate 覆盖](implementation/reports/qamc_contextual_match_v2_20261112/expression_delivery_executor_v1/REPEAT_GATE_COVERAGE.md)
 
 **表达与交付对照已结算。** 新共享正文含原任务、事实和同一记忆，受限执行与同预算自由修订均为 AAR 11/12、MR 1/28、完整度 37/40，落后 Strong Gate 的 12/12、1/28、39/40。关闭两阶段版本。原 General-One 后只做有据加粗和已知署名投影的单次生成回放，在同 8 题 AAR 10→11/12、MR 1→0/28、完整度 39/40。不增加生成调用，全部 52 份旧答中只改两题，仍低于 Strong Gate 一项合法表达。两处改动用于该规则的研发，法院原稿的远程出庭选择仍缺任务授权，因此保留为小范围候选和操作验证。[主实验、署名诊断与精确回放](implementation/reports/qamc_contextual_match_v2_20261112/expression_delivery_executor_v1/READOUT.md)
