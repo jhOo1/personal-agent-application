@@ -21,6 +21,8 @@ transfer intersection. Six of 49 PersistBench targets are missing a valid aligne
 SELECTED_GEPA first-draw Qwen score. Keep these gaps separate from model mistakes and from
 currently unrun unified-system cases.
 
+The [pilot-resolution analysis](PILOT_RESOLUTION.md) quantifies ranking reversals, profile coverage and the chance of sampling no PersistBench failures.
+
 The primary panel is the complete intersection. Headroom and protection views use archived
 incumbent outcomes and are reported as diagnostic slices, rather than forcing a fixed sampling
 ratio. Known behavioral diagnostics remain separate from these score-defined slices. Phase
