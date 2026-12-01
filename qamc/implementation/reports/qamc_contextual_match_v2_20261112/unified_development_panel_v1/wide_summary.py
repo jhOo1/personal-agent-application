@@ -94,7 +94,8 @@ def main():
     parser.add_argument("waves", nargs="*")
     args = parser.parse_args()
     plan = READ(PRIVATE / "FROZEN.json")
-    candidate = {w: uids for w, uids in plan["waves"].items() if w.split("-")[0].split("_")[0] == args.partition}
+    candidate = {w: uids for w, uids in plan["waves"].items()
+                 if all(plan["cards"][uid]["partition"] == args.partition for uid in uids)}
     for wave in args.waves:
         if wave not in candidate:
             raise ValueError("Wave is outside the requested partition")
