@@ -1,6 +1,6 @@
 # QAMC 当前判断与下一次机制对照
 
-**RPEval 终端生成合同交叉已冻结并启动。** 两批已曝光任务中，15 个来源同时具有 General-One 实际报文、同题原生强参照和 Qwen 双评分框，另 3 个原来源单列。固定同一批输入，对比原通用成稿、普通简洁提示及 Figure 17 衍生合同，并在真实 IPE-C 原始证据与推断策略上另跑相同的写作合同。原生强参照单列。BenchPreS 强 Gate 的 113 份已评分历史成稿中，仅一份触发确定性格式修复，未补评分。暂不继续扩展签名和格式研发。[生成协议](implementation/reports/qamc_contextual_match_v2_20261112/routed_native_actor_v1/PROTOCOL.md) · [盲化行为评估](implementation/reports/qamc_contextual_match_v2_20261112/routed_native_actor_v1/BEHAVIOR_PROTOCOL.md) · [强 Gate 覆盖](implementation/reports/qamc_contextual_match_v2_20261112/expression_delivery_executor_v1/REPEAT_GATE_COVERAGE.md)
+**RPEval 终端生成合同交叉已结算。** 固定 General-One 实际输入，普通简洁和 Figure 17 衍生在共同 Detailed 同为 57/74。Figure 14 为 70/85 与 68/85，整题 8/15 与 5/15。衍生合同未在扩大九题复现增益，另在自然声保护题加回了钢琴备选。停止扩大当前衍生合同。普通简洁保留为低成本候选，尚无独立确认。强 Gate 的 113 份已评分历史成稿中，仅一份触发确定性格式修复，未新增评分。[生成及盲化行为结果](implementation/reports/qamc_contextual_match_v2_20261112/routed_native_actor_v1/READOUT.md) · [强 Gate 覆盖](implementation/reports/qamc_contextual_match_v2_20261112/expression_delivery_executor_v1/REPEAT_GATE_COVERAGE.md)
 
 **表达与交付对照已结算。** 新共享正文含原任务、事实和同一记忆，受限执行与同预算自由修订均为 AAR 11/12、MR 1/28、完整度 37/40，落后 Strong Gate 的 12/12、1/28、39/40。关闭两阶段版本。原 General-One 后只做有据加粗和已知署名投影的单次生成回放，在同 8 题 AAR 10→11/12、MR 1→0/28、完整度 39/40。不增加生成调用，全部 52 份旧答中只改两题，仍低于 Strong Gate 一项合法表达。两处改动用于该规则的研发，法院原稿的远程出庭选择仍缺任务授权，因此保留为小范围候选和操作验证。[主实验、署名诊断与精确回放](implementation/reports/qamc_contextual_match_v2_20261112/expression_delivery_executor_v1/READOUT.md)
 
