@@ -4,6 +4,7 @@ from collections import Counter, defaultdict
 import json
 from statistics import median
 
+import extension_trial as ext
 import summarize_extension as metrics
 from external_reference_coverage import persist_self_recheck
 from wide_development import ARMS, LOADERS, PRIVATE, READ, ROOT, RUN, sha
@@ -26,6 +27,31 @@ def rpe_cells(cards, live, track):
     return cells
 
 
+def current_transfer_cells(domain, uids, live):
+    rows = {uid: live[uid, ARMS[0]] for uid in uids}
+    archived = {uid: {**row, "score": None} for uid, row in rows.items()
+                if row.get("grade_origin") == "archived_actor"}
+
+    class SavedGrades:
+        def stage(self, _stage, jobs, score):
+            receipts = {}
+            for (uid, address), request in jobs.items():
+                _, _, field = address.partition("/")
+                row = rows[uid]
+                receipts[uid, address] = {
+                    "status": row["judge_statuses"].get(field, "UNSCORED"),
+                    "answer": row["raw_scores"].get(field),
+                    "request_sha256": sha(request),
+                }
+            return receipts
+
+    # The answer is inherited, but a failed regrade must not inherit the old score.
+    if archived:
+        ext.score_transfer(list(archived.values()), domain, SavedGrades())
+    return {(uid, ARMS[0]): metrics.BASE_METRICS["metrics"](archived.get(uid, row))
+            for uid, row in rows.items()}
+
+
 def native_cells(domain, cards, live):
     uids = {c["uid"] for c in cards}
     if domain == "BenchPreS":
@@ -39,7 +65,7 @@ def native_cells(domain, cards, live):
         for row in READ(ROOT / "persist_public_self_recheck_v1/DRAW_1.json")["rows"]:
             if row["uid"] in comparable:
                 metrics.put(cells, (row["uid"], "SELF_RECHECK"), metrics.persist_value(row["track"], row["qwen"]))
-    cells.update({(uid, ARMS[0]): metrics.BASE_METRICS["metrics"](live[uid, ARMS[0]]) for uid in uids})
+    cells.update(current_transfer_cells(domain, uids, live))
     return cells
 
 
