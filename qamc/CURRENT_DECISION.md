@@ -1,5 +1,9 @@
 # QAMC 当前判断与下一次机制对照
 
+**12 月 1 日锁定共同评分模型 `qwen3.8-flash`。** RPEval、BenchPreS、PersistBench 的新主对照各沿用既定题目、评分模板、指标和缺失处理，用同一模型重评同题强对照，优先复用配置与输入完全相同的回执。旧评分随原模型保留。历史评分、共同 Qwen 适配和各作者发布协议分别出表。[三基准已结算回执](implementation/reports/qamc_contextual_match_v2_20261112/shared_task_expert_v1/READOUT.md) · [固定成稿的 RPEval 扩大评分](implementation/reports/qamc_contextual_match_v2_20261112/qwen_fixed_judge_wide_v1/PROTOCOL.md)
+
+**三基准共同 Qwen 的 A/B1/B2 对照已结算。** 26 道已曝光题上，原统一路由 A、共享任务计划 B1、额外读历史的路由 B2 的 RPEval Match 为 30、29、27/45，OPB 严重度 10、4、4。BenchPreS AAR 为 10、11、11/13，完整度总分 39、37、37/40。PersistBench 迎合通过为 3、3、1/3，跨域和严格有益均为 3/3。保留 A 为目前的统一参照，B1 和 B2 继续作为独立专家对照的原路由；B2 暂不晋级。A 与 B1 的差距包含共享计划及生成合同变化。[终答案例与统计分母](implementation/reports/qamc_contextual_match_v2_20261112/shared_task_expert_v1/READOUT.md) · [独立专家冻结设计](implementation/reports/qamc_contextual_match_v2_20261112/routed_specialist_contracts_v1/TRIAL_PROTOCOL.md)
+
 **12 月 1 日 RPEval 骨干四格已结算，保留 Qwen IPE-C + Figure 17。** 固定排序提示、融合、开史规则和生成合同。在四臂双评分共同的 17 题、92 位中，仅将上游排序换成 Kimi，Detailed Match 60→36，Figure 14 Match 35→28。Kimi 把同期 Qwen 原本关史的 11 题打开，其中 6 题全 A；Detailed 全 A 25→4/30。江南自驾题在同一生成器下确实从多地过夜变成单住宿据点，但仅为一组合法约束的修复。仅替换生成器也未过双评分。BenchPreS 继续保留 Strong Gate，PersistBench 继续保留 SELECTED_GEPA。[四格结算、病例与恢复](implementation/reports/qamc_contextual_match_v2_20261112/rpe_rank_actor_cross_v1/READOUT.md)
 
 **受状态约束的方案构造已结算，当前版本不扩大。** 9 道已曝光题、8 个来源组、56 位。加上三道解析补跑后，强制状态与同证据普通生成共同有效的两题上，Detailed Match 6→5/14，Figure 14 8→4/14。两个结构化组没有一道共同有效题。普通生成兑现了江南自驾的单一住宿据点。私有偏好仍错误限制野餐人数，并固定了儿童房的成人审美。继续保留三个原强入口，有效范围如实报告。[实测、行为与恢复](implementation/reports/qamc_contextual_match_v2_20261112/scoped_constructive_planning_v1/READOUT.md)
