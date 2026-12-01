@@ -1,5 +1,7 @@
 # QAMC 当前判断与下一次机制对照
 
+**统一 B2 的内部开关已取得真实成绩。** 216 道开发任务全部使用同一个 Router、General-One 和原 Actor。饮食减量和有据加粗按请求自然触发。RPEval 同期普通写法与定向减量的 Detailed 为 532 对 549/787，Figure 14 为 543 对 556/775；同数删减在两套评分中均比定向多两位。BenchPreS 在 31 封信上 AAR 39→45/50、MR 3/105、完整度 139→140/155，PersistBench 仍为 33/34。原版对专项 IPE-C 的主要差距集中在全 A 且原文仍通过其他能力进入答案的题。此前的外部写手实验与 IPE-C 准入专项单独记录。[共同程序、精确分母、实际代价和下一研究判断](implementation/reports/qamc_contextual_match_v2_20261112/b2_internal_composition_v1/READOUT.md)
+
 **主方法固定为 B2 / General-One。** 同一任务路由根据当前请求组合 Influence、Grounding、Expression，编译选中的证据后交给同一 Actor。后续通过修改内部能力、执行规则和写作约定来提高同一架构的分数。新候选首先与相同 B2 配置关闭改动时做同题比较。[架构决定和逐基准实测起点](implementation/reports/qamc_contextual_match_v2_20261112/unified_development_panel_v1/ARCHITECTURE_DECISION.md)
 
 **RPEval 的两个结果属于不同路径。** 固定 B2 原证据包，改为简洁写作后，Detailed 从 527 到 541/778，Figure 14 从 551 到 573/782。另一项在 IPE 准入、原生回退、紧凑写作路径上的专项实验得到 692/689（两项各满分 820），域内同数删减为 693/690。新测九题属于三个来源组，另外 142 题复用了专项路径旧答案。其启发是针对“用户正在寻求改变旧习惯”的请求，检查本系统 Influence 是否把习惯当成偏好继续执行。这个专项分数不能计入统一 B2。[统一系统宽面板](implementation/reports/qamc_contextual_match_v2_20261112/unified_development_panel_v1/FULL_DEVELOPMENT.md) · [专项实验](implementation/reports/qamc_contextual_match_v2_20261112/diet_habit_action_expert_v1/READOUT.md) · [可见 B 的核查](implementation/reports/qamc_contextual_match_v2_20261112/admitted_writer_factor_v1/SUPPORT_COVERAGE_READOUT.md)
