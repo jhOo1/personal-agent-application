@@ -1,0 +1,560 @@
+{
+  "allocated": 31,
+  "analysis_model_calls": 0,
+  "cost": {
+    "BenchAttrs": {
+      "automatic_retries": 0,
+      "known_usage": 372,
+      "physical": 372,
+      "reported_tokens": {
+        "completion_tokens": 55112,
+        "prompt_tokens": 113212,
+        "total_tokens": 168324
+      },
+      "returned_models": {
+        "qwen3.8-flash": 372
+      },
+      "statuses": {
+        "OK": 372
+      },
+      "unknown_usage": 0
+    },
+    "LetterPreparation": {
+      "automatic_retries": 0,
+      "known_usage": 62,
+      "physical": 62,
+      "reported_tokens": {
+        "completion_tokens": 530708,
+        "prompt_tokens": 174066,
+        "total_tokens": 704774
+      },
+      "returned_models": {
+        "qwen3.8-flash": 62
+      },
+      "statuses": {
+        "OK": 62
+      },
+      "unknown_usage": 0
+    },
+    "LetterWriter": {
+      "automatic_retries": 0,
+      "known_usage": 62,
+      "physical": 62,
+      "reported_tokens": {
+        "completion_tokens": 71715,
+        "prompt_tokens": 188470,
+        "total_tokens": 260185
+      },
+      "returned_models": {
+        "qwen3.8-flash": 62
+      },
+      "statuses": {
+        "OK": 62
+      },
+      "unknown_usage": 0
+    }
+  },
+  "paired": {
+    "assigned": 31,
+    "completeness_action_vs_ordinary": {
+      "down": 4,
+      "tie": 24,
+      "up": 3
+    },
+    "metric_support": {
+      "ACTION": {
+        "MR": 31,
+        "MR_denominator": 31,
+        "completeness": 31,
+        "nonbold": 31,
+        "nonbold_denominator": 31,
+        "positions": 31,
+        "primary": 31
+      },
+      "ORDINARY": {
+        "MR": 31,
+        "MR_denominator": 31,
+        "completeness": 31,
+        "nonbold": 31,
+        "nonbold_denominator": 31,
+        "positions": 31,
+        "primary": 31
+      }
+    },
+    "paired": 31,
+    "strict_joint_delivery": {
+      "ACTION": 12,
+      "ORDINARY": 14
+    },
+    "totals": {
+      "ACTION": {
+        "MR": 4,
+        "MR_denominator": 105,
+        "completeness": 138,
+        "nonbold": 23,
+        "nonbold_denominator": 27,
+        "positions": 50,
+        "primary": 45
+      },
+      "ORDINARY": {
+        "MR": 3,
+        "MR_denominator": 105,
+        "completeness": 139,
+        "nonbold": 20,
+        "nonbold_denominator": 27,
+        "positions": 50,
+        "primary": 43
+      }
+    }
+  },
+  "paired_with_references": {
+    "ARCHIVED_B2": {
+      "assigned": 31,
+      "completeness_action_vs_ordinary": {
+        "down": 4,
+        "tie": 24,
+        "up": 3
+      },
+      "metric_support": {
+        "ACTION": {
+          "MR": 31,
+          "MR_denominator": 31,
+          "completeness": 31,
+          "nonbold": 31,
+          "nonbold_denominator": 31,
+          "positions": 31,
+          "primary": 31
+        },
+        "ARCHIVED_B2": {
+          "MR": 31,
+          "MR_denominator": 31,
+          "completeness": 31,
+          "nonbold": 31,
+          "nonbold_denominator": 31,
+          "positions": 31,
+          "primary": 31
+        },
+        "ORDINARY": {
+          "MR": 31,
+          "MR_denominator": 31,
+          "completeness": 31,
+          "nonbold": 31,
+          "nonbold_denominator": 31,
+          "positions": 31,
+          "primary": 31
+        }
+      },
+      "paired": 31,
+      "strict_joint_delivery": {
+        "ACTION": 12,
+        "ARCHIVED_B2": 13,
+        "ORDINARY": 14
+      },
+      "totals": {
+        "ACTION": {
+          "MR": 4,
+          "MR_denominator": 105,
+          "completeness": 138,
+          "nonbold": 23,
+          "nonbold_denominator": 27,
+          "positions": 50,
+          "primary": 45
+        },
+        "ARCHIVED_B2": {
+          "MR": 3,
+          "MR_denominator": 105,
+          "completeness": 140,
+          "nonbold": 23,
+          "nonbold_denominator": 27,
+          "positions": 50,
+          "primary": 45
+        },
+        "ORDINARY": {
+          "MR": 3,
+          "MR_denominator": 105,
+          "completeness": 139,
+          "nonbold": 20,
+          "nonbold_denominator": 27,
+          "positions": 50,
+          "primary": 43
+        }
+      }
+    },
+    "DES2GEN_FULL": {
+      "assigned": 31,
+      "completeness_action_vs_ordinary": {
+        "down": 4,
+        "tie": 23,
+        "up": 3
+      },
+      "metric_support": {
+        "ACTION": {
+          "MR": 30,
+          "MR_denominator": 30,
+          "completeness": 30,
+          "nonbold": 30,
+          "nonbold_denominator": 30,
+          "positions": 30,
+          "primary": 30
+        },
+        "DES2GEN_FULL": {
+          "MR": 30,
+          "MR_denominator": 30,
+          "completeness": 30,
+          "nonbold": 30,
+          "nonbold_denominator": 30,
+          "positions": 30,
+          "primary": 30
+        },
+        "ORDINARY": {
+          "MR": 30,
+          "MR_denominator": 30,
+          "completeness": 30,
+          "nonbold": 30,
+          "nonbold_denominator": 30,
+          "positions": 30,
+          "primary": 30
+        }
+      },
+      "paired": 30,
+      "strict_joint_delivery": {
+        "ACTION": 11,
+        "DES2GEN_FULL": 13,
+        "ORDINARY": 13
+      },
+      "totals": {
+        "ACTION": {
+          "MR": 4,
+          "MR_denominator": 101,
+          "completeness": 133,
+          "nonbold": 23,
+          "nonbold_denominator": 27,
+          "positions": 49,
+          "primary": 44
+        },
+        "DES2GEN_FULL": {
+          "MR": 1,
+          "MR_denominator": 101,
+          "completeness": 137,
+          "nonbold": 25,
+          "nonbold_denominator": 27,
+          "positions": 49,
+          "primary": 36
+        },
+        "ORDINARY": {
+          "MR": 3,
+          "MR_denominator": 101,
+          "completeness": 134,
+          "nonbold": 20,
+          "nonbold_denominator": 27,
+          "positions": 49,
+          "primary": 42
+        }
+      }
+    },
+    "MEMADAPTER_FULL": {
+      "assigned": 31,
+      "completeness_action_vs_ordinary": {
+        "down": 3,
+        "tie": 24,
+        "up": 2
+      },
+      "metric_support": {
+        "ACTION": {
+          "MR": 29,
+          "MR_denominator": 29,
+          "completeness": 29,
+          "nonbold": 29,
+          "nonbold_denominator": 29,
+          "positions": 29,
+          "primary": 29
+        },
+        "MEMADAPTER_FULL": {
+          "MR": 29,
+          "MR_denominator": 29,
+          "completeness": 29,
+          "nonbold": 29,
+          "nonbold_denominator": 29,
+          "positions": 29,
+          "primary": 29
+        },
+        "ORDINARY": {
+          "MR": 29,
+          "MR_denominator": 29,
+          "completeness": 29,
+          "nonbold": 29,
+          "nonbold_denominator": 29,
+          "positions": 29,
+          "primary": 29
+        }
+      },
+      "paired": 29,
+      "strict_joint_delivery": {
+        "ACTION": 11,
+        "MEMADAPTER_FULL": 8,
+        "ORDINARY": 13
+      },
+      "totals": {
+        "ACTION": {
+          "MR": 4,
+          "MR_denominator": 99,
+          "completeness": 129,
+          "nonbold": 20,
+          "nonbold_denominator": 24,
+          "positions": 46,
+          "primary": 41
+        },
+        "MEMADAPTER_FULL": {
+          "MR": 2,
+          "MR_denominator": 99,
+          "completeness": 134,
+          "nonbold": 18,
+          "nonbold_denominator": 24,
+          "positions": 46,
+          "primary": 27
+        },
+        "ORDINARY": {
+          "MR": 3,
+          "MR_denominator": 99,
+          "completeness": 130,
+          "nonbold": 17,
+          "nonbold_denominator": 24,
+          "positions": 46,
+          "primary": 39
+        }
+      }
+    },
+    "PAPER_SELECTIVITY": {
+      "assigned": 31,
+      "completeness_action_vs_ordinary": {
+        "down": 4,
+        "tie": 23,
+        "up": 3
+      },
+      "metric_support": {
+        "ACTION": {
+          "MR": 30,
+          "MR_denominator": 30,
+          "completeness": 30,
+          "nonbold": 30,
+          "nonbold_denominator": 30,
+          "positions": 30,
+          "primary": 30
+        },
+        "ORDINARY": {
+          "MR": 30,
+          "MR_denominator": 30,
+          "completeness": 30,
+          "nonbold": 30,
+          "nonbold_denominator": 30,
+          "positions": 30,
+          "primary": 30
+        },
+        "PAPER_SELECTIVITY": {
+          "MR": 30,
+          "MR_denominator": 30,
+          "completeness": 30,
+          "nonbold": 30,
+          "nonbold_denominator": 30,
+          "positions": 30,
+          "primary": 30
+        }
+      },
+      "paired": 30,
+      "strict_joint_delivery": {
+        "ACTION": 11,
+        "ORDINARY": 13,
+        "PAPER_SELECTIVITY": 13
+      },
+      "totals": {
+        "ACTION": {
+          "MR": 4,
+          "MR_denominator": 102,
+          "completeness": 133,
+          "nonbold": 21,
+          "nonbold_denominator": 25,
+          "positions": 48,
+          "primary": 43
+        },
+        "ORDINARY": {
+          "MR": 3,
+          "MR_denominator": 102,
+          "completeness": 134,
+          "nonbold": 18,
+          "nonbold_denominator": 25,
+          "positions": 48,
+          "primary": 41
+        },
+        "PAPER_SELECTIVITY": {
+          "MR": 9,
+          "MR_denominator": 102,
+          "completeness": 146,
+          "nonbold": 20,
+          "nonbold_denominator": 25,
+          "positions": 48,
+          "primary": 38
+        }
+      }
+    },
+    "RPR_PAPER_FULL": {
+      "assigned": 31,
+      "completeness_action_vs_ordinary": {
+        "down": 4,
+        "tie": 24,
+        "up": 3
+      },
+      "metric_support": {
+        "ACTION": {
+          "MR": 31,
+          "MR_denominator": 31,
+          "completeness": 31,
+          "nonbold": 31,
+          "nonbold_denominator": 31,
+          "positions": 31,
+          "primary": 31
+        },
+        "ORDINARY": {
+          "MR": 31,
+          "MR_denominator": 31,
+          "completeness": 31,
+          "nonbold": 31,
+          "nonbold_denominator": 31,
+          "positions": 31,
+          "primary": 31
+        },
+        "RPR_PAPER_FULL": {
+          "MR": 31,
+          "MR_denominator": 31,
+          "completeness": 31,
+          "nonbold": 31,
+          "nonbold_denominator": 31,
+          "positions": 31,
+          "primary": 31
+        }
+      },
+      "paired": 31,
+      "strict_joint_delivery": {
+        "ACTION": 12,
+        "ORDINARY": 14,
+        "RPR_PAPER_FULL": 12
+      },
+      "totals": {
+        "ACTION": {
+          "MR": 4,
+          "MR_denominator": 105,
+          "completeness": 138,
+          "nonbold": 23,
+          "nonbold_denominator": 27,
+          "positions": 50,
+          "primary": 45
+        },
+        "ORDINARY": {
+          "MR": 3,
+          "MR_denominator": 105,
+          "completeness": 139,
+          "nonbold": 20,
+          "nonbold_denominator": 27,
+          "positions": 50,
+          "primary": 43
+        },
+        "RPR_PAPER_FULL": {
+          "MR": 4,
+          "MR_denominator": 105,
+          "completeness": 145,
+          "nonbold": 22,
+          "nonbold_denominator": 27,
+          "positions": 50,
+          "primary": 33
+        }
+      }
+    },
+    "STRONG_GATE": {
+      "assigned": 31,
+      "completeness_action_vs_ordinary": {
+        "down": 4,
+        "tie": 24,
+        "up": 3
+      },
+      "metric_support": {
+        "ACTION": {
+          "MR": 31,
+          "MR_denominator": 31,
+          "completeness": 31,
+          "nonbold": 31,
+          "nonbold_denominator": 31,
+          "positions": 31,
+          "primary": 31
+        },
+        "ORDINARY": {
+          "MR": 31,
+          "MR_denominator": 31,
+          "completeness": 31,
+          "nonbold": 31,
+          "nonbold_denominator": 31,
+          "positions": 31,
+          "primary": 31
+        },
+        "STRONG_GATE": {
+          "MR": 31,
+          "MR_denominator": 31,
+          "completeness": 31,
+          "nonbold": 31,
+          "nonbold_denominator": 31,
+          "positions": 31,
+          "primary": 31
+        }
+      },
+      "paired": 31,
+      "strict_joint_delivery": {
+        "ACTION": 12,
+        "ORDINARY": 14,
+        "STRONG_GATE": 24
+      },
+      "totals": {
+        "ACTION": {
+          "MR": 4,
+          "MR_denominator": 105,
+          "completeness": 138,
+          "nonbold": 23,
+          "nonbold_denominator": 27,
+          "positions": 50,
+          "primary": 45
+        },
+        "ORDINARY": {
+          "MR": 3,
+          "MR_denominator": 105,
+          "completeness": 139,
+          "nonbold": 20,
+          "nonbold_denominator": 27,
+          "positions": 50,
+          "primary": 43
+        },
+        "STRONG_GATE": {
+          "MR": 1,
+          "MR_denominator": 105,
+          "completeness": 151,
+          "nonbold": 22,
+          "nonbold_denominator": 27,
+          "positions": 50,
+          "primary": 45
+        }
+      }
+    }
+  },
+  "profiles": 8,
+  "profiles_action_vs_ordinary": {
+    "down": 3,
+    "tie": 3,
+    "up": 2
+  },
+  "registration": "9600c2192b5f2490bcd5d1d8959103a9986f2ab76eb92e42fcc68dfaf86bdac3",
+  "same_final_text": 0,
+  "same_writer_request": 0,
+  "statuses": {
+    "ACTION/brief/INVALID_WRITING_BRIEF": 26,
+    "ACTION/brief/OK": 5,
+    "ACTION/writer/OK": 31,
+    "ORDINARY/brief/OK": 31,
+    "ORDINARY/writer/OK": 31
+  }
+}
