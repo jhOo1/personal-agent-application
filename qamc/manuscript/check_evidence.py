@@ -1305,6 +1305,14 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
         "giving each of their {} source groups equal weight yielded differences of only {:+.1f} and \u0024{:+.1f}\u0024".format(
             strata["contains_C"][both[0]]["groups"], *(100 * strata["contains_C"][t]["equal_source_mean_delta"] for t in both))
     ])
+    transfer = json.loads((root / "b2_letter_reverse_transfer_v1/PAIRED.json").read_text())["all_31"]
+    a = transfer["applicable"]["arms"]
+    checks.extend([
+        "realized {}/{} applicable preferences versus {}/{} for the common writer".format(
+            a["GATE_WRITER"]["observed_sum"], a["GATE_WRITER"]["assigned"],
+            a["COMMON_WRITER"]["observed_sum"], a["COMMON_WRITER"]["assigned"]),
+        "even its best-case total was {}/155".format(transfer["completeness"]["arms"]["GATE_WRITER"]["full_range"][1]),
+    ])
     for claim in checks:
         require(claim in paper, True, "matched severity or independent admission: " + claim)
     return 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))

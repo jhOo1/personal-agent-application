@@ -118,4 +118,9 @@ assert len(shared)==27
 panels={"all_31":analyze(base),"published_external_27":analyze(shared)}
 for scope,n in (("all_31",141),("published_external_27",121)):
     assert panels[scope]["completeness"]["arms"]["PARENT"]["observed_sum"]==n
+# Post-hoc contrasts of the same two writer arms, stratified by their input's
+# relation to specialist exposure. No external writer score enters a stratum.
+partition = run_path(str(HERE/"packet_inventory.py"))["partition"]
+panels["evidence_comparisons"] = {name:analyze([u for u in base if partition[u]==name])
+                                   for name in sorted(set(partition.values()))}
 print(json.dumps(panels,indent=2,sort_keys=True))
