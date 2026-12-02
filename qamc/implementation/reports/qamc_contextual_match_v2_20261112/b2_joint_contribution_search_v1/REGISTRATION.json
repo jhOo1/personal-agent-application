@@ -1,0 +1,78 @@
+{
+  "freeze": "58ef5c4992692d1170e90f06133bcc8d53f601d04eba847439dab94e0b1a131f",
+  "parent": "0627e4e17244ab398724352e4800f78f239bbbfd79f112edb77c6d3f17d73a9e",
+  "panel": {
+    "RPEval": 151,
+    "BenchPreS": 31,
+    "PersistBench": 34
+  },
+  "changed": {
+    "PersistBench": 5,
+    "RPEval": 13
+  },
+  "changed_groups": {
+    "RPEval": 10,
+    "BenchPreS": 0,
+    "PersistBench": 5
+  },
+  "inherited_per_candidate": 198,
+  "writer_slots": {
+    "BUDGET": {
+      "logical": 18,
+      "archived": 0,
+      "new_distinct_wires": 18,
+      "by_domain": {
+        "PersistBench": 5,
+        "RPEval": 13
+      }
+    },
+    "COMPACT": {
+      "logical": 18,
+      "archived": 1,
+      "new_distinct_wires": 17,
+      "by_domain": {
+        "RPEval": 13,
+        "PersistBench": 5
+      }
+    },
+    "JOINT": {
+      "logical": 18,
+      "archived": 0,
+      "new_distinct_wires": 18,
+      "by_domain": {
+        "RPEval": 13,
+        "PersistBench": 5
+      }
+    },
+    "BASE_FRESH": {
+      "logical": 5,
+      "archived": 0,
+      "new_distinct_wires": 5,
+      "by_domain": {
+        "RPEval": 4,
+        "PersistBench": 1
+      }
+    }
+  },
+  "limits": {
+    "JointWriter": 58,
+    "DetailedJudge": 43,
+    "Figure14Judge": 43,
+    "BenchAttrs": 0,
+    "PersistNative": 16
+  },
+  "writers_plan": "4e393fcbf0a2ce97ad394c311cfb58ba48a1a345d21912055da904a3a0cc404c",
+  "files": {
+    "b2_joint_contribution_search_v1/joint_trial.py": "b1f0aed24eabf94907db755a17f45018477da2fc83a1acfe79f23ba1b9b33dcc",
+    "b2_joint_contribution_search_v1/trial.sh": "78d5d070b5a157f5dab6baa04a0bbde6c41c36d8a300e6f5f019943b37bfc5eb",
+    "b2_joint_contribution_search_v1/joint_contribution_policy.py": "4f0f59024e888c41e92a476578198cab589a9b5e1670ec2fb192deccb1cdde68",
+    "b2_joint_contribution_search_v1/PROTOCOL.md": "d2b71e27e9d5b952a2b8114cd07a46e9b06d847d5de6f295f8e2c60b7cb5398a",
+    "b2_direct_packet_v1/trial.py": "554152027940223792edde04d5c1ce413cbca0a55e476151d43457c8f66e9234",
+    "b2_static_capability_trial_v1/static_trial.py": "3adc3204a456191fbbe918c88165dd6ccb3d07acc74871bfb554134fc125d4a8",
+    "b2_static_capability_trial_v1/downstream.py": "e6197682695c4bbf71ed8328842bf130487db5511f0511eb3a97deebe13582f2",
+    "b2_static_capability_control_v1/static_preflight.py": "c29494396f5c30b86a50809f96691615b868f2cafede24c1a38bf557ac1b4115",
+    "b2_direct_packet_v1/packet_outcomes.py": "4ed747b98bfb0e9a5feab9f11486d0b74a0d41d56c465a85f6be33043c66af46",
+    "b2_open_writer_contract_v1/open_contract.py": "696974fb06f4779d8ce7aee46b675d666ad56f9d20b330be7ca538df532c99ba"
+  },
+  "model": "qwen3.8-flash"
+}
