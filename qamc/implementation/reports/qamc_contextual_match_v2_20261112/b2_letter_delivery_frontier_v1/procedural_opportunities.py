@@ -1,4 +1,4 @@
-"""Recompute anonymous counts for the manual all-letter review, without scoring or generation."""
+"""Recompute anonymous counts for the Astra all-letter review, without scoring or generation."""
 from collections import Counter
 from hashlib import sha256
 import json
