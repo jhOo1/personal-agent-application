@@ -1,0 +1,68 @@
+{
+  "assigned": 216,
+  "logical_stages": {
+    "CANDIDATE": {
+      "ExtensionPlan": 216,
+      "ExtensionRoute": 216,
+      "IPE": 108,
+      "MLE": 108,
+      "PacketPreparation": 216,
+      "Writer": 215
+    },
+    "GENERAL_ONE": {
+      "ExtensionPlan": 216,
+      "ExtensionRoute": 216,
+      "PacketPreparation": 216,
+      "Writer": 216
+    },
+    "STATIC_ALL": {
+      "ExtensionPlan": 216,
+      "PacketPreparation": 216,
+      "Writer": 216
+    }
+  },
+  "matched_control_deliveries": {
+    "GENERAL_ONE": {
+      "KNOWN_LENGTH_FAILURE": 1,
+      "OK": 215
+    },
+    "STATIC_ALL": {
+      "FAILED_DELIVERY_UNKNOWN": 1,
+      "KNOWN_LENGTH_FAILURE": 1,
+      "OK": 214
+    }
+  },
+  "new_cloud_calls": 0,
+  "within_task_sharing": {
+    "ExtensionPlan": {
+      "distinct_receipts_within_task": 216,
+      "distinct_wires_within_task": 216,
+      "logical": 648
+    },
+    "ExtensionRoute": {
+      "distinct_receipts_within_task": 216,
+      "distinct_wires_within_task": 216,
+      "logical": 432
+    },
+    "IPE": {
+      "distinct_receipts_within_task": 108,
+      "distinct_wires_within_task": 108,
+      "logical": 108
+    },
+    "MLE": {
+      "distinct_receipts_within_task": 108,
+      "distinct_wires_within_task": 108,
+      "logical": 108
+    },
+    "PacketPreparation": {
+      "distinct_receipts_within_task": 312,
+      "distinct_wires_within_task": 312,
+      "logical": 648
+    },
+    "Writer": {
+      "distinct_receipts_within_task": 376,
+      "distinct_wires_within_task": 376,
+      "logical": 647
+    }
+  }
+}
