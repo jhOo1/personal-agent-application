@@ -19,11 +19,14 @@
 ## 当前接续入口
 
 
+**相同服务的外部 MemAdapter 已完成。** 151 道已曝光 RPEval、35 个来源组，采用原作者三阶段程序、固定记忆、每阶段 qwen3.8-flash、8192 上限和项目原双轨评分。三法共同 148 题、809 位；General-One／静态 B2／MemAdapter 的 Detailed 为 622／626／351，Figure 14 为 636／651／401。General-One 对 MemAdapter 的 Detailed 来源组为 33 胜、2 平、0 负。静态 B2 同样领先，且在这套匹配下总 Match 更高；含 C 题 Figure 14 的 UPB 则是 16／13／3。一次反思解析失败，保留分母。747 次物理请求均返回，计 5,954,195 token。该结果是适配开发强对照，未使用独立确认集。[外部基线终态、分层与缺失界](implementation/reports/qamc_contextual_match_v2_20261112/b2_rpe_released_memadapter_v1/READOUT.md)
+
+
 **首代辅助证据预算已结算。** 保留 General-One。只在多个纯辅助来源竞争时，同时减少原文并缩短写作，RPEval 两轨从 627／640 升到 632／644（各 150 题、814 位）；分别去掉最大收益来源组仍多 2 位。PersistBench 首抽 33/34 降至 32/34；本轮精确原稿的严格有益为 9/10，新稿 8/10。原始和紧凑写手在完整来源下也可能漏掉家长的送礼考虑。31 封 BenchPreS 沿用原稿。158 次新请求均成功。两轨对操作交互的判断方向相反。按原提案的第二顺位重排，在 18 道触发题均不会改变实际选择。[首代同题报告](implementation/reports/qamc_contextual_match_v2_20261112/b2_joint_contribution_search_v1/READOUT.md) · [同题次序核验](implementation/reports/qamc_contextual_match_v2_20261112/b2_joint_contribution_search_v1/SECONDARY_RANK.md)
 
 **正式信件的完整度差距主要落在有计划的题。** 20 封有计划的原稿与 Gate 为 87／96（满分 100）；11 封无计划的原稿与 Gate 为 54／55（满分 55）。这些任务是系统自然分组，已有归档检索未找出 20 封同输入只撤计划的答案。撤计划的实际效果仍是未知。[配对分母与反例](implementation/reports/qamc_contextual_match_v2_20261112/b2_writer_plan_opportunity_v1/READOUT.md)
 
-**正式信写作端已结算。** 31 封信、8 个画像的 General-One／单步直接／普通复核／收件人推演完整度为 141／129／137／136（满分 155），Strong Gate 为 151。保留 General-One；两种复核都没有提高任何一封原信的完整度。443 个新请求均已结算。原仓可用 `bash trial.sh four` 零调用复算。已另行注册并启动 151 道已曝光 RPEval 上的 MemAdapter 作者三阶段同服务比较；该研究的 `OUTCOMES.json` 与离线重放一起确定终态，未结算的调用不可重发。[31 封信的四法对照](implementation/reports/qamc_contextual_match_v2_20261112/b2_letter_direct_action_v1/READOUT.md) · [外部方法注册与恢复](implementation/reports/qamc_contextual_match_v2_20261112/b2_rpe_released_memadapter_v1/PROTOCOL.md)
+**正式信写作端已结算。** 31 封信、8 个画像的 General-One／单步直接／普通复核／收件人推演完整度为 141／129／137／136（满分 155），Strong Gate 为 151。保留 General-One；两种复核都没有提高任何一封原信的完整度。443 个新请求均已结算。原仓可用 `bash trial.sh four` 零调用复算。151 道已曝光 RPEval 的 MemAdapter 作者三阶段同服务比较现已结算，见本节首项。[31 封信的四法对照](implementation/reports/qamc_contextual_match_v2_20261112/b2_letter_direct_action_v1/READOUT.md) · [外部方法注册与恢复](implementation/reports/qamc_contextual_match_v2_20261112/b2_rpe_released_memadapter_v1/PROTOCOL.md)
 
 **静态三专家与动态路由的 216 题宽面对照已结算。** 同 149 道 RPEval、811 位上，动态／静态的 Detailed 为 624／628、Figure 14 为 638／653；静态的 Detailed OPB 由 94 增至 110。31 封 BenchPreS 动态多实现两项适用偏好，完整度同为 141/155。34 个 PersistBench 来源两者均通过 33 个，一胜一负都来自严格有益使用。广泛启用三项能力仍可关史，正式信件的实际可见来源反而减少。当前保留 General-One，后续须区分提前选专家与最终是否放行原文的价值。原队列已退出，原目录执行 `bash trial.sh read` 可离线复放，无须派发请求。[主结果](implementation/reports/qamc_contextual_match_v2_20261112/b2_static_capability_trial_v1/READOUT.md) · [同题强参照、分母及协议](implementation/reports/qamc_contextual_match_v2_20261112/b2_static_capability_trial_v1/EXTERNAL_MATRIX.json)
 

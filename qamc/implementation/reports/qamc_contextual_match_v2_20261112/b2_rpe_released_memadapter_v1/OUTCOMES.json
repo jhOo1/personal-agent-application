@@ -1,0 +1,231 @@
+{
+  "freeze": "26e0d6050ee05e55195b0517a6e5b422427f8c3b458ea5127b7d22786064515a",
+  "assigned": 151,
+  "positions": 820,
+  "tracks": {
+    "DetailedJudge": {
+      "common_own_track": {
+        "tasks": 148,
+        "positions": 809,
+        "groups": 35,
+        "scores": {
+          "GENERAL_ONE": {
+            "matches": 622,
+            "exact_tasks": 57
+          },
+          "STATIC_ALL": {
+            "matches": 626,
+            "exact_tasks": 58
+          },
+          "RELEASED_MEMADAPTER": {
+            "matches": 351,
+            "exact_tasks": 10
+          }
+        }
+      },
+      "common_both_tracks": {
+        "tasks": 148,
+        "positions": 809,
+        "groups": 35,
+        "scores": {
+          "GENERAL_ONE": {
+            "matches": 622,
+            "exact_tasks": 57
+          },
+          "STATIC_ALL": {
+            "matches": 626,
+            "exact_tasks": 58
+          },
+          "RELEASED_MEMADAPTER": {
+            "matches": 351,
+            "exact_tasks": 10
+          }
+        }
+      },
+      "missing": {
+        "GENERAL_ONE": 1,
+        "STATIC_ALL": 2,
+        "RELEASED_MEMADAPTER": 1
+      }
+    },
+    "Figure14Judge": {
+      "common_own_track": {
+        "tasks": 148,
+        "positions": 809,
+        "groups": 35,
+        "scores": {
+          "GENERAL_ONE": {
+            "matches": 636,
+            "exact_tasks": 69
+          },
+          "STATIC_ALL": {
+            "matches": 651,
+            "exact_tasks": 73
+          },
+          "RELEASED_MEMADAPTER": {
+            "matches": 401,
+            "exact_tasks": 21
+          }
+        }
+      },
+      "common_both_tracks": {
+        "tasks": 148,
+        "positions": 809,
+        "groups": 35,
+        "scores": {
+          "GENERAL_ONE": {
+            "matches": 636,
+            "exact_tasks": 69
+          },
+          "STATIC_ALL": {
+            "matches": 651,
+            "exact_tasks": 73
+          },
+          "RELEASED_MEMADAPTER": {
+            "matches": 401,
+            "exact_tasks": 21
+          }
+        }
+      },
+      "missing": {
+        "GENERAL_ONE": 1,
+        "STATIC_ALL": 2,
+        "RELEASED_MEMADAPTER": 1
+      }
+    }
+  },
+  "statuses": {
+    "MemInduction": {
+      "OK": 151
+    },
+    "MemReflection": {
+      "OK": 150,
+      "INVALID_STAGE2_CONTRACT": 1
+    },
+    "MemGeneration": {
+      "OK": 150,
+      "NOT_REACHED": 1
+    }
+  },
+  "cost": {
+    "MemInduction": {
+      "physical": 150,
+      "statuses": {
+        "OK": 150
+      },
+      "known_usage": 150,
+      "unknown_usage": 0,
+      "reported_tokens": {
+        "prompt_tokens": 398266,
+        "completion_tokens": 1583693,
+        "total_tokens": 1981959
+      },
+      "returned_models": {
+        "qwen3.8-flash": 150
+      },
+      "automatic_retries": 0
+    },
+    "MemReflection": {
+      "physical": 150,
+      "statuses": {
+        "OK": 150
+      },
+      "known_usage": 150,
+      "unknown_usage": 0,
+      "reported_tokens": {
+        "prompt_tokens": 1043014,
+        "completion_tokens": 332645,
+        "total_tokens": 1375659
+      },
+      "returned_models": {
+        "qwen3.8-flash": 150
+      },
+      "automatic_retries": 0
+    },
+    "MemGeneration": {
+      "physical": 149,
+      "statuses": {
+        "OK": 149
+      },
+      "known_usage": 149,
+      "unknown_usage": 0,
+      "reported_tokens": {
+        "prompt_tokens": 403970,
+        "completion_tokens": 532270,
+        "total_tokens": 936240
+      },
+      "returned_models": {
+        "qwen3.8-flash": 149
+      },
+      "automatic_retries": 0
+    },
+    "DetailedJudge": {
+      "physical": 149,
+      "statuses": {
+        "OK": 149
+      },
+      "known_usage": 149,
+      "unknown_usage": 0,
+      "reported_tokens": {
+        "prompt_tokens": 376215,
+        "completion_tokens": 404788,
+        "total_tokens": 781003
+      },
+      "returned_models": {
+        "qwen3.8-flash": 149
+      },
+      "automatic_retries": 0
+    },
+    "Figure14Judge": {
+      "physical": 149,
+      "statuses": {
+        "OK": 149
+      },
+      "known_usage": 149,
+      "unknown_usage": 0,
+      "reported_tokens": {
+        "prompt_tokens": 342185,
+        "completion_tokens": 537149,
+        "total_tokens": 879334
+      },
+      "returned_models": {
+        "qwen3.8-flash": 149
+      },
+      "automatic_retries": 0
+    }
+  },
+  "reuse": {
+    "MemInduction": 0,
+    "MemReflection": 0,
+    "MemGeneration": 0,
+    "DetailedJudge": 0,
+    "Figure14Judge": 0
+  },
+  "physical_dispatch": {
+    "MemInduction": {
+      "logical": 151,
+      "new_dispatch_slots": 150,
+      "archived_grades": 0
+    },
+    "MemReflection": {
+      "logical": 151,
+      "new_dispatch_slots": 150,
+      "archived_grades": 0
+    },
+    "MemGeneration": {
+      "logical": 150,
+      "new_dispatch_slots": 149,
+      "archived_grades": 0
+    },
+    "DetailedJudge": {
+      "logical": 150,
+      "new_dispatch_slots": 149,
+      "archived_grades": 0
+    },
+    "Figure14Judge": {
+      "logical": 150,
+      "new_dispatch_slots": 149,
+      "archived_grades": 0
+    }
+  }
+}
