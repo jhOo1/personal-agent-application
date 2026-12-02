@@ -87,17 +87,51 @@ def rpe_readout(pin, delivered, track):
     cards = [card for card in pin['cards'].values() if card['domain'] == 'RPEval']
     histories, _, _ = historical_rpe(pin['cards'])
     cells = histories[track]
+    paired_rows = {}
     for row in delivered['rows']:
         if row['benchmark'] == 'RPEval':
-            cells[row['uid'], row['method']] = native(pin['cards'][row['uid']], row, track)
+            key = row['uid'], row['method']
+            paired_rows[key] = row
+            cells[key] = native(pin['cards'][row['uid']], row, track)
     slices = {'all': cards}
     for stratum in sorted({card['stratum'] for card in cards}):
         slices[stratum] = [card for card in cards if card['stratum'] == stratum]
     def compare(subset, arms):
         return matched(subset, {track: cells}, arms)
 
+    # This post-hoc breakdown describes outcomes on the actual writer inputs.
+    # It is not an exposure intervention or a new way to route tasks.
+    diagnostic_cards = {}
+    for card in cards:
+        uid = card['uid']
+        general, direct = (paired_rows[uid, arm] for arm in FRESH)
+        if card['stratum'] == 'all_A':
+            only_direct = (direct['use_channels'].get('influence', {}).get('hard_gate_open') is True
+                           and general['use_channels'].get('influence', {}).get('hard_gate_open') is not True)
+            name = 'all_A_direct_only_influence' if only_direct else 'all_A_other'
+        elif card['stratum'] == 'contains_C' and set(direct['visible_ids']) < set(general['visible_ids']):
+            name = 'contains_C_direct_strictly_fewer_sources'
+        else:
+            continue
+        diagnostic_cards.setdefault(name, []).append(card)
+    diagnostics = {}
+    for name, subset in diagnostic_cards.items():
+        common = [card for card in subset if all(cells.get((card['uid'], arm)) is not None for arm in FRESH)]
+        delta_by_group = Counter()
+        for card in common:
+            uid = card['uid']
+            delta_by_group[card['group']] += cells[uid, DIRECT]['primary'] - cells[uid, GENERAL]['primary']
+        total = sum(delta_by_group.values())
+        omitted = [total - delta for delta in delta_by_group.values()]
+        diagnostics[name] = {'compared': compare(subset, FRESH),
+                             'match_delta_leave_one_group_range': [min(omitted), max(omitted)] if omitted else None,
+                             'common_visible_source_slots': {
+                                 arm: sum(len(paired_rows[card['uid'], arm]['visible_ids']) for card in common)
+                                 for arm in FRESH}}
+
     return {'track': track,
             'subsets': {name: compare(subset, FRESH) for name, subset in slices.items()},
+            'writer_exposure_diagnostics': diagnostics,
             'same_case_references': {arm: compare(cards, (*FRESH, arm))
                                      for arm in ('DELIVER', 'NATIVE', 'RPR_PAPER_FULL', 'MEMGATE')
                                      if any((card['uid'], arm) in cells for card in cards)},
