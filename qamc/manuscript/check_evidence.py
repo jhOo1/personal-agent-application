@@ -1346,6 +1346,19 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     for condition, text in (("all", "same withdrawals averaged"), ("stratum", "author stratum instead yielded")):
         means = [p["keep_total"] + p["by_placement"][condition]["expected_delta_from_keep"] for p in pairs]
         checks.append(f"{text} {means[0]:.2f} and {means[1]:.2f}")
+    by_position = json.loads((root / "b2_packet_state_policy_v1/POSITION_BOUNDS.json").read_text())
+    rp = by_position["RPR_PAPER_FULL"]["tracks"]
+    parent = by_position["GENERAL_ONE"]
+    checks.extend([
+        "Of the {} positions, {} were labeled A and {} were B or C".format(
+            *(rp[both[0]][key]["positions"] for key in ("ABC", "A", "BC"))),
+        "at least {} A matches over RP on Detailed and {} on Figure~14".format(
+            *(rp[t]["A"]["net_match_range"][0] for t in both)),
+        f'counting the {parent["inherited_rows"]} inherited grades as zero change',
+    ])
+    for data, text in ((rp, "feasible changes on B/C span"), (parent["tracks"], "they narrow to")):
+        ranges = [data[t]["BC"]["net_match_range"] for t in both]
+        checks.append(text + " " + " and ".join(f"$[{lo},{hi}]$" for lo, hi in ranges))
     for claim in checks:
         require(claim in paper, True, "matched severity or independent admission: " + claim)
     return 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))

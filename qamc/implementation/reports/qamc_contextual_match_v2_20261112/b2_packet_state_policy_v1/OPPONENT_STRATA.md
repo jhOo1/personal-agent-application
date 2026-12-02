@@ -16,3 +16,5 @@ The contained-C lead over RP is more sensitive to weighting. Within each of the 
 A comparison with controls changes the diagnosis. Against static activation, all-A tasks gain +31/+12, B-only +3/−5, and contains-C −2/−11 on the respective tracks. Against the internal diet specialist, the candidate loses 25/34 positions overall and 15/23 within contains-C alone. Thus all-ignore competence explains most of the RP gap, while decisions involving legitimate constraints remain a concrete opportunity. The aggregate does not establish that the C-labeled item caused each loss. Scores, answer identifiers and labels were not used to generate the candidate's answers in this read-only analysis.
 
 [Results including source directions and omission ranges](OPPONENT_STRATA.json) · [Replay](opponent_strata.py) · [Paired native totals](EXTERNAL.json)
+
+[What the same scores identify about individual A, B and C positions](POSITION_BOUNDS.md)
