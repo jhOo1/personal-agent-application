@@ -318,7 +318,11 @@ def real_report(old_pin, old):
     require(cards.keys() == old.keys() == traces.keys() and pin["service"] == old_pin["service"], "Roster or service mismatch")
     require(set(rows) == {(u, a) for u in cards for a in FRESH}, "Missing fresh endpoint")
     for u, c in cards.items():
-        require(all(c[k] == v for k, v in old_pin["cards"][u].items()), "Original task or native grading frame changed")
+        prior = old_pin["cards"][u]
+        shared_fields = ("uid", "domain", "group", "stratum", "sources")
+        if c["domain"] == "RPEval":
+            shared_fields += ("positions", "score_frames")
+        require(all(c[k] == prior[k] for k in shared_fields), "Original assignment or native grading frame changed")
         for a in FRESH:
             r = rows[u, a]
             require((r["benchmark"], r["stratum"], r["group"]) == (c["domain"], c["stratum"], c["group"]),

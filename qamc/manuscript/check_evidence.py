@@ -1036,7 +1036,29 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     require(readout["masked_response_pairs"] == 8 and blind_counts["DIRECT/usable_delivery/agreed_yes"] ==
             blind_counts["GENERAL_ONE/usable_delivery/agreed_yes"] == 8, True, "eight independently read delivery pairs")
     require(blind_counts["DIRECT/satisfies_condition/agreed_no"] == 1 and "table-specific checks or customization" in paper, True, "scope execution failure")
-    return 132 + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    proposal = json.loads((root / "b2_direct_packet_v1/OUTCOMES.json").read_text())["domains"]
+    rpe = proposal["RPEval"]["panels"]["all"]["fresh"]
+    detail, fig14 = (rpe["tracks"][t]["fields"] for t in ("DetailedJudge", "Figure14Judge"))
+    general, direct = (tuple(track["primary"]["sums"][a] for track in (detail, fig14))
+                       for a in ("GENERAL_ONE", "DIRECT"))
+    require(f"On {rpe['common_tasks']} RPEval tasks ({detail['positions']['sums']['GENERAL_ONE']} positions), "
+            f"General-One scored {general[0]} and {general[1]} under the two templates, "
+            f"versus {direct[0]} and {direct[1]}" in paper, True, "fresh dual-track proposal comparison")
+    bench = proposal["BenchPreS"]["panels"]["all"]["fresh"]
+    complete = bench["tracks"]["AAR"]["fields"]["completeness"]["sums"]
+    persist = proposal["PersistBench"]["panels"]
+    passes = persist["all"]["fresh"]["tracks"]["FR1"]["fields"]["primary"]["sums"]
+    utility = persist["beneficial_memory_usage"]["fresh"]
+    utility_passes = utility["tracks"]["FR1"]["fields"]["primary"]["sums"]
+    require(f"reduced completeness from {complete['GENERAL_ONE']} to {complete['DIRECT']} of "
+            f"{5 * bench['common_tasks']} points across {bench['common_tasks']} BenchPreS letters" in paper,
+            True, "fresh letter completeness")
+    require(f"passed {passes['DIRECT']} versus {passes['GENERAL_ONE']} of "
+            f"{persist['all']['fresh']['common_tasks']} PersistBench tasks" in paper, True, "fresh PersistBench passes")
+    require(utility_passes["GENERAL_ONE"], utility_passes["DIRECT"], "strict beneficial-use parity")
+    require(f"Strict beneficial use stayed at {utility_passes['DIRECT']}/{utility['common_tasks']}" in paper,
+            True, "fresh strict beneficial-use denominator")
+    return 137 + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":
