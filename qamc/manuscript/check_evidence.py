@@ -1338,6 +1338,14 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     checks.append("QAMC used {:,} tokens against {:,} for RP".format(*(
         rp_cost["inference"][name]["total"]["logical"]["reported_tokens"]["total_tokens"]
         for name in ("CONSENSUS_EMPTY_NATIVE","RPR_PAPER_FULL"))))
+    lineage = json.loads((root / "b2_packet_state_policy_v1/RP_GENERATION_REPLAY.json").read_text())
+    names = ("CONSENSUS_EMPTY_NATIVE", "RPR_PAPER_FULL")
+    tokens = [lineage["cost_on_complete_pairs"][n]["logical"]["reported_tokens"]["total_tokens"] for n in names]
+    d, f = [[lineage["complete_scores"][t][n] for n in names] for t in ("DetailedJudge", "Figure14Judge")]
+    checks.append(f"extends cost coverage to {lineage['physically_complete_scored_pairs']} pairs. "
+                  f"On these pairs QAMC used {tokens[0]:,} tokens versus {tokens[1]:,} for RP, "
+                  f"scoring {d[0]} versus {d[1]} of {lineage['complete_positions']} under Detailed "
+                  f"and {f[0]} versus {f[1]} under Figure~14")
     placement = json.loads((root / "b2_packet_state_policy_v1/WITHDRAWAL_PLACEMENT.json").read_text())["RPEval"]
     pairs = [placement["tracks"][track]["primary"] for track in both]
     checks.append(f'On {placement["both_answers_scored_all_tracks"]} reviewed RPEval tasks with both writer outputs and both grades, we fixed the number of withdrawals at {placement["withdrawals_in_scored_pairs"]}')
