@@ -108,6 +108,29 @@ We held the task plan, router, candidates, compiler, writer, and call budget fix
 We retained the planner, compiler, writer and expression permissions. One preparation call proposed uses for the active capabilities in either policy. Both could suppress all source text. Of 216 assignments, 120 already had all three capabilities active and inherited the same draw. We compared 96 new first preparations with the archived dynamic preparations. On 149 paired RPEval tasks (811 positions), dynamic and static activation scored 624 and 628 under Detailed, and 638 and 653 under Figure~14. Detailed overuse severity rose from 94 to 110 under static activation, while underuse fell from 48 to 42. On 31 letters, dynamic and static realized 42 and 40 of 50 applicable preferences, with one and zero misuses over 105 opportunities. Both received 141/155 for completeness. Among the 27 letters with a changed preparation, 19 switched from ordinary compilation to withholding all history. Enabling more capabilities can therefore reduce the evidence available to the writer. Both policies passed 33/34 PersistBench tasks, exchanging one strict beneficial-use success for another. Independent first draws for changed requests leave sampling variation in the comparison.
 
 
+\paragraph{Comparison with released MemAdapter.}
+We ran the authors' induction, reflection and generation code on the same fixed memories, Qwen service and per-call output ceiling. One reflection failed validation and received no redraw. Table~\ref{tab:released_ma} uses the same tasks and final-answer grading frames in each row. General-One led MemAdapter on Detailed in 33 source groups and tied in two. Static B2 also led by a wide margin, so these comparisons establish a difference between the complete systems. They do not isolate a benefit of selecting capabilities dynamically. The error trade-off matters: on C-bearing tasks the Figure~14 underuse severity sums were 16 for General-One, 13 for static B2 and 3 for MemAdapter.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+System & Detailed & Figure 14 \\
+\midrule
+General-One & 622 & 636 \\
+Static B2 & 626 & 651 \\
+Released MemAdapter & 351 & 401 \\
+RP-Reasoner reconstruction & 530 & 537 \\
+MemGate adaptation & 536 & 544 \\
+IPE-C specialist & 629 & 628 \\
+Diet count specialist & 685 & 681 \\
+\bottomrule
+\end{tabular}
+\caption{Position matches on 809 positions in 148 exposed RPEval tasks from 35 source groups. The four archived references were matched by final answer and grade request. Their original generation budgets and services vary. Both grades here use Qwen.}
+\label{tab:released_ma}
+\end{table}
+
 \subsection{Task-level activation and RPEval scorer sensitivity}
 
 On the 274-task three-path intersection, IPE-C improves over both fixed paths (Table~\ref{tab:rpe}). Whole-task Match is 95/274, versus 103/274 without history and 64/274 with full history. Against full history, it gains 129 positions: 133 in all-A and loses two in each applicable stratum. Against task-only, most gains come from the C-bearing stratum (+102), with an all-A loss of 26. OPB is 247, 80, and 371 for IPE-C, task-only, and full history, respectively. The corresponding UPB totals are 248, 515, and 227, and FM totals are 51, 250, and 55.
@@ -320,6 +343,12 @@ A fixed-memory assistant can benefit from deciding when historical preferences s
 \clearpage
 \appendix
 \section{Additional RPEval Comparisons}
+
+\paragraph{Does an auxiliary memory earn its place?}
+We froze a four-way comparison wherever at least two admitted sources were used solely as supporting preferences. The budgeted policy kept the first such source in the original order. We crossed this change with a compact writing instruction, using the same task, other permissions, model and output ceiling. The rule triggered on 13 RPEval tasks and five PersistBench tasks. All 31 letters inherited their original answers. On 89 affected RPEval positions, the original, budget-only, compact-only and joint policies matched 65, 67, 66 and 70 under Detailed, and 67, 70, 72 and 71 under Figure~14. Each frame still favored the joint policy by two positions after excluding its largest favorable source group. The interaction had opposite signs across frames. On the four cases with a fresh baseline draw, the repeat itself gained two Detailed matches and lost three Figure~14 matches.
+
+All three changes reduced strict beneficial use from 9/10 to 8/10. When buying a child's model kit, the original answer considered both his building interests and his parents' wish to encourage outdoor play. Reducing the evidence removed the parental preference. The compact writer with all original evidence also omitted it. Distinct failure points can therefore produce the same delivered omission. We retain the original policy on the full panel.
+
 \label{app:rpe}
 
 \paragraph{Released learned gate.}

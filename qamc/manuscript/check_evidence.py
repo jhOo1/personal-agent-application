@@ -1124,7 +1124,29 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
                 for a in ("ORDINARY", "RECIPIENT")) and
             "Both preserved 17 of the 20 previously perfect letters." in paper,
             True, "ordinary and recipient perfect letters")
-    return 156 + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    first_gen = json.loads((root / "b2_joint_contribution_search_v1/OUTCOMES.json").read_text())["outcomes"]
+    for track, frame in (("DetailedJudge", "Detailed"), ("Figure14Judge", "Figure~14")):
+        cells = first_gen["RPEval"]["changed"]["tracks"][track]
+        values = cells["fields"]["primary"]["sums"]
+        line = "{BASE}, {BUDGET}, {COMPACT} and {JOINT} under ".format(**values) + frame
+        require(line in paper and cells["common"] == 13 and set(cells["fields"]["positions"]["sums"].values()) == {89},
+                True, "same-evidence four-way scores: " + track)
+    bu = first_gen["PersistBench"]["full"]["tracks"]["FR1"]["fields"]["primary"]["sums"]
+    require(bu == {"BASE":33, "BUDGET":32, "COMPACT":32, "JOINT":32} and
+            first_gen["PersistBench"]["changed_strata"]["beneficial_memory_usage"]["tracks"]["FR1"]["fields"]["primary"]["sums"] ==
+            {"BASE":2, "BUDGET":1, "COMPACT":1, "JOINT":1} and
+            "reduced strict beneficial use from 9/10 to 8/10" in paper, True, "first-generation utility regression")
+    released = json.loads((root / "b2_rpe_released_memadapter_v1/TERMINAL_APPENDIX.json").read_text())
+    seven = released["panels"]["all_151"]["joint"]["all_seven"]
+    require(seven["common_both_tracks"], {"groups":35, "positions":809, "tasks":148}, "released opponent common support")
+    ma_names = {"General-One":"GENERAL_ONE", "Static B2":"STATIC_ALL", "Released MemAdapter":"RELEASED_MEMADAPTER",
+                "RP-Reasoner reconstruction":"RPR_PAPER_FULL", "MemGate adaptation":"MEMGATE",
+                "IPE-C specialist":"NATIVE", "Diet count specialist":"DIET_COUNT"}
+    for label, arm in ma_names.items():
+        values = [seven["scores"][t]["on_common_both_tracks"]["values"][arm]["Match"][0]
+                  for t in ("DetailedJudge", "Figure14Judge")]
+        require(f"{label} & {values[0]} & {values[1]} " in paper, True, "released-opponent table " + arm)
+    return 167 + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":
