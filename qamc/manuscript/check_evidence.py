@@ -1078,7 +1078,21 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
             True, "recovered brief completeness")
     require(f"with misuse of {named['MR']}/{named['MR_denominator']} versus {unnamed['MR']}/{unnamed['MR_denominator']}" in paper,
             True, "recovered brief misuse")
-    return 143 + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    references = json.loads((root / "b2_direct_packet_v1/REFERENCE_GROUPS.json").read_text())
+    for name, phrase in (("RPR_PAPER_FULL", "RP reconstruction scored"), ("MEMGATE", "MemGate adaptation scored"),
+                         ("DIET_COUNT", "strongest development specialist scored")):
+        d, f = (references[name][track] for track in ("DetailedJudge", "Figure14Judge"))
+        require(f"{phrase} {d['reference']} and {f['reference']}" in paper and
+                d['positions'] == f['positions'] == 807, True, "same-panel " + name)
+    interventions = json.loads((root / "b2_withdrawal_actions_v1/OUTCOMES.json").read_text())["panels"]["withdrawn"]
+    arms = ("GENERAL_ONE", "ALL_OFF_ON_WITHDRAWAL", "REMOVE_SOURCE", "SOFTEN_SOURCE")
+    for track, phrase in (("DetailedJudge", "under Detailed"), ("Figure14Judge", "under Figure~14")):
+        part = interventions[track]
+        x, y, z, w = [part["scores"][arm]["primary"]["value"] for arm in arms]
+        require(f"{x}, {y}, {z} and {w} {phrase}" in paper and
+                (part["common_groups"], part["common"], part["common_positions"]) == (5, 6, 33),
+                True, "withdrawal " + track)
+    return 148 + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":

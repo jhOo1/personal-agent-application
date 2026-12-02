@@ -7,6 +7,8 @@ The manuscript keeps the three benchmarks on separate scoring protocols. Its tab
 | Evidence | Authoritative project report |
 |---|---|
 | Recipient-action briefs and exact writer fallbacks | [31-letter settlement](../implementation/reports/qamc_contextual_match_v2_20261112/b2_letter_delivery_frontier_v1/WRITING_READOUT.md) · [Matched role-heading ablation](../implementation/reports/qamc_contextual_match_v2_20261112/b2_letter_brief_recovery_v1/READOUT.md) · [Source-to-delivery examples](../implementation/reports/qamc_contextual_match_v2_20261112/b2_letter_delivery_frontier_v1/DELIVERY_CASES.md) |
+| Same-task external and specialized scores across 35 groups | [Matched reference counts](../implementation/reports/qamc_contextual_match_v2_20261112/b2_direct_packet_v1/REFERENCE_GROUPS.md) |
+| Whole-history closure versus source-specific changes on necessity withdrawals | [Six paired actions and full fallback denominator](../implementation/reports/qamc_contextual_match_v2_20261112/b2_withdrawal_actions_v1/READOUT.md) |
 | Joint RPEval answer-space bound and protected source-split rule search | [Archived frontier and four-fold evaluation](../implementation/reports/qamc_contextual_match_v2_20261112/b2_rpe_joint_frontier_v1/READOUT.md) |
 | Independent readings of final answers after changes to source selection | [Eight masked pairs and their disagreements](../implementation/reports/qamc_contextual_match_v2_20261112/b2_direct_packet_v1/REQUIRED_SOURCE_DELIVERY_READOUT.md) |
 | Joint capability proposals versus direct evidence selection | [216-task settlement and matched external references](../implementation/reports/qamc_contextual_match_v2_20261112/b2_direct_packet_v1/READOUT.md) |
