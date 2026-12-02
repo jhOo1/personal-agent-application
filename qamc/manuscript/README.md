@@ -6,6 +6,8 @@ The manuscript keeps the three benchmarks on separate scoring protocols. Its tab
 
 | Evidence | Authoritative project report |
 |---|---|
+| Joint RPEval answer-space bound and protected source-split rule search | [Archived frontier and four-fold evaluation](../implementation/reports/qamc_contextual_match_v2_20261112/b2_rpe_joint_frontier_v1/READOUT.md) |
+| Independent readings of final answers after changes to source selection | [Eight masked pairs and their disagreements](../implementation/reports/qamc_contextual_match_v2_20261112/b2_direct_packet_v1/REQUIRED_SOURCE_DELIVERY_READOUT.md) |
 | Identical task and route, different histories | [22 natural contrasts from 19 development groups](../implementation/reports/qamc_contextual_match_v2_20261112/b2_direct_packet_v1/SAME_ROUTE.md) |
 | Ordinary B2 against fixed content closure with the same writer | [216 development assignments](../implementation/reports/qamc_contextual_match_v2_20261112/b2_fixed_content_closure_v1/STRICT_READOUT.md) · [External methods](../implementation/reports/qamc_contextual_match_v2_20261112/b2_fixed_content_closure_v1/COMPARATORS.md) · [Same-question behavior](../implementation/reports/qamc_contextual_match_v2_20261112/b2_fixed_content_closure_v1/PARK_READOUT.md) |
 | Replanning from verified excerpts of the first draft | [Same-budget comparisons](../implementation/reports/qamc_contextual_match_v2_20261112/b2_execution_trace_replanning_v1/PRIMARY.md) · [Six blinded case readings](../implementation/reports/qamc_contextual_match_v2_20261112/b2_execution_trace_replanning_v1/BEHAVIOR.md) |

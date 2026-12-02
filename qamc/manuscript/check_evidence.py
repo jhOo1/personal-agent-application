@@ -1020,7 +1020,23 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     require(f"{family['eligible_families']} sets from {family['eligible_groups']} groups" in paper, True, "same-route history coverage")
     require(f"In {history['families_passing_both_exposure_conditions_on_every_A_C_version']} of {family['eligible_families']} sets" in paper, True, "same-route joint exposure")
     require(f"only {whole['perfect']} of {whole['tasks']} graded A-only or C-bearing answers" in paper, True, "exposure and final delivery")
-    return 126 + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    rpe_dir = root / "b2_rpe_joint_frontier_v1"
+    archive = json.loads((rpe_dir / "FRONTIER.json").read_text())["scope"]["all"]
+    require(f"{archive['common_tasks']} RPEval tasks with {archive['common_positions']} preference positions" in paper, True, "archive common intersection")
+    require([666, 664] in archive["both_template_oracle_frontier"] and "can attain 666 and 664" in paper, True, "joint achievable archive vector")
+    best = archive["method_totals"]["DIET_COUNT"]
+    require(f"specialist attained {best[0]} and {best[1]}" in paper, True, "best specialist archival score")
+    rules = json.loads((rpe_dir / "RULE_SEARCH.json").read_text())
+    new, old = (rules[s]["RPEval"] for s in ("out_of_fold", "matched_old_B2"))
+    require(f"{rules['tested_rules']} input-only rules" in paper and
+            f"yielded {new['Detailed']} and {new['Figure14']}" in paper and
+            f"compared with {old['Detailed']} and {old['Figure14']}" in paper, True, "source-split comparison")
+    readout = json.loads((root / "b2_direct_packet_v1/REQUIRED_SOURCE_AGREEMENT.json").read_text())
+    blind_counts = readout["aggregate"]["all"]
+    require(readout["masked_response_pairs"] == 8 and blind_counts["DIRECT/usable_delivery/agreed_yes"] ==
+            blind_counts["GENERAL_ONE/usable_delivery/agreed_yes"] == 8, True, "eight independently read delivery pairs")
+    require(blind_counts["DIRECT/satisfies_condition/agreed_no"] == 1 and "table-specific checks or customization" in paper, True, "scope execution failure")
+    return 132 + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":
