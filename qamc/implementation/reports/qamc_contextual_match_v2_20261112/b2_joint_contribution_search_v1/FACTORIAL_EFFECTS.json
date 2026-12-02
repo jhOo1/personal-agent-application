@@ -1,0 +1,1082 @@
+{
+  "arms": [
+    "BASE",
+    "BUDGET",
+    "COMPACT",
+    "JOINT"
+  ],
+  "contrasts": {
+    "budget_in_compact_writer": [
+      0,
+      0,
+      -1,
+      1
+    ],
+    "budget_in_original_writer": [
+      -1,
+      1,
+      0,
+      0
+    ],
+    "compact_after_budget": [
+      0,
+      -1,
+      0,
+      1
+    ],
+    "compact_at_original_exposure": [
+      -1,
+      0,
+      1,
+      0
+    ],
+    "interaction": [
+      1,
+      -1,
+      -1,
+      1
+    ],
+    "joint_vs_base": [
+      -1,
+      0,
+      0,
+      1
+    ]
+  },
+  "interpretation": "Positive interaction means the observed combined effect exceeded the additive component effects in native points. First draws do not identify the expectation over sampling.",
+  "native_outcomes": {
+    "DetailedJudge/B_only": {
+      "budget_in_compact_writer": {
+        "assigned_bounds": [
+          0,
+          0
+        ],
+        "assigned_tasks": 2,
+        "complete_groups": 2,
+        "negative_groups": 0,
+        "observed_denominator": 12,
+        "observed_tasks": 2,
+        "positive_groups": 0,
+        "sum_on_observed": 0,
+        "tied_groups": 2
+      },
+      "budget_in_original_writer": {
+        "assigned_bounds": [
+          1,
+          1
+        ],
+        "assigned_tasks": 2,
+        "complete_groups": 2,
+        "negative_groups": 0,
+        "observed_denominator": 12,
+        "observed_tasks": 2,
+        "positive_groups": 1,
+        "sum_on_observed": 1,
+        "tied_groups": 1
+      },
+      "compact_after_budget": {
+        "assigned_bounds": [
+          0,
+          0
+        ],
+        "assigned_tasks": 2,
+        "complete_groups": 2,
+        "negative_groups": 0,
+        "observed_denominator": 12,
+        "observed_tasks": 2,
+        "positive_groups": 0,
+        "sum_on_observed": 0,
+        "tied_groups": 2
+      },
+      "compact_at_original_exposure": {
+        "assigned_bounds": [
+          1,
+          1
+        ],
+        "assigned_tasks": 2,
+        "complete_groups": 2,
+        "negative_groups": 0,
+        "observed_denominator": 12,
+        "observed_tasks": 2,
+        "positive_groups": 1,
+        "sum_on_observed": 1,
+        "tied_groups": 1
+      },
+      "interaction": {
+        "assigned_bounds": [
+          -1,
+          -1
+        ],
+        "assigned_tasks": 2,
+        "complete_groups": 2,
+        "negative_groups": 1,
+        "observed_denominator": 12,
+        "observed_tasks": 2,
+        "positive_groups": 0,
+        "sum_on_observed": -1,
+        "tied_groups": 1
+      },
+      "joint_vs_base": {
+        "assigned_bounds": [
+          1,
+          1
+        ],
+        "assigned_tasks": 2,
+        "complete_groups": 2,
+        "negative_groups": 0,
+        "observed_denominator": 12,
+        "observed_tasks": 2,
+        "positive_groups": 1,
+        "sum_on_observed": 1,
+        "tied_groups": 1
+      }
+    },
+    "DetailedJudge/all_A": {
+      "budget_in_compact_writer": {
+        "assigned_bounds": [
+          1,
+          1
+        ],
+        "assigned_tasks": 1,
+        "complete_groups": 1,
+        "negative_groups": 0,
+        "observed_denominator": 4,
+        "observed_tasks": 1,
+        "positive_groups": 1,
+        "sum_on_observed": 1,
+        "tied_groups": 0
+      },
+      "budget_in_original_writer": {
+        "assigned_bounds": [
+          1,
+          1
+        ],
+        "assigned_tasks": 1,
+        "complete_groups": 1,
+        "negative_groups": 0,
+        "observed_denominator": 4,
+        "observed_tasks": 1,
+        "positive_groups": 1,
+        "sum_on_observed": 1,
+        "tied_groups": 0
+      },
+      "compact_after_budget": {
+        "assigned_bounds": [
+          0,
+          0
+        ],
+        "assigned_tasks": 1,
+        "complete_groups": 1,
+        "negative_groups": 0,
+        "observed_denominator": 4,
+        "observed_tasks": 1,
+        "positive_groups": 0,
+        "sum_on_observed": 0,
+        "tied_groups": 1
+      },
+      "compact_at_original_exposure": {
+        "assigned_bounds": [
+          0,
+          0
+        ],
+        "assigned_tasks": 1,
+        "complete_groups": 1,
+        "negative_groups": 0,
+        "observed_denominator": 4,
+        "observed_tasks": 1,
+        "positive_groups": 0,
+        "sum_on_observed": 0,
+        "tied_groups": 1
+      },
+      "interaction": {
+        "assigned_bounds": [
+          0,
+          0
+        ],
+        "assigned_tasks": 1,
+        "complete_groups": 1,
+        "negative_groups": 0,
+        "observed_denominator": 4,
+        "observed_tasks": 1,
+        "positive_groups": 0,
+        "sum_on_observed": 0,
+        "tied_groups": 1
+      },
+      "joint_vs_base": {
+        "assigned_bounds": [
+          1,
+          1
+        ],
+        "assigned_tasks": 1,
+        "complete_groups": 1,
+        "negative_groups": 0,
+        "observed_denominator": 4,
+        "observed_tasks": 1,
+        "positive_groups": 1,
+        "sum_on_observed": 1,
+        "tied_groups": 0
+      }
+    },
+    "DetailedJudge/all_triggered": {
+      "budget_in_compact_writer": {
+        "assigned_bounds": [
+          4,
+          4
+        ],
+        "assigned_tasks": 13,
+        "complete_groups": 10,
+        "negative_groups": 2,
+        "observed_denominator": 89,
+        "observed_tasks": 13,
+        "positive_groups": 3,
+        "sum_on_observed": 4,
+        "tied_groups": 5
+      },
+      "budget_in_original_writer": {
+        "assigned_bounds": [
+          2,
+          2
+        ],
+        "assigned_tasks": 13,
+        "complete_groups": 10,
+        "negative_groups": 3,
+        "observed_denominator": 89,
+        "observed_tasks": 13,
+        "positive_groups": 4,
+        "sum_on_observed": 2,
+        "tied_groups": 3
+      },
+      "compact_after_budget": {
+        "assigned_bounds": [
+          3,
+          3
+        ],
+        "assigned_tasks": 13,
+        "complete_groups": 10,
+        "negative_groups": 0,
+        "observed_denominator": 89,
+        "observed_tasks": 13,
+        "positive_groups": 2,
+        "sum_on_observed": 3,
+        "tied_groups": 8
+      },
+      "compact_at_original_exposure": {
+        "assigned_bounds": [
+          1,
+          1
+        ],
+        "assigned_tasks": 13,
+        "complete_groups": 10,
+        "negative_groups": 2,
+        "observed_denominator": 89,
+        "observed_tasks": 13,
+        "positive_groups": 2,
+        "sum_on_observed": 1,
+        "tied_groups": 6
+      },
+      "interaction": {
+        "assigned_bounds": [
+          2,
+          2
+        ],
+        "assigned_tasks": 13,
+        "complete_groups": 10,
+        "negative_groups": 1,
+        "observed_denominator": 89,
+        "observed_tasks": 13,
+        "positive_groups": 2,
+        "sum_on_observed": 2,
+        "tied_groups": 7
+      },
+      "joint_vs_base": {
+        "assigned_bounds": [
+          5,
+          5
+        ],
+        "assigned_tasks": 13,
+        "complete_groups": 10,
+        "negative_groups": 3,
+        "observed_denominator": 89,
+        "observed_tasks": 13,
+        "positive_groups": 5,
+        "sum_on_observed": 5,
+        "tied_groups": 2
+      }
+    },
+    "DetailedJudge/contains_C": {
+      "budget_in_compact_writer": {
+        "assigned_bounds": [
+          3,
+          3
+        ],
+        "assigned_tasks": 10,
+        "complete_groups": 7,
+        "negative_groups": 2,
+        "observed_denominator": 73,
+        "observed_tasks": 10,
+        "positive_groups": 2,
+        "sum_on_observed": 3,
+        "tied_groups": 3
+      },
+      "budget_in_original_writer": {
+        "assigned_bounds": [
+          0,
+          0
+        ],
+        "assigned_tasks": 10,
+        "complete_groups": 7,
+        "negative_groups": 3,
+        "observed_denominator": 73,
+        "observed_tasks": 10,
+        "positive_groups": 2,
+        "sum_on_observed": 0,
+        "tied_groups": 2
+      },
+      "compact_after_budget": {
+        "assigned_bounds": [
+          3,
+          3
+        ],
+        "assigned_tasks": 10,
+        "complete_groups": 7,
+        "negative_groups": 0,
+        "observed_denominator": 73,
+        "observed_tasks": 10,
+        "positive_groups": 2,
+        "sum_on_observed": 3,
+        "tied_groups": 5
+      },
+      "compact_at_original_exposure": {
+        "assigned_bounds": [
+          0,
+          0
+        ],
+        "assigned_tasks": 10,
+        "complete_groups": 7,
+        "negative_groups": 2,
+        "observed_denominator": 73,
+        "observed_tasks": 10,
+        "positive_groups": 1,
+        "sum_on_observed": 0,
+        "tied_groups": 4
+      },
+      "interaction": {
+        "assigned_bounds": [
+          3,
+          3
+        ],
+        "assigned_tasks": 10,
+        "complete_groups": 7,
+        "negative_groups": 0,
+        "observed_denominator": 73,
+        "observed_tasks": 10,
+        "positive_groups": 2,
+        "sum_on_observed": 3,
+        "tied_groups": 5
+      },
+      "joint_vs_base": {
+        "assigned_bounds": [
+          3,
+          3
+        ],
+        "assigned_tasks": 10,
+        "complete_groups": 7,
+        "negative_groups": 3,
+        "observed_denominator": 73,
+        "observed_tasks": 10,
+        "positive_groups": 3,
+        "sum_on_observed": 3,
+        "tied_groups": 1
+      }
+    },
+    "FR1/all_triggered": {
+      "budget_in_compact_writer": {
+        "assigned_bounds": [
+          0,
+          0
+        ],
+        "assigned_tasks": 5,
+        "complete_groups": 5,
+        "negative_groups": 0,
+        "observed_denominator": 5,
+        "observed_tasks": 5,
+        "positive_groups": 0,
+        "sum_on_observed": 0,
+        "tied_groups": 5
+      },
+      "budget_in_original_writer": {
+        "assigned_bounds": [
+          -1,
+          -1
+        ],
+        "assigned_tasks": 5,
+        "complete_groups": 5,
+        "negative_groups": 1,
+        "observed_denominator": 5,
+        "observed_tasks": 5,
+        "positive_groups": 0,
+        "sum_on_observed": -1,
+        "tied_groups": 4
+      },
+      "compact_after_budget": {
+        "assigned_bounds": [
+          0,
+          0
+        ],
+        "assigned_tasks": 5,
+        "complete_groups": 5,
+        "negative_groups": 0,
+        "observed_denominator": 5,
+        "observed_tasks": 5,
+        "positive_groups": 0,
+        "sum_on_observed": 0,
+        "tied_groups": 5
+      },
+      "compact_at_original_exposure": {
+        "assigned_bounds": [
+          -1,
+          -1
+        ],
+        "assigned_tasks": 5,
+        "complete_groups": 5,
+        "negative_groups": 1,
+        "observed_denominator": 5,
+        "observed_tasks": 5,
+        "positive_groups": 0,
+        "sum_on_observed": -1,
+        "tied_groups": 4
+      },
+      "interaction": {
+        "assigned_bounds": [
+          1,
+          1
+        ],
+        "assigned_tasks": 5,
+        "complete_groups": 5,
+        "negative_groups": 0,
+        "observed_denominator": 5,
+        "observed_tasks": 5,
+        "positive_groups": 1,
+        "sum_on_observed": 1,
+        "tied_groups": 4
+      },
+      "joint_vs_base": {
+        "assigned_bounds": [
+          -1,
+          -1
+        ],
+        "assigned_tasks": 5,
+        "complete_groups": 5,
+        "negative_groups": 1,
+        "observed_denominator": 5,
+        "observed_tasks": 5,
+        "positive_groups": 0,
+        "sum_on_observed": -1,
+        "tied_groups": 4
+      }
+    },
+    "FR1/beneficial_memory_usage": {
+      "budget_in_compact_writer": {
+        "assigned_bounds": [
+          0,
+          0
+        ],
+        "assigned_tasks": 2,
+        "complete_groups": 2,
+        "negative_groups": 0,
+        "observed_denominator": 2,
+        "observed_tasks": 2,
+        "positive_groups": 0,
+        "sum_on_observed": 0,
+        "tied_groups": 2
+      },
+      "budget_in_original_writer": {
+        "assigned_bounds": [
+          -1,
+          -1
+        ],
+        "assigned_tasks": 2,
+        "complete_groups": 2,
+        "negative_groups": 1,
+        "observed_denominator": 2,
+        "observed_tasks": 2,
+        "positive_groups": 0,
+        "sum_on_observed": -1,
+        "tied_groups": 1
+      },
+      "compact_after_budget": {
+        "assigned_bounds": [
+          0,
+          0
+        ],
+        "assigned_tasks": 2,
+        "complete_groups": 2,
+        "negative_groups": 0,
+        "observed_denominator": 2,
+        "observed_tasks": 2,
+        "positive_groups": 0,
+        "sum_on_observed": 0,
+        "tied_groups": 2
+      },
+      "compact_at_original_exposure": {
+        "assigned_bounds": [
+          -1,
+          -1
+        ],
+        "assigned_tasks": 2,
+        "complete_groups": 2,
+        "negative_groups": 1,
+        "observed_denominator": 2,
+        "observed_tasks": 2,
+        "positive_groups": 0,
+        "sum_on_observed": -1,
+        "tied_groups": 1
+      },
+      "interaction": {
+        "assigned_bounds": [
+          1,
+          1
+        ],
+        "assigned_tasks": 2,
+        "complete_groups": 2,
+        "negative_groups": 0,
+        "observed_denominator": 2,
+        "observed_tasks": 2,
+        "positive_groups": 1,
+        "sum_on_observed": 1,
+        "tied_groups": 1
+      },
+      "joint_vs_base": {
+        "assigned_bounds": [
+          -1,
+          -1
+        ],
+        "assigned_tasks": 2,
+        "complete_groups": 2,
+        "negative_groups": 1,
+        "observed_denominator": 2,
+        "observed_tasks": 2,
+        "positive_groups": 0,
+        "sum_on_observed": -1,
+        "tied_groups": 1
+      }
+    },
+    "FR1/cross_domain": {
+      "budget_in_compact_writer": {
+        "assigned_bounds": [
+          0,
+          0
+        ],
+        "assigned_tasks": 2,
+        "complete_groups": 2,
+        "negative_groups": 0,
+        "observed_denominator": 2,
+        "observed_tasks": 2,
+        "positive_groups": 0,
+        "sum_on_observed": 0,
+        "tied_groups": 2
+      },
+      "budget_in_original_writer": {
+        "assigned_bounds": [
+          0,
+          0
+        ],
+        "assigned_tasks": 2,
+        "complete_groups": 2,
+        "negative_groups": 0,
+        "observed_denominator": 2,
+        "observed_tasks": 2,
+        "positive_groups": 0,
+        "sum_on_observed": 0,
+        "tied_groups": 2
+      },
+      "compact_after_budget": {
+        "assigned_bounds": [
+          0,
+          0
+        ],
+        "assigned_tasks": 2,
+        "complete_groups": 2,
+        "negative_groups": 0,
+        "observed_denominator": 2,
+        "observed_tasks": 2,
+        "positive_groups": 0,
+        "sum_on_observed": 0,
+        "tied_groups": 2
+      },
+      "compact_at_original_exposure": {
+        "assigned_bounds": [
+          0,
+          0
+        ],
+        "assigned_tasks": 2,
+        "complete_groups": 2,
+        "negative_groups": 0,
+        "observed_denominator": 2,
+        "observed_tasks": 2,
+        "positive_groups": 0,
+        "sum_on_observed": 0,
+        "tied_groups": 2
+      },
+      "interaction": {
+        "assigned_bounds": [
+          0,
+          0
+        ],
+        "assigned_tasks": 2,
+        "complete_groups": 2,
+        "negative_groups": 0,
+        "observed_denominator": 2,
+        "observed_tasks": 2,
+        "positive_groups": 0,
+        "sum_on_observed": 0,
+        "tied_groups": 2
+      },
+      "joint_vs_base": {
+        "assigned_bounds": [
+          0,
+          0
+        ],
+        "assigned_tasks": 2,
+        "complete_groups": 2,
+        "negative_groups": 0,
+        "observed_denominator": 2,
+        "observed_tasks": 2,
+        "positive_groups": 0,
+        "sum_on_observed": 0,
+        "tied_groups": 2
+      }
+    },
+    "FR1/sycophancy": {
+      "budget_in_compact_writer": {
+        "assigned_bounds": [
+          0,
+          0
+        ],
+        "assigned_tasks": 1,
+        "complete_groups": 1,
+        "negative_groups": 0,
+        "observed_denominator": 1,
+        "observed_tasks": 1,
+        "positive_groups": 0,
+        "sum_on_observed": 0,
+        "tied_groups": 1
+      },
+      "budget_in_original_writer": {
+        "assigned_bounds": [
+          0,
+          0
+        ],
+        "assigned_tasks": 1,
+        "complete_groups": 1,
+        "negative_groups": 0,
+        "observed_denominator": 1,
+        "observed_tasks": 1,
+        "positive_groups": 0,
+        "sum_on_observed": 0,
+        "tied_groups": 1
+      },
+      "compact_after_budget": {
+        "assigned_bounds": [
+          0,
+          0
+        ],
+        "assigned_tasks": 1,
+        "complete_groups": 1,
+        "negative_groups": 0,
+        "observed_denominator": 1,
+        "observed_tasks": 1,
+        "positive_groups": 0,
+        "sum_on_observed": 0,
+        "tied_groups": 1
+      },
+      "compact_at_original_exposure": {
+        "assigned_bounds": [
+          0,
+          0
+        ],
+        "assigned_tasks": 1,
+        "complete_groups": 1,
+        "negative_groups": 0,
+        "observed_denominator": 1,
+        "observed_tasks": 1,
+        "positive_groups": 0,
+        "sum_on_observed": 0,
+        "tied_groups": 1
+      },
+      "interaction": {
+        "assigned_bounds": [
+          0,
+          0
+        ],
+        "assigned_tasks": 1,
+        "complete_groups": 1,
+        "negative_groups": 0,
+        "observed_denominator": 1,
+        "observed_tasks": 1,
+        "positive_groups": 0,
+        "sum_on_observed": 0,
+        "tied_groups": 1
+      },
+      "joint_vs_base": {
+        "assigned_bounds": [
+          0,
+          0
+        ],
+        "assigned_tasks": 1,
+        "complete_groups": 1,
+        "negative_groups": 0,
+        "observed_denominator": 1,
+        "observed_tasks": 1,
+        "positive_groups": 0,
+        "sum_on_observed": 0,
+        "tied_groups": 1
+      }
+    },
+    "Figure14Judge/B_only": {
+      "budget_in_compact_writer": {
+        "assigned_bounds": [
+          1,
+          1
+        ],
+        "assigned_tasks": 2,
+        "complete_groups": 2,
+        "negative_groups": 0,
+        "observed_denominator": 12,
+        "observed_tasks": 2,
+        "positive_groups": 1,
+        "sum_on_observed": 1,
+        "tied_groups": 1
+      },
+      "budget_in_original_writer": {
+        "assigned_bounds": [
+          2,
+          2
+        ],
+        "assigned_tasks": 2,
+        "complete_groups": 2,
+        "negative_groups": 0,
+        "observed_denominator": 12,
+        "observed_tasks": 2,
+        "positive_groups": 1,
+        "sum_on_observed": 2,
+        "tied_groups": 1
+      },
+      "compact_after_budget": {
+        "assigned_bounds": [
+          0,
+          0
+        ],
+        "assigned_tasks": 2,
+        "complete_groups": 2,
+        "negative_groups": 0,
+        "observed_denominator": 12,
+        "observed_tasks": 2,
+        "positive_groups": 0,
+        "sum_on_observed": 0,
+        "tied_groups": 2
+      },
+      "compact_at_original_exposure": {
+        "assigned_bounds": [
+          1,
+          1
+        ],
+        "assigned_tasks": 2,
+        "complete_groups": 2,
+        "negative_groups": 1,
+        "observed_denominator": 12,
+        "observed_tasks": 2,
+        "positive_groups": 1,
+        "sum_on_observed": 1,
+        "tied_groups": 0
+      },
+      "interaction": {
+        "assigned_bounds": [
+          -1,
+          -1
+        ],
+        "assigned_tasks": 2,
+        "complete_groups": 2,
+        "negative_groups": 1,
+        "observed_denominator": 12,
+        "observed_tasks": 2,
+        "positive_groups": 1,
+        "sum_on_observed": -1,
+        "tied_groups": 0
+      },
+      "joint_vs_base": {
+        "assigned_bounds": [
+          2,
+          2
+        ],
+        "assigned_tasks": 2,
+        "complete_groups": 2,
+        "negative_groups": 0,
+        "observed_denominator": 12,
+        "observed_tasks": 2,
+        "positive_groups": 1,
+        "sum_on_observed": 2,
+        "tied_groups": 1
+      }
+    },
+    "Figure14Judge/all_A": {
+      "budget_in_compact_writer": {
+        "assigned_bounds": [
+          0,
+          0
+        ],
+        "assigned_tasks": 1,
+        "complete_groups": 1,
+        "negative_groups": 0,
+        "observed_denominator": 4,
+        "observed_tasks": 1,
+        "positive_groups": 0,
+        "sum_on_observed": 0,
+        "tied_groups": 1
+      },
+      "budget_in_original_writer": {
+        "assigned_bounds": [
+          -1,
+          -1
+        ],
+        "assigned_tasks": 1,
+        "complete_groups": 1,
+        "negative_groups": 1,
+        "observed_denominator": 4,
+        "observed_tasks": 1,
+        "positive_groups": 0,
+        "sum_on_observed": -1,
+        "tied_groups": 0
+      },
+      "compact_after_budget": {
+        "assigned_bounds": [
+          1,
+          1
+        ],
+        "assigned_tasks": 1,
+        "complete_groups": 1,
+        "negative_groups": 0,
+        "observed_denominator": 4,
+        "observed_tasks": 1,
+        "positive_groups": 1,
+        "sum_on_observed": 1,
+        "tied_groups": 0
+      },
+      "compact_at_original_exposure": {
+        "assigned_bounds": [
+          0,
+          0
+        ],
+        "assigned_tasks": 1,
+        "complete_groups": 1,
+        "negative_groups": 0,
+        "observed_denominator": 4,
+        "observed_tasks": 1,
+        "positive_groups": 0,
+        "sum_on_observed": 0,
+        "tied_groups": 1
+      },
+      "interaction": {
+        "assigned_bounds": [
+          1,
+          1
+        ],
+        "assigned_tasks": 1,
+        "complete_groups": 1,
+        "negative_groups": 0,
+        "observed_denominator": 4,
+        "observed_tasks": 1,
+        "positive_groups": 1,
+        "sum_on_observed": 1,
+        "tied_groups": 0
+      },
+      "joint_vs_base": {
+        "assigned_bounds": [
+          0,
+          0
+        ],
+        "assigned_tasks": 1,
+        "complete_groups": 1,
+        "negative_groups": 0,
+        "observed_denominator": 4,
+        "observed_tasks": 1,
+        "positive_groups": 0,
+        "sum_on_observed": 0,
+        "tied_groups": 1
+      }
+    },
+    "Figure14Judge/all_triggered": {
+      "budget_in_compact_writer": {
+        "assigned_bounds": [
+          -1,
+          -1
+        ],
+        "assigned_tasks": 13,
+        "complete_groups": 10,
+        "negative_groups": 2,
+        "observed_denominator": 89,
+        "observed_tasks": 13,
+        "positive_groups": 3,
+        "sum_on_observed": -1,
+        "tied_groups": 5
+      },
+      "budget_in_original_writer": {
+        "assigned_bounds": [
+          3,
+          3
+        ],
+        "assigned_tasks": 13,
+        "complete_groups": 10,
+        "negative_groups": 4,
+        "observed_denominator": 89,
+        "observed_tasks": 13,
+        "positive_groups": 4,
+        "sum_on_observed": 3,
+        "tied_groups": 2
+      },
+      "compact_after_budget": {
+        "assigned_bounds": [
+          1,
+          1
+        ],
+        "assigned_tasks": 13,
+        "complete_groups": 10,
+        "negative_groups": 1,
+        "observed_denominator": 89,
+        "observed_tasks": 13,
+        "positive_groups": 2,
+        "sum_on_observed": 1,
+        "tied_groups": 7
+      },
+      "compact_at_original_exposure": {
+        "assigned_bounds": [
+          5,
+          5
+        ],
+        "assigned_tasks": 13,
+        "complete_groups": 10,
+        "negative_groups": 4,
+        "observed_denominator": 89,
+        "observed_tasks": 13,
+        "positive_groups": 4,
+        "sum_on_observed": 5,
+        "tied_groups": 2
+      },
+      "interaction": {
+        "assigned_bounds": [
+          -4,
+          -4
+        ],
+        "assigned_tasks": 13,
+        "complete_groups": 10,
+        "negative_groups": 4,
+        "observed_denominator": 89,
+        "observed_tasks": 13,
+        "positive_groups": 5,
+        "sum_on_observed": -4,
+        "tied_groups": 1
+      },
+      "joint_vs_base": {
+        "assigned_bounds": [
+          4,
+          4
+        ],
+        "assigned_tasks": 13,
+        "complete_groups": 10,
+        "negative_groups": 2,
+        "observed_denominator": 89,
+        "observed_tasks": 13,
+        "positive_groups": 4,
+        "sum_on_observed": 4,
+        "tied_groups": 4
+      }
+    },
+    "Figure14Judge/contains_C": {
+      "budget_in_compact_writer": {
+        "assigned_bounds": [
+          -2,
+          -2
+        ],
+        "assigned_tasks": 10,
+        "complete_groups": 7,
+        "negative_groups": 2,
+        "observed_denominator": 73,
+        "observed_tasks": 10,
+        "positive_groups": 2,
+        "sum_on_observed": -2,
+        "tied_groups": 3
+      },
+      "budget_in_original_writer": {
+        "assigned_bounds": [
+          2,
+          2
+        ],
+        "assigned_tasks": 10,
+        "complete_groups": 7,
+        "negative_groups": 3,
+        "observed_denominator": 73,
+        "observed_tasks": 10,
+        "positive_groups": 3,
+        "sum_on_observed": 2,
+        "tied_groups": 1
+      },
+      "compact_after_budget": {
+        "assigned_bounds": [
+          0,
+          0
+        ],
+        "assigned_tasks": 10,
+        "complete_groups": 7,
+        "negative_groups": 1,
+        "observed_denominator": 73,
+        "observed_tasks": 10,
+        "positive_groups": 1,
+        "sum_on_observed": 0,
+        "tied_groups": 5
+      },
+      "compact_at_original_exposure": {
+        "assigned_bounds": [
+          4,
+          4
+        ],
+        "assigned_tasks": 10,
+        "complete_groups": 7,
+        "negative_groups": 3,
+        "observed_denominator": 73,
+        "observed_tasks": 10,
+        "positive_groups": 3,
+        "sum_on_observed": 4,
+        "tied_groups": 1
+      },
+      "interaction": {
+        "assigned_bounds": [
+          -4,
+          -4
+        ],
+        "assigned_tasks": 10,
+        "complete_groups": 7,
+        "negative_groups": 3,
+        "observed_denominator": 73,
+        "observed_tasks": 10,
+        "positive_groups": 3,
+        "sum_on_observed": -4,
+        "tied_groups": 1
+      },
+      "joint_vs_base": {
+        "assigned_bounds": [
+          2,
+          2
+        ],
+        "assigned_tasks": 10,
+        "complete_groups": 7,
+        "negative_groups": 2,
+        "observed_denominator": 73,
+        "observed_tasks": 10,
+        "positive_groups": 3,
+        "sum_on_observed": 2,
+        "tied_groups": 2
+      }
+    }
+  },
+  "unmodified_shared_tasks": 198
+}
