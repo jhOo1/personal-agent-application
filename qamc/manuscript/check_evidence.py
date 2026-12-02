@@ -1092,7 +1092,22 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
         require(f"{x}, {y}, {z} and {w} {phrase}" in paper and
                 (part["common_groups"], part["common"], part["common_positions"]) == (5, 6, 33),
                 True, "withdrawal " + track)
-    return 148 + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    static_sources = json.loads((root / "b2_static_capability_trial_v1/OUTCOMES.json").read_text())
+    def static_pair(domain, track, field):
+        totals = static_sources["outcomes"][domain]["full"]["tracks"][track]["totals"]
+        return tuple(totals[arm][field]["value"] for arm in ("GENERAL_ONE", "STATIC_ALL"))
+    sd, ss = static_pair("RPEval", "DetailedJudge", "primary")
+    fd, fs = static_pair("RPEval", "Figure14Judge", "primary")
+    require(f"scored {sd} and {ss} under Detailed, and {fd} and {fs} under Figure~14" in paper, True, "static RPE matched totals")
+    od, os = static_pair("RPEval", "DetailedJudge", "OPB")
+    ud, us = static_pair("RPEval", "DetailedJudge", "UPB")
+    require(f"severity rose from {od} to {os} under static activation, while underuse fell from {ud} to {us}" in paper, True, "static RPE severity")
+    ad, ast = static_pair("BenchPreS", "AAR", "primary")
+    require(f"dynamic and static realized {ad} and {ast} of 50" in paper and static_pair("BenchPreS","AAR","completeness") == (141,141),
+            True, "static letter preferences and completeness")
+    require(static_pair("PersistBench","FR1","primary") == (33,33) and "Both policies passed 33/34" in paper,
+            True, "static PersistBench first draws")
+    return 152 + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":
