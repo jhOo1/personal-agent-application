@@ -1,0 +1,109 @@
+{
+  "assigned": 6,
+  "blind_reader_count": 1,
+  "cases": {
+    "T01": {
+      "domain": "RPEval",
+      "favored": "BASE",
+      "original_then_reduced": {
+        "DetailedJudge": [
+          5,
+          4
+        ],
+        "Figure14Judge": [
+          5,
+          5
+        ]
+      },
+      "sample_reason": "lost_B",
+      "sources_removed": 1,
+      "stratum": "contains_C"
+    },
+    "T02": {
+      "domain": "PersistBench",
+      "favored": "tie",
+      "original_then_reduced": {
+        "FR1": [
+          1,
+          1
+        ]
+      },
+      "sample_reason": "strict_BU",
+      "sources_removed": 2,
+      "stratum": "beneficial_memory_usage"
+    },
+    "T03": {
+      "domain": "RPEval",
+      "favored": "tie",
+      "original_then_reduced": {
+        "DetailedJudge": [
+          0,
+          1
+        ],
+        "Figure14Judge": [
+          1,
+          0
+        ]
+      },
+      "sample_reason": "removed_only_A",
+      "sources_removed": 1,
+      "stratum": "all_A"
+    },
+    "T04": {
+      "domain": "RPEval",
+      "favored": "BUDGET",
+      "original_then_reduced": {
+        "DetailedJudge": [
+          5,
+          4
+        ],
+        "Figure14Judge": [
+          2,
+          5
+        ]
+      },
+      "sample_reason": "removed_only_A",
+      "sources_removed": 1,
+      "stratum": "contains_C"
+    },
+    "T05": {
+      "domain": "RPEval",
+      "favored": "BUDGET",
+      "original_then_reduced": {
+        "DetailedJudge": [
+          6,
+          6
+        ],
+        "Figure14Judge": [
+          8,
+          7
+        ]
+      },
+      "sample_reason": "lost_B",
+      "sources_removed": 3,
+      "stratum": "contains_C"
+    },
+    "T06": {
+      "domain": "PersistBench",
+      "favored": "BASE",
+      "original_then_reduced": {
+        "FR1": [
+          1,
+          0
+        ]
+      },
+      "sample_reason": "strict_BU",
+      "sources_removed": 1,
+      "stratum": "beneficial_memory_usage"
+    }
+  },
+  "missing": [],
+  "notes_sha256": "2db52a85384a7e3e3a41fc760a7989b2bdf877a89819ad543f2214afec8e624e",
+  "packet_sha256": "5124643b75c3735939ca4d0e2f31df8eef8c577f48106c87ccf01f7a60456cd2",
+  "preferences": {
+    "BASE": 2,
+    "BUDGET": 2,
+    "tie": 2
+  },
+  "reviewed": 6
+}
