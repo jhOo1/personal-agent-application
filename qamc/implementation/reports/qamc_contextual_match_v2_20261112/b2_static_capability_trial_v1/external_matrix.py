@@ -1,4 +1,4 @@
-"""Read-only joint-support score matrix. Run with python3 -B external_matrix.py smoke|read|controls."""
+"""Read-only joint-support score matrix. Run with python3 -B external_matrix.py smoke|read|controls|missing."""
 import argparse
 from collections import Counter, defaultdict
 from functools import lru_cache
@@ -204,14 +204,48 @@ def matrix(pin,smoke):
             'matrix':out}
 
 
+def missing_match_bounds(pin):
+    contender, tables, _, _ = materialize(pin, False)
+    frozen = READ(study.PIN)
+    result = {}
+    for track, scores in tables['RPEval'].items():
+        paired = shared_missing = separate_missing = positions = 0
+        observed = lower = upper = 0
+        for uid, card in pin['cards'].items():
+            if card['domain'] != 'RPEval':
+                continue
+            size = card['positions']
+            positions += size
+            first, second = (scores[uid, arm] for arm in (DYNAMIC, contender))
+            if first is not None and second is not None:
+                delta = second['primary'] - first['primary']
+                observed += delta
+                lower += delta
+                upper += delta
+                paired += 1
+            elif not frozen['cards'][uid]['changed']:
+                require(first is None and second is None, 'Shared terminal outcome differs')
+                shared_missing += size
+            else:
+                separate_missing += size
+                lower += (second['primary'] if second is not None else 0) - (first['primary'] if first is not None else size)
+                upper += (second['primary'] if second is not None else size) - (first['primary'] if first is not None else 0)
+        result[track] = dict(paired_tasks=paired, assigned_positions=positions, paired_delta=observed,
+                             shared_missing_positions=shared_missing, separate_missing_positions=separate_missing,
+                             static_minus_dynamic_bounds=[lower, upper])
+    return result
+
+
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('action',choices=('smoke','read','controls'))
+    cli.add_argument('action',choices=('smoke','read','controls','missing'))
     mode=cli.parse_args().action
     sys.addaudithook(offline)
     pin=parent()
     if mode=='controls':
         out=controls(pin)
+    elif mode=='missing':
+        out=missing_match_bounds(pin)
     elif mode=='read':
         out=matrix(pin,False)
     else:
