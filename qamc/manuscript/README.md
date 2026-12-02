@@ -2,6 +2,8 @@
 
 The [working PDF](paper.pdf) uses the official ACL style in preprint mode. The author field is a working-draft placeholder. [Editable source](paper.tex) · [References](references.bib)
 
+The opening comparison uses the [148-task matched external evaluation](../implementation/reports/qamc_contextual_match_v2_20261112/b2_rpe_released_memadapter_v1/READOUT.md). The family-trip example in Methods traces three real variants of the same request against their original writer inputs and [both grading templates](../implementation/reports/qamc_contextual_match_v2_20261112/b2_cross_admission_eligibility_v1/BENEFICIARY_SCOPE_AUDIT.md).
+
 The manuscript keeps the three benchmarks on separate scoring protocols. Its tables are from matched development comparisons. The completed PersistBench repeat-deployment result uses the project grader. Author-protocol scoring of QAMC answers remains pending. We separately regraded external answers with released Kimi ratings. No unfinished experiment contributes a result to this draft.
 
 | Evidence | Authoritative project report |
