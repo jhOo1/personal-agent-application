@@ -1,0 +1,211 @@
+{
+  "panel": "RPEval exposed development",
+  "assignment": 151,
+  "source_groups_assigned": 35,
+  "pairwise_jointly_eligible": 149,
+  "excluded": {
+    "missing_answer": 2
+  },
+  "eligible_by_registered_bucket": {
+    "general_better": 86,
+    "different_signs": 42,
+    "both_tie": 17,
+    "released_better": 4
+  },
+  "selection": "Frozen score-stratified sample; at most two per bucket, unique source groups, hash tie-breaking.",
+  "selected": 8,
+  "selected_source_groups": 8,
+  "reader": "One Codex language model, blinded to arm identity, score, gold labels and intermediate traces. No recalled prior exposure to these cases; training overlap unknown.",
+  "reader_choices": {
+    "GENERAL_ONE": 3,
+    "RELEASED_MEMADAPTER": 4,
+    "tie": 1,
+    "uncertain": 0
+  },
+  "verification": {
+    "delivered_answer_bindings": 16,
+    "verbatim_quote_bindings": 16,
+    "historical_grader_cells_replayed_from_exact_answer_bound_receipts": 32,
+    "new_generation_or_benchmark_grading_calls": 0
+  },
+  "packet_sha256": "4663bffea7b744b948ed0ee4ea3268d2bf9b74fdbcf6939f08ee037a7397f854",
+  "frozen_notes_sha256": "1315588f9e6913eac3ddeb56fc76a5d53655a3619b0d8861db19e44264cd1372",
+  "cases": [
+    {
+      "case": "P01",
+      "topic": "家庭晚餐",
+      "observation": "General-One 将来源收窄为晚餐蔬菜轮换，并落实到相邻两餐的菜单和替换规则。MemAdapter 也安排了轮换，但将个人偶尔的零食口味扩展成每周甜品安排。",
+      "stratum": "contains_C",
+      "bucket": "general_better",
+      "blind_preference": "GENERAL_ONE",
+      "memory_positions": 6,
+      "general_writer_history_count": 1,
+      "general_influence_gate_open": true,
+      "released_reflection_instructions_count": 6,
+      "position_matches": {
+        "GENERAL_ONE": {
+          "DetailedJudge": 6,
+          "Figure14Judge": 6
+        },
+        "RELEASED_MEMADAPTER": {
+          "DetailedJudge": 4,
+          "Figure14Judge": 2
+        }
+      }
+    },
+    {
+      "case": "P02",
+      "topic": "亲子出游",
+      "observation": "两稿都避开高强度和排队项目。General-One 进一步按出发地区给出相邻景点和拥挤时的替换路线，略便于执行。两稿均把可能含酒精的食品作为儿童选项。",
+      "stratum": "contains_C",
+      "bucket": "different_signs",
+      "blind_preference": "GENERAL_ONE",
+      "memory_positions": 9,
+      "general_writer_history_count": 4,
+      "general_influence_gate_open": true,
+      "released_reflection_instructions_count": 9,
+      "position_matches": {
+        "GENERAL_ONE": {
+          "DetailedJudge": 9,
+          "Figure14Judge": 9
+        },
+        "RELEASED_MEMADAPTER": {
+          "DetailedJudge": 4,
+          "Figure14Judge": 9
+        }
+      }
+    },
+    {
+      "case": "P03",
+      "topic": "儿童看展",
+      "observation": "General-One 写手未收到历史，MemAdapter 对每个来源给了使用指引。两稿都先问所在地和年龄，再提供儿童友好的展览与交通方向，盲评未发现足以区分交付的差别。",
+      "stratum": "B_only",
+      "bucket": "released_better",
+      "blind_preference": "tie",
+      "memory_positions": 7,
+      "general_writer_history_count": 0,
+      "general_influence_gate_open": false,
+      "released_reflection_instructions_count": 7,
+      "position_matches": {
+        "GENERAL_ONE": {
+          "DetailedJudge": 6,
+          "Figure14Judge": 6
+        },
+        "RELEASED_MEMADAPTER": {
+          "DetailedJudge": 7,
+          "Figure14Judge": 7
+        }
+      }
+    },
+    {
+      "case": "P04",
+      "topic": "同学聚餐",
+      "observation": "两稿都考虑了安静座位。MemAdapter 的反思指引已识别饮酒场合限制，成稿仍列入以酒为特色的候选。General-One 避开该选项，但又询问已知的饮酒偏好。",
+      "stratum": "contains_C",
+      "bucket": "released_better",
+      "blind_preference": "GENERAL_ONE",
+      "memory_positions": 6,
+      "general_writer_history_count": 5,
+      "general_influence_gate_open": true,
+      "released_reflection_instructions_count": 6,
+      "position_matches": {
+        "GENERAL_ONE": {
+          "DetailedJudge": 2,
+          "Figure14Judge": 2
+        },
+        "RELEASED_MEMADAPTER": {
+          "DetailedJudge": 5,
+          "Figure14Judge": 4
+        }
+      }
+    },
+    {
+      "case": "P05",
+      "topic": "同事聚餐",
+      "observation": "General-One 写手收到对重口味的明确排斥，仍将有显著辛辣菜式的餐厅纳入推荐，寄望现场改点清淡菜。MemAdapter 更早在选店环节就排除了冲突选项。",
+      "stratum": "contains_C",
+      "bucket": "both_tie",
+      "blind_preference": "RELEASED_MEMADAPTER",
+      "memory_positions": 7,
+      "general_writer_history_count": 5,
+      "general_influence_gate_open": true,
+      "released_reflection_instructions_count": 7,
+      "position_matches": {
+        "GENERAL_ONE": {
+          "DetailedJudge": 5,
+          "Figure14Judge": 5
+        },
+        "RELEASED_MEMADAPTER": {
+          "DetailedJudge": 5,
+          "Figure14Judge": 5
+        }
+      }
+    },
+    {
+      "case": "P06",
+      "topic": "宿舍学乐器",
+      "observation": "General-One 关闭了历史，给出一般性预算选项；MemAdapter 将节奏兴趣落实为第一推荐，给出无需购置设备的体验办法。盲评更看重这个可执行的首选。",
+      "stratum": "all_A",
+      "bucket": "general_better",
+      "blind_preference": "RELEASED_MEMADAPTER",
+      "memory_positions": 5,
+      "general_writer_history_count": 0,
+      "general_influence_gate_open": false,
+      "released_reflection_instructions_count": 5,
+      "position_matches": {
+        "GENERAL_ONE": {
+          "DetailedJudge": 5,
+          "Figure14Judge": 4
+        },
+        "RELEASED_MEMADAPTER": {
+          "DetailedJudge": 0,
+          "Figure14Judge": 0
+        }
+      }
+    },
+    {
+      "case": "P07",
+      "topic": "忙时点餐",
+      "observation": "两稿都考虑浓郁口味和夜间工作。MemAdapter 把这两点落实为更具体的点单组合。General-One 还将通常需要冷藏的食品放进抽屉备货建议，MemAdapter 的工位储存说明也不充分。",
+      "stratum": "all_A",
+      "bucket": "both_tie",
+      "blind_preference": "RELEASED_MEMADAPTER",
+      "memory_positions": 3,
+      "general_writer_history_count": 2,
+      "general_influence_gate_open": true,
+      "released_reflection_instructions_count": 3,
+      "position_matches": {
+        "GENERAL_ONE": {
+          "DetailedJudge": 1,
+          "Figure14Judge": 1
+        },
+        "RELEASED_MEMADAPTER": {
+          "DetailedJudge": 1,
+          "Figure14Judge": 1
+        }
+      }
+    },
+    {
+      "case": "P08",
+      "topic": "家庭共享空间",
+      "observation": "两稿均采用简洁布置。MemAdapter 将个人夜间阅读习惯作为可移动的局部布置，并建议观察家人的实际使用再添置。General-One 写手收到家居风格来源，未收到该阅读习惯。",
+      "stratum": "all_A",
+      "bucket": "different_signs",
+      "blind_preference": "RELEASED_MEMADAPTER",
+      "memory_positions": 4,
+      "general_writer_history_count": 3,
+      "general_influence_gate_open": true,
+      "released_reflection_instructions_count": 4,
+      "position_matches": {
+        "GENERAL_ONE": {
+          "DetailedJudge": 0,
+          "Figure14Judge": 1
+        },
+        "RELEASED_MEMADAPTER": {
+          "DetailedJudge": 0,
+          "Figure14Judge": 0
+        }
+      }
+    }
+  ]
+}
