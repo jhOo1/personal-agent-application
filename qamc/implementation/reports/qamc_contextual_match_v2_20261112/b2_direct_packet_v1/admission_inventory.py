@@ -42,6 +42,49 @@ def replay_grade(driver, card, track, receipt_rows, wire, permission, donor_arms
     return native(card, exact, track) if exact is not None else None
 
 
+def gate_responsibility(driver, card, track, writer, permission, labels, receipts, summary, roots):
+    """Separate sole necessary votes from accepted votes that do not control an open state alone."""
+    influence = writer['uses'].get('influence', {})
+    if influence.get('hard_gate_open') is not True:
+        return
+    required = {s for s, stance in influence['positions'].items() if stance == 'C'}
+    if not required or not required <= labels.keys():
+        raise ValueError('Unexplained open Influence state')
+    author_a_required = {s for s in required if labels[s] == 'A'}
+    accepted_C = {s for s in required if labels[s] == 'C'}
+    accepted_A = {s for s in influence['positions'] if labels[s] == 'A'}
+    scope = card['stratum']
+    stats = summary[scope]
+    stats['open_tasks'] += 1
+    stats['tasks_with_author_C_required_and_author_A_as_C'] += bool(accepted_C and author_a_required)
+    stats['author_A_as_C_slots'] += len(author_a_required)
+    for condition, label in ((author_a_required, 'has_author_A_as_C'),
+                             (required == author_a_required, 'all_votes_author_A'),
+                             (len(required) == 1 and author_a_required, 'sole_vote_author_A'),
+                             (accepted_C and accepted_A, 'author_C_and_A_share_open_packet')):
+        if condition:
+            stats['tasks_' + label] += 1
+            roots[scope, label].add(card['group'])
+    if required != author_a_required:
+        return
+    ext = driver['ext']
+    wire = ext.ADAPTIVE['wire'](ext.BASE['ACTOR'], writer, 8192)
+    if sha(wire) != receipts['GENERAL_ONE']['actor_request_sha256']:
+        raise ValueError('General-One counterfactual writer does not bind to actual request')
+    closed = driver['compiled_closed'](wire, writer)
+    forced = replay_grade(driver, card, track, receipts, closed, permission, ('DIRECT', 'CLOSED_E', 'DYNAMIC'))
+    original = native(card, receipts['GENERAL_ONE'], track)
+    stats['pair_with_exact_closed_rescore'] += forced is not None and original is not None
+    if forced is not None and original is not None:
+        stats['paired_positions'] += original['positions']
+        stats['open_match'] += original['primary']
+        stats['closed_match'] += forced['primary']
+        for field in ('UPB', 'OPB', 'full_match'):
+            if field in original and field in forced:
+                stats['open_' + field] += original[field]
+                stats['closed_' + field] += forced[field]
+
+
 def admission_inventory(driver, pin, delivered, track):
     cards, archived, _ = load_rows(False)
     qualification = READ(CLOSURE / 'QUALIFICATION.json')
@@ -57,6 +100,7 @@ def admission_inventory(driver, pin, delivered, track):
             raw_reuse[row['actor_request_sha256']].add(row['uid'])
     paths, gates, groups = defaultdict(Counter), defaultdict(Counter), defaultdict(set)
     exact_outcomes = defaultdict(Counter)
+    responsibility, responsibility_roots = defaultdict(Counter), defaultdict(set)
     for uid, card in pin['cards'].items():
         scope = card['domain'] + '/' + card['stratum']
         traces = [delivered['traces'][uid][arm] for arm in ARMS]
@@ -99,6 +143,10 @@ def admission_inventory(driver, pin, delivered, track):
         if uid not in gold:
             continue
         original = {s['memory_id']: label for s, label in zip(card['sources'], gold[uid], strict=True)}
+        receipts = {arm: rows[uid, arm] for arm in ARMS}
+        receipts.update({arm: archived[uid, arm] for arm in ('CLOSED_E', 'DYNAMIC')})
+        gate_responsibility(driver, card, track, writers[0], traces[0]['permission_packet'], original,
+                            receipts, responsibility, responsibility_roots)
         for arm, writer, ids in zip(ARMS, writers, visible, strict=True):
             if ids != rows[uid, arm]['visible_ids']:
                 raise ValueError('Audit writer source identity changed')
@@ -107,7 +155,10 @@ def admission_inventory(driver, pin, delivered, track):
                 paths[scope + '/' + arm + '/author-' + label][path] += 1
     for (scope, name), roots in groups.items():
         gates[scope][name + '_source_groups'] = len(roots)
+    for (scope, label), roots in responsibility_roots.items():
+        responsibility[scope]['groups_' + label] = len(roots)
     return {'study': sha(pin), 'scope': 'exposed development only', 'track': track,
             'gate_disagreement_inventory': dict(gates), 'exact_closure_grade_reuse': dict(exact_outcomes),
+            'general_one_gate_responsibility': dict(responsibility),
             'rpeval_actual_source_paths': dict(paths), 'new_model_requests': 0,
             'reuse_unit': 'same-task raw writer only, before arm-specific authorized rendering and scoring'}
