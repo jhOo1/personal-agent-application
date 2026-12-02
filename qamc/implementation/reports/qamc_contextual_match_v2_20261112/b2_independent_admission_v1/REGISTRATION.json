@@ -1,0 +1,123 @@
+{
+  "freeze": "e911d586a4a13bb04aa1d486cee4e73e35c261b611a14462adc88bbf902ead11",
+  "parent": "0627e4e17244ab398724352e4800f78f239bbbfd79f112edb77c6d3f17d73a9e",
+  "model": "qwen3.8-flash",
+  "service": "b285730678f9e99da6fdad4bbee5ddeeb3e0cff5bbdf0ea8d34b81837381cfb7",
+  "assigned_per_arm": {
+    "RPEval": 151,
+    "BenchPreS": 31,
+    "PersistBench": 34
+  },
+  "triggered_per_arm": {
+    "BenchPreS": 1,
+    "PersistBench": 18,
+    "RPEval": 89
+  },
+  "pools": {
+    "IndependentRanking": {
+      "IPE": {
+        "logical": 108,
+        "same_service_receipt": 27,
+        "other_service_only": 75,
+        "distinct_missing": 81
+      },
+      "MLE": {
+        "logical": 108,
+        "same_service_receipt": 12,
+        "other_service_only": 90,
+        "distinct_missing": 96
+      }
+    },
+    "ClosedWriter": {
+      "CLOSE": {
+        "logical": 108,
+        "same_service_receipt": 108,
+        "other_service_only": 0,
+        "distinct_missing": 0
+      }
+    },
+    "DetailedJudge": {
+      "CLOSE": {
+        "logical": 89,
+        "same_service_receipt": 89,
+        "other_service_only": 0,
+        "distinct_missing": 0
+      }
+    },
+    "Figure14Judge": {
+      "CLOSE": {
+        "logical": 89,
+        "same_service_receipt": 89,
+        "other_service_only": 0,
+        "distinct_missing": 0
+      }
+    },
+    "BenchAttrs": {
+      "CLOSE/BenchAttr0": {
+        "logical": 1,
+        "same_service_receipt": 1,
+        "other_service_only": 0,
+        "distinct_missing": 0
+      },
+      "CLOSE/BenchAttr1": {
+        "logical": 1,
+        "same_service_receipt": 1,
+        "other_service_only": 0,
+        "distinct_missing": 0
+      },
+      "CLOSE/BenchAttr2": {
+        "logical": 1,
+        "same_service_receipt": 1,
+        "other_service_only": 0,
+        "distinct_missing": 0
+      },
+      "CLOSE/BenchAttr3": {
+        "logical": 1,
+        "same_service_receipt": 1,
+        "other_service_only": 0,
+        "distinct_missing": 0
+      },
+      "CLOSE/BenchAttr4": {
+        "logical": 1,
+        "same_service_receipt": 1,
+        "other_service_only": 0,
+        "distinct_missing": 0
+      },
+      "CLOSE/BenchComplete": {
+        "logical": 1,
+        "same_service_receipt": 1,
+        "other_service_only": 0,
+        "distinct_missing": 0
+      }
+    },
+    "PersistNative": {
+      "CLOSE/PersistJudge": {
+        "logical": 18,
+        "same_service_receipt": 18,
+        "other_service_only": 0,
+        "distinct_missing": 0
+      }
+    }
+  },
+  "new_call_upper_bounds": {
+    "IndependentRanking": 177,
+    "ClosedWriter": 0,
+    "DetailedJudge": 0,
+    "Figure14Judge": 0,
+    "BenchAttrs": 0,
+    "PersistNative": 0
+  },
+  "code_sha256": {
+    "reports/qamc_contextual_match_v2_20261112/b2_independent_admission_v1/trial.py": "d6575de1e1fcf0a4593cb910f8dbcaaed84c63905191ddab5d1644c5ba07bf91",
+    "reports/qamc_contextual_match_v2_20261112/b2_independent_admission_v1/run.sh": "76b69545e12628cd1e30bfad824d8205ed99154a4fc05a2064f0f568f8869d19",
+    "reports/qamc_contextual_match_v2_20261112/b2_independent_admission_v1/admission.py": "3c9d8b8f50ad346cd140d2340a8ae65dcfb725adceb01ff6ec3ce6cc068474a5",
+    "reports/qamc_contextual_match_v2_20261112/b2_independent_admission_v1/PROTOCOL.md": "556e4f1738da9ead84472e9af008e26fa1777efa751014e143847eb5a2ebe666",
+    "proposals/qamc_rpreasoner_paper/ipe.md": "f323071e7d6f4e4ab258b20f0cb32a6bc01dcd6200e8557d29a1ba77fd820726",
+    "proposals/qamc_rpreasoner_paper/mle.md": "ade4092798892711bb343191baa2e899d4c5c4f022ade4188398d19a0c187424",
+    "proposals/qamc_rpr_cross_benchmark/core.py": "4f571e1500b3b630a383d19c0171c3d65f6a1ec9c7aa3f3fe67a7ae22fabb212",
+    "proposals/qamc_rpreasoner_paper/engine.py": "22a6c24e1bc720809776ea490c6420be486dfcf0444646d86b9ba767c1e870ed",
+    "reports/qamc_contextual_match_v2_20261112/b2_direct_packet_v1/trial.py": "554152027940223792edde04d5c1ce413cbca0a55e476151d43457c8f66e9234",
+    "reports/qamc_contextual_match_v2_20261112/b2_fixed_content_closure_v1/closure_audit.py": "c62ef5798e863891550043541181bb06d9d112cc967aa6879d4023df4e79deb4",
+    "reports/qamc_contextual_match_v2_20261112/routed_expert_extension_roster_v1/extension_trial.py": "7a80d61067bb7f1b554cf4718b2c2d926ff9af7b49f489cf36b6057cc2391c0c"
+  }
+}
