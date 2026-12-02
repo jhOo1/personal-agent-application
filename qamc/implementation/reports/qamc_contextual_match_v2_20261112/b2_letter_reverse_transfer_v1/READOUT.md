@@ -36,3 +36,5 @@ The reverse crossover provides no evidence for promoting a long system instructi
 [Registration](REGISTRATION.json) · [Experiment protocol](PROTOCOL.md) · [Native outcomes and cost](RESULTS.json) · [Attribute-level paired accounting and bounds](PAIRED.json) · [Input comparison](PACKET_INVENTORY.json) · [Earlier forward crossover](../gate_packet_writer_transfer_v1/READOUT.md) · [Archived external panel](../b2_packet_state_policy_v1/EXTERNAL.json)
 
 From a restored private checkout, use `bash run.sh read` for the primary physical replay and `python3 -B paired.py` for per-endpoint bounds. Public files contain aggregate evidence and code. Raw correspondence, private source text and per-request receipts remain in the original research environment.
+
+[Follow-up inspection of all 21 differing source occurrences and the completeness gap by source relation](SOURCE_DIFFERENCES.md)
