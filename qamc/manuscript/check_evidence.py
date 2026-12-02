@@ -1241,6 +1241,17 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
              ("CONSENSUS_EMPTY_NATIVE", "CONSENSUS_EMPTY_PLAIN", "GENERAL_ONE", "RPR_PAPER_FULL")]
     checks.extend([f'On the {judges["tasks"]} tasks with numeric overall grades',
                    "was {:.2f} for the template, {:.2f} for the bare request, {:.2f} for General-One and {:.2f} for RP".format(*means)])
+    rp_pair = external["RPEval"]["candidate_opponent_pairs"]["RPR_PAPER_FULL"]["common_across_tracks"]
+    pair_grades = external["overall_severity"]["CONSENSUS_EMPTY_NATIVE+RPR_PAPER_FULL"]
+    candidate, rp_name = "CONSENSUS_EMPTY_NATIVE", "RPR_PAPER_FULL"
+    def pair_scores(a):
+        return [rp_pair["scores"][t][a]["Match"][0] for t in ("DetailedJudge", "Figure14Judge")]
+    checks.extend(["On {} exposed RPEval tasks ({} preference positions)".format(rp_pair["tasks"],rp_pair["positions"]),
+                   "matched {} positions under Detailed and {} under Figure~14".format(*pair_scores(candidate)),
+                   "RP-Reasoner matched {} and {}".format(*pair_scores(rp_name)),
+                   "mean error severity fell from {:.2f} for RP to {:.2f}".format(
+                       pair_grades["sums"][rp_name]/pair_grades["tasks"],
+                       pair_grades["sums"][candidate]/pair_grades["tasks"])])
     for claim in checks:
         require(claim in paper, True, "matched severity or independent admission: " + claim)
     return 176 + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
