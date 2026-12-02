@@ -42,8 +42,7 @@ def assignments(driver, pin, labels):
     return assignment,cohorts
 
 
-def scored(driver,pin,known):
-    settled=READ(driver['SETTLED'])
+def scored(settled,pin,known,domains):
     if settled['freeze']!=sha(pin):
         raise ValueError('Different fresh writer experiment')
     rows={(r['uid'],r['method']):r for r in settled['rows']}
@@ -52,6 +51,8 @@ def scored(driver,pin,known):
     output=defaultdict(Counter)
     for uid,chosen in known.items():
         c=pin['cards'][uid]
+        if c['domain'] not in domains:
+            continue
         for track in TRACKS[c['domain']]:
             baseline, selected=(scored_cell(c,rows[uid,a],track) for a in (BASE,chosen))
             for scope in (c['domain'],c['domain']+'/'+c['stratum']):
@@ -72,7 +73,11 @@ def scored(driver,pin,known):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action',choices=('register','check','read'))
-    action=parser.parse_args().action
+    parser.add_argument('--rpe-only',action='store_true',help='Replay two fully settled RPEval tracks only')
+    args=parser.parse_args()
+    action=args.action
+    if args.rpe_only and action!='read':
+        parser.error('--rpe-only requires read')
     sys.addaudithook(offline)
     driver=run_path(str(HERE.parent/'b2_direct_packet_v1/trial.py'))
     pin=READ(driver['PIN'])
@@ -93,7 +98,19 @@ def main():
     if READ(out)!=json.loads(json.dumps(result)):
         raise ValueError('Registered decisions do not reproduce')
     if action=='read':
-        result={**result,'matched_fresh_scores':scored(driver,pin,known)}
+        if args.rpe_only:
+            from verify_grade_bindings import GradeBindings, readiness
+            tracks=TRACKS['RPEval']
+            states={track:readiness(driver,track) for track in tracks}
+            if any(state['status']!='ready' for state in states.values()):
+                print(json.dumps({'status':'rpe_scoring_incomplete','tracks':states},indent=2))
+                return
+            settled=driver['execute'](pin,GradeBindings(driver,pin,tracks))
+            domains=('RPEval',)
+        else:
+            settled=READ(driver['SETTLED'])
+            domains=tuple(TRACKS)
+        result={**result,'matched_fresh_scores':scored(settled,pin,known,domains)}
     print(json.dumps(result,ensure_ascii=False,sort_keys=True,indent=2))
 
 

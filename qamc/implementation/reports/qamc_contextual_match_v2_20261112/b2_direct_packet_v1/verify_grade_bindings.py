@@ -13,7 +13,7 @@ HERE = Path(__file__).resolve().parent
 
 
 class GradeBindings:
-    def __init__(self, driver, pin, read_track=None):
+    def __init__(self, driver, pin, read_tracks=()):
         self.driver = driver
         self.pin = pin
         self.writer_session = driver['Draws'](pin, live=False)
@@ -21,7 +21,7 @@ class GradeBindings:
         self.ledger = self.writer_session.ledger
         self.stats = self.writer_session.stats
         self.checks = {}
-        self.read_track = read_track
+        self.read_tracks = frozenset(read_tracks)
 
     def stage(self, stage, jobs, score=False):
         if not score:
@@ -58,7 +58,7 @@ class GradeBindings:
         self.checks[stage] = {'logical_slots':len(jobs),'unique_physical_requests':len(physical),
                               'same_request_reuse':len(jobs)-len(physical),
                               'registered_manifest_matches':checked}
-        if stage == self.read_track:
+        if stage in self.read_tracks:
             if not checked:
                 raise ValueError('No registered manifest for requested track')
             return self.writer_session.stage(stage, jobs, score=True)
@@ -156,7 +156,7 @@ def main():
     elif not (driver['PRIVATE']/'DetailedJudge_MANIFEST.json').is_file():
         print(json.dumps({'status':'waiting_for_terminal_writer_stage'}))
         return
-    capture=GradeBindings(driver,pin,args.read_rpe)
+    capture=GradeBindings(driver,pin,(args.read_rpe,) if args.read_rpe else ())
     delivered=driver['execute'](pin,capture)
     if len(delivered['rows'])!=432:
         raise ValueError('Missing logical writer slot')
