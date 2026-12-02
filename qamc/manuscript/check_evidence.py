@@ -1058,7 +1058,27 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     require(utility_passes["GENERAL_ONE"], utility_passes["DIRECT"], "strict beneficial-use parity")
     require(f"Strict beneficial use stayed at {utility_passes['DIRECT']}/{utility['common_tasks']}" in paper,
             True, "fresh strict beneficial-use denominator")
-    return 137 + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    letter = root / "b2_letter_delivery_frontier_v1"
+    writer = json.loads((letter / "WRITING_OUTCOMES.json").read_text())["paired"]["totals"]
+    repeat = json.loads((letter / "FALLBACK_REPEAT.json").read_text())
+    free, action = writer["ORDINARY"], writer["ACTION"]
+    for words, key, denominator in (("Applicable preferences rose", "primary", "positions"),
+                                     ("misuse rose", "MR", "MR_denominator")):
+        require(f"{words} from {free[key]}/{free[denominator]} to {action[key]}/{action[denominator]}" in paper,
+                True, f"letter trial {key}")
+    require(f"completeness fell from {free['completeness']}/155 to {action['completeness']}/155" in paper,
+            True, "letter-level completeness")
+    prior, fresh_draw = repeat["old_then_repeat"]
+    require(f"earlier draws realized {prior['aar_numerator']}/{prior['aar_denominator']} applicable preferences "
+            f"and the fresh draws realized {fresh_draw['aar_numerator']}/{fresh_draw['aar_denominator']}" in paper,
+            True, "exact writer fallbacks")
+    repaired = json.loads((root / "b2_letter_brief_recovery_v1/OUTCOMES.json").read_text())["paired"]["all"]["totals"]
+    named, unnamed = repaired["ROLE"], repaired["NO_ROLE"]
+    require(f"headings yielded {named['completeness']}/155 completeness against {unnamed['completeness']}/155" in paper,
+            True, "recovered brief completeness")
+    require(f"with misuse of {named['MR']}/{named['MR_denominator']} versus {unnamed['MR']}/{unnamed['MR_denominator']}" in paper,
+            True, "recovered brief misuse")
+    return 143 + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":
