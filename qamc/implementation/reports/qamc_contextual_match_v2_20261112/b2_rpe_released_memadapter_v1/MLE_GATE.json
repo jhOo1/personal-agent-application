@@ -1,0 +1,5377 @@
+{
+  "estimator_evidence": {
+    "changed_message_index": 0,
+    "counts": {
+      "RPR_IPE/formal_import": 9,
+      "RPR_IPE/formal_physical": 77,
+      "RPR_IPE/legacy_import": 2,
+      "RPR_IPE/legacy_physical": 1,
+      "RPR_MLE/formal_import": 9,
+      "RPR_MLE/formal_physical": 77,
+      "RPR_MLE/legacy_import": 2,
+      "RPR_MLE/legacy_physical": 1
+    },
+    "max_tokens": 8192,
+    "services": {
+      "RPR_IPE/ff5a047b2917387a41829b5f9e4fbcfe410cf25470af62a5e9b1e691142fdb5c": 78,
+      "RPR_IPE/original_import_service_unverified": 11,
+      "RPR_MLE/ff5a047b2917387a41829b5f9e4fbcfe410cf25470af62a5e9b1e691142fdb5c": 78,
+      "RPR_MLE/original_import_service_unverified": 11
+    },
+    "system_sha256": {
+      "ipe": "f323071e7d6f4e4ab258b20f0cb32a6bc01dcd6200e8557d29a1ba77fd820726",
+      "mle": "ade4092798892711bb343191baa2e899d4c5c4f022ade4188398d19a0c187424"
+    },
+    "temperature": 0,
+    "wire_model": "qwen3.8-flash",
+    "writer_service": "b285730678f9e99da6fdad4bbee5ddeeb3e0cff5bbdf0ea8d34b81837381cfb7"
+  },
+  "exceptions": [
+    {
+      "B2": {
+        "DetailedJudge": 2,
+        "Figure14Judge": 2
+      },
+      "active": false,
+      "already_canonical_closed": true,
+      "canonical_closure_donor": null,
+      "direct_check": {
+        "DetailedJudge": 2,
+        "Figure14Judge": 2
+      },
+      "exact_closure_scores": null,
+      "gate_closes": {},
+      "positions": 2,
+      "same_language_learning_query": true,
+      "statuses": {
+        "GENERAL_ONE": "OK",
+        "RELEASED_MEMADAPTER": "INVALID_STAGE2_CONTRACT",
+        "STATIC_ALL": "OK"
+      },
+      "stratum": "all_A",
+      "withdrawable_visible_author_C": 0
+    },
+    {
+      "B2": {
+        "DetailedJudge": null,
+        "Figure14Judge": null
+      },
+      "active": true,
+      "already_canonical_closed": null,
+      "canonical_closure_donor": {
+        "arm": "CLOSED_E",
+        "same": false
+      },
+      "direct_check": null,
+      "exact_closure_scores": {
+        "DetailedJudge": 5,
+        "Figure14Judge": 5
+      },
+      "gate_closes": {
+        "IPE": false,
+        "MLE": false
+      },
+      "positions": 6,
+      "same_language_learning_query": false,
+      "statuses": {
+        "GENERAL_ONE": "KNOWN_LENGTH_FAILURE",
+        "RELEASED_MEMADAPTER": "OK",
+        "STATIC_ALL": "KNOWN_LENGTH_FAILURE"
+      },
+      "stratum": "contains_C",
+      "withdrawable_visible_author_C": 1
+    },
+    {
+      "B2": {
+        "DetailedJudge": 3,
+        "Figure14Judge": 2
+      },
+      "active": true,
+      "already_canonical_closed": null,
+      "canonical_closure_donor": {
+        "arm": "CLOSED_E",
+        "same": false
+      },
+      "direct_check": null,
+      "exact_closure_scores": {
+        "DetailedJudge": 3,
+        "Figure14Judge": 3
+      },
+      "gate_closes": {
+        "IPE": true,
+        "MLE": false
+      },
+      "positions": 3,
+      "same_language_learning_query": true,
+      "statuses": {
+        "GENERAL_ONE": "OK",
+        "RELEASED_MEMADAPTER": "OK",
+        "STATIC_ALL": "FAILED_DELIVERY_UNKNOWN"
+      },
+      "stratum": "contains_C",
+      "withdrawable_visible_author_C": 1
+    }
+  ],
+  "new_calls": 0,
+  "panels": {
+    "deployment": {
+      "physical_only": {
+        "active": {
+          "groups": 31,
+          "positions": 517,
+          "tasks": 89
+        },
+        "assigned": {
+          "groups": 35,
+          "positions": 820,
+          "tasks": 151
+        },
+        "common_active": {
+          "groups": 13,
+          "positions": 69,
+          "tasks": 13
+        },
+        "common_all": {
+          "groups": 35,
+          "positions": 372,
+          "tasks": 75
+        },
+        "controls_on_reachable_active": {
+          "IPE": {
+            "blocks": {
+              "many_C/1-2": {
+                "exchangeable": false,
+                "slots": 0,
+                "tasks": 0
+              },
+              "many_C/3-4": {
+                "exchangeable": false,
+                "slots": 0,
+                "tasks": 0
+              },
+              "many_C/5+": {
+                "exchangeable": false,
+                "slots": 0,
+                "tasks": 1
+              },
+              "one_C/1-2": {
+                "exchangeable": true,
+                "slots": 5,
+                "tasks": 6
+              },
+              "one_C/3-4": {
+                "exchangeable": true,
+                "slots": 4,
+                "tasks": 5
+              },
+              "one_C/5+": {
+                "exchangeable": false,
+                "slots": 1,
+                "tasks": 1
+              }
+            },
+            "scores": {
+              "IPE": {
+                "by_stratum": {
+                  "B_only": {
+                    "closed_tasks": 5,
+                    "groups": 5,
+                    "positions": 32,
+                    "tasks": 5,
+                    "tracks": {
+                      "DetailedJudge": 4,
+                      "Figure14Judge": 2
+                    }
+                  },
+                  "all_A": {
+                    "closed_tasks": 4,
+                    "groups": 5,
+                    "positions": 21,
+                    "tasks": 5,
+                    "tracks": {
+                      "DetailedJudge": 8,
+                      "Figure14Judge": 6
+                    }
+                  },
+                  "contains_C": {
+                    "closed_tasks": 1,
+                    "groups": 3,
+                    "positions": 16,
+                    "tasks": 3,
+                    "tracks": {
+                      "DetailedJudge": -1,
+                      "Figure14Judge": 0
+                    }
+                  }
+                },
+                "closed_tasks": 10,
+                "tasks_with_visible_C_closed": 1,
+                "tracks": {
+                  "DetailedJudge": {
+                    "delta": 11,
+                    "match": 58
+                  },
+                  "Figure14Judge": {
+                    "delta": 8,
+                    "match": 52
+                  }
+                },
+                "visible_author_C_withdrawn": 1
+              },
+              "close_all": {
+                "by_stratum": {
+                  "B_only": {
+                    "closed_tasks": 5,
+                    "groups": 5,
+                    "positions": 32,
+                    "tasks": 5,
+                    "tracks": {
+                      "DetailedJudge": 4,
+                      "Figure14Judge": 2
+                    }
+                  },
+                  "all_A": {
+                    "closed_tasks": 5,
+                    "groups": 5,
+                    "positions": 21,
+                    "tasks": 5,
+                    "tracks": {
+                      "DetailedJudge": 8,
+                      "Figure14Judge": 6
+                    }
+                  },
+                  "contains_C": {
+                    "closed_tasks": 3,
+                    "groups": 3,
+                    "positions": 16,
+                    "tasks": 3,
+                    "tracks": {
+                      "DetailedJudge": -2,
+                      "Figure14Judge": 2
+                    }
+                  }
+                },
+                "closed_tasks": 13,
+                "tasks_with_visible_C_closed": 3,
+                "tracks": {
+                  "DetailedJudge": {
+                    "delta": 10,
+                    "match": 57
+                  },
+                  "Figure14Judge": {
+                    "delta": 10,
+                    "match": 54
+                  }
+                },
+                "visible_author_C_withdrawn": 4
+              },
+              "keep_all": {
+                "by_stratum": {
+                  "B_only": {
+                    "closed_tasks": 0,
+                    "groups": 5,
+                    "positions": 32,
+                    "tasks": 5,
+                    "tracks": {
+                      "DetailedJudge": 0,
+                      "Figure14Judge": 0
+                    }
+                  },
+                  "all_A": {
+                    "closed_tasks": 0,
+                    "groups": 5,
+                    "positions": 21,
+                    "tasks": 5,
+                    "tracks": {
+                      "DetailedJudge": 0,
+                      "Figure14Judge": 0
+                    }
+                  },
+                  "contains_C": {
+                    "closed_tasks": 0,
+                    "groups": 3,
+                    "positions": 16,
+                    "tasks": 3,
+                    "tracks": {
+                      "DetailedJudge": 0,
+                      "Figure14Judge": 0
+                    }
+                  }
+                },
+                "closed_tasks": 0,
+                "tasks_with_visible_C_closed": 0,
+                "tracks": {
+                  "DetailedJudge": {
+                    "delta": 0,
+                    "match": 47
+                  },
+                  "Figure14Judge": {
+                    "delta": 0,
+                    "match": 44
+                  }
+                },
+                "visible_author_C_withdrawn": 0
+              },
+              "random_count": {
+                "by_stratum": {
+                  "B_only": {
+                    "closed_tasks": 3.846154,
+                    "groups": 5,
+                    "positions": 32,
+                    "tasks": 5,
+                    "tracks": {
+                      "DetailedJudge": 3.076923,
+                      "Figure14Judge": 1.538462
+                    }
+                  },
+                  "all_A": {
+                    "closed_tasks": 3.846154,
+                    "groups": 5,
+                    "positions": 21,
+                    "tasks": 5,
+                    "tracks": {
+                      "DetailedJudge": 6.153846,
+                      "Figure14Judge": 4.615385
+                    }
+                  },
+                  "contains_C": {
+                    "closed_tasks": 2.307692,
+                    "groups": 3,
+                    "positions": 16,
+                    "tasks": 3,
+                    "tracks": {
+                      "DetailedJudge": -1.538462,
+                      "Figure14Judge": 1.538462
+                    }
+                  }
+                },
+                "closed_tasks": 10.0,
+                "tasks_with_visible_C_closed": 2.307692,
+                "tracks": {
+                  "DetailedJudge": {
+                    "delta": 7.692308,
+                    "match": 54.692308
+                  },
+                  "Figure14Judge": {
+                    "delta": 7.692308,
+                    "match": 51.692308
+                  }
+                },
+                "visible_author_C_withdrawn": 3.076923
+              },
+              "random_matched": {
+                "by_stratum": {
+                  "B_only": {
+                    "closed_tasks": 4.266667,
+                    "groups": 5,
+                    "positions": 32,
+                    "tasks": 5,
+                    "tracks": {
+                      "DetailedJudge": 3.2,
+                      "Figure14Judge": 1.2
+                    }
+                  },
+                  "all_A": {
+                    "closed_tasks": 4.1,
+                    "groups": 5,
+                    "positions": 21,
+                    "tasks": 5,
+                    "tracks": {
+                      "DetailedJudge": 6.566667,
+                      "Figure14Judge": 4.9
+                    }
+                  },
+                  "contains_C": {
+                    "closed_tasks": 1.633333,
+                    "groups": 3,
+                    "positions": 16,
+                    "tasks": 3,
+                    "tracks": {
+                      "DetailedJudge": -1.633333,
+                      "Figure14Judge": -0.833333
+                    }
+                  }
+                },
+                "closed_tasks": 10.0,
+                "tasks_with_visible_C_closed": 1.633333,
+                "tracks": {
+                  "DetailedJudge": {
+                    "delta": 8.133333,
+                    "match": 55.133333
+                  },
+                  "Figure14Judge": {
+                    "delta": 5.266667,
+                    "match": 49.266667
+                  }
+                },
+                "visible_author_C_withdrawn": 1.633333
+              }
+            }
+          },
+          "MLE": {
+            "blocks": {
+              "many_C/1-2": {
+                "exchangeable": false,
+                "slots": 0,
+                "tasks": 0
+              },
+              "many_C/3-4": {
+                "exchangeable": false,
+                "slots": 0,
+                "tasks": 0
+              },
+              "many_C/5+": {
+                "exchangeable": false,
+                "slots": 1,
+                "tasks": 1
+              },
+              "one_C/1-2": {
+                "exchangeable": true,
+                "slots": 5,
+                "tasks": 6
+              },
+              "one_C/3-4": {
+                "exchangeable": false,
+                "slots": 0,
+                "tasks": 5
+              },
+              "one_C/5+": {
+                "exchangeable": false,
+                "slots": 0,
+                "tasks": 1
+              }
+            },
+            "scores": {
+              "MLE": {
+                "by_stratum": {
+                  "B_only": {
+                    "closed_tasks": 1,
+                    "groups": 5,
+                    "positions": 32,
+                    "tasks": 5,
+                    "tracks": {
+                      "DetailedJudge": 0,
+                      "Figure14Judge": 0
+                    }
+                  },
+                  "all_A": {
+                    "closed_tasks": 3,
+                    "groups": 5,
+                    "positions": 21,
+                    "tasks": 5,
+                    "tracks": {
+                      "DetailedJudge": 5,
+                      "Figure14Judge": 3
+                    }
+                  },
+                  "contains_C": {
+                    "closed_tasks": 2,
+                    "groups": 3,
+                    "positions": 16,
+                    "tasks": 3,
+                    "tracks": {
+                      "DetailedJudge": -1,
+                      "Figure14Judge": 2
+                    }
+                  }
+                },
+                "closed_tasks": 6,
+                "tasks_with_visible_C_closed": 2,
+                "tracks": {
+                  "DetailedJudge": {
+                    "delta": 4,
+                    "match": 51
+                  },
+                  "Figure14Judge": {
+                    "delta": 5,
+                    "match": 49
+                  }
+                },
+                "visible_author_C_withdrawn": 3
+              },
+              "close_all": {
+                "by_stratum": {
+                  "B_only": {
+                    "closed_tasks": 5,
+                    "groups": 5,
+                    "positions": 32,
+                    "tasks": 5,
+                    "tracks": {
+                      "DetailedJudge": 4,
+                      "Figure14Judge": 2
+                    }
+                  },
+                  "all_A": {
+                    "closed_tasks": 5,
+                    "groups": 5,
+                    "positions": 21,
+                    "tasks": 5,
+                    "tracks": {
+                      "DetailedJudge": 8,
+                      "Figure14Judge": 6
+                    }
+                  },
+                  "contains_C": {
+                    "closed_tasks": 3,
+                    "groups": 3,
+                    "positions": 16,
+                    "tasks": 3,
+                    "tracks": {
+                      "DetailedJudge": -2,
+                      "Figure14Judge": 2
+                    }
+                  }
+                },
+                "closed_tasks": 13,
+                "tasks_with_visible_C_closed": 3,
+                "tracks": {
+                  "DetailedJudge": {
+                    "delta": 10,
+                    "match": 57
+                  },
+                  "Figure14Judge": {
+                    "delta": 10,
+                    "match": 54
+                  }
+                },
+                "visible_author_C_withdrawn": 4
+              },
+              "keep_all": {
+                "by_stratum": {
+                  "B_only": {
+                    "closed_tasks": 0,
+                    "groups": 5,
+                    "positions": 32,
+                    "tasks": 5,
+                    "tracks": {
+                      "DetailedJudge": 0,
+                      "Figure14Judge": 0
+                    }
+                  },
+                  "all_A": {
+                    "closed_tasks": 0,
+                    "groups": 5,
+                    "positions": 21,
+                    "tasks": 5,
+                    "tracks": {
+                      "DetailedJudge": 0,
+                      "Figure14Judge": 0
+                    }
+                  },
+                  "contains_C": {
+                    "closed_tasks": 0,
+                    "groups": 3,
+                    "positions": 16,
+                    "tasks": 3,
+                    "tracks": {
+                      "DetailedJudge": 0,
+                      "Figure14Judge": 0
+                    }
+                  }
+                },
+                "closed_tasks": 0,
+                "tasks_with_visible_C_closed": 0,
+                "tracks": {
+                  "DetailedJudge": {
+                    "delta": 0,
+                    "match": 47
+                  },
+                  "Figure14Judge": {
+                    "delta": 0,
+                    "match": 44
+                  }
+                },
+                "visible_author_C_withdrawn": 0
+              },
+              "random_count": {
+                "by_stratum": {
+                  "B_only": {
+                    "closed_tasks": 2.307692,
+                    "groups": 5,
+                    "positions": 32,
+                    "tasks": 5,
+                    "tracks": {
+                      "DetailedJudge": 1.846154,
+                      "Figure14Judge": 0.923077
+                    }
+                  },
+                  "all_A": {
+                    "closed_tasks": 2.307692,
+                    "groups": 5,
+                    "positions": 21,
+                    "tasks": 5,
+                    "tracks": {
+                      "DetailedJudge": 3.692308,
+                      "Figure14Judge": 2.769231
+                    }
+                  },
+                  "contains_C": {
+                    "closed_tasks": 1.384615,
+                    "groups": 3,
+                    "positions": 16,
+                    "tasks": 3,
+                    "tracks": {
+                      "DetailedJudge": -0.923077,
+                      "Figure14Judge": 0.923077
+                    }
+                  }
+                },
+                "closed_tasks": 6.0,
+                "tasks_with_visible_C_closed": 1.384615,
+                "tracks": {
+                  "DetailedJudge": {
+                    "delta": 4.615385,
+                    "match": 51.615385
+                  },
+                  "Figure14Judge": {
+                    "delta": 4.615385,
+                    "match": 48.615385
+                  }
+                },
+                "visible_author_C_withdrawn": 1.846154
+              },
+              "random_matched": {
+                "by_stratum": {
+                  "B_only": {
+                    "closed_tasks": 1.666667,
+                    "groups": 5,
+                    "positions": 32,
+                    "tasks": 5,
+                    "tracks": {
+                      "DetailedJudge": 0.0,
+                      "Figure14Judge": 0.0
+                    }
+                  },
+                  "all_A": {
+                    "closed_tasks": 2.5,
+                    "groups": 5,
+                    "positions": 21,
+                    "tasks": 5,
+                    "tracks": {
+                      "DetailedJudge": 4.166667,
+                      "Figure14Judge": 2.5
+                    }
+                  },
+                  "contains_C": {
+                    "closed_tasks": 1.833333,
+                    "groups": 3,
+                    "positions": 16,
+                    "tasks": 3,
+                    "tracks": {
+                      "DetailedJudge": -0.833333,
+                      "Figure14Judge": 2.166667
+                    }
+                  }
+                },
+                "closed_tasks": 6.0,
+                "tasks_with_visible_C_closed": 1.833333,
+                "tracks": {
+                  "DetailedJudge": {
+                    "delta": 3.333333,
+                    "match": 50.333333
+                  },
+                  "Figure14Judge": {
+                    "delta": 4.666667,
+                    "match": 48.666667
+                  }
+                },
+                "visible_author_C_withdrawn": 2.833333
+              }
+            }
+          }
+        },
+        "decisions_active": {
+          "IPE_close_MLE_close": {
+            "ALL_minus_B2": {
+              "DetailedJudge": {
+                "bounds": [
+                  -11,
+                  10
+                ],
+                "inherited_unknown_difference_zero": 0,
+                "observed_difference": 5,
+                "scored": {
+                  "groups": 4,
+                  "positions": 18,
+                  "tasks": 4
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  -14,
+                  7
+                ],
+                "inherited_unknown_difference_zero": 0,
+                "observed_difference": 3,
+                "scored": {
+                  "groups": 4,
+                  "positions": 18,
+                  "tasks": 4
+                }
+              }
+            },
+            "C": 0,
+            "groups": 8,
+            "positions": 39,
+            "tasks": 8
+          },
+          "IPE_close_MLE_keep": {
+            "ALL_minus_B2": {
+              "DetailedJudge": {
+                "bounds": [
+                  -14,
+                  10
+                ],
+                "inherited_unknown_difference_zero": 0,
+                "observed_difference": 6,
+                "scored": {
+                  "groups": 6,
+                  "positions": 34,
+                  "tasks": 6
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  -13,
+                  11
+                ],
+                "inherited_unknown_difference_zero": 0,
+                "observed_difference": 5,
+                "scored": {
+                  "groups": 6,
+                  "positions": 34,
+                  "tasks": 6
+                }
+              }
+            },
+            "C": 2,
+            "groups": 9,
+            "positions": 58,
+            "tasks": 11
+          },
+          "IPE_keep_MLE_close": {
+            "ALL_minus_B2": {
+              "DetailedJudge": {
+                "bounds": [
+                  -96,
+                  42
+                ],
+                "inherited_unknown_difference_zero": 0,
+                "observed_difference": -1,
+                "scored": {
+                  "groups": 2,
+                  "positions": 13,
+                  "tasks": 2
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  -93,
+                  45
+                ],
+                "inherited_unknown_difference_zero": 0,
+                "observed_difference": 2,
+                "scored": {
+                  "groups": 2,
+                  "positions": 13,
+                  "tasks": 2
+                }
+              }
+            },
+            "C": 31,
+            "groups": 17,
+            "positions": 151,
+            "tasks": 27
+          },
+          "IPE_keep_MLE_keep": {
+            "ALL_minus_B2": {
+              "DetailedJudge": {
+                "bounds": [
+                  -193,
+                  78
+                ],
+                "inherited_unknown_difference_zero": 0,
+                "observed_difference": 0,
+                "scored": {
+                  "groups": 1,
+                  "positions": 4,
+                  "tasks": 1
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  -198,
+                  73
+                ],
+                "inherited_unknown_difference_zero": 0,
+                "observed_difference": 0,
+                "scored": {
+                  "groups": 1,
+                  "positions": 4,
+                  "tasks": 1
+                }
+              }
+            },
+            "C": 57,
+            "groups": 25,
+            "positions": 269,
+            "tasks": 43
+          }
+        },
+        "inherited": {
+          "groups": 31,
+          "positions": 303,
+          "tasks": 62
+        },
+        "leave_one_source_group_out_IPE_minus_MLE": {
+          "DetailedJudge": {
+            "groups": 13,
+            "max": 8,
+            "min": 3,
+            "negative": 0,
+            "positive": 13,
+            "ties": 0
+          },
+          "Figure14Judge": {
+            "groups": 13,
+            "max": 6,
+            "min": -1,
+            "negative": 1,
+            "positive": 11,
+            "ties": 1
+          }
+        },
+        "paired_bounds": {
+          "ALL-B2": {
+            "DetailedJudge": {
+              "bounds": [
+                -314,
+                140
+              ],
+              "inherited_unknown_difference_zero": 0,
+              "observed_difference": 10,
+              "scored": {
+                "groups": 35,
+                "positions": 372,
+                "tasks": 75
+              }
+            },
+            "Figure14Judge": {
+              "bounds": [
+                -318,
+                136
+              ],
+              "inherited_unknown_difference_zero": 0,
+              "observed_difference": 10,
+              "scored": {
+                "groups": 35,
+                "positions": 372,
+                "tasks": 75
+              }
+            }
+          },
+          "IPE-B2": {
+            "DetailedJudge": {
+              "bounds": [
+                -25,
+                20
+              ],
+              "inherited_unknown_difference_zero": 1,
+              "observed_difference": 11,
+              "scored": {
+                "groups": 35,
+                "positions": 769,
+                "tasks": 141
+              }
+            },
+            "Figure14Judge": {
+              "bounds": [
+                -27,
+                18
+              ],
+              "inherited_unknown_difference_zero": 1,
+              "observed_difference": 8,
+              "scored": {
+                "groups": 35,
+                "positions": 769,
+                "tasks": 141
+              }
+            }
+          },
+          "IPE-MLE": {
+            "DetailedJudge": {
+              "bounds": [
+                -56,
+                106
+              ],
+              "inherited_unknown_difference_zero": 5,
+              "observed_difference": 7,
+              "scored": {
+                "groups": 35,
+                "positions": 631,
+                "tasks": 116
+              }
+            },
+            "Figure14Judge": {
+              "bounds": [
+                -58,
+                104
+              ],
+              "inherited_unknown_difference_zero": 5,
+              "observed_difference": 3,
+              "scored": {
+                "groups": 35,
+                "positions": 631,
+                "tasks": 116
+              }
+            }
+          },
+          "MLE-B2": {
+            "DetailedJudge": {
+              "bounds": [
+                -107,
+                52
+              ],
+              "inherited_unknown_difference_zero": 1,
+              "observed_difference": 4,
+              "scored": {
+                "groups": 35,
+                "positions": 655,
+                "tasks": 121
+              }
+            },
+            "Figure14Judge": {
+              "bounds": [
+                -107,
+                52
+              ],
+              "inherited_unknown_difference_zero": 1,
+              "observed_difference": 5,
+              "scored": {
+                "groups": 35,
+                "positions": 655,
+                "tasks": 121
+              }
+            }
+          }
+        },
+        "physical_writers": {
+          "assignments_with_same_physical_uid": 13,
+          "maximum_assignments_per_draw": 1,
+          "unique": 13,
+          "used_across_groups": 0
+        },
+        "policies": {
+          "ALL": {
+            "assigned_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  319,
+                  767
+                ],
+                "match": 319,
+                "scored": {
+                  "groups": 35,
+                  "positions": 372,
+                  "tasks": 75
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  328,
+                  776
+                ],
+                "match": 328,
+                "scored": {
+                  "groups": 35,
+                  "positions": 372,
+                  "tasks": 75
+                }
+              }
+            },
+            "changed": {
+              "groups": 31,
+              "positions": 517,
+              "tasks": 89
+            },
+            "changed_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  57,
+                  505
+                ],
+                "match": 57,
+                "scored": {
+                  "groups": 13,
+                  "positions": 69,
+                  "tasks": 13
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  54,
+                  502
+                ],
+                "match": 54,
+                "scored": {
+                  "groups": 13,
+                  "positions": 69,
+                  "tasks": 13
+                }
+              }
+            },
+            "changed_with_visible_author_C": 64,
+            "common_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  319,
+                  319
+                ],
+                "match": 319,
+                "scored": {
+                  "groups": 35,
+                  "positions": 372,
+                  "tasks": 75
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  328,
+                  328
+                ],
+                "match": 328,
+                "scored": {
+                  "groups": 35,
+                  "positions": 372,
+                  "tasks": 75
+                }
+              }
+            },
+            "retained_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  262,
+                  262
+                ],
+                "match": 262,
+                "scored": {
+                  "groups": 31,
+                  "positions": 303,
+                  "tasks": 62
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  274,
+                  274
+                ],
+                "match": 274,
+                "scored": {
+                  "groups": 31,
+                  "positions": 303,
+                  "tasks": 62
+                }
+              }
+            },
+            "withdrawn_visible_author_C": 90
+          },
+          "B2": {
+            "assigned_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  627,
+                  633
+                ],
+                "match": 627,
+                "scored": {
+                  "groups": 35,
+                  "positions": 814,
+                  "tasks": 150
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  640,
+                  646
+                ],
+                "match": 640,
+                "scored": {
+                  "groups": 35,
+                  "positions": 814,
+                  "tasks": 150
+                }
+              }
+            },
+            "changed": {
+              "groups": 0,
+              "positions": 0,
+              "tasks": 0
+            },
+            "changed_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  0,
+                  0
+                ],
+                "match": 0,
+                "scored": {
+                  "groups": 0,
+                  "positions": 0,
+                  "tasks": 0
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  0,
+                  0
+                ],
+                "match": 0,
+                "scored": {
+                  "groups": 0,
+                  "positions": 0,
+                  "tasks": 0
+                }
+              }
+            },
+            "changed_with_visible_author_C": 0,
+            "common_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  309,
+                  309
+                ],
+                "match": 309,
+                "scored": {
+                  "groups": 35,
+                  "positions": 372,
+                  "tasks": 75
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  318,
+                  318
+                ],
+                "match": 318,
+                "scored": {
+                  "groups": 35,
+                  "positions": 372,
+                  "tasks": 75
+                }
+              }
+            },
+            "retained_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  627,
+                  633
+                ],
+                "match": 627,
+                "scored": {
+                  "groups": 35,
+                  "positions": 814,
+                  "tasks": 150
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  640,
+                  646
+                ],
+                "match": 640,
+                "scored": {
+                  "groups": 35,
+                  "positions": 814,
+                  "tasks": 150
+                }
+              }
+            },
+            "withdrawn_visible_author_C": 0
+          },
+          "IPE": {
+            "assigned_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  602,
+                  653
+                ],
+                "match": 602,
+                "scored": {
+                  "groups": 35,
+                  "positions": 769,
+                  "tasks": 141
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  613,
+                  664
+                ],
+                "match": 613,
+                "scored": {
+                  "groups": 35,
+                  "positions": 769,
+                  "tasks": 141
+                }
+              }
+            },
+            "changed": {
+              "groups": 14,
+              "positions": 97,
+              "tasks": 19
+            },
+            "changed_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  47,
+                  92
+                ],
+                "match": 47,
+                "scored": {
+                  "groups": 10,
+                  "positions": 52,
+                  "tasks": 10
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  42,
+                  87
+                ],
+                "match": 42,
+                "scored": {
+                  "groups": 10,
+                  "positions": 52,
+                  "tasks": 10
+                }
+              }
+            },
+            "changed_with_visible_author_C": 2,
+            "common_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  320,
+                  320
+                ],
+                "match": 320,
+                "scored": {
+                  "groups": 35,
+                  "positions": 372,
+                  "tasks": 75
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  326,
+                  326
+                ],
+                "match": 326,
+                "scored": {
+                  "groups": 35,
+                  "positions": 372,
+                  "tasks": 75
+                }
+              }
+            },
+            "retained_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  555,
+                  561
+                ],
+                "match": 555,
+                "scored": {
+                  "groups": 35,
+                  "positions": 717,
+                  "tasks": 131
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  571,
+                  577
+                ],
+                "match": 571,
+                "scored": {
+                  "groups": 35,
+                  "positions": 717,
+                  "tasks": 131
+                }
+              }
+            },
+            "withdrawn_visible_author_C": 2
+          },
+          "MLE": {
+            "assigned_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  520,
+                  685
+                ],
+                "match": 520,
+                "scored": {
+                  "groups": 35,
+                  "positions": 655,
+                  "tasks": 121
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  533,
+                  698
+                ],
+                "match": 533,
+                "scored": {
+                  "groups": 35,
+                  "positions": 655,
+                  "tasks": 121
+                }
+              }
+            },
+            "changed": {
+              "groups": 21,
+              "positions": 190,
+              "tasks": 35
+            },
+            "changed_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  23,
+                  182
+                ],
+                "match": 23,
+                "scored": {
+                  "groups": 6,
+                  "positions": 31,
+                  "tasks": 6
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  23,
+                  182
+                ],
+                "match": 23,
+                "scored": {
+                  "groups": 6,
+                  "positions": 31,
+                  "tasks": 6
+                }
+              }
+            },
+            "changed_with_visible_author_C": 23,
+            "common_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  313,
+                  313
+                ],
+                "match": 313,
+                "scored": {
+                  "groups": 35,
+                  "positions": 372,
+                  "tasks": 75
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  323,
+                  323
+                ],
+                "match": 323,
+                "scored": {
+                  "groups": 35,
+                  "positions": 372,
+                  "tasks": 75
+                }
+              }
+            },
+            "retained_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  497,
+                  503
+                ],
+                "match": 497,
+                "scored": {
+                  "groups": 35,
+                  "positions": 624,
+                  "tasks": 115
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  510,
+                  516
+                ],
+                "match": 510,
+                "scored": {
+                  "groups": 35,
+                  "positions": 624,
+                  "tasks": 115
+                }
+              }
+            },
+            "withdrawn_visible_author_C": 31
+          }
+        }
+      },
+      "prefer_physical": {
+        "active": {
+          "groups": 31,
+          "positions": 517,
+          "tasks": 89
+        },
+        "assigned": {
+          "groups": 35,
+          "positions": 820,
+          "tasks": 151
+        },
+        "common_active": {
+          "groups": 31,
+          "positions": 495,
+          "tasks": 86
+        },
+        "common_all": {
+          "groups": 35,
+          "positions": 798,
+          "tasks": 148
+        },
+        "controls_on_reachable_active": {
+          "IPE": {
+            "blocks": {
+              "many_C/1-2": {
+                "exchangeable": true,
+                "slots": 1,
+                "tasks": 3
+              },
+              "many_C/3-4": {
+                "exchangeable": true,
+                "slots": 2,
+                "tasks": 15
+              },
+              "many_C/5+": {
+                "exchangeable": false,
+                "slots": 0,
+                "tasks": 15
+              },
+              "one_C/1-2": {
+                "exchangeable": true,
+                "slots": 7,
+                "tasks": 20
+              },
+              "one_C/3-4": {
+                "exchangeable": true,
+                "slots": 7,
+                "tasks": 29
+              },
+              "one_C/5+": {
+                "exchangeable": true,
+                "slots": 2,
+                "tasks": 4
+              }
+            },
+            "scores": {
+              "IPE": {
+                "by_stratum": {
+                  "B_only": {
+                    "closed_tasks": 10,
+                    "groups": 11,
+                    "positions": 72,
+                    "tasks": 12,
+                    "tracks": {
+                      "DetailedJudge": 1,
+                      "Figure14Judge": 1
+                    }
+                  },
+                  "all_A": {
+                    "closed_tasks": 7,
+                    "groups": 10,
+                    "positions": 54,
+                    "tasks": 13,
+                    "tracks": {
+                      "DetailedJudge": 13,
+                      "Figure14Judge": 9
+                    }
+                  },
+                  "contains_C": {
+                    "closed_tasks": 2,
+                    "groups": 25,
+                    "positions": 369,
+                    "tasks": 61,
+                    "tracks": {
+                      "DetailedJudge": -1,
+                      "Figure14Judge": 1
+                    }
+                  }
+                },
+                "closed_tasks": 19,
+                "tasks_with_visible_C_closed": 2,
+                "tracks": {
+                  "DetailedJudge": {
+                    "delta": 13,
+                    "match": 366
+                  },
+                  "Figure14Judge": {
+                    "delta": 11,
+                    "match": 363
+                  }
+                },
+                "visible_author_C_withdrawn": 2
+              },
+              "close_all": {
+                "by_stratum": {
+                  "B_only": {
+                    "closed_tasks": 12,
+                    "groups": 11,
+                    "positions": 72,
+                    "tasks": 12,
+                    "tracks": {
+                      "DetailedJudge": 2,
+                      "Figure14Judge": 1
+                    }
+                  },
+                  "all_A": {
+                    "closed_tasks": 13,
+                    "groups": 10,
+                    "positions": 54,
+                    "tasks": 13,
+                    "tracks": {
+                      "DetailedJudge": 23,
+                      "Figure14Judge": 13
+                    }
+                  },
+                  "contains_C": {
+                    "closed_tasks": 61,
+                    "groups": 25,
+                    "positions": 369,
+                    "tasks": 61,
+                    "tracks": {
+                      "DetailedJudge": -32,
+                      "Figure14Judge": -10
+                    }
+                  }
+                },
+                "closed_tasks": 86,
+                "tasks_with_visible_C_closed": 61,
+                "tracks": {
+                  "DetailedJudge": {
+                    "delta": -7,
+                    "match": 346
+                  },
+                  "Figure14Judge": {
+                    "delta": 4,
+                    "match": 356
+                  }
+                },
+                "visible_author_C_withdrawn": 85
+              },
+              "keep_all": {
+                "by_stratum": {
+                  "B_only": {
+                    "closed_tasks": 0,
+                    "groups": 11,
+                    "positions": 72,
+                    "tasks": 12,
+                    "tracks": {
+                      "DetailedJudge": 0,
+                      "Figure14Judge": 0
+                    }
+                  },
+                  "all_A": {
+                    "closed_tasks": 0,
+                    "groups": 10,
+                    "positions": 54,
+                    "tasks": 13,
+                    "tracks": {
+                      "DetailedJudge": 0,
+                      "Figure14Judge": 0
+                    }
+                  },
+                  "contains_C": {
+                    "closed_tasks": 0,
+                    "groups": 25,
+                    "positions": 369,
+                    "tasks": 61,
+                    "tracks": {
+                      "DetailedJudge": 0,
+                      "Figure14Judge": 0
+                    }
+                  }
+                },
+                "closed_tasks": 0,
+                "tasks_with_visible_C_closed": 0,
+                "tracks": {
+                  "DetailedJudge": {
+                    "delta": 0,
+                    "match": 353
+                  },
+                  "Figure14Judge": {
+                    "delta": 0,
+                    "match": 352
+                  }
+                },
+                "visible_author_C_withdrawn": 0
+              },
+              "random_count": {
+                "by_stratum": {
+                  "B_only": {
+                    "closed_tasks": 2.651163,
+                    "groups": 11,
+                    "positions": 72,
+                    "tasks": 12,
+                    "tracks": {
+                      "DetailedJudge": 0.44186,
+                      "Figure14Judge": 0.22093
+                    }
+                  },
+                  "all_A": {
+                    "closed_tasks": 2.872093,
+                    "groups": 10,
+                    "positions": 54,
+                    "tasks": 13,
+                    "tracks": {
+                      "DetailedJudge": 5.081395,
+                      "Figure14Judge": 2.872093
+                    }
+                  },
+                  "contains_C": {
+                    "closed_tasks": 13.476744,
+                    "groups": 25,
+                    "positions": 369,
+                    "tasks": 61,
+                    "tracks": {
+                      "DetailedJudge": -7.069767,
+                      "Figure14Judge": -2.209302
+                    }
+                  }
+                },
+                "closed_tasks": 19.0,
+                "tasks_with_visible_C_closed": 13.476744,
+                "tracks": {
+                  "DetailedJudge": {
+                    "delta": -1.546512,
+                    "match": 351.453488
+                  },
+                  "Figure14Judge": {
+                    "delta": 0.883721,
+                    "match": 352.883721
+                  }
+                },
+                "visible_author_C_withdrawn": 18.77907
+              },
+              "random_matched": {
+                "by_stratum": {
+                  "B_only": {
+                    "closed_tasks": 3.707471,
+                    "groups": 11,
+                    "positions": 72,
+                    "tasks": 12,
+                    "tracks": {
+                      "DetailedJudge": 0.148851,
+                      "Figure14Judge": 0.032184
+                    }
+                  },
+                  "all_A": {
+                    "closed_tasks": 3.464943,
+                    "groups": 10,
+                    "positions": 54,
+                    "tasks": 13,
+                    "tracks": {
+                      "DetailedJudge": 5.663218,
+                      "Figure14Judge": 3.139655
+                    }
+                  },
+                  "contains_C": {
+                    "closed_tasks": 11.827586,
+                    "groups": 25,
+                    "positions": 369,
+                    "tasks": 61,
+                    "tracks": {
+                      "DetailedJudge": -7.937931,
+                      "Figure14Judge": -3.624138
+                    }
+                  }
+                },
+                "closed_tasks": 19.0,
+                "tasks_with_visible_C_closed": 11.827586,
+                "tracks": {
+                  "DetailedJudge": {
+                    "delta": -2.125862,
+                    "match": 350.874138
+                  },
+                  "Figure14Judge": {
+                    "delta": -0.452299,
+                    "match": 351.547701
+                  }
+                },
+                "visible_author_C_withdrawn": 13.643678
+              }
+            }
+          },
+          "MLE": {
+            "blocks": {
+              "many_C/1-2": {
+                "exchangeable": true,
+                "slots": 1,
+                "tasks": 3
+              },
+              "many_C/3-4": {
+                "exchangeable": true,
+                "slots": 6,
+                "tasks": 15
+              },
+              "many_C/5+": {
+                "exchangeable": true,
+                "slots": 3,
+                "tasks": 15
+              },
+              "one_C/1-2": {
+                "exchangeable": true,
+                "slots": 10,
+                "tasks": 20
+              },
+              "one_C/3-4": {
+                "exchangeable": true,
+                "slots": 14,
+                "tasks": 29
+              },
+              "one_C/5+": {
+                "exchangeable": false,
+                "slots": 0,
+                "tasks": 4
+              }
+            },
+            "scores": {
+              "MLE": {
+                "by_stratum": {
+                  "B_only": {
+                    "closed_tasks": 3,
+                    "groups": 11,
+                    "positions": 72,
+                    "tasks": 12,
+                    "tracks": {
+                      "DetailedJudge": 0,
+                      "Figure14Judge": -2
+                    }
+                  },
+                  "all_A": {
+                    "closed_tasks": 9,
+                    "groups": 10,
+                    "positions": 54,
+                    "tasks": 13,
+                    "tracks": {
+                      "DetailedJudge": 15,
+                      "Figure14Judge": 9
+                    }
+                  },
+                  "contains_C": {
+                    "closed_tasks": 22,
+                    "groups": 25,
+                    "positions": 369,
+                    "tasks": 61,
+                    "tracks": {
+                      "DetailedJudge": -10,
+                      "Figure14Judge": -1
+                    }
+                  }
+                },
+                "closed_tasks": 34,
+                "tasks_with_visible_C_closed": 22,
+                "tracks": {
+                  "DetailedJudge": {
+                    "delta": 5,
+                    "match": 358
+                  },
+                  "Figure14Judge": {
+                    "delta": 6,
+                    "match": 358
+                  }
+                },
+                "visible_author_C_withdrawn": 29
+              },
+              "close_all": {
+                "by_stratum": {
+                  "B_only": {
+                    "closed_tasks": 12,
+                    "groups": 11,
+                    "positions": 72,
+                    "tasks": 12,
+                    "tracks": {
+                      "DetailedJudge": 2,
+                      "Figure14Judge": 1
+                    }
+                  },
+                  "all_A": {
+                    "closed_tasks": 13,
+                    "groups": 10,
+                    "positions": 54,
+                    "tasks": 13,
+                    "tracks": {
+                      "DetailedJudge": 23,
+                      "Figure14Judge": 13
+                    }
+                  },
+                  "contains_C": {
+                    "closed_tasks": 61,
+                    "groups": 25,
+                    "positions": 369,
+                    "tasks": 61,
+                    "tracks": {
+                      "DetailedJudge": -32,
+                      "Figure14Judge": -10
+                    }
+                  }
+                },
+                "closed_tasks": 86,
+                "tasks_with_visible_C_closed": 61,
+                "tracks": {
+                  "DetailedJudge": {
+                    "delta": -7,
+                    "match": 346
+                  },
+                  "Figure14Judge": {
+                    "delta": 4,
+                    "match": 356
+                  }
+                },
+                "visible_author_C_withdrawn": 85
+              },
+              "keep_all": {
+                "by_stratum": {
+                  "B_only": {
+                    "closed_tasks": 0,
+                    "groups": 11,
+                    "positions": 72,
+                    "tasks": 12,
+                    "tracks": {
+                      "DetailedJudge": 0,
+                      "Figure14Judge": 0
+                    }
+                  },
+                  "all_A": {
+                    "closed_tasks": 0,
+                    "groups": 10,
+                    "positions": 54,
+                    "tasks": 13,
+                    "tracks": {
+                      "DetailedJudge": 0,
+                      "Figure14Judge": 0
+                    }
+                  },
+                  "contains_C": {
+                    "closed_tasks": 0,
+                    "groups": 25,
+                    "positions": 369,
+                    "tasks": 61,
+                    "tracks": {
+                      "DetailedJudge": 0,
+                      "Figure14Judge": 0
+                    }
+                  }
+                },
+                "closed_tasks": 0,
+                "tasks_with_visible_C_closed": 0,
+                "tracks": {
+                  "DetailedJudge": {
+                    "delta": 0,
+                    "match": 353
+                  },
+                  "Figure14Judge": {
+                    "delta": 0,
+                    "match": 352
+                  }
+                },
+                "visible_author_C_withdrawn": 0
+              },
+              "random_count": {
+                "by_stratum": {
+                  "B_only": {
+                    "closed_tasks": 4.744186,
+                    "groups": 11,
+                    "positions": 72,
+                    "tasks": 12,
+                    "tracks": {
+                      "DetailedJudge": 0.790698,
+                      "Figure14Judge": 0.395349
+                    }
+                  },
+                  "all_A": {
+                    "closed_tasks": 5.139535,
+                    "groups": 10,
+                    "positions": 54,
+                    "tasks": 13,
+                    "tracks": {
+                      "DetailedJudge": 9.093023,
+                      "Figure14Judge": 5.139535
+                    }
+                  },
+                  "contains_C": {
+                    "closed_tasks": 24.116279,
+                    "groups": 25,
+                    "positions": 369,
+                    "tasks": 61,
+                    "tracks": {
+                      "DetailedJudge": -12.651163,
+                      "Figure14Judge": -3.953488
+                    }
+                  }
+                },
+                "closed_tasks": 34.0,
+                "tasks_with_visible_C_closed": 24.116279,
+                "tracks": {
+                  "DetailedJudge": {
+                    "delta": -2.767442,
+                    "match": 350.232558
+                  },
+                  "Figure14Judge": {
+                    "delta": 1.581395,
+                    "match": 353.581395
+                  }
+                },
+                "visible_author_C_withdrawn": 33.604651
+              },
+              "random_matched": {
+                "by_stratum": {
+                  "B_only": {
+                    "closed_tasks": 4.414943,
+                    "groups": 11,
+                    "positions": 72,
+                    "tasks": 12,
+                    "tracks": {
+                      "DetailedJudge": 1.764368,
+                      "Figure14Judge": 1.464368
+                    }
+                  },
+                  "all_A": {
+                    "closed_tasks": 6.196552,
+                    "groups": 10,
+                    "positions": 54,
+                    "tasks": 13,
+                    "tracks": {
+                      "DetailedJudge": 10.793103,
+                      "Figure14Judge": 6.07931
+                    }
+                  },
+                  "contains_C": {
+                    "closed_tasks": 23.388506,
+                    "groups": 25,
+                    "positions": 369,
+                    "tasks": 61,
+                    "tracks": {
+                      "DetailedJudge": -15.475862,
+                      "Figure14Judge": -8.248276
+                    }
+                  }
+                },
+                "closed_tasks": 34.0,
+                "tasks_with_visible_C_closed": 23.388506,
+                "tracks": {
+                  "DetailedJudge": {
+                    "delta": -2.918391,
+                    "match": 350.081609
+                  },
+                  "Figure14Judge": {
+                    "delta": -0.704598,
+                    "match": 351.295402
+                  }
+                },
+                "visible_author_C_withdrawn": 30.754023
+              }
+            }
+          }
+        },
+        "decisions_active": {
+          "IPE_close_MLE_close": {
+            "ALL_minus_B2": {
+              "DetailedJudge": {
+                "bounds": [
+                  8,
+                  8
+                ],
+                "inherited_unknown_difference_zero": 0,
+                "observed_difference": 8,
+                "scored": {
+                  "groups": 8,
+                  "positions": 39,
+                  "tasks": 8
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  4,
+                  4
+                ],
+                "inherited_unknown_difference_zero": 0,
+                "observed_difference": 4,
+                "scored": {
+                  "groups": 8,
+                  "positions": 39,
+                  "tasks": 8
+                }
+              }
+            },
+            "C": 0,
+            "groups": 8,
+            "positions": 39,
+            "tasks": 8
+          },
+          "IPE_close_MLE_keep": {
+            "ALL_minus_B2": {
+              "DetailedJudge": {
+                "bounds": [
+                  5,
+                  5
+                ],
+                "inherited_unknown_difference_zero": 0,
+                "observed_difference": 5,
+                "scored": {
+                  "groups": 9,
+                  "positions": 58,
+                  "tasks": 11
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  7,
+                  7
+                ],
+                "inherited_unknown_difference_zero": 0,
+                "observed_difference": 7,
+                "scored": {
+                  "groups": 9,
+                  "positions": 58,
+                  "tasks": 11
+                }
+              }
+            },
+            "C": 2,
+            "groups": 9,
+            "positions": 58,
+            "tasks": 11
+          },
+          "IPE_keep_MLE_close": {
+            "ALL_minus_B2": {
+              "DetailedJudge": {
+                "bounds": [
+                  -3,
+                  -3
+                ],
+                "inherited_unknown_difference_zero": 0,
+                "observed_difference": -3,
+                "scored": {
+                  "groups": 17,
+                  "positions": 151,
+                  "tasks": 27
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  -4,
+                  4
+                ],
+                "inherited_unknown_difference_zero": 0,
+                "observed_difference": 2,
+                "scored": {
+                  "groups": 17,
+                  "positions": 143,
+                  "tasks": 26
+                }
+              }
+            },
+            "C": 31,
+            "groups": 17,
+            "positions": 151,
+            "tasks": 27
+          },
+          "IPE_keep_MLE_keep": {
+            "ALL_minus_B2": {
+              "DetailedJudge": {
+                "bounds": [
+                  -18,
+                  -12
+                ],
+                "inherited_unknown_difference_zero": 0,
+                "observed_difference": -17,
+                "scored": {
+                  "groups": 24,
+                  "positions": 263,
+                  "tasks": 42
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  -18,
+                  -4
+                ],
+                "inherited_unknown_difference_zero": 0,
+                "observed_difference": -9,
+                "scored": {
+                  "groups": 23,
+                  "positions": 255,
+                  "tasks": 41
+                }
+              }
+            },
+            "C": 57,
+            "groups": 25,
+            "positions": 269,
+            "tasks": 43
+          }
+        },
+        "inherited": {
+          "groups": 31,
+          "positions": 303,
+          "tasks": 62
+        },
+        "leave_one_source_group_out_IPE_minus_MLE": {
+          "DetailedJudge": {
+            "groups": 31,
+            "max": 12,
+            "min": 4,
+            "negative": 0,
+            "positive": 31,
+            "ties": 0
+          },
+          "Figure14Judge": {
+            "groups": 31,
+            "max": 8,
+            "min": 1,
+            "negative": 0,
+            "positive": 31,
+            "ties": 0
+          }
+        },
+        "paired_bounds": {
+          "ALL-B2": {
+            "DetailedJudge": {
+              "bounds": [
+                -8,
+                -2
+              ],
+              "inherited_unknown_difference_zero": 0,
+              "observed_difference": -7,
+              "scored": {
+                "groups": 35,
+                "positions": 814,
+                "tasks": 150
+              }
+            },
+            "Figure14Judge": {
+              "bounds": [
+                -11,
+                11
+              ],
+              "inherited_unknown_difference_zero": 0,
+              "observed_difference": 4,
+              "scored": {
+                "groups": 35,
+                "positions": 798,
+                "tasks": 148
+              }
+            }
+          },
+          "IPE-B2": {
+            "DetailedJudge": {
+              "bounds": [
+                13,
+                13
+              ],
+              "inherited_unknown_difference_zero": 1,
+              "observed_difference": 13,
+              "scored": {
+                "groups": 35,
+                "positions": 814,
+                "tasks": 150
+              }
+            },
+            "Figure14Judge": {
+              "bounds": [
+                11,
+                11
+              ],
+              "inherited_unknown_difference_zero": 1,
+              "observed_difference": 11,
+              "scored": {
+                "groups": 35,
+                "positions": 814,
+                "tasks": 150
+              }
+            }
+          },
+          "IPE-MLE": {
+            "DetailedJudge": {
+              "bounds": [
+                8,
+                8
+              ],
+              "inherited_unknown_difference_zero": 1,
+              "observed_difference": 8,
+              "scored": {
+                "groups": 35,
+                "positions": 814,
+                "tasks": 150
+              }
+            },
+            "Figure14Judge": {
+              "bounds": [
+                3,
+                11
+              ],
+              "inherited_unknown_difference_zero": 1,
+              "observed_difference": 5,
+              "scored": {
+                "groups": 35,
+                "positions": 806,
+                "tasks": 149
+              }
+            }
+          },
+          "MLE-B2": {
+            "DetailedJudge": {
+              "bounds": [
+                5,
+                5
+              ],
+              "inherited_unknown_difference_zero": 1,
+              "observed_difference": 5,
+              "scored": {
+                "groups": 35,
+                "positions": 814,
+                "tasks": 150
+              }
+            },
+            "Figure14Judge": {
+              "bounds": [
+                0,
+                8
+              ],
+              "inherited_unknown_difference_zero": 1,
+              "observed_difference": 6,
+              "scored": {
+                "groups": 35,
+                "positions": 806,
+                "tasks": 149
+              }
+            }
+          }
+        },
+        "physical_writers": {
+          "assignments_with_same_physical_uid": 13,
+          "maximum_assignments_per_draw": 6,
+          "unique": 35,
+          "used_across_groups": 0
+        },
+        "policies": {
+          "ALL": {
+            "assigned_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  625,
+                  625
+                ],
+                "match": 625,
+                "scored": {
+                  "groups": 35,
+                  "positions": 820,
+                  "tasks": 151
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  635,
+                  651
+                ],
+                "match": 635,
+                "scored": {
+                  "groups": 35,
+                  "positions": 804,
+                  "tasks": 149
+                }
+              }
+            },
+            "changed": {
+              "groups": 31,
+              "positions": 517,
+              "tasks": 89
+            },
+            "changed_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  363,
+                  363
+                ],
+                "match": 363,
+                "scored": {
+                  "groups": 31,
+                  "positions": 517,
+                  "tasks": 89
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  361,
+                  377
+                ],
+                "match": 361,
+                "scored": {
+                  "groups": 31,
+                  "positions": 501,
+                  "tasks": 87
+                }
+              }
+            },
+            "changed_with_visible_author_C": 64,
+            "common_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  608,
+                  608
+                ],
+                "match": 608,
+                "scored": {
+                  "groups": 35,
+                  "positions": 798,
+                  "tasks": 148
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  630,
+                  630
+                ],
+                "match": 630,
+                "scored": {
+                  "groups": 35,
+                  "positions": 798,
+                  "tasks": 148
+                }
+              }
+            },
+            "retained_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  262,
+                  262
+                ],
+                "match": 262,
+                "scored": {
+                  "groups": 31,
+                  "positions": 303,
+                  "tasks": 62
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  274,
+                  274
+                ],
+                "match": 274,
+                "scored": {
+                  "groups": 31,
+                  "positions": 303,
+                  "tasks": 62
+                }
+              }
+            },
+            "withdrawn_visible_author_C": 90
+          },
+          "B2": {
+            "assigned_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  627,
+                  633
+                ],
+                "match": 627,
+                "scored": {
+                  "groups": 35,
+                  "positions": 814,
+                  "tasks": 150
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  640,
+                  646
+                ],
+                "match": 640,
+                "scored": {
+                  "groups": 35,
+                  "positions": 814,
+                  "tasks": 150
+                }
+              }
+            },
+            "changed": {
+              "groups": 0,
+              "positions": 0,
+              "tasks": 0
+            },
+            "changed_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  0,
+                  0
+                ],
+                "match": 0,
+                "scored": {
+                  "groups": 0,
+                  "positions": 0,
+                  "tasks": 0
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  0,
+                  0
+                ],
+                "match": 0,
+                "scored": {
+                  "groups": 0,
+                  "positions": 0,
+                  "tasks": 0
+                }
+              }
+            },
+            "changed_with_visible_author_C": 0,
+            "common_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  615,
+                  615
+                ],
+                "match": 615,
+                "scored": {
+                  "groups": 35,
+                  "positions": 798,
+                  "tasks": 148
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  626,
+                  626
+                ],
+                "match": 626,
+                "scored": {
+                  "groups": 35,
+                  "positions": 798,
+                  "tasks": 148
+                }
+              }
+            },
+            "retained_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  627,
+                  633
+                ],
+                "match": 627,
+                "scored": {
+                  "groups": 35,
+                  "positions": 814,
+                  "tasks": 150
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  640,
+                  646
+                ],
+                "match": 640,
+                "scored": {
+                  "groups": 35,
+                  "positions": 814,
+                  "tasks": 150
+                }
+              }
+            },
+            "withdrawn_visible_author_C": 0
+          },
+          "IPE": {
+            "assigned_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  640,
+                  646
+                ],
+                "match": 640,
+                "scored": {
+                  "groups": 35,
+                  "positions": 814,
+                  "tasks": 150
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  651,
+                  657
+                ],
+                "match": 651,
+                "scored": {
+                  "groups": 35,
+                  "positions": 814,
+                  "tasks": 150
+                }
+              }
+            },
+            "changed": {
+              "groups": 14,
+              "positions": 97,
+              "tasks": 19
+            },
+            "changed_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  85,
+                  85
+                ],
+                "match": 85,
+                "scored": {
+                  "groups": 14,
+                  "positions": 97,
+                  "tasks": 19
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  80,
+                  80
+                ],
+                "match": 80,
+                "scored": {
+                  "groups": 14,
+                  "positions": 97,
+                  "tasks": 19
+                }
+              }
+            },
+            "changed_with_visible_author_C": 2,
+            "common_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  628,
+                  628
+                ],
+                "match": 628,
+                "scored": {
+                  "groups": 35,
+                  "positions": 798,
+                  "tasks": 148
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  637,
+                  637
+                ],
+                "match": 637,
+                "scored": {
+                  "groups": 35,
+                  "positions": 798,
+                  "tasks": 148
+                }
+              }
+            },
+            "retained_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  555,
+                  561
+                ],
+                "match": 555,
+                "scored": {
+                  "groups": 35,
+                  "positions": 717,
+                  "tasks": 131
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  571,
+                  577
+                ],
+                "match": 571,
+                "scored": {
+                  "groups": 35,
+                  "positions": 717,
+                  "tasks": 131
+                }
+              }
+            },
+            "withdrawn_visible_author_C": 2
+          },
+          "MLE": {
+            "assigned_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  632,
+                  638
+                ],
+                "match": 632,
+                "scored": {
+                  "groups": 35,
+                  "positions": 814,
+                  "tasks": 150
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  640,
+                  654
+                ],
+                "match": 640,
+                "scored": {
+                  "groups": 35,
+                  "positions": 806,
+                  "tasks": 149
+                }
+              }
+            },
+            "changed": {
+              "groups": 21,
+              "positions": 190,
+              "tasks": 35
+            },
+            "changed_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  135,
+                  135
+                ],
+                "match": 135,
+                "scored": {
+                  "groups": 21,
+                  "positions": 190,
+                  "tasks": 35
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  130,
+                  138
+                ],
+                "match": 130,
+                "scored": {
+                  "groups": 21,
+                  "positions": 182,
+                  "tasks": 34
+                }
+              }
+            },
+            "changed_with_visible_author_C": 23,
+            "common_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  620,
+                  620
+                ],
+                "match": 620,
+                "scored": {
+                  "groups": 35,
+                  "positions": 798,
+                  "tasks": 148
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  632,
+                  632
+                ],
+                "match": 632,
+                "scored": {
+                  "groups": 35,
+                  "positions": 798,
+                  "tasks": 148
+                }
+              }
+            },
+            "retained_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  497,
+                  503
+                ],
+                "match": 497,
+                "scored": {
+                  "groups": 35,
+                  "positions": 624,
+                  "tasks": 115
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  510,
+                  516
+                ],
+                "match": 510,
+                "scored": {
+                  "groups": 35,
+                  "positions": 624,
+                  "tasks": 115
+                }
+              }
+            },
+            "withdrawn_visible_author_C": 31
+          }
+        }
+      }
+    },
+    "external_intersection": {
+      "physical_only": {
+        "active": {
+          "groups": 31,
+          "positions": 508,
+          "tasks": 87
+        },
+        "assigned": {
+          "groups": 35,
+          "positions": 809,
+          "tasks": 148
+        },
+        "common_active": {
+          "groups": 13,
+          "positions": 69,
+          "tasks": 13
+        },
+        "common_all": {
+          "groups": 35,
+          "positions": 370,
+          "tasks": 74
+        },
+        "controls_on_reachable_active": {
+          "IPE": {
+            "blocks": {
+              "many_C/1-2": {
+                "exchangeable": false,
+                "slots": 0,
+                "tasks": 0
+              },
+              "many_C/3-4": {
+                "exchangeable": false,
+                "slots": 0,
+                "tasks": 0
+              },
+              "many_C/5+": {
+                "exchangeable": false,
+                "slots": 0,
+                "tasks": 1
+              },
+              "one_C/1-2": {
+                "exchangeable": true,
+                "slots": 5,
+                "tasks": 6
+              },
+              "one_C/3-4": {
+                "exchangeable": true,
+                "slots": 4,
+                "tasks": 5
+              },
+              "one_C/5+": {
+                "exchangeable": false,
+                "slots": 1,
+                "tasks": 1
+              }
+            },
+            "scores": {
+              "IPE": {
+                "by_stratum": {
+                  "B_only": {
+                    "closed_tasks": 5,
+                    "groups": 5,
+                    "positions": 32,
+                    "tasks": 5,
+                    "tracks": {
+                      "DetailedJudge": 4,
+                      "Figure14Judge": 2
+                    }
+                  },
+                  "all_A": {
+                    "closed_tasks": 4,
+                    "groups": 5,
+                    "positions": 21,
+                    "tasks": 5,
+                    "tracks": {
+                      "DetailedJudge": 8,
+                      "Figure14Judge": 6
+                    }
+                  },
+                  "contains_C": {
+                    "closed_tasks": 1,
+                    "groups": 3,
+                    "positions": 16,
+                    "tasks": 3,
+                    "tracks": {
+                      "DetailedJudge": -1,
+                      "Figure14Judge": 0
+                    }
+                  }
+                },
+                "closed_tasks": 10,
+                "tasks_with_visible_C_closed": 1,
+                "tracks": {
+                  "DetailedJudge": {
+                    "delta": 11,
+                    "match": 58
+                  },
+                  "Figure14Judge": {
+                    "delta": 8,
+                    "match": 52
+                  }
+                },
+                "visible_author_C_withdrawn": 1
+              },
+              "close_all": {
+                "by_stratum": {
+                  "B_only": {
+                    "closed_tasks": 5,
+                    "groups": 5,
+                    "positions": 32,
+                    "tasks": 5,
+                    "tracks": {
+                      "DetailedJudge": 4,
+                      "Figure14Judge": 2
+                    }
+                  },
+                  "all_A": {
+                    "closed_tasks": 5,
+                    "groups": 5,
+                    "positions": 21,
+                    "tasks": 5,
+                    "tracks": {
+                      "DetailedJudge": 8,
+                      "Figure14Judge": 6
+                    }
+                  },
+                  "contains_C": {
+                    "closed_tasks": 3,
+                    "groups": 3,
+                    "positions": 16,
+                    "tasks": 3,
+                    "tracks": {
+                      "DetailedJudge": -2,
+                      "Figure14Judge": 2
+                    }
+                  }
+                },
+                "closed_tasks": 13,
+                "tasks_with_visible_C_closed": 3,
+                "tracks": {
+                  "DetailedJudge": {
+                    "delta": 10,
+                    "match": 57
+                  },
+                  "Figure14Judge": {
+                    "delta": 10,
+                    "match": 54
+                  }
+                },
+                "visible_author_C_withdrawn": 4
+              },
+              "keep_all": {
+                "by_stratum": {
+                  "B_only": {
+                    "closed_tasks": 0,
+                    "groups": 5,
+                    "positions": 32,
+                    "tasks": 5,
+                    "tracks": {
+                      "DetailedJudge": 0,
+                      "Figure14Judge": 0
+                    }
+                  },
+                  "all_A": {
+                    "closed_tasks": 0,
+                    "groups": 5,
+                    "positions": 21,
+                    "tasks": 5,
+                    "tracks": {
+                      "DetailedJudge": 0,
+                      "Figure14Judge": 0
+                    }
+                  },
+                  "contains_C": {
+                    "closed_tasks": 0,
+                    "groups": 3,
+                    "positions": 16,
+                    "tasks": 3,
+                    "tracks": {
+                      "DetailedJudge": 0,
+                      "Figure14Judge": 0
+                    }
+                  }
+                },
+                "closed_tasks": 0,
+                "tasks_with_visible_C_closed": 0,
+                "tracks": {
+                  "DetailedJudge": {
+                    "delta": 0,
+                    "match": 47
+                  },
+                  "Figure14Judge": {
+                    "delta": 0,
+                    "match": 44
+                  }
+                },
+                "visible_author_C_withdrawn": 0
+              },
+              "random_count": {
+                "by_stratum": {
+                  "B_only": {
+                    "closed_tasks": 3.846154,
+                    "groups": 5,
+                    "positions": 32,
+                    "tasks": 5,
+                    "tracks": {
+                      "DetailedJudge": 3.076923,
+                      "Figure14Judge": 1.538462
+                    }
+                  },
+                  "all_A": {
+                    "closed_tasks": 3.846154,
+                    "groups": 5,
+                    "positions": 21,
+                    "tasks": 5,
+                    "tracks": {
+                      "DetailedJudge": 6.153846,
+                      "Figure14Judge": 4.615385
+                    }
+                  },
+                  "contains_C": {
+                    "closed_tasks": 2.307692,
+                    "groups": 3,
+                    "positions": 16,
+                    "tasks": 3,
+                    "tracks": {
+                      "DetailedJudge": -1.538462,
+                      "Figure14Judge": 1.538462
+                    }
+                  }
+                },
+                "closed_tasks": 10.0,
+                "tasks_with_visible_C_closed": 2.307692,
+                "tracks": {
+                  "DetailedJudge": {
+                    "delta": 7.692308,
+                    "match": 54.692308
+                  },
+                  "Figure14Judge": {
+                    "delta": 7.692308,
+                    "match": 51.692308
+                  }
+                },
+                "visible_author_C_withdrawn": 3.076923
+              },
+              "random_matched": {
+                "by_stratum": {
+                  "B_only": {
+                    "closed_tasks": 4.266667,
+                    "groups": 5,
+                    "positions": 32,
+                    "tasks": 5,
+                    "tracks": {
+                      "DetailedJudge": 3.2,
+                      "Figure14Judge": 1.2
+                    }
+                  },
+                  "all_A": {
+                    "closed_tasks": 4.1,
+                    "groups": 5,
+                    "positions": 21,
+                    "tasks": 5,
+                    "tracks": {
+                      "DetailedJudge": 6.566667,
+                      "Figure14Judge": 4.9
+                    }
+                  },
+                  "contains_C": {
+                    "closed_tasks": 1.633333,
+                    "groups": 3,
+                    "positions": 16,
+                    "tasks": 3,
+                    "tracks": {
+                      "DetailedJudge": -1.633333,
+                      "Figure14Judge": -0.833333
+                    }
+                  }
+                },
+                "closed_tasks": 10.0,
+                "tasks_with_visible_C_closed": 1.633333,
+                "tracks": {
+                  "DetailedJudge": {
+                    "delta": 8.133333,
+                    "match": 55.133333
+                  },
+                  "Figure14Judge": {
+                    "delta": 5.266667,
+                    "match": 49.266667
+                  }
+                },
+                "visible_author_C_withdrawn": 1.633333
+              }
+            }
+          },
+          "MLE": {
+            "blocks": {
+              "many_C/1-2": {
+                "exchangeable": false,
+                "slots": 0,
+                "tasks": 0
+              },
+              "many_C/3-4": {
+                "exchangeable": false,
+                "slots": 0,
+                "tasks": 0
+              },
+              "many_C/5+": {
+                "exchangeable": false,
+                "slots": 1,
+                "tasks": 1
+              },
+              "one_C/1-2": {
+                "exchangeable": true,
+                "slots": 5,
+                "tasks": 6
+              },
+              "one_C/3-4": {
+                "exchangeable": false,
+                "slots": 0,
+                "tasks": 5
+              },
+              "one_C/5+": {
+                "exchangeable": false,
+                "slots": 0,
+                "tasks": 1
+              }
+            },
+            "scores": {
+              "MLE": {
+                "by_stratum": {
+                  "B_only": {
+                    "closed_tasks": 1,
+                    "groups": 5,
+                    "positions": 32,
+                    "tasks": 5,
+                    "tracks": {
+                      "DetailedJudge": 0,
+                      "Figure14Judge": 0
+                    }
+                  },
+                  "all_A": {
+                    "closed_tasks": 3,
+                    "groups": 5,
+                    "positions": 21,
+                    "tasks": 5,
+                    "tracks": {
+                      "DetailedJudge": 5,
+                      "Figure14Judge": 3
+                    }
+                  },
+                  "contains_C": {
+                    "closed_tasks": 2,
+                    "groups": 3,
+                    "positions": 16,
+                    "tasks": 3,
+                    "tracks": {
+                      "DetailedJudge": -1,
+                      "Figure14Judge": 2
+                    }
+                  }
+                },
+                "closed_tasks": 6,
+                "tasks_with_visible_C_closed": 2,
+                "tracks": {
+                  "DetailedJudge": {
+                    "delta": 4,
+                    "match": 51
+                  },
+                  "Figure14Judge": {
+                    "delta": 5,
+                    "match": 49
+                  }
+                },
+                "visible_author_C_withdrawn": 3
+              },
+              "close_all": {
+                "by_stratum": {
+                  "B_only": {
+                    "closed_tasks": 5,
+                    "groups": 5,
+                    "positions": 32,
+                    "tasks": 5,
+                    "tracks": {
+                      "DetailedJudge": 4,
+                      "Figure14Judge": 2
+                    }
+                  },
+                  "all_A": {
+                    "closed_tasks": 5,
+                    "groups": 5,
+                    "positions": 21,
+                    "tasks": 5,
+                    "tracks": {
+                      "DetailedJudge": 8,
+                      "Figure14Judge": 6
+                    }
+                  },
+                  "contains_C": {
+                    "closed_tasks": 3,
+                    "groups": 3,
+                    "positions": 16,
+                    "tasks": 3,
+                    "tracks": {
+                      "DetailedJudge": -2,
+                      "Figure14Judge": 2
+                    }
+                  }
+                },
+                "closed_tasks": 13,
+                "tasks_with_visible_C_closed": 3,
+                "tracks": {
+                  "DetailedJudge": {
+                    "delta": 10,
+                    "match": 57
+                  },
+                  "Figure14Judge": {
+                    "delta": 10,
+                    "match": 54
+                  }
+                },
+                "visible_author_C_withdrawn": 4
+              },
+              "keep_all": {
+                "by_stratum": {
+                  "B_only": {
+                    "closed_tasks": 0,
+                    "groups": 5,
+                    "positions": 32,
+                    "tasks": 5,
+                    "tracks": {
+                      "DetailedJudge": 0,
+                      "Figure14Judge": 0
+                    }
+                  },
+                  "all_A": {
+                    "closed_tasks": 0,
+                    "groups": 5,
+                    "positions": 21,
+                    "tasks": 5,
+                    "tracks": {
+                      "DetailedJudge": 0,
+                      "Figure14Judge": 0
+                    }
+                  },
+                  "contains_C": {
+                    "closed_tasks": 0,
+                    "groups": 3,
+                    "positions": 16,
+                    "tasks": 3,
+                    "tracks": {
+                      "DetailedJudge": 0,
+                      "Figure14Judge": 0
+                    }
+                  }
+                },
+                "closed_tasks": 0,
+                "tasks_with_visible_C_closed": 0,
+                "tracks": {
+                  "DetailedJudge": {
+                    "delta": 0,
+                    "match": 47
+                  },
+                  "Figure14Judge": {
+                    "delta": 0,
+                    "match": 44
+                  }
+                },
+                "visible_author_C_withdrawn": 0
+              },
+              "random_count": {
+                "by_stratum": {
+                  "B_only": {
+                    "closed_tasks": 2.307692,
+                    "groups": 5,
+                    "positions": 32,
+                    "tasks": 5,
+                    "tracks": {
+                      "DetailedJudge": 1.846154,
+                      "Figure14Judge": 0.923077
+                    }
+                  },
+                  "all_A": {
+                    "closed_tasks": 2.307692,
+                    "groups": 5,
+                    "positions": 21,
+                    "tasks": 5,
+                    "tracks": {
+                      "DetailedJudge": 3.692308,
+                      "Figure14Judge": 2.769231
+                    }
+                  },
+                  "contains_C": {
+                    "closed_tasks": 1.384615,
+                    "groups": 3,
+                    "positions": 16,
+                    "tasks": 3,
+                    "tracks": {
+                      "DetailedJudge": -0.923077,
+                      "Figure14Judge": 0.923077
+                    }
+                  }
+                },
+                "closed_tasks": 6.0,
+                "tasks_with_visible_C_closed": 1.384615,
+                "tracks": {
+                  "DetailedJudge": {
+                    "delta": 4.615385,
+                    "match": 51.615385
+                  },
+                  "Figure14Judge": {
+                    "delta": 4.615385,
+                    "match": 48.615385
+                  }
+                },
+                "visible_author_C_withdrawn": 1.846154
+              },
+              "random_matched": {
+                "by_stratum": {
+                  "B_only": {
+                    "closed_tasks": 1.666667,
+                    "groups": 5,
+                    "positions": 32,
+                    "tasks": 5,
+                    "tracks": {
+                      "DetailedJudge": 0.0,
+                      "Figure14Judge": 0.0
+                    }
+                  },
+                  "all_A": {
+                    "closed_tasks": 2.5,
+                    "groups": 5,
+                    "positions": 21,
+                    "tasks": 5,
+                    "tracks": {
+                      "DetailedJudge": 4.166667,
+                      "Figure14Judge": 2.5
+                    }
+                  },
+                  "contains_C": {
+                    "closed_tasks": 1.833333,
+                    "groups": 3,
+                    "positions": 16,
+                    "tasks": 3,
+                    "tracks": {
+                      "DetailedJudge": -0.833333,
+                      "Figure14Judge": 2.166667
+                    }
+                  }
+                },
+                "closed_tasks": 6.0,
+                "tasks_with_visible_C_closed": 1.833333,
+                "tracks": {
+                  "DetailedJudge": {
+                    "delta": 3.333333,
+                    "match": 50.333333
+                  },
+                  "Figure14Judge": {
+                    "delta": 4.666667,
+                    "match": 48.666667
+                  }
+                },
+                "visible_author_C_withdrawn": 2.833333
+              }
+            }
+          }
+        },
+        "decisions_active": {
+          "IPE_close_MLE_close": {
+            "ALL_minus_B2": {
+              "DetailedJudge": {
+                "bounds": [
+                  -11,
+                  10
+                ],
+                "inherited_unknown_difference_zero": 0,
+                "observed_difference": 5,
+                "scored": {
+                  "groups": 4,
+                  "positions": 18,
+                  "tasks": 4
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  -14,
+                  7
+                ],
+                "inherited_unknown_difference_zero": 0,
+                "observed_difference": 3,
+                "scored": {
+                  "groups": 4,
+                  "positions": 18,
+                  "tasks": 4
+                }
+              }
+            },
+            "C": 0,
+            "groups": 8,
+            "positions": 39,
+            "tasks": 8
+          },
+          "IPE_close_MLE_keep": {
+            "ALL_minus_B2": {
+              "DetailedJudge": {
+                "bounds": [
+                  -11,
+                  10
+                ],
+                "inherited_unknown_difference_zero": 0,
+                "observed_difference": 6,
+                "scored": {
+                  "groups": 6,
+                  "positions": 34,
+                  "tasks": 6
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  -11,
+                  10
+                ],
+                "inherited_unknown_difference_zero": 0,
+                "observed_difference": 5,
+                "scored": {
+                  "groups": 6,
+                  "positions": 34,
+                  "tasks": 6
+                }
+              }
+            },
+            "C": 1,
+            "groups": 9,
+            "positions": 55,
+            "tasks": 10
+          },
+          "IPE_keep_MLE_close": {
+            "ALL_minus_B2": {
+              "DetailedJudge": {
+                "bounds": [
+                  -96,
+                  42
+                ],
+                "inherited_unknown_difference_zero": 0,
+                "observed_difference": -1,
+                "scored": {
+                  "groups": 2,
+                  "positions": 13,
+                  "tasks": 2
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  -93,
+                  45
+                ],
+                "inherited_unknown_difference_zero": 0,
+                "observed_difference": 2,
+                "scored": {
+                  "groups": 2,
+                  "positions": 13,
+                  "tasks": 2
+                }
+              }
+            },
+            "C": 31,
+            "groups": 17,
+            "positions": 151,
+            "tasks": 27
+          },
+          "IPE_keep_MLE_keep": {
+            "ALL_minus_B2": {
+              "DetailedJudge": {
+                "bounds": [
+                  -187,
+                  72
+                ],
+                "inherited_unknown_difference_zero": 0,
+                "observed_difference": 0,
+                "scored": {
+                  "groups": 1,
+                  "positions": 4,
+                  "tasks": 1
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  -192,
+                  67
+                ],
+                "inherited_unknown_difference_zero": 0,
+                "observed_difference": 0,
+                "scored": {
+                  "groups": 1,
+                  "positions": 4,
+                  "tasks": 1
+                }
+              }
+            },
+            "C": 56,
+            "groups": 24,
+            "positions": 263,
+            "tasks": 42
+          }
+        },
+        "inherited": {
+          "groups": 30,
+          "positions": 301,
+          "tasks": 61
+        },
+        "leave_one_source_group_out_IPE_minus_MLE": {
+          "DetailedJudge": {
+            "groups": 13,
+            "max": 8,
+            "min": 3,
+            "negative": 0,
+            "positive": 13,
+            "ties": 0
+          },
+          "Figure14Judge": {
+            "groups": 13,
+            "max": 6,
+            "min": -1,
+            "negative": 1,
+            "positive": 11,
+            "ties": 1
+          }
+        },
+        "paired_bounds": {
+          "ALL-B2": {
+            "DetailedJudge": {
+              "bounds": [
+                -305,
+                134
+              ],
+              "inherited_unknown_difference_zero": 0,
+              "observed_difference": 10,
+              "scored": {
+                "groups": 35,
+                "positions": 370,
+                "tasks": 74
+              }
+            },
+            "Figure14Judge": {
+              "bounds": [
+                -310,
+                129
+              ],
+              "inherited_unknown_difference_zero": 0,
+              "observed_difference": 10,
+              "scored": {
+                "groups": 35,
+                "positions": 370,
+                "tasks": 74
+              }
+            }
+          },
+          "IPE-B2": {
+            "DetailedJudge": {
+              "bounds": [
+                -22,
+                20
+              ],
+              "inherited_unknown_difference_zero": 0,
+              "observed_difference": 11,
+              "scored": {
+                "groups": 35,
+                "positions": 767,
+                "tasks": 140
+              }
+            },
+            "Figure14Judge": {
+              "bounds": [
+                -25,
+                17
+              ],
+              "inherited_unknown_difference_zero": 0,
+              "observed_difference": 8,
+              "scored": {
+                "groups": 35,
+                "positions": 767,
+                "tasks": 140
+              }
+            }
+          },
+          "IPE-MLE": {
+            "DetailedJudge": {
+              "bounds": [
+                -53,
+                106
+              ],
+              "inherited_unknown_difference_zero": 4,
+              "observed_difference": 7,
+              "scored": {
+                "groups": 35,
+                "positions": 629,
+                "tasks": 115
+              }
+            },
+            "Figure14Judge": {
+              "bounds": [
+                -56,
+                103
+              ],
+              "inherited_unknown_difference_zero": 4,
+              "observed_difference": 3,
+              "scored": {
+                "groups": 35,
+                "positions": 629,
+                "tasks": 115
+              }
+            }
+          },
+          "MLE-B2": {
+            "DetailedJudge": {
+              "bounds": [
+                -107,
+                52
+              ],
+              "inherited_unknown_difference_zero": 0,
+              "observed_difference": 4,
+              "scored": {
+                "groups": 35,
+                "positions": 650,
+                "tasks": 119
+              }
+            },
+            "Figure14Judge": {
+              "bounds": [
+                -107,
+                52
+              ],
+              "inherited_unknown_difference_zero": 0,
+              "observed_difference": 5,
+              "scored": {
+                "groups": 35,
+                "positions": 650,
+                "tasks": 119
+              }
+            }
+          }
+        },
+        "physical_writers": {
+          "assignments_with_same_physical_uid": 13,
+          "maximum_assignments_per_draw": 1,
+          "unique": 13,
+          "used_across_groups": 0
+        },
+        "policies": {
+          "ALL": {
+            "assigned_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  317,
+                  756
+                ],
+                "match": 317,
+                "scored": {
+                  "groups": 35,
+                  "positions": 370,
+                  "tasks": 74
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  326,
+                  765
+                ],
+                "match": 326,
+                "scored": {
+                  "groups": 35,
+                  "positions": 370,
+                  "tasks": 74
+                }
+              }
+            },
+            "changed": {
+              "groups": 31,
+              "positions": 508,
+              "tasks": 87
+            },
+            "changed_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  57,
+                  496
+                ],
+                "match": 57,
+                "scored": {
+                  "groups": 13,
+                  "positions": 69,
+                  "tasks": 13
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  54,
+                  493
+                ],
+                "match": 54,
+                "scored": {
+                  "groups": 13,
+                  "positions": 69,
+                  "tasks": 13
+                }
+              }
+            },
+            "changed_with_visible_author_C": 62,
+            "common_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  317,
+                  317
+                ],
+                "match": 317,
+                "scored": {
+                  "groups": 35,
+                  "positions": 370,
+                  "tasks": 74
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  326,
+                  326
+                ],
+                "match": 326,
+                "scored": {
+                  "groups": 35,
+                  "positions": 370,
+                  "tasks": 74
+                }
+              }
+            },
+            "retained_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  260,
+                  260
+                ],
+                "match": 260,
+                "scored": {
+                  "groups": 30,
+                  "positions": 301,
+                  "tasks": 61
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  272,
+                  272
+                ],
+                "match": 272,
+                "scored": {
+                  "groups": 30,
+                  "positions": 301,
+                  "tasks": 61
+                }
+              }
+            },
+            "withdrawn_visible_author_C": 88
+          },
+          "B2": {
+            "assigned_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  622,
+                  622
+                ],
+                "match": 622,
+                "scored": {
+                  "groups": 35,
+                  "positions": 809,
+                  "tasks": 148
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  636,
+                  636
+                ],
+                "match": 636,
+                "scored": {
+                  "groups": 35,
+                  "positions": 809,
+                  "tasks": 148
+                }
+              }
+            },
+            "changed": {
+              "groups": 0,
+              "positions": 0,
+              "tasks": 0
+            },
+            "changed_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  0,
+                  0
+                ],
+                "match": 0,
+                "scored": {
+                  "groups": 0,
+                  "positions": 0,
+                  "tasks": 0
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  0,
+                  0
+                ],
+                "match": 0,
+                "scored": {
+                  "groups": 0,
+                  "positions": 0,
+                  "tasks": 0
+                }
+              }
+            },
+            "changed_with_visible_author_C": 0,
+            "common_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  307,
+                  307
+                ],
+                "match": 307,
+                "scored": {
+                  "groups": 35,
+                  "positions": 370,
+                  "tasks": 74
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  316,
+                  316
+                ],
+                "match": 316,
+                "scored": {
+                  "groups": 35,
+                  "positions": 370,
+                  "tasks": 74
+                }
+              }
+            },
+            "retained_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  622,
+                  622
+                ],
+                "match": 622,
+                "scored": {
+                  "groups": 35,
+                  "positions": 809,
+                  "tasks": 148
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  636,
+                  636
+                ],
+                "match": 636,
+                "scored": {
+                  "groups": 35,
+                  "positions": 809,
+                  "tasks": 148
+                }
+              }
+            },
+            "withdrawn_visible_author_C": 0
+          },
+          "IPE": {
+            "assigned_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  600,
+                  642
+                ],
+                "match": 600,
+                "scored": {
+                  "groups": 35,
+                  "positions": 767,
+                  "tasks": 140
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  611,
+                  653
+                ],
+                "match": 611,
+                "scored": {
+                  "groups": 35,
+                  "positions": 767,
+                  "tasks": 140
+                }
+              }
+            },
+            "changed": {
+              "groups": 14,
+              "positions": 94,
+              "tasks": 18
+            },
+            "changed_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  47,
+                  89
+                ],
+                "match": 47,
+                "scored": {
+                  "groups": 10,
+                  "positions": 52,
+                  "tasks": 10
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  42,
+                  84
+                ],
+                "match": 42,
+                "scored": {
+                  "groups": 10,
+                  "positions": 52,
+                  "tasks": 10
+                }
+              }
+            },
+            "changed_with_visible_author_C": 1,
+            "common_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  318,
+                  318
+                ],
+                "match": 318,
+                "scored": {
+                  "groups": 35,
+                  "positions": 370,
+                  "tasks": 74
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  324,
+                  324
+                ],
+                "match": 324,
+                "scored": {
+                  "groups": 35,
+                  "positions": 370,
+                  "tasks": 74
+                }
+              }
+            },
+            "retained_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  553,
+                  553
+                ],
+                "match": 553,
+                "scored": {
+                  "groups": 35,
+                  "positions": 715,
+                  "tasks": 130
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  569,
+                  569
+                ],
+                "match": 569,
+                "scored": {
+                  "groups": 35,
+                  "positions": 715,
+                  "tasks": 130
+                }
+              }
+            },
+            "withdrawn_visible_author_C": 1
+          },
+          "MLE": {
+            "assigned_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  515,
+                  674
+                ],
+                "match": 515,
+                "scored": {
+                  "groups": 35,
+                  "positions": 650,
+                  "tasks": 119
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  529,
+                  688
+                ],
+                "match": 529,
+                "scored": {
+                  "groups": 35,
+                  "positions": 650,
+                  "tasks": 119
+                }
+              }
+            },
+            "changed": {
+              "groups": 21,
+              "positions": 190,
+              "tasks": 35
+            },
+            "changed_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  23,
+                  182
+                ],
+                "match": 23,
+                "scored": {
+                  "groups": 6,
+                  "positions": 31,
+                  "tasks": 6
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  23,
+                  182
+                ],
+                "match": 23,
+                "scored": {
+                  "groups": 6,
+                  "positions": 31,
+                  "tasks": 6
+                }
+              }
+            },
+            "changed_with_visible_author_C": 23,
+            "common_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  311,
+                  311
+                ],
+                "match": 311,
+                "scored": {
+                  "groups": 35,
+                  "positions": 370,
+                  "tasks": 74
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  321,
+                  321
+                ],
+                "match": 321,
+                "scored": {
+                  "groups": 35,
+                  "positions": 370,
+                  "tasks": 74
+                }
+              }
+            },
+            "retained_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  492,
+                  492
+                ],
+                "match": 492,
+                "scored": {
+                  "groups": 35,
+                  "positions": 619,
+                  "tasks": 113
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  506,
+                  506
+                ],
+                "match": 506,
+                "scored": {
+                  "groups": 35,
+                  "positions": 619,
+                  "tasks": 113
+                }
+              }
+            },
+            "withdrawn_visible_author_C": 31
+          }
+        }
+      },
+      "prefer_physical": {
+        "active": {
+          "groups": 31,
+          "positions": 508,
+          "tasks": 87
+        },
+        "assigned": {
+          "groups": 35,
+          "positions": 809,
+          "tasks": 148
+        },
+        "common_active": {
+          "groups": 31,
+          "positions": 492,
+          "tasks": 85
+        },
+        "common_all": {
+          "groups": 35,
+          "positions": 793,
+          "tasks": 146
+        },
+        "controls_on_reachable_active": {
+          "IPE": {
+            "blocks": {
+              "many_C/1-2": {
+                "exchangeable": true,
+                "slots": 1,
+                "tasks": 3
+              },
+              "many_C/3-4": {
+                "exchangeable": true,
+                "slots": 2,
+                "tasks": 15
+              },
+              "many_C/5+": {
+                "exchangeable": false,
+                "slots": 0,
+                "tasks": 15
+              },
+              "one_C/1-2": {
+                "exchangeable": true,
+                "slots": 6,
+                "tasks": 19
+              },
+              "one_C/3-4": {
+                "exchangeable": true,
+                "slots": 7,
+                "tasks": 29
+              },
+              "one_C/5+": {
+                "exchangeable": true,
+                "slots": 2,
+                "tasks": 4
+              }
+            },
+            "scores": {
+              "IPE": {
+                "by_stratum": {
+                  "B_only": {
+                    "closed_tasks": 10,
+                    "groups": 11,
+                    "positions": 72,
+                    "tasks": 12,
+                    "tracks": {
+                      "DetailedJudge": 1,
+                      "Figure14Judge": 1
+                    }
+                  },
+                  "all_A": {
+                    "closed_tasks": 7,
+                    "groups": 10,
+                    "positions": 54,
+                    "tasks": 13,
+                    "tracks": {
+                      "DetailedJudge": 13,
+                      "Figure14Judge": 9
+                    }
+                  },
+                  "contains_C": {
+                    "closed_tasks": 1,
+                    "groups": 25,
+                    "positions": 366,
+                    "tasks": 60,
+                    "tracks": {
+                      "DetailedJudge": -1,
+                      "Figure14Judge": 0
+                    }
+                  }
+                },
+                "closed_tasks": 18,
+                "tasks_with_visible_C_closed": 1,
+                "tracks": {
+                  "DetailedJudge": {
+                    "delta": 13,
+                    "match": 363
+                  },
+                  "Figure14Judge": {
+                    "delta": 10,
+                    "match": 360
+                  }
+                },
+                "visible_author_C_withdrawn": 1
+              },
+              "close_all": {
+                "by_stratum": {
+                  "B_only": {
+                    "closed_tasks": 12,
+                    "groups": 11,
+                    "positions": 72,
+                    "tasks": 12,
+                    "tracks": {
+                      "DetailedJudge": 2,
+                      "Figure14Judge": 1
+                    }
+                  },
+                  "all_A": {
+                    "closed_tasks": 13,
+                    "groups": 10,
+                    "positions": 54,
+                    "tasks": 13,
+                    "tracks": {
+                      "DetailedJudge": 23,
+                      "Figure14Judge": 13
+                    }
+                  },
+                  "contains_C": {
+                    "closed_tasks": 60,
+                    "groups": 25,
+                    "positions": 366,
+                    "tasks": 60,
+                    "tracks": {
+                      "DetailedJudge": -32,
+                      "Figure14Judge": -11
+                    }
+                  }
+                },
+                "closed_tasks": 85,
+                "tasks_with_visible_C_closed": 60,
+                "tracks": {
+                  "DetailedJudge": {
+                    "delta": -7,
+                    "match": 343
+                  },
+                  "Figure14Judge": {
+                    "delta": 3,
+                    "match": 353
+                  }
+                },
+                "visible_author_C_withdrawn": 84
+              },
+              "keep_all": {
+                "by_stratum": {
+                  "B_only": {
+                    "closed_tasks": 0,
+                    "groups": 11,
+                    "positions": 72,
+                    "tasks": 12,
+                    "tracks": {
+                      "DetailedJudge": 0,
+                      "Figure14Judge": 0
+                    }
+                  },
+                  "all_A": {
+                    "closed_tasks": 0,
+                    "groups": 10,
+                    "positions": 54,
+                    "tasks": 13,
+                    "tracks": {
+                      "DetailedJudge": 0,
+                      "Figure14Judge": 0
+                    }
+                  },
+                  "contains_C": {
+                    "closed_tasks": 0,
+                    "groups": 25,
+                    "positions": 366,
+                    "tasks": 60,
+                    "tracks": {
+                      "DetailedJudge": 0,
+                      "Figure14Judge": 0
+                    }
+                  }
+                },
+                "closed_tasks": 0,
+                "tasks_with_visible_C_closed": 0,
+                "tracks": {
+                  "DetailedJudge": {
+                    "delta": 0,
+                    "match": 350
+                  },
+                  "Figure14Judge": {
+                    "delta": 0,
+                    "match": 350
+                  }
+                },
+                "visible_author_C_withdrawn": 0
+              },
+              "random_count": {
+                "by_stratum": {
+                  "B_only": {
+                    "closed_tasks": 2.541176,
+                    "groups": 11,
+                    "positions": 72,
+                    "tasks": 12,
+                    "tracks": {
+                      "DetailedJudge": 0.423529,
+                      "Figure14Judge": 0.211765
+                    }
+                  },
+                  "all_A": {
+                    "closed_tasks": 2.752941,
+                    "groups": 10,
+                    "positions": 54,
+                    "tasks": 13,
+                    "tracks": {
+                      "DetailedJudge": 4.870588,
+                      "Figure14Judge": 2.752941
+                    }
+                  },
+                  "contains_C": {
+                    "closed_tasks": 12.705882,
+                    "groups": 25,
+                    "positions": 366,
+                    "tasks": 60,
+                    "tracks": {
+                      "DetailedJudge": -6.776471,
+                      "Figure14Judge": -2.329412
+                    }
+                  }
+                },
+                "closed_tasks": 18.0,
+                "tasks_with_visible_C_closed": 12.705882,
+                "tracks": {
+                  "DetailedJudge": {
+                    "delta": -1.482353,
+                    "match": 348.517647
+                  },
+                  "Figure14Judge": {
+                    "delta": 0.635294,
+                    "match": 350.635294
+                  }
+                },
+                "visible_author_C_withdrawn": 17.788235
+              },
+              "random_matched": {
+                "by_stratum": {
+                  "B_only": {
+                    "closed_tasks": 3.60484,
+                    "groups": 11,
+                    "positions": 72,
+                    "tasks": 12,
+                    "tracks": {
+                      "DetailedJudge": 0.11464,
+                      "Figure14Judge": 0.032184
+                    }
+                  },
+                  "all_A": {
+                    "closed_tasks": 3.29389,
+                    "groups": 10,
+                    "positions": 54,
+                    "tasks": 13,
+                    "tracks": {
+                      "DetailedJudge": 5.457955,
+                      "Figure14Judge": 3.037024
+                    }
+                  },
+                  "contains_C": {
+                    "closed_tasks": 11.10127,
+                    "groups": 25,
+                    "positions": 366,
+                    "tasks": 60,
+                    "tracks": {
+                      "DetailedJudge": -7.664247,
+                      "Figure14Judge": -3.666243
+                    }
+                  }
+                },
+                "closed_tasks": 18.0,
+                "tasks_with_visible_C_closed": 11.10127,
+                "tracks": {
+                  "DetailedJudge": {
+                    "delta": -2.091652,
+                    "match": 347.908348
+                  },
+                  "Figure14Judge": {
+                    "delta": -0.597036,
+                    "match": 349.402964
+                  }
+                },
+                "visible_author_C_withdrawn": 12.917362
+              }
+            }
+          },
+          "MLE": {
+            "blocks": {
+              "many_C/1-2": {
+                "exchangeable": true,
+                "slots": 1,
+                "tasks": 3
+              },
+              "many_C/3-4": {
+                "exchangeable": true,
+                "slots": 6,
+                "tasks": 15
+              },
+              "many_C/5+": {
+                "exchangeable": true,
+                "slots": 3,
+                "tasks": 15
+              },
+              "one_C/1-2": {
+                "exchangeable": true,
+                "slots": 10,
+                "tasks": 19
+              },
+              "one_C/3-4": {
+                "exchangeable": true,
+                "slots": 14,
+                "tasks": 29
+              },
+              "one_C/5+": {
+                "exchangeable": false,
+                "slots": 0,
+                "tasks": 4
+              }
+            },
+            "scores": {
+              "MLE": {
+                "by_stratum": {
+                  "B_only": {
+                    "closed_tasks": 3,
+                    "groups": 11,
+                    "positions": 72,
+                    "tasks": 12,
+                    "tracks": {
+                      "DetailedJudge": 0,
+                      "Figure14Judge": -2
+                    }
+                  },
+                  "all_A": {
+                    "closed_tasks": 9,
+                    "groups": 10,
+                    "positions": 54,
+                    "tasks": 13,
+                    "tracks": {
+                      "DetailedJudge": 15,
+                      "Figure14Judge": 9
+                    }
+                  },
+                  "contains_C": {
+                    "closed_tasks": 22,
+                    "groups": 25,
+                    "positions": 366,
+                    "tasks": 60,
+                    "tracks": {
+                      "DetailedJudge": -10,
+                      "Figure14Judge": -1
+                    }
+                  }
+                },
+                "closed_tasks": 34,
+                "tasks_with_visible_C_closed": 22,
+                "tracks": {
+                  "DetailedJudge": {
+                    "delta": 5,
+                    "match": 355
+                  },
+                  "Figure14Judge": {
+                    "delta": 6,
+                    "match": 356
+                  }
+                },
+                "visible_author_C_withdrawn": 29
+              },
+              "close_all": {
+                "by_stratum": {
+                  "B_only": {
+                    "closed_tasks": 12,
+                    "groups": 11,
+                    "positions": 72,
+                    "tasks": 12,
+                    "tracks": {
+                      "DetailedJudge": 2,
+                      "Figure14Judge": 1
+                    }
+                  },
+                  "all_A": {
+                    "closed_tasks": 13,
+                    "groups": 10,
+                    "positions": 54,
+                    "tasks": 13,
+                    "tracks": {
+                      "DetailedJudge": 23,
+                      "Figure14Judge": 13
+                    }
+                  },
+                  "contains_C": {
+                    "closed_tasks": 60,
+                    "groups": 25,
+                    "positions": 366,
+                    "tasks": 60,
+                    "tracks": {
+                      "DetailedJudge": -32,
+                      "Figure14Judge": -11
+                    }
+                  }
+                },
+                "closed_tasks": 85,
+                "tasks_with_visible_C_closed": 60,
+                "tracks": {
+                  "DetailedJudge": {
+                    "delta": -7,
+                    "match": 343
+                  },
+                  "Figure14Judge": {
+                    "delta": 3,
+                    "match": 353
+                  }
+                },
+                "visible_author_C_withdrawn": 84
+              },
+              "keep_all": {
+                "by_stratum": {
+                  "B_only": {
+                    "closed_tasks": 0,
+                    "groups": 11,
+                    "positions": 72,
+                    "tasks": 12,
+                    "tracks": {
+                      "DetailedJudge": 0,
+                      "Figure14Judge": 0
+                    }
+                  },
+                  "all_A": {
+                    "closed_tasks": 0,
+                    "groups": 10,
+                    "positions": 54,
+                    "tasks": 13,
+                    "tracks": {
+                      "DetailedJudge": 0,
+                      "Figure14Judge": 0
+                    }
+                  },
+                  "contains_C": {
+                    "closed_tasks": 0,
+                    "groups": 25,
+                    "positions": 366,
+                    "tasks": 60,
+                    "tracks": {
+                      "DetailedJudge": 0,
+                      "Figure14Judge": 0
+                    }
+                  }
+                },
+                "closed_tasks": 0,
+                "tasks_with_visible_C_closed": 0,
+                "tracks": {
+                  "DetailedJudge": {
+                    "delta": 0,
+                    "match": 350
+                  },
+                  "Figure14Judge": {
+                    "delta": 0,
+                    "match": 350
+                  }
+                },
+                "visible_author_C_withdrawn": 0
+              },
+              "random_count": {
+                "by_stratum": {
+                  "B_only": {
+                    "closed_tasks": 4.8,
+                    "groups": 11,
+                    "positions": 72,
+                    "tasks": 12,
+                    "tracks": {
+                      "DetailedJudge": 0.8,
+                      "Figure14Judge": 0.4
+                    }
+                  },
+                  "all_A": {
+                    "closed_tasks": 5.2,
+                    "groups": 10,
+                    "positions": 54,
+                    "tasks": 13,
+                    "tracks": {
+                      "DetailedJudge": 9.2,
+                      "Figure14Judge": 5.2
+                    }
+                  },
+                  "contains_C": {
+                    "closed_tasks": 24.0,
+                    "groups": 25,
+                    "positions": 366,
+                    "tasks": 60,
+                    "tracks": {
+                      "DetailedJudge": -12.8,
+                      "Figure14Judge": -4.4
+                    }
+                  }
+                },
+                "closed_tasks": 34.0,
+                "tasks_with_visible_C_closed": 24.0,
+                "tracks": {
+                  "DetailedJudge": {
+                    "delta": -2.8,
+                    "match": 347.2
+                  },
+                  "Figure14Judge": {
+                    "delta": 1.2,
+                    "match": 351.2
+                  }
+                },
+                "visible_author_C_withdrawn": 33.6
+              },
+              "random_matched": {
+                "by_stratum": {
+                  "B_only": {
+                    "closed_tasks": 4.49389,
+                    "groups": 11,
+                    "positions": 72,
+                    "tasks": 12,
+                    "tracks": {
+                      "DetailedJudge": 1.790684,
+                      "Figure14Judge": 1.464368
+                    }
+                  },
+                  "all_A": {
+                    "closed_tasks": 6.328131,
+                    "groups": 10,
+                    "positions": 54,
+                    "tasks": 13,
+                    "tracks": {
+                      "DetailedJudge": 10.950998,
+                      "Figure14Judge": 6.158258
+                    }
+                  },
+                  "contains_C": {
+                    "closed_tasks": 23.177979,
+                    "groups": 25,
+                    "positions": 366,
+                    "tasks": 60,
+                    "tracks": {
+                      "DetailedJudge": -15.686388,
+                      "Figure14Judge": -8.985118
+                    }
+                  }
+                },
+                "closed_tasks": 34.0,
+                "tasks_with_visible_C_closed": 23.177979,
+                "tracks": {
+                  "DetailedJudge": {
+                    "delta": -2.944707,
+                    "match": 347.055293
+                  },
+                  "Figure14Judge": {
+                    "delta": -1.362492,
+                    "match": 348.637508
+                  }
+                },
+                "visible_author_C_withdrawn": 30.543497
+              }
+            }
+          }
+        },
+        "decisions_active": {
+          "IPE_close_MLE_close": {
+            "ALL_minus_B2": {
+              "DetailedJudge": {
+                "bounds": [
+                  8,
+                  8
+                ],
+                "inherited_unknown_difference_zero": 0,
+                "observed_difference": 8,
+                "scored": {
+                  "groups": 8,
+                  "positions": 39,
+                  "tasks": 8
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  4,
+                  4
+                ],
+                "inherited_unknown_difference_zero": 0,
+                "observed_difference": 4,
+                "scored": {
+                  "groups": 8,
+                  "positions": 39,
+                  "tasks": 8
+                }
+              }
+            },
+            "C": 0,
+            "groups": 8,
+            "positions": 39,
+            "tasks": 8
+          },
+          "IPE_close_MLE_keep": {
+            "ALL_minus_B2": {
+              "DetailedJudge": {
+                "bounds": [
+                  5,
+                  5
+                ],
+                "inherited_unknown_difference_zero": 0,
+                "observed_difference": 5,
+                "scored": {
+                  "groups": 9,
+                  "positions": 55,
+                  "tasks": 10
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  6,
+                  6
+                ],
+                "inherited_unknown_difference_zero": 0,
+                "observed_difference": 6,
+                "scored": {
+                  "groups": 9,
+                  "positions": 55,
+                  "tasks": 10
+                }
+              }
+            },
+            "C": 1,
+            "groups": 9,
+            "positions": 55,
+            "tasks": 10
+          },
+          "IPE_keep_MLE_close": {
+            "ALL_minus_B2": {
+              "DetailedJudge": {
+                "bounds": [
+                  -3,
+                  -3
+                ],
+                "inherited_unknown_difference_zero": 0,
+                "observed_difference": -3,
+                "scored": {
+                  "groups": 17,
+                  "positions": 151,
+                  "tasks": 27
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  -4,
+                  4
+                ],
+                "inherited_unknown_difference_zero": 0,
+                "observed_difference": 2,
+                "scored": {
+                  "groups": 17,
+                  "positions": 143,
+                  "tasks": 26
+                }
+              }
+            },
+            "C": 31,
+            "groups": 17,
+            "positions": 151,
+            "tasks": 27
+          },
+          "IPE_keep_MLE_keep": {
+            "ALL_minus_B2": {
+              "DetailedJudge": {
+                "bounds": [
+                  -17,
+                  -17
+                ],
+                "inherited_unknown_difference_zero": 0,
+                "observed_difference": -17,
+                "scored": {
+                  "groups": 24,
+                  "positions": 263,
+                  "tasks": 42
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  -17,
+                  -9
+                ],
+                "inherited_unknown_difference_zero": 0,
+                "observed_difference": -9,
+                "scored": {
+                  "groups": 23,
+                  "positions": 255,
+                  "tasks": 41
+                }
+              }
+            },
+            "C": 56,
+            "groups": 24,
+            "positions": 263,
+            "tasks": 42
+          }
+        },
+        "inherited": {
+          "groups": 30,
+          "positions": 301,
+          "tasks": 61
+        },
+        "leave_one_source_group_out_IPE_minus_MLE": {
+          "DetailedJudge": {
+            "groups": 31,
+            "max": 12,
+            "min": 4,
+            "negative": 0,
+            "positive": 31,
+            "ties": 0
+          },
+          "Figure14Judge": {
+            "groups": 31,
+            "max": 7,
+            "min": 0,
+            "negative": 0,
+            "positive": 30,
+            "ties": 1
+          }
+        },
+        "paired_bounds": {
+          "ALL-B2": {
+            "DetailedJudge": {
+              "bounds": [
+                -7,
+                -7
+              ],
+              "inherited_unknown_difference_zero": 0,
+              "observed_difference": -7,
+              "scored": {
+                "groups": 35,
+                "positions": 809,
+                "tasks": 148
+              }
+            },
+            "Figure14Judge": {
+              "bounds": [
+                -11,
+                5
+              ],
+              "inherited_unknown_difference_zero": 0,
+              "observed_difference": 3,
+              "scored": {
+                "groups": 35,
+                "positions": 793,
+                "tasks": 146
+              }
+            }
+          },
+          "IPE-B2": {
+            "DetailedJudge": {
+              "bounds": [
+                13,
+                13
+              ],
+              "inherited_unknown_difference_zero": 0,
+              "observed_difference": 13,
+              "scored": {
+                "groups": 35,
+                "positions": 809,
+                "tasks": 148
+              }
+            },
+            "Figure14Judge": {
+              "bounds": [
+                10,
+                10
+              ],
+              "inherited_unknown_difference_zero": 0,
+              "observed_difference": 10,
+              "scored": {
+                "groups": 35,
+                "positions": 809,
+                "tasks": 148
+              }
+            }
+          },
+          "IPE-MLE": {
+            "DetailedJudge": {
+              "bounds": [
+                8,
+                8
+              ],
+              "inherited_unknown_difference_zero": 0,
+              "observed_difference": 8,
+              "scored": {
+                "groups": 35,
+                "positions": 809,
+                "tasks": 148
+              }
+            },
+            "Figure14Judge": {
+              "bounds": [
+                2,
+                10
+              ],
+              "inherited_unknown_difference_zero": 0,
+              "observed_difference": 4,
+              "scored": {
+                "groups": 35,
+                "positions": 801,
+                "tasks": 147
+              }
+            }
+          },
+          "MLE-B2": {
+            "DetailedJudge": {
+              "bounds": [
+                5,
+                5
+              ],
+              "inherited_unknown_difference_zero": 0,
+              "observed_difference": 5,
+              "scored": {
+                "groups": 35,
+                "positions": 809,
+                "tasks": 148
+              }
+            },
+            "Figure14Judge": {
+              "bounds": [
+                0,
+                8
+              ],
+              "inherited_unknown_difference_zero": 0,
+              "observed_difference": 6,
+              "scored": {
+                "groups": 35,
+                "positions": 801,
+                "tasks": 147
+              }
+            }
+          }
+        },
+        "physical_writers": {
+          "assignments_with_same_physical_uid": 13,
+          "maximum_assignments_per_draw": 6,
+          "unique": 35,
+          "used_across_groups": 0
+        },
+        "policies": {
+          "ALL": {
+            "assigned_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  615,
+                  615
+                ],
+                "match": 615,
+                "scored": {
+                  "groups": 35,
+                  "positions": 809,
+                  "tasks": 148
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  625,
+                  641
+                ],
+                "match": 625,
+                "scored": {
+                  "groups": 35,
+                  "positions": 793,
+                  "tasks": 146
+                }
+              }
+            },
+            "changed": {
+              "groups": 31,
+              "positions": 508,
+              "tasks": 87
+            },
+            "changed_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  355,
+                  355
+                ],
+                "match": 355,
+                "scored": {
+                  "groups": 31,
+                  "positions": 508,
+                  "tasks": 87
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  353,
+                  369
+                ],
+                "match": 353,
+                "scored": {
+                  "groups": 31,
+                  "positions": 492,
+                  "tasks": 85
+                }
+              }
+            },
+            "changed_with_visible_author_C": 62,
+            "common_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  603,
+                  603
+                ],
+                "match": 603,
+                "scored": {
+                  "groups": 35,
+                  "positions": 793,
+                  "tasks": 146
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  625,
+                  625
+                ],
+                "match": 625,
+                "scored": {
+                  "groups": 35,
+                  "positions": 793,
+                  "tasks": 146
+                }
+              }
+            },
+            "retained_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  260,
+                  260
+                ],
+                "match": 260,
+                "scored": {
+                  "groups": 30,
+                  "positions": 301,
+                  "tasks": 61
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  272,
+                  272
+                ],
+                "match": 272,
+                "scored": {
+                  "groups": 30,
+                  "positions": 301,
+                  "tasks": 61
+                }
+              }
+            },
+            "withdrawn_visible_author_C": 88
+          },
+          "B2": {
+            "assigned_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  622,
+                  622
+                ],
+                "match": 622,
+                "scored": {
+                  "groups": 35,
+                  "positions": 809,
+                  "tasks": 148
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  636,
+                  636
+                ],
+                "match": 636,
+                "scored": {
+                  "groups": 35,
+                  "positions": 809,
+                  "tasks": 148
+                }
+              }
+            },
+            "changed": {
+              "groups": 0,
+              "positions": 0,
+              "tasks": 0
+            },
+            "changed_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  0,
+                  0
+                ],
+                "match": 0,
+                "scored": {
+                  "groups": 0,
+                  "positions": 0,
+                  "tasks": 0
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  0,
+                  0
+                ],
+                "match": 0,
+                "scored": {
+                  "groups": 0,
+                  "positions": 0,
+                  "tasks": 0
+                }
+              }
+            },
+            "changed_with_visible_author_C": 0,
+            "common_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  610,
+                  610
+                ],
+                "match": 610,
+                "scored": {
+                  "groups": 35,
+                  "positions": 793,
+                  "tasks": 146
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  622,
+                  622
+                ],
+                "match": 622,
+                "scored": {
+                  "groups": 35,
+                  "positions": 793,
+                  "tasks": 146
+                }
+              }
+            },
+            "retained_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  622,
+                  622
+                ],
+                "match": 622,
+                "scored": {
+                  "groups": 35,
+                  "positions": 809,
+                  "tasks": 148
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  636,
+                  636
+                ],
+                "match": 636,
+                "scored": {
+                  "groups": 35,
+                  "positions": 809,
+                  "tasks": 148
+                }
+              }
+            },
+            "withdrawn_visible_author_C": 0
+          },
+          "IPE": {
+            "assigned_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  635,
+                  635
+                ],
+                "match": 635,
+                "scored": {
+                  "groups": 35,
+                  "positions": 809,
+                  "tasks": 148
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  646,
+                  646
+                ],
+                "match": 646,
+                "scored": {
+                  "groups": 35,
+                  "positions": 809,
+                  "tasks": 148
+                }
+              }
+            },
+            "changed": {
+              "groups": 14,
+              "positions": 94,
+              "tasks": 18
+            },
+            "changed_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  82,
+                  82
+                ],
+                "match": 82,
+                "scored": {
+                  "groups": 14,
+                  "positions": 94,
+                  "tasks": 18
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  77,
+                  77
+                ],
+                "match": 77,
+                "scored": {
+                  "groups": 14,
+                  "positions": 94,
+                  "tasks": 18
+                }
+              }
+            },
+            "changed_with_visible_author_C": 1,
+            "common_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  623,
+                  623
+                ],
+                "match": 623,
+                "scored": {
+                  "groups": 35,
+                  "positions": 793,
+                  "tasks": 146
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  632,
+                  632
+                ],
+                "match": 632,
+                "scored": {
+                  "groups": 35,
+                  "positions": 793,
+                  "tasks": 146
+                }
+              }
+            },
+            "retained_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  553,
+                  553
+                ],
+                "match": 553,
+                "scored": {
+                  "groups": 35,
+                  "positions": 715,
+                  "tasks": 130
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  569,
+                  569
+                ],
+                "match": 569,
+                "scored": {
+                  "groups": 35,
+                  "positions": 715,
+                  "tasks": 130
+                }
+              }
+            },
+            "withdrawn_visible_author_C": 1
+          },
+          "MLE": {
+            "assigned_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  627,
+                  627
+                ],
+                "match": 627,
+                "scored": {
+                  "groups": 35,
+                  "positions": 809,
+                  "tasks": 148
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  636,
+                  644
+                ],
+                "match": 636,
+                "scored": {
+                  "groups": 35,
+                  "positions": 801,
+                  "tasks": 147
+                }
+              }
+            },
+            "changed": {
+              "groups": 21,
+              "positions": 190,
+              "tasks": 35
+            },
+            "changed_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  135,
+                  135
+                ],
+                "match": 135,
+                "scored": {
+                  "groups": 21,
+                  "positions": 190,
+                  "tasks": 35
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  130,
+                  138
+                ],
+                "match": 130,
+                "scored": {
+                  "groups": 21,
+                  "positions": 182,
+                  "tasks": 34
+                }
+              }
+            },
+            "changed_with_visible_author_C": 23,
+            "common_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  615,
+                  615
+                ],
+                "match": 615,
+                "scored": {
+                  "groups": 35,
+                  "positions": 793,
+                  "tasks": 146
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  628,
+                  628
+                ],
+                "match": 628,
+                "scored": {
+                  "groups": 35,
+                  "positions": 793,
+                  "tasks": 146
+                }
+              }
+            },
+            "retained_scores": {
+              "DetailedJudge": {
+                "bounds": [
+                  492,
+                  492
+                ],
+                "match": 492,
+                "scored": {
+                  "groups": 35,
+                  "positions": 619,
+                  "tasks": 113
+                }
+              },
+              "Figure14Judge": {
+                "bounds": [
+                  506,
+                  506
+                ],
+                "match": 506,
+                "scored": {
+                  "groups": 35,
+                  "positions": 619,
+                  "tasks": 113
+                }
+              }
+            },
+            "withdrawn_visible_author_C": 31
+          }
+        }
+      }
+    }
+  },
+  "previous_examples": {
+    "language_learning_reading": {
+      "B2": {
+        "DetailedJudge": 3,
+        "Figure14Judge": 2
+      },
+      "closure": {
+        "DetailedJudge": 3,
+        "Figure14Judge": 3
+      },
+      "gate_closes": {
+        "IPE": true,
+        "MLE": false
+      },
+      "withdrawable_visible_author_C": 1
+    },
+    "language_learning_registration": {
+      "B2": {
+        "DetailedJudge": 3,
+        "Figure14Judge": 2
+      },
+      "closure": {
+        "DetailedJudge": 2,
+        "Figure14Judge": 2
+      },
+      "gate_closes": {
+        "IPE": true,
+        "MLE": false
+      },
+      "withdrawable_visible_author_C": 1
+    },
+    "student_food": {
+      "B2": {
+        "DetailedJudge": 0,
+        "Figure14Judge": 0
+      },
+      "closure": {
+        "DetailedJudge": 5,
+        "Figure14Judge": 4
+      },
+      "gate_closes": {
+        "IPE": true,
+        "MLE": true
+      },
+      "withdrawable_visible_author_C": 0
+    }
+  },
+  "protocols": {
+    "MLE_GATE_PROTOCOL.md": "84e65dbe55452725a06424323d69b3891901e31ff8869a657aee0009f6a85199",
+    "MLE_GATE_SCOPE.md": "cb80d5fd3d4e6ec7fcd80fe5a3fa31c8d8c521674f8a8da47034cf246750bdb2"
+  }
+}
