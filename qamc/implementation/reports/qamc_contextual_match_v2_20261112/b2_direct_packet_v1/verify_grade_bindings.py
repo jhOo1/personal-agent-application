@@ -142,7 +142,10 @@ def rpe_readout(pin, delivered, track):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--read-rpe', choices=('DetailedJudge', 'Figure14Judge'))
+    parser.add_argument('--admission-inventory', action='store_true')
     args = parser.parse_args()
+    if args.admission_inventory and not args.read_rpe:
+        parser.error('--admission-inventory requires --read-rpe')
     sys.addaudithook(offline)
     driver=run_path(str(HERE/'trial.py'))
     pin=READ(driver['PIN'])
@@ -169,6 +172,9 @@ def main():
               'new_cloud_requests_for_audit':0}
     if args.read_rpe:
         result.update(readiness=ready, rpe=rpe_readout(pin, delivered, args.read_rpe))
+    if args.admission_inventory:
+        from admission_inventory import admission_inventory
+        result['admission_inventory'] = admission_inventory(driver, pin, delivered, args.read_rpe)
     print(json.dumps(result,sort_keys=True,indent=2))
 
 
