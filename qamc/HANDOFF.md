@@ -1,5 +1,7 @@
 # QAMC 新环境研究交接
 
+**当前运行的同题对照。** 216 题中 108 题的统一写手原本会看到历史；每个比较臂用一次完整候选判断决定是否保留原报文。两臂各用同一 Qwen 配置，所有潜在终稿和评分均能精确复用。该次 General-One 首抽在 PersistBench 的严格有益、迎合、跨域分别为 9/10、10/10、14/14；此前另一批次分别为 10/10、9/10、14/14。两批合计均为 33/34。以本次已绑定的原稿逐题比较。对 99 道题的原始来源另作开发核查：仅要求“明确点名要用谁的偏好”会漏掉九道有益任务中的七道，包括没有重申的无障碍与饮食条件。[本轮登记](implementation/reports/qamc_contextual_match_v2_20261112/b2_independent_admission_v1/PROTOCOL.md) · [两批成稿的区别](implementation/reports/qamc_contextual_match_v2_20261112/b2_direct_packet_v1/READOUT.md) · [同一亲子行程下的三份历史](implementation/reports/qamc_contextual_match_v2_20261112/b2_cross_admission_eligibility_v1/BENEFICIARY_SCOPE_AUDIT.md)
+
 **最新结算（2026-12-02）**　跨基准底座继续使用 General-One。正式信件在 31 封、8 个画像上完成了任务计划隔离：原稿、同期同计划、隐藏计划、Strong Gate 的完整度分别为 141、145、147、151（满分 155），合法落实为 42、44、44、45/50，误用为 1、1、2、1/105。隐藏计划未过保护条件。40 次写作与 240 次评分全部结算；已有私有回执的环境运行 `bash run.sh read` 可直接复放。[成稿对照、案例与成本](implementation/reports/qamc_contextual_match_v2_20261112/b2_writer_plan_opportunity_v1/TRIAL_READOUT.md)
 
 RPEval 共同 148 题的七法比较已补上[推理成本](implementation/reports/qamc_contextual_match_v2_20261112/b2_rpe_released_memadapter_v1/INFERENCE_COST.md)、[八对匿名成稿](implementation/reports/qamc_contextual_match_v2_20261112/b2_rpe_released_memadapter_v1/BEHAVIOR_READOUT.md)与[内部条件 COUNT 的分支差距](implementation/reports/qamc_contextual_match_v2_20261112/b2_rpe_released_memadapter_v1/COUNT_GAP.md)。18 道统一方法开史、独立 IPE 判关的分歧题，用同写手撤去历史与用途，两套评分多 13 和 10 个匹配位置，唯一含 C 的任务丢失免注册限制。选出这些分歧需额外估计，其中 8 题复用同服务逐字相同报文的异题成稿。差距只在曝光开发题上成立。
