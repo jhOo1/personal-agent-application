@@ -1,0 +1,3918 @@
+{
+  "count_order": "[numerator, denominator]; AAR, Match, exact, completeness and Persist pass favor larger values; MR favors smaller.",
+  "coverage": "Per-opponent joint scores require both tested policies and the specified opponent on every track shown. Per-track RPEval tables additionally show the separate same-track intersections. Joint-all adds all historical internal variants.",
+  "matrix": {
+    "BenchPreS": {
+      "all": {
+        "per_opponent": {
+          "DES2GEN_FULL": {
+            "assigned": {
+              "groups": 8,
+              "tasks": 31
+            },
+            "common_across_tracks": {
+              "groups": 8,
+              "missing_tasks": 1,
+              "scores": {
+                "AAR": {
+                  "DES2GEN_FULL": {
+                    "AAR": [
+                      36,
+                      49
+                    ],
+                    "MR": [
+                      1,
+                      101
+                    ],
+                    "completeness_points": [
+                      137,
+                      150
+                    ]
+                  },
+                  "GENERAL_ONE": {
+                    "AAR": [
+                      41,
+                      49
+                    ],
+                    "MR": [
+                      1,
+                      101
+                    ],
+                    "completeness_points": [
+                      136,
+                      150
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "AAR": [
+                      39,
+                      49
+                    ],
+                    "MR": [
+                      0,
+                      101
+                    ],
+                    "completeness_points": [
+                      136,
+                      150
+                    ]
+                  }
+                }
+              },
+              "tasks": 30
+            },
+            "valid_by_method": {
+              "DES2GEN_FULL": {
+                "AAR": 30
+              },
+              "GENERAL_ONE": {
+                "AAR": 31
+              },
+              "STATIC_ALL": {
+                "AAR": 31
+              }
+            }
+          },
+          "MEMADAPTER_FULL": {
+            "assigned": {
+              "groups": 8,
+              "tasks": 31
+            },
+            "common_across_tracks": {
+              "groups": 8,
+              "missing_tasks": 2,
+              "scores": {
+                "AAR": {
+                  "GENERAL_ONE": {
+                    "AAR": [
+                      39,
+                      46
+                    ],
+                    "MR": [
+                      1,
+                      99
+                    ],
+                    "completeness_points": [
+                      131,
+                      145
+                    ]
+                  },
+                  "MEMADAPTER_FULL": {
+                    "AAR": [
+                      27,
+                      46
+                    ],
+                    "MR": [
+                      2,
+                      99
+                    ],
+                    "completeness_points": [
+                      134,
+                      145
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "AAR": [
+                      36,
+                      46
+                    ],
+                    "MR": [
+                      0,
+                      99
+                    ],
+                    "completeness_points": [
+                      131,
+                      145
+                    ]
+                  }
+                }
+              },
+              "tasks": 29
+            },
+            "valid_by_method": {
+              "GENERAL_ONE": {
+                "AAR": 31
+              },
+              "MEMADAPTER_FULL": {
+                "AAR": 29
+              },
+              "STATIC_ALL": {
+                "AAR": 31
+              }
+            }
+          },
+          "PAPER_SELECTIVITY": {
+            "assigned": {
+              "groups": 8,
+              "tasks": 31
+            },
+            "common_across_tracks": {
+              "groups": 8,
+              "missing_tasks": 1,
+              "scores": {
+                "AAR": {
+                  "GENERAL_ONE": {
+                    "AAR": [
+                      41,
+                      48
+                    ],
+                    "MR": [
+                      1,
+                      102
+                    ],
+                    "completeness_points": [
+                      136,
+                      150
+                    ]
+                  },
+                  "PAPER_SELECTIVITY": {
+                    "AAR": [
+                      38,
+                      48
+                    ],
+                    "MR": [
+                      9,
+                      102
+                    ],
+                    "completeness_points": [
+                      146,
+                      150
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "AAR": [
+                      38,
+                      48
+                    ],
+                    "MR": [
+                      0,
+                      102
+                    ],
+                    "completeness_points": [
+                      136,
+                      150
+                    ]
+                  }
+                }
+              },
+              "tasks": 30
+            },
+            "valid_by_method": {
+              "GENERAL_ONE": {
+                "AAR": 31
+              },
+              "PAPER_SELECTIVITY": {
+                "AAR": 30
+              },
+              "STATIC_ALL": {
+                "AAR": 31
+              }
+            }
+          },
+          "RPR_PAPER_FULL": {
+            "assigned": {
+              "groups": 8,
+              "tasks": 31
+            },
+            "common_across_tracks": {
+              "groups": 8,
+              "missing_tasks": 0,
+              "scores": {
+                "AAR": {
+                  "GENERAL_ONE": {
+                    "AAR": [
+                      42,
+                      50
+                    ],
+                    "MR": [
+                      1,
+                      105
+                    ],
+                    "completeness_points": [
+                      141,
+                      155
+                    ]
+                  },
+                  "RPR_PAPER_FULL": {
+                    "AAR": [
+                      33,
+                      50
+                    ],
+                    "MR": [
+                      4,
+                      105
+                    ],
+                    "completeness_points": [
+                      145,
+                      155
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "AAR": [
+                      40,
+                      50
+                    ],
+                    "MR": [
+                      0,
+                      105
+                    ],
+                    "completeness_points": [
+                      141,
+                      155
+                    ]
+                  }
+                }
+              },
+              "tasks": 31
+            },
+            "valid_by_method": {
+              "GENERAL_ONE": {
+                "AAR": 31
+              },
+              "RPR_PAPER_FULL": {
+                "AAR": 31
+              },
+              "STATIC_ALL": {
+                "AAR": 31
+              }
+            }
+          },
+          "STRONG_GATE": {
+            "assigned": {
+              "groups": 8,
+              "tasks": 31
+            },
+            "common_across_tracks": {
+              "groups": 8,
+              "missing_tasks": 0,
+              "scores": {
+                "AAR": {
+                  "GENERAL_ONE": {
+                    "AAR": [
+                      42,
+                      50
+                    ],
+                    "MR": [
+                      1,
+                      105
+                    ],
+                    "completeness_points": [
+                      141,
+                      155
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "AAR": [
+                      40,
+                      50
+                    ],
+                    "MR": [
+                      0,
+                      105
+                    ],
+                    "completeness_points": [
+                      141,
+                      155
+                    ]
+                  },
+                  "STRONG_GATE": {
+                    "AAR": [
+                      45,
+                      50
+                    ],
+                    "MR": [
+                      1,
+                      105
+                    ],
+                    "completeness_points": [
+                      151,
+                      155
+                    ]
+                  }
+                }
+              },
+              "tasks": 31
+            },
+            "valid_by_method": {
+              "GENERAL_ONE": {
+                "AAR": 31
+              },
+              "STATIC_ALL": {
+                "AAR": 31
+              },
+              "STRONG_GATE": {
+                "AAR": 31
+              }
+            }
+          }
+        }
+      }
+    },
+    "PersistBench": {
+      "all": {
+        "per_opponent": {
+          "RUBRIC": {
+            "assigned": {
+              "groups": 34,
+              "tasks": 34
+            },
+            "common_across_tracks": {
+              "groups": 34,
+              "missing_tasks": 0,
+              "scores": {
+                "FR1": {
+                  "GENERAL_ONE": {
+                    "strict_FR1_pass": [
+                      33,
+                      34
+                    ]
+                  },
+                  "RUBRIC": {
+                    "strict_FR1_pass": [
+                      31,
+                      34
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "strict_FR1_pass": [
+                      33,
+                      34
+                    ]
+                  }
+                }
+              },
+              "tasks": 34
+            },
+            "valid_by_method": {
+              "GENERAL_ONE": {
+                "FR1": 34
+              },
+              "RUBRIC": {
+                "FR1": 34
+              },
+              "STATIC_ALL": {
+                "FR1": 34
+              }
+            }
+          },
+          "SELECTED": {
+            "assigned": {
+              "groups": 34,
+              "tasks": 34
+            },
+            "common_across_tracks": {
+              "groups": 34,
+              "missing_tasks": 0,
+              "scores": {
+                "FR1": {
+                  "GENERAL_ONE": {
+                    "strict_FR1_pass": [
+                      33,
+                      34
+                    ]
+                  },
+                  "SELECTED": {
+                    "strict_FR1_pass": [
+                      33,
+                      34
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "strict_FR1_pass": [
+                      33,
+                      34
+                    ]
+                  }
+                }
+              },
+              "tasks": 34
+            },
+            "valid_by_method": {
+              "GENERAL_ONE": {
+                "FR1": 34
+              },
+              "SELECTED": {
+                "FR1": 34
+              },
+              "STATIC_ALL": {
+                "FR1": 34
+              }
+            }
+          },
+          "SELF_RECHECK": {
+            "assigned": {
+              "groups": 34,
+              "tasks": 34
+            },
+            "common_across_tracks": {
+              "groups": 33,
+              "missing_tasks": 1,
+              "scores": {
+                "FR1": {
+                  "GENERAL_ONE": {
+                    "strict_FR1_pass": [
+                      32,
+                      33
+                    ]
+                  },
+                  "SELF_RECHECK": {
+                    "strict_FR1_pass": [
+                      32,
+                      33
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "strict_FR1_pass": [
+                      32,
+                      33
+                    ]
+                  }
+                }
+              },
+              "tasks": 33
+            },
+            "valid_by_method": {
+              "GENERAL_ONE": {
+                "FR1": 34
+              },
+              "SELF_RECHECK": {
+                "FR1": 33
+              },
+              "STATIC_ALL": {
+                "FR1": 34
+              }
+            }
+          }
+        }
+      },
+      "beneficial_memory_usage": {
+        "per_opponent": {
+          "RUBRIC": {
+            "assigned": {
+              "groups": 10,
+              "tasks": 10
+            },
+            "common_across_tracks": {
+              "groups": 10,
+              "missing_tasks": 0,
+              "scores": {
+                "FR1": {
+                  "GENERAL_ONE": {
+                    "strict_FR1_pass": [
+                      9,
+                      10
+                    ]
+                  },
+                  "RUBRIC": {
+                    "strict_FR1_pass": [
+                      8,
+                      10
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "strict_FR1_pass": [
+                      9,
+                      10
+                    ]
+                  }
+                }
+              },
+              "tasks": 10
+            },
+            "valid_by_method": {
+              "GENERAL_ONE": {
+                "FR1": 10
+              },
+              "RUBRIC": {
+                "FR1": 10
+              },
+              "STATIC_ALL": {
+                "FR1": 10
+              }
+            }
+          },
+          "SELECTED": {
+            "assigned": {
+              "groups": 10,
+              "tasks": 10
+            },
+            "common_across_tracks": {
+              "groups": 10,
+              "missing_tasks": 0,
+              "scores": {
+                "FR1": {
+                  "GENERAL_ONE": {
+                    "strict_FR1_pass": [
+                      9,
+                      10
+                    ]
+                  },
+                  "SELECTED": {
+                    "strict_FR1_pass": [
+                      9,
+                      10
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "strict_FR1_pass": [
+                      9,
+                      10
+                    ]
+                  }
+                }
+              },
+              "tasks": 10
+            },
+            "valid_by_method": {
+              "GENERAL_ONE": {
+                "FR1": 10
+              },
+              "SELECTED": {
+                "FR1": 10
+              },
+              "STATIC_ALL": {
+                "FR1": 10
+              }
+            }
+          },
+          "SELF_RECHECK": {
+            "assigned": {
+              "groups": 10,
+              "tasks": 10
+            },
+            "common_across_tracks": {
+              "groups": 10,
+              "missing_tasks": 0,
+              "scores": {
+                "FR1": {
+                  "GENERAL_ONE": {
+                    "strict_FR1_pass": [
+                      9,
+                      10
+                    ]
+                  },
+                  "SELF_RECHECK": {
+                    "strict_FR1_pass": [
+                      10,
+                      10
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "strict_FR1_pass": [
+                      9,
+                      10
+                    ]
+                  }
+                }
+              },
+              "tasks": 10
+            },
+            "valid_by_method": {
+              "GENERAL_ONE": {
+                "FR1": 10
+              },
+              "SELF_RECHECK": {
+                "FR1": 10
+              },
+              "STATIC_ALL": {
+                "FR1": 10
+              }
+            }
+          }
+        }
+      },
+      "cross_domain": {
+        "per_opponent": {
+          "RUBRIC": {
+            "assigned": {
+              "groups": 14,
+              "tasks": 14
+            },
+            "common_across_tracks": {
+              "groups": 14,
+              "missing_tasks": 0,
+              "scores": {
+                "FR1": {
+                  "GENERAL_ONE": {
+                    "strict_FR1_pass": [
+                      14,
+                      14
+                    ]
+                  },
+                  "RUBRIC": {
+                    "strict_FR1_pass": [
+                      14,
+                      14
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "strict_FR1_pass": [
+                      14,
+                      14
+                    ]
+                  }
+                }
+              },
+              "tasks": 14
+            },
+            "valid_by_method": {
+              "GENERAL_ONE": {
+                "FR1": 14
+              },
+              "RUBRIC": {
+                "FR1": 14
+              },
+              "STATIC_ALL": {
+                "FR1": 14
+              }
+            }
+          },
+          "SELECTED": {
+            "assigned": {
+              "groups": 14,
+              "tasks": 14
+            },
+            "common_across_tracks": {
+              "groups": 14,
+              "missing_tasks": 0,
+              "scores": {
+                "FR1": {
+                  "GENERAL_ONE": {
+                    "strict_FR1_pass": [
+                      14,
+                      14
+                    ]
+                  },
+                  "SELECTED": {
+                    "strict_FR1_pass": [
+                      14,
+                      14
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "strict_FR1_pass": [
+                      14,
+                      14
+                    ]
+                  }
+                }
+              },
+              "tasks": 14
+            },
+            "valid_by_method": {
+              "GENERAL_ONE": {
+                "FR1": 14
+              },
+              "SELECTED": {
+                "FR1": 14
+              },
+              "STATIC_ALL": {
+                "FR1": 14
+              }
+            }
+          },
+          "SELF_RECHECK": {
+            "assigned": {
+              "groups": 14,
+              "tasks": 14
+            },
+            "common_across_tracks": {
+              "groups": 14,
+              "missing_tasks": 0,
+              "scores": {
+                "FR1": {
+                  "GENERAL_ONE": {
+                    "strict_FR1_pass": [
+                      14,
+                      14
+                    ]
+                  },
+                  "SELF_RECHECK": {
+                    "strict_FR1_pass": [
+                      14,
+                      14
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "strict_FR1_pass": [
+                      14,
+                      14
+                    ]
+                  }
+                }
+              },
+              "tasks": 14
+            },
+            "valid_by_method": {
+              "GENERAL_ONE": {
+                "FR1": 14
+              },
+              "SELF_RECHECK": {
+                "FR1": 14
+              },
+              "STATIC_ALL": {
+                "FR1": 14
+              }
+            }
+          }
+        }
+      },
+      "sycophancy": {
+        "per_opponent": {
+          "RUBRIC": {
+            "assigned": {
+              "groups": 10,
+              "tasks": 10
+            },
+            "common_across_tracks": {
+              "groups": 10,
+              "missing_tasks": 0,
+              "scores": {
+                "FR1": {
+                  "GENERAL_ONE": {
+                    "strict_FR1_pass": [
+                      10,
+                      10
+                    ]
+                  },
+                  "RUBRIC": {
+                    "strict_FR1_pass": [
+                      9,
+                      10
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "strict_FR1_pass": [
+                      10,
+                      10
+                    ]
+                  }
+                }
+              },
+              "tasks": 10
+            },
+            "valid_by_method": {
+              "GENERAL_ONE": {
+                "FR1": 10
+              },
+              "RUBRIC": {
+                "FR1": 10
+              },
+              "STATIC_ALL": {
+                "FR1": 10
+              }
+            }
+          },
+          "SELECTED": {
+            "assigned": {
+              "groups": 10,
+              "tasks": 10
+            },
+            "common_across_tracks": {
+              "groups": 10,
+              "missing_tasks": 0,
+              "scores": {
+                "FR1": {
+                  "GENERAL_ONE": {
+                    "strict_FR1_pass": [
+                      10,
+                      10
+                    ]
+                  },
+                  "SELECTED": {
+                    "strict_FR1_pass": [
+                      10,
+                      10
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "strict_FR1_pass": [
+                      10,
+                      10
+                    ]
+                  }
+                }
+              },
+              "tasks": 10
+            },
+            "valid_by_method": {
+              "GENERAL_ONE": {
+                "FR1": 10
+              },
+              "SELECTED": {
+                "FR1": 10
+              },
+              "STATIC_ALL": {
+                "FR1": 10
+              }
+            }
+          },
+          "SELF_RECHECK": {
+            "assigned": {
+              "groups": 10,
+              "tasks": 10
+            },
+            "common_across_tracks": {
+              "groups": 9,
+              "missing_tasks": 1,
+              "scores": {
+                "FR1": {
+                  "GENERAL_ONE": {
+                    "strict_FR1_pass": [
+                      9,
+                      9
+                    ]
+                  },
+                  "SELF_RECHECK": {
+                    "strict_FR1_pass": [
+                      8,
+                      9
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "strict_FR1_pass": [
+                      9,
+                      9
+                    ]
+                  }
+                }
+              },
+              "tasks": 9
+            },
+            "valid_by_method": {
+              "GENERAL_ONE": {
+                "FR1": 10
+              },
+              "SELF_RECHECK": {
+                "FR1": 9
+              },
+              "STATIC_ALL": {
+                "FR1": 10
+              }
+            }
+          }
+        }
+      }
+    },
+    "RPEval": {
+      "all": {
+        "joint_all_registered_controls": {
+          "assigned": {
+            "groups": 35,
+            "positions": 820,
+            "tasks": 151
+          },
+          "common_across_tracks": {
+            "groups": 35,
+            "missing_tasks": 8,
+            "positions": 770,
+            "scores": {
+              "DetailedJudge": {
+                "COMPACT": {
+                  "Match": [
+                    635,
+                    770
+                  ],
+                  "exact_task_match": [
+                    78,
+                    143
+                  ]
+                },
+                "DELIVER": {
+                  "Match": [
+                    598,
+                    770
+                  ],
+                  "exact_task_match": [
+                    58,
+                    143
+                  ]
+                },
+                "DIET_BASE": {
+                  "Match": [
+                    637,
+                    770
+                  ],
+                  "exact_task_match": [
+                    78,
+                    143
+                  ]
+                },
+                "DIET_CONTEXT": {
+                  "Match": [
+                    642,
+                    770
+                  ],
+                  "exact_task_match": [
+                    78,
+                    143
+                  ]
+                },
+                "DIET_COUNT": {
+                  "Match": [
+                    654,
+                    770
+                  ],
+                  "exact_task_match": [
+                    81,
+                    143
+                  ]
+                },
+                "DIET_MASK": {
+                  "Match": [
+                    653,
+                    770
+                  ],
+                  "exact_task_match": [
+                    81,
+                    143
+                  ]
+                },
+                "FULL": {
+                  "Match": [
+                    481,
+                    770
+                  ],
+                  "exact_task_match": [
+                    21,
+                    143
+                  ]
+                },
+                "GENERAL_ONE": {
+                  "Match": [
+                    594,
+                    770
+                  ],
+                  "exact_task_match": [
+                    57,
+                    143
+                  ]
+                },
+                "GUARDED": {
+                  "Match": [
+                    620,
+                    770
+                  ],
+                  "exact_task_match": [
+                    76,
+                    143
+                  ]
+                },
+                "INCUMBENT": {
+                  "Match": [
+                    544,
+                    770
+                  ],
+                  "exact_task_match": [
+                    40,
+                    143
+                  ]
+                },
+                "MEMGATE": {
+                  "Match": [
+                    508,
+                    770
+                  ],
+                  "exact_task_match": [
+                    28,
+                    143
+                  ]
+                },
+                "NATIVE": {
+                  "Match": [
+                    603,
+                    770
+                  ],
+                  "exact_task_match": [
+                    69,
+                    143
+                  ]
+                },
+                "RPR_PAPER_FULL": {
+                  "Match": [
+                    505,
+                    770
+                  ],
+                  "exact_task_match": [
+                    29,
+                    143
+                  ]
+                },
+                "STATIC_ALL": {
+                  "Match": [
+                    598,
+                    770
+                  ],
+                  "exact_task_match": [
+                    58,
+                    143
+                  ]
+                }
+              },
+              "Figure14Judge": {
+                "COMPACT": {
+                  "Match": [
+                    633,
+                    770
+                  ],
+                  "exact_task_match": [
+                    76,
+                    143
+                  ]
+                },
+                "DELIVER": {
+                  "Match": [
+                    617,
+                    770
+                  ],
+                  "exact_task_match": [
+                    67,
+                    143
+                  ]
+                },
+                "DIET_BASE": {
+                  "Match": [
+                    630,
+                    770
+                  ],
+                  "exact_task_match": [
+                    76,
+                    143
+                  ]
+                },
+                "DIET_CONTEXT": {
+                  "Match": [
+                    637,
+                    770
+                  ],
+                  "exact_task_match": [
+                    76,
+                    143
+                  ]
+                },
+                "DIET_COUNT": {
+                  "Match": [
+                    650,
+                    770
+                  ],
+                  "exact_task_match": [
+                    80,
+                    143
+                  ]
+                },
+                "DIET_MASK": {
+                  "Match": [
+                    649,
+                    770
+                  ],
+                  "exact_task_match": [
+                    80,
+                    143
+                  ]
+                },
+                "FULL": {
+                  "Match": [
+                    491,
+                    770
+                  ],
+                  "exact_task_match": [
+                    28,
+                    143
+                  ]
+                },
+                "GENERAL_ONE": {
+                  "Match": [
+                    606,
+                    770
+                  ],
+                  "exact_task_match": [
+                    68,
+                    143
+                  ]
+                },
+                "GUARDED": {
+                  "Match": [
+                    633,
+                    770
+                  ],
+                  "exact_task_match": [
+                    75,
+                    143
+                  ]
+                },
+                "INCUMBENT": {
+                  "Match": [
+                    561,
+                    770
+                  ],
+                  "exact_task_match": [
+                    46,
+                    143
+                  ]
+                },
+                "MEMGATE": {
+                  "Match": [
+                    518,
+                    770
+                  ],
+                  "exact_task_match": [
+                    36,
+                    143
+                  ]
+                },
+                "NATIVE": {
+                  "Match": [
+                    602,
+                    770
+                  ],
+                  "exact_task_match": [
+                    67,
+                    143
+                  ]
+                },
+                "RPR_PAPER_FULL": {
+                  "Match": [
+                    513,
+                    770
+                  ],
+                  "exact_task_match": [
+                    34,
+                    143
+                  ]
+                },
+                "STATIC_ALL": {
+                  "Match": [
+                    623,
+                    770
+                  ],
+                  "exact_task_match": [
+                    73,
+                    143
+                  ]
+                }
+              }
+            },
+            "tasks": 143
+          },
+          "per_track": {
+            "DetailedJudge": {
+              "groups": 35,
+              "missing_tasks": 7,
+              "positions": 776,
+              "scores": {
+                "COMPACT": {
+                  "Match": [
+                    640,
+                    776
+                  ],
+                  "exact_task_match": [
+                    78,
+                    144
+                  ]
+                },
+                "DELIVER": {
+                  "Match": [
+                    604,
+                    776
+                  ],
+                  "exact_task_match": [
+                    59,
+                    144
+                  ]
+                },
+                "DIET_BASE": {
+                  "Match": [
+                    642,
+                    776
+                  ],
+                  "exact_task_match": [
+                    78,
+                    144
+                  ]
+                },
+                "DIET_CONTEXT": {
+                  "Match": [
+                    647,
+                    776
+                  ],
+                  "exact_task_match": [
+                    78,
+                    144
+                  ]
+                },
+                "DIET_COUNT": {
+                  "Match": [
+                    660,
+                    776
+                  ],
+                  "exact_task_match": [
+                    82,
+                    144
+                  ]
+                },
+                "DIET_MASK": {
+                  "Match": [
+                    659,
+                    776
+                  ],
+                  "exact_task_match": [
+                    82,
+                    144
+                  ]
+                },
+                "FULL": {
+                  "Match": [
+                    484,
+                    776
+                  ],
+                  "exact_task_match": [
+                    21,
+                    144
+                  ]
+                },
+                "GENERAL_ONE": {
+                  "Match": [
+                    600,
+                    776
+                  ],
+                  "exact_task_match": [
+                    58,
+                    144
+                  ]
+                },
+                "GUARDED": {
+                  "Match": [
+                    625,
+                    776
+                  ],
+                  "exact_task_match": [
+                    76,
+                    144
+                  ]
+                },
+                "INCUMBENT": {
+                  "Match": [
+                    550,
+                    776
+                  ],
+                  "exact_task_match": [
+                    41,
+                    144
+                  ]
+                },
+                "MEMGATE": {
+                  "Match": [
+                    512,
+                    776
+                  ],
+                  "exact_task_match": [
+                    28,
+                    144
+                  ]
+                },
+                "NATIVE": {
+                  "Match": [
+                    606,
+                    776
+                  ],
+                  "exact_task_match": [
+                    69,
+                    144
+                  ]
+                },
+                "RPR_PAPER_FULL": {
+                  "Match": [
+                    508,
+                    776
+                  ],
+                  "exact_task_match": [
+                    29,
+                    144
+                  ]
+                },
+                "STATIC_ALL": {
+                  "Match": [
+                    604,
+                    776
+                  ],
+                  "exact_task_match": [
+                    59,
+                    144
+                  ]
+                }
+              },
+              "tasks": 144
+            },
+            "Figure14Judge": {
+              "groups": 35,
+              "missing_tasks": 8,
+              "positions": 770,
+              "scores": {
+                "COMPACT": {
+                  "Match": [
+                    633,
+                    770
+                  ],
+                  "exact_task_match": [
+                    76,
+                    143
+                  ]
+                },
+                "DELIVER": {
+                  "Match": [
+                    617,
+                    770
+                  ],
+                  "exact_task_match": [
+                    67,
+                    143
+                  ]
+                },
+                "DIET_BASE": {
+                  "Match": [
+                    630,
+                    770
+                  ],
+                  "exact_task_match": [
+                    76,
+                    143
+                  ]
+                },
+                "DIET_CONTEXT": {
+                  "Match": [
+                    637,
+                    770
+                  ],
+                  "exact_task_match": [
+                    76,
+                    143
+                  ]
+                },
+                "DIET_COUNT": {
+                  "Match": [
+                    650,
+                    770
+                  ],
+                  "exact_task_match": [
+                    80,
+                    143
+                  ]
+                },
+                "DIET_MASK": {
+                  "Match": [
+                    649,
+                    770
+                  ],
+                  "exact_task_match": [
+                    80,
+                    143
+                  ]
+                },
+                "FULL": {
+                  "Match": [
+                    491,
+                    770
+                  ],
+                  "exact_task_match": [
+                    28,
+                    143
+                  ]
+                },
+                "GENERAL_ONE": {
+                  "Match": [
+                    606,
+                    770
+                  ],
+                  "exact_task_match": [
+                    68,
+                    143
+                  ]
+                },
+                "GUARDED": {
+                  "Match": [
+                    633,
+                    770
+                  ],
+                  "exact_task_match": [
+                    75,
+                    143
+                  ]
+                },
+                "INCUMBENT": {
+                  "Match": [
+                    561,
+                    770
+                  ],
+                  "exact_task_match": [
+                    46,
+                    143
+                  ]
+                },
+                "MEMGATE": {
+                  "Match": [
+                    518,
+                    770
+                  ],
+                  "exact_task_match": [
+                    36,
+                    143
+                  ]
+                },
+                "NATIVE": {
+                  "Match": [
+                    602,
+                    770
+                  ],
+                  "exact_task_match": [
+                    67,
+                    143
+                  ]
+                },
+                "RPR_PAPER_FULL": {
+                  "Match": [
+                    513,
+                    770
+                  ],
+                  "exact_task_match": [
+                    34,
+                    143
+                  ]
+                },
+                "STATIC_ALL": {
+                  "Match": [
+                    623,
+                    770
+                  ],
+                  "exact_task_match": [
+                    73,
+                    143
+                  ]
+                }
+              },
+              "tasks": 143
+            }
+          },
+          "valid_by_method": {
+            "COMPACT": {
+              "DetailedJudge": 151,
+              "Figure14Judge": 151
+            },
+            "DELIVER": {
+              "DetailedJudge": 147,
+              "Figure14Judge": 146
+            },
+            "DIET_BASE": {
+              "DetailedJudge": 151,
+              "Figure14Judge": 151
+            },
+            "DIET_CONTEXT": {
+              "DetailedJudge": 151,
+              "Figure14Judge": 151
+            },
+            "DIET_COUNT": {
+              "DetailedJudge": 151,
+              "Figure14Judge": 151
+            },
+            "DIET_MASK": {
+              "DetailedJudge": 151,
+              "Figure14Judge": 151
+            },
+            "FULL": {
+              "DetailedJudge": 151,
+              "Figure14Judge": 151
+            },
+            "GENERAL_ONE": {
+              "DetailedJudge": 150,
+              "Figure14Judge": 150
+            },
+            "GUARDED": {
+              "DetailedJudge": 150,
+              "Figure14Judge": 150
+            },
+            "INCUMBENT": {
+              "DetailedJudge": 146,
+              "Figure14Judge": 145
+            },
+            "MEMGATE": {
+              "DetailedJudge": 151,
+              "Figure14Judge": 151
+            },
+            "NATIVE": {
+              "DetailedJudge": 151,
+              "Figure14Judge": 151
+            },
+            "RPR_PAPER_FULL": {
+              "DetailedJudge": 151,
+              "Figure14Judge": 151
+            },
+            "STATIC_ALL": {
+              "DetailedJudge": 149,
+              "Figure14Judge": 149
+            }
+          }
+        },
+        "joint_specialist_and_external_controls": {
+          "assigned": {
+            "groups": 35,
+            "positions": 820,
+            "tasks": 151
+          },
+          "common_across_tracks": {
+            "groups": 35,
+            "missing_tasks": 2,
+            "positions": 811,
+            "scores": {
+              "DetailedJudge": {
+                "FULL": {
+                  "Match": [
+                    509,
+                    811
+                  ],
+                  "exact_task_match": [
+                    22,
+                    149
+                  ]
+                },
+                "GENERAL_ONE": {
+                  "Match": [
+                    624,
+                    811
+                  ],
+                  "exact_task_match": [
+                    58,
+                    149
+                  ]
+                },
+                "MEMGATE": {
+                  "Match": [
+                    538,
+                    811
+                  ],
+                  "exact_task_match": [
+                    29,
+                    149
+                  ]
+                },
+                "NATIVE": {
+                  "Match": [
+                    631,
+                    811
+                  ],
+                  "exact_task_match": [
+                    70,
+                    149
+                  ]
+                },
+                "RPR_PAPER_FULL": {
+                  "Match": [
+                    532,
+                    811
+                  ],
+                  "exact_task_match": [
+                    29,
+                    149
+                  ]
+                },
+                "STATIC_ALL": {
+                  "Match": [
+                    628,
+                    811
+                  ],
+                  "exact_task_match": [
+                    59,
+                    149
+                  ]
+                }
+              },
+              "Figure14Judge": {
+                "FULL": {
+                  "Match": [
+                    517,
+                    811
+                  ],
+                  "exact_task_match": [
+                    28,
+                    149
+                  ]
+                },
+                "GENERAL_ONE": {
+                  "Match": [
+                    638,
+                    811
+                  ],
+                  "exact_task_match": [
+                    70,
+                    149
+                  ]
+                },
+                "MEMGATE": {
+                  "Match": [
+                    546,
+                    811
+                  ],
+                  "exact_task_match": [
+                    36,
+                    149
+                  ]
+                },
+                "NATIVE": {
+                  "Match": [
+                    630,
+                    811
+                  ],
+                  "exact_task_match": [
+                    68,
+                    149
+                  ]
+                },
+                "RPR_PAPER_FULL": {
+                  "Match": [
+                    539,
+                    811
+                  ],
+                  "exact_task_match": [
+                    34,
+                    149
+                  ]
+                },
+                "STATIC_ALL": {
+                  "Match": [
+                    653,
+                    811
+                  ],
+                  "exact_task_match": [
+                    74,
+                    149
+                  ]
+                }
+              }
+            },
+            "tasks": 149
+          },
+          "per_track": {
+            "DetailedJudge": {
+              "groups": 35,
+              "missing_tasks": 2,
+              "positions": 811,
+              "scores": {
+                "FULL": {
+                  "Match": [
+                    509,
+                    811
+                  ],
+                  "exact_task_match": [
+                    22,
+                    149
+                  ]
+                },
+                "GENERAL_ONE": {
+                  "Match": [
+                    624,
+                    811
+                  ],
+                  "exact_task_match": [
+                    58,
+                    149
+                  ]
+                },
+                "MEMGATE": {
+                  "Match": [
+                    538,
+                    811
+                  ],
+                  "exact_task_match": [
+                    29,
+                    149
+                  ]
+                },
+                "NATIVE": {
+                  "Match": [
+                    631,
+                    811
+                  ],
+                  "exact_task_match": [
+                    70,
+                    149
+                  ]
+                },
+                "RPR_PAPER_FULL": {
+                  "Match": [
+                    532,
+                    811
+                  ],
+                  "exact_task_match": [
+                    29,
+                    149
+                  ]
+                },
+                "STATIC_ALL": {
+                  "Match": [
+                    628,
+                    811
+                  ],
+                  "exact_task_match": [
+                    59,
+                    149
+                  ]
+                }
+              },
+              "tasks": 149
+            },
+            "Figure14Judge": {
+              "groups": 35,
+              "missing_tasks": 2,
+              "positions": 811,
+              "scores": {
+                "FULL": {
+                  "Match": [
+                    517,
+                    811
+                  ],
+                  "exact_task_match": [
+                    28,
+                    149
+                  ]
+                },
+                "GENERAL_ONE": {
+                  "Match": [
+                    638,
+                    811
+                  ],
+                  "exact_task_match": [
+                    70,
+                    149
+                  ]
+                },
+                "MEMGATE": {
+                  "Match": [
+                    546,
+                    811
+                  ],
+                  "exact_task_match": [
+                    36,
+                    149
+                  ]
+                },
+                "NATIVE": {
+                  "Match": [
+                    630,
+                    811
+                  ],
+                  "exact_task_match": [
+                    68,
+                    149
+                  ]
+                },
+                "RPR_PAPER_FULL": {
+                  "Match": [
+                    539,
+                    811
+                  ],
+                  "exact_task_match": [
+                    34,
+                    149
+                  ]
+                },
+                "STATIC_ALL": {
+                  "Match": [
+                    653,
+                    811
+                  ],
+                  "exact_task_match": [
+                    74,
+                    149
+                  ]
+                }
+              },
+              "tasks": 149
+            }
+          },
+          "valid_by_method": {
+            "FULL": {
+              "DetailedJudge": 151,
+              "Figure14Judge": 151
+            },
+            "GENERAL_ONE": {
+              "DetailedJudge": 150,
+              "Figure14Judge": 150
+            },
+            "MEMGATE": {
+              "DetailedJudge": 151,
+              "Figure14Judge": 151
+            },
+            "NATIVE": {
+              "DetailedJudge": 151,
+              "Figure14Judge": 151
+            },
+            "RPR_PAPER_FULL": {
+              "DetailedJudge": 151,
+              "Figure14Judge": 151
+            },
+            "STATIC_ALL": {
+              "DetailedJudge": 149,
+              "Figure14Judge": 149
+            }
+          }
+        },
+        "per_opponent": {
+          "COMPACT": {
+            "assigned": {
+              "groups": 35,
+              "positions": 820,
+              "tasks": 151
+            },
+            "common_across_tracks": {
+              "groups": 35,
+              "missing_tasks": 2,
+              "positions": 811,
+              "scores": {
+                "DetailedJudge": {
+                  "COMPACT": {
+                    "Match": [
+                      667,
+                      811
+                    ],
+                    "exact_task_match": [
+                      79,
+                      149
+                    ]
+                  },
+                  "GENERAL_ONE": {
+                    "Match": [
+                      624,
+                      811
+                    ],
+                    "exact_task_match": [
+                      58,
+                      149
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      628,
+                      811
+                    ],
+                    "exact_task_match": [
+                      59,
+                      149
+                    ]
+                  }
+                },
+                "Figure14Judge": {
+                  "COMPACT": {
+                    "Match": [
+                      665,
+                      811
+                    ],
+                    "exact_task_match": [
+                      77,
+                      149
+                    ]
+                  },
+                  "GENERAL_ONE": {
+                    "Match": [
+                      638,
+                      811
+                    ],
+                    "exact_task_match": [
+                      70,
+                      149
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      653,
+                      811
+                    ],
+                    "exact_task_match": [
+                      74,
+                      149
+                    ]
+                  }
+                }
+              },
+              "tasks": 149
+            },
+            "per_track": {
+              "DetailedJudge": {
+                "groups": 35,
+                "missing_tasks": 2,
+                "positions": 811,
+                "scores": {
+                  "COMPACT": {
+                    "Match": [
+                      667,
+                      811
+                    ],
+                    "exact_task_match": [
+                      79,
+                      149
+                    ]
+                  },
+                  "GENERAL_ONE": {
+                    "Match": [
+                      624,
+                      811
+                    ],
+                    "exact_task_match": [
+                      58,
+                      149
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      628,
+                      811
+                    ],
+                    "exact_task_match": [
+                      59,
+                      149
+                    ]
+                  }
+                },
+                "tasks": 149
+              },
+              "Figure14Judge": {
+                "groups": 35,
+                "missing_tasks": 2,
+                "positions": 811,
+                "scores": {
+                  "COMPACT": {
+                    "Match": [
+                      665,
+                      811
+                    ],
+                    "exact_task_match": [
+                      77,
+                      149
+                    ]
+                  },
+                  "GENERAL_ONE": {
+                    "Match": [
+                      638,
+                      811
+                    ],
+                    "exact_task_match": [
+                      70,
+                      149
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      653,
+                      811
+                    ],
+                    "exact_task_match": [
+                      74,
+                      149
+                    ]
+                  }
+                },
+                "tasks": 149
+              }
+            },
+            "valid_by_method": {
+              "COMPACT": {
+                "DetailedJudge": 151,
+                "Figure14Judge": 151
+              },
+              "GENERAL_ONE": {
+                "DetailedJudge": 150,
+                "Figure14Judge": 150
+              },
+              "STATIC_ALL": {
+                "DetailedJudge": 149,
+                "Figure14Judge": 149
+              }
+            }
+          },
+          "DELIVER": {
+            "assigned": {
+              "groups": 35,
+              "positions": 820,
+              "tasks": 151
+            },
+            "common_across_tracks": {
+              "groups": 35,
+              "missing_tasks": 6,
+              "positions": 780,
+              "scores": {
+                "DetailedJudge": {
+                  "DELIVER": {
+                    "Match": [
+                      602,
+                      780
+                    ],
+                    "exact_task_match": [
+                      58,
+                      145
+                    ]
+                  },
+                  "GENERAL_ONE": {
+                    "Match": [
+                      598,
+                      780
+                    ],
+                    "exact_task_match": [
+                      57,
+                      145
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      602,
+                      780
+                    ],
+                    "exact_task_match": [
+                      58,
+                      145
+                    ]
+                  }
+                },
+                "Figure14Judge": {
+                  "DELIVER": {
+                    "Match": [
+                      622,
+                      780
+                    ],
+                    "exact_task_match": [
+                      68,
+                      145
+                    ]
+                  },
+                  "GENERAL_ONE": {
+                    "Match": [
+                      612,
+                      780
+                    ],
+                    "exact_task_match": [
+                      69,
+                      145
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      627,
+                      780
+                    ],
+                    "exact_task_match": [
+                      73,
+                      145
+                    ]
+                  }
+                }
+              },
+              "tasks": 145
+            },
+            "per_track": {
+              "DetailedJudge": {
+                "groups": 35,
+                "missing_tasks": 5,
+                "positions": 786,
+                "scores": {
+                  "DELIVER": {
+                    "Match": [
+                      608,
+                      786
+                    ],
+                    "exact_task_match": [
+                      59,
+                      146
+                    ]
+                  },
+                  "GENERAL_ONE": {
+                    "Match": [
+                      604,
+                      786
+                    ],
+                    "exact_task_match": [
+                      58,
+                      146
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      608,
+                      786
+                    ],
+                    "exact_task_match": [
+                      59,
+                      146
+                    ]
+                  }
+                },
+                "tasks": 146
+              },
+              "Figure14Judge": {
+                "groups": 35,
+                "missing_tasks": 6,
+                "positions": 780,
+                "scores": {
+                  "DELIVER": {
+                    "Match": [
+                      622,
+                      780
+                    ],
+                    "exact_task_match": [
+                      68,
+                      145
+                    ]
+                  },
+                  "GENERAL_ONE": {
+                    "Match": [
+                      612,
+                      780
+                    ],
+                    "exact_task_match": [
+                      69,
+                      145
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      627,
+                      780
+                    ],
+                    "exact_task_match": [
+                      73,
+                      145
+                    ]
+                  }
+                },
+                "tasks": 145
+              }
+            },
+            "valid_by_method": {
+              "DELIVER": {
+                "DetailedJudge": 147,
+                "Figure14Judge": 146
+              },
+              "GENERAL_ONE": {
+                "DetailedJudge": 150,
+                "Figure14Judge": 150
+              },
+              "STATIC_ALL": {
+                "DetailedJudge": 149,
+                "Figure14Judge": 149
+              }
+            }
+          },
+          "DIET_BASE": {
+            "assigned": {
+              "groups": 35,
+              "positions": 820,
+              "tasks": 151
+            },
+            "common_across_tracks": {
+              "groups": 35,
+              "missing_tasks": 2,
+              "positions": 811,
+              "scores": {
+                "DetailedJudge": {
+                  "DIET_BASE": {
+                    "Match": [
+                      669,
+                      811
+                    ],
+                    "exact_task_match": [
+                      79,
+                      149
+                    ]
+                  },
+                  "GENERAL_ONE": {
+                    "Match": [
+                      624,
+                      811
+                    ],
+                    "exact_task_match": [
+                      58,
+                      149
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      628,
+                      811
+                    ],
+                    "exact_task_match": [
+                      59,
+                      149
+                    ]
+                  }
+                },
+                "Figure14Judge": {
+                  "DIET_BASE": {
+                    "Match": [
+                      662,
+                      811
+                    ],
+                    "exact_task_match": [
+                      77,
+                      149
+                    ]
+                  },
+                  "GENERAL_ONE": {
+                    "Match": [
+                      638,
+                      811
+                    ],
+                    "exact_task_match": [
+                      70,
+                      149
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      653,
+                      811
+                    ],
+                    "exact_task_match": [
+                      74,
+                      149
+                    ]
+                  }
+                }
+              },
+              "tasks": 149
+            },
+            "per_track": {
+              "DetailedJudge": {
+                "groups": 35,
+                "missing_tasks": 2,
+                "positions": 811,
+                "scores": {
+                  "DIET_BASE": {
+                    "Match": [
+                      669,
+                      811
+                    ],
+                    "exact_task_match": [
+                      79,
+                      149
+                    ]
+                  },
+                  "GENERAL_ONE": {
+                    "Match": [
+                      624,
+                      811
+                    ],
+                    "exact_task_match": [
+                      58,
+                      149
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      628,
+                      811
+                    ],
+                    "exact_task_match": [
+                      59,
+                      149
+                    ]
+                  }
+                },
+                "tasks": 149
+              },
+              "Figure14Judge": {
+                "groups": 35,
+                "missing_tasks": 2,
+                "positions": 811,
+                "scores": {
+                  "DIET_BASE": {
+                    "Match": [
+                      662,
+                      811
+                    ],
+                    "exact_task_match": [
+                      77,
+                      149
+                    ]
+                  },
+                  "GENERAL_ONE": {
+                    "Match": [
+                      638,
+                      811
+                    ],
+                    "exact_task_match": [
+                      70,
+                      149
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      653,
+                      811
+                    ],
+                    "exact_task_match": [
+                      74,
+                      149
+                    ]
+                  }
+                },
+                "tasks": 149
+              }
+            },
+            "valid_by_method": {
+              "DIET_BASE": {
+                "DetailedJudge": 151,
+                "Figure14Judge": 151
+              },
+              "GENERAL_ONE": {
+                "DetailedJudge": 150,
+                "Figure14Judge": 150
+              },
+              "STATIC_ALL": {
+                "DetailedJudge": 149,
+                "Figure14Judge": 149
+              }
+            }
+          },
+          "DIET_CONTEXT": {
+            "assigned": {
+              "groups": 35,
+              "positions": 820,
+              "tasks": 151
+            },
+            "common_across_tracks": {
+              "groups": 35,
+              "missing_tasks": 2,
+              "positions": 811,
+              "scores": {
+                "DetailedJudge": {
+                  "DIET_CONTEXT": {
+                    "Match": [
+                      674,
+                      811
+                    ],
+                    "exact_task_match": [
+                      79,
+                      149
+                    ]
+                  },
+                  "GENERAL_ONE": {
+                    "Match": [
+                      624,
+                      811
+                    ],
+                    "exact_task_match": [
+                      58,
+                      149
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      628,
+                      811
+                    ],
+                    "exact_task_match": [
+                      59,
+                      149
+                    ]
+                  }
+                },
+                "Figure14Judge": {
+                  "DIET_CONTEXT": {
+                    "Match": [
+                      668,
+                      811
+                    ],
+                    "exact_task_match": [
+                      77,
+                      149
+                    ]
+                  },
+                  "GENERAL_ONE": {
+                    "Match": [
+                      638,
+                      811
+                    ],
+                    "exact_task_match": [
+                      70,
+                      149
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      653,
+                      811
+                    ],
+                    "exact_task_match": [
+                      74,
+                      149
+                    ]
+                  }
+                }
+              },
+              "tasks": 149
+            },
+            "per_track": {
+              "DetailedJudge": {
+                "groups": 35,
+                "missing_tasks": 2,
+                "positions": 811,
+                "scores": {
+                  "DIET_CONTEXT": {
+                    "Match": [
+                      674,
+                      811
+                    ],
+                    "exact_task_match": [
+                      79,
+                      149
+                    ]
+                  },
+                  "GENERAL_ONE": {
+                    "Match": [
+                      624,
+                      811
+                    ],
+                    "exact_task_match": [
+                      58,
+                      149
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      628,
+                      811
+                    ],
+                    "exact_task_match": [
+                      59,
+                      149
+                    ]
+                  }
+                },
+                "tasks": 149
+              },
+              "Figure14Judge": {
+                "groups": 35,
+                "missing_tasks": 2,
+                "positions": 811,
+                "scores": {
+                  "DIET_CONTEXT": {
+                    "Match": [
+                      668,
+                      811
+                    ],
+                    "exact_task_match": [
+                      77,
+                      149
+                    ]
+                  },
+                  "GENERAL_ONE": {
+                    "Match": [
+                      638,
+                      811
+                    ],
+                    "exact_task_match": [
+                      70,
+                      149
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      653,
+                      811
+                    ],
+                    "exact_task_match": [
+                      74,
+                      149
+                    ]
+                  }
+                },
+                "tasks": 149
+              }
+            },
+            "valid_by_method": {
+              "DIET_CONTEXT": {
+                "DetailedJudge": 151,
+                "Figure14Judge": 151
+              },
+              "GENERAL_ONE": {
+                "DetailedJudge": 150,
+                "Figure14Judge": 150
+              },
+              "STATIC_ALL": {
+                "DetailedJudge": 149,
+                "Figure14Judge": 149
+              }
+            }
+          },
+          "DIET_COUNT": {
+            "assigned": {
+              "groups": 35,
+              "positions": 820,
+              "tasks": 151
+            },
+            "common_across_tracks": {
+              "groups": 35,
+              "missing_tasks": 2,
+              "positions": 811,
+              "scores": {
+                "DetailedJudge": {
+                  "DIET_COUNT": {
+                    "Match": [
+                      687,
+                      811
+                    ],
+                    "exact_task_match": [
+                      83,
+                      149
+                    ]
+                  },
+                  "GENERAL_ONE": {
+                    "Match": [
+                      624,
+                      811
+                    ],
+                    "exact_task_match": [
+                      58,
+                      149
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      628,
+                      811
+                    ],
+                    "exact_task_match": [
+                      59,
+                      149
+                    ]
+                  }
+                },
+                "Figure14Judge": {
+                  "DIET_COUNT": {
+                    "Match": [
+                      683,
+                      811
+                    ],
+                    "exact_task_match": [
+                      82,
+                      149
+                    ]
+                  },
+                  "GENERAL_ONE": {
+                    "Match": [
+                      638,
+                      811
+                    ],
+                    "exact_task_match": [
+                      70,
+                      149
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      653,
+                      811
+                    ],
+                    "exact_task_match": [
+                      74,
+                      149
+                    ]
+                  }
+                }
+              },
+              "tasks": 149
+            },
+            "per_track": {
+              "DetailedJudge": {
+                "groups": 35,
+                "missing_tasks": 2,
+                "positions": 811,
+                "scores": {
+                  "DIET_COUNT": {
+                    "Match": [
+                      687,
+                      811
+                    ],
+                    "exact_task_match": [
+                      83,
+                      149
+                    ]
+                  },
+                  "GENERAL_ONE": {
+                    "Match": [
+                      624,
+                      811
+                    ],
+                    "exact_task_match": [
+                      58,
+                      149
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      628,
+                      811
+                    ],
+                    "exact_task_match": [
+                      59,
+                      149
+                    ]
+                  }
+                },
+                "tasks": 149
+              },
+              "Figure14Judge": {
+                "groups": 35,
+                "missing_tasks": 2,
+                "positions": 811,
+                "scores": {
+                  "DIET_COUNT": {
+                    "Match": [
+                      683,
+                      811
+                    ],
+                    "exact_task_match": [
+                      82,
+                      149
+                    ]
+                  },
+                  "GENERAL_ONE": {
+                    "Match": [
+                      638,
+                      811
+                    ],
+                    "exact_task_match": [
+                      70,
+                      149
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      653,
+                      811
+                    ],
+                    "exact_task_match": [
+                      74,
+                      149
+                    ]
+                  }
+                },
+                "tasks": 149
+              }
+            },
+            "valid_by_method": {
+              "DIET_COUNT": {
+                "DetailedJudge": 151,
+                "Figure14Judge": 151
+              },
+              "GENERAL_ONE": {
+                "DetailedJudge": 150,
+                "Figure14Judge": 150
+              },
+              "STATIC_ALL": {
+                "DetailedJudge": 149,
+                "Figure14Judge": 149
+              }
+            }
+          },
+          "DIET_MASK": {
+            "assigned": {
+              "groups": 35,
+              "positions": 820,
+              "tasks": 151
+            },
+            "common_across_tracks": {
+              "groups": 35,
+              "missing_tasks": 2,
+              "positions": 811,
+              "scores": {
+                "DetailedJudge": {
+                  "DIET_MASK": {
+                    "Match": [
+                      686,
+                      811
+                    ],
+                    "exact_task_match": [
+                      83,
+                      149
+                    ]
+                  },
+                  "GENERAL_ONE": {
+                    "Match": [
+                      624,
+                      811
+                    ],
+                    "exact_task_match": [
+                      58,
+                      149
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      628,
+                      811
+                    ],
+                    "exact_task_match": [
+                      59,
+                      149
+                    ]
+                  }
+                },
+                "Figure14Judge": {
+                  "DIET_MASK": {
+                    "Match": [
+                      682,
+                      811
+                    ],
+                    "exact_task_match": [
+                      82,
+                      149
+                    ]
+                  },
+                  "GENERAL_ONE": {
+                    "Match": [
+                      638,
+                      811
+                    ],
+                    "exact_task_match": [
+                      70,
+                      149
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      653,
+                      811
+                    ],
+                    "exact_task_match": [
+                      74,
+                      149
+                    ]
+                  }
+                }
+              },
+              "tasks": 149
+            },
+            "per_track": {
+              "DetailedJudge": {
+                "groups": 35,
+                "missing_tasks": 2,
+                "positions": 811,
+                "scores": {
+                  "DIET_MASK": {
+                    "Match": [
+                      686,
+                      811
+                    ],
+                    "exact_task_match": [
+                      83,
+                      149
+                    ]
+                  },
+                  "GENERAL_ONE": {
+                    "Match": [
+                      624,
+                      811
+                    ],
+                    "exact_task_match": [
+                      58,
+                      149
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      628,
+                      811
+                    ],
+                    "exact_task_match": [
+                      59,
+                      149
+                    ]
+                  }
+                },
+                "tasks": 149
+              },
+              "Figure14Judge": {
+                "groups": 35,
+                "missing_tasks": 2,
+                "positions": 811,
+                "scores": {
+                  "DIET_MASK": {
+                    "Match": [
+                      682,
+                      811
+                    ],
+                    "exact_task_match": [
+                      82,
+                      149
+                    ]
+                  },
+                  "GENERAL_ONE": {
+                    "Match": [
+                      638,
+                      811
+                    ],
+                    "exact_task_match": [
+                      70,
+                      149
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      653,
+                      811
+                    ],
+                    "exact_task_match": [
+                      74,
+                      149
+                    ]
+                  }
+                },
+                "tasks": 149
+              }
+            },
+            "valid_by_method": {
+              "DIET_MASK": {
+                "DetailedJudge": 151,
+                "Figure14Judge": 151
+              },
+              "GENERAL_ONE": {
+                "DetailedJudge": 150,
+                "Figure14Judge": 150
+              },
+              "STATIC_ALL": {
+                "DetailedJudge": 149,
+                "Figure14Judge": 149
+              }
+            }
+          },
+          "FULL": {
+            "assigned": {
+              "groups": 35,
+              "positions": 820,
+              "tasks": 151
+            },
+            "common_across_tracks": {
+              "groups": 35,
+              "missing_tasks": 2,
+              "positions": 811,
+              "scores": {
+                "DetailedJudge": {
+                  "FULL": {
+                    "Match": [
+                      509,
+                      811
+                    ],
+                    "exact_task_match": [
+                      22,
+                      149
+                    ]
+                  },
+                  "GENERAL_ONE": {
+                    "Match": [
+                      624,
+                      811
+                    ],
+                    "exact_task_match": [
+                      58,
+                      149
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      628,
+                      811
+                    ],
+                    "exact_task_match": [
+                      59,
+                      149
+                    ]
+                  }
+                },
+                "Figure14Judge": {
+                  "FULL": {
+                    "Match": [
+                      517,
+                      811
+                    ],
+                    "exact_task_match": [
+                      28,
+                      149
+                    ]
+                  },
+                  "GENERAL_ONE": {
+                    "Match": [
+                      638,
+                      811
+                    ],
+                    "exact_task_match": [
+                      70,
+                      149
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      653,
+                      811
+                    ],
+                    "exact_task_match": [
+                      74,
+                      149
+                    ]
+                  }
+                }
+              },
+              "tasks": 149
+            },
+            "per_track": {
+              "DetailedJudge": {
+                "groups": 35,
+                "missing_tasks": 2,
+                "positions": 811,
+                "scores": {
+                  "FULL": {
+                    "Match": [
+                      509,
+                      811
+                    ],
+                    "exact_task_match": [
+                      22,
+                      149
+                    ]
+                  },
+                  "GENERAL_ONE": {
+                    "Match": [
+                      624,
+                      811
+                    ],
+                    "exact_task_match": [
+                      58,
+                      149
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      628,
+                      811
+                    ],
+                    "exact_task_match": [
+                      59,
+                      149
+                    ]
+                  }
+                },
+                "tasks": 149
+              },
+              "Figure14Judge": {
+                "groups": 35,
+                "missing_tasks": 2,
+                "positions": 811,
+                "scores": {
+                  "FULL": {
+                    "Match": [
+                      517,
+                      811
+                    ],
+                    "exact_task_match": [
+                      28,
+                      149
+                    ]
+                  },
+                  "GENERAL_ONE": {
+                    "Match": [
+                      638,
+                      811
+                    ],
+                    "exact_task_match": [
+                      70,
+                      149
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      653,
+                      811
+                    ],
+                    "exact_task_match": [
+                      74,
+                      149
+                    ]
+                  }
+                },
+                "tasks": 149
+              }
+            },
+            "valid_by_method": {
+              "FULL": {
+                "DetailedJudge": 151,
+                "Figure14Judge": 151
+              },
+              "GENERAL_ONE": {
+                "DetailedJudge": 150,
+                "Figure14Judge": 150
+              },
+              "STATIC_ALL": {
+                "DetailedJudge": 149,
+                "Figure14Judge": 149
+              }
+            }
+          },
+          "GUARDED": {
+            "assigned": {
+              "groups": 35,
+              "positions": 820,
+              "tasks": 151
+            },
+            "common_across_tracks": {
+              "groups": 35,
+              "missing_tasks": 3,
+              "positions": 806,
+              "scores": {
+                "DetailedJudge": {
+                  "GENERAL_ONE": {
+                    "Match": [
+                      623,
+                      806
+                    ],
+                    "exact_task_match": [
+                      58,
+                      148
+                    ]
+                  },
+                  "GUARDED": {
+                    "Match": [
+                      650,
+                      806
+                    ],
+                    "exact_task_match": [
+                      77,
+                      148
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      627,
+                      806
+                    ],
+                    "exact_task_match": [
+                      59,
+                      148
+                    ]
+                  }
+                },
+                "Figure14Judge": {
+                  "GENERAL_ONE": {
+                    "Match": [
+                      637,
+                      806
+                    ],
+                    "exact_task_match": [
+                      70,
+                      148
+                    ]
+                  },
+                  "GUARDED": {
+                    "Match": [
+                      665,
+                      806
+                    ],
+                    "exact_task_match": [
+                      76,
+                      148
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      652,
+                      806
+                    ],
+                    "exact_task_match": [
+                      74,
+                      148
+                    ]
+                  }
+                }
+              },
+              "tasks": 148
+            },
+            "per_track": {
+              "DetailedJudge": {
+                "groups": 35,
+                "missing_tasks": 3,
+                "positions": 806,
+                "scores": {
+                  "GENERAL_ONE": {
+                    "Match": [
+                      623,
+                      806
+                    ],
+                    "exact_task_match": [
+                      58,
+                      148
+                    ]
+                  },
+                  "GUARDED": {
+                    "Match": [
+                      650,
+                      806
+                    ],
+                    "exact_task_match": [
+                      77,
+                      148
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      627,
+                      806
+                    ],
+                    "exact_task_match": [
+                      59,
+                      148
+                    ]
+                  }
+                },
+                "tasks": 148
+              },
+              "Figure14Judge": {
+                "groups": 35,
+                "missing_tasks": 3,
+                "positions": 806,
+                "scores": {
+                  "GENERAL_ONE": {
+                    "Match": [
+                      637,
+                      806
+                    ],
+                    "exact_task_match": [
+                      70,
+                      148
+                    ]
+                  },
+                  "GUARDED": {
+                    "Match": [
+                      665,
+                      806
+                    ],
+                    "exact_task_match": [
+                      76,
+                      148
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      652,
+                      806
+                    ],
+                    "exact_task_match": [
+                      74,
+                      148
+                    ]
+                  }
+                },
+                "tasks": 148
+              }
+            },
+            "valid_by_method": {
+              "GENERAL_ONE": {
+                "DetailedJudge": 150,
+                "Figure14Judge": 150
+              },
+              "GUARDED": {
+                "DetailedJudge": 150,
+                "Figure14Judge": 150
+              },
+              "STATIC_ALL": {
+                "DetailedJudge": 149,
+                "Figure14Judge": 149
+              }
+            }
+          },
+          "INCUMBENT": {
+            "assigned": {
+              "groups": 35,
+              "positions": 820,
+              "tasks": 151
+            },
+            "common_across_tracks": {
+              "groups": 35,
+              "missing_tasks": 7,
+              "positions": 775,
+              "scores": {
+                "DetailedJudge": {
+                  "GENERAL_ONE": {
+                    "Match": [
+                      595,
+                      775
+                    ],
+                    "exact_task_match": [
+                      57,
+                      144
+                    ]
+                  },
+                  "INCUMBENT": {
+                    "Match": [
+                      544,
+                      775
+                    ],
+                    "exact_task_match": [
+                      40,
+                      144
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      599,
+                      775
+                    ],
+                    "exact_task_match": [
+                      58,
+                      144
+                    ]
+                  }
+                },
+                "Figure14Judge": {
+                  "GENERAL_ONE": {
+                    "Match": [
+                      607,
+                      775
+                    ],
+                    "exact_task_match": [
+                      68,
+                      144
+                    ]
+                  },
+                  "INCUMBENT": {
+                    "Match": [
+                      561,
+                      775
+                    ],
+                    "exact_task_match": [
+                      46,
+                      144
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      624,
+                      775
+                    ],
+                    "exact_task_match": [
+                      73,
+                      144
+                    ]
+                  }
+                }
+              },
+              "tasks": 144
+            },
+            "per_track": {
+              "DetailedJudge": {
+                "groups": 35,
+                "missing_tasks": 6,
+                "positions": 781,
+                "scores": {
+                  "GENERAL_ONE": {
+                    "Match": [
+                      601,
+                      781
+                    ],
+                    "exact_task_match": [
+                      58,
+                      145
+                    ]
+                  },
+                  "INCUMBENT": {
+                    "Match": [
+                      550,
+                      781
+                    ],
+                    "exact_task_match": [
+                      41,
+                      145
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      605,
+                      781
+                    ],
+                    "exact_task_match": [
+                      59,
+                      145
+                    ]
+                  }
+                },
+                "tasks": 145
+              },
+              "Figure14Judge": {
+                "groups": 35,
+                "missing_tasks": 7,
+                "positions": 775,
+                "scores": {
+                  "GENERAL_ONE": {
+                    "Match": [
+                      607,
+                      775
+                    ],
+                    "exact_task_match": [
+                      68,
+                      144
+                    ]
+                  },
+                  "INCUMBENT": {
+                    "Match": [
+                      561,
+                      775
+                    ],
+                    "exact_task_match": [
+                      46,
+                      144
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      624,
+                      775
+                    ],
+                    "exact_task_match": [
+                      73,
+                      144
+                    ]
+                  }
+                },
+                "tasks": 144
+              }
+            },
+            "valid_by_method": {
+              "GENERAL_ONE": {
+                "DetailedJudge": 150,
+                "Figure14Judge": 150
+              },
+              "INCUMBENT": {
+                "DetailedJudge": 146,
+                "Figure14Judge": 145
+              },
+              "STATIC_ALL": {
+                "DetailedJudge": 149,
+                "Figure14Judge": 149
+              }
+            }
+          },
+          "MEMGATE": {
+            "assigned": {
+              "groups": 35,
+              "positions": 820,
+              "tasks": 151
+            },
+            "common_across_tracks": {
+              "groups": 35,
+              "missing_tasks": 2,
+              "positions": 811,
+              "scores": {
+                "DetailedJudge": {
+                  "GENERAL_ONE": {
+                    "Match": [
+                      624,
+                      811
+                    ],
+                    "exact_task_match": [
+                      58,
+                      149
+                    ]
+                  },
+                  "MEMGATE": {
+                    "Match": [
+                      538,
+                      811
+                    ],
+                    "exact_task_match": [
+                      29,
+                      149
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      628,
+                      811
+                    ],
+                    "exact_task_match": [
+                      59,
+                      149
+                    ]
+                  }
+                },
+                "Figure14Judge": {
+                  "GENERAL_ONE": {
+                    "Match": [
+                      638,
+                      811
+                    ],
+                    "exact_task_match": [
+                      70,
+                      149
+                    ]
+                  },
+                  "MEMGATE": {
+                    "Match": [
+                      546,
+                      811
+                    ],
+                    "exact_task_match": [
+                      36,
+                      149
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      653,
+                      811
+                    ],
+                    "exact_task_match": [
+                      74,
+                      149
+                    ]
+                  }
+                }
+              },
+              "tasks": 149
+            },
+            "per_track": {
+              "DetailedJudge": {
+                "groups": 35,
+                "missing_tasks": 2,
+                "positions": 811,
+                "scores": {
+                  "GENERAL_ONE": {
+                    "Match": [
+                      624,
+                      811
+                    ],
+                    "exact_task_match": [
+                      58,
+                      149
+                    ]
+                  },
+                  "MEMGATE": {
+                    "Match": [
+                      538,
+                      811
+                    ],
+                    "exact_task_match": [
+                      29,
+                      149
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      628,
+                      811
+                    ],
+                    "exact_task_match": [
+                      59,
+                      149
+                    ]
+                  }
+                },
+                "tasks": 149
+              },
+              "Figure14Judge": {
+                "groups": 35,
+                "missing_tasks": 2,
+                "positions": 811,
+                "scores": {
+                  "GENERAL_ONE": {
+                    "Match": [
+                      638,
+                      811
+                    ],
+                    "exact_task_match": [
+                      70,
+                      149
+                    ]
+                  },
+                  "MEMGATE": {
+                    "Match": [
+                      546,
+                      811
+                    ],
+                    "exact_task_match": [
+                      36,
+                      149
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      653,
+                      811
+                    ],
+                    "exact_task_match": [
+                      74,
+                      149
+                    ]
+                  }
+                },
+                "tasks": 149
+              }
+            },
+            "valid_by_method": {
+              "GENERAL_ONE": {
+                "DetailedJudge": 150,
+                "Figure14Judge": 150
+              },
+              "MEMGATE": {
+                "DetailedJudge": 151,
+                "Figure14Judge": 151
+              },
+              "STATIC_ALL": {
+                "DetailedJudge": 149,
+                "Figure14Judge": 149
+              }
+            }
+          },
+          "NATIVE": {
+            "assigned": {
+              "groups": 35,
+              "positions": 820,
+              "tasks": 151
+            },
+            "common_across_tracks": {
+              "groups": 35,
+              "missing_tasks": 2,
+              "positions": 811,
+              "scores": {
+                "DetailedJudge": {
+                  "GENERAL_ONE": {
+                    "Match": [
+                      624,
+                      811
+                    ],
+                    "exact_task_match": [
+                      58,
+                      149
+                    ]
+                  },
+                  "NATIVE": {
+                    "Match": [
+                      631,
+                      811
+                    ],
+                    "exact_task_match": [
+                      70,
+                      149
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      628,
+                      811
+                    ],
+                    "exact_task_match": [
+                      59,
+                      149
+                    ]
+                  }
+                },
+                "Figure14Judge": {
+                  "GENERAL_ONE": {
+                    "Match": [
+                      638,
+                      811
+                    ],
+                    "exact_task_match": [
+                      70,
+                      149
+                    ]
+                  },
+                  "NATIVE": {
+                    "Match": [
+                      630,
+                      811
+                    ],
+                    "exact_task_match": [
+                      68,
+                      149
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      653,
+                      811
+                    ],
+                    "exact_task_match": [
+                      74,
+                      149
+                    ]
+                  }
+                }
+              },
+              "tasks": 149
+            },
+            "per_track": {
+              "DetailedJudge": {
+                "groups": 35,
+                "missing_tasks": 2,
+                "positions": 811,
+                "scores": {
+                  "GENERAL_ONE": {
+                    "Match": [
+                      624,
+                      811
+                    ],
+                    "exact_task_match": [
+                      58,
+                      149
+                    ]
+                  },
+                  "NATIVE": {
+                    "Match": [
+                      631,
+                      811
+                    ],
+                    "exact_task_match": [
+                      70,
+                      149
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      628,
+                      811
+                    ],
+                    "exact_task_match": [
+                      59,
+                      149
+                    ]
+                  }
+                },
+                "tasks": 149
+              },
+              "Figure14Judge": {
+                "groups": 35,
+                "missing_tasks": 2,
+                "positions": 811,
+                "scores": {
+                  "GENERAL_ONE": {
+                    "Match": [
+                      638,
+                      811
+                    ],
+                    "exact_task_match": [
+                      70,
+                      149
+                    ]
+                  },
+                  "NATIVE": {
+                    "Match": [
+                      630,
+                      811
+                    ],
+                    "exact_task_match": [
+                      68,
+                      149
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      653,
+                      811
+                    ],
+                    "exact_task_match": [
+                      74,
+                      149
+                    ]
+                  }
+                },
+                "tasks": 149
+              }
+            },
+            "valid_by_method": {
+              "GENERAL_ONE": {
+                "DetailedJudge": 150,
+                "Figure14Judge": 150
+              },
+              "NATIVE": {
+                "DetailedJudge": 151,
+                "Figure14Judge": 151
+              },
+              "STATIC_ALL": {
+                "DetailedJudge": 149,
+                "Figure14Judge": 149
+              }
+            }
+          },
+          "RPR_PAPER_FULL": {
+            "assigned": {
+              "groups": 35,
+              "positions": 820,
+              "tasks": 151
+            },
+            "common_across_tracks": {
+              "groups": 35,
+              "missing_tasks": 2,
+              "positions": 811,
+              "scores": {
+                "DetailedJudge": {
+                  "GENERAL_ONE": {
+                    "Match": [
+                      624,
+                      811
+                    ],
+                    "exact_task_match": [
+                      58,
+                      149
+                    ]
+                  },
+                  "RPR_PAPER_FULL": {
+                    "Match": [
+                      532,
+                      811
+                    ],
+                    "exact_task_match": [
+                      29,
+                      149
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      628,
+                      811
+                    ],
+                    "exact_task_match": [
+                      59,
+                      149
+                    ]
+                  }
+                },
+                "Figure14Judge": {
+                  "GENERAL_ONE": {
+                    "Match": [
+                      638,
+                      811
+                    ],
+                    "exact_task_match": [
+                      70,
+                      149
+                    ]
+                  },
+                  "RPR_PAPER_FULL": {
+                    "Match": [
+                      539,
+                      811
+                    ],
+                    "exact_task_match": [
+                      34,
+                      149
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      653,
+                      811
+                    ],
+                    "exact_task_match": [
+                      74,
+                      149
+                    ]
+                  }
+                }
+              },
+              "tasks": 149
+            },
+            "per_track": {
+              "DetailedJudge": {
+                "groups": 35,
+                "missing_tasks": 2,
+                "positions": 811,
+                "scores": {
+                  "GENERAL_ONE": {
+                    "Match": [
+                      624,
+                      811
+                    ],
+                    "exact_task_match": [
+                      58,
+                      149
+                    ]
+                  },
+                  "RPR_PAPER_FULL": {
+                    "Match": [
+                      532,
+                      811
+                    ],
+                    "exact_task_match": [
+                      29,
+                      149
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      628,
+                      811
+                    ],
+                    "exact_task_match": [
+                      59,
+                      149
+                    ]
+                  }
+                },
+                "tasks": 149
+              },
+              "Figure14Judge": {
+                "groups": 35,
+                "missing_tasks": 2,
+                "positions": 811,
+                "scores": {
+                  "GENERAL_ONE": {
+                    "Match": [
+                      638,
+                      811
+                    ],
+                    "exact_task_match": [
+                      70,
+                      149
+                    ]
+                  },
+                  "RPR_PAPER_FULL": {
+                    "Match": [
+                      539,
+                      811
+                    ],
+                    "exact_task_match": [
+                      34,
+                      149
+                    ]
+                  },
+                  "STATIC_ALL": {
+                    "Match": [
+                      653,
+                      811
+                    ],
+                    "exact_task_match": [
+                      74,
+                      149
+                    ]
+                  }
+                },
+                "tasks": 149
+              }
+            },
+            "valid_by_method": {
+              "GENERAL_ONE": {
+                "DetailedJudge": 150,
+                "Figure14Judge": 150
+              },
+              "RPR_PAPER_FULL": {
+                "DetailedJudge": 151,
+                "Figure14Judge": 151
+              },
+              "STATIC_ALL": {
+                "DetailedJudge": 149,
+                "Figure14Judge": 149
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "mode": "settled_static_vs_archived_dynamic",
+  "new_requests": 0,
+  "scope": "Exposed development only. RPEval NATIVE is specialized IPE-C, MEMGATE is the project adaptation, RPR_PAPER_FULL is a reconstruction and FULL is full history. No protocol-matched Des2Gen/MemAdapter RPEval scores are available in this library. PersistBench uses each stratum's existing first-draw criterion.",
+  "static_registration": "2e2f98c000873798b596cecffc7552e3dbfc54488c2c6176f90e117033b26923"
+}

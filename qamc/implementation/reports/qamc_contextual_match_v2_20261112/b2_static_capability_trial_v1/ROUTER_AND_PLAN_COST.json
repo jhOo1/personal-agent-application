@@ -1,0 +1,120 @@
+{
+  "controls": {
+    "PLAN": {
+      "logical_assignments": 216,
+      "logical_decode_statuses": {
+        "invalid_structured_output": 11,
+        "valid": 205
+      },
+      "logical_tokens_by_domain": {
+        "BenchPreS": {
+          "completion_tokens": 37237,
+          "prompt_tokens": 73423,
+          "total_tokens": 110660
+        },
+        "PersistBench": {
+          "completion_tokens": 19793,
+          "prompt_tokens": 7866,
+          "total_tokens": 27659
+        },
+        "RPEval": {
+          "completion_tokens": 73630,
+          "prompt_tokens": 31634,
+          "total_tokens": 105264
+        }
+      },
+      "sum_with_repeated_assignments": {
+        "automatic_retries": 0,
+        "known_usage": 216,
+        "reported_tokens": {
+          "completion_tokens": 130660,
+          "prompt_tokens": 112923,
+          "total_tokens": 243583
+        },
+        "returned_models": {
+          "qwen3.8-flash": 216
+        },
+        "statuses": {
+          "OK": 216
+        },
+        "unknown_usage": 0
+      },
+      "unique_physical_receipts": {
+        "automatic_retries": 0,
+        "known_usage": 105,
+        "physical": 105,
+        "reported_tokens": {
+          "completion_tokens": 76632,
+          "prompt_tokens": 89664,
+          "total_tokens": 166296
+        },
+        "returned_models": {
+          "qwen3.8-flash": 105
+        },
+        "statuses": {
+          "OK": 105
+        },
+        "unknown_usage": 0
+      }
+    },
+    "ROUTE": {
+      "logical_assignments": 216,
+      "logical_decode_statuses": {
+        "valid": 216
+      },
+      "logical_tokens_by_domain": {
+        "BenchPreS": {
+          "completion_tokens": 40290,
+          "prompt_tokens": 82485,
+          "total_tokens": 122775
+        },
+        "PersistBench": {
+          "completion_tokens": 35658,
+          "prompt_tokens": 25219,
+          "total_tokens": 60877
+        },
+        "RPEval": {
+          "completion_tokens": 188763,
+          "prompt_tokens": 190564,
+          "total_tokens": 379327
+        }
+      },
+      "sum_with_repeated_assignments": {
+        "automatic_retries": 0,
+        "known_usage": 216,
+        "reported_tokens": {
+          "completion_tokens": 264711,
+          "prompt_tokens": 298268,
+          "total_tokens": 562979
+        },
+        "returned_models": {
+          "qwen3.8-flash": 216
+        },
+        "statuses": {
+          "OK": 216
+        },
+        "unknown_usage": 0
+      },
+      "unique_physical_receipts": {
+        "automatic_retries": 0,
+        "known_usage": 215,
+        "physical": 215,
+        "reported_tokens": {
+          "completion_tokens": 260257,
+          "prompt_tokens": 297717,
+          "total_tokens": 557974
+        },
+        "returned_models": {
+          "qwen3.8-flash": 215
+        },
+        "statuses": {
+          "OK": 215
+        },
+        "unknown_usage": 0
+      }
+    }
+  },
+  "interpretation": "Historical physical receipt totals and expanded logical costs are different quantities. The original PLAN is still required. Static activation can skip the separate ROUTE in this implementation. These values do not measure net deployment savings.",
+  "new_requests": 0,
+  "original_freeze": "0627e4e17244ab398724352e4800f78f239bbbfd79f112edb77c6d3f17d73a9e"
+}

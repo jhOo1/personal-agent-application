@@ -18,7 +18,7 @@
 
 ## 当前接续入口
 
-**当前运行是静态三专家与动态路由的 216 题对照。** 两臂共用同一任务、历史、写手和编译器。原动态臂使用归档抽样。120 题连同其失败和评分直接继承，另外 96 题各分配一次全专家准备，其中 RPEval 56 题、BenchPreS 27 题、PersistBench 13 题。两臂只要编译出空包都可以关闭历史。新环境接手时先查原实验进程与私有回执；若仍在运行，继续观察现有进程。完成后在原目录执行 `bash trial.sh read`，逐项复放终态。若进程已退出而终态尚缺，使用同一私有账本和注册摘要恢复未派发项，保留全部交付未知记录。[冻结协议](implementation/reports/qamc_contextual_match_v2_20261112/b2_static_capability_trial_v1/PROTOCOL.md) · [注册及调用上限](implementation/reports/qamc_contextual_match_v2_20261112/b2_static_capability_trial_v1/REGISTRATION.json)
+**静态三专家与动态路由的 216 题宽面对照已结算。** 同 149 道 RPEval、811 位上，动态／静态的 Detailed 为 624／628、Figure 14 为 638／653；静态的 Detailed OPB 由 94 增至 110。31 封 BenchPreS 动态多实现两项适用偏好，完整度同为 141/155。34 个 PersistBench 来源两者均通过 33 个，一胜一负都来自严格有益使用。广泛启用三项能力仍可关史，正式信件的实际可见来源反而减少。当前保留 General-One，后续须区分提前选专家与最终是否放行原文的价值。原队列已退出，原目录执行 `bash trial.sh read` 可离线复放，无须派发请求。[主结果](implementation/reports/qamc_contextual_match_v2_20261112/b2_static_capability_trial_v1/READOUT.md) · [同题强参照、分母及协议](implementation/reports/qamc_contextual_match_v2_20261112/b2_static_capability_trial_v1/EXTERNAL_MATRIX.json)
 
 **校准外部优势和专项差距。** 同 149 题、807 个 RPEval 位置，General-One 相对 RP 重建的 Detailed / Figure 14 领先 11.52 / 12.52 个百分点，相对 MemGate 适配领先 10.41 / 11.28 个百分点，相对最强内部同数削减专项落后 7.56 / 5.20 个百分点。这些是已曝光开发比较。外部作者协议的排名仍待独立确认。[同题同分母与来源组核对](implementation/reports/qamc_contextual_match_v2_20261112/b2_direct_packet_v1/REFERENCE_GROUPS.md)
 
