@@ -1291,6 +1291,20 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
                 expected = str(n)
                 require(int(row[2].split("/")[-1]), total, "assigned roots " + method)
             require(display, expected, "main comparison " + arm)
+    grouped = json.loads((root / "b2_packet_state_policy_v1/OPPONENT_STRATA.json").read_text())["RPR_PAPER_FULL"]
+    both = ("DetailedJudge", "Figure14Judge")
+    overall = grouped["all_paired"]
+    strata = grouped["by_author_stratum"]
+    checks.extend([
+        "Across {} source groups the candidate improved on RP in {} under Detailed and {} under Figure~14".format(
+            overall[both[0]]["groups"], *(overall[t]["source_directions"]["favor_candidate"] for t in both)),
+        "All-ignore tasks contributed {} of {} and {} of {}".format(
+            strata["all_A"][both[0]]["difference"], overall[both[0]]["difference"],
+            strata["all_A"][both[1]]["difference"], overall[both[1]]["difference"]),
+        "B-only tasks contributed {} and {}".format(*(strata["B_only"][t]["difference"] for t in both)),
+        "giving each of their {} source groups equal weight yielded differences of only {:+.1f} and \u0024{:+.1f}\u0024".format(
+            strata["contains_C"][both[0]]["groups"], *(100 * strata["contains_C"][t]["equal_source_mean_delta"] for t in both))
+    ])
     for claim in checks:
         require(claim in paper, True, "matched severity or independent admission: " + claim)
     return 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
