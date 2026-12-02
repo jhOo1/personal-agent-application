@@ -1330,6 +1330,14 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
             sum(shared["positions_" + k] for k in "ABC"), shared["tasks"]),
         "authors labeled {} of these positions C".format(shared["positions_C"]),
     ])
+    cost = json.loads((root / "b2_packet_state_policy_v1/CANDIDATE_COST.json").read_text())
+    for name,start in (("CONSENSUS_EMPTY_NATIVE","QAMC used"), ("RELEASED_MEMADAPTER","MemAdapter used")):
+        v = cost["joint_inference"][name]["total"]["logical"]
+        checks.append(f"{start} {v['calls']} calls and {v['reported_tokens']['total_tokens']:,} tokens")
+    rp_cost = cost["rp_cost_comparison"]
+    checks.append("QAMC used {:,} tokens against {:,} for RP".format(*(
+        rp_cost["inference"][name]["total"]["logical"]["reported_tokens"]["total_tokens"]
+        for name in ("CONSENSUS_EMPTY_NATIVE","RPR_PAPER_FULL"))))
     for claim in checks:
         require(claim in paper, True, "matched severity or independent admission: " + claim)
     return 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))

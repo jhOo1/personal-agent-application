@@ -85,6 +85,7 @@ for ledger, physical_stage, destination in (
             bind(uid, destination or arm, digest, path)
 
 outcomes, calls, actions = Counter(), Counter(), defaultdict(Counter)
+executed = defaultdict(dict)
 reader_evidence = defaultdict(Counter)
 rpe_reader_strata = defaultdict(Counter)
 rpe_shared = Counter()
@@ -97,7 +98,10 @@ for uid, card in cards.items():
         h = s.sha(wire)
         if stage == "Writer":
             assert h == original["actor_request_sha256"]
-        receipt = s.receipt(paths[uid, stage][h], wire, service)
+        path = paths[uid, stage][h]
+        assert stage not in executed[uid]
+        receipt = s.receipt(path, wire, service)
+        executed[uid][stage] = s.REPO / path
         if stage in ("IPE", "MLE"):
             reader_top[stage] = None
             if receipt["status"] == "OK":
