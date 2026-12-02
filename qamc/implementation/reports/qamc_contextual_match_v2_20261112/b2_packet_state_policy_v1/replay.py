@@ -66,7 +66,7 @@ def summarize(cards, ids, track, rows):
             "missing":{a:sum(vals[u,a] is None for u in ids) for a in ARMS},"fields":totals,"pairs":pairs}
 
 
-def replay():
+def materialize():
     pin,cards,actions,crows,_,_,binding,_,_=consensus.load()
     ep,ecards,base,inputs,jobs,ctx,aliases=empty.collect()
     ed=s.read(empty.SETTLED)
@@ -108,6 +108,11 @@ def replay():
                 s.require(s.sha(out)==row["actor_request_sha256"],"Policy writer and actual first draw differ")
             rows[u,key]=row
             routes[cards[u]["domain"],key][route]+=1
+    return pin,ep,cards,rows,routes
+
+
+def replay():
+    pin,ep,cards,rows,routes=materialize()
     tables={}
     for domain,tracks in s.TRACKS.items():
         us=[u for u,c in cards.items() if c["domain"]==domain]
