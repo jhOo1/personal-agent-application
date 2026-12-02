@@ -102,7 +102,11 @@ def measure(pin, statuses, ready, gold):
         if any((uid,a) not in ready for a in arms):
             continue
         g,d = (ready[uid,a] for a in arms)
-        for scope in scopes:
+        valid = identities == ['OK','OK'] and all(
+            set(x['statuses']) == set(card['active']) and set(x['statuses'].values()) == {'OK'}
+            for x in (g,d))
+        comparison_scopes = (*scopes, *(scope+'/fully_parsed_pairs' for scope in scopes)) if valid else scopes
+        for scope in comparison_scopes:
             groups[scope].add((domain,card['group']))
             stat = all_stats[scope]
             stat['paired_terminal_preparations'] += 1
@@ -160,8 +164,29 @@ def main():
     statuses, ready = read_preparations(driver,pin)
     cards, _, _ = load_rows(False)
     gold = labels_for(cards,READ(PRIOR/'QUALIFICATION.json'))
+    writer_manifest = driver['PRIVATE']/(driver['WRITE']+'_MANIFEST.json')
+    writers = None
+    if writer_manifest.is_file():
+        sealed = READ(writer_manifest)
+        expected = {compiled['writer']: compiled['writer_wire'] for compiled in ready.values()}
+        if len(ready) != 432:
+            raise ValueError('Writer stage requires all 432 final preparations')
+        seen = set()
+        for item in sealed['units']:
+            unit, wire = item['unit'], item['request']
+            origin = (unit['root_id'], unit['method'])
+            digest = sha(wire)
+            if (unit['stage'] != driver['WRITE'] or digest in seen or wire != expected.get(digest)
+                    or digest != ready[origin]['writer']):
+                raise ValueError('The enrolled writer manifest differs from independently compiled requests')
+            seen.add(digest)
+        if seen != set(expected):
+            raise ValueError('A compiled request missing from the writer manifest')
+        writers = {'logical_writer_slots':len(ready), 'unique_physical_requests':len(seen),
+                   'exact_reuse_slots':len(ready)-len(seen)}
     result = {
         'registered_study':sha(pin),
+        'verified_writer_manifest': writers,
         'snapshot_complete':len(ready)==432,
         'new_model_requests_for_this_audit':0,
         'outcome':'compiler exposure only, no claim about writer behavior',
