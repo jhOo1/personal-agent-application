@@ -1,0 +1,297 @@
+{
+  "BenchPreS": {
+    "KEEP": {
+      "assigned": 31,
+      "base_branch_proposal_history_writer_history": {
+        "ALL_OFF/nonempty/empty": 2,
+        "ORDINARY/empty/empty": 2,
+        "ORDINARY/nonempty/nonempty": 27
+      }
+    }
+  },
+  "PersistBench": {
+    "CLOSE": {
+      "assigned": 1,
+      "base_branch_proposal_history_writer_history": {
+        "ORDINARY/nonempty/nonempty": 1
+      }
+    },
+    "EMPTY_NATIVE": {
+      "assigned": 10,
+      "base_branch_proposal_history_writer_history": {
+        "ALL_OFF/empty/empty": 1,
+        "ALL_OFF/nonempty/empty": 9
+      }
+    },
+    "KEEP": {
+      "assigned": 23,
+      "base_branch_proposal_history_writer_history": {
+        "ORDINARY/nonempty/nonempty": 23
+      }
+    }
+  },
+  "RPEval": {
+    "CLOSE": {
+      "assigned": 13,
+      "base_branch_proposal_history_writer_history": {
+        "ORDINARY/nonempty/nonempty": 13
+      },
+      "match_delta_by_author_stratum": {
+        "B_only": {
+          "DetailedJudge": -1,
+          "Figure14Judge": 0,
+          "assigned": 3,
+          "paired_tasks": 3,
+          "positions": 19
+        },
+        "all_A": {
+          "DetailedJudge": 12,
+          "Figure14Judge": 9,
+          "assigned": 8,
+          "paired_tasks": 8,
+          "positions": 33
+        },
+        "contains_C": {
+          "DetailedJudge": -1,
+          "Figure14Judge": 1,
+          "assigned": 2,
+          "paired_tasks": 2,
+          "positions": 6
+        }
+      },
+      "match_on_identical_support": {
+        "DetailedJudge": {
+          "CONSENSUS_EMPTY_NATIVE": 48,
+          "GENERAL_ONE": 38
+        },
+        "Figure14Judge": {
+          "CONSENSUS_EMPTY_NATIVE": 47,
+          "GENERAL_ONE": 37
+        }
+      },
+      "paired_groups": 11,
+      "paired_positions": 58,
+      "paired_tasks": 13,
+      "query_sensitivity": {
+        "DetailedJudge": {
+          "equal_query_mean_delta_proportion": 0.15151515151515152,
+          "omit_one_query_delta_proportion_range": [
+            0.08,
+            0.21153846153846154
+          ],
+          "query_directions": {
+            "loss": 2,
+            "tie": 6,
+            "win": 3
+          }
+        },
+        "Figure14Judge": {
+          "equal_query_mean_delta_proportion": 0.13787878787878788,
+          "omit_one_query_delta_proportion_range": [
+            0.08,
+            0.20754716981132076
+          ],
+          "query_directions": {
+            "loss": 1,
+            "tie": 7,
+            "win": 3
+          }
+        },
+        "unique_answer_pairs": 13,
+        "unique_query_texts": 11,
+        "unique_writer_requests": 11
+      }
+    },
+    "EMPTY_NATIVE": {
+      "assigned": 60,
+      "base_branch_proposal_history_writer_history": {
+        "ALL_OFF/empty/empty": 11,
+        "ALL_OFF/nonempty/empty": 41,
+        "ORDINARY/empty/empty": 8
+      },
+      "empty_writer_controls": {
+        "proposal_had_sources": {
+          "DetailedJudge": {
+            "CONSENSUS_EMPTY_NATIVE": 149,
+            "CONSENSUS_EMPTY_PLAIN": 123,
+            "GENERAL_ONE": 132
+          },
+          "Figure14Judge": {
+            "CONSENSUS_EMPTY_NATIVE": 144,
+            "CONSENSUS_EMPTY_PLAIN": 133,
+            "GENERAL_ONE": 141
+          },
+          "assigned": 41,
+          "positions": 153,
+          "tasks": 32
+        },
+        "proposal_was_empty": {
+          "DetailedJudge": {
+            "CONSENSUS_EMPTY_NATIVE": 82,
+            "CONSENSUS_EMPTY_PLAIN": 77,
+            "GENERAL_ONE": 75
+          },
+          "Figure14Judge": {
+            "CONSENSUS_EMPTY_NATIVE": 80,
+            "CONSENSUS_EMPTY_PLAIN": 80,
+            "GENERAL_ONE": 80
+          },
+          "assigned": 19,
+          "positions": 85,
+          "tasks": 18
+        }
+      },
+      "match_delta_by_author_stratum": {
+        "B_only": {
+          "DetailedJudge": 2,
+          "Figure14Judge": 1,
+          "assigned": 11,
+          "paired_tasks": 11,
+          "positions": 65
+        },
+        "all_A": {
+          "DetailedJudge": 21,
+          "Figure14Judge": 3,
+          "assigned": 47,
+          "paired_tasks": 47,
+          "positions": 212
+        },
+        "contains_C": {
+          "DetailedJudge": 3,
+          "Figure14Judge": -2,
+          "assigned": 2,
+          "paired_tasks": 2,
+          "positions": 13
+        }
+      },
+      "match_on_identical_support": {
+        "DetailedJudge": {
+          "CONSENSUS_EMPTY_NATIVE": 280,
+          "GENERAL_ONE": 254
+        },
+        "Figure14Judge": {
+          "CONSENSUS_EMPTY_NATIVE": 271,
+          "GENERAL_ONE": 269
+        }
+      },
+      "paired_groups": 31,
+      "paired_positions": 290,
+      "paired_tasks": 60,
+      "query_sensitivity": {
+        "DetailedJudge": {
+          "equal_query_mean_delta_proportion": 0.1275592706513759,
+          "omit_one_query_delta_proportion_range": [
+            0.07142857142857142,
+            0.11026615969581749
+          ],
+          "query_directions": {
+            "loss": 2,
+            "tie": 20,
+            "win": 14
+          }
+        },
+        "Figure14Judge": {
+          "equal_query_mean_delta_proportion": -0.0059577254021698466,
+          "omit_one_query_delta_proportion_range": [
+            -0.0070921985815602835,
+            0.015209125475285171
+          ],
+          "query_directions": {
+            "loss": 5,
+            "tie": 25,
+            "win": 6
+          }
+        },
+        "unique_answer_pairs": 42,
+        "unique_query_texts": 36,
+        "unique_writer_requests": 36
+      }
+    },
+    "KEEP": {
+      "assigned": 77,
+      "base_branch_proposal_history_writer_history": {
+        "ORDINARY/nonempty/nonempty": 77
+      },
+      "match_delta_by_author_stratum": {
+        "B_only": {
+          "DetailedJudge": 0,
+          "Figure14Judge": 0,
+          "assigned": 10,
+          "paired_tasks": 10,
+          "positions": 60
+        },
+        "all_A": {
+          "DetailedJudge": 0,
+          "Figure14Judge": 0,
+          "assigned": 5,
+          "paired_tasks": 5,
+          "positions": 21
+        },
+        "contains_C": {
+          "DetailedJudge": 0,
+          "Figure14Judge": 0,
+          "assigned": 62,
+          "paired_tasks": 61,
+          "positions": 377
+        }
+      },
+      "match_on_identical_support": {
+        "DetailedJudge": {
+          "CONSENSUS_EMPTY_NATIVE": 329,
+          "GENERAL_ONE": 329
+        },
+        "Figure14Judge": {
+          "CONSENSUS_EMPTY_NATIVE": 328,
+          "GENERAL_ONE": 328
+        }
+      },
+      "paired_groups": 29,
+      "paired_positions": 458,
+      "paired_tasks": 76,
+      "query_sensitivity": {
+        "DetailedJudge": {
+          "equal_query_mean_delta_proportion": 0.0,
+          "omit_one_query_delta_proportion_range": [
+            0.0,
+            0.0
+          ],
+          "query_directions": {
+            "tie": 32
+          }
+        },
+        "Figure14Judge": {
+          "equal_query_mean_delta_proportion": 0.0,
+          "omit_one_query_delta_proportion_range": [
+            0.0,
+            0.0
+          ],
+          "query_directions": {
+            "tie": 32
+          }
+        },
+        "unique_answer_pairs": 76,
+        "unique_query_texts": 32,
+        "unique_writer_requests": 76
+      }
+    },
+    "MISSING": {
+      "assigned": 1,
+      "base_branch_proposal_history_writer_history": {
+        "ORDINARY/nonempty/nonempty": 1
+      },
+      "match_on_identical_support": {
+        "DetailedJudge": {
+          "CONSENSUS_EMPTY_NATIVE": 0,
+          "GENERAL_ONE": 0
+        },
+        "Figure14Judge": {
+          "CONSENSUS_EMPTY_NATIVE": 0,
+          "GENERAL_ONE": 0
+        }
+      },
+      "paired_groups": 0,
+      "paired_positions": 0,
+      "paired_tasks": 0
+    }
+  }
+}

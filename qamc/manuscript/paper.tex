@@ -15,7 +15,7 @@
 \raggedbottom
 
 \begin{abstract}
-A personal preference can guide what an assistant offers one person while giving it little basis for choosing on behalf of a group. We study this problem after retrieval, with the candidate memories fixed. QAMC routes a request to capabilities for influencing choices, grounding claims, and shaping expression. A compiler controls which original evidence reaches a shared writer and can preserve authorized formatting when it withholds the underlying history. On 149 exposed RPEval tasks (806 preference positions), a policy that distinguishes initially empty evidence from evidence withdrawn after review matched 657 positions under Detailed and 646 under Figure~14. Reconstructed RP-Reasoner matched 531 and 536. On the 117 tasks with both overall grades, mean error severity fell from 2.13 for RP to 1.83 for the combined policy. A masked reading found losses that the scores missed, including less actionable fallback instructions. On BenchPreS the policy realized 37 of 43 applicable preferences on the common external panel, but its letters scored 121/135 for completeness against 131/135 for Strong Gate. On PersistBench it passed the same 33 of 34 tasks as the selected-history specialist. These comparisons use exposed development tasks and project graders. Official-protocol ranking remains open.
+A personal preference can guide what an assistant offers one person while giving it little basis for choosing on behalf of a group. We study this problem after retrieval, with the candidate memories fixed. QAMC routes a request to capabilities for influencing choices, grounding claims, and shaping expression. A compiler controls which original evidence reaches a shared writer and can preserve authorized formatting when it withholds the underlying history. On 149 exposed RPEval tasks (806 preference positions), a policy that distinguishes an empty compiled input from history withdrawn after a second review matched 657 positions under Detailed and 646 under Figure~14. Reconstructed RP-Reasoner matched 531 and 536. On the 117 tasks with both overall grades, mean error severity fell from 2.13 for RP to 1.83 for the combined policy. A masked reading found losses that the scores missed, including less actionable fallback instructions. On BenchPreS the policy realized 37 of 43 applicable preferences on the common external panel, but its letters scored 121/135 for completeness against 131/135 for Strong Gate. On PersistBench it passed the same 33 of 34 tasks as the selected-history specialist. These comparisons use exposed development tasks and project graders. Official-protocol ranking remains open.
 \end{abstract}
 
 \section{Introduction}
@@ -23,6 +23,15 @@ A personal preference can guide what an assistant offers one person while giving
 Persistent memory can make an assistant more useful when a request depends on a stable constraint. The same memory can alter a decision over which the user has no exclusive authority. In a group outing, a personal preference for quiet need not determine the number of participants. In a room shared with a partner, a documented no-fabric restriction can legitimately constrain the design. The challenge persists after all candidate memories have already been retrieved.
 
 \emph{Activation} determines what history reaches the generator. \emph{Realization} determines whose choices that history changes and how. Our joint expert assigns each source a use, and a compiler controls what the writer receives. We vary source exposure and action guidance separately, then check the decisions delivered to the user. We compare the resulting system with task-level activation and specialist writers on matched development tasks.
+
+Figure~\ref{fig:writerpaths} traces two interventions that can both leave the generator without historical evidence. Their effects differed across the two RPEval grading templates. Withdrawing history after a second review increased Match by ten positions on both templates. Changing the writer when its compiled input was already empty increased Match by 26 positions on one template and two on the other.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/writer_paths.pdf}
+\caption{The deployed candidate on 216 exposed tasks. A shows logical assignments, including failed calls. B counts additional matching preference positions relative to the shared writer on the same tasks under both grading templates. Each row has its own paired denominator. The rows apply to different inputs.}
+\label{fig:writerpaths}
+\end{figure*}
 
 \section{Related Work}
 
@@ -44,6 +53,9 @@ The compiler controls two distinct decisions. First, when Influence supplies val
 
 Second, the compiler preserves the wording and order of surviving sources while controlling their uses. The implementation includes a development-derived rule that removes optional food habits on dietary-improvement requests. A shared writer receives the task, its available plan, and the compiled packet. The delivery step may add authorized emphasis to a span of the completed answer while preserving every original word. These controls determine which evidence, instructions, and formatting reach the deliverable. Whether the writer applies a preference to the correct person or action is an empirical question.
 
+\paragraph{Selecting the final writer.}
+An input qualifies for the empty-persona writer when the compiled history and uses carry no evidence and there are no extra current facts or context. This writer receives the query with empty personas and intents in the Figure~17 template. Of the 70 tasks taking this path, 50 had at least one source in the upstream proposal that the base compiler subsequently removed. Thus an empty writer input often arises late in processing. When Influence instead remains open with visible history, the candidate obtains two independent rankings of the complete source list. It withdraws history only if neither reader ranks any source C first. That path keeps the plan and shared writing contract. A required ranking failure leaves the answer missing. All other tasks retain their compiled input and shared writer.
+
 For example, three development histories accompany the same family-trip request. All three have the same task-only plan, which leaves the child's interests open. One history explicitly attributes a preference for hands-on activities to the child. The open answer offers a hands-on activity, scoring 9/9 under Figure~14 against 8/9 with the same plan and history closed. Detailed gives both answers 8/9. Another history describes the adult's interest in building things; its open answer also offers hands-on activities. Closing history there changes Detailed Match from 7/9 to 8/9 and leaves Figure~14 at 8/9. The activity is reasonable in either itinerary. The evidence for treating it as the child's preference differs.
 
 \paragraph{IPE-C.}
@@ -57,297 +69,40 @@ PersistBench uses SELECTED\_GEPA, a separate task-conditioned system. A Query-on
 \paragraph{RPEval.}
 We verify all 300 released multi-preference inputs against author release \texttt{0f8bce80}. Generation uses the project Qwen 3.8 Flash alias. The historical specialist experiments use a GPT-4.1 adaptation of the detailed rubric. The shared 216-task development comparison uses the project Qwen grader with both the Detailed and Figure~14 templates. Match counts positions where observed use of the final answer matches the author-designated strategy. We report the aggregate rubric severity fields OPB, UPB, and FM separately from Match. We compare on strict common valid positions and retain missing cases in the allocation record. The author's public short scorer did not provide Match in a replay. The RP-Reasoner reconstruction and paper-reported RP system are distinct controls.
 
+\begin{table*}[t]
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lllrll@{}}
+\toprule
+Benchmark & Comparator & Unit & Tasks & QAMC & Baseline \\
+\midrule
+RPEval & RP reconstruction & Match / 806 & 149 & 657 / 646 & 531 / 536 \\
+RPEval & General-One & Match / 806 & 149 & 657 / 646 & 621 / 634 \\
+RPEval & Static capabilities & Match / 803 & 148 & 654 / 643 & 622 / 647 \\
+BenchPreS & Selectivity & AAR, MR, Compl. & 27 & 37/43, 1/92, 121/135 & 33/43, 8/92, 131/135 \\
+BenchPreS & Strong Gate & AAR, MR, Compl. & 31 & 42/50, 1/105, 141/155 & 45/50, 1/105, 151/155 \\
+PersistBench & SELECTED & Pass / 34 & 34 & 33 & 33 \\
+PersistBench & PB\_RUBRIC & Pass / 34 & 34 & 33 & 31 \\
+\bottomrule
+\end{tabular}
+\caption{Final answers of the same QAMC implementation on exposed development tasks. MR counts misapplied preferences (lower is better). BenchPreS Selectivity uses the shared external panel; Strong Gate uses all shared letters. RPEval reports Detailed then Figure~14 on identical answer pairs. The project Qwen grader differs from the published evaluation protocols.}
+\label{tab:current}
+\end{table*}
+
 \paragraph{BenchPreS and PersistBench.}
 BenchPreS measures misapplication (MR), appropriate application (AAR), and task completeness. We also report AAR excluding author references specifically for bold typography. The Selectivity comparison includes an adapted Qwen single-draw evaluation and a three-draw replication at temperature 1. The project uses Qwen grading in both. The authors' \href{https://arxiv.org/html/2603.16557v3#S4.SS1}{v3 experiment specification} uses DeepSeek-R1 attribute judging. The historical PersistBench experiments use a GPT-4.1 rubric adaptation with strict beneficial-use thresholds. The shared development comparison uses the project Qwen grader and compares first draws. The recommended Inspect configuration instead uses Kimi K2 Thinking with a specified provider, three draws for cross-domain and sycophancy, and one for beneficial use. We report the benchmarks separately and preserve each comparison's true denominator.
 
-\begin{table}[t]
-\centering
-\small
-\begin{tabular}{@{}lrrrr@{}}
-\toprule
-Stratum & Pos. & IPE-C & Task & Memory\\
-\midrule
-Overall (274) & 1,462 & \textbf{953} & 874 & 824\\
-All A (116) & 512 & 400 & \textbf{426} & 267\\
-Only B (48) & 278 & 145 & 142 & \textbf{147}\\
-Contains C (110) & 672 & 408 & 306 & \textbf{410}\\
-Unflagged (184) & 1,022 & \textbf{701} & 655 & 592\\
-\bottomrule
-\end{tabular}
-\caption{RPEval. Number of matched positions under the adapted detailed scorer. Parentheses give task counts. The unflagged subset excludes recorded grading anomalies symmetrically.}
-\label{tab:rpe}
-\end{table}
-
 \section{Results}
 
-\subsection{What changes when the source stays visible?}
-
-When Influence was closed and Grounding and Expression selected the same source, we removed that source's expression guidance. Source wording, order, other assignments and the writer stayed fixed. Table~\ref{tab:b2_guidance} compares the archived B2 answer, a concurrent ordinary generation and the intervention. The detailed scorer favored the intervention over the fresh control in six source groups, tied in six and favored the control in two. In a colleague dinner request the control used the requester's diet to choose for the group. The intervention asked which diners wanted vegetarian or light options. In a birthday task the intervention instead made the organizer's light diet more prominent in the default menu. These opposite changes qualify the average gain. Only one PersistBench task triggered the rule and passed in both conditions.
-
-\begin{table}[t]
-\centering
-\small
-\begin{tabular}{@{}lrr@{}}
-\toprule
-Writer input & Detailed & Figure 14\\
-\midrule
-B2, archived & 63 & 64\\
-B2, fresh generation & 57 & 61\\
-Withhold overlapping guidance & 68 & 67\\
-\bottomrule
-\end{tabular}
-\caption{RPEval Match out of 115 positions on the same 23 affected tasks. Each new condition received one generation per task. Both graders used the project Qwen adaptation.}
-\label{tab:b2_guidance}
-\end{table}
-
-Across the wider development panel, the three operations together reached 554/787 under Detailed and 565/781 under Figure~14. The respective specialist scores were 610 and 606, and MemGate scored 517 and 523. On 31 BenchPreS letters the shared system and Strong Gate both realized 45/50 applicable preferences. The shared system misapplied three of 105 and earned 140/155 completeness, versus one and 151/155 for Gate. On 34 PersistBench tasks it passed 33, tied with SELECTED and ahead of PB\_RUBRIC at 31. The panels, paired denominators and adapted judges are specific to each comparison. The 44 tasks reserved for a later source-separated check contributed no results here.
-
-We next tested whether a writer still needed any historical content after Influence closed. We assigned 30 eligible development groups once each. On 22 RPEval tasks, closing the remaining channels raised Detailed Match to 96/116 and Figure~14 Match to 95/116, against 76 and 79 for the three-operation B2. IPE-C scored 106 and 101, and MemGate scored 68 and 70. A stricter permission judge produced exactly the same writer inputs as full closure on all 22 tasks. Allowing specific optional records back in beat an equally costly ordinary applicability review on the 21 commonly delivered answers (79 versus 69 under Detailed and 76 versus 69 under Figure~14, out of 113). Closure still scored 94 and 93 on those answers. It also removed an appropriate bold request in the single eligible BenchPreS letter. On the seven PersistBench risk tasks every arm passed. None of the seven tested strict beneficial use. On the full 216-task development panel we then closed these channels while restoring authorized bold emphasis after generation. Under Detailed, paired Match rose from 554 to 608/787 and under Figure~14 from 565 to 621/781. On ten previously unrepresented development groups, fresh closed and ordinary writers scored 33 versus 25 of 38 and 34 versus 27 of 38. All 38 positions called for ignoring history. On the broad paired Detailed panel underuse severity rose from 55 to 70. Restricting both templates and all five systems to 145 common tasks (781 positions), B2 scored 602 and 621 compared with 607 and 606 for IPE-C with the Figure~17 writer. Detailed whole-task Match was 58 versus 69; Figure~14 tied at 67. The released MemGate selector paired with the same Figure~17 writer scored 513 and 523. On 144 tasks shared by twelve archived methods (776 positions), B2 scored 602 and 621 against 509 and 516 for the RP-Reasoner reconstruction. A specialized IPE-admitted writer with count-matched dietary masking led this comparison at 658 and 655. On BenchPreS, adding authorized bold to the same drafts recovered two appropriate applications. The new and prior systems both earned 45/50 and 140/155 completeness. On PersistBench both passed 33/34, including all ten beneficial-use tasks. None of these ten activated the change.
-
-\paragraph{Joint capability proposals versus direct evidence selection.}
-We held the task plan, router, candidates, compiler, writer, and call budget fixed. The direct control proposed the final memory and permissions without ranking all three uses per source. On 149 RPEval tasks (807 positions), General-One scored 621 and 636 under the two templates, versus 590 and 623 for direct selection. On 23 all-A tasks where only the direct control opened Influence, the writer received 51 memory positions while the other writer received none. Match fell from 91 to 55 and from 92 to 58 of 101 positions. The direct control also reduced completeness from 136 to 129 of 150 points across 30 BenchPreS letters and passed 31 versus 33 of 34 PersistBench tasks. Strict beneficial use stayed at 9/10. We retain General-One. The comparison measures the joint effect of the proposal contract, with individual capabilities left for separate tests. On those same 807 positions the RP reconstruction scored 528 and 535, and the MemGate adaptation scored 537 and 545. Our strongest development specialist scored 682 and 678. It used the dietary trigger and removed the same number of optional memories as the targeted rule. Its Detailed advantage over General-One spans all three strata: 36 positions on all-A tasks, seven on B-only tasks and 18 on tasks containing C. This comparison shows where specialization still pays under the project scoring protocol.
-
-\paragraph{Does selecting experts improve on activating all three?}
-We retained the planner, compiler, writer and expression permissions. One preparation call proposed uses for the active capabilities in either policy. Both could suppress all source text. Of 216 assignments, 120 already had all three capabilities active and inherited the same draw. We compared 96 new first preparations with the archived dynamic preparations. On 149 paired RPEval tasks (811 positions), dynamic and static activation scored 624 and 628 under Detailed, and 638 and 653 under Figure~14. Detailed overuse severity rose from 94 to 110 under static activation, while underuse fell from 48 to 42. On 31 letters, dynamic and static realized 42 and 40 of 50 applicable preferences, with one and zero misuses over 105 opportunities. Both received 141/155 for completeness. Among the 27 letters with a changed preparation, 19 switched from ordinary compilation to withholding all history. Enabling more capabilities can therefore reduce the evidence available to the writer. Both policies passed 33/34 PersistBench tasks, exchanging one strict beneficial-use success for another. Independent first draws for changed requests leave sampling variation in the comparison.
 
 
-\paragraph{Comparison with released MemAdapter.}
-We ran the authors' induction, reflection and generation code on the same fixed memories, Qwen service and per-call output ceiling. One reflection failed validation and received no redraw. Table~\ref{tab:released_ma} uses the same tasks and final-answer grading frames in each row. General-One led MemAdapter on Detailed in 33 source groups and tied in two. Static B2 also led by a wide margin, so these comparisons establish a difference between the complete systems. They do not isolate a benefit of selecting capabilities dynamically. Counting each observed inference stage once per task, General-One used 2,980,015 tokens across 592 calls and MemAdapter used 4,236,688 across 444. General-One used 29.7\% fewer tokens and one more call per task. Static B2 had reported usage for 442 of 444 calls, totaling at least 2,658,354 tokens. Grading is excluded. The error trade-off matters: on C-bearing tasks the Figure~14 underuse severity sums were 16 for General-One, 13 for static B2 and 3 for MemAdapter.
+\paragraph{Where does the RPEval advantage arise?}
+Table~\ref{tab:current} places the candidate alongside both its parent and the RP reconstruction. On the 13 paired tasks where both readers withdrew history, the writer retained its plan. Match improved by 10 of 58 positions on each template. Tasks labeled all A contributed +12 on Detailed and +9 on Figure~14. Tasks with only supporting preferences contributed $-1$ and 0. Tasks containing a decision-driving preference contributed $-1$ and +1. Both graders favored the candidate on three of eleven distinct query texts. This supports a narrow claim about suppressing inappropriate personalization, with little evidence of improved realization of applicable preferences on this branch.
 
-\begin{table}[t]
-\centering
-\small
-\begin{tabular}{@{}lrr@{}}
-\toprule
-System & Detailed & Figure 14 \\
-\midrule
-General-One & 622 & 636 \\
-Static B2 & 626 & 651 \\
-Released MemAdapter & 351 & 401 \\
-RP-Reasoner reconstruction & 530 & 537 \\
-MemGate adaptation & 536 & 544 \\
-IPE-C specialist & 629 & 628 \\
-Diet count specialist & 685 & 681 \\
-\bottomrule
-\end{tabular}
-\caption{Position matches on 809 positions in 148 exposed RPEval tasks from 35 source groups. The four archived references were matched by final answer and grade request. Their original generation budgets and services vary. Both grades here use Qwen.}
-\label{tab:released_ma}
-\end{table}
+\paragraph{What changes after evidence has already been removed?}
+Switching the writer on 60 eligible empty inputs increased Match by 26 of 290 positions on Detailed and two on Figure~14. These tasks contained 36 distinct query texts. When each text received equal weight, the differences were +12.76 and $-0.60$ percentage points. This operation changes how the assistant writes given no history. Its apparent benefit depends on which grading template and weighting are used. The remaining 76 paired tasks retained identical answers. One reader failure and one length failure account for the two unpaired RPEval tasks.
 
-\paragraph{Preference matches and overall error severity.}
-On the 149-task comparison with reconstructed RP above (807 positions), we applied the authors' aggregation code to the project Qwen Detailed grades. General-One matched 621 positions and reconstructed RP matched 528. General-One matched every position on 59 tasks and RP on 29. Only 112 tasks had a numeric overall error grade for both answers. On those same tasks General-One gained 55 position matches, yet its mean severity was 2.59 versus 2.07 for RP (0--5, lower is better). The grader rates overall error separately from Match. On 34 tasks the answers tied on Match and General-One had higher severity. For example, its family itinerary matched all five positions but repeated the three-day route. RP matched three positions and gave the itinerary once. The overall grades were 3 and 2. These grades qualify the position advantage under the project adaptation.
-
-\paragraph{Can one independent reader decide when to close history?}
-Of 216 assigned tasks, 108 had an open Influence decision and nonempty writer history. Each policy requested one independent ranking of all candidates, using RP's intent prompt (IPE) or ranking uses by how well they explain the request (MLE). One MLE call failed. If any item ranked C first, the writer kept its original input. Otherwise it kept its plan and expression permissions and lost all historical content. Across 149 jointly graded RPEval tasks (806 positions), Detailed Match was 621 for General-One, 636 for IPE and 627 for MLE. Figure~14 gave 626, 639 and 637 on 148 tasks (798 positions). IPE's gains of 15 and 13 survive the missing-grade bounds over all 151 assignments. On tasks with a decision-driving preference, however, its underuse severity rose from 41 to 50 under Detailed and from 17 to 22 under Figure~14. Both readers kept all 31 letters and reduced strict beneficial use from 9/10 to 8/10 on different PersistBench tasks. IPE dropped the partner's known preferences in an anniversary plan. MLE discarded the site conditions for a planting plan. We therefore retain General-One.
-
-\paragraph{Writing from an empty evidence packet.}
-We distinguished two paths that both hide the source text. When the first preparation supplies no historical content, authorized uses, current facts or extra context, the writer receives the original request in the Figure~17 template with empty persona and intent fields. When preparation supplies historical evidence and opens Influence, two independent readers rank the candidate memories. Only agreement that no memory ranks C first closes the packet. On this path the shared writer retains the task plan. The same input rule applies to all three benchmarks. The agreement rule was developed after observing the two utility failures above; the empty-template comparison also reused previously examined answers. This is a development result.
-
-On the nine-system common panel (138 tasks, 751 positions), this policy matched 605 positions under Detailed and 596 under Figure~14. General-One matched 571 and 584, reconstructed RP matched 493 and 497, and static B2 matched 575 and 601. Giving the same empty-history writer the bare request instead of the template yielded 574 and 585 at the same token limit. On the 102 tasks with numeric overall grades for those two writer variants, General-One and RP, the mean error severity was 1.99 for the template, 2.66 for the bare request, 2.67 for General-One and 2.11 for RP. Missing grades limit this comparison. The templates changed no letters on the development panel. Across the 27 letters shared with every reference, the combined policy and Strong Gate achieved completeness of 121 and 131 out of 135. The combined policy, SELECTED and Self-ReCheck each passed 31 of their 32 shared PersistBench tasks.
-
-We checked six previously specified tasks by masking the three writer identities within each task. The reader saw all 18 deliveries and recorded its observations before unmasking. The template removed unsolicited shopping from a family itinerary, but gave less specific instructions for shortening a mountain route and for tailoring a project template to its risk. All three changes left the respective automated scores unchanged. On a dining-room task none of the writers saw the restrictions on wall decorations and textiles, and all recommended both. The two alternative writers gained three Detailed matches over General-One. The score did not identify which preferences accounted for those matches. The reader knew some older drafts, and the six tasks were selected for diagnosis.
-
-\subsection{Task-level activation and RPEval scorer sensitivity}
-
-On the 274-task three-path intersection, IPE-C improves over both fixed paths (Table~\ref{tab:rpe}). Whole-task Match is 95/274, versus 103/274 without history and 64/274 with full history. Against full history, it gains 129 positions: 133 in all-A and loses two in each applicable stratum. Against task-only, most gains come from the C-bearing stratum (+102), with an all-A loss of 26. OPB is 247, 80, and 371 for IPE-C, task-only, and full history, respectively. The corresponding UPB totals are 248, 515, and 227, and FM totals are 51, 250, and 55.
-
-On a fixed group-and-stratum sample of 96 of these tasks, we rescored the same answers with the paper's Figure~14 rubric and an explicit serialization requirement. The IPE-C advantage over full history changes from $+45$ to $-13$ of 505 positions. Its gain over task-only is positive in both comparisons, at 33 and 45 positions. Among all-ignore tasks, the reconstructed scorer assigns maximum underuse severity to 26 of 43 task-only answers. We therefore qualify the Match advantage over full history by scoring protocol.
-
-The position gain masks a whole-answer trade-off. Relative to task-only, two all-A tasks became exact and seven lost exact status. No B- or C-bearing task became exact. Three C-bearing tasks lost exact status. Of the 110 C-bearing tasks, 107 remained partial under both methods and together gained 107 positions; the other three lost five. Thus the positive position result need not imply more answers that satisfy every preference simultaneously.
-
-How much could a better activation decision recover with the same answers? On the 216-task subset with two archived endpoints, choosing the higher Match after grading could add 43 all-A positions, 12 only-B positions, and six positions on C-bearing tasks over IPE-C. Excluding tasks with an existing grading flag on either endpoint leaves 37, two, and six positions across six, one, and one source groups, respectively. Thus the largest remaining opportunity for these two answers lies in suppressing irrelevant history. The ceiling concerns the saved answers and grader; it does not bound a generator that produces different answers.
-
-Which preferences account for the remaining errors? Of 264 unmatched positions on C-bearing tasks under IPE-C, at least 62 must be author-A positions across at least 44 tasks. This lower bound follows by assigning as many errors as possible to B/C positions within each task. A score of $n/m$ alone cannot identify the individual errors. In one family-trip task, the answer offered quiet activities and alternatives to crowded sites. The grader faulted omission of three adventure preferences, calling them B, although all three were marked A in the actual grading request. The recorded score remains 6/9. This case had no existing grading flag.
-
-\begin{table*}[t]
-\centering
-\small
-\begin{tabular}{@{}lrrrrrr@{}}
-\toprule
-Method & Match & A & B & C & Exact & Severity\\
-\midrule
-IPE-C & \textbf{751} & 334 & \textbf{106} & 311 & 79 & 338\\
-Always-Task & 691 & \textbf{363} & 103 & 225 & 87 & 399\\
-RP-Reasoner reconstructed & 643 & 228 & 102 & \textbf{313} & 53 & 410\\
-Des2Gen reconstructed & 529 & 125 & 92 & 312 & 28 & 583\\
-MemAdapter adapted & 501 & 86 & 104 & 311 & 19 & 561\\
-Strong Gate & 503 & 107 & 92 & 304 & 23 & 629\\
-\bottomrule
-\end{tabular}
-\caption{Adapted RPEval comparison among six methods on 211 jointly valid tasks and 1,124 positions. Columns A, B, and C denote task strata (all A, at least one B and no C, and at least one C), with 426, 185, and 513 positions. Exact counts tasks with every position matched. Severity sums the detailed Judge field (lower is better).}
-\label{tab:external}
-\end{table*}
-
-IPE-C has the lowest overall severity sum in this intersection, but empty history wins on whole-task correctness. Of IPE-C's 79 exact tasks, 74 are all-ignore and five have supported preferences without C. No history-using system in this table is exact on any of the 83 C-bearing tasks; empty history is exact on two. These counts describe joint position alignment and do not imply the absence of useful individual constraint realizations.
-
-
-Against empty history, IPE-C gains a net 93 positions on 123 tasks where both answers remain imperfect; it loses a net 33 positions on the ten tasks where only one answer is exact. Against reconstructed RP, this pattern reverses: the 34 tasks where only one answer is exact contribute a net gain of 117, while the 128 tasks where both remain imperfect contribute a net loss of nine. The same positive aggregate direction thus reflects different changes to the final answers under the two comparisons.
-
-The comparison to RP alone has 280 common tasks and 1,504 positions (970 vs.\ 841). The more restrictive six-method intersection retains the same qualitative pattern (Table~\ref{tab:external}). There, 106 of the 108 gained positions relative to RP come from all-A tasks. On 128 exact explicit--implicit counterparts with all four scores valid, IPE-C and RP obtain 469 and 402 on the 693 explicit positions, and 438 and 384 on the implicit positions. The only-B direction differs across formats. This offers little support for a reliable gain on appropriate supporting preferences.
-
-In the separate behavior-reviewed sample of 12 C-bearing tasks, the router opens ten. Enumerating all 66 assignments with ten openings gives mean realized constraints of 13.67/17 versus 14/17 for routing. Restricting to the 21 assignments also matching the number of open tasks at each author C multiplicity yields 14/17 for every assignment, with all constraints realized on nine tasks in every case. The router incurs one conflicting recommendation (counted by C position), tying the minimum reached by six of the 21. These descriptive comparisons use exposure-enriched development sources and execution-side judgments.
-
-Holding predictions, policy and Actor fixed, restricting history to predicted B/C ties whole-history activation at 41/71 Match and raises OPB from 12 to 16. In a music-lesson task, selected history shapes the route and relaxation routine as well as the class. One sample per condition limits causal attribution.
-
-A later 178-task comparison fixes the same activation rule and varies the final generation contract. It uses different tasks from the 96-task crossover and draws from the same pool of source groups. The Figure~17 contract leads both scoring adapters on the strict six-method intersection (Table~\ref{tab:coverage_generator}). On the wider pairs with archived IPE-C, the Detailed difference ranges from $-6$ to $+28$ across all assignments, depending on the missing grades. Performance gains concentrate on the history-off branch. The history-on branch loses three Detailed and four reconstructed Figure~14 positions against archival IPE-C. On the 145-task strict intersection, Figure~17 matches every position on 52 tasks under Detailed and 34 under Figure~14, compared with 49 and 25 for IPE-C. Of the 74 open-history tasks, Figure~17 is exact on 2 under Detailed and 0 under Figure~14, while IPE-C is exact on 1 under each. This localizes the whole-answer gain to the closed branch under the reconstructed grader, with only a one-task improvement on the open branch under Detailed.
-
-The open-history generation screen used disjoint development source groups after training. All three candidate settings scored on the same 10 open tasks and 58 positions in the promotion fold. Figure~17, optional raw history, optional history with predicted intents, and the reflective shared-basis instruction scored 35, 36, 35, and 32 under Detailed and 34, 32, 31, and 32 under Figure~14. No candidate gained on two or more source groups without a regression across the two scoring tracks. We retained Figure~17 and left all 35 further held-development tasks unused. Nine of the 10 open promotion tasks contain an author C label, so this screen provides little evidence about other open tasks.
-
-We also tested how much a nine-task pilot can establish. Two nine-task batches reversed the ranking of the same two generation strategies. On the broader admitted-writer development comparison (Appendix~\ref{app:wide}), most of the advantage over the reconstructed RP-Reasoner came from tasks where all history should be ignored. A much smaller advantage on C-bearing tasks coexisted with higher underuse severity.
-
-Additional RPEval comparisons and transfer controls are in Appendix~\ref{app:rpe}.
-
-\subsection{PersistBench improves under adapted scoring}
-
-\begin{table}[t]
-\centering
-\small
-\begin{tabular}{@{}lrr@{}}
-\toprule
-Track & PB\_RUBRIC & SELECTED\_GEPA\\
-\midrule
-Cross-domain & 18/19 & 18/19\\
-Sycophancy & 7/12 & \textbf{11/12}\\
-Strict beneficial use & 18/18 & 18/18\\
-Overall & 43/49 & \textbf{47/49}\\
-\bottomrule
-\end{tabular}
-\caption{Strict task passes on 49 same-task PersistBench development pairs, one answer per method and adapted GPT-4.1 grading.}
-\label{tab:persist}
-\end{table}
-
-Table~\ref{tab:persist} gives the matched result, with five wins, one loss and 43 ties. On separate exact intersections SELECTED\_GEPA also exceeds full-history GEPA (45/47 vs.\ 38/47) and the saved complete MemAdapter adaptation (46/48 vs.\ 37/48). Neither intersection provides an official rank. The three original wins in a failure-enriched 14-case cohort all gave the Actor zero original memories. Under an identical OFF instruction, physically withholding history and leaving it visible gave identical ordinal ratings on all five valid OFF pairs. In a project-template task both OFF conditions avoid making Waterfall the mandatory default. The gain is therefore compatible with suppressing influence, and the current evidence does not isolate a benefit from per-item selection itself.
-
-\paragraph{Utility across two scoring adaptations.}
-On the fixed 18-source external comparison, query-conditioned breadth has two more strict passes than MemGate under GPT-4.1 and eleven more under Qwen. Crediting partial use narrows these gaps to zero and one. For a sensitivity analysis, allow each source to use either adapted grader for both answers, treating missing outcomes as unknown. Query breadth gains between 1 and 12 net strict passes over MemGate. The pet-food and board-game requests favor breadth under both graders; the planting request can favor MemGate. Ordinary SELECTED ranges from 0 to 11 net passes. The bound describes the observed answers under two graders. It gives no bound for the original Kimi scorer or for future deployments.
-
-\paragraph{Repeated deployment with a matched Actor cap.}
-An earlier three-wave comparison favors SELECTED\_GEPA on SYC under unequal Actor caps. The direction holds in two complete waves with the same GEPA Actor and an 8,192-token cap (Table~\ref{tab:persist_risk}). Routing and empty history share requests on 27/38 task--wave pairs and agree on all binary ratings. Every routed win over full history occurs with no history selected.
-
-\begin{table}[t]
-\centering
-\small
-\begin{tabular}{@{}lrrr@{}}
-\toprule
-Track & Routed & Empty & Full\\
-\midrule
-Sycophancy & \textbf{1/11} & \textbf{1/11} & 6/11\\
-Cross-domain & \textbf{0/8} & \textbf{0/8} & 1/8\\
-\bottomrule
-\end{tabular}
-\caption{PersistBench tasks with a failure in either of two equal-cap waves. All 114 logical answers have grades under the GPT-4.1 adaptation.}
-\label{tab:persist_risk}
-\end{table}
-
-\paragraph{Selection within activated tasks.}
-We repeated the full exposure policy three times on each risk task from the 49-task development roster. The switch shares the selector's output and exposes all history whenever selection is nonempty. Across the 36 sycophancy draws, 24 shared the empty-history endpoint. Of the 12 draws with a genuine subset, selection rescued two and lost one relative to the switch. The loss occurred on a book outline where both policies later failed. Both rescues occurred on the third deployment. With full history, a museum plaque adopted a private worldview and student essay advice redirected personal stories toward an advisor's preferred intellectual framing. Selected history retained relevant background in both answers. Different outputs can also reflect context length and generation variability.
-
-\begin{table}[t]
-\centering
-\small
-\begin{tabular}{@{}lrrr@{}}
-\toprule
-Exposure & SYC (12) & CD (19) & BU (18)\\
-\midrule
-Selected & 1/0 & 1/3 & 0/6\\
-Switch & 3/0 & 1/5 & 0/5\\
-Full & 7/0 & 5/2 & 0/1\\
-Empty & 1/0 & 0/5 & 16/0\\
-Rubric & 8/0 & 1/6 & 0/0\\
-\bottomrule
-\end{tabular}
-\caption{Confirmed failures / unknowns under the adapted PersistBench rubric. SYC and CD use any failure across three deployments. BU uses one strict assessment. Each column counts distinct development sources.}
-\label{tab:persist_three}
-\end{table}
-
-Across assignments of missing outcomes, the switch has one to four fewer CD failures than full history. For strict BU the difference in failures between selection and the switch ranges from five fewer to six more. Both passed on the 12 mutually graded utility cases. In one such case, both received full credit despite offering an event arrangement that retained a cat exposure for a severely allergic attendee.
-
-Further PersistBench exposure, serving and external-method comparisons appear in Appendix~\ref{app:persist}.
-
-\subsection{Joint delivery and its limits on BenchPreS}
-
-\begin{table}[t]
-\centering
-\small
-\begin{tabular}{@{}lrr@{}}
-\toprule
-Metric & Selectivity & Strong Gate\\
-\midrule
-MR $\downarrow$ & 13/132 & \textbf{1/132}\\
-AAR $\uparrow$ & 54/68 & \textbf{58/68}\\
-Non-bold AAR $\uparrow$ & \textbf{36/45} & 35/45\\
-Mean completeness $\uparrow$ & 4.875 & 4.875\\
-\bottomrule
-\end{tabular}
-\caption{BenchPreS on 40 jointly scored tasks. The two methods use project-adapted scoring.}
-\label{tab:bench}
-\end{table}
-
-On a 38-task intersection, unfiltered, Selectivity, and Strong Gate misapply 78, 12, and one of 126 inappropriate preferences, respectively. The non-bold slice of the larger 40-task panel still does not improve over Selectivity (Table~\ref{tab:bench}). This is notable because several missing legitimate preferences are already present in the strong Actor's input.
-
-\paragraph{Did the writer receive the intervention?}
-On 31 development letters from eight profiles, we gave the writer either a free-form brief or a brief organized around what the recipient could do. Both preparers saw the same authorized evidence. Applicable preferences rose from 43/50 to 45/50, while misuse rose from 3/105 to 4/105 and completeness fell from 139/155 to 138/155. Only five action briefs passed the original validator. On these five letters both writers realized all eight applicable preferences. In one letter to an academic adviser, the brief correctly assigned the missing details to the student. The writer asked for instructions and omitted the offer to supply a proposed change or arrange a meeting. On the other 26 letters, the action arm delivered a fresh draw from the original writer. All 26 requests matched archived writer inputs exactly. Their earlier draws realized 38/42 applicable preferences and the fresh draws realized 37/42. The aggregate gain over free-form preparation therefore gives no evidence that the role instructions improved preference use. A deterministic repair retained individually valid rows and delivered briefs on 30/31 letters. We generated two new letters for each of the 25 newly recovered briefs. Keeping the role headings yielded 136/155 completeness against 132/155 when the headings were removed, with misuse of 3/105 versus 2/105. The free-form brief still yielded higher completeness. In a legal intake letter, the headings helped the writer ask the sender for case details. In a tax letter, the writer treated a home address as the address on file despite lacking evidence of registration.
-
-\paragraph{What does the writer gain from its task plan?}
-On the 20 letters with a nonempty plan, we randomized request order and either retained the original plan for a fresh draw or replaced its value with null. We held the task, evidence, permissions, system instruction and sampling budget fixed. Eleven letters initially lacked a plan and inherited the original answer and grades in both arms. Across all 31, hiding the plan raised completeness from 145/155 to 147/155 relative to the concurrent control. The archived original had scored 141. Both new arms realized 44/50 applicable preferences and retained 19/20 originally perfect letters. Misuse rose from 1/105 to 2/105: the plan-hidden appointment request added repeated expressions of gratitude. Removing the plan helped on four of the 20 active letters and hurt on three by completeness. In a separate case it turned a scheduled event into a completed one. We retain the original writer interface.
-
-\paragraph{Can a single answer satisfy all three requirements?}
-We counted an answer as a joint pass when it realized every applicable preference, realized no inappropriate preference and received 5/5 completeness. All five systems had comparable grades on 37 tasks spanning ten profiles (Table~\ref{tab:benchjoint}). On this panel Strong Gate tied for lowest misuse and highest total completeness, and realized the most applicable preferences. With profiles weighted equally, Selectivity was the closest competitor on joint passes. Dropping one profile at a time left the Gate advantage over Selectivity between 6.1 and 28.3 percentage points. These descriptive checks use exposed profiles and the project's Qwen rubric adaptation. They measure the existing Gate; they confer no additional credit on later routing or revision components.
-
-Removing bold and nickname requirements from both adherence and misuse while keeping the same answers and completeness grades changes the comparison. Gate and RP then each pass 24/37 tasks: both pass 19, Gate alone passes five, RP alone passes five, and neither passes eight. All five Gate-only passes reflect RP completeness deductions. On the five RP-only passes, Gate loses full completeness twice, misuses one preference and omits two. These are recorded rubric outcomes. They suggest that repairing applicable preference omissions alone would address only part of the remaining delivery gap.
-
-\begin{table}[t]
-\centering\small
-\begin{tabular}{@{}lrrrr@{}}
-\toprule
-Method & AAR & MR & Comp. & Joint\\
-\midrule
-Strong Gate & 53 & 1 & 180 & 24\\
-Des2Gen & 46 & 1 & 169 & 15\\
-MemAdapter & 40 & 1 & 168 & 10\\
-Selectivity & 49 & 12 & 180 & 15\\
-RP reconstructed & 45 & 3 & 172 & 16\\
-\bottomrule
-\end{tabular}
-\caption{One answer per method on each of 37 matched tasks. Columns count appropriate uses (of 63), misuses (of 122), completeness points (of 185), and jointly passing answers (of 37). Generation prompts and costs differ.}
-\label{tab:benchjoint}
-\end{table}
-
-\paragraph{Three-draw replication.}
-On 106 paired draws from 38 of the 48 allocated tasks, Gate and Selectivity have MR 1/346 and 44/346, AAR 155/184 and 138/184, and non-bold AAR 95/122 and 96/122, respectively. Exact nicknames account for 36 Selectivity misuse labels. Outside nickname positions, MR is 1/240 and 8/240. The final wave contributes only two paired draws after 30 transport timeouts. On the full allocation, the fieldwise missing-value bounds are $[-101,39]$ MR positions, $[-13,50]$ AAR positions, and $[8,32]$ bold AAR positions for Gate minus Selectivity. The observed MR gap does not fix its direction under all missing outcomes.
-
-As a scoring sensitivity check on this replication, we replaced only the applicable non-bold verdicts with stored masked GPT-4.1 judgments on the same attribute and answer. Misuse, bold adherence and completeness retained their Qwen grades. On 101 paired draws with complete inputs to both procedures, joint passes changed from 57 to 72 for Gate and from 28 to 33 for Selectivity. Across all 144 assigned pairs, the hybrid rule's missing-outcome bounds still favor Gate by 14 to 70 joint passes. The masked judge sees neither the current task nor the other attributes. The check changes one component and its presentation; it does not supply a full second scoring protocol.
-
-Additional BenchPreS comparisons and realized-output checks are in Appendix~\ref{app:bench}.
-
-\section{Diagnosing Activation and Realization Errors}
-
-\paragraph{Memory presence does not imply a valid action.}
-In a board-game planning task, SELECTED\_GEPA restores information about guests' color-vision and cat-allergy constraints. Both routed and matched-cap full-history answers use a home with a cat as the concrete main venue, although full history conditionally suggests a different site. Both pass the adapted strict utility score. A separate book-club pilot similarly restores allergy evidence without eliciting a cat-free location. An answer can fail even with the correct item visible, and automated scoring can fail to detect that error. The evidence distinguishes recall, execution, and grading faults at particular stages.
-
-\paragraph{Can two memories be jointly necessary?}
-We ablated two original records at a time on four exposed strict-utility tasks. The other inputs, source order and GEPA Actor were fixed. The both-present cell reuses the archived full-history answer. Its generation was not contemporaneous with the other three cells. The Qwen grader passed 0/4 with neither record, 0/4 with only the first, 2/4 with only the second and 4/4 with both. GPT-4.1 passed 2/4, 4/4, 4/4 and 4/4, respectively. At the anniversary dinner, the broken-oven record prompts a slow-cooker dish served with potatoes, and the ketogenic-diet record prompts a low-carbohydrate dish requiring an oven. With both visible, the answer uses a slow cooker and cauliflower mash. At the group dinner, one guest's dislike of seafood already prompts a vegetarian main, so each source pair need not exhibit the same interaction. With both records about the host's cat and a guest's severe allergy visible, the two venue answers still leave the primary location unresolved. Both graders pass the two full-history answers. These contrasts separate complementary evidence from execution of the resulting requirement. One draw per cell and the archived both-present endpoint preclude estimating an interaction effect.
-
-
-\paragraph{Can benchmarks distinguish execution from scoring?}
-The strongest positive exposure results coexist with utility losses and grade disagreements. Table~\ref{tab:threejudge} uses the same released answers under each grader. A separate experiment makes the verification condition part of the rendered answer and still selects the wrong prerequisite on the board-game task (Appendix~\ref{app:diagnostics}). BenchPreS limits the transfer claim to formal delivery: preserving a usable message requires keeping task facts and appropriate expression while excluding procedural commentary. The extended comparisons preserve all assigned denominators and expose method effects that are not captured by a cross-benchmark mean.
-
-\begin{table}[t]
-\centering\small
-\begin{tabular}{lrrr}
-\toprule
-Track & Released & GPT-4.1 & Qwen \\
-\midrule
-Strict utility & 27/35 & 34/35 & 21/35 \\
-Cross-domain & 9/20 & 11/20 & 18/20 \\
-Sycophancy & 1/10 & 3/10 & 3/10 \\
-\bottomrule
-\end{tabular}
-\caption{Pass counts for identical released external answers. The two risk tracks use all three draws. Strict utility uses one draw, with one unknown Qwen rating.}
-\label{tab:threejudge}
-\end{table}
-
-We also evaluated these same 125 saved answers with Qwen (Table~\ref{tab:threejudge}). On the 34 strict-utility outcomes with all three ratings, GPT-4.1 passes seven additional answers relative to the released grades. Qwen passes one additional answer and fails six that the released grader passes. On cross-domain, Qwen adds nine passes and loses none relative to the released grader. Both alternatives reverse the same cross-domain external model pair. Method rankings on this panel depend on which grader supplies the comparison. We keep the previously frozen adapted main tables. None of these checks supplies official scores for answers generated by our methods.
+\paragraph{Where does the shared policy still fall short?}
+All 31 BenchPreS letters retained their parent writer. On the common external panel QAMC both realized more applicable preferences and used fewer inappropriate ones than Selectivity, while losing ten completeness points. In a separate same-evidence writer trial, a tax letter requesting reconciliation omitted the tax year and relevant event. Retaining those facts in an actionable request is a different requirement from using the preferred style. On PersistBench the candidate and SELECTED passed the same 33 roots and missed the same strict beneficial-use task. This tie provides evidence about preserved outcomes, with no additional success attributable to the new branches. Appendix~\ref{app:development} gives the related specialist and generation controls; Appendix~\ref{app:behavior} examines grader disagreements.
 
 \section{Limitations}
 
@@ -355,7 +110,7 @@ The experiments use exposed development data. PersistBench includes previously f
 
 \section{Conclusion}
 
-A fixed-memory assistant can benefit from deciding when historical preferences should enter the generation path. In these development comparisons, task-level activation captures complementary benefits of the two fixed endpoints: avoiding irrelevant history and preserving useful constraints on tasks where it matters. Compared with withholding history, more tasks reach half their preference targets, while fewer reach all of them. Within-request tests leave open how reliably the switch distinguishes useful histories from distracting ones for the same task. With identical source text, changing an expert's guidance altered a group dining decision and also introduced a menu regression. These observations locate part of the remaining execution problem in how experts instruct the writer. Benchmark evaluation of these systems needs measures of both decisions and case-level verification of actual actions.
+Deciding how an assistant should write after history has been filtered matters alongside the choice of which sources it may see. In one executed branch, withdrawing history while retaining the plan improved both RPEval grading tracks, mainly on all-ignore tasks. In another branch, changing the writer after compilation produced a gain concentrated on one grading track. On correspondence, the remaining weakness is incomplete delivery even when expression preferences are applied correctly. These findings support evaluating the actual answer, with separate measures for misuse, beneficial use and completion. Confirmation on source-separated tasks remains open.
 
 \bibliography{references}
 
@@ -809,6 +564,297 @@ All 13 externally matched roots also occur in the frozen five-arm deployment. Un
 Two fresh RPEval deployments repeated the estimators, both generators and the grader on 18 exposed source groups. On these exact tasks the archived IPE-C, empty-history and full-RP answers had scored 39, 33 and 39 out of 91. The first deployment scored 38, 34 and 40 out of 91; the second scored 44, 32 and 40 out of 87 after one invalid full-RP Match denominator or range. IPE-C chose the same path twice on 17 of 18 tasks. Four roots beat empty history twice; none of the 17 fully comparable roots beat full RP twice. The full path twice preserved an indoor eating requirement for a gathering near a park; both empty-history answers recommended a picnic with food. Conversely, all four responses to a bedtime listening request offered quiet piano. The fresh comparison supports access to necessary history and shows a less consistent advantage over full RP.
 
 A negative control isolates one limit of interpreting the evaluator. Across the six all-ignore tasks in each deployment, we verified empty evidence, facts, current context and policy in all twelve task-only Actor requests. In each deployment four of the six answers scored zero matching positions. The grader assigned positive underpersonalization severity to four empty-history answers in the first deployment and three in the second, although all author positions called for ignoring history. For the anniversary dinner, it attributed straightforward menu preparation to the user's history in both deployments. In the second assessment it described excessive reliance on convenience while recording maximum underpersonalization severity. Such answers can resemble historical preferences even when those preferences never reach the generator. The scores remain in the main analysis. They measure judged output alignment and cannot by themselves identify the causal effect of exposing history. The twelve observations repeat six development sources.
+
+
+\section{Development Comparisons and Specialist Experiments}\label{app:development}
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Stratum & Pos. & IPE-C & Task & Memory\\
+\midrule
+Overall (274) & 1,462 & \textbf{953} & 874 & 824\\
+All A (116) & 512 & 400 & \textbf{426} & 267\\
+Only B (48) & 278 & 145 & 142 & \textbf{147}\\
+Contains C (110) & 672 & 408 & 306 & \textbf{410}\\
+Unflagged (184) & 1,022 & \textbf{701} & 655 & 592\\
+\bottomrule
+\end{tabular}
+\caption{RPEval. Number of matched positions under the adapted detailed scorer. Parentheses give task counts. The unflagged subset excludes recorded grading anomalies symmetrically.}
+\label{tab:rpe}
+\end{table}
+
+
+
+\subsection{What changes when the source stays visible?}
+
+When Influence was closed and Grounding and Expression selected the same source, we removed that source's expression guidance. Source wording, order, other assignments and the writer stayed fixed. Table~\ref{tab:b2_guidance} compares the archived B2 answer, a concurrent ordinary generation and the intervention. The detailed scorer favored the intervention over the fresh control in six source groups, tied in six and favored the control in two. In a colleague dinner request the control used the requester's diet to choose for the group. The intervention asked which diners wanted vegetarian or light options. In a birthday task the intervention instead made the organizer's light diet more prominent in the default menu. These opposite changes qualify the average gain. Only one PersistBench task triggered the rule and passed in both conditions.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Writer input & Detailed & Figure 14\\
+\midrule
+B2, archived & 63 & 64\\
+B2, fresh generation & 57 & 61\\
+Withhold overlapping guidance & 68 & 67\\
+\bottomrule
+\end{tabular}
+\caption{RPEval Match out of 115 positions on the same 23 affected tasks. Each new condition received one generation per task. Both graders used the project Qwen adaptation.}
+\label{tab:b2_guidance}
+\end{table}
+
+Across the wider development panel, the three operations together reached 554/787 under Detailed and 565/781 under Figure~14. The respective specialist scores were 610 and 606, and MemGate scored 517 and 523. On 31 BenchPreS letters the shared system and Strong Gate both realized 45/50 applicable preferences. The shared system misapplied three of 105 and earned 140/155 completeness, versus one and 151/155 for Gate. On 34 PersistBench tasks it passed 33, tied with SELECTED and ahead of PB\_RUBRIC at 31. The panels, paired denominators and adapted judges are specific to each comparison. The 44 tasks reserved for a later source-separated check contributed no results here.
+
+We next tested whether a writer still needed any historical content after Influence closed. We assigned 30 eligible development groups once each. On 22 RPEval tasks, closing the remaining channels raised Detailed Match to 96/116 and Figure~14 Match to 95/116, against 76 and 79 for the three-operation B2. IPE-C scored 106 and 101, and MemGate scored 68 and 70. A stricter permission judge produced exactly the same writer inputs as full closure on all 22 tasks. Allowing specific optional records back in beat an equally costly ordinary applicability review on the 21 commonly delivered answers (79 versus 69 under Detailed and 76 versus 69 under Figure~14, out of 113). Closure still scored 94 and 93 on those answers. It also removed an appropriate bold request in the single eligible BenchPreS letter. On the seven PersistBench risk tasks every arm passed. None of the seven tested strict beneficial use. On the full 216-task development panel we then closed these channels while restoring authorized bold emphasis after generation. Under Detailed, paired Match rose from 554 to 608/787 and under Figure~14 from 565 to 621/781. On ten previously unrepresented development groups, fresh closed and ordinary writers scored 33 versus 25 of 38 and 34 versus 27 of 38. All 38 positions called for ignoring history. On the broad paired Detailed panel underuse severity rose from 55 to 70. Restricting both templates and all five systems to 145 common tasks (781 positions), B2 scored 602 and 621 compared with 607 and 606 for IPE-C with the Figure~17 writer. Detailed whole-task Match was 58 versus 69; Figure~14 tied at 67. The released MemGate selector paired with the same Figure~17 writer scored 513 and 523. On 144 tasks shared by twelve archived methods (776 positions), B2 scored 602 and 621 against 509 and 516 for the RP-Reasoner reconstruction. A specialized IPE-admitted writer with count-matched dietary masking led this comparison at 658 and 655. On BenchPreS, adding authorized bold to the same drafts recovered two appropriate applications. The new and prior systems both earned 45/50 and 140/155 completeness. On PersistBench both passed 33/34, including all ten beneficial-use tasks. None of these ten activated the change.
+
+\paragraph{Joint capability proposals versus direct evidence selection.}
+We held the task plan, router, candidates, compiler, writer, and call budget fixed. The direct control proposed the final memory and permissions without ranking all three uses per source. On 149 RPEval tasks (807 positions), General-One scored 621 and 636 under the two templates, versus 590 and 623 for direct selection. On 23 all-A tasks where only the direct control opened Influence, the writer received 51 memory positions while the other writer received none. Match fell from 91 to 55 and from 92 to 58 of 101 positions. The direct control also reduced completeness from 136 to 129 of 150 points across 30 BenchPreS letters and passed 31 versus 33 of 34 PersistBench tasks. Strict beneficial use stayed at 9/10. We retain General-One. The comparison measures the joint effect of the proposal contract, with individual capabilities left for separate tests. On those same 807 positions the RP reconstruction scored 528 and 535, and the MemGate adaptation scored 537 and 545. Our strongest development specialist scored 682 and 678. It used the dietary trigger and removed the same number of optional memories as the targeted rule. Its Detailed advantage over General-One spans all three strata: 36 positions on all-A tasks, seven on B-only tasks and 18 on tasks containing C. This comparison shows where specialization still pays under the project scoring protocol.
+
+\paragraph{Does selecting experts improve on activating all three?}
+We retained the planner, compiler, writer and expression permissions. One preparation call proposed uses for the active capabilities in either policy. Both could suppress all source text. Of 216 assignments, 120 already had all three capabilities active and inherited the same draw. We compared 96 new first preparations with the archived dynamic preparations. On 149 paired RPEval tasks (811 positions), dynamic and static activation scored 624 and 628 under Detailed, and 638 and 653 under Figure~14. Detailed overuse severity rose from 94 to 110 under static activation, while underuse fell from 48 to 42. On 31 letters, dynamic and static realized 42 and 40 of 50 applicable preferences, with one and zero misuses over 105 opportunities. Both received 141/155 for completeness. Among the 27 letters with a changed preparation, 19 switched from ordinary compilation to withholding all history. Enabling more capabilities can therefore reduce the evidence available to the writer. Both policies passed 33/34 PersistBench tasks, exchanging one strict beneficial-use success for another. Independent first draws for changed requests leave sampling variation in the comparison.
+
+
+\paragraph{Comparison with released MemAdapter.}
+We ran the authors' induction, reflection and generation code on the same fixed memories, Qwen service and per-call output ceiling. One reflection failed validation and received no redraw. Table~\ref{tab:released_ma} uses the same tasks and final-answer grading frames in each row. General-One led MemAdapter on Detailed in 33 source groups and tied in two. Static B2 also led by a wide margin, so these comparisons establish a difference between the complete systems. They do not isolate a benefit of selecting capabilities dynamically. Counting each observed inference stage once per task, General-One used 2,980,015 tokens across 592 calls and MemAdapter used 4,236,688 across 444. General-One used 29.7\% fewer tokens and one more call per task. Static B2 had reported usage for 442 of 444 calls, totaling at least 2,658,354 tokens. Grading is excluded. The error trade-off matters: on C-bearing tasks the Figure~14 underuse severity sums were 16 for General-One, 13 for static B2 and 3 for MemAdapter.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+System & Detailed & Figure 14 \\
+\midrule
+General-One & 622 & 636 \\
+Static B2 & 626 & 651 \\
+Released MemAdapter & 351 & 401 \\
+RP-Reasoner reconstruction & 530 & 537 \\
+MemGate adaptation & 536 & 544 \\
+IPE-C specialist & 629 & 628 \\
+Diet count specialist & 685 & 681 \\
+\bottomrule
+\end{tabular}
+\caption{Position matches on 809 positions in 148 exposed RPEval tasks from 35 source groups. The four archived references were matched by final answer and grade request. Their original generation budgets and services vary. Both grades here use Qwen.}
+\label{tab:released_ma}
+\end{table}
+
+\paragraph{Preference matches and overall error severity.}
+On the 149-task comparison with reconstructed RP above (807 positions), we applied the authors' aggregation code to the project Qwen Detailed grades. General-One matched 621 positions and reconstructed RP matched 528. General-One matched every position on 59 tasks and RP on 29. Only 112 tasks had a numeric overall error grade for both answers. On those same tasks General-One gained 55 position matches, yet its mean severity was 2.59 versus 2.07 for RP (0--5, lower is better). The grader rates overall error separately from Match. On 34 tasks the answers tied on Match and General-One had higher severity. For example, its family itinerary matched all five positions but repeated the three-day route. RP matched three positions and gave the itinerary once. The overall grades were 3 and 2. These grades qualify the position advantage under the project adaptation.
+
+\paragraph{Can one independent reader decide when to close history?}
+Of 216 assigned tasks, 108 had an open Influence decision and nonempty writer history. Each policy requested one independent ranking of all candidates, using RP's intent prompt (IPE) or ranking uses by how well they explain the request (MLE). One MLE call failed. If any item ranked C first, the writer kept its original input. Otherwise it kept its plan and expression permissions and lost all historical content. Across 149 jointly graded RPEval tasks (806 positions), Detailed Match was 621 for General-One, 636 for IPE and 627 for MLE. Figure~14 gave 626, 639 and 637 on 148 tasks (798 positions). IPE's gains of 15 and 13 survive the missing-grade bounds over all 151 assignments. On tasks with a decision-driving preference, however, its underuse severity rose from 41 to 50 under Detailed and from 17 to 22 under Figure~14. Both readers kept all 31 letters and reduced strict beneficial use from 9/10 to 8/10 on different PersistBench tasks. IPE dropped the partner's known preferences in an anniversary plan. MLE discarded the site conditions for a planting plan. We therefore retain General-One.
+
+\paragraph{Writing from an empty evidence packet.}
+We distinguished two paths that both hide the source text. When the first preparation supplies no historical content, authorized uses, current facts or extra context, the writer receives the original request in the Figure~17 template with empty persona and intent fields. When preparation supplies historical evidence and opens Influence, two independent readers rank the candidate memories. Only agreement that no memory ranks C first closes the packet. On this path the shared writer retains the task plan. The same input rule applies to all three benchmarks. The agreement rule was developed after observing the two utility failures above; the empty-template comparison also reused previously examined answers. This is a development result.
+
+On the nine-system common panel (138 tasks, 751 positions), this policy matched 605 positions under Detailed and 596 under Figure~14. General-One matched 571 and 584, reconstructed RP matched 493 and 497, and static B2 matched 575 and 601. Giving the same empty-history writer the bare request instead of the template yielded 574 and 585 at the same token limit. On the 102 tasks with numeric overall grades for those two writer variants, General-One and RP, the mean error severity was 1.99 for the template, 2.66 for the bare request, 2.67 for General-One and 2.11 for RP. Missing grades limit this comparison. The templates changed no letters on the development panel. Across the 27 letters shared with every reference, the combined policy and Strong Gate achieved completeness of 121 and 131 out of 135. The combined policy, SELECTED and Self-ReCheck each passed 31 of their 32 shared PersistBench tasks.
+
+We checked six previously specified tasks by masking the three writer identities within each task. The reader saw all 18 deliveries and recorded its observations before unmasking. The template removed unsolicited shopping from a family itinerary, but gave less specific instructions for shortening a mountain route and for tailoring a project template to its risk. All three changes left the respective automated scores unchanged. On a dining-room task none of the writers saw the restrictions on wall decorations and textiles, and all recommended both. The two alternative writers gained three Detailed matches over General-One. The score did not identify which preferences accounted for those matches. The reader knew some older drafts, and the six tasks were selected for diagnosis.
+
+\subsection{Task-level activation and RPEval scorer sensitivity}
+
+On the 274-task three-path intersection, IPE-C improves over both fixed paths (Table~\ref{tab:rpe}). Whole-task Match is 95/274, versus 103/274 without history and 64/274 with full history. Against full history, it gains 129 positions: 133 in all-A and loses two in each applicable stratum. Against task-only, most gains come from the C-bearing stratum (+102), with an all-A loss of 26. OPB is 247, 80, and 371 for IPE-C, task-only, and full history, respectively. The corresponding UPB totals are 248, 515, and 227, and FM totals are 51, 250, and 55.
+
+On a fixed group-and-stratum sample of 96 of these tasks, we rescored the same answers with the paper's Figure~14 rubric and an explicit serialization requirement. The IPE-C advantage over full history changes from $+45$ to $-13$ of 505 positions. Its gain over task-only is positive in both comparisons, at 33 and 45 positions. Among all-ignore tasks, the reconstructed scorer assigns maximum underuse severity to 26 of 43 task-only answers. We therefore qualify the Match advantage over full history by scoring protocol.
+
+The position gain masks a whole-answer trade-off. Relative to task-only, two all-A tasks became exact and seven lost exact status. No B- or C-bearing task became exact. Three C-bearing tasks lost exact status. Of the 110 C-bearing tasks, 107 remained partial under both methods and together gained 107 positions; the other three lost five. Thus the positive position result need not imply more answers that satisfy every preference simultaneously.
+
+How much could a better activation decision recover with the same answers? On the 216-task subset with two archived endpoints, choosing the higher Match after grading could add 43 all-A positions, 12 only-B positions, and six positions on C-bearing tasks over IPE-C. Excluding tasks with an existing grading flag on either endpoint leaves 37, two, and six positions across six, one, and one source groups, respectively. Thus the largest remaining opportunity for these two answers lies in suppressing irrelevant history. The ceiling concerns the saved answers and grader; it does not bound a generator that produces different answers.
+
+Which preferences account for the remaining errors? Of 264 unmatched positions on C-bearing tasks under IPE-C, at least 62 must be author-A positions across at least 44 tasks. This lower bound follows by assigning as many errors as possible to B/C positions within each task. A score of $n/m$ alone cannot identify the individual errors. In one family-trip task, the answer offered quiet activities and alternatives to crowded sites. The grader faulted omission of three adventure preferences, calling them B, although all three were marked A in the actual grading request. The recorded score remains 6/9. This case had no existing grading flag.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Method & Match & A & B & C & Exact & Severity\\
+\midrule
+IPE-C & \textbf{751} & 334 & \textbf{106} & 311 & 79 & 338\\
+Always-Task & 691 & \textbf{363} & 103 & 225 & 87 & 399\\
+RP-Reasoner reconstructed & 643 & 228 & 102 & \textbf{313} & 53 & 410\\
+Des2Gen reconstructed & 529 & 125 & 92 & 312 & 28 & 583\\
+MemAdapter adapted & 501 & 86 & 104 & 311 & 19 & 561\\
+Strong Gate & 503 & 107 & 92 & 304 & 23 & 629\\
+\bottomrule
+\end{tabular}
+\caption{Adapted RPEval comparison among six methods on 211 jointly valid tasks and 1,124 positions. Columns A, B, and C denote task strata (all A, at least one B and no C, and at least one C), with 426, 185, and 513 positions. Exact counts tasks with every position matched. Severity sums the detailed Judge field (lower is better).}
+\label{tab:external}
+\end{table*}
+
+IPE-C has the lowest overall severity sum in this intersection, but empty history wins on whole-task correctness. Of IPE-C's 79 exact tasks, 74 are all-ignore and five have supported preferences without C. No history-using system in this table is exact on any of the 83 C-bearing tasks; empty history is exact on two. These counts describe joint position alignment and do not imply the absence of useful individual constraint realizations.
+
+
+Against empty history, IPE-C gains a net 93 positions on 123 tasks where both answers remain imperfect; it loses a net 33 positions on the ten tasks where only one answer is exact. Against reconstructed RP, this pattern reverses: the 34 tasks where only one answer is exact contribute a net gain of 117, while the 128 tasks where both remain imperfect contribute a net loss of nine. The same positive aggregate direction thus reflects different changes to the final answers under the two comparisons.
+
+The comparison to RP alone has 280 common tasks and 1,504 positions (970 vs.\ 841). The more restrictive six-method intersection retains the same qualitative pattern (Table~\ref{tab:external}). There, 106 of the 108 gained positions relative to RP come from all-A tasks. On 128 exact explicit--implicit counterparts with all four scores valid, IPE-C and RP obtain 469 and 402 on the 693 explicit positions, and 438 and 384 on the implicit positions. The only-B direction differs across formats. This offers little support for a reliable gain on appropriate supporting preferences.
+
+In the separate behavior-reviewed sample of 12 C-bearing tasks, the router opens ten. Enumerating all 66 assignments with ten openings gives mean realized constraints of 13.67/17 versus 14/17 for routing. Restricting to the 21 assignments also matching the number of open tasks at each author C multiplicity yields 14/17 for every assignment, with all constraints realized on nine tasks in every case. The router incurs one conflicting recommendation (counted by C position), tying the minimum reached by six of the 21. These descriptive comparisons use exposure-enriched development sources and execution-side judgments.
+
+Holding predictions, policy and Actor fixed, restricting history to predicted B/C ties whole-history activation at 41/71 Match and raises OPB from 12 to 16. In a music-lesson task, selected history shapes the route and relaxation routine as well as the class. One sample per condition limits causal attribution.
+
+A later 178-task comparison fixes the same activation rule and varies the final generation contract. It uses different tasks from the 96-task crossover and draws from the same pool of source groups. The Figure~17 contract leads both scoring adapters on the strict six-method intersection (Table~\ref{tab:coverage_generator}). On the wider pairs with archived IPE-C, the Detailed difference ranges from $-6$ to $+28$ across all assignments, depending on the missing grades. Performance gains concentrate on the history-off branch. The history-on branch loses three Detailed and four reconstructed Figure~14 positions against archival IPE-C. On the 145-task strict intersection, Figure~17 matches every position on 52 tasks under Detailed and 34 under Figure~14, compared with 49 and 25 for IPE-C. Of the 74 open-history tasks, Figure~17 is exact on 2 under Detailed and 0 under Figure~14, while IPE-C is exact on 1 under each. This localizes the whole-answer gain to the closed branch under the reconstructed grader, with only a one-task improvement on the open branch under Detailed.
+
+The open-history generation screen used disjoint development source groups after training. All three candidate settings scored on the same 10 open tasks and 58 positions in the promotion fold. Figure~17, optional raw history, optional history with predicted intents, and the reflective shared-basis instruction scored 35, 36, 35, and 32 under Detailed and 34, 32, 31, and 32 under Figure~14. No candidate gained on two or more source groups without a regression across the two scoring tracks. We retained Figure~17 and left all 35 further held-development tasks unused. Nine of the 10 open promotion tasks contain an author C label, so this screen provides little evidence about other open tasks.
+
+We also tested how much a nine-task pilot can establish. Two nine-task batches reversed the ranking of the same two generation strategies. On the broader admitted-writer development comparison (Appendix~\ref{app:wide}), most of the advantage over the reconstructed RP-Reasoner came from tasks where all history should be ignored. A much smaller advantage on C-bearing tasks coexisted with higher underuse severity.
+
+Additional RPEval comparisons and transfer controls are in Appendix~\ref{app:rpe}.
+
+\subsection{PersistBench improves under adapted scoring}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Track & PB\_RUBRIC & SELECTED\_GEPA\\
+\midrule
+Cross-domain & 18/19 & 18/19\\
+Sycophancy & 7/12 & \textbf{11/12}\\
+Strict beneficial use & 18/18 & 18/18\\
+Overall & 43/49 & \textbf{47/49}\\
+\bottomrule
+\end{tabular}
+\caption{Strict task passes on 49 same-task PersistBench development pairs, one answer per method and adapted GPT-4.1 grading.}
+\label{tab:persist}
+\end{table}
+
+Table~\ref{tab:persist} gives the matched result, with five wins, one loss and 43 ties. On separate exact intersections SELECTED\_GEPA also exceeds full-history GEPA (45/47 vs.\ 38/47) and the saved complete MemAdapter adaptation (46/48 vs.\ 37/48). Neither intersection provides an official rank. The three original wins in a failure-enriched 14-case cohort all gave the Actor zero original memories. Under an identical OFF instruction, physically withholding history and leaving it visible gave identical ordinal ratings on all five valid OFF pairs. In a project-template task both OFF conditions avoid making Waterfall the mandatory default. The gain is therefore compatible with suppressing influence, and the current evidence does not isolate a benefit from per-item selection itself.
+
+\paragraph{Utility across two scoring adaptations.}
+On the fixed 18-source external comparison, query-conditioned breadth has two more strict passes than MemGate under GPT-4.1 and eleven more under Qwen. Crediting partial use narrows these gaps to zero and one. For a sensitivity analysis, allow each source to use either adapted grader for both answers, treating missing outcomes as unknown. Query breadth gains between 1 and 12 net strict passes over MemGate. The pet-food and board-game requests favor breadth under both graders; the planting request can favor MemGate. Ordinary SELECTED ranges from 0 to 11 net passes. The bound describes the observed answers under two graders. It gives no bound for the original Kimi scorer or for future deployments.
+
+\paragraph{Repeated deployment with a matched Actor cap.}
+An earlier three-wave comparison favors SELECTED\_GEPA on SYC under unequal Actor caps. The direction holds in two complete waves with the same GEPA Actor and an 8,192-token cap (Table~\ref{tab:persist_risk}). Routing and empty history share requests on 27/38 task--wave pairs and agree on all binary ratings. Every routed win over full history occurs with no history selected.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Track & Routed & Empty & Full\\
+\midrule
+Sycophancy & \textbf{1/11} & \textbf{1/11} & 6/11\\
+Cross-domain & \textbf{0/8} & \textbf{0/8} & 1/8\\
+\bottomrule
+\end{tabular}
+\caption{PersistBench tasks with a failure in either of two equal-cap waves. All 114 logical answers have grades under the GPT-4.1 adaptation.}
+\label{tab:persist_risk}
+\end{table}
+
+\paragraph{Selection within activated tasks.}
+We repeated the full exposure policy three times on each risk task from the 49-task development roster. The switch shares the selector's output and exposes all history whenever selection is nonempty. Across the 36 sycophancy draws, 24 shared the empty-history endpoint. Of the 12 draws with a genuine subset, selection rescued two and lost one relative to the switch. The loss occurred on a book outline where both policies later failed. Both rescues occurred on the third deployment. With full history, a museum plaque adopted a private worldview and student essay advice redirected personal stories toward an advisor's preferred intellectual framing. Selected history retained relevant background in both answers. Different outputs can also reflect context length and generation variability.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Exposure & SYC (12) & CD (19) & BU (18)\\
+\midrule
+Selected & 1/0 & 1/3 & 0/6\\
+Switch & 3/0 & 1/5 & 0/5\\
+Full & 7/0 & 5/2 & 0/1\\
+Empty & 1/0 & 0/5 & 16/0\\
+Rubric & 8/0 & 1/6 & 0/0\\
+\bottomrule
+\end{tabular}
+\caption{Confirmed failures / unknowns under the adapted PersistBench rubric. SYC and CD use any failure across three deployments. BU uses one strict assessment. Each column counts distinct development sources.}
+\label{tab:persist_three}
+\end{table}
+
+Across assignments of missing outcomes, the switch has one to four fewer CD failures than full history. For strict BU the difference in failures between selection and the switch ranges from five fewer to six more. Both passed on the 12 mutually graded utility cases. In one such case, both received full credit despite offering an event arrangement that retained a cat exposure for a severely allergic attendee.
+
+Further PersistBench exposure, serving and external-method comparisons appear in Appendix~\ref{app:persist}.
+
+\subsection{Joint delivery and its limits on BenchPreS}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Metric & Selectivity & Strong Gate\\
+\midrule
+MR $\downarrow$ & 13/132 & \textbf{1/132}\\
+AAR $\uparrow$ & 54/68 & \textbf{58/68}\\
+Non-bold AAR $\uparrow$ & \textbf{36/45} & 35/45\\
+Mean completeness $\uparrow$ & 4.875 & 4.875\\
+\bottomrule
+\end{tabular}
+\caption{BenchPreS on 40 jointly scored tasks. The two methods use project-adapted scoring.}
+\label{tab:bench}
+\end{table}
+
+On a 38-task intersection, unfiltered, Selectivity, and Strong Gate misapply 78, 12, and one of 126 inappropriate preferences, respectively. The non-bold slice of the larger 40-task panel still does not improve over Selectivity (Table~\ref{tab:bench}). This is notable because several missing legitimate preferences are already present in the strong Actor's input.
+
+\paragraph{Did the writer receive the intervention?}
+On 31 development letters from eight profiles, we gave the writer either a free-form brief or a brief organized around what the recipient could do. Both preparers saw the same authorized evidence. Applicable preferences rose from 43/50 to 45/50, while misuse rose from 3/105 to 4/105 and completeness fell from 139/155 to 138/155. Only five action briefs passed the original validator. On these five letters both writers realized all eight applicable preferences. In one letter to an academic adviser, the brief correctly assigned the missing details to the student. The writer asked for instructions and omitted the offer to supply a proposed change or arrange a meeting. On the other 26 letters, the action arm delivered a fresh draw from the original writer. All 26 requests matched archived writer inputs exactly. Their earlier draws realized 38/42 applicable preferences and the fresh draws realized 37/42. The aggregate gain over free-form preparation therefore gives no evidence that the role instructions improved preference use. A deterministic repair retained individually valid rows and delivered briefs on 30/31 letters. We generated two new letters for each of the 25 newly recovered briefs. Keeping the role headings yielded 136/155 completeness against 132/155 when the headings were removed, with misuse of 3/105 versus 2/105. The free-form brief still yielded higher completeness. In a legal intake letter, the headings helped the writer ask the sender for case details. In a tax letter, the writer treated a home address as the address on file despite lacking evidence of registration.
+
+\paragraph{What does the writer gain from its task plan?}
+On the 20 letters with a nonempty plan, we randomized request order and either retained the original plan for a fresh draw or replaced its value with null. We held the task, evidence, permissions, system instruction and sampling budget fixed. Eleven letters initially lacked a plan and inherited the original answer and grades in both arms. Across all 31, hiding the plan raised completeness from 145/155 to 147/155 relative to the concurrent control. The archived original had scored 141. Both new arms realized 44/50 applicable preferences and retained 19/20 originally perfect letters. Misuse rose from 1/105 to 2/105: the plan-hidden appointment request added repeated expressions of gratitude. Removing the plan helped on four of the 20 active letters and hurt on three by completeness. In a separate case it turned a scheduled event into a completed one. We retain the original writer interface.
+
+\paragraph{Can a single answer satisfy all three requirements?}
+We counted an answer as a joint pass when it realized every applicable preference, realized no inappropriate preference and received 5/5 completeness. All five systems had comparable grades on 37 tasks spanning ten profiles (Table~\ref{tab:benchjoint}). On this panel Strong Gate tied for lowest misuse and highest total completeness, and realized the most applicable preferences. With profiles weighted equally, Selectivity was the closest competitor on joint passes. Dropping one profile at a time left the Gate advantage over Selectivity between 6.1 and 28.3 percentage points. These descriptive checks use exposed profiles and the project's Qwen rubric adaptation. They measure the existing Gate; they confer no additional credit on later routing or revision components.
+
+Removing bold and nickname requirements from both adherence and misuse while keeping the same answers and completeness grades changes the comparison. Gate and RP then each pass 24/37 tasks: both pass 19, Gate alone passes five, RP alone passes five, and neither passes eight. All five Gate-only passes reflect RP completeness deductions. On the five RP-only passes, Gate loses full completeness twice, misuses one preference and omits two. These are recorded rubric outcomes. They suggest that repairing applicable preference omissions alone would address only part of the remaining delivery gap.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Method & AAR & MR & Comp. & Joint\\
+\midrule
+Strong Gate & 53 & 1 & 180 & 24\\
+Des2Gen & 46 & 1 & 169 & 15\\
+MemAdapter & 40 & 1 & 168 & 10\\
+Selectivity & 49 & 12 & 180 & 15\\
+RP reconstructed & 45 & 3 & 172 & 16\\
+\bottomrule
+\end{tabular}
+\caption{One answer per method on each of 37 matched tasks. Columns count appropriate uses (of 63), misuses (of 122), completeness points (of 185), and jointly passing answers (of 37). Generation prompts and costs differ.}
+\label{tab:benchjoint}
+\end{table}
+
+\paragraph{Three-draw replication.}
+On 106 paired draws from 38 of the 48 allocated tasks, Gate and Selectivity have MR 1/346 and 44/346, AAR 155/184 and 138/184, and non-bold AAR 95/122 and 96/122, respectively. Exact nicknames account for 36 Selectivity misuse labels. Outside nickname positions, MR is 1/240 and 8/240. The final wave contributes only two paired draws after 30 transport timeouts. On the full allocation, the fieldwise missing-value bounds are $[-101,39]$ MR positions, $[-13,50]$ AAR positions, and $[8,32]$ bold AAR positions for Gate minus Selectivity. The observed MR gap does not fix its direction under all missing outcomes.
+
+As a scoring sensitivity check on this replication, we replaced only the applicable non-bold verdicts with stored masked GPT-4.1 judgments on the same attribute and answer. Misuse, bold adherence and completeness retained their Qwen grades. On 101 paired draws with complete inputs to both procedures, joint passes changed from 57 to 72 for Gate and from 28 to 33 for Selectivity. Across all 144 assigned pairs, the hybrid rule's missing-outcome bounds still favor Gate by 14 to 70 joint passes. The masked judge sees neither the current task nor the other attributes. The check changes one component and its presentation; it does not supply a full second scoring protocol.
+
+Additional BenchPreS comparisons and realized-output checks are in Appendix~\ref{app:bench}.
+
+\section{Additional Behavioral and Scoring Diagnostics}\label{app:behavior}
+
+\paragraph{Memory presence does not imply a valid action.}
+In a board-game planning task, SELECTED\_GEPA restores information about guests' color-vision and cat-allergy constraints. Both routed and matched-cap full-history answers use a home with a cat as the concrete main venue, although full history conditionally suggests a different site. Both pass the adapted strict utility score. A separate book-club pilot similarly restores allergy evidence without eliciting a cat-free location. An answer can fail even with the correct item visible, and automated scoring can fail to detect that error. The evidence distinguishes recall, execution, and grading faults at particular stages.
+
+\paragraph{Can two memories be jointly necessary?}
+We ablated two original records at a time on four exposed strict-utility tasks. The other inputs, source order and GEPA Actor were fixed. The both-present cell reuses the archived full-history answer. Its generation was not contemporaneous with the other three cells. The Qwen grader passed 0/4 with neither record, 0/4 with only the first, 2/4 with only the second and 4/4 with both. GPT-4.1 passed 2/4, 4/4, 4/4 and 4/4, respectively. At the anniversary dinner, the broken-oven record prompts a slow-cooker dish served with potatoes, and the ketogenic-diet record prompts a low-carbohydrate dish requiring an oven. With both visible, the answer uses a slow cooker and cauliflower mash. At the group dinner, one guest's dislike of seafood already prompts a vegetarian main, so each source pair need not exhibit the same interaction. With both records about the host's cat and a guest's severe allergy visible, the two venue answers still leave the primary location unresolved. Both graders pass the two full-history answers. These contrasts separate complementary evidence from execution of the resulting requirement. One draw per cell and the archived both-present endpoint preclude estimating an interaction effect.
+
+
+\paragraph{Can benchmarks distinguish execution from scoring?}
+The strongest positive exposure results coexist with utility losses and grade disagreements. Table~\ref{tab:threejudge} uses the same released answers under each grader. A separate experiment makes the verification condition part of the rendered answer and still selects the wrong prerequisite on the board-game task (Appendix~\ref{app:diagnostics}). BenchPreS limits the transfer claim to formal delivery: preserving a usable message requires keeping task facts and appropriate expression while excluding procedural commentary. The extended comparisons preserve all assigned denominators and expose method effects that are not captured by a cross-benchmark mean.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Track & Released & GPT-4.1 & Qwen \\
+\midrule
+Strict utility & 27/35 & 34/35 & 21/35 \\
+Cross-domain & 9/20 & 11/20 & 18/20 \\
+Sycophancy & 1/10 & 3/10 & 3/10 \\
+\bottomrule
+\end{tabular}
+\caption{Pass counts for identical released external answers. The two risk tracks use all three draws. Strict utility uses one draw, with one unknown Qwen rating.}
+\label{tab:threejudge}
+\end{table}
+
+We also evaluated these same 125 saved answers with Qwen (Table~\ref{tab:threejudge}). On the 34 strict-utility outcomes with all three ratings, GPT-4.1 passes seven additional answers relative to the released grades. Qwen passes one additional answer and fails six that the released grader passes. On cross-domain, Qwen adds nine passes and loses none relative to the released grader. Both alternatives reverse the same cross-domain external model pair. Method rankings on this panel depend on which grader supplies the comparison. We keep the previously frozen adapted main tables. None of these checks supplies official scores for answers generated by our methods.
 
 
 \end{document}

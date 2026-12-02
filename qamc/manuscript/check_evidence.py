@@ -1252,9 +1252,48 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
                    "mean error severity fell from {:.2f} for RP to {:.2f}".format(
                        pair_grades["sums"][rp_name]/pair_grades["tasks"],
                        pair_grades["sums"][candidate]/pair_grades["tasks"])])
+    paths = json.loads((root / "b2_packet_state_policy_v1/BRANCH_EVIDENCE.json").read_text())
+    closure, empty = (paths["RPEval"][key] for key in ("CLOSE", "EMPTY_NATIVE"))
+    for cell in (closure, empty):
+        for track, pair in cell["match_on_identical_support"].items():
+            gain = pair[candidate] - pair["GENERAL_ONE"]
+            require(sum(s[track] for s in cell["match_delta_by_author_stratum"].values()),
+                    gain, "author strata reconcile to the paired change")
+    sensitivity = empty["query_sensitivity"]
+    checks.extend([
+        "On the {} paired tasks where both readers withdrew history".format(closure["paired_tasks"]),
+        "Switching the writer on {} eligible empty inputs".format(empty["paired_tasks"]),
+        "These tasks contained {} distinct query texts".format(sensitivity["unique_query_texts"]),
+        "the differences were {:+.2f} and \u0024{:+.2f}\u0024 percentage points".format(
+            100 * sensitivity["DetailedJudge"]["equal_query_mean_delta_proportion"],
+            100 * sensitivity["Figure14Judge"]["equal_query_mean_delta_proportion"]),
+    ])
+    main_rows = list(latex_rows(paper, "current"))
+    methods = ("RPR_PAPER_FULL", "GENERAL_ONE", "STATIC_ALL", "PAPER_SELECTIVITY",
+               "STRONG_GATE", "SELECTED", "RUBRIC")
+    require(len(main_rows), len(methods), "main comparison row count")
+    for row, method in zip(main_rows, methods):
+        domain = external[row[0]]
+        panel = (domain["common_across_tracks"] if method == "PAPER_SELECTIVITY" else
+                 domain["candidate_opponent_pairs"][method]["common_across_tracks"])
+        require(int(row[3]), panel["tasks"], "paired tasks " + method)
+        for arm, display in zip((candidate, method), row[4:]):
+            scores = panel["scores"]
+            if row[0] == "RPEval":
+                expected = " / ".join(str(scores[t][arm]["Match"][0]) for t in
+                                      ("DetailedJudge", "Figure14Judge"))
+                require(int(row[2].split("/")[-1]), panel["positions"], "paired positions " + method)
+            elif row[0] == "BenchPreS":
+                expected = ", ".join("/".join(map(str, scores["AAR"][arm][metric]))
+                                     for metric in ("AAR", "MR", "completeness_points"))
+            else:
+                n, total = scores["FR1"][arm]["strict_FR1_pass"]
+                expected = str(n)
+                require(int(row[2].split("/")[-1]), total, "assigned roots " + method)
+            require(display, expected, "main comparison " + arm)
     for claim in checks:
         require(claim in paper, True, "matched severity or independent admission: " + claim)
-    return 176 + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    return 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":
