@@ -1176,7 +1176,74 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     require(all(arms[a]["common_totals"]["realized"] == 44 and arms[a]["perfect_retained"] == 19 for a in
                 ("ORIGINAL_FRESH", "PLAN_NULL")) and arms["PLAN_NULL"]["common_totals"]["misapplied"] == 2
             and arms["ORIGINAL_FRESH"]["common_totals"]["misapplied"] == 1, True, "plan ablation protections")
-    return 176 + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    aggregate = json.loads((root / "b2_rpe_author_aggregate_v1/COUNTS.json").read_text())
+    common = aggregate["tables"]["all"]
+    exact = [common["methods"][m]["author_summary"]["full_match_cnt"]
+             for m in ("GENERAL_ONE", "RPR_PAPER_FULL")]
+    paired = common["paired_Judge"]
+    n = paired["both_numeric"]
+    severity = [score / n for score in (paired["sums"]["GENERAL_ONE"], paired["sums"]["RPR_PAPER_FULL"])]
+    diagnostics = json.loads((root / "b2_rpe_match_severity_v1/COUNTS.json").read_text())["diagnostics"]
+    admission = json.loads((root / "b2_independent_admission_v1/OUTCOMES.json").read_text())
+    outcomes = admission["benchmarks"]
+    rpe = outcomes["RPEval"]
+    detailed, figure = (rpe["all"][t] for t in ("DetailedJudge", "Figure14Judge"))
+    def panel_size(track):
+        return track["common_tasks"], track["matched_fields"]["positions"]["sums"]["GENERAL_ONE"]
+    def main_scores(track):
+        points = track["matched_fields"]["primary"]["sums"]
+        return points["GENERAL_ONE"], points["IPE"], points["MLE"]
+    bounds = [track["vs_general_one"]["IPE"]["all_assigned_delta"]["primary"] for track in (detailed, figure)]
+    require(all(lo == hi for lo, hi in bounds), True, "IPE gains survive full-assignment bounds")
+    upb = [rpe["stratum/contains_C"][t]["matched_fields"]["UPB"]["sums"]
+           for t in ("DetailedJudge", "Figure14Judge")]
+    utility = outcomes["PersistBench"]["stratum/beneficial_memory_usage"]["FR1"]
+    base, ipe, mle = main_scores(utility)
+    require(ipe, mle, "equal strict utility count under both readers")
+    require(admission["decisions"]["IPE"]["BenchPreS"], admission["decisions"]["MLE"]["BenchPreS"],
+            "both readers retained the same letters")
+    require(admission["estimator_statuses"]["MLE"]["FAILED_DELIVERY_UNKNOWN"], 1, "MLE unknown delivery")
+    reader_status = admission["estimator_statuses"]["IPE"]
+    checks = [
+        "the {tasks}-task comparison with reconstructed RP above ({positions} positions)".format(**aggregate["common"]),
+        "General-One matched {GENERAL_ONE} positions and reconstructed RP matched {RPR_PAPER_FULL}".format(
+            **aggregate["project_detailed_matched_positions"]),
+        "matched every position on {} tasks and RP on {}".format(*exact),
+        f"Only {n} tasks had a numeric overall error grade",
+        "gained {} position matches".format(diagnostics["all"]["matched_positions_delta"]),
+        "mean severity was {:.2f} versus {:.2f}".format(*severity),
+        "On {} tasks the answers tied on Match and General-One had higher severity".format(
+            diagnostics["same_match_higher_severity"]["tasks"]),
+        f"Of {sum(reader_status.values())} assigned tasks, {reader_status['OK']} had an open Influence decision",
+        "Across {} jointly graded RPEval tasks ({} positions)".format(*panel_size(detailed)),
+        "Detailed Match was {} for General-One, {} for IPE and {} for MLE".format(*main_scores(detailed)),
+        "Figure~14 gave {}, {} and {} on {} tasks ({} positions)".format(*main_scores(figure), *panel_size(figure)),
+        f"gains of {bounds[0][0]} and {bounds[1][0]} survive the missing-grade bounds over all {detailed['assigned']} assignments",
+        "from {} to {} under Detailed and from {} to {} under Figure~14".format(
+            upb[0]["GENERAL_ONE"], upb[0]["IPE"], upb[1]["GENERAL_ONE"], upb[1]["IPE"]),
+        "Both readers kept all {} letters and reduced strict beneficial use from {}/{} to {}/{}".format(
+            admission["decisions"]["IPE"]["BenchPreS"]["KEEP"], base, utility["assigned"], ipe, utility["assigned"]),
+    ]
+    external = json.loads((root / "b2_packet_state_policy_v1/EXTERNAL.json").read_text())
+    matrix = external["RPEval"]["common_across_tracks"]
+    def matches(method):
+        return tuple(matrix["scores"][track][method]["Match"][0] for track in ("DetailedJudge", "Figure14Judge"))
+    checks.extend([
+        "common panel ({} tasks, {} positions)".format(matrix["tasks"], matrix["positions"]),
+        "matched {} positions under Detailed and {} under Figure~14".format(*matches("CONSENSUS_EMPTY_NATIVE")),
+        "General-One matched {} and {}".format(*matches("GENERAL_ONE")),
+        "reconstructed RP matched {} and {}".format(*matches("RPR_PAPER_FULL")),
+        "static B2 matched {} and {}".format(*matches("STATIC_ALL")),
+        "yielded {} and {} at the same token limit".format(*matches("CONSENSUS_EMPTY_PLAIN")),
+    ])
+    judges = external["overall_severity"]["GENERAL_ONE+CONSENSUS_EMPTY_NATIVE+CONSENSUS_EMPTY_PLAIN+RPR_PAPER_FULL"]
+    means = [judges["sums"][arm] / judges["tasks"] for arm in
+             ("CONSENSUS_EMPTY_NATIVE", "CONSENSUS_EMPTY_PLAIN", "GENERAL_ONE", "RPR_PAPER_FULL")]
+    checks.extend([f'On the {judges["tasks"]} tasks with numeric overall grades',
+                   "was {:.2f} for the template, {:.2f} for the bare request, {:.2f} for General-One and {:.2f} for RP".format(*means)])
+    for claim in checks:
+        require(claim in paper, True, "matched severity or independent admission: " + claim)
+    return 176 + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":
