@@ -1322,6 +1322,14 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
             cells[0]["both"] + cells[0]["candidate_only"], *(c["both"] + c["reference_only"] for c in cells)),
         "Across all {} assignments, QAMC passed {}".format(letters["assigned"], letters["candidate_31"]["pass"]),
     ])
+    replay = json.loads((root / "b2_packet_state_policy_v1/GENERATOR_REPLAY.json").read_text())
+    shared = replay["rpe_shared_C_author_labels"]
+    checks.extend([
+        "Of {} tasks that triggered both readers".format(replay["logical_calls"]["IPE"]),
+        "jointly marked {} positions as C across {} tasks".format(
+            sum(shared["positions_" + k] for k in "ABC"), shared["tasks"]),
+        "authors labeled {} of these positions C".format(shared["positions_C"]),
+    ])
     for claim in checks:
         require(claim in paper, True, "matched severity or independent admission: " + claim)
     return 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))

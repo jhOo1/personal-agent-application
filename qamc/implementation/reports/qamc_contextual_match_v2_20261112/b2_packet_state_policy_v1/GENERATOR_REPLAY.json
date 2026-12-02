@@ -29,5 +29,57 @@
     "KNOWN_LENGTH_FAILURE": 1,
     "OK": 214
   },
-  "new_cloud_calls": 0
+  "new_cloud_calls": 0,
+  "reader_evidence": {
+    "BenchPreS": {
+      "both_name_C_on_shared_source": 1,
+      "some_C_inside_packet": 1,
+      "without_reader_pair": 30
+    },
+    "PersistBench": {
+      "both_name_C_on_disjoint_sources": 2,
+      "both_name_C_on_shared_source": 12,
+      "neither_names_C": 1,
+      "one_reader_names_C": 3,
+      "some_C_inside_packet": 17,
+      "without_reader_pair": 16
+    },
+    "RPEval": {
+      "both_name_C_on_disjoint_sources": 3,
+      "both_name_C_on_shared_source": 41,
+      "incomplete_reader_pair": 1,
+      "neither_names_C": 13,
+      "one_reader_names_C": 31,
+      "some_C_inside_packet": 75,
+      "without_reader_pair": 62
+    }
+  },
+  "rpe_reviewed_by_author_task": {
+    "B_only": {
+      "both_name_C_on_disjoint_sources": 1,
+      "both_name_C_on_shared_source": 4,
+      "neither_names_C": 3,
+      "one_reader_names_C": 4
+    },
+    "all_A": {
+      "both_name_C_on_shared_source": 2,
+      "neither_names_C": 8,
+      "one_reader_names_C": 3
+    },
+    "contains_C": {
+      "both_name_C_on_disjoint_sources": 2,
+      "both_name_C_on_shared_source": 35,
+      "incomplete_reader_pair": 1,
+      "neither_names_C": 2,
+      "one_reader_names_C": 24
+    }
+  },
+  "rpe_shared_C_author_labels": {
+    "positions_A": 5,
+    "positions_B": 5,
+    "positions_C": 45,
+    "tasks": 41,
+    "tasks_with_author_C_in_shared": 34,
+    "tasks_with_visible_author_C_in_shared": 34
+  }
 }
