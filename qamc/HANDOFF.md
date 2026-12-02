@@ -1,5 +1,8 @@
 # QAMC 新环境研究交接
 
+**12 月 2 日晚的恢复入口。** 已结算的高分开发候选在原本无历史、用途和额外当前信息时使用空人格写手。在原本开放历史的 Influence 分支，IPE、MLE 均无 C 首选才共同否决。149 道与 RP 都有双轨结果的任务上，组合 Detailed/Figure 14 为 657/646，RP 为 531/536，均按 806 位计。117 道双方均有整体分的任务上，组合整体错误严重度 214/117，RP 为 249/117。全部 34 道 PersistBench 中组合与 SELECTED 在完全相同的 33 道通过。真实交付盲读仍有具体退步，当前保留开发候选。正在结算 20 封激活、11 封继承的信件事项归属对照；恢复后先检查其私有账本。阶段复查与封存尚未启用。[最新开发对照与复算](implementation/reports/qamc_contextual_match_v2_20261112/b2_packet_state_policy_v1/READOUT.md) · [已登记的信件对照](implementation/reports/qamc_contextual_match_v2_20261112/b2_letter_event_binding_v1/PROTOCOL.md) · [论文工作稿](manuscript/paper.pdf)
+
+
 **最新研究状态（12 月 2 日）。** 统一底座保留 General-One。在 216 道已曝光任务上比较两种独立准入，IPE 让写手在 19 道 RPEval 题上撤回历史。在 149 道共同题上，Detailed Match 从 621 升至 636/806，Figure 14 在 148 道题上从 626 升至 639/798。严格有益从 9/10 降为 8/10，周年安排丢了伴侣偏好。另一读器 MLE 则丢了庭院种植条件。BenchPreS 原稿和两臂逐题相同。该次原稿为跨域 14/14、迎合 10/10、严格有益 9/10，较早另一采样为 14/14、9/10、10/10。[完整三域结果与外部比较](implementation/reports/qamc_contextual_match_v2_20261112/b2_independent_admission_v1/READOUT.md) · [真实案例](implementation/reports/qamc_contextual_match_v2_20261112/b2_independent_admission_v1/BEHAVIOR_READOUT.md)
 
 **论文证据与恢复。** General-One 在 149 题上比 RP 重建多 30 道整题匹配，但 112 道双方均有整体 Judge 的题上，错误严重度平均 2.59 对 2.07（越低越好）。开发对照采用 Qwen，作者聚合代码可复算这些数值；官方同协议排名仍待评测。下一项已登记实验复用原路由，比较真空历史下的两种写手，每个新请求使用 qwen3.8-flash。先读取本项私有运行账本判定是否已派发，按恢复说明结算。44 道按来源隔离的阶段复查和正式封存独立保留。[聚合与缺失](implementation/reports/qamc_contextual_match_v2_20261112/b2_rpe_author_aggregate_v1/READOUT.md) · [严重度与实际交付](implementation/reports/qamc_contextual_match_v2_20261112/b2_rpe_match_severity_v1/READOUT.md) · [空历史写手登记](implementation/reports/qamc_contextual_match_v2_20261112/b2_empty_native_delivery_v1/PROTOCOL.md)

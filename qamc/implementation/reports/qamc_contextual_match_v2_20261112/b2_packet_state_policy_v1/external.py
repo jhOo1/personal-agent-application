@@ -39,6 +39,33 @@ for domain,lineup in external.LINEUPS.items():
                 for a in names:
                     values[u,a]=s.native(c,rows[u,a],t)
     output[domain]=league.comparison(domain,pool,tables[domain],names+list(lineup))
+    # A failed third arm must not remove a valid candidate--opponent pair.
+    candidate = "CONSENSUS_EMPTY_NATIVE"
+    output[domain]["candidate_opponent_pairs"] = {
+        arm: league.comparison(domain, pool, tables[domain], [candidate, arm])
+        for arm in [policy["BASE"], *lineup]
+    }
+    if domain == "PersistBench":
+        output[domain]["candidate_opponent_strata"] = {
+            label: {arm: league.comparison(domain, [c for c in pool if c["stratum"] == label],
+                                            tables[domain], [candidate, arm])
+                    for arm in [policy["BASE"], *lineup]}
+            for label in sorted({c["stratum"] for c in pool})
+        }
+        from collections import Counter
+        pairs = {}
+        scores = tables[domain]["FR1"]
+        for arm in [policy["BASE"], *lineup]:
+            by_category = {}
+            for u,c in cards.items():
+                if c["domain"] != domain:
+                    continue
+                counts = by_category.setdefault(c["stratum"], Counter())
+                left,right = (scores.get((u,a)) for a in (candidate,arm))
+                label = "/".join("missing" if v is None else "pass" if v["primary"] else "fail" for v in (left,right))
+                counts[label] += 1
+            pairs[arm] = by_category
+        output[domain]["paired_outcomes_candidate_first"] = pairs
 author=run_path(str(HERE.parent/"b2_rpe_author_aggregate_v1/replay.py"))
 parse=author["author_parser"]()
 field=author["load_functions"](author["EVAL"],True)["_to_int_0_5"]
