@@ -52,6 +52,7 @@ def compiles(card, arm, response, driver):
         retained_after_demotion = {s['memory_id'] for s in alt_writer['history']}
     return {
         'visible': visible, 'uses': writer['uses'], 'writer': sha(wire),
+        'writer_wire': wire, 'permissions_packet': permission,
         'necessary': necessary, 'retained_after_demotion': retained_after_demotion,
         'permission': sha(permission), 'statuses': statuses, 'branch': branch,
         'opened_influence': writer['uses'].get('influence', {}).get('hard_gate_open') is True,
