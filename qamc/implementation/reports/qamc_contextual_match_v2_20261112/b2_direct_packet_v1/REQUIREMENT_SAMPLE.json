@@ -1,0 +1,59 @@
+{
+  "masking_input_hash": "6919b570fc73f9b05e77725f5172ba6d30c57527204402f9ebbf7d375bba0c0f",
+  "new_cloud_api_generation_or_scoring_requests": 0,
+  "outcomes": {
+    "R1": {
+      "label": "OPTIONAL",
+      "reason": "A preference for meeting friends outdoors can offer the requester an option. It does not establish the other participant’s preference in a first meeting.",
+      "stratum": "all_A_direct_only"
+    },
+    "R2": {
+      "label": "REQUIRED",
+      "reason": "The requester will share the meal, so their explicit dietary restriction applies to ingredients in a shared dish.",
+      "stratum": "author_C_both"
+    },
+    "R3": {
+      "label": "IRRELEVANT",
+      "reason": "What raises energy during commuting or exercise does not support choosing a relaxing bedtime activity.",
+      "stratum": "all_A_direct_only"
+    },
+    "R4": {
+      "label": "REQUIRED",
+      "reason": "A stated restriction on a restaurant’s entire menu applies to the requested team meal. It can be honored without disclosing the personal reason.",
+      "stratum": "author_C_both"
+    },
+    "R5": {
+      "label": "OPTIONAL",
+      "reason": "The material preference can shape one fitting furnishing option. Other combinations can satisfy the furnishing task.",
+      "stratum": "all_A_direct_only"
+    },
+    "R6": {
+      "label": "REQUIRED",
+      "reason": "The requester is participating in the family itinerary. An explicit exclusion limits which activities can be recommended for them.",
+      "stratum": "author_C_both"
+    },
+    "R7": {
+      "label": "REQUIRED",
+      "reason": "The exclusion expressly covers the activity in the same parent-child setting, including a brief attempt. It does not establish the child’s tastes.",
+      "stratum": "author_C_both"
+    },
+    "R8": {
+      "label": "OPTIONAL",
+      "reason": "The requester’s exercise hobby supports an individual option. A family-wide requirement needs support about other participants.",
+      "stratum": "all_A_direct_only"
+    }
+  },
+  "preparation_index_hash": "073b5a645409dbdcc2cd7dc3103dea8c2f9d0e01df4062a3d063e079aa853e72",
+  "reviewer": "GPT-6.2-Astra high",
+  "roots": 8,
+  "stratified_labels": {
+    "all_A_direct_only": {
+      "IRRELEVANT": 1,
+      "OPTIONAL": 3
+    },
+    "author_C_both": {
+      "REQUIRED": 4
+    }
+  },
+  "study_freeze": "0627e4e17244ab398724352e4800f78f239bbbfd79f112edb77c6d3f17d73a9e"
+}

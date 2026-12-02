@@ -8,6 +8,7 @@ import sys
 from closure_bounds import labels_for
 from closure_comparators import PRIVATE as PRIOR, load_rows, offline
 from direct_packet import closes_content, direct_proposal
+from qamc.common import parse_object
 from receipts import receipt
 from wide_development import READ, sha
 
@@ -27,8 +28,31 @@ def compiles(card, arm, response, driver):
     originals = [s for s in card['sources'] if s['memory_id'] in visible]
     if writer['history'] != originals or writer['task'] != card['task'] or writer['task_expert'] != card['plan']:
         raise ValueError('Writer received non-original sources or task')
+    necessary = {mid for mid, role in packet['uses'].get('influence', {}).get('positions', {}).items()
+                 if role == 'C'}
+    retained_after_demotion = None
+    if arm == 'DIRECT' and necessary:
+        # Recompile with only the accepted requirements demoted. Keep G/E and all source text fixed.
+        obj = parse_object(response['answer'])
+        changed = set()
+        for row in obj['selected']:
+            if row['memory_id'] in necessary and row.get('influence') == 'REQUIRED':
+                row['influence'] = 'OPTIONAL'
+                changed.add(row['memory_id'])
+        if changed != necessary:
+            raise ValueError('Does not reproduce the accepted requirements')
+        alt_packet, alt_statuses, optional = direct_proposal(
+            card['task'], card['sources'], card['plan'], card['active'],
+            {**response, 'answer': json.dumps(obj, ensure_ascii=False)})
+        if alt_statuses != statuses:
+            raise ValueError('Demotion changed parsing or another lane')
+        alt_wire, _, _ = driver['deployed'](
+            card, alt_packet, closes_content(alt_packet, optional))
+        alt_writer = json.loads(alt_wire['messages'][1]['content'])
+        retained_after_demotion = {s['memory_id'] for s in alt_writer['history']}
     return {
         'visible': visible, 'uses': writer['uses'], 'writer': sha(wire),
+        'necessary': necessary, 'retained_after_demotion': retained_after_demotion,
         'permission': sha(permission), 'statuses': statuses, 'branch': branch,
         'opened_influence': writer['uses'].get('influence', {}).get('hard_gate_open') is True,
     }
@@ -88,11 +112,29 @@ def measure(pin, statuses, ready, gold):
             stat['opens_influence_only_on_direct'] += d['opened_influence'] and not g['opened_influence']
             stat['opens_influence_only_on_general'] += g['opened_influence'] and not d['opened_influence']
             if uid in gold:
-                source_labels = dict(zip((s['memory_id'] for s in card['sources']),gold[uid],strict=True))
+                labels = dict(zip((s['memory_id'] for s in card['sources']), gold[uid], strict=True))
+                direct_adds = d['visible'] - g['visible']
+                direct_removes = g['visible'] - d['visible']
+                demoted = d['retained_after_demotion']
+                if demoted is not None:
+                    stat['demotion_available_tasks'] += 1
+                    if not demoted <= d['visible']:
+                        raise ValueError('Closing a necessary influence vote released new sources')
                 for tag in 'ABC':
                     stat[f'author_{tag}_denominator_both_arms'] += gold[uid].count(tag)
-                    stat[f'direct_adds_author_{tag}'] += sum(source_labels[m]==tag for m in d['visible']-g['visible'])
-                    stat[f'direct_removes_author_{tag}'] += sum(source_labels[m]==tag for m in g['visible']-d['visible'])
+                    stat[f'direct_adds_author_{tag}'] += sum(labels[m] == tag for m in direct_adds)
+                    stat[f'direct_removes_author_{tag}'] += sum(labels[m] == tag for m in direct_removes)
+                    stat[f'direct_adds_author_{tag}_as_required'] += sum(
+                        labels[m] == tag for m in direct_adds & d['necessary'])
+                    stat[f'general_marks_author_{tag}_as_required'] += sum(
+                        labels[m] == tag for m in g['necessary'])
+                    stat[f'direct_marks_author_{tag}_as_required'] += sum(
+                        labels[m] == tag for m in d['necessary'])
+                    if demoted is not None:
+                        stat[f'direct_added_author_{tag}_removed_by_demotion'] += sum(
+                            labels[m] == tag for m in direct_adds - demoted)
+                        stat[f'direct_visible_author_{tag}_removed_by_demotion'] += sum(
+                            labels[m] == tag for m in d['visible'] - demoted)
             stat['same_uses_different_exposure'] += g['uses']==d['uses'] and g['visible']!=d['visible']
             for arm, compiled in zip(arms,(g,d),strict=True):
                 visible = compiled['visible']
@@ -103,7 +145,7 @@ def measure(pin, statuses, ready, gold):
                 if uid not in gold:
                     continue
                 for tag in 'ABC':
-                    stat[f'{arm}/visible_author_{tag}'] += sum(source_labels[mid]==tag for mid in visible)
+                    stat[f'{arm}/visible_author_{tag}'] += sum(labels[mid] == tag for mid in visible)
     return {scope:{**stats,'source_groups_with_terminal_pairs':len(groups[scope])}
             for scope,stats in all_stats.items()}
 
@@ -121,7 +163,7 @@ def main():
         'registered_study':sha(pin),
         'snapshot_complete':len(ready)==432,
         'new_model_requests_for_this_audit':0,
-        'outcome':'compiled writer requests only, before writer and raw native grader',
+        'outcome':'compiler exposure only, no claim about writer behavior',
         'domains':measure(pin,statuses,ready,gold),
     }
     print(json.dumps(result,indent=2,sort_keys=True))
