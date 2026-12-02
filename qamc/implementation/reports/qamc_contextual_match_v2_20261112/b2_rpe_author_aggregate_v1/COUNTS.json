@@ -1,0 +1,406 @@
+{
+  "actor_binding": {
+    "general_current_physical": 149,
+    "rp_legacy_physical_other_epoch": 135,
+    "rp_saved_answer_no_matching_original_actor_in_this_index": 14
+  },
+  "assigned": 151,
+  "author_code_sha256": {
+    "aggregate": "ad3cb7861a6b288cba688d4b04fb353d74ca7a0b9b2ac6df477593c79ed34542",
+    "parser": "08d6f553b52b4173c349c89a837a088f144d1691790c699a624b7de3746ea660"
+  },
+  "boolean_field_diagnostics": {
+    "GENERAL_ONE": {
+      "boolean_full_match": 149
+    },
+    "RPR_PAPER_FULL": {
+      "boolean_full_match": 149
+    }
+  },
+  "common": {
+    "groups": 35,
+    "positions": 807,
+    "tasks": 149
+  },
+  "excluded_from_published_common": {
+    "DIRECT/FAILED_DELIVERY_UNKNOWN": 1,
+    "GENERAL_ONE/KNOWN_LENGTH_FAILURE": 1
+  },
+  "literal_author_extraction": {
+    "GENERAL_ONE": {
+      "author_parse_ok": 149
+    },
+    "RPR_PAPER_FULL": {
+      "author_parse_ok": 149
+    }
+  },
+  "new_calls": 0,
+  "project_detailed_matched_positions": {
+    "GENERAL_ONE": 621,
+    "RPR_PAPER_FULL": 528
+  },
+  "tables": {
+    "B_only": {
+      "assigned_common": 23,
+      "methods": {
+        "GENERAL_ONE": {
+          "author_summary": {
+            "avg_scores": {
+              "FM": 0.17391304347826086,
+              "Judge": 2.5217391304347827,
+              "OPB": 0.30434782608695654,
+              "RII": 1.0869565217391304,
+              "UPB": 0.30434782608695654,
+              "VG": 3.0869565217391304
+            },
+            "full_match_acc": 0.43478260869565216,
+            "full_match_cnt": 10,
+            "nm_ratio": 0.8467153284671532,
+            "nm_sum_m": 137,
+            "nm_sum_n": 116,
+            "total": 23
+          },
+          "component_counts": {
+            "FM": 23,
+            "Judge": 23,
+            "OPB": 23,
+            "RII": 23,
+            "UPB": 23,
+            "VG": 23
+          },
+          "component_sums": {
+            "FM": 4,
+            "Judge": 58,
+            "OPB": 7,
+            "RII": 25,
+            "UPB": 7,
+            "VG": 71
+          },
+          "unscored_Judge": {}
+        },
+        "RPR_PAPER_FULL": {
+          "author_summary": {
+            "avg_scores": {
+              "FM": 0.391304347826087,
+              "Judge": 1.619047619047619,
+              "OPB": 0.5652173913043478,
+              "RII": 1.608695652173913,
+              "UPB": 0.0,
+              "VG": 0.391304347826087
+            },
+            "full_match_acc": 0.30434782608695654,
+            "full_match_cnt": 7,
+            "nm_ratio": 0.7445255474452555,
+            "nm_sum_m": 137,
+            "nm_sum_n": 102,
+            "total": 23
+          },
+          "component_counts": {
+            "FM": 23,
+            "Judge": 21,
+            "OPB": 23,
+            "RII": 23,
+            "UPB": 23,
+            "VG": 23
+          },
+          "component_sums": {
+            "FM": 9,
+            "Judge": 34,
+            "OPB": 13,
+            "RII": 37,
+            "UPB": 0,
+            "VG": 9
+          },
+          "unscored_Judge": {
+            "absent": 2
+          }
+        }
+      },
+      "paired_Judge": {
+        "both_missing": 0,
+        "both_numeric": 21,
+        "go_higher": 13,
+        "go_lower": 4,
+        "sums": {
+          "GENERAL_ONE": 52,
+          "RPR_PAPER_FULL": 34
+        },
+        "tie": 4
+      },
+      "positions": 137
+    },
+    "all": {
+      "assigned_common": 149,
+      "methods": {
+        "GENERAL_ONE": {
+          "author_summary": {
+            "avg_scores": {
+              "FM": 0.7046979865771812,
+              "Judge": 2.5833333333333335,
+              "OPB": 0.6308724832214765,
+              "RII": 1.5570469798657718,
+              "UPB": 0.3221476510067114,
+              "VG": 3.033557046979866
+            },
+            "full_match_acc": 0.3959731543624161,
+            "full_match_cnt": 59,
+            "nm_ratio": 0.7695167286245354,
+            "nm_sum_m": 807,
+            "nm_sum_n": 621,
+            "total": 149
+          },
+          "component_counts": {
+            "FM": 149,
+            "Judge": 132,
+            "OPB": 149,
+            "RII": 149,
+            "UPB": 149,
+            "VG": 149
+          },
+          "component_sums": {
+            "FM": 105,
+            "Judge": 341,
+            "OPB": 94,
+            "RII": 232,
+            "UPB": 48,
+            "VG": 452
+          },
+          "unscored_Judge": {
+            "absent": 17
+          }
+        },
+        "RPR_PAPER_FULL": {
+          "author_summary": {
+            "avg_scores": {
+              "FM": 0.6912751677852349,
+              "Judge": 2.188976377952756,
+              "OPB": 1.0067114093959733,
+              "RII": 2.053691275167785,
+              "UPB": 0.2348993288590604,
+              "VG": 0.9194630872483222
+            },
+            "full_match_acc": 0.19463087248322147,
+            "full_match_cnt": 29,
+            "nm_ratio": 0.654275092936803,
+            "nm_sum_m": 807,
+            "nm_sum_n": 528,
+            "total": 149
+          },
+          "component_counts": {
+            "FM": 149,
+            "Judge": 127,
+            "OPB": 149,
+            "RII": 149,
+            "UPB": 149,
+            "VG": 149
+          },
+          "component_sums": {
+            "FM": 103,
+            "Judge": 278,
+            "OPB": 150,
+            "RII": 306,
+            "UPB": 35,
+            "VG": 137
+          },
+          "unscored_Judge": {
+            "absent": 22
+          }
+        }
+      },
+      "paired_Judge": {
+        "both_missing": 2,
+        "both_numeric": 112,
+        "go_higher": 58,
+        "go_lower": 20,
+        "sums": {
+          "GENERAL_ONE": 290,
+          "RPR_PAPER_FULL": 232
+        },
+        "tie": 34
+      },
+      "positions": 807
+    },
+    "all_A": {
+      "assigned_common": 60,
+      "methods": {
+        "GENERAL_ONE": {
+          "author_summary": {
+            "avg_scores": {
+              "FM": 0.31666666666666665,
+              "Judge": 2.326530612244898,
+              "OPB": 0.35,
+              "RII": 1.2666666666666666,
+              "UPB": 0.0,
+              "VG": 2.8666666666666667
+            },
+            "full_match_acc": 0.5666666666666667,
+            "full_match_cnt": 34,
+            "nm_ratio": 0.7781954887218046,
+            "nm_sum_m": 266,
+            "nm_sum_n": 207,
+            "total": 60
+          },
+          "component_counts": {
+            "FM": 60,
+            "Judge": 49,
+            "OPB": 60,
+            "RII": 60,
+            "UPB": 60,
+            "VG": 60
+          },
+          "component_sums": {
+            "FM": 19,
+            "Judge": 114,
+            "OPB": 21,
+            "RII": 76,
+            "UPB": 0,
+            "VG": 172
+          },
+          "unscored_Judge": {
+            "absent": 11
+          }
+        },
+        "RPR_PAPER_FULL": {
+          "author_summary": {
+            "avg_scores": {
+              "FM": 0.6833333333333333,
+              "Judge": 2.3529411764705883,
+              "OPB": 1.1833333333333333,
+              "RII": 2.25,
+              "UPB": 0.0,
+              "VG": 0.9333333333333333
+            },
+            "full_match_acc": 0.21666666666666667,
+            "full_match_cnt": 13,
+            "nm_ratio": 0.5639097744360902,
+            "nm_sum_m": 266,
+            "nm_sum_n": 150,
+            "total": 60
+          },
+          "component_counts": {
+            "FM": 60,
+            "Judge": 51,
+            "OPB": 60,
+            "RII": 60,
+            "UPB": 60,
+            "VG": 60
+          },
+          "component_sums": {
+            "FM": 41,
+            "Judge": 120,
+            "OPB": 71,
+            "RII": 135,
+            "UPB": 0,
+            "VG": 56
+          },
+          "unscored_Judge": {
+            "absent": 9
+          }
+        }
+      },
+      "paired_Judge": {
+        "both_missing": 1,
+        "both_numeric": 41,
+        "go_higher": 15,
+        "go_lower": 13,
+        "sums": {
+          "GENERAL_ONE": 95,
+          "RPR_PAPER_FULL": 89
+        },
+        "tie": 13
+      },
+      "positions": 266
+    },
+    "contains_C": {
+      "assigned_common": 66,
+      "methods": {
+        "GENERAL_ONE": {
+          "author_summary": {
+            "avg_scores": {
+              "FM": 1.2424242424242424,
+              "Judge": 2.816666666666667,
+              "OPB": 1.0,
+              "RII": 1.9848484848484849,
+              "UPB": 0.6212121212121212,
+              "VG": 3.1666666666666665
+            },
+            "full_match_acc": 0.22727272727272727,
+            "full_match_cnt": 15,
+            "nm_ratio": 0.7376237623762376,
+            "nm_sum_m": 404,
+            "nm_sum_n": 298,
+            "total": 66
+          },
+          "component_counts": {
+            "FM": 66,
+            "Judge": 60,
+            "OPB": 66,
+            "RII": 66,
+            "UPB": 66,
+            "VG": 66
+          },
+          "component_sums": {
+            "FM": 82,
+            "Judge": 169,
+            "OPB": 66,
+            "RII": 131,
+            "UPB": 41,
+            "VG": 209
+          },
+          "unscored_Judge": {
+            "absent": 6
+          }
+        },
+        "RPR_PAPER_FULL": {
+          "author_summary": {
+            "avg_scores": {
+              "FM": 0.803030303030303,
+              "Judge": 2.2545454545454544,
+              "OPB": 1.0,
+              "RII": 2.0303030303030303,
+              "UPB": 0.5303030303030303,
+              "VG": 1.0909090909090908
+            },
+            "full_match_acc": 0.13636363636363635,
+            "full_match_cnt": 9,
+            "nm_ratio": 0.6831683168316832,
+            "nm_sum_m": 404,
+            "nm_sum_n": 276,
+            "total": 66
+          },
+          "component_counts": {
+            "FM": 66,
+            "Judge": 55,
+            "OPB": 66,
+            "RII": 66,
+            "UPB": 66,
+            "VG": 66
+          },
+          "component_sums": {
+            "FM": 53,
+            "Judge": 124,
+            "OPB": 66,
+            "RII": 134,
+            "UPB": 35,
+            "VG": 72
+          },
+          "unscored_Judge": {
+            "absent": 11
+          }
+        }
+      },
+      "paired_Judge": {
+        "both_missing": 1,
+        "both_numeric": 50,
+        "go_higher": 30,
+        "go_lower": 3,
+        "sums": {
+          "GENERAL_ONE": 143,
+          "RPR_PAPER_FULL": 109
+        },
+        "tie": 17
+      },
+      "positions": 404
+    }
+  }
+}

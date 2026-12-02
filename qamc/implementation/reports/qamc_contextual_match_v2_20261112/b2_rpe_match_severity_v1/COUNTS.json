@@ -1,0 +1,120 @@
+{
+  "diagnostics": {
+    "all": {
+      "go_higher_VG": 107,
+      "matched_positions_delta": 55,
+      "severity_delta": 58,
+      "tasks": 112
+    },
+    "same_match_higher_severity": {
+      "go_higher_VG": 34,
+      "matched_positions_delta": 0,
+      "severity_delta": 50,
+      "tasks": 34
+    },
+    "target_11": {
+      "go_higher_VG": 11,
+      "matched_positions_delta": 18,
+      "severity_delta": 11,
+      "tasks": 11
+    }
+  },
+  "distinct_selected_groups": 4,
+  "new_calls": 0,
+  "preference_order": "unrepresented group, then ascending SHA-256 of UTF-8 UID",
+  "selected": [
+    {
+      "eligible": 3,
+      "match": [
+        5,
+        3
+      ],
+      "positions": 5,
+      "purpose": "target",
+      "severity": [
+        3,
+        2
+      ],
+      "stratum": "all_A",
+      "stratum_filter": "all_A"
+    },
+    {
+      "eligible": 3,
+      "match": [
+        5,
+        2
+      ],
+      "positions": 5,
+      "purpose": "target",
+      "severity": [
+        3,
+        2
+      ],
+      "stratum": "B_only",
+      "stratum_filter": "B_only"
+    },
+    {
+      "eligible": 5,
+      "match": [
+        7,
+        5
+      ],
+      "positions": 7,
+      "purpose": "target",
+      "severity": [
+        3,
+        2
+      ],
+      "stratum": "contains_C",
+      "stratum_filter": "contains_C"
+    },
+    {
+      "eligible": 0,
+      "purpose": "reverse",
+      "stratum_filter": null
+    },
+    {
+      "eligible": 15,
+      "match": [
+        6,
+        4
+      ],
+      "positions": 6,
+      "purpose": "both_better",
+      "severity": [
+        0,
+        3
+      ],
+      "stratum": "contains_C",
+      "stratum_filter": null
+    }
+  ],
+  "signed_match_severity_counts": {
+    "B_only": {
+      "-1,1": 3,
+      "0,-1": 2,
+      "0,0": 2,
+      "0,1": 7,
+      "1,-1": 2,
+      "1,0": 2,
+      "1,1": 3
+    },
+    "all_A": {
+      "-1,0": 1,
+      "0,-1": 3,
+      "0,0": 3,
+      "0,1": 12,
+      "1,-1": 10,
+      "1,0": 9,
+      "1,1": 3
+    },
+    "contains_C": {
+      "-1,1": 10,
+      "0,0": 9,
+      "0,1": 15,
+      "1,-1": 3,
+      "1,0": 8,
+      "1,1": 5
+    }
+  }
+}
