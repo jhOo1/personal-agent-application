@@ -23,6 +23,7 @@ The manuscript keeps the three benchmarks on separate scoring protocols. Its tab
 | Pre-generation writer selection | [Matched selectors and all three benchmarks](../implementation/reports/qamc_contextual_match_v2_20261112/b2_writer_depth_selection_v1/READOUT.md) · [Retrospective two-writer limits](../implementation/reports/qamc_contextual_match_v2_20261112/b2_writer_depth_selection_v1/ENDPOINT_LIMITS.md) |
 | Common open-history writer on 216 assigned tasks | [Both grading templates on the original 144 tasks](../implementation/reports/qamc_contextual_match_v2_20261112/b2_open_writer_contract_v1/OPEN_LEAGUE.md) · [Cross-benchmark outcomes and paired resampling](../implementation/reports/qamc_contextual_match_v2_20261112/b2_open_writer_contract_v1/READOUT.md) |
 | Candidate versus reconstructed RP, static activation and internal specialist on the same RPEval tasks | [Author strata, source-group sensitivity and remaining loss](../implementation/reports/qamc_contextual_match_v2_20261112/b2_packet_state_policy_v1/OPPONENT_STRATA.md) |
+| How many complete letters satisfy all three rubric criteria? | [Common and maximum-pair counts with missing-outcome bounds](../implementation/reports/qamc_contextual_match_v2_20261112/b2_packet_state_policy_v1/LETTER_JOINT.json) · [Recompute from the restored archive](../implementation/reports/qamc_contextual_match_v2_20261112/b2_packet_state_policy_v1/letter_joint.py) |
 | Strong Gate writer on unchanged QAMC evidence | [Both writer directions, full-assignment bounds and six masked cases](../implementation/reports/qamc_contextual_match_v2_20261112/b2_letter_reverse_transfer_v1/READOUT.md) |
 | Selective withdrawal of plans permitting unfinished formal letters | [216-task trigger coverage, same-input repeat and case audit](../implementation/reports/qamc_contextual_match_v2_20261112/b2_draft_placeholder_plan_v1/READOUT.md) |
 | Recipient-specific reply requests in formal letters | [Five edited deliveries, matched controls and missing-score bounds](../implementation/reports/qamc_contextual_match_v2_20261112/b2_recipient_reply_v1/READOUT.md) |
@@ -80,7 +81,7 @@ build_dir="$(mktemp -d)"
 acl_rev=d5adc823ff0f80f98c80405ca0ab66c68e684409
 cp paper.tex references.bib "$build_dir/"
 mkdir -p "$build_dir/figures"
-cp figures/rpe_strata.pdf "$build_dir/figures/"
+cp figures/rpe_strata.pdf figures/writer_paths.pdf "$build_dir/figures/"
 for asset in acl.sty acl_natbib.bst; do
   curl -fsSL "https://raw.githubusercontent.com/acl-org/acl-style-files/$acl_rev/$asset" \
     -o "$build_dir/$asset"

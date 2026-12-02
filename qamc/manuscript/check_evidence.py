@@ -1313,6 +1313,15 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
             a["COMMON_WRITER"]["observed_sum"], a["COMMON_WRITER"]["assigned"]),
         "even its best-case total was {}/155".format(transfer["completeness"]["arms"]["GATE_WRITER"]["full_range"][1]),
     ])
+    letters = json.loads((root / "b2_packet_state_policy_v1/LETTER_JOINT.json").read_text())
+    compared = letters["comparisons"]
+    order = ["PAPER_SELECTIVITY", "DES2GEN_FULL", "MEMADAPTER_FULL", "RPR_PAPER_FULL", "STRONG_GATE"]
+    cells = [compared[name]["common"]["paired_outcomes"] for name in order]
+    checks.extend([
+        "QAMC passed {}, Selectivity {}, Des2Gen {}, MemAdapter {}, reconstructed RP {} and the internal Strong Gate {}".format(
+            cells[0]["both"] + cells[0]["candidate_only"], *(c["both"] + c["reference_only"] for c in cells)),
+        "Across all {} assignments, QAMC passed {}".format(letters["assigned"], letters["candidate_31"]["pass"]),
+    ])
     for claim in checks:
         require(claim in paper, True, "matched severity or independent admission: " + claim)
     return 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
