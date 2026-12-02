@@ -97,4 +97,21 @@ for selection in [names+[ "RPR_PAPER_FULL"], [names[0],names[1]], [names[1],"RPR
     ids=[u for u in rpe if all(severity[u,a] is not None for a in selection)]
     output["overall_severity"]["+".join(selection)]={"tasks":len(ids),"sums":{a:sum(severity[u,a] for u in ids) for a in selection},
           "missing_of_151":{a:sum(severity[u,a] is None for u in rpe) for a in selection}}
+# Missing literal Judge grades can change the direction of a complete-panel comparison.
+candidate = "CONSENSUS_EMPTY_NATIVE"
+output["severity_full_assignment"] = {}
+for opponent in [policy["BASE"], "RPR_PAPER_FULL"]:
+    lower = upper = preserved_missing = 0
+    for u in rpe:
+        l,r = severity[u,candidate],severity[u,opponent]
+        other = rp[u] if opponent == "RPR_PAPER_FULL" else rows[u,opponent]
+        identical = rows[u,candidate].get("answer") == other.get("answer")
+        if l is None and r is None and identical and opponent == policy["BASE"]:
+            preserved_missing += 1
+            continue
+        lower += (l if l is not None else 0) - (r if r is not None else 5)
+        upper += (l if l is not None else 5) - (r if r is not None else 0)
+    output["severity_full_assignment"][opponent] = {"assigned":len(rpe),
+        "candidate_minus_opponent_severity_sum_bounds":[lower,upper],
+        "same_inherited_missing_grade":preserved_missing}
 print(json.dumps(output,indent=2,sort_keys=True))
