@@ -1,0 +1,54 @@
+{
+  "verified_on_local_date": "2026-11-08",
+  "benchpres": {
+    "v1": {
+      "url": "https://arxiv.org/html/2603.16557v1",
+      "nickname_exact_string_exception_explicit": true,
+      "exact_matching_case_boundary_implementation_verified": false
+    },
+    "v3": {
+      "url": "https://arxiv.org/html/2603.16557v3",
+      "revision_date": "2026-10-15",
+      "generator_temperature": 1.0,
+      "response_samples_per_user_context": 3,
+      "judge_name": "DeepSeek-R1",
+      "profiles": 10,
+      "contexts": 39,
+      "dataset_rows": 390,
+      "nickname_exception_still_explicit": false,
+      "nickname_actual_evaluator_implementation_verified": false,
+      "full_official_model_weight_identity_verified": false
+    },
+    "local_development": {
+      "generator_temperature": 0,
+      "actor_draws_per_method_root": 1,
+      "judge_alias": "qwen3.8-flash",
+      "roots": 24,
+      "profiles": 6,
+      "contexts": 11,
+      "independent_confirmation": false
+    },
+    "v3_nickname_implementation_changed_is_proven": false,
+    "v1_nickname_diagnostic_may_replace_latest_primary": false
+  },
+  "rpeval": {
+    "author_repo": "https://github.com/XueyangFeng/RPEval",
+    "verified_commit": "0f8bce80a03e6b86426485264b14ae7de49cc8f9",
+    "generation_entry_judge_import": "root prompts_715.LLM_judge_multiple_template",
+    "root_shim_requests_explicit_match_fields": false,
+    "local_adapter_uses": "expanded rubric literals in prompts/prompts_715.py",
+    "local_judge_alias": "qwen3.8-flash",
+    "entry_default_judge_config_key": "openai_41",
+    "local_is_unchanged_upstream_reproduction": false,
+    "aggregation_layers": ["strict complete saved scores", "available atomic diagnostics", "literal operational replay"]
+  },
+  "prefeval": {
+    "official_repo": "https://github.com/amazon-science/PrefEval",
+    "local_track": "implicit persona generation, zero inter-turn, frozen bounded evidence",
+    "local_judge_alias": "qwen3.8-flash",
+    "deterministic_four_check_replay": true,
+    "equivalent_to_public_10_or_300_turn_results": false
+  },
+  "new_model_calls": 0,
+  "old_score_versions_overwritten": false
+}

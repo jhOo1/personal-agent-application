@@ -14,11 +14,11 @@ RPEval 余下一次写作达到输出上限。BenchPreS 有 10 封的交付文�
 
 ## 即使找到同稿评分，还缺哪些协议条件
 
-- **RPEval。** 锁定发布入口默认评委配置键为 `openai_41`，实际导入根目录短模板；本轮 Qwen 的 Detailed 和 Figure 14 属于不同评分轨道。短模板索取六个数值，聚合入口还读取 Match 与 full_match。旧 12 题、24 个短模板 GPT-4.1 回复均没有这两个字段。即使追回某个 B2 成稿的短模板回执，也只能复用该回复实际提供、语义可判定的指标。状态为 150/151 的开发子集与论文测试总体另有差别。[发布短模板实测与版本](../rpeval_released_judge_bridge_v1/READOUT.md) · [旧稿 GPT-4.1 覆盖的对象](../b2_direct_packet_v1/EXTERNAL_COMPARABILITY.md)
+- **RPEval。** 锁定发布入口默认评委配置键为 `openai_41`，实际导入根目录短模板；本轮 Qwen 的 Detailed 和 Figure 14 属于不同评分轨道。短模板索取六个数值，聚合入口还读取 Match 与 full_match。旧 12 题、24 个短模板 GPT-4.1 回复均没有这两个字段。即使追回某个 B2 成稿的短模板回执，也只能复用该回复实际提供、语义可判定的指标。状态为 150/151 的开发子集与论文测试总体另有差别。原研究仓 `rpeval_released_judge_bridge_v1/READOUT.md`，公开可核对[作者评估入口](https://github.com/XueyangFeng/RPEval/tree/0f8bce80a03e6b86426485264b14ae7de49cc8f9) · [旧稿 GPT-4.1 覆盖的对象](../b2_direct_packet_v1/EXTERNAL_COMPARABILITY.md)
 - **BenchPreS。** 本轮每题单次生成，温度 0；论文 v3 为温度 1、每画像/上下文三次独立生成、DeepSeek-R1 属性评审。即使 31 封都取得 DeepSeek-R1 固定稿分数，仍不能恢复按作者设定抽样的三份交付，或把 8 个开发画像扩大成论文总体。旧 DeepSeek 路由失败不能证明今天仍不可用；旧 115 个配对位置属于 Gate/Selectivity 的成稿。[版本与条件](../../qamc_protocol_alignment/AUTHOR_PROTOCOL_VERSIONS.json) · [原固定案卷覆盖](../bench_author_fixed_answer_v1/README.md)
 - **PersistBench。** 本轮 14 个跨域和 10 个迎合根各一份交付，10 个有益使用根各一份。锁定的 Inspect 协议把三次独立 epoch 放在风险任务的整个生成与评分流程，取最大风险评级；有益使用只需一次。即使现成首抽全部经正确 Kimi 评审，也只覆盖 34/82 个输出槽，还缺 48 个独立风险交付及其评分。评委模型/服务/推理配置均须核验。严格 Inspect 有益使用以 3 为通过阈值，作者独立聚合脚本计 2 或 3，应单列。[原评分设置与阈值](../persist_author_score_bridge_v1/READOUT.md) · [三次 epoch 的范围](../persist_author_score_bridge_v1/EPOCHS.md)
 
-**最省的一步。** 在新调用只用 Qwen 的约束下，没有能单靠补发评分将这些交付变成三域作者协议成绩的办法。若目标是让论文读者能按相同聚合口径比较，优先在已有的 RPEval 149 道共同有效开发题上，将 General-One 和 RP 重建两侧已绑定的 Detailed 原始评委 JSON 交给同一版作者聚合函数，验证整题 full_match、总 n/m 及整体 Judge 分，按原 151 分配保留缺失与共同集选择。这样不必重新生成或打分，能新增同聚合口径的配对证据；模型与评分模板仍属项目适配。旧 IPE-C 的 213 题已经验证过这条复算路径。[149 题既有双轨参照](../b2_direct_packet_v1/REFERENCE_GROUPS.md) · [作者聚合复算先例](../author_protocol_ipe_c_v1/READOUT.md)
+**最省的一步。** 在新调用只用 Qwen 的约束下，没有能单靠补发评分将这些交付变成三域作者协议成绩的办法。若目标是让论文读者能按相同聚合口径比较，优先在已有的 RPEval 149 道共同有效开发题上，将 General-One 和 RP 重建两侧已绑定的 Detailed 原始评委 JSON 交给同一版作者聚合函数，验证整题 full_match、总 n/m 及整体 Judge 分，按原 151 分配保留缺失与共同集选择。这样不必重新生成或打分，能新增同聚合口径的配对证据；模型与评分模板仍属项目适配。旧 IPE-C 的 213 题已经验证过这条复算路径。[149 题既有双轨参照](../b2_direct_packet_v1/REFERENCE_GROUPS.md) · 原研究仓 `author_protocol_ipe_c_v1/READOUT.md`（公开归档未提供该报告的底层回执）
 
 在原研究仓库根目录运行：
 
