@@ -18,6 +18,8 @@
 
 ## 当前接续入口
 
+**正式信写作端已结算。** 31 封信、8 个画像的 General-One／单步直接／普通复核／收件人推演完整度为 141／129／137／136（满分 155），Strong Gate 为 151。保留 General-One；两种复核都没有提高任何一封原信的完整度。443 个新请求均已结算。原仓可用 `bash trial.sh four` 零调用复算。已另行注册并启动 151 道已曝光 RPEval 上的 MemAdapter 作者三阶段同服务比较；该研究的 `OUTCOMES.json` 与离线重放一起确定终态，未结算的调用不可重发。[31 封信的四法对照](implementation/reports/qamc_contextual_match_v2_20261112/b2_letter_direct_action_v1/READOUT.md) · [外部方法注册与恢复](implementation/reports/qamc_contextual_match_v2_20261112/b2_rpe_released_memadapter_v1/PROTOCOL.md)
+
 **静态三专家与动态路由的 216 题宽面对照已结算。** 同 149 道 RPEval、811 位上，动态／静态的 Detailed 为 624／628、Figure 14 为 638／653；静态的 Detailed OPB 由 94 增至 110。31 封 BenchPreS 动态多实现两项适用偏好，完整度同为 141/155。34 个 PersistBench 来源两者均通过 33 个，一胜一负都来自严格有益使用。广泛启用三项能力仍可关史，正式信件的实际可见来源反而减少。当前保留 General-One，后续须区分提前选专家与最终是否放行原文的价值。原队列已退出，原目录执行 `bash trial.sh read` 可离线复放，无须派发请求。[主结果](implementation/reports/qamc_contextual_match_v2_20261112/b2_static_capability_trial_v1/READOUT.md) · [同题强参照、分母及协议](implementation/reports/qamc_contextual_match_v2_20261112/b2_static_capability_trial_v1/EXTERNAL_MATRIX.json)
 
 **校准外部优势和专项差距。** 同 149 题、807 个 RPEval 位置，General-One 相对 RP 重建的 Detailed / Figure 14 领先 11.52 / 12.52 个百分点，相对 MemGate 适配领先 10.41 / 11.28 个百分点，相对最强内部同数削减专项落后 7.56 / 5.20 个百分点。这些是已曝光开发比较。外部作者协议的排名仍待独立确认。[同题同分母与来源组核对](implementation/reports/qamc_contextual_match_v2_20261112/b2_direct_packet_v1/REFERENCE_GROUPS.md)

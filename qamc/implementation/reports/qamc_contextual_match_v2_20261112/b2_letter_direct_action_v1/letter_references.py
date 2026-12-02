@@ -60,6 +60,25 @@ def paired_completeness(baseline, cells, uids, arm, opponent):
             "retained_perfect": sum(cells[u, arm]["completeness"] == 5 for u in protected)}
 
 
+def joint_success(cell):
+    return (cell["realized"] == cell["applicable"] and cell["misapplied"] == 0
+            and cell["completeness"] == 5)
+
+
+def delivery_changes(cells, uids, arm, opponent):
+    # One vote per whole letter. A mixed change has improvements and regressions.
+    outcomes = Counter()
+    for uid in uids:
+        left, right = cells[uid, arm], cells[uid, opponent]
+        deltas = (left["realized"] - right["realized"], right["misapplied"] - left["misapplied"],
+                  left["completeness"] - right["completeness"])
+        up, down = any(v > 0 for v in deltas), any(v < 0 for v in deltas)
+        category = {(False, False): "same", (True, False): "improved", (False, True): "regressed",
+                    (True, True): "mixed"}[up, down]
+        outcomes[category] += 1
+    return dict(outcomes)
+
+
 def reference_table(baseline, cells, arms, name, archive):
     included = []
     for uid in baseline:
@@ -79,7 +98,8 @@ def reference_table(baseline, cells, arms, name, archive):
     paired = {arm: paired_completeness(baseline, cells, included, arm, name) for arm in arms}
     return {"assigned": len(baseline), "reference_available": sum(archive.get((u, name)) is not None for u in baseline),
             "common": len(included), "common_profiles": len({baseline[u]["group"] for u in included}),
-            "totals": totals, "completeness_vs_reference": paired}
+            "totals": totals, "completeness_vs_reference": paired,
+            "all_three_perfect": {arm: sum(joint_success(cells[u, arm]) for u in included) for arm in all_arms}}
 
 
 def costs(directory, stage_counts):
@@ -108,11 +128,15 @@ def main():
     tables = {ref: reference_table(baseline, cells, by_arm, ref, archive) for ref in REFERENCES}
     actual_cost = costs(study.RUN, study.READ(study.SETTLED)["stage_counts"])
     if phase == "four":
-        actual_cost.update(costs(study.review.RUN, study.READ(study.review.SETTLED)["stage_counts"]))
+        review_cost = costs(study.review.RUN, study.READ(study.review.SETTLED)["stage_counts"])
+        actual_cost = {"direct_writing": actual_cost, "paired_revision": review_cost}
     common = [u for u in baseline if all(cells[u, arm] is not None for arm in by_arm)]
     paired = {arm + "_vs_" + opponent: paired_completeness(baseline, cells, common, arm, opponent)
               for i, arm in enumerate(by_arm) for opponent in list(by_arm)[:i]}
+    changes = {arm + "_vs_" + opponent: delivery_changes(cells, common, arm, opponent)
+               for i, arm in enumerate(by_arm) for opponent in list(by_arm)[:i]}
     print(json.dumps({"phase": phase, "references": tables, "common_study_letters": len(common),
+                      "whole_letter_tradeoffs": changes,
                       "within_study_completeness": paired, "new_physical_cost": actual_cost},
                      indent=2, sort_keys=True))
 

@@ -1107,7 +1107,24 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
             True, "static letter preferences and completeness")
     require(static_pair("PersistBench","FR1","primary") == (33,33) and "Both policies passed 33/34" in paper,
             True, "static PersistBench first draws")
-    return 152 + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    letters = json.loads((root / "b2_letter_direct_action_v1/FOUR_REFERENCES.json").read_text())
+    arm_order = ("GENERAL_ONE", "DIRECT", "ORDINARY", "RECIPIENT")
+    letter_table = letters["references"]["STRONG_GATE"]
+    def letter_series(metric):
+        v = [letter_table["totals"][a][metric] for a in arm_order]
+        return f"{v[0]}, {v[1]}, {v[2]} and {v[3]}"
+    for field, fragment in (("completeness", "of 155 completeness points"), ("realized", "of 50"),
+                            ("misapplied", "of 105")):
+        require(letter_series(field) + " " + fragment in paper and letter_table["common"] == 31,
+                True, "four letter policies " + field)
+    comparisons = letters["within_study_completeness"]
+    require(all(comparisons[a + "_vs_GENERAL_ONE"]["letters"]["better"] == 0 and
+                comparisons[a + "_vs_GENERAL_ONE"]["retained_perfect"] == 17 and
+                comparisons[a + "_vs_GENERAL_ONE"]["opponent_perfect"] == 20
+                for a in ("ORDINARY", "RECIPIENT")) and
+            "Both preserved 17 of the 20 previously perfect letters." in paper,
+            True, "ordinary and recipient perfect letters")
+    return 156 + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":

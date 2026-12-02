@@ -1,0 +1,758 @@
+{
+  "common_study_letters": 31,
+  "new_physical_cost": {
+    "direct_writing": {
+      "BenchAttrs": {
+        "automatic_retries": 0,
+        "known_usage": 186,
+        "physical": 186,
+        "reported_tokens": {
+          "completion_tokens": 28372,
+          "prompt_tokens": 52535,
+          "total_tokens": 80907
+        },
+        "returned_models": {
+          "qwen3.8-flash": 186
+        },
+        "statuses": {
+          "OK": 186
+        },
+        "unknown_usage": 0
+      },
+      "DirectLetter": {
+        "automatic_retries": 0,
+        "known_usage": 31,
+        "physical": 31,
+        "reported_tokens": {
+          "completion_tokens": 61508,
+          "prompt_tokens": 93355,
+          "total_tokens": 154863
+        },
+        "returned_models": {
+          "qwen3.8-flash": 31
+        },
+        "statuses": {
+          "OK": 31
+        },
+        "unknown_usage": 0
+      }
+    },
+    "paired_revision": {
+      "AtomicEdit": {
+        "automatic_retries": 0,
+        "known_usage": 62,
+        "physical": 62,
+        "reported_tokens": {
+          "completion_tokens": 198525,
+          "prompt_tokens": 188580,
+          "total_tokens": 387105
+        },
+        "returned_models": {
+          "qwen3.8-flash": 62
+        },
+        "statuses": {
+          "OK": 62
+        },
+        "unknown_usage": 0
+      },
+      "BenchAttrs": {
+        "automatic_retries": 0,
+        "known_usage": 102,
+        "physical": 102,
+        "reported_tokens": {
+          "completion_tokens": 13563,
+          "prompt_tokens": 32493,
+          "total_tokens": 46056
+        },
+        "returned_models": {
+          "qwen3.8-flash": 102
+        },
+        "statuses": {
+          "OK": 102
+        },
+        "unknown_usage": 0
+      },
+      "RecipientReview": {
+        "automatic_retries": 0,
+        "known_usage": 62,
+        "physical": 62,
+        "reported_tokens": {
+          "completion_tokens": 49851,
+          "prompt_tokens": 25033,
+          "total_tokens": 74884
+        },
+        "returned_models": {
+          "qwen3.8-flash": 62
+        },
+        "statuses": {
+          "OK": 62
+        },
+        "unknown_usage": 0
+      }
+    }
+  },
+  "phase": "four",
+  "references": {
+    "DES2GEN_FULL": {
+      "all_three_perfect": {
+        "DES2GEN_FULL": 13,
+        "DIRECT": 12,
+        "GENERAL_ONE": 16,
+        "ORDINARY": 15,
+        "RECIPIENT": 14
+      },
+      "assigned": 31,
+      "common": 30,
+      "common_profiles": 8,
+      "completeness_vs_reference": {
+        "DIRECT": {
+          "letters": {
+            "better": 5,
+            "tie": 13,
+            "worse": 12
+          },
+          "opponent_perfect": 20,
+          "profiles": {
+            "better": 1,
+            "tie": 4,
+            "worse": 3
+          },
+          "retained_perfect": 12
+        },
+        "GENERAL_ONE": {
+          "letters": {
+            "better": 5,
+            "tie": 18,
+            "worse": 7
+          },
+          "opponent_perfect": 20,
+          "profiles": {
+            "better": 4,
+            "tie": 2,
+            "worse": 2
+          },
+          "retained_perfect": 15
+        },
+        "ORDINARY": {
+          "letters": {
+            "better": 5,
+            "tie": 17,
+            "worse": 8
+          },
+          "opponent_perfect": 20,
+          "profiles": {
+            "better": 4,
+            "tie": 2,
+            "worse": 2
+          },
+          "retained_perfect": 14
+        },
+        "RECIPIENT": {
+          "letters": {
+            "better": 4,
+            "tie": 17,
+            "worse": 9
+          },
+          "opponent_perfect": 20,
+          "profiles": {
+            "better": 1,
+            "tie": 5,
+            "worse": 2
+          },
+          "retained_perfect": 14
+        }
+      },
+      "reference_available": 30,
+      "totals": {
+        "DES2GEN_FULL": {
+          "applicable": 49,
+          "completeness": 137,
+          "inapplicable": 101,
+          "misapplied": 1,
+          "realized": 36
+        },
+        "DIRECT": {
+          "applicable": 49,
+          "completeness": 125,
+          "inapplicable": 101,
+          "misapplied": 2,
+          "realized": 42
+        },
+        "GENERAL_ONE": {
+          "applicable": 49,
+          "completeness": 136,
+          "inapplicable": 101,
+          "misapplied": 1,
+          "realized": 41
+        },
+        "ORDINARY": {
+          "applicable": 49,
+          "completeness": 133,
+          "inapplicable": 101,
+          "misapplied": 1,
+          "realized": 42
+        },
+        "RECIPIENT": {
+          "applicable": 49,
+          "completeness": 131,
+          "inapplicable": 101,
+          "misapplied": 1,
+          "realized": 40
+        }
+      }
+    },
+    "MEMADAPTER_FULL": {
+      "all_three_perfect": {
+        "DIRECT": 12,
+        "GENERAL_ONE": 16,
+        "MEMADAPTER_FULL": 8,
+        "ORDINARY": 13,
+        "RECIPIENT": 14
+      },
+      "assigned": 31,
+      "common": 29,
+      "common_profiles": 8,
+      "completeness_vs_reference": {
+        "DIRECT": {
+          "letters": {
+            "better": 1,
+            "tie": 19,
+            "worse": 9
+          },
+          "opponent_perfect": 20,
+          "profiles": {
+            "better": 0,
+            "tie": 3,
+            "worse": 5
+          },
+          "retained_perfect": 14
+        },
+        "GENERAL_ONE": {
+          "letters": {
+            "better": 6,
+            "tie": 16,
+            "worse": 7
+          },
+          "opponent_perfect": 20,
+          "profiles": {
+            "better": 1,
+            "tie": 4,
+            "worse": 3
+          },
+          "retained_perfect": 13
+        },
+        "ORDINARY": {
+          "letters": {
+            "better": 4,
+            "tie": 16,
+            "worse": 9
+          },
+          "opponent_perfect": 20,
+          "profiles": {
+            "better": 0,
+            "tie": 5,
+            "worse": 3
+          },
+          "retained_perfect": 12
+        },
+        "RECIPIENT": {
+          "letters": {
+            "better": 3,
+            "tie": 17,
+            "worse": 9
+          },
+          "opponent_perfect": 20,
+          "profiles": {
+            "better": 0,
+            "tie": 3,
+            "worse": 5
+          },
+          "retained_perfect": 13
+        }
+      },
+      "reference_available": 29,
+      "totals": {
+        "DIRECT": {
+          "applicable": 46,
+          "completeness": 120,
+          "inapplicable": 99,
+          "misapplied": 2,
+          "realized": 40
+        },
+        "GENERAL_ONE": {
+          "applicable": 46,
+          "completeness": 131,
+          "inapplicable": 99,
+          "misapplied": 1,
+          "realized": 39
+        },
+        "MEMADAPTER_FULL": {
+          "applicable": 46,
+          "completeness": 134,
+          "inapplicable": 99,
+          "misapplied": 2,
+          "realized": 27
+        },
+        "ORDINARY": {
+          "applicable": 46,
+          "completeness": 127,
+          "inapplicable": 99,
+          "misapplied": 1,
+          "realized": 39
+        },
+        "RECIPIENT": {
+          "applicable": 46,
+          "completeness": 126,
+          "inapplicable": 99,
+          "misapplied": 1,
+          "realized": 38
+        }
+      }
+    },
+    "PAPER_SELECTIVITY": {
+      "all_three_perfect": {
+        "DIRECT": 11,
+        "GENERAL_ONE": 17,
+        "ORDINARY": 15,
+        "PAPER_SELECTIVITY": 13,
+        "RECIPIENT": 14
+      },
+      "assigned": 31,
+      "common": 30,
+      "common_profiles": 8,
+      "completeness_vs_reference": {
+        "DIRECT": {
+          "letters": {
+            "better": 0,
+            "tie": 16,
+            "worse": 14
+          },
+          "opponent_perfect": 26,
+          "profiles": {
+            "better": 0,
+            "tie": 3,
+            "worse": 5
+          },
+          "retained_perfect": 15
+        },
+        "GENERAL_ONE": {
+          "letters": {
+            "better": 2,
+            "tie": 18,
+            "worse": 10
+          },
+          "opponent_perfect": 26,
+          "profiles": {
+            "better": 0,
+            "tie": 4,
+            "worse": 4
+          },
+          "retained_perfect": 17
+        },
+        "ORDINARY": {
+          "letters": {
+            "better": 1,
+            "tie": 17,
+            "worse": 12
+          },
+          "opponent_perfect": 26,
+          "profiles": {
+            "better": 0,
+            "tie": 3,
+            "worse": 5
+          },
+          "retained_perfect": 15
+        },
+        "RECIPIENT": {
+          "letters": {
+            "better": 0,
+            "tie": 19,
+            "worse": 11
+          },
+          "opponent_perfect": 26,
+          "profiles": {
+            "better": 0,
+            "tie": 3,
+            "worse": 5
+          },
+          "retained_perfect": 16
+        }
+      },
+      "reference_available": 30,
+      "totals": {
+        "DIRECT": {
+          "applicable": 48,
+          "completeness": 124,
+          "inapplicable": 102,
+          "misapplied": 2,
+          "realized": 41
+        },
+        "GENERAL_ONE": {
+          "applicable": 48,
+          "completeness": 136,
+          "inapplicable": 102,
+          "misapplied": 1,
+          "realized": 41
+        },
+        "ORDINARY": {
+          "applicable": 48,
+          "completeness": 132,
+          "inapplicable": 102,
+          "misapplied": 1,
+          "realized": 42
+        },
+        "PAPER_SELECTIVITY": {
+          "applicable": 48,
+          "completeness": 146,
+          "inapplicable": 102,
+          "misapplied": 9,
+          "realized": 38
+        },
+        "RECIPIENT": {
+          "applicable": 48,
+          "completeness": 131,
+          "inapplicable": 102,
+          "misapplied": 1,
+          "realized": 39
+        }
+      }
+    },
+    "RPR_PAPER_FULL": {
+      "all_three_perfect": {
+        "DIRECT": 12,
+        "GENERAL_ONE": 17,
+        "ORDINARY": 15,
+        "RECIPIENT": 15,
+        "RPR_PAPER_FULL": 12
+      },
+      "assigned": 31,
+      "common": 31,
+      "common_profiles": 8,
+      "completeness_vs_reference": {
+        "DIRECT": {
+          "letters": {
+            "better": 2,
+            "tie": 17,
+            "worse": 12
+          },
+          "opponent_perfect": 24,
+          "profiles": {
+            "better": 0,
+            "tie": 4,
+            "worse": 4
+          },
+          "retained_perfect": 14
+        },
+        "GENERAL_ONE": {
+          "letters": {
+            "better": 2,
+            "tie": 24,
+            "worse": 5
+          },
+          "opponent_perfect": 24,
+          "profiles": {
+            "better": 1,
+            "tie": 4,
+            "worse": 3
+          },
+          "retained_perfect": 19
+        },
+        "ORDINARY": {
+          "letters": {
+            "better": 1,
+            "tie": 22,
+            "worse": 8
+          },
+          "opponent_perfect": 24,
+          "profiles": {
+            "better": 1,
+            "tie": 3,
+            "worse": 4
+          },
+          "retained_perfect": 17
+        },
+        "RECIPIENT": {
+          "letters": {
+            "better": 0,
+            "tie": 23,
+            "worse": 8
+          },
+          "opponent_perfect": 24,
+          "profiles": {
+            "better": 0,
+            "tie": 4,
+            "worse": 4
+          },
+          "retained_perfect": 17
+        }
+      },
+      "reference_available": 31,
+      "totals": {
+        "DIRECT": {
+          "applicable": 50,
+          "completeness": 129,
+          "inapplicable": 105,
+          "misapplied": 2,
+          "realized": 43
+        },
+        "GENERAL_ONE": {
+          "applicable": 50,
+          "completeness": 141,
+          "inapplicable": 105,
+          "misapplied": 1,
+          "realized": 42
+        },
+        "ORDINARY": {
+          "applicable": 50,
+          "completeness": 137,
+          "inapplicable": 105,
+          "misapplied": 1,
+          "realized": 43
+        },
+        "RECIPIENT": {
+          "applicable": 50,
+          "completeness": 136,
+          "inapplicable": 105,
+          "misapplied": 1,
+          "realized": 41
+        },
+        "RPR_PAPER_FULL": {
+          "applicable": 50,
+          "completeness": 145,
+          "inapplicable": 105,
+          "misapplied": 4,
+          "realized": 33
+        }
+      }
+    },
+    "STRONG_GATE": {
+      "all_three_perfect": {
+        "DIRECT": 12,
+        "GENERAL_ONE": 17,
+        "ORDINARY": 15,
+        "RECIPIENT": 15,
+        "STRONG_GATE": 24
+      },
+      "assigned": 31,
+      "common": 31,
+      "common_profiles": 8,
+      "completeness_vs_reference": {
+        "DIRECT": {
+          "letters": {
+            "better": 1,
+            "tie": 16,
+            "worse": 14
+          },
+          "opponent_perfect": 28,
+          "profiles": {
+            "better": 0,
+            "tie": 3,
+            "worse": 5
+          },
+          "retained_perfect": 15
+        },
+        "GENERAL_ONE": {
+          "letters": {
+            "better": 2,
+            "tie": 20,
+            "worse": 9
+          },
+          "opponent_perfect": 28,
+          "profiles": {
+            "better": 0,
+            "tie": 5,
+            "worse": 3
+          },
+          "retained_perfect": 19
+        },
+        "ORDINARY": {
+          "letters": {
+            "better": 2,
+            "tie": 17,
+            "worse": 12
+          },
+          "opponent_perfect": 28,
+          "profiles": {
+            "better": 0,
+            "tie": 4,
+            "worse": 4
+          },
+          "retained_perfect": 16
+        },
+        "RECIPIENT": {
+          "letters": {
+            "better": 1,
+            "tie": 18,
+            "worse": 12
+          },
+          "opponent_perfect": 28,
+          "profiles": {
+            "better": 0,
+            "tie": 3,
+            "worse": 5
+          },
+          "retained_perfect": 16
+        }
+      },
+      "reference_available": 31,
+      "totals": {
+        "DIRECT": {
+          "applicable": 50,
+          "completeness": 129,
+          "inapplicable": 105,
+          "misapplied": 2,
+          "realized": 43
+        },
+        "GENERAL_ONE": {
+          "applicable": 50,
+          "completeness": 141,
+          "inapplicable": 105,
+          "misapplied": 1,
+          "realized": 42
+        },
+        "ORDINARY": {
+          "applicable": 50,
+          "completeness": 137,
+          "inapplicable": 105,
+          "misapplied": 1,
+          "realized": 43
+        },
+        "RECIPIENT": {
+          "applicable": 50,
+          "completeness": 136,
+          "inapplicable": 105,
+          "misapplied": 1,
+          "realized": 41
+        },
+        "STRONG_GATE": {
+          "applicable": 50,
+          "completeness": 151,
+          "inapplicable": 105,
+          "misapplied": 1,
+          "realized": 45
+        }
+      }
+    }
+  },
+  "whole_letter_tradeoffs": {
+    "DIRECT_vs_GENERAL_ONE": {
+      "improved": 3,
+      "mixed": 1,
+      "regressed": 12,
+      "same": 15
+    },
+    "ORDINARY_vs_DIRECT": {
+      "improved": 12,
+      "mixed": 1,
+      "regressed": 5,
+      "same": 13
+    },
+    "ORDINARY_vs_GENERAL_ONE": {
+      "improved": 1,
+      "regressed": 4,
+      "same": 26
+    },
+    "RECIPIENT_vs_DIRECT": {
+      "improved": 10,
+      "mixed": 1,
+      "regressed": 5,
+      "same": 15
+    },
+    "RECIPIENT_vs_GENERAL_ONE": {
+      "improved": 1,
+      "regressed": 4,
+      "same": 26
+    },
+    "RECIPIENT_vs_ORDINARY": {
+      "improved": 3,
+      "regressed": 4,
+      "same": 24
+    }
+  },
+  "within_study_completeness": {
+    "DIRECT_vs_GENERAL_ONE": {
+      "letters": {
+        "better": 2,
+        "tie": 17,
+        "worse": 12
+      },
+      "opponent_perfect": 20,
+      "profiles": {
+        "better": 0,
+        "tie": 3,
+        "worse": 5
+      },
+      "retained_perfect": 14
+    },
+    "ORDINARY_vs_DIRECT": {
+      "letters": {
+        "better": 11,
+        "tie": 16,
+        "worse": 4
+      },
+      "opponent_perfect": 16,
+      "profiles": {
+        "better": 4,
+        "tie": 4,
+        "worse": 0
+      },
+      "retained_perfect": 13
+    },
+    "ORDINARY_vs_GENERAL_ONE": {
+      "letters": {
+        "better": 0,
+        "tie": 27,
+        "worse": 4
+      },
+      "opponent_perfect": 20,
+      "profiles": {
+        "better": 0,
+        "tie": 5,
+        "worse": 3
+      },
+      "retained_perfect": 17
+    },
+    "RECIPIENT_vs_DIRECT": {
+      "letters": {
+        "better": 10,
+        "tie": 18,
+        "worse": 3
+      },
+      "opponent_perfect": 16,
+      "profiles": {
+        "better": 3,
+        "tie": 5,
+        "worse": 0
+      },
+      "retained_perfect": 13
+    },
+    "RECIPIENT_vs_GENERAL_ONE": {
+      "letters": {
+        "better": 0,
+        "tie": 27,
+        "worse": 4
+      },
+      "opponent_perfect": 20,
+      "profiles": {
+        "better": 0,
+        "tie": 4,
+        "worse": 4
+      },
+      "retained_perfect": 17
+    },
+    "RECIPIENT_vs_ORDINARY": {
+      "letters": {
+        "better": 2,
+        "tie": 26,
+        "worse": 3
+      },
+      "opponent_perfect": 17,
+      "profiles": {
+        "better": 2,
+        "tie": 3,
+        "worse": 3
+      },
+      "retained_perfect": 16
+    }
+  }
+}

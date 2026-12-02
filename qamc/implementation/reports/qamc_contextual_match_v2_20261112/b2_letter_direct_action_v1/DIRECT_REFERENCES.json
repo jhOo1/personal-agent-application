@@ -39,6 +39,11 @@
   "phase": "direct",
   "references": {
     "DES2GEN_FULL": {
+      "all_three_perfect": {
+        "DES2GEN_FULL": 13,
+        "DIRECT": 12,
+        "GENERAL_ONE": 16
+      },
       "assigned": 31,
       "common": 30,
       "common_profiles": 8,
@@ -98,6 +103,11 @@
       }
     },
     "MEMADAPTER_FULL": {
+      "all_three_perfect": {
+        "DIRECT": 12,
+        "GENERAL_ONE": 16,
+        "MEMADAPTER_FULL": 8
+      },
       "assigned": 31,
       "common": 29,
       "common_profiles": 8,
@@ -157,6 +167,11 @@
       }
     },
     "PAPER_SELECTIVITY": {
+      "all_three_perfect": {
+        "DIRECT": 11,
+        "GENERAL_ONE": 17,
+        "PAPER_SELECTIVITY": 13
+      },
       "assigned": 31,
       "common": 30,
       "common_profiles": 8,
@@ -216,6 +231,11 @@
       }
     },
     "RPR_PAPER_FULL": {
+      "all_three_perfect": {
+        "DIRECT": 12,
+        "GENERAL_ONE": 17,
+        "RPR_PAPER_FULL": 12
+      },
       "assigned": 31,
       "common": 31,
       "common_profiles": 8,
@@ -275,6 +295,11 @@
       }
     },
     "STRONG_GATE": {
+      "all_three_perfect": {
+        "DIRECT": 12,
+        "GENERAL_ONE": 17,
+        "STRONG_GATE": 24
+      },
       "assigned": 31,
       "common": 31,
       "common_profiles": 8,
@@ -332,6 +357,14 @@
           "realized": 45
         }
       }
+    }
+  },
+  "whole_letter_tradeoffs": {
+    "DIRECT_vs_GENERAL_ONE": {
+      "improved": 3,
+      "mixed": 1,
+      "regressed": 12,
+      "same": 15
     }
   },
   "within_study_completeness": {
