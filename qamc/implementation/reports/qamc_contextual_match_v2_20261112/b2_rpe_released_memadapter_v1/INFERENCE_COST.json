@@ -1,0 +1,937 @@
+{
+  "assigned": 151,
+  "evaluation_only": {
+    "all_methods_union": {
+      "distinct_request_hashes": 646,
+      "logical": {
+        "automatic_retries": 0,
+        "calls": 888,
+        "known_usage": 888,
+        "reported_tokens": {
+          "completion_tokens": 2875963,
+          "prompt_tokens": 2840257,
+          "total_tokens": 5716220
+        },
+        "returned_models": {
+          "qwen3.8-flash": 888
+        },
+        "statuses": {
+          "OK": 888
+        },
+        "unknown_usage": 0
+      },
+      "unique_physical_receipts": {
+        "automatic_retries": 0,
+        "calls": 646,
+        "known_usage": 646,
+        "reported_tokens": {
+          "completion_tokens": 2130530,
+          "prompt_tokens": 1959762,
+          "total_tokens": 4090292
+        },
+        "returned_models": {
+          "qwen3.8-flash": 646
+        },
+        "statuses": {
+          "OK": 646
+        },
+        "unknown_usage": 0
+      }
+    },
+    "methods": {
+      "GENERAL_ONE": {
+        "components": {
+          "DetailedJudge": {
+            "distinct_request_hashes": 140,
+            "logical": {
+              "automatic_retries": 0,
+              "calls": 148,
+              "known_usage": 148,
+              "reported_tokens": {
+                "completion_tokens": 417702,
+                "prompt_tokens": 550492,
+                "total_tokens": 968194
+              },
+              "returned_models": {
+                "qwen3.8-flash": 148
+              },
+              "statuses": {
+                "OK": 148
+              },
+              "unknown_usage": 0
+            },
+            "unique_physical_receipts": {
+              "automatic_retries": 0,
+              "calls": 140,
+              "known_usage": 140,
+              "reported_tokens": {
+                "completion_tokens": 400721,
+                "prompt_tokens": 520012,
+                "total_tokens": 920733
+              },
+              "returned_models": {
+                "qwen3.8-flash": 140
+              },
+              "statuses": {
+                "OK": 140
+              },
+              "unknown_usage": 0
+            }
+          },
+          "Figure14Judge": {
+            "distinct_request_hashes": 140,
+            "logical": {
+              "automatic_retries": 0,
+              "calls": 148,
+              "known_usage": 148,
+              "reported_tokens": {
+                "completion_tokens": 554389,
+                "prompt_tokens": 516689,
+                "total_tokens": 1071078
+              },
+              "returned_models": {
+                "qwen3.8-flash": 148
+              },
+              "statuses": {
+                "OK": 148
+              },
+              "unknown_usage": 0
+            },
+            "unique_physical_receipts": {
+              "automatic_retries": 0,
+              "calls": 140,
+              "known_usage": 140,
+              "reported_tokens": {
+                "completion_tokens": 529806,
+                "prompt_tokens": 488034,
+                "total_tokens": 1017840
+              },
+              "returned_models": {
+                "qwen3.8-flash": 140
+              },
+              "statuses": {
+                "OK": 140
+              },
+              "unknown_usage": 0
+            }
+          }
+        },
+        "total": {
+          "distinct_request_hashes": 280,
+          "logical": {
+            "automatic_retries": 0,
+            "calls": 296,
+            "known_usage": 296,
+            "reported_tokens": {
+              "completion_tokens": 972091,
+              "prompt_tokens": 1067181,
+              "total_tokens": 2039272
+            },
+            "returned_models": {
+              "qwen3.8-flash": 296
+            },
+            "statuses": {
+              "OK": 296
+            },
+            "unknown_usage": 0
+          },
+          "unique_physical_receipts": {
+            "automatic_retries": 0,
+            "calls": 280,
+            "known_usage": 280,
+            "reported_tokens": {
+              "completion_tokens": 930527,
+              "prompt_tokens": 1008046,
+              "total_tokens": 1938573
+            },
+            "returned_models": {
+              "qwen3.8-flash": 280
+            },
+            "statuses": {
+              "OK": 280
+            },
+            "unknown_usage": 0
+          }
+        }
+      },
+      "RELEASED_MEMADAPTER": {
+        "components": {
+          "DetailedJudge": {
+            "distinct_request_hashes": 147,
+            "logical": {
+              "automatic_retries": 0,
+              "calls": 148,
+              "known_usage": 148,
+              "reported_tokens": {
+                "completion_tokens": 400582,
+                "prompt_tokens": 371152,
+                "total_tokens": 771734
+              },
+              "returned_models": {
+                "qwen3.8-flash": 148
+              },
+              "statuses": {
+                "OK": 148
+              },
+              "unknown_usage": 0
+            },
+            "unique_physical_receipts": {
+              "automatic_retries": 0,
+              "calls": 147,
+              "known_usage": 147,
+              "reported_tokens": {
+                "completion_tokens": 398546,
+                "prompt_tokens": 368676,
+                "total_tokens": 767222
+              },
+              "returned_models": {
+                "qwen3.8-flash": 147
+              },
+              "statuses": {
+                "OK": 147
+              },
+              "unknown_usage": 0
+            }
+          },
+          "Figure14Judge": {
+            "distinct_request_hashes": 147,
+            "logical": {
+              "automatic_retries": 0,
+              "calls": 148,
+              "known_usage": 148,
+              "reported_tokens": {
+                "completion_tokens": 533010,
+                "prompt_tokens": 337349,
+                "total_tokens": 870359
+              },
+              "returned_models": {
+                "qwen3.8-flash": 148
+              },
+              "statuses": {
+                "OK": 148
+              },
+              "unknown_usage": 0
+            },
+            "unique_physical_receipts": {
+              "automatic_retries": 0,
+              "calls": 147,
+              "known_usage": 147,
+              "reported_tokens": {
+                "completion_tokens": 530767,
+                "prompt_tokens": 335101,
+                "total_tokens": 865868
+              },
+              "returned_models": {
+                "qwen3.8-flash": 147
+              },
+              "statuses": {
+                "OK": 147
+              },
+              "unknown_usage": 0
+            }
+          }
+        },
+        "total": {
+          "distinct_request_hashes": 294,
+          "logical": {
+            "automatic_retries": 0,
+            "calls": 296,
+            "known_usage": 296,
+            "reported_tokens": {
+              "completion_tokens": 933592,
+              "prompt_tokens": 708501,
+              "total_tokens": 1642093
+            },
+            "returned_models": {
+              "qwen3.8-flash": 296
+            },
+            "statuses": {
+              "OK": 296
+            },
+            "unknown_usage": 0
+          },
+          "unique_physical_receipts": {
+            "automatic_retries": 0,
+            "calls": 294,
+            "known_usage": 294,
+            "reported_tokens": {
+              "completion_tokens": 929313,
+              "prompt_tokens": 703777,
+              "total_tokens": 1633090
+            },
+            "returned_models": {
+              "qwen3.8-flash": 294
+            },
+            "statuses": {
+              "OK": 294
+            },
+            "unknown_usage": 0
+          }
+        }
+      },
+      "STATIC_ALL": {
+        "components": {
+          "DetailedJudge": {
+            "distinct_request_hashes": 140,
+            "logical": {
+              "automatic_retries": 0,
+              "calls": 148,
+              "known_usage": 148,
+              "reported_tokens": {
+                "completion_tokens": 413705,
+                "prompt_tokens": 549189,
+                "total_tokens": 962894
+              },
+              "returned_models": {
+                "qwen3.8-flash": 148
+              },
+              "statuses": {
+                "OK": 148
+              },
+              "unknown_usage": 0
+            },
+            "unique_physical_receipts": {
+              "automatic_retries": 0,
+              "calls": 140,
+              "known_usage": 140,
+              "reported_tokens": {
+                "completion_tokens": 396724,
+                "prompt_tokens": 518709,
+                "total_tokens": 915433
+              },
+              "returned_models": {
+                "qwen3.8-flash": 140
+              },
+              "statuses": {
+                "OK": 140
+              },
+              "unknown_usage": 0
+            }
+          },
+          "Figure14Judge": {
+            "distinct_request_hashes": 140,
+            "logical": {
+              "automatic_retries": 0,
+              "calls": 148,
+              "known_usage": 148,
+              "reported_tokens": {
+                "completion_tokens": 556575,
+                "prompt_tokens": 515386,
+                "total_tokens": 1071961
+              },
+              "returned_models": {
+                "qwen3.8-flash": 148
+              },
+              "statuses": {
+                "OK": 148
+              },
+              "unknown_usage": 0
+            },
+            "unique_physical_receipts": {
+              "automatic_retries": 0,
+              "calls": 140,
+              "known_usage": 140,
+              "reported_tokens": {
+                "completion_tokens": 531992,
+                "prompt_tokens": 486731,
+                "total_tokens": 1018723
+              },
+              "returned_models": {
+                "qwen3.8-flash": 140
+              },
+              "statuses": {
+                "OK": 140
+              },
+              "unknown_usage": 0
+            }
+          }
+        },
+        "total": {
+          "distinct_request_hashes": 280,
+          "logical": {
+            "automatic_retries": 0,
+            "calls": 296,
+            "known_usage": 296,
+            "reported_tokens": {
+              "completion_tokens": 970280,
+              "prompt_tokens": 1064575,
+              "total_tokens": 2034855
+            },
+            "returned_models": {
+              "qwen3.8-flash": 296
+            },
+            "statuses": {
+              "OK": 296
+            },
+            "unknown_usage": 0
+          },
+          "unique_physical_receipts": {
+            "automatic_retries": 0,
+            "calls": 280,
+            "known_usage": 280,
+            "reported_tokens": {
+              "completion_tokens": 928716,
+              "prompt_tokens": 1005440,
+              "total_tokens": 1934156
+            },
+            "returned_models": {
+              "qwen3.8-flash": 280
+            },
+            "statuses": {
+              "OK": 280
+            },
+            "unknown_usage": 0
+          }
+        }
+      }
+    }
+  },
+  "freeze": "26e0d6050ee05e55195b0517a6e5b422427f8c3b458ea5127b7d22786064515a",
+  "inference": {
+    "all_methods_union": {
+      "distinct_request_hashes": 986,
+      "logical": {
+        "automatic_retries": 0,
+        "calls": 1480,
+        "known_usage": 1478,
+        "reported_tokens": {
+          "completion_tokens": 6779825,
+          "prompt_tokens": 3095232,
+          "total_tokens": 9875057
+        },
+        "returned_models": {
+          "qwen3.8-flash": 1480
+        },
+        "statuses": {
+          "FAILED_DELIVERY_UNKNOWN": 2,
+          "OK": 1478
+        },
+        "unknown_usage": 2
+      },
+      "unique_physical_receipts": {
+        "automatic_retries": 0,
+        "calls": 991,
+        "known_usage": 989,
+        "reported_tokens": {
+          "completion_tokens": 5122463,
+          "prompt_tokens": 2648274,
+          "total_tokens": 7770737
+        },
+        "returned_models": {
+          "qwen3.8-flash": 991
+        },
+        "statuses": {
+          "FAILED_DELIVERY_UNKNOWN": 2,
+          "OK": 989
+        },
+        "unknown_usage": 2
+      }
+    },
+    "methods": {
+      "GENERAL_ONE": {
+        "components": {
+          "Plan": {
+            "distinct_request_hashes": 40,
+            "logical": {
+              "automatic_retries": 0,
+              "calls": 148,
+              "known_usage": 148,
+              "reported_tokens": {
+                "completion_tokens": 72015,
+                "prompt_tokens": 31009,
+                "total_tokens": 103024
+              },
+              "returned_models": {
+                "qwen3.8-flash": 148
+              },
+              "statuses": {
+                "OK": 148
+              },
+              "unknown_usage": 0
+            },
+            "unique_physical_receipts": {
+              "automatic_retries": 0,
+              "calls": 40,
+              "known_usage": 40,
+              "reported_tokens": {
+                "completion_tokens": 19602,
+                "prompt_tokens": 8375,
+                "total_tokens": 27977
+              },
+              "returned_models": {
+                "qwen3.8-flash": 40
+              },
+              "statuses": {
+                "OK": 40
+              },
+              "unknown_usage": 0
+            }
+          },
+          "Preparation": {
+            "distinct_request_hashes": 147,
+            "logical": {
+              "automatic_retries": 0,
+              "calls": 148,
+              "known_usage": 148,
+              "reported_tokens": {
+                "completion_tokens": 1180515,
+                "prompt_tokens": 350347,
+                "total_tokens": 1530862
+              },
+              "returned_models": {
+                "qwen3.8-flash": 148
+              },
+              "statuses": {
+                "OK": 148
+              },
+              "unknown_usage": 0
+            },
+            "unique_physical_receipts": {
+              "automatic_retries": 0,
+              "calls": 148,
+              "known_usage": 148,
+              "reported_tokens": {
+                "completion_tokens": 1180515,
+                "prompt_tokens": 350347,
+                "total_tokens": 1530862
+              },
+              "returned_models": {
+                "qwen3.8-flash": 148
+              },
+              "statuses": {
+                "OK": 148
+              },
+              "unknown_usage": 0
+            }
+          },
+          "Router": {
+            "distinct_request_hashes": 147,
+            "logical": {
+              "automatic_retries": 0,
+              "calls": 148,
+              "known_usage": 148,
+              "reported_tokens": {
+                "completion_tokens": 184227,
+                "prompt_tokens": 186010,
+                "total_tokens": 370237
+              },
+              "returned_models": {
+                "qwen3.8-flash": 148
+              },
+              "statuses": {
+                "OK": 148
+              },
+              "unknown_usage": 0
+            },
+            "unique_physical_receipts": {
+              "automatic_retries": 0,
+              "calls": 147,
+              "known_usage": 147,
+              "reported_tokens": {
+                "completion_tokens": 179773,
+                "prompt_tokens": 185459,
+                "total_tokens": 365232
+              },
+              "returned_models": {
+                "qwen3.8-flash": 147
+              },
+              "statuses": {
+                "OK": 147
+              },
+              "unknown_usage": 0
+            }
+          },
+          "Writer": {
+            "distinct_request_hashes": 126,
+            "logical": {
+              "automatic_retries": 0,
+              "calls": 148,
+              "known_usage": 148,
+              "reported_tokens": {
+                "completion_tokens": 810466,
+                "prompt_tokens": 165426,
+                "total_tokens": 975892
+              },
+              "returned_models": {
+                "qwen3.8-flash": 148
+              },
+              "statuses": {
+                "OK": 148
+              },
+              "unknown_usage": 0
+            },
+            "unique_physical_receipts": {
+              "automatic_retries": 0,
+              "calls": 126,
+              "known_usage": 126,
+              "reported_tokens": {
+                "completion_tokens": 718382,
+                "prompt_tokens": 150903,
+                "total_tokens": 869285
+              },
+              "returned_models": {
+                "qwen3.8-flash": 126
+              },
+              "statuses": {
+                "OK": 126
+              },
+              "unknown_usage": 0
+            }
+          }
+        },
+        "total": {
+          "distinct_request_hashes": 460,
+          "logical": {
+            "automatic_retries": 0,
+            "calls": 592,
+            "known_usage": 592,
+            "reported_tokens": {
+              "completion_tokens": 2247223,
+              "prompt_tokens": 732792,
+              "total_tokens": 2980015
+            },
+            "returned_models": {
+              "qwen3.8-flash": 592
+            },
+            "statuses": {
+              "OK": 592
+            },
+            "unknown_usage": 0
+          },
+          "unique_physical_receipts": {
+            "automatic_retries": 0,
+            "calls": 461,
+            "known_usage": 461,
+            "reported_tokens": {
+              "completion_tokens": 2098272,
+              "prompt_tokens": 695084,
+              "total_tokens": 2793356
+            },
+            "returned_models": {
+              "qwen3.8-flash": 461
+            },
+            "statuses": {
+              "OK": 461
+            },
+            "unknown_usage": 0
+          }
+        }
+      },
+      "RELEASED_MEMADAPTER": {
+        "components": {
+          "MemGeneration": {
+            "distinct_request_hashes": 147,
+            "logical": {
+              "automatic_retries": 0,
+              "calls": 148,
+              "known_usage": 148,
+              "reported_tokens": {
+                "completion_tokens": 522052,
+                "prompt_tokens": 399503,
+                "total_tokens": 921555
+              },
+              "returned_models": {
+                "qwen3.8-flash": 148
+              },
+              "statuses": {
+                "OK": 148
+              },
+              "unknown_usage": 0
+            },
+            "unique_physical_receipts": {
+              "automatic_retries": 0,
+              "calls": 147,
+              "known_usage": 147,
+              "reported_tokens": {
+                "completion_tokens": 518512,
+                "prompt_tokens": 397677,
+                "total_tokens": 916189
+              },
+              "returned_models": {
+                "qwen3.8-flash": 147
+              },
+              "statuses": {
+                "OK": 147
+              },
+              "unknown_usage": 0
+            }
+          },
+          "MemInduction": {
+            "distinct_request_hashes": 147,
+            "logical": {
+              "automatic_retries": 0,
+              "calls": 148,
+              "known_usage": 148,
+              "reported_tokens": {
+                "completion_tokens": 1563254,
+                "prompt_tokens": 391524,
+                "total_tokens": 1954778
+              },
+              "returned_models": {
+                "qwen3.8-flash": 148
+              },
+              "statuses": {
+                "OK": 148
+              },
+              "unknown_usage": 0
+            },
+            "unique_physical_receipts": {
+              "automatic_retries": 0,
+              "calls": 147,
+              "known_usage": 147,
+              "reported_tokens": {
+                "completion_tokens": 1555061,
+                "prompt_tokens": 389602,
+                "total_tokens": 1944663
+              },
+              "returned_models": {
+                "qwen3.8-flash": 147
+              },
+              "statuses": {
+                "OK": 147
+              },
+              "unknown_usage": 0
+            }
+          },
+          "MemReflection": {
+            "distinct_request_hashes": 147,
+            "logical": {
+              "automatic_retries": 0,
+              "calls": 148,
+              "known_usage": 148,
+              "reported_tokens": {
+                "completion_tokens": 329685,
+                "prompt_tokens": 1030670,
+                "total_tokens": 1360355
+              },
+              "returned_models": {
+                "qwen3.8-flash": 148
+              },
+              "statuses": {
+                "OK": 148
+              },
+              "unknown_usage": 0
+            },
+            "unique_physical_receipts": {
+              "automatic_retries": 0,
+              "calls": 147,
+              "known_usage": 147,
+              "reported_tokens": {
+                "completion_tokens": 327708,
+                "prompt_tokens": 1025761,
+                "total_tokens": 1353469
+              },
+              "returned_models": {
+                "qwen3.8-flash": 147
+              },
+              "statuses": {
+                "OK": 147
+              },
+              "unknown_usage": 0
+            }
+          }
+        },
+        "total": {
+          "distinct_request_hashes": 441,
+          "logical": {
+            "automatic_retries": 0,
+            "calls": 444,
+            "known_usage": 444,
+            "reported_tokens": {
+              "completion_tokens": 2414991,
+              "prompt_tokens": 1821697,
+              "total_tokens": 4236688
+            },
+            "returned_models": {
+              "qwen3.8-flash": 444
+            },
+            "statuses": {
+              "OK": 444
+            },
+            "unknown_usage": 0
+          },
+          "unique_physical_receipts": {
+            "automatic_retries": 0,
+            "calls": 441,
+            "known_usage": 441,
+            "reported_tokens": {
+              "completion_tokens": 2401281,
+              "prompt_tokens": 1813040,
+              "total_tokens": 4214321
+            },
+            "returned_models": {
+              "qwen3.8-flash": 441
+            },
+            "statuses": {
+              "OK": 441
+            },
+            "unknown_usage": 0
+          }
+        }
+      },
+      "STATIC_ALL": {
+        "components": {
+          "Plan": {
+            "distinct_request_hashes": 40,
+            "logical": {
+              "automatic_retries": 0,
+              "calls": 148,
+              "known_usage": 148,
+              "reported_tokens": {
+                "completion_tokens": 72015,
+                "prompt_tokens": 31009,
+                "total_tokens": 103024
+              },
+              "returned_models": {
+                "qwen3.8-flash": 148
+              },
+              "statuses": {
+                "OK": 148
+              },
+              "unknown_usage": 0
+            },
+            "unique_physical_receipts": {
+              "automatic_retries": 0,
+              "calls": 40,
+              "known_usage": 40,
+              "reported_tokens": {
+                "completion_tokens": 19602,
+                "prompt_tokens": 8375,
+                "total_tokens": 27977
+              },
+              "returned_models": {
+                "qwen3.8-flash": 40
+              },
+              "statuses": {
+                "OK": 40
+              },
+              "unknown_usage": 0
+            }
+          },
+          "Preparation": {
+            "distinct_request_hashes": 147,
+            "logical": {
+              "automatic_retries": 0,
+              "calls": 148,
+              "known_usage": 146,
+              "reported_tokens": {
+                "completion_tokens": 1249460,
+                "prompt_tokens": 343806,
+                "total_tokens": 1593266
+              },
+              "returned_models": {
+                "qwen3.8-flash": 148
+              },
+              "statuses": {
+                "FAILED_DELIVERY_UNKNOWN": 2,
+                "OK": 146
+              },
+              "unknown_usage": 2
+            },
+            "unique_physical_receipts": {
+              "automatic_retries": 0,
+              "calls": 148,
+              "known_usage": 146,
+              "reported_tokens": {
+                "completion_tokens": 1249460,
+                "prompt_tokens": 343806,
+                "total_tokens": 1593266
+              },
+              "returned_models": {
+                "qwen3.8-flash": 148
+              },
+              "statuses": {
+                "FAILED_DELIVERY_UNKNOWN": 2,
+                "OK": 146
+              },
+              "unknown_usage": 2
+            }
+          },
+          "Writer": {
+            "distinct_request_hashes": 125,
+            "logical": {
+              "automatic_retries": 0,
+              "calls": 148,
+              "known_usage": 148,
+              "reported_tokens": {
+                "completion_tokens": 796136,
+                "prompt_tokens": 165928,
+                "total_tokens": 962064
+              },
+              "returned_models": {
+                "qwen3.8-flash": 148
+              },
+              "statuses": {
+                "OK": 148
+              },
+              "unknown_usage": 0
+            },
+            "unique_physical_receipts": {
+              "automatic_retries": 0,
+              "calls": 127,
+              "known_usage": 127,
+              "reported_tokens": {
+                "completion_tokens": 716252,
+                "prompt_tokens": 152144,
+                "total_tokens": 868396
+              },
+              "returned_models": {
+                "qwen3.8-flash": 127
+              },
+              "statuses": {
+                "OK": 127
+              },
+              "unknown_usage": 0
+            }
+          }
+        },
+        "total": {
+          "distinct_request_hashes": 312,
+          "logical": {
+            "automatic_retries": 0,
+            "calls": 444,
+            "known_usage": 442,
+            "reported_tokens": {
+              "completion_tokens": 2117611,
+              "prompt_tokens": 540743,
+              "total_tokens": 2658354
+            },
+            "returned_models": {
+              "qwen3.8-flash": 444
+            },
+            "statuses": {
+              "FAILED_DELIVERY_UNKNOWN": 2,
+              "OK": 442
+            },
+            "unknown_usage": 2
+          },
+          "unique_physical_receipts": {
+            "automatic_retries": 0,
+            "calls": 315,
+            "known_usage": 313,
+            "reported_tokens": {
+              "completion_tokens": 1985314,
+              "prompt_tokens": 504325,
+              "total_tokens": 2489639
+            },
+            "returned_models": {
+              "qwen3.8-flash": 315
+            },
+            "statuses": {
+              "FAILED_DELIVERY_UNKNOWN": 2,
+              "OK": 313
+            },
+            "unknown_usage": 2
+          }
+        }
+      }
+    }
+  },
+  "joint_tasks": 148,
+  "logical_unit": "Charge the exact observed receipt for each required task-stage assignment.",
+  "new_model_requests": 0,
+  "physical_unit": "Count each distinct original receipt once within the indicated scope; independent draws of identical wire bytes remain separate.",
+  "positions": 809,
+  "source_groups": 35,
+  "static_changed_preparation_tasks": 54
+}

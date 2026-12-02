@@ -1146,7 +1146,29 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
         values = [seven["scores"][t]["on_common_both_tracks"]["values"][arm]["Match"][0]
                   for t in ("DetailedJudge", "Figure14Judge")]
         require(f"{label} & {values[0]} & {values[1]} " in paper, True, "released-opponent table " + arm)
-    return 167 + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    applied = [released["panels"][k]["joint"]["all_seven"] for k in ("B_only", "contains_C")]
+    remaining = sum(panel["common_both_tracks"]["positions"] for panel in applied)
+    for arm, phrase in (("GENERAL_ONE", "still matched {} positions under Detailed and {} under"),
+                        ("RELEASED_MEMADAPTER", "against {} and {} for released MemAdapter")):
+        scores = [sum(panel["scores"][t]["on_common_both_tracks"]["values"][arm]["Match"][0]
+                      for panel in applied) for t in ("DetailedJudge", "Figure14Judge")]
+        require(remaining == 545 and phrase.format(*scores) in paper, True, "no all-A " + arm)
+    behavior = json.loads((root / "b2_rpe_released_memadapter_v1/BEHAVIOR_RESULTS.json").read_text())
+    require(behavior["reader_choices"] == {"GENERAL_ONE": 3, "RELEASED_MEMADAPTER": 4, "tie": 1, "uncertain": 0}
+            and "in three cases and MemAdapter in four, with one tie" in paper, True, "masked sample count")
+    require(behavior["selected_source_groups"] == 8 and behavior["eligible_by_registered_bucket"]["general_better"] == 86
+            and behavior["eligible_by_registered_bucket"]["released_better"] == 4,
+            True, "score-stratified reader sample support")
+    costs = json.loads((root / "b2_rpe_released_memadapter_v1/INFERENCE_COST.json").read_text())
+    for arm, usage_count, tokens, words in (
+        ("GENERAL_ONE", 592, 2980015, "2,980,015 tokens across 592 calls"),
+        ("RELEASED_MEMADAPTER", 444, 4236688, "4,236,688 across 444"),
+        ("STATIC_ALL", 442, 2658354, "442 of 444 calls, totaling at least 2,658,354 tokens"),
+    ):
+        logical = costs["inference"]["methods"][arm]["total"]["logical"]
+        require(logical["known_usage"] == usage_count and logical["reported_tokens"]["total_tokens"] == tokens
+                and words in paper, True, "common panel generation cost " + arm)
+    return 174 + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":

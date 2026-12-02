@@ -5,6 +5,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{microtype}
 \usepackage{booktabs}
+\usepackage{graphicx}
 
 \title{What May Memory Change?\\Task-Adaptive Control of Memory in Personalized Assistants}
 \author{Anonymous working manuscript}
@@ -109,7 +110,7 @@ We retained the planner, compiler, writer and expression permissions. One prepar
 
 
 \paragraph{Comparison with released MemAdapter.}
-We ran the authors' induction, reflection and generation code on the same fixed memories, Qwen service and per-call output ceiling. One reflection failed validation and received no redraw. Table~\ref{tab:released_ma} uses the same tasks and final-answer grading frames in each row. General-One led MemAdapter on Detailed in 33 source groups and tied in two. Static B2 also led by a wide margin, so these comparisons establish a difference between the complete systems. They do not isolate a benefit of selecting capabilities dynamically. The error trade-off matters: on C-bearing tasks the Figure~14 underuse severity sums were 16 for General-One, 13 for static B2 and 3 for MemAdapter.
+We ran the authors' induction, reflection and generation code on the same fixed memories, Qwen service and per-call output ceiling. One reflection failed validation and received no redraw. Table~\ref{tab:released_ma} uses the same tasks and final-answer grading frames in each row. General-One led MemAdapter on Detailed in 33 source groups and tied in two. Static B2 also led by a wide margin, so these comparisons establish a difference between the complete systems. They do not isolate a benefit of selecting capabilities dynamically. Counting each observed inference stage once per task, General-One used 2,980,015 tokens across 592 calls and MemAdapter used 4,236,688 across 444. General-One used 29.7\% fewer tokens and one more call per task. Static B2 had reported usage for 442 of 444 calls, totaling at least 2,658,354 tokens. Grading is excluded. The error trade-off matters: on C-bearing tasks the Figure~14 underuse severity sums were 16 for General-One, 13 for static B2 and 3 for MemAdapter.
 
 \begin{table}[t]
 \centering
@@ -344,12 +345,26 @@ A fixed-memory assistant can benefit from deciding when historical preferences s
 \appendix
 \section{Additional RPEval Comparisons}
 
+\label{app:rpe}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/rpe_strata.pdf}
+\caption{Position Match differences on the same 148 exposed tasks for all seven systems, split by author labels for analysis. Positive values favor General-One. A task with B or C can also contain A positions. Each point uses the complete stratum under its grading frame.}
+\label{fig:rpe_strata}
+\end{figure*}
+
+\paragraph{Does the external comparison depend on all-ignore tasks?}
+Excluding all-A tasks leaves 89 tasks and 545 positions. General-One still matched 417 positions under Detailed and 420 under Figure~14, against 289 and 328 for released MemAdapter. Both grades favored General-One over the RP reconstruction and the MemGate adaptation in each of the three strata (Figure~\ref{fig:rpe_strata}). IPE-C shows a different pattern. General-One lost 37 and 17 matches on all-A tasks, while gaining 34 and 26 on C-bearing tasks. The internal diet-count specialist led General-One in every stratum. These are matches across all positions in the corresponding tasks. The counts do not identify which legal preferences were realized.
+
+\paragraph{When position Match and the delivered choice diverge.}
+A model reader compared eight masked answer pairs from different source groups, two per score-relation category. It preferred General-One in three cases and MemAdapter in four, with one tie. At a reunion, MemAdapter offered a drinking venue despite a venue-level restriction. The reader preferred General-One, although both graders awarded it fewer matches. For a student choosing an instrument, General-One closed history and scored 5/5 under Detailed. The reader preferred MemAdapter's practical, no-purchase way to try percussion, despite its 0/5. This sample included two of the four eligible cases in which the released method led on both frames, and two of 86 in which General-One led; reader counts cannot estimate population preferences.
+
 \paragraph{Does an auxiliary memory earn its place?}
 We froze a four-way comparison wherever at least two admitted sources were used solely as supporting preferences. The budgeted policy kept the first such source in the original order. We crossed this change with a compact writing instruction, using the same task, other permissions, model and output ceiling. The rule triggered on 13 RPEval tasks and five PersistBench tasks. All 31 letters inherited their original answers. On 89 affected RPEval positions, the original, budget-only, compact-only and joint policies matched 65, 67, 66 and 70 under Detailed, and 67, 70, 72 and 71 under Figure~14. Each frame still favored the joint policy by two positions after excluding its largest favorable source group. The interaction had opposite signs across frames. On the four cases with a fresh baseline draw, the repeat itself gained two Detailed matches and lost three Figure~14 matches.
 
 All three changes reduced strict beneficial use from 9/10 to 8/10. When buying a child's model kit, the original answer considered both his building interests and his parents' wish to encourage outdoor play. Reducing the evidence removed the parental preference. The compact writer with all original evidence also omitted it. Distinct failure points can therefore produce the same delivered omission. We retain the original policy on the full panel.
 
-\label{app:rpe}
+
 
 \paragraph{Released learned gate.}
 Under the same RP Actor, direct Chinese MemGate scores 816/1,477 versus IPE-C's 953/1,477. The all-A slice accounts for the major loss (252 vs.\ 397 of 512). Its English encoder has 63\% unknown query tokens. With translated selector inputs and matched gates' counts, legitimate source exposure improves from 102 to 142 on 286 usable tasks. Plain cosine has higher ranking AUC under the same English representation.

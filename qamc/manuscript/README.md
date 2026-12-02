@@ -72,6 +72,8 @@ Run from this directory. Use a TeX Live installation with `latexmk`, pdfLaTeX, B
 build_dir="$(mktemp -d)"
 acl_rev=d5adc823ff0f80f98c80405ca0ab66c68e684409
 cp paper.tex references.bib "$build_dir/"
+mkdir -p "$build_dir/figures"
+cp figures/rpe_strata.pdf "$build_dir/figures/"
 for asset in acl.sty acl_natbib.bst; do
   curl -fsSL "https://raw.githubusercontent.com/acl-org/acl-style-files/$acl_rev/$asset" \
     -o "$build_dir/$asset"
@@ -105,3 +107,5 @@ The [reference completion](../implementation/reports/qamc_contextual_match_v2_20
 The [complementary review deployment](../implementation/reports/qamc_contextual_match_v2_20261112/ordinary_review_remaining_roots_v1/READOUT.md) separates a breadth change from an actual deletion on the first panel and tests the deletion on the remaining 35 roots.
 
 The [matched planning experiment](../implementation/reports/qamc_contextual_match_v2_20261112/persist_compatible_option_v1/READOUT.md) evaluates concrete adaptations of old preferences under current constraints and reports the single utility improvement and observed behavioral regressions.
+
+The [RPEval stratum figure](figures/rpe_strata.pdf) can be rebuilt with `python3 figures/rpe_strata.py` (Matplotlib), using the [published common-support counts](../implementation/reports/qamc_contextual_match_v2_20261112/b2_rpe_released_memadapter_v1/TERMINAL_APPENDIX.json). The [masked action comparison](../implementation/reports/qamc_contextual_match_v2_20261112/b2_rpe_released_memadapter_v1/BEHAVIOR_READOUT.md) gives the sampled behaviors and the two grading frames.
