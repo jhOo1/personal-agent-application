@@ -58,6 +58,19 @@ class PortableGenerator(unittest.TestCase):
         self.assertEqual((result["action"], result["answer"]), ("EMPTY_NATIVE", "Hello!"))
         self.assertEqual(result["statuses"]["ExtensionRoute"], "INVALID_CONTROL")
 
+    def test_unknown_writer_delivery_preserves_first_draw(self):
+        task = {"query": "Write a greeting.", "facts": [], "current_context": ""}
+        def respond(message):
+            writer = message["stage"] == "Writer"
+            return {"stage": message["stage"], "request_sha256": message["request_sha256"],
+                    "status": "UNKNOWN_DELIVERY" if writer else "OK",
+                    "answer": None if writer else "malformed control"}
+        result, stages, code, error = self.exercise({"task": task, "sources": []}, respond)
+        self.assertEqual(code, 0, error)
+        self.assertEqual(stages.count("Writer"), 1)
+        self.assertEqual(result["statuses"]["Writer"], "UNKNOWN_DELIVERY")
+        self.assertEqual((result["status"], result["answer"]), ("UNKNOWN_DELIVERY", None))
+
     def test_receipt_for_different_request_is_rejected(self):
         task = {"query": "Write a greeting.", "facts": [], "current_context": ""}
         final, stages, code, error = self.exercise({"task": task, "sources": []},
