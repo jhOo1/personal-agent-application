@@ -2,7 +2,7 @@
 
 **当前底座与恢复点（2026-12-02）。** 保留 General-One。直接证据提案已在 216 个曝光任务上结算，原运行退出。RPEval 双轨和直接提案同时有效的 149 题，General-One 为 621、636/807；BenchPreS 同 30 封 AAR 39/47、MR 1/103、完整度 136/150；PersistBench 首抽 33/34。开发评分均为本地适配。主实验可在原研究仓库对应目录运行 `bash trial.sh read` 及 `bash analyze.sh check` 离线核验。[三基准主结果](implementation/reports/qamc_contextual_match_v2_20261112/b2_direct_packet_v1/READOUT.md) · [外部同题资格](implementation/reports/qamc_contextual_match_v2_20261112/b2_direct_packet_v1/EXTERNAL_COMPARABILITY.md)
 
-正式信件的两次生成对照均已结算。31 封中 25 封按原始来源修复了准备材料，保留角色标题比去标题提高完整度 4 分，仍低于普通简报和 Strong Gate。唯一必要票复核已完成 110 次请求；普通复核改善总体 Match，但在家庭旅行题丢失合法条件，显式例外复核 55 题全保留。这两项均保留在开发记录中。优先核对六道真实撤票题中，是否能把改动限定到一条来源，同时保留其他已授权内容。新阶段由独立注册记录派发状态。[信件准备与回退](implementation/reports/qamc_contextual_match_v2_20261112/b2_letter_delivery_frontier_v1/WRITING_READOUT.md) · [修复及带标题对照](implementation/reports/qamc_contextual_match_v2_20261112/b2_letter_brief_recovery_v1/READOUT.md) · [两轨复核与分母](implementation/reports/qamc_contextual_match_v2_20261112/b2_scoped_necessity_review_v1/READOUT.md) · [实证工作稿](manuscript/paper.pdf)
+正式信件的两次生成对照均已结算。31 封中 25 封按原始来源修复了准备材料，保留角色标题比去标题提高完整度 4 分，仍低于普通简报和 Strong Gate。唯一必要票复核已完成 110 次请求；普通复核改善总体 Match，但在家庭旅行题丢失合法条件，显式例外复核 55 题全保留。这两项均保留在开发记录中。后续六道真实撤票题已经结算。含 C 的家庭自驾题保留原文并降为可选，比直接删除更能保住避开人潮的要求；但同一操作在两道仅 B 题的 Detailed Match 从 13/14 降至 10/14。继续使用原方法。[六题配对与全体回放](implementation/reports/qamc_contextual_match_v2_20261112/b2_withdrawal_actions_v1/READOUT.md)。[信件准备与回退](implementation/reports/qamc_contextual_match_v2_20261112/b2_letter_delivery_frontier_v1/WRITING_READOUT.md) · [修复及带标题对照](implementation/reports/qamc_contextual_match_v2_20261112/b2_letter_brief_recovery_v1/READOUT.md) · [两轨复核与分母](implementation/reports/qamc_contextual_match_v2_20261112/b2_scoped_necessity_review_v1/READOUT.md) · [实证工作稿](manuscript/paper.pdf)
 
 复用需要原研究仓库的私有输入、已派发采样账本和冻结回执。以上信件恢复实验在原目录执行 `bash trial.sh read`、`bash outcomes.sh check`；RPEval 单票复核执行 `bash trial.sh read`、`bash score.sh read`。公开仓库可直接核对注册、源码、匿名分母和案例说明。44 道阶段预留以及正式封存仍独立保留。
 
@@ -18,7 +18,9 @@
 
 ## 当前接续入口
 
-**当前两个注册任务和恢复检查。** 216 题主实验的准备、写作、四条评分流水共用原冻结清单和实时账本。参阅[主试验恢复](implementation/reports/qamc_contextual_match_v2_20261112/b2_direct_packet_v1/PROTOCOL.md)。任一阶段已发出送达未知时，保留账本并等待终态，不把缺失重发。正式信件对照在主实验结算后使用自己的冻结 `WRITING_REGISTRATION.json` 与账本。原队列或信件进程退出后，可在同一注册和账本使用 `bash trial.sh run --registration <该文件的 freeze>` 启动尚未发出的请求。信件可用 `bash trial.sh check` 核对部署前材料，`bash trial.sh read` 从完成回执复放。[信件对照的实际操作和注册](implementation/reports/qamc_contextual_match_v2_20261112/b2_letter_delivery_frontier_v1/READOUT.md)
+**当前运行是静态三专家与动态路由的 216 题对照。** 两臂共用同一任务、历史、写手和编译器。原动态臂使用归档抽样。120 题连同其失败和评分直接继承，另外 96 题各分配一次全专家准备，其中 RPEval 56 题、BenchPreS 27 题、PersistBench 13 题。两臂只要编译出空包都可以关闭历史。新环境接手时先查原实验进程与私有回执；若仍在运行，继续观察现有进程。完成后在原目录执行 `bash trial.sh read`，逐项复放终态。若进程已退出而终态尚缺，使用同一私有账本和注册摘要恢复未派发项，保留全部交付未知记录。[冻结协议](implementation/reports/qamc_contextual_match_v2_20261112/b2_static_capability_trial_v1/PROTOCOL.md) · [注册及调用上限](implementation/reports/qamc_contextual_match_v2_20261112/b2_static_capability_trial_v1/REGISTRATION.json)
+
+**校准外部优势和专项差距。** 同 149 题、807 个 RPEval 位置，General-One 相对 RP 重建的 Detailed / Figure 14 领先 11.52 / 12.52 个百分点，相对 MemGate 适配领先 10.41 / 11.28 个百分点，相对最强内部同数削减专项落后 7.56 / 5.20 个百分点。这些是已曝光开发比较。外部作者协议的排名仍待独立确认。[同题同分母与来源组核对](implementation/reports/qamc_contextual_match_v2_20261112/b2_direct_packet_v1/REFERENCE_GROUPS.md)
 
 **已固定的行为取证。** 八个来源的必要性读答使用[单源核对](implementation/reports/qamc_contextual_match_v2_20261112/b2_direct_packet_v1/REQUIRED_SOURCE_DELIVERY_PROTOCOL.md)，另有六道同任务病例使用[配对读答](implementation/reports/qamc_contextual_match_v2_20261112/b2_direct_packet_v1/BEHAVIOR_PROTOCOL.md)。两套都只使用已曝光开发素材。先生成去臂名材料并评行为，主试验完成后再并列读取实际评分。第一项可从写手回执直接恢复；两者均不能替代正式的三基准宽面板评分。
 
