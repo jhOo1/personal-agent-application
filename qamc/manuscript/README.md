@@ -6,6 +6,7 @@ The manuscript keeps the three benchmarks on separate scoring protocols. Its tab
 
 | Evidence | Authoritative project report |
 |---|---|
+| Identical task and route, different histories | [22 natural contrasts from 19 development groups](../implementation/reports/qamc_contextual_match_v2_20261112/b2_direct_packet_v1/SAME_ROUTE.md) |
 | Ordinary B2 against fixed content closure with the same writer | [216 development assignments](../implementation/reports/qamc_contextual_match_v2_20261112/b2_fixed_content_closure_v1/STRICT_READOUT.md) · [External methods](../implementation/reports/qamc_contextual_match_v2_20261112/b2_fixed_content_closure_v1/COMPARATORS.md) · [Same-question behavior](../implementation/reports/qamc_contextual_match_v2_20261112/b2_fixed_content_closure_v1/PARK_READOUT.md) |
 | Replanning from verified excerpts of the first draft | [Same-budget comparisons](../implementation/reports/qamc_contextual_match_v2_20261112/b2_execution_trace_replanning_v1/PRIMARY.md) · [Six blinded case readings](../implementation/reports/qamc_contextual_match_v2_20261112/b2_execution_trace_replanning_v1/BEHAVIOR.md) |
 | Pre-generation writer selection | [Matched selectors and all three benchmarks](../implementation/reports/qamc_contextual_match_v2_20261112/b2_writer_depth_selection_v1/READOUT.md) · [Retrospective two-writer limits](../implementation/reports/qamc_contextual_match_v2_20261112/b2_writer_depth_selection_v1/ENDPOINT_LIMITS.md) |

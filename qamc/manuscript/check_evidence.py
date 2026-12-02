@@ -1014,7 +1014,13 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     letters = cells["BenchPreS/all/AAR"]["common_totals"]
     dyn, off = letters["DYNAMIC"], letters["CLOSED_E"]
     require(f"realized {dyn['realized']} and {off['realized']} of {dyn['applicable']} applicable preferences" in paper, True, "fixed closure letter pairs")
-    return 123 + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    family = json.loads((root / "b2_direct_packet_v1/SAME_ROUTE_HISTORY_FAMILIES.json").read_text())
+    history = family["methods"]["DYNAMIC"]
+    whole = history["native_scores_by_whole_family_exposure_outcome"]["met/DetailedJudge"]
+    require(f"{family['eligible_families']} sets from {family['eligible_groups']} groups" in paper, True, "same-route history coverage")
+    require(f"In {history['families_passing_both_exposure_conditions_on_every_A_C_version']} of {family['eligible_families']} sets" in paper, True, "same-route joint exposure")
+    require(f"only {whole['perfect']} of {whole['tasks']} graded A-only or C-bearing answers" in paper, True, "exposure and final delivery")
+    return 126 + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":

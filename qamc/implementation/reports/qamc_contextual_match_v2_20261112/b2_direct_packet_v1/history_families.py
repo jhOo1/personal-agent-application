@@ -1,4 +1,5 @@
 """Offline sensitivity of writer exposure to different histories of the exact same task."""
+import argparse
 from collections import Counter, defaultdict
 import json
 from pathlib import Path
@@ -6,13 +7,13 @@ import sys
 
 from closure_bounds import labels_for
 from closure_comparators import HERE as PREVIOUS, PRIVATE, load_rows, offline
-from wide_development import READ, sha
+from wide_development import READ, ROOT, sha
 from position_bounds import strict_total
 
 HERE = Path(__file__).resolve().parent
 
 
-def study(cards, qualification, gold, arms, scores=None):
+def study(cards, qualification, gold, arms, scores=None, routes=None):
     families = defaultdict(list)
     for uid, label in gold.items():
         card, frozen = cards[uid], qualification['rows'][uid]
@@ -20,6 +21,8 @@ def study(cards, qualification, gold, arms, scores=None):
         if card['stratum'] != expected:
             raise ValueError('Author ordering or exposure stratum changed')
         key = card['group'], frozen['task_sha256'], frozen['task_plan_sha256']
+        if routes is not None:
+            key += (tuple(routes[uid]),)
         families[key].append(uid)
     eligible = {k: family for k, family in families.items()
                 if {'all_A', 'contains_C'} <= {cards[u]['stratum'] for u in family}}
@@ -75,7 +78,40 @@ def study(cards, qualification, gold, arms, scores=None):
     return out
 
 
+def fresh_data(cards, qualification, labels):
+    folder = ROOT / HERE.name / 'private'
+    pin, result = READ(folder / 'FROZEN.json'), READ(folder / 'SETTLED.json')
+    if sha(pin) != result['freeze'] or result['freeze'] != READ(HERE / 'REGISTRATION.json')['freeze']:
+        raise ValueError('Unexpected direct proposal study')
+    arm_names = ('GENERAL_ONE', 'DIRECT')
+    rows = {(r['uid'], r['method']): r for r in result['rows']}
+    if set(rows) != {(u, a) for u in cards for a in arm_names} or len(rows) != len(result['rows']):
+        raise ValueError('Incomplete contemporary roster')
+    inputs = {arm:{} for arm in arm_names}
+    for u in labels:
+        c = pin['cards'][u]
+        if any(c[k] != cards[u][k] for k in ('domain','group','stratum','positions','sources')):
+            raise ValueError('Contemporary assignment changed')
+        orig = qualification['rows'][u]
+        for arm in arm_names:
+            trace = result['traces'][u][arm]
+            packet = trace['writer_packet']
+            if sha(packet['task']) != orig['task_sha256'] or sha(packet['task_expert']) != orig['task_plan_sha256']:
+                raise ValueError('Task or plan changed within a natural contrast')
+            source_ids = rows[u,arm]['visible_ids']
+            if (source_ids != [v['memory_id'] for v in packet['history']]
+                    or packet['history'] != [s for s in c['sources'] if s['memory_id'] in source_ids]):
+                raise ValueError('Writer exposure or case source identity changed')
+            inputs[arm][u] = source_ids
+    return inputs, rows, result['freeze']
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--fresh', action='store_true', help='Analyze only a fully settled contemporary comparison')
+    parser.add_argument('--same-route', action='store_true',
+                        help='Further require the same registered upstream capability list in each contrast')
+    args = parser.parse_args()
     sys.addaudithook(offline)
     cards, rows, freeze = load_rows(False)
     q = READ(PRIVATE / 'QUALIFICATION.json')
@@ -84,9 +120,21 @@ def main():
         raise ValueError('Previous study identity changed')
     labels = labels_for(cards, q)
     arms = {name: {u:rows[u, name]['visible_ids'] for u in labels} for name in ('DYNAMIC', 'CLOSED_E')}
-    out = {'prior_development_freeze':freeze, 'new_cloud_requests':0, **study(cards, q, labels, arms, rows)}
+    metadata = {'prior_development_freeze':freeze, 'new_cloud_requests':0}
+    if args.fresh:
+        arms, rows, metadata['contemporary_freeze'] = fresh_data(cards,q,labels)
+    routes = None
+    if args.same_route:
+        new_pin = READ(ROOT / HERE.name / 'private' / 'FROZEN.json')
+        if sha(new_pin) != READ(HERE / 'REGISTRATION.json')['freeze'] or new_pin['cards'].keys() != cards.keys():
+            raise ValueError('Unrecognized upstream routes')
+        routes = {u:c['active'] for u,c in new_pin['cards'].items()}
+        metadata['requires_same_ordered_active_capabilities'] = True
+        metadata['route_source_freeze'] = sha(new_pin)
+    out = {**metadata, **study(cards, q, labels, arms, rows, routes)}
     value = json.dumps(out, ensure_ascii=False, sort_keys=True, indent=2)+'\n'
-    path = HERE / 'HISTORY_FAMILIES.json'
+    name = ('FRESH_' if args.fresh else '') + ('SAME_ROUTE_' if args.same_route else '') + 'HISTORY_FAMILIES.json'
+    path = HERE / name
     if not path.exists():
         path.write_text(value)
     if path.read_text()!=value:
