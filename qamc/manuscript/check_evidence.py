@@ -1338,6 +1338,14 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     checks.append("QAMC used {:,} tokens against {:,} for RP".format(*(
         rp_cost["inference"][name]["total"]["logical"]["reported_tokens"]["total_tokens"]
         for name in ("CONSENSUS_EMPTY_NATIVE","RPR_PAPER_FULL"))))
+    placement = json.loads((root / "b2_packet_state_policy_v1/WITHDRAWAL_PLACEMENT.json").read_text())["RPEval"]
+    pairs = [placement["tracks"][track]["primary"] for track in both]
+    checks.append(f'On {placement["both_answers_scored_all_tracks"]} reviewed RPEval tasks with both writer outputs and both grades, we fixed the number of withdrawals at {placement["withdrawals_in_scored_pairs"]}')
+    observed = [p["keep_total"] + p["by_placement"]["all"]["observed_delta_from_keep"] for p in pairs]
+    checks.append(f'The deployed rule scored {observed[0]}/{pairs[0]["positions"]} under Detailed and {observed[1]}/{pairs[1]["positions"]} under Figure~14')
+    for condition, text in (("all", "same withdrawals averaged"), ("stratum", "author stratum instead yielded")):
+        means = [p["keep_total"] + p["by_placement"][condition]["expected_delta_from_keep"] for p in pairs]
+        checks.append(f"{text} {means[0]:.2f} and {means[1]:.2f}")
     for claim in checks:
         require(claim in paper, True, "matched severity or independent admission: " + claim)
     return 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
