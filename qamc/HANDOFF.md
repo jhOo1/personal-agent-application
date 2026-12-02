@@ -14,6 +14,10 @@
 
 ## 当前接续入口
 
+**当前两个注册任务和恢复检查。** 216 题主实验的准备、写作、四条评分流水共用原冻结清单和实时账本。参阅[主试验恢复](implementation/reports/qamc_contextual_match_v2_20261112/b2_direct_packet_v1/PROTOCOL.md)。任一阶段已发出送达未知时，保留账本并等待终态，不把缺失重发。正式信件对照在主实验结算后使用自己的冻结 `WRITING_REGISTRATION.json` 与账本。原队列或信件进程退出后，可在同一注册和账本使用 `bash trial.sh run --registration <该文件的 freeze>` 启动尚未发出的请求。信件可用 `bash trial.sh check` 核对部署前材料，`bash trial.sh read` 从完成回执复放。[信件对照的实际操作和注册](implementation/reports/qamc_contextual_match_v2_20261112/b2_letter_delivery_frontier_v1/READOUT.md)
+
+**已固定的行为取证。** 八个来源的必要性读答使用[单源核对](implementation/reports/qamc_contextual_match_v2_20261112/b2_direct_packet_v1/REQUIRED_SOURCE_DELIVERY_PROTOCOL.md)，另有六道同任务病例使用[配对读答](implementation/reports/qamc_contextual_match_v2_20261112/b2_direct_packet_v1/BEHAVIOR_PROTOCOL.md)。两套都只使用已曝光开发素材。先生成去臂名材料并评行为，主试验完成后再并列读取实际评分。第一项可从写手回执直接恢复；两者均不能替代正式的三基准宽面板评分。
+
 **最近一次完成的候选。** 开史写手对照已在同一 216 题开发面板结算。新写法提高了 RPEval 的两套分数，严格有益使用出现一例退步。继续使用下面的默认版本；从[新写手结算](implementation/reports/qamc_contextual_match_v2_20261112/b2_open_writer_contract_v1/READOUT.md)、[同题外部比较](implementation/reports/qamc_contextual_match_v2_20261112/b2_open_writer_contract_v1/OPEN_LEAGUE.md)和[匿名读答](implementation/reports/qamc_contextual_match_v2_20261112/b2_open_writer_contract_v1/BEHAVIOR.md)接续分析。私有恢复后运行该目录的 `bash readout.sh` 即可核对已有回执和分母。
 
 **部署与复算。** 当前统一开发版本在 B2 的共享 Router、提议器和写手之间控制实际曝光。关闭内容影响时撤去原文与自由用途，新成稿仍可执行有原文授权的加粗。仅在 75 个符合条件的任务上进入这一操作，其中 56 个旧写手确实看到了历史。对公开开发证据先读[三基准同题结算](implementation/reports/qamc_contextual_match_v2_20261112/b2_closed_writer_regression_v1/READOUT.md)、[十二法同题矩阵](implementation/reports/qamc_contextual_match_v2_20261112/b2_closed_writer_regression_v1/LEAGUE_RPE.md)和[原始报文差异](implementation/reports/qamc_contextual_match_v2_20261112/b2_closed_writer_regression_v1/EXPOSURE_AUDIT.md)。原研究仓宽回归结算为 `d7119f3115`；恢复私有开发资料后执行该实验的 `bash run.sh report`，可以重算所有已完成的请求。未授权时保留阶段复查和正式封存。
