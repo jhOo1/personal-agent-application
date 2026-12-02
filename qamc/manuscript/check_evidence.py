@@ -1168,7 +1168,15 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
         logical = costs["inference"]["methods"][arm]["total"]["logical"]
         require(logical["known_usage"] == usage_count and logical["reported_tokens"]["total_tokens"] == tokens
                 and words in paper, True, "common panel generation cost " + arm)
-    return 174 + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    plan = json.loads((root / "b2_writer_plan_opportunity_v1/TRIAL_RESULTS.json").read_text())
+    arms = plan["all"]["arms"]
+    scores = [arms[a]["common_totals"]["completeness"] for a in ("ORIGINAL_FRESH", "PLAN_NULL")]
+    require("from {}/155 to {}/155 relative to the concurrent control".format(*scores) in paper and
+            plan["all"]["common"] == 31 and plan["active"]["common"] == 20, True, "paired plan ablation")
+    require(all(arms[a]["common_totals"]["realized"] == 44 and arms[a]["perfect_retained"] == 19 for a in
+                ("ORIGINAL_FRESH", "PLAN_NULL")) and arms["PLAN_NULL"]["common_totals"]["misapplied"] == 2
+            and arms["ORIGINAL_FRESH"]["common_totals"]["misapplied"] == 1, True, "plan ablation protections")
+    return 176 + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":
