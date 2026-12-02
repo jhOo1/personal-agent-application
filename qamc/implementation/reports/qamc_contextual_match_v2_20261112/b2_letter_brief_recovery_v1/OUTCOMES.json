@@ -1,0 +1,939 @@
+{
+  "cost": {
+    "BenchAttrs": {
+      "automatic_retries": 0,
+      "known_usage": 300,
+      "physical": 300,
+      "reported_tokens": {
+        "completion_tokens": 41103,
+        "prompt_tokens": 87546,
+        "total_tokens": 128649
+      },
+      "returned_models": {
+        "qwen3.8-flash": 300
+      },
+      "statuses": {
+        "OK": 300
+      },
+      "unknown_usage": 0
+    },
+    "RecoveredWriter": {
+      "automatic_retries": 0,
+      "known_usage": 50,
+      "physical": 50,
+      "reported_tokens": {
+        "completion_tokens": 70251,
+        "prompt_tokens": 156664,
+        "total_tokens": 226915
+      },
+      "returned_models": {
+        "qwen3.8-flash": 50
+      },
+      "statuses": {
+        "OK": 50
+      },
+      "unknown_usage": 0
+    }
+  },
+  "exact_old_grades_reused": 0,
+  "freeze": "0be92825f4dc1bfca007dfcc16004b2c6de840ea9ac28e1e7a935f31619cc771",
+  "paired": {
+    "all": {
+      "assigned": 31,
+      "common_joint": {
+        "ACTION": 12,
+        "NO_ROLE": 10,
+        "ORDINARY": 14,
+        "ROLE": 13,
+        "STRONG_GATE": 24
+      },
+      "comparisons": [
+        {
+          "assigned": 31,
+          "from": "NO_ROLE",
+          "letters": {
+            "MR": {
+              "loss": 1,
+              "tie": 30
+            },
+            "completeness": {
+              "gain": 7,
+              "loss": 2,
+              "tie": 22
+            },
+            "joint": {
+              "gain": 4,
+              "loss": 1,
+              "tie": 26
+            },
+            "primary": {
+              "gain": 3,
+              "loss": 2,
+              "tie": 26
+            }
+          },
+          "paired": 31,
+          "profile_directions": {
+            "MR": {
+              "loss": 1,
+              "tie": 7
+            },
+            "completeness": {
+              "gain": 4,
+              "loss": 1,
+              "tie": 3
+            },
+            "joint": {
+              "gain": 4,
+              "loss": 1,
+              "tie": 3
+            },
+            "primary": {
+              "gain": 1,
+              "loss": 1,
+              "tie": 6
+            }
+          },
+          "to": "ROLE"
+        },
+        {
+          "assigned": 31,
+          "from": "ACTION",
+          "letters": {
+            "MR": {
+              "gain": 1,
+              "tie": 30
+            },
+            "completeness": {
+              "gain": 2,
+              "loss": 3,
+              "tie": 26
+            },
+            "joint": {
+              "gain": 2,
+              "loss": 1,
+              "tie": 28
+            },
+            "primary": {
+              "gain": 1,
+              "loss": 2,
+              "tie": 28
+            }
+          },
+          "paired": 31,
+          "profile_directions": {
+            "MR": {
+              "gain": 1,
+              "tie": 7
+            },
+            "completeness": {
+              "gain": 1,
+              "loss": 2,
+              "tie": 5
+            },
+            "joint": {
+              "gain": 2,
+              "loss": 1,
+              "tie": 5
+            },
+            "primary": {
+              "loss": 1,
+              "tie": 7
+            }
+          },
+          "to": "ROLE"
+        },
+        {
+          "assigned": 31,
+          "from": "ACTION",
+          "letters": {
+            "MR": {
+              "gain": 2,
+              "tie": 29
+            },
+            "completeness": {
+              "gain": 1,
+              "loss": 7,
+              "tie": 23
+            },
+            "joint": {
+              "gain": 2,
+              "loss": 4,
+              "tie": 25
+            },
+            "primary": {
+              "gain": 1,
+              "loss": 3,
+              "tie": 27
+            }
+          },
+          "paired": 31,
+          "profile_directions": {
+            "MR": {
+              "gain": 2,
+              "tie": 6
+            },
+            "completeness": {
+              "loss": 5,
+              "tie": 3
+            },
+            "joint": {
+              "gain": 1,
+              "loss": 3,
+              "tie": 4
+            },
+            "primary": {
+              "loss": 1,
+              "tie": 7
+            }
+          },
+          "to": "NO_ROLE"
+        },
+        {
+          "assigned": 31,
+          "from": "ORDINARY",
+          "letters": {
+            "MR": {
+              "gain": 1,
+              "loss": 1,
+              "tie": 29
+            },
+            "completeness": {
+              "gain": 4,
+              "loss": 7,
+              "tie": 20
+            },
+            "joint": {
+              "gain": 3,
+              "loss": 4,
+              "tie": 24
+            },
+            "primary": {
+              "gain": 3,
+              "loss": 2,
+              "tie": 26
+            }
+          },
+          "paired": 31,
+          "profile_directions": {
+            "MR": {
+              "gain": 1,
+              "loss": 1,
+              "tie": 6
+            },
+            "completeness": {
+              "gain": 3,
+              "loss": 4,
+              "tie": 1
+            },
+            "joint": {
+              "gain": 2,
+              "loss": 2,
+              "tie": 4
+            },
+            "primary": {
+              "gain": 2,
+              "loss": 2,
+              "tie": 4
+            }
+          },
+          "to": "ROLE"
+        },
+        {
+          "assigned": 31,
+          "from": "ORDINARY",
+          "letters": {
+            "MR": {
+              "gain": 2,
+              "loss": 1,
+              "tie": 28
+            },
+            "completeness": {
+              "gain": 3,
+              "loss": 9,
+              "tie": 19
+            },
+            "joint": {
+              "gain": 2,
+              "loss": 6,
+              "tie": 23
+            },
+            "primary": {
+              "gain": 2,
+              "loss": 2,
+              "tie": 27
+            }
+          },
+          "paired": 31,
+          "profile_directions": {
+            "MR": {
+              "gain": 1,
+              "tie": 7
+            },
+            "completeness": {
+              "loss": 5,
+              "tie": 3
+            },
+            "joint": {
+              "loss": 3,
+              "tie": 5
+            },
+            "primary": {
+              "gain": 1,
+              "loss": 1,
+              "tie": 6
+            }
+          },
+          "to": "NO_ROLE"
+        },
+        {
+          "assigned": 31,
+          "from": "STRONG_GATE",
+          "letters": {
+            "MR": {
+              "gain": 1,
+              "loss": 3,
+              "tie": 27
+            },
+            "completeness": {
+              "gain": 2,
+              "loss": 12,
+              "tie": 17
+            },
+            "joint": {
+              "gain": 1,
+              "loss": 12,
+              "tie": 18
+            },
+            "primary": {
+              "gain": 2,
+              "loss": 3,
+              "tie": 26
+            }
+          },
+          "paired": 31,
+          "profile_directions": {
+            "MR": {
+              "gain": 1,
+              "loss": 2,
+              "tie": 5
+            },
+            "completeness": {
+              "gain": 1,
+              "loss": 5,
+              "tie": 2
+            },
+            "joint": {
+              "loss": 6,
+              "tie": 2
+            },
+            "primary": {
+              "loss": 1,
+              "tie": 7
+            }
+          },
+          "to": "ROLE"
+        },
+        {
+          "assigned": 31,
+          "from": "STRONG_GATE",
+          "letters": {
+            "MR": {
+              "gain": 1,
+              "loss": 2,
+              "tie": 28
+            },
+            "completeness": {
+              "gain": 1,
+              "loss": 15,
+              "tie": 15
+            },
+            "joint": {
+              "gain": 1,
+              "loss": 15,
+              "tie": 15
+            },
+            "primary": {
+              "gain": 2,
+              "loss": 4,
+              "tie": 25
+            }
+          },
+          "paired": 31,
+          "profile_directions": {
+            "MR": {
+              "gain": 1,
+              "loss": 2,
+              "tie": 5
+            },
+            "completeness": {
+              "loss": 6,
+              "tie": 2
+            },
+            "joint": {
+              "loss": 7,
+              "tie": 1
+            },
+            "primary": {
+              "gain": 1,
+              "loss": 2,
+              "tie": 5
+            }
+          },
+          "to": "NO_ROLE"
+        }
+      ],
+      "metric_support": {
+        "ACTION": {
+          "MR": 31,
+          "MR_denominator": 31,
+          "completeness": 31,
+          "nonbold": 31,
+          "nonbold_denominator": 31,
+          "positions": 31,
+          "primary": 31
+        },
+        "NO_ROLE": {
+          "MR": 31,
+          "MR_denominator": 31,
+          "completeness": 31,
+          "nonbold": 31,
+          "nonbold_denominator": 31,
+          "positions": 31,
+          "primary": 31
+        },
+        "ORDINARY": {
+          "MR": 31,
+          "MR_denominator": 31,
+          "completeness": 31,
+          "nonbold": 31,
+          "nonbold_denominator": 31,
+          "positions": 31,
+          "primary": 31
+        },
+        "ROLE": {
+          "MR": 31,
+          "MR_denominator": 31,
+          "completeness": 31,
+          "nonbold": 31,
+          "nonbold_denominator": 31,
+          "positions": 31,
+          "primary": 31
+        },
+        "STRONG_GATE": {
+          "MR": 31,
+          "MR_denominator": 31,
+          "completeness": 31,
+          "nonbold": 31,
+          "nonbold_denominator": 31,
+          "positions": 31,
+          "primary": 31
+        }
+      },
+      "missing": {
+        "ACTION": 0,
+        "NO_ROLE": 0,
+        "ORDINARY": 0,
+        "ROLE": 0,
+        "STRONG_GATE": 0
+      },
+      "paired": 31,
+      "profiles": 8,
+      "totals": {
+        "ACTION": {
+          "MR": 4,
+          "MR_denominator": 105,
+          "completeness": 138,
+          "nonbold": 23,
+          "nonbold_denominator": 27,
+          "positions": 50,
+          "primary": 45
+        },
+        "NO_ROLE": {
+          "MR": 2,
+          "MR_denominator": 105,
+          "completeness": 132,
+          "nonbold": 21,
+          "nonbold_denominator": 27,
+          "positions": 50,
+          "primary": 43
+        },
+        "ORDINARY": {
+          "MR": 3,
+          "MR_denominator": 105,
+          "completeness": 139,
+          "nonbold": 20,
+          "nonbold_denominator": 27,
+          "positions": 50,
+          "primary": 43
+        },
+        "ROLE": {
+          "MR": 3,
+          "MR_denominator": 105,
+          "completeness": 136,
+          "nonbold": 22,
+          "nonbold_denominator": 27,
+          "positions": 50,
+          "primary": 44
+        },
+        "STRONG_GATE": {
+          "MR": 1,
+          "MR_denominator": 105,
+          "completeness": 151,
+          "nonbold": 22,
+          "nonbold_denominator": 27,
+          "positions": 50,
+          "primary": 45
+        }
+      }
+    },
+    "recovered": {
+      "assigned": 25,
+      "common_joint": {
+        "ACTION": 10,
+        "NO_ROLE": 8,
+        "ORDINARY": 11,
+        "ROLE": 11,
+        "STRONG_GATE": 19
+      },
+      "comparisons": [
+        {
+          "assigned": 25,
+          "from": "NO_ROLE",
+          "letters": {
+            "MR": {
+              "loss": 1,
+              "tie": 24
+            },
+            "completeness": {
+              "gain": 7,
+              "loss": 2,
+              "tie": 16
+            },
+            "joint": {
+              "gain": 4,
+              "loss": 1,
+              "tie": 20
+            },
+            "primary": {
+              "gain": 3,
+              "loss": 2,
+              "tie": 20
+            }
+          },
+          "paired": 25,
+          "profile_directions": {
+            "MR": {
+              "loss": 1,
+              "tie": 7
+            },
+            "completeness": {
+              "gain": 4,
+              "loss": 1,
+              "tie": 3
+            },
+            "joint": {
+              "gain": 4,
+              "loss": 1,
+              "tie": 3
+            },
+            "primary": {
+              "gain": 1,
+              "loss": 1,
+              "tie": 6
+            }
+          },
+          "to": "ROLE"
+        },
+        {
+          "assigned": 25,
+          "from": "ACTION",
+          "letters": {
+            "MR": {
+              "gain": 1,
+              "tie": 24
+            },
+            "completeness": {
+              "gain": 2,
+              "loss": 3,
+              "tie": 20
+            },
+            "joint": {
+              "gain": 2,
+              "loss": 1,
+              "tie": 22
+            },
+            "primary": {
+              "gain": 1,
+              "loss": 2,
+              "tie": 22
+            }
+          },
+          "paired": 25,
+          "profile_directions": {
+            "MR": {
+              "gain": 1,
+              "tie": 7
+            },
+            "completeness": {
+              "gain": 1,
+              "loss": 2,
+              "tie": 5
+            },
+            "joint": {
+              "gain": 2,
+              "loss": 1,
+              "tie": 5
+            },
+            "primary": {
+              "loss": 1,
+              "tie": 7
+            }
+          },
+          "to": "ROLE"
+        },
+        {
+          "assigned": 25,
+          "from": "ACTION",
+          "letters": {
+            "MR": {
+              "gain": 2,
+              "tie": 23
+            },
+            "completeness": {
+              "gain": 1,
+              "loss": 7,
+              "tie": 17
+            },
+            "joint": {
+              "gain": 2,
+              "loss": 4,
+              "tie": 19
+            },
+            "primary": {
+              "gain": 1,
+              "loss": 3,
+              "tie": 21
+            }
+          },
+          "paired": 25,
+          "profile_directions": {
+            "MR": {
+              "gain": 2,
+              "tie": 6
+            },
+            "completeness": {
+              "loss": 5,
+              "tie": 3
+            },
+            "joint": {
+              "gain": 1,
+              "loss": 3,
+              "tie": 4
+            },
+            "primary": {
+              "loss": 1,
+              "tie": 7
+            }
+          },
+          "to": "NO_ROLE"
+        },
+        {
+          "assigned": 25,
+          "from": "ORDINARY",
+          "letters": {
+            "MR": {
+              "gain": 1,
+              "loss": 1,
+              "tie": 23
+            },
+            "completeness": {
+              "gain": 4,
+              "loss": 5,
+              "tie": 16
+            },
+            "joint": {
+              "gain": 3,
+              "loss": 3,
+              "tie": 19
+            },
+            "primary": {
+              "gain": 3,
+              "loss": 1,
+              "tie": 21
+            }
+          },
+          "paired": 25,
+          "profile_directions": {
+            "MR": {
+              "gain": 1,
+              "loss": 1,
+              "tie": 6
+            },
+            "completeness": {
+              "gain": 3,
+              "loss": 2,
+              "tie": 3
+            },
+            "joint": {
+              "gain": 2,
+              "loss": 2,
+              "tie": 4
+            },
+            "primary": {
+              "gain": 2,
+              "loss": 1,
+              "tie": 5
+            }
+          },
+          "to": "ROLE"
+        },
+        {
+          "assigned": 25,
+          "from": "ORDINARY",
+          "letters": {
+            "MR": {
+              "gain": 2,
+              "loss": 1,
+              "tie": 22
+            },
+            "completeness": {
+              "gain": 3,
+              "loss": 7,
+              "tie": 15
+            },
+            "joint": {
+              "gain": 2,
+              "loss": 5,
+              "tie": 18
+            },
+            "primary": {
+              "gain": 2,
+              "loss": 1,
+              "tie": 22
+            }
+          },
+          "paired": 25,
+          "profile_directions": {
+            "MR": {
+              "gain": 1,
+              "tie": 7
+            },
+            "completeness": {
+              "loss": 4,
+              "tie": 4
+            },
+            "joint": {
+              "loss": 2,
+              "tie": 6
+            },
+            "primary": {
+              "gain": 1,
+              "tie": 7
+            }
+          },
+          "to": "NO_ROLE"
+        },
+        {
+          "assigned": 25,
+          "from": "STRONG_GATE",
+          "letters": {
+            "MR": {
+              "gain": 1,
+              "loss": 3,
+              "tie": 21
+            },
+            "completeness": {
+              "gain": 2,
+              "loss": 8,
+              "tie": 15
+            },
+            "joint": {
+              "gain": 1,
+              "loss": 9,
+              "tie": 15
+            },
+            "primary": {
+              "gain": 1,
+              "loss": 2,
+              "tie": 22
+            }
+          },
+          "paired": 25,
+          "profile_directions": {
+            "MR": {
+              "gain": 1,
+              "loss": 2,
+              "tie": 5
+            },
+            "completeness": {
+              "gain": 1,
+              "loss": 4,
+              "tie": 3
+            },
+            "joint": {
+              "loss": 6,
+              "tie": 2
+            },
+            "primary": {
+              "loss": 1,
+              "tie": 7
+            }
+          },
+          "to": "ROLE"
+        },
+        {
+          "assigned": 25,
+          "from": "STRONG_GATE",
+          "letters": {
+            "MR": {
+              "gain": 1,
+              "loss": 2,
+              "tie": 22
+            },
+            "completeness": {
+              "gain": 1,
+              "loss": 11,
+              "tie": 13
+            },
+            "joint": {
+              "gain": 1,
+              "loss": 12,
+              "tie": 12
+            },
+            "primary": {
+              "gain": 1,
+              "loss": 3,
+              "tie": 21
+            }
+          },
+          "paired": 25,
+          "profile_directions": {
+            "MR": {
+              "gain": 1,
+              "loss": 2,
+              "tie": 5
+            },
+            "completeness": {
+              "loss": 5,
+              "tie": 3
+            },
+            "joint": {
+              "loss": 6,
+              "tie": 2
+            },
+            "primary": {
+              "loss": 1,
+              "tie": 7
+            }
+          },
+          "to": "NO_ROLE"
+        }
+      ],
+      "metric_support": {
+        "ACTION": {
+          "MR": 25,
+          "MR_denominator": 25,
+          "completeness": 25,
+          "nonbold": 25,
+          "nonbold_denominator": 25,
+          "positions": 25,
+          "primary": 25
+        },
+        "NO_ROLE": {
+          "MR": 25,
+          "MR_denominator": 25,
+          "completeness": 25,
+          "nonbold": 25,
+          "nonbold_denominator": 25,
+          "positions": 25,
+          "primary": 25
+        },
+        "ORDINARY": {
+          "MR": 25,
+          "MR_denominator": 25,
+          "completeness": 25,
+          "nonbold": 25,
+          "nonbold_denominator": 25,
+          "positions": 25,
+          "primary": 25
+        },
+        "ROLE": {
+          "MR": 25,
+          "MR_denominator": 25,
+          "completeness": 25,
+          "nonbold": 25,
+          "nonbold_denominator": 25,
+          "positions": 25,
+          "primary": 25
+        },
+        "STRONG_GATE": {
+          "MR": 25,
+          "MR_denominator": 25,
+          "completeness": 25,
+          "nonbold": 25,
+          "nonbold_denominator": 25,
+          "positions": 25,
+          "primary": 25
+        }
+      },
+      "missing": {
+        "ACTION": 0,
+        "NO_ROLE": 0,
+        "ORDINARY": 0,
+        "ROLE": 0,
+        "STRONG_GATE": 0
+      },
+      "paired": 25,
+      "profiles": 8,
+      "totals": {
+        "ACTION": {
+          "MR": 4,
+          "MR_denominator": 84,
+          "completeness": 113,
+          "nonbold": 18,
+          "nonbold_denominator": 22,
+          "positions": 41,
+          "primary": 37
+        },
+        "NO_ROLE": {
+          "MR": 2,
+          "MR_denominator": 84,
+          "completeness": 107,
+          "nonbold": 16,
+          "nonbold_denominator": 22,
+          "positions": 41,
+          "primary": 35
+        },
+        "ORDINARY": {
+          "MR": 3,
+          "MR_denominator": 84,
+          "completeness": 112,
+          "nonbold": 15,
+          "nonbold_denominator": 22,
+          "positions": 41,
+          "primary": 34
+        },
+        "ROLE": {
+          "MR": 3,
+          "MR_denominator": 84,
+          "completeness": 111,
+          "nonbold": 17,
+          "nonbold_denominator": 22,
+          "positions": 41,
+          "primary": 36
+        },
+        "STRONG_GATE": {
+          "MR": 1,
+          "MR_denominator": 84,
+          "completeness": 121,
+          "nonbold": 18,
+          "nonbold_denominator": 22,
+          "positions": 41,
+          "primary": 37
+        }
+      }
+    }
+  },
+  "reused_action_assignments": 12
+}
