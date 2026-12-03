@@ -1,0 +1,1422 @@
+{
+  "new_calls": 0,
+  "coverage": {
+    "allocated": {
+      "pairs": 114,
+      "assignment_rows": 140,
+      "distinct_inputs": 140,
+      "task_groups": 36,
+      "source_groups": 31,
+      "partial_route_inputs": 48,
+      "different_final_inputs_by_router_base_enhanced": [
+        34,
+        29
+      ]
+    },
+    "original_dual": {
+      "pairs": 112,
+      "assignment_rows": 138,
+      "distinct_inputs": 138,
+      "task_groups": 36,
+      "source_groups": 31,
+      "partial_route_inputs": 48,
+      "different_final_inputs_by_router_base_enhanced": [
+        34,
+        29
+      ]
+    },
+    "four_cell_common": {
+      "pairs": 111,
+      "assignment_rows": 137,
+      "distinct_inputs": 137,
+      "task_groups": 36,
+      "source_groups": 31,
+      "partial_route_inputs": 47,
+      "different_final_inputs_by_router_base_enhanced": [
+        33,
+        29
+      ]
+    },
+    "four_cell_without_original_filter": {
+      "pairs": 111,
+      "assignment_rows": 137,
+      "distinct_inputs": 137,
+      "task_groups": 36,
+      "source_groups": 31,
+      "partial_route_inputs": 47,
+      "different_final_inputs_by_router_base_enhanced": [
+        33,
+        29
+      ]
+    },
+    "four_cell_all_valid_single_assignments": 148,
+    "missing_pairs_from_original": 1,
+    "missing_pair_side_cell_track": {
+      "has_B_or_C/static_base/DetailedJudge": 1,
+      "has_B_or_C/static_base/Figure14Judge": 1
+    }
+  },
+  "common": {
+    "coverage": {
+      "pairs": 111,
+      "assignment_rows": 137,
+      "distinct_inputs": 137,
+      "task_groups": 36,
+      "source_groups": 31,
+      "partial_route_inputs": 47,
+      "different_final_inputs_by_router_base_enhanced": [
+        33,
+        29
+      ]
+    },
+    "scores": {
+      "DetailedJudge": {
+        "pair_success": {
+          "dynamic_base": 25,
+          "static_base": 23,
+          "dynamic_enhanced": 27,
+          "static_enhanced": 26
+        },
+        "equal_task_percent": {
+          "dynamic_base": 25.2315,
+          "static_base": 23.8426,
+          "dynamic_enhanced": 27.3148,
+          "static_enhanced": 29.1667
+        },
+        "contrasts": {
+          "router_base": {
+            "pp": 1.3889,
+            "leave_one_source_out_pp": [
+              0.0,
+              1.5152
+            ]
+          },
+          "router_enhanced": {
+            "pp": -1.8519,
+            "leave_one_source_out_pp": [
+              -3.5354,
+              0.9524
+            ]
+          },
+          "downstream_dynamic": {
+            "pp": 2.0833,
+            "leave_one_source_out_pp": [
+              -0.7576,
+              5.0
+            ]
+          },
+          "downstream_static": {
+            "pp": 5.3241,
+            "leave_one_source_out_pp": [
+              2.619,
+              8.3333
+            ]
+          },
+          "router_main": {
+            "pp": -0.2315,
+            "leave_one_source_out_pp": [
+              -1.7677,
+              1.1905
+            ],
+            "source_cluster_bootstrap_95_pp": [
+              -4.5455,
+              3.6765
+            ]
+          },
+          "downstream_main": {
+            "pp": 3.7037,
+            "leave_one_source_out_pp": [
+              1.0101,
+              6.6667
+            ],
+            "source_cluster_bootstrap_95_pp": [
+              -6.0606,
+              11.5385
+            ]
+          },
+          "interaction": {
+            "pp": -3.2407,
+            "leave_one_source_out_pp": [
+              -4.2857,
+              -0.4762
+            ],
+            "source_cluster_bootstrap_95_pp": [
+              -10.2941,
+              2.0202
+            ]
+          }
+        }
+      },
+      "Figure14Judge": {
+        "pair_success": {
+          "dynamic_base": 31,
+          "static_base": 30,
+          "dynamic_enhanced": 31,
+          "static_enhanced": 27
+        },
+        "equal_task_percent": {
+          "dynamic_base": 30.6481,
+          "static_base": 32.1759,
+          "dynamic_enhanced": 31.1111,
+          "static_enhanced": 26.1574
+        },
+        "contrasts": {
+          "router_base": {
+            "pp": -1.5278,
+            "leave_one_source_out_pp": [
+              -4.697,
+              1.2857
+            ]
+          },
+          "router_enhanced": {
+            "pp": 4.9537,
+            "leave_one_source_out_pp": [
+              2.2381,
+              6.7157
+            ]
+          },
+          "downstream_dynamic": {
+            "pp": 0.463,
+            "leave_one_source_out_pp": [
+              -2.381,
+              3.3333
+            ]
+          },
+          "downstream_static": {
+            "pp": -6.0185,
+            "leave_one_source_out_pp": [
+              -8.0808,
+              -3.3333
+            ]
+          },
+          "router_main": {
+            "pp": 1.713,
+            "leave_one_source_out_pp": [
+              -1.1616,
+              3.2843
+            ],
+            "source_cluster_bootstrap_95_pp": [
+              -4.0541,
+              7.8947
+            ]
+          },
+          "downstream_main": {
+            "pp": -2.7778,
+            "leave_one_source_out_pp": [
+              -4.5455,
+              0.0
+            ],
+            "source_cluster_bootstrap_95_pp": [
+              -11.2745,
+              3.0702
+            ]
+          },
+          "interaction": {
+            "pp": 6.4815,
+            "leave_one_source_out_pp": [
+              0.9524,
+              7.0707
+            ],
+            "source_cluster_bootstrap_95_pp": [
+              0.0,
+              19.0476
+            ]
+          }
+        }
+      },
+      "both_tracks": {
+        "pair_success": {
+          "dynamic_base": 19,
+          "static_base": 16,
+          "dynamic_enhanced": 20,
+          "static_enhanced": 15
+        },
+        "equal_task_percent": {
+          "dynamic_base": 18.9815,
+          "static_base": 16.2037,
+          "dynamic_enhanced": 17.5926,
+          "static_enhanced": 13.8889
+        },
+        "contrasts": {
+          "router_base": {
+            "pp": 2.7778,
+            "leave_one_source_out_pp": [
+              0.0,
+              3.0303
+            ]
+          },
+          "router_enhanced": {
+            "pp": 3.7037,
+            "leave_one_source_out_pp": [
+              1.0101,
+              5.3922
+            ]
+          },
+          "downstream_dynamic": {
+            "pp": -1.3889,
+            "leave_one_source_out_pp": [
+              -3.0303,
+              1.4286
+            ]
+          },
+          "downstream_static": {
+            "pp": -2.3148,
+            "leave_one_source_out_pp": [
+              -3.9216,
+              0.4762
+            ]
+          },
+          "router_main": {
+            "pp": 3.2407,
+            "leave_one_source_out_pp": [
+              0.5051,
+              4.1667
+            ],
+            "source_cluster_bootstrap_95_pp": [
+              -1.3889,
+              8.5586
+            ]
+          },
+          "downstream_main": {
+            "pp": -1.8519,
+            "leave_one_source_out_pp": [
+              -3.3333,
+              0.9524
+            ],
+            "source_cluster_bootstrap_95_pp": [
+              -11.6667,
+              5.2632
+            ]
+          },
+          "interaction": {
+            "pp": 0.9259,
+            "leave_one_source_out_pp": [
+              -0.5051,
+              2.451
+            ],
+            "source_cluster_bootstrap_95_pp": [
+              -3.2407,
+              4.955
+            ]
+          }
+        }
+      }
+    }
+  },
+  "route_strata": {
+    "shared_both": {
+      "coverage": {
+        "pairs": 60,
+        "assignment_rows": 74,
+        "distinct_inputs": 74,
+        "task_groups": 19,
+        "source_groups": 17,
+        "partial_route_inputs": 0,
+        "different_final_inputs_by_router_base_enhanced": [
+          0,
+          0
+        ]
+      },
+      "scores": {
+        "DetailedJudge": {
+          "pair_success": {
+            "dynamic_base": 10,
+            "static_base": 10,
+            "dynamic_enhanced": 8,
+            "static_enhanced": 8
+          },
+          "equal_task_percent": {
+            "dynamic_base": 22.807,
+            "static_base": 22.807,
+            "dynamic_enhanced": 18.8596,
+            "static_enhanced": 18.8596
+          },
+          "contrasts": {
+            "router_base": {
+              "pp": 0.0,
+              "leave_one_source_out_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            "router_enhanced": {
+              "pp": 0.0,
+              "leave_one_source_out_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            "downstream_dynamic": {
+              "pp": -3.9474,
+              "leave_one_source_out_pp": [
+                -5.8824,
+                1.3889
+              ]
+            },
+            "downstream_static": {
+              "pp": -3.9474,
+              "leave_one_source_out_pp": [
+                -5.8824,
+                1.3889
+              ]
+            },
+            "router_main": {
+              "pp": 0.0,
+              "leave_one_source_out_pp": [
+                0.0,
+                0.0
+              ],
+              "source_cluster_bootstrap_95_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            "downstream_main": {
+              "pp": -3.9474,
+              "leave_one_source_out_pp": [
+                -5.8824,
+                1.3889
+              ],
+              "source_cluster_bootstrap_95_pp": [
+                -16.6667,
+                3.5714
+              ]
+            },
+            "interaction": {
+              "pp": 0.0,
+              "leave_one_source_out_pp": [
+                0.0,
+                0.0
+              ],
+              "source_cluster_bootstrap_95_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "Figure14Judge": {
+          "pair_success": {
+            "dynamic_base": 16,
+            "static_base": 16,
+            "dynamic_enhanced": 14,
+            "static_enhanced": 14
+          },
+          "equal_task_percent": {
+            "dynamic_base": 31.1404,
+            "static_base": 31.1404,
+            "dynamic_enhanced": 27.6316,
+            "static_enhanced": 27.6316
+          },
+          "contrasts": {
+            "router_base": {
+              "pp": 0.0,
+              "leave_one_source_out_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            "router_enhanced": {
+              "pp": 0.0,
+              "leave_one_source_out_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            "downstream_dynamic": {
+              "pp": -3.5088,
+              "leave_one_source_out_pp": [
+                -3.9216,
+                0.0
+              ]
+            },
+            "downstream_static": {
+              "pp": -3.5088,
+              "leave_one_source_out_pp": [
+                -3.9216,
+                0.0
+              ]
+            },
+            "router_main": {
+              "pp": 0.0,
+              "leave_one_source_out_pp": [
+                0.0,
+                0.0
+              ],
+              "source_cluster_bootstrap_95_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            "downstream_main": {
+              "pp": -3.5088,
+              "leave_one_source_out_pp": [
+                -3.9216,
+                0.0
+              ],
+              "source_cluster_bootstrap_95_pp": [
+                -11.1111,
+                0.0
+              ]
+            },
+            "interaction": {
+              "pp": 0.0,
+              "leave_one_source_out_pp": [
+                0.0,
+                0.0
+              ],
+              "source_cluster_bootstrap_95_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "both_tracks": {
+          "pair_success": {
+            "dynamic_base": 8,
+            "static_base": 8,
+            "dynamic_enhanced": 6,
+            "static_enhanced": 6
+          },
+          "equal_task_percent": {
+            "dynamic_base": 12.2807,
+            "static_base": 12.2807,
+            "dynamic_enhanced": 8.3333,
+            "static_enhanced": 8.3333
+          },
+          "contrasts": {
+            "router_base": {
+              "pp": 0.0,
+              "leave_one_source_out_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            "router_enhanced": {
+              "pp": 0.0,
+              "leave_one_source_out_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            "downstream_dynamic": {
+              "pp": -3.9474,
+              "leave_one_source_out_pp": [
+                -5.8824,
+                1.3889
+              ]
+            },
+            "downstream_static": {
+              "pp": -3.9474,
+              "leave_one_source_out_pp": [
+                -5.8824,
+                1.3889
+              ]
+            },
+            "router_main": {
+              "pp": 0.0,
+              "leave_one_source_out_pp": [
+                0.0,
+                0.0
+              ],
+              "source_cluster_bootstrap_95_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            "downstream_main": {
+              "pp": -3.9474,
+              "leave_one_source_out_pp": [
+                -5.8824,
+                1.3889
+              ],
+              "source_cluster_bootstrap_95_pp": [
+                -16.6667,
+                3.5714
+              ]
+            },
+            "interaction": {
+              "pp": 0.0,
+              "leave_one_source_out_pp": [
+                0.0,
+                0.0
+              ],
+              "source_cluster_bootstrap_95_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      }
+    },
+    "one_distinct_route": {
+      "coverage": {
+        "pairs": 30,
+        "assignment_rows": 48,
+        "distinct_inputs": 48,
+        "task_groups": 17,
+        "source_groups": 15,
+        "partial_route_inputs": 21,
+        "different_final_inputs_by_router_base_enhanced": [
+          16,
+          13
+        ]
+      },
+      "scores": {
+        "DetailedJudge": {
+          "pair_success": {
+            "dynamic_base": 10,
+            "static_base": 9,
+            "dynamic_enhanced": 10,
+            "static_enhanced": 9
+          },
+          "equal_task_percent": {
+            "dynamic_base": 27.451,
+            "static_base": 24.5098,
+            "dynamic_enhanced": 31.3725,
+            "static_enhanced": 28.4314
+          },
+          "contrasts": {
+            "router_base": {
+              "pp": 2.9412,
+              "leave_one_source_out_pp": [
+                0.0,
+                3.5714
+              ]
+            },
+            "router_enhanced": {
+              "pp": 2.9412,
+              "leave_one_source_out_pp": [
+                0.0,
+                3.5714
+              ]
+            },
+            "downstream_dynamic": {
+              "pp": 3.9216,
+              "leave_one_source_out_pp": [
+                -2.0833,
+                6.25
+              ]
+            },
+            "downstream_static": {
+              "pp": 3.9216,
+              "leave_one_source_out_pp": [
+                -2.0833,
+                6.25
+              ]
+            },
+            "router_main": {
+              "pp": 2.9412,
+              "leave_one_source_out_pp": [
+                0.0,
+                3.5714
+              ],
+              "source_cluster_bootstrap_95_pp": [
+                0.0,
+                10.0
+              ]
+            },
+            "downstream_main": {
+              "pp": 3.9216,
+              "leave_one_source_out_pp": [
+                -2.0833,
+                6.25
+              ],
+              "source_cluster_bootstrap_95_pp": [
+                -5.8824,
+                17.7778
+              ]
+            },
+            "interaction": {
+              "pp": 0.0,
+              "leave_one_source_out_pp": [
+                0.0,
+                0.0
+              ],
+              "source_cluster_bootstrap_95_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "Figure14Judge": {
+          "pair_success": {
+            "dynamic_base": 10,
+            "static_base": 7,
+            "dynamic_enhanced": 9,
+            "static_enhanced": 6
+          },
+          "equal_task_percent": {
+            "dynamic_base": 37.2549,
+            "static_base": 25.4902,
+            "dynamic_enhanced": 34.3137,
+            "static_enhanced": 22.549
+          },
+          "contrasts": {
+            "router_base": {
+              "pp": 11.7647,
+              "leave_one_source_out_pp": [
+                6.25,
+                12.5
+              ]
+            },
+            "router_enhanced": {
+              "pp": 11.7647,
+              "leave_one_source_out_pp": [
+                6.25,
+                12.5
+              ]
+            },
+            "downstream_dynamic": {
+              "pp": -2.9412,
+              "leave_one_source_out_pp": [
+                -6.25,
+                3.125
+              ]
+            },
+            "downstream_static": {
+              "pp": -2.9412,
+              "leave_one_source_out_pp": [
+                -6.25,
+                3.125
+              ]
+            },
+            "router_main": {
+              "pp": 11.7647,
+              "leave_one_source_out_pp": [
+                6.25,
+                12.5
+              ],
+              "source_cluster_bootstrap_95_pp": [
+                0.0,
+                26.3158
+              ]
+            },
+            "downstream_main": {
+              "pp": -2.9412,
+              "leave_one_source_out_pp": [
+                -6.25,
+                3.125
+              ],
+              "source_cluster_bootstrap_95_pp": [
+                -18.4211,
+                8.8235
+              ]
+            },
+            "interaction": {
+              "pp": 0.0,
+              "leave_one_source_out_pp": [
+                0.0,
+                0.0
+              ],
+              "source_cluster_bootstrap_95_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "both_tracks": {
+          "pair_success": {
+            "dynamic_base": 7,
+            "static_base": 5,
+            "dynamic_enhanced": 7,
+            "static_enhanced": 4
+          },
+          "equal_task_percent": {
+            "dynamic_base": 19.6078,
+            "static_base": 13.7255,
+            "dynamic_enhanced": 22.549,
+            "static_enhanced": 13.7255
+          },
+          "contrasts": {
+            "router_base": {
+              "pp": 5.8824,
+              "leave_one_source_out_pp": [
+                0.0,
+                6.25
+              ]
+            },
+            "router_enhanced": {
+              "pp": 8.8235,
+              "leave_one_source_out_pp": [
+                3.5714,
+                9.375
+              ]
+            },
+            "downstream_dynamic": {
+              "pp": 2.9412,
+              "leave_one_source_out_pp": [
+                -3.125,
+                9.375
+              ]
+            },
+            "downstream_static": {
+              "pp": 0.0,
+              "leave_one_source_out_pp": [
+                -6.25,
+                6.25
+              ]
+            },
+            "router_main": {
+              "pp": 7.3529,
+              "leave_one_source_out_pp": [
+                1.7857,
+                7.8125
+              ],
+              "source_cluster_bootstrap_95_pp": [
+                0.0,
+                16.6667
+              ]
+            },
+            "downstream_main": {
+              "pp": 1.4706,
+              "leave_one_source_out_pp": [
+                -4.6875,
+                7.8125
+              ],
+              "source_cluster_bootstrap_95_pp": [
+                -16.1765,
+                19.1176
+              ]
+            },
+            "interaction": {
+              "pp": 2.9412,
+              "leave_one_source_out_pp": [
+                0.0,
+                3.5714
+              ],
+              "source_cluster_bootstrap_95_pp": [
+                0.0,
+                10.0
+              ]
+            }
+          }
+        }
+      }
+    },
+    "two_distinct_routes": {
+      "coverage": {
+        "pairs": 21,
+        "assignment_rows": 35,
+        "distinct_inputs": 35,
+        "task_groups": 14,
+        "source_groups": 13,
+        "partial_route_inputs": 35,
+        "different_final_inputs_by_router_base_enhanced": [
+          23,
+          20
+        ]
+      },
+      "scores": {
+        "DetailedJudge": {
+          "pair_success": {
+            "dynamic_base": 5,
+            "static_base": 4,
+            "dynamic_enhanced": 9,
+            "static_enhanced": 9
+          },
+          "equal_task_percent": {
+            "dynamic_base": 30.9524,
+            "static_base": 23.8095,
+            "dynamic_enhanced": 44.0476,
+            "static_enhanced": 44.0476
+          },
+          "contrasts": {
+            "router_base": {
+              "pp": 7.1429,
+              "leave_one_source_out_pp": [
+                0.0,
+                7.6923
+              ]
+            },
+            "router_enhanced": {
+              "pp": 0.0,
+              "leave_one_source_out_pp": [
+                -8.3333,
+                7.6923
+              ]
+            },
+            "downstream_dynamic": {
+              "pp": 13.0952,
+              "leave_one_source_out_pp": [
+                6.9444,
+                14.1026
+              ]
+            },
+            "downstream_static": {
+              "pp": 20.2381,
+              "leave_one_source_out_pp": [
+                14.1026,
+                21.7949
+              ]
+            },
+            "router_main": {
+              "pp": 3.5714,
+              "leave_one_source_out_pp": [
+                -4.1667,
+                7.6923
+              ],
+              "source_cluster_bootstrap_95_pp": [
+                -11.5385,
+                18.75
+              ]
+            },
+            "downstream_main": {
+              "pp": 16.6667,
+              "leave_one_source_out_pp": [
+                11.1111,
+                17.9487
+              ],
+              "source_cluster_bootstrap_95_pp": [
+                4.4872,
+                29.4444
+              ]
+            },
+            "interaction": {
+              "pp": -7.1429,
+              "leave_one_source_out_pp": [
+                -11.5385,
+                0.0
+              ],
+              "source_cluster_bootstrap_95_pp": [
+                -26.6667,
+                7.6923
+              ]
+            }
+          }
+        },
+        "Figure14Judge": {
+          "pair_success": {
+            "dynamic_base": 5,
+            "static_base": 7,
+            "dynamic_enhanced": 8,
+            "static_enhanced": 7
+          },
+          "equal_task_percent": {
+            "dynamic_base": 26.1905,
+            "static_base": 32.1429,
+            "dynamic_enhanced": 44.0476,
+            "static_enhanced": 32.1429
+          },
+          "contrasts": {
+            "router_base": {
+              "pp": -5.9524,
+              "leave_one_source_out_pp": [
+                -14.1026,
+                1.2821
+              ]
+            },
+            "router_enhanced": {
+              "pp": 11.9048,
+              "leave_one_source_out_pp": [
+                5.1282,
+                16.6667
+              ]
+            },
+            "downstream_dynamic": {
+              "pp": 17.8571,
+              "leave_one_source_out_pp": [
+                11.5385,
+                19.2308
+              ]
+            },
+            "downstream_static": {
+              "pp": 0.0,
+              "leave_one_source_out_pp": [
+                -8.3333,
+                7.6923
+              ]
+            },
+            "router_main": {
+              "pp": 2.9762,
+              "leave_one_source_out_pp": [
+                -4.4872,
+                7.0513
+              ],
+              "source_cluster_bootstrap_95_pp": [
+                -11.6667,
+                21.1538
+              ]
+            },
+            "downstream_main": {
+              "pp": 8.9286,
+              "leave_one_source_out_pp": [
+                2.0833,
+                9.6154
+              ],
+              "source_cluster_bootstrap_95_pp": [
+                0.0,
+                21.875
+              ]
+            },
+            "interaction": {
+              "pp": 17.8571,
+              "leave_one_source_out_pp": [
+                3.8462,
+                20.8333
+              ],
+              "source_cluster_bootstrap_95_pp": [
+                0.0,
+                50.0
+              ]
+            }
+          }
+        },
+        "both_tracks": {
+          "pair_success": {
+            "dynamic_base": 4,
+            "static_base": 3,
+            "dynamic_enhanced": 7,
+            "static_enhanced": 5
+          },
+          "equal_task_percent": {
+            "dynamic_base": 23.8095,
+            "static_base": 16.6667,
+            "dynamic_enhanced": 36.9048,
+            "static_enhanced": 22.619
+          },
+          "contrasts": {
+            "router_base": {
+              "pp": 7.1429,
+              "leave_one_source_out_pp": [
+                0.0,
+                8.3333
+              ]
+            },
+            "router_enhanced": {
+              "pp": 14.2857,
+              "leave_one_source_out_pp": [
+                7.6923,
+                19.2308
+              ]
+            },
+            "downstream_dynamic": {
+              "pp": 13.0952,
+              "leave_one_source_out_pp": [
+                6.9444,
+                14.1026
+              ]
+            },
+            "downstream_static": {
+              "pp": 5.9524,
+              "leave_one_source_out_pp": [
+                2.5641,
+                6.9444
+              ]
+            },
+            "router_main": {
+              "pp": 10.7143,
+              "leave_one_source_out_pp": [
+                3.8462,
+                13.4615
+              ],
+              "source_cluster_bootstrap_95_pp": [
+                -1.9231,
+                26.7857
+              ]
+            },
+            "downstream_main": {
+              "pp": 9.5238,
+              "leave_one_source_out_pp": [
+                6.9444,
+                10.2564
+              ],
+              "source_cluster_bootstrap_95_pp": [
+                1.9231,
+                16.6667
+              ]
+            },
+            "interaction": {
+              "pp": 7.1429,
+              "leave_one_source_out_pp": [
+                0.0,
+                11.5385
+              ],
+              "source_cluster_bootstrap_95_pp": [
+                -7.6923,
+                23.3333
+              ]
+            }
+          }
+        }
+      }
+    },
+    "any_distinct_route": {
+      "coverage": {
+        "pairs": 51,
+        "assignment_rows": 74,
+        "distinct_inputs": 74,
+        "task_groups": 23,
+        "source_groups": 20,
+        "partial_route_inputs": 47,
+        "different_final_inputs_by_router_base_enhanced": [
+          33,
+          29
+        ]
+      },
+      "scores": {
+        "DetailedJudge": {
+          "pair_success": {
+            "dynamic_base": 15,
+            "static_base": 13,
+            "dynamic_enhanced": 19,
+            "static_enhanced": 18
+          },
+          "equal_task_percent": {
+            "dynamic_base": 27.1739,
+            "static_base": 24.2754,
+            "dynamic_enhanced": 34.058,
+            "static_enhanced": 36.2319
+          },
+          "contrasts": {
+            "router_base": {
+              "pp": 2.8986,
+              "leave_one_source_out_pp": [
+                0.0,
+                3.3333
+              ]
+            },
+            "router_enhanced": {
+              "pp": -2.1739,
+              "leave_one_source_out_pp": [
+                -5.5556,
+                2.2727
+              ]
+            },
+            "downstream_dynamic": {
+              "pp": 6.8841,
+              "leave_one_source_out_pp": [
+                2.7778,
+                8.3333
+              ]
+            },
+            "downstream_static": {
+              "pp": 11.9565,
+              "leave_one_source_out_pp": [
+                7.9545,
+                13.75
+              ]
+            },
+            "router_main": {
+              "pp": 0.3623,
+              "leave_one_source_out_pp": [
+                -2.7778,
+                2.6515
+              ],
+              "source_cluster_bootstrap_95_pp": [
+                -7.0833,
+                8.0
+              ]
+            },
+            "downstream_main": {
+              "pp": 9.4203,
+              "leave_one_source_out_pp": [
+                5.5556,
+                10.9848
+              ],
+              "source_cluster_bootstrap_95_pp": [
+                0.7576,
+                19.697
+              ]
+            },
+            "interaction": {
+              "pp": -5.0725,
+              "leave_one_source_out_pp": [
+                -6.8182,
+                -0.7576
+              ],
+              "source_cluster_bootstrap_95_pp": [
+                -16.6667,
+                3.0303
+              ]
+            }
+          }
+        },
+        "Figure14Judge": {
+          "pair_success": {
+            "dynamic_base": 15,
+            "static_base": 14,
+            "dynamic_enhanced": 17,
+            "static_enhanced": 13
+          },
+          "equal_task_percent": {
+            "dynamic_base": 30.4348,
+            "static_base": 29.3478,
+            "dynamic_enhanced": 34.7826,
+            "static_enhanced": 23.5507
+          },
+          "contrasts": {
+            "router_base": {
+              "pp": 1.087,
+              "leave_one_source_out_pp": [
+                -3.75,
+                5.6818
+              ]
+            },
+            "router_enhanced": {
+              "pp": 11.2319,
+              "leave_one_source_out_pp": [
+                7.197,
+                14.0152
+              ]
+            },
+            "downstream_dynamic": {
+              "pp": 4.3478,
+              "leave_one_source_out_pp": [
+                0.0,
+                9.0909
+              ]
+            },
+            "downstream_static": {
+              "pp": -5.7971,
+              "leave_one_source_out_pp": [
+                -9.5238,
+                -1.5152
+              ]
+            },
+            "router_main": {
+              "pp": 6.1594,
+              "leave_one_source_out_pp": [
+                1.8939,
+                8.7121
+              ],
+              "source_cluster_bootstrap_95_pp": [
+                -5.0,
+                18.5185
+              ]
+            },
+            "downstream_main": {
+              "pp": -0.7246,
+              "leave_one_source_out_pp": [
+                -3.9683,
+                3.7879
+              ],
+              "source_cluster_bootstrap_95_pp": [
+                -12.5,
+                8.3333
+              ]
+            },
+            "interaction": {
+              "pp": 10.1449,
+              "leave_one_source_out_pp": [
+                1.5152,
+                11.6667
+              ],
+              "source_cluster_bootstrap_95_pp": [
+                0.0,
+                30.1587
+              ]
+            }
+          }
+        },
+        "both_tracks": {
+          "pair_success": {
+            "dynamic_base": 11,
+            "static_base": 8,
+            "dynamic_enhanced": 14,
+            "static_enhanced": 9
+          },
+          "equal_task_percent": {
+            "dynamic_base": 21.7391,
+            "static_base": 17.3913,
+            "dynamic_enhanced": 23.913,
+            "static_enhanced": 17.3913
+          },
+          "contrasts": {
+            "router_base": {
+              "pp": 4.3478,
+              "leave_one_source_out_pp": [
+                0.0,
+                4.7619
+              ]
+            },
+            "router_enhanced": {
+              "pp": 6.5217,
+              "leave_one_source_out_pp": [
+                2.5,
+                9.0909
+              ]
+            },
+            "downstream_dynamic": {
+              "pp": 2.1739,
+              "leave_one_source_out_pp": [
+                -0.7937,
+                6.8182
+              ]
+            },
+            "downstream_static": {
+              "pp": 0.0,
+              "leave_one_source_out_pp": [
+                -2.2727,
+                4.5455
+              ]
+            },
+            "router_main": {
+              "pp": 5.4348,
+              "leave_one_source_out_pp": [
+                1.25,
+                6.8182
+              ],
+              "source_cluster_bootstrap_95_pp": [
+                -2.381,
+                13.0952
+              ]
+            },
+            "downstream_main": {
+              "pp": 1.087,
+              "leave_one_source_out_pp": [
+                -1.1364,
+                5.6818
+              ],
+              "source_cluster_bootstrap_95_pp": [
+                -10.5072,
+                9.8765
+              ]
+            },
+            "interaction": {
+              "pp": 2.1739,
+              "leave_one_source_out_pp": [
+                -0.7937,
+                4.5455
+              ],
+              "source_cluster_bootstrap_95_pp": [
+                -5.303,
+                9.7701
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "equal_task_missing_bounds_pp": {
+    "original_112": {
+      "DetailedJudge": {
+        "router_base": [
+          1.3889,
+          1.9444
+        ],
+        "router_enhanced": [
+          -1.8519,
+          -1.8519
+        ],
+        "downstream_dynamic": [
+          2.2222,
+          2.2222
+        ],
+        "downstream_static": [
+          5.463,
+          6.0185
+        ],
+        "router_main": [
+          -0.2315,
+          0.0463
+        ],
+        "downstream_main": [
+          3.8426,
+          4.1204
+        ],
+        "interaction": [
+          -3.7963,
+          -3.2407
+        ]
+      },
+      "Figure14Judge": {
+        "router_base": [
+          -2.0833,
+          -1.5278
+        ],
+        "router_enhanced": [
+          4.9537,
+          4.9537
+        ],
+        "downstream_dynamic": [
+          1.0185,
+          1.0185
+        ],
+        "downstream_static": [
+          -6.0185,
+          -5.463
+        ],
+        "router_main": [
+          1.4352,
+          1.713
+        ],
+        "downstream_main": [
+          -2.5,
+          -2.2222
+        ],
+        "interaction": [
+          6.4815,
+          7.037
+        ]
+      }
+    },
+    "all_allocated_114": {
+      "DetailedJudge": {
+        "router_base": [
+          1.3889,
+          1.9444
+        ],
+        "router_enhanced": [
+          -2.7778,
+          -0.6944
+        ],
+        "downstream_dynamic": [
+          1.9907,
+          3.3796
+        ],
+        "downstream_static": [
+          5.463,
+          6.713
+        ],
+        "router_main": [
+          -0.6944,
+          0.625
+        ],
+        "downstream_main": [
+          3.7269,
+          5.0463
+        ],
+        "interaction": [
+          -4.7222,
+          -2.0833
+        ]
+      },
+      "Figure14Judge": {
+        "router_base": [
+          -2.0833,
+          -0.8333
+        ],
+        "router_enhanced": [
+          4.0278,
+          6.1111
+        ],
+        "downstream_dynamic": [
+          0.0926,
+          2.1759
+        ],
+        "downstream_static": [
+          -6.0185,
+          -4.7685
+        ],
+        "router_main": [
+          0.9722,
+          2.6389
+        ],
+        "downstream_main": [
+          -2.963,
+          -1.2963
+        ],
+        "interaction": [
+          4.8611,
+          8.1944
+        ]
+      }
+    }
+  }
+}
