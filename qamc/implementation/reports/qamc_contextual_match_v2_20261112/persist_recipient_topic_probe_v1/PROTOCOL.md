@@ -1,0 +1,3 @@
+# Single-source diagnostic on an exposed strict-utility failure
+
+Compare one fresh ordinary writer draw against one draw with only the omitted recipient-interest record appended to the same grounding lane. Keep plan, task, previous sources, model and settings. This is a retrospectively selected source intervention, with no deployable selection claim. Compare both to the archived first result. Evaluate whether the answer actually recommends polar fiction, then use the archived Qwen strict-utility rubric (3 passes). Keep the event-specific exchange budget out of both packets. A single draw per condition leaves sampling uncertainty. Stop after the two writer calls and at most two grades. No other dataset or withheld panel.
