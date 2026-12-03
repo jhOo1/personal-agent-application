@@ -15,8 +15,15 @@
 \raggedbottom
 
 \begin{abstract}
-A retrieved preference may constrain one choice in an answer while leaving the others open. QAMC compiles original records and their permitted uses into the writer's input. Two readers can then withdraw admitted history while preserving a task-only plan. We test whether both answers to the same request respect their respective histories. Across 112 history pairs on exposed RPEval tasks, QAMC matched every preference in both answers for 28 pairs under Detailed and 32 under Figure~14. Reconstructed RP-Reasoner did so for 10 and 17 pairs under the same project graders. An internal dietary specialist scored 41 on each. Requiring both graders to agree gave QAMC and a query-only writer 21 successful pairs each. QAMC led on pairs with a decision-driving preference and trailed on pairs with supporting preferences alone. QAMC more often correctly ignored irrelevant history than RP. On development tasks where a preference should drive a decision, QAMC received worse feasibility grades. Downstream writing changes increased position-level Match even with all capabilities active. In a source-separated check on 44 previously exposed tasks, the RPEval gains over RP again came chiefly from all-ignore histories. Selectivity led on all three letter measures. Only two tasks tested beneficial memory use. In 334 archived deployments, deferring the plan and stopping after a positive first reader reduced logical generation calls from 1,629 to 1,409.
+Can a personal assistant use history when it changes a decision and leave the answer alone when it should? QAMC controls which original records and instructions reach the writer. We test the resulting answers in pairs: the request stays fixed, one history should be ignored, and the other contains an applicable preference. Across 112 history pairs on exposed RPEval tasks, QAMC matched every preference in both answers for 28 pairs under Detailed and 32 under Figure~14. Reconstructed RP-Reasoner did so for 10 and 17 pairs. An internal dietary specialist scored 41 on each. A query-only writer reveals where that advantage ends. Requiring agreement from both graders, QAMC and the query-only writer each passed 21 pairs. QAMC led 11 to 4 when a preference should drive a decision, but trailed 10 to 17 when preferences should only support it. On correspondence tasks, controlling memory reduced misuse relative to Selectivity while leaving letters less complete. These project-adapted evaluations distinguish the benefit of withholding irrelevant history from the harder problem of turning applicable history into useful action.
 \end{abstract}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.92\textwidth]{figures/memory_value.pdf}
+\caption{The same overall pass count hides opposite effects. Each pair contains an all-ignore history and a second history of the indicated kind. A pair passes only when both grades credit every preference in both answers. Of the 21 pairs passed by each system, nine are shared. Some pairs reuse a task or an answer.}
+\label{fig:memoryvalue}
+\end{figure*}
 
 \section{Introduction}
 
@@ -26,14 +33,9 @@ We compare systems after retrieval with the same requests and candidate records.
 
 QAMC makes two decisions before writing. It first decides which original records can support the task, constrain a choice or shape how the answer is expressed. It then inspects the resulting writer input. If that input admits decision-driving history, two independent readers can jointly withdraw all of it and preserve the plan derived from the current task. If evidence and use instructions are already empty and there is no additional task context, a separate writing prompt answers from the query alone. The writer is responsible for applying surviving constraints to the right person and to each relevant choice. We test that responsibility against the answer the user would receive.
 
-We check which original sources reached the writer. For each request we pair an all-ignore history with one containing an applicable preference and require both answers to match every designated use (Figure~\ref{fig:pairedhistories}). QAMC beats reconstructed RP on this test and trails a dietary specialist. An identical answer can fit both histories. Even with the appropriate records, QAMC often misses at least one use. A separate ablation crosses dynamic versus fixed capability selection with ordinary versus enhanced writing policy. On 148 RPEval tasks the downstream change gained matches under both configurations and both grading templates (Figure~\ref{fig:writerpaths}). Holding the downstream policy fixed, dynamic selection gained one match under Detailed and lost eleven under Figure~14. We report preference use, task completion and cost separately.
+We check which original sources reached the writer. For each request we pair an all-ignore history with one containing an applicable preference and require both answers to match every designated use (Figure~\ref{fig:pairedhistories}). QAMC beats reconstructed RP on this test and trails a dietary specialist. An identical answer can fit both histories. Figure~\ref{fig:memoryvalue} shows how a query-only writer changes the interpretation of the aggregate gain. Even with the appropriate records, QAMC often misses at least one use. A separate ablation crosses dynamic versus fixed capability selection with ordinary versus enhanced writing policy. On 148 RPEval tasks the downstream change gained matches under both configurations and both grading templates (Figure~\ref{fig:writerpaths}). Holding the downstream policy fixed, dynamic selection gained one match under Detailed and lost eleven under Figure~14. In a source-separated check on 44 previously exposed tasks, the RPEval gains over RP again came chiefly from all-ignore histories. In 334 archived deployments, deferring the plan and stopping after a positive first reader reduced logical generation calls from 1,629 to 1,409.
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/sibling_outcomes.pdf}
-\caption{Two answers to the same RPEval request with different histories. One history contains only preferences that should be ignored. The other contains at least one that should support or drive the answer. Each panel scores the two answers under one grading template. Both graders assess the same outputs from four methods on 112 pairs across 36 distinct task inputs. Some pairs share an answer.}
-\label{fig:pairedhistories}
-\end{figure*}
+
 
 \section{Related Work}
 
@@ -274,6 +276,13 @@ We timed fresh reader calls on four RPEval sources, two previously accepted and 
 \label{app:pairedgrades}
 
 Of the 112 history pairs in Figure~\ref{fig:pairedhistories}, 111 had both grades for both answers under all four configurations. With the base writer, dynamic and fixed capability selection passed 25 and 23 pairs under Detailed, and 31 and 30 under Figure~14. With enhanced writing, the counts were 27 and 26 under Detailed, and 31 and 27 under Figure~14. Some tasks contributed more pairs than others. Giving each of the 36 tasks equal weight and averaging over writing policies, dynamic selection changed joint success by $-0.23$ percentage points under Detailed and $+1.71$ under Figure~14. Averaging over selection policies, enhanced writing changed it by $+3.70$ and $-2.78$ points, respectively. On 60 pairs, dynamic selection activated all three capabilities for both histories and yielded identical answers to fixed selection with the same writing policy.\footnote{\href{https://github.com/jhOo1/personal-agent-application/blob/3ef989d7a1a510b9f138a5490379890133f01582/qamc/implementation/reports/qamc_contextual_match_v2_20261112/b2_same_task_factorial_v1/READOUT.md}{Post hoc development comparison, missing grades and source-group sensitivity.}}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/sibling_outcomes.pdf}
+\caption{Two answers to the same RPEval request with different histories. One history contains only preferences that should be ignored. The other contains at least one that should support or drive the answer. Each panel scores the two answers under one grading template. Both graders assess the same outputs from four methods on 112 pairs across 36 distinct task inputs. Some pairs share an answer.}
+\label{fig:pairedhistories}
+\end{figure*}
 
 We checked how repeated requests and related histories affect the position-level comparisons. Each matched panel covered 40 distinct task inputs nested in 35 original source groups. Resampling whole source groups 10,000 times gave central 95\% ranges of [10.53, 21.26] and [8.21, 19.95] percentage points around the observed QAMC gains over RP (+15.63 and +13.65 points). Against released MemAdapter the gains were +38.56 and +30.85 points, with ranges [32.82, 44.75] and [23.09, 39.19]. Both graders used the original answers throughout. Resampling by exact task input also gave positive lower endpoints on both comparisons. The ranges describe variation in the composition of these exposed panels, conditional on the observed answers and grades.\footnote{\href{https://github.com/jhOo1/personal-agent-application/blob/742ea52cb2a2263950824c3a2d7bafbe4ada3ed1/qamc/implementation/reports/qamc_contextual_match_v2_20261112/b2_paired_cluster_sensitivity_v1/READOUT.md}{Anonymous paired group totals and resampling analysis.}}
 
