@@ -8,6 +8,22 @@ HERE = Path(__file__).resolve().parent
 REPORTS = HERE.parent / "implementation/reports/qamc_contextual_match_v2_20261112"
 
 
+def check_letter_rubric(root, paper):
+    folder = root / "bench_figure13_fixed_letters_v1"
+    scores = json.loads((folder / "RESULTS.json").read_text())
+    replay = json.loads((folder / "WRITER_REPLAY.json").read_text())
+    old, new = scores["original"], scores["figure13"]
+    maximum = 5 * replay["tasks"]
+    claims = [
+        f'rescored all {scores["common"]} pairs of unchanged letters',
+        f'from {old["QAMC"]} to {new["QAMC"]} for QAMC and from {old["GATE"]} to {new["GATE"]} for Strong Gate (out of {5 * scores["common"]})',
+        f'{replay["original"]}/{maximum} for QAMC and {replay["gate"]}/{maximum} for Gate',
+    ]
+    for claim in claims:
+        require(paper.count(claim), 1, "fixed-letter scoring crossover")
+    return len(claims)
+
+
 def markdown_rows(text):
     for line in text.splitlines():
         if line.startswith("|"):
@@ -2090,7 +2106,7 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     for fragment in sibling_claims:
         require(paper.count(fragment), 1, "identical-task exposure comparison")
     typical_checks = check_source_separated_panel(root, paper) + check_typical_panel(root, paper) + check_letter_grounding(root, paper) + check_deferred_plan(root, paper)
-    return check_packet_writer_cross(root, paper) + check_paired_history_delivery(root, paper) + check_paired_history_ablation(root, paper) + check_identical_answers(root, paper) + check_cluster_ranges(root, paper) + typical_checks + 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    return check_letter_rubric(root, paper) + check_packet_writer_cross(root, paper) + check_paired_history_delivery(root, paper) + check_paired_history_ablation(root, paper) + check_identical_answers(root, paper) + check_cluster_ranges(root, paper) + typical_checks + 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":

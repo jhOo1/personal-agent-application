@@ -4,9 +4,9 @@ The [working PDF](paper.pdf) uses the official ACL style in preprint mode. The a
 
 The [downloadable paper companion](companion/qamc-companion.zip) includes both public generation schedules, the General-One and Static-All generation controls, anonymous RPEval paired rows, per-benchmark summaries, and the Figure 1 renderer. In a clean extraction, `python3 -B verify.py` reproduces the full paired-history table offline. The optional runtime check exercises the actual generator with synthetic receipts. The resampling check recomputes both development comparisons. [Instructions](companion/README.md) · [Explicit file list and reproducible build](companion/build.py)
 
-The current 43-page public working PDF follows the ARR long-paper content limit. The conclusion ends on page 8, followed by Limitations on the same page. References occupy pages 8–9, and the extended analyses begin on page 10. This preprint retains public evidence links for audit. [ARR call for papers](https://aclrollingreview.org/cfp#long-papers) · [ARR author checklist](https://aclrollingreview.org/authorchecklist)
+The current 44-page public working PDF follows the ARR long-paper content limit. The conclusion ends on page 8, followed by Limitations on the same page. References begin on page 9, and the extended analyses begin on page 10. This preprint retains public evidence links for audit. [ARR call for papers](https://aclrollingreview.org/cfp#long-papers) · [ARR author checklist](https://aclrollingreview.org/authorchecklist)
 
-[Figure 1](figures/sibling_outcomes.pdf) shows how often both answers to the same request respected their own histories. Each comparison uses the same 112 pairs and two scoring templates. Rebuild it with `python3 figures/sibling_outcomes.py`. [Outcomes by answer and method](../implementation/reports/qamc_contextual_match_v2_20261112/b2_same_task_delivery_v1/RESULTS.json)
+[Figure 1](figures/memory_value.pdf) compares the frozen system with a query-only writer on 112 pairs under both grading templates. It separates supporting preferences from decision-driving preferences. Rebuild it with `python3 figures/memory_value.py`. [Outcomes by answer and method](../implementation/reports/qamc_contextual_match_v2_20261112/b2_same_task_delivery_v1/RESULTS.json)
 
 [Figure 2](figures/writer_paths.pdf) shows which sources reached the writer across 216 assignments and the effects of the downstream policy with dynamic or fixed capability selection. Rebuild it with `python3 figures/writer_paths.py`. [Executed branches](../implementation/reports/qamc_contextual_match_v2_20261112/b2_packet_state_policy_v1/BRANCH_EVIDENCE.json) · [Four-way ablation](../implementation/reports/qamc_contextual_match_v2_20261112/b2_static_consensus_cross_v1/RESULTS.json)
 
@@ -100,7 +100,7 @@ build_dir="$(mktemp -d)"
 acl_rev=d5adc823ff0f80f98c80405ca0ab66c68e684409
 cp paper.tex references.bib "$build_dir/"
 mkdir -p "$build_dir/figures"
-cp figures/rpe_strata.pdf figures/sibling_outcomes.pdf figures/writer_paths.pdf "$build_dir/figures/"
+cp figures/memory_value.pdf figures/rpe_strata.pdf figures/sibling_outcomes.pdf figures/writer_paths.pdf "$build_dir/figures/"
 for asset in acl.sty acl_natbib.bst; do
   curl -fsSL "https://raw.githubusercontent.com/acl-org/acl-style-files/$acl_rev/$asset" \
     -o "$build_dir/$asset"
