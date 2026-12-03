@@ -32,3 +32,5 @@ RII 衡量使用偏好的方式是否引入多余信息，VG 衡量回答是否�
 QAMC-v3.6 已评审两法分层结果，建议保留候选与既定复查协议；若另作开发试验，优先研究含 C 任务的实际可行性。评审指出作者 C 表示偏好应主导决策，具体是否构成硬限制仍须核对原文。三臂拆分由执行端另行复算。
 
 从已恢复的原仓库运行 `python3 -B author_components.py`。脚本核对公开旧总表、重建实际评分报文，在每个字段自己的配对集合上执行作者聚合函数，并对照六项原始分数。公开文件仅含汇总。[汇总与缺失](AUTHOR_COMPONENTS.json) · [离线复算](author_components.py) · [既有作者协议说明](../b2_author_judge_coverage_v1/READOUT.md) · [候选与 RP 的 Match](OPPONENT_STRATA.md)
+
+[后续核查](FEASIBILITY_EXPOSURE.md)逐题核验了 67 道含 C 任务的实际写手输入、24 道退步题的计划与成稿，并从归档重建了可逐字配对的紧凑写手对照。
