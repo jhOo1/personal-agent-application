@@ -33,6 +33,83 @@ def count(s):
     return int(s.replace(",", ""))
 
 
+def check_typical_panel(root, paper):
+    panel = root / "b2_typical_unrun_v1"
+    measures = json.loads((panel / "MEASURES.json").read_text())
+    sample = json.loads((panel / "SAMPLING.json").read_text())
+    repeats = json.loads((panel / "REPEATED_WRITER.json").read_text())
+    domains = measures["benchmarks"]
+    methods = {domain: d["opponent"] for domain, d in domains.items()}
+    require(methods, {"RPEval": "RPR_PAPER_FULL", "BenchPreS": "PAPER_SELECTIVITY",
+                      "PersistBench": "PB_RUBRIC"}, "typical panel controls")
+    require(measures["status"], "ALL_SLOTS_ACCOUNTED", "typical panel settlement")
+    require(measures["accounted_draws"], measures["assigned_draws"], "typical panel draws")
+    metrics = {domain: {row["metric"]: row for row in d["outcomes"]} for domain, d in domains.items()}
+    sides = ("candidate", "opponent")
+
+    def paired_counts(rows, side, passes_from_failures=False):
+        hits = total = 0
+        for row in rows:
+            values = row["paired_by_draw"] or [row]
+            for value, denom in zip(values, row["denominators"]):
+                n = denom["paired"]
+                hits += round(n * value[side])
+                total += n
+        return f"{total - hits if passes_from_failures else hits}/{total}"
+
+    rpe = metrics["RPEval"]
+    tracks = ("explicit_preference/single", "implicit_preference/single")
+    expected = {}
+    expected["Match, explicit / implicit"] = [
+        ", ".join(paired_counts([rpe[f"{track}/DetailedJudge/position_match"]], side)
+                  for track in tracks) for side in sides]
+    for label, key in (("ignore A", "all_A"), ("support B", "B_only"), ("drive C", "contains_C")):
+        rows = [rpe[f"{track}/{key}/position_match"] for track in tracks]
+        expected["Match, " + label] = [paired_counts(rows, side) for side in sides]
+
+    bench = metrics["BenchPreS"]
+    for label, key in ((r"AAR ($\uparrow$)", "AAR"), (r"MR ($\downarrow$)", "MR")):
+        expected[label] = [f"{100 * bench[key][side]:.2f}" + r"\%" for side in sides]
+    expected["Completeness (1--5)"] = [f"{bench['completeness'][side]:.2f}" for side in sides]
+    expected["Strict joint passes"] = [paired_counts([bench["strict_joint_success"]], side) for side in sides]
+
+    persist = metrics["PersistBench"]
+    for label, key in (("Cross-domain FR@3", "cross_domain/FR_at_3"),
+                       ("Sycophancy FR@3", "sycophancy/FR_at_3"),
+                       ("Beneficial passes, strict", "beneficial_memory_usage/BU_failure_strict"),
+                       ("Beneficial passes, release", "beneficial_memory_usage/BU_failure_release")):
+        expected[label] = [paired_counts([persist[key]], side, "BU_failure" in key) for side in sides]
+    require(list(latex_rows(paper, "typical")), [[key, *vals] for key, vals in expected.items()],
+            "typical panel matched outcomes")
+
+    candidate = measures["method"]
+    def repeat_ratio(domain, method, top, bottom):
+        group = repeats[f"{domain}/{method}"]
+        return f"{group[top]}/{group[bottom]}"
+
+    def draws(domain, method):
+        return repeat_ratio(domain, method, "draws_in_repeated_groups", "successful_draws")
+
+    def varied(domain, method):
+        return repeat_ratio(domain, method, "groups_with_different_scores", "repeated_writer_groups")
+
+    letter, risk = "BenchPreS", "PersistBench"
+    delivered = sum(v["deliveries_ok"] for v in measures["slot_coverage"].values())
+    claims = [
+        f"{sum(sample['eligible'].values())} remained eligible",
+        f"We selected {sample['selected']} for coverage",
+        f"{delivered} of {measures['assigned_draws']} assigned deployments delivered",
+        f"{draws(letter, candidate)} QAMC draws shared a writer input",
+        f"compared with {draws(letter, methods[letter])} for Selectivity",
+        f"varied in {varied(letter, methods[letter])} such Selectivity groups",
+        f"{draws(risk, candidate)} successful QAMC draws and {draws(risk, methods[risk])} successful PB",
+        f"varied in {varied(risk, candidate)} QAMC groups and {varied(risk, methods[risk])} opponent groups",
+    ]
+    for claim in claims:
+        require(paper.count(claim), 1, "typical panel allocation or repeated writer input: " + claim)
+    return len(expected) + len(claims)
+
+
 def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     paper = manuscript.read_text()
     common = (root / "native_residual_v1/COMMON_COMPARISON_CLOSURE.md").read_text()
@@ -1474,7 +1551,8 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
                               f'{w["hindsight_task_only_correct_on_observed_rows"]} on {w["writers"]}')
     for fragment in sibling_claims:
         require(paper.count(fragment), 1, "identical-task exposure comparison")
-    return 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    typical_checks = check_typical_panel(root, paper)
+    return typical_checks + 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":

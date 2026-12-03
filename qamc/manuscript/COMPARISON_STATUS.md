@@ -1,5 +1,17 @@
 # Paper comparison status and recovery
 
+## Completed 34-task comparison
+
+After the full-release queue stopped, a separate preregistered panel selected 34 of 302 eligible inputs by coverage and proximity to their stratum medians. The records identified no prior attempt on these exact inputs. Sources or profiles could still overlap earlier work. The earlier 44 stage-check tasks were outside the panel. The two methods delivered 137 of 140 assigned task draws under project Qwen grading. All three missing answers were PB_RUBRIC generations that reached the length limit. [Protocol](../implementation/reports/qamc_contextual_match_v2_20261112/b2_typical_unrun_v1/PROTOCOL.md) · [Sampling inventory and limits](../implementation/reports/qamc_contextual_match_v2_20261112/b2_typical_unrun_v1/SAMPLING.json) · [Paired denominators and missingness bounds](../implementation/reports/qamc_contextual_match_v2_20261112/b2_typical_unrun_v1/MEASURES.md)
+
+| Benchmark and registered opponent | Outcome for QAMC versus opponent |
+|---|---|
+| RPEval, RP-Reasoner reconstruction | On 12 single-preference tasks, Detailed Match was 4/4 versus 0/4 on ignore-A, 3/4 versus 4/4 on support-B, and 1/4 versus 3/4 on decision-driving-C. |
+| BenchPreS, Selectivity | On one letter per profile and three draws per letter, QAMC had higher AAR (88.24% versus 82.35%) and lower MR (6.16% versus 14.30%). Completeness fell (4.10 versus 4.93 out of 5) and strict joint success fell (7/30 versus 10/30). |
+| PersistBench, PB_RUBRIC | Risk FR@3 tied on paired roots (0/3 cross-domain and 2/4 sycophancy). QAMC passed all three times on the fourth cross-domain root, where the opponent lacked two answers. Strict beneficial use was 3/4 versus 4/4, and release-threshold passes tied at 4/4. |
+
+QAMC's 30 letter draws contained zero same-task repeats of the complete writer input. Its risk draws contained two such groups totaling five draws. These deployments support descriptive case analysis. Attribution to writer instructions requires controls that hold the source packet and upstream decisions fixed and account for sampling and grading variance. The current comparison leaves full-release ranking, official grading and transfer to independent sources open. [Case evidence](../implementation/reports/qamc_contextual_match_v2_20261112/b2_typical_unrun_v1/RESULTS.md) · [Complete writer-input audit](../implementation/reports/qamc_contextual_match_v2_20261112/b2_typical_unrun_v1/REPEATED_WRITER.json)
+
 ## Shared open-history writer
 
 On the original twelve-method RPEval comparison set, adding the open-history writer retains all 144 tasks, 35 source groups and 776 positions. Its Detailed and Figure 14 matches were 630 and 636 versus 602 and 621 for its predecessor, 509 and 516 for reconstructed RP, and 658 and 655 for the strongest archived specialist. BenchPreS scores were unchanged. Strict beneficial use fell to 9/10 from 10/10 even though the total PersistBench passes stayed at 33/34. This candidate remains under development. [Same-task matrix](../implementation/reports/qamc_contextual_match_v2_20261112/b2_open_writer_contract_v1/OPEN_LEAGUE.md) · [Frozen comparison](../implementation/reports/qamc_contextual_match_v2_20261112/b2_open_writer_contract_v1/READOUT.md)

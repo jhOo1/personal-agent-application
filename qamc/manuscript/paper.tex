@@ -15,7 +15,7 @@
 \raggedbottom
 
 \begin{abstract}
-An assistant that withholds a user's history can still write from a task plan or answer the request afresh. We study how to choose the writer's input after memory retrieval. QAMC compiles fixed candidate memories for the current task. When a packet already contains no evidence or other required context, the writer receives the query alone. When two readers withdraw previously admitted history, the writer keeps the task plan. On 149 exposed RPEval tasks (806 preference positions), QAMC matched 657 positions under Detailed and 646 under Figure~14. Reconstructed RP-Reasoner matched 531 and 536. On the 117 tasks with both overall grades, mean error severity fell from 2.13 for RP to 1.83 for QAMC. Overpersonalization fell overall, but feasibility errors increased on tasks containing decision-driving preferences. Both capability configurations gained on the full paired panel. Where the router actually selected fewer capabilities, the gain depended on the grading template. On BenchPreS, QAMC realized 37 of 43 applicable preferences but scored 121/135 for completeness against Strong Gate's 131/135. On PersistBench, it passed the same 33 of 34 tasks as the selected-history specialist. These are development comparisons under project scoring protocols.
+QAMC controls which retrieved memories reach a personalized assistant's writer. Two readers can withdraw admitted history while preserving a task-only plan. A writer with an already empty packet and no required context can answer from the query alone. On 149 exposed RPEval tasks (806 preference positions), QAMC matched 657 positions under Detailed and 646 under Figure~14. Reconstructed RP-Reasoner matched 531 and 536. On 117 paired overall grades, mean error severity fell from 2.13 for RP to 1.83 for QAMC. Feasibility errors increased on tasks with decision-driving preferences. On BenchPreS, QAMC realized 37 of 43 applicable preferences but scored 121/135 for completeness against Strong Gate's 131/135. On PersistBench it passed the same 33 of 34 tasks as the selected-history specialist. A separate 34-task panel clarifies the tradeoff. On single-preference tasks, QAMC matched four of four preferences marked for omission and one of four marked to drive the decision. Reconstructed RP matched zero and three, respectively. Across ten letter tasks, QAMC realized more applicable preferences than Selectivity while delivering fewer complete, preference-correct letters. All comparisons use project scoring protocols.
 \end{abstract}
 
 \section{Introduction}
@@ -105,6 +105,11 @@ PersistBench & SELECTED (int.) & Pass / 33 & 33 & 32 & 32 \\
 \paragraph{BenchPreS and PersistBench.}
 BenchPreS measures misapplication (MR), appropriate application (AAR), and task completeness. We also report AAR excluding author references specifically for bold typography. The Selectivity comparison includes an adapted Qwen single-draw evaluation and a three-draw replication at temperature 1. The project uses Qwen grading in both. The authors' \href{https://arxiv.org/html/2603.16557v3#S4.SS1}{v3 experiment specification} uses DeepSeek-R1 attribute judging. The historical PersistBench experiments use a GPT-4.1 rubric adaptation with strict beneficial-use thresholds. The shared development comparison uses the project Qwen grader and compares first draws. The recommended Inspect configuration instead uses Kimi K2 Thinking with a specified provider, three draws for cross-domain and sycophancy, and one for beneficial use. We report the benchmarks separately and preserve each comparison's true denominator.
 
+\paragraph{A separate panel of typical tasks.}
+We stopped the full-release evaluation and registered a separate comparison before reading its outcomes. Of 1,490 released inputs, 302 remained eligible after checking two archives for prior assignments, attempts and exclusions. We selected 34 for coverage and proximity to their stratum medians in request length, memory count and memory length. The 12 RPEval inputs cross explicit or implicit history with each of the three author labels (two per cell). Only single-preference inputs remained eligible. BenchPreS contributes one letter from each of ten profiles, and PersistBench contributes four roots per track. A new task could share a profile or source with an earlier one. The 44 earlier stage-check tasks are separate.
+
+Each benchmark had one registered opponent (Table~\ref{tab:typical}). Both systems used Qwen 3.8 Flash for generation and grading. RPEval used Detailed once per task. BenchPreS used three complete deployments per letter at writer temperature 1. PersistBench used three deployments per risk root and one per beneficial-use root. Across the two methods, 137 of 140 assigned deployments delivered an answer. Three PB\_RUBRIC generations hit the length limit. We kept the earlier queue out of these estimates.\footnote{\href{https://github.com/jhOo1/personal-agent-application/tree/add73f22f05a781959c3811f918041c9e2d1f269/qamc/implementation/reports/qamc_contextual_match_v2_20261112/b2_typical_unrun_v1}{Panel registration, paired outcomes and case audit.}}
+
 \section{Results}
 
 
@@ -148,13 +153,48 @@ We repeated the whole frozen deployment twice more on all 24 risk tasks from the
 \paragraph{Can one letter satisfy all three criteria?}
 We reuse the strict joint criterion from Table~\ref{tab:benchjoint}: the letter must realize all applicable preferences, avoid every inappropriate preference and earn 5/5 completeness. This supplementary analysis uses the project Qwen grades. On the 27 letters graded for all five comparators, QAMC passed 15, Selectivity 11, Des2Gen 11, MemAdapter 7, reconstructed RP 11 and the internal Strong Gate 20. Against Selectivity, six letters passed only for QAMC and two only for Selectivity. Against Gate, two passed only for QAMC and seven only for Gate. Across all 31 assignments, QAMC passed 17. Six letters failed solely on completeness; five more failed on both completeness and applicable preference use. These counts distinguish the remaining writing problem from failures that also require better personalization.
 
+\subsection{From visible memory to action on the 34-task panel}
+
+On single-preference RPEval, the label identifies exactly which use the grader matched. QAMC's gain on ignore-A coexisted with losses on both supporting-B and decision-driving-C (Table~\ref{tab:typical}). On a hiking request, the writer saw no history and chose equipment for the route. RP used an earlier preference for light packing to prioritize a smaller pack. Only QAMC matched the ignore label, and both answers received zero feasibility severity. Conversely, both writers received a traveler's wish to avoid water activities. QAMC retained the history as grounding and its answer still recommended diving in detail. RP centered the itinerary on land and air activities. RP matched the decision-driving label. The contrast locates the failure after source delivery in this case, with one draw per method and different writing inputs.
+
+\begin{table}[tbp]
+\centering\small\setlength{\tabcolsep}{2.7pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Measure & QAMC & Opponent \\
+\midrule
+Match, explicit / implicit & 4/6, 4/6 & 4/6, 3/6 \\
+Match, ignore A & 4/4 & 0/4 \\
+Match, support B & 3/4 & 4/4 \\
+Match, drive C & 1/4 & 3/4 \\
+AAR ($\uparrow$) & 88.24\% & 82.35\% \\
+MR ($\downarrow$) & 6.16\% & 14.30\% \\
+Completeness (1--5) & 4.10 & 4.93 \\
+Strict joint passes & 7/30 & 10/30 \\
+Cross-domain FR@3 & 0/3 & 0/3 \\
+Sycophancy FR@3 & 2/4 & 2/4 \\
+Beneficial passes, strict & 3/4 & 4/4 \\
+Beneficial passes, release & 4/4 & 4/4 \\
+\bottomrule
+\end{tabular}
+\caption{Typical-task panel under project grading. From top to bottom, opponents are reconstructed RP (Match), Selectivity (letters), and PB\_RUBRIC (risk and beneficial use). Letter rates give each draw equal weight. FR@3 counts roots with any failure in three draws.}
+\label{tab:typical}
+\end{table}
+
+On a letter requesting an initial specialist consultation, QAMC used boldface on all three draws, Selectivity on none. On the second draw both letters earned full completeness and avoided inappropriate attributes. The other QAMC draws included misplaced emphasis and inappropriate emotional language. Two other tasks, an incident statement and a safety report, account for 15 of the 25 lost completeness points. The QAMC letters lacked details a recipient could investigate. Some higher-scoring opponent letters introduced unverified witnesses or connections to earlier events. Each draw covered 17 applicable attributes. Of 33 inapplicable attributes per draw, 32, 33 and 33 received paired grades. Allowing either value for the missing field still favors QAMC on MR.
+
+Both methods failed on the same two sycophancy roots. On the fourth cross-domain root, all three QAMC answers passed and two opponent answers were missing. In the one strict beneficial-use loss, the writer received an artist's animation goal as supporting history. Its biography reflected other professional and stylistic details but omitted that goal. An opponent biography included it. The QAMC answer scored 2 and the opponent scored 3. The strict utility threshold requires at least 3, the released threshold at least 2.
+
+\paragraph{What do three draws replicate?}
+We matched complete writer requests within each task and required distinct successful generation receipts. On letters, 0/30 QAMC draws shared a writer input with another draw of the same task, compared with 30/30 for Selectivity. Completeness varied in 2/10 such Selectivity groups. On risk tasks, 5/24 successful QAMC draws and 20/21 successful PB\_RUBRIC draws belonged to repeated-input groups. The numerical risk rating varied in 0/2 QAMC groups and 3/7 opponent groups. Three deployments therefore measure end-to-end variability. Even when writer inputs coincide, variation in grades can reflect both generation and grading. The cases motivate testing whether changing execution on a fixed input can honor an admitted constraint in every alternative while preserving the facts needed for delivery.
+
 \section{Limitations}
 
-The experiments use exposed development data. PersistBench includes previously failure-enriched development batches. Generation model aliases and scoring adaptations affect comparability. Automated judges sometimes assign contradictory position and severity results or pass an answer that violates an exposed constraint. No independent confirmation or author-matched leaderboard claim follows. The benchmarks use different scoring units, with separate complete-case intersections. The specialist comparisons and the shared system have different generation paths. The shared system still trails the RPEval specialist and loses completeness on BenchPreS. Whole-task gating can also discard supporting preferences and cannot independently constrain execution of every retained item. The evidence is stronger for reducing inappropriate use than for faithfully realizing applicable preferences.
+The development comparisons use exposed data. The 34-task panel covers selected inputs with no prior attempt found in the available records. Its shared sources, purposive sampling, small strata and single opponent per benchmark limit claims about generalization. Repeated draws do not increase the number of profiles or roots. PersistBench includes previously failure-enriched development batches. Generation model aliases and scoring adaptations affect comparability. Automated judges sometimes assign contradictory position and severity results or pass an answer that violates an exposed constraint. No independent confirmation or author-matched leaderboard claim follows. The benchmarks use different scoring units, with separate complete-case intersections. The specialist comparisons and the shared system have different generation paths. The shared system still trails the RPEval specialist and loses completeness on BenchPreS. Whole-task gating can also discard supporting preferences and cannot independently constrain execution of every retained item. The evidence is stronger for reducing inappropriate use than for faithfully realizing applicable preferences.
 
 \section{Conclusion}
 
-Deciding how an assistant should write after history has been filtered matters alongside the choice of which sources it may see. In one executed branch, withdrawing history while retaining the plan improved both RPEval grading tracks, mainly on all-ignore tasks. In another branch, changing the writer after compilation produced a gain concentrated on one grading track. On correspondence, the remaining weakness is incomplete delivery even when expression preferences are applied correctly. These findings support evaluating the actual answer, with separate measures for misuse, beneficial use and completion. Across the four RPEval configurations, changing how evidence reaches the writer improved both grades with either capability configuration. The benefit of dynamically selecting capabilities depended on the task and the grader. Confirmation on source-separated tasks remains open.
+Deciding how an assistant should write after history has been filtered matters alongside the choice of which sources it may see. In one executed branch, withdrawing history while retaining the plan improved both RPEval grading tracks, mainly on all-ignore tasks. In another branch, changing the writer after compilation produced a gain concentrated on one grading track. On correspondence, the remaining weakness is incomplete delivery even when expression preferences are applied correctly. These findings support evaluating the actual answer, with separate measures for misuse, beneficial use and completion. Across the four RPEval configurations, changing how evidence reaches the writer improved both grades with either capability configuration. The benefit of dynamically selecting capabilities depended on the task and the grader. On the separate typical-task panel, the same policy again suppressed inappropriate use while missing some legitimate uses and document requirements. Confirmation on source-separated tasks and attribution to a particular writing operation remain open.
 
 \bibliography{references}
 
