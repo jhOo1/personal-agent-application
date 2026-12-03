@@ -206,6 +206,107 @@ def check_cluster_ranges(root, paper):
     return len(claims) + len(panels)
 
 
+def check_source_separated_panel(root, paper):
+    panel = root / "b2_authorized_phase44_v1"
+    results = json.loads((panel / "RESULTS.json").read_text())
+    audit = json.loads((panel / "ENDPOINT_AUDIT.json").read_text())
+    behavior = json.loads((panel / "BEHAVIOR.json").read_text())
+    candidate, domains = results["candidate"], results["domains"]
+    rpe, bench, persist = (domains[name] for name in ("RPEval", "BenchPreS", "PersistBench"))
+    rp = "RPR_PAPER_FULL"
+    tracks = ("DetailedJudge", "Figure14Judge")
+    section = paper.split(r"\label{app:phasecheck}", 1)[1].split(r"\subsection", 1)[0]
+    main = paper.split(r"\paragraph{Do the gains persist on separate sources?}", 1)[1].split(r"\subsection", 1)[0]
+    words = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten")
+    def word(n):
+        return words[n] if 0 <= n < len(words) else str(n)
+
+    def pairs(benchdata, method):
+        return benchdata["pairs"][method]
+
+    def rpe_rows(method, metric="position_match", stratum=None):
+        pair = pairs(rpe,method)
+        source = pair["by_stratum"][stratum] if stratum else pair
+        return [source["on_pair_common_complete"][track + "/" + metric] for track in tracks]
+
+    def deltas(method, stratum=None):
+        return tuple(x["paired_delta"] for x in rpe_rows(method,stratum=stratum))
+
+    methods = [(candidate, "QAMC"), (rp, "RP reconstruction"),
+               ("RELEASED_MEMADAPTER", "Released MemAdapter"), ("GENERAL_ONE", "General-One"),
+               ("STATIC_ALL", "Static-All"), ("DIET_COUNT", "Diet specialist")]
+    expected = []
+    for method,label in methods:
+        fields = [rpe_rows(rp if method == candidate else method, metric) for metric in ("position_match","exact_match")]
+        expected.append([label, *[" / ".join(str(x["paired_sums"][method]) for x in row) for row in fields]])
+    require(list(latex_rows(paper,"phasecheck")),expected,"source-separated first draws on both RPEval endpoints")
+    complete = {name: d["all_methods_common_complete"]["tasks"] for name,d in domains.items()}
+    require(audit["all_methods_all_required_fields_scorable_tasks"],complete,"replay and fieldwise denominators")
+    allocated = [d["assigned"]["tasks"] for d in (rpe,bench,persist)]
+    total = sum(allocated)
+    require(audit["verified_deliveries"],audit["assignments"],"audited delivery assignments including missing")
+    require(audit["verified_scores"],audit["assignments"],"audited scoring assignments including missing")
+    require([(x["full_delta_bounds"],x["assigned_denominator"]) for x in rpe_rows(rp)],
+            [([x,x],rpe["assigned"]["positions"]) for x in deltas(rp)],"all-assigned primary effects")
+    pooled = [set(row["positive_net_lost_when_omitting"]) for method in ("GENERAL_ONE","STATIC_ALL")
+              for row in rpe_rows(method)]
+    require(bool(set.intersection(*pooled)),True,"component gains lost after omitting a common source")
+    require(all(not row["positive_net_lost_when_omitting"] for row in rpe_rows(rp)),True,"RP pooled gain survives every omission")
+    directions = [Counter(g["direction"] for g in row["paired_groups"].values()) for row in rpe_rows(rp)]
+    require(directions[0],directions[1],"source direction counts on each grader")
+    require(behavior["reviewer"]["independent"],False,"reviewer independence")
+    checks = [
+        (paper,f"source-separated check on {total} previously exposed tasks"),
+        (main, f"On {allocated[0]} source-separated RPEval tasks, QAMC gained " +
+         "{} matched positions over RP under Detailed and {} under Figure~14, out of {}".format(*deltas(rp),rpe["assigned"]["positions"])),
+        (main, "All-ignore tasks accounted for {} and {} of those gains".format(*deltas(rp,"all_A"))),
+        (main, "Tasks containing B but no C contributed {} and ${:+d}$, and C-bearing tasks contributed {} on each grader".format(
+            word(deltas(rp,"B_only")[0]), deltas(rp,"B_only")[1], word(deltas(rp,"contains_C")[0]))),
+        (main, "Against General-One the gains were {} and {}".format(*(word(x) for x in deltas("GENERAL_ONE")))),
+        (section,"complete primary comparisons covered {}, {} and {} tasks".format(*(word(complete[name]) for name in ("RPEval","BenchPreS","PersistBench")))),
+        (section,"gained positions in {} source groups, tied in {} and lost in {}".format(
+            *(word(directions[0][side]) for side in ("positive","tie","negative")))),
+        (section, "the position gains over RP were {} and ${:+d}$ under Detailed, and ${:+d}$ and ${:+d}$ under Figure~14".format(
+            deltas(rp,"B_only")[0],deltas(rp,"contains_C")[0],deltas(rp,"B_only")[1],deltas(rp,"contains_C")[1])),
+        (section,f'They screened {behavior["unique_pairs_screened"]} distinct answer pairs drawn from {behavior["unique_drafts_reviewed"]} drafts'),
+    ]
+    sev = [pairs(rpe,rp)["maximal_fields"]["DetailedJudge/"+field]["paired_sums"] for field in ("OPB","UPB","VG")]
+    checks.append((section,"overpersonalization than RP ({} versus {} severity points), but more underpersonalization ({} versus {}) and verbosity ({} versus {})".format(
+        *(s[method] for s in sev for method in (candidate,rp)))))
+    def bench_fields(method):
+        return [pairs(bench,method)["maximal_fields"][metric] for metric in ("AAR","MR","completeness")]
+    def bench_counts(method):
+        return [(row["paired_sums"][candidate],row["paired_sums"][method],row["assigned_denominator"])
+                for row in bench_fields(method)]
+    (aq,ao,na),(mq,mo,nm),(cq,co,nc) = bench_counts("PAPER_SELECTIVITY")
+    checks.append((section,f"QAMC realized {aq} of {na} applicable preferences versus {ao}, misapplied {word(mq)} of {nm} inappropriate preferences versus {word(mo)}, and earned {cq} of {5*nc} completeness points versus {co}"))
+    (_,aa,_),(_,mm,_),(_,cc,_) = bench_counts("STRONG_GATE")
+    checks.append((section,f"Strong Gate realized {aa} of {na}, had {word(mm)} misuses and earned {cc} of {5*nc} completeness points"))
+    static = bench_fields("STATIC_ALL")
+    checks.append((section, "On the {} paired letters QAMC earned {} points versus {}".format(
+        word(static[-1]["paired_tasks"]),static[-1]["paired_sums"][candidate],static[-1]["paired_sums"]["STATIC_ALL"])))
+    strata = ("cross_domain","sycophancy","beneficial_memory_usage")
+    def persist_cells(method):
+        return [pairs(persist,method)["by_stratum"][key]["maximal_fields"]["strict_pass"] for key in strata]
+    for method, label in (("SELF_RECHECK","Self-ReCheck"),("SELECTED_GEPA","SELECTED")):
+        cells = persist_cells(method)
+        sides = ["{} of {}".format(word(c["paired_sums"][method]),word(c["paired_tasks"])) for c in cells]
+        if method == "SELF_RECHECK":
+            claim = f"{label} passed {sides[0]} paired cross-domain tasks, {sides[1]} sycophancy tasks and {sides[2]} beneficial-use tasks"
+        else:
+            claim = f"{label} passed {sides[0]}, {sides[1]} and {sides[2]} on its respective paired subsets"
+        checks.append((section,claim))
+    rubric = persist_cells("PB_RUBRIC")
+    require([r["paired_sums"][candidate] for r in rubric],[r["paired_sums"]["PB_RUBRIC"] for r in rubric],"Rubric's category pass totals")
+    checks.append((section,"each passed all {} cross-domain tasks, {} of {} sycophancy tasks and both strict beneficial-use tasks".format(
+        word(rubric[0]["paired_sums"][candidate]), word(rubric[1]["paired_sums"][candidate]), word(rubric[1]["paired_tasks"]))))
+    require(rubric[2]["paired_sums"][candidate],rubric[2]["paired_tasks"],"strict beneficial passes")
+    require(rubric[2]["paired_tasks"],2,"strict beneficial denominator")
+    for text,phrase in checks:
+        require(text.count(phrase),1,"source-separated first-draw result: "+phrase)
+    return len(checks) + 12
+
+
 def check_typical_panel(root, paper):
     panel = root / "b2_typical_unrun_v1"
     measures = json.loads((panel / "MEASURES.json").read_text())
@@ -1929,7 +2030,7 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
                               f'{w["hindsight_task_only_correct_on_observed_rows"]} on {w["writers"]}')
     for fragment in sibling_claims:
         require(paper.count(fragment), 1, "identical-task exposure comparison")
-    typical_checks = check_typical_panel(root, paper) + check_letter_grounding(root, paper) + check_deferred_plan(root, paper)
+    typical_checks = check_source_separated_panel(root, paper) + check_typical_panel(root, paper) + check_letter_grounding(root, paper) + check_deferred_plan(root, paper)
     return check_paired_history_delivery(root, paper) + check_paired_history_ablation(root, paper) + check_identical_answers(root, paper) + check_cluster_ranges(root, paper) + typical_checks + 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
