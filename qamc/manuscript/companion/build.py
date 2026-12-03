@@ -19,6 +19,8 @@ FILES = {
     "b2_paired_cluster_sensitivity_v1": ("PAIRED_GROUPS.json", "RESULTS.json", "analyze.py"),
     "b2_fixed_answer_siblings_v1": ("RESULTS.json",),
     "b2_typical_unrun_v1": ("MEASURES.json",),
+    "b2_authorized_phase44_v1": ("RESULTS.json", "READOUT.md", "phase_table.py",
+                                  "BEHAVIOR.json", "COSTS.json", "ENDPOINT_AUDIT.json"),
 }
 
 

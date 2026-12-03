@@ -16,6 +16,15 @@ def verify():
         expected, name = line.split("  ", 1)
         if sha256((ROOT / name).read_bytes()).hexdigest() != expected:
             raise ValueError(f"File digest mismatch: {name}")
+    phase = REPORTS / "b2_authorized_phase44_v1"
+    result = json.loads((phase / "RESULTS.json").read_bytes())
+    table = run_path(str(phase / "phase_table.py"))["render"](result)
+    if table != (phase / "READOUT.md").read_text():
+        raise ValueError("Source-separated phase tables differ from the published aggregates")
+    audit = json.loads((phase / "ENDPOINT_AUDIT.json").read_bytes())
+    if (audit["assignments"], audit["verified_deliveries"], audit["verified_scores"]) != (254, 254, 254):
+        raise ValueError("Unexpected phase assignment or verification coverage")
+    print("Source-separated phase tables reproduced for 44 tasks and 254 assignments", flush=True)
     paired = REPORTS / "b2_same_task_delivery_v1"
     evaluate = run_path(str(paired / "paired_histories.py"))["evaluate"]
     observed = evaluate(json.loads((paired / "PAIRED_ROWS.json").read_bytes()))
