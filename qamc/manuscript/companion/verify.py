@@ -27,6 +27,23 @@ def verify():
             or sum(completion["status"].values()) != sum(registration["limits"].values())):
         raise ValueError("Fixed-writer group totals, registration or call counts differ")
     print("Reproduced the three-way joint-pass counts from anonymous source totals", flush=True)
+    figure = completion["figure17_vs_qamc"]
+    crossed = json.loads((directory / "SIDE_EFFECTS.json").read_bytes())
+    visibility = json.loads((directory / "SOFT_VISIBILITY.json").read_bytes())
+    for label, group in crossed.items():
+        cell = figure["by_non_A_history"][label]["common_dual"]["both"]
+        joint = group["joint_passes_ignore_then_applicable"]
+        if (group["pairs"], joint["fixed_fixed"], joint["adaptive_adaptive"]) != (
+                cell["pairs"], cell["fixed_joint"], cell["qamc_joint"]):
+            raise ValueError(f"Figure 1 disagrees with crossed answer counts for {label}")
+    strata = visibility["pair_outcomes"].values()
+    for key, field in (("fixed_fixed", "all_ignore_fixed_applicable_fixed"),
+                       ("fixed_adaptive", "all_ignore_fixed_applicable_Q"),
+                       ("adaptive_fixed", "all_ignore_Q_applicable_fixed"),
+                       ("adaptive_adaptive", "all_ignore_Q_applicable_Q")):
+        if sum(row[field] for row in strata) != crossed["B_only"]["joint_passes_ignore_then_applicable"][key]:
+            raise ValueError(f"Supporting-history visibility breakdown differs for {key}")
+    print("Verified Figure 1 strata and all four supporting-history crossover cells", flush=True)
     phase = REPORTS / "b2_authorized_phase44_v1"
     result = json.loads((phase / "RESULTS.json").read_bytes())
     table = run_path(str(phase / "phase_table.py"))["render"](result)
