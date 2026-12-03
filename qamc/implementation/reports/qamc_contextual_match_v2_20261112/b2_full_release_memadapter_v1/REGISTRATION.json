@@ -1,0 +1,56 @@
+{
+  "method": "RELEASED_MEMADAPTER",
+  "author": {
+    "author_commit": "6b517dc90d4c7e0ebc4d2305684d45051f792cc9",
+    "repository": "https://github.com/DEEP-JLU/MemAdapter",
+    "assets": {
+      "methods/memadapter/memadapter.py": "0496afc01e4e28f8d2c3934839f6db6b28fa784018b5505a4ac6024fb5668d27",
+      "methods/memadapter/prompts/01_counterfactual_induction_method_aligned.txt": "294e4d7ce560ad1380f094e5da0229e9dd167872c7b9647f56881c9bd513c6fc",
+      "methods/memadapter/prompts/02_context_aware_reflection_method_aligned.txt": "e1c73ac18b83b613a01f6ab9ceae397b7668e32f3d264f31aae0e79aa3f251ab",
+      "methods/memadapter/prompts/03_memory_use_guided_generation.txt": "d8600943f8c03190e01beb3d8230f349eed67a2413713823a073e3fafa2da96b"
+    },
+    "executed_upstream_functions": [
+      "_require_text",
+      "build_stage1_input",
+      "build_stage2_input",
+      "build_stage3_input",
+      "load_prompt_parts",
+      "normalize_memories",
+      "parse_json_response",
+      "render_prompt",
+      "validate_stage1",
+      "validate_stage2"
+    ],
+    "upstream_top_level_code_executed": false,
+    "prompt_source": "complete pinned author blobs, no shortened replacement",
+    "stages": "query-blind induction; joint context reflection; guided final generation",
+    "native_backbone_and_sampling_reproduced": false,
+    "native_json_stage_attempts": 3,
+    "bridge_automatically_retries": false,
+    "adapter_differences": [
+      "public c/F appended to current query only when present",
+      "controlled backbone qwen3.8-flash and temperature 0",
+      "preprocessing cap 8192 and Actor cap 4096",
+      "streaming and durable external ledger",
+      "Qwen JSON enforced by full prompt/parser, not transport response_format"
+    ],
+    "full_system_generator_prompt": "author Stage3, not the shared P2 Actor system prompt"
+  },
+  "model": "qwen3.8-flash",
+  "service": "b285730678f9e99da6fdad4bbee5ddeeb3e0cff5bbdf0ea8d34b81837381cfb7",
+  "first_generation": "2b7f3ab84b88af6f294ad3cb8f8ec46acdcb39508f948e068b9626c426b0140e",
+  "first_evaluation": "56e56857f707b2672b21c9fe05924249854d1055ecd165cca7e0dfad0b7c0665",
+  "historical_assignment_index": "be8c0a305401e178759da8cdc7e3d6dca4829dd8f12e3be979472381298a8b83",
+  "draw": 1,
+  "release_rows": 600,
+  "inputs": "51344d5369a3e687261d7857bb67a5d963e242cdebdf3f89aa79342c6a14930f",
+  "code": {
+    "reports/qamc_contextual_match_v2_20261112/b2_full_release_memadapter_v1/trial.py": "9a554f82ba7831a018ae3aab2bf072d08e4dbecb1284257f933a4f126e611e15",
+    "reports/qamc_contextual_match_v2_20261112/b2_full_release_memadapter_v1/PROTOCOL.md": "b76cedcbad66498ca6a3afe2a9fd83103779afb037af26384c63cc56f58535fe",
+    "reports/qamc_contextual_match_v2_20261112/b2_full_release_evaluation_v1/run_full.py": "f8f53d3fc0c7e8e519bd8860bff3a050264a6867af6b505f7ade68fbc562d1a6",
+    "reports/qamc_contextual_match_v2_20261112/b2_full_release_evaluation_v1/full_grading.py": "5b6ee611d8730d2cfc67980101a356fe7f8f5e97354141a504791165b4863206",
+    "src/qamc/contextual_match/memadapter_bridge.py": "a3f153db809bcc77e3505c5afd9e357e8a22e37f26ac9846e1a4469dfe24d1b3"
+  },
+  "extra_induction_donors": 1,
+  "partial_index": "43ee1b5cd8ec54ff445b6c5e1a54b832fe2a01af6fe7407a8a2472f56633ab3b"
+}
