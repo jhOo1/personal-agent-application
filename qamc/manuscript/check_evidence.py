@@ -39,6 +39,19 @@ def check_letter_rubric(root, paper):
         f'from {old["QAMC"]} to {new["QAMC"]} for QAMC and from {old["GATE"]} to {new["GATE"]} for Strong Gate (out of {5 * scores["common"]})',
         f'{replay["original"]}/{maximum} for QAMC and {replay["gate"]}/{maximum} for Gate',
     ]
+    identity = json.loads((folder / "IDENTITY_COUNTS.json").read_text())
+    sender = json.loads((folder / "SENDER_COUNTS.json").read_text())
+    require(identity["fixed_letters"], identity["name_witness_letters"], "name witnesses")
+    require(identity["swaps"], identity["name_witness_swaps"], "same request substitutions")
+    require(sender["switches"], 1, "only one sender fallback")
+    a, b = (sender["totals"][arm] for arm in ("original", "fallback"))
+    for metric in ("aar", "applicable", "mr", "inapplicable"):
+        require(a[metric], b[metric], "unchanged sender fallback grade")
+    claims.extend([
+        f'each of {identity["fixed_letters"]} letters fixed and assigning it to another profile with the same request produced {identity["swaps"]} substitutions',
+        f'Across {sender["letters"]} letters, appropriate use stayed at {a["aar"]}/{a["applicable"]} and misuse at {a["mr"]}/{a["inapplicable"]}',
+        f'completeness fell from {a["completeness"]} to {b["completeness"]} under the archived presentation and from {a["figure13"]} to {b["figure13"]}',
+    ])
     for claim in claims:
         require(paper.count(claim), 1, "fixed-letter scoring crossover")
     return len(claims)
