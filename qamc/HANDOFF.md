@@ -1,5 +1,7 @@
 # QAMC 新环境研究交接
 
+**第二阶段的原文核对。** 在 10 个画像、两种方法各 30 封成稿上，QAMC / Selectivity 完整度仍为 123/150、148/150。阅读者隐藏方法和原分后标出含无依据具体断言的成稿分别为 5/30、18/30，各另有 6 封存疑。RPEval 另外 4 道触发题没有一题同时证明同源事实丢失与私人偏好越权。[60 封信的分母及限制](implementation/reports/qamc_contextual_match_v2_20261112/b2_typical_letter_blind_v1/READOUT.md) · [4 道来源对读](implementation/reports/qamc_contextual_match_v2_20261112/b2_top_rank_recovery_v1/FOLLOWUP.md)
+
 **第二阶段已完成首项组件对照。** 在 34 题中有 5 个抽次能无歧义恢复排序首位。恢复后，4 道 RPEval 的 Match 为 2/4，旧写手独立重抽为 3/4。1 个 BenchPreS 抽次各项持平。继续使用冻结版 B2。另在 334 次历史部署回放中，仅在写手需要时生成计划，逻辑请求从 1,629 降到 1,525，329 份已交付回答逐字一致。新环境可分别核对[修复实验及缺失项](implementation/reports/qamc_contextual_match_v2_20261112/b2_top_rank_recovery_v1/READOUT.md)、[按需计划与回放成本](implementation/reports/qamc_contextual_match_v2_20261112/b2_demand_driven_plan_v1/README.md)和[已纳入 34 题结果的论文工作稿](manuscript/paper.pdf)。
 
 **34 道未运行典型题已结算，目标二开始。** 三榜共 140 个分配槽，保留原候选做性能参照。RPEval 逐题 4 胜、5 平、3 负，胜场均为应忽略历史的任务；BenchPreS 偏好指标更好、完整度落后；PersistBench 迎合持平、严格有益少过一题。全量队列已终止。先用已保存的写手输入与成稿研究合法历史能否转化为可执行行动。 [结果、案例与下一步](implementation/reports/qamc_contextual_match_v2_20261112/b2_typical_unrun_v1/RESULTS.md)
