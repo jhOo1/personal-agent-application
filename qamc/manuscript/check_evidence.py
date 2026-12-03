@@ -601,6 +601,42 @@ def check_deferred_plan(root, paper):
     return len(claims)
 
 
+def check_packet_writer_cross(root, paper):
+    study = root / "b2_packet_writer_cross_v1"
+    design = json.loads((study / "REGISTRATION.json").read_bytes())
+    common = json.loads((study / "RESULTS.json").read_bytes())["overall"]
+    arms = common["arms"]
+
+    def match(arm):
+        return "/".join(str(arms[arm][track]["match"]) for track in ("DetailedJudge", "Figure14Judge"))
+
+    old_underuse, new_underuse = (arms[a]["DetailedJudge"]["UPB"]["sum"] for a in ("QQ", "QS"))
+    fragments = [
+        f"independently on {design['rows']} exposed RPEval tasks",
+        f"On {common['rows']} tasks with complete grades ({common['positions']} positions)",
+        f"from {match('QQ')} to {match('QS')} on the shared system's evidence",
+        f"from {match('SQ')} to {match('SS')} on specialist evidence",
+        f"Detailed underuse severity rose from {old_underuse} to {new_underuse} in that comparison",
+    ]
+    deployed = json.loads((study / "DEPLOYMENT_RESULTS.json").read_bytes())
+    groups = deployed["overall"]
+    b, c = (groups["arms"][a] for a in ("base", "candidate"))
+    siblings = deployed["same_task_different_history"]["common"]
+    scores = lambda x: "/".join(str(x[t]["match"]) for t in ("DetailedJudge","Figure14Judge"))
+    fragments.extend([
+        f"This changed {deployed['changed_text']} of 151 RPEval assignments",
+        f"On {groups['rows']} jointly graded RPEval tasks ({groups['positions']} positions)",
+        f"Match rose from {scores(b)} to {scores(c)}.",
+        f"feasibility severity fell from {b['DetailedJudge']['FM'][0]} to {c['DetailedJudge']['FM'][0]}",
+        f"underuse rose from {b['DetailedJudge']['UPB'][0]} to {c['DetailedJudge']['UPB'][0]}",
+        f"On {siblings['pairs']} pairs sharing the current request across different histories",
+        f"joint passes fell from {siblings['joint']['base']} to {siblings['joint']['candidate']}",
+    ])
+    for fragment in fragments:
+        require(paper.count(fragment), 1, "packet and writer crossover")
+    return len(fragments)
+
+
 def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     paper = manuscript.read_text()
     common = (root / "native_residual_v1/COMMON_COMPARISON_CLOSURE.md").read_text()
@@ -2043,7 +2079,7 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     for fragment in sibling_claims:
         require(paper.count(fragment), 1, "identical-task exposure comparison")
     typical_checks = check_source_separated_panel(root, paper) + check_typical_panel(root, paper) + check_letter_grounding(root, paper) + check_deferred_plan(root, paper)
-    return check_paired_history_delivery(root, paper) + check_paired_history_ablation(root, paper) + check_identical_answers(root, paper) + check_cluster_ranges(root, paper) + typical_checks + 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    return check_packet_writer_cross(root, paper) + check_paired_history_delivery(root, paper) + check_paired_history_ablation(root, paper) + check_identical_answers(root, paper) + check_cluster_ranges(root, paper) + typical_checks + 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":

@@ -74,6 +74,11 @@ def prepare():
 def main():
     action=sys.argv[1]
     if action=='freeze':
+        if PIN.is_file() and REG.is_file():
+            saved=READ(PIN)
+            assert sha(saved)==READ(REG)['freeze'] and sha((HERE/'REGRESSION_PROTOCOL.md').read_bytes())==saved['protocol']
+            print(READ(REG),flush=True)
+            return
         pin,_,_,_=prepare()
         ext.PROBE.freeze(PIN,pin)
         ext.PROBE.freeze(REG,{'freeze':sha(pin),'allocated':216,'affected':len(pin['grid']),
@@ -83,6 +88,9 @@ def main():
     assert action=='run' and (cross.PRIVATE/'SETTLED.json').is_file()
     pin=READ(PIN)
     assert sha(pin)==READ(REG)['freeze'] and ext.PROBE.read_reference()[1]==pin['service']
+    if (PR/'SETTLED.json').is_file():
+        assert READ(PR/'SETTLED.json')['freeze']==sha(pin)
+        return
     cls=run_path(str(HERE.parent/'scoped_constructive_planning_v1/study.py'))['Dispatch']
     cls.__init__.__globals__.update(RUN=RUN,PRIVATE=PR)
     dispatch=cls(pin)

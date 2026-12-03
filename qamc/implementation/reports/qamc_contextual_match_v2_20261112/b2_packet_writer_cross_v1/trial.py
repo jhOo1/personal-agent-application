@@ -19,6 +19,11 @@ TRACKS = trace.TRACKS
 
 
 def plan():
+    if PIN.is_file() and REG.is_file():
+        saved=READ(PIN)
+        assert sha(saved)==READ(REG)['freeze'] and sha((HERE/'PROTOCOL.md').read_bytes())==saved['protocol']
+        print(READ(REG),flush=True)
+        return
     panel = READ(ROOT/'b2_direct_packet_v1/private/FROZEN.json')
     assert sha(panel) == READ(HERE.parent/'b2_direct_packet_v1/REGISTRATION.json')['freeze']
     cache = READ(ROOT/'b2_full_release_evaluation_v1/private/candidate_cache.json')
@@ -95,6 +100,9 @@ def stage(dispatch,tag,grid,bodies,refs,pin):
 def run():
     pin=READ(PIN)
     assert sha(pin)==READ(REG)['freeze'] and ext.PROBE.read_reference()[1]==pin['service']
+    if (PRIVATE/'SETTLED.json').is_file():
+        assert READ(PRIVATE/'SETTLED.json')['freeze']==sha(pin)
+        return
     cls=run_path(str(HERE.parent/'scoped_constructive_planning_v1/study.py'))['Dispatch']
     cls.__init__.__globals__.update(RUN=RUN,PRIVATE=PRIVATE)
     dispatch=cls(pin)
