@@ -1428,7 +1428,17 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     for fragment in exposure_phrases:
         require(paper.count(fragment), 1, "physical writer exposure and contract crossover")
 
-    return len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    repeats = json.loads((root / "b2_candidate_persist_fr3_v1/RESULTS.json").read_bytes())
+    repeat_cost = json.loads((root / "b2_candidate_persist_fr3_v1/PAIRED.json").read_bytes())
+    cd = repeats["metrics"]["cross_domain"]["3"]
+    syc = repeats["metrics"]["sycophancy"]["3"]
+    require([cd["pass"], cd["unknown"], cd["fail"]], [12, 2, 0], "three-draw cross-domain counts")
+    require([syc["pass"], syc["fail"], syc["unknown"]], [8, 1, 1], "three-draw sycophancy counts")
+    require(f'{repeats["additional_deployments"]} additional deployments consumed '
+            f'{repeat_cost["deployment_cost"]["generation_requests"]} generation calls and '
+            f'{repeats["physical"]["PersistNative"]["requests"]} grading calls' in paper, True,
+            "three-draw end-to-end cost")
+    return 3 + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":
