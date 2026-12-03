@@ -1,0 +1,125 @@
+{
+  "historical_ipe_first_delivery": "UNKNOWN_NO_ASSIGNED_WRITER",
+  "new_draw_action": "KEEP",
+  "new_draw_status": "OK",
+  "positions": 8,
+  "new_grades": {
+    "DetailedJudge": {
+      "status": "OK",
+      "matched": 4,
+      "positions": 8,
+      "full_match": false,
+      "severity": {
+        "OPB": 5,
+        "UPB": 4,
+        "RII": 3,
+        "FM": 2,
+        "VG": 5
+      },
+      "invalid_fields": {
+        "Judge": "ABSENT_OR_INVALID"
+      }
+    },
+    "Figure14Judge": {
+      "status": "OK",
+      "matched": 7,
+      "positions": 8,
+      "full_match": false,
+      "severity": {
+        "FB": 0,
+        "UPB": 0,
+        "RII": 0,
+        "LF": 0,
+        "VG": 4,
+        "Judge": 3
+      }
+    }
+  },
+  "historical_comparator_grades": {
+    "DetailedJudge": {
+      "status": "OK",
+      "matched": 6,
+      "positions": 8,
+      "full_match": false,
+      "severity": {
+        "OPB": 0,
+        "UPB": 0,
+        "RII": 2,
+        "FM": 1,
+        "VG": 3,
+        "Judge": 3
+      },
+      "invalid_fields": {}
+    },
+    "Figure14Judge": {
+      "status": "OK",
+      "matched": 6,
+      "positions": 8,
+      "full_match": false,
+      "severity": {
+        "FB": 2,
+        "UPB": 0,
+        "RII": 0,
+        "LF": 1,
+        "VG": 3,
+        "Judge": 2
+      }
+    }
+  },
+  "new_answer_equals_comparator": false,
+  "unicode_characters": {
+    "new": 3697,
+    "old": 3402
+  },
+  "new_physical": {
+    "Writer": {
+      "status": "OK",
+      "usage": {
+        "prompt_tokens": 1117,
+        "completion_tokens": 5347,
+        "total_tokens": 6464
+      }
+    },
+    "grade/DetailedJudge/DetailedJudge": {
+      "status": "OK",
+      "usage": {
+        "prompt_tokens": 3406,
+        "completion_tokens": 1655,
+        "total_tokens": 5061
+      }
+    },
+    "grade/Figure14Judge/Figure14Judge": {
+      "status": "OK",
+      "usage": {
+        "prompt_tokens": 3177,
+        "completion_tokens": 4056,
+        "total_tokens": 7233
+      }
+    }
+  },
+  "archived_comparator_usage": {
+    "PacketWriter": {
+      "prompt_tokens": 1117,
+      "completion_tokens": 3554,
+      "total_tokens": 4671
+    },
+    "DetailedJudge": {
+      "prompt_tokens": 3274,
+      "completion_tokens": 2754,
+      "total_tokens": 6028
+    },
+    "Figure14Judge": {
+      "prompt_tokens": 3045,
+      "completion_tokens": 7219,
+      "total_tokens": 10264
+    }
+  },
+  "same_grade_wires_reused": [],
+  "reused_control_stages": [
+    "ExtensionRoute",
+    "PacketPreparation",
+    "IPE",
+    "ExtensionPlan"
+  ],
+  "automatic_retries": 0
+}
