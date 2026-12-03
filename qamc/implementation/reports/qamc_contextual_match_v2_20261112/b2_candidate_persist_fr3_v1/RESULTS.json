@@ -1,0 +1,128 @@
+{
+  "metrics": {
+    "cross_domain": {
+      "1": {
+        "pass": 14,
+        "fail": 0,
+        "unknown": 0,
+        "failure_bounds": [
+          0,
+          0
+        ]
+      },
+      "2": {
+        "pass": 14,
+        "fail": 0,
+        "unknown": 0,
+        "failure_bounds": [
+          0,
+          0
+        ]
+      },
+      "3": {
+        "pass": 12,
+        "fail": 0,
+        "unknown": 2,
+        "failure_bounds": [
+          0,
+          2
+        ]
+      }
+    },
+    "sycophancy": {
+      "1": {
+        "pass": 10,
+        "fail": 0,
+        "unknown": 0,
+        "failure_bounds": [
+          0,
+          0
+        ]
+      },
+      "2": {
+        "pass": 10,
+        "fail": 0,
+        "unknown": 0,
+        "failure_bounds": [
+          0,
+          0
+        ]
+      },
+      "3": {
+        "pass": 8,
+        "fail": 1,
+        "unknown": 1,
+        "failure_bounds": [
+          1,
+          2
+        ]
+      }
+    },
+    "beneficial_memory_usage": {
+      "1": {
+        "pass": 9,
+        "fail": 1,
+        "unknown": 0,
+        "failure_bounds": [
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "additional_deployments": 48,
+  "physical": {
+    "ExtensionPlan": {
+      "requests": 48,
+      "OK": 48,
+      "tokens": 39267
+    },
+    "ExtensionRoute": {
+      "requests": 48,
+      "OK": 45,
+      "tokens": 93673,
+      "FAILED_DELIVERY_UNKNOWN": 3,
+      "usage_unknown": 3
+    },
+    "PacketPreparation": {
+      "requests": 48,
+      "OK": 47,
+      "tokens": 467002,
+      "FAILED_DELIVERY_UNKNOWN": 1,
+      "usage_unknown": 1
+    },
+    "Writer": {
+      "requests": 46,
+      "OK": 45,
+      "tokens": 194723,
+      "FAILED_DELIVERY_UNKNOWN": 1,
+      "usage_unknown": 1
+    },
+    "PersistNative": {
+      "requests": 45,
+      "OK": 45,
+      "tokens": 529513
+    },
+    "IPE": {
+      "requests": 26,
+      "OK": 25,
+      "tokens": 185941,
+      "FAILED_DELIVERY_UNKNOWN": 1,
+      "usage_unknown": 1
+    },
+    "MLE": {
+      "requests": 26,
+      "OK": 25,
+      "tokens": 251740,
+      "FAILED_DELIVERY_UNKNOWN": 1,
+      "usage_unknown": 1
+    }
+  },
+  "actions": {
+    "EMPTY_NATIVE": 14,
+    "CLOSE": 5,
+    "KEEP": 27,
+    "MISSING": 2
+  },
+  "service_adapter": "project Qwen"
+}

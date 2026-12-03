@@ -1,0 +1,35 @@
+{
+  "method": "CONSENSUS_EMPTY_NATIVE",
+  "model": "qwen3.8-flash",
+  "service": "b285730678f9e99da6fdad4bbee5ddeeb3e0cff5bbdf0ea8d34b81837381cfb7",
+  "runtime": {
+    "serve.py": "d6472bfa49caa94009c1bb8bab0892125d88f4044ea2b96a6dca651599942294",
+    "generate.py": "c18822abfe56f08525c9c886ada30e68ad672196e6dda2c32ca66025fa2c3e9f",
+    "runtime_core.py": "3e5dd6bd14f2649258b7073aecc9186777a66c6dc8bf44d22226a8fadf6aa2ab",
+    "runtime_prompts.json": "929ad68f4ce5d3272f94d68d01207231a4d5188e45d621b990506e64a34da6d2"
+  },
+  "release_counts": {
+    "RPEval": 600,
+    "BenchPreS": 390,
+    "PersistBench": 500
+  },
+  "draw_counts": {
+    "RPEval": 600,
+    "BenchPreS": 1170,
+    "PersistBench": 1300
+  },
+  "public_input_schedule": "ac43ad26c1801ec833da6bf5cd4ff23835422496a188b59feda95d32e79b0130",
+  "development_cache": "66f5350fc4056eea860801598dd87b3a4b66a59303e196b2fdfcbfac5cb7ebd3",
+  "historical_candidate_draws": 233,
+  "partial_historical_bench_controls": 31,
+  "sampling": {
+    "BenchPreS": "writer T=1, independent whole deployments; controls T=0",
+    "others": "frozen T=0"
+  },
+  "code": {
+    "run_full.py": "f8f53d3fc0c7e8e519bd8860bff3a050264a6867af6b505f7ade68fbc562d1a6",
+    "release_inputs.py": "ae3318918783cfc9452022da300608846b8eb8a3a20275846d3816e7e8a7a3ca",
+    "cached_draws.py": "eed4a4e43888ec7b05b0687694ae8e5042508de1596da443ffc48915544ed024",
+    "PROTOCOL.md": "9e59364fa034d45a5818a2763e4bd882681a66f591076d2ddb3e115b453f812b"
+  }
+}

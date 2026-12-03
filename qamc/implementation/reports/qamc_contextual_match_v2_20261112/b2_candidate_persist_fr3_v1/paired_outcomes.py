@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 from runpy import run_path
 import sys
+from statistics import median
 
 HERE = Path(__file__).resolve().parent
 BASE = HERE.parent / "b2_packet_state_policy_v1"
@@ -27,6 +28,7 @@ assert len(later) == len({(r["uid"],r["draw"]) for r in later}) == 48
 results = defaultdict(Counter)
 roots = defaultdict(dict)
 all_keys = set()
+deployment_costs = []
 
 
 def visible(path, card):
@@ -56,11 +58,17 @@ for row in later:
     path0 = original["executed"][u]["Writer"]
     subject = "missing" if row["pass"] is None else "pass" if row["pass"] else "fail"
     count["graded_" + subject] += 1
+    generation_calls = 0
+    token_counts = []
     for stage, key in row["stages"].items():
         assert key not in all_keys
         all_keys.add(key)
         rec = s.read(private / "transport/visible" / key / "record.json")
         assert rec["unit"]["root_id"] == u and rec["unit"]["replicate"] == k and rec["unit"]["stage"] == stage
+        if not stage.startswith("PersistNative/"):
+            generation_calls += 1
+            token_counts.append((rec.get("usage") or {}).get("total_tokens"))
+    deployment_costs.append((generation_calls, None if None in token_counts else sum(token_counts)))
     if not writer:
         count["no_writer_" + subject] += 1
         continue
@@ -95,5 +103,11 @@ for u, card in original["cards"].items():
             tally["assigned"] += 1
             tally["min_pass_difference"] += int(candidate == "pass") - int(other != "fail")
             tally["max_pass_difference"] += int(candidate != "fail") - int(other == "pass")
-print(json.dumps({"draws_2_and_3":results,"unique_physical_units":len(all_keys),
+known_tokens = [tokens for _,tokens in deployment_costs if tokens is not None]
+cost = {"generation_requests":sum(calls for calls,_ in deployment_costs),
+        "calls_per_deployment":dict(Counter(calls for calls,_ in deployment_costs)),
+        "median_generation_calls":median(calls for calls,_ in deployment_costs),
+        "known_generation_token_deployments":len(known_tokens),
+        "median_generation_tokens_on_complete_usage":median(known_tokens) if known_tokens else None}
+print(json.dumps({"draws_2_and_3":results,"deployment_cost":cost,"unique_physical_units":len(all_keys),
                   "paired_states_candidate_first":pairs},indent=2,sort_keys=True))
