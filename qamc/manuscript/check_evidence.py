@@ -191,6 +191,17 @@ def check_identical_answers(root, paper):
         f'In {cross["pairs_with_at_least_one_generalizing_answer"]} of the '
         f'{cross["pairs_with_at_least_one_cross_direction"]} pairs, an answer passed both graders',
     ]
+    crossed = json.loads((root / "b2_fixed_answer_siblings_v1/SIDE_EFFECTS.json").read_bytes())
+    b, c = [crossed[tag]["joint_passes_ignore_then_applicable"] for tag in ("B_only", "contains_C")]
+    claims.extend([
+        f"from {b['fixed_fixed']} to {b['fixed_adaptive']} for supporting histories and "
+        f"from {c['fixed_fixed']} to {c['fixed_adaptive']} for histories with a decision-driving preference",
+        f"the corresponding changes are {b['adaptive_fixed']} to {b['adaptive_adaptive']} and "
+        f"{c['adaptive_fixed']} to {c['adaptive_adaptive']}",
+    ])
+    bounds = [x for tag in ("B_only", "contains_C") for x in crossed[tag]["by_source"]["omit_one_net_range"]]
+    claims.append("from ${:+d}$ to ${:+d}$ pairs for supporting histories and from ${:+d}$ to ${:+d}$ "
+                  "for decision-driving histories".format(*bounds))
     for claim in claims:
         require(section.count(claim), 1, "fixed-answer control: " + claim)
     require(detailed["FIGURE17_EMPTY"], figure14["FIGURE17_EMPTY"], "fixed writer shared position match total")
