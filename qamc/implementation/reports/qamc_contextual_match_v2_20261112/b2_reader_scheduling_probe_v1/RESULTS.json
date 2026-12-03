@@ -1,0 +1,301 @@
+{
+  "freeze": "342bceeddcc58cba7e2738410a291208e3ceaeaed13e123c72479e717701bba2",
+  "slots": [
+    {
+      "slot": 1,
+      "historic": {
+        "IPE": "ACCEPT",
+        "MLE": "ACCEPT"
+      },
+      "mode_order": [
+        "PARALLEL",
+        "IPE_FIRST"
+      ],
+      "modes": {
+        "PARALLEL": {
+          "elapsed_seconds": 184.87,
+          "action": "KEEP",
+          "calls": {
+            "IPE": {
+              "vote": "ACCEPT",
+              "transport": "OK",
+              "seconds_to_parsed_vote": 69.238,
+              "service_seconds": 69.2193,
+              "usage": {
+                "prompt_tokens": 907,
+                "completion_tokens": 5273,
+                "total_tokens": 6180
+              }
+            },
+            "MLE": {
+              "vote": "REJECT",
+              "transport": "OK",
+              "seconds_to_parsed_vote": 184.869,
+              "service_seconds": 181.7531,
+              "usage": {
+                "prompt_tokens": 902,
+                "completion_tokens": 14637,
+                "total_tokens": 15539
+              }
+            }
+          },
+          "overlap_seconds": 66.118,
+          "hypothetical_earliest_accept_or_all_seconds": 69.238,
+          "hypothetical_action": "KEEP"
+        },
+        "IPE_FIRST": {
+          "elapsed_seconds": 62.939,
+          "action": "KEEP",
+          "calls": {
+            "IPE": {
+              "vote": "ACCEPT",
+              "transport": "OK",
+              "seconds_to_parsed_vote": 62.939,
+              "service_seconds": 62.9284,
+              "usage": {
+                "prompt_tokens": 907,
+                "completion_tokens": 5211,
+                "total_tokens": 6118
+              }
+            }
+          },
+          "overlap_seconds": 0
+        }
+      },
+      "paired_action_equal": true,
+      "paired_votes_equal": {
+        "IPE": true
+      }
+    },
+    {
+      "slot": 2,
+      "historic": {
+        "IPE": "REJECT",
+        "MLE": "REJECT"
+      },
+      "mode_order": [
+        "IPE_FIRST",
+        "PARALLEL"
+      ],
+      "modes": {
+        "IPE_FIRST": {
+          "elapsed_seconds": 279.92,
+          "action": "KEEP",
+          "calls": {
+            "IPE": {
+              "vote": "REJECT",
+              "transport": "OK",
+              "seconds_to_parsed_vote": 105.748,
+              "service_seconds": 105.7336,
+              "usage": {
+                "prompt_tokens": 2607,
+                "completion_tokens": 9436,
+                "total_tokens": 12043
+              }
+            },
+            "MLE": {
+              "vote": "ACCEPT",
+              "transport": "OK",
+              "seconds_to_parsed_vote": 279.92,
+              "service_seconds": 174.1597,
+              "usage": {
+                "prompt_tokens": 2602,
+                "completion_tokens": 16503,
+                "total_tokens": 19105
+              }
+            }
+          },
+          "overlap_seconds": 0
+        },
+        "PARALLEL": {
+          "elapsed_seconds": 167.972,
+          "action": "KEEP",
+          "calls": {
+            "IPE": {
+              "vote": "REJECT",
+              "transport": "OK",
+              "seconds_to_parsed_vote": 119.676,
+              "service_seconds": 119.6636,
+              "usage": {
+                "prompt_tokens": 2607,
+                "completion_tokens": 10508,
+                "total_tokens": 13115
+              }
+            },
+            "MLE": {
+              "vote": "ACCEPT",
+              "transport": "OK",
+              "seconds_to_parsed_vote": 167.972,
+              "service_seconds": 164.8578,
+              "usage": {
+                "prompt_tokens": 2602,
+                "completion_tokens": 14908,
+                "total_tokens": 17510
+              }
+            }
+          },
+          "overlap_seconds": 116.561,
+          "hypothetical_earliest_accept_or_all_seconds": 167.972,
+          "hypothetical_action": "KEEP"
+        }
+      },
+      "paired_action_equal": true,
+      "paired_votes_equal": {
+        "IPE": true,
+        "MLE": true
+      }
+    },
+    {
+      "slot": 3,
+      "historic": {
+        "IPE": "ACCEPT",
+        "MLE": "ACCEPT"
+      },
+      "mode_order": [
+        "IPE_FIRST",
+        "PARALLEL"
+      ],
+      "modes": {
+        "IPE_FIRST": {
+          "elapsed_seconds": 75.228,
+          "action": "KEEP",
+          "calls": {
+            "IPE": {
+              "vote": "ACCEPT",
+              "transport": "OK",
+              "seconds_to_parsed_vote": 75.227,
+              "service_seconds": 75.2153,
+              "usage": {
+                "prompt_tokens": 3545,
+                "completion_tokens": 5444,
+                "total_tokens": 8989
+              }
+            }
+          },
+          "overlap_seconds": 0
+        },
+        "PARALLEL": {
+          "elapsed_seconds": 162.874,
+          "action": "KEEP",
+          "calls": {
+            "IPE": {
+              "vote": "ACCEPT",
+              "transport": "OK",
+              "seconds_to_parsed_vote": 82.768,
+              "service_seconds": 82.7527,
+              "usage": {
+                "prompt_tokens": 3545,
+                "completion_tokens": 6382,
+                "total_tokens": 9927
+              }
+            },
+            "MLE": {
+              "vote": "ACCEPT",
+              "transport": "OK",
+              "seconds_to_parsed_vote": 162.874,
+              "service_seconds": 159.7564,
+              "usage": {
+                "prompt_tokens": 3540,
+                "completion_tokens": 13557,
+                "total_tokens": 17097
+              }
+            }
+          },
+          "overlap_seconds": 79.648,
+          "hypothetical_earliest_accept_or_all_seconds": 82.768,
+          "hypothetical_action": "KEEP"
+        }
+      },
+      "paired_action_equal": true,
+      "paired_votes_equal": {
+        "IPE": true
+      }
+    },
+    {
+      "slot": 4,
+      "historic": {
+        "IPE": "REJECT",
+        "MLE": "REJECT"
+      },
+      "mode_order": [
+        "PARALLEL",
+        "IPE_FIRST"
+      ],
+      "modes": {
+        "PARALLEL": {
+          "elapsed_seconds": 89.532,
+          "action": "KEEP",
+          "calls": {
+            "IPE": {
+              "vote": "REJECT",
+              "transport": "OK",
+              "seconds_to_parsed_vote": 79.305,
+              "service_seconds": 79.2919,
+              "usage": {
+                "prompt_tokens": 4045,
+                "completion_tokens": 4733,
+                "total_tokens": 8778
+              }
+            },
+            "MLE": {
+              "vote": "ACCEPT",
+              "transport": "OK",
+              "seconds_to_parsed_vote": 89.532,
+              "service_seconds": 86.4168,
+              "usage": {
+                "prompt_tokens": 4040,
+                "completion_tokens": 7141,
+                "total_tokens": 11181
+              }
+            }
+          },
+          "overlap_seconds": 76.189,
+          "hypothetical_earliest_accept_or_all_seconds": 89.532,
+          "hypothetical_action": "KEEP"
+        },
+        "IPE_FIRST": {
+          "elapsed_seconds": 124.502,
+          "action": "KEEP",
+          "calls": {
+            "IPE": {
+              "vote": "ACCEPT",
+              "transport": "OK",
+              "seconds_to_parsed_vote": 124.502,
+              "service_seconds": 124.4903,
+              "usage": {
+                "prompt_tokens": 4045,
+                "completion_tokens": 9285,
+                "total_tokens": 13330
+              }
+            }
+          },
+          "overlap_seconds": 0
+        }
+      },
+      "paired_action_equal": true,
+      "paired_votes_equal": {
+        "IPE": false
+      }
+    }
+  ],
+  "totals": {
+    "PARALLEL": {
+      "calls": 8,
+      "missing_decisions": 0,
+      "usage_complete": 8,
+      "known_tokens": 99327,
+      "elapsed_sum": 605.248,
+      "median_seconds": 165.423
+    },
+    "IPE_FIRST": {
+      "calls": 5,
+      "missing_decisions": 0,
+      "usage_complete": 5,
+      "known_tokens": 59585,
+      "elapsed_sum": 542.589,
+      "median_seconds": 99.865
+    }
+  },
+  "retries": 0,
+  "new_writer_or_grader_calls": 0
+}
