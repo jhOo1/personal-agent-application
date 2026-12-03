@@ -1,0 +1,5 @@
+# Grounding recovery after an incomplete influence ranking
+
+Freeze the inference code before counting triggers. Use only the fixed task and original records, upstream response and actual writer packet. If the joint grounding/influence preparation returned a recoverable incomplete ranking and only grounding survives in the writer packet, require at least one C-headed record already grounded. Pass the unexposed C-headed records in original order as additional grounds. All unrelated records already in the packet stay. The shared C head is an observable encoding cue; it does not establish that the records concern one person or decision.
+
+Replay the 216 development first assignments without touching reserves. Count changed writer requests, unavailable writers and preparation failures by benchmark. Check full generator replay for changed cases. If the only changed request is the known source-addition probe, use its exact response and existing score or missing result. A single trigger which reproduces the known diagnostic cannot qualify the change for deployment. For other changes, inspect coverage before expanding. Keep missing grades and archived scores.

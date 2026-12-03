@@ -1,0 +1,7 @@
+# Inference-time recovery reached one development answer
+
+The precommitted rule changed one of 215 available first writer requests on 216 assignments. On RPEval, 150 were unchanged and one had no writer; BenchPreS was unchanged on all 31; PersistBench changed one and retained 33. These are exact request comparisons, not newly drawn outcomes for the retained requests.
+
+The only change restored the omitted recipient interest on the previously analyzed book gift. The full generator replayed all four stages (plan, routing, preparation, writer). Both old and modified writer requests matched the respective registered source-intervention requests. Feeding the archived modified writer response through the normal delivery function reproduced its answer exactly. That answer contains a polar-fiction option and a speculative nonfiction exception. Its grader supplied no numeric rating. The method has zero independent recovery examples here and no demonstrated strict-utility gain. Keep the original deployed method. [Measured writer intervention](../persist_recipient_topic_probe_v1/READOUT.md) · [Coverage](RESULTS.json)
+
+This establishes that an online rule can reproduce this particular source addition without the case ID, source position, benchmark label or judge. It does not establish a shared decision or shared recipient from a pair of C heads. Improving this parser branch further would still require format failures at inference. On this panel they offer little opportunity to affect overall performance.
