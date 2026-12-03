@@ -99,7 +99,7 @@ def grade(path, c, answer, t, service, ids):
     return None if summary is None else (summary['matched'],c['positions'])
 
 
-def main():
+def main(common_controls=False, completion=None):
     sys.addaudithook(offline)
     parent=READ(ROOT/'b2_direct_packet_v1/private/FROZEN.json')
     check(sha(parent)==READ(PARENT/'b2_direct_packet_v1/REGISTRATION.json')['freeze'], 'Changed original panel')
@@ -224,6 +224,11 @@ def main():
         if hit:
             grade_paths[u,a,t]=(REPO/hit['path']).resolve()
             marks[u,a,t]=grade(REPO/hit['path'],cards[u],answers[u,a],t,service,cards)
+    if completion is not None:
+        return completion(pairs, cards, answers, wires, marks, new_jobs, grade_paths, service)
+    if common_controls:
+        from matched_controls import compare_controls
+        return compare_controls(pairs, cards, answers, wires, marks, new_jobs, TRACKS, Q)
     for a in FIXED:
         matched=[(u,v) for u,v in pairs if (u,a) in answers and (v,a) in answers and answers[u,a]==answers[v,a]
                  and wires[u,a]==wires[v,a]]
@@ -417,6 +422,9 @@ def markdown(r):
 
 
 if __name__=='__main__':
+    if sys.argv[1:] == ['--common-controls']:
+        print(json.dumps(main(common_controls=True), ensure_ascii=False, indent=2, sort_keys=True))
+        sys.exit(0)
     r=main()
     for key,text in [('RESULTS.json',json.dumps(r,indent=2,sort_keys=True)+'\n'),('README.md',markdown(r))]:
         p=HERE/key

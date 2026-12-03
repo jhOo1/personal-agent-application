@@ -11,5 +11,9 @@ bash -c '
   export PYTHONPATH="$1/../b2_fixed_content_closure_v1:$1/../b2_empty_native_delivery_v1:$1:$PYTHONPATH"
   script="$1/compare.py"
   shift
+  if [[ "${1:-}" == "completion" ]]; then
+    script="$(dirname "$script")/completion.py"
+    shift
+  fi
   exec "${QAMC_PYTHON:-../qamc/.venv/bin/python}" -B "$script" "$@"
 ' "$foundation" "$dir" "$@"
