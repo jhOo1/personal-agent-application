@@ -7,3 +7,5 @@
 扫描本次开始时可查的同服务开发档案后，首轮外部对手可使用 21 个 RPEval 来源各两个 RP 估计器的首抽。没有符合条件的 RP 整条终答。150 个来源各有两份评分，只有新旧成稿使完整评分报文逐字一致时才复用。BenchPreS 的作者 Selectivity 写手与 PersistBench 的作者 RUBRIC 写手，在该服务档案中无可复用的完整写手请求；跨服务和其他方法的成稿另外保留。详细恢复索引含私有路径，仅在原研究环境保管。
 
 [输入坐标和校验](release_inputs.py) · [历史对手回执索引构建](opponent_history.py) · [共享评分与恢复](evaluate_full.py)
+
+RPEval 补充外部对照已将 151 条 MemAdapter 旧分配对应到原发布行。可复用步骤、两条轨道的未知范围和恢复入口见[MemAdapter 覆盖](MEMADAPTER.md)。
