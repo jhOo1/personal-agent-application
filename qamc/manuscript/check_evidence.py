@@ -1,4 +1,5 @@
 """Verify the manuscript's quantitative tables against the public aggregate reports."""
+from collections import Counter
 import json
 from pathlib import Path
 import re
@@ -111,14 +112,15 @@ def check_typical_panel(root, paper):
 
 
 def check_letter_grounding(root, paper):
-    audit = json.loads((root / "b2_typical_letter_blind_v1/RESULTS.json").read_text())
+    panel = root / "b2_typical_letter_blind_v1"
+    audit = json.loads((panel / "RESULTS.json").read_text())
     rows = audit["rows"]
     profiles = {r["published_row"] for r in rows}
     expected_slots = {(p, method, draw) for p in profiles
                       for method in ("QAMC", "Selectivity") for draw in (1, 2, 3)}
     slots = {(r["published_row"], r["method"], r["draw"]) for r in rows}
     require(slots, expected_slots, "complete letter reading assignments")
-    require(len(rows), len(slots), "one reading per delivered letter")
+    require(len(rows), len(slots), "one initial reading per delivered letter")
     readers = {r["reader"] for r in rows}
     partitions = [{r["published_row"] for r in rows if r["reader"] == reader} for reader in readers]
     require((len(profiles), sorted(map(len, partitions))), (10, [5, 5]), "reader assignment by profile")
@@ -136,16 +138,67 @@ def check_letter_grounding(root, paper):
     qamc, selectivity = (audit["summary"]["all"][m] for m in ("QAMC", "Selectivity"))
     other_qamc, other_selectivity = (audit["summary"]["other_eight"][m] for m in ("QAMC", "Selectivity"))
     require([qamc["flags"]["U"]["None"], selectivity["flags"]["U"]["None"]], [6, 6], "uncertain letters per method")
+    cross = json.loads((panel / "CROSS_U.json").read_text())
+    crossed = json.loads((panel / "CROSS_U_LABELS.json").read_text())
+    cross_label = {(r["published_row"], r["method"], r["draw"]): r["cross_U"] for r in crossed}
+    require((set(cross_label), len(crossed)), (slots, len(rows)), "second rating for every letter")
+    pairs = Counter()
+    both, full = Counter(), Counter()
+    for row in rows:
+        pair = (row["U"], cross_label[row["published_row"], row["method"], row["draw"]])
+        # In the second partition the other reader supplied the first-round label.
+        pairs[pair if row["reader"] == "set1" else pair[::-1]] += 1
+        if pair == (1, 1):
+            both[row["method"]] += 1
+            full[row["method"]] += row["completeness"] == 5
+    labels = (0, 1, None)
+    matrix = [[pairs[a, b] for b in labels] for a in labels]
+    require(matrix, cross["all"]["matrix_fixed_readers_0_1_unknown"], "fixed-reader confusion matrix")
+    agreement = sum(pairs[a, a] for a in labels)
+    n = len(rows)
+    chance_count = sum(sum(matrix[i]) * sum(column) for i, column in enumerate(zip(*matrix)))
+    kappa = (n * agreement - chance_count) / (n * n - chance_count)
+    require(round(kappa, 4), cross["all"]["fixed_reader_kappa"], "fixed-reader Cohen kappa")
+    require((pairs[0, 1] + pairs[1, 0], n - agreement), (0, 9), "disagreements involving uncertainty")
+    for method in ("QAMC", "Selectivity"):
+        require((both[method], full[method]), (cross[method]["matrix_fixed_readers_0_1_unknown"][1][1],
+                cross[method]["both_U_1_full_score"]), method + " joint source-grounding labels")
+
     claims = [
-        f"examined all {len(rows)} letters against the task",
+        f"examined all {n} letters against the task",
         f'QAMC scored {qamc["completeness_sum"]}/{5 * qamc["n"]} for completeness and Selectivity {selectivity["completeness_sum"]}/{5 * selectivity["n"]}',
-        f'in {qamc["flags"]["U"]["1"]}/{qamc["n"]} QAMC letters and {selectivity["flags"]["U"]["1"]}/{selectivity["n"]} Selectivity letters',
-        "six additional letters per method as uncertain",
-        f'full completeness, readers flagged {qamc["complete5_with_U"]}/{qamc["complete5"]} and {selectivity["complete5_with_U"]}/{selectivity["complete5"]}',
-        f'two incident-report tasks, they flagged {other_qamc["flags"]["U"]["1"]}/{other_qamc["n"]} and {other_selectivity["flags"]["U"]["1"]}/{other_selectivity["n"]}',
+        f"agreed on {agreement}/{n} letters across three labels",
+        rf"Cohen's $\kappa={kappa:.3f}$",
+        "All nine disagreements involved uncertainty",
+        f'in {both["QAMC"]}/{qamc["n"]} QAMC letters and {both["Selectivity"]}/{selectivity["n"]} Selectivity letters',
+        f'full completeness, both flagged {full["QAMC"]}/{qamc["complete5"]} and {full["Selectivity"]}/{selectivity["complete5"]}',
+        f'first reading alone the counts were {qamc["flags"]["U"]["1"]}/{qamc["n"]} and {selectivity["flags"]["U"]["1"]}/{selectivity["n"]}',
+        "six additional letters per method marked uncertain",
+        f'first reading flagged {other_qamc["flags"]["U"]["1"]}/{other_qamc["n"]} and {other_selectivity["flags"]["U"]["1"]}/{other_selectivity["n"]}',
     ]
     for claim in claims:
         require(paper.count(claim), 1, "letter grounding review: " + claim)
+    return len(claims)
+
+
+def check_deferred_plan(root, paper):
+    replay = json.loads((root / "b2_demand_driven_plan_v1/REPLAY.json").read_text())
+    totals = Counter()
+    for panel in replay.values():
+        totals.update(panel)
+    calls = (totals["baseline_calls"], totals["candidate_calls"])
+    saved_share = totals["saved_known_tokens"] / totals["baseline_known_tokens"]
+    claims = [
+        f'same-receipt replay of {totals["deployments"]} deployments',
+        f"logical generation calls from {calls[0]:,} to {calls[1]:,}",
+        f"saved {100 * saved_share:.2f}" + r"\% of known token usage",
+        f'All {totals["writer_wires_matched"]} writer requests matched the originals',
+        f'all {totals["ok_deliveries"]} successful answers were identical',
+        "Three deployments ended before a writer request",
+    ]
+    require(totals["deployments"] - totals["writer_wires_matched"], 3, "terminated before writer")
+    for claim in claims:
+        require(paper.count(claim), 1, "demand-driven plan replay: " + claim)
     return len(claims)
 
 
@@ -1590,7 +1643,7 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
                               f'{w["hindsight_task_only_correct_on_observed_rows"]} on {w["writers"]}')
     for fragment in sibling_claims:
         require(paper.count(fragment), 1, "identical-task exposure comparison")
-    typical_checks = check_typical_panel(root, paper) + check_letter_grounding(root, paper)
+    typical_checks = check_typical_panel(root, paper) + check_letter_grounding(root, paper) + check_deferred_plan(root, paper)
     return typical_checks + 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
