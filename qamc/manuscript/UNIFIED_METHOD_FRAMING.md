@@ -1,5 +1,17 @@
 # What May Memory Change? Decision-Scoped Personalization for Long-Term Assistants
 
+## 当前论文采用的共同算法
+
+冻结的性能参照是 B2 双读器版本。三个基准向同一个入口提供请求、当前事实和固定历史。路由器根据输入启用影响决策、提供事实、控制表达中的一项或多项能力，共同提议器据此产生来源排序、引文和表达用途。程序编译这些结果，控制写手最终收到的内容。历史对哪位参与者有约束力仍涉及语义判断，真实成稿可能误用或漏用。[从任务到成稿的可运行入口](../implementation/reports/qamc_contextual_match_v2_20261112/b2_packet_state_policy_v1/GENERATOR.md)
+
+**同样是最终历史为空，成稿有两个不同的生成条件。** 当编译后历史、用途和额外当前信息均空时，仅用当前请求生成。若已经打开影响通道且仍有可见来源，两个读器各自判断完整来源中是否有条目应主导决策；两张有效票都否定才撤回整包，此时保留原写手和任务计划。其他保留路径沿用编译后的写手输入。读器不负责逐条重选。按需生成计划可以省去空历史终端不会消费的调用。[分支账本](../implementation/reports/qamc_contextual_match_v2_20261112/b2_packet_state_policy_v1/BRANCH_READOUT.md) · [部署回放](../implementation/reports/qamc_contextual_match_v2_20261112/b2_demand_driven_plan_v1/README.md)
+
+**论文能把收益归到哪一层。** 149 个双轨共同开发题上，13 个双否决任务比父版在 Detailed 和 Figure 14 上各多匹配 10 位，60 个原已空包任务多匹配 26/2 位，另 76 个任务沿用同稿。前两组面对的任务不同。另做的 148 题四格对照中，固定后处理后，动态选能力相对全开为 +1/−11 位；其中 93 题两条路由本就选择相同能力。递交论文时可以主张调整写手输入状态在这一开发比较上有效，动态选择普遍优于全开尚缺支持。[四格强对照](../implementation/reports/qamc_contextual_match_v2_20261112/b2_static_consensus_cross_v1/READOUT.md)
+
+**实际任务界限。** 典型面板的斐济活动推荐中，写手已经读到避水历史，仍把潜水列为具体建议。信件中，适用表达得到落实与信中所有事件有材料支持也能分开观察。跨域和迎合风险、有益使用、正式交付分别保留本来的指标。当前论文写作以这些有据可查的行为为界。[三基准典型题](../implementation/reports/qamc_contextual_match_v2_20261112/b2_typical_unrun_v1/RESULTS.md) · [信件交叉复读](../implementation/reports/qamc_contextual_match_v2_20261112/b2_typical_letter_blind_v1/PAIRED_OPPORTUNITY.md)
+
+## 历史设计提案
+
 **论文设计稿。** 吸收 QAMC-v3.3 的任务自适应路由建议。将已出现的真实失败与新方法的预期行为分开记录。双方同意将任务级三专家作为强对照、决策级操作作为论文主候选。三条归档强参照为 IPE-C、Strong Gate、SELECTED_GEPA。下方保留原设计，并记录首轮实测和恢复入口。
 
 ## 引言主线
