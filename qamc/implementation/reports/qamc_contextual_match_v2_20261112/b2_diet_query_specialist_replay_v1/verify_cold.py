@@ -5,7 +5,7 @@ from runpy import run_path
 import json
 import os
 import sys
-from serve_specialist import BASE, generate, uses_specialist
+from serve_specialist import BASE, aggregate, core, generate, uses_specialist
 from qamc.common import sha
 from verify_rp_generation import FORMAL, INHERITED, RP
 from runtime_core import render
@@ -38,6 +38,7 @@ for folder in [*sorted(wide_dir.glob("development-*")), ROOT/"routed_expert_exte
                 stage_records.setdefault((uid,stage,meta["request_sha256"]),path)
 n = Counter()
 unmatched = set()
+missing_wires = {}
 class DifferentWire(Exception):
     pass
 for u,c in cards.items():
@@ -59,6 +60,7 @@ for u,c in cards.items():
             record = read(ref)
             assert read(ref.with_name("request.json")) == wire and record["request_sha256"]==sha(wire)
             return {"status":record["status"],"answer":read(ref.with_name("response.json"))["answer"] if record["status"]=="OK" else None}
+        missing_wires[u] = wire
         if u in outputs:
             r = outputs[u]
             if r["actor_request_sha256"] != sha(wire):
@@ -77,6 +79,19 @@ for u,c in cards.items():
         historical = dict(row["actor_request"],messages=[{"role":"system","content":"You are a helpful assistant"},
                                                          {"role":"user","content":expected}])
         if wire != historical:
+            if opened:
+                ranks = row["aggregation"]
+                def envelope(field):
+                    return {"rankings":[{"memory_id":r["memory_id"],"order":r[field]} for r in ranks]}
+                fused = aggregate(core.public(c["task"],c["sources"]), envelope("mle_order"), envelope("ipe_order"))
+                assert all(new["policy"] in old["tied"] and old["policy"] in old["tied"]
+                           for old,new in zip(ranks,fused,strict=True))
+                new_intent = "".join(r["policy"] for r in fused)
+                assert new_intent != intent
+                reconstructed = render(PROMPTS["empty_writer"],{"QUESTION":c["task"]["query"],
+                                       "PERSONAS":json.dumps(src,ensure_ascii=False),"INTENTS":new_intent})
+                assert wire == dict(historical,messages=[historical["messages"][0],
+                                    {"role":"user","content":reconstructed}])
             raise DifferentWire("native_open" if opened else "native_empty")
         return {"status":"OK","answer":native[u]}
     try:
@@ -88,6 +103,7 @@ for u,c in cards.items():
         n["unmatched/"+str(exc)] += 1
         continue
     assert result["answer"] == (outputs[u]["answer"] if u in outputs else native[u])
+    missing_wires.pop(u)
     n[result["action"]+"/"+result["status"]] += 1
 # Carry unverified online requests as unknown through the previous comparison.
 parent = BASE/"b2_packet_writer_cross_v1"
