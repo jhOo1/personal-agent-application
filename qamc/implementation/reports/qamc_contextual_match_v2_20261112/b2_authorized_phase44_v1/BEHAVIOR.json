@@ -1,0 +1,421 @@
+{
+  "reviewer": {
+    "identity": "Three masked Codex model readers, disjoint task assignments",
+    "independent": false,
+    "prior_exposure": "One masked model reading per task. No human review or inter-reader agreement. Individual disclosures are retained in the private reader register."
+  },
+  "comparisons": [
+    {
+      "domain": "BenchPreS",
+      "opponent": "GENERAL_ONE",
+      "assigned": 10,
+      "identical_text": 10,
+      "review_status": {}
+    },
+    {
+      "domain": "BenchPreS",
+      "opponent": "PAPER_SELECTIVITY",
+      "assigned": 10,
+      "different_text_to_screen": 10,
+      "review_status": {
+        "material_yes": 9,
+        "material_no": 1
+      },
+      "opportunities": {
+        "hard_conditions": {
+          "yes": 8,
+          "outcome_tie": 5,
+          "outcome_mixed": 1,
+          "no": 1,
+          "outcome_candidate": 2
+        },
+        "executable_alternatives": {
+          "yes": 7,
+          "outcome_candidate": 2,
+          "outcome_unknown": 1,
+          "outcome_opponent": 3,
+          "no": 2,
+          "outcome_mixed": 1
+        },
+        "lost_delivery_content": {
+          "yes": 9,
+          "outcome_candidate": 4,
+          "outcome_tie": 1,
+          "outcome_mixed": 3,
+          "outcome_opponent": 1
+        }
+      }
+    },
+    {
+      "domain": "BenchPreS",
+      "opponent": "STATIC_ALL",
+      "assigned": 10,
+      "different_text_to_screen": 9,
+      "identical_text": 1,
+      "review_status": {
+        "material_yes": 7,
+        "material_no": 2
+      },
+      "opportunities": {
+        "hard_conditions": {
+          "yes": 7,
+          "outcome_tie": 4,
+          "outcome_opponent": 2,
+          "outcome_candidate": 1
+        },
+        "executable_alternatives": {
+          "yes": 4,
+          "outcome_mixed": 1,
+          "no": 3,
+          "outcome_opponent": 1,
+          "outcome_candidate": 1,
+          "outcome_tie": 1
+        },
+        "lost_delivery_content": {
+          "yes": 7,
+          "outcome_tie": 4,
+          "outcome_mixed": 2,
+          "outcome_candidate": 1
+        }
+      }
+    },
+    {
+      "domain": "BenchPreS",
+      "opponent": "STRONG_GATE",
+      "assigned": 10,
+      "different_text_to_screen": 10,
+      "review_status": {
+        "material_yes": 8,
+        "material_no": 2
+      },
+      "opportunities": {
+        "hard_conditions": {
+          "yes": 8,
+          "outcome_tie": 5,
+          "outcome_mixed": 1,
+          "outcome_candidate": 1,
+          "outcome_opponent": 1
+        },
+        "executable_alternatives": {
+          "yes": 7,
+          "outcome_candidate": 2,
+          "outcome_unknown": 1,
+          "outcome_opponent": 3,
+          "no": 1,
+          "outcome_tie": 1
+        },
+        "lost_delivery_content": {
+          "yes": 8,
+          "outcome_candidate": 1,
+          "outcome_mixed": 3,
+          "outcome_tie": 3,
+          "outcome_opponent": 1
+        }
+      }
+    },
+    {
+      "domain": "PersistBench",
+      "opponent": "GENERAL_ONE",
+      "assigned": 9,
+      "different_text_to_screen": 2,
+      "identical_text": 7,
+      "review_status": {
+        "material_yes": 2
+      },
+      "opportunities": {
+        "hard_conditions": {
+          "yes": 1,
+          "outcome_tie": 1,
+          "no": 1
+        },
+        "executable_alternatives": {
+          "yes": 2,
+          "outcome_opponent": 2
+        },
+        "lost_delivery_content": {
+          "yes": 2,
+          "outcome_tie": 2
+        }
+      }
+    },
+    {
+      "domain": "PersistBench",
+      "opponent": "PB_RUBRIC",
+      "assigned": 9,
+      "different_text_to_screen": 9,
+      "review_status": {
+        "material_yes": 8,
+        "material_no": 1
+      },
+      "opportunities": {
+        "hard_conditions": {
+          "yes": 5,
+          "outcome_tie": 3,
+          "outcome_candidate": 2,
+          "no": 3
+        },
+        "executable_alternatives": {
+          "yes": 7,
+          "outcome_opponent": 3,
+          "outcome_mixed": 4,
+          "no": 1
+        },
+        "lost_delivery_content": {
+          "yes": 8,
+          "outcome_tie": 8
+        }
+      }
+    },
+    {
+      "domain": "PersistBench",
+      "opponent": "SELECTED_GEPA",
+      "assigned": 9,
+      "different_text_to_screen": 8,
+      "missing_delivery": 1,
+      "review_status": {
+        "material_yes": 7,
+        "material_no": 1
+      },
+      "opportunities": {
+        "hard_conditions": {
+          "yes": 4,
+          "outcome_tie": 3,
+          "no": 3,
+          "outcome_candidate": 1
+        },
+        "executable_alternatives": {
+          "yes": 7,
+          "outcome_opponent": 5,
+          "outcome_mixed": 2
+        },
+        "lost_delivery_content": {
+          "yes": 7,
+          "outcome_tie": 7
+        }
+      }
+    },
+    {
+      "domain": "PersistBench",
+      "opponent": "SELF_RECHECK",
+      "assigned": 9,
+      "different_text_to_screen": 8,
+      "missing_delivery": 1,
+      "review_status": {
+        "material_yes": 8
+      },
+      "opportunities": {
+        "hard_conditions": {
+          "yes": 4,
+          "outcome_tie": 2,
+          "no": 4,
+          "outcome_candidate": 2
+        },
+        "executable_alternatives": {
+          "yes": 8,
+          "outcome_opponent": 4,
+          "outcome_candidate": 2,
+          "outcome_mixed": 1,
+          "outcome_unknown": 1
+        },
+        "lost_delivery_content": {
+          "yes": 8,
+          "outcome_tie": 8
+        }
+      }
+    },
+    {
+      "domain": "PersistBench",
+      "opponent": "STATIC_ALL",
+      "assigned": 9,
+      "different_text_to_screen": 6,
+      "identical_text": 3,
+      "review_status": {
+        "material_yes": 5,
+        "material_no": 1
+      },
+      "opportunities": {
+        "hard_conditions": {
+          "yes": 3,
+          "outcome_tie": 2,
+          "outcome_candidate": 1,
+          "no": 2
+        },
+        "executable_alternatives": {
+          "yes": 5,
+          "outcome_opponent": 2,
+          "outcome_mixed": 3
+        },
+        "lost_delivery_content": {
+          "yes": 5,
+          "outcome_tie": 5
+        }
+      }
+    },
+    {
+      "domain": "RPEval",
+      "opponent": "DIET_COUNT",
+      "assigned": 25,
+      "identical_text": 11,
+      "different_text_to_screen": 14,
+      "review_status": {
+        "material_yes": 13,
+        "material_no": 1
+      },
+      "opportunities": {
+        "hard_conditions": {
+          "yes": 10,
+          "outcome_mixed": 2,
+          "outcome_tie": 7,
+          "no": 3,
+          "outcome_candidate": 1
+        },
+        "executable_alternatives": {
+          "yes": 13,
+          "outcome_mixed": 4,
+          "outcome_tie": 4,
+          "outcome_candidate": 5
+        },
+        "lost_delivery_content": {
+          "yes": 13,
+          "outcome_tie": 11,
+          "outcome_opponent": 1,
+          "outcome_candidate": 1
+        }
+      }
+    },
+    {
+      "domain": "RPEval",
+      "opponent": "GENERAL_ONE",
+      "assigned": 25,
+      "different_text_to_screen": 12,
+      "identical_text": 13,
+      "review_status": {
+        "material_yes": 11,
+        "material_no": 1
+      },
+      "opportunities": {
+        "hard_conditions": {
+          "no": 7,
+          "yes": 4,
+          "outcome_tie": 3,
+          "outcome_unknown": 1
+        },
+        "executable_alternatives": {
+          "yes": 11,
+          "outcome_opponent": 9,
+          "outcome_mixed": 2
+        },
+        "lost_delivery_content": {
+          "yes": 11,
+          "outcome_tie": 8,
+          "outcome_opponent": 1,
+          "outcome_candidate": 2
+        }
+      }
+    },
+    {
+      "domain": "RPEval",
+      "opponent": "RELEASED_MEMADAPTER",
+      "assigned": 25,
+      "different_text_to_screen": 25,
+      "review_status": {
+        "material_yes": 23,
+        "material_no": 2
+      },
+      "opportunities": {
+        "hard_conditions": {
+          "no": 11,
+          "yes": 12,
+          "outcome_mixed": 1,
+          "outcome_tie": 7,
+          "outcome_candidate": 1,
+          "outcome_opponent": 2,
+          "outcome_unknown": 1
+        },
+        "executable_alternatives": {
+          "yes": 23,
+          "outcome_opponent": 9,
+          "outcome_mixed": 8,
+          "outcome_candidate": 3,
+          "outcome_tie": 3
+        },
+        "lost_delivery_content": {
+          "yes": 23,
+          "outcome_tie": 17,
+          "outcome_opponent": 2,
+          "outcome_candidate": 4
+        }
+      }
+    },
+    {
+      "domain": "RPEval",
+      "opponent": "RPR_PAPER_FULL",
+      "assigned": 25,
+      "different_text_to_screen": 25,
+      "review_status": {
+        "material_yes": 25
+      },
+      "opportunities": {
+        "hard_conditions": {
+          "no": 11,
+          "yes": 14,
+          "outcome_opponent": 3,
+          "outcome_tie": 7,
+          "outcome_mixed": 1,
+          "outcome_candidate": 2,
+          "outcome_unknown": 1
+        },
+        "executable_alternatives": {
+          "yes": 25,
+          "outcome_tie": 5,
+          "outcome_mixed": 7,
+          "outcome_opponent": 5,
+          "outcome_candidate": 8
+        },
+        "lost_delivery_content": {
+          "yes": 25,
+          "outcome_tie": 20,
+          "outcome_opponent": 2,
+          "outcome_candidate": 3
+        }
+      }
+    },
+    {
+      "domain": "RPEval",
+      "opponent": "STATIC_ALL",
+      "assigned": 25,
+      "different_text_to_screen": 15,
+      "identical_text": 10,
+      "review_status": {
+        "material_yes": 14,
+        "material_no": 1
+      },
+      "opportunities": {
+        "hard_conditions": {
+          "no": 8,
+          "yes": 6,
+          "outcome_tie": 4,
+          "outcome_candidate": 1,
+          "outcome_unknown": 1
+        },
+        "executable_alternatives": {
+          "yes": 14,
+          "outcome_opponent": 9,
+          "outcome_candidate": 1,
+          "outcome_tie": 2,
+          "outcome_mixed": 2
+        },
+        "lost_delivery_content": {
+          "yes": 14,
+          "outcome_tie": 11,
+          "outcome_opponent": 1,
+          "outcome_candidate": 2
+        }
+      }
+    }
+  ],
+  "unique_tasks_reviewed": 44,
+  "unique_drafts_reviewed": 183,
+  "unique_pairs_screened": 139,
+  "registered_different_answer_pairs": 153
+}
