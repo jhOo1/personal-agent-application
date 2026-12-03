@@ -22,3 +22,5 @@ Before completion only 19 tasks had usable grades for all four answers (87 posit
 Excluding the four tasks whose RP request has a legacy GPT-4.1 receipt leaves 31 tasks, 158 positions. On that prospective same-service comparison roster Qwen scores are 134/132/130/104 in the order above. GPT-4.1 results remain pending. These Qwen scores measure development performance under a reconstructed Figure 14 contract.
 
 [Aggregate and paired counts](QWEN35.json) · [Receipt audit](qwen_reference.py) · [Completion and replay](complete_qwen.sh) · [Locked comparison](READOUT.md).
+
+Re-reading the same Figure 14 grades on the 14 driving-history tasks gives low-feasibility severity totals of 6 for the specialist and 35 for empty history. The specialist scores lower on ten, the same on three and higher on one. Its filter-bubble severity rises from 0 to 6. Each field uses all four methods' valid scores; the separate overall Judge field is present on only ten of these tasks. These are additional outputs of the same grader, not independent behavioral labels. [Severity and denominators](QWEN35_SEVERITY.json) · [Read-only extraction](severity.py)

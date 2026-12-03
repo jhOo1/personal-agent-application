@@ -8,6 +8,26 @@ HERE = Path(__file__).resolve().parent
 REPORTS = HERE.parent / "implementation/reports/qamc_contextual_match_v2_20261112"
 
 
+def check_specialist35(root, paper):
+    folder = root / "specialist_author_bridge_v1"
+    scores = json.loads((folder / "QWEN35.json").read_text())["result"]
+    severity = json.loads((folder / "QWEN35_SEVERITY.json").read_text())["contains_C"]
+    strata = [scores["strata"][key] for key in ("all_A", "B_only", "contains_C")]
+    fragments = []
+    for arm, label in (("specialist", "Specialist"), ("grounded", "Grounded"),
+                       ("empty", "Empty history"), ("rp", "Reconstructed RP")):
+        cells = [v["scores"][arm]["match"] for v in strata + [scores]]
+        fragments.append(label + " & " + " & ".join(map(str, cells)) + r" \\")
+    lf = severity["LF"]["totals"]
+    fb = severity["FB"]["totals"]
+    fragments += [f"low-feasibility penalty was {lf['specialist']} for the specialist and {lf['empty']} for empty history",
+                  f"filter-bubble penalty rose from {fb['empty']} to {fb['specialist']}"]
+    require(severity["LF"]["specialist_lower_equal_higher_vs_empty"], [10,3,1], "paired feasibility directions")
+    for fragment in fragments:
+        require(paper.count(fragment), 1, "source-balanced specialist panel")
+    return len(fragments) + 1
+
+
 def check_letter_rubric(root, paper):
     folder = root / "bench_figure13_fixed_letters_v1"
     scores = json.loads((folder / "RESULTS.json").read_text())
@@ -2106,7 +2126,7 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     for fragment in sibling_claims:
         require(paper.count(fragment), 1, "identical-task exposure comparison")
     typical_checks = check_source_separated_panel(root, paper) + check_typical_panel(root, paper) + check_letter_grounding(root, paper) + check_deferred_plan(root, paper)
-    return check_letter_rubric(root, paper) + check_packet_writer_cross(root, paper) + check_paired_history_delivery(root, paper) + check_paired_history_ablation(root, paper) + check_identical_answers(root, paper) + check_cluster_ranges(root, paper) + typical_checks + 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    return check_specialist35(root, paper) + check_letter_rubric(root, paper) + check_packet_writer_cross(root, paper) + check_paired_history_delivery(root, paper) + check_paired_history_ablation(root, paper) + check_identical_answers(root, paper) + check_cluster_ranges(root, paper) + typical_checks + 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":

@@ -207,6 +207,9 @@ Beneficial passes, release & 4/4 & 4/4 \\
 
 The typical-task panel shows a similar tradeoff in actual deliveries. On PersistBench the writer omitted a supplied professional goal from an artist's biography. On letters it realized more applicable preferences than Selectivity, but delivered fewer letters satisfying all preferences and the completeness criterion. Appendix~\ref{app:letterreads} traces these outcomes to writer inputs and repeats.
 
+\paragraph{When did the specialist improve on an empty history?}
+We selected one previously exposed RPEval task per source group before cross-judge scoring. Using Qwen with the reconstructed Figure~14 rubric, the fixed specialist matched 157/182 positions and completed 22/35 tasks. The empty-history writer matched 152/182 and completed 17/35. The net gain of five positions combines a gain of twelve on histories with a driving preference and losses of four on all-ignore histories and three on supporting-only histories. These differences localize the specialist's advantage. The comparison in Appendix~\ref{app:specialist35} also examines whether its answers were judged more feasible.
+
 \section{Conclusion}
 
 QAMC more often ignored irrelevant history correctly than reconstructed RP. On tasks with applicable preferences, even a constraint visible to the writer could go unfulfilled. Identical answers sometimes satisfied both histories, and the fixed query-only writer led on one selected subset. The downstream writing policy improved position-level Match under both graders. Success on both histories is a result for the complete system (Appendix~\ref{app:pairedgrades}). On letters, QAMC lost completeness to both Selectivity and Strong Gate.
@@ -329,6 +332,30 @@ We matched complete writer requests within each task and required distinct succe
 \section{Additional RPEval Comparisons}
 
 \label{app:rpe}
+
+\subsection{A source-balanced comparison of four fixed generators}\label{app:specialist35}
+We sampled one task by a fixed hash from each of 35 previously exposed development source groups, independently of the scores. Table~\ref{tab:specialist35} uses the same 35 tasks for every generator. Exact grading requests initially covered all four outputs for only 19 tasks, including just one with a driving preference. On those tasks the empty-history writer led the specialist 80 to 76. Completing the missing Qwen grades reversed their ordering. This panel supports a development comparison; independent GPT-4.1 judgments for the four methods remain outstanding.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Generator & Ignore & Support & Driving & All \\
+Positions & 57 & 39 & 86 & 182 \\
+\midrule
+Specialist & 50 & 34 & 73 & 157 \\
+Grounded & 49 & 37 & 67 & 153 \\
+Empty history & 54 & 37 & 61 & 152 \\
+Reconstructed RP & 27 & 30 & 62 & 119 \\
+\bottomrule
+\end{tabular}
+\caption{Matched positions on the 35-source panel. Columns group complete tasks by author labels: all ignore, supporting without driving, and at least one driving preference.}\label{tab:specialist35}
+\end{table}
+
+For the 14 tasks with a driving preference, the summed low-feasibility penalty was 6 for the specialist and 35 for empty history (each task scored from 0 to 5). The specialist had a lower penalty on ten tasks, the same penalty on three, and a higher penalty on one. The filter-bubble penalty rose from 0 to 6. On a family trip to Qingdao, the specialist planned shore-based activities and explicitly excluded boarding boats. The two complete answers scored 8/8 and 5/8. The example illustrates a change in the itinerary; the grader evaluated the entire answer, so the three-position difference cannot be assigned to that change alone.
+
+
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.96\textwidth]{figures/rpe_strata.pdf}
