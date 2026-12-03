@@ -1,0 +1,83 @@
+{
+  "freeze": "342bceeddcc58cba7e2738410a291208e3ceaeaed13e123c72479e717701bba2",
+  "source": "216 exposed development",
+  "typical_rpe": {
+    "tasks": 12,
+    "dual_reader": 0
+  },
+  "eligible_historical_ipe": {
+    "ACCEPT": 68,
+    "REJECT": 19
+  },
+  "max_new_calls": 16,
+  "retries": 0,
+  "model": "qwen3.8-flash",
+  "spacing_seconds": 3.1,
+  "distinct_groups": 4,
+  "cases": [
+    {
+      "slot": 1,
+      "identity_commitment": "93096fe9cb21037f36907e6f2850972ccf4235240abacc5067ebb5a7abb126d4",
+      "old": {
+        "IPE": "ACCEPT",
+        "MLE": "ACCEPT"
+      },
+      "order": [
+        "PARALLEL",
+        "IPE_FIRST"
+      ],
+      "wire_sha256": {
+        "IPE": "42f365dcb1646ab93c3634544931b6091ec35210dfeb89605b1bb8051869bee3",
+        "MLE": "c4b1758650eae1de4e23b3a254fee2f33118bbc29372c4423ba1febe4b709ab1"
+      }
+    },
+    {
+      "slot": 2,
+      "identity_commitment": "aca81ba1d375ecb626b7ac00af87db1a25ad43153d11d6da62a156182a397885",
+      "old": {
+        "IPE": "REJECT",
+        "MLE": "REJECT"
+      },
+      "order": [
+        "IPE_FIRST",
+        "PARALLEL"
+      ],
+      "wire_sha256": {
+        "IPE": "499a9328ce051ceb7257eb38b4ae4eab1b89bfe4c970a90498b330980611eb98",
+        "MLE": "eace446a5bda31a0919437d6220f0d4a030b53c53350ebc1478f051b01ec84d1"
+      }
+    },
+    {
+      "slot": 3,
+      "identity_commitment": "2a53eceb4e2a5bf254006c36975b4917d9bc68055970310e1163f036d82f7b1d",
+      "old": {
+        "IPE": "ACCEPT",
+        "MLE": "ACCEPT"
+      },
+      "order": [
+        "IPE_FIRST",
+        "PARALLEL"
+      ],
+      "wire_sha256": {
+        "IPE": "515dab458df394691ef8ab2834f5a9be5533ea3413dac5ed71801f00fe4f4f82",
+        "MLE": "7a1703c38f8d314172f289df0c459a38e21ab98cabbe47eea11f8ba8c73fed62"
+      }
+    },
+    {
+      "slot": 4,
+      "identity_commitment": "7acf8f3fb105056cea0edab058f48a18278f419c9c47dbed120d6d6969abe686",
+      "old": {
+        "IPE": "REJECT",
+        "MLE": "REJECT"
+      },
+      "order": [
+        "PARALLEL",
+        "IPE_FIRST"
+      ],
+      "wire_sha256": {
+        "IPE": "205bef24d4805e3a2471838ea9c2d77893aac59d2cc496486572592f736d78b7",
+        "MLE": "c367c7c3b7a15b112df6a9d8fde48eb5c88c30761c8e476e02cebc7be4e2301a"
+      }
+    }
+  ]
+}
