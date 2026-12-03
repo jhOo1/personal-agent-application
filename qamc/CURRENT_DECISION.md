@@ -1,5 +1,11 @@
 # QAMC 当前判断与下一次机制对照
 
+**2026-12-03 的执行入口。** 当前候选已冻结用于拟议的阶段复查，开发实验已结算。恢复时从[公开推理入口](implementation/reports/qamc_contextual_match_v2_20261112/b2_packet_state_policy_v1/GENERATOR.md)、[同题强对照](implementation/reports/qamc_contextual_match_v2_20261112/b2_packet_state_policy_v1/READOUT.md)和[复查协议](implementation/reports/qamc_contextual_match_v2_20261112/b2_packet_state_policy_v1/PHASE_CHECK_PROTOCOL.md)开始。44 道复查尚待授权。
+
+## 之前的阶段决策
+
+下列“已登记”和“待结算”均描述相应实验在当时的状态。
+
 **直接证据提案与同期 General-One 的比较已登记。** 两臂共用实际路由、编译权限、写手及原始评价；216 道开发题的历史写手和表达权限已逐题复现。29 个同问题但历史不同的组合里，原 B2 有 20 个把所有全 A 版本的历史关闭、且向所有含 C 版本传齐 C。新候选成绩待结算。[冻结设计及门槛](implementation/reports/qamc_contextual_match_v2_20261112/b2_direct_packet_v1/PROTOCOL.md) · [注册摘要](implementation/reports/qamc_contextual_match_v2_20261112/b2_direct_packet_v1/REGISTRATION.json)
 
 **留组复放不支持上线基于来源计数的写手选择。** RPEval 的四个已测端点在 143 道双轨共同题上存在可利用空间，事后选择的一组成绩为 666/767、664/767。只使用运行时写手输入和已有触发条件的 108 条候选规则，在四折按来源复放中只增 5 和 4 位，且少保住一题 PersistBench 严格有益使用。因此保留原 B2。当前同期实验检验能否通过新的证据提案和新的信件写作恢复更大余量。[还可改善的范围、按来源复放和代码](implementation/reports/qamc_contextual_match_v2_20261112/b2_rpe_joint_frontier_v1/READOUT.md)

@@ -29,7 +29,7 @@
 | 使用原生空人格写手 | 60 | 0 | 10 |
 | 必需排序缺失 | 1 | 0 | 0 |
 
-独立复制这四个运行文件到临时空目录，可用 `python3 test_standalone.py` 检查公开接口。测试含空历史、无效路由回退、错误收据和额外任务元数据；测试中的模拟回复仅用于接口检查。[公开接口测试](test_standalone.py) 真实开发回放须恢复已授权私有首抽后运行 `python3 -B verify_generator.py`。本轮零新增云端调用、零新增评分。这个结果验证从原始输入重建已提名候选；性能证据仍来自原开发比较，独立评价仍待授权。
+运行 `python3 -B test_standalone.py` 时，测试会自行把四个运行文件复制到临时空目录，再启动公开接口。测试含空历史、无效路由回退、错误收据和额外任务元数据；测试中的模拟回复仅用于接口检查。[公开接口测试](test_standalone.py) 真实开发回放须恢复已授权私有首抽后运行 `python3 -B verify_generator.py`。本轮零新增云端调用、零新增评分。这个结果验证从原始输入重建已提名候选；性能证据仍来自原开发比较，独立评价仍待授权。
 
 ## 两个读器是否指向同一来源
 
@@ -46,3 +46,23 @@ RPEval 中有 41 题两位读器共同指向至少一条来源。只在生成回
 [已曝光开发回放](verify_controls.py)从三个真实历史方法的已登记路径重建每次请求，逐题核验收据、写手请求以及最终交付文本和状态，再以同一批回执实际运行合并入口。216 题、648 个方法分配中，候选 214 份有效成稿、父版 215、静态 214，其余失败都得到复现。逐方法分别为 1,079、864、648 次逻辑调用。同一题内合并后，计划、路由、提案、两类额外读器合计、写手各消耗 216、216、312、216、376 次回执读取，合计 1,336。计数已在题内去重，跨题相同回执仍按题计。此次零新增模型请求、零新增评分。[分阶段账目](CONTROL_REPLAY.json) · [公开对照实现](controls.py) · [三法配对入口](compare_generators.py) · [独立目录的合成回执测试](test_compare_generators.py)
 
 可用 `python3 -B -m unittest test_compare_generators test_standalone test_phase_preflight` 运行公开测试。开发题复算命令为 `python3 -B verify_controls.py`，需要原研究的已授权开发账本。44 题的真实运行、外部方法对照和评分仍待实施。
+
+
+## 从公开仓库验证论文方法
+
+从仓库根目录运行以下命令。使用 Python 3.12；依赖与编码下载需要联网。准备完成后，可在禁用网络、无网关凭据的环境下运行最后两条命令。离线机器也可以事先拷入同样的编码缓存。
+
+```sh
+python3.12 -m venv /tmp/qamc-reader-env
+PYTHON=/tmp/qamc-reader-env/bin/python
+"$PYTHON" -m pip install 'tiktoken==0.14.0'
+export TIKTOKEN_CACHE_DIR=/tmp/qamc-reader-encoding
+"$PYTHON" -c 'import tiktoken; tiktoken.get_encoding("cl100k_base")'
+cd qamc/implementation/reports/qamc_contextual_match_v2_20261112/b2_packet_state_policy_v1
+"$PYTHON" -B phase_preflight.py
+"$PYTHON" -B -m unittest -v test_phase_preflight test_standalone test_compare_generators
+```
+
+2026-12-03 在远端公开代码的新检出和新 Python 3.12.14 环境完成核验。四个推理文件通过版本摘要校验，默认入口输出 `roster_checked=false`。禁网阶段通过 10 项测试，其中一项包含五个读器投票场景。模拟任务中，最初只准许“笔记本分隔页”进入写手，两个读器都收到分隔页和灯具两条固定来源。两票都撤回时，写手仍收到任务计划，收到的历史为空；任一票保留时，写手仅收到原先准入的分隔页。即使唯一 C 票投给被排除的灯具，灯具也没有进入写作报文。排序缺项时返回缺失，没有写作请求。此例检验了可见输入与失败分支。示例答文由测试提供；真实模型行为与分数来自另行登记的开发回执。
+
+只复核公开汇总和论文数字时，可在完整检出的仓库根目录运行 `python3 -B qamc/manuscript/check_evidence.py`。要从真实逐题首抽重新计算分数，需要恢复获授权的私有回执及评分环境。要对自己的新问题取得真实模型回答，需要向上述接口提供服务回调。详情见[固定同题比较](FIXED_LINEUP.json)与[三基准评分恢复说明](GRADING_REPLAY.md)。

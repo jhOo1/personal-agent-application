@@ -3,7 +3,7 @@
 
 **新环境从[研究交接](HANDOFF.md)开始，再查[证据索引](EVIDENCE_INDEX.md)。**
 
-当前主方法固定为 B2 / General-One。见[统一架构与组件优化依据](implementation/reports/qamc_contextual_match_v2_20261112/unified_development_panel_v1/ARCHITECTURE_DECISION.md)及[当前研究判断](CURRENT_DECISION.md)。
+当前开发候选在 B2 / General-One 上增加双读器和按证据状态选择写作输入的步骤。新环境可先用一条合成任务核验代码，再查同题开发成绩。[公开运行与验收](implementation/reports/qamc_contextual_match_v2_20261112/b2_packet_state_policy_v1/GENERATOR.md) · [三基准固定对手](implementation/reports/qamc_contextual_match_v2_20261112/b2_packet_state_policy_v1/READOUT.md) · [阶段复查协议](implementation/reports/qamc_contextual_match_v2_20261112/b2_packet_state_policy_v1/PHASE_CHECK_PROTOCOL.md)。
 
 **当前范围与研究优先级见[基准去留决定](BENCHMARK_DECISION_CURRENT.md)。**
 
@@ -18,7 +18,7 @@ QAMC 研究在候选记忆固定的条件下，何时使用历史、历史应影
 | IPE-C、强 Gate、PB_RUBRIC | 当前按基准保留三个强参照。IPE-C 在 RPEval 按任务在历史启用和仅任务端点间选择。Strong Gate 在 BenchPreS 先筛适用历史。PB_RUBRIC 在 PersistBench 用作者规则提示生成。三者不是已验证的统一 SOTA。 |
 | AIR、身份绑定、引用指针、局部策略及候选路由 | 探索主体错配、历史曝光与选择。字面引文核验不能证明语义归属，旧稿路由也无法创造此前没有的合法实现。具体实验目录见索引。 |
 | CDC、DCR、DREW | 三个完整开发对照。CDC 否决无增量；DCR 局部与共享证据持平，均弱于强稿；DREW 仅在项目生命周期一处获得 PersistBench 净收益，未达到跨来源晋级门槛。 |
-| 当前后续方向 | 以固定端点对照解释 RPEval 的任务级历史启用，检验 PersistBench 的完整流程重复部署，并核对作者评分协议。BenchPreS 用来检验合法偏好落实的边界。 |
+| 当前后续方向 | 保留已提名的共同候选。44 道按来源隔离的阶段复查须单独授权；正式封存评价另行授权。 |
 
 - [ACL 排版论文工作稿与构建说明](manuscript/README.md)
 - [全部归档目录索引](EXPERIMENT_CATALOG.md)
