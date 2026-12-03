@@ -16,6 +16,17 @@ def verify():
         expected, name = line.split("  ", 1)
         if sha256((ROOT / name).read_bytes()).hexdigest() != expected:
             raise ValueError(f"File digest mismatch: {name}")
+    directory = REPORTS / "b2_fixed_answer_siblings_v1"
+    completion = json.loads((directory / "COMPLETION_RESULTS.json").read_bytes())
+    registration = json.loads((directory / "COMPLETION_REGISTRATION.json").read_bytes())
+    external = completion["external_paired"]
+    grouped = completion["external_joint_per_source"]
+    if (sum(r["pairs"] for r in grouped) != external["pairs"] or len(grouped) != external["groups"]
+            or any(sum(r["joint"][m] for r in grouped) != n for m,n in external["joint"].items())
+            or completion["freeze"] != registration["freeze"]
+            or sum(completion["status"].values()) != sum(registration["limits"].values())):
+        raise ValueError("Fixed-writer group totals, registration or call counts differ")
+    print("Reproduced the three-way joint-pass counts from anonymous source totals", flush=True)
     phase = REPORTS / "b2_authorized_phase44_v1"
     result = json.loads((phase / "RESULTS.json").read_bytes())
     table = run_path(str(phase / "phase_table.py"))["render"](result)

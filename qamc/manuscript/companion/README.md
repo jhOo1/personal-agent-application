@@ -35,3 +35,5 @@ python3 -B qamc/manuscript/figures/sibling_outcomes.py
 The sensitivity check resamples the exposed development groups 10,000 times. The figure is saved beside its script. None of these checks generates new benchmark answers, regrades historical outputs, or measures independent test performance.
 
 The source-separated stage check includes its anonymous field aggregates, masked behavior counts, first-draw costs, and endpoint verification counts. The default verifier regenerates the comparative tables for 44 tasks from these aggregates. Private task texts and raw first draws are required to regenerate the field aggregates themselves.
+
+The default verifier also reproduces the joint pass counts for QAMC, the fixed Figure 17 answer and reconstructed RP from anonymous source-group totals and checks the frozen missing-grade allocation.

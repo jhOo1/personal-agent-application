@@ -17,7 +17,7 @@ FILES = {
     "b2_demand_driven_readers_v1": ("readers.py", "serve_readers.py", "test_readers.py", "RESULTS.json"),
     "b2_same_task_delivery_v1": ("paired_histories.py", "PAIRED_ROWS.json", "RESULTS.json"),
     "b2_paired_cluster_sensitivity_v1": ("PAIRED_GROUPS.json", "RESULTS.json", "analyze.py"),
-    "b2_fixed_answer_siblings_v1": ("RESULTS.json",),
+    "b2_fixed_answer_siblings_v1": ("RESULTS.json", "COMPLETION_RESULTS.json", "COMPLETION_REGISTRATION.json"),
     "b2_typical_unrun_v1": ("MEASURES.json",),
     "b2_authorized_phase44_v1": ("RESULTS.json", "READOUT.md", "phase_table.py",
                                   "BEHAVIOR.json", "COSTS.json", "ENDPOINT_AUDIT.json"),

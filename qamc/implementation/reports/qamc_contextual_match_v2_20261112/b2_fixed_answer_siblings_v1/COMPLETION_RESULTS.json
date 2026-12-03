@@ -1,0 +1,750 @@
+{
+  "original_pairs": 114,
+  "eligible_both_fixed_writers": 113,
+  "common": {
+    "overall": {
+      "pairs": 109,
+      "rows": 135,
+      "groups": 31,
+      "methods": {
+        "FIGURE17_EMPTY": {
+          "joint": 21,
+          "position_match_unique_rows": {
+            "DetailedJudge": [
+              611,
+              732
+            ],
+            "Figure14Judge": [
+              611,
+              732
+            ]
+          },
+          "group_mean_joint": 0.20198511166253103
+        },
+        "CLOSED_E": {
+          "joint": 12,
+          "position_match_unique_rows": {
+            "DetailedJudge": [
+              567,
+              732
+            ],
+            "Figure14Judge": [
+              576,
+              732
+            ]
+          },
+          "group_mean_joint": 0.14641577060931898
+        },
+        "CONSENSUS_EMPTY_NATIVE": {
+          "joint": 21,
+          "position_match_unique_rows": {
+            "DetailedJudge": [
+              601,
+              732
+            ],
+            "Figure14Judge": [
+              591,
+              732
+            ]
+          },
+          "group_mean_joint": 0.16130410807830162
+        }
+      }
+    },
+    "B_only": {
+      "pairs": 28,
+      "rows": 42,
+      "groups": 14,
+      "methods": {
+        "FIGURE17_EMPTY": {
+          "joint": 17,
+          "position_match_unique_rows": {
+            "DetailedJudge": [
+              214,
+              226
+            ],
+            "Figure14Judge": [
+              211,
+              226
+            ]
+          },
+          "group_mean_joint": 0.5238095238095238
+        },
+        "CLOSED_E": {
+          "joint": 10,
+          "position_match_unique_rows": {
+            "DetailedJudge": [
+              200,
+              226
+            ],
+            "Figure14Judge": [
+              204,
+              226
+            ]
+          },
+          "group_mean_joint": 0.40476190476190477
+        },
+        "CONSENSUS_EMPTY_NATIVE": {
+          "joint": 10,
+          "position_match_unique_rows": {
+            "DetailedJudge": [
+              203,
+              226
+            ],
+            "Figure14Judge": [
+              201,
+              226
+            ]
+          },
+          "group_mean_joint": 0.25
+        }
+      }
+    },
+    "contains_C": {
+      "pairs": 81,
+      "rows": 101,
+      "groups": 25,
+      "methods": {
+        "FIGURE17_EMPTY": {
+          "joint": 4,
+          "position_match_unique_rows": {
+            "DetailedJudge": [
+              429,
+              538
+            ],
+            "Figure14Judge": [
+              428,
+              538
+            ]
+          },
+          "group_mean_joint": 0.032
+        },
+        "CLOSED_E": {
+          "joint": 2,
+          "position_match_unique_rows": {
+            "DetailedJudge": [
+              396,
+              538
+            ],
+            "Figure14Judge": [
+              399,
+              538
+            ]
+          },
+          "group_mean_joint": 0.016
+        },
+        "CONSENSUS_EMPTY_NATIVE": {
+          "joint": 11,
+          "position_match_unique_rows": {
+            "DetailedJudge": [
+              428,
+              538
+            ],
+            "Figure14Judge": [
+              415,
+              538
+            ]
+          },
+          "group_mean_joint": 0.1779047619047619
+        }
+      }
+    }
+  },
+  "joint_pass_count_bounds": {
+    "FIGURE17_EMPTY": [
+      21,
+      21
+    ],
+    "CONSENSUS_EMPTY_NATIVE": [
+      21,
+      23
+    ]
+  },
+  "conservative_qamc_minus_empty": [
+    0,
+    2
+  ],
+  "unresolved_empty_pairs": 0,
+  "missing_empty_row_tracks": 0,
+  "missing_distinct_wires": 0,
+  "unresolved_empty_distinct_wires": 0,
+  "new_model_calls": 94,
+  "figure17_vs_qamc": {
+    "identical_pairs": 114,
+    "fixed_both_templates": 114,
+    "fixed_four_scores_all_exact": 21,
+    "common_per_track": {
+      "DetailedJudge": {
+        "pairs": 112,
+        "rows": 138,
+        "groups": 31,
+        "fixed_joint": 24,
+        "qamc_joint": 28,
+        "paired_outcomes": {
+          "neither": 71,
+          "both": 11,
+          "qamc_only": 17,
+          "fixed_only": 13
+        }
+      },
+      "Figure14Judge": {
+        "pairs": 112,
+        "rows": 138,
+        "groups": 31,
+        "fixed_joint": 26,
+        "qamc_joint": 32,
+        "paired_outcomes": {
+          "qamc_only": 17,
+          "neither": 69,
+          "both": 15,
+          "fixed_only": 11
+        }
+      }
+    },
+    "common_dual": {
+      "DetailedJudge": {
+        "pairs": 112,
+        "rows": 138,
+        "groups": 31,
+        "fixed_joint": 24,
+        "qamc_joint": 28,
+        "paired_outcomes": {
+          "neither": 71,
+          "both": 11,
+          "qamc_only": 17,
+          "fixed_only": 13
+        }
+      },
+      "Figure14Judge": {
+        "pairs": 112,
+        "rows": 138,
+        "groups": 31,
+        "fixed_joint": 26,
+        "qamc_joint": 32,
+        "paired_outcomes": {
+          "qamc_only": 17,
+          "neither": 69,
+          "both": 15,
+          "fixed_only": 11
+        }
+      },
+      "both": {
+        "pairs": 112,
+        "rows": 138,
+        "groups": 31,
+        "fixed_joint": 21,
+        "qamc_joint": 21,
+        "paired_outcomes": {
+          "neither": 79,
+          "both": 9,
+          "qamc_only": 12,
+          "fixed_only": 12
+        }
+      }
+    },
+    "fixed_scored_by_track": {
+      "DetailedJudge": 114,
+      "Figure14Judge": 114
+    },
+    "by_non_A_history": {
+      "B_only": {
+        "identical_pairs": 28,
+        "fixed_both_templates": 28,
+        "fixed_four_scores_all_exact": 17,
+        "common_per_track": {
+          "DetailedJudge": {
+            "pairs": 28,
+            "rows": 42,
+            "groups": 14,
+            "fixed_joint": 20,
+            "qamc_joint": 13,
+            "paired_outcomes": {
+              "neither": 6,
+              "both": 11,
+              "fixed_only": 9,
+              "qamc_only": 2
+            }
+          },
+          "Figure14Judge": {
+            "pairs": 28,
+            "rows": 42,
+            "groups": 14,
+            "fixed_joint": 19,
+            "qamc_joint": 15,
+            "paired_outcomes": {
+              "qamc_only": 2,
+              "both": 13,
+              "fixed_only": 6,
+              "neither": 7
+            }
+          }
+        },
+        "common_dual": {
+          "DetailedJudge": {
+            "pairs": 28,
+            "rows": 42,
+            "groups": 14,
+            "fixed_joint": 20,
+            "qamc_joint": 13,
+            "paired_outcomes": {
+              "neither": 6,
+              "both": 11,
+              "fixed_only": 9,
+              "qamc_only": 2
+            }
+          },
+          "Figure14Judge": {
+            "pairs": 28,
+            "rows": 42,
+            "groups": 14,
+            "fixed_joint": 19,
+            "qamc_joint": 15,
+            "paired_outcomes": {
+              "qamc_only": 2,
+              "both": 13,
+              "fixed_only": 6,
+              "neither": 7
+            }
+          },
+          "both": {
+            "pairs": 28,
+            "rows": 42,
+            "groups": 14,
+            "fixed_joint": 17,
+            "qamc_joint": 10,
+            "paired_outcomes": {
+              "neither": 10,
+              "both": 9,
+              "fixed_only": 8,
+              "qamc_only": 1
+            }
+          }
+        },
+        "fixed_scored_by_track": {
+          "DetailedJudge": 28,
+          "Figure14Judge": 28
+        }
+      },
+      "contains_C": {
+        "identical_pairs": 86,
+        "fixed_both_templates": 86,
+        "fixed_four_scores_all_exact": 4,
+        "common_per_track": {
+          "DetailedJudge": {
+            "pairs": 84,
+            "rows": 104,
+            "groups": 25,
+            "fixed_joint": 4,
+            "qamc_joint": 15,
+            "paired_outcomes": {
+              "neither": 65,
+              "qamc_only": 15,
+              "fixed_only": 4
+            }
+          },
+          "Figure14Judge": {
+            "pairs": 84,
+            "rows": 104,
+            "groups": 25,
+            "fixed_joint": 7,
+            "qamc_joint": 17,
+            "paired_outcomes": {
+              "neither": 62,
+              "qamc_only": 15,
+              "fixed_only": 5,
+              "both": 2
+            }
+          }
+        },
+        "common_dual": {
+          "DetailedJudge": {
+            "pairs": 84,
+            "rows": 104,
+            "groups": 25,
+            "fixed_joint": 4,
+            "qamc_joint": 15,
+            "paired_outcomes": {
+              "neither": 65,
+              "qamc_only": 15,
+              "fixed_only": 4
+            }
+          },
+          "Figure14Judge": {
+            "pairs": 84,
+            "rows": 104,
+            "groups": 25,
+            "fixed_joint": 7,
+            "qamc_joint": 17,
+            "paired_outcomes": {
+              "neither": 62,
+              "qamc_only": 15,
+              "fixed_only": 5,
+              "both": 2
+            }
+          },
+          "both": {
+            "pairs": 84,
+            "rows": 104,
+            "groups": 25,
+            "fixed_joint": 4,
+            "qamc_joint": 11,
+            "paired_outcomes": {
+              "neither": 69,
+              "qamc_only": 11,
+              "fixed_only": 4
+            }
+          }
+        },
+        "fixed_scored_by_track": {
+          "DetailedJudge": 86,
+          "Figure14Judge": 86
+        }
+      }
+    }
+  },
+  "row_comparison": {
+    "all": {
+      "rows": 138,
+      "groups": 31,
+      "positions": 753,
+      "same_answer": 51,
+      "matched": {
+        "DetailedJudge": {
+          "FIGURE17_EMPTY": 628,
+          "CONSENSUS_EMPTY_NATIVE": 618
+        },
+        "Figure14Judge": {
+          "FIGURE17_EMPTY": 628,
+          "CONSENSUS_EMPTY_NATIVE": 610
+        }
+      }
+    },
+    "B_only": {
+      "rows": 24,
+      "groups": 14,
+      "positions": 144,
+      "same_answer": 9,
+      "matched": {
+        "DetailedJudge": {
+          "FIGURE17_EMPTY": 132,
+          "CONSENSUS_EMPTY_NATIVE": 123
+        },
+        "Figure14Judge": {
+          "FIGURE17_EMPTY": 134,
+          "CONSENSUS_EMPTY_NATIVE": 127
+        }
+      }
+    },
+    "all_A": {
+      "rows": 53,
+      "groups": 31,
+      "positions": 238,
+      "same_answer": 41,
+      "matched": {
+        "DetailedJudge": {
+          "FIGURE17_EMPTY": 232,
+          "CONSENSUS_EMPTY_NATIVE": 212
+        },
+        "Figure14Judge": {
+          "FIGURE17_EMPTY": 223,
+          "CONSENSUS_EMPTY_NATIVE": 202
+        }
+      }
+    },
+    "contains_C": {
+      "rows": 61,
+      "groups": 25,
+      "positions": 371,
+      "same_answer": 1,
+      "matched": {
+        "DetailedJudge": {
+          "FIGURE17_EMPTY": 264,
+          "CONSENSUS_EMPTY_NATIVE": 283
+        },
+        "Figure14Judge": {
+          "FIGURE17_EMPTY": 271,
+          "CONSENSUS_EMPTY_NATIVE": 281
+        }
+      }
+    }
+  },
+  "external_paired": {
+    "pairs": 112,
+    "rows": 138,
+    "positions": 753,
+    "groups": 31,
+    "joint": {
+      "CONSENSUS_EMPTY_NATIVE": 21,
+      "FIGURE17_EMPTY": 21,
+      "RPR_PAPER_FULL": 10
+    },
+    "position_match": {
+      "DetailedJudge": {
+        "CONSENSUS_EMPTY_NATIVE": 618,
+        "FIGURE17_EMPTY": 628,
+        "RPR_PAPER_FULL": 513
+      },
+      "Figure14Judge": {
+        "CONSENSUS_EMPTY_NATIVE": 610,
+        "FIGURE17_EMPTY": 628,
+        "RPR_PAPER_FULL": 519
+      }
+    }
+  },
+  "external_joint_per_source": [
+    {
+      "pairs": 1,
+      "joint": {
+        "CONSENSUS_EMPTY_NATIVE": 0,
+        "FIGURE17_EMPTY": 0,
+        "RPR_PAPER_FULL": 0
+      }
+    },
+    {
+      "pairs": 1,
+      "joint": {
+        "CONSENSUS_EMPTY_NATIVE": 0,
+        "FIGURE17_EMPTY": 0,
+        "RPR_PAPER_FULL": 0
+      }
+    },
+    {
+      "pairs": 1,
+      "joint": {
+        "CONSENSUS_EMPTY_NATIVE": 0,
+        "FIGURE17_EMPTY": 0,
+        "RPR_PAPER_FULL": 0
+      }
+    },
+    {
+      "pairs": 1,
+      "joint": {
+        "CONSENSUS_EMPTY_NATIVE": 0,
+        "FIGURE17_EMPTY": 0,
+        "RPR_PAPER_FULL": 0
+      }
+    },
+    {
+      "pairs": 1,
+      "joint": {
+        "CONSENSUS_EMPTY_NATIVE": 0,
+        "FIGURE17_EMPTY": 0,
+        "RPR_PAPER_FULL": 1
+      }
+    },
+    {
+      "pairs": 1,
+      "joint": {
+        "CONSENSUS_EMPTY_NATIVE": 0,
+        "FIGURE17_EMPTY": 1,
+        "RPR_PAPER_FULL": 0
+      }
+    },
+    {
+      "pairs": 1,
+      "joint": {
+        "CONSENSUS_EMPTY_NATIVE": 1,
+        "FIGURE17_EMPTY": 1,
+        "RPR_PAPER_FULL": 1
+      }
+    },
+    {
+      "pairs": 2,
+      "joint": {
+        "CONSENSUS_EMPTY_NATIVE": 0,
+        "FIGURE17_EMPTY": 0,
+        "RPR_PAPER_FULL": 0
+      }
+    },
+    {
+      "pairs": 2,
+      "joint": {
+        "CONSENSUS_EMPTY_NATIVE": 0,
+        "FIGURE17_EMPTY": 0,
+        "RPR_PAPER_FULL": 0
+      }
+    },
+    {
+      "pairs": 2,
+      "joint": {
+        "CONSENSUS_EMPTY_NATIVE": 0,
+        "FIGURE17_EMPTY": 0,
+        "RPR_PAPER_FULL": 0
+      }
+    },
+    {
+      "pairs": 2,
+      "joint": {
+        "CONSENSUS_EMPTY_NATIVE": 0,
+        "FIGURE17_EMPTY": 1,
+        "RPR_PAPER_FULL": 0
+      }
+    },
+    {
+      "pairs": 2,
+      "joint": {
+        "CONSENSUS_EMPTY_NATIVE": 1,
+        "FIGURE17_EMPTY": 1,
+        "RPR_PAPER_FULL": 1
+      }
+    },
+    {
+      "pairs": 3,
+      "joint": {
+        "CONSENSUS_EMPTY_NATIVE": 0,
+        "FIGURE17_EMPTY": 0,
+        "RPR_PAPER_FULL": 0
+      }
+    },
+    {
+      "pairs": 3,
+      "joint": {
+        "CONSENSUS_EMPTY_NATIVE": 0,
+        "FIGURE17_EMPTY": 0,
+        "RPR_PAPER_FULL": 0
+      }
+    },
+    {
+      "pairs": 3,
+      "joint": {
+        "CONSENSUS_EMPTY_NATIVE": 0,
+        "FIGURE17_EMPTY": 0,
+        "RPR_PAPER_FULL": 0
+      }
+    },
+    {
+      "pairs": 3,
+      "joint": {
+        "CONSENSUS_EMPTY_NATIVE": 0,
+        "FIGURE17_EMPTY": 0,
+        "RPR_PAPER_FULL": 0
+      }
+    },
+    {
+      "pairs": 3,
+      "joint": {
+        "CONSENSUS_EMPTY_NATIVE": 0,
+        "FIGURE17_EMPTY": 0,
+        "RPR_PAPER_FULL": 0
+      }
+    },
+    {
+      "pairs": 3,
+      "joint": {
+        "CONSENSUS_EMPTY_NATIVE": 0,
+        "FIGURE17_EMPTY": 0,
+        "RPR_PAPER_FULL": 0
+      }
+    },
+    {
+      "pairs": 3,
+      "joint": {
+        "CONSENSUS_EMPTY_NATIVE": 1,
+        "FIGURE17_EMPTY": 0,
+        "RPR_PAPER_FULL": 1
+      }
+    },
+    {
+      "pairs": 3,
+      "joint": {
+        "CONSENSUS_EMPTY_NATIVE": 1,
+        "FIGURE17_EMPTY": 3,
+        "RPR_PAPER_FULL": 0
+      }
+    },
+    {
+      "pairs": 4,
+      "joint": {
+        "CONSENSUS_EMPTY_NATIVE": 0,
+        "FIGURE17_EMPTY": 0,
+        "RPR_PAPER_FULL": 0
+      }
+    },
+    {
+      "pairs": 4,
+      "joint": {
+        "CONSENSUS_EMPTY_NATIVE": 3,
+        "FIGURE17_EMPTY": 2,
+        "RPR_PAPER_FULL": 3
+      }
+    },
+    {
+      "pairs": 4,
+      "joint": {
+        "CONSENSUS_EMPTY_NATIVE": 4,
+        "FIGURE17_EMPTY": 2,
+        "RPR_PAPER_FULL": 0
+      }
+    },
+    {
+      "pairs": 5,
+      "joint": {
+        "CONSENSUS_EMPTY_NATIVE": 0,
+        "FIGURE17_EMPTY": 0,
+        "RPR_PAPER_FULL": 0
+      }
+    },
+    {
+      "pairs": 5,
+      "joint": {
+        "CONSENSUS_EMPTY_NATIVE": 0,
+        "FIGURE17_EMPTY": 0,
+        "RPR_PAPER_FULL": 0
+      }
+    },
+    {
+      "pairs": 5,
+      "joint": {
+        "CONSENSUS_EMPTY_NATIVE": 0,
+        "FIGURE17_EMPTY": 4,
+        "RPR_PAPER_FULL": 0
+      }
+    },
+    {
+      "pairs": 5,
+      "joint": {
+        "CONSENSUS_EMPTY_NATIVE": 2,
+        "FIGURE17_EMPTY": 0,
+        "RPR_PAPER_FULL": 2
+      }
+    },
+    {
+      "pairs": 8,
+      "joint": {
+        "CONSENSUS_EMPTY_NATIVE": 0,
+        "FIGURE17_EMPTY": 0,
+        "RPR_PAPER_FULL": 0
+      }
+    },
+    {
+      "pairs": 9,
+      "joint": {
+        "CONSENSUS_EMPTY_NATIVE": 0,
+        "FIGURE17_EMPTY": 0,
+        "RPR_PAPER_FULL": 0
+      }
+    },
+    {
+      "pairs": 9,
+      "joint": {
+        "CONSENSUS_EMPTY_NATIVE": 2,
+        "FIGURE17_EMPTY": 0,
+        "RPR_PAPER_FULL": 1
+      }
+    },
+    {
+      "pairs": 13,
+      "joint": {
+        "CONSENSUS_EMPTY_NATIVE": 6,
+        "FIGURE17_EMPTY": 6,
+        "RPR_PAPER_FULL": 0
+      }
+    }
+  ],
+  "status": {
+    "OK": 94
+  },
+  "reported_tokens": 394140,
+  "unknown_usage": 0,
+  "freeze": "634c46c9758a647a9bc07989de4deb30d4ab9171bab527bc5ed0d56795a260e7"
+}

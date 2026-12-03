@@ -150,6 +150,13 @@ def check_identical_answers(root, paper):
     fixed = report["controls"]
     with_plan = fixed["CLOSED_E"]["common_dual"]["both"]
     query_only = fixed["FIGURE17_EMPTY"]["common_dual"]["both"]
+    supplement = json.loads((root / "b2_fixed_answer_siblings_v1/COMPLETION_RESULTS.json").read_bytes())
+    finished = supplement["figure17_vs_qamc"]
+    complete = finished["common_dual"]["both"]
+    ext = supplement["external_paired"]
+    matches = ext["position_match"]
+    detailed, figure14 = matches["DetailedJudge"], matches["Figure14Judge"]
+    soft, hard = [finished["by_non_A_history"][k]["common_dual"]["both"] for k in ("B_only","contains_C")]
     cells = with_plan["paired_outcomes"]
     overlap = fixed["FIGURE17_EMPTY"]["common_overlap_with_qamc"]
     shared = overlap["same_physical_writer"]
@@ -166,13 +173,17 @@ def check_identical_answers(root, paper):
         f'passed {with_plan["fixed_joint"]} of {with_plan["pairs"]} jointly scored pairs. QAMC passed {with_plan["qamc_joint"]}',
         f'Both passed {cells["both"]} pairs, the fixed answer alone passed {cells["fixed_only"]}, '
         f'QAMC alone passed {cells["qamc_only"]}, and neither passed {cells["neither"]}',
-        f'On the {query_only["pairs"]} of {report["pairs"]} possible pairs with matching grades, '
-        f"it passed {query_only['fixed_joint']} to QAMC's {query_only['qamc_joint']}, "
-        f'including {query_only["paired_outcomes"]["both"]} pairs passed by both',
-        f'These {query_only["pairs"]} pairs cover {query_only["rows"]} tasks from {query_only["groups"]} source groups',
-        f'On {shared["unique_rows"]} tasks the query-only control and QAMC used the same writer call and both of the same grading calls',
-        f'on both sides of {both} pairs, on one side of {one}, and on neither side of {none}',
-        f'The remaining {report["pairs"] - query_only["pairs"]} pairs lack matching dual-template grades',
+        f"On {complete['pairs']} jointly scored pairs it passed {complete['fixed_joint']} to QAMC's {complete['qamc_joint']}",
+        f"Both passed {complete['paired_outcomes'].get('both',0)} pairs",
+        f"On {soft['pairs']} pairs whose applicable history contained only supporting preferences, "
+        f"the fixed writer and QAMC passed {soft['fixed_joint']} and {soft['qamc_joint']}",
+        f"On {hard['pairs']} pairs containing a decision-driving preference, they passed {hard['fixed_joint']} and {hard['qamc_joint']}",
+        f"These pairs share task rows across {complete['groups']} source groups",
+        f"the fixed writer matched {detailed['FIGURE17_EMPTY']} of {ext['positions']} positions under both templates",
+        f"QAMC matched {detailed['CONSENSUS_EMPTY_NATIVE']} and {figure14['CONSENSUS_EMPTY_NATIVE']}, "
+        f"and reconstructed RP matched {detailed['RPR_PAPER_FULL']} and {figure14['RPR_PAPER_FULL']}",
+
+        f"with {supplement['new_model_calls']} calls and no new generation",
         f'the {cross["eligible_pairs"]} QAMC pairs that passed all four evaluations',
         f'QAMC delivered identical text in {cross["identical_qamc_answer_pairs"]} pairs',
         f'For {cross["pairs_with_at_least_one_cross_direction"]} pairs, at least one QAMC answer had both grades',
@@ -182,7 +193,8 @@ def check_identical_answers(root, paper):
     ]
     for claim in claims:
         require(section.count(claim), 1, "fixed-answer control: " + claim)
-    return 7 + len(claims)
+    require(detailed["FIGURE17_EMPTY"], figure14["FIGURE17_EMPTY"], "fixed writer shared position match total")
+    return 8 + len(claims)
 
 
 def check_cluster_ranges(root, paper):
