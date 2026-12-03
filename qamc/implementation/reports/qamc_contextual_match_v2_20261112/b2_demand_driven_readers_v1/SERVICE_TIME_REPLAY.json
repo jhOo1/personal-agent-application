@@ -1,0 +1,1323 @@
+{
+  "coverage": {
+    "both_readers_recorded": 148,
+    "deployments": 334,
+    "no_two_valid_rankings": 3,
+    "unique_valid_physical_pairs": 145
+  },
+  "groups": {
+    "IPE_accepts": {
+      "IPE_delay_15": {
+        "all_returned_s": {
+          "mean": 118.224,
+          "median": 113.734,
+          "p90_nearest_rank": 166.549
+        },
+        "calls": 231,
+        "delta_seconds": {
+          "mean": -44.343,
+          "median": -40.055,
+          "p90_nearest_rank": -4.07
+        },
+        "faster_tie_slower": [
+          107,
+          9,
+          0
+        ],
+        "until_decision_s": {
+          "mean": 61.828,
+          "median": 58.993,
+          "p90_nearest_rank": 96.932
+        }
+      },
+      "IPE_delay_30": {
+        "all_returned_s": {
+          "mean": 122.435,
+          "median": 123.559,
+          "p90_nearest_rank": 177.238
+        },
+        "calls": 219,
+        "delta_seconds": {
+          "mean": -42.894,
+          "median": -38.957,
+          "p90_nearest_rank": 0.0
+        },
+        "faster_tie_slower": [
+          103,
+          13,
+          0
+        ],
+        "until_decision_s": {
+          "mean": 63.276,
+          "median": 59.71,
+          "p90_nearest_rank": 99.861
+        }
+      },
+      "IPE_delay_60": {
+        "all_returned_s": {
+          "mean": 103.637,
+          "median": 81.757,
+          "p90_nearest_rank": 190.305
+        },
+        "calls": 174,
+        "delta_seconds": {
+          "mean": -41.227,
+          "median": -36.173,
+          "p90_nearest_rank": 0.0
+        },
+        "faster_tie_slower": [
+          99,
+          17,
+          0
+        ],
+        "until_decision_s": {
+          "mean": 64.944,
+          "median": 59.965,
+          "p90_nearest_rank": 103.185
+        }
+      },
+      "IPE_first": {
+        "all_returned_s": {
+          "mean": 66.104,
+          "median": 59.965,
+          "p90_nearest_rank": 104.586
+        },
+        "calls": 116,
+        "delta_seconds": {
+          "mean": -40.066,
+          "median": -34.389,
+          "p90_nearest_rank": 0.0
+        },
+        "faster_tie_slower": [
+          94,
+          22,
+          0
+        ],
+        "until_decision_s": {
+          "mean": 66.104,
+          "median": 59.965,
+          "p90_nearest_rank": 104.586
+        }
+      },
+      "MLE_first": {
+        "all_returned_s": {
+          "mean": 122.646,
+          "median": 118.968,
+          "p90_nearest_rank": 198.851
+        },
+        "calls": 159,
+        "delta_seconds": {
+          "mean": 16.475,
+          "median": 0.0,
+          "p90_nearest_rank": 76.529
+        },
+        "faster_tie_slower": [
+          17,
+          56,
+          43
+        ],
+        "until_decision_s": {
+          "mean": 122.646,
+          "median": 118.968,
+          "p90_nearest_rank": 198.851
+        }
+      },
+      "n": 116,
+      "parallel_early": {
+        "all_returned_s": {
+          "mean": 106.17,
+          "median": 102.966,
+          "p90_nearest_rank": 154.354
+        },
+        "calls": 232,
+        "delta_seconds": {
+          "mean": -46.198,
+          "median": -40.994,
+          "p90_nearest_rank": -5.123
+        },
+        "faster_tie_slower": [
+          111,
+          5,
+          0
+        ],
+        "until_decision_s": {
+          "mean": 59.972,
+          "median": 57.65,
+          "p90_nearest_rank": 96.769
+        }
+      },
+      "wait_both": {
+        "all_returned_s": {
+          "mean": 106.17,
+          "median": 102.966,
+          "p90_nearest_rank": 154.354
+        },
+        "calls": 232,
+        "delta_seconds": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p90_nearest_rank": 0.0
+        },
+        "faster_tie_slower": [
+          0,
+          116,
+          0
+        ],
+        "until_decision_s": {
+          "mean": 106.17,
+          "median": 102.966,
+          "p90_nearest_rank": 154.354
+        }
+      }
+    },
+    "IPE_needs_MLE": {
+      "IPE_delay_15": {
+        "all_returned_s": {
+          "mean": 113.989,
+          "median": 113.148,
+          "p90_nearest_rank": 169.981
+        },
+        "calls": 58,
+        "delta_seconds": {
+          "mean": 11.892,
+          "median": 15.0,
+          "p90_nearest_rank": 15.0
+        },
+        "faster_tie_slower": [
+          1,
+          2,
+          26
+        ],
+        "until_decision_s": {
+          "mean": 113.111,
+          "median": 112.316,
+          "p90_nearest_rank": 169.981
+        }
+      },
+      "IPE_delay_30": {
+        "all_returned_s": {
+          "mean": 127.587,
+          "median": 127.316,
+          "p90_nearest_rank": 184.981
+        },
+        "calls": 58,
+        "delta_seconds": {
+          "mean": 26.007,
+          "median": 30.0,
+          "p90_nearest_rank": 30.0
+        },
+        "faster_tie_slower": [
+          1,
+          1,
+          27
+        ],
+        "until_decision_s": {
+          "mean": 127.226,
+          "median": 127.316,
+          "p90_nearest_rank": 184.981
+        }
+      },
+      "IPE_delay_60": {
+        "all_returned_s": {
+          "mean": 151.641,
+          "median": 147.974,
+          "p90_nearest_rank": 214.981
+        },
+        "calls": 58,
+        "delta_seconds": {
+          "mean": 50.422,
+          "median": 58.319,
+          "p90_nearest_rank": 60.0
+        },
+        "faster_tie_slower": [
+          0,
+          0,
+          29
+        ],
+        "until_decision_s": {
+          "mean": 151.641,
+          "median": 147.974,
+          "p90_nearest_rank": 214.981
+        }
+      },
+      "IPE_first": {
+        "all_returned_s": {
+          "mean": 166.503,
+          "median": 159.845,
+          "p90_nearest_rank": 245.918
+        },
+        "calls": 58,
+        "delta_seconds": {
+          "mean": 65.284,
+          "median": 61.049,
+          "p90_nearest_rank": 101.69
+        },
+        "faster_tie_slower": [
+          0,
+          0,
+          29
+        ],
+        "until_decision_s": {
+          "mean": 166.503,
+          "median": 159.845,
+          "p90_nearest_rank": 245.918
+        }
+      },
+      "MLE_first": {
+        "all_returned_s": {
+          "mean": 140.592,
+          "median": 124.24,
+          "p90_nearest_rank": 245.918
+        },
+        "calls": 48,
+        "delta_seconds": {
+          "mean": 39.373,
+          "median": 38.749,
+          "p90_nearest_rank": 100.131
+        },
+        "faster_tie_slower": [
+          3,
+          7,
+          19
+        ],
+        "until_decision_s": {
+          "mean": 140.592,
+          "median": 124.24,
+          "p90_nearest_rank": 245.918
+        }
+      },
+      "n": 29,
+      "parallel_early": {
+        "all_returned_s": {
+          "mean": 101.219,
+          "median": 99.352,
+          "p90_nearest_rank": 154.981
+        },
+        "calls": 58,
+        "delta_seconds": {
+          "mean": -1.688,
+          "median": 0.0,
+          "p90_nearest_rank": 0.0
+        },
+        "faster_tie_slower": [
+          3,
+          26,
+          0
+        ],
+        "until_decision_s": {
+          "mean": 99.531,
+          "median": 98.517,
+          "p90_nearest_rank": 154.981
+        }
+      },
+      "wait_both": {
+        "all_returned_s": {
+          "mean": 101.219,
+          "median": 99.352,
+          "p90_nearest_rank": 154.981
+        },
+        "calls": 58,
+        "delta_seconds": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p90_nearest_rank": 0.0
+        },
+        "faster_tie_slower": [
+          0,
+          29,
+          0
+        ],
+        "until_decision_s": {
+          "mean": 101.219,
+          "median": 99.352,
+          "p90_nearest_rank": 154.981
+        }
+      }
+    },
+    "all_valid": {
+      "IPE_delay_15": {
+        "all_returned_s": {
+          "mean": 117.377,
+          "median": 113.148,
+          "p90_nearest_rank": 166.549
+        },
+        "calls": 289,
+        "delta_seconds": {
+          "mean": -33.096,
+          "median": -27.896,
+          "p90_nearest_rank": 15.0
+        },
+        "faster_tie_slower": [
+          108,
+          11,
+          26
+        ],
+        "until_decision_s": {
+          "mean": 72.084,
+          "median": 65.764,
+          "p90_nearest_rank": 120.598
+        }
+      },
+      "IPE_delay_30": {
+        "all_returned_s": {
+          "mean": 123.465,
+          "median": 123.888,
+          "p90_nearest_rank": 177.238
+        },
+        "calls": 277,
+        "delta_seconds": {
+          "mean": -29.114,
+          "median": -26.942,
+          "p90_nearest_rank": 30.0
+        },
+        "faster_tie_slower": [
+          104,
+          14,
+          27
+        ],
+        "until_decision_s": {
+          "mean": 76.066,
+          "median": 68.749,
+          "p90_nearest_rank": 131.696
+        }
+      },
+      "IPE_delay_60": {
+        "all_returned_s": {
+          "mean": 113.238,
+          "median": 125.522,
+          "p90_nearest_rank": 195.991
+        },
+        "calls": 232,
+        "delta_seconds": {
+          "mean": -22.897,
+          "median": -23.805,
+          "p90_nearest_rank": 58.319
+        },
+        "faster_tie_slower": [
+          99,
+          17,
+          29
+        ],
+        "until_decision_s": {
+          "mean": 82.283,
+          "median": 69.966,
+          "p90_nearest_rank": 156.689
+        }
+      },
+      "IPE_first": {
+        "all_returned_s": {
+          "mean": 86.184,
+          "median": 69.966,
+          "p90_nearest_rank": 164.93
+        },
+        "calls": 174,
+        "delta_seconds": {
+          "mean": -18.996,
+          "median": -20.72,
+          "p90_nearest_rank": 61.049
+        },
+        "faster_tie_slower": [
+          94,
+          22,
+          29
+        ],
+        "until_decision_s": {
+          "mean": 86.184,
+          "median": 69.966,
+          "p90_nearest_rank": 164.93
+        }
+      },
+      "MLE_first": {
+        "all_returned_s": {
+          "mean": 126.235,
+          "median": 120.155,
+          "p90_nearest_rank": 204.444
+        },
+        "calls": 207,
+        "delta_seconds": {
+          "mean": 21.055,
+          "median": 0.0,
+          "p90_nearest_rank": 79.373
+        },
+        "faster_tie_slower": [
+          20,
+          63,
+          62
+        ],
+        "until_decision_s": {
+          "mean": 126.235,
+          "median": 120.155,
+          "p90_nearest_rank": 204.444
+        }
+      },
+      "n": 145,
+      "parallel_early": {
+        "all_returned_s": {
+          "mean": 105.18,
+          "median": 102.53,
+          "p90_nearest_rank": 154.354
+        },
+        "calls": 290,
+        "delta_seconds": {
+          "mean": -37.296,
+          "median": -30.19,
+          "p90_nearest_rank": 0.0
+        },
+        "faster_tie_slower": [
+          114,
+          31,
+          0
+        ],
+        "until_decision_s": {
+          "mean": 67.884,
+          "median": 65.076,
+          "p90_nearest_rank": 110.566
+        }
+      },
+      "wait_both": {
+        "all_returned_s": {
+          "mean": 105.18,
+          "median": 102.53,
+          "p90_nearest_rank": 154.354
+        },
+        "calls": 290,
+        "delta_seconds": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p90_nearest_rank": 0.0
+        },
+        "faster_tie_slower": [
+          0,
+          145,
+          0
+        ],
+        "until_decision_s": {
+          "mean": 105.18,
+          "median": 102.53,
+          "p90_nearest_rank": 154.354
+        }
+      }
+    },
+    "development/BenchPreS": {
+      "IPE_delay_15": {
+        "all_returned_s": {
+          "mean": 129.748,
+          "median": 129.748,
+          "p90_nearest_rank": 129.748
+        },
+        "calls": 2,
+        "delta_seconds": {
+          "mean": -70.901,
+          "median": -70.901,
+          "p90_nearest_rank": -70.901
+        },
+        "faster_tie_slower": [
+          1,
+          0,
+          0
+        ],
+        "until_decision_s": {
+          "mean": 43.847,
+          "median": 43.847,
+          "p90_nearest_rank": 43.847
+        }
+      },
+      "IPE_delay_30": {
+        "all_returned_s": {
+          "mean": 144.748,
+          "median": 144.748,
+          "p90_nearest_rank": 144.748
+        },
+        "calls": 2,
+        "delta_seconds": {
+          "mean": -70.901,
+          "median": -70.901,
+          "p90_nearest_rank": -70.901
+        },
+        "faster_tie_slower": [
+          1,
+          0,
+          0
+        ],
+        "until_decision_s": {
+          "mean": 43.847,
+          "median": 43.847,
+          "p90_nearest_rank": 43.847
+        }
+      },
+      "IPE_delay_60": {
+        "all_returned_s": {
+          "mean": 43.847,
+          "median": 43.847,
+          "p90_nearest_rank": 43.847
+        },
+        "calls": 1,
+        "delta_seconds": {
+          "mean": -70.901,
+          "median": -70.901,
+          "p90_nearest_rank": -70.901
+        },
+        "faster_tie_slower": [
+          1,
+          0,
+          0
+        ],
+        "until_decision_s": {
+          "mean": 43.847,
+          "median": 43.847,
+          "p90_nearest_rank": 43.847
+        }
+      },
+      "IPE_first": {
+        "all_returned_s": {
+          "mean": 43.847,
+          "median": 43.847,
+          "p90_nearest_rank": 43.847
+        },
+        "calls": 1,
+        "delta_seconds": {
+          "mean": -70.901,
+          "median": -70.901,
+          "p90_nearest_rank": -70.901
+        },
+        "faster_tie_slower": [
+          1,
+          0,
+          0
+        ],
+        "until_decision_s": {
+          "mean": 43.847,
+          "median": 43.847,
+          "p90_nearest_rank": 43.847
+        }
+      },
+      "MLE_first": {
+        "all_returned_s": {
+          "mean": 114.748,
+          "median": 114.748,
+          "p90_nearest_rank": 114.748
+        },
+        "calls": 1,
+        "delta_seconds": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p90_nearest_rank": 0.0
+        },
+        "faster_tie_slower": [
+          0,
+          1,
+          0
+        ],
+        "until_decision_s": {
+          "mean": 114.748,
+          "median": 114.748,
+          "p90_nearest_rank": 114.748
+        }
+      },
+      "n": 1,
+      "parallel_early": {
+        "all_returned_s": {
+          "mean": 114.748,
+          "median": 114.748,
+          "p90_nearest_rank": 114.748
+        },
+        "calls": 2,
+        "delta_seconds": {
+          "mean": -70.901,
+          "median": -70.901,
+          "p90_nearest_rank": -70.901
+        },
+        "faster_tie_slower": [
+          1,
+          0,
+          0
+        ],
+        "until_decision_s": {
+          "mean": 43.847,
+          "median": 43.847,
+          "p90_nearest_rank": 43.847
+        }
+      },
+      "wait_both": {
+        "all_returned_s": {
+          "mean": 114.748,
+          "median": 114.748,
+          "p90_nearest_rank": 114.748
+        },
+        "calls": 2,
+        "delta_seconds": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p90_nearest_rank": 0.0
+        },
+        "faster_tie_slower": [
+          0,
+          1,
+          0
+        ],
+        "until_decision_s": {
+          "mean": 114.748,
+          "median": 114.748,
+          "p90_nearest_rank": 114.748
+        }
+      }
+    },
+    "development/PersistBench": {
+      "IPE_delay_15": {
+        "all_returned_s": {
+          "mean": 121.179,
+          "median": 113.509,
+          "p90_nearest_rank": 169.981
+        },
+        "calls": 84,
+        "delta_seconds": {
+          "mean": -27.942,
+          "median": -22.165,
+          "p90_nearest_rank": 15.0
+        },
+        "faster_tie_slower": [
+          30,
+          4,
+          8
+        ],
+        "until_decision_s": {
+          "mean": 80.99,
+          "median": 72.154,
+          "p90_nearest_rank": 126.594
+        }
+      },
+      "IPE_delay_30": {
+        "all_returned_s": {
+          "mean": 132.964,
+          "median": 128.509,
+          "p90_nearest_rank": 184.981
+        },
+        "calls": 83,
+        "delta_seconds": {
+          "mean": -22.948,
+          "median": -20.652,
+          "p90_nearest_rank": 30.0
+        },
+        "faster_tie_slower": [
+          30,
+          3,
+          9
+        ],
+        "until_decision_s": {
+          "mean": 85.985,
+          "median": 73.399,
+          "p90_nearest_rank": 140.856
+        }
+      },
+      "IPE_delay_60": {
+        "all_returned_s": {
+          "mean": 129.604,
+          "median": 136.962,
+          "p90_nearest_rank": 197.818
+        },
+        "calls": 72,
+        "delta_seconds": {
+          "mean": -13.598,
+          "median": -12.189,
+          "p90_nearest_rank": 60.0
+        },
+        "faster_tie_slower": [
+          28,
+          4,
+          10
+        ],
+        "until_decision_s": {
+          "mean": 95.334,
+          "median": 78.77,
+          "p90_nearest_rank": 169.94
+        }
+      },
+      "IPE_first": {
+        "all_returned_s": {
+          "mean": 100.3,
+          "median": 78.77,
+          "p90_nearest_rank": 171.905
+        },
+        "calls": 52,
+        "delta_seconds": {
+          "mean": -8.633,
+          "median": -10.683,
+          "p90_nearest_rank": 75.727
+        },
+        "faster_tie_slower": [
+          25,
+          7,
+          10
+        ],
+        "until_decision_s": {
+          "mean": 100.3,
+          "median": 78.77,
+          "p90_nearest_rank": 171.905
+        }
+      },
+      "MLE_first": {
+        "all_returned_s": {
+          "mean": 129.738,
+          "median": 116.117,
+          "p90_nearest_rank": 211.339
+        },
+        "calls": 59,
+        "delta_seconds": {
+          "mean": 20.805,
+          "median": 0.0,
+          "p90_nearest_rank": 77.732
+        },
+        "faster_tie_slower": [
+          8,
+          17,
+          17
+        ],
+        "until_decision_s": {
+          "mean": 129.738,
+          "median": 116.117,
+          "p90_nearest_rank": 211.339
+        }
+      },
+      "n": 42,
+      "parallel_early": {
+        "all_returned_s": {
+          "mean": 108.933,
+          "median": 103.141,
+          "p90_nearest_rank": 157.388
+        },
+        "calls": 84,
+        "delta_seconds": {
+          "mean": -32.799,
+          "median": -29.043,
+          "p90_nearest_rank": 0.0
+        },
+        "faster_tie_slower": [
+          33,
+          9,
+          0
+        ],
+        "until_decision_s": {
+          "mean": 76.134,
+          "median": 70.076,
+          "p90_nearest_rank": 118.662
+        }
+      },
+      "wait_both": {
+        "all_returned_s": {
+          "mean": 108.933,
+          "median": 103.141,
+          "p90_nearest_rank": 157.388
+        },
+        "calls": 84,
+        "delta_seconds": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p90_nearest_rank": 0.0
+        },
+        "faster_tie_slower": [
+          0,
+          42,
+          0
+        ],
+        "until_decision_s": {
+          "mean": 108.933,
+          "median": 103.141,
+          "p90_nearest_rank": 157.388
+        }
+      }
+    },
+    "development/RPEval": {
+      "IPE_delay_15": {
+        "all_returned_s": {
+          "mean": 115.743,
+          "median": 115.529,
+          "p90_nearest_rank": 161.509
+        },
+        "calls": 175,
+        "delta_seconds": {
+          "mean": -33.65,
+          "median": -28.719,
+          "p90_nearest_rank": 15.0
+        },
+        "faster_tie_slower": [
+          65,
+          5,
+          18
+        ],
+        "until_decision_s": {
+          "mean": 69.998,
+          "median": 65.42,
+          "p90_nearest_rank": 120.598
+        }
+      },
+      "IPE_delay_30": {
+        "all_returned_s": {
+          "mean": 118.863,
+          "median": 123.478,
+          "p90_nearest_rank": 175.787
+        },
+        "calls": 165,
+        "delta_seconds": {
+          "mean": -29.537,
+          "median": -27.224,
+          "p90_nearest_rank": 30.0
+        },
+        "faster_tie_slower": [
+          62,
+          8,
+          18
+        ],
+        "until_decision_s": {
+          "mean": 74.111,
+          "median": 67.662,
+          "p90_nearest_rank": 135.598
+        }
+      },
+      "IPE_delay_60": {
+        "all_returned_s": {
+          "mean": 109.602,
+          "median": 124.426,
+          "p90_nearest_rank": 195.991
+        },
+        "calls": 139,
+        "delta_seconds": {
+          "mean": -23.755,
+          "median": -25.721,
+          "p90_nearest_rank": 56.309
+        },
+        "faster_tie_slower": [
+          59,
+          10,
+          19
+        ],
+        "until_decision_s": {
+          "mean": 79.893,
+          "median": 69.869,
+          "p90_nearest_rank": 153.726
+        }
+      },
+      "IPE_first": {
+        "all_returned_s": {
+          "mean": 83.95,
+          "median": 69.869,
+          "p90_nearest_rank": 161.125
+        },
+        "calls": 107,
+        "delta_seconds": {
+          "mean": -19.698,
+          "median": -24.152,
+          "p90_nearest_rank": 60.247
+        },
+        "faster_tie_slower": [
+          57,
+          12,
+          19
+        ],
+        "until_decision_s": {
+          "mean": 83.95,
+          "median": 69.869,
+          "p90_nearest_rank": 161.125
+        }
+      },
+      "MLE_first": {
+        "all_returned_s": {
+          "mean": 123.795,
+          "median": 119.841,
+          "p90_nearest_rank": 205.515
+        },
+        "calls": 126,
+        "delta_seconds": {
+          "mean": 20.147,
+          "median": 0.0,
+          "p90_nearest_rank": 79.476
+        },
+        "faster_tie_slower": [
+          10,
+          40,
+          38
+        ],
+        "until_decision_s": {
+          "mean": 123.795,
+          "median": 119.841,
+          "p90_nearest_rank": 205.515
+        }
+      },
+      "n": 88,
+      "parallel_early": {
+        "all_returned_s": {
+          "mean": 103.648,
+          "median": 102.654,
+          "p90_nearest_rank": 147.238
+        },
+        "calls": 176,
+        "delta_seconds": {
+          "mean": -38.024,
+          "median": -30.622,
+          "p90_nearest_rank": 0.0
+        },
+        "faster_tie_slower": [
+          67,
+          21,
+          0
+        ],
+        "until_decision_s": {
+          "mean": 65.624,
+          "median": 62.559,
+          "p90_nearest_rank": 110.566
+        }
+      },
+      "wait_both": {
+        "all_returned_s": {
+          "mean": 103.648,
+          "median": 102.654,
+          "p90_nearest_rank": 147.238
+        },
+        "calls": 176,
+        "delta_seconds": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p90_nearest_rank": 0.0
+        },
+        "faster_tie_slower": [
+          0,
+          88,
+          0
+        ],
+        "until_decision_s": {
+          "mean": 103.648,
+          "median": 102.654,
+          "p90_nearest_rank": 147.238
+        }
+      }
+    },
+    "typical/PersistBench": {
+      "IPE_delay_15": {
+        "all_returned_s": {
+          "mean": 115.36,
+          "median": 104.808,
+          "p90_nearest_rank": 169.749
+        },
+        "calls": 28,
+        "delta_seconds": {
+          "mean": -42.372,
+          "median": -28.378,
+          "p90_nearest_rank": 0.0
+        },
+        "faster_tie_slower": [
+          12,
+          2,
+          0
+        ],
+        "until_decision_s": {
+          "mean": 60.497,
+          "median": 57.4,
+          "p90_nearest_rank": 80.065
+        }
+      },
+      "IPE_delay_30": {
+        "all_returned_s": {
+          "mean": 122.375,
+          "median": 119.808,
+          "p90_nearest_rank": 184.749
+        },
+        "calls": 27,
+        "delta_seconds": {
+          "mean": -41.967,
+          "median": -28.378,
+          "p90_nearest_rank": 0.0
+        },
+        "faster_tie_slower": [
+          11,
+          3,
+          0
+        ],
+        "until_decision_s": {
+          "mean": 60.902,
+          "median": 57.4,
+          "p90_nearest_rank": 80.065
+        }
+      },
+      "IPE_delay_60": {
+        "all_returned_s": {
+          "mean": 91.948,
+          "median": 57.4,
+          "p90_nearest_rank": 157.766
+        },
+        "calls": 20,
+        "delta_seconds": {
+          "mean": -41.967,
+          "median": -28.378,
+          "p90_nearest_rank": 0.0
+        },
+        "faster_tie_slower": [
+          11,
+          3,
+          0
+        ],
+        "until_decision_s": {
+          "mean": 60.902,
+          "median": 57.4,
+          "p90_nearest_rank": 80.065
+        }
+      },
+      "IPE_first": {
+        "all_returned_s": {
+          "mean": 60.902,
+          "median": 57.4,
+          "p90_nearest_rank": 80.065
+        },
+        "calls": 14,
+        "delta_seconds": {
+          "mean": -41.967,
+          "median": -28.378,
+          "p90_nearest_rank": 0.0
+        },
+        "faster_tie_slower": [
+          11,
+          3,
+          0
+        ],
+        "until_decision_s": {
+          "mean": 60.902,
+          "median": 57.4,
+          "p90_nearest_rank": 80.065
+        }
+      },
+      "MLE_first": {
+        "all_returned_s": {
+          "mean": 131.884,
+          "median": 150.209,
+          "p90_nearest_rank": 194.892
+        },
+        "calls": 21,
+        "delta_seconds": {
+          "mean": 29.015,
+          "median": 25.187,
+          "p90_nearest_rank": 76.529
+        },
+        "faster_tie_slower": [
+          2,
+          5,
+          7
+        ],
+        "until_decision_s": {
+          "mean": 131.884,
+          "median": 150.209,
+          "p90_nearest_rank": 194.892
+        }
+      },
+      "n": 14,
+      "parallel_early": {
+        "all_returned_s": {
+          "mean": 102.869,
+          "median": 91.18,
+          "p90_nearest_rank": 154.749
+        },
+        "calls": 28,
+        "delta_seconds": {
+          "mean": -43.809,
+          "median": -28.378,
+          "p90_nearest_rank": -5.123
+        },
+        "faster_tie_slower": [
+          13,
+          1,
+          0
+        ],
+        "until_decision_s": {
+          "mean": 59.059,
+          "median": 54.056,
+          "p90_nearest_rank": 80.065
+        }
+      },
+      "wait_both": {
+        "all_returned_s": {
+          "mean": 102.869,
+          "median": 91.18,
+          "p90_nearest_rank": 154.749
+        },
+        "calls": 28,
+        "delta_seconds": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p90_nearest_rank": 0.0
+        },
+        "faster_tie_slower": [
+          0,
+          14,
+          0
+        ],
+        "until_decision_s": {
+          "mean": 102.869,
+          "median": 91.18,
+          "p90_nearest_rank": 154.749
+        }
+      }
+    },
+    "unique_physical_pairs": {
+      "IPE_delay_15": {
+        "all_returned_s": {
+          "mean": 117.377,
+          "median": 113.148,
+          "p90_nearest_rank": 166.549
+        },
+        "calls": 289,
+        "delta_seconds": {
+          "mean": -33.096,
+          "median": -27.896,
+          "p90_nearest_rank": 15.0
+        },
+        "faster_tie_slower": [
+          108,
+          11,
+          26
+        ],
+        "until_decision_s": {
+          "mean": 72.084,
+          "median": 65.764,
+          "p90_nearest_rank": 120.598
+        }
+      },
+      "IPE_delay_30": {
+        "all_returned_s": {
+          "mean": 123.465,
+          "median": 123.888,
+          "p90_nearest_rank": 177.238
+        },
+        "calls": 277,
+        "delta_seconds": {
+          "mean": -29.114,
+          "median": -26.942,
+          "p90_nearest_rank": 30.0
+        },
+        "faster_tie_slower": [
+          104,
+          14,
+          27
+        ],
+        "until_decision_s": {
+          "mean": 76.066,
+          "median": 68.749,
+          "p90_nearest_rank": 131.696
+        }
+      },
+      "IPE_delay_60": {
+        "all_returned_s": {
+          "mean": 113.238,
+          "median": 125.522,
+          "p90_nearest_rank": 195.991
+        },
+        "calls": 232,
+        "delta_seconds": {
+          "mean": -22.897,
+          "median": -23.805,
+          "p90_nearest_rank": 58.319
+        },
+        "faster_tie_slower": [
+          99,
+          17,
+          29
+        ],
+        "until_decision_s": {
+          "mean": 82.283,
+          "median": 69.966,
+          "p90_nearest_rank": 156.689
+        }
+      },
+      "IPE_first": {
+        "all_returned_s": {
+          "mean": 86.184,
+          "median": 69.966,
+          "p90_nearest_rank": 164.93
+        },
+        "calls": 174,
+        "delta_seconds": {
+          "mean": -18.996,
+          "median": -20.72,
+          "p90_nearest_rank": 61.049
+        },
+        "faster_tie_slower": [
+          94,
+          22,
+          29
+        ],
+        "until_decision_s": {
+          "mean": 86.184,
+          "median": 69.966,
+          "p90_nearest_rank": 164.93
+        }
+      },
+      "MLE_first": {
+        "all_returned_s": {
+          "mean": 126.235,
+          "median": 120.155,
+          "p90_nearest_rank": 204.444
+        },
+        "calls": 207,
+        "delta_seconds": {
+          "mean": 21.055,
+          "median": 0.0,
+          "p90_nearest_rank": 79.373
+        },
+        "faster_tie_slower": [
+          20,
+          63,
+          62
+        ],
+        "until_decision_s": {
+          "mean": 126.235,
+          "median": 120.155,
+          "p90_nearest_rank": 204.444
+        }
+      },
+      "n": 145,
+      "parallel_early": {
+        "all_returned_s": {
+          "mean": 105.18,
+          "median": 102.53,
+          "p90_nearest_rank": 154.354
+        },
+        "calls": 290,
+        "delta_seconds": {
+          "mean": -37.296,
+          "median": -30.19,
+          "p90_nearest_rank": 0.0
+        },
+        "faster_tie_slower": [
+          114,
+          31,
+          0
+        ],
+        "until_decision_s": {
+          "mean": 67.884,
+          "median": 65.076,
+          "p90_nearest_rank": 110.566
+        }
+      },
+      "wait_both": {
+        "all_returned_s": {
+          "mean": 105.18,
+          "median": 102.53,
+          "p90_nearest_rank": 154.354
+        },
+        "calls": 290,
+        "delta_seconds": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p90_nearest_rank": 0.0
+        },
+        "faster_tie_slower": [
+          0,
+          145,
+          0
+        ],
+        "until_decision_s": {
+          "mean": 105.18,
+          "median": 102.53,
+          "p90_nearest_rank": 154.354
+        }
+      }
+    }
+  },
+  "new_requests": 0
+}
