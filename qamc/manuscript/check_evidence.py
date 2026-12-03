@@ -1407,7 +1407,28 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
         checks.append(text + " " + " and ".join(f"$[{lo},{hi}]$" for lo, hi in ranges))
     for claim in checks:
         require(claim in paper, True, "matched severity or independent admission: " + claim)
-    return 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    state = root / "b2_packet_state_policy_v1"
+    exposure = json.loads((state / "FEASIBILITY_EXPOSURE.json").read_bytes())
+    archived = json.loads((state / "ARCHIVED_WRITER_OVERLAP.json").read_bytes())
+    lost = exposure["task_counts"]["worse"]
+    roles = exposure["visible_C_influence_positions"]["worse"]
+    match = archived["merged_compact"]["contains_C"]
+    fm = archived["components"]["contains_C"]["fields"]["FM"]["frozen_compact_rp"]
+    exposure_phrases = [
+        f"Of the {sum(lost.values())} C-bearing tasks",
+        f"all author-C sources on {lost['all']} tasks and none on four",
+        f"{roles['C']} of {sum(roles.values())} author-C positions",
+        f"On {match['tasks']} C-bearing tasks with matched archived inputs",
+        f"({match['DetailedJudge_frozen']} to {match['DetailedJudge_compact']} and "
+        f"{match['Figure14Judge_frozen']} to {match['Figure14Judge_compact']} out of {match['positions']})",
+        f"total feasibility severity remained {fm[0]}",
+    ]
+    require(lost["none"], 4, "complete exposure loss in RPEval prose")
+    require(fm[0], fm[1], "compact writer feasibility comparison")
+    for fragment in exposure_phrases:
+        require(paper.count(fragment), 1, "physical writer exposure and contract crossover")
+
+    return len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":
