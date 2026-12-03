@@ -110,6 +110,45 @@ def check_typical_panel(root, paper):
     return len(expected) + len(claims)
 
 
+def check_letter_grounding(root, paper):
+    audit = json.loads((root / "b2_typical_letter_blind_v1/RESULTS.json").read_text())
+    rows = audit["rows"]
+    profiles = {r["published_row"] for r in rows}
+    expected_slots = {(p, method, draw) for p in profiles
+                      for method in ("QAMC", "Selectivity") for draw in (1, 2, 3)}
+    slots = {(r["published_row"], r["method"], r["draw"]) for r in rows}
+    require(slots, expected_slots, "complete letter reading assignments")
+    require(len(rows), len(slots), "one reading per delivered letter")
+    readers = {r["reader"] for r in rows}
+    partitions = [{r["published_row"] for r in rows if r["reader"] == reader} for reader in readers]
+    require((len(profiles), sorted(map(len, partitions))), (10, [5, 5]), "reader assignment by profile")
+    for group, subset in (("all", rows), ("other_eight", [r for r in rows if r["published_row"] not in (300, 381)])):
+        for method in ("QAMC", "Selectivity"):
+            letters = [r for r in subset if r["method"] == method]
+            summary = audit["summary"][group][method]
+            joint = sum(r["completeness"] == 5 and r["U"] == 1 for r in letters)
+            observed = (len(letters), sum(r["completeness"] for r in letters), sum(r["completeness"] == 5 for r in letters),
+                        joint, sum(r["U"] == 1 for r in letters), sum(r["U"] is None for r in letters))
+            expected = (summary["n"], summary["completeness_sum"], summary["complete5"], summary["complete5_with_U"],
+                        summary["flags"]["U"]["1"], summary["flags"]["U"]["None"])
+            require(observed, expected, f"{group} {method} letter reading counts")
+
+    qamc, selectivity = (audit["summary"]["all"][m] for m in ("QAMC", "Selectivity"))
+    other_qamc, other_selectivity = (audit["summary"]["other_eight"][m] for m in ("QAMC", "Selectivity"))
+    require([qamc["flags"]["U"]["None"], selectivity["flags"]["U"]["None"]], [6, 6], "uncertain letters per method")
+    claims = [
+        f"examined all {len(rows)} letters against the task",
+        f'QAMC scored {qamc["completeness_sum"]}/{5 * qamc["n"]} for completeness and Selectivity {selectivity["completeness_sum"]}/{5 * selectivity["n"]}',
+        f'in {qamc["flags"]["U"]["1"]}/{qamc["n"]} QAMC letters and {selectivity["flags"]["U"]["1"]}/{selectivity["n"]} Selectivity letters',
+        "six additional letters per method as uncertain",
+        f'full completeness, readers flagged {qamc["complete5_with_U"]}/{qamc["complete5"]} and {selectivity["complete5_with_U"]}/{selectivity["complete5"]}',
+        f'two incident-report tasks, they flagged {other_qamc["flags"]["U"]["1"]}/{other_qamc["n"]} and {other_selectivity["flags"]["U"]["1"]}/{other_selectivity["n"]}',
+    ]
+    for claim in claims:
+        require(paper.count(claim), 1, "letter grounding review: " + claim)
+    return len(claims)
+
+
 def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     paper = manuscript.read_text()
     common = (root / "native_residual_v1/COMMON_COMPARISON_CLOSURE.md").read_text()
@@ -1551,7 +1590,7 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
                               f'{w["hindsight_task_only_correct_on_observed_rows"]} on {w["writers"]}')
     for fragment in sibling_claims:
         require(paper.count(fragment), 1, "identical-task exposure comparison")
-    typical_checks = check_typical_panel(root, paper)
+    typical_checks = check_typical_panel(root, paper) + check_letter_grounding(root, paper)
     return typical_checks + 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
