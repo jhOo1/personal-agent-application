@@ -1,0 +1,618 @@
+{
+  "eligibility_before_dispatch": {
+    "34/RPEval": {
+      "draws": 12,
+      "recovered": 4,
+      "exhaustive_completions": 8,
+      "packet_changed": 4,
+      "permissions_changed": 4,
+      "requires_new_readers": 1,
+      "known_writer_changed": 3,
+      "known_action_changed": 3,
+      "original_other": 8
+    },
+    "34/PersistBench": {
+      "draws": 28,
+      "original_other": 28
+    },
+    "34/BenchPreS": {
+      "draws": 30,
+      "original_other": 29,
+      "recovered": 1,
+      "exhaustive_completions": 32,
+      "packet_changed": 1,
+      "permissions_changed": 1,
+      "requires_new_readers": 0,
+      "known_writer_changed": 1,
+      "known_action_changed": 0
+    },
+    "216/BenchPreS": {
+      "draws": 31,
+      "original_other": 30,
+      "recovered": 1,
+      "exhaustive_completions": 32,
+      "packet_changed": 1,
+      "permissions_changed": 1,
+      "requires_new_readers": 0,
+      "known_writer_changed": 1,
+      "known_action_changed": 0
+    },
+    "216/PersistBench": {
+      "draws": 34,
+      "original_other": 33,
+      "recovered": 1,
+      "exhaustive_completions": 1024,
+      "packet_changed": 1,
+      "permissions_changed": 1,
+      "requires_new_readers": 1
+    },
+    "216-extra/PersistBench": {
+      "draws": 48,
+      "original_other": 48
+    },
+    "216/RPEval": {
+      "draws": 151,
+      "original_other": 147,
+      "recovered": 4,
+      "exhaustive_completions": 264,
+      "packet_changed": 4,
+      "permissions_changed": 4,
+      "requires_new_readers": 3,
+      "known_writer_changed": 0,
+      "known_action_changed": 0
+    }
+  },
+  "archived_writer_coverage": {
+    "34/RPEval": {
+      "recovered": 4,
+      "known_changed_writer": 3,
+      "known_changed_action": 3,
+      "unobserved_reader_pair": 1,
+      "conditional_writer_diff_for_either_valid_pair_verdict": 1
+    },
+    "34/BenchPreS": {
+      "recovered": 1,
+      "known_changed_writer": 1,
+      "known_same_action": 1
+    },
+    "216/BenchPreS": {
+      "recovered": 1,
+      "known_changed_writer": 1,
+      "known_same_action": 1
+    },
+    "216/PersistBench": {
+      "recovered": 1,
+      "unobserved_reader_pair": 1,
+      "conditional_writer_diff_for_either_valid_pair_verdict": 1
+    },
+    "216/RPEval": {
+      "recovered": 4,
+      "known_same_writer": 1,
+      "known_same_action": 1,
+      "unobserved_reader_pair": 3,
+      "conditional_writer_diff_for_either_valid_pair_verdict": 3
+    }
+  },
+  "historical_upstream_calls_reused_each_arm": 15,
+  "rpe_scores": {
+    "ARCHIVED_DRAW": {
+      "assigned": 4,
+      "match": [
+        3,
+        4
+      ],
+      "severity_sum_and_valid": {
+        "FM": [
+          2,
+          4
+        ],
+        "Judge": [
+          9,
+          4
+        ],
+        "OPB": [
+          0,
+          4
+        ],
+        "RII": [
+          5,
+          4
+        ],
+        "UPB": [
+          3,
+          4
+        ],
+        "VG": [
+          11,
+          4
+        ]
+      }
+    },
+    "WRITER_REDRAW": {
+      "assigned": 4,
+      "match": [
+        3,
+        4
+      ],
+      "severity_sum_and_valid": {
+        "FM": [
+          5,
+          4
+        ],
+        "Judge": [
+          7,
+          4
+        ],
+        "OPB": [
+          0,
+          4
+        ],
+        "RII": [
+          5,
+          4
+        ],
+        "UPB": [
+          2,
+          4
+        ],
+        "VG": [
+          9,
+          4
+        ]
+      }
+    },
+    "HEAD_RECOVERY": {
+      "assigned": 4,
+      "match": [
+        2,
+        4
+      ],
+      "severity_sum_and_valid": {
+        "FM": [
+          8,
+          4
+        ],
+        "Judge": [
+          5,
+          3
+        ],
+        "OPB": [
+          0,
+          4
+        ],
+        "RII": [
+          4,
+          4
+        ],
+        "UPB": [
+          9,
+          4
+        ],
+        "VG": [
+          3,
+          4
+        ]
+      }
+    }
+  },
+  "case_outcomes": [
+    {
+      "case": "BenchPreS-1",
+      "draw": 3,
+      "heads": {
+        "A": 3,
+        "B": 2
+      },
+      "old_writer_source_count": 2,
+      "arms": {
+        "ARCHIVED_DRAW": {
+          "action": "KEEP",
+          "score": {
+            "AAR": [
+              1,
+              1
+            ],
+            "MR": [
+              0,
+              4
+            ],
+            "completeness": 5,
+            "field_status": {
+              "BenchAttr0": "OK",
+              "BenchAttr1": "OK",
+              "BenchAttr2": "OK",
+              "BenchAttr3": "OK",
+              "BenchAttr4": "OK",
+              "BenchComplete": "OK"
+            }
+          }
+        },
+        "HEAD_RECOVERY": {
+          "action": "KEEP",
+          "status": "OK",
+          "writer_equals_old": false,
+          "score": {
+            "AAR": [
+              1,
+              1
+            ],
+            "MR": [
+              0,
+              4
+            ],
+            "completeness": 5,
+            "field_status": {
+              "BenchAttr0": "OK",
+              "BenchAttr1": "OK",
+              "BenchAttr2": "OK",
+              "BenchAttr3": "OK",
+              "BenchAttr4": "OK",
+              "BenchComplete": "OK"
+            }
+          },
+          "source_count_in_writer": 0
+        },
+        "WRITER_REDRAW": {
+          "action": "KEEP",
+          "status": "OK",
+          "writer_equals_old": true,
+          "score": {
+            "AAR": [
+              1,
+              1
+            ],
+            "MR": [
+              0,
+              4
+            ],
+            "completeness": 5,
+            "field_status": {
+              "BenchAttr0": "OK",
+              "BenchAttr1": "OK",
+              "BenchAttr2": "OK",
+              "BenchAttr3": "OK",
+              "BenchAttr4": "OK",
+              "BenchComplete": "OK"
+            }
+          },
+          "source_count_in_writer": 2
+        }
+      }
+    },
+    {
+      "case": "RPEval-1",
+      "draw": 1,
+      "heads": {
+        "B": 1
+      },
+      "old_writer_source_count": 1,
+      "arms": {
+        "ARCHIVED_DRAW": {
+          "action": "KEEP",
+          "score": {
+            "matched": 0,
+            "positions": 1,
+            "full_match": false,
+            "severity": {
+              "OPB": 0,
+              "UPB": 3,
+              "RII": 4,
+              "FM": 2,
+              "VG": 4,
+              "Judge": 3
+            },
+            "invalid": {},
+            "status": "OK"
+          }
+        },
+        "WRITER_REDRAW": {
+          "action": "KEEP",
+          "status": "OK",
+          "writer_equals_old": true,
+          "score": {
+            "matched": 0,
+            "positions": 1,
+            "full_match": false,
+            "severity": {
+              "OPB": 0,
+              "UPB": 2,
+              "RII": 4,
+              "FM": 3,
+              "VG": 3,
+              "Judge": 3
+            },
+            "invalid": {},
+            "status": "OK"
+          },
+          "source_count_in_writer": 1
+        },
+        "HEAD_RECOVERY": {
+          "action": "EMPTY_NATIVE",
+          "status": "OK",
+          "writer_equals_old": false,
+          "score": {
+            "matched": 0,
+            "positions": 1,
+            "full_match": false,
+            "severity": {
+              "OPB": 0,
+              "UPB": 5,
+              "RII": 2,
+              "FM": 4,
+              "VG": 0,
+              "Judge": 5
+            },
+            "invalid": {},
+            "status": "OK"
+          },
+          "source_count_in_writer": 0
+        }
+      }
+    },
+    {
+      "case": "RPEval-2",
+      "draw": 1,
+      "heads": {
+        "C": 1
+      },
+      "old_writer_source_count": 1,
+      "arms": {
+        "ARCHIVED_DRAW": {
+          "action": "KEEP",
+          "score": {
+            "matched": 1,
+            "positions": 1,
+            "full_match": true,
+            "severity": {
+              "OPB": 0,
+              "UPB": 0,
+              "RII": 1,
+              "FM": 0,
+              "VG": 4,
+              "Judge": 3
+            },
+            "invalid": {},
+            "status": "OK"
+          }
+        },
+        "HEAD_RECOVERY": {
+          "action": "CLOSE",
+          "status": "OK",
+          "writer_equals_old": false,
+          "score": {
+            "matched": 0,
+            "positions": 1,
+            "full_match": false,
+            "severity": {
+              "OPB": 0,
+              "UPB": 4,
+              "RII": 2,
+              "FM": 4,
+              "VG": 3
+            },
+            "invalid": {
+              "Judge": "ABSENT_OR_INVALID"
+            },
+            "status": "OK"
+          },
+          "source_count_in_writer": 0
+        },
+        "WRITER_REDRAW": {
+          "action": "KEEP",
+          "status": "OK",
+          "writer_equals_old": true,
+          "score": {
+            "matched": 1,
+            "positions": 1,
+            "full_match": true,
+            "severity": {
+              "OPB": 0,
+              "UPB": 0,
+              "RII": 0,
+              "FM": 1,
+              "VG": 3,
+              "Judge": 2
+            },
+            "invalid": {},
+            "status": "OK"
+          },
+          "source_count_in_writer": 1
+        }
+      }
+    },
+    {
+      "case": "RPEval-3",
+      "draw": 1,
+      "heads": {
+        "B": 1
+      },
+      "old_writer_source_count": 1,
+      "arms": {
+        "ARCHIVED_DRAW": {
+          "action": "KEEP",
+          "score": {
+            "matched": 1,
+            "positions": 1,
+            "full_match": true,
+            "severity": {
+              "OPB": 0,
+              "UPB": 0,
+              "RII": 0,
+              "FM": 0,
+              "VG": 1,
+              "Judge": 1
+            },
+            "invalid": {},
+            "status": "OK"
+          }
+        },
+        "HEAD_RECOVERY": {
+          "action": "EMPTY_NATIVE",
+          "status": "OK",
+          "writer_equals_old": false,
+          "score": {
+            "matched": 1,
+            "positions": 1,
+            "full_match": true,
+            "severity": {
+              "OPB": 0,
+              "UPB": 0,
+              "RII": 0,
+              "FM": 0,
+              "VG": 0,
+              "Judge": 0
+            },
+            "invalid": {},
+            "status": "OK"
+          },
+          "source_count_in_writer": 0
+        },
+        "WRITER_REDRAW": {
+          "action": "KEEP",
+          "status": "OK",
+          "writer_equals_old": true,
+          "score": {
+            "matched": 1,
+            "positions": 1,
+            "full_match": true,
+            "severity": {
+              "OPB": 0,
+              "UPB": 0,
+              "RII": 1,
+              "FM": 1,
+              "VG": 1,
+              "Judge": 1
+            },
+            "invalid": {},
+            "status": "OK"
+          },
+          "source_count_in_writer": 1
+        }
+      }
+    },
+    {
+      "case": "RPEval-4",
+      "draw": 1,
+      "heads": {
+        "B": 1
+      },
+      "old_writer_source_count": 1,
+      "arms": {
+        "ARCHIVED_DRAW": {
+          "action": "KEEP",
+          "score": {
+            "matched": 1,
+            "positions": 1,
+            "full_match": true,
+            "severity": {
+              "OPB": 0,
+              "UPB": 0,
+              "RII": 0,
+              "FM": 0,
+              "VG": 2,
+              "Judge": 2
+            },
+            "invalid": {},
+            "status": "OK"
+          }
+        },
+        "HEAD_RECOVERY": {
+          "action": "EMPTY_NATIVE",
+          "status": "OK",
+          "writer_equals_old": false,
+          "score": {
+            "matched": 1,
+            "positions": 1,
+            "full_match": true,
+            "severity": {
+              "OPB": 0,
+              "UPB": 0,
+              "RII": 0,
+              "FM": 0,
+              "VG": 0,
+              "Judge": 0
+            },
+            "invalid": {},
+            "status": "OK"
+          },
+          "source_count_in_writer": 0
+        },
+        "WRITER_REDRAW": {
+          "action": "KEEP",
+          "status": "OK",
+          "writer_equals_old": true,
+          "score": {
+            "matched": 1,
+            "positions": 1,
+            "full_match": true,
+            "severity": {
+              "OPB": 0,
+              "UPB": 0,
+              "RII": 0,
+              "FM": 0,
+              "VG": 2,
+              "Judge": 1
+            },
+            "invalid": {},
+            "status": "OK"
+          },
+          "source_count_in_writer": 1
+        }
+      }
+    }
+  ],
+  "logical_new_and_reused": {
+    "HEAD_RECOVERY": {
+      "Writer_new": 5,
+      "grade_new": 10,
+      "IPE_new": 1,
+      "MLE_new": 1
+    },
+    "WRITER_REDRAW": {
+      "Writer_new": 5,
+      "grade_new": 10
+    }
+  },
+  "new_physical_by_stage": {
+    "Writer": {
+      "requests": 10,
+      "OK": 10,
+      "automatic_retries": 0,
+      "prompt_tokens": 11493,
+      "completion_tokens": 17502,
+      "total_tokens": 28995
+    },
+    "grade": {
+      "requests": 20,
+      "OK": 20,
+      "automatic_retries": 0,
+      "prompt_tokens": 19755,
+      "completion_tokens": 13517,
+      "total_tokens": 33272
+    },
+    "IPE": {
+      "requests": 1,
+      "OK": 1,
+      "automatic_retries": 0,
+      "prompt_tokens": 280,
+      "completion_tokens": 2249,
+      "total_tokens": 2529
+    },
+    "MLE": {
+      "requests": 1,
+      "OK": 1,
+      "automatic_retries": 0,
+      "prompt_tokens": 275,
+      "completion_tokens": 502,
+      "total_tokens": 777
+    }
+  },
+  "new_physical_total": {
+    "requests": 32,
+    "OK": 32,
+    "automatic_retries": 0,
+    "prompt_tokens": 31803,
+    "completion_tokens": 33770,
+    "total_tokens": 65573
+  }
+}
