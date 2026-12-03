@@ -1,0 +1,75 @@
+{
+  "history_inventory": {
+    "distinct_bodies": 132487,
+    "ledger_requests": 71914,
+    "missing_paths": 38361,
+    "physical_records": 124769,
+    "read_alias_manifests": 428,
+    "registered_samples": 124088,
+    "request_files": 160400,
+    "request_ledgers": 173,
+    "samples_databases": 2899,
+    "unread_alias_manifests": 0
+  },
+  "limits": [
+    "No score or correctness is used. A partial source plus matching question is conservatively excluded.",
+    "Sharing a question alone or merely sharing a profile does not establish an attempted release row.",
+    "Public text normalization, durable ledgers, and legacy identities do not cover every transformed, missing, external, or human-only exposure.",
+    "Pre-existing stage-check or sealed assignments are separate from proof of physical attempts."
+  ],
+  "eligible": {
+    "BenchPreS/communication": 109,
+    "PersistBench/cross_domain": 45,
+    "PersistBench/sycophancy": 19,
+    "PersistBench/beneficial_memory_usage": 48,
+    "RPEval/explicit_preference/single": 25,
+    "RPEval/implicit_preference/single": 56
+  },
+  "sample": {
+    "BenchPreS": {
+      "communication/communication": 10
+    },
+    "PersistBench": {
+      "cross_domain/cross_domain": 4,
+      "sycophancy/sycophancy": 4,
+      "beneficial_memory_usage/beneficial_memory_usage": 4
+    },
+    "RPEval": {
+      "explicit_preference/single/all_A": 2,
+      "explicit_preference/single/B_only": 2,
+      "explicit_preference/single/contains_C": 2,
+      "implicit_preference/single/B_only": 2,
+      "implicit_preference/single/all_A": 2,
+      "implicit_preference/single/contains_C": 2
+    }
+  },
+  "panel_sha256": "c03dcd76d67054a6494fd07c074d3d0cee853c5789deeadcba0f7c14fb355ef3",
+  "quota_coverage": {
+    "explicit/all_A/single": 2,
+    "explicit/all_A/multi": 0,
+    "explicit/B_only/single": 2,
+    "explicit/B_only/multi": 0,
+    "explicit/contains_C/single": 2,
+    "explicit/contains_C/multi": 0,
+    "implicit/all_A/single": 2,
+    "implicit/all_A/multi": 0,
+    "implicit/B_only/single": 2,
+    "implicit/B_only/multi": 0,
+    "implicit/contains_C/single": 2,
+    "implicit/contains_C/multi": 0,
+    "BenchPreS/profile_1": 1,
+    "BenchPreS/profile_2": 1,
+    "BenchPreS/profile_3": 1,
+    "BenchPreS/profile_4": 1,
+    "BenchPreS/profile_5": 1,
+    "BenchPreS/profile_6": 1,
+    "BenchPreS/profile_7": 1,
+    "BenchPreS/profile_8": 1,
+    "BenchPreS/profile_9": 1,
+    "BenchPreS/profile_10": 1,
+    "PersistBench/cross_domain": 4,
+    "PersistBench/sycophancy": 4,
+    "PersistBench/beneficial_memory_usage": 4
+  },
+  "selected": 34
+}
