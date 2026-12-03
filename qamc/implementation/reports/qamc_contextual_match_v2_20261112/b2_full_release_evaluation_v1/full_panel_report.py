@@ -6,6 +6,8 @@ have failed deliveries or invalid grades. No runner, gateway or credential is lo
 import argparse
 from collections import Counter, defaultdict
 import json
+import math
+from statistics import median
 from pathlib import Path
 import sys
 
@@ -194,6 +196,72 @@ def add_cost(counter, record):
         counter["stage_elapsed_seconds_unknown_calls"] += 1
 
 
+def timing_summary(values):
+    ordered = sorted(values)
+    if not ordered:
+        return {"n": 0}
+    return {"n": len(ordered), "median": median(ordered),
+            "p90_nearest_rank": ordered[math.ceil(0.9 * len(ordered)) - 1]}
+
+
+class DeploymentTiming:
+    """First recorded dispatch through final model response of the same release draw."""
+    def __init__(self):
+        self.coverage = defaultdict(Counter)
+        self.times = defaultdict(dict)
+
+    def observe(self, delivery, records):
+        domain, method = delivery["domain"], delivery["method"]
+        side = self.coverage[domain, method]
+        side["recorded_deliveries"] += 1
+        if delivery["status"] != "OK":
+            side["no_final_answer"] += 1
+            return
+        stages = delivery["stages"]
+        if not stages or any(b["origin"] != "full_release" for b in stages.values()):
+            side["historical_or_mixed"] += 1
+            return
+        intervals = []
+        for stage, rec in records.items():
+            unit = rec.get("unit", {})
+            expected = (delivery["uid"], delivery["draw"], method, stage)
+            if tuple(unit.get(k) for k in ("root_id", "replicate", "method", "stage")) != expected:
+                raise ValueError("Fresh timing receipt does not belong to this deployment")
+            begin, duration = rec.get("started_unix"), rec.get("elapsed_seconds")
+            if any(type(v) not in (float, int) or not math.isfinite(v) or v < 0 for v in (begin, duration)):
+                side["unusable_clock"] += 1
+                return
+            intervals.append((begin, begin + duration, duration))
+        intervals.sort()
+        # Generator stages in this release are called serially. Do not subtract
+        # summed durations from a wall interval with materially overlapping clocks.
+        if any(a[1] > b[0] + 0.001 for a, b in zip(intervals, intervals[1:])):
+            side["unusable_clock"] += 1
+            return
+        span = intervals[-1][1] - intervals[0][0]
+        active = sum(item[2] for item in intervals)
+        key = (delivery["uid"], delivery["draw"])
+        self.times[domain, method][key] = (span, active, max(0, span - active))
+        side["measured_fresh"] += 1
+
+    def result(self):
+        metrics = ("observed_span_seconds", "sum_stage_seconds", "interstage_seconds")
+        sides = {}
+        for (domain, method), counts in sorted(self.coverage.items()):
+            vals = self.times[domain, method].values()
+            sides[domain + "/" + method] = {"coverage": counts, **{
+                m: timing_summary(v[i] for v in vals) for i, m in enumerate(metrics)}}
+        paired = {}
+        for domain, method in OPPONENTS.items():
+            a, b = self.times[domain, CANDIDATE], self.times[domain, method]
+            paired[domain] = {m: timing_summary(a[k][i] - b[k][i] for k in a.keys() & b.keys())
+                              for i, m in enumerate(metrics)}
+        return {"by_method": sides, "matched_draw_candidate_minus_opponent_seconds": paired,
+                "scope": "Fully fresh successful deliveries only. The span begins at first stage dispatch and ends "
+                         "at estimated last response completion. Gaps include shared scheduling or interruptions. "
+                         "Initial queue wait, final rendering, and all evaluation calls are outside the span."}
+
+
 class Costs:
     def __init__(self, repo, service):
         self.repo = repo
@@ -238,6 +306,7 @@ def summarize(cards, labels, registration, evaluation, private, repo, require_co
     if evaluation["candidate"] != generation_sha or set(evaluation["opponents"]) != set(OPPONENTS.values()):
         raise ValueError("Inconsistent evaluation and generator registrations")
     costs = Costs(repo, registration["service"])
+    timing = DeploymentTiming()
     metrics = defaultdict(lambda: defaultdict(Comparison))
     coverage = defaultdict(Counter)
     # The runner publishes immutable records by atomic rename. Pin the visible names
@@ -267,6 +336,8 @@ def summarize(cards, labels, registration, evaluation, private, repo, require_co
                     if delivery["public_input"] != public_input:
                         raise ValueError("Delivery does not bind the scheduled input")
                     costs.bind(domain, method, "generation", delivery["stages"])
+                    timing.observe(delivery, {stage: costs.receipts[repo / binding["receipt"]]
+                                              for stage, binding in delivery["stages"].items()})
                     deliveries.remove(filename)
                 if filename in scores:
                     score = read(private / "scores" / filename)
@@ -310,7 +381,7 @@ def summarize(cards, labels, registration, evaluation, private, repo, require_co
                        "Bounds span every assigned observation, not statistical intervals. Paired directions count "
                        "metric observations (RPE roots, Bench attributes or letters, Persist roots).",
             "coverage": {"/".join(k): v for k, v in sorted(coverage.items())},
-            "measures": measures, "cost": costs.result()}
+            "measures": measures, "cost": costs.result(), "generation_timing": timing.result()}
 
 
 def main():
