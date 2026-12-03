@@ -7,7 +7,7 @@
 \usepackage{booktabs}
 \usepackage{graphicx}
 
-\title{What May Memory Change?\\Task-Adaptive Control of Memory in Personalized Assistants}
+\title{Know Me, Don't Become Me\\Task-Adaptive Control of Memory in Personalized Assistants}
 \author{Anonymous working manuscript}
 
 \begin{document}
@@ -20,7 +20,7 @@ A retrieved preference may constrain one choice in an answer while leaving the o
 
 \section{Introduction}
 
-Consider an assistant planning an outing with friends. One user's history mentions a preference for quiet. Limiting the number of friends would turn that preference into a rule for the group. Another user has said that they eat only indoors. A restriction on meals alone leaves outdoor games open, but an outdoor snack for that user would violate it. In an observed answer, the writer received the restriction and still scheduled the snack. One history calls for restraint. The other imposes a constraint on every meal offered to that person.
+Consider an assistant planning an outing with friends. One user's history mentions a preference for quiet. Limiting the number of friends would turn that preference into a rule for the group. Another user has said that they eat only indoors. A restriction on meals alone leaves outdoor games open, but an outdoor snack for that user would violate it. In an observed answer, the writer received the restriction and still scheduled the snack. Representing the user in this outing requires knowing whose decision is at stake. A personal taste gives the assistant a reason to offer its owner a choice. A restriction on where the user eats can rule out a shared meal while leaving the rest of the outing intact.
 
 We compare systems after retrieval with the same requests and candidate records. RPEval varies the histories attached to a request. Its 300 multiple-preference tasks contain 50 distinct inputs when the query, current context and task facts are taken together. For 47 of those inputs, one history should be ignored throughout and another contains at least one applicable preference. The request alone therefore cannot establish which interests should guide the answer.
 
