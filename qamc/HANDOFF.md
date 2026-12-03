@@ -1,5 +1,7 @@
 # QAMC 新环境研究交接
 
+**与 QAMC-v3.6 的本轮结论。** 保留按需读器作为省调用的部署版本。四个已曝光 RPEval 来源在两种实时调度下均获保留，IPE 优先用 5 次读器调用，双发用 8 次；逐题各有两次较快。正式信件的一项复核则改变了优化判断。在学位计划信中两法六稿都能启动办理，六份写手输入都没有指定的改动、学期等具体事实，但对手三稿完整度都获满分。能力短板应结合实际办事动作定位。一个画像不足以支持为统一写手加入新规则。后续研究优先解释历史撤回、合法历史落实及二者的成本，原始完整度与有益使用差距仍应保留。[真实调度与投票](implementation/reports/qamc_contextual_match_v2_20261112/b2_reader_scheduling_probe_v1/README.md) · [单来源六稿及机会分母](implementation/reports/qamc_contextual_match_v2_20261112/b2_typical_letter_source25_v1/READOUT.md)
+
 **按需读器已可复算，下一步聚焦终答交付。** 334 次历史部署中，延后计划并按 IPE 优先读取共少 220/1629 次逻辑请求。145 对有完整计时的旧读器上，IPE 优先启动 174 次、双发启动 290 次；若双发允许提前返回，在固定原耗时模型中平均比 IPE 优先早 18.30 秒。一次新写手抽样完成，和历史同报文另一稿相比，两套评分从 6/8 分别变为 4/8 和 7/8。原部署的历史缺失继续单列。34 道典型题的 20 工作位队列实测峰值 13，常态派发已贴近 3.1 秒间隔。当前可以推进目标二的机制分析与写作，性能主张仍限同协议已测切片。[按需执行与计数](implementation/reports/qamc_contextual_match_v2_20261112/b2_demand_driven_readers_v1/README.md) · [公开计时回放](implementation/reports/qamc_contextual_match_v2_20261112/b2_demand_driven_readers_v1/SERVICE_TIME.md) · [独立写手抽样](implementation/reports/qamc_contextual_match_v2_20261112/b2_ipe_first_writer_followup_v1/README.md) · [并发核对](implementation/reports/qamc_contextual_match_v2_20261112/b2_typical_unrun_v1/SCHEDULING.md)
 
 **60 封信已完成交叉复读。** 两位读者对 51 封作出相同判断，9 处分歧均涉及存疑；两种方法中分别有 4/30 和 18/30 封被两位读者同时标出材料不支持的具体断言。17 个对手完整度胜例中，仅 1 份同时通过五项偏好保护与两位读者的来源核对。研究保留原分，并单列相同任务内重排独立抽次后的可用空间。[交叉复读、替换诊断和三组真实动作](implementation/reports/qamc_contextual_match_v2_20261112/b2_typical_letter_blind_v1/PAIRED_OPPORTUNITY.md)
