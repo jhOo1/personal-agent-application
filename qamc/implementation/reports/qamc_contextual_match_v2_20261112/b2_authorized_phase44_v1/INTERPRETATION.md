@@ -21,3 +21,9 @@ All 254 generation/score envelopes were reconstructed offline from bound first d
 The 19 public synthetic tests are available with `python3 -B -m unittest test_analysis test_phase_integrity test_phase_table test_summarize_phase` in this directory. Seven additional original-wire tests in `test_opponents.py` use the private development fixtures and passed in the restored research environment.
 
 [Tabulated results](READOUT.md) · [Anonymized full fields](RESULTS.json) · [Masked behavior](BEHAVIOR.json) · [Endpoint coverage](ENDPOINT_AUDIT.json) · [Costs](COSTS.json)
+
+## Phase-two writing decision after review
+
+QAMC-v3.6 reviewed the released counts and the qualitative denominators. The review used the reported aggregates and did not independently rescore any task. We adopt its narrower interpretation. RPEval supports a repeatable relative advantage in answering correctly when all retrieved preferences should be ignored. The signed difference between complete systems does not identify a causal shift in any one decision, and a correct response to both histories can sometimes have identical wording. The added controls yield much smaller changes than the full comparison with RP. On BenchPreS, omitting or distorting part of a requested document remains a credible competing explanation for quality loss. Two strict beneficial-use passes on PersistBench provide a case-level observation.
+
+We retain the previously pinned parallel implementation as the performance reference for writing and mechanism analysis. The [runtime and prompt digests](../b2_packet_state_policy_v1/PHASE_CHECK_PIN.json) identify it exactly. The practical deployment saving from skipping a redundant model call and the semantic question of whether an answer should change require different evidence. The paper can advance on this basis while official protocol matching and formal independent evaluation remain pending.
