@@ -77,6 +77,7 @@ for study in (s,policy["empty"]):
     for u,a,h,path in s.read(study.SETTLED)["bindings"][stage]:
         bindings[u,a,h]=path
 severity={}
+parsed_detailed={}
 for u,c in rpe.items():
     for a in [*names,"RPR_PAPER_FULL"]:
         row=rp[u] if a=="RPR_PAPER_FULL" else rows[u,a]
@@ -91,7 +92,8 @@ for u,c in rpe.items():
         else:
             path=bindings[u,row["method"],s.sha(wire)]
             raw=s.receipt(path,wire,pin["service"])["answer"]
-        severity[u,a]=field(parse(raw).get("Judge"))
+        parsed_detailed[u,a]=parse(raw)
+        severity[u,a]=field(parsed_detailed[u,a].get("Judge"))
 output["overall_severity"]={}
 for selection in [names+[ "RPR_PAPER_FULL"], [names[0],names[1]], [names[1],"RPR_PAPER_FULL"]]:
     ids=[u for u in rpe if all(severity[u,a] is not None for a in selection)]

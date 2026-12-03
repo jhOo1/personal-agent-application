@@ -1291,6 +1291,21 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
                 expected = str(n)
                 require(int(row[2].split("/")[-1]), total, "assigned roots " + method)
             require(display, expected, "main comparison " + arm)
+    components = json.loads((root / "b2_packet_state_policy_v1/AUTHOR_COMPONENTS.json").read_text())
+    fields = components["all"]["fields"]
+    rp = "RPR_PAPER_FULL"
+    def change(metric):
+        sums = fields[metric]["sums"]
+        return f"from {sums[rp]} to {sums[candidate]}"
+    checks.extend([
+        f"reduced overpersonalization {change('OPB')} and redundant information {change('RII')}",
+        f"underpersonalization increased {change('UPB')} and verbosity {change('VG')}",
+        f"Feasibility mismatch totaled {fields['FM']['sums'][candidate]} for QAMC and {fields['FM']['sums'][rp]} for RP",
+    ])
+    lineage_c = components["contains_C_lineage"]
+    fm = lineage_c["all"]["fields"]["FM"]
+    checks.append(f"On {fm['common']} tasks containing a decision-driving preference, the totals were "
+                  f"{fm['sums'][rp]} for RP, {fm['sums']['GENERAL_ONE']} for General-One and {fm['sums'][candidate]} for QAMC")
     grouped = json.loads((root / "b2_packet_state_policy_v1/OPPONENT_STRATA.json").read_text())["RPR_PAPER_FULL"]
     both = ("DetailedJudge", "Figure14Judge")
     overall = grouped["all_paired"]
