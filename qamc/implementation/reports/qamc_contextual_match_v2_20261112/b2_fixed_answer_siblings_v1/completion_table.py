@@ -39,6 +39,19 @@ def render(result):
               "新增 Actor 调用为零。两模板使用同一 Qwen 模型。开发集的配对重复使用任务行，"
               "联合通过也可能来自恰好适用的通用答案。", '',
               '[冻结规格及补分前比较](COMPLETION.md) · [逐来源组汇总和分母](COMPLETION_RESULTS.json)']
+    grouped = result['external_joint_per_source']
+    line_counts = [sum((r['joint'][Q] > r['joint'][F]) - (r['joint'][Q] < r['joint'][F]) == sign
+                       for r in grouped) for sign in (1,0,-1)]
+    lines += ['', '## 哪些决定值得动用历史', '',
+              f'按 {len(grouped)} 个来源组分别比较联合通过数，QAMC 在 {line_counts[0]} 组更高、'
+              f'{line_counts[1]} 组持平、{line_counts[2]} 组更低。'
+              '在各自去重的含 C 任务行上，两模板下 QAMC 的逐位置匹配均高于空史；'
+              '在仅 B 和全 A 任务行上，方向均相反。含 C 的任务还有其他偏好，任务总分不能确定是哪一个位置改善。',
+              '', '例如，在父母结婚纪念日送礼的开发配对中，一份历史明确排除要父母自己安装、学习使用的礼物，'
+              '并排斥高价。QAMC 在建议中同时限制预算和准备工作，把组装交给送礼人或商家。'
+              '有适用历史的一侧，QAMC 与 RP 重建均得 5/5、5/5，固定答为 3/5、4/5；'
+              '全 A 一侧三种方法均为 3/3、3/3。该例说明何种决定会改变，也表明这个成功例与 RP 共享。'
+              '亲子周末游中固定答已包括自驾和游乐选项的相反实例见前次归档。两例用于解释已观测分数。']
     return '\n'.join(lines)+'\n'
 
 
