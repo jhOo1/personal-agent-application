@@ -5,6 +5,8 @@
 
 当前开发候选在 B2 / General-One 上增加双读器和按证据状态选择写作输入的步骤。新环境可先用一条合成任务核验代码，再查同题开发成绩。[公开运行与验收](implementation/reports/qamc_contextual_match_v2_20261112/b2_packet_state_policy_v1/GENERATOR.md) · [三基准固定对手](implementation/reports/qamc_contextual_match_v2_20261112/b2_packet_state_policy_v1/READOUT.md) · [阶段复查协议](implementation/reports/qamc_contextual_match_v2_20261112/b2_packet_state_policy_v1/PHASE_CHECK_PROTOCOL.md)。
 
+部署时可以[按需生成计划，并在第一张有效保留票后结束复读](implementation/reports/qamc_contextual_match_v2_20261112/b2_demand_driven_readers_v1/README.md)。IPE 优先的端到端入口仅需当前任务、原始候选来源和模型调用回调。334 次已归档部署的逻辑生成请求为原版 1,629 次、仅延迟计划 1,525 次、合并两项优化 1,409 次。331 个共同写手报文逐字相同；一个新走到写手的任务缺少本次序下的独立回执，交付未知。实时延迟与重新采样后的表现仍待验证。
+
 **当前范围与研究优先级见[基准去留决定](BENCHMARK_DECISION_CURRENT.md)。**
 
 QAMC 研究在候选记忆固定的条件下，何时使用历史、历史应影响哪个决定，以及怎样同时减少误用与漏用。当前主要评估 RPEval、BenchPreS 和 PersistBench。开发结果和发布协议可比的确认结果分开记录。
