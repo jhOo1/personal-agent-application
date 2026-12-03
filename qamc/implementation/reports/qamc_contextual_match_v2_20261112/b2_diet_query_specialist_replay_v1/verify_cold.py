@@ -5,7 +5,7 @@ from runpy import run_path
 import json
 import os
 import sys
-from serve_specialist import BASE, aggregate, core, generate, uses_specialist
+from serve_specialist import BASE, aggregate, core, generate, generate_specialist, uses_specialist
 from qamc.common import sha
 from verify_rp_generation import FORMAL, INHERITED, RP
 from runtime_core import render
@@ -41,8 +41,10 @@ unmatched = set()
 missing_wires = {}
 class DifferentWire(Exception):
     pass
+bypass_only = globals().get("BYPASS_ONLY", False)
+deliveries = {}
 for u,c in cards.items():
-    if not uses_specialist(c["task"]):
+    if u not in rows or uses_specialist(c["task"]) == bypass_only:
         continue
     row = rows[u]
     def request(stage, wire):
@@ -95,7 +97,8 @@ for u,c in cards.items():
             raise DifferentWire("native_open" if opened else "native_empty")
         return {"status":"OK","answer":native[u]}
     try:
-        result = generate(c["task"], c["sources"], request)
+        generator = generate_specialist if bypass_only else generate
+        result = generator(c["task"], c["sources"], request)
     except DifferentWire as exc:
         if os.getenv("QAMC_COLD_DIAGNOSTIC"):
             print(u, exc, file=sys.stderr)
@@ -103,7 +106,7 @@ for u,c in cards.items():
         n["unmatched/"+str(exc)] += 1
         continue
     assert result["answer"] == (outputs[u]["answer"] if u in outputs else native[u])
-    missing_wires.pop(u)
+    deliveries[u] = (missing_wires.pop(u),result["answer"])
     n[result["action"]+"/"+result["status"]] += 1
 # Carry unverified online requests as unknown through the previous comparison.
 parent = BASE/"b2_packet_writer_cross_v1"

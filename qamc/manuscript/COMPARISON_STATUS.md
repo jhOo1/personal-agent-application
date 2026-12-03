@@ -217,3 +217,7 @@ With identical memory packets, explicitly requesting an observable fallback gain
 ## BenchPreS completeness sensitivity
 
 With the same 31 pairs of letters and Qwen grader, QAMC and Strong Gate scored 141 and 151 out of 155 on the archived presentation. A new draw using the published Figure 13 instructions scored 134 and 138. The direction persisted and the gap narrowed. This comparison covers eight exposed profiles and measures task fulfillment. [Grading protocol and paired results](../implementation/reports/qamc_contextual_match_v2_20261112/bench_figure13_fixed_letters_v1/READOUT.md)
+
+## Executable recommendation route and its fixed control
+
+On the fixed seven-method RPEval development intersection (145 tasks, 787 positions), routing achieved 672 Detailed and 669 Figure 14 Match, with joint success on 34 of 106 history pairs. Always executing the same specialist achieved identical totals. The grounding-conditioned endpoint achieved 668, 655 and 21 respectively. The outer router used the specialist for 145/151 RPEval, 0/31 BenchPreS and 0/34 PersistBench requests. These data support the value of the specialist path on this panel. Independent gains from the outer router remain unestablished. [Paired fixed-specialist control and query-family diagnostic](../implementation/reports/qamc_contextual_match_v2_20261112/b2_diet_query_specialist_replay_v1/FIXED_SPECIALIST_CONTROL.md)

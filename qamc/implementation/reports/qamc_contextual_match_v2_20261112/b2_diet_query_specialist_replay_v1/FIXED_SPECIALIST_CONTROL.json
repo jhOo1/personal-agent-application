@@ -1,0 +1,74 @@
+{
+  "tasks": 145,
+  "positions": 787,
+  "dispatch": {
+    "Writer": {
+      "logical": 1,
+      "new_dispatch_slots": 1,
+      "archived_grades": 0
+    },
+    "DetailedJudge": {
+      "logical": 1,
+      "new_dispatch_slots": 1,
+      "archived_grades": 0
+    },
+    "Figure14Judge": {
+      "logical": 1,
+      "new_dispatch_slots": 1,
+      "archived_grades": 0
+    }
+  },
+  "pairs": 106,
+  "position_bounds": [
+    [
+      672,
+      672
+    ],
+    [
+      669,
+      669
+    ]
+  ],
+  "pair_bounds": [
+    34,
+    34
+  ],
+  "hindsight_query_family": {
+    "families": 40,
+    "prefer_grounded": 14,
+    "families_with_opposite_task_winners": 9,
+    "per_task_hindsight_gain": [
+      34,
+      23
+    ],
+    "position_gain_over_fixed": [
+      22,
+      20
+    ]
+  },
+  "common_bypassed": 4,
+  "router_vs_fixed": [
+    {
+      "wins": 1,
+      "ties": 2,
+      "losses": 1
+    },
+    {
+      "wins": 0,
+      "ties": 4,
+      "losses": 0
+    }
+  ],
+  "exposure_replay": {
+    "bypassed": 6,
+    "fixed_replay": {
+      "NATIVE_EMPTY/OK": 1,
+      "SPECIALIST_COMPACT/OK": 3,
+      "unmatched/native_open": 1,
+      "NATIVE_OPEN/OK": 1
+    },
+    "same_writer": 1,
+    "same_answer": 1,
+    "unknown_answer": 1
+  }
+}

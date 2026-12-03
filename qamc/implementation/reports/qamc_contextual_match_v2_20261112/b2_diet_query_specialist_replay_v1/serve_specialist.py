@@ -15,9 +15,13 @@ from task_dispatch import uses_specialist, writer_wire
 
 
 def generate(task, sources, request):
-    public = core.public(task, sources)
     if not sources or not uses_specialist(task):
         return generate_grounded(task, sources, request)
+    return generate_specialist(task, sources, request)
+
+
+def generate_specialist(task, sources, request):
+    public = core.public(task, sources)
     statuses = {}
     def ask(stage, wire):
         check_capacity(wire)
