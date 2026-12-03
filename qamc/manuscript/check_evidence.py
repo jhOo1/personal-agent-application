@@ -1346,7 +1346,18 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
                   f"On these pairs QAMC used {tokens[0]:,} tokens versus {tokens[1]:,} for RP, "
                   f"scoring {d[0]} versus {d[1]} of {lineage['complete_positions']} under Detailed "
                   f"and {f[0]} versus {f[1]} under Figure~14")
-    crossed = json.loads((root / "b2_static_consensus_cross_v1/RESULTS.json").read_text())["panels"]
+    factorial = json.loads((root / "b2_static_consensus_cross_v1/RESULTS.json").read_text())
+    crossed = factorial["panels"]
+    same, different = (factorial["routing_overlap"]["RPEval"][name] for name in ("all_active", "strict_subset"))
+    sd, sf = (v["primary"] for v in (same["tracks"]["DetailedJudge"], same["tracks"]["Figure14Judge"]))
+    dd, df = (v["primary"] for v in (different["tracks"]["DetailedJudge"], different["tracks"]["Figure14Judge"]))
+    checks.extend([
+        f"On {same['paired']} tasks ({sd['denominator']} positions), dynamic selection already activated every capability",
+        f"share gains of {sd['downstream_gain_dynamic']} Detailed and {sf['downstream_gain_dynamic']} Figure~14 matches",
+        f"On the other {different['paired']} tasks ({dd['denominator']} positions), the downstream changes gained "
+        f"{dd['downstream_gain_dynamic']} and {dd['downstream_gain_static']} Detailed matches",
+        f"Figure~14 changed by {df['downstream_gain_dynamic']:+d} and ${df['downstream_gain_static']:+d}$",
+    ])
     base, static, dynamic, fixed = "GENERAL_ONE","STATIC_ALL","CONSENSUS_EMPTY_NATIVE","STATIC_CONSENSUS_EMPTY_NATIVE"
     d,f = [crossed["RPEval"]["tracks"][t]["primary"]["sums"] for t in ("DetailedJudge","Figure14Judge")]
     checks.append(f"by {d[dynamic]-d[base]}/{f[dynamic]-f[base]} positions with dynamic activation "
