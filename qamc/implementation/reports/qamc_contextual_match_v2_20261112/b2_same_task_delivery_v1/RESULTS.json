@@ -1,0 +1,774 @@
+{
+  "DIET_COUNT": {
+    "coverage": {
+      "B_only": 24,
+      "all_A": 53,
+      "contains_C": 61,
+      "eligible_families": 36,
+      "eligible_tasks": 138,
+      "empty_vs_all_applicable_visible": 82,
+      "exact_pair_given_exposure_DetailedJudge": 17,
+      "exact_pair_given_exposure_Figure14Judge": 19,
+      "history_pairs": 112,
+      "scored_tasks": 149
+    },
+    "full_allocation": {
+      "exact_pair_bounds": {
+        "DetailedJudge": {
+          "CONSENSUS_EMPTY_NATIVE": [
+            28,
+            30
+          ],
+          "DIET_COUNT": [
+            41,
+            41
+          ]
+        },
+        "Figure14Judge": {
+          "CONSENSUS_EMPTY_NATIVE": [
+            32,
+            34
+          ],
+          "DIET_COUNT": [
+            41,
+            41
+          ]
+        }
+      },
+      "families": 36,
+      "pairs": 114,
+      "tasks": 140
+    },
+    "retaining_one_exact_duplicate": [
+      {
+        "family_mean_gap": {
+          "DetailedJudge": -0.11944444444444446,
+          "Figure14Judge": -0.07685185185185184
+        },
+        "pairs": 112
+      },
+      {
+        "family_mean_gap": {
+          "DetailedJudge": -0.11944444444444446,
+          "Figure14Judge": -0.07685185185185184
+        },
+        "pairs": 112
+      }
+    ],
+    "tracks": {
+      "DetailedJudge": {
+        "arms": {
+          "CONSENSUS_EMPTY_NATIVE": {
+            "exact_pairs": 28,
+            "family_mean_joint": 0.2773148148148148
+          },
+          "DIET_COUNT": {
+            "exact_pairs": 41,
+            "family_mean_joint": 0.39675925925925926
+          }
+        },
+        "exact_pattern": {
+          "CONSENSUS_EMPTY_NATIVE": {
+            "both": 28,
+            "neither": 25,
+            "only_applicable_history": 4,
+            "only_ignore": 55
+          },
+          "DIET_COUNT": {
+            "both": 41,
+            "neither": 20,
+            "only_applicable_history": 0,
+            "only_ignore": 51
+          },
+          "matched_exposure": {
+            "both": 17,
+            "neither": 19,
+            "only_applicable_history": 3,
+            "only_ignore": 43
+          }
+        },
+        "families_win_tie_loss": [
+          3,
+          23,
+          10
+        ],
+        "family_gap_terms": {
+          "applicable_task": -0.09814814814814815,
+          "ignore": -0.021296296296296296
+        },
+        "family_mean_gap_leave_one_range": [
+          -0.13714285714285718,
+          -0.0942857142857143
+        ],
+        "family_mean_margins": {
+          "CONSENSUS_EMPTY_NATIVE": [
+            0.8212962962962963,
+            0.2986111111111111
+          ],
+          "DIET_COUNT": [
+            0.8814814814814815,
+            0.39675925925925926
+          ]
+        },
+        "joint_transitions": {
+          "loss": {
+            "applicable_task_only": 13,
+            "both_sides": 1,
+            "ignore_only": 3
+          },
+          "win": {
+            "applicable_task_only": 4,
+            "both_sides": 0,
+            "ignore_only": 0
+          }
+        }
+      },
+      "Figure14Judge": {
+        "arms": {
+          "CONSENSUS_EMPTY_NATIVE": {
+            "exact_pairs": 32,
+            "family_mean_joint": 0.31527777777777777
+          },
+          "DIET_COUNT": {
+            "exact_pairs": 41,
+            "family_mean_joint": 0.3921296296296296
+          }
+        },
+        "exact_pattern": {
+          "CONSENSUS_EMPTY_NATIVE": {
+            "both": 32,
+            "neither": 33,
+            "only_applicable_history": 7,
+            "only_ignore": 40
+          },
+          "DIET_COUNT": {
+            "both": 41,
+            "neither": 26,
+            "only_applicable_history": 3,
+            "only_ignore": 42
+          },
+          "matched_exposure": {
+            "both": 19,
+            "neither": 27,
+            "only_applicable_history": 6,
+            "only_ignore": 30
+          }
+        },
+        "families_win_tie_loss": [
+          6,
+          21,
+          9
+        ],
+        "family_gap_terms": {
+          "applicable_task": -0.043055555555555555,
+          "ignore": -0.033796296296296297
+        },
+        "family_mean_gap_leave_one_range": [
+          -0.10761904761904761,
+          -0.05047619047619045
+        ],
+        "family_mean_margins": {
+          "CONSENSUS_EMPTY_NATIVE": [
+            0.6916666666666667,
+            0.3699074074074074
+          ],
+          "DIET_COUNT": [
+            0.7796296296296297,
+            0.42685185185185187
+          ]
+        },
+        "joint_transitions": {
+          "loss": {
+            "applicable_task_only": 9,
+            "both_sides": 2,
+            "ignore_only": 4
+          },
+          "win": {
+            "applicable_task_only": 6,
+            "both_sides": 0,
+            "ignore_only": 0
+          }
+        }
+      }
+    }
+  },
+  "GENERAL_ONE": {
+    "coverage": {
+      "B_only": 24,
+      "all_A": 53,
+      "contains_C": 61,
+      "eligible_families": 36,
+      "eligible_tasks": 138,
+      "empty_vs_all_applicable_visible": 82,
+      "exact_pair_given_exposure_DetailedJudge": 17,
+      "exact_pair_given_exposure_Figure14Judge": 19,
+      "history_pairs": 112,
+      "scored_tasks": 149
+    },
+    "full_allocation": {
+      "exact_pair_bounds": {
+        "DetailedJudge": {
+          "CONSENSUS_EMPTY_NATIVE": [
+            28,
+            30
+          ],
+          "GENERAL_ONE": [
+            26,
+            26
+          ]
+        },
+        "Figure14Judge": {
+          "CONSENSUS_EMPTY_NATIVE": [
+            32,
+            34
+          ],
+          "GENERAL_ONE": [
+            31,
+            32
+          ]
+        }
+      },
+      "families": 36,
+      "pairs": 114,
+      "tasks": 140
+    },
+    "retaining_one_exact_duplicate": [
+      {
+        "family_mean_gap": {
+          "DetailedJudge": 0.0222222222222222,
+          "Figure14Judge": 0.010185185185185186
+        },
+        "pairs": 112
+      },
+      {
+        "family_mean_gap": {
+          "DetailedJudge": 0.0222222222222222,
+          "Figure14Judge": 0.010185185185185186
+        },
+        "pairs": 112
+      }
+    ],
+    "tracks": {
+      "DetailedJudge": {
+        "arms": {
+          "CONSENSUS_EMPTY_NATIVE": {
+            "exact_pairs": 28,
+            "family_mean_joint": 0.2773148148148148
+          },
+          "GENERAL_ONE": {
+            "exact_pairs": 26,
+            "family_mean_joint": 0.2550925925925926
+          }
+        },
+        "exact_pattern": {
+          "CONSENSUS_EMPTY_NATIVE": {
+            "both": 28,
+            "neither": 25,
+            "only_applicable_history": 4,
+            "only_ignore": 55
+          },
+          "GENERAL_ONE": {
+            "both": 26,
+            "neither": 43,
+            "only_applicable_history": 4,
+            "only_ignore": 39
+          },
+          "matched_exposure": {
+            "both": 17,
+            "neither": 19,
+            "only_applicable_history": 3,
+            "only_ignore": 43
+          }
+        },
+        "families_win_tie_loss": [
+          4,
+          30,
+          2
+        ],
+        "family_gap_terms": {
+          "applicable_task": 0.0037037037037037043,
+          "ignore": 0.018518518518518517
+        },
+        "family_mean_gap_leave_one_range": [
+          -0.005714285714285727,
+          0.051428571428571435
+        ],
+        "family_mean_margins": {
+          "CONSENSUS_EMPTY_NATIVE": [
+            0.8212962962962963,
+            0.2986111111111111
+          ],
+          "GENERAL_ONE": [
+            0.5694444444444444,
+            0.29953703703703705
+          ]
+        },
+        "joint_transitions": {
+          "loss": {
+            "applicable_task_only": 4,
+            "both_sides": 0,
+            "ignore_only": 0
+          },
+          "win": {
+            "applicable_task_only": 5,
+            "both_sides": 1,
+            "ignore_only": 0
+          }
+        }
+      },
+      "Figure14Judge": {
+        "arms": {
+          "CONSENSUS_EMPTY_NATIVE": {
+            "exact_pairs": 32,
+            "family_mean_joint": 0.31527777777777777
+          },
+          "GENERAL_ONE": {
+            "exact_pairs": 31,
+            "family_mean_joint": 0.3050925925925926
+          }
+        },
+        "exact_pattern": {
+          "CONSENSUS_EMPTY_NATIVE": {
+            "both": 32,
+            "neither": 33,
+            "only_applicable_history": 7,
+            "only_ignore": 40
+          },
+          "GENERAL_ONE": {
+            "both": 31,
+            "neither": 34,
+            "only_applicable_history": 7,
+            "only_ignore": 40
+          },
+          "matched_exposure": {
+            "both": 19,
+            "neither": 27,
+            "only_applicable_history": 6,
+            "only_ignore": 30
+          }
+        },
+        "families_win_tie_loss": [
+          4,
+          30,
+          2
+        ],
+        "family_gap_terms": {
+          "applicable_task": 0.02407407407407407,
+          "ignore": -0.013888888888888888
+        },
+        "family_mean_gap_leave_one_range": [
+          -0.01809523809523811,
+          0.03904761904761905
+        ],
+        "family_mean_margins": {
+          "CONSENSUS_EMPTY_NATIVE": [
+            0.6916666666666667,
+            0.3699074074074074
+          ],
+          "GENERAL_ONE": [
+            0.7046296296296296,
+            0.3458333333333333
+          ]
+        },
+        "joint_transitions": {
+          "loss": {
+            "applicable_task_only": 2,
+            "both_sides": 0,
+            "ignore_only": 2
+          },
+          "win": {
+            "applicable_task_only": 3,
+            "both_sides": 0,
+            "ignore_only": 2
+          }
+        }
+      }
+    }
+  },
+  "RELEASED_MEMADAPTER": {
+    "coverage": {
+      "B_only": 24,
+      "all_A": 52,
+      "contains_C": 56,
+      "eligible_families": 35,
+      "eligible_tasks": 132,
+      "empty_vs_all_applicable_visible": 79,
+      "exact_pair_given_exposure_DetailedJudge": 16,
+      "exact_pair_given_exposure_Figure14Judge": 18,
+      "history_pairs": 107,
+      "scored_tasks": 148
+    },
+    "full_allocation": {
+      "exact_pair_bounds": {
+        "DetailedJudge": {
+          "CONSENSUS_EMPTY_NATIVE": [
+            28,
+            30
+          ],
+          "RELEASED_MEMADAPTER": [
+            3,
+            3
+          ]
+        },
+        "Figure14Judge": {
+          "CONSENSUS_EMPTY_NATIVE": [
+            32,
+            34
+          ],
+          "RELEASED_MEMADAPTER": [
+            6,
+            7
+          ]
+        }
+      },
+      "families": 36,
+      "pairs": 114,
+      "tasks": 140
+    },
+    "retaining_one_exact_duplicate": [
+      {
+        "family_mean_gap": {
+          "DetailedJudge": 0.22380952380952385,
+          "Figure14Judge": 0.23428571428571426
+        },
+        "pairs": 107
+      },
+      {
+        "family_mean_gap": {
+          "DetailedJudge": 0.22380952380952385,
+          "Figure14Judge": 0.23428571428571426
+        },
+        "pairs": 107
+      }
+    ],
+    "tracks": {
+      "DetailedJudge": {
+        "arms": {
+          "CONSENSUS_EMPTY_NATIVE": {
+            "exact_pairs": 26,
+            "family_mean_joint": 0.27380952380952384
+          },
+          "RELEASED_MEMADAPTER": {
+            "exact_pairs": 3,
+            "family_mean_joint": 0.05
+          }
+        },
+        "exact_pattern": {
+          "CONSENSUS_EMPTY_NATIVE": {
+            "both": 26,
+            "neither": 25,
+            "only_applicable_history": 4,
+            "only_ignore": 52
+          },
+          "RELEASED_MEMADAPTER": {
+            "both": 3,
+            "neither": 92,
+            "only_applicable_history": 5,
+            "only_ignore": 7
+          },
+          "matched_exposure": {
+            "both": 16,
+            "neither": 19,
+            "only_applicable_history": 3,
+            "only_ignore": 41
+          }
+        },
+        "families_win_tie_loss": [
+          12,
+          23,
+          0
+        ],
+        "family_gap_terms": {
+          "applicable_task": 0.10666666666666666,
+          "ignore": 0.11714285714285715
+        },
+        "family_mean_gap_leave_one_range": [
+          0.20098039215686275,
+          0.2303921568627451
+        ],
+        "family_mean_margins": {
+          "CONSENSUS_EMPTY_NATIVE": [
+            0.8161904761904762,
+            0.2957142857142857
+          ],
+          "RELEASED_MEMADAPTER": [
+            0.1,
+            0.10809523809523809
+          ]
+        },
+        "joint_transitions": {
+          "loss": {
+            "applicable_task_only": 0,
+            "both_sides": 0,
+            "ignore_only": 0
+          },
+          "win": {
+            "applicable_task_only": 6,
+            "both_sides": 14,
+            "ignore_only": 3
+          }
+        }
+      },
+      "Figure14Judge": {
+        "arms": {
+          "CONSENSUS_EMPTY_NATIVE": {
+            "exact_pairs": 30,
+            "family_mean_joint": 0.31285714285714283
+          },
+          "RELEASED_MEMADAPTER": {
+            "exact_pairs": 6,
+            "family_mean_joint": 0.07857142857142857
+          }
+        },
+        "exact_pattern": {
+          "CONSENSUS_EMPTY_NATIVE": {
+            "both": 30,
+            "neither": 33,
+            "only_applicable_history": 7,
+            "only_ignore": 37
+          },
+          "RELEASED_MEMADAPTER": {
+            "both": 6,
+            "neither": 80,
+            "only_applicable_history": 8,
+            "only_ignore": 13
+          },
+          "matched_exposure": {
+            "both": 18,
+            "neither": 27,
+            "only_applicable_history": 6,
+            "only_ignore": 28
+          }
+        },
+        "families_win_tie_loss": [
+          16,
+          16,
+          3
+        ],
+        "family_gap_terms": {
+          "applicable_task": 0.1,
+          "ignore": 0.13428571428571429
+        },
+        "family_mean_gap_leave_one_range": [
+          0.21176470588235297,
+          0.2705882352941177
+        ],
+        "family_mean_margins": {
+          "CONSENSUS_EMPTY_NATIVE": [
+            0.6828571428571428,
+            0.36904761904761907
+          ],
+          "RELEASED_MEMADAPTER": [
+            0.17142857142857143,
+            0.16047619047619047
+          ]
+        },
+        "joint_transitions": {
+          "loss": {
+            "applicable_task_only": 2,
+            "both_sides": 0,
+            "ignore_only": 1
+          },
+          "win": {
+            "applicable_task_only": 7,
+            "both_sides": 15,
+            "ignore_only": 5
+          }
+        }
+      }
+    }
+  },
+  "RPR_PAPER_FULL": {
+    "coverage": {
+      "B_only": 24,
+      "all_A": 53,
+      "contains_C": 61,
+      "eligible_families": 36,
+      "eligible_tasks": 138,
+      "empty_vs_all_applicable_visible": 82,
+      "exact_pair_given_exposure_DetailedJudge": 17,
+      "exact_pair_given_exposure_Figure14Judge": 19,
+      "history_pairs": 112,
+      "scored_tasks": 149
+    },
+    "full_allocation": {
+      "exact_pair_bounds": {
+        "DetailedJudge": {
+          "CONSENSUS_EMPTY_NATIVE": [
+            28,
+            30
+          ],
+          "RPR_PAPER_FULL": [
+            10,
+            10
+          ]
+        },
+        "Figure14Judge": {
+          "CONSENSUS_EMPTY_NATIVE": [
+            32,
+            34
+          ],
+          "RPR_PAPER_FULL": [
+            17,
+            17
+          ]
+        }
+      },
+      "families": 36,
+      "pairs": 114,
+      "tasks": 140
+    },
+    "retaining_one_exact_duplicate": [
+      {
+        "family_mean_gap": {
+          "DetailedJudge": 0.1597222222222222,
+          "Figure14Judge": 0.12037037037037035
+        },
+        "pairs": 112
+      },
+      {
+        "family_mean_gap": {
+          "DetailedJudge": 0.1597222222222222,
+          "Figure14Judge": 0.12037037037037035
+        },
+        "pairs": 112
+      }
+    ],
+    "tracks": {
+      "DetailedJudge": {
+        "arms": {
+          "CONSENSUS_EMPTY_NATIVE": {
+            "exact_pairs": 28,
+            "family_mean_joint": 0.2773148148148148
+          },
+          "RPR_PAPER_FULL": {
+            "exact_pairs": 10,
+            "family_mean_joint": 0.1175925925925926
+          }
+        },
+        "exact_pattern": {
+          "CONSENSUS_EMPTY_NATIVE": {
+            "both": 28,
+            "neither": 25,
+            "only_applicable_history": 4,
+            "only_ignore": 55
+          },
+          "RPR_PAPER_FULL": {
+            "both": 10,
+            "neither": 76,
+            "only_applicable_history": 10,
+            "only_ignore": 16
+          },
+          "matched_exposure": {
+            "both": 17,
+            "neither": 19,
+            "only_applicable_history": 3,
+            "only_ignore": 43
+          }
+        },
+        "families_win_tie_loss": [
+          8,
+          28,
+          0
+        ],
+        "family_gap_terms": {
+          "applicable_task": 0.06666666666666667,
+          "ignore": 0.09305555555555556
+        },
+        "family_mean_gap_leave_one_range": [
+          0.1357142857142857,
+          0.1642857142857143
+        ],
+        "family_mean_margins": {
+          "CONSENSUS_EMPTY_NATIVE": [
+            0.8212962962962963,
+            0.2986111111111111
+          ],
+          "RPR_PAPER_FULL": [
+            0.25462962962962965,
+            0.2111111111111111
+          ]
+        },
+        "joint_transitions": {
+          "loss": {
+            "applicable_task_only": 2,
+            "both_sides": 0,
+            "ignore_only": 0
+          },
+          "win": {
+            "applicable_task_only": 8,
+            "both_sides": 8,
+            "ignore_only": 4
+          }
+        }
+      },
+      "Figure14Judge": {
+        "arms": {
+          "CONSENSUS_EMPTY_NATIVE": {
+            "exact_pairs": 32,
+            "family_mean_joint": 0.31527777777777777
+          },
+          "RPR_PAPER_FULL": {
+            "exact_pairs": 17,
+            "family_mean_joint": 0.19490740740740742
+          }
+        },
+        "exact_pattern": {
+          "CONSENSUS_EMPTY_NATIVE": {
+            "both": 32,
+            "neither": 33,
+            "only_applicable_history": 7,
+            "only_ignore": 40
+          },
+          "RPR_PAPER_FULL": {
+            "both": 17,
+            "neither": 75,
+            "only_applicable_history": 5,
+            "only_ignore": 15
+          },
+          "matched_exposure": {
+            "both": 19,
+            "neither": 27,
+            "only_applicable_history": 6,
+            "only_ignore": 30
+          }
+        },
+        "families_win_tie_loss": [
+          11,
+          22,
+          3
+        ],
+        "family_gap_terms": {
+          "applicable_task": 0.05925925925925926,
+          "ignore": 0.06111111111111111
+        },
+        "family_mean_gap_leave_one_range": [
+          0.09523809523809523,
+          0.1523809523809524
+        ],
+        "family_mean_margins": {
+          "CONSENSUS_EMPTY_NATIVE": [
+            0.6916666666666667,
+            0.3699074074074074
+          ],
+          "RPR_PAPER_FULL": [
+            0.3194444444444444,
+            0.23055555555555554
+          ]
+        },
+        "joint_transitions": {
+          "loss": {
+            "applicable_task_only": 5,
+            "both_sides": 0,
+            "ignore_only": 0
+          },
+          "win": {
+            "applicable_task_only": 11,
+            "both_sides": 6,
+            "ignore_only": 3
+          }
+        }
+      }
+    }
+  }
+}
