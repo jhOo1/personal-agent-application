@@ -105,6 +105,46 @@ def check_paired_history_delivery(root, paper):
     return 9 + 3 * len(tracks) + len(claims)
 
 
+def check_paired_history_ablation(root, paper):
+    report = json.loads((root / "b2_same_task_factorial_v1/RESULTS.json").read_text())
+    coverage = report["coverage"]
+    common = report["common"]
+    shared = report["route_strata"]["shared_both"]["coverage"]
+    require(coverage["four_cell_common"], common["coverage"], "four-cell pair denominator")
+    require(shared["different_final_inputs_by_router_base_enhanced"], [0, 0], "shared all-active deliveries")
+    appendix = paper.split(r"\label{app:pairedgrades}", 1)[1].split("\n\n", 2)[1]
+    claims = [
+        f'Of the {coverage["original_dual"]["pairs"]} history pairs in Figure~\\ref{{fig:pairedhistories}}, '
+        f'{common["coverage"]["pairs"]} had both grades for both answers under all four configurations',
+        f'Giving each of the {common["coverage"]["task_groups"]} tasks equal weight',
+        f'On {shared["pairs"]} pairs, dynamic selection activated all three capabilities for both histories',
+    ]
+    tracks = ("DetailedJudge", "Figure14Judge")
+    scores = [common["scores"][track] for track in tracks]
+    for writer, prefix in (("base", "dynamic and fixed capability selection passed"),
+                           ("enhanced", "the counts were")):
+        counts = [score["pair_success"][f"{route}_{writer}"] for score in scores for route in ("dynamic", "static")]
+        unit = " pairs" if writer == "base" else ""
+        claims.append(f"{prefix} {counts[0]} and {counts[1]}{unit} under Detailed, "
+                      f"and {counts[2]} and {counts[3]} under Figure~14")
+    for score in scores:
+        rates = score["equal_task_percent"]
+        router = sum(rates[f"dynamic_{w}"] - rates[f"static_{w}"] for w in ("base", "enhanced")) / 2
+        writer = sum(rates[f"{r}_enhanced"] - rates[f"{r}_base"] for r in ("dynamic", "static")) / 2
+        for factor, estimate in (("router_main", router), ("downstream_main", writer)):
+            require(f"{estimate:.2f}", f'{score["contrasts"][factor]["pp"]:.2f}', "task-equal factorial contrast")
+    routing = [score["contrasts"]["router_main"]["pp"] for score in scores]
+    writing = [score["contrasts"]["downstream_main"]["pp"] for score in scores]
+    claims.extend([
+        "dynamic selection changed joint success by ${:+.2f}$ percentage points under Detailed and "
+        "${:+.2f}$ under Figure~14".format(*routing),
+        "enhanced writing changed it by ${:+.2f}$ and ${:+.2f}$ points, respectively".format(*writing),
+    ])
+    for claim in claims:
+        require(appendix.count(claim), 1, "four-cell history ablation: " + claim)
+    return len(claims) + 2 + 2 * len(scores)
+
+
 def check_identical_answers(root, paper):
     report = json.loads((root / "b2_fixed_answer_siblings_v1/RESULTS.json").read_text())
     fixed = report["controls"]
@@ -1890,7 +1930,7 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     for fragment in sibling_claims:
         require(paper.count(fragment), 1, "identical-task exposure comparison")
     typical_checks = check_typical_panel(root, paper) + check_letter_grounding(root, paper) + check_deferred_plan(root, paper)
-    return check_paired_history_delivery(root, paper) + check_identical_answers(root, paper) + check_cluster_ranges(root, paper) + typical_checks + 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    return check_paired_history_delivery(root, paper) + check_paired_history_ablation(root, paper) + check_identical_answers(root, paper) + check_cluster_ranges(root, paper) + typical_checks + 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":
