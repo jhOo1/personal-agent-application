@@ -1,0 +1,9 @@
+# Reproduce the four-cell comparison
+
+Run from the restored original research checkout. This study uses only the 216 development tasks registered for the candidate. The public inference wrapper also works against the released candidate files. The private inputs and sampling ledger are required to recreate study scores.
+
+1. Use the pinned project's Qwen environment. Run `python3 -B path/to/settle.py` to recover measured stages. Without an additional flag it reads receipts, records exact matches privately and reports the first unbound wave. The process cannot access the network during reconstruction.
+2. To carry out the registered comparison, `python3 -B path/to/settle.py --live` starts a separate dispatcher only for a wave of missing development inputs. The reused sampler checks the service fingerprint and claims each first draw before transmission. Interrupted claims remain recorded. The plan, claims, physical returns, final answers and observed scores go in the original run directory. A nonzero subprocess exit requires checking the corresponding sampling ledger before resuming. Only one orchestrator should dispatch a study at a time.
+3. Reports use the four methods on identical scored tasks. Whole-allocation intervals allow each missing score to range over its valid scale. These conservative intervals do not estimate new-draw or source-level uncertainty. MR is better when lower. Two previously frozen sets of estimators are used for different purposes: the static capability choice itself is a program constant, and the two readers still run whenever the resulting packet passes their input condition.
+
+Development pre-registration is in [PROTOCOL.md](PROTOCOL.md). The original candidate is versioned independently in [the parent report](../b2_packet_state_policy_v1/CONFIRMATION_CANDIDATE.md).

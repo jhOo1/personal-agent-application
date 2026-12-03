@@ -1346,6 +1346,16 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
                   f"On these pairs QAMC used {tokens[0]:,} tokens versus {tokens[1]:,} for RP, "
                   f"scoring {d[0]} versus {d[1]} of {lineage['complete_positions']} under Detailed "
                   f"and {f[0]} versus {f[1]} under Figure~14")
+    crossed = json.loads((root / "b2_static_consensus_cross_v1/RESULTS.json").read_text())["panels"]
+    base, static, dynamic, fixed = "GENERAL_ONE","STATIC_ALL","CONSENSUS_EMPTY_NATIVE","STATIC_CONSENSUS_EMPTY_NATIVE"
+    d,f = [crossed["RPEval"]["tracks"][t]["primary"]["sums"] for t in ("DetailedJudge","Figure14Judge")]
+    checks.append(f"by {d[dynamic]-d[base]}/{f[dynamic]-f[base]} positions with dynamic activation "
+                  f"and {d[fixed]-d[static]}/{f[fixed]-f[static]} with fixed activation")
+    letters = crossed["BenchPreS"]["tracks"]["AAR"]
+    counts = letters["primary"]["sums"]
+    checks.append(f"On {crossed['BenchPreS']['common']} letters it realized {counts[dynamic]}/50 "
+                  f"applicable preferences versus {counts[fixed]}/50 with fixed activation")
+    require(letters["nonbold"]["sums"][dynamic], letters["nonbold"]["sums"][fixed], "non-bold routing tie")
     placement = json.loads((root / "b2_packet_state_policy_v1/WITHDRAWAL_PLACEMENT.json").read_text())["RPEval"]
     pairs = [placement["tracks"][track]["primary"] for track in both]
     checks.append(f'On {placement["both_answers_scored_all_tracks"]} reviewed RPEval tasks with both writer outputs and both grades, we fixed the number of withdrawals at {placement["withdrawals_in_scored_pairs"]}')

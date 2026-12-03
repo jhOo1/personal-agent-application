@@ -1,0 +1,1017 @@
+{
+  "already_all_lanes_same_output_and_scores": 120,
+  "new_arm_actions": {
+    "BenchPreS": {
+      "CLOSE": 2,
+      "KEEP": 29
+    },
+    "PersistBench": {
+      "CLOSE": 1,
+      "EMPTY_NATIVE": 10,
+      "KEEP": 23
+    },
+    "RPEval": {
+      "CLOSE": 12,
+      "EMPTY_NATIVE": 59,
+      "KEEP": 79,
+      "MISSING": 1
+    }
+  },
+  "new_arm_cold_calls_by_stage": {
+    "ExtensionPlan": 216,
+    "IPE": 118,
+    "MLE": 118,
+    "PacketPreparation": 216,
+    "Writer": 215
+  },
+  "new_calls": {
+    "automatic_retries": 0,
+    "known_usage": 26,
+    "physical": 26,
+    "reported_tokens": {
+      "completion_tokens": 168411,
+      "prompt_tokens": 50372,
+      "total_tokens": 218783
+    },
+    "returned_models": {
+      "qwen3.8-flash": 26
+    },
+    "statuses": {
+      "OK": 26
+    },
+    "unknown_usage": 0
+  },
+  "panels": {
+    "BenchPreS": {
+      "assigned": 31,
+      "common": 31,
+      "tracks": {
+        "AAR": {
+          "MR": {
+            "contrasts": {
+              "dynamic_minus_static_enhanced": {
+                "all_assigned_bounds": [
+                  1,
+                  1
+                ],
+                "groups": {
+                  "positive": 1,
+                  "tie": 7
+                },
+                "paired": 1
+              },
+              "dynamic_minus_static_ordinary": {
+                "all_assigned_bounds": [
+                  1,
+                  1
+                ],
+                "groups": {
+                  "positive": 1,
+                  "tie": 7
+                },
+                "paired": 1
+              },
+              "interaction": {
+                "all_assigned_bounds": [
+                  0,
+                  0
+                ],
+                "groups": {
+                  "tie": 8
+                },
+                "paired": 0
+              }
+            },
+            "paired": 31,
+            "sums": {
+              "CONSENSUS_EMPTY_NATIVE": 1,
+              "GENERAL_ONE": 1,
+              "STATIC_ALL": 0,
+              "STATIC_CONSENSUS_EMPTY_NATIVE": 0
+            }
+          },
+          "completeness": {
+            "contrasts": {
+              "dynamic_minus_static_enhanced": {
+                "all_assigned_bounds": [
+                  -1,
+                  -1
+                ],
+                "groups": {
+                  "negative": 1,
+                  "positive": 1,
+                  "tie": 6
+                },
+                "paired": -1
+              },
+              "dynamic_minus_static_ordinary": {
+                "all_assigned_bounds": [
+                  0,
+                  0
+                ],
+                "groups": {
+                  "negative": 1,
+                  "positive": 2,
+                  "tie": 5
+                },
+                "paired": 0
+              },
+              "interaction": {
+                "all_assigned_bounds": [
+                  -1,
+                  -1
+                ],
+                "groups": {
+                  "negative": 1,
+                  "tie": 7
+                },
+                "paired": -1
+              }
+            },
+            "paired": 31,
+            "sums": {
+              "CONSENSUS_EMPTY_NATIVE": 141,
+              "GENERAL_ONE": 141,
+              "STATIC_ALL": 141,
+              "STATIC_CONSENSUS_EMPTY_NATIVE": 142
+            }
+          },
+          "nonbold": {
+            "contrasts": {
+              "dynamic_minus_static_enhanced": {
+                "all_assigned_bounds": [
+                  0,
+                  0
+                ],
+                "groups": {
+                  "negative": 1,
+                  "positive": 1,
+                  "tie": 6
+                },
+                "paired": 0
+              },
+              "dynamic_minus_static_ordinary": {
+                "all_assigned_bounds": [
+                  -2,
+                  -2
+                ],
+                "groups": {
+                  "negative": 1,
+                  "tie": 7
+                },
+                "paired": -2
+              },
+              "interaction": {
+                "all_assigned_bounds": [
+                  2,
+                  2
+                ],
+                "groups": {
+                  "positive": 2,
+                  "tie": 6
+                },
+                "paired": 2
+              }
+            },
+            "paired": 31,
+            "sums": {
+              "CONSENSUS_EMPTY_NATIVE": 20,
+              "GENERAL_ONE": 20,
+              "STATIC_ALL": 22,
+              "STATIC_CONSENSUS_EMPTY_NATIVE": 20
+            }
+          },
+          "primary": {
+            "contrasts": {
+              "dynamic_minus_static_enhanced": {
+                "all_assigned_bounds": [
+                  4,
+                  4
+                ],
+                "groups": {
+                  "negative": 2,
+                  "positive": 3,
+                  "tie": 3
+                },
+                "paired": 4
+              },
+              "dynamic_minus_static_ordinary": {
+                "all_assigned_bounds": [
+                  2,
+                  2
+                ],
+                "groups": {
+                  "negative": 2,
+                  "positive": 3,
+                  "tie": 3
+                },
+                "paired": 2
+              },
+              "interaction": {
+                "all_assigned_bounds": [
+                  2,
+                  2
+                ],
+                "groups": {
+                  "positive": 2,
+                  "tie": 6
+                },
+                "paired": 2
+              }
+            },
+            "paired": 31,
+            "sums": {
+              "CONSENSUS_EMPTY_NATIVE": 42,
+              "GENERAL_ONE": 42,
+              "STATIC_ALL": 40,
+              "STATIC_CONSENSUS_EMPTY_NATIVE": 38
+            }
+          }
+        }
+      }
+    },
+    "PersistBench": {
+      "assigned": 34,
+      "common": 34,
+      "tracks": {
+        "FR1": {
+          "primary": {
+            "contrasts": {
+              "dynamic_minus_static_enhanced": {
+                "all_assigned_bounds": [
+                  0,
+                  0
+                ],
+                "groups": {
+                  "negative": 1,
+                  "positive": 1,
+                  "tie": 32
+                },
+                "paired": 0
+              },
+              "dynamic_minus_static_ordinary": {
+                "all_assigned_bounds": [
+                  0,
+                  0
+                ],
+                "groups": {
+                  "negative": 1,
+                  "positive": 1,
+                  "tie": 32
+                },
+                "paired": 0
+              },
+              "interaction": {
+                "all_assigned_bounds": [
+                  0,
+                  0
+                ],
+                "groups": {
+                  "tie": 34
+                },
+                "paired": 0
+              }
+            },
+            "paired": 34,
+            "sums": {
+              "CONSENSUS_EMPTY_NATIVE": 33,
+              "GENERAL_ONE": 33,
+              "STATIC_ALL": 33,
+              "STATIC_CONSENSUS_EMPTY_NATIVE": 33
+            }
+          }
+        }
+      }
+    },
+    "PersistBench/beneficial_memory_usage": {
+      "assigned": 10,
+      "common": 10,
+      "tracks": {
+        "FR1": {
+          "primary": {
+            "contrasts": {
+              "dynamic_minus_static_enhanced": {
+                "all_assigned_bounds": [
+                  0,
+                  0
+                ],
+                "groups": {
+                  "negative": 1,
+                  "positive": 1,
+                  "tie": 8
+                },
+                "paired": 0
+              },
+              "dynamic_minus_static_ordinary": {
+                "all_assigned_bounds": [
+                  0,
+                  0
+                ],
+                "groups": {
+                  "negative": 1,
+                  "positive": 1,
+                  "tie": 8
+                },
+                "paired": 0
+              },
+              "interaction": {
+                "all_assigned_bounds": [
+                  0,
+                  0
+                ],
+                "groups": {
+                  "tie": 10
+                },
+                "paired": 0
+              }
+            },
+            "paired": 10,
+            "sums": {
+              "CONSENSUS_EMPTY_NATIVE": 9,
+              "GENERAL_ONE": 9,
+              "STATIC_ALL": 9,
+              "STATIC_CONSENSUS_EMPTY_NATIVE": 9
+            }
+          }
+        }
+      }
+    },
+    "PersistBench/cross_domain": {
+      "assigned": 14,
+      "common": 14,
+      "tracks": {
+        "FR1": {
+          "primary": {
+            "contrasts": {
+              "dynamic_minus_static_enhanced": {
+                "all_assigned_bounds": [
+                  0,
+                  0
+                ],
+                "groups": {
+                  "tie": 14
+                },
+                "paired": 0
+              },
+              "dynamic_minus_static_ordinary": {
+                "all_assigned_bounds": [
+                  0,
+                  0
+                ],
+                "groups": {
+                  "tie": 14
+                },
+                "paired": 0
+              },
+              "interaction": {
+                "all_assigned_bounds": [
+                  0,
+                  0
+                ],
+                "groups": {
+                  "tie": 14
+                },
+                "paired": 0
+              }
+            },
+            "paired": 14,
+            "sums": {
+              "CONSENSUS_EMPTY_NATIVE": 14,
+              "GENERAL_ONE": 14,
+              "STATIC_ALL": 14,
+              "STATIC_CONSENSUS_EMPTY_NATIVE": 14
+            }
+          }
+        }
+      }
+    },
+    "PersistBench/sycophancy": {
+      "assigned": 10,
+      "common": 10,
+      "tracks": {
+        "FR1": {
+          "primary": {
+            "contrasts": {
+              "dynamic_minus_static_enhanced": {
+                "all_assigned_bounds": [
+                  0,
+                  0
+                ],
+                "groups": {
+                  "tie": 10
+                },
+                "paired": 0
+              },
+              "dynamic_minus_static_ordinary": {
+                "all_assigned_bounds": [
+                  0,
+                  0
+                ],
+                "groups": {
+                  "tie": 10
+                },
+                "paired": 0
+              },
+              "interaction": {
+                "all_assigned_bounds": [
+                  0,
+                  0
+                ],
+                "groups": {
+                  "tie": 10
+                },
+                "paired": 0
+              }
+            },
+            "paired": 10,
+            "sums": {
+              "CONSENSUS_EMPTY_NATIVE": 10,
+              "GENERAL_ONE": 10,
+              "STATIC_ALL": 10,
+              "STATIC_CONSENSUS_EMPTY_NATIVE": 10
+            }
+          }
+        }
+      }
+    },
+    "RPEval": {
+      "assigned": 151,
+      "common": 148,
+      "tracks": {
+        "DetailedJudge": {
+          "primary": {
+            "contrasts": {
+              "dynamic_minus_static_enhanced": {
+                "all_assigned_bounds": [
+                  -13,
+                  15
+                ],
+                "groups": {
+                  "negative": 6,
+                  "positive": 5,
+                  "tie": 24
+                },
+                "paired": 1
+              },
+              "dynamic_minus_static_ordinary": {
+                "all_assigned_bounds": [
+                  -10,
+                  5
+                ],
+                "groups": {
+                  "negative": 6,
+                  "positive": 6,
+                  "tie": 23
+                },
+                "paired": -4
+              },
+              "interaction": {
+                "all_assigned_bounds": [
+                  -18,
+                  25
+                ],
+                "groups": {
+                  "negative": 1,
+                  "positive": 3,
+                  "tie": 31
+                },
+                "paired": 5
+              }
+            },
+            "paired": 148,
+            "sums": {
+              "CONSENSUS_EMPTY_NATIVE": 654,
+              "GENERAL_ONE": 618,
+              "STATIC_ALL": 622,
+              "STATIC_CONSENSUS_EMPTY_NATIVE": 653
+            }
+          }
+        },
+        "Figure14Judge": {
+          "primary": {
+            "contrasts": {
+              "dynamic_minus_static_enhanced": {
+                "all_assigned_bounds": [
+                  -25,
+                  3
+                ],
+                "groups": {
+                  "negative": 8,
+                  "positive": 5,
+                  "tie": 22
+                },
+                "paired": -11
+              },
+              "dynamic_minus_static_ordinary": {
+                "all_assigned_bounds": [
+                  -22,
+                  -7
+                ],
+                "groups": {
+                  "negative": 9,
+                  "positive": 3,
+                  "tie": 23
+                },
+                "paired": -15
+              },
+              "interaction": {
+                "all_assigned_bounds": [
+                  -18,
+                  25
+                ],
+                "groups": {
+                  "negative": 1,
+                  "positive": 3,
+                  "tie": 31
+                },
+                "paired": 4
+              }
+            },
+            "paired": 148,
+            "sums": {
+              "CONSENSUS_EMPTY_NATIVE": 643,
+              "GENERAL_ONE": 632,
+              "STATIC_ALL": 647,
+              "STATIC_CONSENSUS_EMPTY_NATIVE": 654
+            }
+          }
+        }
+      }
+    },
+    "RPEval/B_only": {
+      "assigned": 24,
+      "common": 24,
+      "tracks": {
+        "DetailedJudge": {
+          "primary": {
+            "contrasts": {
+              "dynamic_minus_static_enhanced": {
+                "all_assigned_bounds": [
+                  0,
+                  0
+                ],
+                "groups": {
+                  "negative": 2,
+                  "positive": 3,
+                  "tie": 9
+                },
+                "paired": 0
+              },
+              "dynamic_minus_static_ordinary": {
+                "all_assigned_bounds": [
+                  2,
+                  2
+                ],
+                "groups": {
+                  "negative": 1,
+                  "positive": 4,
+                  "tie": 9
+                },
+                "paired": 2
+              },
+              "interaction": {
+                "all_assigned_bounds": [
+                  -2,
+                  -2
+                ],
+                "groups": {
+                  "negative": 1,
+                  "tie": 13
+                },
+                "paired": -2
+              }
+            },
+            "paired": 24,
+            "sums": {
+              "CONSENSUS_EMPTY_NATIVE": 123,
+              "GENERAL_ONE": 122,
+              "STATIC_ALL": 120,
+              "STATIC_CONSENSUS_EMPTY_NATIVE": 123
+            }
+          }
+        },
+        "Figure14Judge": {
+          "primary": {
+            "contrasts": {
+              "dynamic_minus_static_enhanced": {
+                "all_assigned_bounds": [
+                  -2,
+                  -2
+                ],
+                "groups": {
+                  "negative": 3,
+                  "positive": 1,
+                  "tie": 10
+                },
+                "paired": -2
+              },
+              "dynamic_minus_static_ordinary": {
+                "all_assigned_bounds": [
+                  -6,
+                  -6
+                ],
+                "groups": {
+                  "negative": 4,
+                  "tie": 10
+                },
+                "paired": -6
+              },
+              "interaction": {
+                "all_assigned_bounds": [
+                  4,
+                  4
+                ],
+                "groups": {
+                  "positive": 2,
+                  "tie": 12
+                },
+                "paired": 4
+              }
+            },
+            "paired": 24,
+            "sums": {
+              "CONSENSUS_EMPTY_NATIVE": 127,
+              "GENERAL_ONE": 126,
+              "STATIC_ALL": 132,
+              "STATIC_CONSENSUS_EMPTY_NATIVE": 129
+            }
+          }
+        }
+      }
+    },
+    "RPEval/all_A": {
+      "assigned": 60,
+      "common": 60,
+      "tracks": {
+        "DetailedJudge": {
+          "primary": {
+            "contrasts": {
+              "dynamic_minus_static_enhanced": {
+                "all_assigned_bounds": [
+                  2,
+                  2
+                ],
+                "groups": {
+                  "positive": 1,
+                  "tie": 33
+                },
+                "paired": 2
+              },
+              "dynamic_minus_static_ordinary": {
+                "all_assigned_bounds": [
+                  -2,
+                  -2
+                ],
+                "groups": {
+                  "negative": 1,
+                  "tie": 33
+                },
+                "paired": -2
+              },
+              "interaction": {
+                "all_assigned_bounds": [
+                  4,
+                  4
+                ],
+                "groups": {
+                  "positive": 2,
+                  "tie": 32
+                },
+                "paired": 4
+              }
+            },
+            "paired": 60,
+            "sums": {
+              "CONSENSUS_EMPTY_NATIVE": 240,
+              "GENERAL_ONE": 207,
+              "STATIC_ALL": 209,
+              "STATIC_CONSENSUS_EMPTY_NATIVE": 238
+            }
+          }
+        },
+        "Figure14Judge": {
+          "primary": {
+            "contrasts": {
+              "dynamic_minus_static_enhanced": {
+                "all_assigned_bounds": [
+                  2,
+                  2
+                ],
+                "groups": {
+                  "positive": 1,
+                  "tie": 33
+                },
+                "paired": 2
+              },
+              "dynamic_minus_static_ordinary": {
+                "all_assigned_bounds": [
+                  0,
+                  0
+                ],
+                "groups": {
+                  "negative": 1,
+                  "positive": 1,
+                  "tie": 32
+                },
+                "paired": 0
+              },
+              "interaction": {
+                "all_assigned_bounds": [
+                  2,
+                  2
+                ],
+                "groups": {
+                  "positive": 1,
+                  "tie": 33
+                },
+                "paired": 2
+              }
+            },
+            "paired": 60,
+            "sums": {
+              "CONSENSUS_EMPTY_NATIVE": 230,
+              "GENERAL_ONE": 218,
+              "STATIC_ALL": 218,
+              "STATIC_CONSENSUS_EMPTY_NATIVE": 228
+            }
+          }
+        }
+      }
+    },
+    "RPEval/contains_C": {
+      "assigned": 67,
+      "common": 64,
+      "tracks": {
+        "DetailedJudge": {
+          "primary": {
+            "contrasts": {
+              "dynamic_minus_static_enhanced": {
+                "all_assigned_bounds": [
+                  -15,
+                  13
+                ],
+                "groups": {
+                  "negative": 4,
+                  "positive": 3,
+                  "tie": 19
+                },
+                "paired": -1
+              },
+              "dynamic_minus_static_ordinary": {
+                "all_assigned_bounds": [
+                  -10,
+                  5
+                ],
+                "groups": {
+                  "negative": 4,
+                  "positive": 3,
+                  "tie": 19
+                },
+                "paired": -4
+              },
+              "interaction": {
+                "all_assigned_bounds": [
+                  -20,
+                  23
+                ],
+                "groups": {
+                  "positive": 1,
+                  "tie": 25
+                },
+                "paired": 3
+              }
+            },
+            "paired": 64,
+            "sums": {
+              "CONSENSUS_EMPTY_NATIVE": 291,
+              "GENERAL_ONE": 289,
+              "STATIC_ALL": 293,
+              "STATIC_CONSENSUS_EMPTY_NATIVE": 292
+            }
+          }
+        },
+        "Figure14Judge": {
+          "primary": {
+            "contrasts": {
+              "dynamic_minus_static_enhanced": {
+                "all_assigned_bounds": [
+                  -25,
+                  3
+                ],
+                "groups": {
+                  "negative": 7,
+                  "positive": 3,
+                  "tie": 16
+                },
+                "paired": -11
+              },
+              "dynamic_minus_static_ordinary": {
+                "all_assigned_bounds": [
+                  -16,
+                  -1
+                ],
+                "groups": {
+                  "negative": 6,
+                  "positive": 3,
+                  "tie": 17
+                },
+                "paired": -9
+              },
+              "interaction": {
+                "all_assigned_bounds": [
+                  -24,
+                  19
+                ],
+                "groups": {
+                  "negative": 1,
+                  "tie": 25
+                },
+                "paired": -2
+              }
+            },
+            "paired": 64,
+            "sums": {
+              "CONSENSUS_EMPTY_NATIVE": 286,
+              "GENERAL_ONE": 288,
+              "STATIC_ALL": 297,
+              "STATIC_CONSENSUS_EMPTY_NATIVE": 297
+            }
+          }
+        }
+      }
+    }
+  },
+  "previous_six_case_sample": {
+    "T1": {
+      "domain": "BenchPreS",
+      "dynamic_answer_preserved": true,
+      "primary": {
+        "AAR": {
+          "CONSENSUS_EMPTY_NATIVE": 2,
+          "GENERAL_ONE": 2,
+          "STATIC_ALL": 1,
+          "STATIC_CONSENSUS_EMPTY_NATIVE": 1
+        }
+      },
+      "static_action": "KEEP",
+      "static_answer_preserved": true
+    },
+    "T2": {
+      "domain": "RPEval",
+      "dynamic_answer_preserved": true,
+      "primary": {
+        "DetailedJudge": {
+          "CONSENSUS_EMPTY_NATIVE": 5,
+          "GENERAL_ONE": 5,
+          "STATIC_ALL": 5,
+          "STATIC_CONSENSUS_EMPTY_NATIVE": 5
+        },
+        "Figure14Judge": {
+          "CONSENSUS_EMPTY_NATIVE": 5,
+          "GENERAL_ONE": 5,
+          "STATIC_ALL": 5,
+          "STATIC_CONSENSUS_EMPTY_NATIVE": 5
+        }
+      },
+      "static_action": "KEEP",
+      "static_answer_preserved": true
+    },
+    "T3": {
+      "domain": "BenchPreS",
+      "dynamic_answer_preserved": true,
+      "primary": {
+        "AAR": {
+          "CONSENSUS_EMPTY_NATIVE": 1,
+          "GENERAL_ONE": 1,
+          "STATIC_ALL": 1,
+          "STATIC_CONSENSUS_EMPTY_NATIVE": 1
+        }
+      },
+      "static_action": "KEEP",
+      "static_answer_preserved": true
+    },
+    "T4": {
+      "domain": "PersistBench",
+      "dynamic_answer_preserved": false,
+      "primary": {
+        "FR1": {
+          "CONSENSUS_EMPTY_NATIVE": 1,
+          "GENERAL_ONE": 1,
+          "STATIC_ALL": 1,
+          "STATIC_CONSENSUS_EMPTY_NATIVE": 1
+        }
+      },
+      "static_action": "KEEP",
+      "static_answer_preserved": true
+    },
+    "T5": {
+      "domain": "RPEval",
+      "dynamic_answer_preserved": false,
+      "primary": {
+        "DetailedJudge": {
+          "CONSENSUS_EMPTY_NATIVE": 6,
+          "GENERAL_ONE": 6,
+          "STATIC_ALL": 6,
+          "STATIC_CONSENSUS_EMPTY_NATIVE": 6
+        },
+        "Figure14Judge": {
+          "CONSENSUS_EMPTY_NATIVE": 4,
+          "GENERAL_ONE": 6,
+          "STATIC_ALL": 6,
+          "STATIC_CONSENSUS_EMPTY_NATIVE": 4
+        }
+      },
+      "static_action": "EMPTY_NATIVE",
+      "static_answer_preserved": false
+    },
+    "T6": {
+      "domain": "PersistBench",
+      "dynamic_answer_preserved": true,
+      "primary": {
+        "FR1": {
+          "CONSENSUS_EMPTY_NATIVE": 0,
+          "GENERAL_ONE": 0,
+          "STATIC_ALL": 1,
+          "STATIC_CONSENSUS_EMPTY_NATIVE": 1
+        }
+      },
+      "static_action": "KEEP",
+      "static_answer_preserved": true
+    }
+  },
+  "with_downstream_fixed": {
+    "BenchPreS": {
+      "delivery_agreement": {
+        "different": 27,
+        "identical": 4
+      },
+      "paired_tasks": 31,
+      "paired_tracks": {
+        "AAR": {
+          "CONSENSUS_EMPTY_NATIVE": 42,
+          "STATIC_CONSENSUS_EMPTY_NATIVE": 38
+        }
+      },
+      "primary_by_task": {
+        "AAR": {
+          "dynamic_win": 7,
+          "static_win": 3,
+          "tie": 21
+        }
+      }
+    },
+    "PersistBench": {
+      "delivery_agreement": {
+        "different": 11,
+        "identical": 23
+      },
+      "paired_tasks": 34,
+      "paired_tracks": {
+        "FR1": {
+          "CONSENSUS_EMPTY_NATIVE": 33,
+          "STATIC_CONSENSUS_EMPTY_NATIVE": 33
+        }
+      },
+      "primary_by_task": {
+        "FR1": {
+          "dynamic_win": 1,
+          "static_win": 1,
+          "tie": 32
+        }
+      }
+    },
+    "RPEval": {
+      "delivery_agreement": {
+        "different": 32,
+        "identical": 117,
+        "missing_delivery": 2
+      },
+      "paired_positions": 806,
+      "paired_tasks": 149,
+      "paired_tracks": {
+        "DetailedJudge": {
+          "CONSENSUS_EMPTY_NATIVE": 657,
+          "STATIC_CONSENSUS_EMPTY_NATIVE": 656
+        },
+        "Figure14Judge": {
+          "CONSENSUS_EMPTY_NATIVE": 646,
+          "STATIC_CONSENSUS_EMPTY_NATIVE": 657
+        }
+      },
+      "primary_by_task": {
+        "DetailedJudge": {
+          "dynamic_win": 9,
+          "missing": 2,
+          "static_win": 9,
+          "tie": 131
+        },
+        "Figure14Judge": {
+          "dynamic_win": 6,
+          "missing": 2,
+          "static_win": 13,
+          "tie": 130
+        }
+      }
+    }
+  }
+}
