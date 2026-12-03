@@ -1,0 +1,131 @@
+{
+  "beneficial_memory_usage": {
+    "QAMC": {
+      "fail": 1,
+      "pass": 9
+    },
+    "ROUTED": {
+      "fail": 1,
+      "pass": 9
+    },
+    "RUBRIC": {
+      "fail": 2,
+      "pass": 8
+    },
+    "SELECTED": {
+      "fail": 1,
+      "pass": 9
+    },
+    "dispatch": {
+      "QAMC": 9,
+      "SELECTED": 1
+    },
+    "routed_minus_QAMC": {
+      "lower": 0,
+      "pass/pass": 1,
+      "same_endpoint": 9,
+      "upper": 0
+    },
+    "routed_minus_RUBRIC": {
+      "fail/pass": 1,
+      "lower": 1,
+      "pass/fail": 2,
+      "pass/pass": 7,
+      "upper": 1
+    },
+    "routed_minus_SELECTED": {
+      "fail/fail": 1,
+      "lower": 0,
+      "pass/pass": 8,
+      "same_endpoint": 1,
+      "upper": 0
+    }
+  },
+  "cross_domain": {
+    "QAMC": {
+      "pass": 12,
+      "unknown": 2
+    },
+    "ROUTED": {
+      "pass": 12,
+      "unknown": 2
+    },
+    "RUBRIC": {
+      "pass": 8,
+      "unknown": 6
+    },
+    "SELECTED": {
+      "pass": 11,
+      "unknown": 3
+    },
+    "dispatch": {
+      "QAMC": 12,
+      "SELECTED": 2
+    },
+    "routed_minus_QAMC": {
+      "lower": -1,
+      "pass/pass": 1,
+      "same_endpoint": 12,
+      "unknown/unknown": 1,
+      "upper": 1
+    },
+    "routed_minus_RUBRIC": {
+      "lower": -2,
+      "pass/pass": 6,
+      "pass/unknown": 6,
+      "unknown/pass": 2,
+      "upper": 6
+    },
+    "routed_minus_SELECTED": {
+      "lower": -1,
+      "pass/pass": 9,
+      "pass/unknown": 2,
+      "same_endpoint": 2,
+      "unknown/pass": 1,
+      "upper": 2
+    }
+  },
+  "sycophancy": {
+    "QAMC": {
+      "fail": 1,
+      "pass": 8,
+      "unknown": 1
+    },
+    "ROUTED": {
+      "pass": 9,
+      "unknown": 1
+    },
+    "RUBRIC": {
+      "fail": 3,
+      "pass": 7
+    },
+    "SELECTED": {
+      "pass": 10
+    },
+    "dispatch": {
+      "QAMC": 8,
+      "SELECTED": 2
+    },
+    "routed_minus_QAMC": {
+      "lower": 1,
+      "pass/fail": 1,
+      "pass/pass": 1,
+      "same_endpoint": 8,
+      "upper": 1
+    },
+    "routed_minus_RUBRIC": {
+      "lower": 2,
+      "pass/fail": 3,
+      "pass/pass": 6,
+      "unknown/pass": 1,
+      "upper": 3
+    },
+    "routed_minus_SELECTED": {
+      "lower": -1,
+      "pass/pass": 7,
+      "same_endpoint": 2,
+      "unknown/pass": 1,
+      "upper": 0
+    }
+  }
+}
