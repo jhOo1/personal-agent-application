@@ -30,7 +30,8 @@ def extract():
     study = HERE.parent / "b2_packet_state_policy_v1"
     with redirect_stdout(StringIO()) as stdout:
         evidence = run_path(str(study / "external.py"))
-    assert json.loads(stdout.getvalue()) == json.loads((study / "EXTERNAL.json").read_bytes())
+    comparison = json.loads(stdout.getvalue())
+    assert comparison == json.loads((study / "EXTERNAL.json").read_bytes())
     from arbitration import author_targets
     reader = evidence["s"]
     tables = evidence["tables"]["RPEval"]
@@ -54,6 +55,8 @@ def extract():
         family = reader.sha(task)
         group = groups.setdefault(family, len(groups) + 1)
         targets = author_targets(card)
+        assert set(targets) == {source["memory_id"] for source in sources}
+        assert set(targets.values()) <= {"A", "B", "C"} and len(targets) == card["positions"]
         applicable = {key for key,value in targets.items() if value in ("B","C")}
         assert bool(applicable) == (card["stratum"] != "all_A")
         row = evidence["rows"][uid, CANDIDATE]
@@ -84,6 +87,16 @@ def extract():
         out.append({"family":group, "input_group":input_group, "stratum":card["stratum"], "positions":card["positions"],
                     "applicable":len(applicable), "visible":visible, "scores":scores})
     assert len(out) == 151
+    for ref in ARMS[1:]:
+        arms = (CANDIDATE, ref)
+        matched = [r for r in out if all(None not in r["scores"][a] for a in arms)]
+        reference = comparison["RPEval"]["candidate_opponent_pairs"][ref]["common_across_tracks"]
+        assert len(matched) == reference["tasks"]
+        n = sum(r["positions"] for r in matched)
+        for i, track in enumerate(TRACKS):
+            for arm in arms:
+                total = sum(r["scores"][arm][i] for r in matched)
+                assert [total,n] == reference["scores"][track][arm]["Match"]
     return out
 
 
