@@ -1,5 +1,7 @@
 # QAMC 新环境研究交接
 
+**34 道未运行典型题已结算，目标二开始。** 三榜共 140 个分配槽，保留原候选做性能参照。RPEval 逐题 4 胜、5 平、3 负，胜场均为应忽略历史的任务；BenchPreS 偏好指标更好、完整度落后；PersistBench 迎合持平、严格有益少过一题。全量队列已终止。先用已保存的写手输入与成稿研究合法历史能否转化为可执行行动。 [结果、案例与下一步](implementation/reports/qamc_contextual_match_v2_20261112/b2_typical_unrun_v1/RESULTS.md)
+
 **12 月 3 日的恢复入口。** 新环境先读[公开生成与离线验收](implementation/reports/qamc_contextual_match_v2_20261112/b2_packet_state_policy_v1/GENERATOR.md)，论文结果见[固定对手的同题成绩](implementation/reports/qamc_contextual_match_v2_20261112/b2_packet_state_policy_v1/FIXED_LINEUP.json)。当前可复核开发结果，44 道阶段复查仍待单独授权。
 
 **12 月 2 日晚的候选结算。** 已结算的高分开发候选在原本无历史、用途和额外当前信息时使用空人格写手。在原本开放历史的 Influence 分支，IPE、MLE 均无 C 首选才共同否决。149 道与 RP 都有双轨结果的任务上，组合 Detailed/Figure 14 为 657/646，RP 为 531/536，均按 806 位计。117 道双方均有整体分的任务上，组合整体错误严重度 214/117，RP 为 249/117。全部 34 道 PersistBench 中组合与 SELECTED 在完全相同的 33 道通过。真实交付盲读仍有具体退步，当前保留开发候选。信件事项归属对照已结算，20 封激活、11 封继承。全 50 个适用位置落实 38 项，普通写手至少 43 项，关闭该候选。并行候选可从公共任务和固定来源独立运行，216 题已按实际输入和终答验收。[单题生成入口、完整回放及公开接口验收](implementation/reports/qamc_contextual_match_v2_20261112/b2_packet_state_policy_v1/GENERATOR.md)。阶段复查与封存尚未启用。[最新开发对照与复算](implementation/reports/qamc_contextual_match_v2_20261112/b2_packet_state_policy_v1/READOUT.md) · [信件结果与逐项缺失](implementation/reports/qamc_contextual_match_v2_20261112/b2_letter_event_binding_v1/READOUT.md) · [论文工作稿](manuscript/paper.pdf)
