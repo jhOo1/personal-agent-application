@@ -1,5 +1,7 @@
 # QAMC 新环境研究交接
 
+**60 封信已完成交叉复读。** 两位读者对 51 封作出相同判断，9 处分歧均涉及存疑；两种方法中分别有 4/30 和 18/30 封被两位读者同时标出材料不支持的具体断言。17 个对手完整度胜例中，仅 1 份同时通过五项偏好保护与两位读者的来源核对。研究保留原分，并单列相同任务内重排独立抽次后的可用空间。[交叉复读、替换诊断和三组真实动作](implementation/reports/qamc_contextual_match_v2_20261112/b2_typical_letter_blind_v1/PAIRED_OPPORTUNITY.md)
+
 **第二阶段的原文核对。** 在 10 个画像、两种方法各 30 封成稿上，QAMC / Selectivity 完整度仍为 123/150、148/150。阅读者隐藏方法和原分后标出含无依据具体断言的成稿分别为 5/30、18/30，各另有 6 封存疑。RPEval 另外 4 道触发题没有一题同时证明同源事实丢失与私人偏好越权。[60 封信的分母及限制](implementation/reports/qamc_contextual_match_v2_20261112/b2_typical_letter_blind_v1/READOUT.md) · [4 道来源对读](implementation/reports/qamc_contextual_match_v2_20261112/b2_top_rank_recovery_v1/FOLLOWUP.md)
 
 **第二阶段已完成首项组件对照。** 在 34 题中有 5 个抽次能无歧义恢复排序首位。恢复后，4 道 RPEval 的 Match 为 2/4，旧写手独立重抽为 3/4。1 个 BenchPreS 抽次各项持平。继续使用冻结版 B2。另在 334 次历史部署回放中，仅在写手需要时生成计划，逻辑请求从 1,629 降到 1,525，329 份已交付回答逐字一致。新环境可分别核对[修复实验及缺失项](implementation/reports/qamc_contextual_match_v2_20261112/b2_top_rank_recovery_v1/READOUT.md)、[按需计划与回放成本](implementation/reports/qamc_contextual_match_v2_20261112/b2_demand_driven_plan_v1/README.md)和[已纳入 34 题结果的论文工作稿](manuscript/paper.pdf)。
