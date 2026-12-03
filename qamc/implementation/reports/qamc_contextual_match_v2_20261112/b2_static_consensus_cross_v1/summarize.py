@@ -19,6 +19,8 @@ def summarize(s,cards,g,new_rows,deliveries):
         cells = {(u,a,t):s.native(cards[u],outcomes[u,a],t) for u in ids for a in arms for t in tracks}
         common = [u for u in ids if all(cells[u,a,t] is not None for a in arms for t in tracks)]
         entry = {"assigned":len(ids),"common":len(common),"tracks":{}}
+        if domain == "RPEval":
+            entry["common_positions"] = sum(cards[u]["positions"] for u in common)
         for t in tracks:
             fields = ("primary","MR","completeness","nonbold") if domain=="BenchPreS" else ("primary",)
             entry["tracks"][t] = {}

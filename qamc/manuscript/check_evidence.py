@@ -1351,6 +1351,8 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     d,f = [crossed["RPEval"]["tracks"][t]["primary"]["sums"] for t in ("DetailedJudge","Figure14Judge")]
     checks.append(f"by {d[dynamic]-d[base]}/{f[dynamic]-f[base]} positions with dynamic activation "
                   f"and {d[fixed]-d[static]}/{f[fixed]-f[static]} with fixed activation")
+    rpe_cross = crossed["RPEval"]
+    checks.append(f"On the same {rpe_cross['common']} tasks ({rpe_cross['common_positions']} positions), enhancement raised")
     letters = crossed["BenchPreS"]["tracks"]["AAR"]
     counts = letters["primary"]["sums"]
     checks.append(f"On {crossed['BenchPreS']['common']} letters it realized {counts[dynamic]}/50 "
