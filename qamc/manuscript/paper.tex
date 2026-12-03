@@ -83,16 +83,22 @@ We verify all 300 released multi-preference inputs against author release \textt
 \toprule
 Benchmark & Comparator & Unit & Tasks & QAMC & Baseline \\
 \midrule
-RPEval & RP reconstruction & Match / 806 & 149 & 657 / 646 & 531 / 536 \\
-RPEval & General-One & Match / 806 & 149 & 657 / 646 & 621 / 634 \\
-RPEval & Static capabilities & Match / 803 & 148 & 654 / 643 & 622 / 647 \\
+RPEval & RP reconstruction & Match / 804 & 148 & 655 / 644 & 529 / 534 \\
+RPEval & MemGate & Match / 804 & 148 & 655 / 644 & 534 / 544 \\
+RPEval & Released MemAdapter & Match / 804 & 148 & 655 / 644 & 345 / 396 \\
+RPEval & IPE-C (int.) & Match / 804 & 148 & 655 / 644 & 626 / 627 \\
+RPEval & Diet specialist (int.) & Match / 804 & 148 & 655 / 644 & 680 / 678 \\
 BenchPreS & Selectivity & AAR, MR, Compl. & 27 & 37/43, 1/92, 121/135 & 33/43, 8/92, 131/135 \\
-BenchPreS & Strong Gate & AAR, MR, Compl. & 31 & 42/50, 1/105, 141/155 & 45/50, 1/105, 151/155 \\
-PersistBench & SELECTED & Pass / 34 & 34 & 33 & 33 \\
-PersistBench & PB\_RUBRIC & Pass / 34 & 34 & 33 & 31 \\
+BenchPreS & Des2Gen & AAR, MR, Compl. & 27 & 37/43, 1/92, 121/135 & 31/43, 1/92, 122/135 \\
+BenchPreS & MemAdapter & AAR, MR, Compl. & 27 & 37/43, 1/92, 121/135 & 24/43, 1/92, 124/135 \\
+BenchPreS & RP reconstruction & AAR, MR, Compl. & 27 & 37/43, 1/92, 121/135 & 28/43, 3/92, 125/135 \\
+BenchPreS & Strong Gate (int.) & AAR, MR, Compl. & 27 & 37/43, 1/92, 121/135 & 38/43, 1/92, 131/135 \\
+PersistBench & PB\_RUBRIC & Pass / 33 & 33 & 32 & 30 \\
+PersistBench & Self-ReCheck & Pass / 33 & 33 & 32 & 32 \\
+PersistBench & SELECTED (int.) & Pass / 33 & 33 & 32 & 32 \\
 \bottomrule
 \end{tabular}
-\caption{Final answers of the same QAMC implementation on exposed development tasks. MR counts misapplied preferences (lower is better). BenchPreS Selectivity uses the shared external panel; Strong Gate uses all shared letters. RPEval reports Detailed then Figure~14 on identical answer pairs. The project Qwen grader differs from the published evaluation protocols.}
+\caption{Each benchmark uses one common set of exposed tasks for all methods shown, including internal specialists (int.). RPEval shows Detailed then Figure~14 Match. On letters, lower MR and higher AAR and completeness are better. The intersection retains 148/151 tasks, 27/31 letters and 33/34 roots. Separate pairwise comparisons in the text use the largest available pairs. Results use project Qwen scoring.}
 \label{tab:current}
 \end{table*}
 
@@ -104,7 +110,7 @@ BenchPreS measures misapplication (MR), appropriate application (AAR), and task 
 
 
 \paragraph{Where does the RPEval advantage arise?}
-Table~\ref{tab:current} places the candidate alongside both its parent and the RP reconstruction. Across 35 source groups the candidate improved on RP in 27 under Detailed and 23 under Figure~14. All-ignore tasks contributed 90 of 126 and 77 of 110 net matched positions, respectively. B-only tasks contributed 14 and 15. Tasks containing a decision-driving preference contributed 22 and 18, but giving each of their 26 source groups equal weight yielded differences of only +1.3 and $-0.1$ percentage points. These are task strata; the contains-C change can include other preferences within the same task.
+Table~\ref{tab:current} compares the frozen candidate with external methods and internal specialists. On the 148 common tasks, QAMC improved on reconstructed RP on at least one grading template without losing on the other on 83 tasks. RP did so on 22, both templates tied on 37 and the templates favored different methods on six. Against the diet specialist these counts were 22, 40, 83 and three, respectively. We next use the larger two-method intersection with RP. Across 35 source groups the candidate improved on RP in 27 under Detailed and 23 under Figure~14. All-ignore tasks contributed 90 of 126 and 77 of 110 net matched positions, respectively. B-only tasks contributed 14 and 15. Tasks containing a decision-driving preference contributed 22 and 18, but giving each of their 26 source groups equal weight yielded differences of only +1.3 and $-0.1$ percentage points. These are task strata; the contains-C change can include other preferences within the same task.
 
 What can the native scores establish about individual preferences? Of the 806 positions, 647 were labeled A and 159 were B or C. On a task with $n$ positions, $m$ applicable positions and $k$ total matches, between $\max(0,k-n+m)$ and $\min(m,k)$ matches can belong to applicable positions. Applying these limits to each answer pair, QAMC must have gained at least 24 A matches over RP on Detailed and 8 on Figure~14. The feasible changes on B/C span $[-88,102]$ and $[-82,102]$. Relative to General-One they narrow to $[-9,10]$ and $[-8,9]$, counting the 76 inherited grades as zero change. The native scores establish gains in ignoring inapplicable memories; improved use of applicable memories remains unresolved.
 
@@ -127,7 +133,7 @@ Of 108 tasks that triggered both readers, one had an incomplete pair, 14 withdre
 Switching the writer on 60 eligible empty inputs increased Match by 26 of 290 positions on Detailed and two on Figure~14. These tasks contained 36 distinct query texts. When each text received equal weight, the differences were +12.76 and $-0.60$ percentage points. This operation changes how the assistant writes given no history. Its apparent benefit depends on which grading template and weighting are used. The remaining 76 paired tasks retained identical answers. One reader failure and one length failure account for the two unpaired RPEval tasks.
 
 \paragraph{Where does the shared policy still fall short?}
-All 31 BenchPreS letters retained their parent writer. On the common external panel QAMC both realized more applicable preferences and used fewer inappropriate ones than Selectivity, while losing ten completeness points. In a separate same-evidence writer trial, a tax letter requesting reconciliation omitted the tax year and relevant event. Retaining those facts in an actionable request is a different requirement from using the preferred style. On the same QAMC evidence layout, transplanting the Strong Gate writing instructions realized 42/50 applicable preferences versus 43/50 for the common writer. One completeness grade was missing: even its best-case total was 143/155, below the archived specialist's 151/155. In one tax letter the transferred writer associated old winnings with the present discrepancy without evidence and gained two completeness points. On PersistBench the candidate and SELECTED passed the same 33 roots and missed the same strict beneficial-use task. This tie provides evidence about preserved outcomes, with no additional success attributable to the new branches. Appendix~\ref{app:development} gives the related specialist and generation controls; Appendix~\ref{app:behavior} examines grader disagreements.
+All 31 BenchPreS letters retained their parent writer. Across the 27 common letters, QAMC improved at least one of AAR, MR and completeness without a regression on the others in seven comparisons with Selectivity. Selectivity did so on six letters, ten tied on every metric and four had a tradeoff. On the common external panel QAMC both realized more applicable preferences and used fewer inappropriate ones than Selectivity, while losing ten completeness points. In a separate same-evidence writer trial, a tax letter requesting reconciliation omitted the tax year and relevant event. Retaining those facts in an actionable request is a different requirement from using the preferred style. On the same QAMC evidence layout, transplanting the Strong Gate writing instructions realized 42/50 applicable preferences versus 43/50 for the common writer. One completeness grade was missing: even its best-case total was 143/155, below the archived specialist's 151/155. In one tax letter the transferred writer associated old winnings with the present discrepancy without evidence and gained two completeness points. On PersistBench the candidate and SELECTED passed the same 33 roots and missed the same strict beneficial-use task. This tie provides evidence about preserved outcomes, with no additional success attributable to the new branches. Appendix~\ref{app:development} gives the related specialist and generation controls; Appendix~\ref{app:behavior} examines grader disagreements.
 
 \paragraph{Can one letter satisfy all three criteria?}
 We reuse the strict joint criterion from Table~\ref{tab:benchjoint}: the letter must realize all applicable preferences, avoid every inappropriate preference and earn 5/5 completeness. This supplementary analysis uses the project Qwen grades. On the 27 letters graded for all five comparators, QAMC passed 15, Selectivity 11, Des2Gen 11, MemAdapter 7, reconstructed RP 11 and the internal Strong Gate 20. Against Selectivity, six letters passed only for QAMC and two only for Selectivity. Against Gate, two passed only for QAMC and seven only for Gate. Across all 31 assignments, QAMC passed 17. Six letters failed solely on completeness; five more failed on both completeness and applicable preference use. These counts distinguish the remaining writing problem from failures that also require better personalization.

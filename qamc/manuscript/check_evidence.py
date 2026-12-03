@@ -1269,13 +1269,13 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
             100 * sensitivity["Figure14Judge"]["equal_query_mean_delta_proportion"]),
     ])
     main_rows = list(latex_rows(paper, "current"))
-    methods = ("RPR_PAPER_FULL", "GENERAL_ONE", "STATIC_ALL", "PAPER_SELECTIVITY",
-               "STRONG_GATE", "SELECTED", "RUBRIC")
+    fixed = json.loads((root / "b2_packet_state_policy_v1/FIXED_LINEUP.json").read_text())
+    methods = ("RPR_PAPER_FULL", "MEMGATE", "RELEASED_MEMADAPTER", "NATIVE", "DIET_COUNT",
+               "PAPER_SELECTIVITY", "DES2GEN_FULL", "MEMADAPTER_FULL", "RPR_PAPER_FULL", "STRONG_GATE",
+               "RUBRIC", "SELF_RECHECK", "SELECTED")
     require(len(main_rows), len(methods), "main comparison row count")
     for row, method in zip(main_rows, methods):
-        domain = external[row[0]]
-        panel = (domain["common_across_tracks"] if method == "PAPER_SELECTIVITY" else
-                 domain["candidate_opponent_pairs"][method]["common_across_tracks"])
+        panel = fixed[row[0]]["common"]
         require(int(row[3]), panel["tasks"], "paired tasks " + method)
         for arm, display in zip((candidate, method), row[4:]):
             scores = panel["scores"]

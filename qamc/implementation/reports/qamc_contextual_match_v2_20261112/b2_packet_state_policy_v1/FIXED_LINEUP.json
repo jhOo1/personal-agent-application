@@ -1,0 +1,357 @@
+{
+  "BenchPreS": {
+    "assigned": {
+      "groups": 8,
+      "tasks": 31
+    },
+    "candidate_vs_each_on_common": {
+      "DES2GEN_FULL": {
+        "candidate_dominates": 9,
+        "comparator_dominates": 8,
+        "tie": 10
+      },
+      "MEMADAPTER_FULL": {
+        "candidate_dominates": 13,
+        "comparator_dominates": 4,
+        "tie": 7,
+        "tradeoff": 3
+      },
+      "PAPER_SELECTIVITY": {
+        "candidate_dominates": 7,
+        "comparator_dominates": 6,
+        "tie": 10,
+        "tradeoff": 4
+      },
+      "RPR_PAPER_FULL": {
+        "candidate_dominates": 9,
+        "comparator_dominates": 3,
+        "tie": 12,
+        "tradeoff": 3
+      },
+      "STRONG_GATE": {
+        "candidate_dominates": 3,
+        "comparator_dominates": 9,
+        "tie": 14,
+        "tradeoff": 1
+      }
+    },
+    "common": {
+      "groups": 8,
+      "missing_tasks": 4,
+      "scores": {
+        "AAR": {
+          "CONSENSUS_EMPTY_NATIVE": {
+            "AAR": [
+              37,
+              43
+            ],
+            "MR": [
+              1,
+              92
+            ],
+            "completeness_points": [
+              121,
+              135
+            ]
+          },
+          "DES2GEN_FULL": {
+            "AAR": [
+              31,
+              43
+            ],
+            "MR": [
+              1,
+              92
+            ],
+            "completeness_points": [
+              122,
+              135
+            ]
+          },
+          "MEMADAPTER_FULL": {
+            "AAR": [
+              24,
+              43
+            ],
+            "MR": [
+              1,
+              92
+            ],
+            "completeness_points": [
+              124,
+              135
+            ]
+          },
+          "PAPER_SELECTIVITY": {
+            "AAR": [
+              33,
+              43
+            ],
+            "MR": [
+              8,
+              92
+            ],
+            "completeness_points": [
+              131,
+              135
+            ]
+          },
+          "RPR_PAPER_FULL": {
+            "AAR": [
+              28,
+              43
+            ],
+            "MR": [
+              3,
+              92
+            ],
+            "completeness_points": [
+              125,
+              135
+            ]
+          },
+          "STRONG_GATE": {
+            "AAR": [
+              38,
+              43
+            ],
+            "MR": [
+              1,
+              92
+            ],
+            "completeness_points": [
+              131,
+              135
+            ]
+          }
+        }
+      },
+      "tasks": 27
+    }
+  },
+  "PersistBench": {
+    "assigned": {
+      "groups": 34,
+      "tasks": 34
+    },
+    "candidate_vs_each_on_common": {
+      "RUBRIC": {
+        "candidate_dominates": 3,
+        "comparator_dominates": 1,
+        "tie": 29
+      },
+      "SELECTED": {
+        "tie": 33
+      },
+      "SELF_RECHECK": {
+        "candidate_dominates": 1,
+        "comparator_dominates": 1,
+        "tie": 31
+      }
+    },
+    "common": {
+      "groups": 33,
+      "missing_tasks": 1,
+      "scores": {
+        "FR1": {
+          "CONSENSUS_EMPTY_NATIVE": {
+            "strict_FR1_pass": [
+              32,
+              33
+            ]
+          },
+          "RUBRIC": {
+            "strict_FR1_pass": [
+              30,
+              33
+            ]
+          },
+          "SELECTED": {
+            "strict_FR1_pass": [
+              32,
+              33
+            ]
+          },
+          "SELF_RECHECK": {
+            "strict_FR1_pass": [
+              32,
+              33
+            ]
+          }
+        }
+      },
+      "tasks": 33
+    }
+  },
+  "RPEval": {
+    "assigned": {
+      "groups": 35,
+      "positions": 820,
+      "tasks": 151
+    },
+    "candidate_vs_each_on_common": {
+      "DIET_COUNT": {
+        "candidate_dominates": 22,
+        "comparator_dominates": 40,
+        "tie": 83,
+        "tradeoff": 3
+      },
+      "MEMGATE": {
+        "candidate_dominates": 83,
+        "comparator_dominates": 30,
+        "tie": 31,
+        "tradeoff": 4
+      },
+      "NATIVE": {
+        "candidate_dominates": 40,
+        "comparator_dominates": 28,
+        "tie": 74,
+        "tradeoff": 6
+      },
+      "RELEASED_MEMADAPTER": {
+        "candidate_dominates": 112,
+        "comparator_dominates": 12,
+        "tie": 17,
+        "tradeoff": 7
+      },
+      "RPR_PAPER_FULL": {
+        "candidate_dominates": 83,
+        "comparator_dominates": 22,
+        "tie": 37,
+        "tradeoff": 6
+      }
+    },
+    "common": {
+      "groups": 35,
+      "missing_tasks": 3,
+      "positions": 804,
+      "scores": {
+        "DetailedJudge": {
+          "CONSENSUS_EMPTY_NATIVE": {
+            "Match": [
+              655,
+              804
+            ],
+            "exact_task_match": [
+              72,
+              148
+            ]
+          },
+          "DIET_COUNT": {
+            "Match": [
+              680,
+              804
+            ],
+            "exact_task_match": [
+              82,
+              148
+            ]
+          },
+          "MEMGATE": {
+            "Match": [
+              534,
+              804
+            ],
+            "exact_task_match": [
+              29,
+              148
+            ]
+          },
+          "NATIVE": {
+            "Match": [
+              626,
+              804
+            ],
+            "exact_task_match": [
+              69,
+              148
+            ]
+          },
+          "RELEASED_MEMADAPTER": {
+            "Match": [
+              345,
+              804
+            ],
+            "exact_task_match": [
+              10,
+              148
+            ]
+          },
+          "RPR_PAPER_FULL": {
+            "Match": [
+              529,
+              804
+            ],
+            "exact_task_match": [
+              29,
+              148
+            ]
+          }
+        },
+        "Figure14Judge": {
+          "CONSENSUS_EMPTY_NATIVE": {
+            "Match": [
+              644,
+              804
+            ],
+            "exact_task_match": [
+              74,
+              148
+            ]
+          },
+          "DIET_COUNT": {
+            "Match": [
+              678,
+              804
+            ],
+            "exact_task_match": [
+              81,
+              148
+            ]
+          },
+          "MEMGATE": {
+            "Match": [
+              544,
+              804
+            ],
+            "exact_task_match": [
+              36,
+              148
+            ]
+          },
+          "NATIVE": {
+            "Match": [
+              627,
+              804
+            ],
+            "exact_task_match": [
+              67,
+              148
+            ]
+          },
+          "RELEASED_MEMADAPTER": {
+            "Match": [
+              396,
+              804
+            ],
+            "exact_task_match": [
+              21,
+              148
+            ]
+          },
+          "RPR_PAPER_FULL": {
+            "Match": [
+              534,
+              804
+            ],
+            "exact_task_match": [
+              34,
+              148
+            ]
+          }
+        }
+      },
+      "tasks": 148
+    }
+  }
+}
