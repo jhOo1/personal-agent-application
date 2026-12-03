@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd)
+foundation="$here/../generalist_compute_control_v1/run.sh"
+bash -c '
+  eval "$(sed "\$d" "$0")"
+  for dep in b2_static_capability_trial_v1 b2_static_capability_control_v1 b2_direct_packet_v1 b2_fixed_content_closure_v1 b2_writer_depth_selection_v1 b2_empty_task_compiler_v1 b2_open_writer_contract_v1 b2_closed_writer_regression_v1 b2_capability_release_v1 b2_internal_composition_v1 b2_role_arbitration_v1 b2_internal_diet_influence_v1 diet_habit_action_expert_v1 demand_first_grounding_v1 expression_capability_boundary_v1 admitted_writer_factor_v1 admitted_writer_budget_v1 unified_development_panel_v1 routed_expert_extension_roster_v1; do
+    PYTHONPATH="$1/../$dep:$PYTHONPATH"
+  done
+  export PYTHONPATH="$1:$1/../b2_packet_state_policy_v1:$PYTHONPATH"
+  script="$1/phase_run.py"
+  shift
+  exec "${QAMC_PYTHON:-../qamc/.venv/bin/python}" -Bu "$script" "$@"
+' "$foundation" "$here" "$@"
