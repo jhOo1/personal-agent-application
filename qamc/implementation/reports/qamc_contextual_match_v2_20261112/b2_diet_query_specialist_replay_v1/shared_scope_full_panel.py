@@ -20,7 +20,7 @@ def joint_bounds(members, arm):
     return (0, 1) if unknown else (1, 1)
 
 
-def main():
+def assigned_rows():
     cards, grades, *_ = load_panel()
     paired = read(HERE.parent / "b2_same_task_delivery_v1/PAIRED_ROWS.json")
     extra = read(HERE.parent / "b2_packet_writer_cross_v1/GROUNDED_LEAGUE_ROWS.json")
@@ -40,12 +40,17 @@ def main():
         fixed=updates.get(u, grades[u]["specialist"])
         q=c["task"]
         cut=not q["facts"] and not q["current_context"] and withdraw(q["query"], [s["text"] for s in c["sources"]], True)
-        rows.append(dict(positions=r["positions"],fixed=fixed,
+        rows.append(dict(uid=u,grounded=e["grounded"],positions=r["positions"],fixed=fixed,
                          protected=e["query_only"] if cut else fixed, empty=e["query_only"],
                          rp=r["scores"]["RPR_PAPER_FULL"], memadapter=r["scores"]["RELEASED_MEMADAPTER"],cut=cut,stratum=r["stratum"],
                          family=r["family"],inputs=r["input_group"],
                          legacy=all(None not in x for x in [*r["scores"].values(),*e.values()])))
     assert len(rows)==151 and sum(r["legacy"] for r in rows)==145
+    return rows
+
+
+def main():
+    rows = assigned_rows()
     out={}
     for label,subset in [("all",rows),("outside_common",[r for r in rows if not r["legacy"]]),
                          ("previous_common",[r for r in rows if r["legacy"]])]:
