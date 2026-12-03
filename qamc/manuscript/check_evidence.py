@@ -1438,7 +1438,25 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
             f'{repeat_cost["deployment_cost"]["generation_requests"]} generation calls and '
             f'{repeats["physical"]["PersistNative"]["requests"]} grading calls' in paper, True,
             "three-draw end-to-end cost")
-    return 3 + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    ma = json.loads((root / "b2_full_release_memadapter_v1/PREFERENCE_BOUNDS.json").read_bytes())
+    det, fig = (ma["tracks"][k] for k in ("DetailedJudge", "Figure14Judge"))
+    def interval(track):
+        lo, hi = track["BC"]["net_match_range"]
+        return f"$[{lo},{hi}]$"
+    ma_claims = [
+        f'released MemAdapter covers {ma["paired_tasks"]} tasks and {det["ABC"]["positions"]} positions',
+        f'at least {det["A"]["net_match_range"][0]} A matches on Detailed and '
+        f'{fig["A"]["net_match_range"][0]} on Figure~14',
+        f'The bounds for B/C are {interval(det)} and {interval(fig)}',
+    ]
+    release = json.loads((root / "b2_full_release_evaluation_v1/MEMADAPTER_COVERAGE.json").read_bytes())
+    single = [v for k, v in release["coverage"].items() if "/single/" in k]
+    require(sum(v["archived_assignments"] for v in single), 0, "single-preference archive coverage")
+    ma_claims.extend([f'another {sum(v["assigned_rows"] for v in single)} single-preference tasks',
+                      f'All {release["archived_assignments"]} RPEval assignments behind the main development table'])
+    for fragment in ma_claims:
+        require(paper.count(fragment), 1, "MemAdapter development coverage and identification")
+    return 4 + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":
