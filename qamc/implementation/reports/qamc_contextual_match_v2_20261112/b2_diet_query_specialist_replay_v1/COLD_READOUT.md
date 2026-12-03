@@ -1,0 +1,9 @@
+# Replay from the public task and fixed memory
+
+The runtime now builds requests from the task and fixed sources. The caller supplies first-draw model responses through one callback. The task-level dispatcher delegates other tasks to the existing grounded generator. On the specialist path a validated IPE ranking opens history if any source ranks C first. An open branch prepares a task plan and a scoped evidence packet. A nonempty packet goes to the compact writer. An empty packet on the open branch uses MLE and IPE rank fusion for the native writer. A closed branch goes directly to the native writer without history. Runtime tie resolution uses a constant empty task identifier.
+
+On the previously exposed RPEval development inventory, replay matched the final writer request and returned archived text for **141 of 145** specialist assignments. This includes 76/76 closed-history, 63/64 compact and 2/5 open native assignments. Three open native requests differed from the reconstructed archive. One compact packet differed in its history and assigned uses. All four are unknown for cold-runtime performance. No fresh model calls were made.
+
+The seven-method comparison separately has 145 common scored tasks and 787 preference positions. Three unmatched requests fall on this comparison. Assigning each unknown position either zero or full credit gives **658–675 Detailed** and **657–674 Figure 14**. Both histories pass on both scoring tracks for **34–38 of 106** development pairs. These are worst/best missing-data bounds, not confidence intervals. Other routed paths retain their archived grades. The earlier dispatcher’s 672/671 and 35/106 are archived-endpoint results. Fresh service reproducibility, held-out performance and official SOTA remain unverified.
+
+[Runtime](serve_specialist.py) · [Private-archive replay procedure](verify_cold.py) · [Aggregate output](COLD_RESULTS.json) · [Earlier comparison and denominators](TASK_DISPATCH_READOUT.md)
