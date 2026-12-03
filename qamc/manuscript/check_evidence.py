@@ -192,11 +192,33 @@ def check_deferred_plan(root, paper):
         f'same-receipt replay of {totals["deployments"]} deployments',
         f"logical generation calls from {calls[0]:,} to {calls[1]:,}",
         f"saved {100 * saved_share:.2f}" + r"\% of known token usage",
-        f'All {totals["writer_wires_matched"]} writer requests matched the originals',
+        f'All {totals["writer_wires_matched"]} shared writer requests matched the originals',
         f'all {totals["ok_deliveries"]} successful answers were identical',
         "Three deployments ended before a writer request",
     ]
     require(totals["deployments"] - totals["writer_wires_matched"], 3, "terminated before writer")
+    reader_file = root / "b2_demand_driven_readers_v1/RESULTS.json"
+    replay = json.loads(reader_file.read_text())
+    require(replay["new_cloud_calls"], 0, "same-receipt reader replay")
+    ipe, mle = (replay["counts_by_first_reader"][r] for r in ("IPE", "MLE"))
+    for schedule in (ipe, mle):
+        require(schedule["baseline_calls"], calls[1], "reader replay starts from deferred plans")
+        require(schedule["deployments"], totals["deployments"], "same deployment roster")
+        require(schedule["common_writer_same"], totals["writer_wires_matched"], "identical shared writer requests")
+        require(schedule["common_writer_same_successful_answers"], totals["ok_deliveries"], "identical shared deliveries")
+        require(schedule["candidate_unknown_total_tokens_calls"], 9, "unknown usage on retained or new requests")
+    require((ipe["newly_reached_writer"], ipe["candidate_delivery_UNKNOWN_NO_ASSIGNED_WRITER"],
+             mle.get("newly_reached_writer", 0)), (1, 1, 0), "new writer opportunity has no assigned delivery")
+    saved_ipe, saved_mle = (arm["baseline_known_total_tokens"] - arm["candidate_known_total_tokens"]
+                            for arm in (ipe, mle))
+    claims.extend([
+        f'Early stopping reduced the {calls[1]:,} calls to {ipe["candidate_calls"]:,} with IPE first '
+        f'and {mle["candidate_calls"]:,} with MLE first',
+        f'stopping saved {calls[0] - ipe["candidate_calls"]} of the original {calls[0]:,} logical requests',
+        f'known token totals fell by {saved_ipe:,} and {saved_mle:,}, respectively',
+        "Each schedule had nine requests of unknown usage",
+        "IPE first also reached the writer on one previously missing deployment",
+    ])
     for claim in claims:
         require(paper.count(claim), 1, "demand-driven plan replay: " + claim)
     return len(claims)
