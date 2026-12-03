@@ -34,6 +34,98 @@ def count(s):
     return int(s.replace(",", ""))
 
 
+def check_paired_history_delivery(root, paper):
+    report = json.loads((root / "b2_same_task_delivery_v1/RESULTS.json").read_text())
+    candidate = "CONSENSUS_EMPTY_NATIVE"
+    rp, general, diet, adapter = "RPR_PAPER_FULL", "GENERAL_ONE", "DIET_COUNT", "RELEASED_MEMADAPTER"
+    coverage = report[rp]["coverage"]
+    tracks = ("DetailedJudge", "Figure14Judge")
+
+    def scores(panel, arm, key="exact_pairs"):
+        return tuple(report[panel]["tracks"][track]["arms"][arm][key] for track in tracks)
+
+    n_tasks, n_inputs = coverage["eligible_tasks"], coverage["eligible_families"]
+    n_pairs = coverage["history_pairs"]
+    q1, q2 = scores(rp, candidate)
+    r1, r2 = scores(rp, rp)
+    d1, d2 = scores(diet, diet)
+    require(d1, d2, "specialist exact-pair scores on both graders")
+    for panel in (general, diet):
+        require(report[panel]["coverage"], coverage, "matched history-pair roster")
+        require(scores(panel, candidate), (q1, q2), "same candidate on common history pairs")
+
+    abstract = paper.split(r"\begin{abstract}", 1)[1].split(r"\end{abstract}", 1)[0]
+    for claim in (f"Across {n_pairs} history pairs", f"for {q1} pairs under Detailed and {q2} under Figure~14",
+                  f"did so for {r1} and {r2} pairs", f"specialist scored {d1} on each"):
+        require(abstract.count(claim), 1, "abstract paired-history result: " + claim)
+    results = paper.split(r"\paragraph{Can both answers to the same request be right?}", 1)[1].split(r"\paragraph", 1)[0]
+    weighted = [100 * report[rp]["tracks"][track]["arms"][arm]["family_mean_joint"]
+                for track in tracks for arm in (candidate, rp)]
+    g1, g2 = scores(general, general)
+    m1, m2 = scores(adapter, adapter)
+    c1, c2 = scores(adapter, candidate)
+    passed_given_exposure = [coverage["exact_pair_given_exposure_" + t] for t in tracks]
+    claims = [
+        f'Of the {coverage["scored_tasks"]} tasks scored for QAMC and reconstructed RP, {n_tasks} formed '
+        f"{n_pairs} pairs across {n_inputs} distinct inputs",
+        f"QAMC passed {q1} and {q2} pairs, reconstructed RP passed {r1} and {r2}, "
+        f"General-One passed {g1} and {g2}, and the internal diet specialist passed {d1} under both",
+        r"pass rates of {:.2f}\% versus {:.2f}\% for QAMC versus RP under Detailed and "
+        r"{:.2f}\% versus {:.2f}\% under Figure~14".format(*weighted),
+        f'different {report[adapter]["coverage"]["history_pairs"]}-pair intersection',
+        f"QAMC passed {c1} and {c2} of those pairs versus {m1} and {m2} for MemAdapter",
+        f'In {coverage["empty_vs_all_applicable_visible"]} of the {n_pairs} pairs',
+        "only {} of those pairs under Detailed and {} under Figure~14".format(*passed_given_exposure),
+    ]
+    terms = [100 * report[rp]["tracks"][track]["family_gap_terms"][side]
+             for track in tracks for side in ("ignore", "applicable_task")]
+    transitions = [report[rp]["tracks"][track]["joint_transitions"] for track in tracks]
+    changes = [tuple(t["win"][side] for side in ("ignore_only", "applicable_task_only", "both_sides"))
+               for t in transitions]
+    full = report[rp]["full_allocation"]
+    bounds = full["exact_pair_bounds"]
+    for track, t, counts in zip(tracks, transitions, changes):
+        require(sum(counts), sum(changes[0]), "number of newly correct pairs under " + track)
+        require((t["loss"]["ignore_only"], t["loss"]["both_sides"]), (0, 0), "location of pair losses")
+        require(bounds[track][rp][0], bounds[track][rp][1], "settled RP scores over all pairs")
+    claims.extend([
+        "{:+.2f} and {:+.2f} percentage points under Detailed, and {:+.2f} and {:+.2f} under Figure~14".format(*terms),
+        f"Each grader had {sum(changes[0])} pairs newly correct",
+        "{} improved only on the all-ignore answer, {} only on the answer with applicable history, "
+        "and {} on both".format(*changes[0]),
+        "Figure~14 counts were {}, {} and {}".format(*changes[1]),
+        "The {} Detailed and {} Figure~14 losses".format(*(t["loss"]["applicable_task_only"] for t in transitions)),
+        f'there were {full["pairs"]} possible pairs',
+        "bounds QAMC at {}--{} exact pairs on Detailed and {}--{} on Figure~14".format(
+            *bounds[tracks[0]][candidate], *bounds[tracks[1]][candidate]),
+        f"RP stays at {r1} and {r2}",
+    ])
+    for claim in claims:
+        require(results.count(claim), 1, "delivered answers on opposing histories: " + claim)
+    return 9 + 3 * len(tracks) + len(claims)
+
+
+def check_cluster_ranges(root, paper):
+    data = json.loads((root / "b2_paired_cluster_sensitivity_v1/RESULTS.json").read_text())
+    panels = data["panels"]
+    rp = panels["RPR_PAPER_FULL"]
+    source_groups = rp["source_group"]["groups"]
+    task_groups = rp["task_group"]["groups"]
+    claims = [f"{task_groups} distinct task inputs nested in {source_groups} original source groups",
+              f'Resampling whole source groups {data["resamples"]:,} times']
+    for reference, panel in panels.items():
+        require((panel["source_group"]["groups"], panel["task_group"]["groups"]),
+                (source_groups, task_groups), "resampling units for " + reference)
+        pair = [panel["source_group"]["tracks"][t] for t in ("DetailedJudge", "Figure14Judge")]
+        gains = [t["position_weighted_delta_pp"] for t in pair]
+        intervals = ["[{:.2f}, {:.2f}]".format(*t["percentile_interval_pp"]) for t in pair]
+        claims.extend([f"{gains[0]:+.2f} and {gains[1]:+.2f} points",
+                       f"{intervals[0]} and {intervals[1]}"])
+    for claim in claims:
+        require(paper.count(claim), 1, "source-group resampling: " + claim)
+    return len(claims) + len(panels)
+
+
 def check_typical_panel(root, paper):
     panel = root / "b2_typical_unrun_v1"
     measures = json.loads((panel / "MEASURES.json").read_text())
@@ -228,6 +320,8 @@ def check_deferred_plan(root, paper):
     saved_ipe, saved_mle = (arm["baseline_known_total_tokens"] - arm["candidate_known_total_tokens"]
                             for arm in (ipe, mle))
     claims.extend([
+        f'In {totals["deployments"]} archived deployments',
+        f'reduced logical generation calls from {calls[0]:,} to {ipe["candidate_calls"]:,}',
         f'Early stopping reduced the {calls[1]:,} calls to {ipe["candidate_calls"]:,} with IPE first '
         f'and {mle["candidate_calls"]:,} with MLE first',
         f'stopping saved {calls[0] - ipe["candidate_calls"]} of the original {calls[0]:,} logical requests',
@@ -1756,7 +1850,7 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     for fragment in sibling_claims:
         require(paper.count(fragment), 1, "identical-task exposure comparison")
     typical_checks = check_typical_panel(root, paper) + check_letter_grounding(root, paper) + check_deferred_plan(root, paper)
-    return typical_checks + 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    return check_paired_history_delivery(root, paper) + check_cluster_ranges(root, paper) + typical_checks + 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":
