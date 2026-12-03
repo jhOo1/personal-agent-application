@@ -9,7 +9,7 @@ ROOT=HERE.parents[2]/'runs'/HERE.parent.name
 def read(path):
     return json.loads(path.read_bytes())
 
-def main():
+def load_panel():
     cards=read(ROOT/'b2_direct_packet_v1/private/FROZEN.json')['cards']
     scores=read(ROOT/'b2_packet_writer_cross_v1_deployment/private/SETTLED.json')['scores']
     diet=read(ROOT/'diet_habit_action_expert_v1/private/FROZEN.json')['jobs']
@@ -37,6 +37,15 @@ def main():
         sp=r['scores']['DIET_COUNT']
         grades[u]={'current':cur,'specialist':sp,'dispatch':sp if u in selected else cur}
     common={u for u,row in grades.items() if all(None not in row[m] for m in methods)}
+    return cards, grades, common, selected, diet
+
+def main():
+    cards, grades, common, selected, diet = load_panel()
+    uids=sorted(grades)
+    methods=list(next(iter(grades.values())))
+    families={}
+    for u in uids:
+        families.setdefault(json.dumps(cards[u]["task"],sort_keys=True),len(families)+1)
     def summary(us):
         return {'tasks':len(us),'positions':sum(cards[u]['positions'] for u in us),
                 'match':{m:[sum(grades[u][m][j] for u in us) for j in (0,1)] for m in methods}}
