@@ -2,7 +2,11 @@
 
 The [working PDF](paper.pdf) uses the official ACL style in preprint mode. The author field is a working-draft placeholder. [Editable source](paper.tex) · [References](references.bib)
 
-[Figure 1](figures/writer_paths.pdf) shows which sources reached the writer across 216 assignments and the effects of the downstream policy with dynamic or fixed capability selection. Rebuild it with `python3 figures/writer_paths.py`. [Executed branches](../implementation/reports/qamc_contextual_match_v2_20261112/b2_packet_state_policy_v1/BRANCH_EVIDENCE.json) · [Four-way ablation](../implementation/reports/qamc_contextual_match_v2_20261112/b2_static_consensus_cross_v1/RESULTS.json)
+The current 42-page public working PDF follows the ARR long-paper content limit. The conclusion ends on page 8, followed by Limitations on the same page. References occupy pages 8–9, and the extended analyses begin on page 10. This preprint retains public evidence links for audit. [ARR call for papers](https://aclrollingreview.org/cfp#long-papers) · [ARR author checklist](https://aclrollingreview.org/authorchecklist)
+
+[Figure 1](figures/sibling_outcomes.pdf) shows how often both answers to the same request respected their own histories. Each comparison uses the same 112 pairs and two scoring templates. Rebuild it with `python3 figures/sibling_outcomes.py`. [Outcomes by answer and method](../implementation/reports/qamc_contextual_match_v2_20261112/b2_same_task_delivery_v1/RESULTS.json)
+
+[Figure 2](figures/writer_paths.pdf) shows which sources reached the writer across 216 assignments and the effects of the downstream policy with dynamic or fixed capability selection. Rebuild it with `python3 figures/writer_paths.py`. [Executed branches](../implementation/reports/qamc_contextual_match_v2_20261112/b2_packet_state_policy_v1/BRANCH_EVIDENCE.json) · [Four-way ablation](../implementation/reports/qamc_contextual_match_v2_20261112/b2_static_consensus_cross_v1/RESULTS.json)
 
 The abstract and introduction use a paired test of whether both answers to the same task respect different histories. Table 1 compares all methods within each benchmark on one common set of scored tasks. Separate two-method comparisons in the text retain their larger intersections. The Methods example traces real family-trip answers to their writer inputs and both grading templates. [Paired-history test](../implementation/reports/qamc_contextual_match_v2_20261112/b2_same_task_delivery_v1/READOUT.md) · [Common comparison panels](../implementation/reports/qamc_contextual_match_v2_20261112/b2_packet_state_policy_v1/FIXED_LINEUP.json) · [Two-method panels](../implementation/reports/qamc_contextual_match_v2_20261112/b2_packet_state_policy_v1/EXTERNAL.json) · [Family-trip example](../implementation/reports/qamc_contextual_match_v2_20261112/b2_cross_admission_eligibility_v1/BENEFICIARY_SCOPE_AUDIT.md)
 
@@ -10,6 +14,7 @@ The manuscript keeps the three benchmarks on separate scoring protocols. It repo
 
 | Evidence | Authoritative project report |
 |---|---|
+| Identical delivered text across different histories | [Two empty-history writers with separate four-score denominators](../implementation/reports/qamc_contextual_match_v2_20261112/b2_fixed_answer_siblings_v1/README.md) |
 | Repeated task inputs and related histories in the RPEval position comparison | [Group resampling and intervals on the original answers](../implementation/reports/qamc_contextual_match_v2_20261112/b2_paired_cluster_sensitivity_v1/READOUT.md) |
 | 34 typical release tasks, one registered opponent per benchmark | [Sampling and scoring design](../implementation/reports/qamc_contextual_match_v2_20261112/b2_typical_unrun_v1/PROTOCOL.md) · [Selection inventory](../implementation/reports/qamc_contextual_match_v2_20261112/b2_typical_unrun_v1/SAMPLING.json) · [Paired results, per-draw denominators and missingness bounds](../implementation/reports/qamc_contextual_match_v2_20261112/b2_typical_unrun_v1/MEASURES.md) · [Observed actions](../implementation/reports/qamc_contextual_match_v2_20261112/b2_typical_unrun_v1/RESULTS.md) · [Same-task, identical writer requests](../implementation/reports/qamc_contextual_match_v2_20261112/b2_typical_unrun_v1/REPEATED_WRITER.json) |
 | Source-grounding review of all 60 typical-panel letters | [Initial readings and completeness](../implementation/reports/qamc_contextual_match_v2_20261112/b2_typical_letter_blind_v1/READOUT.md) · [Crossed readings, paired comparisons and limits](../implementation/reports/qamc_contextual_match_v2_20261112/b2_typical_letter_blind_v1/PAIRED_OPPORTUNITY.md) · [Agreement by reader identity and round](../implementation/reports/qamc_contextual_match_v2_20261112/b2_typical_letter_blind_v1/CROSS_U.json) · [One adviser task with no supplied amendment details](../implementation/reports/qamc_contextual_match_v2_20261112/b2_typical_letter_source25_v1/READOUT.md) |
@@ -91,7 +96,7 @@ build_dir="$(mktemp -d)"
 acl_rev=d5adc823ff0f80f98c80405ca0ab66c68e684409
 cp paper.tex references.bib "$build_dir/"
 mkdir -p "$build_dir/figures"
-cp figures/rpe_strata.pdf figures/writer_paths.pdf "$build_dir/figures/"
+cp figures/rpe_strata.pdf figures/sibling_outcomes.pdf figures/writer_paths.pdf "$build_dir/figures/"
 for asset in acl.sty acl_natbib.bst; do
   curl -fsSL "https://raw.githubusercontent.com/acl-org/acl-style-files/$acl_rev/$asset" \
     -o "$build_dir/$asset"

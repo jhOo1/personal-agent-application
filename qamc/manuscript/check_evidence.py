@@ -105,6 +105,46 @@ def check_paired_history_delivery(root, paper):
     return 9 + 3 * len(tracks) + len(claims)
 
 
+def check_identical_answers(root, paper):
+    report = json.loads((root / "b2_fixed_answer_siblings_v1/RESULTS.json").read_text())
+    fixed = report["controls"]
+    with_plan = fixed["CLOSED_E"]["common_dual"]["both"]
+    query_only = fixed["FIGURE17_EMPTY"]["common_dual"]["both"]
+    cells = with_plan["paired_outcomes"]
+    overlap = fixed["FIGURE17_EMPTY"]["common_overlap_with_qamc"]
+    shared = overlap["same_physical_writer"]
+    require(overlap["same_physical_grader_both_tracks"], shared, "shared grader and writer call counts")
+    none, one, both = shared["pair_sides_0_1_2"]
+    cross = report["qamc_cross_history_on_fixed_closed_common_successes"]
+    for common in (with_plan, query_only):
+        results = common["paired_outcomes"]
+        require(sum(results.values()), common["pairs"], "four-score comparison denominator")
+        require(results["both"] + results["fixed_only"], common["fixed_joint"], "fixed text passes")
+        require(results["both"] + results["qamc_only"], common["qamc_joint"], "candidate passes")
+    section = paper.split(r"\paragraph{Can one fixed answer satisfy both histories?}", 1)[1].split(r"\begin{figure", 1)[0]
+    claims = [
+        f'passed {with_plan["fixed_joint"]} of {with_plan["pairs"]} jointly scored pairs. QAMC passed {with_plan["qamc_joint"]}',
+        f'Both passed {cells["both"]} pairs, the fixed answer alone passed {cells["fixed_only"]}, '
+        f'QAMC alone passed {cells["qamc_only"]}, and neither passed {cells["neither"]}',
+        f'On the {query_only["pairs"]} of {report["pairs"]} possible pairs with matching grades, '
+        f"it passed {query_only['fixed_joint']} to QAMC's {query_only['qamc_joint']}, "
+        f'including {query_only["paired_outcomes"]["both"]} pairs passed by both',
+        f'These {query_only["pairs"]} pairs cover {query_only["rows"]} tasks from {query_only["groups"]} source groups',
+        f'On {shared["unique_rows"]} tasks the query-only control and QAMC used the same writer call and both of the same grading calls',
+        f'on both sides of {both} pairs, on one side of {one}, and on neither side of {none}',
+        f'The remaining {report["pairs"] - query_only["pairs"]} pairs lack matching dual-template grades',
+        f'the {cross["eligible_pairs"]} QAMC pairs that passed all four evaluations',
+        f'QAMC delivered identical text in {cross["identical_qamc_answer_pairs"]} pairs',
+        f'For {cross["pairs_with_at_least_one_cross_direction"]} pairs, at least one QAMC answer had both grades',
+        f'Both directions had grades for {cross["pairs_with_both_cross_directions"]} pairs',
+        f'In {cross["pairs_with_at_least_one_generalizing_answer"]} of the '
+        f'{cross["pairs_with_at_least_one_cross_direction"]} pairs, an answer passed both graders',
+    ]
+    for claim in claims:
+        require(section.count(claim), 1, "fixed-answer control: " + claim)
+    return 7 + len(claims)
+
+
 def check_cluster_ranges(root, paper):
     data = json.loads((root / "b2_paired_cluster_sensitivity_v1/RESULTS.json").read_text())
     panels = data["panels"]
@@ -1850,7 +1890,7 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     for fragment in sibling_claims:
         require(paper.count(fragment), 1, "identical-task exposure comparison")
     typical_checks = check_typical_panel(root, paper) + check_letter_grounding(root, paper) + check_deferred_plan(root, paper)
-    return check_paired_history_delivery(root, paper) + check_cluster_ranges(root, paper) + typical_checks + 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    return check_paired_history_delivery(root, paper) + check_identical_answers(root, paper) + check_cluster_ranges(root, paper) + typical_checks + 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":
