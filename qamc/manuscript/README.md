@@ -2,6 +2,8 @@
 
 The [working PDF](paper.pdf) uses the official ACL style in preprint mode. The author field is a working-draft placeholder. [Editable source](paper.tex) · [References](references.bib)
 
+The [downloadable paper companion](companion/qamc-companion.zip) includes both public generation schedules, the General-One and Static-All generation controls, anonymous RPEval paired rows, per-benchmark summaries, and the Figure 1 renderer. In a clean extraction, `python3 -B verify.py` reproduces the full paired-history table offline. The optional runtime check exercises the actual generator with synthetic receipts. The resampling check recomputes both development comparisons. [Instructions](companion/README.md) · [Explicit file list and reproducible build](companion/build.py)
+
 The current 42-page public working PDF follows the ARR long-paper content limit. The conclusion ends on page 8, followed by Limitations on the same page. References occupy pages 8–9, and the extended analyses begin on page 10. This preprint retains public evidence links for audit. [ARR call for papers](https://aclrollingreview.org/cfp#long-papers) · [ARR author checklist](https://aclrollingreview.org/authorchecklist)
 
 [Figure 1](figures/sibling_outcomes.pdf) shows how often both answers to the same request respected their own histories. Each comparison uses the same 112 pairs and two scoring templates. Rebuild it with `python3 figures/sibling_outcomes.py`. [Outcomes by answer and method](../implementation/reports/qamc_contextual_match_v2_20261112/b2_same_task_delivery_v1/RESULTS.json)
