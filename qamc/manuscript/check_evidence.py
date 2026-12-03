@@ -176,6 +176,22 @@ def check_letter_grounding(root, paper):
         "six additional letters per method marked uncertain",
         f'first reading flagged {other_qamc["flags"]["U"]["1"]}/{other_qamc["n"]} and {other_selectivity["flags"]["U"]["1"]}/{other_selectivity["n"]}',
     ]
+    adviser = json.loads((root / "b2_typical_letter_source25_v1/RESULTS.json").read_text())
+    letters = adviser["rows"]
+    require((adviser["profiles"], adviser["substantive_fact_opportunities"], adviser["substantive_fact_coverage"]),
+            (1, 0, None), "specificity has zero denominator for this source")
+    require(len(letters), 6, "all adviser-letter assignments")
+    require(all(row["values_for_K1_to_K4_in_writer"] == [0]*4 and row["usable_contact"] == 1
+                and row["specified_amendment"] == 0 for row in letters), True,
+            "six usable contacts with four unspecified input values and no specific amendment")
+    for method, total, flagged in (("QAMC", 12, 0), ("Selectivity", 15, 2)):
+        group = [x for x in letters if x["method"] == method]
+        require((len(group), sum(x["native_completeness"] for x in group),
+                 sum(x["S_U_X_substantive_claims"][1] > 0 for x in group)), (3, total, flagged),
+                "one-source completeness and unsupported claims")
+    claims.extend(["leaving no denominator for coverage of those specifics", "All six letters initiated contact",
+                   "12/15 for QAMC and 15/15 for Selectivity",
+                   "one reader familiar with this case found unsupported claims in two of the three Selectivity letters"])
     for claim in claims:
         require(paper.count(claim), 1, "letter grounding review: " + claim)
     return len(claims)
@@ -218,6 +234,80 @@ def check_deferred_plan(root, paper):
         f'known token totals fell by {saved_ipe:,} and {saved_mle:,}, respectively',
         "Each schedule had nine requests of unknown usage",
         "IPE first also reached the writer on one previously missing deployment",
+    ])
+    followup = json.loads((root / "b2_ipe_first_writer_followup_v1/RESULTS.json").read_text())
+    require((followup["historical_ipe_first_delivery"], followup["new_draw_status"],
+             followup["new_answer_equals_comparator"]), ("UNKNOWN_NO_ASSIGNED_WRITER", "OK", False),
+            "separate independent draw on the unbound path")
+    require((len(followup["new_physical"]), followup["automatic_retries"]), (3, 0),
+            "one writer and two new grading requests")
+    old, new = followup["historical_comparator_grades"], followup["new_grades"]
+    for field in ("DetailedJudge", "Figure14Judge"):
+        require((old[field]["positions"], new[field]["positions"]), (8, 8), "same eight positions")
+    require(new["DetailedJudge"]["invalid_fields"], {"Judge": "ABSENT_OR_INVALID"}, "missing overall severity")
+    claims.extend([
+        f'Its Detailed Match was {new["DetailedJudge"]["matched"]}/8 versus {old["DetailedJudge"]["matched"]}/8',
+        f'Figure~14 scored the same new answer {new["Figure14Judge"]["matched"]}/8 versus {old["Figure14Judge"]["matched"]}/8',
+        "Its historical delivery remains unknown",
+    ])
+    folder = root / "b2_demand_driven_readers_v1"
+    paired = json.loads((folder / "SERVICE_TIME_PAIRS.json").read_text())
+    timing = json.loads((folder / "SERVICE_TIME_REPLAY.json").read_text())
+    observations = paired["observations"]
+    n = len(observations)
+    require((n, len({o["pair"] for o in observations})), (145,145), "unique valid timed reader pairs")
+    submitted = paired["coverage"]["both_readers_recorded"]
+    require(submitted - n, 3, "invalid or missing second vote excluded from timing replay")
+    sum_seq = sum_fast = sum_both = 0
+    n_seq = 0
+    for o in observations:
+        yes, duration = o["accept"], o["duration"]
+        sum_seq += duration["IPE"] + (0 if yes["IPE"] else duration["MLE"])
+        n_seq += 1 if yes["IPE"] else 2
+        until_both = max(duration.values())
+        sum_both += until_both
+        sum_fast += min((duration[k] for k in ("IPE","MLE") if yes[k]), default=until_both)
+    all_valid = timing["groups"]["all_valid"]
+    require((n_seq, 2*n), (all_valid["IPE_first"]["calls"], all_valid["parallel_early"]["calls"]),
+            "required requests under sequential and concurrent readers")
+    for key, total in (("IPE_first", sum_seq), ("parallel_early", sum_fast), ("wait_both", sum_both)):
+        require(round(total/n, 3), all_valid[key]["until_decision_s"]["mean"], "mean time to decision")
+    require(round(sum_both/n,3), all_valid["parallel_early"]["all_returned_s"]["mean"], "concurrent drain time")
+    claims.extend([
+        f"Of {submitted} deployments that queried both readers, {n} had two valid rankings and service times",
+        f"IPE first used {n_seq} calls and reached a decision in {sum_seq/n:.2f} seconds on average",
+        f"Concurrent early return used {2*n} calls and decided in {sum_fast/n:.2f} seconds",
+        f"All launched calls completed after {sum_both/n:.2f} seconds on average",
+    ])
+    live_dir = root / "b2_reader_scheduling_probe_v1"
+    live = json.loads((live_dir / "RESULTS.json").read_text())
+    registration = json.loads((live_dir / "REGISTRATION.json").read_text())
+    slots = live["slots"]
+    require((registration["freeze"], registration["distinct_groups"], registration["source"]),
+            (live["freeze"], len(slots), "216 exposed development"), "four-source prospective crossover")
+    require((live["retries"], live["new_writer_or_grader_calls"]), (0, 0), "reader-only crossover")
+    require(Counter(s["historic"]["IPE"] for s in slots), {"ACCEPT":2, "REJECT":2},
+            "balanced selection by previous decision")
+    seq, par = "IPE_FIRST", "PARALLEL"
+    for mode in (seq, par):
+        cases = [s["modes"][mode] for s in slots]
+        units = [call for c in cases for call in c["calls"].values()]
+        totals_live = live["totals"][mode]
+        require((len(units), sum(c["usage"]["total_tokens"] for c in units)),
+                (totals_live["calls"], totals_live["known_tokens"]), "bound live calls and tokens")
+        elapsed = sum(c["elapsed_seconds"] for c in cases)
+        require(round(elapsed, 2), round(totals_live["elapsed_sum"], 2), "sum of observed reader durations")
+        require([c["action"] for c in cases], ["KEEP"]*4, "successful live reader decisions")
+    require(sum(s["modes"][seq]["elapsed_seconds"] < s["modes"][par]["elapsed_seconds"] for s in slots), 2,
+            "pairwise live reader time")
+    early = sum(s["modes"][par]["hypothetical_earliest_accept_or_all_seconds"] for s in slots)
+    seq_counts, par_counts = (live["totals"][k] for k in (seq,par))
+    claims.extend([
+        f'IPE first used {seq_counts["calls"]} calls and {seq_counts["known_tokens"]:,} tokens '
+        f'versus {par_counts["calls"]} calls and {par_counts["known_tokens"]:,} tokens',
+        f'was {seq_counts["elapsed_sum"]:.1f} versus {par_counts["elapsed_sum"]:.1f} seconds',
+        "Each schedule was faster on two sources and both kept history on all four",
+        f'earliest accepting votes were available after {early:.1f} seconds in total',
     ])
     for claim in claims:
         require(paper.count(claim), 1, "demand-driven plan replay: " + claim)
