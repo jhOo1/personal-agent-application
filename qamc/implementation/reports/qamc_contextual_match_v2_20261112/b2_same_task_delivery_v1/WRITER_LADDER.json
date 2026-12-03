@@ -1,0 +1,129 @@
+{
+  "assigned": 151,
+  "jointly_scored": 147,
+  "arms": {
+    "CONSENSUS_EMPTY_NATIVE": {
+      "B_only": {
+        "passed": 10,
+        "pairs": 28,
+        "task_families": 15,
+        "equal_family_pass_percent": 26.67
+      },
+      "contains_C": {
+        "passed": 11,
+        "pairs": 82,
+        "task_families": 28,
+        "equal_family_pass_percent": 19.05
+      }
+    },
+    "NATIVE": {
+      "B_only": {
+        "passed": 14,
+        "pairs": 28,
+        "task_families": 15,
+        "equal_family_pass_percent": 40.0
+      },
+      "contains_C": {
+        "passed": 6,
+        "pairs": 82,
+        "task_families": 28,
+        "equal_family_pass_percent": 14.29
+      }
+    },
+    "ORIGINAL": {
+      "B_only": {
+        "passed": 16,
+        "pairs": 28,
+        "task_families": 15,
+        "equal_family_pass_percent": 48.89
+      },
+      "contains_C": {
+        "passed": 10,
+        "pairs": 82,
+        "task_families": 28,
+        "equal_family_pass_percent": 21.13
+      }
+    },
+    "REPEAT": {
+      "B_only": {
+        "passed": 14,
+        "pairs": 28,
+        "task_families": 15,
+        "equal_family_pass_percent": 40.0
+      },
+      "contains_C": {
+        "passed": 13,
+        "pairs": 82,
+        "task_families": 28,
+        "equal_family_pass_percent": 25.0
+      }
+    },
+    "COMPACT": {
+      "B_only": {
+        "passed": 15,
+        "pairs": 28,
+        "task_families": 15,
+        "equal_family_pass_percent": 42.22
+      },
+      "contains_C": {
+        "passed": 17,
+        "pairs": 82,
+        "task_families": 28,
+        "equal_family_pass_percent": 26.61
+      }
+    },
+    "SPECIALIST_BASE": {
+      "B_only": {
+        "passed": 15,
+        "pairs": 28,
+        "task_families": 15,
+        "equal_family_pass_percent": 42.22
+      },
+      "contains_C": {
+        "passed": 17,
+        "pairs": 82,
+        "task_families": 28,
+        "equal_family_pass_percent": 26.61
+      }
+    },
+    "DIET_COUNT": {
+      "B_only": {
+        "passed": 16,
+        "pairs": 28,
+        "task_families": 15,
+        "equal_family_pass_percent": 48.89
+      },
+      "contains_C": {
+        "passed": 20,
+        "pairs": 82,
+        "task_families": 28,
+        "equal_family_pass_percent": 28.75
+      }
+    }
+  },
+  "compact_vs_repeat": {
+    "B_only": {
+      "outcomes": {
+        "neither": 13,
+        "compact_only": 1,
+        "both": 14
+      },
+      "omit_one_exact_task_net": [
+        0,
+        1
+      ]
+    },
+    "contains_C": {
+      "outcomes": {
+        "neither": 64,
+        "both": 12,
+        "compact_only": 5,
+        "repeat_only": 1
+      },
+      "omit_one_exact_task_net": [
+        2,
+        5
+      ]
+    }
+  }
+}
