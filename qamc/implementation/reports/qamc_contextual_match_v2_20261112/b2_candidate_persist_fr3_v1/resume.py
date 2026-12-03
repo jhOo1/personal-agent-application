@@ -12,5 +12,5 @@ error = reader._send.__globals__["SamplingTransportError"]
 assert issubclass(error, RuntimeError)
 # Dynamic module loading gives the observable reader its own exception class.
 # A failed call is consumable only when the sampler saved a matching physical receipt.
-trial["receipt"].__globals__["SamplingTransportError"] = (error, trial["SamplingTransportError"])
+trial["receipt"].__globals__["SamplingTransportError"] = error
 trial["main"]()
