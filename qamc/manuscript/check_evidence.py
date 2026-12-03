@@ -1456,7 +1456,25 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
                       f'All {release["archived_assignments"]} RPEval assignments behind the main development table'])
     for fragment in ma_claims:
         require(paper.count(fragment), 1, "MemAdapter development coverage and identification")
-    return 4 + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    siblings = json.loads((root / "b2_full_release_evaluation_v1/TASK_SIBLINGS.json").read_bytes())
+    released = siblings["release_design"]["multi"]
+    scope = siblings["observed_exposure"]
+    writer = scope["all"]["physical_writer"]
+    subgroup = [scope[k + "_preference/multi"]["physical_writer"] for k in ("explicit", "implicit")]
+    sibling_claims = [
+        f'Its {released["tasks"]} multiple-preference tasks contain {released["distinct_task_inputs"]} distinct inputs',
+        f'For {released["mixed_groups"]} of those inputs',
+        f'at most {writer["hindsight_task_only_correct_on_observed_rows"]} of the {writer["writers"]} development tasks',
+        f'QAMC agreed on {writer["exposure_matches_any_applicable"]} of those tasks',
+        f'One of {scope["all"]["assigned"]["tasks"]} assigned writer requests was unavailable',
+    ]
+    require(writer["writer_missing"], 1, "one missing development writer")
+    for w in subgroup:
+        sibling_claims.append(f'{w["exposure_matches_any_applicable"]} versus '
+                              f'{w["hindsight_task_only_correct_on_observed_rows"]} on {w["writers"]}')
+    for fragment in sibling_claims:
+        require(paper.count(fragment), 1, "identical-task exposure comparison")
+    return 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":
