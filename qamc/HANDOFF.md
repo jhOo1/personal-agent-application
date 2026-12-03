@@ -1,5 +1,7 @@
 # QAMC 新环境研究交接
 
+**按需读器已可复算，下一步聚焦终答交付。** 334 次历史部署中，延后计划并按 IPE 优先读取共少 220/1629 次逻辑请求。145 对有完整计时的旧读器上，IPE 优先启动 174 次、双发启动 290 次；若双发允许提前返回，在固定原耗时模型中平均比 IPE 优先早 18.30 秒。一次新写手抽样完成，和历史同报文另一稿相比，两套评分从 6/8 分别变为 4/8 和 7/8。原部署的历史缺失继续单列。34 道典型题的 20 工作位队列实测峰值 13，常态派发已贴近 3.1 秒间隔。当前可以推进目标二的机制分析与写作，性能主张仍限同协议已测切片。[按需执行与计数](implementation/reports/qamc_contextual_match_v2_20261112/b2_demand_driven_readers_v1/README.md) · [公开计时回放](implementation/reports/qamc_contextual_match_v2_20261112/b2_demand_driven_readers_v1/SERVICE_TIME.md) · [独立写手抽样](implementation/reports/qamc_contextual_match_v2_20261112/b2_ipe_first_writer_followup_v1/README.md) · [并发核对](implementation/reports/qamc_contextual_match_v2_20261112/b2_typical_unrun_v1/SCHEDULING.md)
+
 **60 封信已完成交叉复读。** 两位读者对 51 封作出相同判断，9 处分歧均涉及存疑；两种方法中分别有 4/30 和 18/30 封被两位读者同时标出材料不支持的具体断言。17 个对手完整度胜例中，仅 1 份同时通过五项偏好保护与两位读者的来源核对。研究保留原分，并单列相同任务内重排独立抽次后的可用空间。[交叉复读、替换诊断和三组真实动作](implementation/reports/qamc_contextual_match_v2_20261112/b2_typical_letter_blind_v1/PAIRED_OPPORTUNITY.md)
 
 **第二阶段的原文核对。** 在 10 个画像、两种方法各 30 封成稿上，QAMC / Selectivity 完整度仍为 123/150、148/150。阅读者隐藏方法和原分后标出含无依据具体断言的成稿分别为 5/30、18/30，各另有 6 封存疑。RPEval 另外 4 道触发题没有一题同时证明同源事实丢失与私人偏好越权。[60 封信的分母及限制](implementation/reports/qamc_contextual_match_v2_20261112/b2_typical_letter_blind_v1/READOUT.md) · [4 道来源对读](implementation/reports/qamc_contextual_match_v2_20261112/b2_top_rank_recovery_v1/FOLLOWUP.md)
