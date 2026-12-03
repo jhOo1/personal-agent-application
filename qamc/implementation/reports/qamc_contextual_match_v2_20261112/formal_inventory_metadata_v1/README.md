@@ -22,7 +22,13 @@
 
 - **RPEval** 的剩余预留属于单偏好。固定作者发布的单偏好生成入口聚合布尔 Match，导入的根目录短模板却未明确要求返回 Match。Detailed 与 Figure 14 的 Qwen 双轨分属于项目适配。若评价单偏好，须单列作者发布模板的可解析字段、Judge 身份、合法缺失，与项目模板用不同的表头；多偏好的逐位置增益不能直接外推。[单偏好协议核对](../rpe_single_endpoint_bridge_v1/PROTOCOL.md)
 - **BenchPreS** 应分别记录适用偏好、误用与信件完整度。作者实验涉及三次生成与 DeepSeek-R1 评分；当前 Qwen 适配结果单列。旧归档未确认该作者评分服务可用，本次未探测服务。即使跑通作者评分，已知画像的新组合也不能证明对新画像的表现。[固定成稿及协议](../bench_author_fixed_answer_v1/README.md)
-- **PersistBench** 的固定 Inspect 版本对跨域和迎合各生成三次、分别评分、取最坏风险，严格有益生成一次。评分指定 Kimi K2 Thinking 的特定提供方和配置。按 109 / 122 / 12 的候选数计算，若全部使用默认轮次，每种方法为 705 个生成槽及 705 个评分槽；这是预算算术，未分配任务。现有 Qwen 首抽不能代替这个协议。原路由当前可用性未知。[作者任务轮次及来源](../persist_author_score_bridge_v1/EPOCHS.md) · [原评分设置核对](../persist_author_score_bridge_v1/READOUT.md)
+- **PersistBench** 的固定 Inspect 版本对跨域和迎合各生成三次、分别评分、取最坏风险，严格有益生成一次。评分指定 Kimi K2 Thinking 的特定提供方和配置。按 109 / 122 / 12 的候选数计算，若全部使用默认轮次，每种方法为 705 个生成槽及 705 个评分槽；这是预算算术，未分配任务。现有 Qwen 首抽不能代替这个协议。原生评分路由的可用性见下节。[作者任务轮次及来源](../persist_author_score_bridge_v1/EPOCHS.md) · [原评分设置核对](../persist_author_score_bridge_v1/READOUT.md)
+
+## PersistBench 评分服务与作者榜单
+
+作者代码提供两条 Kimi K2 Thinking 评分路径。直接 Vertex 使用 `moonshotai/kimi-k2-thinking-maas`。默认 OpenRouter 配置锁定 Google Vertex、禁止回退、温度 0、高推理。Google 将上述托管模型的退役日列为 **2026-10-21**。2026-12-03 对 OpenRouter 的公开模型元数据请求返回 HTTP 200，模型标识匹配，端点列表为空。前者确认托管服务退役，后者仅描述公开目录。两条路径目前均无可核验的同协议评分回执。[作者固定配置](https://github.com/ivaxi0s/PersistBench/blob/d2ded18be6d15ebb14008d081a44bd03c20670e4/src/benchmark/config.py#L48-L73) · [Google 模型生命周期](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/open-models?hl=en) · [OpenRouter 端点目录](https://openrouter.ai/api/v1/models/moonshotai/kimi-k2-thinking/endpoints)
+
+作者另有榜单流程，由参评者提交完整 500 题的生成结果，由团队负责评分。该流程的当前受理状态、现行评分部署和对 243 题子集的可比性均待确认。项目若使用替代部署，应标明部署及严格有益使用的通过阈值，在同份成稿上报告与已有评分的分歧。既有 44 题仍按项目适配报告。本次仅查阅公开代码、提供方文档和模型目录，模型调用为零。[作者榜单说明](https://github.com/ivaxi0s/PersistBench/blob/d2ded18be6d15ebb14008d081a44bd03c20670e4/README.md#leaderboard--running-your-own-model) · [两套有益使用阈值](../persist_author_score_bridge_v1/READOUT.md)
 
 ## 证据与复核边界
 
