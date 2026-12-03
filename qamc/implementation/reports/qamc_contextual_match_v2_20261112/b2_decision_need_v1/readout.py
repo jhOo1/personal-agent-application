@@ -27,7 +27,8 @@ def render(r):
            "改写时再比对替代写手的完整请求和实际交付文本。两项非 RPEval 基准的写手请求及交付全部沿用原部署。"
            "本次新增生成和评分请求均为零。运行与旧研究共用两种性能端点，有效样本为已曝光开发数据。",
            '', '[冻结规则](PROTOCOL.md) · [计数、缺失界限与来源组敏感性](RESULTS.json) · [运行入口](policy.py)']
-    return '\n'.join(lines)+'\n'
+    notes=HERE/'CASES.md'
+    return '\n'.join(lines)+'\n\n'+notes.read_text()
 
 
 if __name__=='__main__':

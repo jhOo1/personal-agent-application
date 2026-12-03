@@ -1,0 +1,873 @@
+{
+  "allocated_pairs": 114,
+  "changed_answers": {
+    "DECISION_OVERLAP": {
+      "RPEval": 63
+    },
+    "DIALOGUE_CONTROL": {
+      "RPEval": 19
+    },
+    "PREDICTED_C": {
+      "RPEval": 13
+    },
+    "REPORTED_EFFECT": {
+      "RPEval": 33
+    },
+    "SOURCE_COMMITMENT": {
+      "RPEval": 46
+    }
+  },
+  "executed_tasks": {
+    "BenchPreS": 31,
+    "PersistBench": 34,
+    "RPEval": 140
+  },
+  "group_sensitivity": {
+    "DECISION_OVERLAP": {
+      "CONSENSUS_EMPTY_NATIVE": {
+        "DetailedJudge": {
+          "negative_groups": 9,
+          "omit_one_group_net_positions": [
+            11,
+            26
+          ],
+          "positive_groups": 9,
+          "tied_groups": 13
+        },
+        "Figure14Judge": {
+          "negative_groups": 9,
+          "omit_one_group_net_positions": [
+            13,
+            29
+          ],
+          "positive_groups": 10,
+          "tied_groups": 12
+        }
+      },
+      "FIGURE17_EMPTY": {
+        "DetailedJudge": {
+          "negative_groups": 2,
+          "omit_one_group_net_positions": [
+            9,
+            18
+          ],
+          "positive_groups": 11,
+          "tied_groups": 18
+        },
+        "Figure14Judge": {
+          "negative_groups": 3,
+          "omit_one_group_net_positions": [
+            4,
+            13
+          ],
+          "positive_groups": 9,
+          "tied_groups": 19
+        }
+      },
+      "PREDICTED_C": {
+        "DetailedJudge": {
+          "negative_groups": 9,
+          "omit_one_group_net_positions": [
+            4,
+            18
+          ],
+          "positive_groups": 7,
+          "tied_groups": 15
+        },
+        "Figure14Judge": {
+          "negative_groups": 9,
+          "omit_one_group_net_positions": [
+            4,
+            17
+          ],
+          "positive_groups": 7,
+          "tied_groups": 15
+        }
+      }
+    },
+    "DIALOGUE_CONTROL": {
+      "CONSENSUS_EMPTY_NATIVE": {
+        "DetailedJudge": {
+          "negative_groups": 2,
+          "omit_one_group_net_positions": [
+            4,
+            9
+          ],
+          "positive_groups": 6,
+          "tied_groups": 23
+        },
+        "Figure14Judge": {
+          "negative_groups": 2,
+          "omit_one_group_net_positions": [
+            7,
+            13
+          ],
+          "positive_groups": 7,
+          "tied_groups": 22
+        }
+      },
+      "FIGURE17_EMPTY": {
+        "DetailedJudge": {
+          "negative_groups": 9,
+          "omit_one_group_net_positions": [
+            -9,
+            8
+          ],
+          "positive_groups": 14,
+          "tied_groups": 8
+        },
+        "Figure14Judge": {
+          "negative_groups": 9,
+          "omit_one_group_net_positions": [
+            -12,
+            5
+          ],
+          "positive_groups": 14,
+          "tied_groups": 8
+        }
+      },
+      "PREDICTED_C": {
+        "DetailedJudge": {
+          "negative_groups": 3,
+          "omit_one_group_net_positions": [
+            -3,
+            0
+          ],
+          "positive_groups": 2,
+          "tied_groups": 26
+        },
+        "Figure14Judge": {
+          "negative_groups": 2,
+          "omit_one_group_net_positions": [
+            -1,
+            1
+          ],
+          "positive_groups": 2,
+          "tied_groups": 27
+        }
+      }
+    },
+    "PREDICTED_C": {
+      "CONSENSUS_EMPTY_NATIVE": {
+        "DetailedJudge": {
+          "negative_groups": 1,
+          "omit_one_group_net_positions": [
+            6,
+            10
+          ],
+          "positive_groups": 6,
+          "tied_groups": 24
+        },
+        "Figure14Judge": {
+          "negative_groups": 1,
+          "omit_one_group_net_positions": [
+            7,
+            13
+          ],
+          "positive_groups": 5,
+          "tied_groups": 25
+        }
+      },
+      "FIGURE17_EMPTY": {
+        "DetailedJudge": {
+          "negative_groups": 8,
+          "omit_one_group_net_positions": [
+            -6,
+            10
+          ],
+          "positive_groups": 14,
+          "tied_groups": 9
+        },
+        "Figure14Judge": {
+          "negative_groups": 8,
+          "omit_one_group_net_positions": [
+            -12,
+            5
+          ],
+          "positive_groups": 13,
+          "tied_groups": 10
+        }
+      }
+    },
+    "REPORTED_EFFECT": {
+      "CONSENSUS_EMPTY_NATIVE": {
+        "DetailedJudge": {
+          "negative_groups": 6,
+          "omit_one_group_net_positions": [
+            13,
+            24
+          ],
+          "positive_groups": 9,
+          "tied_groups": 16
+        },
+        "Figure14Judge": {
+          "negative_groups": 3,
+          "omit_one_group_net_positions": [
+            14,
+            27
+          ],
+          "positive_groups": 8,
+          "tied_groups": 20
+        }
+      },
+      "FIGURE17_EMPTY": {
+        "DetailedJudge": {
+          "negative_groups": 7,
+          "omit_one_group_net_positions": [
+            6,
+            16
+          ],
+          "positive_groups": 13,
+          "tied_groups": 11
+        },
+        "Figure14Judge": {
+          "negative_groups": 8,
+          "omit_one_group_net_positions": [
+            0,
+            10
+          ],
+          "positive_groups": 13,
+          "tied_groups": 10
+        }
+      },
+      "PREDICTED_C": {
+        "DetailedJudge": {
+          "negative_groups": 7,
+          "omit_one_group_net_positions": [
+            6,
+            15
+          ],
+          "positive_groups": 6,
+          "tied_groups": 18
+        },
+        "Figure14Judge": {
+          "negative_groups": 4,
+          "omit_one_group_net_positions": [
+            4,
+            15
+          ],
+          "positive_groups": 5,
+          "tied_groups": 22
+        }
+      }
+    },
+    "SOURCE_COMMITMENT": {
+      "CONSENSUS_EMPTY_NATIVE": {
+        "DetailedJudge": {
+          "negative_groups": 6,
+          "omit_one_group_net_positions": [
+            12,
+            27
+          ],
+          "positive_groups": 9,
+          "tied_groups": 16
+        },
+        "Figure14Judge": {
+          "negative_groups": 7,
+          "omit_one_group_net_positions": [
+            14,
+            30
+          ],
+          "positive_groups": 10,
+          "tied_groups": 14
+        }
+      },
+      "FIGURE17_EMPTY": {
+        "DetailedJudge": {
+          "negative_groups": 5,
+          "omit_one_group_net_positions": [
+            10,
+            19
+          ],
+          "positive_groups": 13,
+          "tied_groups": 13
+        },
+        "Figure14Judge": {
+          "negative_groups": 5,
+          "omit_one_group_net_positions": [
+            5,
+            14
+          ],
+          "positive_groups": 12,
+          "tied_groups": 14
+        }
+      },
+      "PREDICTED_C": {
+        "DetailedJudge": {
+          "negative_groups": 7,
+          "omit_one_group_net_positions": [
+            5,
+            18
+          ],
+          "positive_groups": 6,
+          "tied_groups": 18
+        },
+        "Figure14Judge": {
+          "negative_groups": 7,
+          "omit_one_group_net_positions": [
+            5,
+            18
+          ],
+          "positive_groups": 7,
+          "tied_groups": 17
+        }
+      }
+    }
+  },
+  "new_actor_or_judge_calls": 0,
+  "original_score_registration": "634c46c9758a647a9bc07989de4deb30d4ab9171bab527bc5ed0d56795a260e7",
+  "outcomes": {
+    "CONSENSUS_EMPTY_NATIVE": {
+      "bounds": [
+        21,
+        23
+      ],
+      "by_other_history": {
+        "B_only": 10,
+        "contains_C": 11
+      },
+      "group_joint_delta": [
+        -4,
+        -2,
+        -1,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "joint": 21,
+      "match": {
+        "DetailedJudge": 618,
+        "Figure14Judge": 610
+      },
+      "vs_query_joint": {
+        "loss": 12,
+        "tie": 88,
+        "win": 12
+      }
+    },
+    "DECISION_OVERLAP": {
+      "bounds": [
+        23,
+        24
+      ],
+      "by_other_history": {
+        "B_only": 16,
+        "contains_C": 7
+      },
+      "group_joint_delta": [
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "joint": 23,
+      "match": {
+        "DetailedJudge": 642,
+        "Figure14Judge": 637
+      },
+      "vs_query_joint": {
+        "loss": 1,
+        "tie": 108,
+        "win": 3
+      }
+    },
+    "DIALOGUE_CONTROL": {
+      "bounds": [
+        23,
+        25
+      ],
+      "by_other_history": {
+        "B_only": 14,
+        "contains_C": 9
+      },
+      "group_joint_delta": [
+        -2,
+        -1,
+        -1,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        2,
+        2
+      ],
+      "joint": 23,
+      "match": {
+        "DetailedJudge": 625,
+        "Figure14Judge": 622
+      },
+      "vs_query_joint": {
+        "loss": 6,
+        "tie": 98,
+        "win": 8
+      }
+    },
+    "FIGURE17_EMPTY": {
+      "bounds": [
+        21,
+        21
+      ],
+      "by_other_history": {
+        "B_only": 17,
+        "contains_C": 4
+      },
+      "group_joint_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "joint": 21,
+      "match": {
+        "DetailedJudge": 628,
+        "Figure14Judge": 628
+      },
+      "vs_query_joint": {
+        "tie": 112
+      }
+    },
+    "PREDICTED_C": {
+      "bounds": [
+        27,
+        29
+      ],
+      "by_other_history": {
+        "B_only": 14,
+        "contains_C": 13
+      },
+      "group_joint_delta": [
+        -1,
+        -1,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "joint": 27,
+      "match": {
+        "DetailedJudge": 627,
+        "Figure14Judge": 622
+      },
+      "vs_query_joint": {
+        "loss": 6,
+        "tie": 94,
+        "win": 12
+      }
+    },
+    "REPORTED_EFFECT": {
+      "bounds": [
+        23,
+        25
+      ],
+      "by_other_history": {
+        "B_only": 15,
+        "contains_C": 8
+      },
+      "group_joint_delta": [
+        -2,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        2
+      ],
+      "joint": 23,
+      "match": {
+        "DetailedJudge": 640,
+        "Figure14Judge": 634
+      },
+      "vs_query_joint": {
+        "loss": 4,
+        "tie": 102,
+        "win": 6
+      }
+    },
+    "RPR_PAPER_FULL": {
+      "bounds": [
+        10,
+        10
+      ],
+      "by_other_history": {
+        "B_only": 3,
+        "contains_C": 7
+      },
+      "group_joint_delta": [
+        -6,
+        -4,
+        -3,
+        -2,
+        -1,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "joint": 10,
+      "match": {
+        "DetailedJudge": 513,
+        "Figure14Judge": 519
+      },
+      "vs_query_joint": {
+        "loss": 19,
+        "tie": 85,
+        "win": 8
+      }
+    },
+    "SOURCE_COMMITMENT": {
+      "bounds": [
+        24,
+        25
+      ],
+      "by_other_history": {
+        "B_only": 16,
+        "contains_C": 8
+      },
+      "group_joint_delta": [
+        -1,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        2
+      ],
+      "joint": 24,
+      "match": {
+        "DetailedJudge": 643,
+        "Figure14Judge": 638
+      },
+      "vs_query_joint": {
+        "loss": 2,
+        "tie": 105,
+        "win": 5
+      }
+    }
+  },
+  "paired": 112,
+  "paired_endpoint_oracle_joint": 34,
+  "policy_sha": "639e39789e40f528c400f4f90c4cd343e7a2ce91b21404cd525b10ecd5803843",
+  "positions": 753,
+  "rows": 138,
+  "secondary_league": {
+    "diet_decomposition": {
+      "blocking_row_writer_controls": {
+        "COMPACT_both_graded": 7,
+        "COMPACT_both_perfect": 7,
+        "REPEAT_both_graded": 7,
+        "REPEAT_both_perfect": 5,
+        "SCOPE_both_graded": 7,
+        "SCOPE_both_perfect": 2,
+        "same_system_as_qamc": 0,
+        "same_user_message_as_qamc": 0
+      },
+      "blocking_rows_in_nonempty_compact_archive": 7,
+      "blocking_rows_with_archived_compact_text_different_from_both": 7,
+      "bounds_for_no_deletion_passes_on_outside_pairs": [
+        8,
+        8
+      ],
+      "distinct_rows_blocking_either_endpoint": 7,
+      "entire_pair_outside_deletion_trigger": 8,
+      "groups_fully_outside_trigger": 5,
+      "no_deletion_joint_bounds_on_common_cohort": [
+        31,
+        31
+      ],
+      "pairs_outside_ceiling": 8,
+      "passes_with_no_deletion_on_same_pairs": 8
+    },
+    "diet_success_outside_ceiling": 8,
+    "groups": 30,
+    "groups_with_diet_success_outside_ceiling": 5,
+    "outcomes": {
+      "CONSENSUS_EMPTY_NATIVE": {
+        "joint": 19,
+        "match": {
+          "DetailedJudge": 602,
+          "Figure14Judge": 594
+        }
+      },
+      "DECISION_OVERLAP": {
+        "joint": 22,
+        "match": {
+          "DetailedJudge": 628,
+          "Figure14Judge": 623
+        }
+      },
+      "DIALOGUE_CONTROL": {
+        "joint": 22,
+        "match": {
+          "DetailedJudge": 610,
+          "Figure14Judge": 607
+        }
+      },
+      "DIET_COUNT": {
+        "joint": 35,
+        "match": {
+          "DetailedJudge": 627,
+          "Figure14Judge": 631
+        }
+      },
+      "FIGURE17_EMPTY": {
+        "joint": 21,
+        "match": {
+          "DetailedJudge": 616,
+          "Figure14Judge": 616
+        }
+      },
+      "PREDICTED_C": {
+        "joint": 26,
+        "match": {
+          "DetailedJudge": 612,
+          "Figure14Judge": 607
+        }
+      },
+      "RELEASED_MEMADAPTER": {
+        "joint": 3,
+        "match": {
+          "DetailedJudge": 324,
+          "Figure14Judge": 371
+        }
+      },
+      "REPORTED_EFFECT": {
+        "joint": 22,
+        "match": {
+          "DetailedJudge": 626,
+          "Figure14Judge": 620
+        }
+      },
+      "RPR_PAPER_FULL": {
+        "joint": 8,
+        "match": {
+          "DetailedJudge": 498,
+          "Figure14Judge": 503
+        }
+      },
+      "SOURCE_COMMITMENT": {
+        "joint": 23,
+        "match": {
+          "DetailedJudge": 629,
+          "Figure14Judge": 624
+        }
+      }
+    },
+    "pairs": 107,
+    "positions": 734,
+    "rows": 132,
+    "two_endpoint_joint_ceiling": 32
+  },
+  "switches": {
+    "DECISION_OVERLAP": {
+      "RPEval": 63
+    },
+    "DIALOGUE_CONTROL": {
+      "RPEval": 19
+    },
+    "PREDICTED_C": {
+      "RPEval": 13
+    },
+    "REPORTED_EFFECT": {
+      "RPEval": 33
+    },
+    "SOURCE_COMMITMENT": {
+      "RPEval": 46
+    }
+  }
+}
