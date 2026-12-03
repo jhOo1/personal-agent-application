@@ -72,6 +72,7 @@ class Comparison:
                "paired_observations": self.paired_slots, "paired_denominator": self.common,
                "paired_directions": dict(self.directions),
                "paired_source_groups": len(group_deltas),
+               "omit_one_source": source_sensitivity([self]),
                "paired_equal_group_delta": ratio(sum(group_deltas), len(group_deltas))}
         for i, name in enumerate(SIDES):
             out[name] = {"known_sum": self.total[i], "valid_denominator": self.valid[i],
@@ -82,6 +83,23 @@ class Comparison:
         out["full_delta_bounds"] = [ratio(self.bounds[0][0] - self.bounds[1][1], self.assigned),
                                     ratio(self.bounds[0][1] - self.bounds[1][0], self.assigned)]
         return out
+
+
+def source_sensitivity(draws):
+    """Range of paired deltas after omitting one observed group from every draw."""
+    groups = set().union(*(draw.paired_groups for draw in draws))
+    remaining = []
+    for group in groups:
+        per_draw = []
+        for draw in draws:
+            diff, weight = draw.paired_groups.get(group, (0, 0))
+            if draw.common == weight:
+                break
+            per_draw.append((draw.paired[0] - draw.paired[1] - diff) / (draw.common - weight))
+        if len(per_draw) == len(draws):
+            remaining.append(sum(per_draw) / len(per_draw))
+    return {"observed_groups": len(groups), "estimable_omissions": len(remaining),
+            "min_delta": min(remaining, default=None), "max_delta": max(remaining, default=None)}
 
 
 def rpe_measures(card, draws):
@@ -370,6 +388,11 @@ def summarize(cards, labels, registration, evaluation, private, repo, require_co
         table = {k: v.result() for k, v in by_name.items()}
         if domain == "BenchPreS":
             table["equal_draw_mean"] = bench_average(table)
+            for metric in ("AAR", "MR", "completeness", "strict_joint_success"):
+                keys = [f"draw_{i}/{metric}" for i in (1, 2, 3)]
+                if all(key in by_name for key in keys):
+                    table["equal_draw_mean"][metric]["omit_one_source"] = source_sensitivity(
+                        [by_name[key] for key in keys])
         measures.setdefault(domain, {})[layer] = table
     count = sum(v["score_records"] for k, v in coverage.items() if k[-1] == "all")
     if require_complete and count != assigned:
