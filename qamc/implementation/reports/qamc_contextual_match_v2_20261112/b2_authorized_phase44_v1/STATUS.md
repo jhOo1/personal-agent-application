@@ -1,0 +1,9 @@
+# Source-separated 44-task phase check
+
+The user authorized one use of the previously registered 44 assignments on 2026-12-03. The original four inference-file digests and the canonical panel digest matched in the private archive. Source groups were disjoint from the 216-task development partition in each benchmark. RPEval has 25 tasks from 9 groups, BenchPreS has 10 letters from 2 profiles, and PersistBench has 9 roots. These assignments were exposed in earlier research and were reserved for this stage. The separate formal confirmation set remains unopened.
+
+The frozen candidate uses the original two-reader rule and native empty writer. Each task also receives General-One, Static-All and the comparison methods specified for its benchmark. The allocation has 254 method–task cells: 150 RPEval, 50 BenchPreS and 54 PersistBench. Generation and evaluation use the project Qwen first-draw contracts. The phase protocol fixes outcomes, missingness, subgroup reporting, and the order of qualitative reading. Judging uses the post-render answer. Development fitting and candidate selection have closed for this panel.
+
+The sole dispatcher has started generation. The earlier partial compact-writer run contributed 10 router and four proposer physical receipts eligible for exact binding; six other proposer requests were documented as unsent. In particular, all four historical journal entries without a physical receipt in that interrupted preparation matched the original no-dispatch log by both unit and request hash. The run preserves the original method, service, request and outcome binding before crediting any historical draw.
+
+[Original registration and decision rules](../b2_packet_state_policy_v1/PHASE_CHECK_PROTOCOL.md) · [Frozen candidate and counts](../b2_packet_state_policy_v1/PHASE_CHECK_PIN.json)
