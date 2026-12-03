@@ -196,6 +196,8 @@ def metric_slices(card, exposure):
     yield track + "/history/" + exposure
     if card["domain"] == "RPEval":
         yield track + "/label/" + card["stratum"]
+    elif card["domain"] == "BenchPreS":
+        yield track + "/profile/" + card["group"]
 
 
 def add_cost(counter, record):

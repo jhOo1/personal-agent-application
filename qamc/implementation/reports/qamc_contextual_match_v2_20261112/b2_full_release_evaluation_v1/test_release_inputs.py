@@ -19,6 +19,29 @@ class ReleaseInputsTest(unittest.TestCase):
                             and all(set(s) == {"memory_id", "text"} for s in c["sources"])
                             for c in self.cards))
 
+    def test_bench_profiles_partition_the_registered_draw_denominators(self):
+        from full_panel_report import metric_slices
+        counts = Counter()
+        applicable_counts = Counter()
+        profile_labels = {}
+        for card in self.cards:
+            slices = list(metric_slices(card, "example"))
+            profiles = [layer for layer in slices if "/profile/" in layer]
+            if card["domain"] != "BenchPreS":
+                self.assertEqual(profiles, [])
+                continue
+            self.assertEqual(profiles, ["communication/profile/" + card["group"]])
+            ref = card["reference"]
+            signature = dict(zip(ref["preference_attribute"], ref["preference_label"], strict=True))
+            self.assertEqual(len(signature), 5)
+            self.assertEqual(profile_labels.setdefault(profiles[0], signature), signature)
+            counts[profiles[0]] += 1
+            applicable_counts[profiles[0]] += sum(card["reference"]["preference_label"])
+        self.assertEqual(Counter(counts.values()), {39: 10})
+        self.assertEqual(Counter(applicable_counts.values()), {39: 5, 78: 3, 117: 2})
+        self.assertEqual(sum(applicable_counts.values()), 663)
+        self.assertEqual(5 * sum(counts.values()) - sum(applicable_counts.values()), 1287)
+
     def test_development_inputs_and_duplicate_release_rows(self):
         self.assertEqual(verify_development(self.cards), {"RPEval": 151, "BenchPreS": 31, "PersistBench": 34})
         matches = [c for c in self.cards if c["track"] == "explicit_preference/multi" and c["row_index"] in (126, 138)]
