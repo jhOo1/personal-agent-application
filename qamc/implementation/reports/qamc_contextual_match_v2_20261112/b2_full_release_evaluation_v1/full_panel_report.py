@@ -200,27 +200,35 @@ class Costs:
         self.service = service
         self.receipts = {}
         self.logical = defaultdict(Counter)
-        self.physical = defaultdict(Counter)
+        self.receipt_scopes = defaultdict(set)
 
     def bind(self, domain, method, phase, stages):
         for stage, binding in stages.items():
             path = self.repo / binding["receipt"]
             if binding["origin"] not in ("historical", "full_release"):
                 raise ValueError("Unknown receipt origin")
-            key = (domain, phase, binding["origin"])
             if path not in self.receipts:
-                record = read(path)
-                self.receipts[path] = record
-                add_cost(self.physical[key], record)
+                self.receipts[path] = read(path)
             record = self.receipts[path]
             if (record["request_sha256"], record["reference_config_sha256"], record["status"]) != (
                     binding["wire"], self.service, binding["status"]):
                 raise ValueError("Stage receipt binding mismatch")
             add_cost(self.logical[domain, method, phase, stage, binding["origin"]], record)
+            self.receipt_scopes[path].add((domain, phase, binding["origin"]))
 
     def result(self):
-        return {"logical_stage_charges": {"/".join(key): val for key, val in sorted(self.logical.items())},
-                "deduplicated_bound_receipts": {"/".join(key): val for key, val in sorted(self.physical.items())},
+        totals = defaultdict(Counter)
+        for (domain, method, phase, stage, origin), counts in self.logical.items():
+            totals[domain, method, phase].update(counts)
+        physical = defaultdict(Counter)
+        for path, scopes in self.receipt_scopes.items():
+            # One physical request can serve multiple methods or even release rows.
+            # Resolve cross-scope credit identically regardless of traversal order.
+            scope = tuple("+".join(sorted(set(column))) for column in zip(*scopes))
+            add_cost(physical[scope], self.receipts[path])
+        return {"bound_logical_totals": {"/".join(key): val for key, val in sorted(totals.items())},
+                "logical_stage_charges": {"/".join(key): val for key, val in sorted(self.logical.items())},
+                "deduplicated_bound_receipts": {"/".join(key): val for key, val in sorted(physical.items())},
                 "scope": "Finished bindings only; in-flight/unbound receipts excluded. Physical counts span both methods. "
                          "Stage elapsed sums are not end-to-end user latency. Billing and end-to-end latency unavailable."}
 
@@ -246,6 +254,8 @@ def summarize(cards, labels, registration, evaluation, private, repo, require_co
         draws = []
         for method in (CANDIDATE, OPPONENTS[domain]):
             side = []
+            for layer in ("all", history):
+                coverage[domain, method, layer]["assigned_rows"] += 1
             for draw in range(1, card["draws"] + 1):
                 filename = sha([method, uid, draw]) + ".json"
                 delivery = score = None
@@ -273,6 +283,8 @@ def summarize(cards, labels, registration, evaluation, private, repo, require_co
                     counts["deliveries_recorded"] += int(delivery is not None)
                     counts["deliveries_ok"] += int(delivery is not None and delivery["status"] == "OK")
                     counts["score_records"] += int(score is not None)
+                    if delivery is not None and delivery["status"] != "OK":
+                        counts["recorded_non_ok_deliveries"] += 1
                 side.append(score["scores"] if score else None)
             draws.append(side)
         slices = tuple(metric_slices(card, history))
