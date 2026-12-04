@@ -52,6 +52,7 @@ def build(destination):
     members = {"README.md": (HERE / "README.md").read_bytes(),
                "verify.py": (HERE / "verify.py").read_bytes(),
                "exercise_letter_scope.py": (HERE / "exercise_letter_scope.py").read_bytes(),
+               "exercise_rp.py": (HERE / "exercise_rp.py").read_bytes(),
                "exercise_anchor.py": (HERE / "exercise_anchor.py").read_bytes(),
                "verify_anchor.py": (HERE / "verify_anchor.py").read_bytes()}
     for directory, names in FILES.items():
@@ -65,6 +66,8 @@ def build(destination):
     for module in ("__init__", "behavioral_probes", "core", "development", "four_cells_v2",
                    "gepa_selected", "persist_author_bridge", "prompts", "representation_replay"):
         runtime.append(source / "contextual_match" / (module + ".py"))
+    runtime.extend(Path("qamc/implementation/proposals/qamc_rpreasoner_paper") / name
+                   for name in ("mle.md", "ipe.md", "generator.md"))
     for path in runtime:
         members[path.as_posix()] = (ROOT / path).read_bytes()
     for filename in ("fixed_history_pairs.py", "anchor_pairs.py", "memory_value.py", "sibling_outcomes.py"):
