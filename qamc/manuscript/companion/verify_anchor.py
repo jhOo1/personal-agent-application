@@ -51,7 +51,10 @@ def verify(directory):
     print("Verified historical rows and corrected Figure 1;",
           corrected["league_n"], "common tasks and positions",flush=True)
 
-    verify_exchange(read("QWEN_WRITER_CORRECTION.json")["rows"], read("GAIN_TRANSFER_RESULTS.json")["rows"])
+    exchanges = read("GAIN_TRANSFER_RESULTS.json")["rows"]
+    verify_exchange(read("QWEN_WRITER_CORRECTION.json")["rows"], exchanges)
+    verify_repeat(exchanges, read("REPEAT_TRANSFER_RESULTS.json")["rows"],
+                  read("GAIN_REPEAT_RESULTS.json")["rows"])
 
 
 def verify_exchange(roster, exchanges):
@@ -96,3 +99,47 @@ def verify_exchange(roster, exchanges):
     if counts != {(True, False): 10, (True, True): 1, (False, False): 4} or len(passing_groups) != 7:
         raise ValueError("Published answer-exchange counts differ")
     print("Reproduced all 15 confirmed gains and both answer-exchange directions across ten source groups")
+
+def verify_repeat(exchanges, crossed, fresh):
+    """The cross-grader emits rows in first-draw exchange order, one per pair."""
+    def complete(scores, positions):
+        if len(scores) != 2 or any(type(v) is not int or not 0 <= v <= positions for v in scores):
+            raise ValueError("Missing or invalid second-draw scores")
+        return all(v == positions for v in scores)
+
+    own_scores = {}
+    by_assignment = defaultdict(list)
+    by_group = defaultdict(list)
+    if len(exchanges) != len(crossed):
+        raise ValueError("Second-draw pair count differs from the enrolled roster")
+    for first, second in zip(exchanges, crossed):
+        if (first["group"], first["transferred"], first["positions"]) != (
+                second["group"], second["first"], second["ignore_n"]):
+            raise ValueError("Second-draw exchange row is misaligned")
+        assignment = (first["task"], first["applicable"])
+        own = (second["applicable_n"], tuple(second["applicable"]))
+        if own_scores.setdefault(assignment, own) != own:
+            raise ValueError("The same writer draw has different own-history grades")
+        applicable_ok = complete(second["applicable"], second["applicable_n"])
+        ignore_ok = complete(second["ignore"], second["ignore_n"])
+        shared = applicable_ok and ignore_ok
+        if second["second"] != ("pass" if shared else "fail"):
+            raise ValueError("Second-draw verdict differs from the two histories' grades")
+        initial = first["transferred"] == "pass"
+        by_assignment[assignment].append((initial, initial and shared))
+        by_group[first["group"]].append(initial and shared)
+
+    # The separate writer ledger has no public assignment IDs. Match its score
+    # multiset once per applicable assignment, then verify own-history totals.
+    if Counter(own_scores.values()) != Counter((r["n"], tuple(r["KEEP"])) for r in fresh):
+        raise ValueError("Distinct applicable assignments differ from the fresh writer ledger")
+    own_passes = [sum(complete(r[arm], r["n"]) for r in fresh) for arm in ("KEEP", "EMPTY")]
+    initial, repeated = (sum(all(pair[i] for pair in rows) for rows in by_assignment.values())
+                         for i in (0, 1))
+    any_repeat = sum(any(rows) for rows in by_group.values())
+    all_repeat = sum(all(rows) for rows in by_group.values())
+    if (own_passes, len(by_assignment), initial, repeated, len(by_group), any_repeat, all_repeat) != (
+            [7, 0], 12, 9, 6, 10, 5, 4):
+        raise ValueError("Repeated-transfer totals differ from the manuscript")
+    print(f"Shared answer under every enrolled partner: first {initial}/12, both draws {repeated}/12; "
+          f"repeated for any pair in {any_repeat}/10 groups and every pair in {all_repeat}/10")

@@ -13,6 +13,7 @@ FILES = {
                                          "JUDGE_IDENTITY_CORRECTION.md", "QWEN_WRITER_READOUT.md", "QWEN_ANCHOR_INTERVALS.json",
                                          "ANCHOR_DEVELOPMENT_ROWS.json", "ANCHOR_HISTORY_PAIRS.json",
                                          "GAIN_TRANSFER_RESULTS.json", "GAIN_TRANSFER_READOUT.md", "GAIN_TRANSFER_PROTOCOL.md",
+                                         "GAIN_REPEAT_RESULTS.json", "REPEAT_TRANSFER_RESULTS.json",
                                          "GAIN_REVERSE.json", "gain_transfer_summary.py",
                                          "ANCHOR_RPE_OPPONENTS.json", "PAIR_WRITER_CONTRACTS.md",
                                          "serve_correspondence.py", "correspondence_prompts.json",
