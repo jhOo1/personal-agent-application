@@ -1,5 +1,9 @@
 # Paper comparison status and recovery
 
+## PersistBench author submission and independent evaluation
+
+Using synthetic inputs, the pinned author planner allocates 1,300 answer slots to the 500-root release, versus 705 slots for a dataset shaped like the metadata-screened 243-root candidate inventory. The official leaderboard instructions request full-release generations for separate judging. Neither team acceptance nor scores for QAMC-P have been obtained. The candidate inventory includes only 12 beneficial-use roots. [Executable readiness check and scope](../implementation/reports/qamc_contextual_match_v2_20261112/persist_leaderboard_preflight_v1/README.md)
+
 ## Current correspondence candidate on the 216-task development panel
 
 The integrated entry now restores the bounded Strong Gate writer on explicit correspondence requests. On 31 letters, AAR is 45/50, MR is 1/105 and completeness is 151/155. The earlier 42/50 and 141/155 characterize its predecessor. Across 27 letters with four complete opponent results, the current entry fulfills every applicable preference, avoids every inappropriate one and receives full completeness on 20, compared with 5–11 for the archived opponents. These results use local Qwen adaptation on exposed material. The 34-task and stage-check results below belong to the versions actually evaluated there. [Integrated route](../implementation/reports/qamc_contextual_match_v2_20261112/b2_diet_query_specialist_replay_v1/CORRESPONDENCE.md) · [Opponents and exact guidance ablation](../implementation/reports/qamc_contextual_match_v2_20261112/b2_diet_query_specialist_replay_v1/GUIDANCE_AND_OPPONENTS.md)
