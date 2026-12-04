@@ -28,6 +28,13 @@ def summarize(root, key):
     rows = load("qwen_fixed_judge_wide_v1/private/SETTLED.json")["rows"]
     wide = {row["uid"]: row for row in rows}
     assert len(wide) == len(rows)
+    alternate_rows = load("figure17_memgate_wide_v1/private/SETTLED.json")["rows"]
+    alternate = {row["uid"]: row for row in alternate_rows}
+    answers = {(uid, arm): body for uid, arm, body in
+               load("figure17_memgate_wide_v1/private/ANSWERS.json")}
+    assert len(alternate) == len(alternate_rows) and alternate.keys() == wide.keys()
+    cross = Counter()
+    duplicates = Counter()
     homes = {cell["original_uid"] for cell in json.loads(key.read_bytes())}
     assert len(homes) == len({cards[u]["group"] for u in homes}) == 24
     outcomes = Counter()
@@ -38,10 +45,22 @@ def summarize(root, key):
             continue
         row = wide[uid]
         assert row["group"] == cards[uid]["group"] and row["positions"] == n
-        outcomes[tuple(strict(row["arms"][a]["scores"], n)
-                       for a in ("NATIVE", "MEMGATE", "FULL"))] += 1
+        names = ("NATIVE", "MEMGATE", "FULL")
+        states = tuple(strict(row["arms"][a]["scores"], n) for a in names)
+        outcomes[states] += 1
+        other = alternate[uid]
+        assert (other["positions"], other["group"]) == (n, row["group"])
+        other_states = tuple(strict(other["arms"][a]["scores"], n) for a in names)
+        def pool_status(values):
+            return "pass" if "pass" in values else "unknown" if "unknown" in values else "fail"
+        cross[pool_status(states), pool_status(other_states)] += 1
+        if "pass" in states:
+            texts = {answers[uid, a] for a, state in zip(names, states) if state == "pass"}
+            duplicates[len(texts)] += 1
     assert sum(outcomes.values()) == 17
     return {"order": ["IPE-C/Figure17", "MemGate/Figure17", "FULL/Figure17"],
+            "Qwen_then_GPT41_pool": {"/".join(k): v for k, v in sorted(cross.items())},
+            "distinct_Qwen_passing_texts_per_recovered_family": dict(duplicates),
             "patterns": {"/".join(k): v for k, v in sorted(outcomes.items())}}
 
 
