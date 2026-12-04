@@ -1,5 +1,9 @@
 # Paper comparison status and recovery
 
+## RPEval sensitivity to the source mix
+
+On the five-method complete intersection (148 tasks, 805 positions), we summed the difference in matched positions between the frozen system and the query-only writer within each of 35 conservative source groups. Detailed favors QAMC-P in 14 groups, ties in 10, and favors query-only in 11. Figure 14 gives 15, 13, and 7 respectively. Twelve groups favor QAMC-P on both templates and five favor query-only on both. The largest favorable group contributes 12 positions on each template. Omitting the three most favorable groups separately for each template reduces the observed margins from +24/+23 positions to +3/+3. This retrospective sensitivity check measures concentration in the observed development roster. The group bootstrap intervals against query-only include zero on both templates. Claims about improvements over query-only should specify the history stratum and the evaluation outcome. [Corrected task-level scores (`old` and `empty`)](../implementation/reports/qamc_contextual_match_v2_20261112/b2_diet_query_specialist_replay_v1/QWEN_WRITER_CORRECTION.json) · [Source-group intervals](../implementation/reports/qamc_contextual_match_v2_20261112/b2_diet_query_specialist_replay_v1/QWEN_ANCHOR_INTERVALS.json)
+
 ## PersistBench author submission and independent evaluation
 
 Using synthetic inputs, the pinned author planner allocates 1,300 answer slots to the 500-root release, versus 705 slots for a dataset shaped like the metadata-screened 243-root candidate inventory. The official leaderboard instructions request full-release generations for separate judging. Neither team acceptance nor scores for QAMC-P have been obtained. The candidate inventory includes only 12 beneficial-use roots. [Executable readiness check and scope](../implementation/reports/qamc_contextual_match_v2_20261112/persist_leaderboard_preflight_v1/README.md)
