@@ -8,6 +8,36 @@ HERE = Path(__file__).resolve().parent
 REPORTS = HERE.parent / "implementation/reports/qamc_contextual_match_v2_20261112"
 
 
+def check_selectivity_letters(root, paper):
+    path = root / "b2_diet_query_specialist_replay_v1/SELECTIVITY_LETTERS.json"
+    data = json.loads(path.read_bytes())
+    require(data["arms"], ["QAMC-P", "Selectivity"], "letter comparison order")
+    pairs = [[dict(zip(data["fields"], cell)) for cell in pair]
+             for pair in data["rows"] if all(cell is not None for cell in pair)]
+    arms = list(zip(*pairs))
+    summaries = []
+    for letters in arms:
+        totals = Counter()
+        for letter in letters:
+            totals.update(letter)
+        bold = totals["applicable_followed"] - totals["nonbold_followed"]
+        possible = totals["applicable_total"] - totals["nonbold_total"]
+        summaries.append((f"{bold}/{possible}", f"{totals['nonbold_followed']}/{totals['nonbold_total']}",
+                          totals["completeness"]))
+    a, b = summaries
+    subset = [pair for pair in pairs if all(cell["nonbold_total"] for cell in pair)]
+    passes = [sum(x["nonbold_followed"] == x["nonbold_total"] and x["misused"] == 0
+                  and x["completeness"] == 5 for x in letters) for letters in zip(*subset)]
+    require(a[2], b[2], "letter completeness parity")
+    fragments = [f"comparison with Selectivity on {len(pairs)} paired letters",
+                 f"{a[0]} versus {b[0]} applicable bold preferences and {a[1]} versus {b[1]} other",
+                 f"Both earned {a[2]}/{5 * len(pairs)} completeness points",
+                 f"On the {len(subset)} letters with a non-bold requirement, {passes[0]} versus {passes[1]}"]
+    for fragment in fragments:
+        require(paper.count(fragment), 1, "frozen dispatch and Selectivity")
+    return len(fragments) + 2
+
+
 def check_specialist35(root, paper):
     folder = root / "specialist_author_bridge_v1"
     scores = json.loads((folder / "QWEN35.json").read_text())["result"]
@@ -2279,7 +2309,7 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     for fragment in sibling_claims:
         require(paper.count(fragment), 1, "identical-task exposure comparison")
     typical_checks = check_source_separated_panel(root, paper) + check_typical_panel(root, paper) + check_letter_grounding(root, paper) + check_deferred_plan(root, paper)
-    return check_repeated_transfer(root,paper) + check_paired_main(root,paper) + check_fixed_writer(root,paper) + check_anchor_opponents(root, paper) + check_dispatch_table(root, paper) + check_specialist35(root, paper) + check_letter_rubric(root, paper) + check_packet_writer_cross(root, paper) + check_paired_history_delivery(root, paper) + check_paired_history_ablation(root, paper) + check_identical_answers(root, paper) + check_cluster_ranges(root, paper) + typical_checks + 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    return check_selectivity_letters(root, paper) + check_repeated_transfer(root,paper) + check_paired_main(root,paper) + check_fixed_writer(root,paper) + check_anchor_opponents(root, paper) + check_dispatch_table(root, paper) + check_specialist35(root, paper) + check_letter_rubric(root, paper) + check_packet_writer_cross(root, paper) + check_paired_history_delivery(root, paper) + check_paired_history_ablation(root, paper) + check_identical_answers(root, paper) + check_cluster_ranges(root, paper) + typical_checks + 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":
