@@ -79,6 +79,31 @@ def verify():
     ceiling = subprocess.check_output([sys.executable,"-B",str(single/"family_exposure_ceiling.py")])
     assert json.loads(ceiling) == json.loads((single / "FAMILY_EXPOSURE_CEILING.json").read_bytes())
     print("Single-preference transfer: QAMC-P 8/13, reconstructed RP 11/13; exposure 8 to 12 of 16", flush=True)
+    # Expand multiplicities into arbitrary local identifiers for the two scorers.
+    pattern_counts = json.loads((single / "FIRST_READ_GROUP_PATTERNS.json").read_bytes())
+    group_ids, labels, outcomes = {}, {}, {}
+    scores = {"QAMC": {}, "RP": {}}
+    group_number = 0
+    for pattern, frequency in pattern_counts.items():
+        for _ in range(frequency):
+            group_number += 1
+            for code in pattern.split():
+                uid = str(len(labels))
+                group_ids[uid], labels[uid] = str(group_number), code[0]
+                outcomes[uid] = {}
+                for arm, digit in zip(scores, code[1:], strict=True):
+                    value = None if digit == "?" else int(digit)
+                    scores[arm][uid] = value
+                    outcomes[uid][arm] = {"match": value}
+    expected = json.loads((single / "FIRST_READ_RESULTS.json").read_bytes())
+    actual = compare(group_ids, scores, labels)
+    if actual != {key:expected[key] for key in actual}:
+        raise ValueError("Independent primary estimate or stratified paired counts differ")
+    sensitivity = run_path(str(single / "stratum_robustness.py"))["summarize"]
+    actual_ranges = sensitivity(dict(groups=group_ids, labels=labels, outcomes=outcomes), expected)
+    if actual_ranges != json.loads((single / "STRATUM_ROBUSTNESS.json").read_bytes()):
+        raise ValueError("Independent single-group omission ranges differ")
+    print("Independent first read: 88 tasks, 43 groups; paired outcomes and all group bounds reproduced")
     phase = REPORTS / "b2_authorized_phase44_v1"
     result = json.loads((phase / "RESULTS.json").read_bytes())
     table = run_path(str(phase / "phase_table.py"))["render"](result)
