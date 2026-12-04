@@ -21,3 +21,18 @@ The 24-family crossed review uses a driving history and an ignore partner. It ca
 Run `python3 single_action_review.py RESTORED_RESEARCH NEW_PRIVATE_DIRECTORY` under a private account. The builder verifies the complete frozen writer-request digest before exporting any answers. The two forms each show eight different tasks with one original memory and the two complete writer answers. Each request's other real history goes on the other form so a reviewer cannot recognize the repeated empty-history answer. Provide each independent reviewer with only one reviewer subfolder. Both answer order and task order are masked. The coordinator keeps the keys separate. Have reviewers record a concrete change in the user's feasible choices, its beneficiary and any offsetting harm or uncertain prerequisite in the existing reason field. Both answers can be acceptable.
 
 The shared masked form permits equivalent, mixed and insufficient-evidence judgments. After collection use the existing score_masked_review.py with each form's pairs.jsonl, coordinator key and returned JSON. Report same-history preferences by author stratum only after judgments are locked. Overall preferences may reflect changes beyond the target memory; read the quoted actions. A single reviewer on each form confounds reviewer and history within a family. Replicate with independent readers before treating a disputed interpretation as settled. At preparation there were zero human judgments. Private answers and keys remain local.
+
+## Can the two stored writer outputs reward finer routing?
+
+We compared 52 of the 58 multi-preference fixed-writer assignments with both KEEP and EMPTY grades under both templates and both judges. There are 317 preference positions, 26 distinct current task inputs, and 17 task inputs repeated with different histories. This comparison conditions on the enrolled development paths and on complete grades. It measures only the choice between the two observed outputs.
+
+| Maximum Match on the same 317 positions | Qwen Detailed | Qwen Figure 14 | GPT-4.1 Detailed | GPT-4.1 Figure 14 |
+|---|---:|---:|---:|---:|
+| One exposure choice per current task | 260 | 263 | 187 | 158 |
+| Exposure may vary by history within a task | 262 | 267 | 187 | 158 |
+
+Each column independently uses its own grades in hindsight. Under both GPT-4.1 tracks, a single choice per task attains the best observed per-history score, including ties. This concerns selecting the writer's input: a task-wide KEEP policy still produces history-specific answers. It cannot establish that a single answer works for everyone, that a deployable task classifier can attain the upper bound, or that better generated answers have no headroom.
+
+When we choose both hindsight policies using Qwen Detailed alone and apply them to the unchanged deliveries graded with GPT-4.1 Detailed, the finer policy changes Match by −3 when ties go to EMPTY and +6 when ties go to KEEP. Both tie conventions yield +2 on Qwen Detailed. The GPT-4.1 comparison here uses Qwen's task-level policy as its reference; its own task-level optimum remains 187. The Qwen signal does not identify a stable direction for this cross-grader policy change. Keep the writer and routing frozen pending evidence about actual actions. Missing draws and grades on six assignments remain outside this intersection.
+
+[Anonymous results including both full transfer matrices](GRADE_TRANSFER_CEILING.json) · [Private development ledger replay](grade_transfer_ceiling.py)
