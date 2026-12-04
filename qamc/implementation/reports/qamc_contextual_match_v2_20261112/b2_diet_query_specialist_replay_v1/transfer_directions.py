@@ -16,6 +16,10 @@ def compare():
     reverse = helpers["rows"]("ALL_PAIR_REVERSE.json")["pairs"]
     assert len(reverse) == len(forward) == 86
     seen = set()
+    initial_gains = {(r["task"], r["ignore"], r["applicable"]) for r in
+                     helpers["rows"]("GAIN_TRANSFER_RESULTS.json")["rows"]}
+    assert len(initial_gains) == 15
+    partition = defaultdict(list)
     matrix = Counter()
     by_group = defaultdict(list)
     endpoints = {side: Counter() for side in ('ignore', 'applicable')}
@@ -50,6 +54,7 @@ def compare():
             destinations.update(ignore=a["positions"], applicable=b["positions"])
             assert r["identity_verified"] and None not in r["crossed"]
             reverse_positions.update(Detailed=r["crossed"][0], Figure14=r["crossed"][1])
+        partition["initial_gain" if k in initial_gains else "remaining"].append((forward[k], back))
         matrix[forward[k], back] += 1
         by_group[r["group"]].append((forward[k], back))
 
@@ -70,7 +75,11 @@ def compare():
         sum(rng[i] / len(values) for rng, values in zip(group_ranges, by_group.values())) / len(by_group)
         for i in (0, 1)
     ]
-    return dict(endpoint_pair_multiplicities={
+    return dict(initial_gain_partition={
+                    name: dict(pairs=len(group), difference_bounds=bounds(group),
+                               cells={f+"/"+b: n for (f,b),n in sorted(Counter(group).items())})
+                    for name, group in partition.items()},
+                endpoint_pair_multiplicities={
                     side: {str(k): n for k, n in sorted(Counter(counts.values()).items())}
                     for side, counts in endpoints.items()},
                 equal_group_rate_difference_bounds=equal_group_bounds,
