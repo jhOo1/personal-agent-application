@@ -1,4 +1,5 @@
 """Exercise the released QAMC-P subprocess on three synthetic tasks with stubbed replies."""
+import argparse
 import json
 import subprocess
 import sys
@@ -48,7 +49,12 @@ def exercise(query, sources, expected):
 
 
 if __name__=="__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--scheduled", action="store_true")
+    scheduled = parser.parse_args().scheduled
+    if scheduled:
+        script = script.with_name("serve_scheduled.py")
     exercise("Draft an email to the club.",[dict(memory_id="M0",text="My preferred salutation is Hello.")],["Selector","Actor"])
     exercise("和朋友聚会推荐什么活动？",[dict(memory_id="M0",text="我喜欢读书。")],["Writer"])
-    exercise("Explain how a sundial works.",[],["ExtensionPlan","ExtensionRoute","Writer"])
+    exercise("Explain how a sundial works.",[],["ExtensionRoute","Writer"] if scheduled else ["ExtensionPlan","ExtensionRoute","Writer"])
     print("Exercised correspondence, protected advice and grounded generation through the QAMC-P receipt pipe")

@@ -19,6 +19,7 @@ FILES = {
                                          "GAIN_REVERSE.json", "gain_transfer_summary.py",
                                          "ANCHOR_RPE_OPPONENTS.json", "PAIR_WRITER_CONTRACTS.md",
                                          "serve_correspondence.py", "correspondence_prompts.json",
+                                         "serve_scheduled.py", "SCHEDULED_REPLAY.json", "DEPLOYMENT_COST.json",
                                          "serve_protected_dispatch.py", "serve_shared_scope.py", "serve_specialist.py",
                                          "shared_scope_replay.py", "task_dispatch.py"),
     "b2_packet_state_policy_v1": (

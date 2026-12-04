@@ -30,6 +30,8 @@ For QAMC-P use `b2_diet_query_specialist_replay_v1/serve_correspondence.py` in t
 python3 -B exercise_anchor.py
 ```
 
+For the optional lower-call schedule run `python3 -B exercise_anchor.py --scheduled`. Its entry is `serve_scheduled.py` in the same directory. It defers planning until the packet needs it and can skip a second grounded reader after a positive vote. On 216 archived development trajectories, this used 684 logical calls versus 718, with identical final writer requests on all 216. The two JSON files DEPLOYMENT_COST and SCHEDULED_REPLAY record the counts. These are matched replays. Sampling, failures and latency can differ in a live run.
+
 For a real delivery, send one JSON line with `task` and `sources` to the same entry point. Each output carrying a request gives the stage, digest and exact model wire. Let your own model adapter execute it and respond with a JSON line carrying the same stage and digest, the status and the answer. A final line contains the result. The adapter owns credentials, dispatch and logging. The two earlier grounded implementations remain available in the companion for historical controls.
 
 ## Inspect performance, controls and the main figure
