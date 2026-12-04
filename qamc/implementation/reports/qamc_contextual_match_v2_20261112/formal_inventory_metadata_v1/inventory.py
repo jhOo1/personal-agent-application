@@ -187,6 +187,22 @@ def main():
             summary[name][bench] = {k: measure(v, rows) for k,v in (
                 ("inventory",start), ("no_direct_assignment_or_saved_match",unused),
                 ("also_no_observed_source_component",fresh), ("also_no_exact_observed_question",new_queries))}
+            if name == "reserved_after_development_transfer" and bench == "rpeval":
+                buckets = defaultdict(list)
+                for u in new_queries:
+                    row = rows[u]
+                    buckets[row["query_sha256"], row["facts_sha256"]].append(row)
+                pairs = [(a, b) for bucket in buckets.values()
+                         for i, a in enumerate(bucket) for b in bucket[i + 1:]]
+                summary[name][bench]["pairing_capacity"] = {
+                    "rows": len(new_queries), "distinct_query_fact_keys": len(buckets),
+                    "bucket_sizes": dict(sorted(Counter(map(len, buckets.values())).items())),
+                    "query_fact_pairs": len(pairs),
+                    "pairs_with_distinct_memory_digest": sum(
+                        a["memory_snapshot_sha256"] != b["memory_snapshot_sha256"] for a, b in pairs),
+                    "keys_with_distinct_memory_digest": sum(
+                        len({r["memory_snapshot_sha256"] for r in bucket}) > 1 for bucket in buckets.values()),
+                }
             summary[name][bench]["known_overlap"] = dict(earlier_row_evidence=len(start & earlier),
                     native_or_legacy_journal_match=len(start & journal_rows), phase44=len(start & phase),
                     typical34=len(start & set(panel["uids"])))
