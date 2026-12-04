@@ -17,10 +17,21 @@ def summary():
     coverage = defaultdict(Counter)
     scores = defaultdict(lambda:defaultdict(Counter))
     signs = defaultdict(Counter)
+    exposure = defaultdict(Counter)
     for u, job in pin["jobs"].items():
         pair = [rows[u,a] for a in ("hidden","visible")]
         domain = pair[0]["benchmark"]
         coverage[domain]["assigned"] += 1
+        hidden, visible = (job["wires"][arm] for arm in ("hidden","visible"))
+        original, shown = (json.loads(w["messages"][1]["content"]) for w in (hidden,visible))
+        removed, included = original.pop("rejected_records"), shown.pop("rejected_records")
+        assert hidden["messages"][0] == visible["messages"][0] and original == shown
+        assert removed == [dict(memory_id=s["memory_id"],text=None) for s in included]
+        retained = [hidden["messages"][0]["content"], original["query"], original["current_context"],
+                    *original["fixed_facts"], *(g["use_instruction"] for g in original.get("selected_memory_use_guidance",[]))]
+        exposure[domain]["accepted"] += len(job["accepted"])
+        exposure[domain]["rejected"] += len(included)
+        exposure[domain]["rejected_verbatim_still_visible"] += sum(any(s["text"] in text for text in retained) for s in included)
         for r in pair:
             assert sha(job["wires"][r["method"]]) == r["actor_request_sha256"]
         if any(r["actor_status"]!="OK" or not r["score"] or not r.get("judge_statuses") or
@@ -44,7 +55,7 @@ def summary():
             outcomes.append(outcome)
         signs[domain]["hidden_win" if outcomes[0]>outcomes[1] else "visible_win" if outcomes[0]<outcomes[1] else "tie"] += 1
     ledger = settled["ledger"]
-    return dict(coverage=coverage,scores=scores,paired=signs,statuses=Counter(r["status"] for r in ledger),
+    return dict(coverage=coverage,exposure=exposure,scores=scores,paired=signs,statuses=Counter(r["status"] for r in ledger),
                 known_tokens=sum((r.get("usage") or {}).get("total_tokens",0) for r in ledger),
                 unknown_usage=sum("total_tokens" not in (r.get("usage") or {}) for r in ledger), stages=settled["dispatch"])
 

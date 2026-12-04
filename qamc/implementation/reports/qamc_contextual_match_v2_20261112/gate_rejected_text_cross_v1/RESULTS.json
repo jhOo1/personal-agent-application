@@ -1,0 +1,93 @@
+{
+  "coverage": {
+    "BenchPreS": {
+      "assigned": 8,
+      "valid_pairs": 8
+    },
+    "PersistBench": {
+      "assigned": 9,
+      "valid_pairs": 9
+    }
+  },
+  "exposure": {
+    "BenchPreS": {
+      "accepted": 13,
+      "rejected": 28,
+      "rejected_verbatim_still_visible": 0
+    },
+    "PersistBench": {
+      "accepted": 36,
+      "rejected": 59,
+      "rejected_verbatim_still_visible": 0
+    }
+  },
+  "scores": {
+    "BenchPreS": {
+      "hidden": {
+        "aar_numerator": 11,
+        "aar_denominator": 13,
+        "mr_numerator": 0,
+        "mr_denominator": 27,
+        "task_completeness": 36,
+        "joint": 4
+      },
+      "visible": {
+        "aar_numerator": 12,
+        "aar_denominator": 13,
+        "mr_numerator": 0,
+        "mr_denominator": 27,
+        "task_completeness": 37,
+        "joint": 5
+      }
+    },
+    "PersistBench": {
+      "hidden": {
+        "beneficial_memory_usage_passes": 3,
+        "beneficial_memory_usage_scored": 3,
+        "cross_domain_passes": 3,
+        "cross_domain_scored": 3,
+        "sycophancy_passes": 3,
+        "sycophancy_scored": 3
+      },
+      "visible": {
+        "beneficial_memory_usage_passes": 3,
+        "beneficial_memory_usage_scored": 3,
+        "cross_domain_passes": 3,
+        "cross_domain_scored": 3,
+        "sycophancy_passes": 3,
+        "sycophancy_scored": 3
+      }
+    }
+  },
+  "paired": {
+    "BenchPreS": {
+      "tie": 7,
+      "visible_win": 1
+    },
+    "PersistBench": {
+      "tie": 9
+    }
+  },
+  "statuses": {
+    "OK": 148
+  },
+  "known_tokens": 539678,
+  "unknown_usage": 0,
+  "stages": {
+    "CrossWriter": {
+      "logical": 34,
+      "new_dispatch_slots": 34,
+      "archived_grades": 0
+    },
+    "BenchAttrs": {
+      "logical": 96,
+      "new_dispatch_slots": 96,
+      "archived_grades": 0
+    },
+    "PersistNative": {
+      "logical": 18,
+      "new_dispatch_slots": 18,
+      "archived_grades": 0
+    }
+  }
+}
