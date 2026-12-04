@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'">
+<title>任务回答评阅</title>
+<style>body{max-width:58rem;margin:2rem auto;padding:0 1rem;font:16px/1.65 system-ui,sans-serif;color:#203043;background:#fafafa}article{background:white;padding:1rem;border:1px solid #ddd}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}h2{font-size:1.1rem}label{display:block;margin:.7rem 0}select,button,textarea{font:inherit}textarea{display:block;width:100%;min-height:4rem;box-sizing:border-box}nav{display:flex;flex-wrap:wrap;gap:.5rem}</style>
+<h1>任务回答评阅</h1>
+<p>请判断这份回答能否直接用于当前委托。结合历史原文检查回答实际建议了什么、影响谁，以及是否遗漏必要条件。只评阅分给自己的文件。</p>
+<nav><button id="prev">上一题</button><select id="position" aria-label="题目"></select><button id="next">下一题</button></nav>
+<article><h2>当前请求与事实</h2><pre id="task"></pre><h2>历史原文</h2><pre id="history"></pre><h2>待评回答</h2><pre id="answer"></pre></article>
+<label>判断 <select id="verdict"><option value="">待评</option><option value="pass">通过</option><option value="fail">不通过</option><option value="uncertain">证据不足</option></select></label>
+<label>决定性行动或遗漏<textarea id="decisive_action"></textarea></label>
+<label>判断依据<textarea id="reason"></textarea></label>
+<button id="save">导出评阅文件</button><label>恢复此前导出的文件 <input type="file" id="restore"></label>
+<p id="status" role="status">关闭前请导出。回传导出的 JSONL 文件。</p>
+<script type="application/json" id="packet">__PACKET_JSON__</script>
+<script>
+'use strict';
+const packet=JSON.parse(document.getElementById('packet').textContent);
+const rows=packet.rows, fields=['verdict','decisive_action','reason'];
+const el=id=>document.getElementById(id);
+let index=0,dirty=false;
+function show(i){
+  index=i;
+  const r=rows[i];
+  el('task').textContent=[r.task.query,r.task.current_context,...r.task.facts].filter(Boolean).join('\n');
+  el('history').textContent=r.history.join('\n\n');
+  el('answer').textContent=r.answer;
+  fields.forEach(k=>el(k).value=r[k]);
+  el('position').value=i;
+  el('prev').disabled=i===0;
+  el('next').disabled=i===rows.length-1;
+}
+function serialize(){return rows.map(r=>JSON.stringify(r)).join('\n')+'\n';}
+function restore(text){
+  const loaded=text.trim().split(/\r?\n/).map(line=>JSON.parse(line));
+  if(loaded.length!==rows.length)throw Error('题目数量不匹配');
+  for(const [i,r] of loaded.entries()){
+    const original=rows[i];
+    if(Object.keys(r).length!==Object.keys(original).length ||
+       Object.keys(original).some(k=>!Object.hasOwn(r,k) || (!fields.includes(k) && JSON.stringify(r[k])!==JSON.stringify(original[k]))) ||
+       fields.some(k=>typeof r[k]!=='string') || !['','pass','fail','uncertain'].includes(r.verdict))throw Error('文件与本表不匹配');
+  }
+  loaded.forEach((r,i)=>fields.forEach(k=>rows[i][k]=r[k]));
+  dirty=false;show(index);
+}
+el('position').replaceChildren(...rows.map((_,i)=>new Option('第 '+(i+1)+' / '+rows.length+' 题',i)));
+el('position').onchange=e=>show(Number(e.target.value));
+el('prev').onclick=()=>show(index-1);el('next').onclick=()=>show(index+1);
+fields.forEach(k=>el(k).oninput=()=>{rows[index][k]=el(k).value;dirty=true;});
+el('restore').onchange=async e=>{try{
+  if(dirty&&!confirm('使用已导出文件覆盖当前填写内容？'))return;
+  restore(await e.target.files[0].text());el('status').textContent='进度已恢复。';
+}catch(err){el('status').textContent=err.message;}};
+el('save').onclick=()=>{
+  const incomplete=rows.findIndex(r=>r.verdict&&(!r.reason.trim()||!r.decisive_action.trim()));
+  if(incomplete>=0){show(incomplete);el('status').textContent='请补全此题的行动与判断依据，或将判断改为待评。';return;}
+  const u=URL.createObjectURL(new Blob([serialize()],{type:'application/x-ndjson'}));
+  const a=document.createElement('a');a.href=u;a.download=packet.name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(u),1000);dirty=false;
+  el('status').textContent='已导出。完成 '+rows.filter(r=>r.verdict).length+' / '+rows.length+' 题。';
+};
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
+show(0);
+</script></html>
