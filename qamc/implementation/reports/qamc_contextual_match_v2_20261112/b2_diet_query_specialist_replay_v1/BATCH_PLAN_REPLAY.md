@@ -1,0 +1,9 @@
+# Plan sharing for repeated task frames
+
+Creating one `batch_generator()` from [batch_plans.py](batch_plans.py) gives the caller an in-memory plan cache for one trusted sequential batch with one service configuration. Dispose of it before changing the service or privacy scope. It shares only a successful, parseable task plan keyed by the entire request, including the generation settings. The plan payload must contain exactly the current task. All evidence selection, use instructions and final writer calls still execute per assignment. Cold independent draws remain the appropriate default for evaluating the variance of a system.
+
+On the exposed 216 assignments, the scheduled generator requested 83 plans. They resolved to 51 distinct model requests and only 51 distinct original record paths. All repeated requests therefore shared an original reply already. Making this batch behavior explicit reduces scheduled logical requests from 684 to 652. All 32 hits concern RPEval, where histories vary for the same request and task facts. BenchPreS and PersistBench had zero hits. Exact replay matched every retained upstream request and every one of the 216 terminal writer requests. The 22,673 tokens summed over omitted logical receipts count repeated references; they are not additional measured provider savings.
+
+Report 684 calls for independent cold execution, or 652 when explicitly sharing plans on this particular roster. This result supplies no fresh evidence that independently sampled plans would have produced identical answers. For the fixed-writer KEEP/EMPTY experiment the plan is controlled by design. Treat paired tasks that share plans as dependent observations. This comparison opens no protected inputs and uses no model calls.
+
+[Counts](BATCH_PLAN_REPLAY.json) · [Replay](batch_plan_replay.py)
