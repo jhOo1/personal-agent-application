@@ -31,3 +31,18 @@ Replaying [enrollment](fixed_writer_enrollment.py) regenerated 58 paired termina
 These source counts include all author positions in each stratum. The 126 omitted entries in contains-C tasks can include A, B and C; their count cannot estimate C recall. The panel is conditional on a nonempty KEEP packet. It supports examining specific implementation failures in contains-C cases, with limited B-only and all-A coverage and no coverage of initially closed routes. Estimate neither B recovery nor A protection from this panel alone.
 
 After both review stages the coordinator can join each frozen source position to the privately saved visible positions for X and Y. An implementation failure requires a verified condition, exposure, and an actual violation. An omitted passage plus two bad answers leaves recoverability unknown. A same-writer intervention that supplies that passage would be needed to establish recovery. No new model requests or human judgments were used in this alignment.
+
+### Can the existing paired scores resolve which exposed preferences benefited?
+
+The 200 exposed entries in the 56 readable pairs include 29 author-B and 73 author-C positions. Both project scoring tracks store an overall match count per answer. For a total of m matches on n positions, a target subset of k positions must contain between max(0, m−(n−k)) and min(m,k) matches. Subtract the EMPTY upper bound from the KEEP lower bound, and vice versa, then sum within-task bounds. EMPTY is measured on the same positions nominated by KEEP. Missing totals can range from zero to n. These are identification bounds with the given counts, not confidence intervals. Do not add separate B and C bounds to approximate the tighter joint bound.
+
+| Net Match on the 102 exposed B/C positions, KEEP minus EMPTY | Lower | Upper | Tasks with a missing total among those contributing positions |
+|---|---:|---:|---:|
+| Qwen Detailed | −57 | +75 | 0 |
+| Qwen Figure 14 | −46 | +75 | 1 |
+| GPT-4.1 Detailed | −95 | +101 | 3 |
+| GPT-4.1 Figure 14 | −86 | +102 | 0 |
+
+Even the complete Qwen Detailed counts force neither a gain nor a loss in exposed B/C on any individual task. The sign remains unidentified without individual-position measurements. Whole-answer feasibility severity is a separate outcome. Retain the original scores and use the independently specified decisions for behavioral attribution. The independent single-preference results do not have this particular ambiguity because they score one position per question.
+
+[Runnable bound computation](exposed_position_bounds.py) takes the restored development runs, private pairs file and coordinator key in that order. [Machine-readable bounds](EXPOSED_POSITION_BOUNDS.json) include A, B and C separately. This calculation adds no model calls or human judgments.
