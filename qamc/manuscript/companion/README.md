@@ -59,3 +59,5 @@ The default verifier also reproduces the joint pass counts for QAMC, the fixed F
 ### Correspondence outcomes beyond typography
 
 Run `python3 qamc/implementation/reports/qamc_contextual_match_v2_20261112/b2_diet_query_specialist_replay_v1/letter_pass_differences.py` from the extracted archive. It lists which criteria each losing letter missed on discordant pairs, using the included anonymous attribute and completeness grades. The 30-letter single-draw development roster and the 30 draws in the earlier typical-task comparison have different tasks and configurations.
+
+After provisioning the generator dependencies, run `python3 -B exercise_letter_scope.py` to inspect the writer's information boundary. With identical synthetic inputs and the same one-source selection, the writer receives identical system messages. The selected source's free-text guidance can nevertheless repeat a detail from an excluded source in the user message. This demonstrates an available path for disclosure. Its prevalence in deployments and its effect on generated letters require separate evidence.

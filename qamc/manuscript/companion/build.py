@@ -51,6 +51,7 @@ FILES = {
 def build(destination):
     members = {"README.md": (HERE / "README.md").read_bytes(),
                "verify.py": (HERE / "verify.py").read_bytes(),
+               "exercise_letter_scope.py": (HERE / "exercise_letter_scope.py").read_bytes(),
                "exercise_anchor.py": (HERE / "exercise_anchor.py").read_bytes(),
                "verify_anchor.py": (HERE / "verify_anchor.py").read_bytes()}
     for directory, names in FILES.items():
