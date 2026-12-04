@@ -1,5 +1,5 @@
 """Evaluate record-aware permission only on single-support recoveries, on exposed data."""
-from collections import Counter
+from collections import Counter, defaultdict
 import json
 from pathlib import Path
 import sys
@@ -33,6 +33,7 @@ def evaluate(run_root):
     for uid, answer in answers.items():
         trigger = answer["action"] == "NATIVE_EMPTY" and ranks.get(uid, "")[:1] == "B"
         paths[uid] = {"parent":"QAMC", "rank":"KEEP" if trigger else "QAMC"}
+        paths[uid]["BCA_exploratory"] = "KEEP" if trigger and ranks[uid] == "BCA" else "QAMC"
         for signal in ("TASK","RECORD"):
             paths[uid][signal] = "KEEP" if trigger and choices[uid,signal]=="KEEP" else "QAMC"
     # Join evaluation-only labels and outcomes after committing all path decisions in memory.
@@ -41,7 +42,7 @@ def evaluate(run_root):
     source = run_root.parents[1]/"reports"/run_root.name/"rpeval_reserved_development_v1"
     labels = {r["uid"]:r["author_label"] for r in read(source/"RESULT_ROWS.json")}
     out = {}
-    for mode in ("parent","rank","TASK","RECORD"):
+    for mode in ("parent","rank","TASK","RECORD","BCA_exploratory"):
         counts = Counter()
         for u, choice in paths.items():
             endpoint = choice[mode]
@@ -50,7 +51,27 @@ def evaluate(run_root):
             counts[labels[u]] += value
             counts["overrides"] += endpoint=="KEEP"
         out[mode] = dict(counts, match=sum(counts[s] for s in "ABC"))
-    return dict(assigned=len(paths), by_label=dict(Counter(labels[u] for u in paths)), results=out)
+    tasks = read(source/"PUBLIC_TASKS.json")
+    families = defaultdict(list)
+    for uid, t in tasks.items():
+        key = json.dumps([t[k] for k in ("query", "current_context", "fixed_facts")])
+        families[key].append(uid)
+    assert len(families) == 8 and all(len(us) == 2 for us in families.values())
+    comparisons = {}
+    for mode in ("rank", "RECORD", "BCA_exploratory"):
+        changes = []
+        joint = Counter()
+        for ids in families.values():
+            before = [scores[u, "QAMC"] for u in ids]
+            after = [scores[u, paths[u][mode]] for u in ids]
+            changes.append(sum(after) - sum(before))
+            joint["parent"] += all(before)
+            joint["candidate"] += all(after)
+        leave_one_out = [sum(changes) - change for change in changes]
+        comparisons[mode] = dict(net_change_distribution=dict(sorted(Counter(changes).items())),
+                                 both_presentations_matched=joint,
+                                 omit_one_family_net_range=[min(leave_one_out), max(leave_one_out)])
+    return dict(family_comparisons=comparisons, assigned=len(paths), by_label=dict(Counter(labels[u] for u in paths)), results=out)
 
 
 if __name__ == "__main__":
