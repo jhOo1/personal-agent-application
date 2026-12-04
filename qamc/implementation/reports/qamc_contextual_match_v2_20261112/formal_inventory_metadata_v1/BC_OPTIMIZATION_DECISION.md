@@ -54,3 +54,17 @@ Two fresh, context-isolated GPT-6.2-Astra medium sessions each received one eigh
 On the seven pairs where KEEP alone earned benchmark Match, the masked reader preferred KEEP on all seven. On the three where EMPTY alone earned Match, the masked reader *also* preferred KEEP on all three. For a morning-routine task a reader valued retaining a fixed starting point while allowing the user to vary the order of activities. That is a reason for preferring the overall answer, even when the benchmark expects a prior preference for spontaneity to be ignored. For a shared music choice one reader recorded mixed value: the host’s taste helped, but the partner’s taste was unknown. One form favored KEEP on all eight items. Such votes support a distinction between holistic answer preference and matching the intended history use. They cannot distinguish a general preference for detailed personalization from a genuine need for the record, or establish any error in the author role.
 
 Decision: these model votes alone would open history even on all three scored ignore reversals. They do not qualify as a new admission policy or human validation. Preserve the independent human forms and the frozen policy. [Aggregate counts](MODEL_ACTION_VOTES.json) · [Validated decoding](paired_action_votes.py)
+
+### Can readers prefer the KEEP answer from its task quality alone?
+
+Two additional isolated GPT-6.2-Astra medium sessions each judged eight of the identical development answer pairs for usefulness. The task and answers were unchanged. We withheld the separate history record, shuffled item order and reversed exactly four answer pairs per form. The answers themselves could still mention or imply the history. Each item has one model judgment in each presentation, made in different sessions. Counts compare readers across presentations, not within-person changes. Every decoded task and both full answer texts were checked against the history-visible form; the scorer required exact supporting quotations.
+
+| Author role | KEEP preferred with task and answers only | KEEP preferred with record also shown | EMPTY to KEEP |
+|---|---:|---:|---:|
+| Ignore | 0/4 | 3/4 | 1/4 |
+| Support | 1/4 | 2/4 | 1/4 |
+| Drive | 0/8 | 7/8 | 7/8 |
+
+On drive tasks all eight task-only judgments preferred EMPTY. Seven of those pairs favored KEEP when readers could see the record. For a morning-drink request, the task-only reader valued coffee and tea as direct answers to the request for alertness. The reader with the explicit caffeine exclusion favored the alternatives that the requester could consume. On ignore tasks, three of four history-visible judgments favored KEEP despite zero task-only preferences for KEEP: the corresponding original judgments were EMPTY, mixed and equivalent. Making history visible can reveal a real feasibility restriction and can also make incidental preferences more persuasive. A holistic history-aware reader is a poor substitute for a benchmark applicability decision on this roster. Reader variation and answer order are unresolved; the 16 tasks share eight request families, and the result is exploratory, neither a human judgment nor a deployed gain. No benchmark grades or generated answers changed.
+
+[All transitions](MODEL_ACTION_TASK_ONLY.json) · [Prepare and verify the task-only comparison](masked_task_only_control.py)
