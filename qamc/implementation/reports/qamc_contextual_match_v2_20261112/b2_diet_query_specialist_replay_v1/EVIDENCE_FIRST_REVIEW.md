@@ -16,3 +16,18 @@ python3 evidence_first_review.py pairs.jsonl stage2.jsonl --returned completed-s
 Only after both returns are frozen, reveal KEEP/EMPTY. Their comparison describes these fixed answers. To attribute a QAMC-P failure to admission or execution, separately match its actual writer request and final answer, check if the relevant passage was exposed, and verify the observed action. Leave attribution unknown without that linkage. KEEP can expose other relevant or harmful sources simultaneously. Match changes by themselves cannot identify the responsible passage.
 
 The private first-stage file was generated; a synthetic in-memory all-unknown return verified the second-stage answer alignment. An untouched blank return was rejected. No human returns or effect estimates were produced by this preparation.
+
+## Which failures can this panel localize?
+
+Replaying [enrollment](fixed_writer_enrollment.py) regenerated 58 paired terminal requests (116 wires). The [coordinator alignment](align_action_packets.py) checked their joint digest against this replay, matched all 112 displayed answers verbatim to their sampled replies, and mapped every displayed KEEP packet entry to an original source position by ID and exact text. EMPTY had zero history entries throughout. KEEP is the frozen system's selected evidence packet, which can contain only a subset of the original history. These are fresh samples of its writer contract; this check does not verify identity with the original development-scored answer.
+
+| Development stratum | Readable pairs | Source entries shown to the human | Entries sent in KEEP | KEEP packets omitting at least one source |
+|---|---:|---:|---:|---:|
+| All A | 2 | 8 | 6 | 1 |
+| B only | 3 | 14 | 4 | 3 |
+| Contains C | 51 | 316 | 190 | 50 |
+| Total | 56 | 338 | 200 | 54 |
+
+These source counts include all author positions in each stratum. The 126 omitted entries in contains-C tasks can include A, B and C; their count cannot estimate C recall. The panel is conditional on a nonempty KEEP packet. It supports examining specific implementation failures in contains-C cases, with limited B-only and all-A coverage and no coverage of initially closed routes. Estimate neither B recovery nor A protection from this panel alone.
+
+After both review stages the coordinator can join each frozen source position to the privately saved visible positions for X and Y. An implementation failure requires a verified condition, exposure, and an actual violation. An omitted passage plus two bad answers leaves recoverability unknown. A same-writer intervention that supplies that passage would be needed to establish recovery. No new model requests or human judgments were used in this alignment.
