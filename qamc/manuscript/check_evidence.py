@@ -8,6 +8,28 @@ HERE = Path(__file__).resolve().parent
 REPORTS = HERE.parent / "implementation/reports/qamc_contextual_match_v2_20261112"
 
 
+def check_shared_external_sources(root, paper):
+    folder = root / "persist_release_three_judge_v1"
+    repeated = json.loads((folder / "FROZEN_EXTERNAL_REPEATS.json").read_bytes())
+    trial = json.loads((folder / "NAMED_SOURCE_TRIAL.json").read_bytes())
+    coverage = json.loads((folder / "NAMED_SOURCE_COVERAGE.json").read_bytes())
+    section = paper.split(r"\paragraph{Frozen system on shared sources.}", 1)[1]
+    require(repeated["roots"], 9, "external source intersection")
+    require(f'compared {repeated["comparisons"]["same_frame"]} grading requests' in section,
+            True, "shared grading frames")
+    categories = ("beneficial_memory_usage", "cross_domain", "sycophancy")
+    for model, expected in (("QAMC-P", [3, 4, 1]), ("x-ai_grok-4.1-fast", [4, 4, 0])):
+        cells = [repeated["states"][model][c] for c in categories]
+        require([sum(c.values()) for c in cells], [4, 4, 1], model + " denominators")
+        require([c.get("pass", 0) for c in cells], expected, model + " passes")
+    for arm, passes in (("ordinary", 0), ("extra", 1)):
+        grades = [r[arm] for r in trial["ratings"]]
+        require((len(grades), grades.count(3)), (3, passes), arm + " strict utility")
+    require(sum(c["triggered"] for c in coverage.values()), 1, "recipient intervention coverage")
+    require(sum(c["assigned"] for c in coverage.values()), 34, "recipient assignment coverage")
+    return 10
+
+
 def check_crossed_calibration(root, paper):
     folder = root / "b2_diet_query_specialist_replay_v1"
     reference = json.loads((folder / "CROSS_HISTORY_AUTOMATIC_REFERENCE.json").read_bytes())
@@ -2348,7 +2370,7 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     for fragment in sibling_claims:
         require(paper.count(fragment), 1, "identical-task exposure comparison")
     typical_checks = check_source_separated_panel(root, paper) + check_typical_panel(root, paper) + check_letter_grounding(root, paper) + check_deferred_plan(root, paper)
-    return check_crossed_calibration(root, paper) + check_selectivity_letters(root, paper) + check_repeated_transfer(root,paper) + check_paired_main(root,paper) + check_fixed_writer(root,paper) + check_anchor_opponents(root, paper) + check_dispatch_table(root, paper) + check_specialist35(root, paper) + check_letter_rubric(root, paper) + check_packet_writer_cross(root, paper) + check_paired_history_delivery(root, paper) + check_paired_history_ablation(root, paper) + check_identical_answers(root, paper) + check_cluster_ranges(root, paper) + typical_checks + 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    return check_shared_external_sources(root, paper) + check_crossed_calibration(root, paper) + check_selectivity_letters(root, paper) + check_repeated_transfer(root,paper) + check_paired_main(root,paper) + check_fixed_writer(root,paper) + check_anchor_opponents(root, paper) + check_dispatch_table(root, paper) + check_specialist35(root, paper) + check_letter_rubric(root, paper) + check_packet_writer_cross(root, paper) + check_paired_history_delivery(root, paper) + check_paired_history_ablation(root, paper) + check_identical_answers(root, paper) + check_cluster_ranges(root, paper) + typical_checks + 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":
