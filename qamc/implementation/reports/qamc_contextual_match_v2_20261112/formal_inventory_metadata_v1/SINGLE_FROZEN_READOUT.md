@@ -158,3 +158,17 @@ On the two explicit support tasks with failing empty-history and passing full-hi
 | Pet flight: walking harness / tracker | 1 / 1 | 1 / 1 |
 
 On the anniversary task, replacing the generic playlist line with a low-volume, gentle playlist passed while replacing the dessert line did not. Returning the generic music line to KEEP also passed; other parts still emphasize a quiet atmosphere. On the pet task the comparison line itself adds an unfamiliar-neighborhood walking context. Both edits passed on the empty draft, and neither reverse swap lost the KEEP pass. Consequently the experiment cannot single out the harness as decisive. The edits preserve the rest of the source answer, including original list numbering; the tracker comparison is not semantically inert. Each hybrid had one automatic rating and the original grades were reused. Only the anniversary example distinguishes the hypothesized supportive change from its comparison under this scorer. [Exact transformations](support_line_exchange.py) · [Eight grades](SUPPORT_LINE_EXCHANGE.json)
+
+### Automatic one-line edits on the same eight development families
+
+Both editors saw the identical request, source and numbered empty-history draft, with permission to keep the draft or replace one existing line. Both changed all 14 eligible drafts. Two tasks retained their frozen answers. All 28 editor and 28 scoring requests returned. One specific-arm A score was unusable. The table reports valid denominators for each arm.
+
+| Intent | Frozen QAMC-P | Ordinary edit | Specify an existing choice |
+|---|---:|---:|---:|
+| A | 4/4 | 0/4 | 0/3 |
+| B | 2/4 | 3/4 | 4/4 |
+| C | 4/8 | 4/8 | 4/8 |
+
+On the 15 jointly scored tasks the totals were 9, 7 and 8. Both editors changed the anniversary playlist and passed. On the pet-flight task the ordinary editor adapted the harness for walking after landing and the specific editor adapted the tracker for unfamiliar streets. Both passed. The two B recoveries were shared. The specific editor also preserved one previously correct B that the ordinary editor lost. Both editors introduced errors on the three jointly scored A tasks. Even assigning the missing specific score a pass gives only 9/16 against the frozen 10/16. Retain the frozen system. These results use one automatic rating per changed answer and repeated development families. Combining this edit with conflict recovery has no measured score. The next comparison should use other eligible development families and include the archived IPE ranking rule as a lower-cost control.
+
+[Edit and scoring code](automatic_support_line.py) · [Paired score patterns, edit counts and dispatch](AUTO_SUPPORT_LINE.json)
