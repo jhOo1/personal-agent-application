@@ -30,7 +30,7 @@ def read_form(path):
     return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
 
 
-def score(original, returned):
+def score(original, returned, primary_arm="KEEP"):
     if original.resolve() == returned.resolve() or not returned.is_dir():
         raise ValueError("Use a separate directory for returned reviewer files")
     entries = json.loads((original / "coordinator_only.json").read_bytes())
@@ -70,7 +70,7 @@ def score(original, returned):
             verdict = row["verdict"]
             counts[verdict or "missing"] += 1
             family[cell] = {"pass": (1,), "fail": (0,)}.get(verdict, (0, 1))
-    order = [("KEEP", True), ("EMPTY", True), ("KEEP", False), ("EMPTY", False)]
+    order = [(primary_arm, True), ("EMPTY", True), (primary_arm, False), ("EMPTY", False)]
     totals = defaultdict(lambda: [0, 0])
     for family in cells.values():
         if set(family) != set(order):
@@ -78,6 +78,7 @@ def score(original, returned):
         possible = [outcomes(*values) for values in product(*(family[k] for k in order))]
         for k in possible[0]:
             vals = [v[k] for v in possible]
+            k = k.replace("keep_", primary_arm.lower() + "_")
             totals[k][0] += min(vals)
             totals[k][1] += max(vals)
     return dict(families=len(cells), allocated=len(entries), judgments=dict(counts), bounds=dict(totals))
@@ -87,5 +88,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("original", type=Path)
     parser.add_argument("returned", type=Path)
+    parser.add_argument("--primary-arm", choices=("KEEP", "RP"), default="KEEP")
     args = parser.parse_args()
-    print(json.dumps(score(args.original, args.returned), indent=2))
+    print(json.dumps(score(args.original, args.returned, args.primary_arm), indent=2))

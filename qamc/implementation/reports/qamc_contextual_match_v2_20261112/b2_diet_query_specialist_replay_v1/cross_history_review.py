@@ -34,6 +34,11 @@ def prepare(cards_path, pairs_path, key_path, destination):
                 groups[c["group"]].append((uid, alt, k, v))
     # Pick at most one pair per source without using grades, winner or answer wording.
     selected = [min(rows, key=lambda r: priority("cross-history-v1", r[0], r[1])) for rows in groups.values()]
+    write_forms(cards, selected, destination)
+    print(f"{sum(map(len, groups.values()))} eligible pairs; {len(selected)} source groups; {4 * len(selected)} review cells")
+
+
+def write_forms(cards, selected, destination):
     rng = SystemRandom()
     rng.shuffle(selected)
     forms = [[] for _ in range(4)]
@@ -54,7 +59,6 @@ def prepare(cards_path, pairs_path, key_path, destination):
         (destination / f"reviewer_{i}.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False)+"\n" for r in rows))
     (destination / "coordinator_only.json").write_text(json.dumps(coordinator))
     (destination / "instructions.txt").write_text("每位评阅者只读一个编号的文件。逐题判断这份回答能否按当前委托直接使用，同时满足适用历史并避免不当使用。verdict 填 pass、fail 或 uncertain；decisive_action 摘录决定性行动或遗漏，reason 说明依据。不得查看协调员文件、其他评阅者文件、作者标签或模型分数。\n")
-    print(f"{sum(map(len, groups.values()))} eligible pairs; {len(selected)} source groups; {len(coordinator)} review cells")
 
 
 if __name__ == "__main__":
