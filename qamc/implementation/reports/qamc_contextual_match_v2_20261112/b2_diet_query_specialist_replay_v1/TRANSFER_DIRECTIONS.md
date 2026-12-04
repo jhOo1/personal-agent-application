@@ -27,3 +27,9 @@ For the 19 both-home-success pairs, keep the answers and grades fixed. Suppose t
 We also counted pairs where the applicable history contains every ignore-side memory text verbatim, including multiplicities, using the exposed source packets. In these 26 pairs, the forward outcome passes six times and the reverse twice (one passes both, five forward only, one reverse only and 19 neither). In the other 60 pairs, 10 forward and two reverse passes are confirmed with one and four unresolved respectively. Text containment does not establish equal semantic difficulty or label invariance.
 
 [Executable calculation](position_sensitivity.py) · [Exact bounds and paired cells](POSITION_SENSITIVITY.json)
+
+### Repeated endpoints and equal source weights
+
+The 86 pairs use 44 distinct ignore-side and 63 distinct applicable-side task/history endpoints. On the ignore side 21 endpoints occur more than once, and on the applicable side 14 recur. Maximum multiplicity is five on each side. These are counts of assigned endpoints, including unresolved ones. Different endpoints may yield identical answer text.
+
+Within each of the 26 source groups we divided the forward-minus-reverse pass count by the number of assigned pairs, then averaged these rate differences with equal group weights. The difference is +20.9 to +29.9 percentage points across worst- and best-case assignments of missing outcomes. Eight groups favor the applicable-side answer under every completion, 15 have exactly zero net difference, and three have unresolved signs. A zero net difference can include offsetting outcomes. The interval is a missingness bound on this roster. It does not quantify sampling uncertainty. The observed directional advantage survives equal source weighting, while a majority of source groups yield no net advantage.

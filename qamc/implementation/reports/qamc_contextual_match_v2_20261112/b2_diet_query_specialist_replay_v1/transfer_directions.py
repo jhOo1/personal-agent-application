@@ -18,6 +18,7 @@ def compare():
     seen = set()
     matrix = Counter()
     by_group = defaultdict(list)
+    endpoints = {side: Counter() for side in ('ignore', 'applicable')}
     gaps = Counter()
     both_own = Counter()
     both_own_groups = set()
@@ -27,6 +28,8 @@ def compare():
         k = (r["task"], r["ignore"], r["applicable"])
         assert k not in seen and k in forward
         seen.add(k)
+        for side, counts in endpoints.items():
+            counts[r["task"], r[side]] += 1
         a, b = (scores[k[0], j] for j in k[1:])
         own = helpers["verdict"](a["scores"]["KEEP"], a["positions"])
         assert own == r["ignore_own"] and a["group"] == b["group"] == r["group"]
@@ -57,7 +60,22 @@ def compare():
 
     pairs = [p for values in by_group.values() for p in values]
     omit = [bounds([p for g, values in by_group.items() if g != group for p in values]) for group in by_group]
-    return dict(pairs=len(pairs), source_groups=len(by_group),
+    group_ranges = [bounds(values) for values in by_group.values()]
+    group_signs = Counter(
+        "positive" if low > 0 else "negative" if high < 0 else
+        "zero" if low == high == 0 else "unresolved"
+        for low, high in group_ranges
+    )
+    equal_group_bounds = [
+        sum(rng[i] / len(values) for rng, values in zip(group_ranges, by_group.values())) / len(by_group)
+        for i in (0, 1)
+    ]
+    return dict(endpoint_pair_multiplicities={
+                    side: dict(sorted(Counter(counts.values()).items()))
+                    for side, counts in endpoints.items()},
+                equal_group_rate_difference_bounds=equal_group_bounds,
+                group_direction_counts=dict(group_signs),
+                pairs=len(pairs), source_groups=len(by_group),
                 forward_reverse={f+"/"+b: n for (f,b),n in sorted(matrix.items())},
                 applicable_minus_ignore_position_counts={str(k): v for k,v in sorted(gaps.items())},
                 both_own_pass=dict(pairs=sum(both_own.values()), groups=len(both_own_groups),
