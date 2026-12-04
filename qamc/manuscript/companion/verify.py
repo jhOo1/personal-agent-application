@@ -22,6 +22,24 @@ def verify():
     from verify_anchor import verify as verify_anchor
     verify_anchor(REPORTS / "b2_diet_query_specialist_replay_v1")
     anchor = REPORTS / "b2_diet_query_specialist_replay_v1"
+    original = json.loads((anchor / "CROSS_HISTORY_AUTOMATIC_REFERENCE.json").read_bytes())
+    patterns = original["own_KEEP__own_EMPTY__KEEP_shared"]
+    home = sum(n for pattern, n in patterns.items() if "pass" in pattern.split("/")[:2])
+    shared = sum(n for pattern, n in patterns.items() if pattern.endswith("/pass"))
+    repairs = patterns["pass/fail/pass"]
+    extra = json.loads((anchor / "ARCHIVED_HOME_OPPORTUNITIES.json").read_bytes())
+    expert_patterns = extra["patterns"]
+    recovered = sum(n for pattern, n in expert_patterns.items() if "pass" in pattern.split("/"))
+    pool = extra["Qwen_then_GPT41_pool"]
+    replicated = pool.get("pass/pass", 0)
+    if (sum(patterns.values()) != original["families"]
+            or sum(expert_patterns.values()) != patterns["fail/fail/fail"]
+            or sum(pool.values()) != sum(expert_patterns.values())
+            or sum(n for k, n in pool.items() if k.startswith("pass/")) != recovered
+            or (original["families"], home, shared, repairs, home + recovered, replicated)
+                != (24, 7, 7, 6, 9, 0)):
+        raise ValueError("Cross-history calibration panel totals differ from the manuscript")
+    print("Calibration panel: 6 transferred repairs, 7 shared answers, hindsight home coverage 9/24")
     actual = subprocess.check_output([sys.executable, "-B", str(anchor / "withdrawal_shared.py")])
     if json.loads(actual) != json.loads((anchor / "WITHDRAWAL_SHARED.json").read_bytes()):
         raise ValueError("Fixed-writer shared-answer counts differ from component grades")

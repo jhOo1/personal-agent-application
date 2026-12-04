@@ -14,6 +14,8 @@ The default verifier also reconstructs the abstract's full 86-pair comparison fr
 
 The offline check also reconstructs the single-preference reversal on 13 paired assignments, missing-result bounds on all 16, the three intent-specific exposure effects, and the request-only and record-aware branch results. Eight anonymous groups preserve the explicit/implicit pairing. The multiple-preference within-task exposure ceilings are recomputed separately. These checks verify arithmetic on archived judgments; evaluating the underlying answers requires the private deliveries and scoring receipts.
 
+The calibration-panel check reconstructs the page 12 counts from two aggregate frequency tables. It recovers six home repairs that also transfer, seven shared answers and a five-path hindsight ceiling of nine home successes among 24 families under Qwen. Neither of the two additional Qwen successes was confirmed by GPT-4.1. Reconstructing which original deliveries qualify requires the private inputs. The archive contains no human judgments for this panel.
+
 ## Exercise the generator
 
 Set up Python 3.12, install the tokenizer and populate its encoding cache before switching offline.
