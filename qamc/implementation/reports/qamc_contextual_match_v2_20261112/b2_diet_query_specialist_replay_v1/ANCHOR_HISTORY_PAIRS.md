@@ -1,5 +1,7 @@
 # Where full-delivery gains over empty history arise
 
+RPEval entries below describe the historical mixed-grader archive. For the corrected Qwen comparison and its scope see the [scoring correction](JUDGE_IDENTITY_CORRECTION.md).
+
 Use the frozen QAMC-P development entry (f84c90d) and the Figure 17 empty-history writer. Pair an all-ignore history with a distinct supporting-only or driving-containing history while requiring exact equality of the request, context and fixed facts. A pass requires perfect positional Match for each answer under both grading templates. Missing values are bounded: any observed imperfect grade proves the pair failed. No pair outcome is unresolved. Results describe the exposed development roster and compare deployed systems with different writers and computation.
 
 | Second history | Pairs | Both pass | QAMC-P only | Empty only | Neither | Groups with net gain / tie / loss |

@@ -8,7 +8,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 REPORTS = Path("qamc/implementation/reports/qamc_contextual_match_v2_20261112")
 FILES = {
-    "b2_diet_query_specialist_replay_v1": ("ANCHOR_DEVELOPMENT_ROWS.json", "ANCHOR_HISTORY_PAIRS.json",
+    "b2_diet_query_specialist_replay_v1": ("QWEN_WRITER_CORRECTION.json", "QWEN_WRITER_RECEIPTS.json", "verify_qwen_rescore.py",
+                                         "JUDGE_IDENTITY_CORRECTION.md", "QWEN_WRITER_READOUT.md", "QWEN_ANCHOR_INTERVALS.json",
+                                         "ANCHOR_DEVELOPMENT_ROWS.json", "ANCHOR_HISTORY_PAIRS.json",
                                          "ANCHOR_RPE_OPPONENTS.json", "PAIR_WRITER_CONTRACTS.md",
                                          "serve_correspondence.py", "correspondence_prompts.json",
                                          "serve_protected_dispatch.py", "serve_shared_scope.py", "serve_specialist.py",
@@ -53,7 +55,7 @@ def build(destination):
         runtime.append(source / "contextual_match" / (module + ".py"))
     for path in runtime:
         members[path.as_posix()] = (ROOT / path).read_bytes()
-    for filename in ("anchor_pairs.py", "memory_value.py", "sibling_outcomes.py"):
+    for filename in ("fixed_history_pairs.py", "anchor_pairs.py", "memory_value.py", "sibling_outcomes.py"):
         path = Path("qamc/manuscript/figures") / filename
         members[path.as_posix()] = (ROOT / path).read_bytes()
     members["SHA256SUMS"] = "".join(

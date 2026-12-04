@@ -1,5 +1,7 @@
 # A single callable entry for the protected candidate
 
+RPEval entries below describe the historical mixed-grader archive. For the corrected Qwen comparison and its scope see the [scoring correction](JUDGE_IDENTITY_CORRECTION.md).
+
 The integrated entry accepts the task, original sources and one request callback. It reuses the existing advice dispatch predicate. An advice request goes through protected history withdrawal or the original specialist. Other requests use the existing grounding-conditioned generator. No benchmark ID, profile ID, gold label or prior grade enters generation.
 
 | Development allocation | Integrated outcome | Verification |

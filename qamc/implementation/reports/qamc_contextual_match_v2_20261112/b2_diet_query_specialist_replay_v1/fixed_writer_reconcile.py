@@ -110,4 +110,6 @@ def main():
 
 
 if __name__=="__main__":
-    main()
+    if not (private/"SETTLED.json").exists():
+        raise SystemExit("Historical GPT-4.1 allocation is closed. Restore the original ledger for read-only replay.")
+    print("Historical ledger settled. Use qwen_writer_rescore.sh for the corrected grading protocol.")

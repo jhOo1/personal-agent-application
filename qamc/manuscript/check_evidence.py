@@ -662,9 +662,12 @@ def check_deferred_plan(root, paper):
 
 
 def check_anchor_opponents(root, paper):
-    data = json.loads((root / "b2_diet_query_specialist_replay_v1/ANCHOR_RPE_OPPONENTS.json").read_bytes())
-    common = data["all"]
-    scores = common["matches"]
+    correction = json.loads((root / "b2_diet_query_specialist_replay_v1/QWEN_WRITER_CORRECTION.json").read_bytes())
+    common = dict(zip(("tasks","positions"), correction["league_n"]))
+    def names(values):
+        return {("anchor" if k=="old" else k):v for k,v in values.items()}
+    scores = names(correction["league"]["all"])
+    data = {s:{"matches":names(v)} for s,v in correction["league"].items()}
     claims = [f'{common["tasks"]} tasks and {common["positions"]} positions']
     for name, key in (("QAMC-P scores", "anchor"), ("reconstructed RP", "rp"),
                       ("released MemAdapter under adaptation", "memadapter"), ("query-only writer", "empty")):
@@ -721,7 +724,8 @@ def check_dispatch_table(root, paper):
     routed = json.loads((folder / "CORRESPONDENCE_CHECK.json").read_text())
     counts = routed["archived_scores_on_routed_tasks"]
     rows = []
-    for name, (matches, positions, tasks) in zip(("Detailed Match", "Figure~14 Match"), integrated["rpe"]["integrated"]):
+    corrected = json.loads((folder / "QWEN_WRITER_CORRECTION.json").read_bytes())
+    for name, (tasks, matches, positions) in zip(("Detailed Match", "Figure~14 Match"), corrected["anchor_full"]):
         rows.append((name, tasks, matches, positions))
     letters = routed["coverage"]["BenchPreS_routed"]
     for name, key in (("Letter appropriate use", "aar"), ("Letter misuse", "mr")):
@@ -734,6 +738,17 @@ def check_dispatch_table(root, paper):
     for name, tasks, number, denominator in rows:
         require(block.count(f"{name} & {tasks} & {number}/{denominator} "), 1, "dispatch table " + name)
     return len(rows)
+
+
+def check_fixed_writer(root, paper):
+    folder=root / "b2_diet_query_specialist_replay_v1"
+    from runpy import run_path
+    report=run_path(str(folder/"verify_qwen_rescore.py"))["verify"](folder)
+    for track in ("Detailed","Figure14"):
+        row=report["positions"][track]
+        keep,empty=(row["matched"][a] for a in ("KEEP","EMPTY"))
+        require(f"{keep} versus {empty} of {row['common_positions']}" in paper,True,track+" fixed writer")
+    return 2
 
 
 def check(root=REPORTS, manuscript=HERE / "paper.tex"):
@@ -2178,7 +2193,7 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     for fragment in sibling_claims:
         require(paper.count(fragment), 1, "identical-task exposure comparison")
     typical_checks = check_source_separated_panel(root, paper) + check_typical_panel(root, paper) + check_letter_grounding(root, paper) + check_deferred_plan(root, paper)
-    return check_anchor_opponents(root, paper) + check_dispatch_table(root, paper) + check_specialist35(root, paper) + check_letter_rubric(root, paper) + check_packet_writer_cross(root, paper) + check_paired_history_delivery(root, paper) + check_paired_history_ablation(root, paper) + check_identical_answers(root, paper) + check_cluster_ranges(root, paper) + typical_checks + 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    return check_fixed_writer(root,paper) + check_anchor_opponents(root, paper) + check_dispatch_table(root, paper) + check_specialist35(root, paper) + check_letter_rubric(root, paper) + check_packet_writer_cross(root, paper) + check_paired_history_delivery(root, paper) + check_paired_history_ablation(root, paper) + check_identical_answers(root, paper) + check_cluster_ranges(root, paper) + typical_checks + 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":

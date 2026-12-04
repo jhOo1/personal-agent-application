@@ -1,5 +1,7 @@
 # Replay from the public task and fixed memory
 
+RPEval entries below describe the historical mixed-grader archive. For the corrected Qwen comparison and its scope see the [scoring correction](JUDGE_IDENTITY_CORRECTION.md).
+
 The runtime now builds requests from the task and fixed sources. The caller supplies first-draw model responses through one callback. The task-level dispatcher delegates other tasks to the existing grounded generator. On the specialist path a validated IPE ranking opens history if any source ranks C first. An open branch prepares a task plan and a scoped evidence packet. A nonempty packet goes to the compact writer. An empty packet on the open branch uses MLE and IPE rank fusion for the native writer. A closed branch goes directly to the native writer without history. Runtime tie resolution uses a constant empty task identifier.
 
 On the previously exposed RPEval development inventory, replay matched the final writer request and returned archived text for **141 of 145** specialist assignments. This includes 76/76 closed-history, 63/64 compact and 2/5 open native assignments. Three open native requests differed from the reconstructed archive. One compact packet differed in its history and assigned uses. All four are unknown for cold-runtime performance. No fresh model calls were made.

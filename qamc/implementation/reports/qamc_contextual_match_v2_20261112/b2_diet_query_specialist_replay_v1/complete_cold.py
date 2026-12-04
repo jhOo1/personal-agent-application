@@ -26,6 +26,8 @@ pin = {"service": service, "limits": {s: len(jobs) for s in ("Writer", *TRACKS)}
        "jobs": {u: sha(w) for (u, _), w in jobs.items()},
        "frames": {u: sha(c["frames"]) for u,c in cards.items()}}
 PRIVATE.mkdir(mode=0o700, parents=True, exist_ok=True)
+if not (PRIVATE / "SETTLED.json").is_file():
+    raise SystemExit("The archived cold trial used a legacy grader. Restore its ledger before read-only replay.")
 with probe.runner_lock(RUN / "runner.lock"):
     probe.freeze(PRIVATE / "FROZEN.json", pin)
     path = PRIVATE / "SETTLED.json"

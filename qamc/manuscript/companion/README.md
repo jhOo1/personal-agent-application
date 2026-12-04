@@ -37,12 +37,12 @@ The report directories include the common-opponent scores for the three benchmar
 ```sh
 python3 -m pip install numpy matplotlib
 python3 -B verify.py --sensitivity
-python3 -B qamc/manuscript/figures/anchor_pairs.py
+python3 -B qamc/manuscript/figures/fixed_history_pairs.py
 python3 -B qamc/manuscript/figures/memory_value.py
 python3 -B qamc/manuscript/figures/sibling_outcomes.py
 ```
 
-The sensitivity check resamples the exposed development groups 10,000 times. Figure 1 (memory_value.pdf) compares QAMC with the query-only writer. Both renderers save their figure beside the script. The verifier checks the Figure 1 counts against the crossed-answer tables and sums the two exposure strata for each supporting-history cell. It checks agreement of published aggregates. The six-case audit documents how grading differences affect their interpretation. None of these checks generates new benchmark answers, regrades historical outputs, or measures independent test performance.
+Figure 1 (fixed_history_pairs.pdf) shows joint success for the archived system and query-only comparator above the fresh KEEP/EMPTY intervention. The corrected Qwen roster retains an unknown when a delivery or grade is missing. The verifier recomputes both intervention arms from anonymized task-level grades. Older figures and results retain their original scores, including the mixed-judge figures identified in the protocol correction. The optional sensitivity analysis resamples development groups. No API or private task text is needed for these checks.
 
 The source-separated stage check includes its anonymous field aggregates, masked behavior counts, first-draw costs, and endpoint verification counts. The default verifier regenerates the comparative tables for 44 tasks from these aggregates. Private task texts and raw first draws are required to regenerate the field aggregates themselves.
 

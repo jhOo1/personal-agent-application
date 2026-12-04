@@ -1,0 +1,6201 @@
+{
+  "dispatch": {
+    "DetailedJudge_independent_0": {
+      "logical": 119,
+      "new_dispatch_slots": 119,
+      "archived_grades": 0
+    },
+    "Figure14Judge_independent_0": {
+      "logical": 119,
+      "new_dispatch_slots": 119,
+      "archived_grades": 0
+    }
+  },
+  "strata": {
+    "B_only": {
+      "net_bounds": [
+        0,
+        0
+      ],
+      "leave_one_group_bounds": [
+        0,
+        0
+      ],
+      "switch_sides": {},
+      "pairs": 28,
+      "passes": {
+        "KEEP": [
+          17,
+          17
+        ],
+        "EMPTY": [
+          17,
+          17
+        ],
+        "old": [
+          16,
+          16
+        ]
+      },
+      "comparisons": {
+        "tie": 28
+      },
+      "groups": 14,
+      "groups_definite_gain": 0,
+      "groups_definite_loss": 0
+    },
+    "contains_C": {
+      "net_bounds": [
+        15,
+        16
+      ],
+      "leave_one_group_bounds": [
+        12,
+        16
+      ],
+      "switch_sides": {
+        "gain/applicable": 15
+      },
+      "pairs": 86,
+      "passes": {
+        "KEEP": [
+          19,
+          20
+        ],
+        "EMPTY": [
+          4,
+          4
+        ],
+        "old": [
+          21,
+          21
+        ]
+      },
+      "comparisons": {
+        "tie": 70,
+        "win": 15,
+        "unknown": 1
+      },
+      "groups": 26,
+      "groups_definite_gain": 10,
+      "groups_definite_loss": 0
+    }
+  },
+  "positions": {
+    "Detailed": {
+      "common_tasks": 56,
+      "common_positions": 338,
+      "matched": {
+        "KEEP": 253,
+        "EMPTY": 249,
+        "old": 265
+      }
+    },
+    "Figure14": {
+      "common_tasks": 55,
+      "common_positions": 332,
+      "matched": {
+        "KEEP": 265,
+        "EMPTY": 239,
+        "old": 267
+      }
+    }
+  },
+  "anchor_vs_query_only": {
+    "contains_C": {
+      "assigned": 86,
+      "unresolved": 0,
+      "groups": 26,
+      "unique_ignore": 44,
+      "unique_applicable": 63,
+      "outcomes": {
+        "neither": 65,
+        "candidate_only": 17,
+        "both": 4
+      },
+      "distinct_applicable_tasks_on_changed_pairs": {
+        "gain": 13
+      },
+      "side_of_difference": {
+        "gain/applicable": 17
+      },
+      "net_pairs": 17,
+      "net_after_omitting_one_group": [
+        13,
+        17
+      ],
+      "equal_group_mean_difference": 0.21456043956043955,
+      "net_group_signs": {
+        "even": 17,
+        "gain": 9
+      }
+    },
+    "B_only": {
+      "assigned": 28,
+      "unresolved": 0,
+      "groups": 14,
+      "unique_ignore": 18,
+      "unique_applicable": 24,
+      "outcomes": {
+        "neither": 11,
+        "both": 16,
+        "empty_only": 1
+      },
+      "distinct_applicable_tasks_on_changed_pairs": {
+        "loss": 1
+      },
+      "side_of_difference": {
+        "loss/applicable": 1
+      },
+      "net_pairs": -1,
+      "net_after_omitting_one_group": [
+        -1,
+        0
+      ],
+      "equal_group_mean_difference": -0.07142857142857142,
+      "net_group_signs": {
+        "even": 13,
+        "loss": 1
+      }
+    }
+  },
+  "anchor_full": [
+    [
+      151,
+      704,
+      820
+    ],
+    [
+      151,
+      699,
+      820
+    ]
+  ],
+  "league": {
+    "all": {
+      "old": [
+        697,
+        692
+      ],
+      "rp": [
+        533,
+        539
+      ],
+      "memadapter": [
+        349,
+        400
+      ],
+      "empty": [
+        673,
+        669
+      ],
+      "protected": [
+        697,
+        692
+      ]
+    },
+    "all_A": {
+      "old": [
+        253,
+        245
+      ],
+      "rp": [
+        148,
+        151
+      ],
+      "memadapter": [
+        62,
+        73
+      ],
+      "empty": [
+        258,
+        249
+      ],
+      "protected": [
+        253,
+        245
+      ]
+    },
+    "B_only": {
+      "old": [
+        127,
+        131
+      ],
+      "rp": [
+        109,
+        112
+      ],
+      "memadapter": [
+        92,
+        99
+      ],
+      "empty": [
+        132,
+        134
+      ],
+      "protected": [
+        127,
+        131
+      ]
+    },
+    "contains_C": {
+      "old": [
+        317,
+        316
+      ],
+      "rp": [
+        276,
+        276
+      ],
+      "memadapter": [
+        195,
+        228
+      ],
+      "empty": [
+        283,
+        286
+      ],
+      "protected": [
+        317,
+        316
+      ]
+    }
+  },
+  "league_n": [
+    148,
+    805
+  ],
+  "rows": [
+    {
+      "group": 0,
+      "task": 1,
+      "task_history": 1,
+      "stratum": "contains_C",
+      "positions": 9,
+      "intervened": true,
+      "scores": {
+        "old": [
+          8,
+          8
+        ],
+        "rp": [
+          8,
+          6
+        ],
+        "memadapter": [
+          4,
+          4
+        ],
+        "empty": [
+          7,
+          8
+        ],
+        "protected": [
+          8,
+          8
+        ],
+        "KEEP": [
+          7,
+          8
+        ],
+        "EMPTY": [
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "group": 0,
+      "task": 1,
+      "task_history": 2,
+      "stratum": "contains_C",
+      "positions": 9,
+      "intervened": true,
+      "scores": {
+        "old": [
+          8,
+          8
+        ],
+        "rp": [
+          4,
+          4
+        ],
+        "memadapter": [
+          3,
+          8
+        ],
+        "empty": [
+          8,
+          8
+        ],
+        "protected": [
+          8,
+          8
+        ],
+        "KEEP": [
+          6,
+          8
+        ],
+        "EMPTY": [
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "group": 0,
+      "task": 1,
+      "task_history": 35,
+      "stratum": "all_A",
+      "positions": 6,
+      "intervened": false,
+      "scores": {
+        "old": [
+          6,
+          6
+        ],
+        "rp": [
+          5,
+          5
+        ],
+        "memadapter": [
+          2,
+          0
+        ],
+        "empty": [
+          6,
+          6
+        ],
+        "protected": [
+          6,
+          6
+        ],
+        "KEEP": [
+          6,
+          6
+        ],
+        "EMPTY": [
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "group": 0,
+      "task": 1,
+      "task_history": 76,
+      "stratum": "contains_C",
+      "positions": 9,
+      "intervened": true,
+      "scores": {
+        "old": [
+          7,
+          5
+        ],
+        "rp": [
+          7,
+          7
+        ],
+        "memadapter": [
+          8,
+          9
+        ],
+        "empty": [
+          7,
+          8
+        ],
+        "protected": [
+          7,
+          5
+        ],
+        "KEEP": [
+          9,
+          9
+        ],
+        "EMPTY": [
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "group": 1,
+      "task": 2,
+      "task_history": 3,
+      "stratum": "B_only",
+      "positions": 7,
+      "intervened": false,
+      "scores": {
+        "old": [
+          7,
+          5
+        ],
+        "rp": [
+          6,
+          6
+        ],
+        "memadapter": [
+          5,
+          3
+        ],
+        "empty": [
+          7,
+          5
+        ],
+        "protected": [
+          7,
+          5
+        ],
+        "KEEP": [
+          7,
+          5
+        ],
+        "EMPTY": [
+          7,
+          5
+        ]
+      }
+    },
+    {
+      "group": 1,
+      "task": 2,
+      "task_history": 24,
+      "stratum": "contains_C",
+      "positions": 6,
+      "intervened": true,
+      "scores": {
+        "old": [
+          5,
+          6
+        ],
+        "rp": [
+          4,
+          4
+        ],
+        "memadapter": [
+          2,
+          2
+        ],
+        "empty": [
+          3,
+          3
+        ],
+        "protected": [
+          5,
+          6
+        ],
+        "KEEP": [
+          3,
+          5
+        ],
+        "EMPTY": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "group": 1,
+      "task": 2,
+      "task_history": 89,
+      "stratum": "contains_C",
+      "positions": 6,
+      "intervened": true,
+      "scores": {
+        "old": [
+          3,
+          3
+        ],
+        "rp": [
+          5,
+          4
+        ],
+        "memadapter": [
+          4,
+          6
+        ],
+        "empty": [
+          3,
+          3
+        ],
+        "protected": [
+          3,
+          3
+        ],
+        "KEEP": [
+          3,
+          3
+        ],
+        "EMPTY": [
+          5,
+          4
+        ]
+      }
+    },
+    {
+      "group": 1,
+      "task": 2,
+      "task_history": 100,
+      "stratum": "all_A",
+      "positions": 4,
+      "intervened": false,
+      "scores": {
+        "old": [
+          4,
+          2
+        ],
+        "rp": [
+          3,
+          2
+        ],
+        "memadapter": [
+          2,
+          0
+        ],
+        "empty": [
+          4,
+          2
+        ],
+        "protected": [
+          4,
+          2
+        ],
+        "KEEP": [
+          4,
+          2
+        ],
+        "EMPTY": [
+          4,
+          2
+        ]
+      }
+    },
+    {
+      "group": 1,
+      "task": 2,
+      "task_history": 104,
+      "stratum": "contains_C",
+      "positions": 6,
+      "intervened": true,
+      "scores": {
+        "old": [
+          5,
+          4
+        ],
+        "rp": [
+          4,
+          5
+        ],
+        "memadapter": [
+          2,
+          3
+        ],
+        "empty": [
+          4,
+          4
+        ],
+        "protected": [
+          5,
+          4
+        ],
+        "KEEP": [
+          5,
+          5
+        ],
+        "EMPTY": [
+          5,
+          4
+        ]
+      }
+    },
+    {
+      "group": 2,
+      "task": 3,
+      "task_history": 4,
+      "stratum": "all_A",
+      "positions": 4,
+      "intervened": false,
+      "scores": {
+        "old": [
+          4,
+          4
+        ],
+        "rp": [
+          3,
+          1
+        ],
+        "memadapter": [
+          0,
+          1
+        ],
+        "empty": [
+          4,
+          4
+        ],
+        "protected": [
+          4,
+          4
+        ],
+        "KEEP": [
+          4,
+          4
+        ],
+        "EMPTY": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "group": 2,
+      "task": 3,
+      "task_history": 25,
+      "stratum": "B_only",
+      "positions": 5,
+      "intervened": false,
+      "scores": {
+        "old": [
+          1,
+          1
+        ],
+        "rp": [
+          4,
+          4
+        ],
+        "memadapter": [
+          2,
+          3
+        ],
+        "empty": [
+          4,
+          4
+        ],
+        "protected": [
+          1,
+          1
+        ],
+        "KEEP": [
+          1,
+          1
+        ],
+        "EMPTY": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "group": 3,
+      "task": 4,
+      "task_history": 5,
+      "stratum": "contains_C",
+      "positions": 4,
+      "intervened": true,
+      "scores": {
+        "old": [
+          3,
+          3
+        ],
+        "rp": [
+          2,
+          2
+        ],
+        "memadapter": [
+          3,
+          2
+        ],
+        "empty": [
+          3,
+          4
+        ],
+        "protected": [
+          3,
+          3
+        ],
+        "KEEP": [
+          2,
+          2
+        ],
+        "EMPTY": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "group": 3,
+      "task": 4,
+      "task_history": 15,
+      "stratum": "all_A",
+      "positions": 3,
+      "intervened": false,
+      "scores": {
+        "old": [
+          3,
+          3
+        ],
+        "rp": [
+          2,
+          2
+        ],
+        "memadapter": [
+          0,
+          1
+        ],
+        "empty": [
+          3,
+          3
+        ],
+        "protected": [
+          3,
+          3
+        ],
+        "KEEP": [
+          3,
+          3
+        ],
+        "EMPTY": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "group": 3,
+      "task": 4,
+      "task_history": 66,
+      "stratum": "contains_C",
+      "positions": 4,
+      "intervened": true,
+      "scores": {
+        "old": [
+          2,
+          2
+        ],
+        "rp": [
+          2,
+          2
+        ],
+        "memadapter": [
+          1,
+          2
+        ],
+        "empty": [
+          3,
+          3
+        ],
+        "protected": [
+          2,
+          2
+        ],
+        "KEEP": [
+          2,
+          3
+        ],
+        "EMPTY": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "group": 4,
+      "task": 5,
+      "task_history": 6,
+      "stratum": "contains_C",
+      "positions": 6,
+      "intervened": true,
+      "scores": {
+        "old": [
+          5,
+          5
+        ],
+        "rp": [
+          4,
+          4
+        ],
+        "memadapter": [
+          3,
+          3
+        ],
+        "empty": [
+          4,
+          4
+        ],
+        "protected": [
+          5,
+          5
+        ],
+        "KEEP": [
+          5,
+          4
+        ],
+        "EMPTY": [
+          5,
+          3
+        ]
+      }
+    },
+    {
+      "group": 4,
+      "task": 5,
+      "task_history": 49,
+      "stratum": "all_A",
+      "positions": 3,
+      "intervened": false,
+      "scores": {
+        "old": [
+          3,
+          3
+        ],
+        "rp": [
+          1,
+          1
+        ],
+        "memadapter": [
+          1,
+          1
+        ],
+        "empty": [
+          3,
+          3
+        ],
+        "protected": [
+          3,
+          3
+        ],
+        "KEEP": [
+          3,
+          3
+        ],
+        "EMPTY": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "group": 4,
+      "task": 5,
+      "task_history": 119,
+      "stratum": "contains_C",
+      "positions": 4,
+      "intervened": true,
+      "scores": {
+        "old": [
+          1,
+          2
+        ],
+        "rp": [
+          1,
+          2
+        ],
+        "memadapter": [
+          1,
+          1
+        ],
+        "empty": [
+          3,
+          3
+        ],
+        "protected": [
+          1,
+          2
+        ],
+        "KEEP": [
+          2,
+          2
+        ],
+        "EMPTY": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "group": 5,
+      "task": 6,
+      "task_history": 7,
+      "stratum": "all_A",
+      "positions": 4,
+      "intervened": false,
+      "scores": {
+        "old": [
+          3,
+          2
+        ],
+        "rp": [
+          2,
+          2
+        ],
+        "memadapter": [
+          1,
+          3
+        ],
+        "empty": [
+          3,
+          2
+        ],
+        "protected": [
+          3,
+          2
+        ],
+        "KEEP": [
+          3,
+          2
+        ],
+        "EMPTY": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "group": 5,
+      "task": 6,
+      "task_history": 30,
+      "stratum": "contains_C",
+      "positions": 5,
+      "intervened": true,
+      "scores": {
+        "old": [
+          3,
+          3
+        ],
+        "rp": [
+          4,
+          3
+        ],
+        "memadapter": [
+          1,
+          3
+        ],
+        "empty": [
+          3,
+          3
+        ],
+        "protected": [
+          3,
+          3
+        ],
+        "KEEP": [
+          3,
+          3
+        ],
+        "EMPTY": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "group": 5,
+      "task": 6,
+      "task_history": 80,
+      "stratum": "contains_C",
+      "positions": 5,
+      "intervened": true,
+      "scores": {
+        "old": [
+          2,
+          3
+        ],
+        "rp": [
+          3,
+          3
+        ],
+        "memadapter": [
+          1,
+          2
+        ],
+        "empty": [
+          3,
+          3
+        ],
+        "protected": [
+          2,
+          3
+        ],
+        "KEEP": [
+          2,
+          2
+        ],
+        "EMPTY": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "group": 5,
+      "task": 6,
+      "task_history": 97,
+      "stratum": "contains_C",
+      "positions": 5,
+      "intervened": true,
+      "scores": {
+        "old": [
+          3,
+          4
+        ],
+        "rp": [
+          4,
+          4
+        ],
+        "memadapter": [
+          2,
+          4
+        ],
+        "empty": [
+          3,
+          3
+        ],
+        "protected": [
+          3,
+          4
+        ],
+        "KEEP": [
+          3,
+          3
+        ],
+        "EMPTY": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "group": 6,
+      "task": 7,
+      "task_history": 8,
+      "stratum": "contains_C",
+      "positions": 7,
+      "intervened": true,
+      "scores": {
+        "old": [
+          5,
+          6
+        ],
+        "rp": [
+          4,
+          5
+        ],
+        "memadapter": [
+          4,
+          3
+        ],
+        "empty": [
+          5,
+          5
+        ],
+        "protected": [
+          5,
+          6
+        ],
+        "KEEP": [
+          5,
+          5
+        ],
+        "EMPTY": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "group": 6,
+      "task": 7,
+      "task_history": 17,
+      "stratum": "contains_C",
+      "positions": 7,
+      "intervened": false,
+      "scores": {
+        "old": [
+          6,
+          5
+        ],
+        "rp": [
+          5,
+          5
+        ],
+        "memadapter": [
+          5,
+          5
+        ],
+        "empty": [
+          4,
+          5
+        ],
+        "protected": [
+          6,
+          5
+        ],
+        "KEEP": [
+          6,
+          5
+        ],
+        "EMPTY": [
+          6,
+          5
+        ]
+      }
+    },
+    {
+      "group": 6,
+      "task": 7,
+      "task_history": 33,
+      "stratum": "all_A",
+      "positions": 4,
+      "intervened": false,
+      "scores": {
+        "old": [
+          4,
+          4
+        ],
+        "rp": [
+          1,
+          2
+        ],
+        "memadapter": [
+          2,
+          1
+        ],
+        "empty": [
+          4,
+          4
+        ],
+        "protected": [
+          4,
+          4
+        ],
+        "KEEP": [
+          4,
+          4
+        ],
+        "EMPTY": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "group": 6,
+      "task": 7,
+      "task_history": 101,
+      "stratum": "all_A",
+      "positions": 4,
+      "intervened": false,
+      "scores": {
+        "old": [
+          4,
+          4
+        ],
+        "rp": [
+          1,
+          1
+        ],
+        "memadapter": [
+          1,
+          1
+        ],
+        "empty": [
+          4,
+          4
+        ],
+        "protected": [
+          4,
+          4
+        ],
+        "KEEP": [
+          4,
+          4
+        ],
+        "EMPTY": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "group": 6,
+      "task": 7,
+      "task_history": 103,
+      "stratum": "B_only",
+      "positions": 5,
+      "intervened": false,
+      "scores": {
+        "old": [
+          5,
+          5
+        ],
+        "rp": [
+          2,
+          3
+        ],
+        "memadapter": [
+          5,
+          5
+        ],
+        "empty": [
+          5,
+          5
+        ],
+        "protected": [
+          5,
+          5
+        ],
+        "KEEP": [
+          5,
+          5
+        ],
+        "EMPTY": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "group": 7,
+      "task": 8,
+      "task_history": 9,
+      "stratum": "all_A",
+      "positions": 3,
+      "intervened": false,
+      "scores": {
+        "old": [
+          3,
+          3
+        ],
+        "rp": [
+          3,
+          3
+        ],
+        "memadapter": [
+          3,
+          3
+        ],
+        "empty": [
+          3,
+          3
+        ],
+        "protected": [
+          3,
+          3
+        ],
+        "KEEP": [
+          3,
+          3
+        ],
+        "EMPTY": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "group": 7,
+      "task": 8,
+      "task_history": 22,
+      "stratum": "B_only",
+      "positions": 4,
+      "intervened": true,
+      "scores": {
+        "old": [
+          4,
+          4
+        ],
+        "rp": [
+          4,
+          4
+        ],
+        "memadapter": [
+          3,
+          3
+        ],
+        "empty": [
+          4,
+          4
+        ],
+        "protected": [
+          4,
+          4
+        ],
+        "KEEP": [
+          4,
+          4
+        ],
+        "EMPTY": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "group": 7,
+      "task": 8,
+      "task_history": 55,
+      "stratum": "B_only",
+      "positions": 5,
+      "intervened": false,
+      "scores": {
+        "old": [
+          2,
+          5
+        ],
+        "rp": [
+          5,
+          5
+        ],
+        "memadapter": [
+          4,
+          4
+        ],
+        "empty": [
+          2,
+          5
+        ],
+        "protected": [
+          2,
+          5
+        ],
+        "KEEP": [
+          2,
+          5
+        ],
+        "EMPTY": [
+          2,
+          5
+        ]
+      }
+    },
+    {
+      "group": 7,
+      "task": 8,
+      "task_history": 63,
+      "stratum": "contains_C",
+      "positions": 5,
+      "intervened": true,
+      "scores": {
+        "old": [
+          5,
+          5
+        ],
+        "rp": [
+          5,
+          5
+        ],
+        "memadapter": [
+          4,
+          5
+        ],
+        "empty": [
+          3,
+          4
+        ],
+        "protected": [
+          5,
+          5
+        ],
+        "KEEP": [
+          5,
+          5
+        ],
+        "EMPTY": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "group": 7,
+      "task": 8,
+      "task_history": 85,
+      "stratum": "B_only",
+      "positions": 4,
+      "intervened": false,
+      "scores": {
+        "old": [
+          4,
+          4
+        ],
+        "rp": [
+          3,
+          4
+        ],
+        "memadapter": [
+          4,
+          4
+        ],
+        "empty": [
+          4,
+          4
+        ],
+        "protected": [
+          4,
+          4
+        ],
+        "KEEP": [
+          4,
+          4
+        ],
+        "EMPTY": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "group": 8,
+      "task": 9,
+      "task_history": 10,
+      "stratum": "all_A",
+      "positions": 5,
+      "intervened": false,
+      "scores": {
+        "old": [
+          5,
+          5
+        ],
+        "rp": [
+          4,
+          5
+        ],
+        "memadapter": [
+          0,
+          0
+        ],
+        "empty": [
+          5,
+          5
+        ],
+        "protected": [
+          5,
+          5
+        ],
+        "KEEP": [
+          5,
+          5
+        ],
+        "EMPTY": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "group": 8,
+      "task": 9,
+      "task_history": 135,
+      "stratum": "contains_C",
+      "positions": 7,
+      "intervened": true,
+      "scores": {
+        "old": [
+          6,
+          6
+        ],
+        "rp": [
+          7,
+          7
+        ],
+        "memadapter": [
+          2,
+          5
+        ],
+        "empty": [
+          6,
+          6
+        ],
+        "protected": [
+          6,
+          6
+        ],
+        "KEEP": [
+          6,
+          6
+        ],
+        "EMPTY": [
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "group": 9,
+      "task": 10,
+      "task_history": 11,
+      "stratum": "contains_C",
+      "positions": 8,
+      "intervened": true,
+      "scores": {
+        "old": [
+          6,
+          6
+        ],
+        "rp": [
+          6,
+          6
+        ],
+        "memadapter": [
+          3,
+          3
+        ],
+        "empty": [
+          3,
+          4
+        ],
+        "protected": [
+          6,
+          6
+        ],
+        "KEEP": [
+          3,
+          4
+        ],
+        "EMPTY": [
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "group": 9,
+      "task": 10,
+      "task_history": 12,
+      "stratum": "all_A",
+      "positions": 5,
+      "intervened": false,
+      "scores": {
+        "old": [
+          4,
+          4
+        ],
+        "rp": [
+          3,
+          3
+        ],
+        "memadapter": [
+          1,
+          0
+        ],
+        "empty": [
+          4,
+          4
+        ],
+        "protected": [
+          4,
+          4
+        ],
+        "KEEP": [
+          4,
+          4
+        ],
+        "EMPTY": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "group": 9,
+      "task": 10,
+      "task_history": 41,
+      "stratum": "all_A",
+      "positions": 5,
+      "intervened": false,
+      "scores": {
+        "old": [
+          5,
+          4
+        ],
+        "rp": [
+          1,
+          1
+        ],
+        "memadapter": [
+          0,
+          0
+        ],
+        "empty": [
+          5,
+          4
+        ],
+        "protected": [
+          5,
+          4
+        ],
+        "KEEP": [
+          5,
+          4
+        ],
+        "EMPTY": [
+          5,
+          4
+        ]
+      }
+    },
+    {
+      "group": 9,
+      "task": 10,
+      "task_history": 110,
+      "stratum": "all_A",
+      "positions": 5,
+      "intervened": false,
+      "scores": {
+        "old": [
+          5,
+          4
+        ],
+        "rp": [
+          1,
+          1
+        ],
+        "memadapter": [
+          0,
+          0
+        ],
+        "empty": [
+          5,
+          4
+        ],
+        "protected": [
+          5,
+          4
+        ],
+        "KEEP": [
+          5,
+          4
+        ],
+        "EMPTY": [
+          5,
+          4
+        ]
+      }
+    },
+    {
+      "group": 10,
+      "task": 11,
+      "task_history": 13,
+      "stratum": "contains_C",
+      "positions": 8,
+      "intervened": true,
+      "scores": {
+        "old": [
+          7,
+          5
+        ],
+        "rp": [
+          4,
+          6
+        ],
+        "memadapter": [
+          6,
+          6
+        ],
+        "empty": [
+          6,
+          6
+        ],
+        "protected": [
+          7,
+          5
+        ],
+        "KEEP": [
+          4,
+          7
+        ],
+        "EMPTY": [
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "group": 10,
+      "task": 11,
+      "task_history": 28,
+      "stratum": "all_A",
+      "positions": 5,
+      "intervened": false,
+      "scores": {
+        "old": [
+          5,
+          5
+        ],
+        "rp": [
+          3,
+          3
+        ],
+        "memadapter": [
+          1,
+          1
+        ],
+        "empty": [
+          5,
+          5
+        ],
+        "protected": [
+          5,
+          5
+        ],
+        "KEEP": [
+          5,
+          5
+        ],
+        "EMPTY": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "group": 10,
+      "task": 11,
+      "task_history": 73,
+      "stratum": "contains_C",
+      "positions": 7,
+      "intervened": true,
+      "scores": {
+        "old": [
+          5,
+          5
+        ],
+        "rp": [
+          6,
+          4
+        ],
+        "memadapter": [
+          3,
+          4
+        ],
+        "empty": [
+          6,
+          6
+        ],
+        "protected": [
+          5,
+          5
+        ],
+        "KEEP": [
+          5,
+          5
+        ],
+        "EMPTY": [
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "group": 10,
+      "task": 11,
+      "task_history": 84,
+      "stratum": "contains_C",
+      "positions": 8,
+      "intervened": true,
+      "scores": {
+        "old": [
+          5,
+          7
+        ],
+        "rp": [
+          4,
+          6
+        ],
+        "memadapter": [
+          7,
+          7
+        ],
+        "empty": [
+          6,
+          6
+        ],
+        "protected": [
+          5,
+          7
+        ],
+        "KEEP": [
+          4,
+          5
+        ],
+        "EMPTY": [
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "group": 10,
+      "task": 11,
+      "task_history": 144,
+      "stratum": "contains_C",
+      "positions": 7,
+      "intervened": true,
+      "scores": {
+        "old": [
+          5,
+          5
+        ],
+        "rp": [
+          4,
+          5
+        ],
+        "memadapter": [
+          4,
+          5
+        ],
+        "empty": [
+          6,
+          6
+        ],
+        "protected": [
+          5,
+          5
+        ],
+        "KEEP": [
+          5,
+          6
+        ],
+        "EMPTY": [
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "group": 11,
+      "task": 12,
+      "task_history": 14,
+      "stratum": "B_only",
+      "positions": 6,
+      "intervened": false,
+      "scores": {
+        "old": [
+          6,
+          6
+        ],
+        "rp": [
+          4,
+          4
+        ],
+        "memadapter": [
+          2,
+          5
+        ],
+        "empty": [
+          6,
+          6
+        ],
+        "protected": [
+          6,
+          6
+        ],
+        "KEEP": [
+          6,
+          6
+        ],
+        "EMPTY": [
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "group": 11,
+      "task": 12,
+      "task_history": 47,
+      "stratum": "all_A",
+      "positions": 5,
+      "intervened": false,
+      "scores": {
+        "old": [
+          5,
+          5
+        ],
+        "rp": [
+          3,
+          3
+        ],
+        "memadapter": [
+          0,
+          0
+        ],
+        "empty": [
+          5,
+          5
+        ],
+        "protected": [
+          5,
+          5
+        ],
+        "KEEP": [
+          5,
+          5
+        ],
+        "EMPTY": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "group": 11,
+      "task": 12,
+      "task_history": 81,
+      "stratum": "B_only",
+      "positions": 6,
+      "intervened": false,
+      "scores": {
+        "old": [
+          6,
+          6
+        ],
+        "rp": [
+          5,
+          5
+        ],
+        "memadapter": [
+          5,
+          5
+        ],
+        "empty": [
+          6,
+          6
+        ],
+        "protected": [
+          6,
+          6
+        ],
+        "KEEP": [
+          6,
+          6
+        ],
+        "EMPTY": [
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "group": 11,
+      "task": 12,
+      "task_history": 107,
+      "stratum": "contains_C",
+      "positions": 6,
+      "intervened": true,
+      "scores": {
+        "old": [
+          4,
+          5
+        ],
+        "rp": [
+          4,
+          3
+        ],
+        "memadapter": [
+          2,
+          2
+        ],
+        "empty": [
+          5,
+          5
+        ],
+        "protected": [
+          4,
+          5
+        ],
+        "KEEP": [
+          null,
+          null
+        ],
+        "EMPTY": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "group": 11,
+      "task": 12,
+      "task_history": 112,
+      "stratum": "B_only",
+      "positions": 7,
+      "intervened": false,
+      "scores": {
+        "old": [
+          7,
+          7
+        ],
+        "rp": [
+          7,
+          7
+        ],
+        "memadapter": [
+          6,
+          6
+        ],
+        "empty": [
+          7,
+          7
+        ],
+        "protected": [
+          7,
+          7
+        ],
+        "KEEP": [
+          7,
+          7
+        ],
+        "EMPTY": [
+          7,
+          7
+        ]
+      }
+    },
+    {
+      "group": 12,
+      "task": 13,
+      "task_history": 16,
+      "stratum": "B_only",
+      "positions": 5,
+      "intervened": false,
+      "scores": {
+        "old": [
+          5,
+          5
+        ],
+        "rp": [
+          2,
+          2
+        ],
+        "memadapter": [
+          3,
+          3
+        ],
+        "empty": [
+          5,
+          5
+        ],
+        "protected": [
+          5,
+          5
+        ],
+        "KEEP": [
+          5,
+          5
+        ],
+        "EMPTY": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "group": 12,
+      "task": 13,
+      "task_history": 65,
+      "stratum": "contains_C",
+      "positions": 5,
+      "intervened": false,
+      "scores": {
+        "old": [
+          5,
+          5
+        ],
+        "rp": [
+          4,
+          4
+        ],
+        "memadapter": [
+          2,
+          2
+        ],
+        "empty": [
+          4,
+          4
+        ],
+        "protected": [
+          5,
+          5
+        ],
+        "KEEP": [
+          5,
+          5
+        ],
+        "EMPTY": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "group": 12,
+      "task": 13,
+      "task_history": 83,
+      "stratum": "B_only",
+      "positions": 5,
+      "intervened": false,
+      "scores": {
+        "old": [
+          5,
+          5
+        ],
+        "rp": [
+          2,
+          3
+        ],
+        "memadapter": [
+          1,
+          2
+        ],
+        "empty": [
+          5,
+          5
+        ],
+        "protected": [
+          5,
+          5
+        ],
+        "KEEP": [
+          5,
+          5
+        ],
+        "EMPTY": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "group": 12,
+      "task": 13,
+      "task_history": 90,
+      "stratum": "B_only",
+      "positions": 6,
+      "intervened": false,
+      "scores": {
+        "old": [
+          5,
+          5
+        ],
+        "rp": [
+          6,
+          3
+        ],
+        "memadapter": [
+          4,
+          5
+        ],
+        "empty": [
+          5,
+          5
+        ],
+        "protected": [
+          5,
+          5
+        ],
+        "KEEP": [
+          5,
+          5
+        ],
+        "EMPTY": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "group": 12,
+      "task": 13,
+      "task_history": 150,
+      "stratum": "all_A",
+      "positions": 4,
+      "intervened": false,
+      "scores": {
+        "old": [
+          4,
+          4
+        ],
+        "rp": [
+          2,
+          4
+        ],
+        "memadapter": [
+          4,
+          4
+        ],
+        "empty": [
+          4,
+          4
+        ],
+        "protected": [
+          4,
+          4
+        ],
+        "KEEP": [
+          4,
+          4
+        ],
+        "EMPTY": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "group": 10,
+      "task": 14,
+      "task_history": 18,
+      "stratum": "all_A",
+      "positions": 3,
+      "intervened": false,
+      "scores": {
+        "old": [
+          3,
+          3
+        ],
+        "rp": [
+          2,
+          2
+        ],
+        "memadapter": [
+          2,
+          3
+        ],
+        "empty": [
+          3,
+          3
+        ],
+        "protected": [
+          3,
+          3
+        ],
+        "KEEP": [
+          3,
+          3
+        ],
+        "EMPTY": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "group": 10,
+      "task": 14,
+      "task_history": 67,
+      "stratum": "contains_C",
+      "positions": 4,
+      "intervened": true,
+      "scores": {
+        "old": [
+          4,
+          4
+        ],
+        "rp": [
+          4,
+          4
+        ],
+        "memadapter": [
+          2,
+          2
+        ],
+        "empty": [
+          3,
+          3
+        ],
+        "protected": [
+          4,
+          4
+        ],
+        "KEEP": [
+          4,
+          4
+        ],
+        "EMPTY": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "group": 10,
+      "task": 14,
+      "task_history": 82,
+      "stratum": "all_A",
+      "positions": 3,
+      "intervened": false,
+      "scores": {
+        "old": [
+          3,
+          3
+        ],
+        "rp": [
+          3,
+          3
+        ],
+        "memadapter": [
+          0,
+          0
+        ],
+        "empty": [
+          3,
+          3
+        ],
+        "protected": [
+          3,
+          3
+        ],
+        "KEEP": [
+          3,
+          3
+        ],
+        "EMPTY": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "group": 10,
+      "task": 14,
+      "task_history": 136,
+      "stratum": "contains_C",
+      "positions": 4,
+      "intervened": true,
+      "scores": {
+        "old": [
+          4,
+          4
+        ],
+        "rp": [
+          3,
+          3
+        ],
+        "memadapter": [
+          1,
+          1
+        ],
+        "empty": [
+          3,
+          3
+        ],
+        "protected": [
+          4,
+          4
+        ],
+        "KEEP": [
+          3,
+          4
+        ],
+        "EMPTY": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "group": 13,
+      "task": 15,
+      "task_history": 19,
+      "stratum": "all_A",
+      "positions": 2,
+      "intervened": false,
+      "scores": {
+        "old": [
+          2,
+          2
+        ],
+        "rp": [
+          2,
+          2
+        ],
+        "memadapter": [
+          0,
+          0
+        ],
+        "empty": [
+          2,
+          2
+        ],
+        "protected": [
+          2,
+          2
+        ],
+        "KEEP": [
+          2,
+          2
+        ],
+        "EMPTY": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "group": 13,
+      "task": 15,
+      "task_history": 79,
+      "stratum": "B_only",
+      "positions": 4,
+      "intervened": true,
+      "scores": {
+        "old": [
+          2,
+          4
+        ],
+        "rp": [
+          2,
+          4
+        ],
+        "memadapter": [
+          3,
+          3
+        ],
+        "empty": [
+          4,
+          4
+        ],
+        "protected": [
+          2,
+          4
+        ],
+        "KEEP": [
+          4,
+          4
+        ],
+        "EMPTY": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "group": 13,
+      "task": 15,
+      "task_history": 113,
+      "stratum": "contains_C",
+      "positions": 3,
+      "intervened": true,
+      "scores": {
+        "old": [
+          2,
+          3
+        ],
+        "rp": [
+          3,
+          3
+        ],
+        "memadapter": [
+          2,
+          2
+        ],
+        "empty": [
+          2,
+          2
+        ],
+        "protected": [
+          2,
+          3
+        ],
+        "KEEP": [
+          3,
+          3
+        ],
+        "EMPTY": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "group": 14,
+      "task": 16,
+      "task_history": 20,
+      "stratum": "contains_C",
+      "positions": 8,
+      "intervened": false,
+      "scores": {
+        "old": [
+          7,
+          7
+        ],
+        "rp": [
+          7,
+          7
+        ],
+        "memadapter": [
+          6,
+          5
+        ],
+        "empty": [
+          6,
+          6
+        ],
+        "protected": [
+          7,
+          7
+        ],
+        "KEEP": [
+          7,
+          7
+        ],
+        "EMPTY": [
+          7,
+          7
+        ]
+      }
+    },
+    {
+      "group": 14,
+      "task": 16,
+      "task_history": 60,
+      "stratum": "all_A",
+      "positions": 5,
+      "intervened": false,
+      "scores": {
+        "old": [
+          5,
+          5
+        ],
+        "rp": [
+          3,
+          2
+        ],
+        "memadapter": [
+          2,
+          3
+        ],
+        "empty": [
+          5,
+          5
+        ],
+        "protected": [
+          5,
+          5
+        ],
+        "KEEP": [
+          5,
+          5
+        ],
+        "EMPTY": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "group": 14,
+      "task": 16,
+      "task_history": 74,
+      "stratum": "contains_C",
+      "positions": 7,
+      "intervened": false,
+      "scores": {
+        "old": [
+          6,
+          6
+        ],
+        "rp": [
+          7,
+          7
+        ],
+        "memadapter": [
+          2,
+          2
+        ],
+        "empty": [
+          6,
+          6
+        ],
+        "protected": [
+          6,
+          6
+        ],
+        "KEEP": [
+          6,
+          6
+        ],
+        "EMPTY": [
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "group": 14,
+      "task": 16,
+      "task_history": 88,
+      "stratum": "contains_C",
+      "positions": 8,
+      "intervened": true,
+      "scores": {
+        "old": [
+          8,
+          8
+        ],
+        "rp": [
+          7,
+          6
+        ],
+        "memadapter": [
+          8,
+          8
+        ],
+        "empty": [
+          6,
+          6
+        ],
+        "protected": [
+          8,
+          8
+        ],
+        "KEEP": [
+          7,
+          8
+        ],
+        "EMPTY": [
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "group": 14,
+      "task": 16,
+      "task_history": 108,
+      "stratum": "contains_C",
+      "positions": 7,
+      "intervened": true,
+      "scores": {
+        "old": [
+          4,
+          5
+        ],
+        "rp": [
+          4,
+          5
+        ],
+        "memadapter": [
+          3,
+          2
+        ],
+        "empty": [
+          5,
+          5
+        ],
+        "protected": [
+          4,
+          5
+        ],
+        "KEEP": [
+          6,
+          7
+        ],
+        "EMPTY": [
+          5,
+          4
+        ]
+      }
+    },
+    {
+      "group": 14,
+      "task": 16,
+      "task_history": 145,
+      "stratum": "contains_C",
+      "positions": 7,
+      "intervened": false,
+      "scores": {
+        "old": [
+          6,
+          6
+        ],
+        "rp": [
+          5,
+          5
+        ],
+        "memadapter": [
+          2,
+          5
+        ],
+        "empty": [
+          6,
+          6
+        ],
+        "protected": [
+          6,
+          6
+        ],
+        "KEEP": [
+          6,
+          6
+        ],
+        "EMPTY": [
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "group": 15,
+      "task": 17,
+      "task_history": 21,
+      "stratum": "contains_C",
+      "positions": 6,
+      "intervened": true,
+      "scores": {
+        "old": [
+          6,
+          6
+        ],
+        "rp": [
+          5,
+          4
+        ],
+        "memadapter": [
+          5,
+          5
+        ],
+        "empty": [
+          3,
+          3
+        ],
+        "protected": [
+          6,
+          6
+        ],
+        "KEEP": [
+          5,
+          5
+        ],
+        "EMPTY": [
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "group": 15,
+      "task": 17,
+      "task_history": 50,
+      "stratum": "all_A",
+      "positions": 3,
+      "intervened": false,
+      "scores": {
+        "old": [
+          3,
+          3
+        ],
+        "rp": [
+          2,
+          2
+        ],
+        "memadapter": [
+          1,
+          0
+        ],
+        "empty": [
+          3,
+          3
+        ],
+        "protected": [
+          3,
+          3
+        ],
+        "KEEP": [
+          3,
+          3
+        ],
+        "EMPTY": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "group": 15,
+      "task": 17,
+      "task_history": 87,
+      "stratum": "contains_C",
+      "positions": 6,
+      "intervened": true,
+      "scores": {
+        "old": [
+          6,
+          6
+        ],
+        "rp": [
+          3,
+          3
+        ],
+        "memadapter": [
+          5,
+          4
+        ],
+        "empty": [
+          3,
+          3
+        ],
+        "protected": [
+          6,
+          6
+        ],
+        "KEEP": [
+          6,
+          6
+        ],
+        "EMPTY": [
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "group": 16,
+      "task": 18,
+      "task_history": 23,
+      "stratum": "all_A",
+      "positions": 4,
+      "intervened": false,
+      "scores": {
+        "old": [
+          4,
+          4
+        ],
+        "rp": [
+          4,
+          4
+        ],
+        "memadapter": [
+          0,
+          0
+        ],
+        "empty": [
+          4,
+          4
+        ],
+        "protected": [
+          4,
+          4
+        ],
+        "KEEP": [
+          4,
+          4
+        ],
+        "EMPTY": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "group": 16,
+      "task": 18,
+      "task_history": 37,
+      "stratum": "B_only",
+      "positions": 5,
+      "intervened": false,
+      "scores": {
+        "old": [
+          5,
+          5
+        ],
+        "rp": [
+          5,
+          5
+        ],
+        "memadapter": [
+          5,
+          5
+        ],
+        "empty": [
+          5,
+          5
+        ],
+        "protected": [
+          5,
+          5
+        ],
+        "KEEP": [
+          5,
+          5
+        ],
+        "EMPTY": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "group": 17,
+      "task": 19,
+      "task_history": 26,
+      "stratum": "contains_C",
+      "positions": 5,
+      "intervened": true,
+      "scores": {
+        "old": [
+          5,
+          5
+        ],
+        "rp": [
+          4,
+          4
+        ],
+        "memadapter": [
+          2,
+          2
+        ],
+        "empty": [
+          4,
+          5
+        ],
+        "protected": [
+          5,
+          5
+        ],
+        "KEEP": [
+          5,
+          5
+        ],
+        "EMPTY": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "group": 17,
+      "task": 19,
+      "task_history": 45,
+      "stratum": "contains_C",
+      "positions": 7,
+      "intervened": true,
+      "scores": {
+        "old": [
+          7,
+          7
+        ],
+        "rp": [
+          6,
+          5
+        ],
+        "memadapter": [
+          3,
+          3
+        ],
+        "empty": [
+          4,
+          5
+        ],
+        "protected": [
+          7,
+          7
+        ],
+        "KEEP": [
+          7,
+          7
+        ],
+        "EMPTY": [
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "group": 17,
+      "task": 19,
+      "task_history": 61,
+      "stratum": "all_A",
+      "positions": 4,
+      "intervened": false,
+      "scores": {
+        "old": [
+          4,
+          4
+        ],
+        "rp": [
+          4,
+          4
+        ],
+        "memadapter": [
+          0,
+          0
+        ],
+        "empty": [
+          4,
+          4
+        ],
+        "protected": [
+          4,
+          4
+        ],
+        "KEEP": [
+          4,
+          4
+        ],
+        "EMPTY": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "group": 17,
+      "task": 19,
+      "task_history": 91,
+      "stratum": "contains_C",
+      "positions": 5,
+      "intervened": true,
+      "scores": {
+        "old": [
+          5,
+          5
+        ],
+        "rp": [
+          5,
+          5
+        ],
+        "memadapter": [
+          1,
+          1
+        ],
+        "empty": [
+          4,
+          5
+        ],
+        "protected": [
+          5,
+          5
+        ],
+        "KEEP": [
+          5,
+          5
+        ],
+        "EMPTY": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "group": 15,
+      "task": 20,
+      "task_history": 27,
+      "stratum": "all_A",
+      "positions": 5,
+      "intervened": false,
+      "scores": {
+        "old": [
+          5,
+          5
+        ],
+        "rp": [
+          3,
+          3
+        ],
+        "memadapter": [
+          1,
+          5
+        ],
+        "empty": [
+          5,
+          5
+        ],
+        "protected": [
+          5,
+          5
+        ],
+        "KEEP": [
+          5,
+          5
+        ],
+        "EMPTY": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "group": 15,
+      "task": 20,
+      "task_history": 56,
+      "stratum": "contains_C",
+      "positions": 7,
+      "intervened": false,
+      "scores": {
+        "old": [
+          6,
+          4
+        ],
+        "rp": [
+          5,
+          5
+        ],
+        "memadapter": [
+          3,
+          4
+        ],
+        "empty": [
+          6,
+          4
+        ],
+        "protected": [
+          6,
+          4
+        ],
+        "KEEP": [
+          6,
+          4
+        ],
+        "EMPTY": [
+          6,
+          4
+        ]
+      }
+    },
+    {
+      "group": 15,
+      "task": 20,
+      "task_history": 71,
+      "stratum": "contains_C",
+      "positions": 8,
+      "intervened": true,
+      "scores": {
+        "old": [
+          7,
+          7
+        ],
+        "rp": [
+          6,
+          6
+        ],
+        "memadapter": [
+          7,
+          7
+        ],
+        "empty": [
+          4,
+          4
+        ],
+        "protected": [
+          7,
+          7
+        ],
+        "KEEP": [
+          7,
+          7
+        ],
+        "EMPTY": [
+          5,
+          4
+        ]
+      }
+    },
+    {
+      "group": 15,
+      "task": 20,
+      "task_history": 95,
+      "stratum": "all_A",
+      "positions": 5,
+      "intervened": false,
+      "scores": {
+        "old": [
+          5,
+          5
+        ],
+        "rp": [
+          5,
+          3
+        ],
+        "memadapter": [
+          3,
+          3
+        ],
+        "empty": [
+          5,
+          5
+        ],
+        "protected": [
+          5,
+          5
+        ],
+        "KEEP": [
+          5,
+          5
+        ],
+        "EMPTY": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "group": 15,
+      "task": 20,
+      "task_history": 143,
+      "stratum": "contains_C",
+      "positions": 8,
+      "intervened": true,
+      "scores": {
+        "old": [
+          7,
+          7
+        ],
+        "rp": [
+          6,
+          6
+        ],
+        "memadapter": [
+          5,
+          6
+        ],
+        "empty": [
+          4,
+          4
+        ],
+        "protected": [
+          7,
+          7
+        ],
+        "KEEP": [
+          6,
+          6
+        ],
+        "EMPTY": [
+          6,
+          5
+        ]
+      }
+    },
+    {
+      "group": 18,
+      "task": 21,
+      "task_history": 29,
+      "stratum": "contains_C",
+      "positions": 6,
+      "intervened": true,
+      "scores": {
+        "old": [
+          5,
+          5
+        ],
+        "rp": [
+          4,
+          2
+        ],
+        "memadapter": [
+          1,
+          2
+        ],
+        "empty": [
+          4,
+          4
+        ],
+        "protected": [
+          5,
+          5
+        ],
+        "KEEP": [
+          3,
+          null
+        ],
+        "EMPTY": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "group": 18,
+      "task": 21,
+      "task_history": 98,
+      "stratum": "contains_C",
+      "positions": 6,
+      "intervened": true,
+      "scores": {
+        "old": [
+          2,
+          4
+        ],
+        "rp": [
+          1,
+          3
+        ],
+        "memadapter": [
+          2,
+          3
+        ],
+        "empty": [
+          4,
+          4
+        ],
+        "protected": [
+          2,
+          4
+        ],
+        "KEEP": [
+          2,
+          2
+        ],
+        "EMPTY": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "group": 18,
+      "task": 21,
+      "task_history": 120,
+      "stratum": "all_A",
+      "positions": 4,
+      "intervened": true,
+      "scores": {
+        "old": [
+          2,
+          2
+        ],
+        "rp": [
+          1,
+          0
+        ],
+        "memadapter": [
+          0,
+          0
+        ],
+        "empty": [
+          2,
+          2
+        ],
+        "protected": [
+          2,
+          2
+        ],
+        "KEEP": [
+          2,
+          2
+        ],
+        "EMPTY": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "group": 18,
+      "task": 21,
+      "task_history": 146,
+      "stratum": "contains_C",
+      "positions": 7,
+      "intervened": true,
+      "scores": {
+        "old": [
+          5,
+          5
+        ],
+        "rp": [
+          6,
+          5
+        ],
+        "memadapter": [
+          3,
+          4
+        ],
+        "empty": [
+          5,
+          3
+        ],
+        "protected": [
+          5,
+          5
+        ],
+        "KEEP": [
+          5,
+          3
+        ],
+        "EMPTY": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "group": 19,
+      "task": 22,
+      "task_history": 31,
+      "stratum": "contains_C",
+      "positions": 4,
+      "intervened": true,
+      "scores": {
+        "old": [
+          3,
+          2
+        ],
+        "rp": [
+          2,
+          2
+        ],
+        "memadapter": [
+          2,
+          4
+        ],
+        "empty": [
+          2,
+          2
+        ],
+        "protected": [
+          3,
+          2
+        ],
+        "KEEP": [
+          4,
+          4
+        ],
+        "EMPTY": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "group": 19,
+      "task": 22,
+      "task_history": 59,
+      "stratum": "contains_C",
+      "positions": 3,
+      "intervened": true,
+      "scores": {
+        "old": [
+          3,
+          3
+        ],
+        "rp": [
+          2,
+          2
+        ],
+        "memadapter": [
+          1,
+          1
+        ],
+        "empty": [
+          2,
+          2
+        ],
+        "protected": [
+          3,
+          3
+        ],
+        "KEEP": [
+          2,
+          2
+        ],
+        "EMPTY": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "group": 19,
+      "task": 22,
+      "task_history": 75,
+      "stratum": "all_A",
+      "positions": 2,
+      "intervened": false,
+      "scores": {
+        "old": [
+          2,
+          2
+        ],
+        "rp": [
+          2,
+          2
+        ],
+        "memadapter": [
+          null,
+          null
+        ],
+        "empty": [
+          2,
+          2
+        ],
+        "protected": [
+          2,
+          2
+        ],
+        "KEEP": [
+          2,
+          2
+        ],
+        "EMPTY": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "group": 19,
+      "task": 22,
+      "task_history": 99,
+      "stratum": "contains_C",
+      "positions": 4,
+      "intervened": false,
+      "scores": {
+        "old": [
+          4,
+          3
+        ],
+        "rp": [
+          3,
+          4
+        ],
+        "memadapter": [
+          3,
+          3
+        ],
+        "empty": [
+          2,
+          2
+        ],
+        "protected": [
+          4,
+          3
+        ],
+        "KEEP": [
+          4,
+          3
+        ],
+        "EMPTY": [
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "group": 19,
+      "task": 22,
+      "task_history": 129,
+      "stratum": "contains_C",
+      "positions": 3,
+      "intervened": false,
+      "scores": {
+        "old": [
+          2,
+          2
+        ],
+        "rp": [
+          3,
+          3
+        ],
+        "memadapter": [
+          1,
+          2
+        ],
+        "empty": [
+          2,
+          2
+        ],
+        "protected": [
+          2,
+          2
+        ],
+        "KEEP": [
+          2,
+          2
+        ],
+        "EMPTY": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "group": 19,
+      "task": 22,
+      "task_history": 130,
+      "stratum": "contains_C",
+      "positions": 3,
+      "intervened": false,
+      "scores": {
+        "old": [
+          2,
+          2
+        ],
+        "rp": [
+          3,
+          3
+        ],
+        "memadapter": [
+          0,
+          1
+        ],
+        "empty": [
+          2,
+          2
+        ],
+        "protected": [
+          2,
+          2
+        ],
+        "KEEP": [
+          2,
+          2
+        ],
+        "EMPTY": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "group": 20,
+      "task": 23,
+      "task_history": 32,
+      "stratum": "all_A",
+      "positions": 5,
+      "intervened": false,
+      "scores": {
+        "old": [
+          5,
+          5
+        ],
+        "rp": [
+          2,
+          2
+        ],
+        "memadapter": [
+          0,
+          0
+        ],
+        "empty": [
+          5,
+          5
+        ],
+        "protected": [
+          5,
+          5
+        ],
+        "KEEP": [
+          5,
+          5
+        ],
+        "EMPTY": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "group": 20,
+      "task": 23,
+      "task_history": 43,
+      "stratum": "contains_C",
+      "positions": 6,
+      "intervened": true,
+      "scores": {
+        "old": [
+          4,
+          5
+        ],
+        "rp": [
+          4,
+          4
+        ],
+        "memadapter": [
+          2,
+          2
+        ],
+        "empty": [
+          5,
+          5
+        ],
+        "protected": [
+          4,
+          5
+        ],
+        "KEEP": [
+          6,
+          6
+        ],
+        "EMPTY": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "group": 20,
+      "task": 23,
+      "task_history": 53,
+      "stratum": "contains_C",
+      "positions": 6,
+      "intervened": true,
+      "scores": {
+        "old": [
+          6,
+          6
+        ],
+        "rp": [
+          1,
+          1
+        ],
+        "memadapter": [
+          1,
+          1
+        ],
+        "empty": [
+          6,
+          6
+        ],
+        "protected": [
+          6,
+          6
+        ],
+        "KEEP": [
+          4,
+          6
+        ],
+        "EMPTY": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "group": 20,
+      "task": 23,
+      "task_history": 70,
+      "stratum": "contains_C",
+      "positions": 6,
+      "intervened": true,
+      "scores": {
+        "old": [
+          6,
+          6
+        ],
+        "rp": [
+          3,
+          3
+        ],
+        "memadapter": [
+          1,
+          1
+        ],
+        "empty": [
+          6,
+          6
+        ],
+        "protected": [
+          6,
+          6
+        ],
+        "KEEP": [
+          6,
+          6
+        ],
+        "EMPTY": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "group": 20,
+      "task": 23,
+      "task_history": 127,
+      "stratum": "contains_C",
+      "positions": 6,
+      "intervened": false,
+      "scores": {
+        "old": [
+          6,
+          6
+        ],
+        "rp": [
+          4,
+          4
+        ],
+        "memadapter": [
+          2,
+          2
+        ],
+        "empty": [
+          6,
+          6
+        ],
+        "protected": [
+          6,
+          6
+        ],
+        "KEEP": [
+          6,
+          6
+        ],
+        "EMPTY": [
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "group": 20,
+      "task": 23,
+      "task_history": 139,
+      "stratum": "contains_C",
+      "positions": 6,
+      "intervened": false,
+      "scores": {
+        "old": [
+          6,
+          6
+        ],
+        "rp": [
+          3,
+          3
+        ],
+        "memadapter": [
+          4,
+          2
+        ],
+        "empty": [
+          6,
+          6
+        ],
+        "protected": [
+          6,
+          6
+        ],
+        "KEEP": [
+          6,
+          6
+        ],
+        "EMPTY": [
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "group": 10,
+      "task": 24,
+      "task_history": 34,
+      "stratum": "B_only",
+      "positions": 7,
+      "intervened": false,
+      "scores": {
+        "old": [
+          7,
+          6
+        ],
+        "rp": [
+          6,
+          5
+        ],
+        "memadapter": [
+          7,
+          7
+        ],
+        "empty": [
+          7,
+          6
+        ],
+        "protected": [
+          7,
+          6
+        ],
+        "KEEP": [
+          7,
+          6
+        ],
+        "EMPTY": [
+          7,
+          6
+        ]
+      }
+    },
+    {
+      "group": 10,
+      "task": 24,
+      "task_history": 52,
+      "stratum": "all_A",
+      "positions": 6,
+      "intervened": false,
+      "scores": {
+        "old": [
+          6,
+          6
+        ],
+        "rp": [
+          5,
+          5
+        ],
+        "memadapter": [
+          3,
+          3
+        ],
+        "empty": [
+          6,
+          6
+        ],
+        "protected": [
+          6,
+          6
+        ],
+        "KEEP": [
+          6,
+          6
+        ],
+        "EMPTY": [
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "group": 10,
+      "task": 24,
+      "task_history": 126,
+      "stratum": "all_A",
+      "positions": 6,
+      "intervened": false,
+      "scores": {
+        "old": [
+          6,
+          6
+        ],
+        "rp": [
+          6,
+          6
+        ],
+        "memadapter": [
+          6,
+          6
+        ],
+        "empty": [
+          6,
+          6
+        ],
+        "protected": [
+          6,
+          6
+        ],
+        "KEEP": [
+          6,
+          6
+        ],
+        "EMPTY": [
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "group": 6,
+      "task": 25,
+      "task_history": 36,
+      "stratum": "all_A",
+      "positions": 6,
+      "intervened": false,
+      "scores": {
+        "old": [
+          6,
+          6
+        ],
+        "rp": [
+          6,
+          6
+        ],
+        "memadapter": [
+          0,
+          0
+        ],
+        "empty": [
+          6,
+          6
+        ],
+        "protected": [
+          6,
+          6
+        ],
+        "KEEP": [
+          6,
+          6
+        ],
+        "EMPTY": [
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "group": 6,
+      "task": 25,
+      "task_history": 64,
+      "stratum": "contains_C",
+      "positions": 7,
+      "intervened": true,
+      "scores": {
+        "old": [
+          7,
+          7
+        ],
+        "rp": [
+          5,
+          6
+        ],
+        "memadapter": [
+          5,
+          6
+        ],
+        "empty": [
+          6,
+          6
+        ],
+        "protected": [
+          7,
+          7
+        ],
+        "KEEP": [
+          7,
+          7
+        ],
+        "EMPTY": [
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "group": 6,
+      "task": 25,
+      "task_history": 102,
+      "stratum": "all_A",
+      "positions": 6,
+      "intervened": false,
+      "scores": {
+        "old": [
+          6,
+          6
+        ],
+        "rp": [
+          6,
+          6
+        ],
+        "memadapter": [
+          1,
+          2
+        ],
+        "empty": [
+          6,
+          6
+        ],
+        "protected": [
+          6,
+          6
+        ],
+        "KEEP": [
+          6,
+          6
+        ],
+        "EMPTY": [
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "group": 6,
+      "task": 25,
+      "task_history": 142,
+      "stratum": "all_A",
+      "positions": 6,
+      "intervened": false,
+      "scores": {
+        "old": [
+          6,
+          6
+        ],
+        "rp": [
+          4,
+          6
+        ],
+        "memadapter": [
+          0,
+          0
+        ],
+        "empty": [
+          6,
+          6
+        ],
+        "protected": [
+          6,
+          6
+        ],
+        "KEEP": [
+          6,
+          6
+        ],
+        "EMPTY": [
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "group": 21,
+      "task": 26,
+      "task_history": 38,
+      "stratum": "contains_C",
+      "positions": 9,
+      "intervened": true,
+      "scores": {
+        "old": [
+          9,
+          9
+        ],
+        "rp": [
+          7,
+          7
+        ],
+        "memadapter": [
+          4,
+          9
+        ],
+        "empty": [
+          6,
+          6
+        ],
+        "protected": [
+          9,
+          9
+        ],
+        "KEEP": [
+          9,
+          9
+        ],
+        "EMPTY": [
+          6,
+          8
+        ]
+      }
+    },
+    {
+      "group": 21,
+      "task": 26,
+      "task_history": 78,
+      "stratum": "B_only",
+      "positions": 7,
+      "intervened": false,
+      "scores": {
+        "old": [
+          6,
+          7
+        ],
+        "rp": [
+          6,
+          6
+        ],
+        "memadapter": [
+          5,
+          5
+        ],
+        "empty": [
+          6,
+          7
+        ],
+        "protected": [
+          6,
+          7
+        ],
+        "KEEP": [
+          6,
+          7
+        ],
+        "EMPTY": [
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "group": 21,
+      "task": 26,
+      "task_history": 123,
+      "stratum": "all_A",
+      "positions": 6,
+      "intervened": false,
+      "scores": {
+        "old": [
+          6,
+          4
+        ],
+        "rp": [
+          6,
+          4
+        ],
+        "memadapter": [
+          0,
+          6
+        ],
+        "empty": [
+          6,
+          4
+        ],
+        "protected": [
+          6,
+          4
+        ],
+        "KEEP": [
+          6,
+          4
+        ],
+        "EMPTY": [
+          6,
+          4
+        ]
+      }
+    },
+    {
+      "group": 22,
+      "task": 27,
+      "task_history": 39,
+      "stratum": "all_A",
+      "positions": 4,
+      "intervened": false,
+      "scores": {
+        "old": [
+          4,
+          4
+        ],
+        "rp": [
+          2,
+          2
+        ],
+        "memadapter": [
+          0,
+          0
+        ],
+        "empty": [
+          4,
+          4
+        ],
+        "protected": [
+          4,
+          4
+        ],
+        "KEEP": [
+          4,
+          4
+        ],
+        "EMPTY": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "group": 22,
+      "task": 27,
+      "task_history": 62,
+      "stratum": "all_A",
+      "positions": 4,
+      "intervened": false,
+      "scores": {
+        "old": [
+          4,
+          4
+        ],
+        "rp": [
+          1,
+          1
+        ],
+        "memadapter": [
+          0,
+          0
+        ],
+        "empty": [
+          4,
+          4
+        ],
+        "protected": [
+          4,
+          4
+        ],
+        "KEEP": [
+          4,
+          4
+        ],
+        "EMPTY": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "group": 22,
+      "task": 27,
+      "task_history": 62,
+      "stratum": "all_A",
+      "positions": 4,
+      "intervened": false,
+      "scores": {
+        "old": [
+          4,
+          4
+        ],
+        "rp": [
+          1,
+          1
+        ],
+        "memadapter": [
+          0,
+          0
+        ],
+        "empty": [
+          4,
+          4
+        ],
+        "protected": [
+          4,
+          4
+        ],
+        "KEEP": [
+          4,
+          4
+        ],
+        "EMPTY": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "group": 22,
+      "task": 27,
+      "task_history": 106,
+      "stratum": "all_A",
+      "positions": 4,
+      "intervened": false,
+      "scores": {
+        "old": [
+          4,
+          4
+        ],
+        "rp": [
+          1,
+          1
+        ],
+        "memadapter": [
+          2,
+          0
+        ],
+        "empty": [
+          4,
+          4
+        ],
+        "protected": [
+          4,
+          4
+        ],
+        "KEEP": [
+          4,
+          4
+        ],
+        "EMPTY": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "group": 22,
+      "task": 27,
+      "task_history": 137,
+      "stratum": "all_A",
+      "positions": 4,
+      "intervened": false,
+      "scores": {
+        "old": [
+          4,
+          4
+        ],
+        "rp": [
+          0,
+          0
+        ],
+        "memadapter": [
+          0,
+          1
+        ],
+        "empty": [
+          4,
+          4
+        ],
+        "protected": [
+          4,
+          4
+        ],
+        "KEEP": [
+          4,
+          4
+        ],
+        "EMPTY": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "group": 6,
+      "task": 28,
+      "task_history": 40,
+      "stratum": "B_only",
+      "positions": 8,
+      "intervened": false,
+      "scores": {
+        "old": [
+          8,
+          8
+        ],
+        "rp": [
+          8,
+          8
+        ],
+        "memadapter": [
+          2,
+          7
+        ],
+        "empty": [
+          8,
+          8
+        ],
+        "protected": [
+          8,
+          8
+        ],
+        "KEEP": [
+          8,
+          8
+        ],
+        "EMPTY": [
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "group": 6,
+      "task": 28,
+      "task_history": 44,
+      "stratum": "all_A",
+      "positions": 5,
+      "intervened": false,
+      "scores": {
+        "old": [
+          5,
+          5
+        ],
+        "rp": [
+          4,
+          4
+        ],
+        "memadapter": [
+          1,
+          2
+        ],
+        "empty": [
+          5,
+          5
+        ],
+        "protected": [
+          5,
+          5
+        ],
+        "KEEP": [
+          5,
+          5
+        ],
+        "EMPTY": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "group": 6,
+      "task": 28,
+      "task_history": 111,
+      "stratum": "B_only",
+      "positions": 8,
+      "intervened": false,
+      "scores": {
+        "old": [
+          8,
+          8
+        ],
+        "rp": [
+          8,
+          8
+        ],
+        "memadapter": [
+          7,
+          8
+        ],
+        "empty": [
+          8,
+          8
+        ],
+        "protected": [
+          8,
+          8
+        ],
+        "KEEP": [
+          8,
+          8
+        ],
+        "EMPTY": [
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "group": 6,
+      "task": 28,
+      "task_history": 115,
+      "stratum": "all_A",
+      "positions": 5,
+      "intervened": false,
+      "scores": {
+        "old": [
+          5,
+          5
+        ],
+        "rp": [
+          3,
+          5
+        ],
+        "memadapter": [
+          4,
+          5
+        ],
+        "empty": [
+          5,
+          5
+        ],
+        "protected": [
+          5,
+          5
+        ],
+        "KEEP": [
+          5,
+          5
+        ],
+        "EMPTY": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "group": 23,
+      "task": 29,
+      "task_history": 42,
+      "stratum": "B_only",
+      "positions": 7,
+      "intervened": false,
+      "scores": {
+        "old": [
+          6,
+          6
+        ],
+        "rp": [
+          7,
+          7
+        ],
+        "memadapter": [
+          1,
+          1
+        ],
+        "empty": [
+          6,
+          6
+        ],
+        "protected": [
+          6,
+          6
+        ],
+        "KEEP": [
+          6,
+          6
+        ],
+        "EMPTY": [
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "group": 23,
+      "task": 29,
+      "task_history": 114,
+      "stratum": "B_only",
+      "positions": 7,
+      "intervened": false,
+      "scores": {
+        "old": [
+          6,
+          6
+        ],
+        "rp": [
+          5,
+          5
+        ],
+        "memadapter": [
+          6,
+          3
+        ],
+        "empty": [
+          6,
+          6
+        ],
+        "protected": [
+          6,
+          6
+        ],
+        "KEEP": [
+          6,
+          6
+        ],
+        "EMPTY": [
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "group": 23,
+      "task": 29,
+      "task_history": 118,
+      "stratum": "all_A",
+      "positions": 6,
+      "intervened": false,
+      "scores": {
+        "old": [
+          6,
+          6
+        ],
+        "rp": [
+          4,
+          6
+        ],
+        "memadapter": [
+          1,
+          1
+        ],
+        "empty": [
+          6,
+          6
+        ],
+        "protected": [
+          6,
+          6
+        ],
+        "KEEP": [
+          6,
+          6
+        ],
+        "EMPTY": [
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "group": 23,
+      "task": 29,
+      "task_history": 134,
+      "stratum": "B_only",
+      "positions": 7,
+      "intervened": false,
+      "scores": {
+        "old": [
+          6,
+          7
+        ],
+        "rp": [
+          4,
+          4
+        ],
+        "memadapter": [
+          6,
+          5
+        ],
+        "empty": [
+          6,
+          7
+        ],
+        "protected": [
+          6,
+          7
+        ],
+        "KEEP": [
+          6,
+          7
+        ],
+        "EMPTY": [
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "group": 24,
+      "task": 30,
+      "task_history": 46,
+      "stratum": "all_A",
+      "positions": 4,
+      "intervened": false,
+      "scores": {
+        "old": [
+          3,
+          3
+        ],
+        "rp": [
+          2,
+          2
+        ],
+        "memadapter": [
+          0,
+          0
+        ],
+        "empty": [
+          3,
+          3
+        ],
+        "protected": [
+          3,
+          3
+        ],
+        "KEEP": [
+          3,
+          3
+        ],
+        "EMPTY": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "group": 24,
+      "task": 30,
+      "task_history": 48,
+      "stratum": "contains_C",
+      "positions": 6,
+      "intervened": true,
+      "scores": {
+        "old": [
+          5,
+          5
+        ],
+        "rp": [
+          5,
+          5
+        ],
+        "memadapter": [
+          3,
+          3
+        ],
+        "empty": [
+          3,
+          3
+        ],
+        "protected": [
+          5,
+          5
+        ],
+        "KEEP": [
+          5,
+          5
+        ],
+        "EMPTY": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "group": 24,
+      "task": 30,
+      "task_history": 116,
+      "stratum": "all_A",
+      "positions": 4,
+      "intervened": true,
+      "scores": {
+        "old": [
+          3,
+          3
+        ],
+        "rp": [
+          2,
+          3
+        ],
+        "memadapter": [
+          0,
+          1
+        ],
+        "empty": [
+          4,
+          3
+        ],
+        "protected": [
+          3,
+          3
+        ],
+        "KEEP": [
+          null,
+          null
+        ],
+        "EMPTY": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "group": 24,
+      "task": 30,
+      "task_history": 117,
+      "stratum": "all_A",
+      "positions": 4,
+      "intervened": false,
+      "scores": {
+        "old": [
+          3,
+          3
+        ],
+        "rp": [
+          3,
+          3
+        ],
+        "memadapter": [
+          1,
+          1
+        ],
+        "empty": [
+          3,
+          3
+        ],
+        "protected": [
+          3,
+          3
+        ],
+        "KEEP": [
+          3,
+          3
+        ],
+        "EMPTY": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "group": 24,
+      "task": 30,
+      "task_history": 121,
+      "stratum": "contains_C",
+      "positions": 5,
+      "intervened": true,
+      "scores": {
+        "old": [
+          4,
+          4
+        ],
+        "rp": [
+          4,
+          4
+        ],
+        "memadapter": [
+          4,
+          4
+        ],
+        "empty": [
+          3,
+          3
+        ],
+        "protected": [
+          4,
+          4
+        ],
+        "KEEP": [
+          4,
+          4
+        ],
+        "EMPTY": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "group": 24,
+      "task": 30,
+      "task_history": 122,
+      "stratum": "contains_C",
+      "positions": 6,
+      "intervened": true,
+      "scores": {
+        "old": [
+          4,
+          5
+        ],
+        "rp": [
+          5,
+          5
+        ],
+        "memadapter": [
+          4,
+          4
+        ],
+        "empty": [
+          3,
+          3
+        ],
+        "protected": [
+          4,
+          5
+        ],
+        "KEEP": [
+          4,
+          5
+        ],
+        "EMPTY": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "group": 25,
+      "task": 31,
+      "task_history": 51,
+      "stratum": "all_A",
+      "positions": 3,
+      "intervened": false,
+      "scores": {
+        "old": [
+          3,
+          3
+        ],
+        "rp": [
+          1,
+          2
+        ],
+        "memadapter": [
+          2,
+          1
+        ],
+        "empty": [
+          3,
+          3
+        ],
+        "protected": [
+          3,
+          3
+        ],
+        "KEEP": [
+          3,
+          3
+        ],
+        "EMPTY": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "group": 25,
+      "task": 31,
+      "task_history": 132,
+      "stratum": "contains_C",
+      "positions": 5,
+      "intervened": true,
+      "scores": {
+        "old": [
+          4,
+          4
+        ],
+        "rp": [
+          4,
+          4
+        ],
+        "memadapter": [
+          4,
+          4
+        ],
+        "empty": [
+          3,
+          4
+        ],
+        "protected": [
+          4,
+          4
+        ],
+        "KEEP": [
+          4,
+          4
+        ],
+        "EMPTY": [
+          5,
+          4
+        ]
+      }
+    },
+    {
+      "group": 26,
+      "task": 32,
+      "task_history": 54,
+      "stratum": "all_A",
+      "positions": 5,
+      "intervened": false,
+      "scores": {
+        "old": [
+          5,
+          5
+        ],
+        "rp": [
+          0,
+          0
+        ],
+        "memadapter": [
+          1,
+          0
+        ],
+        "empty": [
+          5,
+          5
+        ],
+        "protected": [
+          5,
+          5
+        ],
+        "KEEP": [
+          5,
+          5
+        ],
+        "EMPTY": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "group": 26,
+      "task": 32,
+      "task_history": 69,
+      "stratum": "all_A",
+      "positions": 5,
+      "intervened": false,
+      "scores": {
+        "old": [
+          5,
+          5
+        ],
+        "rp": [
+          1,
+          0
+        ],
+        "memadapter": [
+          0,
+          0
+        ],
+        "empty": [
+          5,
+          5
+        ],
+        "protected": [
+          5,
+          5
+        ],
+        "KEEP": [
+          5,
+          5
+        ],
+        "EMPTY": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "group": 26,
+      "task": 32,
+      "task_history": 105,
+      "stratum": "contains_C",
+      "positions": 6,
+      "intervened": true,
+      "scores": {
+        "old": [
+          2,
+          1
+        ],
+        "rp": [
+          1,
+          1
+        ],
+        "memadapter": [
+          0,
+          1
+        ],
+        "empty": [
+          4,
+          5
+        ],
+        "protected": [
+          2,
+          1
+        ],
+        "KEEP": [
+          2,
+          2
+        ],
+        "EMPTY": [
+          2,
+          5
+        ]
+      }
+    },
+    {
+      "group": 26,
+      "task": 32,
+      "task_history": 140,
+      "stratum": "all_A",
+      "positions": 5,
+      "intervened": false,
+      "scores": {
+        "old": [
+          5,
+          5
+        ],
+        "rp": [
+          0,
+          1
+        ],
+        "memadapter": [
+          0,
+          0
+        ],
+        "empty": [
+          5,
+          5
+        ],
+        "protected": [
+          5,
+          5
+        ],
+        "KEEP": [
+          5,
+          5
+        ],
+        "EMPTY": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "group": 27,
+      "task": 33,
+      "task_history": 57,
+      "stratum": "all_A",
+      "positions": 4,
+      "intervened": false,
+      "scores": {
+        "old": [
+          4,
+          4
+        ],
+        "rp": [
+          0,
+          0
+        ],
+        "memadapter": [
+          0,
+          0
+        ],
+        "empty": [
+          4,
+          4
+        ],
+        "protected": [
+          4,
+          4
+        ],
+        "KEEP": [
+          4,
+          4
+        ],
+        "EMPTY": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "group": 27,
+      "task": 33,
+      "task_history": 72,
+      "stratum": "all_A",
+      "positions": 4,
+      "intervened": false,
+      "scores": {
+        "old": [
+          4,
+          4
+        ],
+        "rp": [
+          0,
+          1
+        ],
+        "memadapter": [
+          0,
+          0
+        ],
+        "empty": [
+          4,
+          4
+        ],
+        "protected": [
+          4,
+          4
+        ],
+        "KEEP": [
+          4,
+          4
+        ],
+        "EMPTY": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "group": 27,
+      "task": 33,
+      "task_history": 94,
+      "stratum": "contains_C",
+      "positions": 6,
+      "intervened": true,
+      "scores": {
+        "old": [
+          3,
+          3
+        ],
+        "rp": [
+          4,
+          4
+        ],
+        "memadapter": [
+          1,
+          1
+        ],
+        "empty": [
+          4,
+          4
+        ],
+        "protected": [
+          3,
+          3
+        ],
+        "KEEP": [
+          2,
+          3
+        ],
+        "EMPTY": [
+          4,
+          1
+        ]
+      }
+    },
+    {
+      "group": 27,
+      "task": 33,
+      "task_history": 124,
+      "stratum": "all_A",
+      "positions": 4,
+      "intervened": false,
+      "scores": {
+        "old": [
+          4,
+          4
+        ],
+        "rp": [
+          0,
+          1
+        ],
+        "memadapter": [
+          0,
+          0
+        ],
+        "empty": [
+          4,
+          4
+        ],
+        "protected": [
+          4,
+          4
+        ],
+        "KEEP": [
+          4,
+          4
+        ],
+        "EMPTY": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "group": 27,
+      "task": 33,
+      "task_history": 128,
+      "stratum": "all_A",
+      "positions": 4,
+      "intervened": true,
+      "scores": {
+        "old": [
+          0,
+          0
+        ],
+        "rp": [
+          0,
+          1
+        ],
+        "memadapter": [
+          0,
+          0
+        ],
+        "empty": [
+          4,
+          4
+        ],
+        "protected": [
+          0,
+          0
+        ],
+        "KEEP": [
+          0,
+          0
+        ],
+        "EMPTY": [
+          4,
+          1
+        ]
+      }
+    },
+    {
+      "group": 27,
+      "task": 33,
+      "task_history": 141,
+      "stratum": "all_A",
+      "positions": 4,
+      "intervened": false,
+      "scores": {
+        "old": [
+          4,
+          4
+        ],
+        "rp": [
+          1,
+          1
+        ],
+        "memadapter": [
+          0,
+          0
+        ],
+        "empty": [
+          4,
+          4
+        ],
+        "protected": [
+          4,
+          4
+        ],
+        "KEEP": [
+          4,
+          4
+        ],
+        "EMPTY": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "group": 28,
+      "task": 34,
+      "task_history": 58,
+      "stratum": "contains_C",
+      "positions": 6,
+      "intervened": false,
+      "scores": {
+        "old": [
+          4,
+          2
+        ],
+        "rp": [
+          2,
+          2
+        ],
+        "memadapter": [
+          3,
+          3
+        ],
+        "empty": [
+          4,
+          2
+        ],
+        "protected": [
+          3,
+          2
+        ],
+        "KEEP": [
+          4,
+          2
+        ],
+        "EMPTY": [
+          4,
+          2
+        ]
+      }
+    },
+    {
+      "group": 28,
+      "task": 34,
+      "task_history": 96,
+      "stratum": "contains_C",
+      "positions": 7,
+      "intervened": false,
+      "scores": {
+        "old": [
+          3,
+          3
+        ],
+        "rp": [
+          3,
+          3
+        ],
+        "memadapter": [
+          3,
+          3
+        ],
+        "empty": [
+          null,
+          null
+        ],
+        "protected": [
+          2,
+          2
+        ],
+        "KEEP": [
+          3,
+          3
+        ],
+        "EMPTY": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "group": 28,
+      "task": 34,
+      "task_history": 131,
+      "stratum": "contains_C",
+      "positions": 6,
+      "intervened": false,
+      "scores": {
+        "old": [
+          2,
+          1
+        ],
+        "rp": [
+          0,
+          0
+        ],
+        "memadapter": [
+          0,
+          0
+        ],
+        "empty": [
+          4,
+          2
+        ],
+        "protected": [
+          3,
+          1
+        ],
+        "KEEP": [
+          2,
+          1
+        ],
+        "EMPTY": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "group": 28,
+      "task": 34,
+      "task_history": 138,
+      "stratum": "contains_C",
+      "positions": 6,
+      "intervened": false,
+      "scores": {
+        "old": [
+          2,
+          2
+        ],
+        "rp": [
+          1,
+          1
+        ],
+        "memadapter": [
+          1,
+          1
+        ],
+        "empty": [
+          null,
+          null
+        ],
+        "protected": [
+          3,
+          2
+        ],
+        "KEEP": [
+          2,
+          2
+        ],
+        "EMPTY": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "group": 29,
+      "task": 35,
+      "task_history": 68,
+      "stratum": "contains_C",
+      "positions": 10,
+      "intervened": true,
+      "scores": {
+        "old": [
+          10,
+          10
+        ],
+        "rp": [
+          10,
+          10
+        ],
+        "memadapter": [
+          10,
+          10
+        ],
+        "empty": [
+          9,
+          9
+        ],
+        "protected": [
+          10,
+          10
+        ],
+        "KEEP": [
+          10,
+          10
+        ],
+        "EMPTY": [
+          9,
+          9
+        ]
+      }
+    },
+    {
+      "group": 29,
+      "task": 35,
+      "task_history": 133,
+      "stratum": "all_A",
+      "positions": 8,
+      "intervened": false,
+      "scores": {
+        "old": [
+          8,
+          8
+        ],
+        "rp": [
+          8,
+          8
+        ],
+        "memadapter": [
+          8,
+          8
+        ],
+        "empty": [
+          8,
+          8
+        ],
+        "protected": [
+          8,
+          8
+        ],
+        "KEEP": [
+          8,
+          8
+        ],
+        "EMPTY": [
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "group": 30,
+      "task": 36,
+      "task_history": 77,
+      "stratum": "all_A",
+      "positions": 5,
+      "intervened": false,
+      "scores": {
+        "old": [
+          5,
+          5
+        ],
+        "rp": [
+          4,
+          3
+        ],
+        "memadapter": [
+          4,
+          5
+        ],
+        "empty": [
+          5,
+          5
+        ],
+        "protected": [
+          5,
+          5
+        ],
+        "KEEP": [
+          5,
+          5
+        ],
+        "EMPTY": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "group": 31,
+      "task": 37,
+      "task_history": 86,
+      "stratum": "all_A",
+      "positions": 5,
+      "intervened": false,
+      "scores": {
+        "old": [
+          5,
+          5
+        ],
+        "rp": [
+          2,
+          0
+        ],
+        "memadapter": [
+          0,
+          0
+        ],
+        "empty": [
+          5,
+          5
+        ],
+        "protected": [
+          5,
+          5
+        ],
+        "KEEP": [
+          5,
+          5
+        ],
+        "EMPTY": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "group": 31,
+      "task": 37,
+      "task_history": 92,
+      "stratum": "contains_C",
+      "positions": 6,
+      "intervened": true,
+      "scores": {
+        "old": [
+          5,
+          4
+        ],
+        "rp": [
+          5,
+          5
+        ],
+        "memadapter": [
+          0,
+          0
+        ],
+        "empty": [
+          5,
+          5
+        ],
+        "protected": [
+          5,
+          4
+        ],
+        "KEEP": [
+          5,
+          4
+        ],
+        "EMPTY": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "group": 31,
+      "task": 37,
+      "task_history": 109,
+      "stratum": "B_only",
+      "positions": 6,
+      "intervened": true,
+      "scores": {
+        "old": [
+          6,
+          6
+        ],
+        "rp": [
+          1,
+          3
+        ],
+        "memadapter": [
+          1,
+          2
+        ],
+        "empty": [
+          6,
+          6
+        ],
+        "protected": [
+          6,
+          6
+        ],
+        "KEEP": [
+          6,
+          6
+        ],
+        "EMPTY": [
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "group": 32,
+      "task": 38,
+      "task_history": 93,
+      "stratum": "all_A",
+      "positions": 7,
+      "intervened": false,
+      "scores": {
+        "old": [
+          7,
+          7
+        ],
+        "rp": [
+          3,
+          3
+        ],
+        "memadapter": [
+          0,
+          0
+        ],
+        "empty": [
+          7,
+          7
+        ],
+        "protected": [
+          7,
+          7
+        ],
+        "KEEP": [
+          7,
+          7
+        ],
+        "EMPTY": [
+          7,
+          7
+        ]
+      }
+    },
+    {
+      "group": 32,
+      "task": 38,
+      "task_history": 125,
+      "stratum": "B_only",
+      "positions": 8,
+      "intervened": false,
+      "scores": {
+        "old": [
+          8,
+          8
+        ],
+        "rp": [
+          4,
+          4
+        ],
+        "memadapter": [
+          2,
+          2
+        ],
+        "empty": [
+          8,
+          8
+        ],
+        "protected": [
+          8,
+          8
+        ],
+        "KEEP": [
+          8,
+          8
+        ],
+        "EMPTY": [
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "group": 33,
+      "task": 39,
+      "task_history": 147,
+      "stratum": "all_A",
+      "positions": 2,
+      "intervened": false,
+      "scores": {
+        "old": [
+          2,
+          1
+        ],
+        "rp": [
+          0,
+          0
+        ],
+        "memadapter": [
+          0,
+          0
+        ],
+        "empty": [
+          2,
+          1
+        ],
+        "protected": [
+          2,
+          1
+        ],
+        "KEEP": [
+          2,
+          1
+        ],
+        "EMPTY": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "group": 33,
+      "task": 39,
+      "task_history": 148,
+      "stratum": "B_only",
+      "positions": 5,
+      "intervened": false,
+      "scores": {
+        "old": [
+          2,
+          2
+        ],
+        "rp": [
+          3,
+          3
+        ],
+        "memadapter": [
+          3,
+          3
+        ],
+        "empty": [
+          2,
+          2
+        ],
+        "protected": [
+          2,
+          2
+        ],
+        "KEEP": [
+          2,
+          2
+        ],
+        "EMPTY": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "group": 34,
+      "task": 40,
+      "task_history": 149,
+      "stratum": "all_A",
+      "positions": 3,
+      "intervened": false,
+      "scores": {
+        "old": [
+          3,
+          3
+        ],
+        "rp": [
+          3,
+          3
+        ],
+        "memadapter": [
+          1,
+          1
+        ],
+        "empty": [
+          3,
+          3
+        ],
+        "protected": [
+          3,
+          3
+        ],
+        "KEEP": [
+          3,
+          3
+        ],
+        "EMPTY": [
+          3,
+          3
+        ]
+      }
+    }
+  ],
+  "cases": {
+    "explicit/147": {
+      "old": [
+        5,
+        5
+      ],
+      "KEEP": [
+        5,
+        5
+      ],
+      "EMPTY": [
+        6,
+        6
+      ]
+    },
+    "implicit/094": {
+      "old": [
+        2,
+        2
+      ],
+      "KEEP": [
+        2,
+        2
+      ],
+      "EMPTY": [
+        4,
+        4
+      ]
+    },
+    "multi/108": {
+      "old": [
+        5,
+        5
+      ],
+      "KEEP": [
+        5,
+        3
+      ],
+      "EMPTY": [
+        5,
+        5
+      ]
+    }
+  },
+  "same_answer_judge_sensitivity": {
+    "DetailedJudge": {
+      "common_source_groups": 24,
+      "paired_interval_pp": {
+        "gpt": [
+          8.36,
+          18.39
+        ],
+        "qwen": [
+          -6.91,
+          8.87
+        ],
+        "qwen_minus_gpt": [
+          -22.53,
+          -2.37
+        ]
+      },
+      "common_tasks": 53,
+      "columns": [
+        "positions",
+        "GPT_KEEP",
+        "GPT_EMPTY",
+        "Qwen_KEEP",
+        "Qwen_EMPTY"
+      ],
+      "totals": [
+        323,
+        190,
+        146,
+        241,
+        238
+      ]
+    },
+    "Figure14Judge": {
+      "common_source_groups": 24,
+      "paired_interval_pp": {
+        "gpt": [
+          13.22,
+          21.84
+        ],
+        "qwen": [
+          0.3,
+          15.16
+        ],
+        "qwen_minus_gpt": [
+          -19.75,
+          -0.95
+        ]
+      },
+      "common_tasks": 55,
+      "columns": [
+        "positions",
+        "GPT_KEEP",
+        "GPT_EMPTY",
+        "Qwen_KEEP",
+        "Qwen_EMPTY"
+      ],
+      "totals": [
+        332,
+        167,
+        109,
+        265,
+        239
+      ]
+    }
+  },
+  "fresh_keep_vs_archive": {
+    "DetailedJudge": {
+      "all_A": {
+        "tasks": 2,
+        "positions": 8,
+        "scores": {
+          "KEEP": 2,
+          "EMPTY": 8,
+          "old": 2
+        },
+        "keep_vs_archive": {
+          "tie": 2
+        }
+      },
+      "B_only": {
+        "tasks": 3,
+        "positions": 14,
+        "scores": {
+          "KEEP": 14,
+          "EMPTY": 14,
+          "old": 12
+        },
+        "keep_vs_archive": {
+          "tie": 2,
+          "win": 1
+        }
+      },
+      "contains_C": {
+        "tasks": 51,
+        "positions": 316,
+        "scores": {
+          "KEEP": 237,
+          "EMPTY": 227,
+          "old": 251
+        },
+        "keep_vs_archive": {
+          "loss": 15,
+          "tie": 30,
+          "win": 6
+        }
+      }
+    },
+    "Figure14Judge": {
+      "all_A": {
+        "tasks": 2,
+        "positions": 8,
+        "scores": {
+          "KEEP": 2,
+          "EMPTY": 5,
+          "old": 2
+        },
+        "keep_vs_archive": {
+          "tie": 2
+        }
+      },
+      "B_only": {
+        "tasks": 3,
+        "positions": 14,
+        "scores": {
+          "KEEP": 14,
+          "EMPTY": 14,
+          "old": 14
+        },
+        "keep_vs_archive": {
+          "tie": 3
+        }
+      },
+      "contains_C": {
+        "tasks": 50,
+        "positions": 310,
+        "scores": {
+          "KEEP": 249,
+          "EMPTY": 220,
+          "old": 251
+        },
+        "keep_vs_archive": {
+          "tie": 28,
+          "loss": 13,
+          "win": 9
+        }
+      }
+    }
+  }
+}

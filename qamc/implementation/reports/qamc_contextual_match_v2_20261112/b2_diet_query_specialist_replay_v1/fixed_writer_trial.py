@@ -45,4 +45,6 @@ def original():
                 writers={u:{m:replies[u,m]["status"] for m in wires[u]} for u in wires}))
 
 if __name__=="__main__":
-    original()
+    if not (private/"SETTLED.json").exists():
+        raise SystemExit("Historical GPT-4.1 allocation is closed. Restore the original ledger for read-only replay.")
+    print("Historical ledger settled. Use qwen_writer_rescore.sh for the corrected grading protocol.")

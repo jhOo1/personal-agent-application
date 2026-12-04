@@ -46,4 +46,7 @@ def verify(directory):
         if (dict(outcomes),len(group_delta),[min(leave),max(leave)])!=(
             reference["outcomes"],reference["groups"],reference["net_after_omitting_one_group"]):
             raise ValueError(f"Figure 1 outcomes or group sensitivity mismatch for {stratum}")
-    print("Reproduced Figure 1 on 114 history pairs and five-system scores on 147 tasks",flush=True)
+    from runpy import run_path
+    corrected = run_path(str(directory / "verify_qwen_rescore.py"))["verify"](directory)
+    print("Verified historical rows and corrected Figure 1;",
+          corrected["league_n"], "common tasks and positions",flush=True)

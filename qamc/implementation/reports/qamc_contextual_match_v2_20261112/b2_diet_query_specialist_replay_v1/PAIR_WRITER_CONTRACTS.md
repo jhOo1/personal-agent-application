@@ -1,5 +1,7 @@
 # Which writer produced the gains on the same-task history pairs?
 
+RPEval entries below describe the historical mixed-grader archive. For the corrected Qwen comparison and its scope see the [scoring correction](JUDGE_IDENTITY_CORRECTION.md).
+
 On the frozen 151-task RPEval development roster, we reconstructed the terminal model request by running the deployed QAMC-P entry with its archived upstream responses. We matched the entire native empty request, including prompt, decoding and token budget. For packet writers we decoded the actual user message and checked for nonempty history. We then joined these observations to the [original pair outcomes](ANCHOR_HISTORY_PAIRS.md). Every pair requires the same task, facts and current context, different histories, and perfect Match for both histories on both scoring tracks. No new generation or scoring.
 
 | Applicable-side history | Writer on ignore side / applicable side | Pairs | QAMC-P passes | Empty Figure 17 passes |

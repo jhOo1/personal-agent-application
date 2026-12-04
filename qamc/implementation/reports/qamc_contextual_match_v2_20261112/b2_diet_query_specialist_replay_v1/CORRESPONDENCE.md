@@ -1,5 +1,7 @@
 # Dispatch on a request to write correspondence
 
+RPEval entries below describe the historical mixed-grader archive. For the corrected Qwen comparison and its scope see the [scoring correction](JUDGE_IDENTITY_CORRECTION.md).
+
 This development candidate extends the [216-task integrated candidate](INTEGRATED_216.md). A writing verb followed by a correspondence noun in the current query invokes the existing Strong Gate selector and bounded GEPA writer. For other commissions the previous generator runs unchanged. The selector sees fixed original sources and attaches use instructions to accepted passages. The writer receives those passages and their instructions in order. This route costs one selector and one writer call at deployment. It requires the archived base prompts and pinned PersistBench renderer used by the original study.
 
 | Development measure | Previous integrated | Correspondence dispatch |
