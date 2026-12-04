@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 here = Path(__file__).resolve().parent
 folder = here.parents[1] / "implementation/reports/qamc_contextual_match_v2_20261112/b2_diet_query_specialist_replay_v1"
 report = json.loads((folder / "QWEN_WRITER_CORRECTION.json").read_bytes())
-fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.95), sharex=True)
+fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.25), sharex=True)
 for ax, (stratum, label) in zip(axes, (("contains_C","Driving history"),("B_only","Supporting history only"))):
     assigned=report["strata"][stratum]["pairs"]
     rows=report["rows"]
@@ -35,22 +35,24 @@ for ax, (stratum, label) in zip(axes, (("contains_C","Driving history"),("B_only
     ax.set_xlim(0,100); ax.set_xticks((0,50,100),("0%","50%","100%"),fontsize=8)
     ax.spines[["top","right","left"]].set_visible(False)
     ax.tick_params(axis="y",length=0)
-fig.subplots_adjust(left=.17,right=.985,wspace=.64,top=.90,bottom=.40)
+fig.subplots_adjust(left=.17,right=.985,wspace=.64,top=.90,bottom=.43)
 # Both candidates face the same joint criterion; each pair occupies one cell.
 directions = json.loads((folder / "TRANSFER_DIRECTIONS.json").read_bytes())
 cells = directions["forward_reverse"]
-groups = [
-    ("Driving only", cells["pass/fail"]),
-    ("Ignore only", cells["fail/pass"]),
-    ("Both", cells["pass/pass"]),
-    ("Neither", cells["fail/fail"]),
-    ("Unresolved", sum(n for key, n in cells.items() if "unknown" in key)),
-]
-assert sum(n for _, n in groups) == directions["pairs"]
-fig.text(.5, .235, f"Which original answer satisfies both histories?   ({directions['pairs']} driving-history pairs)",
+withdrawal = json.loads((folder / "WITHDRAWAL_SHARED.json").read_bytes())["all"]
+assert withdrawal["pairs"] == directions["pairs"]
+fig.text(.5, .295, "Does one unchanged answer pass under both histories? (86 driving-history pairs)",
          ha="center", fontsize=10)
-for index, (label, count) in enumerate(groups):
-    x = .12 + .19 * index
-    fig.text(x, .12, str(count), ha="center", fontsize=12, fontweight="bold")
-    fig.text(x, .045, label, ha="center", fontsize=8)
+columns = (.43, .55, .65, .76, .91)
+for x, label in zip(columns, ("A only", "B only", "Both", "Neither", "Unresolved")):
+    fig.text(x, .205, label, ha="center", fontsize=8)
+for y, label, matrix in (
+        (.125, "A: driving side   B: ignore side", cells),
+        (.050, "A: driving KEEP   B: driving EMPTY", withdrawal["keep_empty"])):
+    counts = [matrix.get(k, 0) for k in ("pass/fail", "fail/pass", "pass/pass", "fail/fail")]
+    counts.append(sum(n for k, n in matrix.items() if "unknown" in k))
+    assert sum(counts) == directions["pairs"]
+    fig.text(.015, y, label, fontsize=8)
+    for x, n in zip(columns, counts):
+        fig.text(x, y, str(n), ha="center", fontsize=9)
 fig.savefig(here/"fixed_history_pairs.pdf",metadata={"CreationDate":None,"ModDate":None})
