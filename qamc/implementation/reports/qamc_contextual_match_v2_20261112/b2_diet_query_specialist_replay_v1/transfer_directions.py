@@ -71,7 +71,7 @@ def compare():
         for i in (0, 1)
     ]
     return dict(endpoint_pair_multiplicities={
-                    side: dict(sorted(Counter(counts.values()).items()))
+                    side: {str(k): n for k, n in sorted(Counter(counts.values()).items())}
                     for side, counts in endpoints.items()},
                 equal_group_rate_difference_bounds=equal_group_bounds,
                 group_direction_counts=dict(group_signs),

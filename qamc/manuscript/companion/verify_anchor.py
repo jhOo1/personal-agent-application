@@ -62,7 +62,14 @@ def verify(directory):
     directions = run_path(str(directory / "transfer_directions.py"))["compare"]()
     if directions != read("TRANSFER_DIRECTIONS.json"):
         raise ValueError("Paired transfer directions differ from the joint counts")
+    for index, side in enumerate(("applicable", "ignore")):
+        counts = {state: sum(n for cell, n in directions["forward_reverse"].items()
+                             if cell.split("/")[index] == state)
+                  for state in ("pass", "fail", "unknown")}
+        print(f"Shared-answer test from {side} history:", counts)
     print("Both-direction net bounds:", directions["difference_bounds"])
+    print("Equal-source rate difference bounds:", directions["equal_group_rate_difference_bounds"])
+    print("Source group directions:", directions["group_direction_counts"])
     print("Full roster of", full["pairs"], "pairs:", dict(full["applicable_KEEP_shared"]))
 
 

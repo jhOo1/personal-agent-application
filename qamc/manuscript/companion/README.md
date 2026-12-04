@@ -10,6 +10,8 @@ For the current QAMC-P, the default check independently reconstructs Figure 1 on
 
 For the earlier grounded system under its common RP comparison, 36 current tasks admit 112 history pairs. A success requires every preference position to match in both answers. Detailed gives QAMC 28 and reconstructed RP 10. Figure 14 gives 32 and 17. Pairs can share answers. The two scoring tracks are project adaptations. The companion contains derived rows; exact original grading requests and private first draws require the research archive.
 
+The default verifier also reconstructs the abstract's full 86-pair comparison from the forward and reverse grades. Its output shows each direction's pass, fail and unknown counts, the equal-source-weight missingness bounds and the direction counts across 26 sources. A pass requires the same answer to satisfy both histories on both grading templates. Endpoint multiplicities count task/history assignments, which may recur across pairs.
+
 ## Exercise the generator
 
 Set up Python 3.12, install the tokenizer and populate its encoding cache before switching offline.
