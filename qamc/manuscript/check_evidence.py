@@ -8,6 +8,27 @@ HERE = Path(__file__).resolve().parent
 REPORTS = HERE.parent / "implementation/reports/qamc_contextual_match_v2_20261112"
 
 
+def check_crossed_calibration(root, paper):
+    folder = root / "b2_diet_query_specialist_replay_v1"
+    reference = json.loads((folder / "CROSS_HISTORY_AUTOMATIC_REFERENCE.json").read_bytes())
+    sampling = json.loads((folder / "REVIEW_ROSTER_SENSITIVITY.json").read_bytes())
+    cells = reference["own_KEEP__own_EMPTY__KEEP_shared"]
+    n = reference["families"]
+    require(sum(cells.values()), n, "cross-history family coverage")
+    require(sampling["frozen_confirmed_possible"], [cells["pass/fail/pass"]] * 2, "frozen joint witness count")
+    require(cells["pass/pass/pass"], 1, "additional shared answer")
+    fragments = [
+        f'event on {cells["pass/fail/pass"]}/{n} selected pairs',
+        f'other {cells["fail/fail/fail"]} both fail at home',
+        f'all {sampling["eligible_pairs"]} eligible pairs, the event occurs on {sampling["confirmed_possible"][0]} pairs',
+        f'{sampling["minimum_confirmed"]}--{sampling["maximum_possible"]} events out of {n}',
+        f'all {4*n} ratings were outstanding',
+    ]
+    for fragment in fragments:
+        require(paper.count(fragment), 1, "crossed calibration panel")
+    return len(fragments) + 3
+
+
 def check_selectivity_letters(root, paper):
     path = root / "b2_diet_query_specialist_replay_v1/SELECTIVITY_LETTERS.json"
     data = json.loads(path.read_bytes())
@@ -2309,7 +2330,7 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     for fragment in sibling_claims:
         require(paper.count(fragment), 1, "identical-task exposure comparison")
     typical_checks = check_source_separated_panel(root, paper) + check_typical_panel(root, paper) + check_letter_grounding(root, paper) + check_deferred_plan(root, paper)
-    return check_selectivity_letters(root, paper) + check_repeated_transfer(root,paper) + check_paired_main(root,paper) + check_fixed_writer(root,paper) + check_anchor_opponents(root, paper) + check_dispatch_table(root, paper) + check_specialist35(root, paper) + check_letter_rubric(root, paper) + check_packet_writer_cross(root, paper) + check_paired_history_delivery(root, paper) + check_paired_history_ablation(root, paper) + check_identical_answers(root, paper) + check_cluster_ranges(root, paper) + typical_checks + 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    return check_crossed_calibration(root, paper) + check_selectivity_letters(root, paper) + check_repeated_transfer(root,paper) + check_paired_main(root,paper) + check_fixed_writer(root,paper) + check_anchor_opponents(root, paper) + check_dispatch_table(root, paper) + check_specialist35(root, paper) + check_letter_rubric(root, paper) + check_packet_writer_cross(root, paper) + check_paired_history_delivery(root, paper) + check_paired_history_ablation(root, paper) + check_identical_answers(root, paper) + check_cluster_ranges(root, paper) + typical_checks + 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":
