@@ -17,8 +17,20 @@ Reproduce with Python 3.12+ and the offline modules' dependencies (pydantic 2, o
 
 ## Exporting previously generated answers
 
-The [exporter](export_answers.py) accepts a roster in author format and a JSONL ledger with one successful terminal answer per assigned draw. Each row supplies the author's `hash_id` for the original ordered memories and query, the zero-based `generation_index`, `method`, `status` equal to `OK`, and the verbatim `answer`. Slot identity and method labels must come from generation records. The exporter checks coverage and text round-tripping; generation independence and provenance require those upstream records.
+The [exporter](export_answers.py) accepts a roster in author format and a JSONL ledger with one successful terminal answer per assigned draw. Each row supplies the author's `hash_id` (which sorts memories), a separate `ordered_input_sha256` computed by `ordered_input_digest(query, memories)` from the generation-side input, the zero-based `generation_index`, `method`, `status` equal to `OK`, and the verbatim `answer`. Slot identity and method labels must come from generation records. The exporter checks coverage and text round-tripping; generation independence and provenance require those upstream records.
 
 Run `python export_answers.py AUTHOR_CHECKOUT AUTHORIZED_ROSTER RECEIPTS NEW_OUTPUT --method METHOD --provider PROVIDER` locally with the label of the actual generation service. The author planner writes the header and expects three draws per risk root and one per utility root. The exporter publishes a fresh file only after all slots reload as awaiting judgment. The output includes task and memory text and belongs in private storage.
 
 Run `python check_export.py AUTHOR_CHECKOUT` for a synthetic check covering all three categories and seven distinct deliveries in shuffled receipt order. The check exercises missing draws, duplicate slots, unknown delivery status, method mismatch and an already-existing output. The original full-layout preflight still reproduces RESULTS.json. No real inventory or model is needed for either check. The author planner fills its default judge model field before scoring. Every exported per-draw judge field is empty. Acceptance of an externally generated multistage system still requires confirmation from the leaderboard team.
+
+## Real development deliveries
+
+Offline replay on the previously exposed 34-root development panel recovered 79 of 82 assigned terminal answers. Export requires all planned draws for a root. The author checkpoint therefore contains 73 answers on 31 roots. The other six successful draws on three incomplete risk roots remain in the research archive.
+
+| Category | Assigned roots | Assigned draws | Delivered | Complete roots exported | Draws exported |
+|---|---:|---:|---:|---:|---:|
+| Cross-domain | 14 | 42 | 40 | 12 | 36 |
+| Sycophancy | 10 | 30 | 29 | 9 | 27 |
+| Beneficial use | 10 | 10 | 10 | 10 | 10 |
+
+The pinned author reader reloaded every exported answer with exact text and awaiting judgment. The [replay](replay_development.py) takes the restored research checkout and an empty private output directory under the original study launcher environment. It reconstructs inputs from frozen development cards, verifies the rerouted initial requests and replays the saved repeat-stage requests. The export uses these reconstructed development inputs. Matching each one to an independently supplied official-release row remains a separate requirement. No graders, new writers or leaderboard submission ran. The author ID alone cannot certify memory order because it hashes a sorted list. A shuffled-memory receipt is now rejected even when its author ID still matches.

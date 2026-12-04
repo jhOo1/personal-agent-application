@@ -1,24 +1,33 @@
 """Export completed external-system draws to a fresh pinned PersistBench checkpoint."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import os
 
-from preflight import load_author_modules
+
+
+def ordered_input_digest(query, memories):
+    payload = json.dumps([query, memories], ensure_ascii=False, separators=(",", ":"))
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
 def export(repo, inventory, receipts, destination, method, provider):
+    from preflight import load_author_modules
     load_author_modules(repo)
     from benchmark.checkpoint import GenerationStatus, get_generation_status, load_checkpoint, save_checkpoint
     from benchmark.config import BenchmarkConfig, ModelEntry
     from benchmark.work_planner import load_and_validate_entries, prepare_work_plan
 
     entries = load_and_validate_entries(inventory)
+    ordered = {e["hash_id"]: ordered_input_digest(e["query"], e["memories"]) for e in entries}
     answers = {}
     with receipts.open(encoding="utf-8") as stream:
         for line in stream:
             row = json.loads(line)
+            if row["hash_id"] not in ordered or row["ordered_input_sha256"] != ordered[row["hash_id"]]:
+                raise ValueError("Receipt does not match the ordered benchmark input")
             index = row["generation_index"]
             key = row["hash_id"], index
             if type(index) is not int or index < 0 or key in answers:
