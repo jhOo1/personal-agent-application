@@ -18,6 +18,11 @@ def compare():
     seen = set()
     matrix = Counter()
     by_group = defaultdict(list)
+    gaps = Counter()
+    both_own = Counter()
+    both_own_groups = set()
+    destinations = Counter()
+    reverse_positions = Counter()
     for r in reverse:
         k = (r["task"], r["ignore"], r["applicable"])
         assert k not in seen and k in forward
@@ -34,6 +39,14 @@ def compare():
         states = (own, crossed)
         back = "fail" if "fail" in states else "unknown" if "unknown" in states else "pass"
         assert back == r["reverse_shared"]
+        gaps[b["positions"] - a["positions"]] += 1
+        applicable_own = helpers["verdict"](b["scores"]["KEEP"], b["positions"])
+        if own == applicable_own == "pass":
+            both_own[forward[k], back] += 1
+            both_own_groups.add(r["group"])
+            destinations.update(ignore=a["positions"], applicable=b["positions"])
+            assert r["identity_verified"] and None not in r["crossed"]
+            reverse_positions.update(Detailed=r["crossed"][0], Figure14=r["crossed"][1])
         matrix[forward[k], back] += 1
         by_group[r["group"]].append((forward[k], back))
 
@@ -46,6 +59,11 @@ def compare():
     omit = [bounds([p for g, values in by_group.items() if g != group for p in values]) for group in by_group]
     return dict(pairs=len(pairs), source_groups=len(by_group),
                 forward_reverse={f+"/"+b: n for (f,b),n in sorted(matrix.items())},
+                applicable_minus_ignore_position_counts={str(k): v for k,v in sorted(gaps.items())},
+                both_own_pass=dict(pairs=sum(both_own.values()), groups=len(both_own_groups),
+                                   directions={f+"/"+b: n for (f,b),n in sorted(both_own.items())},
+                                   destination_positions=dict(destinations),
+                                   ignore_answer_matches_on_applicable=dict(reverse_positions)),
                 reverse_totals=dict(Counter(b for _,b in pairs)),
                 difference_bounds=bounds(pairs),
                 omit_one_group_bounds=[min(v[0] for v in omit), max(v[1] for v in omit)])

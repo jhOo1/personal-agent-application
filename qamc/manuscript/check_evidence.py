@@ -818,9 +818,12 @@ def check_repeated_transfer(root, paper):
     require(directions, json.loads((folder / "TRANSFER_DIRECTIONS.json").read_text()), "two-direction transfer")
     low, high = directions["difference_bounds"]
     grade_lines.append(f'forward advantage ranges from {low} to {high} pairs')
+    own = directions["both_own_pass"]
+    require(own["directions"], {"pass/fail": 12, "pass/pass": 3, "fail/fail": 4}, "both home successes")
+    require(directions["applicable_minus_ignore_position_counts"], {"1": 33, "2": 29, "3": 24}, "roster target count gap")
     for claim in grade_lines:
         require(claim in paper, True, "repeated transfer claim: " + claim)
-    return len(grade_lines) + 2 * len(original) + 5
+    return len(grade_lines) + 2 * len(original) + 7
 
 
 def check_fixed_writer(root, paper):
