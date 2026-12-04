@@ -6,7 +6,7 @@ from pathlib import Path
 import argparse
 
 
-def summarize(roster, scores):
+def summarize(roster, scores, labels=None):
     if not roster or any(not isinstance(g, str) or not g for g in roster.values()):
         raise ValueError("Need a complete task-to-group assignment")
     arms = ("QAMC", "RP")
@@ -37,12 +37,29 @@ def summarize(roster, scores):
         for target, bounds in ((per_task,means),(joint,whole)):
             for values,bound in zip(target,difference(bounds)):
                 values.append(bound)
-    return dict(assigned=len(roster), groups=len(groups), common=len(paired),
+    result = dict(assigned=len(roster), groups=len(groups), common=len(paired),
                 paired_wins=sum(a>b for a,b in paired), paired_losses=sum(a<b for a,b in paired),
                 paired_ties=sum(a==b for a,b in paired),
                 missing={a:sum(scores[a].get(u) is None for u in roster) for a in arms},
                 group_equal_match_difference=[str(sum(v)/len(v)) for v in per_task],
                 all_members_pass_difference_in_groups=[sum(v) for v in joint])
+
+    if labels is not None:
+        if set(labels) != set(roster) or any(v not in ("A", "B", "C") for v in labels.values()):
+            raise ValueError("Need one author label A, B or C per enrolled assignment")
+        strata = {}
+        for label in ("A", "B", "C"):
+            ids = [uid for uid in roster if labels[uid] == label]
+            common = [uid for uid in ids if all(scores[a].get(uid) is not None for a in arms)]
+            cells = [(scores["QAMC"][uid], scores["RP"][uid]) for uid in common]
+            strata[label] = dict(
+                assigned=len(ids), common=len(common),
+                common_matches={a: sum(scores[a][uid] for uid in common) for a in arms},
+                wins=cells.count((1, 0)), losses=cells.count((0, 1)),
+                ties=len(common) - cells.count((1, 0)) - cells.count((0, 1)),
+                missing={a: sum(scores[a].get(uid) is None for uid in ids) for a in arms})
+        result["by_author_label"] = strata
+    return result
 
 
 if __name__ == "__main__":
