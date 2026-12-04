@@ -809,9 +809,14 @@ def check_repeated_transfer(root, paper):
     )
     mixed_groups = [rows for rows in by_group.values() if any(rows) and not all(rows)]
     require([sorted(rows) for rows in mixed_groups], [[False, True]], "one mixed-repeat source group")
+    from runpy import run_path
+    full = run_path(str(folder / "all_pair_transfer.py"))["analyze"]()
+    require(full, json.loads((folder / "ALL_PAIR_TRANSFER_BOUNDS.json").read_text()), "unconditional transfer bounds")
+    states = full["applicable_KEEP_shared"]
+    grade_lines.append(f'bounded by {states["pass"]}--{states["pass"] + states["unknown"]} of {full["pairs"]}')
     for claim in grade_lines:
         require(claim in paper, True, "repeated transfer claim: " + claim)
-    return len(grade_lines) + 2 * len(original) + 3
+    return len(grade_lines) + 2 * len(original) + 4
 
 
 def check_fixed_writer(root, paper):
