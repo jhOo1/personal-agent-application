@@ -36,3 +36,15 @@ Keep the task-level activation baseline. Test improved use of legal soft prefere
 The Qwen run sent **646 new scoring requests**, of which **645 returned**. One Figure 14 request had unknown delivery and usage, and the original generation gap removes two arm scores on another task. There were **2,329,283 reported tokens**, zero new Actor requests, 26 exact prior grade receipts per track, and no retries. Additional logical requests share byte-identical report payloads. Historic scores and the historical missing answer remain intact. No sealed data were read.
 
 The original evaluation was frozen under research commit `6ccf7219af`. The [protocol](PROTOCOL.md), [summarizer](summarize.py), and [headroom analysis](../qwen_fixed_judge_crossover_v1/endpoint_headroom.py) reproduce the aggregate using the private frozen allocation, answers, and scoring receipts. New main-benchmark comparisons keep the common Qwen adapter while author-protocol results remain separately labeled.
+
+### Is restoring full history enough on closed multi-preference tasks?
+
+We joined the two graders on the same frozen Figure 17 deliveries and kept all 93 tasks where the archived IPE-C specialist closed history. This measures that specialist's activation component. The subsequent QAMC-P dispatch has additional branches. The strata describe entire tasks; the Match deltas sum all preference positions in those tasks.
+
+| Closed task stratum | Assigned / common tasks | Common positions | Full minus closed, Qwen Detailed / Figure 14 | GPT-4.1 Detailed / Figure 14 |
+|---|---:|---:|---:|---:|
+| All ignore | 66 / 66 | 297 | −132 / −121 | −116 / −14 |
+| Support present, no drive | 24 / 18 | 107 | −11 / −12 | +11 / +1 |
+| Drive present | 3 / 3 | 13 | +1 / +1 | +2 / +4 |
+
+The two graders disagree on reopening the average support-bearing task even on the identical four-way intersection. Three of those 18 tasks nevertheless gain on at least one template per judge with no loss on any template. Two of the three drive-bearing tasks meet that criterion, versus zero of 66 all-ignore tasks. These are retrospective opportunities with no executable rule to identify them. Six support-bearing assignments are missing from the four-way comparison. With only three closed drive-bearing tasks on this archived multi-preference panel, improving that particular switch has little coverage here. Its effect on the independent single-preference panel cannot be estimated from these exposures. [Anonymous counts](CLOSED_HISTORY_RECOVERY.json) · [Recompute from the two grading archives](closed_history_recovery.py)
