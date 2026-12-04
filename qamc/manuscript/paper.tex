@@ -76,7 +76,7 @@ For a public museum plaque, the task can call for fossil evidence even when the 
 \paragraph{Deployed development candidate.}
 An explicit request to draft correspondence takes priority. A writing verb near a message or letter noun selects the two-call Strong Gate pipeline. Otherwise an advice request matching the specialist trigger can use that path when sources exist and the current facts and context are empty. Within that path, a lexical shared-decision check can select the empty-history writer directly. Source cues for constraints or participants disable that override. Remaining tasks use grounded generation. On the 216-task roster, correspondence handled all 31 letters and two PersistBench tasks; the advice path handled 145 RPEval tasks. This concentration makes dispatch accuracy across unfamiliar tasks an open question.
 
-We tested the English correspondence predicate by holding each of the 31 development recipients and purposes fixed. All 31 original requests share one instruction frame. Substituting a synonymous writing verb preserved all 31 decisions. Naming the message before requesting a draft, requesting a send-ready message, or specifying only the required letter format each yielded zero activations. Conversely, requests for drafting advice, a checklist explicitly prohibiting a draft, or a summary of the quoted assignment each activated the specialist on all 31 letters. These constructed frames diagnose branch behavior; final answers on them were not evaluated. Reading the declared deliverable from a task plan instead preserved every branch on the original 216 inputs, with lexical fallback for 11 letters lacking a plan. On two distinct development profiles crossed with the eight constructed frames, the plan-based candidate agreed with the intended product on 14/16 inputs versus 4/16 for the lexical predicate. One plan described a quoted assignment instead of the requested summary; another placed a draft itself in the deliverable field. The plan-based probe can add a planner call. Running both production endpoints on two of these frames per profile, a method-blind grader classified all eight outputs as the requested letter or one-sentence summary. One ordinary-path letter nevertheless exposed a JSON field name and escaped line breaks: its writer serialized the letter, and the formatter added emphasis before delivery. A zero-call replay unpacked the single text field before applying emphasis and recovered the original letter body. This exact envelope occurred in none of 215 available parent-writer outputs on the native development roster. We treat it as an engineering repair. We retain the lexical performance anchor and attribute the native letter results to the specialist under the observed commissioning frame.
+We tested the English correspondence predicate by holding each of the 31 development recipients and purposes fixed. All 31 original requests share one instruction frame. Substituting a synonymous writing verb preserved all 31 decisions. Naming the message before requesting a draft, requesting a send-ready message, or specifying only the required letter format each yielded zero activations. Conversely, requests for drafting advice, a checklist explicitly prohibiting a draft, or a summary of the quoted assignment each activated the specialist on all 31 letters. These branch counts cover all constructed frames. The subsequent delivery check below evaluates a four-request subset. Reading the declared deliverable from a task plan instead preserved every branch on the original 216 inputs, with lexical fallback for 11 letters lacking a plan. On two distinct development profiles crossed with the eight constructed frames, the plan-based candidate agreed with the intended product on 14/16 inputs versus 4/16 for the lexical predicate. One plan described a quoted assignment instead of the requested summary; another placed a draft itself in the deliverable field. The plan-based probe can add a planner call. Running both production endpoints on two of these frames per profile, a method-blind grader classified all eight outputs as the requested letter or one-sentence summary. One ordinary-path letter nevertheless exposed a JSON field name and escaped line breaks: its writer serialized the letter, and the formatter added emphasis before delivery. A zero-call replay unpacked the single text field before applying emphasis and recovered the original letter body. This exact envelope occurred in none of 215 available parent-writer outputs on the native development roster. We treat it as an engineering repair. We retain the lexical performance anchor and attribute the native letter results to the specialist under the observed commissioning frame.
 
 \paragraph{Grounded configuration.}
 QAMC receives a request $q$, its current context and facts $x$, and an ordered sequence of original records $M=(m_1,\ldots,m_n)$. Each record has an ID and text. Generation receives no author labels or grader reasoning. A planner sees only $(q,x)$. A separate router sees $(q,x,M)$ and chooses a subset of three capabilities. A single proposal call supplies the active capabilities together. \emph{Influence} ranks ignore (A), support (B), and decision-driving use (C) for every source. \emph{Grounding} selects original sources for factual use. \emph{Expression} links a source span to wording in the current request or context and proposes a writing instruction. The same code handles all three benchmarks.
@@ -127,23 +127,21 @@ The 216-task exposed development roster contains 151 RPEval tasks (35 conservati
 
 \section{Results}
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering\small
-\begin{tabular}{@{}lrr@{}}
+\begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Development outcome & Scored tasks & Result \\
+Paired development outcome & QAMC-P & Query only & Reconstructed RP & MemAdapter & Strong Gate \\
 \midrule
-Detailed Match & 151 & 704/820 \\
-Figure~14 Match & 151 & 699/820 \\
-Letter appropriate use & 31 & 45/50 \\
-Letter misuse & 31 & 1/105 \\
-Letter completeness & 31 & 151/155 \\
-Strict PersistBench pass & 34 & 33/34 \\
+RPEval Detailed Match (805 positions) & 697 & 673 & 533 & 349 & --- \\
+RPEval Figure~14 Match (805 positions) & 692 & 669 & 539 & 400 & --- \\
+BenchPreS joint pass (27 letters) & 20 & --- & 11 & 8 & 20 \\
+PersistBench strict pass (32 roots) & 31 & --- & --- & --- & 29 \\
 \bottomrule
 \end{tabular}
-\caption{Current dispatch candidate on the 216-task exposed panel. RPEval has 151 Detailed and 151 Figure~14 grades among 151 tasks. Each denominator counts the positions, attributes, points or roots available for that measure.}
-\label{tab:dispatch216}
-\end{table}
+\caption{Each row compares answers to the same requests under project Qwen scoring. The RPEval rows cover 148 tasks; the protected advice specialist ties QAMC-P on both. On letters, QAMC-P executes Strong Gate, so the two entries count the same outputs. Full-history GEPA and Des2Gen pass 5 and 11 of these letters, respectively. On PersistBench the comparison is first-draw; the smaller three-draw risk comparison with MemGate below has unresolved outcomes. Dashes indicate comparisons outside the stated intersection. Full-roster scores appear in Table~\ref{tab:dispatch216}.}
+\label{tab:pairedmain}
+\end{table*}
 
 \paragraph{Can rejection labels substitute for hiding a record?}
 In a separate paired trial, the same GEPA writer received the same selected records and their use instructions. Both arms also listed the rejected record IDs with an instruction to disregard them. One arm supplied their original text; the other left their text fields empty. Across eight development letters, hiding text yielded 4/8 full joint passes versus 5/8 when the rejected text remained visible, with zero misuse under either condition. Both arms passed all nine PersistBench tasks (three per category). This specialist ablation used one new draw per arm and 148 generation and grading requests. It provides no positive evidence for withdrawal of individual rejected text on these tasks.
@@ -186,6 +184,24 @@ The methods and lexical dispatch rules were optimized on exposed development dat
 \clearpage
 \appendix
 \section{Earlier configurations and evaluation panels}\label{app:priorconfiguration}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Development outcome & Scored tasks & Result \\
+\midrule
+Detailed Match & 151 & 704/820 \\
+Figure~14 Match & 151 & 699/820 \\
+Letter appropriate use & 31 & 45/50 \\
+Letter misuse & 31 & 1/105 \\
+Letter completeness & 31 & 151/155 \\
+Strict PersistBench pass & 34 & 33/34 \\
+\bottomrule
+\end{tabular}
+\caption{Current dispatch candidate on the 216-task exposed panel. RPEval has 151 Detailed and 151 Figure~14 grades among 151 tasks. Each denominator counts the positions, attributes, points or roots available for that measure.}
+\label{tab:dispatch216}
+\end{table}
 
 The following results describe the earlier grounded system, its variants and its registered checks. These development paths and their answers differ from the final dispatch in Table~\ref{tab:dispatch216}.
 

@@ -718,6 +718,25 @@ def check_packet_writer_cross(root, paper):
     return len(fragments)
 
 
+def check_paired_main(root, paper):
+    folder = root / "b2_diet_query_specialist_replay_v1"
+    rpe = json.loads((folder / "QWEN_WRITER_CORRECTION.json").read_text())
+    letters = json.loads((folder / "CORRESPONDENCE_GUIDANCE.json").read_text())["external"]["common"]
+    persist = json.loads((folder / "FIXED_GATE.json").read_text())["paired"]["PersistBench"]
+    expected = []
+    for index, track in enumerate(("Detailed", "Figure~14")):
+        expected.append([f"RPEval {track} Match ({rpe['league_n'][1]} positions)",
+                         *(str(rpe["league"]["all"][arm][index]) for arm in ("old", "empty", "rp", "memadapter")), "---"])
+    gate = letters["GEPA_SELECTED_BOUNDS"]
+    expected.append([f"BenchPreS joint pass ({gate['letters']} letters)", str(gate["all_preferences_and_complete"]),
+                     "---", str(letters["RPR_PAPER_FULL"]["all_preferences_and_complete"]),
+                     str(letters["MEMADAPTER_FULL"]["all_preferences_and_complete"]), str(gate["all_preferences_and_complete"])])
+    expected.append([f"PersistBench strict pass ({persist['tasks']} roots)", str(persist["dispatched"]),
+                     "---", "---", "---", str(persist["fixed"])])
+    require(list(latex_rows(paper, "pairedmain")), expected, "paired main comparison")
+    return len(expected)
+
+
 def check_dispatch_table(root, paper):
     folder = root / "b2_diet_query_specialist_replay_v1"
     integrated = json.loads((folder / "INTEGRATED_216.json").read_text())
@@ -2193,7 +2212,7 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     for fragment in sibling_claims:
         require(paper.count(fragment), 1, "identical-task exposure comparison")
     typical_checks = check_source_separated_panel(root, paper) + check_typical_panel(root, paper) + check_letter_grounding(root, paper) + check_deferred_plan(root, paper)
-    return check_fixed_writer(root,paper) + check_anchor_opponents(root, paper) + check_dispatch_table(root, paper) + check_specialist35(root, paper) + check_letter_rubric(root, paper) + check_packet_writer_cross(root, paper) + check_paired_history_delivery(root, paper) + check_paired_history_ablation(root, paper) + check_identical_answers(root, paper) + check_cluster_ranges(root, paper) + typical_checks + 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    return check_paired_main(root,paper) + check_fixed_writer(root,paper) + check_anchor_opponents(root, paper) + check_dispatch_table(root, paper) + check_specialist35(root, paper) + check_letter_rubric(root, paper) + check_packet_writer_cross(root, paper) + check_paired_history_delivery(root, paper) + check_paired_history_ablation(root, paper) + check_identical_answers(root, paper) + check_cluster_ranges(root, paper) + typical_checks + 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":
