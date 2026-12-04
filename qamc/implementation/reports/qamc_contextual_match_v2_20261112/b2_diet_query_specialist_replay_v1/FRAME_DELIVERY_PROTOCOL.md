@@ -1,0 +1,3 @@
+# Test both real delivery paths under the same rewritten request
+
+Use the original two hash-selected development profiles from the planner probe. For both profiles use the object-first commissioning frame and the request to summarize the quoted assignment. Run both production endpoints on each identical task and source pool. Use the normal call counts for each path; this is a branch consequence test, not a same-budget comparison. A method-blind Qwen grader classifies the delivered product as letter, single-sentence summary or other. Correctness here concerns product type alone. The original benchmark grades do not apply to the summary task. Keep every assigned outcome and all failures. No optimization or production promotion on these constructed examples.
