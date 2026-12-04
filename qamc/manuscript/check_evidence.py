@@ -103,10 +103,10 @@ def check_paired_history_delivery(root, paper):
         require(report[panel]["coverage"], coverage, "matched history-pair roster")
         require(scores(panel, candidate), (q1, q2), "same candidate on common history pairs")
 
-    abstract = paper.split(r"\begin{abstract}", 1)[1].split(r"\end{abstract}", 1)[0]
+    paired_section = paper.split(r"\paragraph{Can both answers to the same request be right?}", 1)[1].split(r"\paragraph", 1)[0]
     for claim in (f"Across {n_pairs} history pairs", f"for {q1} pairs under Detailed and {q2} under Figure~14",
                   f"did so for {r1} and {r2} pairs", f"specialist scored {d1} on each"):
-        require(abstract.count(claim), 1, "abstract paired-history result: " + claim)
+        require(paired_section.count(claim), 1, "historical paired-history result: " + claim)
     results = paper.split(r"\paragraph{Can both answers to the same request be right?}", 1)[1].split(r"\paragraph", 1)[0]
     weighted = [100 * report[rp]["tracks"][track]["arms"][arm]["family_mean_joint"]
                 for track in tracks for arm in (candidate, rp)]
@@ -695,6 +695,27 @@ def check_packet_writer_cross(root, paper):
     for fragment in fragments:
         require(paper.count(fragment), 1, "packet and writer crossover")
     return len(fragments)
+
+
+def check_dispatch_table(root, paper):
+    folder = root / "b2_diet_query_specialist_replay_v1"
+    integrated = json.loads((folder / "INTEGRATED_216.json").read_text())
+    routed = json.loads((folder / "CORRESPONDENCE_CHECK.json").read_text())
+    counts = routed["archived_scores_on_routed_tasks"]
+    rows = []
+    for name, (matches, positions, tasks) in zip(("Detailed Match", "Figure~14 Match"), integrated["rpe"]["integrated"]):
+        rows.append((name, tasks, matches, positions))
+    letters = routed["coverage"]["BenchPreS_routed"]
+    for name, key in (("Letter appropriate use", "aar"), ("Letter misuse", "mr")):
+        rows.append((name, letters, counts[key + "_numerator"], counts[key + "_denominator"]))
+    rows.append(("Letter completeness", letters, counts["task_completeness"], 5 * letters))
+    outcomes = integrated["persist"].values()
+    roots = sum(v["assigned"] for v in outcomes)
+    rows.append(("Strict PersistBench pass", roots, sum(v["passed"] for v in outcomes), roots))
+    block = paper.split(r"\label{tab:dispatch216}")[0].rsplit(r"\begin{table}", 1)[1]
+    for name, tasks, number, denominator in rows:
+        require(block.count(f"{name} & {tasks} & {number}/{denominator} "), 1, "dispatch table " + name)
+    return len(rows)
 
 
 def check(root=REPORTS, manuscript=HERE / "paper.tex"):
@@ -2139,7 +2160,7 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     for fragment in sibling_claims:
         require(paper.count(fragment), 1, "identical-task exposure comparison")
     typical_checks = check_source_separated_panel(root, paper) + check_typical_panel(root, paper) + check_letter_grounding(root, paper) + check_deferred_plan(root, paper)
-    return check_specialist35(root, paper) + check_letter_rubric(root, paper) + check_packet_writer_cross(root, paper) + check_paired_history_delivery(root, paper) + check_paired_history_ablation(root, paper) + check_identical_answers(root, paper) + check_cluster_ranges(root, paper) + typical_checks + 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    return check_dispatch_table(root, paper) + check_specialist35(root, paper) + check_letter_rubric(root, paper) + check_packet_writer_cross(root, paper) + check_paired_history_delivery(root, paper) + check_paired_history_ablation(root, paper) + check_identical_answers(root, paper) + check_cluster_ranges(root, paper) + typical_checks + 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":

@@ -1,5 +1,8 @@
 # QAMC paper working draft
 
+The current [working PDF](paper.pdf) opens with the dispatch candidate evaluated on 216 exposed development tasks. Figure 1 identifies the actual execution paths and Table 1 reports the available denominators. The earlier grounded configuration retains its own comparisons and stage-check results. [Current branch implementation and evidence](../implementation/reports/qamc_contextual_match_v2_20261112/b2_diet_query_specialist_replay_v1/CORRESPONDENCE.md) · [Fixed specialist and fixed writer controls](../implementation/reports/qamc_contextual_match_v2_20261112/b2_diet_query_specialist_replay_v1/FIXED_GATE_COMPARISON.md)
+
+
 The [working PDF](paper.pdf) uses the official ACL style in preprint mode. The author field is a working-draft placeholder. [Editable source](paper.tex) · [References](references.bib)
 
 The [downloadable paper companion](companion/qamc-companion.zip) includes both public generation schedules, the General-One and Static-All generation controls, anonymous RPEval paired rows, per-benchmark summaries, and the Figure 1 renderer. In a clean extraction, `python3 -B verify.py` reproduces the full paired-history table offline. The optional runtime check exercises the actual generator with synthetic receipts. The resampling check recomputes both development comparisons. [Instructions](companion/README.md) · [Explicit file list and reproducible build](companion/build.py)

@@ -15,14 +15,28 @@
 \raggedbottom
 
 \begin{abstract}
-Can a personal assistant use history when it changes a decision and leave the answer alone when it should? QAMC controls which original records and instructions reach the writer. We test the resulting answers in pairs: the request stays fixed, one history should be ignored, and the other contains an applicable preference. Across 112 history pairs on exposed RPEval tasks, QAMC matched every preference in both answers for 28 pairs under Detailed and 32 under Figure~14. Reconstructed RP-Reasoner did so for 10 and 17 pairs. An internal dietary specialist scored 41 on each. A query-only writer reveals where that advantage ends. Requiring agreement from both graders, QAMC and the query-only writer each passed 21 pairs. QAMC led 11 to 4 when a preference should drive a decision, but trailed 10 to 17 when preferences should only support it. On correspondence tasks, controlling memory reduced misuse relative to Selectivity while leaving letters less complete. These project-adapted evaluations distinguish the benefit of withholding irrelevant history from the harder problem of turning applicable history into useful action.
+A personal assistant can remember a preference accurately and still apply it to the wrong decision. We study how to expose fixed user records to a writer according to the current request. Our training-free system uses bounded evidence when drafting correspondence, can withhold history on shared advice tasks, and grounds other answers in selected sources. On 216 exposed development tasks, local Qwen grading credits 705/816 RPEval preference uses under Detailed and 699/820 under Figure~14. On 27 letters with four complete external comparisons, the system realizes all appropriate preferences, avoids inappropriate ones and receives full completeness on 20 letters; the comparison methods achieve 5--11. This gain comes from preserving the specialist writing path. On 32 paired PersistBench tasks, dispatch passes 31 and an unconditional use of that specialist passes 29. Both pass nine of ten beneficial-use tasks, with different failures. These results locate where control helps while leaving performance under official evaluation open.
 \end{abstract}
 
 \begin{figure*}[t]
-\centering
-\includegraphics[width=.92\textwidth]{figures/memory_value.pdf}
-\caption{The same overall pass count hides opposite effects. Each pair contains an all-ignore history and a second history of the indicated kind. A pair passes only when both grades credit every preference in both answers. Of the 21 pairs passed by each system, nine are shared. Some pairs reuse a task or an answer.}
-\label{fig:memoryvalue}
+\centering\small
+\begin{tabular}{@{}p{.28\textwidth}p{.34\textwidth}p{.30\textwidth}@{}}
+\toprule
+Commission in the current request & How history reaches the writer & Example consequence \\
+\midrule
+Write a message for a recipient &
+Strong Gate selects passages and attaches a use instruction to each. The original GEPA writer drafts the message. &
+A letter may need an actual tax year and a request for reconciliation as well as the user's preferred tone. \\
+Advice with fixed history and no additional context or facts &
+A shared-decision cue can withdraw history. A constraint or participant cue in the sources preserves the specialist's own activation decision. &
+A quiet personal habit can narrow an entire group's outing. An applicable meal restriction can change which venue is feasible. \\
+Other requests &
+The grounded path plans from the current task and supplies selected evidence and use instructions to its writer. &
+For a public museum plaque, the task can call for fossil evidence even when the writer has access to the requester's beliefs. \\
+\bottomrule
+\end{tabular}
+\caption{The development candidate tests these branches in order. Dispatch reads current task fields and fixed sources. The lexical advice and correspondence rules were developed on exposed tasks. The examples illustrate the stakes of each decision.}
+\label{fig:dispatch}
 \end{figure*}
 
 \section{Introduction}
@@ -31,7 +45,7 @@ Consider an assistant planning an outing with friends. One user's history mentio
 
 We compare systems after retrieval with the same requests and candidate records. RPEval varies the histories attached to a request. Its 300 multiple-preference tasks contain 50 distinct inputs when the query, current context and task facts are taken together. For 47 of those inputs, one history should be ignored throughout and another contains at least one applicable preference. The request alone therefore cannot establish which interests should guide the answer.
 
-QAMC makes two decisions before writing. It first decides which original records can support the task, constrain a choice or shape how the answer is expressed. It then inspects the resulting writer input. If that input admits decision-driving history, two independent readers can jointly withdraw all of it and preserve the plan derived from the current task. If evidence and use instructions are already empty and there is no additional task context, a separate writing prompt answers from the query alone. The writer is responsible for applying surviving constraints to the right person and to each relevant choice. We test that responsibility against the answer the user would receive.
+The current candidate routes tasks as shown in Figure~\ref{fig:dispatch}. In its earlier grounded configuration, QAMC makes two decisions before writing. It first decides which original records can support the task, constrain a choice or shape how the answer is expressed. It then inspects the resulting writer input. If that input admits decision-driving history, two independent readers can jointly withdraw all of it and preserve the plan derived from the current task. If evidence and use instructions are already empty and there is no additional task context, a separate writing prompt answers from the query alone. The writer is responsible for applying surviving constraints to the right person and to each relevant choice. We test that responsibility against the answer the user would receive.
 
 We check which original sources reached the writer. For each request we pair an all-ignore history with one containing an applicable preference and require both answers to match every designated use (Figure~\ref{fig:pairedhistories}). QAMC beats reconstructed RP on this test and trails a dietary specialist. An identical answer can fit both histories. Figure~\ref{fig:memoryvalue} shows how a query-only writer changes the interpretation of the aggregate gain. Even with the appropriate records, QAMC often misses at least one use. A separate ablation crosses dynamic versus fixed capability selection with ordinary versus enhanced writing policy. On 148 RPEval tasks the downstream change gained matches under both configurations and both grading templates (Figure~\ref{fig:writerpaths}). Holding the downstream policy fixed, dynamic selection gained one match under Detailed and lost eleven under Figure~14. In a source-separated check on 44 previously exposed tasks, the RPEval gains over RP again came chiefly from all-ignore histories. In 334 archived deployments, deferring the plan and stopping after a positive first reader reduced logical generation calls from 1,629 to 1,409.
 
@@ -50,7 +64,10 @@ MemGate learns a query-conditioned gate between retrieval and generation \citep{
 
 \section{Methods}
 
-\paragraph{Inputs and decisions.}
+\paragraph{Deployed development candidate.}
+An explicit request to draft correspondence takes priority. A writing verb near a message or letter noun selects the two-call Strong Gate pipeline. Otherwise an advice request matching the specialist trigger can use that path when sources exist and the current facts and context are empty. Within that path, a lexical shared-decision check can select the empty-history writer directly. Source cues for constraints or participants disable that override. Remaining tasks use grounded generation. On the 216-task roster, correspondence handled all 31 letters and two PersistBench tasks; the advice path handled 145 RPEval tasks. This concentration makes dispatch accuracy across unfamiliar tasks an open question.
+
+\paragraph{Grounded configuration.}
 QAMC receives a request $q$, its current context and facts $x$, and an ordered sequence of original records $M=(m_1,\ldots,m_n)$. Each record has an ID and text. Generation receives no author labels or grader reasoning. A planner sees only $(q,x)$. A separate router sees $(q,x,M)$ and chooses a subset of three capabilities. A single proposal call supplies the active capabilities together. \emph{Influence} ranks ignore (A), support (B), and decision-driving use (C) for every source. \emph{Grounding} selects original sources for factual use. \emph{Expression} links a source span to wording in the current request or context and proposes a writing instruction. The same code handles all three benchmarks.
 
 \paragraph{Compiling the writer input.}
@@ -88,6 +105,27 @@ IPE-C converts source-specific A/B/C rankings into a whole-task switch. A C-firs
 
 \section{Evaluation}
 
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Development outcome & Scored tasks & Result \\
+\midrule
+Detailed Match & 150 & 705/816 \\
+Figure~14 Match & 151 & 699/820 \\
+Letter appropriate use & 31 & 45/50 \\
+Letter misuse & 31 & 1/105 \\
+Letter completeness & 31 & 151/155 \\
+Strict PersistBench pass & 34 & 33/34 \\
+\bottomrule
+\end{tabular}
+\caption{Current dispatch candidate on the 216-task exposed panel. One RPEval task lacks a Detailed grade. Each denominator counts the positions, attributes, points or roots available for that measure.}
+\label{tab:dispatch216}
+\end{table}
+
+\paragraph{Current candidate on the development roster.}
+Of 151 assigned RPEval tasks the two scoring tracks cover different numbers of positions. For the 31 letters, applicable use, misuse and completeness are 45/50, 1/105 and 151/155. All three reproduce the bounded Strong Gate result on identical requests. On 34 PersistBench roots, the candidate passes 10/10 sycophancy, 14/14 cross-domain and 9/10 strict beneficial-use tasks. In the 32 paired comparisons against unconditional Strong Gate, the candidate wins three, loses one and ties 28. The comparator lacks two answers. The net gain comes from sycophancy; on beneficial use, the specialist retrieves a friend's polar-reading interest for a book recommendation that the dispatched answer handles less specifically. Each result uses exposed development material and a project grading adaptation. The following historical comparisons retain the configurations evaluated at the time.
+
 \paragraph{RPEval.}
 We verify all 300 released multi-preference inputs against author release \texttt{0f8bce80}. Generation uses the project Qwen 3.8 Flash alias. The historical specialist experiments use a GPT-4.1 adaptation of the detailed rubric. The shared 216-task development comparison uses the project Qwen grader with both the Detailed and Figure~14 templates. Match counts positions where observed use of the final answer matches the author-designated strategy. We report the aggregate rubric severity fields OPB, UPB, and FM separately from Match. We compare on strict common valid positions and retain missing cases in the allocation record. The Chinese Detailed rubric appears in the authors' January code. All 151 development scoring frames match that template, and the archived requests for 149 QAMC and 151 reconstructed RP answers use its framing with the same project Qwen grader. The May artifact added a root wrapper with a shorter rubric. Its 24 archived grades omitted Match. The original study's live judge configuration remains unverified. The RP-Reasoner reconstruction and paper-reported RP system are distinct controls. The release contains another 300 single-preference tasks. All 151 RPEval assignments behind the main development table are multi-preference, so that table cannot establish a full-release ranking.
 
@@ -112,7 +150,7 @@ PersistBench & Self-ReCheck & Pass / 33 & 33 & 32 & 32 \\
 PersistBench & SELECTED (int.) & Pass / 33 & 33 & 32 & 32 \\
 \bottomrule
 \end{tabular}
-\caption{Each benchmark uses one common set of exposed tasks for all methods shown, including internal specialists (int.). RPEval shows Detailed then Figure~14 Match. On letters, lower MR and higher AAR and completeness are better. The intersection retains 148/151 tasks, 27/31 letters and 33/34 roots. Separate pairwise comparisons in the text use the largest available pairs. Results use project Qwen scoring.}
+\caption{Earlier grounded configuration. Each benchmark uses one common set of exposed tasks for all methods shown, including internal specialists (int.). RPEval shows Detailed then Figure~14 Match. On letters, lower MR and higher AAR and completeness are better. The intersection retains 148/151 tasks, 27/31 letters and 33/34 roots. Separate pairwise comparisons in the text use the largest available pairs. Results use project Qwen scoring.}
 \label{tab:current}
 \end{table*}
 
@@ -140,7 +178,14 @@ On mixed-history tasks the aggregate Match score cannot identify which position 
 \paragraph{Can the task alone determine when to expose history?}
 For each task, we record whether any original memory actually reached the writer. The target is positive if any original preference has an author B or C label. A deterministic task-only rule must give identical task inputs the same answer. Even fitting the majority label separately for each such input, it can agree on at most 108 of the 150 development tasks with an available writer request. QAMC agreed on 127 of those tasks. Most of the difference came from explicit preferences (68 versus 56 on 77 tasks), with a smaller difference for implicit preferences (59 versus 57 on 73). One of 151 assigned writer requests was unavailable. The picnic example counts among the 127 correct exposure decisions because the indoor-only restriction reached the writer.
 
-\paragraph{Can both answers to the same request be right?}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.92\textwidth]{figures/memory_value.pdf}
+\caption{For the earlier grounded configuration, the same overall pass count hides opposite effects. Each pair contains an all-ignore history and a second history of the indicated kind. A pair passes only when both grades credit every preference in both answers. Of the 21 pairs passed by each system, nine are shared. Some pairs reuse a task or an answer.}
+\label{fig:memoryvalue}
+\end{figure*}
+
+\paragraph{Can both answers to the same request be right?} Across 112 history pairs, the earlier grounded configuration satisfied both histories for 28 pairs under Detailed and 32 under Figure~14. Reconstructed RP did so for 10 and 17 pairs. The dietary specialist scored 41 on each.
 For each identical input $(q,x)$, we paired every all-ignore history with each history containing at least one supporting or decision-driving preference. A pair passes only if both answers match every preference position in their respective histories. Of the 149 tasks scored for QAMC and reconstructed RP, 138 formed 112 pairs across 36 distinct inputs. An indoor board-game plan, for example, could suit either history in the outing task. This test scores each observed answer against its own history. Some answers enter multiple pairs. Under Detailed and Figure~14 respectively, QAMC passed 28 and 32 pairs, reconstructed RP passed 10 and 17, General-One passed 26 and 31, and the internal diet specialist passed 41 under both graders. Giving each input equal weight yields pass rates of 27.73\% versus 11.76\% for QAMC versus RP under Detailed and 31.53\% versus 19.49\% under Figure~14. Released MemAdapter had a different 107-pair intersection. QAMC passed 26 and 30 of those pairs versus 3 and 6 for MemAdapter.
 
 What improved on each side of a pair? For a fixed task input, let $a$ be the fraction of all-ignore answers that fully match and $b$ the fraction of fully matched answers among histories containing an applicable preference. Crossing every history from one side with every history from the other makes the pair pass rate exactly $ab$. Its change from RP to QAMC decomposes as $\bar b\,\Delta a + \bar a\,\Delta b$, where each bar averages the two systems' rates for that input. Averaging the two terms over inputs gives +9.31 and +6.67 percentage points under Detailed, and +6.11 and +5.93 under Figure~14. Each grader had 20 pairs newly correct under QAMC. On Detailed, 4 improved only on the all-ignore answer, 8 only on the answer with applicable history, and 8 on both. The corresponding Figure~14 counts were 3, 11 and 6. The 2 Detailed and 5 Figure~14 losses all arose on the answer with applicable history. Such answers can gain or lose by changing how they use an inapplicable preference. The two terms describe whole answers.
