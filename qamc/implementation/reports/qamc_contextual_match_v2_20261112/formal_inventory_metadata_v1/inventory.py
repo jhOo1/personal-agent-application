@@ -100,7 +100,7 @@ def measure(pool, rows):
                                                        or "known_profile" for u in pool).items()))}
 
 
-def main():
+def main(*, capture_rpe=None):
     meta = read(REPORTS / CATALOG)
     require(meta["task_text_or_reference_answers_exported"] is False and
             digest(meta) == "b78c5b07668019efdd6cfcd3efd0928815ab629b73f1df687d34eed2cc81dd9f", "Release catalog changed")
@@ -188,6 +188,8 @@ def main():
                 ("inventory",start), ("no_direct_assignment_or_saved_match",unused),
                 ("also_no_observed_source_component",fresh), ("also_no_exact_observed_question",new_queries))}
             if name == "reserved_after_development_transfer" and bench == "rpeval":
+                if capture_rpe is not None:
+                    capture_rpe.update({u: rows[u] for u in sorted(new_queries)})
                 buckets = defaultdict(list)
                 for u in new_queries:
                     row = rows[u]
