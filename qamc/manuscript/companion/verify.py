@@ -16,6 +16,9 @@ def verify():
         expected, name = line.split("  ", 1)
         if sha256((ROOT / name).read_bytes()).hexdigest() != expected:
             raise ValueError(f"File digest mismatch: {name}")
+    letters = REPORTS / "letter_selector_writer_fourth_v1"
+    run_path(str(letters / "verify_letters.py"))["verify"](json.loads((letters / "RESULTS.json").read_bytes()))
+    print("Verified paired selector and writer substitutions on development letters", flush=True)
     from verify_anchor import verify as verify_anchor
     verify_anchor(REPORTS / "b2_diet_query_specialist_replay_v1")
     directory = REPORTS / "b2_fixed_answer_siblings_v1"

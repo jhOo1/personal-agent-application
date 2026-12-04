@@ -1,0 +1,18 @@
+# Completing the correspondence selector and writer comparison
+
+The fourth cell uses the effect selector's exact memory block and user message with the concise writer and the same format bridge used on the Gate packet. The original pool contained 31 development letters. Thirty had delivered alternate-selector answers and were enrolled before the new grades. All four outcomes are available on 29 letters across 8 profiles. Joint success requires full appropriate use, zero misuse and 5/5 completeness on one letter.
+
+| Development configuration | Appropriate | Misuse | Completeness | Joint success |
+|---|---:|---:|---:|---:|
+| Gate selection, specialist writer | 41/46 | 1/99 | 141/145 | 22/29 |
+| Effect selection, specialist writer | 39/46 | 0/99 | 139/145 | 18/29 |
+| Gate selection, concise writer | 40/46 | 1/99 | 133/145 | 17/29 |
+| Effect selection, concise writer | 40/46 | 1/99 | 131/145 | 14/29 |
+
+Switching from the specialist to concise writing changes joint success by -5 with Gate and -4 with the effect selector. Subtracting these changes gives one additional joint pass. Individual profile contrasts are positive for 4, negative for 3, and zero for 1. The corresponding completeness interaction is +0 points. These pooled differences describe one scored draw per cell. They cannot identify a stable population interaction, and several cells were collected at different times.
+
+On the 25 paired letters with identical ordered memory text under the two selectors, joint passes in table order are 19, 16, 14, 11. Use instructions can differ even when that text is identical. A positive interaction alone supplies no reason to replace a stronger deployed combination. All arms use the local Qwen scoring adaptation.
+
+The fourth cell recorded 210 new physical requests (all returned successfully), 213,832 reported tokens and 0 unknown usage entries. The existing three arms incurred no new calls. One completeness grader returned a letter instead of a usable grade. We retain this missing score and issued no retries. Even crediting that letter with a joint pass, the new cell can reach at most 15/30 against 23/30 for Gate. The original missing alternate endpoint on the 31st assignment remains missing.
+
+[Protocol](PROTOCOL.md) · [Anonymous scores](RESULTS.json) · [Offline verification](verify_letters.py)
