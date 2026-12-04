@@ -59,6 +59,10 @@ def verify(directory):
     full = run_path(str(directory / "all_pair_transfer.py"))["analyze"]()
     if full != read("ALL_PAIR_TRANSFER_BOUNDS.json"):
         raise ValueError("Full-roster transfer bounds differ from recomputed grades")
+    directions = run_path(str(directory / "transfer_directions.py"))["compare"]()
+    if directions != read("TRANSFER_DIRECTIONS.json"):
+        raise ValueError("Paired transfer directions differ from the joint counts")
+    print("Both-direction net bounds:", directions["difference_bounds"])
     print("Full roster of", full["pairs"], "pairs:", dict(full["applicable_KEEP_shared"]))
 
 

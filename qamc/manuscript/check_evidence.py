@@ -814,9 +814,13 @@ def check_repeated_transfer(root, paper):
     require(full, json.loads((folder / "ALL_PAIR_TRANSFER_BOUNDS.json").read_text()), "unconditional transfer bounds")
     states = full["applicable_KEEP_shared"]
     grade_lines.append(f'bounded by {states["pass"]}--{states["pass"] + states["unknown"]} of {full["pairs"]}')
+    directions = run_path(str(folder / "transfer_directions.py"))["compare"]()
+    require(directions, json.loads((folder / "TRANSFER_DIRECTIONS.json").read_text()), "two-direction transfer")
+    low, high = directions["difference_bounds"]
+    grade_lines.append(f'forward advantage ranges from {low} to {high} pairs')
     for claim in grade_lines:
         require(claim in paper, True, "repeated transfer claim: " + claim)
-    return len(grade_lines) + 2 * len(original) + 4
+    return len(grade_lines) + 2 * len(original) + 5
 
 
 def check_fixed_writer(root, paper):

@@ -15,7 +15,7 @@ def verdict(grades, n):
     return "unknown" if None in grades else "pass"
 
 
-def analyze():
+def analyze(pair_states=None):
     grades = rows("QWEN_WRITER_CORRECTION.json")["rows"]
     def key(r):
         return r["task"], r["ignore"], r["applicable"]
@@ -58,6 +58,8 @@ def analyze():
             assert transfer == update["verdict"]
             if transfer == "unknown":
                 unresolved[own] += 1
+        if pair_states is not None:
+            pair_states[k] = transfer
         counts[transfer] += 1
         union["witness" if fixed or transfer == "pass" else "unestablished"] += 1
     assert used == completion.keys()

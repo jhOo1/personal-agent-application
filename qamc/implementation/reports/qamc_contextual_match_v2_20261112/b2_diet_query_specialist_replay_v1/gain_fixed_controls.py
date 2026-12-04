@@ -3,13 +3,15 @@ from collections import Counter,defaultdict
 from pathlib import Path
 import json, os, sys, subprocess
 here=Path(__file__).resolve().parent
-all_pairs = sys.argv[1:] == ["--all-pairs"]
+all_pairs = sys.argv[1:] in (["--all-pairs"], ["--all-reverse"])
 if not os.environ.get("QAMC_FIXED_GAIN_REPLAY"):
     launcher=here.parent/"b2_fixed_answer_siblings_v1/run.sh"
     marker='script="$1/compare.py"'
     shell=launcher.read_text()
     assert shell.count(marker)==1
-    if sys.argv[1:] == ["--reverse"]:
+    if sys.argv[1:] in (["--reverse"], ["--all-reverse"]):
+        if all_pairs:
+            os.environ["QAMC_ALL_REVERSE"]="1"
         os.environ["QAMC_IGNORE_IDENTITIES"]=subprocess.check_output(["bash",str(here/"gain_ignore_identity.sh")],text=True)
     elif sys.argv[1:] and not all_pairs:
         raise SystemExit("Unknown audit option")
@@ -58,9 +60,16 @@ for a,b in pairs:
         if name==c.ARM:assert record[name]==result("empty")
     if "QAMC_IGNORE_IDENTITIES" in os.environ:
         link=json.loads(os.environ["QAMC_IGNORE_IDENTITIES"])[a]
-        fixed=answers[a,c.ARM]
-        same=link is not None and (link.get("fixed_by_construction") or link.get("verified_answer_sha")==c.sha(fixed))
+        fixed=answers.get((a,c.ARM))
+        same=fixed is not None and link is not None and (link.get("fixed_by_construction") or link.get("verified_answer_sha")==c.sha(fixed))
         applicable_scores=[z[0] if (z:=marks.get((b,c.ARM,t))) else None for t in c.TRACKS]
+        if all_pairs:
+            own = verdict(bound[a]["scores"]["KEEP"],[cards[a]["positions"]]*2)
+            usable = same and answers.get((b,c.ARM)) == fixed and wires.get((a,c.ARM)) == wires.get((b,c.ARM))
+            record["ignore_own"] = own
+            record["identity_verified"] = usable
+            record["crossed"] = applicable_scores if usable else None
+            record["reverse_shared"] = verdict([*bound[a]["scores"]["KEEP"],*(applicable_scores if usable else [None,None])],sizes)
         record["ignore_side_reused_on_applicable"]=verdict(applicable_scores,[cards[b]["positions"]]*2) if same else "unknown"
     output.append(record)
 assert len(output)==(86 if all_pairs else 15)
