@@ -25,6 +25,8 @@ def analyze():
                 for a in grades if a["stratum"] == "all_A" for b in grades
                 if b["stratum"] == "contains_C" and b["task"] == a["task"]}
     assert expected == {key(r) for r in enrolled} and len(expected) == len(enrolled) == 86
+    completion = {key(r): r for r in rows("ALL_PAIR_COMPLETION.json")["rows"]}
+    used = set()
     by_history = {(r["task"], r["task_history"]): r for r in grades}
     counts = Counter()
     controls = Counter()
@@ -43,10 +45,22 @@ def analyze():
         elif own == "fail":
             transfer = "fail"
         else:
-            transfer = "unknown"
-            unresolved[own] += 1
+            update = completion[k]
+            used.add(k)
+            if update["origin"] == "identical_fixed_path":
+                transfer = row["FIGURE17_EMPTY"]
+            elif update["origin"] == "unresolved_writer":
+                assert own == "unknown"
+                transfer = "unknown"
+            else:
+                assert own == "pass" and set(update["crossed"]) == {"DetailedJudge", "Figure14Judge"}
+                transfer = verdict(update["crossed"].values(), update["ignore_positions"])
+            assert transfer == update["verdict"]
+            if transfer == "unknown":
+                unresolved[own] += 1
         counts[transfer] += 1
         union["witness" if fixed or transfer == "pass" else "unestablished"] += 1
+    assert used == completion.keys()
     return dict(pairs=len(enrolled), applicable_KEEP_shared=counts, unresolved_own_grade=unresolved,
                 task_only_controls=controls, any_observed_witness=union)
 

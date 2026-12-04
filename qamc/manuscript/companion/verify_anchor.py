@@ -56,6 +56,11 @@ def verify(directory):
     verify_repeat(exchanges, read("REPEAT_TRANSFER_RESULTS.json")["rows"],
                   read("GAIN_REPEAT_RESULTS.json")["rows"])
 
+    full = run_path(str(directory / "all_pair_transfer.py"))["analyze"]()
+    if full != read("ALL_PAIR_TRANSFER_BOUNDS.json"):
+        raise ValueError("Full-roster transfer bounds differ from recomputed grades")
+    print("Full roster of", full["pairs"], "pairs:", dict(full["applicable_KEEP_shared"]))
+
 
 def verify_exchange(roster, exchanges):
     """Reconstruct eligible pairs from the full roster before reading transfer outcomes."""
