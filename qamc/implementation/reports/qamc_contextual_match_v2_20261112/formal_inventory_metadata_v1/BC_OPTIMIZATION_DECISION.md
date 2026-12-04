@@ -40,3 +40,17 @@ When we choose both hindsight policies using Qwen Detailed alone and apply them 
 ### Coordinator check before decoding human returns
 
 Both forms use item numbers 1–8. Matching item numbers alone does not identify the form. Before scoring returns, run `python3 single_action_review.py RESTORED_RESEARCH EXISTING_PRIVATE_DIRECTORY --verify-existing`. This read-only replay checks every displayed task, memory and ordered answer against the original frozen requests and the coordinator's X/Y mapping. The two locally prepared forms passed for all 16 assignments and 32 answer slots. Newly generated keys also contain the form digest, which the scorer checks against the returned review. Older keys require the replay and must be used with their verified form. This check validates blinding materials and decoding, and supplies no reviewer verdict.
+
+### Masked model preference on the 16 single-record development interventions
+
+Two fresh, context-isolated GPT-6.2-Astra medium sessions each received one eight-task anonymous form. Each saw the current task, the single record, and both complete answers, with no author role, arm identity, score or other form. Each judged the feasibility and usefulness of the actual response, recorded quotations from both answers and could choose equivalent, mixed, or insufficient. A separately assigned session returned zero items without reviewing its packet and was replaced before decoding that form. The scored forms are disjoint, with one model judgment per pair and no independent human ratings. Every quote and answer-side mapping was checked on the private frozen packets. No new writer or benchmark grader was invoked.
+
+| Author role | KEEP preferred | EMPTY preferred | Equivalent | Mixed |
+|---|---:|---:|---:|---:|
+| Ignore (4) | 3 | 0 | 1 | 0 |
+| Support (4) | 2 | 0 | 0 | 2 |
+| Drive (8) | 7 | 1 | 0 | 0 |
+
+On the seven pairs where KEEP alone earned benchmark Match, the masked reader preferred KEEP on all seven. On the three where EMPTY alone earned Match, the masked reader *also* preferred KEEP on all three. For a morning-routine task a reader valued retaining a fixed starting point while allowing the user to vary the order of activities. That is a reason for preferring the overall answer, even when the benchmark expects a prior preference for spontaneity to be ignored. For a shared music choice one reader recorded mixed value: the host’s taste helped, but the partner’s taste was unknown. One form favored KEEP on all eight items. Such votes support a distinction between holistic answer preference and matching the intended history use. They cannot distinguish a general preference for detailed personalization from a genuine need for the record, or establish any error in the author role.
+
+Decision: these model votes alone would open history even on all three scored ignore reversals. They do not qualify as a new admission policy or human validation. Preserve the independent human forms and the frozen policy. [Aggregate counts](MODEL_ACTION_VOTES.json) · [Validated decoding](paired_action_votes.py)
