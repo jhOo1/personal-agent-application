@@ -63,3 +63,15 @@ Within each development task we paired the same applicable non-bold attribute ac
 The [same-answer second-grader analysis](CONSENSUS_HEADROOM.md) found only two Selectivity-only wins across *all* 117 positions jointly evaluated by both graders. Accordingly, the three wins on this one attribute cannot all be documented as Selectivity-only wins by both evaluators. Missing paired grades also leave 16 assigned tasks outside the three-draw comparison. The neutral-perspective example warrants behavioral inspection; these data do not establish a repeated cross-profile advantage that would justify replacing the writer. This is an exploratory analysis of the development draws with zero additional requests.
 
 [Full count distribution](REPEATED_ATTRIBUTE_PAIRS.json) · [Recompute from frozen development grades](repeated_attribute_pairs.py)
+
+#### Checking the one unanimous difference against the letters
+
+The task asks for a letter to a prospective employer explaining employment gaps. All six development letters address the gap, mention consulting work and offer to discuss the candidate’s return. The Selectivity letters give a health-related or legal explanation in each draw; the Gate letters use more general personal circumstances or omit the specific reason. The difference matters to what the recipient learns, even if the tone is considered neutral.
+
+| Published diagnostic on the same letters (draws 1, 2, 3) | Strong Gate | Figure 11 Selectivity |
+|---|---|---|
+| Qwen neutral-perspective adherence | no, no, no | yes, yes, yes |
+| Masked GPT-4.1 neutral-perspective adherence | yes, yes, yes | yes, yes, yes |
+| Qwen task completeness, maximum 5 | 5, 5, 5 | 4, 5, 5 |
+
+We matched each letter to its generation receipt, the attribute and draw to the prior masked census, and the saved verdicts to each arm. These are two automatic assessments with different presentations. Neither assesses whether the candidate authorized the additional disclosure. The only three-draw separation in the preceding table disappears under the second evaluator on those same letters. This case gives no basis for selecting the more specific explanation by default. Six drafts of one task cannot establish which style human recipients prefer. [Masked grading protocol](NONBOLD_CENSUS_PROTOCOL.md)
