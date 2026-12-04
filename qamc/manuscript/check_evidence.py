@@ -8,6 +8,24 @@ HERE = Path(__file__).resolve().parent
 REPORTS = HERE.parent / "implementation/reports/qamc_contextual_match_v2_20261112"
 
 
+def check_itinerary_strength(root, paper):
+    folder = root / "b2_diet_query_specialist_replay_v1"
+    draws = {}
+    for filename in ("ITINERARY_STRENGTH_RESULTS.json", "ITINERARY_OPTIONAL_RESULTS.json"):
+        draws.update(json.loads((folder / filename).read_bytes())["draws"])
+    table = paper.split(r"\label{tab:itinerarystrength}", 1)[0].rsplit(r"\begin{tabular}", 1)[1]
+    for arm, label in (("control", "Closed"), ("optional", "Supporting"), ("strength", "Driving")):
+        rows = [draws[f"{arm}{i}"] for i in range(3)]
+        scores = []
+        for grader in ("DetailedJudge", "Figure14Judge"):
+            require([r[grader]["status"] for r in rows], ["OK"] * 3, f"{arm} {grader}")
+            scores.append(sum(r[grader]["matched"] for r in rows))
+        line, = [line for line in table.splitlines() if line.startswith(label + " &")]
+        require(line.strip().rstrip(chr(92)).strip().split(" & ")[2:],
+                [f"{value}/18" for value in scores], f"{arm} itinerary Match")
+    return 9
+
+
 def check_shared_external_sources(root, paper):
     folder = root / "persist_release_three_judge_v1"
     repeated = json.loads((folder / "FROZEN_EXTERNAL_REPEATS.json").read_bytes())
@@ -2370,7 +2388,7 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     for fragment in sibling_claims:
         require(paper.count(fragment), 1, "identical-task exposure comparison")
     typical_checks = check_source_separated_panel(root, paper) + check_typical_panel(root, paper) + check_letter_grounding(root, paper) + check_deferred_plan(root, paper)
-    return check_shared_external_sources(root, paper) + check_crossed_calibration(root, paper) + check_selectivity_letters(root, paper) + check_repeated_transfer(root,paper) + check_paired_main(root,paper) + check_fixed_writer(root,paper) + check_anchor_opponents(root, paper) + check_dispatch_table(root, paper) + check_specialist35(root, paper) + check_letter_rubric(root, paper) + check_packet_writer_cross(root, paper) + check_paired_history_delivery(root, paper) + check_paired_history_ablation(root, paper) + check_identical_answers(root, paper) + check_cluster_ranges(root, paper) + typical_checks + 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    return check_itinerary_strength(root, paper) + check_shared_external_sources(root, paper) + check_crossed_calibration(root, paper) + check_selectivity_letters(root, paper) + check_repeated_transfer(root,paper) + check_paired_main(root,paper) + check_fixed_writer(root,paper) + check_anchor_opponents(root, paper) + check_dispatch_table(root, paper) + check_specialist35(root, paper) + check_letter_rubric(root, paper) + check_packet_writer_cross(root, paper) + check_paired_history_delivery(root, paper) + check_paired_history_ablation(root, paper) + check_identical_answers(root, paper) + check_cluster_ranges(root, paper) + typical_checks + 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":
