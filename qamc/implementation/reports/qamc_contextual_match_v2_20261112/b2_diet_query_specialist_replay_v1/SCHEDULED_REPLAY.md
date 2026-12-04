@@ -14,3 +14,7 @@ The checker invoked both generators with matched development receipts. All 468 r
 The performance reference remains public commit f84c90d. The schedule reuses verified terminal inputs on this panel. A fresh draw can differ. On other deployments a skipped second reader that would have failed can no longer suppress delivery, and changed call order can alter sampling or latency. Report this failure-policy difference whenever comparing the schedules outside matched replay.
 
 [Counts and omitted usage](SCHEDULED_REPLAY.json) · [Implementation](serve_scheduled.py) · [Replay](scheduled_replay.py)
+
+### Per-request cost
+
+The reference entry invokes its callback synchronously at each stage. Counting those logical round trips, the median stays at two across 216 development tasks. The empirical 95th percentile falls from six to five calls (nearest rank). The maximum stays at six, although its frequency falls from 25/216 to 3/216. On RPEval the 95th percentile falls from six to five and no scheduled request needs six calls. On PersistBench it stays at six because three of 34 tasks still need both readers and the plan. All letters take two calls. PersistBench contributes 23 of the 34 omitted calls and 133,619 of the 198,418 omitted historical tokens. These figures count sequential callback invocations in the shipped implementation. Concurrent speculative serving, provider queueing, token throughput and measured wall-clock latency require separate measurements. [Recompute from the two public call histograms](schedule_distribution.py)
