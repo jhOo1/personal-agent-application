@@ -1,8 +1,18 @@
-# What May Memory Change? Decision-Scoped Personalization for Long-Term Assistants
+# Know Me, Don't Become Me — Task-Adaptive Control of Memory in Personalized Assistants
 
-## 当前论文采用的共同算法
+## 当前论文与可复核的主张
 
-冻结的性能参照是 B2 双读器版本。三个基准向同一个入口提供请求、当前事实和固定历史。路由器根据输入启用影响决策、提供事实、控制表达中的一项或多项能力，共同提议器据此产生来源排序、引文和表达用途。程序编译这些结果，控制写手最终收到的内容。历史对哪位参与者有约束力仍涉及语义判断，真实成稿可能误用或漏用。[从任务到成稿的可运行入口](../implementation/reports/qamc_contextual_match_v2_20261112/b2_packet_state_policy_v1/GENERATOR.md)
+论文以 [QAMC-P 性能版本](https://github.com/jhOo1/personal-agent-application/commit/f84c90dbe68a8b908ef82198ef1d182c218e1f46) 为锚点。公开[运行入口](../implementation/reports/qamc_contextual_match_v2_20261112/b2_diet_query_specialist_replay_v1/serve_correspondence.py)接收当前请求、上下文、事实和固定候选记忆。代写动词与信件或消息名词匹配时，Selector 先确定可用证据，Actor 再按专项写作合同交付。其余请求进入原分派路径，依据任务和证据状态选择用史、撤回或无史写作。开发面板中该代写规则覆盖 31/31 道 BenchPreS、2/34 道 PersistBench 和 0/151 道 RPEval。分支与基准构成高度相关，跨集的两次触发仅说明规则确实可在别的任务集触发。[请求级回放](../implementation/reports/qamc_contextual_match_v2_20261112/b2_diet_query_specialist_replay_v1/CORRESPONDENCE.md)
+
+论文着重检验写手实际收到什么，以及这是否改变最终交付。固定写手的 58 个开发对照中，保留准入证据及指导使 13 题从两套评分均未通过转为均通过，反向 1 题。另在 86 对同请求、不同历史中，适用侧成稿有 16 份可同时通过两侧的全部要求，忽略侧成稿有 4 份；这里按配对计数，部分成稿复用。这些比较支持限定的行为主张。人工效用、路由的跨分布有效性、官方同协议领先仍待检验。论文的方法阐释与性能锚点共用生成系统。[固定写手评分核对](../implementation/reports/qamc_contextual_match_v2_20261112/b2_diet_query_specialist_replay_v1/QWEN_WRITER_READOUT.md) · [双向检验及缺失界](../implementation/reports/qamc_contextual_match_v2_20261112/b2_diet_query_specialist_replay_v1/TRANSFER_DIRECTIONS.md) · [论文](paper.pdf)
+
+复现材料以公开快照 `8645a68` 的[说明](companion/README.md)为准；该快照压缩包的 SHA-256 为 `4b9653d7f8be66f07a0ce8d2379fda816a510fad4b49fc4ea76aa7aafcc607ff`。正式评价和外部对照进度见[协议对照表](COMPARISON_STATUS.md)。
+
+## 历史设计稿 What May Memory Change?
+
+### B2 双读器阶段的共同算法
+
+该阶段冻结的性能参照是 B2 双读器版本。三个基准向同一个入口提供请求、当前事实和固定历史。路由器根据输入启用影响决策、提供事实、控制表达中的一项或多项能力，共同提议器据此产生来源排序、引文和表达用途。程序编译这些结果，控制写手最终收到的内容。历史对哪位参与者有约束力仍涉及语义判断，真实成稿可能误用或漏用。[从任务到成稿的可运行入口](../implementation/reports/qamc_contextual_match_v2_20261112/b2_packet_state_policy_v1/GENERATOR.md)
 
 **同样是最终历史为空，成稿有两个不同的生成条件。** 当编译后历史、用途和额外当前信息均空时，仅用当前请求生成。若已经打开影响通道且仍有可见来源，两个读器各自判断完整来源中是否有条目应主导决策；两张有效票都否定才撤回整包，此时保留原写手和任务计划。其他保留路径沿用编译后的写手输入。读器不负责逐条重选。按需生成计划可以省去空历史终端不会消费的调用。[分支账本](../implementation/reports/qamc_contextual_match_v2_20261112/b2_packet_state_policy_v1/BRANCH_READOUT.md) · [部署回放](../implementation/reports/qamc_contextual_match_v2_20261112/b2_demand_driven_plan_v1/README.md)
 
