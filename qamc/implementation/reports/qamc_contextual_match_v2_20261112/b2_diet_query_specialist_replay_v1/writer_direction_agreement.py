@@ -14,10 +14,20 @@ def direction(keep, empty):
 
 def summarize(rows):
     cells = Counter()
+    transitions = Counter()
+    transition_groups = {}
     deltas = [0, 0]
     paired_positions = [0, 0]
     for row in rows:
         keep, empty = (row["scores"][arm] for arm in ("KEEP", "EMPTY"))
+        def full_pass(grades):
+            if any(v != row["positions"] for v in grades if v is not None):
+                return "fail"
+            return "unknown" if None in grades else "pass"
+
+        transition = full_pass(empty) + "/" + full_pass(keep)
+        transitions[transition] += 1
+        transition_groups.setdefault(transition, set()).add(row["group"])
         states = [direction(k, e) for k, e in zip(keep, empty)]
         cells["/".join(states)] += 1
         for track, state in enumerate(states):
@@ -25,6 +35,8 @@ def summarize(rows):
                 deltas[track] += keep[track] - empty[track]
                 paired_positions[track] += row["positions"]
     return dict(assignments=len(rows), groups=len({r["group"] for r in rows}),
+                empty_to_keep_two_template_pass=dict(sorted(transitions.items())),
+                groups_per_transition={k: len(v) for k, v in sorted(transition_groups.items())},
                 detailed_figure14=dict(sorted(cells.items())),
                 paired_positions=paired_positions, position_match_difference=deltas)
 
