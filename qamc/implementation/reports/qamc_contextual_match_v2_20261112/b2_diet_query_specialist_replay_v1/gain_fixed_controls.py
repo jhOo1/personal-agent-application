@@ -3,7 +3,8 @@ from collections import Counter,defaultdict
 from pathlib import Path
 import json, os, sys, subprocess
 here=Path(__file__).resolve().parent
-all_pairs = sys.argv[1:] in (["--all-pairs"], ["--all-reverse"])
+support_pairs = sys.argv[1:] == ["--support-pairs"]
+all_pairs = support_pairs or sys.argv[1:] in (["--all-pairs"], ["--all-reverse"])
 if not os.environ.get("QAMC_FIXED_GAIN_REPLAY"):
     launcher=here.parent/"b2_fixed_answer_siblings_v1/run.sh"
     marker='script="$1/compare.py"'
@@ -45,7 +46,7 @@ def verdict(values, sizes):
     return "unknown" if None in values else "pass"
 output=[]
 for a,b in pairs:
-    if cards[b]["stratum"]!="contains_C":continue
+    if cards[b]["stratum"] != ("B_only" if support_pairs else "contains_C"):continue
     sizes=[cards[u]["positions"] for u in (a,b) for _ in c.TRACKS]
     def result(arm):
         return verdict([v for u in (a,b) for v in bound[u]["scores"][arm]],sizes)
@@ -72,7 +73,7 @@ for a,b in pairs:
             record["reverse_shared"] = verdict([*bound[a]["scores"]["KEEP"],*(applicable_scores if usable else [None,None])],sizes)
         record["ignore_side_reused_on_applicable"]=verdict(applicable_scores,[cards[b]["positions"]]*2) if same else "unknown"
     output.append(record)
-assert len(output)==(86 if all_pairs else 15)
+assert len(output)==(28 if support_pairs else 86 if all_pairs else 15)
 counts=Counter((r["CLOSED_E"],r[c.ARM]) for r in output)
 print(json.dumps(dict(pairs=sorted(output,key=lambda r:(r["task"],r["ignore"],r["applicable"])),
                       counts={f"{a}/{b}":v for (a,b),v in sorted(counts.items())}),indent=2))
