@@ -8,7 +8,7 @@ def admit_single_support(action, ranks):
     return action == "NATIVE_EMPTY" and len(ranks) == 1 and next(iter(ranks.values()))[0] == "B"
 
 
-def evaluate(run_root):
+def evaluate(run_root, labels=None):
     from qamc.common import parse_object
     from serve_specialist import core
 
@@ -33,10 +33,14 @@ def evaluate(run_root):
         enabled = admit_single_support(row["action"], decisions.get(uid, {}))
         old = frozen_scores.get((uid, "QAMC"))
         observed = scores.get((uid, "KEEP")) if enabled else old
-        tally[(enabled, old, observed)] += 1
+        key = (enabled, old, observed)
+        tally[key if labels is None else (labels[uid], *key)] += 1
     return sorted([list(k) + [v] for k, v in tally.items()], key=str)
 
 
 if __name__ == "__main__":
     import sys
-    print(json.dumps(evaluate(Path(sys.argv[1]))))
+    labels = None
+    if len(sys.argv) == 3:
+        labels = {r["uid"]: r["author_label"] for r in json.loads(Path(sys.argv[2]).read_bytes())}
+    print(json.dumps(evaluate(Path(sys.argv[1]), labels)))
