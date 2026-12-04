@@ -62,6 +62,8 @@ def independent(dispatch, stage, jobs):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--writers-only",action="store_true")
+    parser.add_argument("--prepare-grades",action="store_true",
+                        help="Grade independent units absent from the two original physical manifests.")
     args=parser.parse_args()
     private.mkdir(mode=0o700,parents=True,exist_ok=True)
     assert read(origin/"private/FROZEN.json")==trial.pin
@@ -78,7 +80,8 @@ def main():
         fresh=independent(dispatch,"Writer",missing)
         if args.writers_only:
             return
-        assert (origin/"private/SETTLED.json").is_file()
+        if not args.prepare_grades:
+            assert (origin/"private/SETTLED.json").is_file()
         writers=original_replies("Writer",listed)
         assert writers.keys()==listed.keys()
         writers.update(fresh)
@@ -87,14 +90,21 @@ def main():
         for tag in trial.TRACKS:
             jobs={k:trial.CORE.judge_wire_for(trial.frames[k[0]][tag],r["answer"])
                   for k,r in writers.items() if r["status"]=="OK"}
+            physical=baseline_requests(tag)
+            rem={k:w for k,w in jobs.items() if k not in physical or physical[k]!=w}
+            additional=independent(dispatch,tag,rem)
+            if args.prepare_grades:
+                continue
             old=original_replies(tag,jobs,ignore_absent=True)
             reuse[tag]=len(old)
-            rem={k:w for k,w in jobs.items() if k not in old}
-            replies={**old,**independent(dispatch,tag,rem)}
+            assert old.keys()==jobs.keys()-rem.keys()
+            replies={**old,**additional}
             assert replies.keys()==jobs.keys()
             grades[tag]={}
             for (u,m),r in replies.items():
                 grades[tag].setdefault(u,{})[m]=trial.CROSS["score"](r,trial.archive["cards"][u]["positions"],tag)
+        if args.prepare_grades:
+            return
         trial.probe.freeze(private/"SETTLED.json",dict(grades=grades, reuse=reuse,
             dispatch=dispatch.stats, writers={u:{m:writers[u,m]["status"] for m in az} for u,az in trial.wires.items()}))
 
