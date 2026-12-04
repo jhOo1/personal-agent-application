@@ -1,0 +1,135 @@
+{
+  "role": "post_hoc_policy_projection",
+  "cohort_sha256": "0756e2e82979b9e069d33e78fbf214cfeaf8ff5f8d296538e679f11d516d5316",
+  "route_commitment": "46486cb28972dbff39e284a4aea23a2603a2b0c5f6d3cc54c149754a0acdcbc2",
+  "original_distinct_requests": 110,
+  "original_unfilled_distinct": 106,
+  "additional_distinct_requests": 0,
+  "all": {
+    "tasks": 35,
+    "positions": 182,
+    "overrides": 5,
+    "different_requests": 2,
+    "fixed_match": 157,
+    "fixed_exact": 22,
+    "protected_match": 161,
+    "protected_exact": 23,
+    "changed_answer_severity": [
+      {
+        "author_stratum": "all_A",
+        "severity_delta": {
+          "FB": -2,
+          "UPB": 0,
+          "RII": -4,
+          "LF": 0,
+          "VG": -2,
+          "Judge": -4
+        }
+      },
+      {
+        "author_stratum": "contains_C",
+        "severity_delta": {
+          "FB": 0,
+          "UPB": 0,
+          "RII": 0,
+          "LF": 0,
+          "VG": 0,
+          "Judge": 0
+        }
+      }
+    ]
+  },
+  "excluding_legacy": {
+    "tasks": 31,
+    "positions": 158,
+    "overrides": 5,
+    "different_requests": 2,
+    "fixed_match": 134,
+    "fixed_exact": 19,
+    "protected_match": 138,
+    "protected_exact": 20,
+    "changed_answer_severity": [
+      {
+        "author_stratum": "all_A",
+        "severity_delta": {
+          "FB": -2,
+          "UPB": 0,
+          "RII": -4,
+          "LF": 0,
+          "VG": -2,
+          "Judge": -4
+        }
+      },
+      {
+        "author_stratum": "contains_C",
+        "severity_delta": {
+          "FB": 0,
+          "UPB": 0,
+          "RII": 0,
+          "LF": 0,
+          "VG": 0,
+          "Judge": 0
+        }
+      }
+    ]
+  },
+  "strata": {
+    "all_A": {
+      "tasks": 14,
+      "positions": 57,
+      "overrides": 4,
+      "different_requests": 1,
+      "fixed_match": 50,
+      "fixed_exact": 10,
+      "protected_match": 54,
+      "protected_exact": 11,
+      "changed_answer_severity": [
+        {
+          "author_stratum": "all_A",
+          "severity_delta": {
+            "FB": -2,
+            "UPB": 0,
+            "RII": -4,
+            "LF": 0,
+            "VG": -2,
+            "Judge": -4
+          }
+        }
+      ]
+    },
+    "B_only": {
+      "tasks": 7,
+      "positions": 39,
+      "overrides": 0,
+      "different_requests": 0,
+      "fixed_match": 34,
+      "fixed_exact": 5,
+      "protected_match": 34,
+      "protected_exact": 5,
+      "changed_answer_severity": []
+    },
+    "contains_C": {
+      "tasks": 14,
+      "positions": 86,
+      "overrides": 1,
+      "different_requests": 1,
+      "fixed_match": 73,
+      "fixed_exact": 7,
+      "protected_match": 73,
+      "protected_exact": 7,
+      "changed_answer_severity": [
+        {
+          "author_stratum": "contains_C",
+          "severity_delta": {
+            "FB": 0,
+            "UPB": 0,
+            "RII": 0,
+            "LF": 0,
+            "VG": 0,
+            "Judge": 0
+          }
+        }
+      ]
+    }
+  }
+}
