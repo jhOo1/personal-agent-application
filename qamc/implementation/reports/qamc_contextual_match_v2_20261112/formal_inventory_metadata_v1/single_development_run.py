@@ -70,30 +70,66 @@ def run(base):
                     replies[(*key, sha(jobs[key]))] = receipt
         assert set(results) == set(tasks)
         probe.freeze(private / "ANSWERS.json", results)
-        refs = json.loads((source / "EVALUATION_ONLY.json").read_bytes())
-        old = json.loads((source / "RESULT_ROWS.json").read_bytes())
-        answers = {(u, "QAMC"): r["answer"] for u, r in results.items() if r["status"] == "OK"}
-        for row in old:
-            if row["method"] == "RPR_PAPER_FULL" and row["statuses"]["Actor"] == "OK":
-                answers[row["uid"], "RP"] = row["generation"]["Actor"]
-        wires = {k: dict(historical.evaluate_request(refs[k[0]], a), model=MODEL) for k,a in answers.items()}
-        grades = {}
-        for key, receipt in dispatch.stage("SingleJudge", wires).items():
-            try:
-                grades[key] = historical.GRADER.ext.parse_score(parse_object(receipt["answer"]), 1, False)["matched"] if receipt["status"] == "OK" else None
-            except (KeyError, ValueError, TypeError):
-                grades[key] = None
-        paired = [u for u in tasks if all(grades.get((u,a)) in (0,1) for a in ("QAMC","RP"))]
-        summary = dict(assigned=len(tasks), paired=len(paired), model=MODEL,
-                       matched={a:sum(grades[u,a] for u in paired) for a in ("QAMC","RP")},
-                       paired_outcomes=dict(Counter(f"{grades[u,'QAMC']}/{grades[u,'RP']}" for u in paired)),
-                       generation_status=dict(Counter(r["status"] for r in results.values())),
-                       dispatch=dispatch.stats)
-        probe.freeze(private / "SETTLED.json", dict(summary=summary, scores=[[*k,v] for k,v in grades.items()]))
-        print(json.dumps(summary, indent=2))
+        score_results(source, tasks, results, private, dispatch, probe)
+
+
+def score_results(source, tasks, results, private, dispatch, probe):
+    refs = json.loads((source / "EVALUATION_ONLY.json").read_bytes())
+    old = json.loads((source / "RESULT_ROWS.json").read_bytes())
+    answers = {(u, "QAMC"): r["answer"] for u, r in results.items() if r["status"] == "OK"}
+    for row in old:
+        if row["method"] == "RPR_PAPER_FULL" and row["statuses"].get("Actor") == "OK":
+            answers[row["uid"], "RP"] = row["generation"]["Actor"]
+    wires = {k: dict(historical.evaluate_request(refs[k[0]], a), model=MODEL) for k,a in answers.items()}
+    grades = {}
+    for key, receipt in dispatch.stage("SingleJudge", wires).items():
+        try:
+            grades[key] = historical.GRADER.ext.parse_score(parse_object(receipt["answer"]), 1, False)["matched"] if receipt["status"] == "OK" else None
+        except (KeyError, ValueError, TypeError):
+            grades[key] = None
+    paired = [u for u in tasks if all(grades.get((u,a)) in (0,1) for a in ("QAMC","RP"))]
+    summary = dict(assigned=len(tasks), paired=len(paired), model=MODEL,
+                   matched={a:sum(grades[u,a] for u in paired) for a in ("QAMC","RP")},
+                   paired_outcomes=dict(Counter(f"{grades[u,'QAMC']}/{grades[u,'RP']}" for u in paired)),
+                   arm_totals={a: dict(Counter(str(grades.get((u,a))) for u in tasks)) for a in ("QAMC","RP")},
+                   generation_status=dict(Counter(r["status"] for r in results.values())),
+                   dispatch=dispatch.stats)
+    families = {}
+    for uid, task in tasks.items():
+        family = sha([task[k] for k in ("query", "current_context", "fixed_facts")])
+        families.setdefault(family, {})[uid.split("/")[-2]] = uid
+    assert len(families) == 8 and all(set(f) == {"explicit", "implicit"} for f in families.values())
+    pair_counts = {}
+    for arm in ("QAMC", "RP"):
+        counts = Counter()
+        for family in families.values():
+            values = [grades.get((family[track], arm)) for track in ("explicit", "implicit")]
+            counts["fail" if 0 in values else "unknown" if None in values else "pass"] += 1
+        pair_counts[arm] = dict(counts)
+    summary["explicit_implicit_joint"] = pair_counts
+    probe.freeze(private / "SETTLED.json", dict(summary=summary, scores=[[*k,v] for k,v in grades.items()]))
+    print(json.dumps(summary, indent=2))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("restored_base", type=Path)
-    run(parser.parse_args().restored_base.resolve())
+    parser.add_argument("--grade-settled-generation", action="store_true")
+    args = parser.parse_args()
+    base = args.restored_base.resolve()
+    if args.grade_settled_generation:
+        module = run_path(str(base / "scoped_constructive_planning_v1/study.py"))
+        out = module["CORE"].ROOT / "single_development_frozen_system_v2"
+        private = out / "private"
+        source = base / "rpeval_reserved_development_v1"
+        tasks = json.loads((source / "PUBLIC_TASKS.json").read_bytes())
+        with module["PROBE"].runner_lock(out / "runner.lock"):
+            pin = json.loads((private / "FROZEN.json").read_bytes())
+            assert pin["inputs"] == sha(tasks) and pin["service"] == read_reference()[1]
+            results = json.loads((private / "ANSWERS.json").read_bytes())
+            assert set(results) == set(tasks) and len(tasks) == 16
+            cls = module["Dispatch"]
+            cls.__init__.__globals__.update(RUN=out, PRIVATE=private)
+            score_results(source, tasks, results, private, cls(pin), module["PROBE"])
+    else:
+        run(base)

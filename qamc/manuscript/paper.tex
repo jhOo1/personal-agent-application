@@ -200,6 +200,10 @@ The methods and lexical dispatch rules were optimized on exposed development dat
 \appendix
 \section{Earlier configurations and evaluation panels}\label{app:priorconfiguration}
 
+\paragraph{Single-preference development transfer.}
+We also applied frozen QAMC-P to 16 previously exposed single-preference tasks in eight explicit/implicit pairs. Each pair shared its query, current facts, and intended preference role. Under the same Qwen adaptation of the detailed single-preference rubric, QAMC-P matched 8/13 against 11/13 for archived reconstructed RP on jointly scoreable tasks (two wins, five losses, six ties). Across all 16 assignments QAMC-P matched 10; two RP deliveries and one valid RP grade were missing, bounding RP at 11--14. Both methods used the same nominal generation model at different service configurations. Of eight decision-driving cases, QAMC-P sent six to the empty-history writer, matching two; both admitted cases matched. In one game recommendation the empty-history writer even described a suggested title as having the visual style the user disliked. This panel probes consistency across expressions of the same intent. Its results qualify the multi-preference advantage and do not test an intent reversal or independent transfer.
+
+
 \begin{table}[t]
 \centering\small
 \begin{tabular}{@{}lrr@{}}
