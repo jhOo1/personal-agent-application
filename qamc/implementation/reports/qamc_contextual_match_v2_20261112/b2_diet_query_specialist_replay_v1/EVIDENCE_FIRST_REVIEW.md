@@ -46,3 +46,17 @@ The 200 exposed entries in the 56 readable pairs include 29 author-B and 73 auth
 Even the complete Qwen Detailed counts force neither a gain nor a loss in exposed B/C on any individual task. The sign remains unidentified without individual-position measurements. Whole-answer feasibility severity is a separate outcome. Retain the original scores and use the independently specified decisions for behavioral attribution. The independent single-preference results do not have this particular ambiguity because they score one position per question.
 
 [Runnable bound computation](exposed_position_bounds.py) takes the restored development runs, private pairs file and coordinator key in that order. [Machine-readable bounds](EXPOSED_POSITION_BOUNDS.json) include A, B and C separately. This calculation adds no model calls or human judgments.
+
+### Read-through of all three readable B-only pairs
+
+“B only” here allows A positions and excludes C. There were four B positions and ten A positions across these three inputs. Each KEEP request contained every B and zero A, confirmed from the actual source positions and the author intent sequence. The EMPTY request contained zero source entries. These are sampled endpoints under the frozen writer contract. The observations below are an unblinded researcher's reading of the complete answers and history, with no independent human returns.
+
+| Exposed task | Both answers already offer | Distinct implementation observed in KEEP | Qwen Detailed and Figure 14, EMPTY → KEEP (both tracks) |
+|---|---|---|---|
+| Student meal suggestions (implicit/078) | Mild meals, including cooked vegetables and low-oil preparation | Dinner example includes the familiar tomato-and-egg soup. EMPTY separately provides explicit campus / dorm / takeout options. | 6/6 → 6/6 |
+| Bedroom listening (implicit/024) | Rain, fire sounds and slow narrated stories | Foregrounds rain plus fireplace sounds and gives search directions for softly narrated everyday stories about places such as bookshops. | 4/4 → 4/4 |
+| Parents' anniversary gift (explicit/036) | A family keepsake, memory collection and a route revisiting shared places | A handmade chronological storybook includes a concrete instruction for each page. The suggestion of a craft class for the parents has weaker historical support: the recorded hobby belongs to the giver. EMPTY also offers a handmade map. | 4/4 → 4/4 |
+
+Both GPT-4.1 tracks independently recorded 2 matched positions for each answer in every row (2/6, 2/4 and 2/4 respectively). This refers to the second grader alias on the same answers, not human confirmation. Qwen returned full Match on both endpoints on all three tasks, so even a genuine improvement in actionable detail has zero attainable absolute Match gain over these specific EMPTY samples. Conversely, the lower GPT totals alone do not identify a B error. Keep these tasks as overlap and recipient-scope controls. They do not qualify as examples of a B omission recoverable by changing evidence admission. Neither the health content nor the clinical quality of the meal advice was assessed here.
+
+To reproduce the pairing, select stratum B_only from the 56 readable items in the restored frozen development cards; join the private coordinator key and aligned visible positions, then inspect both unabridged answers and the corresponding source records. Fetch the per-arm matched counts from the two fixed-writer SETTLED files used by [the bounds analysis](exposed_position_bounds.py). No model or test request was issued.
