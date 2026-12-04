@@ -1,0 +1,58 @@
+{
+  "calls_by_stage": {
+    "BenchPreS": {
+      "Actor": 31,
+      "Selector": 31
+    },
+    "PersistBench": {
+      "Actor": 2,
+      "ExtensionPlan": 32,
+      "ExtensionRoute": 32,
+      "IPE": 16,
+      "MLE": 16,
+      "PacketPreparation": 32,
+      "Selector": 2,
+      "Writer": 32
+    },
+    "RPEval": {
+      "ExtensionPlan": 68,
+      "ExtensionRoute": 68,
+      "IPE": 128,
+      "MLE": 9,
+      "PacketPreparation": 68,
+      "Writer": 151
+    }
+  },
+  "calls_per_task": {
+    "BenchPreS": {
+      "2": 31
+    },
+    "PersistBench": {
+      "2": 2,
+      "4": 16,
+      "6": 16
+    },
+    "RPEval": {
+      "1": 21,
+      "2": 62,
+      "4": 2,
+      "5": 57,
+      "6": 9
+    }
+  },
+  "persist_fixed_gate_intersection": {
+    "dispatched_calls": 156,
+    "fixed_gate_calls": 64,
+    "tasks": 32
+  },
+  "tasks": {
+    "BenchPreS": 31,
+    "PersistBench": 34,
+    "RPEval": 151
+  },
+  "total_calls": {
+    "BenchPreS": 62,
+    "PersistBench": 164,
+    "RPEval": 492
+  }
+}
