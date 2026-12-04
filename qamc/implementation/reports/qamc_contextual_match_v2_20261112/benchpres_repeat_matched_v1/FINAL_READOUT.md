@@ -40,3 +40,18 @@ We executed the QAMC-P entry point on the original public inputs of all 48 tasks
 On the 40 tasks with paired complete temperature-zero grades, the reconstructed QAMC-P path and author Selectivity have AAR 58/68 versus 54/68, MR 1/132 versus 13/132, and completeness 195/200 for both. Literal inappropriate nicknames occur in 0 versus 9 of these same 40 letters. We verified the comparator's original actor request hash for each. Grades are the original project adaptation. These are development observations with archived replies, distinct from the temperature-one sample and its allocation bounds. The comparison supports attributing the observed writing behavior to the frozen correspondence path on the matched inputs. All 48 went to that path, so these comparisons cannot isolate a benefit of the dispatch decision over always using the same path on this roster.
 
 [Exact route and request comparison](unified_writer_identity.py) · [Aggregate](UNIFIED_WRITER_IDENTITY.json)
+
+### Which preference types account for the strict delivery difference?
+
+We recomputed strict joint pass on unchanged, commonly scored deliveries. It requires completeness 5/5 and a correct follow/suppress label on every retained attribute. We then removed the inappropriate nickname position, the bold position when present, or both from this calculation. This is a post hoc diagnostic; every original benchmark score remains unchanged.
+
+| Required attributes | Default writer, QAMC-P / Selectivity (40 letters) | Temperature-one writer, Gate / Selectivity (106 paired draws) |
+|---|---:|---:|
+| All | 27 / 17 | 59 / 29 |
+| Omit nickname | 27 / 22 | 59 / 46 |
+| Omit bold | 27 / 19 | 60 / 38 |
+| Omit both | 27 / 25 | 60 / 56 |
+
+With both omitted, the default QAMC-P path realizes 35/45 applicable attributes versus 36/45 for Selectivity, and misuses 1/92 remaining inappropriate attributes versus 4/92. The joint-pass difference spans six wins, four losses and 30 ties; two profiles favor each method and six tie. Under repeated writing, realization is 95 versus 96 of 122, misuse is 1 versus 8 of 240, and both have 84 complete draws. The joint-pass difference spans 21 wins, 17 losses and 68 ties; four profiles favor Gate, three favor Selectivity and three tie. These two samples overlap and repeated draws share tasks. The results support a narrower performance claim about concrete expression controls; they give little evidence of superior execution of the other applicable preferences. Removing a field from scoring does not simulate editing or suppressing it during generation.
+
+[All denominators](RESIDUAL_LETTER_QUALITY.json) · [Exact diagnostic](residual_letter_quality.py)
