@@ -11,6 +11,7 @@ FILES = {
     "letter_selector_writer_fourth_v1": ("RESULTS.json", "PROTOCOL.md", "READOUT.md", "verify_letters.py"),
     "b2_diet_query_specialist_replay_v1": ("QWEN_WRITER_CORRECTION.json", "QWEN_WRITER_RECEIPTS.json", "verify_qwen_rescore.py",
                                          "JUDGE_IDENTITY_CORRECTION.md", "QWEN_WRITER_READOUT.md", "QWEN_ANCHOR_INTERVALS.json",
+                                         "writer_direction_agreement.py", "WRITER_DIRECTION_AGREEMENT.json",
                                          "ANCHOR_DEVELOPMENT_ROWS.json", "ANCHOR_HISTORY_PAIRS.json",
                                          "GAIN_TRANSFER_RESULTS.json", "GAIN_TRANSFER_READOUT.md", "GAIN_TRANSFER_PROTOCOL.md",
                                          "ALL_PAIR_REVERSE.json", "transfer_directions.py", "TRANSFER_DIRECTIONS.json",
