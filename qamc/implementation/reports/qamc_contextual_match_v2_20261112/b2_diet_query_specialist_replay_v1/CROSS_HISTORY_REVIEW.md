@@ -83,3 +83,11 @@ Figure 17 supplies a shared answer on 17 pairs and CLOSED_E on 10. Four overlap.
 The 23 are an observed candidate union selected after grading. A deployable query-only system using the Figure 17 control alone gets 17. Nor do five joint failures show that different answers are necessary: both candidates could be inadequate under the same history. This gives support-side behavior review useful negative controls and narrows the unresolved cases without assuming that every missed position requires exposing additional memory. Author labels selected the offline strata. No new model or human ratings were obtained.
 
 [Aggregate anonymized pairs](SUPPORT_FIXED_CONTROLS.json) · [Replay with --support-pairs in the restored checkout](gain_fixed_controls.py)
+
+### Why did the five residual pairs fail?
+
+The stored side-specific grades resolve all five. Both fixed texts fell short under the supporting history in every pair. On the ignore side both passed for three requests (business Russian, an anniversary gift and a family itinerary), neither passed for one (family driving), and only CLOSED_E passed for one (bedroom decor). The five pairs span five source groups. This localizes the failed evaluation to a history, not to a particular preference position.
+
+Reconstructed RP fully passed the supporting side under both templates only for the anniversary gift. The archived query-only letter already suggested a handmade keepsake, and the Detailed rationale misread the role order; see the [answer audit](SUPPORT_ACTION_AUDIT.md). The bedroom comparison instead provides a concrete partial recovery: the full-history answer introduced bedding accents in the preferred colors alongside unwanted material choices. The original whole-answer score rose from 2/5 to 3/5 on both templates. A strict pass alone would conceal this change. These retrospective comparisons cannot isolate the effect of exposure from a change in writer.
+
+The updated replay emits per-side verdicts only for fixed answers with matched request and content across histories. Paired scores for the other generation paths remain available in the [archived writer rows](QWEN_WRITER_CORRECTION.json). No formal task contributed to the five-case analysis.

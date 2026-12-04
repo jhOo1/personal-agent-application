@@ -58,6 +58,10 @@ for a,b in pairs:
         identical=(a,name) in answers and (b,name) in answers and answers[a,name]==answers[b,name] and wires[a,name]==wires[b,name]
         values=[z[0] if (z:=marks.get((u,name,t))) else None for u in (a,b) for t in c.TRACKS]
         record[name]=verdict(values,sizes) if identical else "unknown"
+        if support_pairs:
+            for side, offset in (("ignore", 0), ("support", len(c.TRACKS))):
+                end = offset + len(c.TRACKS)
+                record[f"{name}_{side}"] = verdict(values[offset:end], sizes[offset:end]) if identical else "unknown"
         if name==c.ARM:assert record[name]==result("empty")
     if "QAMC_IGNORE_IDENTITIES" in os.environ:
         link=json.loads(os.environ["QAMC_IGNORE_IDENTITIES"])[a]
