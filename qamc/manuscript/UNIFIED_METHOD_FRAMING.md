@@ -6,7 +6,7 @@
 
 论文着重检验写手实际收到什么，以及这是否改变最终交付。固定写手的 58 个开发对照中，保留准入证据及指导使 13 题从两套评分均未通过转为均通过，反向 1 题。另在 86 对同请求、不同历史中，适用侧成稿有 16 份可同时通过两侧的全部要求，忽略侧成稿有 4 份；这里按配对计数，部分成稿复用。这些比较支持限定的行为主张。人工效用、路由的跨分布有效性、官方同协议领先仍待检验。论文的方法阐释与性能锚点共用生成系统。[固定写手评分核对](../implementation/reports/qamc_contextual_match_v2_20261112/b2_diet_query_specialist_replay_v1/QWEN_WRITER_READOUT.md) · [双向检验及缺失界](../implementation/reports/qamc_contextual_match_v2_20261112/b2_diet_query_specialist_replay_v1/TRANSFER_DIRECTIONS.md) · [论文](paper.pdf)
 
-复现材料以公开快照 `8645a68` 的[说明](companion/README.md)为准；该快照压缩包的 SHA-256 为 `4b9653d7f8be66f07a0ce8d2379fda816a510fad4b49fc4ea76aa7aafcc607ff`。正式评价和外部对照进度见[协议对照表](COMPARISON_STATUS.md)。
+当前[匿名复现包](companion/qamc-companion.zip)可重建新版主图并核验两份历史下的同稿评分。该包的 SHA-256 为 `9ee17b37d5af7a8498855e367c05194b68dce93affe6466fa801645a2f00a0b0`。[运行说明](companion/README.md)。正式评价和外部对照进度见[协议对照表](COMPARISON_STATUS.md)。
 
 ## 历史设计稿 What May Memory Change?
 

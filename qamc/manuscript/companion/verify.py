@@ -21,6 +21,11 @@ def verify():
     print("Verified paired selector and writer substitutions on development letters", flush=True)
     from verify_anchor import verify as verify_anchor
     verify_anchor(REPORTS / "b2_diet_query_specialist_replay_v1")
+    anchor = REPORTS / "b2_diet_query_specialist_replay_v1"
+    actual = subprocess.check_output([sys.executable, "-B", str(anchor / "withdrawal_shared.py")])
+    if json.loads(actual) != json.loads((anchor / "WITHDRAWAL_SHARED.json").read_bytes()):
+        raise ValueError("Fixed-writer shared-answer counts differ from component grades")
+    print("Reproduced fixed-writer transfer, including the unresolved KEEP delivery", flush=True)
     directory = REPORTS / "b2_fixed_answer_siblings_v1"
     completion = json.loads((directory / "COMPLETION_RESULTS.json").read_bytes())
     registration = json.loads((directory / "COMPLETION_REGISTRATION.json").read_bytes())

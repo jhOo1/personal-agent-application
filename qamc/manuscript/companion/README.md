@@ -46,6 +46,8 @@ python3 -B qamc/manuscript/figures/memory_value.py
 python3 -B qamc/manuscript/figures/sibling_outcomes.py
 ```
 
+The lower table of Figure 1 separately compares the history of origin and the fixed-writer withdrawal intervention. Both rows score a single unchanged text against both histories. The latter row has 12 KEEP-only pairs, zero EMPTY-only pairs, four shared passes, 69 shared failures and one unresolved KEEP delivery. The default verifier reconstructs this comparison from individual grades and cross-history evidence.
+
 Figure 1 (fixed_history_pairs.pdf) shows joint success for the archived system and query-only comparator above the fresh KEEP/EMPTY intervention. The corrected Qwen roster retains an unknown when a delivery or grade is missing. The verifier recomputes both intervention arms from anonymized task-level grades. Older figures and results retain their original scores, including the mixed-judge figures identified in the protocol correction. The optional sensitivity analysis resamples development groups. No API or private task text is needed for these checks.
 
 The source-separated stage check includes its anonymous field aggregates, masked behavior counts, first-draw costs, and endpoint verification counts. The default verifier regenerates the comparative tables for 44 tasks from these aggregates. Private task texts and raw first draws are required to regenerate the field aggregates themselves.
