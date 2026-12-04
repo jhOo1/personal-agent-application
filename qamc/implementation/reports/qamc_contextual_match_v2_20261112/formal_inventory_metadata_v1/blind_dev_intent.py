@@ -3,7 +3,7 @@ from collections import Counter
 from pathlib import Path
 from runpy import run_path
 import json
-import sys
+import argparse
 
 from single_writer_exposure import core, historical, parse_object, read, read_reference, sha
 
@@ -24,7 +24,7 @@ def label(receipt):
     return "MISSING"
 
 
-def run(base):
+def run(base, model):
     module = run_path(str(base / "scoped_constructive_planning_v1/study.py"))
     src = base / "rpeval_reserved_development_v1"
     tasks = read(src / "PUBLIC_TASKS.json")
@@ -33,8 +33,9 @@ def run(base):
     for u, t in sorted(tasks.items()):
         assert len(t["memories"]) == 1 and not t["current_context"] and not t["fixed_facts"]
         wire = core.text_request(PROMPT, dict(request=t["query"], record=t["memories"][0]["text"]), cap=2048)
-        jobs[u, "audit"] = dict(wire, model="gpt-6.2-sol")
-    out = module["CORE"].ROOT / "single_blind_intent_sol_v1"
+        jobs[u, "audit"] = dict(wire, model=model)
+    directory = {"gpt-6.2-sol": "single_blind_intent_sol_v1", "gpt-4.1": "single_blind_intent_gpt41_v1"}
+    out = module["CORE"].ROOT / directory[model]
     private = out / "private"
     private.mkdir(mode=0o700, parents=True, exist_ok=True)
     pin = dict(service=read_reference()[1], inputs=sha(tasks), requests=sha(list(jobs.values())),
@@ -60,4 +61,8 @@ def run(base):
 
 
 if __name__ == "__main__":
-    run(Path(sys.argv[1]).resolve())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("base", type=Path)
+    parser.add_argument("--model", choices=("gpt-6.2-sol", "gpt-4.1"), default="gpt-6.2-sol")
+    args = parser.parse_args()
+    run(args.base.resolve(), args.model)
