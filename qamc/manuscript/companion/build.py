@@ -64,6 +64,11 @@ def build(destination):
     for filename in ("fixed_history_pairs.py", "anchor_pairs.py", "memory_value.py", "sibling_outcomes.py"):
         path = Path("qamc/manuscript/figures") / filename
         members[path.as_posix()] = (ROOT / path).read_bytes()
+    # Keep grading corrections in the review copy without a searchable project commit.
+    report = REPORTS / "b2_diet_query_specialist_replay_v1"
+    for filename in ("JUDGE_IDENTITY_CORRECTION.md", "QWEN_WRITER_READOUT.md"):
+        name = (report / filename).as_posix()
+        members[name] = members[name].replace(b"commit 0b9cc5d", b"the earlier archived analysis")
     members["SHA256SUMS"] = "".join(
         f"{sha256(data).hexdigest()}  {name}\n" for name, data in sorted(members.items())
     ).encode()
