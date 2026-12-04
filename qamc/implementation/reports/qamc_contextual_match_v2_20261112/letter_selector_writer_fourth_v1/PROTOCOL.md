@@ -1,0 +1,5 @@
+# Fourth cell of the letter selector and writer comparison
+
+Complete the three archived cells on the original development roster. All thirty letters with a delivered effect-selector endpoint enter the fourth cell, including all successes and failures. Keep the effect packet unchanged and apply exactly the same system prefix substitution used for the earlier concise Gate-packet writer. Freeze the requests before dispatch. Only qwen3.8-flash is allowed for writing and grading. Reuse exact service-matched requests, retain delivery failures, and do not resample. The unpaired 31st letter remains missing. No evaluation or reserve items enter.
+
+On complete four-way rows report the joint-pass difference of writer differences (concise minus specialist with the effect selector, less the same difference with Gate), all component totals, profile differences and missingness. A single writer and grader draw, archived at different times, limits inference about stable interaction. The analysis is exploratory. A positive interaction alone cannot qualify a new production path.
