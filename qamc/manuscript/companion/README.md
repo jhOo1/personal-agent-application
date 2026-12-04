@@ -55,3 +55,7 @@ Figure 1 (fixed_history_pairs.pdf) shows joint success for the archived system a
 The source-separated stage check includes its anonymous field aggregates, masked behavior counts, first-draw costs, and endpoint verification counts. The default verifier regenerates the comparative tables for 44 tasks from these aggregates. Private task texts and raw first draws are required to regenerate the field aggregates themselves.
 
 The default verifier also reproduces the joint pass counts for QAMC, the fixed Figure 17 answer and reconstructed RP from anonymous source-group totals and checks the frozen missing-grade allocation.
+
+### Correspondence outcomes beyond typography
+
+Run `python3 qamc/implementation/reports/qamc_contextual_match_v2_20261112/b2_diet_query_specialist_replay_v1/letter_pass_differences.py` from the extracted archive. It lists which criteria each losing letter missed on discordant pairs, using the included anonymous attribute and completeness grades. The 30-letter single-draw development roster and the 30 draws in the earlier typical-task comparison have different tasks and configurations.
