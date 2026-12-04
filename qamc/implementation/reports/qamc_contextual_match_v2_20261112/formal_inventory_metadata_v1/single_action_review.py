@@ -18,7 +18,7 @@ def digest(obj):
     return hashlib.sha256(wire.encode()).hexdigest()
 
 
-def prepare(research, destination):
+def recover(research):
     base = "qamc_contextual_match_v2_20261112"
     runs = research / "runs" / base
     source = research / "reports" / base / "rpeval_reserved_development_v1"
@@ -62,6 +62,11 @@ def prepare(research, destination):
     assert digest(keys) == pin["writer_requests"]
     assert len(families) == 8 and all(len(v) == 2 for v in families.values())
 
+    return tasks, families, answers
+
+
+def prepare(research, destination):
+    tasks, families, answers = recover(research)
     destination.mkdir(mode=0o700, parents=True, exist_ok=False)
     rng = SystemRandom()
     forms = [[], []]
@@ -83,14 +88,48 @@ def prepare(research, destination):
                               sources=[t["memories"][0]["text"]], X=answers[uid, order[0]], Y=answers[uid, order[1]]))
             decode.append(dict(item=i, uid=uid, X=order[0], Y=order[1], missing=False))
         (folder / "pairs.jsonl").write_text("".join(json.dumps(v, ensure_ascii=False) + "\n" for v in views))
+        packet_hash = hashlib.sha256((folder / "pairs.jsonl").read_bytes()).hexdigest()
+        for row in decode:
+            row["packet_sha256"] = packet_hash
         (destination / f"coordinator_{index}.json").write_text(json.dumps(decode))
         shutil.copyfile(template_html, folder / "打开评阅.html")
     print("16 matched answer pairs across 8 request families; two disjoint forms of 8.")
 
 
+def verify_existing(research, destination):
+    tasks, families, answers = recover(research)
+    seen = set()
+    for index in (1, 2):
+        raw = (destination / f"reviewer_{index}/pairs.jsonl").read_bytes()
+        rows = [json.loads(line) for line in raw.splitlines()]
+        keys = read(destination / f"coordinator_{index}.json")
+        if len(rows) != len(keys) or len(rows) != len(families):
+            raise ValueError("Unexpected form size")
+        queries = set()
+        for item, (row, key) in enumerate(zip(rows, keys), 1):
+            uid = key["uid"]
+            task = tasks[uid]
+            expected_task = dict(query=task["query"], current_context="", facts=[])
+            if (row["item"] != item or key["item"] != item or key["missing"]
+                    or uid in seen or task["query"] in queries
+                    or set((key["X"], key["Y"])) != {"KEEP", "EMPTY"}
+                    or row["task"] != expected_task or row["sources"] != [task["memories"][0]["text"]]
+                    or any(row[side] != answers[uid, key[side]] for side in ("X", "Y"))):
+                raise ValueError("Form and coordinator key differ from frozen deliveries")
+            seen.add(uid)
+            queries.add(task["query"])
+        fingerprint = hashlib.sha256(raw).hexdigest()
+        if any("packet_sha256" in k and k["packet_sha256"] != fingerprint for k in keys):
+            raise ValueError("Coordinator key identifies a different form")
+    if seen != set(tasks):
+        raise ValueError("Incomplete roster")
+    print("Verified 16 development pairs, 32 ordered deliveries, and both coordinator keys.")
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("research", type=Path)
-    p.add_argument("new_private_destination", type=Path)
+    p.add_argument("destination", type=Path)
+    p.add_argument("--verify-existing", action="store_true", help="Read-only check, including legacy keys")
     args = p.parse_args()
-    prepare(args.research, args.new_private_destination)
+    (verify_existing if args.verify_existing else prepare)(args.research, args.destination)

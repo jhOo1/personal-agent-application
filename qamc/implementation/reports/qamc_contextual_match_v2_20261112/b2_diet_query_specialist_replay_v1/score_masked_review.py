@@ -10,6 +10,8 @@ def score(packet, key, returned):
     data = packet.read_bytes()
     if returned["packet"] != sha256(data).hexdigest() or returned["complete"] is not True:
         raise ValueError("Incorrect packet or unfinished review")
+    if any("packet_sha256" in row for row in key) and any(row.get("packet_sha256") != returned["packet"] for row in key):
+        raise ValueError("Coordinator key belongs to a different packet")
     views = {str(r["item"]):r for r in map(json.loads,data.splitlines())}
     keys = {str(r["item"]):r for r in key if not r["missing"]}
     ratings = returned["ratings"]
