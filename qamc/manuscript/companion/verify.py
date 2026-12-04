@@ -16,6 +16,32 @@ def verify():
         expected, name = line.split("  ", 1)
         if sha256((ROOT / name).read_bytes()).hexdigest() != expected:
             raise ValueError(f"File digest mismatch: {name}")
+    bench = REPORTS / "benchpres_repeat_matched_v1"
+    pairs = json.loads((bench / "UNIFIED_WRITER_PAIRS.json").read_bytes())
+    summary = json.loads((bench / "UNIFIED_WRITER_IDENTITY.json").read_bytes())
+    if len(pairs) != summary["coverage"]["paired_t0_complete"]:
+        raise ValueError("Incomplete temperature-zero letter comparison")
+    for method, expected in summary["paired_t0"].items():
+        total = {k: sum(row[method][k] for row in pairs) for k in expected}
+        if total != expected:
+            raise ValueError(f"Letter totals differ for {method}")
+    print(f"Verified {len(pairs)} paired letters across {len({r['group'] for r in pairs})} profiles")
+    persist = REPORTS / "persist_release_three_judge_v1"
+    external = json.loads((persist / "FROZEN_EXTERNAL_REPEATS.json").read_bytes())
+    for model, tracks in external["paired_qamc"].items():
+        for track, paired_counts in tracks.items():
+            ours = external["states"]["QAMC-P"][track]
+            theirs = external["states"][model][track]
+            if (sum(paired_counts.values()) != sum(ours.values())
+                    or sum(ours.values()) != sum(theirs.values()) or paired_counts.get("unresolved", 0)
+                    or paired_counts.get("win", 0) - paired_counts.get("loss", 0)
+                    != ours.get("pass", 0) - theirs.get("pass", 0)):
+                raise ValueError("Inconsistent paired pass counts for " + model)
+    trial = json.loads((persist / "NAMED_SOURCE_TRIAL.json").read_bytes())
+    strict = [sum(row[arm] == 3 for row in trial["ratings"]) for arm in ("ordinary", "extra")]
+    if strict != [0, 1] or len(trial["ratings"]) != 3:
+        raise ValueError("Recipient trial no longer matches the manuscript")
+    print("Verified external risk and utility margins; strict recipient trial: 0/3 vs 1/3")
     letters = REPORTS / "letter_selector_writer_fourth_v1"
     run_path(str(letters / "verify_letters.py"))["verify"](json.loads((letters / "RESULTS.json").read_bytes()))
     print("Verified paired selector and writer substitutions on development letters", flush=True)

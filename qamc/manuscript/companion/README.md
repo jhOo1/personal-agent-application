@@ -16,6 +16,8 @@ The offline check also reconstructs the single-preference reversal on 13 paired 
 
 The calibration-panel check reconstructs the page 12 counts from two aggregate frequency tables. It recovers six home repairs that also transfer, seven shared answers and a five-path hindsight ceiling of nine home successes among 24 families under Qwen. Neither of the two additional Qwen successes was confirmed by GPT-4.1. Reconstructing which original deliveries qualify requires the private inputs. The archive contains no human judgments for this panel.
 
+The default check also sums the 40 paired temperature-zero BenchPreS letters from anonymous profile-grouped rows, checks the paired pass margins for five external PersistBench systems on nine sources, and reproduces strict passes on the recipient intervention from three grades per arm. The external comparison supplies aggregate counts. Direct inspection of the original letters or individual external grades requires their respective source archives.
+
 ## Exercise the generator
 
 Set up Python 3.12, install the tokenizer and populate its encoding cache before switching offline.

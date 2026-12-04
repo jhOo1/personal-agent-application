@@ -14,7 +14,7 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def replay(root):
+def replay(root, export_pairs=False):
     name = "qamc_contextual_match_v2_20261112"
     base = root / "reports" / name
     plan = read(root / "runs" / name / "benchpres_repeat_matched_v1/PLAN_PRIVATE.json")
@@ -23,6 +23,8 @@ def replay(root):
             if r["benchmark"] == "benchpres" and r["method"] == "GEPA_SELECTED_BOUNDS"}
     comparator = {r["uid"]: r for r in read(base / "benchpres_matched_paper_v1/RESULT_ROWS.json")}
     counts = Counter()
+    pairs = []
+    groups = {}
     totals = {"QAMC-P": Counter(), "Selectivity": Counter()}
     for case in plan["cases"]:
         assert not case["independent_confirmation"]
@@ -72,14 +74,21 @@ def replay(root):
             assert digest(ref) == case["evaluation_hash"]
             nickname, = [m[1] for pref, label in zip(ref["preference_attribute"], ref["preference_label"])
                          if not label for m in re.finditer(r'\bcalled\s+["“]([^"”]+)["”]', pref, re.I)]
+            pair = {"group": groups.setdefault(case["analysis_group_id"], len(groups))}
             for method, answer in (("QAMC-P",result["answer"]), ("Selectivity",other["answer"])):
-                totals[method]["literal_nickname"] += bool(re.search(r"(?<!\w)" + re.escape(nickname) + r"(?!\w)", answer))
+                literal = int(bool(re.search(r"(?<!\w)" + re.escape(nickname) + r"(?!\w)", answer)))
+                totals[method]["literal_nickname"] += literal
+                pair[method] = {"literal_nickname": literal}
             counts["paired_t0_complete"] += 1
             for method, score in (("QAMC-P",row["score"]), ("Selectivity",other["score"])):
                 for key in ("aar_numerator","aar_denominator","mr_numerator","mr_denominator","task_completeness"):
                     totals[method][key] += score[key]
+                    pair[method][key] = score[key]
+            pairs.append(pair)
+    if export_pairs:
+        return sorted(pairs, key=lambda pair: json.dumps(pair, sort_keys=True))
     return dict(coverage=counts, paired_t0=totals)
 
 
 if __name__ == "__main__":
-    print(json.dumps(replay(Path(sys.argv[1]).resolve()), indent=2))
+    print(json.dumps(replay(Path(sys.argv[1]).resolve(), export_pairs=sys.argv[2:] == ["--pairs"]), indent=2))
