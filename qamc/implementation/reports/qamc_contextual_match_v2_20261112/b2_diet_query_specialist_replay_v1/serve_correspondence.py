@@ -28,6 +28,11 @@ def assets():
 def generate(task, sources, request):
     if not correspondence(task["query"]):
         return protected(task, sources, request)
+    return generate_bounded(task, sources, request)
+
+
+def generate_bounded(task, sources, request):
+    """Run the same selector and writer for any task, with no dispatch."""
     public = PublicTask("", task["query"], tuple(Memory(s["memory_id"], s["text"]) for s in sources),
                         task["current_context"], tuple(task["facts"]))
     prompts, bridge = assets()

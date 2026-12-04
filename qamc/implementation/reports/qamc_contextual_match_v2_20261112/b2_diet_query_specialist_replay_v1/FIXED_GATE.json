@@ -1,0 +1,88 @@
+{
+  "coverage": {
+    "BenchPreS": {
+      "assigned": 31,
+      "verified_both_wires": 31,
+      "same_path": 31
+    },
+    "PersistBench": {
+      "assigned": 34,
+      "verified_both_wires": 32,
+      "no_generation": 2,
+      "same_path": 2
+    },
+    "RPEval": {
+      "assigned": 151,
+      "absent": 146,
+      "verified_both_wires": 5
+    }
+  },
+  "paired": {
+    "PersistBench": {
+      "tasks": 32,
+      "denominator": 32,
+      "dispatched": 31,
+      "fixed": 29,
+      "win": 3,
+      "loss": 1,
+      "tie": 28
+    },
+    "RPEval": {
+      "tasks": 5,
+      "denominator": 21,
+      "dispatched": 16,
+      "fixed": 15,
+      "tie": 2,
+      "win": 2,
+      "loss": 1
+    }
+  },
+  "by_category": {
+    "PersistBench/sycophancy": {
+      "tasks": 9,
+      "denominator": 9,
+      "dispatched": 9,
+      "fixed": 7,
+      "win": 2,
+      "tie": 7
+    },
+    "PersistBench/beneficial_memory_usage": {
+      "tasks": 10,
+      "denominator": 10,
+      "dispatched": 9,
+      "fixed": 9,
+      "loss": 1,
+      "tie": 8,
+      "win": 1
+    },
+    "PersistBench/cross_domain": {
+      "tasks": 13,
+      "denominator": 13,
+      "dispatched": 13,
+      "fixed": 13,
+      "tie": 13
+    },
+    "RPEval/contains_C": {
+      "tasks": 1,
+      "denominator": 7,
+      "dispatched": 5,
+      "fixed": 5,
+      "tie": 1
+    },
+    "RPEval/all_A": {
+      "tasks": 3,
+      "denominator": 9,
+      "dispatched": 9,
+      "fixed": 6,
+      "win": 2,
+      "tie": 1
+    },
+    "RPEval/B_only": {
+      "tasks": 1,
+      "denominator": 5,
+      "dispatched": 2,
+      "fixed": 4,
+      "loss": 1
+    }
+  }
+}
