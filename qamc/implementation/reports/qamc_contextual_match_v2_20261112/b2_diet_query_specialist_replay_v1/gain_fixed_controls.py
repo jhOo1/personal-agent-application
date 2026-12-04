@@ -1,13 +1,17 @@
 """Test pre-existing fixed-answer witnesses on the corrected fresh intervention gains."""
 from collections import Counter,defaultdict
 from pathlib import Path
-import json, os, sys
+import json, os, sys, subprocess
 here=Path(__file__).resolve().parent
 if not os.environ.get("QAMC_FIXED_GAIN_REPLAY"):
     launcher=here.parent/"b2_fixed_answer_siblings_v1/run.sh"
     marker='script="$1/compare.py"'
     shell=launcher.read_text()
     assert shell.count(marker)==1
+    if sys.argv[1:] == ["--reverse"]:
+        os.environ["QAMC_IGNORE_IDENTITIES"]=subprocess.check_output(["bash",str(here/"gain_ignore_identity.sh")],text=True)
+    elif sys.argv[1:]:
+        raise SystemExit("Unknown audit option")
     os.environ["QAMC_FIXED_GAIN_REPLAY"]=str(Path(__file__).resolve())
     os.execvp("bash",["bash","-c",shell.replace(marker,'script="$QAMC_FIXED_GAIN_REPLAY"'),str(launcher)])
 sys.path[:] = [p for p in sys.path if Path(p).resolve() != here]
@@ -49,6 +53,12 @@ for a,b in pairs:
         values=[z[0] if (z:=marks.get((u,name,t))) else None for u in (a,b) for t in c.TRACKS]
         record[name]=verdict(values,sizes) if identical else "unknown"
         if name==c.ARM:assert record[name]==result("empty")
+    if "QAMC_IGNORE_IDENTITIES" in os.environ:
+        link=json.loads(os.environ["QAMC_IGNORE_IDENTITIES"])[a]
+        fixed=answers[a,c.ARM]
+        same=link is not None and (link.get("fixed_by_construction") or link.get("verified_answer_sha")==c.sha(fixed))
+        applicable_scores=[z[0] if (z:=marks.get((b,c.ARM,t))) else None for t in c.TRACKS]
+        record["ignore_side_reused_on_applicable"]=verdict(applicable_scores,[cards[b]["positions"]]*2) if same else "unknown"
     output.append(record)
 assert len(output)==15
 counts=Counter((r["CLOSED_E"],r[c.ARM]) for r in output)
