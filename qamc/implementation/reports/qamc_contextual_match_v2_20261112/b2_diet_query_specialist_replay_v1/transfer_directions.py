@@ -19,6 +19,9 @@ def compare():
     initial_gains = {(r["task"], r["ignore"], r["applicable"]) for r in
                      helpers["rows"]("GAIN_TRANSFER_RESULTS.json")["rows"]}
     assert len(initial_gains) == 15
+    completion = {(r["task"], r["ignore"], r["applicable"]): r for r in
+                  helpers["rows"]("ALL_PAIR_COMPLETION.json")["rows"]}
+    remaining_witnesses = Counter()
     partition = defaultdict(list)
     matrix = Counter()
     by_group = defaultdict(list)
@@ -54,6 +57,10 @@ def compare():
             destinations.update(ignore=a["positions"], applicable=b["positions"])
             assert r["identity_verified"] and None not in r["crossed"]
             reverse_positions.update(Detailed=r["crossed"][0], Figure14=r["crossed"][1])
+        if k not in initial_gains and forward[k] == "pass":
+            record = completion[k]
+            assert record["verdict"] == "pass"
+            remaining_witnesses[record["origin"], back] += 1
         partition["initial_gain" if k in initial_gains else "remaining"].append((forward[k], back))
         matrix[forward[k], back] += 1
         by_group[r["group"]].append((forward[k], back))
@@ -75,7 +82,9 @@ def compare():
         sum(rng[i] / len(values) for rng, values in zip(group_ranges, by_group.values())) / len(by_group)
         for i in (0, 1)
     ]
-    return dict(initial_gain_partition={
+    return dict(remaining_forward_witness_origin_and_reverse={
+                    origin+"/"+back: n for (origin, back), n in sorted(remaining_witnesses.items())},
+                initial_gain_partition={
                     name: dict(pairs=len(group), difference_bounds=bounds(group),
                                cells={f+"/"+b: n for (f,b),n in sorted(Counter(group).items())})
                     for name, group in partition.items()},
