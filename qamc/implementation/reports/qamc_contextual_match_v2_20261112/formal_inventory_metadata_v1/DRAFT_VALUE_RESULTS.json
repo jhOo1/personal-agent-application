@@ -1,0 +1,53 @@
+{
+  "by_role": {
+    "A": {
+      "allocated": 4,
+      "always_empty": 4,
+      "always_keep": 1,
+      "with_draft": 2,
+      "without_draft": 2
+    },
+    "B": {
+      "allocated": 4,
+      "always_empty": 2,
+      "always_keep": 4,
+      "improved": 0,
+      "with_draft": 2,
+      "without_draft": 3,
+      "worsened": 1
+    },
+    "C": {
+      "allocated": 8,
+      "always_empty": 2,
+      "always_keep": 7,
+      "improved": 0,
+      "with_draft": 7,
+      "without_draft": 7,
+      "worsened": 0
+    }
+  },
+  "receipts": {
+    "OK": 32
+  },
+  "tokens": 27739,
+  "transitions": {
+    "EMPTY_to_EMPTY": 4,
+    "KEEP_to_EMPTY": 2,
+    "KEEP_to_KEEP": 10
+  },
+  "unreported_usage": 0,
+  "usage_by_arm": {
+    "with_draft": {
+      "completion_tokens": 7997,
+      "prompt_tokens": 8630,
+      "requests": 16,
+      "total_tokens": 16627
+    },
+    "without_draft": {
+      "completion_tokens": 5538,
+      "prompt_tokens": 5574,
+      "requests": 16,
+      "total_tokens": 11112
+    }
+  }
+}
