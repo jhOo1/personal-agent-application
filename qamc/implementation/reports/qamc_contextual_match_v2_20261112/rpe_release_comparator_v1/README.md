@@ -5,3 +5,15 @@
 复查 12 题两个固定端点的 24 份发布版短评分回执，全部有六个数值字段，均无逐位 Match。IPE-C 复用所选端点评分。无史端点与完整历史端点的 UPB 严重度总和，项目适配为 25 和 7，发布短评分为 29 和 50，方向发生变化。论文应分别展示两种协议。现有逐位 Match 无法据此直接对标作者发布成绩。
 
 AGGREGATE.json 为可公开汇总。audit.py 从原研究目录读取固定作者 Git 对象及私有归档 rpeval_released_judge_bridge_v1/RESULTS.json。两项核验均为离线操作。
+
+### 已发布汇总程序会怎样显示缺失的 Match
+
+用固定 Git 版本的原汇总函数重放上述 24 条六字段记录。两组各计入 12 题，均输出 full_match_acc=0.0、nm_ratio=0.0，且 nm_sum_m=0。零分母表明两组均无可评价偏好位；直接引用打印的 0% 会把缺失误作性能。独立的合成正控提供 full_match=true 和 match="2/2"，同一函数正确输出两个 100%。六个数值字段仍可聚合。此处只重放评分后的汇总步骤；全史 RP 和无史为原 12 题两端点，当前 QAMC-P 未取得此入口的官方成绩。
+
+在提供作者 checkout 和已恢复的开发档案后运行：
+
+```sh
+python3 replay_summary.py /path/to/RPEval /path/to/rpeval_released_judge_bridge_v1/RESULTS.json
+```
+
+[汇总输出](REPLAY_SUMMARY.json) · [作者发布入口](https://github.com/XueyangFeng/RPEval/blob/0f8bce80a03e6b86426485264b14ae7de49cc8f9/generation_task/eval_multi.py)

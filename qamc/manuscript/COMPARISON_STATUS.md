@@ -161,6 +161,8 @@ The [source capacity and precision check](../implementation/reports/qamc_context
 
 The expanded Figure 14 comparison uses 96 exact endpoint pairs from 44 exposed source groups. The IPE-C Match gap over complete RP changes from +45 under the old adaptation to -13 under the reconstructed template on those same 505 positions. The advantage over empty history holds under both scoring protocols. See the [grouped bridge and replay](../implementation/reports/qamc_contextual_match_v2_20261112/rpe_figure14_grouped_bridge_v1/READOUT.md).
 
+Replaying the pinned release summary function over the 24 archived short-form grades produces a displayed Match ratio of zero for both methods with zero scored positions in both denominators. The six numeric fields aggregate normally. Treat this Match as unavailable. A synthetic 2/2 positive control yields 100% through the same code. [Executable replay and raw summary fields](../implementation/reports/qamc_contextual_match_v2_20261112/rpe_release_comparator_v1/REPLAY_SUMMARY.json)
+
 For each of the same 12 exposed tasks, subtract the empty-history answer's numeric score from the full-history RP answer's score. Compare the sign under the detailed and released short templates. Each row below counts tasks. The signs describe numeric ordering only, since the short prompt leaves the severity direction and acronyms unspecified.
 
 | Field | Same nonzero sign | Opposite sign | Both tied | Exactly one tied |
