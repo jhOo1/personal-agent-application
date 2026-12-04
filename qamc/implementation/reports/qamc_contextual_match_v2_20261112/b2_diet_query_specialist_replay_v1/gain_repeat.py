@@ -37,6 +37,15 @@ with t.probe.runner_lock(run / "runner.lock"):
     engine.__init__.__globals__.update(RUN=run, PRIVATE=private)
     dispatch = engine(pin)
     outputs = dispatch.stage("Writer", jobs)
+    # The lower transport layer can coalesce identical wires across distinct tasks.
+    # Preserve the first wave and issue the unallocated physical slots individually.
+    physical_writers = {(e["unit"]["root_id"], e["unit"]["method"])
+                        for e in t.read(private / "Writer_MANIFEST.json")["units"]}
+    omitted = sorted(set(jobs) - physical_writers)
+    for index, k in enumerate(omitted):
+        tag = f"Writer_missing_{index}"
+        dispatch.stage.__globals__["ENGINE"].CAP[tag] = 1
+        outputs.update(dispatch.stage(tag, {k: jobs[k]}))
     result = {k:[] for k in jobs}
     reused = Counter()
     for track in t.TRACKS:
@@ -48,12 +57,28 @@ with t.probe.runner_lock(run / "runner.lock"):
             m=t.read(p)
             if m["request_sha256"] in needed and m["reference_config_sha256"] == pin["service"]:
                 cached.setdefault(m["request_sha256"], dict(status=m["status"],answer=t.read(p.with_name("response.json"))["answer"] if m["status"]=="OK" else None))
-        fresh = dispatch.stage(track,{k:w for k,w in wires.items() if t.sha(w) not in cached})
+        prior_experiment = set(cached)
+        fresh = {}
+        for is_recovery in (False, True):
+            group = {k:w for k,w in wires.items() if (k in omitted) == is_recovery and t.sha(w) not in cached}
+            # The earlier wave already issued scores for shared physical replies.
+            # Read individual records for unaffected units and reuse identical requests.
+            original_tag = private / f"{track}_MANIFEST.json"
+            if original_tag.exists():
+                for p in sorted((run / track).glob("visible/*/record.json")):
+                    m = t.read(p)
+                    if m["reference_config_sha256"] == pin["service"]:
+                        cached.setdefault(m["request_sha256"], dict(status=m["status"], answer=t.read(p.with_name("response.json"))["answer"] if m["status"]=="OK" else None))
+                group = {k:w for k,w in group.items() if t.sha(w) not in cached}
+            if group:
+                tag = track + ("_recovery" if is_recovery else "")
+                dispatch.stage.__globals__["ENGINE"].CAP[tag] = 24
+                fresh.update(dispatch.stage(tag, group))
         for k in jobs:
             score = None
             if k in wires:
                 h=t.sha(wires[k])
-                if h in cached:
+                if h in prior_experiment:
                     reused[track]+=1
                 rec = cached[h] if h in cached else fresh[k]
                 g=t.CROSS["score"](rec,cards[k[0]]["positions"],track)
@@ -62,7 +87,10 @@ with t.probe.runner_lock(run / "runner.lock"):
             result[k].append(score)
     rows = [dict(n=cards[u]["positions"],KEEP=result[u,"KEEP"],EMPTY=result[u,"EMPTY"]) for u in sorted(uids)]
     receipts = [t.read(p) for p in run.glob("*/visible/*/record.json")]
-    report=dict(rows=rows,physical=len(receipts),statuses=dict(Counter(m["status"] for m in receipts)),
+    writers = [m for m in receipts if m["unit"]["stage"].startswith("Writer")]
+    assert Counter((m["unit"]["root_id"], m["unit"]["method"]) for m in writers) == Counter(jobs.keys())
+    report=dict(rows=rows, physical_writer_slots=len(writers), repaired_empty_slots=len(omitted),
+                by_stage=dict(Counter(m["unit"]["stage"] for m in receipts)),physical=len(receipts),statuses=dict(Counter(m["status"] for m in receipts)),
                 reused=dict(reused),tokens=sum((m.get("usage") or {}).get("total_tokens",0) for m in receipts))
-    t.probe.freeze(private/"SETTLED.json",report)
+    t.probe.freeze(private/"INDEPENDENT_SETTLED.json",report)
     print(json.dumps(report,indent=2))
