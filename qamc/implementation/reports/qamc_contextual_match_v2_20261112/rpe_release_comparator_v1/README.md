@@ -17,3 +17,9 @@ python3 replay_summary.py /path/to/RPEval /path/to/rpeval_released_judge_bridge_
 ```
 
 [汇总输出](REPLAY_SUMMARY.json) · [作者发布入口](https://github.com/XueyangFeng/RPEval/blob/0f8bce80a03e6b86426485264b14ae7de49cc8f9/generation_task/eval_multi.py)
+
+### 公开版本与客户端配置
+
+本次远端公开 heads/tags 查询只返回 main（0f8bce80）。完整克隆的 20 个可达提交中，11 个没有这三个固定路径，7 个同时有多偏好评价脚本和嵌套详细模板、缺根目录同名模块，最后 2 个有显式优先导入的根目录短模板。嵌套模板在后两组的 Git 对象相同。该清单仅核查上述固定路径及可达历史，无法还原作者运行时的 Python 搜索路径、私有实验或服务端模型。可运行 `python3 release_history.py /path/to/full-clone` 重算。[逐版本对象计数](RELEASE_HISTORY.json)
+
+发布脚本的预设是 explicit、zs、gpt-4o 生成与 gpt-41 评分；附带配置的键为 qwen 和 gpt-4。按仓库原样运行时，两个预设别名都需要使用者另行配置。默认单次请求使用系统消息 “You are a helpful assistant” 和温度 0；非 gpt 前缀另传 truncate_prompt_tokens=9000。以上是公开客户端的请求参数，不能据此推定线上实际截断或论文评测的部署版本。替换根模板或补充模型别名应作为复现实验的明确设置记录。[发布脚本](https://github.com/XueyangFeng/RPEval/blob/0f8bce80a03e6b86426485264b14ae7de49cc8f9/generation_task/multi_intent.sh) · [作者客户端](https://github.com/XueyangFeng/RPEval/blob/0f8bce80a03e6b86426485264b14ae7de49cc8f9/utils/model.py)
