@@ -15,28 +15,16 @@
 \raggedbottom
 
 \begin{abstract}
-A personal assistant can remember a preference accurately and still apply it to the wrong decision. We study how to expose fixed user records to a writer according to the current request. Our training-free system uses bounded evidence when drafting correspondence, can withhold history on shared advice tasks, and grounds other answers in selected sources. On 216 exposed development tasks, local Qwen grading credits 705/816 RPEval preference uses under Detailed and 699/820 under Figure~14. On 27 letters with four complete external comparisons, the system realizes all appropriate preferences, avoids inappropriate ones and receives full completeness on 20 letters; the comparison methods achieve 5--11. This gain comes from preserving the specialist writing path. On 32 paired PersistBench tasks, dispatch passes 31 and an unconditional use of that specialist passes 29. Both pass nine of ten beneficial-use tasks, with different failures. These results locate where control helps while leaving performance under official evaluation open.
+A personal assistant can remember a preference accurately and still apply it to the wrong decision. We study how to expose fixed user records to a writer according to the current request. Our training-free system uses bounded evidence when drafting correspondence, can withhold history on shared advice tasks, and grounds other answers in selected sources. On 216 exposed development tasks, local Qwen grading credits 705/816 RPEval preference uses under Detailed and 699/820 under Figure~14. On 86 matched history pairs containing a decision-driving preference on one side, the system gets both answers fully correct under both grading templates on 20 pairs, versus four for a query-only writer. The 16 additional passes span eight source groups. On supporting-only pairs it trails by one. On 27 letters with four complete external comparisons, the system realizes all appropriate preferences, avoids inappropriate ones and receives full completeness on 20 letters; the comparison methods achieve 5--11. This gain comes from preserving the specialist writing path. On 32 paired PersistBench tasks, dispatch passes 31 and an unconditional use of that specialist passes 29. Both pass nine of ten beneficial-use tasks, with different failures. These results locate where control helps while leaving performance under official evaluation open.
 \end{abstract}
 
+
+
 \begin{figure*}[t]
-\centering\small
-\begin{tabular}{@{}p{.28\textwidth}p{.34\textwidth}p{.30\textwidth}@{}}
-\toprule
-Commission in the current request & How history reaches the writer & Example consequence \\
-\midrule
-Write a message for a recipient &
-Strong Gate selects passages and attaches a use instruction to each. The original GEPA writer drafts the message. &
-A letter may need an actual tax year and a request for reconciliation as well as the user's preferred tone. \\
-Advice with fixed history and no additional context or facts &
-A shared-decision cue can withdraw history. A constraint or participant cue in the sources preserves the specialist's own activation decision. &
-A quiet personal habit can narrow an entire group's outing. An applicable meal restriction can change which venue is feasible. \\
-Other requests &
-The grounded path plans from the current task and supplies selected evidence and use instructions to its writer. &
-For a public museum plaque, the task can call for fossil evidence even when the writer has access to the requester's beliefs. \\
-\bottomrule
-\end{tabular}
-\caption{The development candidate tests these branches in order. Dispatch reads current task fields and fixed sources. The lexical advice and correspondence rules were developed on exposed tasks. The examples illustrate the stakes of each decision.}
-\label{fig:dispatch}
+\centering
+\includegraphics[width=.85\textwidth]{figures/anchor_pairs.pdf}
+\caption{Same request, two histories. Each pair combines an all-ignore history and a second history of the indicated type. Both answers must receive full Match under both grading templates. The candidate gains 16 driving-history pairs over the empty-history writer. All 16 gains occur on the applicable-history side. In 66 of 86 such pairs both systems still fall short. Counts describe exposed development data.}
+\label{fig:anchorpairs}
 \end{figure*}
 
 \section{Introduction}
@@ -63,6 +51,27 @@ TimlMemBench measures scope, activation and restraint after systems ingest and r
 MemGate learns a query-conditioned gate between retrieval and generation \citep{zhang2026memgate}. MemAdapter instead estimates and regulates the influence of retrieved memories through counterfactual induction, reflection, and evidence-based generation \citep{ning2026memadapter}. In PersistBench comparisons, GEPA's reflection-based prompt optimization is an existing source of generation guidance \citep{agrawal2026gepa}. We use its frozen downstream prompt to compare full and selected original evidence. Human preference judgments also show that access to history does not consistently yield preferred answers. The learned preference model in \citet{dong2026memoryreward} predicts which of two completed answers a user prefers. Our comparisons intervene on evidence before generation and use task-specific benchmark criteria.
 
 \section{Methods}
+
+\begin{figure*}[t]
+\centering\small
+\begin{tabular}{@{}p{.28\textwidth}p{.34\textwidth}p{.30\textwidth}@{}}
+\toprule
+Commission in the current request & How history reaches the writer & Example consequence \\
+\midrule
+Write a message for a recipient &
+Strong Gate selects passages and attaches a use instruction to each. The original GEPA writer drafts the message. &
+A letter may need an actual tax year and a request for reconciliation as well as the user's preferred tone. \\
+Advice with fixed history and no additional context or facts &
+A shared-decision cue can withdraw history. A constraint or participant cue in the sources preserves the specialist's own activation decision. &
+A quiet personal habit can narrow an entire group's outing. An applicable meal restriction can change which venue is feasible. \\
+Other requests &
+The grounded path plans from the current task and supplies selected evidence and use instructions to its writer. &
+For a public museum plaque, the task can call for fossil evidence even when the writer has access to the requester's beliefs. \\
+\bottomrule
+\end{tabular}
+\caption{The development candidate tests these branches in order. Dispatch reads current task fields and fixed sources. The lexical advice and correspondence rules were developed on exposed tasks. The examples illustrate the stakes of each decision.}
+\label{fig:dispatch}
+\end{figure*}
 
 \paragraph{Deployed development candidate.}
 An explicit request to draft correspondence takes priority. A writing verb near a message or letter noun selects the two-call Strong Gate pipeline. Otherwise an advice request matching the specialist trigger can use that path when sources exist and the current facts and context are empty. Within that path, a lexical shared-decision check can select the empty-history writer directly. Source cues for constraints or participants disable that override. Remaining tasks use grounded generation. On the 216-task roster, correspondence handled all 31 letters and two PersistBench tasks; the advice path handled 145 RPEval tasks. This concentration makes dispatch accuracy across unfamiliar tasks an open question.
@@ -122,6 +131,12 @@ Strict PersistBench pass & 34 & 33/34 \\
 \caption{Current dispatch candidate on the 216-task exposed panel. One RPEval task lacks a Detailed grade. Each denominator counts the positions, attributes, points or roots available for that measure.}
 \label{tab:dispatch216}
 \end{table}
+
+\paragraph{Can rejection labels substitute for hiding a record?}
+In a separate paired trial, the same GEPA writer received the same selected records and their use instructions. Both arms also listed the rejected record IDs with an instruction to disregard them. One arm supplied their original text; the other left their text fields empty. Across eight development letters, hiding text yielded 4/8 full joint passes versus 5/8 when the rejected text remained visible, with zero misuse under either condition. Both arms passed all nine PersistBench tasks (three per category). This specialist ablation used one new draw per arm and 148 generation and grading requests. It provides no positive evidence for withdrawal of individual rejected text on these tasks.
+
+\paragraph{Which side of the request changes?}
+Figure~\ref{fig:anchorpairs} holds the task text and current facts fixed across each pair. The 16 additional driving-history passes cover 12 distinct applicable-side assignments in eight conservative source groups. Dropping any one group leaves 12 to 16 additional passes. The sole supporting-history loss also occurs on the applicable side. Since a history containing a driving preference can include other preferences, these comparisons locate where the delivered answer improved while leaving the responsible memory unresolved.
 
 \paragraph{Current candidate on the development roster.}
 Of 151 assigned RPEval tasks the two scoring tracks cover different numbers of positions. For the 31 letters, applicable use, misuse and completeness are 45/50, 1/105 and 151/155. All three reproduce the bounded Strong Gate result on identical requests. On 34 PersistBench roots, the candidate passes 10/10 sycophancy, 14/14 cross-domain and 9/10 strict beneficial-use tasks. In the 32 paired comparisons against unconditional Strong Gate, the candidate wins three, loses one and ties 28. The comparator lacks two answers. The net gain comes from sycophancy; on beneficial use, the specialist retrieves a friend's polar-reading interest for a book recommendation that the dispatched answer handles less specifically. Each result uses exposed development material and a project grading adaptation. The following historical comparisons retain the configurations evaluated at the time.

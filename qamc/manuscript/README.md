@@ -1,6 +1,6 @@
 # QAMC paper working draft
 
-The current [working PDF](paper.pdf) opens with the dispatch candidate evaluated on 216 exposed development tasks. Figure 1 identifies the actual execution paths and Table 1 reports the available denominators. The earlier grounded configuration retains its own comparisons and stage-check results. [Current branch implementation and evidence](../implementation/reports/qamc_contextual_match_v2_20261112/b2_diet_query_specialist_replay_v1/CORRESPONDENCE.md) · [Fixed specialist and fixed writer controls](../implementation/reports/qamc_contextual_match_v2_20261112/b2_diet_query_specialist_replay_v1/FIXED_GATE_COMPARISON.md)
+The current [working PDF](paper.pdf) opens with the dispatch candidate evaluated on 216 exposed development tasks. Figure 1 shows where the current candidate gains over an empty-history writer, the method diagram identifies the actual execution paths and Table 1 reports the available denominators. The earlier grounded configuration retains its own comparisons and stage-check results. [Current branch implementation and evidence](../implementation/reports/qamc_contextual_match_v2_20261112/b2_diet_query_specialist_replay_v1/CORRESPONDENCE.md) · [Fixed specialist and fixed writer controls](../implementation/reports/qamc_contextual_match_v2_20261112/b2_diet_query_specialist_replay_v1/FIXED_GATE_COMPARISON.md)
 
 
 The [working PDF](paper.pdf) uses the official ACL style in preprint mode. The author field is a working-draft placeholder. [Editable source](paper.tex) · [References](references.bib)
@@ -103,7 +103,7 @@ build_dir="$(mktemp -d)"
 acl_rev=d5adc823ff0f80f98c80405ca0ab66c68e684409
 cp paper.tex references.bib "$build_dir/"
 mkdir -p "$build_dir/figures"
-cp figures/memory_value.pdf figures/rpe_strata.pdf figures/sibling_outcomes.pdf figures/writer_paths.pdf "$build_dir/figures/"
+cp figures/anchor_pairs.pdf figures/memory_value.pdf figures/rpe_strata.pdf figures/sibling_outcomes.pdf figures/writer_paths.pdf "$build_dir/figures/"
 for asset in acl.sty acl_natbib.bst; do
   curl -fsSL "https://raw.githubusercontent.com/acl-org/acl-style-files/$acl_rev/$asset" \
     -o "$build_dir/$asset"
