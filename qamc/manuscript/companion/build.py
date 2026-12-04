@@ -11,6 +11,8 @@ FILES = {
     "b2_diet_query_specialist_replay_v1": ("QWEN_WRITER_CORRECTION.json", "QWEN_WRITER_RECEIPTS.json", "verify_qwen_rescore.py",
                                          "JUDGE_IDENTITY_CORRECTION.md", "QWEN_WRITER_READOUT.md", "QWEN_ANCHOR_INTERVALS.json",
                                          "ANCHOR_DEVELOPMENT_ROWS.json", "ANCHOR_HISTORY_PAIRS.json",
+                                         "GAIN_TRANSFER_RESULTS.json", "GAIN_TRANSFER_READOUT.md", "GAIN_TRANSFER_PROTOCOL.md",
+                                         "GAIN_REVERSE.json", "gain_transfer_summary.py",
                                          "ANCHOR_RPE_OPPONENTS.json", "PAIR_WRITER_CONTRACTS.md",
                                          "serve_correspondence.py", "correspondence_prompts.json",
                                          "serve_protected_dispatch.py", "serve_shared_scope.py", "serve_specialist.py",

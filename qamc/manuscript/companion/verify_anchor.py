@@ -50,3 +50,49 @@ def verify(directory):
     corrected = run_path(str(directory / "verify_qwen_rescore.py"))["verify"](directory)
     print("Verified historical rows and corrected Figure 1;",
           corrected["league_n"], "common tasks and positions",flush=True)
+
+    verify_exchange(read("QWEN_WRITER_CORRECTION.json")["rows"], read("GAIN_TRANSFER_RESULTS.json")["rows"])
+
+
+def verify_exchange(roster, exchanges):
+    """Reconstruct eligible pairs from the full roster before reading transfer outcomes."""
+    eligible = {}
+    for ignore in roster:
+        if ignore["stratum"] != "all_A":
+            continue
+        for applicable in roster:
+            if applicable["task"] != ignore["task"] or applicable["stratum"] != "contains_C":
+                continue
+            pair = (ignore, applicable)
+            if not all(score == row["positions"] for row in pair for score in row["scores"]["KEEP"]):
+                continue
+            if not any(score is not None and score != row["positions"]
+                       for row in pair for score in row["scores"]["EMPTY"]):
+                continue
+            key = (ignore["task"], ignore["task_history"], applicable["task_history"])
+            eligible[key] = pair
+
+    expected_keys = {(r["task"], r["ignore"], r["applicable"]) for r in exchanges}
+    if len(exchanges) != 15 or len(expected_keys) != len(exchanges) or set(eligible) != expected_keys:
+        raise ValueError("Transfer rows do not cover every confirmed gain exactly once")
+    counts = Counter()
+    passing_groups = set()
+    for r in exchanges:
+        a, b = eligible[r["task"], r["ignore"], r["applicable"]]
+        if (a["group"], b["group"], a["positions"]) != (r["group"], r["group"], r["positions"]):
+            raise ValueError("Transfer roster or denominator mismatch")
+        crossed = r["crossed_grades"]
+        reverse = b["scores"]["empty"]
+        for marks, limit in ((crossed, a["positions"]), (reverse, b["positions"])):
+            if len(marks) != 2 or any(type(v) is not int or not 0 <= v <= limit for v in marks):
+                raise ValueError("Incomplete or invalid answer-exchange grades")
+        forward_pass = all(v == a["positions"] for v in crossed)
+        reverse_pass = all(v == b["positions"] for v in reverse)
+        if (forward_pass, reverse_pass) != (r["transferred"] == "pass", r["reverse"] == "pass"):
+            raise ValueError("Transfer verdict differs from the paired grade values")
+        counts[forward_pass, reverse_pass] += 1
+        if forward_pass:
+            passing_groups.add(r["group"])
+    if counts != {(True, False): 10, (True, True): 1, (False, False): 4} or len(passing_groups) != 7:
+        raise ValueError("Published answer-exchange counts differ")
+    print("Reproduced all 15 confirmed gains and both answer-exchange directions across ten source groups")
