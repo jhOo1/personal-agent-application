@@ -28,17 +28,21 @@ frames = {u:archive["cards"][u]["frames"] for u in wires}
 pin = dict(service=archive["service"], study="QAMC_P_FIXED_WRITER_HISTORY",registration=registration,
            limits={s:len(jobs) for s in ("Writer",*TRACKS)}, frames={u:sha(v) for u,v in frames.items()})
 probe=RANK["PROBE"]
-with probe.runner_lock(run/"runner.lock"):
-    probe.freeze(private/"FROZEN.json",pin)
-    dispatch_class = run_path(str(HERE.parent/"scoped_constructive_planning_v1/study.py"))["Dispatch"]
-    dispatch_class.__init__.__globals__.update(RUN=run,PRIVATE=private)
-    dispatch=dispatch_class(pin)
-    replies = dispatch.stage("Writer",jobs,score=False)
-    grades={}
-    for t in TRACKS:
-        grade_jobs={k:CORE.judge_wire_for(frames[k[0]][t],r["answer"]) for k,r in replies.items() if r["status"]=="OK"}
-        grades[t]={}
-        for (u,m),r in dispatch.stage(t,grade_jobs,score=False).items():
-            grades[t].setdefault(u,{})[m]=CROSS["score"](r,archive["cards"][u]["positions"],t)
-    probe.freeze(private/"SETTLED.json",dict(grades=grades,usage=dispatch.ledger,dispatch=dispatch.stats,
-            writers={u:{m:replies[u,m]["status"] for m in wires[u]} for u in wires}))
+def original():
+    with probe.runner_lock(run/"runner.lock"):
+        probe.freeze(private/"FROZEN.json",pin)
+        dispatch_class = run_path(str(HERE.parent/"scoped_constructive_planning_v1/study.py"))["Dispatch"]
+        dispatch_class.__init__.__globals__.update(RUN=run,PRIVATE=private)
+        dispatch=dispatch_class(pin)
+        replies = dispatch.stage("Writer",jobs,score=False)
+        grades={}
+        for t in TRACKS:
+            grade_jobs={k:CORE.judge_wire_for(frames[k[0]][t],r["answer"]) for k,r in replies.items() if r["status"]=="OK"}
+            grades[t]={}
+            for (u,m),r in dispatch.stage(t,grade_jobs,score=False).items():
+                grades[t].setdefault(u,{})[m]=CROSS["score"](r,archive["cards"][u]["positions"],t)
+        probe.freeze(private/"SETTLED.json",dict(grades=grades,usage=dispatch.ledger,dispatch=dispatch.stats,
+                writers={u:{m:replies[u,m]["status"] for m in wires[u]} for u in wires}))
+
+if __name__=="__main__":
+    original()

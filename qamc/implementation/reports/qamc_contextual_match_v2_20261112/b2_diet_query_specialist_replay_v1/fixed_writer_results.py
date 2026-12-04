@@ -7,7 +7,7 @@ from serve_specialist import uses_specialist
 from shared_scope_full_panel import assigned_rows, joint_bounds
 
 cards,pairs,jobs = materialize()
-private = ROOT/"qamc_p_fixed_writer_history_v1/private"
+private = ROOT/"qamc_p_fixed_writer_history_v1_independent/private"
 results = read(private/"SETTLED.json")
 assert jobs.keys()==results["writers"].keys()
 rows = {r["uid"]:r for r in assigned_rows()}
