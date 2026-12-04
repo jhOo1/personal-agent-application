@@ -11,11 +11,17 @@ RATING_FIELDS = {"verdict", "reason", "decisive_action"}
 def outcomes(keep_home, empty_home, keep_away, empty_away):
     keep_shared = keep_home * keep_away
     empty_shared = empty_home * empty_away
-    return {"home_pass_difference": keep_home - empty_home,
+    # A switch is necessary within this two-answer pool only if both histories
+    # are individually served and neither answer serves both.
+    both_covered = max(keep_home, empty_home) * max(keep_away, empty_away)
+    either_shared = max(keep_shared, empty_shared)
+    return {"both_histories_individually_covered": both_covered,
+            "different_answers_required_within_pair": both_covered - either_shared,
+            "home_pass_difference": keep_home - empty_home,
             "keep_shared": keep_shared, "empty_shared": empty_shared,
             "shared_pass_difference": keep_shared - empty_shared,
             "keep_repairs_home_and_transfers": keep_shared * (1 - empty_home),
-            "either_answer_shared": max(keep_shared, empty_shared)}
+            "either_answer_shared": either_shared}
 
 
 def read_form(path):
