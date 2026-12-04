@@ -54,6 +54,10 @@ def verify():
         if sum(row[field] for row in strata) != crossed["B_only"]["joint_passes_ignore_then_applicable"][key]:
             raise ValueError(f"Supporting-history visibility breakdown differs for {key}")
     print("Verified earlier grounded-system strata and all four supporting-history crossover cells", flush=True)
+    fixed = REPORTS / "b2_diet_query_specialist_replay_v1"
+    groups = run_path(str(fixed / "full_pass_groups.py"))["analyze"](json.loads((fixed / "QWEN_WRITER_CORRECTION.json").read_bytes())["rows"])
+    if groups != json.loads((fixed / "FULL_PASS_GROUPS.json").read_bytes()):
+        raise ValueError("Source-level strict-pass results differ")
     single = REPORTS / "formal_inventory_metadata_v1"
     families = json.loads((single / "SINGLE_PAIRED_OUTCOMES.json").read_bytes())
     assert len(families) == 8 and all(len(g) == 2 for g in families)
