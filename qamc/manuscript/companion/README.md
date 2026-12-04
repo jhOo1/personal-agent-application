@@ -6,7 +6,9 @@ Extract the archive and run the commands below from its root. The default check 
 python3 -B verify.py
 ```
 
-Under the common RP comparison, 36 current tasks admit 112 history pairs. A success requires every preference position to match in both answers. Detailed gives QAMC 28 and reconstructed RP 10. Figure 14 gives 32 and 17. Pairs can share answers. The two scoring tracks are project adaptations. The companion contains derived rows; exact original grading requests and private first draws require the research archive.
+For the current QAMC-P, the default check independently reconstructs Figure 1 on 114 pairs and five-system Match totals on the common 147 tasks. The anonymous table contains only within-panel group identifiers, strata, position counts and scores; it recovers no original questions or historical text.
+
+For the earlier grounded system under its common RP comparison, 36 current tasks admit 112 history pairs. A success requires every preference position to match in both answers. Detailed gives QAMC 28 and reconstructed RP 10. Figure 14 gives 32 and 17. Pairs can share answers. The two scoring tracks are project adaptations. The companion contains derived rows; exact original grading requests and private first draws require the research archive.
 
 ## Exercise the generator
 
@@ -20,7 +22,7 @@ python3 -B verify.py --runtime
 
 These tests feed synthetic replies to the frozen generator and its controls. They exercise actual request construction, opening and closing the writer's history, early exit after a reader vote, bad receipts and failed delivery. An input has three current-task fields (`query`, `current_context`, `facts`) and a list of sources with `memory_id` and `text`.
 
-To generate a new answer, the caller supplies a model adapter. Under `qamc/implementation/reports/qamc_contextual_match_v2_20261112/`, use `b2_packet_state_policy_v1/serve.py` for the frozen performance system and `b2_demand_driven_readers_v1/serve_readers.py` for IPE-first scheduling. Write the task and sources as one JSON line to stdin. For each stdout message carrying a request, send the unchanged wire to qwen3.8-flash, then return the same stage and request digest, the delivery status and the answer. Stop when stdout contains a result. The caller owns credentials, first-draw logging and usage accounting. The bundled tests need no account or model service.
+To generate a new answer, the caller supplies a model adapter. Under `qamc/implementation/reports/qamc_contextual_match_v2_20261112/`, use `b2_packet_state_policy_v1/serve.py` for the earlier grounded system and `b2_demand_driven_readers_v1/serve_readers.py` for IPE-first scheduling. Write the task and sources as one JSON line to stdin. For each stdout message carrying a request, send the unchanged wire to qwen3.8-flash, then return the same stage and request digest, the delivery status and the answer. Stop when stdout contains a result. The caller owns credentials, first-draw logging and usage accounting. These runtime tests cover the earlier grounded implementation. The current correspondence and advice dispatch is published in the full repository under b2_diet_query_specialist_replay_v1/serve_correspondence.py. The bundled tests need no account or model service.
 
 ## Inspect performance, controls and the main figure
 
@@ -29,6 +31,7 @@ The report directories include the common-opponent scores for the three benchmar
 ```sh
 python3 -m pip install numpy matplotlib
 python3 -B verify.py --sensitivity
+python3 -B qamc/manuscript/figures/anchor_pairs.py
 python3 -B qamc/manuscript/figures/memory_value.py
 python3 -B qamc/manuscript/figures/sibling_outcomes.py
 ```

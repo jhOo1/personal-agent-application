@@ -8,6 +8,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 REPORTS = Path("qamc/implementation/reports/qamc_contextual_match_v2_20261112")
 FILES = {
+    "b2_diet_query_specialist_replay_v1": ("ANCHOR_DEVELOPMENT_ROWS.json", "ANCHOR_HISTORY_PAIRS.json",
+                                         "ANCHOR_RPE_OPPONENTS.json", "PAIR_WRITER_CONTRACTS.md"),
     "b2_packet_state_policy_v1": (
         "runtime_core.py", "runtime_prompts.json", "generate.py", "serve.py",
         "controls.py", "compare_generators.py", "test_standalone.py",
@@ -27,12 +29,13 @@ FILES = {
 
 def build(destination):
     members = {"README.md": (HERE / "README.md").read_bytes(),
-               "verify.py": (HERE / "verify.py").read_bytes()}
+               "verify.py": (HERE / "verify.py").read_bytes(),
+               "verify_anchor.py": (HERE / "verify_anchor.py").read_bytes()}
     for directory, names in FILES.items():
         for name in names:
             path = REPORTS / directory / name
             members[path.as_posix()] = (ROOT / path).read_bytes()
-    for filename in ("memory_value.py", "sibling_outcomes.py"):
+    for filename in ("anchor_pairs.py", "memory_value.py", "sibling_outcomes.py"):
         path = Path("qamc/manuscript/figures") / filename
         members[path.as_posix()] = (ROOT / path).read_bytes()
     members["SHA256SUMS"] = "".join(

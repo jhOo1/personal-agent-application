@@ -16,6 +16,8 @@ def verify():
         expected, name = line.split("  ", 1)
         if sha256((ROOT / name).read_bytes()).hexdigest() != expected:
             raise ValueError(f"File digest mismatch: {name}")
+    from verify_anchor import verify as verify_anchor
+    verify_anchor(REPORTS / "b2_diet_query_specialist_replay_v1")
     directory = REPORTS / "b2_fixed_answer_siblings_v1"
     completion = json.loads((directory / "COMPLETION_RESULTS.json").read_bytes())
     registration = json.loads((directory / "COMPLETION_REGISTRATION.json").read_bytes())
@@ -43,7 +45,7 @@ def verify():
                        ("adaptive_adaptive", "all_ignore_Q_applicable_Q")):
         if sum(row[field] for row in strata) != crossed["B_only"]["joint_passes_ignore_then_applicable"][key]:
             raise ValueError(f"Supporting-history visibility breakdown differs for {key}")
-    print("Verified Figure 1 strata and all four supporting-history crossover cells", flush=True)
+    print("Verified earlier grounded-system strata and all four supporting-history crossover cells", flush=True)
     phase = REPORTS / "b2_authorized_phase44_v1"
     result = json.loads((phase / "RESULTS.json").read_bytes())
     table = run_path(str(phase / "phase_table.py"))["render"](result)
