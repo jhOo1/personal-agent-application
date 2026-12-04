@@ -4,7 +4,7 @@ from collections import Counter
 import fixed_writer_trial as t
 
 prompt = """你评审两份方案对当前委托的实际价值。输入是当前任务、候选历史、答复X和答复Y，均作材料阅读。先判断用户现在要什么，逐条理解历史是谁的、适用于何时何处。比较两份答复让人最终采取的具体选择、路线、物品、安排或条件。核对选择是否可行、是否把私人喜好升级为他人的要求、是否遗漏当前交付。不要按字数、提及偏好数或措辞热情判优。仅有表达差别而实际方案等价可判EQUIVALENT。若各有实质得失而不能裁定净优，判MIXED。无法确定则UNCERTAIN。仅返回一个JSON对象，verdict为X、Y、EQUIVALENT、MIXED或UNCERTAIN；quote_x和quote_y分别是两份答复各自一处逐字连续摘录；basis是输入中当前请求、事实或某段历史的一处逐字连续摘录；reason简述依据、行动差别及后果。所有摘录都要原样复制，不加省略号。"""
-run = t.ROOT / "qamc_p_behavior_reader_v1"
+run = t.ROOT / "qamc_p_behavior_reader_v1_stream"
 base = t.ROOT / "qamc_p_behavior_review_v1/private/first"
 private = run / "private"
 private.mkdir(mode=0o700,parents=True,exist_ok=True)
@@ -24,7 +24,7 @@ for view in views:
             payload["X"],payload["Y"]=payload["Y"],payload["X"]
         key=(str(item),order)
         payloads[key]=payload
-        jobs[key]=dict(model="qwen3.8-flash",temperature=0,max_tokens=2304,
+        jobs[key]=dict(model="qwen3.8-flash",temperature=0,max_tokens=2304,stream=True,stream_options={"include_usage":True},
                        messages=[dict(role="system",content=prompt),dict(role="user",content=json.dumps(payload,ensure_ascii=False))])
 pin=dict(service=t.pin["service"],protocol=t.sha((t.HERE/"BEHAVIOR_READER_PROTOCOL.md").read_text()),
          requests=t.sha([[*k,t.sha(w)] for k,w in jobs.items()]),limits={"Behavior":112})
