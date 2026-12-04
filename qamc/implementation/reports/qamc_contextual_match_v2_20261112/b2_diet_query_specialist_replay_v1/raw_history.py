@@ -22,8 +22,8 @@ for i, u in enumerate(sorted(uids)):
     system, message = keep["messages"]
     packet = json.loads(message["content"])
     assert packet["uses"] and packet["history"]
-    raw = t.CORE.text_request(system["content"], dict(packet, uses={}), cap=keep["max_tokens"])
-    assert t.CORE.text_request(system["content"], packet, cap=keep["max_tokens"]) == keep
+    assert json.dumps(packet, ensure_ascii=False) == message["content"]
+    raw = dict(keep, messages=[system, dict(message, content=json.dumps(dict(packet, uses={}), ensure_ascii=False))])
     for arm in (("KEEP","RAW") if i % 2 == 0 else ("RAW","KEEP")):
         jobs[u,arm] = keep if arm == "KEEP" else raw
 assert len(set(map(t.sha,jobs.values()))) == len(jobs) == 24

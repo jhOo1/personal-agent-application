@@ -1,0 +1,7 @@
+# What can the fixed-writer comparison establish about concrete task behavior?
+
+The original 58 intervened RPEval assignments cover 25 development source groups. A local coordinator reconstructed all 116 assigned writer receipts, bound each successful answer to its original request hash, and retained two missing KEEP outcomes in the allocation. Independent reviewers can read the 56 complete pairs. Sampling does not depend on prior gains or scores. Randomized item and arm order are keyed separately; only the coordinator holds the decoding key. The reviewer receives the current task, fixed source text, and complete X/Y answers without method names, old grades, or author preference labels. Writing style may still suggest a method.
+
+The reviewer should identify concrete changes to the recommendation and support each judgment with text from both answers and the input. Mixed effects and insufficient evidence are separate outcomes. Do not recode the two missing items as ties. Report source-group coverage, agreement when there are multiple readers, and the relation of action judgments to paired rubric performance. Model and human judgments must be reported separately. No independent human verdicts have been obtained in this preparation step.
+
+[Private packet builder](behavior_review_packets.py). Run on the restored development archives with a new private destination. The first packet and its decoding key remain in the local private research tree; only the builder and coverage summary are public.
