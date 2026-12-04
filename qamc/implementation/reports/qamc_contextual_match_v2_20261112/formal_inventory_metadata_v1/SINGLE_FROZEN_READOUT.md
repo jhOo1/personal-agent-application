@@ -69,3 +69,16 @@ On the same 16 exposed tasks, the previously developed deferred schedule reprodu
 ### Were the RP-only development successes reachable with the same writer?
 
 Among the 13 jointly scored development assignments, the five RP-only successes comprised two supporting and three driving cases. In every one, the archived fixed writer passed with the record present and failed with it withdrawn. On both QAMC-P-only wins (ignore cases), this pattern reversed. Thus all seven disagreements have a corresponding change of Match in the observed writer endpoints. One draw per endpoint and the historical RP service difference limit attribution. These development outcomes locate the trade-off but give no runtime rule for choosing an endpoint. The separate prospective comparison retains its frozen serving policy. [Source table with both writer conditions](SINGLE_PAIRED_OUTCOMES.json)
+
+### Does checking delegation protect the support-recovery branch?
+
+We evaluated a composition of the two existing development decisions. When the frozen writer is empty and its one IPE ranking starts with B, the task-only or record-aware delegation reader can veto reopening. All other tasks retain the exact QAMC-P delivery. The four replay arms share the stored writer draws; the added reader would cost one call on each of the ten eligible tasks. This retrospective comparison uses only the 16 exposed assignments.
+
+|Serving decision|Reopened|Ignore /4|Support /4|Drive /8|Total /16|
+|---|---:|---:|---:|---:|---:|
+|Frozen parent|0|4|2|4|10|
+|B-first recovery alone|10|2|3|7|12|
+|Recovery with task-only reader|10|2|3|7|12|
+|Recovery with record-aware reader|9|2|3|7|12|
+
+The record-aware reader vetoed one reopening and changed zero scores relative to B-first recovery. Both previously correct ignore decisions lost by the simpler rule still failed, while the four gains on applicable tasks survived. Do not add this reader to the support-recovery branch on the strength of its separate 13/16 fixed-writer result. Keep the assessed candidate frozen. [Implementation](conditional_support.py) · [Aggregate replay](CONDITIONAL_SUPPORT.json)
