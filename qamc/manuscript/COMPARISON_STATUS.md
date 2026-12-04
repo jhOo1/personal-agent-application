@@ -1,5 +1,9 @@
 # Paper comparison status and recovery
 
+## Current correspondence candidate on the 216-task development panel
+
+The integrated entry now restores the bounded Strong Gate writer on explicit correspondence requests. On 31 letters, AAR is 45/50, MR is 1/105 and completeness is 151/155. The earlier 42/50 and 141/155 characterize its predecessor. Across 27 letters with four complete opponent results, the current entry fulfills every applicable preference, avoids every inappropriate one and receives full completeness on 20, compared with 5–11 for the archived opponents. These results use local Qwen adaptation on exposed material. The 34-task and stage-check results below belong to the versions actually evaluated there. [Integrated route](../implementation/reports/qamc_contextual_match_v2_20261112/b2_diet_query_specialist_replay_v1/CORRESPONDENCE.md) · [Opponents and exact guidance ablation](../implementation/reports/qamc_contextual_match_v2_20261112/b2_diet_query_specialist_replay_v1/GUIDANCE_AND_OPPONENTS.md)
+
 ## Completed 34-task comparison
 
 After the full-release queue stopped, a separate preregistered panel selected 34 of 302 eligible inputs by coverage and proximity to their stratum medians. The records identified no prior attempt on these exact inputs. Sources or profiles could still overlap earlier work. The earlier 44 stage-check tasks were outside the panel. The two methods delivered 137 of 140 assigned task draws under project Qwen grading. All three missing answers were PB_RUBRIC generations that reached the length limit. [Protocol](../implementation/reports/qamc_contextual_match_v2_20261112/b2_typical_unrun_v1/PROTOCOL.md) · [Sampling inventory and limits](../implementation/reports/qamc_contextual_match_v2_20261112/b2_typical_unrun_v1/SAMPLING.json) · [Paired denominators and missingness bounds](../implementation/reports/qamc_contextual_match_v2_20261112/b2_typical_unrun_v1/MEASURES.md)
