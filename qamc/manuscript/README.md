@@ -1,5 +1,7 @@
 # QAMC paper working draft
 
+**Grading correction.** The fixed-writer run used GPT-4.1 grading, and older cold completions contributed to mixed-model aggregates. [Scope and corrected evaluation](../implementation/reports/qamc_contextual_match_v2_20261112/b2_diet_query_specialist_replay_v1/JUDGE_IDENTITY_CORRECTION.md).
+
 The current [working PDF](paper.pdf) opens with the dispatch candidate evaluated on 216 exposed development tasks. Figure 1 shows where the current candidate gains over an empty-history writer, the method diagram identifies the actual execution paths and Table 1 reports the available denominators. A fresh same-writer test found more matched preference positions and zero confirmed additional perfect pairs. [Independent writer intervention and uncertainty](../implementation/reports/qamc_contextual_match_v2_20261112/b2_diet_query_specialist_replay_v1/FIXED_WRITER_READOUT.md). The earlier grounded configuration retains its own comparisons and stage-check results. [Current branch implementation and evidence](../implementation/reports/qamc_contextual_match_v2_20261112/b2_diet_query_specialist_replay_v1/CORRESPONDENCE.md) · [Fixed specialist and fixed writer controls](../implementation/reports/qamc_contextual_match_v2_20261112/b2_diet_query_specialist_replay_v1/FIXED_GATE_COMPARISON.md)
 
 

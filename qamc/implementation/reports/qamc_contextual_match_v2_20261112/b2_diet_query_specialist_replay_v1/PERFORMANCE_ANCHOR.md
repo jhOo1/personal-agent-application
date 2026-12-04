@@ -1,5 +1,7 @@
 # QAMC-P development anchor and second-stage decision
 
+**Protocol correction.** See the [judge-identity audit](JUDGE_IDENTITY_CORRECTION.md) before interpreting the historical figures below.
+
 Pin the performance reference to public commit f84c90dbe68a8b908ef82198ef1d182c218e1f46. Its entry is serve_correspondence.generate. Subsequent mechanism variants must be compared with that entry. This pins an exposed-development comparator; official evaluation and a final submission model remain open.
 
 ## Deployment cost

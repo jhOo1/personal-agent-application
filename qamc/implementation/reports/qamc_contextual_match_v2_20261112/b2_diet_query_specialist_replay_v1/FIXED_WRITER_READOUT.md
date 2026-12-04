@@ -1,5 +1,7 @@
 # Holding the writer fixed on paired histories
 
+**Protocol correction.** See the [judge-identity audit](JUDGE_IDENTITY_CORRECTION.md) before interpreting the historical figures below.
+
 The admitted history packet improved preference-position matches under both development graders. It produced zero confirmed gains on the stricter outcome requiring both histories to pass both grading templates perfectly. The archived system's 16 additional driving-history pair successes against the native empty writer cannot be attributed to the packet alone.
 
 | Paired outcome | Assigned pairs | Fresh KEEP | Fresh EMPTY | Archived anchor | KEEP wins / losses / ties / unresolved |
