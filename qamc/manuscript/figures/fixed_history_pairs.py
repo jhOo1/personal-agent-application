@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 here = Path(__file__).resolve().parent
 folder = here.parents[1] / "implementation/reports/qamc_contextual_match_v2_20261112/b2_diet_query_specialist_replay_v1"
 report = json.loads((folder / "QWEN_WRITER_CORRECTION.json").read_bytes())
-fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.15), sharex=True)
+fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.95), sharex=True)
 for ax, (stratum, label) in zip(axes, (("contains_C","Driving history"),("B_only","Supporting history only"))):
     assigned=report["strata"][stratum]["pairs"]
     rows=report["rows"]
@@ -35,5 +35,22 @@ for ax, (stratum, label) in zip(axes, (("contains_C","Driving history"),("B_only
     ax.set_xlim(0,100); ax.set_xticks((0,50,100),("0%","50%","100%"),fontsize=8)
     ax.spines[["top","right","left"]].set_visible(False)
     ax.tick_params(axis="y",length=0)
-fig.subplots_adjust(left=.17,right=.985,wspace=.64,top=.85,bottom=.16)
+fig.subplots_adjust(left=.17,right=.985,wspace=.64,top=.90,bottom=.40)
+# Both candidates face the same joint criterion; each pair occupies one cell.
+directions = json.loads((folder / "TRANSFER_DIRECTIONS.json").read_bytes())
+cells = directions["forward_reverse"]
+groups = [
+    ("Driving only", cells["pass/fail"]),
+    ("Ignore only", cells["fail/pass"]),
+    ("Both", cells["pass/pass"]),
+    ("Neither", cells["fail/fail"]),
+    ("Unresolved", sum(n for key, n in cells.items() if "unknown" in key)),
+]
+assert sum(n for _, n in groups) == directions["pairs"]
+fig.text(.5, .235, f"Which original answer satisfies both histories?   ({directions['pairs']} driving-history pairs)",
+         ha="center", fontsize=10)
+for index, (label, count) in enumerate(groups):
+    x = .12 + .19 * index
+    fig.text(x, .12, str(count), ha="center", fontsize=12, fontweight="bold")
+    fig.text(x, .045, label, ha="center", fontsize=8)
 fig.savefig(here/"fixed_history_pairs.pdf",metadata={"CreationDate":None,"ModDate":None})
