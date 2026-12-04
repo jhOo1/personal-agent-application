@@ -15,3 +15,18 @@ A first reader records evidence before seeing any proposed answer. The coordinat
 Run [the first-round builder](prepare_evidence_review.py) with the private reviewer pairs.jsonl and a fresh private output directory. Keep input packets, evidence sheets, judgments and decoding keys local unless a separate sharing arrangement is approved.
 
 The coordinator can now run `python3 freeze_evidence_review.py inputs.jsonl first_reader.jsonl pairs.jsonl NEW_PRIVATE_DIRECTORY`. Each submitted line contains item, deliverable, conditions and unsupported (a list of proposed inferences with no sufficient evidence). A condition has from, quote, scope and strength. For from use query, current_context, fact/0 or source/0 (zero-based); for strength use required, optional or unresolved. An empty conditions list is valid. The tool validates exact quotes in their named passages before loading any answers, snapshots the submission bytes with a SHA-256 digest, records every missing item and exports only matched items to second_reader.jsonl. The coordinator keeps the snapshot and manifest. The second reader receives the masked export and the action-review instructions above. Quote checks cannot determine whether an interpretation is justified or establish reviewer independence.
+
+### Which no-history answer does a reviewer see?
+
+The masked EMPTY delivery comes from the same writer as KEEP and retains the task plan. The standalone query-only Figure 17 writer uses a different contract. Its answers are absent from this review packet. We checked whether substituting that comparator changes the development result using the archived grades. On 55 of 58 assigned tasks, all three arms have both template scores. For these same 332 positions:
+
+| Outcome | KEEP | EMPTY, same writer | Standalone query-only |
+|---|---:|---:|---:|
+| Detailed matched positions | 250 | 245 | 236 |
+| Figure 14 matched positions | 265 | 239 | 244 |
+| Entire task passes both templates | 17 | 5 | 6 |
+| Entire task passes both, C-bearing subset (50 tasks) | 14 | 1 | 2 |
+
+On joint task passes, KEEP wins 13 and loses 1 against EMPTY; it wins 13 and loses 2 against standalone query-only. The counts need not refer to the same tasks. Fifty assignments contain C, three have only B, and two have all A on this intersection. All three writers passed all three B-only tasks. This subset is concentrated on decisions where history was admitted. These counts do not estimate how often a deployed assistant should use history. Independent reviewers of the existing packet can judge the effect of evidence under a fixed writer. Claims about specific regressions against standalone query-only require inspecting that writer's own answers.
+
+To reproduce, filter [the corrected development rows](QWEN_WRITER_CORRECTION.json) on `intervened` and complete two-template scores in `KEEP`, `EMPTY`, and lowercase `empty` (standalone query-only). Sum matches by template; count a joint task pass only when each template matches all positions. Three assigned tasks fall outside this common grade intersection. The original human-review allocation and its two delivery failures are unchanged.
