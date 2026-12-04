@@ -14,3 +14,5 @@ Nine of the 34 frozen development tasks also occur in the external grading bridg
 Cells are pass counts on the same Qwen request format. Actor models and generation protocols differ. Only draw one is used, so risk columns measure first-answer behavior rather than the three-draw failure rate. The nine tasks are a retrospective intersection. The shared failure opportunity on strict utility is the relevant performance gap here. The small risk strata provide little information about superiority.
 
 The author-released Kimi grades cover all 45 external first answers and zero matched QAMC answers in this comparison. For example, on the same four GPT-5.2 utility answers Kimi passed three and Qwen one. The QAMC-versus-GPT utility difference from the Qwen column therefore cannot transfer to a Kimi leaderboard. [Per-model scores under both presentations](FROZEN_EXTERNAL_FIRST.json) · [Offline receipt comparison](frozen_external_first.py) · [Three-draw bridge on released answers](RESULTS.md)
+
+[Three-draw risk comparison and the strict-utility intervention](FROZEN_EXTERNAL_REPEATS.md)
