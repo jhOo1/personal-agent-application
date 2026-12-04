@@ -773,6 +773,8 @@ def check_repeated_transfer(root, paper):
     grade_lines.append(f"{dk} versus {de} of {n} positions under Detailed and {fk} versus {fe} under Figure~14")
     transitions = Counter()
     both = set()
+    by_assignment = {}
+    by_group = {}
     require(len(original), len(crossed["rows"]), "paired transfer roster")
     for old, new in zip(original, crossed["rows"]):
         require((old["group"], old["transferred"]), (new["group"], new["first"]), "first draw")
@@ -782,6 +784,10 @@ def check_repeated_transfer(root, paper):
         verdict = "fail" if failed else "unknown" if None in scores else "pass"
         require(verdict, new["second"], "repeat shared solution")
         transitions[new["first"] + "/" + verdict] += 1
+        first_pass = new["first"] == "pass"
+        repeated_pass = first_pass and verdict == "pass"
+        by_assignment.setdefault(old["applicable"], []).append((first_pass, repeated_pass))
+        by_group.setdefault(old["group"], []).append(repeated_pass)
         if new["first"] == verdict == "pass":
             both.add(new["group"])
     require(dict(transitions), crossed["transition"], "shared solutions across draws")
@@ -789,9 +795,23 @@ def check_repeated_transfer(root, paper):
     second = sum(v for k, v in transitions.items() if k.endswith("/pass"))
     grade_lines.append(f"{second} of {len(original)} pairs on the second draw")
     grade_lines.append(f'{transitions["pass/pass"]} pairs across {len(both)} source groups on both draws')
+    # An applicable assignment may be paired with several ignore histories.
+    # Require success against every enrolled partner when counting it once.
+    first_assignments = sum(all(first for first, _ in rows) for rows in by_assignment.values())
+    repeated_assignments = sum(all(repeated for _, repeated in rows) for rows in by_assignment.values())
+    all_pairs_repeat = sum(all(rows) for rows in by_group.values())
+    grade_lines.append(
+        f"Counting each applicable history once, {first_assignments} of {len(by_assignment)} supplied "
+        f"a shared answer on the first draw and {repeated_assignments} of {len(by_assignment)} did so on both draws."
+    )
+    grade_lines.append(
+        f"In {all_pairs_repeat} of {len(by_group)} source groups every enrolled pair had a shared answer on both draws."
+    )
+    mixed_groups = [rows for rows in by_group.values() if any(rows) and not all(rows)]
+    require([sorted(rows) for rows in mixed_groups], [[False, True]], "one mixed-repeat source group")
     for claim in grade_lines:
         require(claim in paper, True, "repeated transfer claim: " + claim)
-    return len(grade_lines) + 2 * len(original) + 2
+    return len(grade_lines) + 2 * len(original) + 3
 
 
 def check_fixed_writer(root, paper):

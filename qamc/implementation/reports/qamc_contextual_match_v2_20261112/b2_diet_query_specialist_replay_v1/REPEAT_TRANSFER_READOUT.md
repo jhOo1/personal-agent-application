@@ -7,3 +7,11 @@ On the second draw, six answers (pair-weighted) passed on both sides, three pass
 Twenty-six new Qwen grading calls completed successfully for 30 logical cross grades, with 86,700 reported tokens, zero new writers and no retries. This analysis uses previously exposed tasks selected on first-draw KEEP gains. It verifies examples of repeated discovery under these rubrics, not a population rate, task-quality judgment, or independent benchmark result.
 
 [Registration](REPEAT_TRANSFER_PROTOCOL.md) · [Paired scores and transitions](REPEAT_TRANSFER_RESULTS.json) · [Previous independent writer draws](GAIN_REPEAT_READOUT.md)
+
+### How much comes from counting several partners of one answer?
+
+The 15 enrolled pairs reuse 12 applicable-history assignments across ten source groups. For the assignment-level count, an answer must pass under its applicable history and every enrolled ignore-history partner, under both templates. On the first draw 9/12 assignments meet this criterion. Six of twelve meet it on both draws. One first-draw answer accounts for three successful pairs and repeats on none of them. All six repeated pairs come from distinct applicable assignments.
+
+Seven of ten source groups have a first-draw witness. On both draws five groups have at least one witness, while four groups have a witness for every enrolled pair. The mixed group contains two applicable assignments for the same ignore partner; only one repeats. These are different ways to count the same selected gains. Neither the pair count nor the group count estimates prevalence across the benchmark.
+
+[First-draw assignments and partners](GAIN_TRANSFER_RESULTS.json) · [Second-draw scores in identical row order](REPEAT_TRANSFER_RESULTS.json) · [Row construction](repeat_transfer.py)

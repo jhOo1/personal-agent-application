@@ -1,3 +1,16 @@
-% Compile with latexmk -pdf review.tex beside paper.tex.
+% Build the anonymous PDF with latexmk -pdf review.tex.
+% Put lineno's column marker ahead of the line entries in the shipped box.
+% A deferred write in the 2025+ kernel's before hook lands after the entries.
+\makeatletter
+\AddToHook{begindocument/end}{%
+  \IfFormatAtLeastTF{2025-06-01}{%
+    \RemoveFromHook{build/column/before}[lineno]%
+    \AddToHook{build/column/after}{%
+      \setbox\@outputbox\vbox{%
+        \boxmaxdepth\@maxdepth
+        \protected@write\@auxout{}{%
+          \string\def\string\@LN@column{\if@firstcolumn1\else2\fi}}%
+        \box\@outputbox}}}{}}
+\makeatother
 \def\QAMCReview{1}
 \input{paper.tex}
