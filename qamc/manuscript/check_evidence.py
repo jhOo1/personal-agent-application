@@ -893,7 +893,17 @@ def check_fixed_writer(root, paper):
         keep, raw = (row["totals"][arm][0] for arm in ("KEEP", "RAW"))
         require(f"{phrase} from {keep} to {raw}" in paper, True, stage + " feasibility claim")
     require(severity["overlap_with_ten_prior_tradeoff_tasks"], 0, "scope of guidance comparison")
-    return 7
+    independent = json.loads((root / "formal_inventory_metadata_v1/FIRST_READ_RESULTS.json").read_bytes())
+    for label, phrase in (("A", "ignore tasks the counts were"), ("B", "supporting tasks,"),
+                          ("C", "driving tasks,")):
+        row = independent["by_author_label"][label]
+        counts = row["common_matches"]
+        require(f"{phrase} {counts['QAMC']} versus {counts['RP']} of {row['common']}" in paper,
+                True, "independent assessment " + label)
+    from fractions import Fraction
+    lower, upper = (100*float(Fraction(v)) for v in independent["group_equal_match_difference"])
+    require(f"${lower:.2f}$ to ${upper:+.2f}$ percentage points" in paper, True, "independent bounds")
+    return 11
 
 
 def check(root=REPORTS, manuscript=HERE / "paper.tex"):

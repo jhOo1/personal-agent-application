@@ -1,0 +1,139 @@
+{
+  "assigned": 88,
+  "groups": 43,
+  "common": 81,
+  "paired_wins": 21,
+  "paired_losses": 19,
+  "paired_ties": 41,
+  "missing": {
+    "QAMC": 4,
+    "RP": 4
+  },
+  "group_equal_match_difference": [
+    "-2/43",
+    "3/86"
+  ],
+  "all_members_pass_difference_in_groups": [
+    -5,
+    0
+  ],
+  "by_author_label": {
+    "A": {
+      "assigned": 36,
+      "common": 31,
+      "common_matches": {
+        "QAMC": 31,
+        "RP": 10
+      },
+      "wins": 21,
+      "losses": 0,
+      "ties": 10,
+      "missing": {
+        "QAMC": 3,
+        "RP": 3
+      }
+    },
+    "B": {
+      "assigned": 20,
+      "common": 20,
+      "common_matches": {
+        "QAMC": 13,
+        "RP": 19
+      },
+      "wins": 0,
+      "losses": 6,
+      "ties": 14,
+      "missing": {
+        "QAMC": 0,
+        "RP": 0
+      }
+    },
+    "C": {
+      "assigned": 32,
+      "common": 30,
+      "common_matches": {
+        "QAMC": 16,
+        "RP": 29
+      },
+      "wins": 0,
+      "losses": 13,
+      "ties": 17,
+      "missing": {
+        "QAMC": 1,
+        "RP": 1
+      }
+    }
+  },
+  "all_members_pass_counts": {
+    "QAMC": {
+      "known_pass": 24,
+      "known_fail": 16,
+      "unresolved": 3
+    },
+    "RP": {
+      "known_pass": 27,
+      "known_fail": 14,
+      "unresolved": 2
+    }
+  },
+  "arm_totals": {
+    "QAMC": {
+      "assigned": 88,
+      "valid": 84,
+      "matches": 62,
+      "failures": 22,
+      "common_matches": 60
+    },
+    "RP": {
+      "assigned": 88,
+      "valid": 84,
+      "matches": 61,
+      "failures": 23,
+      "common_matches": 58
+    }
+  },
+  "logical_judge_requests": 175,
+  "distinct_judge_requests": 174,
+  "accounting": {
+    "physical_requests": {
+      "QAMC": 199,
+      "RP": 263,
+      "grading": 174
+    },
+    "missing_score_reasons": {
+      "QAMC": {
+        "transport/FAILED_DELIVERY_UNKNOWN": 1,
+        "invalid_grade": 3
+      },
+      "RP": {
+        "invalid_grade": 3,
+        "generation/FAILED_DELIVERY_UNKNOWN": 1
+      }
+    },
+    "reported_tokens": {
+      "QAMC": 335284,
+      "RP": 474058,
+      "grading": 410837
+    },
+    "missing_usage": {
+      "QAMC": 0,
+      "RP": 1,
+      "grading": 1
+    },
+    "receipt_status": {
+      "OK": 634,
+      "FAILED_DELIVERY_UNKNOWN": 2
+    },
+    "automatic_retries": 0,
+    "logical_generation_calls": {
+      "QAMC": 237,
+      "RP": 263
+    },
+    "cross_task_shared_wires": {
+      "QAMC": 36,
+      "RP": 0
+    },
+    "replayed_terminal_arms": 176,
+    "current_context_mismatch_groups": 0
+  }
+}

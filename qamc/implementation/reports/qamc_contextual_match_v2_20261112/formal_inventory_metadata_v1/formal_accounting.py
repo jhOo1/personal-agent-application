@@ -61,7 +61,9 @@ def report():
     used = {cell["judge_request_sha256"] for item in grades.values()
             for cell in item.values() if "judge_request_sha256" in cell}
     assert used == judge.keys() and len(judge) == summary["distinct_judge_requests"]
-    return dict(physical_requests=dict(calls), reported_tokens=dict(tokens),
+    missing_reasons = {arm:dict(Counter(item[arm]["missing_reason"] for item in grades.values()
+                                        if item[arm]["missing_reason"])) for arm in methods}
+    return dict(physical_requests=dict(calls), missing_score_reasons=missing_reasons, reported_tokens=dict(tokens),
                 missing_usage={stage:unknown[stage] for stage in calls},
                 receipt_status=dict(statuses), automatic_retries=0,
                 logical_generation_calls={a:sum(len(v) for (m,_),v in consumers.items() if m==a)
