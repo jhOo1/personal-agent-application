@@ -885,7 +885,15 @@ def check_fixed_writer(root, paper):
         row=report["positions"][track]
         keep,empty=(row["matched"][a] for a in ("KEEP","EMPTY"))
         require(f"{keep} versus {empty} of {row['common_positions']}" in paper,True,track+" fixed writer")
-    return 2
+    severity = json.loads((folder / "RAW_HISTORY_SEVERITY.json").read_bytes())
+    for stage, phrase in (("DetailedJudge", "Detailed feasibility penalty"),
+                          ("Figure14Judge", "Figure~14 counterpart")):
+        row = severity[stage]["all"]
+        require(row["common"], severity["eligible_tasks"], stage + " severity coverage")
+        keep, raw = (row["totals"][arm][0] for arm in ("KEEP", "RAW"))
+        require(f"{phrase} from {keep} to {raw}" in paper, True, stage + " feasibility claim")
+    require(severity["overlap_with_ten_prior_tradeoff_tasks"], 0, "scope of guidance comparison")
+    return 7
 
 
 def check(root=REPORTS, manuscript=HERE / "paper.tex"):
