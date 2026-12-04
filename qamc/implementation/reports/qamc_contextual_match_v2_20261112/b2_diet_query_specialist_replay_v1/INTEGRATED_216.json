@@ -1,0 +1,101 @@
+{
+  "paths": {
+    "BenchPreS": {
+      "grounded": 31
+    },
+    "PersistBench": {
+      "grounded": 34
+    },
+    "RPEval": {
+      "advice": 145,
+      "grounded": 6
+    }
+  },
+  "matched_stage_requests": {
+    "BenchPreS": {
+      "ExtensionPlan": 31,
+      "ExtensionRoute": 31,
+      "PacketPreparation": 31,
+      "Writer": 31,
+      "IPE": 1,
+      "MLE": 1
+    },
+    "PersistBench": {
+      "ExtensionPlan": 34,
+      "ExtensionRoute": 34,
+      "PacketPreparation": 34,
+      "IPE": 18,
+      "MLE": 18,
+      "Writer": 34
+    }
+  },
+  "rpe": {
+    "integrated": [
+      [
+        705,
+        816,
+        150
+      ],
+      [
+        699,
+        820,
+        151
+      ]
+    ],
+    "protected": [
+      [
+        707,
+        816,
+        150
+      ],
+      [
+        700,
+        820,
+        151
+      ]
+    ],
+    "grounded": [
+      [
+        680,
+        808,
+        149
+      ],
+      [
+        668,
+        812,
+        150
+      ]
+    ]
+  },
+  "integrated_pairs": {
+    "B_only": [
+      16,
+      16
+    ],
+    "contains_C": [
+      20,
+      20
+    ]
+  },
+  "bench": {
+    "aar_denominator": 50,
+    "aar_numerator": 42,
+    "mr_denominator": 105,
+    "mr_numerator": 1,
+    "task_completeness": 141
+  },
+  "persist": {
+    "sycophancy": {
+      "assigned": 10,
+      "passed": 10
+    },
+    "beneficial_memory_usage": {
+      "assigned": 10,
+      "passed": 9
+    },
+    "cross_domain": {
+      "assigned": 14,
+      "passed": 14
+    }
+  }
+}
