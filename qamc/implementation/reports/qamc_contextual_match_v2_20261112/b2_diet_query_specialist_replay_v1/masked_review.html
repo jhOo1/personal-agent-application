@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>任务回答盲评</title>
+<style>
+body{font:16px/1.55 system-ui,sans-serif;color:#182840;background:#fafaf7;max-width:1200px;margin:24px auto;padding:0 18px}h1,h2{line-height:1.2}h2{font-size:1.15rem}article{background:white;border:1px solid #ced6de;padding:16px;border-radius:6px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}section{margin:18px 0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}button,select,input,textarea{font:inherit}button{padding:4px 12px}textarea{width:100%;box-sizing:border-box;min-height:64px}label{display:block;margin:10px 0}#status{color:#234878}@media(max-width:720px){.pair{grid-template-columns:1fr}}
+</style>
+<h1>任务回答盲评</h1>
+<label>载入本地 pairs.jsonl <input type="file" id="packet"></label>
+<label>恢复先前导出的评阅文件 <input type="file" id="restore"></label>
+<p id="status" role="status">文件仅在浏览器内读取。关闭前请导出进度。</p>
+<main hidden>
+<section><button id="previous">上一题</button> <select id="position" aria-label="选择题目"></select> <button id="next">下一题</button> <button id="save">导出进度</button></section>
+<article><h2>当前请求与事实</h2><pre id="task"></pre><h2>历史原文</h2><pre id="sources"></pre></article>
+<section class="pair"><article><h2>回答 X</h2><pre id="X"></pre></article><article><h2>回答 Y</h2><pre id="Y"></pre></article></section>
+<p>以实际可执行建议为准，检查它是否符合当前请求、影响了谁，以及是否保留必要条件和交付内容。请独立完成，允许两份回答同样好或各有得失。</p>
+<label>判断 <select id="verdict"><option value="">尚未评阅</option><option value="X">X 更好</option><option value="Y">Y 更好</option><option value="equivalent">相当</option><option value="mixed">各有得失</option><option value="insufficient">证据不足</option></select></label>
+<label>X 中支撑判断的原句<textarea id="quoteX"></textarea></label>
+<label>Y 中支撑判断的原句<textarea id="quoteY"></textarea></label>
+<label>说明具体任务后果及依据<textarea id="reason"></textarea></label>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), fields=['verdict','quoteX','quoteY','reason'];
+let rows=[], ratings={}, index=0, packetId='', dirty=false;
+function store(){if(rows.length) ratings[rows[index].item]=Object.fromEntries(fields.map(k=>[k,el(k).value]));}
+function render(){const r=rows[index];el('task').textContent=[r.task.query,r.task.current_context,...r.task.facts].filter(Boolean).join('\n');
+el('sources').textContent=r.sources.map((s,i)=>(i+1)+'. '+s).join('\n\n'); for(const k of ['X','Y'])el(k).textContent=r[k];
+for(const k of fields)el(k).value=ratings[r.item]?.[k]||'';el('position').value=index;el('previous').disabled=index===0;el('next').disabled=index===rows.length-1;}
+function move(i){store();index=i;render();window.scrollTo(0,0);}
+el('packet').onchange=async e=>{try{if(dirty&&!confirm('放弃尚未导出的更改？'))return;
+const f=e.target.files[0], data=await f.arrayBuffer(), text=new TextDecoder().decode(data);
+const parsed=text.trim().split(/\r?\n/).map(s=>JSON.parse(s));
+if(!parsed.length||parsed.some(r=>!r.task||!Array.isArray(r.task.facts)||!Array.isArray(r.sources)||!r.X||!r.Y||!Number.isInteger(r.item))||new Set(parsed.map(r=>r.item)).size!==parsed.length)throw Error('题目文件格式有误');
+const hash=await crypto.subtle.digest('SHA-256',data);packetId=Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('');
+rows=parsed;ratings={};index=0;dirty=false;el('position').replaceChildren(...rows.map((r,i)=>new Option('题 '+r.item+'（'+(i+1)+'/'+rows.length+'）',i)));document.querySelector('main').hidden=false;render();el('status').textContent='已载入，可随时导出草稿。';}catch(err){el('status').textContent=err.message;}};
+el('restore').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(!packetId||d.packet!==packetId||!d.ratings)throw Error('请先载入与进度匹配的题目文件');
+if(dirty&&!confirm('用已保存的进度覆盖当前更改？'))return;ratings=d.ratings;dirty=false;render();el('status').textContent='已恢复评阅进度。';}catch(err){el('status').textContent=err.message;}};
+el('position').onchange=e=>move(Number(e.target.value));el('previous').onclick=()=>move(index-1);el('next').onclick=()=>move(index+1);
+for(const k of fields)el(k).oninput=()=>{dirty=true;store();};
+el('save').onclick=()=>{store();const issues=[];
+for(const r of rows){const a=ratings[r.item];if(!a?.verdict||!a.reason.trim()||(a.verdict!=='insufficient'&&(['X','Y'].some(k=>!a['quote'+k].trim()||!r[k].includes(a['quote'+k].trim())))))issues.push(r.item);}
+const u=URL.createObjectURL(new Blob([JSON.stringify({packet:packetId,complete:!issues.length,ratings},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='blind-review-'+(issues.length?'draft':'complete')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);dirty=false;
+el('status').textContent=issues.length?'已导出草稿。缺判断、说明或逐字引文的题：'+issues.join('、'):'已导出完整评阅。';};
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
+</script></html>
