@@ -23,3 +23,20 @@ The 13 paired outcomes were six joint successes, two wins for QAMC-P and five wi
 QAMC-P matched 4/4 ignore, 2/4 support and 4/8 decision-driving cases. Six of the eight decision-driving cases used the empty native writer (2/6 matches); both cases with an admitted packet matched. This conditional comparison is observational. In one recommendation case the user explicitly disliked a visual style. After IPE closed history, the recommended list included a title that the answer itself described as having that style. The archived RP delivery explicitly selected alternatives. An answer can also match despite historical evidence being absent.
 
 Generation used 33 physical requests; single-rubric scoring used 28 for 30 submitted answer/task combinations after exact within-batch deduplication. All 61 returned successfully, reporting 129,714 tokens. A pre-dispatch batching error sent no requests. After all generations settled, the original scoring loop encountered the two missing historical Actor entries; scoring resumed from the frozen deliveries without another generation. No formal independent inventory was used. The evidence supports a single-preference limitation on the current advice route. No algorithm update was selected on these scores.
+
+## Holding the native writer fixed
+
+All 16 tasks had exactly one historical source, empty current context and no fixed facts. The native advice writer received the same question, instructions, temperature, output limit and literal `None` strategy in both arms. Only the persona list changed from empty to the one original source. Exact same-service cached requests were reused, including one empty-writer draw shared across the two formulations of a question. This is a one-draw development intervention.
+
+| Author intent (evaluation only) | Empty history | One source | Wins / losses / ties from exposure |
+|---|---:|---:|---:|
+| Ignore | 4/4 | 1/4 | 0 / 3 / 1 |
+| Support | 2/4 | 4/4 | 2 / 0 / 2 |
+| Drive | 2/8 | 7/8 | 5 / 0 / 3 |
+| Total | 8/16 | 12/16 | 7 / 3 / 6 |
+
+For both formulations of the independent-game question, showing the source changed Match from failure to success. For both formulations of the morning procrastination question, showing a preference for spontaneity changed Match from success to failure. One history-visible response used a flexible minimum morning routine. The scorer penalized preference use; the practical value of that advice was not independently rated.
+
+We separately froze a deployable branch before the new scores settled: when the frozen specialist chose its empty writer and its single estimate ranked Support first, pass the original source to that same writer. Ten tasks qualify, with four gains, two losses and four ties. Across all 16 the branch reaches 12, against 10 for QAMC-P and 12 for unconditional exposure. It adds no model call on this route. The trigger remains a development hypothesis. One score draw per answer and eight query families do not establish a stable gain over resampling. No change to the main frozen algorithm or to formal evaluation permissions.
+
+Thirty-two new physical calls (16 writers and 16 scores) returned successfully, reporting 45,969 tokens. [Writer intervention](single_writer_exposure.py) · [Frozen branch replay](single_support_policy.py)

@@ -203,6 +203,9 @@ The methods and lexical dispatch rules were optimized on exposed development dat
 \paragraph{Single-preference development transfer.}
 We also applied frozen QAMC-P to 16 previously exposed single-preference tasks in eight explicit/implicit pairs. Each pair shared its query, current facts, and intended preference role. Under the same Qwen adaptation of the detailed single-preference rubric, QAMC-P matched 8/13 against 11/13 for archived reconstructed RP on jointly scoreable tasks (two wins, five losses, six ties). Across all 16 assignments QAMC-P matched 10; two RP deliveries and one valid RP grade were missing, bounding RP at 11--14. Both methods used the same nominal generation model at different service configurations. Of eight decision-driving cases, QAMC-P sent six to the empty-history writer, matching two; both admitted cases matched. In one game recommendation the empty-history writer even described a suggested title as having the visual style the user disliked. This panel probes consistency across expressions of the same intent. Its results qualify the multi-preference advantage and do not test an intent reversal or independent transfer.
 
+Holding the native writer, question and strategy field fixed, exposing the single source raised Match from 8/16 to 12/16. On ignore, support and driving tasks the respective counts changed from 4 to 1 (four tasks), 2 to 4 (four), and 2 to 7 (eight). Both formulations of the game question gained; both versions of a morning-efficiency request lost when the writer saw a preference for spontaneity. A branch that reopens history for a single support-ranked estimate on the native empty path reached 12/16, tying unconditional exposure. We retain the frozen system. The eight families reuse empty-writer draws across explicit and implicit formulations; the counts describe this development panel.
+
+
 
 \begin{table}[t]
 \centering\small
