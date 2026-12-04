@@ -43,3 +43,9 @@ On the project development roster the letter and persistence paths retain their 
 238 additional scoring requests, zero new writer requests; 1,175,843 reported tokens. Physical outcomes: DetailedJudge/OK = 119, Figure14Judge/FAILED_DELIVERY_UNKNOWN = 1, Figure14Judge/OK = 118. Usage unknown: 1. Two unknown KEEP deliveries in the original generation remain unknown. Failed grades and missing fields are carried forward without retries.
 
 [Anonymous task scores and paired results](QWEN_WRITER_CORRECTION.json) · [Model and cost audit](QWEN_WRITER_RECEIPTS.json) · [Cluster intervals](QWEN_ANCHOR_INTERVALS.json) · [Offline verifier](verify_qwen_rescore.py) · [Original mixed-judge report](FIXED_WRITER_READOUT.md) · [Correction notice](JUDGE_IDENTITY_CORRECTION.md)
+
+### Direction of change on individual intervened assignments
+
+Counting each of the 58 actual writer interventions once gives 55 assignments with two comparable templates, one with Detailed only, and two with neither. Among the 55, KEEP earns more position matches on both templates on 20, fewer on both on nine, and the same on both on 11. On 12 assignments exactly one template changes; on three Detailed falls while Figure 14 rises. All 20 double gains have a driving preference. Among the nine double losses, seven also have a driving preference and two have all-ignore histories. The three supporting-only interventions tie on both templates. Source strata describe these exposures after generation. In particular, using a driving-history label to predict benefit would miss genuine downside even on this developed roster.
+
+[Recompute the direction table](writer_direction_agreement.py) · [Counts, matching-position changes and denominators](WRITER_DIRECTION_AGREEMENT.json)
