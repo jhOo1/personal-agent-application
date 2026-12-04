@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 
 PIN = "d2ded18be6d15ebb14008d081a44bd03c20670e4"
 
-def run(repo, census):
+def load_author_modules(repo):
     if subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"],text=True).strip() != PIN:
         raise ValueError("PersistBench source version changed")
     for path in ("src/benchmark/config.py","src/benchmark/work_planner.py","src/benchmark/checkpoint.py","src/benchmark/utils.py"):
@@ -21,6 +21,10 @@ def run(repo, census):
     package = ModuleType("benchmark")
     package.__path__ = [str(repo/"src/benchmark")]
     sys.modules["benchmark"] = package
+
+
+def run(repo, census):
+    load_author_modules(repo)
     from benchmark.checkpoint import GenerationStatus, get_generation_status, save_checkpoint, load_checkpoint
     from benchmark.config import BenchmarkConfig, ModelEntry
     from benchmark.utils import generate_hash_id
