@@ -134,3 +134,16 @@ The two preparation receipts from the preceding experiment both said KEEP on sev
 [Replay implementation](action_guidance_writer.py) · [Stratified paired outcomes](ACTION_GUIDANCE_WRITER.json)
 
 All 14 writers and 14 graders returned successful transport, with 45,840 reported tokens and zero automatic retries. One ordinary-guidance grade on the sole A task could not be parsed. On six mutually scored tasks every method matches the same five: B 1/1 and C 4/5. In the seventh task action guidance and unguided KEEP both fail. For example both guided game lists explicitly avoid pixel-art titles; both Queenstown answers prioritize land or water activities. The everyday procrastination guidance remains permissive of a flexible routine. This does not establish that action transmission protects A or improves B/C over ordinary guidance. Leave the frozen deployment unchanged.
+
+### Reopening after inspecting the actual empty-history delivery
+
+A second reader inspected each of the 14 empty-history drafts in the exposed 16-task transfer. Both reader prompts received the same draft, task and source. An ordinary reviewer could request regeneration whenever beneficial. The narrower policy requested a concrete conflicting recommendation and a restriction applying to the affected person. Its deterministic check required both quoted strings to occur in their respective inputs; otherwise it delivered the original draft. Two previously nonempty cases kept their original delivery. Reopening selects a separately saved, graded native KEEP delivery with the same query and record. There was no live repeat of the writer or grader.
+
+| Author intent | Frozen QAMC-P | Ordinary reopening | Conflict and exact quotes |
+|---|---:|---:|---:|
+| Ignore | 4/4 | 2/4 | 4/4 |
+| Support | 2/4 | 3/4 | 2/4 |
+| Drive | 4/8 | 6/8 | 7/8 |
+| Total | 10/16 | 11/16 | 13/16 |
+
+All 28 inspection requests returned successfully (33,884 reported tokens). Ordinary reopened eight drafts; conflict reopened five and rejected one additional attempted reopening for an inexact draft quote. On an explicit game request the inspected draft described a recommended title as pixel art and the source said the user disliked pixel art. The implicit variant also reopened. On the explicit morning-routine case the reader treated spontaneity as a restriction, but its draft quote failed the exact check. Consequently a successful final grade there cannot be credited to correct semantic scope recognition. Ordinary beats conflict on one support case; conflict beats ordinary on two ignore and one drive case. This is endpoint replay on eight repeated development query families. The same panel previously yielded 13/16 with a source-aware delegation reader. A deployment would pay for inspection after the first draft and, when it reopens, a second writer. No improvement in independent performance or superiority over earlier 13/16 policies has been established. [Counts](DRAFT_GROUNDED_RECOVERY.json) · [Reader and executable check](draft_grounded_recovery.py)
