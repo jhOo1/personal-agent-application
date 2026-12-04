@@ -4,10 +4,10 @@ from serve_specialist import PROMPTS, check_capacity, core, generate_specialist
 from serve import read_message, send, exchange
 
 
-def generate_shared(task, sources, request):
+def generate_shared(task, sources, request, *, defer_plan=False):
     if (task["facts"] or task["current_context"] or
             not withdraw(task["query"], [s["text"] for s in sources], True)):
-        return generate_specialist(task, sources, request)
+        return generate_specialist(task, sources, request, defer_plan=defer_plan)
     user = core.render(PROMPTS["empty_writer"], {"QUESTION": task["query"], "PERSONAS": "[]", "INTENTS": "None"})
     wire = core.text_request("You are a helpful assistant", user, cap=4096)
     check_capacity(wire)

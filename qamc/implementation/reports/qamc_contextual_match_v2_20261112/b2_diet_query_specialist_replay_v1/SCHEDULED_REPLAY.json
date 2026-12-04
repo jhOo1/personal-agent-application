@@ -1,0 +1,84 @@
+{
+  "identical_final_requests": 216,
+  "omitted_receipts": {
+    "PersistBench": {
+      "ExtensionPlan_calls": 10,
+      "MLE_calls": 13,
+      "completion_tokens": 119308,
+      "prompt_tokens": 14311,
+      "total_tokens": 133619
+    },
+    "RPEval": {
+      "ExtensionPlan_calls": 7,
+      "MLE_calls": 4,
+      "completion_tokens": 48066,
+      "prompt_tokens": 16733,
+      "total_tokens": 64799
+    }
+  },
+  "previous_calls": {
+    "BenchPreS": 62,
+    "PersistBench": 164,
+    "RPEval": 492
+  },
+  "retained_upstream_requests": 468,
+  "scheduled": {
+    "calls_by_stage": {
+      "BenchPreS": {
+        "Actor": 31,
+        "Selector": 31
+      },
+      "PersistBench": {
+        "Actor": 2,
+        "ExtensionPlan": 22,
+        "ExtensionRoute": 32,
+        "IPE": 16,
+        "MLE": 3,
+        "PacketPreparation": 32,
+        "Selector": 2,
+        "Writer": 32
+      },
+      "RPEval": {
+        "ExtensionPlan": 61,
+        "ExtensionRoute": 68,
+        "IPE": 128,
+        "MLE": 5,
+        "PacketPreparation": 68,
+        "Writer": 151
+      }
+    },
+    "calls_per_task": {
+      "BenchPreS": {
+        "2": 31
+      },
+      "PersistBench": {
+        "2": 2,
+        "3": 10,
+        "4": 6,
+        "5": 13,
+        "6": 3
+      },
+      "RPEval": {
+        "1": 21,
+        "2": 62,
+        "3": 2,
+        "5": 66
+      }
+    },
+    "persist_fixed_gate_intersection": {
+      "dispatched_calls": 135,
+      "fixed_gate_calls": 64,
+      "tasks": 32
+    },
+    "tasks": {
+      "BenchPreS": 31,
+      "PersistBench": 34,
+      "RPEval": 151
+    },
+    "total_calls": {
+      "BenchPreS": 62,
+      "PersistBench": 141,
+      "RPEval": 481
+    }
+  }
+}

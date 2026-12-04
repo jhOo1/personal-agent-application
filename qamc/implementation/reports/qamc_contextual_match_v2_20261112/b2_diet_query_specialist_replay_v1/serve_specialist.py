@@ -20,7 +20,7 @@ def generate(task, sources, request):
     return generate_specialist(task, sources, request)
 
 
-def generate_specialist(task, sources, request):
+def generate_specialist(task, sources, request, *, defer_plan=False):
     public = core.public(task, sources)
     statuses = {}
     def ask(stage, wire):
@@ -58,13 +58,16 @@ def generate_specialist(task, sources, request):
     native_sources, intents = [], "None"
     packet = None
     if any(order.startswith("C") for order in core.rankings(public, ipe).values()):
-        plan = control("ExtensionPlan","plan",{"task":task},core.task_plan,None)
+        plan = None if defer_plan else control("ExtensionPlan","plan",{"task":task},core.task_plan,None)
         lanes = control("ExtensionRoute","route",{"task":task,"history":sources},core.route,core.LANES)
         state = core.initial_state(lanes)
         if state:
             r = ask("PacketPreparation",core.generalist_request(task,sources,state,1,len(state)))
             state, _ = core.updated_state(task,sources,state,r)
         packet, _ = core.generalist_packet(task,sources,plan,state)
+        if defer_plan and packet["history"]:
+            plan = control("ExtensionPlan", "plan", {"task": task}, core.task_plan, None)
+            packet, _ = core.generalist_packet(task, sources, plan, state)
         if not packet["history"]:
             mle = read_ranks("MLE")
             if mle is None:
