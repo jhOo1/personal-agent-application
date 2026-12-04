@@ -759,6 +759,41 @@ def check_dispatch_table(root, paper):
     return len(rows)
 
 
+def check_repeated_transfer(root, paper):
+    folder = root / "b2_diet_query_specialist_replay_v1"
+    original = json.loads((folder / "GAIN_TRANSFER_RESULTS.json").read_text())["rows"]
+    repeat = json.loads((folder / "GAIN_REPEAT_RESULTS.json").read_text())["rows"]
+    crossed = json.loads((folder / "REPEAT_TRANSFER_RESULTS.json").read_text())
+    passes = {a: sum(r[a] == [r["n"]] * 2 for r in repeat) for a in ("KEEP", "EMPTY")}
+    grade_lines = [f'KEEP achieved full Match under both templates on {passes["KEEP"]}/{len(repeat)} and EMPTY on {passes["EMPTY"]}/{len(repeat)}']
+    totals = [sum(r["n"] for r in repeat)]
+    for col in (0, 1):
+        totals.extend(sum(r[a][col] for r in repeat) for a in ("KEEP", "EMPTY"))
+    n, dk, de, fk, fe = totals
+    grade_lines.append(f"{dk} versus {de} of {n} positions under Detailed and {fk} versus {fe} under Figure~14")
+    transitions = Counter()
+    both = set()
+    require(len(original), len(crossed["rows"]), "paired transfer roster")
+    for old, new in zip(original, crossed["rows"]):
+        require((old["group"], old["transferred"]), (new["group"], new["first"]), "first draw")
+        scores = [*new["applicable"], *new["ignore"]]
+        expected = [new["applicable_n"]] * 2 + [new["ignore_n"]] * 2
+        failed = any(v is not None and v != n for v, n in zip(scores, expected))
+        verdict = "fail" if failed else "unknown" if None in scores else "pass"
+        require(verdict, new["second"], "repeat shared solution")
+        transitions[new["first"] + "/" + verdict] += 1
+        if new["first"] == verdict == "pass":
+            both.add(new["group"])
+    require(dict(transitions), crossed["transition"], "shared solutions across draws")
+    require(len(both), crossed["groups_pass_both"], "two-draw sources")
+    second = sum(v for k, v in transitions.items() if k.endswith("/pass"))
+    grade_lines.append(f"{second} of {len(original)} pairs on the second draw")
+    grade_lines.append(f'{transitions["pass/pass"]} pairs across {len(both)} source groups on both draws')
+    for claim in grade_lines:
+        require(claim in paper, True, "repeated transfer claim: " + claim)
+    return len(grade_lines) + 2 * len(original) + 2
+
+
 def check_fixed_writer(root, paper):
     folder=root / "b2_diet_query_specialist_replay_v1"
     from runpy import run_path
@@ -2212,7 +2247,7 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     for fragment in sibling_claims:
         require(paper.count(fragment), 1, "identical-task exposure comparison")
     typical_checks = check_source_separated_panel(root, paper) + check_typical_panel(root, paper) + check_letter_grounding(root, paper) + check_deferred_plan(root, paper)
-    return check_paired_main(root,paper) + check_fixed_writer(root,paper) + check_anchor_opponents(root, paper) + check_dispatch_table(root, paper) + check_specialist35(root, paper) + check_letter_rubric(root, paper) + check_packet_writer_cross(root, paper) + check_paired_history_delivery(root, paper) + check_paired_history_ablation(root, paper) + check_identical_answers(root, paper) + check_cluster_ranges(root, paper) + typical_checks + 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    return check_repeated_transfer(root,paper) + check_paired_main(root,paper) + check_fixed_writer(root,paper) + check_anchor_opponents(root, paper) + check_dispatch_table(root, paper) + check_specialist35(root, paper) + check_letter_rubric(root, paper) + check_packet_writer_cross(root, paper) + check_paired_history_delivery(root, paper) + check_paired_history_ablation(root, paper) + check_identical_answers(root, paper) + check_cluster_ranges(root, paper) + typical_checks + 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":
