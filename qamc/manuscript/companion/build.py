@@ -9,12 +9,20 @@ ROOT = HERE.parents[2]
 REPORTS = Path("qamc/implementation/reports/qamc_contextual_match_v2_20261112")
 FILES = {
     "b2_diet_query_specialist_replay_v1": ("ANCHOR_DEVELOPMENT_ROWS.json", "ANCHOR_HISTORY_PAIRS.json",
-                                         "ANCHOR_RPE_OPPONENTS.json", "PAIR_WRITER_CONTRACTS.md"),
+                                         "ANCHOR_RPE_OPPONENTS.json", "PAIR_WRITER_CONTRACTS.md",
+                                         "serve_correspondence.py", "correspondence_prompts.json",
+                                         "serve_protected_dispatch.py", "serve_shared_scope.py", "serve_specialist.py",
+                                         "shared_scope_replay.py", "task_dispatch.py"),
     "b2_packet_state_policy_v1": (
         "runtime_core.py", "runtime_prompts.json", "generate.py", "serve.py",
-        "controls.py", "compare_generators.py", "test_standalone.py",
+        "rp_generator.py", "controls.py", "compare_generators.py", "test_standalone.py",
         "test_compare_generators.py", "FIXED_LINEUP.json", "EXTERNAL.json", "OPPONENT_STRATA.json",
     ),
+    "b2_packet_writer_cross_v1": ("grounded_compact.py", "compact_terminal.py", "compact_suffix.txt"),
+    "b2_decision_need_v1": ("policy.py",),
+    "ipe_admitted_generalist_v1": ("deploy.py",),
+    "ipe_lazy_execution_v1": ("policy.py",),
+    "diet_habit_action_expert_v1": ("diet_habit_policy.py",),
     "b2_demand_driven_plan_v1": ("deferred.py",),
     "b2_demand_driven_readers_v1": ("readers.py", "serve_readers.py", "test_readers.py", "RESULTS.json"),
     "b2_same_task_delivery_v1": ("paired_histories.py", "PAIRED_ROWS.json", "RESULTS.json"),
@@ -30,11 +38,21 @@ FILES = {
 def build(destination):
     members = {"README.md": (HERE / "README.md").read_bytes(),
                "verify.py": (HERE / "verify.py").read_bytes(),
+               "exercise_anchor.py": (HERE / "exercise_anchor.py").read_bytes(),
                "verify_anchor.py": (HERE / "verify_anchor.py").read_bytes()}
     for directory, names in FILES.items():
         for name in names:
             path = REPORTS / directory / name
             members[path.as_posix()] = (ROOT / path).read_bytes()
+    source = Path("qamc/implementation/src/qamc")
+    runtime = [source / "__init__.py", source / "common.py",
+               source / "pa/__init__.py", source / "pa/core.py",
+               Path("qamc/implementation/proposals/qamc_rpreasoner_paper/fusion.py")]
+    for module in ("__init__", "behavioral_probes", "core", "development", "four_cells_v2",
+                   "gepa_selected", "persist_author_bridge", "prompts", "representation_replay"):
+        runtime.append(source / "contextual_match" / (module + ".py"))
+    for path in runtime:
+        members[path.as_posix()] = (ROOT / path).read_bytes()
     for filename in ("anchor_pairs.py", "memory_value.py", "sibling_outcomes.py"):
         path = Path("qamc/manuscript/figures") / filename
         members[path.as_posix()] = (ROOT / path).read_bytes()

@@ -22,7 +22,13 @@ python3 -B verify.py --runtime
 
 These tests feed synthetic replies to the frozen generator and its controls. They exercise actual request construction, opening and closing the writer's history, early exit after a reader vote, bad receipts and failed delivery. An input has three current-task fields (`query`, `current_context`, `facts`) and a list of sources with `memory_id` and `text`.
 
-To generate a new answer, the caller supplies a model adapter. Under `qamc/implementation/reports/qamc_contextual_match_v2_20261112/`, use `b2_packet_state_policy_v1/serve.py` for the earlier grounded system and `b2_demand_driven_readers_v1/serve_readers.py` for IPE-first scheduling. Write the task and sources as one JSON line to stdin. For each stdout message carrying a request, send the unchanged wire to qwen3.8-flash, then return the same stage and request digest, the delivery status and the answer. Stop when stdout contains a result. The caller owns credentials, first-draw logging and usage accounting. These runtime tests cover the earlier grounded implementation. The current correspondence and advice dispatch is published in the full repository under b2_diet_query_specialist_replay_v1/serve_correspondence.py. The bundled tests need no account or model service.
+For QAMC-P use `b2_diet_query_specialist_replay_v1/serve_correspondence.py` in the included report tree. The correspondence branch uses the original author renderer and GEPA prompt from the public PersistBench Git object at commit `d2ded18be6d15ebb14008d081a44bd03c20670e4`. Supply a checkout of [the source repository](https://github.com/ivaxi0s/PersistBench) containing that commit and set `QAMC_PERSISTBENCH_REPO` to its absolute path. The program reads four pinned prompt/code blobs with Git. The extracted package includes the two QAMC prompt strings and requires no private research traces. After provisioning the tokenizer and the upstream repository, run the synthetic three-path check offline.
+
+```sh
+python3 -B exercise_anchor.py
+```
+
+For a real delivery, send one JSON line with `task` and `sources` to the same entry point. Each output carrying a request gives the stage, digest and exact model wire. Let your own model adapter execute it and respond with a JSON line carrying the same stage and digest, the status and the answer. A final line contains the result. The adapter owns credentials, dispatch and logging. The two earlier grounded implementations remain available in the companion for historical controls.
 
 ## Inspect performance, controls and the main figure
 
