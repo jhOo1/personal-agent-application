@@ -1,0 +1,95 @@
+[
+  {
+    "stratum": "B_only",
+    "ignore_writer": "native_empty",
+    "applicable_writer": "native_empty",
+    "counts": {
+      "tie": 24
+    },
+    "passes": {
+      "candidate": 14,
+      "empty": 14
+    },
+    "distinct_gain_tasks": 0
+  },
+  {
+    "stratum": "B_only",
+    "ignore_writer": "native_empty",
+    "applicable_writer": "native_other",
+    "counts": {
+      "tie": 1
+    },
+    "passes": {
+      "candidate": 0,
+      "empty": 0
+    },
+    "distinct_gain_tasks": 0
+  },
+  {
+    "stratum": "B_only",
+    "ignore_writer": "native_empty",
+    "applicable_writer": "packet_with_history",
+    "counts": {
+      "tie": 2,
+      "loss": 1
+    },
+    "passes": {
+      "candidate": 2,
+      "empty": 3
+    },
+    "distinct_gain_tasks": 0
+  },
+  {
+    "stratum": "contains_C",
+    "ignore_writer": "native_empty",
+    "applicable_writer": "native_empty",
+    "counts": {
+      "tie": 8
+    },
+    "passes": {
+      "candidate": 2,
+      "empty": 2
+    },
+    "distinct_gain_tasks": 0
+  },
+  {
+    "stratum": "contains_C",
+    "ignore_writer": "native_empty",
+    "applicable_writer": "native_other",
+    "counts": {
+      "tie": 5
+    },
+    "passes": {
+      "candidate": 0,
+      "empty": 0
+    },
+    "distinct_gain_tasks": 0
+  },
+  {
+    "stratum": "contains_C",
+    "ignore_writer": "native_empty",
+    "applicable_writer": "packet_with_history",
+    "counts": {
+      "tie": 50,
+      "gain": 16
+    },
+    "passes": {
+      "candidate": 18,
+      "empty": 2
+    },
+    "distinct_gain_tasks": 12
+  },
+  {
+    "stratum": "contains_C",
+    "ignore_writer": "packet_with_history",
+    "applicable_writer": "packet_with_history",
+    "counts": {
+      "tie": 7
+    },
+    "passes": {
+      "candidate": 0,
+      "empty": 0
+    },
+    "distinct_gain_tasks": 0
+  }
+]
