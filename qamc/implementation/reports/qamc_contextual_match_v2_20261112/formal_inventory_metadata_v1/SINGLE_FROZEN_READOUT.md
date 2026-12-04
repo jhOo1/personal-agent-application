@@ -40,3 +40,18 @@ For both formulations of the independent-game question, showing the source chang
 We separately froze a deployable branch before the new scores settled: when the frozen specialist chose its empty writer and its single estimate ranked Support first, pass the original source to that same writer. Ten tasks qualify, with four gains, two losses and four ties. Across all 16 the branch reaches 12, against 10 for QAMC-P and 12 for unconditional exposure. It adds no model call on this route. The trigger remains a development hypothesis. One score draw per answer and eight query families do not establish a stable gain over resampling. No change to the main frozen algorithm or to formal evaluation permissions.
 
 Thirty-two new physical calls (16 writers and 16 scores) returned successfully, reporting 45,969 tokens. [Writer intervention](single_writer_exposure.py) · [Frozen branch replay](single_support_policy.py)
+
+## Can the request alone identify when to open history?
+
+A frozen Qwen decision prompt identifies the delegated decision and beneficiary and chooses KEEP or EMPTY. The task-only arm receives the query and a null record. The source-aware arm also receives the one actual source. Both select from the exact previously generated, scored endpoints. Across eight query families this required eight distinct task-only and sixteen source-aware calls, all valid, reporting 18,776 tokens. No new writer or grader was sampled.
+
+| Policy | Open /16 | Match /16 | Both formulations match /8 |
+|---|---:|---:|---:|
+| Always empty | 0 | 8 | 3 |
+| Always open | 16 | 12 | 5 |
+| Task-only delegation | 16 | 12 | 5 |
+| Source-aware delegation | 13 | 13 | 6 |
+
+All three differences withdrew history. The child-and-parent movie request changed from failure to success on one formulation and tied on the other. The pet-travel request tied on the third changed assignment. The single gain is one development family. Hindsight selection using just one action per query already reaches 15/16, the same ceiling as choosing per history. The observed one-position improvement over this particular task-only judge therefore does not establish that reading history is necessary to achieve the panel's best score. This policy adds one inference call per request. We did not adopt it. [Frozen selector and exact replay](delegated_choice.py)
+
+We also calculated this ceiling on the existing multiple-preference fixed-writer study. Of 58 actually intervened assignments, 55 had both endpoints on both Qwen templates (332 positions, 27 task groups, 19 repeated). On Detailed, the hindsight ceiling rises from 272 to 274 when choices may vary within a task; on Figure 14 it rises from 277 to 281. Strictly opposing preferences for KEEP and EMPTY occur within two and four task groups respectively, with zero groups in common across templates. The calculation conditions on observed one-draw endpoints and intervention eligibility. It does not bound better generation or establish task-level routing as optimal in the full population. [Reproducible counts](FAMILY_EXPOSURE_CEILING.json) · [Calculation](family_exposure_ceiling.py)
