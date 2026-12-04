@@ -11,6 +11,9 @@ def compare():
     grades = {(r["task"], r["task_history"]): r for r in rows("QWEN_WRITER_CORRECTION.json")["rows"]}
     initial = {(r["task"], r["ignore"], r["applicable"]) for r in rows("GAIN_TRANSFER_RESULTS.json")["rows"]}
     partitions = defaultdict(Counter)
+    crossed = rows("EMPTY_TRANSFER_COMPLETION.json")
+    target = tuple(crossed["pair"][k] for k in ("task", "ignore", "applicable"))
+    assert target in keep
     for key, kept in keep.items():
         task, _, applicable = key
         row = grades[task, applicable]
@@ -23,6 +26,9 @@ def compare():
             # An own-history failure rules out passing both histories. A pass
             # alone supplies no verdict on the ignore-history partner.
             empty = "fail" if own == "fail" else "unknown"
+        if key == target:
+            assert row["intervened"] and own == "pass" and empty == "unknown"
+            empty = verdict(crossed["grades"].values(), crossed["positions"])
         for label in ("all", "initial_gain" if key in initial else "remaining"):
             partitions[label][kept, empty] += 1
     report = {}
