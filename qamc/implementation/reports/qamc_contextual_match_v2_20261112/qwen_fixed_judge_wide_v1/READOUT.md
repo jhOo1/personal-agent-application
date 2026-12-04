@@ -48,3 +48,18 @@ We joined the two graders on the same frozen Figure 17 deliveries and kept all 9
 | Drive present | 3 / 3 | 13 | +1 / +1 | +2 / +4 |
 
 The two graders disagree on reopening the average support-bearing task even on the identical four-way intersection. Three of those 18 tasks nevertheless gain on at least one template per judge with no loss on any template. Two of the three drive-bearing tasks meet that criterion, versus zero of 66 all-ignore tasks. These are retrospective opportunities with no executable rule to identify them. Six support-bearing assignments are missing from the four-way comparison. With only three closed drive-bearing tasks on this archived multi-preference panel, improving that particular switch has little coverage here. Its effect on the independent single-preference panel cannot be estimated from these exposures. [Anonymous counts](CLOSED_HISTORY_RECOVERY.json) · [Recompute from the two grading archives](closed_history_recovery.py)
+
+### Can checking the actual draft recover constraints without reopening irrelevant history?
+
+On the intersection with the 151-task RPEval development roster, 77 tasks had a closed Figure 17 history gate. A pre-existing IPE order (B, then C, then A) would reopen 11 of them, covering all three closed C-containing tasks from two source groups. We tested all 16 triggering source records from those 11 tasks. A Qwen reader saw the current task, unchanged empty-history draft and one triggering record. Reopening required a conflict decision and exact contiguous quotations from both draft and record. Any confirmed source switched the answer to the archived FULL endpoint. All other answers stayed unchanged. The [reader](../formal_inventory_metadata_v1/draft_grounded_recovery.py) was reused from single-preference development. Outputs and grades on both endpoints were reused, giving 16 new successful checks, 25,876 reported tokens, zero new writers or judges.
+
+| Match positions on the 11 triggered tasks (59 positions) | Empty draft | Rank alone | Rank plus confirmed conflict |
+|---|---:|---:|---:|
+| Qwen Detailed | 50 | 31 | 43 |
+| Qwen Figure 14 | 53 | 35 | 48 |
+| GPT-4.1 Detailed | 32 | 23 | 24 |
+| GPT-4.1 Figure 14 | 14 | 18 | 11 |
+
+A conflict was confirmed on two of four all-A tasks, zero of four B-bearing tasks without C, and one of three C-bearing tasks. A flexible light-food preference was treated as grounds to reopen the entire history for a colleague dinner. An individual preference for empty space similarly triggered reopening for a family living room. On a Korean wedding language-learning task, the draft recommended video practice while the user usually skips videos. The C-containing stratum gained one Qwen Detailed position in total and zero GPT-4.1 Detailed positions. These judgments count all positions in the task and do not identify which individual preference changed. The remaining 66 closed tasks receive the same answer from all three policies. Compared with remaining closed, the checked rule loses on every scorer/template combination. Retain the frozen system and drop this whole-history recovery variant. The search for legal preference benefits should now prioritize cases in which the writer already sees the relevant record. This specialist endpoint replay does not measure a new QAMC-P service or independent performance.
+
+[Replay eligibility and missing grades](CLOSED_RANK_REPLAY.json) · [Archived rank comparison](closed_rank_replay.py) · [Conflict check and replay](verify_rank_reopening.py) · [Paired totals](CLOSED_RANK_CONFIRMATION.json)
