@@ -54,6 +54,27 @@ def verify():
         if sum(row[field] for row in strata) != crossed["B_only"]["joint_passes_ignore_then_applicable"][key]:
             raise ValueError(f"Supporting-history visibility breakdown differs for {key}")
     print("Verified earlier grounded-system strata and all four supporting-history crossover cells", flush=True)
+    single = REPORTS / "formal_inventory_metadata_v1"
+    families = json.loads((single / "SINGLE_PAIRED_OUTCOMES.json").read_bytes())
+    assert len(families) == 8 and all(len(g) == 2 for g in families)
+    indexed = [(str(i*2+j), str(i), row) for i,g in enumerate(families) for j,row in enumerate(g)]
+    roster = {uid:group for uid,group,_ in indexed}
+    scores = {arm:{uid:row[arm.lower()] for uid,_,row in indexed} for arm in ("QAMC","RP")}
+    compare = run_path(str(single / "first_read_scoring.py"))["summarize"]
+    if compare(roster,scores) != json.loads((single / "FIRST_READ_DEV_CHECK.json").read_bytes()):
+        raise ValueError("Single-preference missing-result bounds differ")
+    common = [r for _,_,r in indexed if r["rp"] is not None and r["qamc"] is not None]
+    assert (len(common),sum(r["qamc"] for r in common),sum(r["rp"] for r in common)) == (13,8,11)
+    for label, expected in {"A":(4,1),"B":(2,4),"C":(2,7)}.items():
+        actual = tuple(sum(r[arm] for _,_,r in indexed if r["label"]==label) for arm in ("empty","keep"))
+        if actual != expected:
+            raise ValueError("Single-preference exposure outcomes differ")
+    for policy, expected in {"task_open":12,"record_open":13}.items():
+        assert sum(r["keep" if r[policy] else "empty"] for _,_,r in indexed) == expected
+    assert sum(max(sum(r[a] for r in group) for a in ("empty","keep")) for group in families)==15
+    ceiling = subprocess.check_output([sys.executable,"-B",str(single/"family_exposure_ceiling.py")])
+    assert json.loads(ceiling) == json.loads((single / "FAMILY_EXPOSURE_CEILING.json").read_bytes())
+    print("Single-preference transfer: QAMC-P 8/13, reconstructed RP 11/13; exposure 8 to 12 of 16", flush=True)
     phase = REPORTS / "b2_authorized_phase44_v1"
     result = json.loads((phase / "RESULTS.json").read_bytes())
     table = run_path(str(phase / "phase_table.py"))["render"](result)

@@ -12,6 +12,8 @@ For the earlier grounded system under its common RP comparison, 36 current tasks
 
 The default verifier also reconstructs the abstract's full 86-pair comparison from the forward and reverse grades. Its output shows each direction's pass, fail and unknown counts, the equal-source-weight missingness bounds and the direction counts across 26 sources. A pass requires the same answer to satisfy both histories on both grading templates. Endpoint multiplicities count task/history assignments, which may recur across pairs.
 
+The offline check also reconstructs the single-preference reversal on 13 paired assignments, missing-result bounds on all 16, the three intent-specific exposure effects, and the request-only and record-aware branch results. Eight anonymous groups preserve the explicit/implicit pairing. The multiple-preference within-task exposure ceilings are recomputed separately. These checks verify arithmetic on archived judgments; evaluating the underlying answers requires the private deliveries and scoring receipts.
+
 ## Exercise the generator
 
 Set up Python 3.12, install the tokenizer and populate its encoding cache before switching offline.
