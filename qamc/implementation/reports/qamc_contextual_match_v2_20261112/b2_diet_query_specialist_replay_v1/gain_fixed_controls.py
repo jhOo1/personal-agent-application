@@ -1,0 +1,56 @@
+"""Test pre-existing fixed-answer witnesses on the corrected fresh intervention gains."""
+from collections import Counter,defaultdict
+from pathlib import Path
+import json, os, sys
+here=Path(__file__).resolve().parent
+if not os.environ.get("QAMC_FIXED_GAIN_REPLAY"):
+    launcher=here.parent/"b2_fixed_answer_siblings_v1/run.sh"
+    marker='script="$1/compare.py"'
+    shell=launcher.read_text()
+    assert shell.count(marker)==1
+    os.environ["QAMC_FIXED_GAIN_REPLAY"]=str(Path(__file__).resolve())
+    os.execvp("bash",["bash","-c",shell.replace(marker,'script="$QAMC_FIXED_GAIN_REPLAY"'),str(launcher)])
+sys.path[:] = [p for p in sys.path if Path(p).resolve() != here]
+import completion as c
+inventory,(pairs,cards,answers,wires,marks,grade_jobs)=c.old.main(completion=c.capture)
+pin=c.READ(c.PIN)
+assert c.READ(c.REG)==c.registration(pin)
+assert all(pin[k]==inventory[k] for k in ("service","cohort","writers","policy"))
+for u,t,donor,h in pin['aliases']:
+    assert c.sha(grade_jobs[u,c.ARM,t])==h
+    path=c.old.stage_file(c.RUN,t,donor,c.ARM,h)
+    marks[u,c.ARM,t]=c.old.grade(path,cards[u],answers[u,c.ARM],t,pin['service'],cards)
+rows=c.READ(here/"QWEN_WRITER_CORRECTION.json")["rows"]
+families,inputs={},{}
+bound={}
+anon=defaultdict(list)
+for r in rows:
+    anon[r["task"],r["task_history"]].append(r)
+for u,card in sorted(cards.items()):
+    f=families.setdefault(c.sha(card["task"]),len(families)+1)
+    i=inputs.setdefault(c.sha([card["task"],card["sources"]]),len(inputs)+1)
+    r=anon[f,i].pop(0)
+    assert (r["positions"],r["stratum"])==(card["positions"],card["stratum"])
+    bound[u]=r
+def verdict(values, sizes):
+    if any(v is not None and v!=n for v,n in zip(values,sizes,strict=True)):
+        return "fail"
+    return "unknown" if None in values else "pass"
+output=[]
+for a,b in pairs:
+    if cards[b]["stratum"]!="contains_C":continue
+    sizes=[cards[u]["positions"] for u in (a,b) for _ in c.TRACKS]
+    def result(arm):
+        return verdict([v for u in (a,b) for v in bound[u]["scores"][arm]],sizes)
+    if result("KEEP")!="pass" or result("EMPTY")!="fail":continue
+    record=dict(task=bound[a]["task"],ignore=bound[a]["task_history"],applicable=bound[b]["task_history"],group=bound[b]["group"])
+    for name in ("CLOSED_E",c.ARM):
+        identical=(a,name) in answers and (b,name) in answers and answers[a,name]==answers[b,name] and wires[a,name]==wires[b,name]
+        values=[z[0] if (z:=marks.get((u,name,t))) else None for u in (a,b) for t in c.TRACKS]
+        record[name]=verdict(values,sizes) if identical else "unknown"
+        if name==c.ARM:assert record[name]==result("empty")
+    output.append(record)
+assert len(output)==15
+counts=Counter((r["CLOSED_E"],r[c.ARM]) for r in output)
+print(json.dumps(dict(pairs=sorted(output,key=lambda r:(r["task"],r["ignore"],r["applicable"])),
+                      counts={f"{a}/{b}":v for (a,b),v in sorted(counts.items())}),indent=2))
