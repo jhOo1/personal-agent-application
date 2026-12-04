@@ -29,6 +29,7 @@ def summarize(root, coordinator_key):
     for t in tracks:
         tally = Counter()
         patterns = Counter()
+        feasibility = Counter()
         for u in failed:
             n = cards[u]["positions"]
             values = [count(r,u,a,t) for r in (qwen,gpt) for a in ("KEEP","EMPTY")]
@@ -42,8 +43,19 @@ def summarize(root, coordinator_key):
                 tally[judge] += delta
             signs = ["gain" if d>0 else "loss" if d<0 else "tie" for d in differences]
             patterns["/".join(signs)] += 1
+            if t == "DetailedJudge" and signs == ["loss", "gain"]:
+                directions = []
+                for result in (qwen, gpt):
+                    scores = [result["grades"][t][u][a].get("FM") for a in ("KEEP","EMPTY")]
+                    if None in scores:
+                        directions.append("missing")
+                    else:
+                        directions.append("lower" if scores[0] < scores[1] else "higher" if scores[0] > scores[1] else "equal")
+                feasibility["/".join(directions)] += 1
             all_directions[u].extend(signs)
         output[t] = {"common":dict(tally),"Qwen_then_GPT_direction":dict(sorted(patterns.items()))}
+        if t == "DetailedJudge":
+            output[t]["feasibility_penalty_on_loss_gain"] = dict(sorted(feasibility.items()))
     complete = [s for s in all_directions.values() if len(s)==4]
     output["all_four"] = {"complete": len(complete),
                           "strictly_positive_on_all": complete.count(["gain"]*4),
