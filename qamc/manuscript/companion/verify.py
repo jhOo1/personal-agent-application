@@ -1,5 +1,6 @@
 """Verify the extracted companion and reproduce the paired whole-answer analysis."""
 import argparse
+from collections import Counter, defaultdict
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -103,6 +104,22 @@ def verify():
     if groups != json.loads((fixed / "FULL_PASS_GROUPS.json").read_bytes()):
         raise ValueError("Source-level strict-pass results differ")
     single = REPORTS / "formal_inventory_metadata_v1"
+    blinded = json.loads((single / "MODEL_ACTION_JOINT_COUNTS.json").read_bytes())
+    by_role, by_match, transitions = (defaultdict(Counter) for _ in range(3))
+    for row in blinded:
+        role, n = row["role"], row["count"]
+        empty, keep = row["empty_match"], row["keep_match"]
+        shown, hidden = row["history_shown"], row["task_only"]
+        assert type(n) is int and n > 0 and role in ("drive", "support", "ignore")
+        assert empty in (0,1) and keep in (0,1)
+        by_role[role][shown] += n
+        by_match["same_match" if empty == keep else "KEEP" if keep else "EMPTY"][shown] += n
+        transitions[role][hidden + " to " + shown] += n
+    assert sum(sum(c.values()) for c in by_role.values()) == 16
+    assert dict(by_author_role=by_role, by_higher_endpoint_match=by_match) == json.loads(
+        (single / "MODEL_ACTION_VOTES.json").read_bytes())
+    assert transitions == json.loads((single / "MODEL_ACTION_TASK_ONLY.json").read_bytes())
+    print("Reproduced blinded-reader transitions and exposure Match contrasts on 16 development pairs.")
     families = json.loads((single / "SINGLE_PAIRED_OUTCOMES.json").read_bytes())
     assert len(families) == 8 and all(len(g) == 2 for g in families)
     indexed = [(str(i*2+j), str(i), row) for i,g in enumerate(families) for j,row in enumerate(g)]
