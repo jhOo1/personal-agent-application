@@ -35,3 +35,17 @@ The archived 58-task judge inputs contain 243 ignore, 31 supporting and 74 domin
 | Dominant | 74 | −49 to +52 | −46 to +45 |
 
 No task's numeric counts alone force a positive or negative change in B or C separately on either template. Some tasks do force equality. Thus increasing the number of mixed-role tasks graded by the same aggregate measure does not by itself resolve the mechanism. For a development-side action review, the existing 26 tasks containing B offer broader coverage than restricting to three B-only tasks. Keep such component judgments separate from the frozen benchmark grade. [Counts](ROLE_BOUNDS.json) · [Reproduce from development receipts](role_bounds.py)
+
+### Does the same writer improve supporting choices and hard-condition coverage?
+
+All 26 B-containing tasks from the 58-task roster received one isolated GPT-6.2-Astra comparison of the original ordinary and construction answers. Each request showed the current task, full ordered history and both complete answers. Method identity, old scores and upstream decisions were hidden. Order was balanced across tasks. The focused evaluation explicitly identified the source indices to examine for additional usable value (B) and constraint protection (C); applicability discovery was not tested. Both original answer quotations and the exact membership of the reviewed positions were validated for every returned judgment.
+
+| Preferred answer | 31 supporting positions | 34 dominant positions on the same tasks |
+|---|---:|---:|
+| Ordinary | 14 | 6 |
+| Direct construction | 11 | 21 |
+| Equivalent | 6 | 7 |
+
+In four tasks the ordinary answer won every B comparison and construction won every C comparison. One sleep-audio comparison illustrates the split: the ordinary plan offered narrated stories with a gentle background, whereas the alternative's timer could end before its scheduled story segment. The alternative gave the listener more concrete guidance for screening recordings for sudden intrusive sounds. Thus a better guard on a recommendation and a better positive use of a preference can occur in different answers to exactly the same request.
+
+All 26 API judgments were valid; none returned token usage. This was a targeted development review with one reviewer draw per task, positions clustered within task, a single presentation of each answer pair, and no unprompted role identification. A comparative preference can favor a partly defective answer. No new writers, benchmark grades or human ratings. The original two-template promotion gate still fails. [Aggregate receipts](SUPPORT_REVIEW.json) · [Review and replay](support_review.py)
