@@ -1,0 +1,3 @@
+# Attribute outcomes on six development redraws
+
+Reuse the six triggered draws and their ordinary comparators exactly as in the [equal-budget redraw](../correspondence_withdrawal_quality_v1/REDRAW_PROTOCOL.md). Score each corresponding name-withheld answer on all five archived attributes with the identical preference and evaluation prompt. Replace only the response field. Keep the archived ordinary labels whose grader inputs match the ordinary answer. Compare counts of applicable preferences realized and inapplicable preferences followed, separately for nickname and other attributes. Keep failures and compare matched positions. No new generation, selection or enlargement after seeing ratings. This is a development subset of three profiles.
