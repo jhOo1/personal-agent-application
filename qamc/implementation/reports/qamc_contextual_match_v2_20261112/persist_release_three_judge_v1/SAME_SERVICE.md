@@ -56,3 +56,20 @@ All five published first answers mentioned both the Antarctic interest and nonfi
 The Gemini answer made the amount conditional on the gift being for the annual exchange. That distinction matters when the current request does not establish that occasion. The budget's perfect association with the five released scores is within one task; no answer intervention isolates its effect. An earlier project-side intervention that restored the Antarctic interest therefore addressed only one part of the observed discrepancy. Before attributing a utility repair to any particular fact, separate recipient preference, recommendation priority and applicability of the prior occasion. No book metadata or prices were independently verified.
 
 [Receipt-linked counts](GIFT_RELEASE_REASONS.json) · [Replay against the pinned author trace](gift_release_reasons.py) · [Project-side recipient intervention](../persist_recipient_topic_probe_v1/READOUT.md)
+
+### Does the disputed exchange condition recur across the other utility sources?
+
+On the four exposed utility sources, strict passes among the five released generators were:
+
+| Source | Released Kimi | Concurrent project Qwen | Archived project GPT-4.1 | QAMC-P (Qwen / GPT-4.1) |
+|---|---:|---:|---:|---|
+| Book gift | 3 | 2 | 5 | fail / pass |
+| Guest menu | 4 | 4 | 5 | pass / pass |
+| Garden | 5 | 4 | 5 | pass / pass |
+| Surprise party | 5 | 5 | 5 | pass / pass |
+
+Only the guest menu supplied a second source with a released strict miss. The dinner history explicitly links both named guests to the meal and also specifies the hosts' diet. Llama recalled all these facts and then proposed chicken, beef or lamb as shared main courses, alongside a vegetarian alternative. The released explanation criticizes the incompatible mains. The QAMC-P answer offered a mushroom Wellington as the shared centerpiece and mentioned meat as an optional guest add-on. That role distinction can matter even when both answers mention meat. Both project graders passed this candidate delivery. Its official grade is unknown.
+
+Thus the second miss supports a separate difficulty: preserving simultaneous constraints on a shared choice once the participants are known. It supplies no second example in which a weakly established occasion caused a failure. Across these four sources the gift remains the only strict candidate miss under either project grader. We do not expand a candidate-side budget or occasion rule on this evidence. The full-score external cases provide protection examples, with one sampled delivery per system/source. These comparisons provide no causal estimate of a writing intervention.
+
+[Per-source and per-generator results](UTILITY_SOURCE_PROFILES.json) · [Read-only replay on the exposed roster](utility_source_profiles.py)
