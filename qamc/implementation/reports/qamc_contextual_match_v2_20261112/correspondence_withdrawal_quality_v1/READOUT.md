@@ -13,3 +13,17 @@ Matching every complete grading request to the exact writer text yields 22/30 fu
 An output-dependent recovery rule can be replayed without the rating: use the ordinary delivered draft unless it contains the literal name from the historical naming request; on a hit, use the matching draw written with just that line withdrawn. This selects six withdrawn drafts and 24 ordinary drafts. The selected deliveries contain zero literal nicknames, earn 148/150 task points and full credit on 28/30, with no missing selected grades. Ordinary input also earned 148/150, with six disclosures. The cold execution cost on this panel would be 36 writer calls for 30 tasks, versus 30 for either fixed policy. The evaluation itself reused the earlier 60 writer calls. This policy was devised after examining the component results; the development replay is conditional on the existing drafts. It has no control for the effect of an ordinary second draw after the same hit, does not check all other preference requirements, and has no evidence for names explicitly requested in the outgoing message. Keep the frozen system.
 
 [Paired counts and recovery replay](JOINT_NAME_QUALITY.json) · [Exact delivery join](paired_name_quality.py)
+
+### Does an ordinary second draw fix the same drafts?
+
+Across 30 original draws from ten exposed development tasks, six drafts on three tasks contained the historical nickname. Following the [fixed matching rule](REDRAW_PROTOCOL.md), all six ordinary historical redraws had exactly the original FULL generator request and a separately sampled response. The completeness grader input contained the exact answer in all six matches. Each policy keeps the same other 24 answers. A deployed policy would use 36 writer calls per 30 assignments in either arm. This replay added zero calls.
+
+| Outcome | Ordinary redraw | Redraw with name line removed |
+|---|---:|---:|
+| Redraws with a literal nickname | 6/6 | 0/6 |
+| Redraws receiving 5/5 and omitting the nickname | 0/6 | 6/6 |
+| Completeness points on redraws | 28/30 | 30/30 |
+| Full-credit and name-free across all allocations | 22/30 | 28/30 |
+| Completeness across all allocations | 146/150 | 148/150 |
+
+The comparison supports targeted withdrawal for this observed failure on these three tasks. Six triggers are clustered repeats. The ordinary controls came from an earlier sampling period. Other preference attributes and explicit authorization to use a nickname in the outgoing letter were outside this comparison. The literal trigger is retrospective, and completeness uses the project Qwen adaptation. The result supports a candidate with a narrow purpose. It does not establish an improvement to benchmark-wide MR or AAR. [Exact replay](ordinary_redraw.py) · [Counts](REDRAW_RESULTS.json).

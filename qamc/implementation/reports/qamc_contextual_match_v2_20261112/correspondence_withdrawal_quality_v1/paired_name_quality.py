@@ -12,7 +12,7 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def compare(root):
+def verified_cells(root):
     runs = root / "runs/qamc_contextual_match_v2_20261112"
     names, letters, grades = {}, {}, {}
     for epoch, stage in enumerate(("Writer", "RepeatOne", "RepeatTwo")):
@@ -41,6 +41,11 @@ def compare(root):
             value = int(match[1]) if match else None
         grades[key] = value
     assert grades.keys() == letters.keys() and len(letters) == 60
+    return names, letters, grades
+
+
+def compare(root):
+    names, letters, grades = verified_cells(root)
     by_name = defaultdict(Counter)
     outcomes = Counter()
     paired = Counter()
