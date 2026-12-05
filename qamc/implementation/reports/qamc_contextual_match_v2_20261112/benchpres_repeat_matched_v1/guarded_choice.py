@@ -23,7 +23,7 @@ def analyze():
         for method,tag,study in ((run.GATE,"gate","recipient_letter_selection_v1"),
                                  (run.PAPER,"selectivity","selectivity_letter_selection_v1")):
             pool = sorted((r for r in six if r["method"] == method and r["answer"]),key=lambda r:r["draw"])
-            old = new = pool[0] if pool else None
+            old = new = literal = pool[0] if pool else None
             needs_model = False
             if len(pool) > 1:
                 directory = run.RUN.with_name(study if common else "ordinary_remaining_letters_v1")
@@ -38,11 +38,15 @@ def analyze():
                     old = display[rating["choice"]-1]
                 drafts = [r["answer"] for r in pool]
                 outputs = [apply(data["writing_instructions"],drafts,i) for i in range(len(drafts))]
+                literal = pool[outputs[0]]
                 new = pool[outputs[pool.index(old)]]
                 needs_model = len({drafts[i] for i in outputs})>1
             for cohort in (["all","common"] if common else ["all"]):
                 t=totals[tag+"_"+cohort]
                 before,after = [verdict(r, False) if r else "no_delivery" for r in (old,new)]
+                base = verdict(literal, False) if literal else "no_delivery"
+                t["gain_vs_literal"] += base=="0" and after=="1"
+                t["loss_vs_literal"] += base=="1" and after=="0"
                 t["joint_"+after]+=1
                 t["confirmed_gain"] += before=="0" and after=="1"
                 t["confirmed_loss"] += before=="1" and after=="0"
