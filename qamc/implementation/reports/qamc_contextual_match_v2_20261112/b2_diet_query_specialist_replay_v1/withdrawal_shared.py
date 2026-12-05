@@ -5,7 +5,7 @@ import json
 from all_pair_transfer import analyze, rows, verdict
 
 
-def compare():
+def compare(pair_outcomes=None):
     keep = {}
     analyze(keep)
     grades = {(r["task"], r["task_history"]): r for r in rows("QWEN_WRITER_CORRECTION.json")["rows"]}
@@ -29,6 +29,8 @@ def compare():
         if key == target:
             assert row["intervened"] and own == "pass" and empty == "unknown"
             empty = verdict(crossed["grades"].values(), crossed["positions"])
+        if pair_outcomes is not None:
+            pair_outcomes[key] = (kept, empty)
         for label in ("all", "initial_gain" if key in initial else "remaining"):
             partitions[label][kept, empty] += 1
     report = {}
