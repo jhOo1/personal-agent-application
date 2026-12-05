@@ -15,3 +15,11 @@ The 15 enrolled pairs reuse 12 applicable-history assignments across ten source 
 Seven of ten source groups have a first-draw witness. On both draws five groups have at least one witness, while four groups have a witness for every enrolled pair. The mixed group contains two applicable assignments for the same ignore partner; only one repeats. These are different ways to count the same selected gains. Neither the pair count nor the group count estimates prevalence across the benchmark.
 
 [First-draw assignments and partners](GAIN_TRANSFER_RESULTS.json) · [Second-draw scores in identical row order](REPEAT_TRANSFER_RESULTS.json) · [Row construction](repeat_transfer.py)
+
+### How much of the repeat can be explained by copying or by a prose use instruction?
+
+All twelve enrolled applicable assignments produced a different delivered text on the second KEEP draw and a different text on the second EMPTY draw. We checked the actual requests against their stored digests and aligned the original deliveries by service and exact request. Within each repeat comparison the model settings, system message, current task and task-only plan matched. The KEEP packet supplied selected original history and structured use data; EMPTY cleared both. Seven KEEP packets also supplied free-text expression guidance, while five had none.
+
+On the repeat, four of the seven assignments with an expression note passed for their own history and every enrolled partner. Two of the five assignments without an expression note also passed that test. These two observations rule out an explanation requiring free-text expression guidance for every repeated witness. Other structured signals, including the open gate, source IDs and preference ranks, still changed alongside the history. The note was endogenous to each task; the 4/7 and 2/5 rates do not estimate its effect. Two draws per enrolled condition cannot estimate the relative probability of success precisely. The enrollment itself was conditional on first-draw gains.
+
+[Counts](REPEAT_PACKET_COMPONENTS.json) · [Read-only reproduction using restored development receipts](repeat_packet_components.py)
