@@ -33,20 +33,21 @@ def prepare():
     assert len(roster)==58 and set(roster)==set(enrolled)
     return enrolled
 
-def run():
+def run(study="feasible_fallback_writer_v1", wires=None):
     sys.path[:] = [p for p in sys.path if Path(p).resolve()!=HERE]
     from wide_inventory import CORE, CROSS, RANK
     from qamc.common import sha
     from qamc.transport_helpers import read_reference
-    wires = json.loads(subprocess.check_output([sys.executable,str(HERE/"trial.py"),"prepare"]))
+    if wires is None:
+        wires = json.loads(subprocess.check_output([sys.executable,str(HERE/"trial.py"),"prepare"]))
     archive = json.loads((ROOT/"figure17_memgate_wide_v1/private/FROZEN.json").read_bytes())
     assert read_reference()[1]==archive["service"]
-    directory = ROOT/"feasible_fallback_writer_v1"
+    directory = ROOT/study
     private = directory/"private"
     private.mkdir(parents=True,exist_ok=True,mode=0o700)
     jobs = {(u,a):w for u,arms in wires.items() for a,w in arms.items()}
     assert all(w["model"]=="qwen3.8-flash" for w in jobs.values())
-    pin = dict(service=archive["service"],study="FEASIBLE_FALLBACK_WRITER_V1",
+    pin = dict(service=archive["service"],study=study.upper(),
                limits={t:len(jobs) for t in ("Writer",*TRACK_NAMES)},
                digests=sorted([u,a,sha(w)] for (u,a),w in jobs.items()))
     probe=RANK["PROBE"]
