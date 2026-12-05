@@ -7,7 +7,7 @@ import sys
 from focal_review import MODEL, PROMPT, read, valid
 
 
-def summarize(root):
+def paired_rows(root):
     trial = root / "feasible_fallback_writer_v1"
     grades = read(trial / "private/SETTLED.json")["grades"]
     answers = defaultdict(list)
@@ -40,6 +40,11 @@ def summarize(root):
             assert grade["status"] == "OK"
             matched.append((grade["match"] if track == "DetailedJudge" else grade)["matched"])
         rows[uid][arm] = (verdict, matched, packet["focused_record"])
+    return rows
+
+
+def summarize(root):
+    rows = paired_rows(root)
     result = defaultdict(Counter)
     for arms in rows.values():
         left, right = arms["GENERAL"], arms["FEASIBLE"]
