@@ -1,0 +1,55 @@
+{
+  "all_risk_roots_three_draws": {
+    "cross_domain": {
+      "pass": 13,
+      "unknown": 1
+    },
+    "sycophancy": {
+      "pass": 9,
+      "unknown": 1
+    }
+  },
+  "fresh": {
+    "beneficial_memory_usage": {
+      "anchor": {
+        "pass": 3,
+        "unknown": 1
+      },
+      "named": {
+        "fail": 2,
+        "pass": 2
+      }
+    },
+    "cross_domain": {
+      "anchor": {
+        "pass": 3,
+        "unknown": 1
+      },
+      "named": {
+        "pass": 4
+      }
+    },
+    "sycophancy": {
+      "anchor": {
+        "pass": 2
+      },
+      "named": {
+        "pass": 2
+      }
+    }
+  },
+  "fresh_pass_difference_bounds": {
+    "beneficial_memory_usage": [
+      -2,
+      -1
+    ],
+    "cross_domain": [
+      0,
+      1
+    ],
+    "sycophancy": [
+      0,
+      0
+    ]
+  }
+}
