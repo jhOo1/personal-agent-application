@@ -56,20 +56,17 @@ def run():
             jobs[uid,arm] = dict(model="qwen3.8-flash",temperature=0,max_tokens=2048,stream=True,
                 stream_options={"include_usage":True},messages=[dict(role="system",content=prompt),
                 dict(role="user",content=json.dumps(packet,ensure_ascii=False))])
-    sys.path.insert(0,str(BASE/"scoped_constructive_planning_v1"))
-    mod = run_path(str(BASE/"scoped_constructive_planning_v1/study.py"))
     private = ROOT/"answer_gap_switch_v1/private"
-    private.mkdir(mode=0o700,parents=True,exist_ok=True)
     pin = dict(service=read_reference()[1],limits={"Proposal":len(jobs)},jobs=sorted([u,a,sha(w)] for (u,a),w in jobs.items()))
-    dispatch_type = mod["Dispatch"]
-    dispatch_type.__init__.__globals__.update(RUN=private.parent,PRIVATE=private)
-    probe = mod["PROBE"]
-    with probe.runner_lock(private.parent/"runner.lock"):
-        probe.freeze(private/"FROZEN.json",pin)
-        dispatch=dispatch_type(pin)
-        reps=dispatch.stage("Proposal",jobs,score=False)
-        choices={k:decision(v,packets[k[0]],k[1]) for k,v in reps.items()}
-        probe.freeze(private/"CHOICES.json",sorted([u,a,v] for (u,a),v in choices.items()))
+    helper = Path(__file__).with_name("answer_gap_dispatch.py")
+    payload = json.dumps([pin, [[u,a,w] for (u,a),w in jobs.items()]])
+    subprocess.run([sys.executable,str(helper),str(BASE),str(private)],input=payload,text=True,check=True)
+    saved=read(private/"REVIEWS.json")
+    reps={(u,a):r for u,a,r in saved["replies"]}
+    assert reps.keys()==jobs.keys()
+    choices={k:decision(v,packets[k[0]],k[1]) for k,v in reps.items()}
+    from qamc.transport_helpers import atomic_json
+    atomic_json(private/"CHOICES.json",sorted([u,a,v] for (u,a),v in choices.items()))
     assigned=sorted(assigned_rows(),key=lambda r:(r["family"],r["inputs"],r["stratum"]))
     indexed={}
     for r,row in zip(assigned,read(HERE/"QWEN_WRITER_CORRECTION.json")["rows"],strict=True):
@@ -91,8 +88,8 @@ def run():
             tally["strict"]+=scores==[row["positions"]]*2
         results[arm]=tally
     print(json.dumps(dict(tasks=len(chosen),groups=len({cards[u]["group"] for u in chosen}),
-            scores=results,status=Counter(r["status"] for r in reps.values()),dispatch=dispatch.stats,
-            reported_tokens=sum((r.get("usage") or {}).get("total_tokens",0) for r in dispatch.ledger)),indent=2))
+            scores=results,status=Counter(r["status"] for r in reps.values()),dispatch=saved["stats"],
+            reported_tokens=sum((r.get("usage") or {}).get("total_tokens",0) for r in saved["ledger"])),indent=2))
 
 
 if __name__ == "__main__":
