@@ -60,6 +60,10 @@ The source-separated stage check includes its anonymous field aggregates, masked
 
 The default verifier also reproduces the joint pass counts for QAMC, the fixed Figure 17 answer and reconstructed RP from anonymous source-group totals and checks the frozen missing-grade allocation.
 
+### How the independent result depends on the mix of tasks
+
+The default check prints a post hoc sensitivity calculation for the 88 single-preference assignments. Give each source group equal weight within its role. Keep the enrolled Support:Drive ratio (10:16 groups) and vary the fraction of total weight on Ignore. For each endpoint of the missing-grade bounds, the overall difference is the weighted average of the Ignore and applicable-history differences. Solving for a zero difference gives an Ignore share from 323/895 (36.1%) to 21/47 (44.7%). Below the lower crossing RP leads for every missing-grade completion; above the upper crossing QAMC-P leads for every completion. At the observed 17/43 (39.5%), either ordering is possible. This describes a reweighting of the observed groups with their measured outcomes held fixed. It estimates neither deployment prevalence nor sampling uncertainty. The registered estimate retains its original weights.
+
 ### Correspondence outcomes beyond typography
 
 Run `python3 qamc/implementation/reports/qamc_contextual_match_v2_20261112/b2_diet_query_specialist_replay_v1/letter_pass_differences.py` from the extracted archive. It lists which criteria each losing letter missed on discordant pairs, using the included anonymous attribute and completeness grades. The 30-letter single-draw development roster and the 30 draws in the earlier typical-task comparison have different tasks and configurations.

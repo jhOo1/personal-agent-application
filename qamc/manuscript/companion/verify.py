@@ -1,6 +1,7 @@
 """Verify the extracted companion and reproduce the paired whole-answer analysis."""
 import argparse
 from collections import Counter, defaultdict
+from fractions import Fraction
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -249,6 +250,21 @@ def verify():
     if actual_ranges != json.loads((single / "STRATUM_ROBUSTNESS.json").read_bytes()):
         raise ValueError("Independent single-group omission ranges differ")
     print("Independent first read: 88 tasks, 43 groups; paired outcomes and all group bounds reproduced")
+    # Vary only the weight of Ignore groups; retain the enrolled Support:Drive mix.
+    roles = ["A", "B", "C"]
+    counts = [actual_ranges[r]["groups"] for r in roles]
+    if sum(counts) != group_number:
+        raise ValueError("Preference strata must partition the enrolled groups")
+    crossings = []
+    for side in (0, 1):
+        ignore, support, drive = [Fraction(actual_ranges[r]["group_equal_bounds"][side])
+                                  for r in roles]
+        applicable = (counts[1] * support + counts[2] * drive) / sum(counts[1:])
+        crossings.append(-applicable / (ignore - applicable))
+    if sorted(crossings) != [Fraction(323, 895), Fraction(21, 47)]:
+        raise ValueError("Independent case-mix sensitivity differs")
+    print(f"Group-weighted crossover: {min(crossings)} to {max(crossings)} Ignore weight;"
+          f" observed {counts[0]}/{group_number}, Support:Drive {counts[1]}:{counts[2]}")
     phase = REPORTS / "b2_authorized_phase44_v1"
     result = json.loads((phase / "RESULTS.json").read_bytes())
     table = run_path(str(phase / "phase_table.py"))["render"](result)
