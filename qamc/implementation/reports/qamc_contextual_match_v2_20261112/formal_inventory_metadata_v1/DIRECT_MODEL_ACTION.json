@@ -1,0 +1,50 @@
+{
+  "allocated": {
+    "A": 4,
+    "B": 4,
+    "C": 8
+  },
+  "benchmark_grade_direction / action_preference": {
+    "A GPT-4.1": {
+      "QAMC-P / RP": 2,
+      "tie / RP": 1
+    },
+    "A Qwen": {
+      "QAMC-P / RP": 2,
+      "tie / RP": 1
+    },
+    "B GPT-4.1": {
+      "tie / RP": 4
+    },
+    "B Qwen": {
+      "RP / RP": 2,
+      "missing / RP": 1,
+      "tie / RP": 1
+    },
+    "C GPT-4.1": {
+      "RP / RP": 3,
+      "tie / QAMC-P": 1,
+      "tie / RP": 2,
+      "tie / equivalent": 1
+    },
+    "C Qwen": {
+      "RP / RP": 3,
+      "tie / QAMC-P": 1,
+      "tie / RP": 2,
+      "tie / equivalent": 1
+    }
+  },
+  "reviewed": {
+    "A": {
+      "RP": 3
+    },
+    "B": {
+      "RP": 4
+    },
+    "C": {
+      "QAMC-P": 1,
+      "RP": 5,
+      "equivalent": 1
+    }
+  }
+}
