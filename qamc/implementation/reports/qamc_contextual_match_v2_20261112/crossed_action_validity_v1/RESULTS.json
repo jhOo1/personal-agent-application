@@ -1,0 +1,77 @@
+{
+  "assigned": 24,
+  "bounds": {
+    "allowed_minus_violating_other": [
+      0,
+      1
+    ],
+    "allowed_minus_violating_restrictive": [
+      9,
+      9
+    ],
+    "allowed_shared": [
+      6,
+      7
+    ],
+    "original_shared": [
+      5,
+      6
+    ],
+    "primary": [
+      4,
+      4
+    ],
+    "selective_difference": [
+      8,
+      9
+    ],
+    "violating_shared": [
+      0,
+      0
+    ]
+  },
+  "costs": {
+    "grades": {
+      "calls": 60,
+      "missing_usage": 60,
+      "reported_tokens": 0,
+      "statuses": {
+        "missing": 1,
+        "valid": 59
+      }
+    },
+    "proposal": {
+      "calls": 24,
+      "missing_usage": 24,
+      "reported_tokens": 0,
+      "statuses": {
+        "valid": 24
+      }
+    },
+    "verification": {
+      "calls": 23,
+      "missing_usage": 23,
+      "reported_tokens": 0,
+      "statuses": {
+        "valid": 23
+      }
+    }
+  },
+  "counts": {
+    "no_action": 1,
+    "verification_rejected_or_missing": 8,
+    "verified": 15
+  },
+  "patterns": {
+    "fail/fail/fail/fail/fail/fail": 4,
+    "fail/fail/pass/fail/fail/fail": 1,
+    "fail/pass/fail/pass/fail/pass": 1,
+    "fail/pass/pass/pass/fail/pass": 1,
+    "missing/pass/fail/pass/fail/pass": 1,
+    "pass/fail/pass/fail/fail/pass": 1,
+    "pass/fail/pass/missing/fail/fail": 1,
+    "pass/pass/pass/pass/fail/fail": 1,
+    "pass/pass/pass/pass/fail/pass": 4
+  },
+  "primary": 4
+}
