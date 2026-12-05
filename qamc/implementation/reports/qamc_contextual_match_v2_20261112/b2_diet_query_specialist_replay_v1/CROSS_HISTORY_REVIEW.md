@@ -135,3 +135,16 @@ Before any primary verdict was received, we added descriptive contrasts to the e
 ### Can the fixed-writer experiment explain the human judgments?
 
 For the 14 frozen Support review families, eight source groups occur in the 58-task fixed-writer intervention. Only two of the actual supporting assignments occur there. Each has both intervention deliveries, but neither reviewed RP answer equals the corresponding KEEP delivery and neither reviewed query-only answer equals the corresponding EMPTY delivery. This check uses the archived delivered strings and the coordinator key before human returns. No human verdict can therefore be paired with an existing same-text fixed-writer contrast from that experiment. Report the two studies separately: the review can establish how these delivered recommendations fare under the two histories, and the intervention can estimate the effect of its particular packet with a fixed writer on its enrolled roster. A shared task or source group alone does not bridge the two. [Aggregate overlap](SUPPORT_REVIEW_FIXED_OVERLAP.json) · [Development receipt check](support_review_fixed_overlap.py).
+
+### Which archived action did the deployed system select?
+
+Exact upstream receipt replay reproduced the final writer request on both histories of each of the 24 development families. On all 24 driving-history inputs the deployed terminal request matched the corresponding fixed-writer KEEP request by hash. This is an enrollment condition: the original writer intervention required a nonempty visible packet. On the 24 paired ignore histories the deployed system sent an empty native request on 22 and a nonempty compact request on two. Since the Astra crossing reused the *driving-side* text under the second history, its 7 versus 2 joint passes cannot measure dynamic routing against always KEEP on both original inputs. An unchanged route can still yield different text when it receives a different history.
+
+The stored project Qwen grades compare complete deployed systems separately on each side. Each row uses the same jointly graded tasks for all four methods and both templates. Each entry gives Detailed / Figure 14 matched positions.
+
+| Side | Common tasks / positions | Frozen QAMC-P | Query-only writer | Reconstructed RP | MemAdapter |
+|---|---:|---:|---:|---:|---:|
+| Driving history present | 23/24, 144 | 115 / 115 | 102 / 107 | 104 / 103 | 64 / 87 |
+| All-ignore partner | 23/24, 104 | 100 / 94 | 101 / 94 | 67 / 61 | 26 / 33 |
+
+These totals describe all preference positions in this selected development slice, including ignored positions within driving-history tasks. They compare archived whole systems with different writing contracts and sampled outputs. The near-equality to the query-only writer on the ignore side and its lower score on the driving side support a system-level contrast on these inputs. The enrollment precludes measuring missed admissions among the driving histories. The frozen 88-assignment single-preference result provides a separate test of that weakness. No new writer or grader call. [Replay](drive_review_policy_replay.py) · [Counts](DRIVE_REVIEW_POLICY.json).
