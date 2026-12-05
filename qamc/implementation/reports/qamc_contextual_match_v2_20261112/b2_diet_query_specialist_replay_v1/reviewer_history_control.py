@@ -44,6 +44,7 @@ def run(root, prepared, dispatch):
     roles=chosen_roles(root,read(prepared))
     counts=defaultdict(Counter)
     transitions=defaultdict(Counter)
+    common=defaultdict(Counter)
     for uid,(_,role) in roles.items():
         stable={}
         for condition in ("original","repeat","masked"):
@@ -55,12 +56,16 @@ def run(root, prepared, dispatch):
             stable[condition]="missing" if "missing" in votes else votes[0] if votes[0]==votes[1] else "unresolved"
             for subset in ("all",role):
                 counts[subset+"_"+condition][stable[condition]]+=1
+        if all(v in ("LOCAL","EMPTY") for v in stable.values()):
+            pattern="/".join(stable[c] for c in ("original","repeat","masked"))
+            for subset in ("all",role):
+                common[subset][pattern]+=1
         for left,right in (("original","repeat"),("repeat","masked"),("original","masked")):
             for subset in ("all",role):
                 transitions[subset+"_"+left+"_to_"+right][stable[left]+"/"+stable[right]]+=1
     return dict(assigned=len(roles),physical=len(jobs),new_valid=sum(v!="missing" for v in new_votes.values()),
                 missing_usage=sum(not read(dest/k/"receipt.json").get("usage") for k in jobs),
-                stable=counts,transitions=transitions)
+                stable=counts,transitions=transitions,descriptive_common_three=common)
 
 
 if __name__=="__main__":
