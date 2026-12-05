@@ -110,3 +110,18 @@ Both arms had three complete scores on 32 of the 48 allocated tasks. Ten letters
 Removing nickname and bold preferences from the joint criterion while retaining every other preference and full completeness yields 12/32 versus 7/32 all-three passes. Its full-roster net bounds are **−5 to +11**. Thus the repeatable advantage has evidence for the full delivery criterion; its extension beyond those two readily observable preference types remains unresolved. [Counts and bounds](CONSISTENT_LETTERS.json) · [Replay](consistent_letters.py)
 
 **Would completing grades on surviving letters resolve the residual comparison?** We reconstructed each available attribute and completeness field from its original grading receipt across all 288 assigned answers. Partial grades establish two further failing draws in each arm. Omitting nickname and bold positions also establishes one previously unresolved Selectivity pass. None changes the all-task difference bounds above. For the residual comparison, just three surviving Gate draws and one surviving Selectivity draw have unresolved outcomes in tasks without an already observed failure. Even the most favorable grading of every surviving answer could lift the lower bound only to −2; the most unfavorable could lower the upper bound only to +9. These extrema arise under different hypothetical grades. Missing writer deliveries would still leave the residual comparison inconclusive. Further grading of these same texts cannot establish the direction on all 48 tasks under the existing criterion. [Receipt replay and attainable bounds](PARTIAL_LETTER_BOUNDS.json) · [Calculation](partial_letter_bounds.py)
+
+### Does consistently delivering a complete letter depend on one profile?
+
+We regrouped the 48 originally assigned letters by the ten frozen profiles. A letter succeeds for a method only if it meets the joint delivery criterion on **each** of its three draws. We preserved unscored draws as unknown and varied their pass/fail states in the least and most favorable directions for Gate. These are identification bounds under missingness, not statistical confidence intervals.
+
+| Gate minus Selectivity | Full joint criterion | Excluding nickname and bold positions |
+|---|---:|---:|
+| Net consistently successful letters, 48 assigned | +4 to +19 | −5 to +11 |
+| Rate difference with equal weight per profile | +8.0 to +38.5 points | −10.0 to +22.5 points |
+| Profile omissions that retain a positive lower bound | 10/10 | 0/10 |
+| Smallest lower bound after omitting one profile | +2 letters | −6 letters |
+
+Five individual profiles have strictly positive lower bounds on the full criterion. Robustness to removing one profile therefore supports an aggregate result without implying an advantage in every profile. Removing both attributes changes the endpoint: it still requires all remaining preferences to be handled correctly and full completeness on each draw. The reduced result leaves the direction open. This comparison uses archived strong correspondence requests and the project Qwen grading adaptation on previously exposed profiles; it does not establish official scoring or new-profile transfer.
+
+[Anonymous profile bounds](CONSISTENT_PROFILES.json) · [Recompute from frozen draw outcomes](consistent_profiles.py)
