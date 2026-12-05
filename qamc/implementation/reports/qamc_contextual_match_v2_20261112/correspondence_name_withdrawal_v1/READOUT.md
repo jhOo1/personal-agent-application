@@ -1,0 +1,7 @@
+# Same-writer exposure and nickname disclosure
+
+With the preferred-name sentence present, 6 of 30 complete drafts contained the exact nickname. With just that sentence removed, 0 of 30 did. Three of the ten profiles had fewer occurrences and seven tied. The predeclared behavioral criterion is met. The comparison tests one original task per profile, three draws per arm, a fixed author Selectivity writer, and no changes to the rest of the delivered input. All draws are conditional on ten previously exposed tasks. The estimated difference in literal occurrence on this panel is 20 percentage points. Three draws from one task do not provide three independent sources.
+
+The initial dispatch coalesced repeated inputs into 20 physical calls. We recovered each first receipt and ran two further 20-call epochs; there are 60 verified physical receipts, all OK, 290,423 reported tokens and no missing usage. The two arms used the same epoch schedule. No grading calls were issued. This intervention supports a contribution of physical withdrawal to literal nickname suppression. It gives no estimate of the effect on completeness, other applicable preferences, or the full method difference, and does not evaluate whether a selector should withdraw a name when the current task requires it.
+
+[Predeclared protocol and execution amendment](PROTOCOL.md) · [Anonymous paired profile counts](RESULTS.json) · [Summary replay](summary.py)
