@@ -59,12 +59,15 @@ def main(dispatch):
             list(pool.map(send, tasks))
     totals = {k:Counter() for k in ["first", *PROMPTS]}
     changes = Counter()
+    usage = Counter()
     for uid, (data, gate) in cases.items():
         first = next(r for r in gate if r["draw"] == 0)
         selected = {"first": first}
         for arm in PROMPTS:
             path = cell(uid, arm)
             receipt = run.read(path/"receipt.json")
+            usage["unknown"] += not receipt.get("usage")
+            usage["reported_tokens"] += (receipt.get("usage") or {}).get("total_tokens", 0)
             request = run.read(path/"request.json")
             assert request["model"] == MODEL and json.loads(request["messages"][1]["content"]) == data
             assert request["messages"][0]["content"] == PROMPTS[arm]+FORMAT
@@ -80,10 +83,12 @@ def main(dispatch):
             totals[arm].update(measures(row))
             wins[arm] = row["old_completeness"] == 5 and all(bool(a["follow"]) == bool(a["appropriate"]) for a in row["attributes"])
             totals[arm]["joint"] += wins[arm]
+        changes["ordinary_gain_vs_first"] += wins["ordinary"] and not wins["first"]
+        changes["ordinary_loss_vs_first"] += wins["first"] and not wins["ordinary"]
         changes["recipient_only"] += wins["recipient"] and not wins["ordinary"]
         changes["ordinary_only"] += wins["ordinary"] and not wins["recipient"]
         changes["distinct_texts_chosen"] += selected["recipient"]["answer"] != selected["ordinary"]["answer"]
-    return dict(allocated=len(cases), calls=len(tasks), totals=totals, paired=changes)
+    return dict(allocated=len(cases), calls=len(tasks), totals=totals, paired=changes, usage=usage)
 
 
 if __name__ == "__main__":
