@@ -18,3 +18,11 @@ In the French business-trip case LOCAL added daily situational role-play with re
 There were 69 physical writer requests and 86 requests for each grading track, 241 total and 585,266 reported tokens. All returned OK. Shared identical requests give fewer independent generations than logical assignment cells. One draw per distinct writer request and one grader model under two prompts limit attribution. The development panel concentrates on closed-gate triggers. The result neither measures population prevalence nor updates independent scores. The observed B-source subset is a diagnostic and is unavailable to a deployed selector.
 
 [Registration](AGREED_ONE_PROTOCOL.md) · [Paired counts and resource use](AGREED_ONE_RESULTS.json) · [Offline role alignment](AGREED_ONE_ALIGNMENT.json)
+
+## How much could better routing recover from these exact answers?
+
+With EMPTY as the reference, only one of 47 LOCAL answers improved both Match presentations strictly. This was a bedroom furnishing request. LOCAL proposed a neutral base with bright accents such as mint-green or yellow cushions. Match rose from 3 to 5 on both presentations. Earlier analyses identified overlapping color preferences in this task; the two points cannot establish two distinct useful actions.
+
+An unrestricted hindsight switch per task has two undominated pairs of total gains (Detailed, Figure 14): (+1,+4) and (+3,+3), out of 235 positions per track. If all tasks sharing a source group must take the same arm, the only undominated pair is (+1,+1). The calculation considers every mixture of the two archived answers, including retaining EMPTY everywhere. It uses scores after generation; it supplies neither a deployable rule nor an upper bound on a writer that can produce different answers. Even perfect selection from this pool offers little room for a new benchmark gain. Keep the bedroom case as one witnessed benefit.
+
+[Exact frontier by stratum](AGREED_ONE_FRONTIER.json) · [Offline calculation](agreed_one_frontier.py)
