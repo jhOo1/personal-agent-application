@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
+from itertools import product
 from hashlib import sha256
 import json
 import sys
@@ -49,6 +50,27 @@ def prepare(src, runs):
         panels[k["family"]][arm,side] = h
     assert len(panels) == len(groups) == 24 and all(len(v)==4 for v in panels.values())
     return jobs,panels
+
+
+def action_space_bounds(panels, votes):
+    """Sharp roster bounds for hindsight choices among the same two fixed texts."""
+    totals = {}
+    for panel in panels.values():
+        cells = [votes[panel[arm, side]] for arm in ("KEEP", "EMPTY") for side in ("drive", "ignore")]
+        values = defaultdict(list)
+        for kd, ki, ed, ei in product(*[(1,) if c == "pass" else (0,) if c == "fail" else (0, 1)
+                                         for c in cells]):
+            keep = kd and ki
+            shared = keep or (ed and ei)
+            separate = (kd or ed) and (ki or ei)
+            for key, value in dict(keep=keep, best_shared=shared, best_separate=separate,
+                                   switch_needed=separate-shared, no_solution=1-separate,
+                                   shared_gain_over_keep=shared-keep).items():
+                values[key].append(value)
+        for key, possibilities in values.items():
+            lower, upper = totals.get(key, (0, 0))
+            totals[key] = (lower + min(possibilities), upper + max(possibilities))
+    return totals
 
 
 def main(src,runs,dest,send):
@@ -112,7 +134,7 @@ def main(src,runs,dest,send):
         keep,empty = [bounds(s) for s in row.split(" / ")]
         delta[0] += n*(keep[0]-empty[1])
         delta[1] += n*(keep[1]-empty[0])
-    return dict(missing_completion_joint_delta=delta, usage_missing=usage_missing, families=len(panels),logical_cells=len(panels)*4,unique_payloads=len(jobs),
+    return dict(action_space_bounds=action_space_bounds(panels,votes), missing_completion_joint_delta=delta, usage_missing=usage_missing, families=len(panels),logical_cells=len(panels)*4,unique_payloads=len(jobs),
                 qwen_then_astra_shared_KEEP_and_home_EMPTY_fails=events,status=status,marginal=marginal,paired_joint_KEEP_then_EMPTY=joint)
 
 
