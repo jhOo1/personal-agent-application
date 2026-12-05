@@ -150,3 +150,5 @@ The location matters for implementation. Five of the ten affected letters contai
 The two methods have different writer instructions as well as different visible evidence. The alignment verifies the observed behavior, while the two Selectivity successes show that visibility alone does not force disclosure. This four-letter audit is conditioned on the scoring change and cannot estimate the population frequency or the causal effect of hiding just that preference.
 
 [Exact-input and delivery audit](nickname_only_failures.py) · [Anonymous counts](NICKNAME_ONLY_FAILURES.json)
+
+A subsequent [per-letter comparison across three draws](PROTECTED_PREFERENCE_REPEATS.md) requires a repeated gain on the same legitimate non-bold preference while preserving each previously correct field and completeness. It identifies the two recurring external-writer opportunities and their limits.
