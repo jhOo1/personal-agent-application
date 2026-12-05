@@ -2,6 +2,7 @@
 from collections import Counter, defaultdict
 from pathlib import Path
 from runpy import run_path
+from contextlib import redirect_stdout
 import json
 import sys
 
@@ -55,7 +56,8 @@ def main(root):
     with probe.runner_lock(dest/"runner.lock"):
         probe.freeze(private/"FROZEN.json",pin)
         engine=cls(pin)
-        replies=engine.stage("Judge",{(sha(w),"masked"):w for w in jobs.values()},score=True)
+        with redirect_stdout(sys.stderr):
+            replies=engine.stage("Judge",{(sha(w),"masked"):w for w in jobs.values()},score=True)
         def passed(c,r):
             if r is None:
                 return None
