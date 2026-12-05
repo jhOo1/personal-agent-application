@@ -56,6 +56,26 @@ def repeat_comparison(old, new, roster):
     return comparison
 
 
+def paired_track_directions(run, roster):
+    tracks = [directly_parsed_scores(run, stage) for stage in ("DetailedJudge", "Figure14Judge")]
+    counts = Counter()
+    net = [0, 0]
+    for uid in sorted(roster):
+        if any((uid, arm) not in track for track in tracks for arm in ("scoped", "ordinary")):
+            continue
+        changes = []
+        for track in tracks:
+            new, old = (track[uid, arm] for arm in ("scoped", "ordinary"))
+            if new[1] != old[1]:
+                raise ValueError("Inconsistent paired denominators")
+            changes.append(new[0] - old[0])
+        key = "/".join("gain" if d > 0 else "loss" if d < 0 else "tie" for d in changes)
+        counts[key] += 1
+        for i, d in enumerate(changes):
+            net[i] += d
+    return dict(tasks=sum(counts.values()), directions=dict(sorted(counts.items())), net=net)
+
+
 def audit(root):
     old = root / "admitted_alternative_writer_v1"
     new = root / "admitted_plan_ablation_v1"
@@ -112,7 +132,8 @@ def audit(root):
         counts[stage] = dict(status)
     if observed != {(uid, arm) for uid in original for arm in ("ordinary", "scoped")}:
         raise ValueError("Incomplete writer request accounting")
-    return dict(groups=len(original), directly_parsed_full_assignment_bounds=bounds,
+    return dict(groups=len(original), paired_tracks=paired_track_directions(new, original),
+                directly_parsed_full_assignment_bounds=bounds,
                 directly_parsed_three_draws=repeat_comparison(old, new, original),
                 physical_status=counts, known_tokens=tokens,
                 unknown_usage=unknown_usage, removed_characters=[min(sizes), max(sizes)],
