@@ -20,15 +20,15 @@ def valid(v, pair):
                     and v["quote"+s] in pair[s] for s in ("X", "Y")))
 
 
-def review(pair, out, prompt=PROMPT, validator=valid):
+def review(pair, out, prompt=PROMPT, validator=valid, model=MODEL):
     conf, _ = read_reference()
-    request = dict(model=MODEL, messages=[dict(role="system", content=prompt),
+    request = dict(model=model, messages=[dict(role="system", content=prompt),
                    dict(role="user", content=json.dumps(pair, ensure_ascii=False))], stream=True, max_tokens=4096)
     atomic_json(out/"request.json", request)
     body = {**request, **{k: conf[k] for k in ("app", "quota_id", "user_id", "access_key")}}
     req = urllib.request.Request(conf["base_url"].rstrip("/")+"/chat/completions", json.dumps(body).encode(),
               headers={"Authorization":"Bearer "+conf["api_key"], "Content-Type":"application/json"})
-    meta = {"requested_model":MODEL, "status":"dispatching", "usage":None}
+    meta = {"requested_model":model, "status":"dispatching", "usage":None}
     atomic_json(out/"receipt.json", meta)
     content = []
     try:
