@@ -96,6 +96,8 @@ The manuscript keeps the three benchmarks on separate scoring protocols. It repo
 
 See the [extended research draft](../implementation/reports/qamc_contextual_match_v2_20261112/paper_evidence_handoff_v1/CONDITIONAL_MEMORY_MANUSCRIPT_DRAFT.md) for additional ablations, paired denominators and evidence links. Private benchmark traces, sealed data and service credentials are outside this folder.
 
+The correspondence appendix on page 58 traces a targeted writer intervention from the [same-input redraw comparison](../implementation/reports/qamc_contextual_match_v2_20261112/correspondence_withdrawal_quality_v1/READOUT.md) through [all five attribute judgments](../implementation/reports/qamc_contextual_match_v2_20261112/correspondence_redraw_attributes_v1/READOUT.md). Six literal repairs yielded four full-credit letters on three exposed tasks. Strong Gate remains the formal-writing route.
+
 ## Verify table values
 
 Run `python3 check_evidence.py` in this directory. It checks the main numeric tables and selected quantitative claims against the public evidence. It does not read private case traces or dispatch any requests.
