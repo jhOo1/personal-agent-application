@@ -43,6 +43,29 @@ def check_action_pairs(root, paper):
     return 5
 
 
+def check_scope_contrasts(root, paper):
+    base = root / "feasible_fallback_writer_v1"
+    pairs = json.loads((base / "SCOPE_MINIMAL_PAIRS.json").read_bytes())
+    section = paper.split(r"\paragraph{Who bears the restriction?}", 1)[1].split(r"\paragraph", 1)[0]
+    require("Across 58 exposed tasks" in section, True, "scope discovery roster")
+    counts = json.loads((base / "PAIRED_TRACKS.json").read_bytes())["task_counts"]["all"]
+    require((sum(counts.values()), counts["gain/gain"], counts["loss/loss"]), (58, 4, 4), "scope case selection")
+    reviews = json.loads((base / "ACTION_SCOPE_PAIRS.json").read_bytes())
+    gains = [r["presentations"] for r in reviews["rows"] if r["native_direction"] == "gain"]
+    require(sum(all(x[0] == "GENERAL" for x in pair) for pair in gains), 3, "ordinary twice on gains")
+    require(sum(pair[0][0] != pair[1][0] for pair in gains), 1, "reversal on gains")
+    for case, winner in (("menu", "shared"), ("portion", "personal")):
+        require(list(pairs[case]["masked_decisions"].values()), [winner, winner], "both scope presentation orders")
+    def scores(case, arm):
+        grade = pairs[case][arm]
+        return (grade["DetailedJudge"]["match"]["matched"], grade["Figure14Judge"]["matched"])
+    require(scores("menu", "shared") + scores("menu", "personal"), (6, 5, 7, 7), "menu Match")
+    require(scores("portion", "shared") + scores("portion", "personal"), (5, 5, 4, 5), "portion Match")
+    for fragment in ("6/7 and 5/7, compared with 7/7 on both", "4/6 versus 5/6", "Figure~14 gave both 5/6"):
+        require(fragment in section, True, "scope scores in manuscript")
+    return 11
+
+
 def check_feasible_writer(root, paper):
     report = json.loads((root / "feasible_fallback_writer_v1/RESULTS.json").read_bytes())
     row = report["table"]["all"]
@@ -2555,7 +2578,7 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
         require(paper.count(f"{ordinary} to {removed} of {positions}"), 1, "admitted plan comparison")
     require(plan["paired_tracks"]["directions"]["tie/tie"], 10, "same scores on both tracks")
     typical_checks = check_source_separated_panel(root, paper) + check_typical_panel(root, paper) + check_letter_grounding(root, paper) + check_deferred_plan(root, paper)
-    return 3 + check_name_withdrawal(root, paper) + check_action_pairs(root, paper) + check_feasible_writer(root, paper) + check_grade_concordance(root, paper) + check_itinerary_strength(root, paper) + check_shared_external_sources(root, paper) + check_crossed_calibration(root, paper) + check_selectivity_letters(root, paper) + check_repeated_transfer(root,paper) + check_paired_main(root,paper) + check_fixed_writer(root,paper) + check_anchor_opponents(root, paper) + check_dispatch_table(root, paper) + check_specialist35(root, paper) + check_letter_rubric(root, paper) + check_packet_writer_cross(root, paper) + check_paired_history_delivery(root, paper) + check_paired_history_ablation(root, paper) + check_identical_answers(root, paper) + check_cluster_ranges(root, paper) + typical_checks + 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    return 3 + check_scope_contrasts(root, paper) + check_name_withdrawal(root, paper) + check_action_pairs(root, paper) + check_feasible_writer(root, paper) + check_grade_concordance(root, paper) + check_itinerary_strength(root, paper) + check_shared_external_sources(root, paper) + check_crossed_calibration(root, paper) + check_selectivity_letters(root, paper) + check_repeated_transfer(root,paper) + check_paired_main(root,paper) + check_fixed_writer(root,paper) + check_anchor_opponents(root, paper) + check_dispatch_table(root, paper) + check_specialist35(root, paper) + check_letter_rubric(root, paper) + check_packet_writer_cross(root, paper) + check_paired_history_delivery(root, paper) + check_paired_history_ablation(root, paper) + check_identical_answers(root, paper) + check_cluster_ranges(root, paper) + typical_checks + 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":
