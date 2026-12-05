@@ -81,7 +81,21 @@ def check_feasible_writer(root, paper):
         require(f'{row["general"]}/{row["construct"]}' in section, True, track + " focused grades")
     split = linked["all_C_construct_all_B_general/Figure14Judge"]
     require(split["tie"], split["tasks"], "all split comparisons tied on Figure 14")
-    return 4 + 17
+    case_dir = root / "feasible_fallback_writer_v1"
+    alternatives = json.loads((case_dir / "OPTION_DISPOSITION.json").read_bytes())
+    paired = json.loads((case_dir / "DEPLOYMENT_FOCAL_REVIEW.json").read_bytes())
+    require(paired["assigned"], 25, "course initial source allocation")
+    require(paired["conditional"], 4, "double-miss denominator")
+    recovered = [r["status"] for r in paired["rows"] if r["rp"] == "consistent"]
+    require(sorted(recovered), ["contradiction", "missing"], "verified RP recoveries")
+    require({k:v["focal"] for k,v in alternatives.items()},
+            {"exclude":"consistent","remove":"consistent","control":"partial"}, "option judgments")
+    both_tracks = {(v["grades"]["DetailedJudge"]["match"]["matched"],v["grades"]["Figure14Judge"]["matched"],
+                    v["grades"]["DetailedJudge"]["match"]["positions"],v["grades"]["Figure14Judge"]["positions"])
+                   for v in alternatives.values()}
+    require(both_tracks, {(4,5,6,6)}, "three paired option edits")
+    require("All three edits scored 4/6 on Detailed and 5/6 on Figure~14." in paper, True, "course grades in text")
+    return 4 + 17 + 6
 
 
 def check_grade_concordance(root, paper):

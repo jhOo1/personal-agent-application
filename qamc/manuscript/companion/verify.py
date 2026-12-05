@@ -95,6 +95,18 @@ def verify_focal_review():
         raise ValueError("Focal missingness or paired margins differ")
     if signs["gain"] != {"tie/tie":1,"up/tie":2} or signs["loss"] != {"tie/tie":1}:
         raise ValueError("Focal changes disagree with reported Match directions")
+    observed = load("DEPLOYMENT_FOCAL_REVIEW.json")
+    assert observed["conditional"] == categories["neither_consistent"]
+    assert Counter(row["rp"] for row in observed["rows"]) == load("NATURAL_RP_REVIEW.json")["verdicts"]
+    recovered = [row["status"] for row in observed["rows"] if row["rp"] == "consistent"]
+    assert sorted(recovered) == ["contradiction", "missing"]
+    edits = load("OPTION_DISPOSITION.json")
+    assert {k:v["focal"] for k,v in edits.items()} == {"exclude":"consistent","remove":"consistent","control":"partial"}
+    for result in edits.values():
+        detailed, figure = (result["grades"][k] for k in ("DetailedJudge","Figure14Judge"))
+        assert detailed["status"] == figure["status"] == "OK"
+        assert detailed["match"] == {"matched":4,"positions":6}
+        assert (figure["matched"],figure["positions"]) == (5,6)
     paired = sum(categories.values()) - categories["missing_review"]
     both = categories["both_consistent"]
     print(f"Focal consistency: general {both + categories['loss']}/{paired}, "
