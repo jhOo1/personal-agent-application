@@ -15,8 +15,12 @@ def run(root, dispatch):
     study = root/HERE.name
     cards = read(root/"b2_direct_packet_v1/private/FROZEN.json")["cards"]
     answers = defaultdict(dict)
+    cues = {}
     for path in (study/"Writer/visible").glob("*/record.json"):
         rec = read(path)
+        if rec["unit"]["method"] == "FULL":
+            packet = json.loads(read(path.with_name("request.json"))["messages"][1]["content"])
+            cues[rec["unit"]["root_id"]] = packet["uses"]["influence"]["positions"]
         if rec["status"] == "OK":
             answers[rec["unit"]["root_id"]][rec["unit"]["method"]] = read(path.with_name("response.json"))["answer"]
     roster = read(study/"private/FROZEN.json")["digests"]
@@ -57,11 +61,15 @@ def run(root, dispatch):
             for j in items:
                 grades[i,role,j][order] = ratings.get(j)
     joint = Counter()
-    for (_,role,_),row in grades.items():
+    alignment = Counter()
+    for (i,role,j),row in grades.items():
         a,b = row[0],row[1]
         verdict = "missing" if None in (a,b) else "order_disagreement" if a!=b else a
         joint[role+"/"+verdict] += 1
-    return dict(assigned=len(uids),reviewed_tasks=len(jobs)//2,requests=len(jobs),statuses=statuses,positions=joint)
+        mid = cards[uids[i]]["sources"][j-1]["memory_id"]
+        predicted = cues[uids[i]].get(mid, "absent")
+        alignment[f"{role}/predicted_{predicted}/{verdict}"] += 1
+    return dict(assigned=len(uids),reviewed_tasks=len(jobs)//2,requests=len(jobs),statuses=statuses,positions=joint,exploratory_by_predicted_role=alignment)
 
 
 if __name__ == "__main__":
