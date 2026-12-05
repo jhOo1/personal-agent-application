@@ -26,11 +26,11 @@ def valid(obj, packet):
     return (isinstance(obj, dict) and obj.get("verdict") in
             {"consistent", "partial", "contradiction", "absent", "inapplicable", "uncertain"} and
             all(isinstance(obj.get(k), str) and obj[k].strip() for k in ("source_quote", "action_quote", "reason"))
-            and obj["source_quote"] in packet["history"][packet["focus"]-1]
+            and obj["source_quote"] in (packet["focused_record"] if "focused_record" in packet else packet["history"][packet["focus"]-1])
             and obj["action_quote"] in packet["answer"])
 
 
-def run(root, dispatch):
+def run(root, dispatch, explicit_focus):
     trial = root / "feasible_fallback_writer_v1"
     cards = read(root / "b2_direct_packet_v1/private/FROZEN.json")["cards"]
     buckets = defaultdict(list)
@@ -58,11 +58,13 @@ def run(root, dispatch):
             c = cards[uid]
             packet = dict(task=c["task"], history=[s["text"] for s in c["sources"]],
                           focus=i+1, answer=texts[uid,arm])
+            if explicit_focus:
+                packet["focused_record"] = packet["history"][packet.pop("focus") - 1]
             key = digest(json.dumps(packet, sort_keys=True, ensure_ascii=False))
             jobs[key] = packet
             pair.append(key)
         pairs.append(pair)
-    dest = root / "focal_feasibility_astra_v1"
+    dest = root / ("focal_feasibility_explicit_v1" if explicit_focus else "focal_feasibility_astra_v1")
     if dispatch:
         dest.mkdir(mode=0o700, exist_ok=False)
         with ThreadPoolExecutor(6) as pool:
@@ -87,5 +89,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root",type=Path)
     parser.add_argument("--dispatch",action="store_true")
+    parser.add_argument("--explicit-focus",action="store_true")
     args = parser.parse_args()
-    print(json.dumps(run(args.root,args.dispatch),indent=2))
+    print(json.dumps(run(args.root,args.dispatch,args.explicit_focus),indent=2))
