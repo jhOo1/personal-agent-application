@@ -11,7 +11,7 @@ from astra_crossed_support import PROMPT, review, valid
 from astra_rp_driving import verdict
 
 
-def inputs(forms, open_history=None):
+def inputs(forms, open_history=None, writer_histories=None):
     from c_loss_trace import BASE, ROOT, generate, measure, sha
     from runpy import run_path
     base,panels=prepare(forms,ROOT)
@@ -28,7 +28,7 @@ def inputs(forms, open_history=None):
         return generate(task,sources,record)
     terminal={}
     measure(generator=capture,terminal=terminal)
-    if open_history is not None:
+    if open_history is not None or writer_histories is not None:
         for uid,card in cards.items():
             if card["domain"] != "RPEval" or uid not in terminal:
                 continue
@@ -40,7 +40,10 @@ def inputs(forms, open_history=None):
             else:
                 visible = json.loads(body.split("<Personas>\n")[1].split("\n<Question>")[0])
             assert isinstance(visible, list)
-            open_history[uid] = bool(visible)
+            if open_history is not None:
+                open_history[uid] = bool(visible)
+            if writer_histories is not None:
+                writer_histories[uid] = visible
     rp=run_path(str(BASE/"b2_rpe_author_aggregate_v1/replay.py"))["original_rows"](set(targets))
     import subprocess
     launcher=BASE/"b2_fixed_answer_siblings_v1/run.sh"
