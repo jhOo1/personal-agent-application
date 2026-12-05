@@ -6,6 +6,7 @@ import json
 
 from recipient_select import FORMAT, MODEL, PROMPTS, inventory, measures, prepare_cases, review, run, sha, valid
 from ordinary_selection_capacity import passed
+from selection_secondary_replay import bind_secondary_grades, joint
 
 
 def compare(dispatch):
@@ -21,6 +22,8 @@ def compare(dispatch):
             review(external[uid][0], dest / sha([uid,"ordinary"]), prompt, valid, model=MODEL)
         with ThreadPoolExecutor(6) as pool:
             list(pool.map(send, sorted(external)))
+    bind_secondary_grades(draws)
+    profiles = Counter()
     totals = {arm:Counter() for arm in ("gate","selectivity")}
     paired = Counter()
     usage = Counter()
@@ -49,9 +52,12 @@ def compare(dispatch):
             totals[arm]["first_joint"] += passed(next(r for r in rows if r["draw"] == 0))
             totals[arm]["pool_joint_ceiling"] += max(map(passed,rows))
             totals[arm]["selected_joint"] += passed(chosen)
+            totals[arm]["mixed_" + str(joint(chosen))] += 1
             passed_by_arm[arm] = passed(chosen)
+        profiles[gate[uid][1][0]["profile_group"]] += passed_by_arm["gate"] - passed_by_arm["selectivity"]
         paired[f'{passed_by_arm["gate"]}/{passed_by_arm["selectivity"]}'] += 1
-    return dict(tasks=len(gate), paired_gate_then_selectivity=paired, totals=totals, selector_usage=usage)
+    remaining = [sum(profiles.values())-v for v in profiles.values()]
+    return dict(leave_one_profile_out_net_range=[min(remaining),max(remaining)], tasks=len(gate), paired_gate_then_selectivity=paired, totals=totals, selector_usage=usage)
 
 
 if __name__ == "__main__":
