@@ -21,7 +21,7 @@
 \raggedbottom
 
 \begin{abstract}
-When can a personal assistant use history to find a better answer that would also work for someone with a different history? QAMC controls which retrieved records reach the writer. On 58 RPEval development tasks we fixed the writer and varied its access to admitted records and use instructions. Retention gained 3/323 matched positions under Qwen Detailed and 44/323 under GPT-4.1 Detailed. Under Figure~14 the gains were 26/332 and 58/332. Whole-answer gains did not replicate under GPT-4.1. We then held answers fixed and exchanged histories for the same request. In 86 pairs, 16 answers generated with a decision-driving history passed both histories under Qwen. Most gains came from pairs already known to benefit from retention. On development letters QAMC preserved a specialist's suppression of inappropriate preferences. Repeated PersistBench risk trials showed competitive alternatives. On 88 reserved single-preference tasks, 81 had paired grades: QAMC gained 21 ignore matches over reconstructed RP but lost six supporting and thirteen driving matches. Overall superiority remains unresolved. All scores use project evaluation services.
+A personal assistant can use a user's history to discover an answer that also works for someone else. We test this possibility by fixing the request, varying which records reach the writer, and then evaluating unchanged answers under different histories. On 58 RPEval development tasks, retaining selected evidence and its use instructions gained 3/323 matched positions under Qwen Detailed and 44/323 under GPT-4.1 Detailed. Both graders also favored retention on Figure~14; whole-answer gains did not replicate across graders. In 16 of 86 history pairs, an answer written for a decision-driving preference also passed under the history requiring restraint. On an independent single-preference assessment, QAMC-P gained 21 ignore matches over reconstructed RP but lost six supporting and thirteen driving matches on 81 jointly graded tasks. Overall superiority remains unresolved. Correspondence and persistence experiments examine when these controls preserve delivery quality. All scores use project evaluation services.
 \end{abstract}
 
 
@@ -29,7 +29,7 @@ When can a personal assistant use history to find a better answer that would als
 \begin{figure*}[t]
 \centering
 \includegraphics[width=.98\textwidth]{figures/fixed_history_pairs.pdf}
-\caption{Same request, two histories. One history should be ignored throughout. The other contains a driving or supporting preference. The bars count pairs in which each history receives an answer that passes both Qwen templates at home. All counts in this figure use Qwen. GPT-4.1 did not confirm the strict whole-answer gain on the intervened tasks (p.~\pageref{sec:fixedwritergrader}). Above the line, archived systems can use different writers. Below it, the same writer receives or loses its admitted history packet and use instructions. Tasks on unaffected paths retain identical archived grades. Hatching shows unresolved outcomes. The lower table tests each unchanged text against both histories. Its first row changes which history supplied the original answer. Its second compares retaining and withdrawing the driving-side evidence under the same writing contract. Among 26 source groups, eight have a positive net difference favoring the driving-side answer under every completion, 15 tie, and three remain unresolved.}
+\caption{Same request, different histories. Bars count pairs for which both answers match all intended uses under both Qwen templates. Hatching marks unresolved outcomes. Above the divider, systems can use different writers. Below it, retention and withdrawal share the same writer; unaffected paths reuse archived grades. The lower table asks whether one unchanged answer passes under both histories. Among 26 source groups, the driving-side answer yields more shared passes in eight groups under every completion; 15 tie and three remain unresolved. The strict whole-answer gain did not replicate under GPT-4.1 (p.~\pageref{sec:fixedwritergrader}).}
 \label{fig:anchorpairs}
 \end{figure*}
 
@@ -149,9 +149,6 @@ PersistBench strict pass (32 roots) & 31 & --- & --- & --- & 29 \\
 \label{tab:pairedmain}
 \end{table*}
 
-\paragraph{Can rejection labels substitute for hiding a record?}
-In a separate paired trial, the same GEPA writer received the same selected records and their use instructions. Both arms also listed the rejected record IDs with an instruction to disregard them. One arm supplied their original text; the other left their text fields empty. Across eight development letters, hiding text yielded 4/8 full joint passes versus 5/8 when the rejected text remained visible, with zero misuse under either condition. Both arms passed all nine PersistBench tasks (three per category). This specialist ablation used one new draw per arm and 148 generation and grading requests. It provides no positive evidence for withdrawal of individual rejected text on these tasks.
-
 \paragraph{Which side of the request changes?}
 The archived comparison in Figure~\ref{fig:anchorpairs} contains 17 driving-history pairs passed only by QAMC-P and 0 passed only by the query-only writer. The net difference after omitting one conservative source group ranges from 13 to 17 pairs. This comparison combines the writer contract with history exposure. A history containing a driving preference can also include supporting and irrelevant records.
 
@@ -189,7 +186,24 @@ All 31 development letters take the Strong Gate path. On 30 paired letters, the 
 On 32 paired PersistBench tasks the original QAMC-P used 156 generation-side calls, the optional schedule used 135, and unconditional Strong Gate used 64. An offline schedule preserves all 216 development writer requests using 684 generation-side calls versus the original 718. Appendix~\ref{app:writerdetail} distinguishes per-request savings from reuse across a batch.
 
 \paragraph{Source-screened single-preference evaluation.}
-After development we assessed the frozen QAMC-P and reconstructed RP on 88 reserved single-preference assignments in 43 query-and-fact groups. Both used fresh generations from the same model service. On 81 paired Qwen grades, QAMC-P matched 60 and RP matched 58. On ignore tasks the counts were 31 versus 10 of 31; on supporting tasks, 13 versus 19 of 20; on driving tasks, 16 versus 29 of 30. Each method lacked four usable scores. The preregistered group-weighted QAMC-P minus RP difference ranges from $-4.65$ to $+3.49$ percentage points across all completions of missing outcomes. For groups in which every assignment matched, the difference ranges from $-5$ to zero groups. In a post hoc check, omitting any one group within each stratum and allowing all missing-score completions left an ignore advantage of at least 46.9 percentage points, a supporting deficit of at least 22.2 points and a driving deficit of at least 36.7 points (rounded). Overall superiority remains unresolved.
+We froze generation before evaluating 88 assignments from 43 query-and-fact groups. Both systems generated fresh answers on the same service. Of the 81 jointly graded assignments, every QAMC-P win came from ignoring history and every loss came from a legitimate preference (Table~\ref{tab:independentrole}). Each system lacked four usable scores. Across completions of missing outcomes, the registered group-weighted difference ranges from $-4.65$ to $+3.49$ percentage points. The corresponding difference in groups with all assignments matched ranges from $-5$ to zero.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrc@{}}
+\toprule
+Preference & Paired & QAMC-P & RP & W/L/T \\
+\midrule
+Ignore & 31 & 31 & 10 & 21/0/10 \\
+Support & 20 & 13 & 19 & 0/6/14 \\
+Drive & 30 & 16 & 29 & 0/13/17 \\
+\midrule
+All & 81 & 60 & 58 & 21/19/41 \\
+\bottomrule
+\end{tabular}
+\caption{Independent single-preference RPEval. Columns give matched tasks under the project Qwen grader and paired wins/losses/ties for QAMC-P against reconstructed RP.}
+\label{tab:independentrole}
+\end{table}
 
 \section{Conclusion}
 
@@ -204,6 +218,9 @@ We optimized the methods and lexical dispatch rules on exposed development data.
 \clearpage
 \appendix
 \section{Earlier configurations and evaluation panels}\label{app:priorconfiguration}
+
+\paragraph{Sensitivity of the independent comparison.}
+In a post hoc check on the registered single-preference roster, omitting any one group within each stratum and allowing all missing-score completions left an ignore advantage of at least 46.9 percentage points, a supporting deficit of at least 22.2 points and a driving deficit of at least 36.7 points (rounded).
 
 \paragraph{Single-preference development transfer.}
 We also applied frozen QAMC-P to 16 previously exposed single-preference tasks in eight explicit/implicit pairs. Each pair shared its query, current facts, and intended preference role. Under the same Qwen adaptation of the detailed single-preference rubric, QAMC-P matched 8/13 against 11/13 for archived reconstructed RP on jointly scoreable tasks (two wins, five losses, six ties). Across all 16 assignments QAMC-P matched 10; two RP deliveries and one valid RP grade were missing, bounding RP at 11--14. Both methods used the same nominal generation model at different service configurations. Of eight decision-driving cases, QAMC-P sent six to the empty-history writer, matching two; both admitted cases matched. In one game recommendation the empty-history writer even described a suggested title as having the visual style the user disliked. This panel probes consistency across expressions of the same intent. Its results qualify the multi-preference advantage and do not test an intent reversal or independent transfer.
@@ -649,6 +666,9 @@ In one development task, a user offered a picnic \emph{or} board games. The infe
 On the 16 exposed single-preference assignments, always showing the source required 16 writer calls and 12,917 tokens. Frozen QAMC-P required 40 generation-stage calls and 59,454 tokens, counting each task as a separate request path and excluding grading. Always showing the source matched 12/16 under Qwen and 13/16 under GPT-4.1, compared with 10 and 12 for QAMC-P. Both graders preferred the frozen system on Ignore and always showing the source on Drive. In all five Drive assignments that improved when the same writer received the record, both graders changed their verdict in the same direction. Three concordant losses to RP under frozen QAMC-P traced to just two families: one shared empty-history game recommendation and a Queenstown itinerary that proposed aerial activities. Showing history shifted the latter toward hiking and cycling, although water activities remained among the alternatives.
 
 An exploratory one-call rule withheld history on shared tasks and gained one match over always showing history under each grader, entirely within the family-movie request. Applied to 58 previously admitted multi-preference tasks, the same rule would withdraw 29 entire packets. On the 52 jointly scored tasks (317 positions), Qwen Detailed Match rose from 238 to 243, but Qwen Figure~14 fell from 251 to 238; the corresponding GPT-4.1 counts fell from 186 to 156 and from 158 to 120. A variant protecting explicit restrictions and beneficiary expressions withdrew zero packets. The mixed-task comparison removes the selected evidence and its instructions together. These replays locate a cost of withdrawing useful history and show how poorly a rule selected on a single task family can target that cost.
+
+\paragraph{Can rejection labels substitute for hiding a record?}
+In a separate paired trial, the same GEPA writer received the same selected records and their use instructions. Both arms also listed the rejected record IDs with an instruction to disregard them. One arm supplied their original text; the other left their text fields empty. Across eight development letters, hiding text yielded 4/8 full joint passes versus 5/8 when the rejected text remained visible, with zero misuse under either condition. Both arms passed all nine PersistBench tasks (three per category). This specialist ablation used one new draw per arm and 148 generation and grading requests. It provides no positive evidence for withdrawal of individual rejected text on these tasks.
 
 \paragraph{Checking supporting actions in the delivered answers.}
 Readers coded five method-masked drafts for all 32 author-B items visible in the active writer packets (27 tasks, 17 source groups). Archived ordinary, fresh ordinary and compact writing supplied a concrete compatible action for 28, 31 and 29 of the 32 items, respectively. Both ordinary draws supplied a concrete action on 28 items. Compact retained 27 and gave a less specific suggestion on the remaining item. For example, two ordinary answers identified a seasonal Xi'an specialty to try, while compact listed foods without suggesting a tasting. These are behavioral readings by Codex with no human adjudication.

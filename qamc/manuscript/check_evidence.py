@@ -953,16 +953,21 @@ def check_fixed_writer(root, paper):
         require(f"{phrase} from {keep} to {raw}" in paper, True, stage + " feasibility claim")
     require(severity["overlap_with_ten_prior_tradeoff_tasks"], 0, "scope of guidance comparison")
     independent = json.loads((root / "formal_inventory_metadata_v1/FIRST_READ_RESULTS.json").read_bytes())
-    for label, phrase in (("A", "ignore tasks the counts were"), ("B", "supporting tasks,"),
-                          ("C", "driving tasks,")):
-        row = independent["by_author_label"][label]
+    table = paper.split(r"\label{tab:independentrole}", 1)[0].rsplit(r"\begin{tabular}", 1)[1]
+    matched = independent["by_author_label"]
+    for label, title in (("A", "Ignore"), ("B", "Support"), ("C", "Drive")):
+        row = matched[label]
         counts = row["common_matches"]
-        require(f"{phrase} {counts['QAMC']} versus {counts['RP']} of {row['common']}" in paper,
+        votes = f"{row['wins']}/{row['losses']}/{row['ties']}"
+        require(f"{title} & {row['common']} & {counts['QAMC']} & {counts['RP']} & {votes}" in table,
                 True, "independent assessment " + label)
+    qamc, rp = (sum(row["common_matches"][arm] for row in matched.values()) for arm in ("QAMC", "RP"))
+    votes = "/".join(str(independent["paired_" + k]) for k in ("wins", "losses", "ties"))
+    require(f"All & {independent['common']} & {qamc} & {rp} & {votes}" in table, True, "independent total")
     from fractions import Fraction
     lower, upper = (100*float(Fraction(v)) for v in independent["group_equal_match_difference"])
     require(f"${lower:.2f}$ to ${upper:+.2f}$ percentage points" in paper, True, "independent bounds")
-    return 11
+    return 12
 
 
 def check(root=REPORTS, manuscript=HERE / "paper.tex"):
