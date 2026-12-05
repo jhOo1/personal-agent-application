@@ -32,7 +32,14 @@ def check_feasible_writer(root, paper):
     require(f'{row["common"]} tasks and {row["positions"]} positions' in section, True, "feasible writer denominator")
     require(report["all_assigned_net_bounds"]["Detailed_vs_GENERAL"], {"lower": 2, "upper": 2}, "complete Detailed difference")
     require(report["all_assigned_net_bounds"]["Figure14_vs_GENERAL"], {"lower": -3, "upper": -3}, "complete Figure difference")
-    return 8
+    construction = json.loads((root / "self_contained_option_writer_v1/RESULTS.json").read_bytes())
+    common = construction["table"]["all"]
+    require(common["common"], common["allocated"], "complete construction comparison")
+    require(f'{common["common"]} tasks and {common["positions"]} preference positions' in section, True, "construction denominator")
+    for track, label in (("DetailedJudge", "Detailed"), ("Figure14Judge", "Figure~14")):
+        counts = "/".join(str(common[f"{track}_{arm}"]) for arm in ("GENERAL", "FEASIBLE", "CONSTRUCT"))
+        require(f"{counts} on {label}" in section, True, "construction " + label)
+    return 12
 
 
 def check_grade_concordance(root, paper):
