@@ -126,6 +126,34 @@ def verify():
     if groups != json.loads((fixed / "FULL_PASS_GROUPS.json").read_bytes()):
         raise ValueError("Source-level strict-pass results differ")
     single = REPORTS / "formal_inventory_metadata_v1"
+    cost = json.loads((single / "SINGLE_COST_PERFORMANCE.json").read_bytes())
+    shared = json.loads((single / "SINGLE_SHARED_CHOICE.json").read_bytes())
+    mixed = json.loads((single / "SHARED_CHOICE_MIXED.json").read_bytes())
+    exposure = json.loads((single / "FIXED_EXPOSURE_SECOND_GRADER.json").read_bytes())["strata"]
+    for method, calls, tokens, qwen, gpt in (
+        ("EMPTY", 16, 7994, 8, 10), ("KEEP", 16, 12917, 12, 13),
+        ("frozen", 40, 59454, 10, 12), ("scheduled", 38, 58116, 10, 12),
+    ):
+        row = cost[method]
+        assert sum(int(k) * n for k, n in row["calls_histogram"].items()) == row["calls"] == calls
+        assert sum(row["tokens_by_stage"].values()) == row["prompt_tokens"] + row["completion_tokens"] == tokens
+        for judge, total in (("qwen", qwen), ("gpt41", gpt)):
+            assert sum(role[judge] for role in row["match"].values()) == total
+            if method in ("KEEP", "EMPTY"):
+                for role, counts in row["match"].items():
+                    assert counts[judge] == exposure[role][judge + "_" + method.lower()]
+    assert exposure["C"]["both_gain"] == 5 and exposure["C"]["both_loss"] == 0
+    assert shared["shared_task"]["empty_families"] == 1
+    for judge in ("qwen", "gpt41"):
+        gain = sum(shared["shared_task"]["match"][role][judge] - shared["KEEP"]["match"][role][judge]
+                   for role in ("A", "B", "C"))
+        assert gain == 1
+    assert mixed["shared_task"]["selected_empty"] == 29 and mixed["shared_protected"]["selected_empty"] == 0
+    for method, expected in (("KEEP", (238, 251, 186, 158)), ("shared_task", (243, 238, 156, 120))):
+        row = mixed[method]
+        assert (row["assigned"], row["common"], row["common_positions"]) == (58, 52, 317)
+        assert tuple(row[k] for k in ("qwen_detailed", "qwen_figure14", "gpt41_detailed", "gpt41_figure14")) == expected
+    print("Verified archived cost totals, paired exposure counts and shared-task transfer aggregates.")
     blinded = json.loads((single / "MODEL_ACTION_JOINT_COUNTS.json").read_bytes())
     by_role, by_match, transitions = (defaultdict(Counter) for _ in range(3))
     for row in blinded:
