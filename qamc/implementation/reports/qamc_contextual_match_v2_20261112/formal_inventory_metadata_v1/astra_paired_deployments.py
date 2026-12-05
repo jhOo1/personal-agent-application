@@ -11,7 +11,7 @@ from astra_crossed_support import PROMPT, review, valid
 from astra_rp_driving import verdict
 
 
-def inputs(forms):
+def inputs(forms, open_history=None):
     from c_loss_trace import BASE, ROOT, generate, measure, sha
     from runpy import run_path
     base,panels=prepare(forms,ROOT)
@@ -28,6 +28,19 @@ def inputs(forms):
         return generate(task,sources,record)
     terminal={}
     measure(generator=capture,terminal=terminal)
+    if open_history is not None:
+        for uid,card in cards.items():
+            if card["domain"] != "RPEval" or uid not in terminal:
+                continue
+            stage, digest = terminal[uid]
+            assert stage == "Writer"
+            body = wires[digest]["messages"][1]["content"]
+            if body.lstrip().startswith("{"):
+                visible = json.loads(body)["history"]
+            else:
+                visible = json.loads(body.split("<Personas>\n")[1].split("\n<Question>")[0])
+            assert isinstance(visible, list)
+            open_history[uid] = bool(visible)
     rp=run_path(str(BASE/"b2_rpe_author_aggregate_v1/replay.py"))["original_rows"](set(targets))
     import subprocess
     launcher=BASE/"b2_fixed_answer_siblings_v1/run.sh"
@@ -78,8 +91,9 @@ def inputs(forms):
     return ROOT,base,panels,sides,rows,payloads
 
 
-def main(forms,send):
-    root,base,panels,sides,rows,payloads=inputs(forms)
+def main(forms,send,policy=False):
+    exposure = {} if policy else None
+    root,base,panels,sides,rows,payloads=inputs(forms,exposure)
     dest=root/"astra_paired_deployments_v1"
     def key(data):
         return sha256(json.dumps(data,ensure_ascii=False,sort_keys=True).encode()).hexdigest()
@@ -97,6 +111,7 @@ def main(forms,send):
     def joint(a,b):
         if "fail" in (a,b): return "fail"
         return "pass" if a==b=="pass" else "unknown"
+    hybrid_votes=Counter()
     for f,(home,away) in sides.items():
         h=panels[f]["KEEP","drive"]
         home_hash=key(payloads[f,"QAMC_home"])
@@ -108,6 +123,8 @@ def main(forms,send):
             return verdict(cache.get(h,dest/h),data)
         qi,ri=away_vote("QAMC"),away_vote("RP")
         patterns[qa,qi,rp,ri]+=1
+        if policy:
+            hybrid_votes[joint(rp if exposure[home] else qa, ri if exposure[away] else qi)] += 1
         if rp=="pass" and all(verdict(root/"astra_crossed_drive_v1"/panels[f][arm,"drive"],
                                       base[panels[f][arm,"drive"]])=="fail" for arm in ("KEEP","EMPTY")):
             rescues[ri]+=1
@@ -121,6 +138,24 @@ def main(forms,send):
     archive=load(public/"b2_diet_query_specialist_replay_v1/ANCHOR_DEVELOPMENT_ROWS.json")
     telemetry={(r["task"],r["task_history"]):r for r in archive}
     scores={u:telemetry[r["family"],r["input_group"]] for u,r in zip(ids,pairs,strict=True)}
+    if policy:
+        totals = {}
+        for uid in ids:
+            row = scores[uid]
+            methods = row["scores"]
+            if uid not in exposure or any(None in methods[m] for m in ("anchor","rp")):
+                continue
+            choice = "rp" if exposure[uid] else "anchor"
+            for group in ("all",row["stratum"]):
+                tally = totals.setdefault(group, Counter())
+                tally["paired"] += 1
+                tally["open"] += exposure[uid]
+                tally["positions"] += row["positions"]
+                for label,method in (("qamc","anchor"),("rp","rp"),("switch",choice)):
+                    for i,track in enumerate(("detailed","fig14")):
+                        tally[label+"_"+track] += methods[method][i]
+        return dict(assigned=len(ids), totals=totals, astra_joint_switch=hybrid_votes,
+                    two_sided_families=len(sides), new_review_calls=0)
     native=Counter()
     for home,away in sides.values():
         states=[]
@@ -165,5 +200,7 @@ if __name__=="__main__":
         print(json.dumps(out));sys.exit(0)
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("forms",type=Path);p.add_argument("--dispatch",action="store_true")
+    p.add_argument("--policy-replay",action="store_true")
     a=p.parse_args()
-    print(json.dumps(main(a.forms.resolve(),a.dispatch),sort_keys=True,indent=2))
+    if a.dispatch and a.policy_replay: p.error("policy replay is read-only")
+    print(json.dumps(main(a.forms.resolve(),a.dispatch,a.policy_replay),sort_keys=True,indent=2))
