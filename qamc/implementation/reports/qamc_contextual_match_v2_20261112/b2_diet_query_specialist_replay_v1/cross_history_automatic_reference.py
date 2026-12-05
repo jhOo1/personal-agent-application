@@ -6,7 +6,7 @@ from pathlib import Path
 from all_pair_transfer import HERE, analyze, rows, verdict
 
 
-def summarize(cards_file, key_file):
+def summarize(cards_file, key_file, *, event_by_family=None):
     cards = json.loads(cards_file.read_bytes())["cards"]
     original = sorted(uid for uid, c in cards.items() if c["domain"] == "RPEval")
     paired = json.loads((HERE.parent / "b2_same_task_delivery_v1/PAIRED_ROWS.json").read_bytes())
@@ -38,6 +38,8 @@ def summarize(cards_file, key_file):
         k,e = (verdict(record["scores"][arm], record["positions"]) for arm in ("KEEP","EMPTY"))
         shared = keep_shared[family,a,h]
         assert shared != "pass" or k == "pass"
+        if event_by_family is not None:
+            event_by_family[cells[0]["family"]] = (e == "fail" and shared == "pass")
         counts[k,e,shared] += 1
     assert len(groups) == len(assignments) == sum(counts.values()) == 24
     return {"families": len(groups), "own_KEEP__own_EMPTY__KEEP_shared": {

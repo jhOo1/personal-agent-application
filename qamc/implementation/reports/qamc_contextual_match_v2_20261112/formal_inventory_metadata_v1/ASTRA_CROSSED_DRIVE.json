@@ -1,0 +1,49 @@
+{
+  "families": 24,
+  "logical_cells": 96,
+  "marginal": {
+    "EMPTY_drive": {
+      "fail": 21,
+      "missing": 1,
+      "pass": 2
+    },
+    "EMPTY_ignore": {
+      "fail": 8,
+      "pass": 16
+    },
+    "KEEP_drive": {
+      "fail": 12,
+      "missing": 1,
+      "pass": 11
+    },
+    "KEEP_ignore": {
+      "fail": 11,
+      "missing": 1,
+      "pass": 12
+    }
+  },
+  "missing_completion_joint_delta": [
+    4,
+    6
+  ],
+  "paired_joint_KEEP_then_EMPTY": {
+    "fail / fail": 13,
+    "fail / pass": 2,
+    "fail / unresolved": 1,
+    "pass / fail": 7,
+    "unresolved / fail": 1
+  },
+  "qwen_then_astra_shared_KEEP_and_home_EMPTY_fails": {
+    "no / no": 12,
+    "no / yes": 6,
+    "yes / no": 4,
+    "yes / unresolved": 1,
+    "yes / yes": 1
+  },
+  "status": {
+    "missing": 3,
+    "valid": 93
+  },
+  "unique_payloads": 96,
+  "usage_missing": 96
+}
