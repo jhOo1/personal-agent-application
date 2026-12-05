@@ -17,6 +17,7 @@ FILES = {
     "formal_inventory_metadata_v1": ("SINGLE_FAMILY_GRADES.json", "SINGLE_COST_PERFORMANCE.json", "SINGLE_SHARED_CHOICE.json", "SHARED_CHOICE_MIXED.json", "FIXED_EXPOSURE_SECOND_GRADER.json", "MODEL_ACTION_JOINT_COUNTS.json", "MODEL_ACTION_VOTES.json", "MODEL_ACTION_TASK_ONLY.json", "FIRST_READ_GROUP_PATTERNS.json", "FIRST_READ_RESULTS.json", "STRATUM_ROBUSTNESS.json", "stratum_robustness.py", "SINGLE_PAIRED_OUTCOMES.json", "first_read_scoring.py", "FIRST_READ_DEV_CHECK.json", "family_exposure_ceiling.py", "FAMILY_EXPOSURE_CEILING.json"),
     "letter_selector_writer_fourth_v1": ("RESULTS.json", "PROTOCOL.md", "READOUT.md", "verify_letters.py"),
     "b2_diet_query_specialist_replay_v1": ("CROSS_HISTORY_AUTOMATIC_REFERENCE.json", "ARCHIVED_HOME_OPPORTUNITIES.json",
+                                         "SOURCE_ONLY_ROWS.json", "source_only_group_check.py",
                                          "SELECTIVITY_LETTERS.json", "letter_pass_differences.py",
                                          "FULL_PASS_JUDGE_OVERLAP.json", "full_pass_groups.py", "FULL_PASS_GROUPS.json", "QWEN_WRITER_CORRECTION.json", "QWEN_WRITER_RECEIPTS.json", "verify_qwen_rescore.py",
                                          "JUDGE_IDENTITY_CORRECTION.md", "QWEN_WRITER_READOUT.md", "QWEN_ANCHOR_INTERVALS.json",

@@ -90,6 +90,10 @@ def verify():
     from verify_anchor import verify as verify_anchor
     verify_anchor(REPORTS / "b2_diet_query_specialist_replay_v1")
     anchor = REPORTS / "b2_diet_query_specialist_replay_v1"
+    observed = subprocess.check_output([sys.executable, "-B", str(anchor / "source_only_group_check.py")], text=True)
+    expected = ["OPB 51 24 -14 -17 -9", "UPB 51 24 19 10 23", "FM 51 24 15 10 19"]
+    if observed.splitlines() != expected:
+        raise ValueError("Source-omission changes in writer-guidance severity differ")
     original = json.loads((anchor / "CROSS_HISTORY_AUTOMATIC_REFERENCE.json").read_bytes())
     patterns = original["own_KEEP__own_EMPTY__KEEP_shared"]
     home = sum(n for pattern, n in patterns.items() if "pass" in pattern.split("/")[:2])
