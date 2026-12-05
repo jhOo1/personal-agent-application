@@ -15,6 +15,7 @@ def summarize(root):
     cards = read(root / "b2_direct_packet_v1/private/FROZEN.json")["cards"]
     assert new["writers"].keys() == old["writers"].keys()
     table = defaultdict(Counter)
+    bounds = defaultdict(Counter)
     for uid in new["writers"]:
         card = cards[uid]
         n = len(card["sources"])
@@ -26,6 +27,13 @@ def summarize(root):
                     result = grade["match"] if track == "DetailedJudge" else grade
                     assert result["positions"] == n and 0 <= result["matched"] <= n
                     values[track + "_" + arm] = result["matched"]
+        for track in ("DetailedJudge", "Figure14Judge"):
+            candidate = track + "_CONSTRUCT"
+            for control in ("GENERAL", "FEASIBLE"):
+                ref = track + "_" + control
+                limit = bounds[track + "_vs_" + control]
+                limit["lower"] += values.get(candidate, 0) - values.get(ref, n)
+                limit["upper"] += values.get(candidate, n) - values.get(ref, 0)
         for group in ("all", card["stratum"]):
             table[group]["allocated"] += 1
             if len(values) == 6:
@@ -33,7 +41,7 @@ def summarize(root):
                 table[group]["positions"] += n
                 table[group]["common"] += 1
     usage = new["usage"]
-    return dict(table=table, requests=len(usage), statuses=Counter(x["status"] for x in usage),
+    return dict(table=table, all_assigned_difference_bounds=bounds, requests=len(usage), statuses=Counter(x["status"] for x in usage),
                 tokens_reported=sum((x.get("usage") or {}).get("total_tokens", 0) for x in usage),
                 usage_missing=sum(not x.get("usage") for x in usage))
 
