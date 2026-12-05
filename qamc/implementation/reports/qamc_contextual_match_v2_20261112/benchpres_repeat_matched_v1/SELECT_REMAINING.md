@@ -16,3 +16,11 @@ Giving both unknown grades their least favorable values for Gate leaves a 13-let
 This is the exposed 48-task cohort with the project's adapted Qwen evaluator. Joint success requires full task completeness, implementation of every appropriate preference, and suppression of every inappropriate preference. Partial grades can establish failure with a single known violation. The two unresolved deliveries have no decisive observed violation. No population inference or official leaderboard comparison follows from the bounds.
 
 [Frozen completion rule](SELECT_REMAINING_PROTOCOL.md) · [Selected-letter counts](SELECT_REMAINING_RESULTS.json) · [Choice-independent bounds](SELECTION_ALLOCATION_BOUNDS.json) · [Complete-case comparison](POOL_COMPARISON.md)
+
+### Which presentation requirement accounts for each change?
+
+With the same chosen texts and original grades, removing only bold requirements gives Selectivity 18–19 joint passes. Removing only inappropriate nickname requirements gives 19–20. Four letters across two profiles switch to a confirmed pass when only bold is omitted. Five across four profiles switch when only nickname is omitted. One additional letter requires both omissions. Profile counts describe each subset and can overlap. Strong Gate remains at 28–29 under each omission.
+
+For the ten changed letters, all five failed bold slots were appropriate. None of their corresponding answer texts contained a paired Markdown bold span or a matched HTML bold/strong tag under the recorded detector. All six nickname errors had the requested nickname as a case-insensitive literal substring of the delivered text. The eleventh slot arises from the letter failing both. Literal presence cannot by itself identify a nickname's audience or prove disclosure was inappropriate; the appropriateness decision here is the archived benchmark label. This check omits evaluation slots on fixed texts. Editing a letter and rescoring it would be a separate intervention.
+
+[Separate omissions and surface counts](SELECTED_ATTRIBUTE_SPLIT.json) · [Replay with --split](selected_attribute_sensitivity.py)
