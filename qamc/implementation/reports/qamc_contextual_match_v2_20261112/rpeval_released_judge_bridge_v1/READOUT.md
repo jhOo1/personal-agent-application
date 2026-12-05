@@ -1,0 +1,7 @@
+# What the released RPEval grader recovered from fixed answers
+
+We recovered the original 12-task development crossover from the private research archive and joined its 24 successful GPT-4.1 short-grader receipt hashes to their ledger. Each task used the same two fixed answers (full history and task only) across the detailed and short grading conditions. The short condition returned all six numeric fields but returned neither Match nor full_match for any of the 24 answers. IPE-C reuses one endpoint per task. The run contains no separate frozen QAMC-P generation.
+
+How much information about underuse survived the change of grader instructions? On six tasks the full-history answer had a lower raw UPB value than the task-only answer under the detailed rubric. On the same six pairs, the short rubric produced five higher values for full history and one tie. For OPB, six of the seven pairs where full history had a higher value under the detailed rubric retained that direction. A single reversal of the short scale therefore cannot align the two fields. These are within-task score comparisons, with no assumption that a higher short-prompt value describes a worse answer. They give no official Match estimate. All published counts are aggregates. No tasks were regenerated or rescored.
+
+[Raw-direction counts and missing fields](PAIRED.json) · [Reproducer from private RESULTS.json](replay_pairs.py) · [Upstream prompt lineage and pinned code](../rpeval_judge_release_lineage_v1/READOUT.md)
