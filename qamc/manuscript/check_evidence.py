@@ -42,6 +42,16 @@ def check_feasible_writer(root, paper):
     folder = root / "self_contained_option_writer_v1"
     counts = json.loads((folder / "SUPPORT_REVIEW.json").read_bytes())["counts"]
     linked = json.loads((folder / "SUPPORT_GRADE_LINK.json").read_bytes())
+    synthesis = json.loads((root / "paired_option_synthesis_v1/RESULTS.json").read_bytes())
+    exposure = json.loads((folder / "SUPPORT_EXPOSURE.json").read_bytes())
+    visible_b = sum(exposure["B_visible"].values())
+    total_b = visible_b + sum(exposure["B_withheld"].values())
+    visible_c = sum(exposure["C_visible"].values())
+    require(f"{visible_b} of the {total_b} supporting records and all {visible_c} driving records" in section, True, "actual writer exposure")
+    require(f'{synthesis["common"]} tasks from {synthesis["common_sources"]} source groups' in section, True, "synthesis allocation")
+    for track, label in (("DetailedJudge", "Detailed"), ("Figure14Judge", "Figure~14")):
+        free, option = (synthesis["scores"][track][a] for a in ("FREE", "OPTION"))
+        require(f"{free}/{option} on {label}" in section, True, "paired synthesis Match")
     for role in ("B", "C"):
         triplet = "/".join(str(counts[role + "_" + choice]) for choice in ("GENERAL", "CONSTRUCT", "equivalent"))
         require(triplet in section, True, role + " focused comparison")
@@ -50,7 +60,7 @@ def check_feasible_writer(root, paper):
         require(f'{row["general"]}/{row["construct"]}' in section, True, track + " focused grades")
     split = linked["all_C_construct_all_B_general/Figure14Judge"]
     require(split["tie"], split["tasks"], "all split comparisons tied on Figure 14")
-    return 17
+    return 4 + 17
 
 
 def check_grade_concordance(root, paper):

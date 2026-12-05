@@ -13,6 +13,27 @@ ROOT = Path(__file__).resolve().parent
 REPORTS = ROOT / "qamc/implementation/reports/qamc_contextual_match_v2_20261112"
 
 
+def verify_synthesis():
+    folder = REPORTS / "paired_option_synthesis_v1"
+    data = json.loads((folder / "ANONYMOUS_SCORES.json").read_bytes())
+    report = json.loads((folder / "RESULTS.json").read_bytes())
+    groups = data["groups"]
+    rows = [row for group in groups for row in group]
+    assert len(groups) == report["common_sources"] == 16
+    assert len(rows) == report["common"] == report["allocated"] == 26
+    assert sum(row["positions"] for row in rows) == report["positions"] == 181
+    for track, totals in report["scores"].items():
+        for i, arm in enumerate(data["arms"]):
+            assert all(0 <= row[track][i] <= row["positions"] for row in rows)
+            assert sum(row[track][i] for row in rows) == totals[arm]
+            if arm == "OPTION":
+                continue
+            ds = [sum(row[track][-1] - row[track][i] for row in group) for group in groups]
+            bounds = [sum(ds) - max(ds), sum(ds) - min(ds)]
+            assert bounds == report["leave_one_source_out_range"][f"{track}/vs_{arm}"]
+    print("Reproduced four writers on both grading templates and all source-omission ranges")
+
+
 def verify_support_comparison():
     rows = json.loads((REPORTS / "self_contained_option_writer_v1/SUPPORT_NUMERIC_ROWS.json").read_bytes())
     votes = {role: Counter() for role in ("B", "C")}
@@ -107,6 +128,7 @@ def verify():
         if sha256((ROOT / name).read_bytes()).hexdigest() != expected:
             raise ValueError(f"File digest mismatch: {name}")
     verify_focal_review()
+    verify_synthesis()
     verify_support_comparison()
     bench = REPORTS / "benchpres_repeat_matched_v1"
     verify_repeated_letters(bench / "CONSISTENT_LETTERS.json")
