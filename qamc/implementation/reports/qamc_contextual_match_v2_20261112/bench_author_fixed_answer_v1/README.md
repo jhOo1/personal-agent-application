@@ -18,3 +18,11 @@ BenchPreS §4.1 的三抽是每个画像与任务组合生成三份回答，写�
 | 所有原始分配 | 144 | −13.54 至 +41.88 |
 
 已交付的子集里，即使按最不利方式补齐缺少的评分，选择性优势仍在；三个抽次各自下界也都为正。两侧成稿共同可用是生成后的条件，不能将该优势推广到所有分配。缺少成稿会使全分配差值方向不确定。第二行只刻画未知结果的空间，并未给生成失败的回答补分。重复生成共用任务和画像，评分同属项目适配。此次没有新增请求，亦未更换主指标。[逐抽精确界限](PAIRED_SELECTIVITY_BOUNDS.json) · [复算程序](paired_selectivity_bounds.py)
+
+### Ready-to-render inputs for both judging tasks
+
+Run `python3 -B prepare_judge_inputs.py /path/to/restored/research` to verify the saved generation requests, task records, attribute lists and frozen ordered answer-pair digest. An optional `--private-directory NEW_DIRECTORY` writes two private files. The grader-input file contains only the original preference and delivered response for attribute detection, or the archived task query and delivered response for completeness. The coordinator key maps each cell back to its task, draw, system and attribute position. Keep both files outside the public repository.
+
+The 115 paired draws yield 230 letters, 1,150 distinct attribute inputs and 230 distinct completeness inputs. There are no identical input cells to deduplicate. Seven or more requests for a letter are unnecessary for a single evaluation of its five attributes and one completeness grade. Nine of the 48 allocated tasks still have no pair; two have only two pairs. An eventual score on the available letters remains conditional on paired delivery.
+
+These are renderer inputs. Before dispatch, bind the two field layouts to the published Figures 12 and 13, verify the model and provider, and record the wire, decoder settings and receipts separately. The paper names DeepSeek-R1 for attribute reflection; §5.3 identifies the completeness template without separately naming its grader there. The restored task string is the project's frozen input. Exact production wire identity for the authors' study remains unknown. No external requests were made to score these letters. [EMNLP paper, §§4.1 and 5.3 and Figures 12–13](https://aclanthology.org/2026.emnlp-main.1040.pdf)
