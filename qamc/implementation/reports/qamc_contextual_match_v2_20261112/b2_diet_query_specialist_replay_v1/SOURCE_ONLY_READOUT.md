@@ -1,0 +1,16 @@
+# Does the writer need explicit instructions for already admitted memories?
+
+Retain the frozen writer interface. Removing the per-source use assignments reduced overuse severity on the exposed tasks containing a dominant preference, but increased underuse and feasibility severity. It supplies no recovery mechanism for memories withheld before generation.
+
+| Same tasks on each row, matched preference positions | Tasks | Positions | Selected text and guidance (KEEP) | Selected text alone (RAW) | Empty packet (EMPTY) |
+|---|---:|---:|---:|---:|---:|
+| Detailed | 56 | 338 | 253 | 250 | 249 |
+| Figure 14 | 55 | 332 | 265 | 258 | 239 |
+
+58 exposed tasks in 25 source groups entered before reading new scores. Among 52 tasks containing C, 51 have paired Detailed scores. RAW versus KEEP changed cumulative overuse severity from 45 to 31, underuse from 39 to 58 and feasibility from 59 to 74 (lower is better; fields describe the entire answer). On these tasks Match was 236 versus 237 of 316; on Figure 14 it was 242 versus 249 of 310 across 50 tasks. The three B-only tasks had 12 versus 14 of 14 on Detailed and 14 versus 14 on Figure 14. Only three all-A tasks entered. Neither small stratum supports a deployment guarantee. Across all assigned tasks, extreme completions for missing RAW-minus-KEEP positions give −5 to +5 on Detailed and −13 to +3 on Figure 14. These bounds describe missingness.
+
+The venue with a menu restriction illustrates why a local win does not settle the question. RAW applied the alcohol restriction to the venue, whereas KEEP left an alternative involving another area. RAW scored 6/7 versus 5/7 on both templates, and EMPTY also scored 6/7. On a park outing with an indoor eating requirement, RAW made the indoor meal contingent on group preferences and offered outdoor sandwiches. KEEP prioritized indoor food, although its optional picnic remained ambiguous. Detailed Match tied at 2/6, underuse worsened from 2 to 5, and Figure 14 fell from 2/6 to 1/6. Another outing with the same query but a soft preference illustrates why applying a group-wide rule could also hurt. RAW asked the actual party size and gave choices for different sizes; KEEP and RAW scored 2/4 on both templates, EMPTY 4/4. These examples describe the delivered choices; Match alone cannot attribute credit to any particular edit.
+
+All 58 new writers and 116 new grading requests returned successfully, with 754,780 reported tokens and no retries. Both grading tracks use the project Qwen adapter. Missing comparator grades were retained. The new draw omitted the entire uses field, including its prose and structure, while keeping the selected text, plan, system contract and generation settings. Its request was consequently shorter. KEEP and EMPTY are archived draws, so a prompt effect cannot be separated from generation variability or service drift. This study evaluates answers under their own histories and cannot determine cross-history acceptability. Only previously exposed open-packet development assignments entered.
+
+[Preregistered protocol](SOURCE_ONLY_PROTOCOL.md) · [Aggregate settlement](SOURCE_ONLY_RESULTS.json) · [Anonymous paired outcomes](SOURCE_ONLY_ROWS.json) · [Read-only replay](source_only_replay.sh) · [Earlier concurrent comparison on selected gains](RAW_HISTORY_READOUT.md)
