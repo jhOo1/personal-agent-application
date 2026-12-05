@@ -5,7 +5,7 @@ from qamc.common import sha
 from replay_selector_failure import DEFENSE, generate, run
 
 
-def replay(recovered=None):
+def replay(recovered=None, *, explicit_only=False):
     plan = run.read(run.RUN / "PLAN_PRIVATE.json")
     assert sha(plan) == run.read(run.OUT / "PREFLIGHT.json")["plan_sha256"]
     cases = {c["uid"]: c for c in plan["cases"]}
@@ -42,7 +42,8 @@ def replay(recovered=None):
                 eligible[uid] = wire
                 endpoints["recovered_bounded_actor"] += 1
             return {"status": "OK", "answer": "replay"}
-        generate(body.replace(marker, "\nOnly output"), request, verify_source_echoes=True)
+        generate(body.replace(marker, "\nOnly output"), request, verify_source_echoes=not explicit_only,
+                 admit_explicit_only=explicit_only)
         assert stages in (["Selector", "Actor"], ["Selector", "FallbackActor"])
     if recovered is not None:
         recovered.update(eligible)
