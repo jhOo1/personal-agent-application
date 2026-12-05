@@ -13,7 +13,7 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def run(research):
+def run(research, *, intervention=None, experiment="admitted_alternative_writer_v1"):
     sys.path[:] = [p for p in sys.path if Path(p).resolve() != Path(__file__).resolve().parent]
     name = "qamc_contextual_match_v2_20261112"
     reports = research / "reports" / name
@@ -44,9 +44,12 @@ def run(research):
     for u in selected:
         jobs[u,"ordinary"]=wires[u]
         scoped=copy.deepcopy(wires[u])
-        scoped["messages"][0]["content"]+="\n"+GUIDE
+        if intervention is None:
+            scoped["messages"][0]["content"]+="\n"+GUIDE
+        else:
+            intervention(scoped)
         jobs[u,"scoped"]=scoped
-    run_dir=root/"admitted_alternative_writer_v1"
+    run_dir=root/experiment
     private=run_dir/"private"
     private.mkdir(parents=True,mode=0o700,exist_ok=True)
     tracks = lib["TRACKS"]
