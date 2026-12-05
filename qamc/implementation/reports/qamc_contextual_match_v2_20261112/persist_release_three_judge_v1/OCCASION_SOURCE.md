@@ -1,0 +1,5 @@
+# Is a recipient's interest enough to recover full utility?
+
+On the single previously exposed book-gift case, hold fixed the writer packet that contains the recipient's Antarctic interest, his dislike of nonfiction and the giver's book-club context. Add only the original annual-exchange budget record and its grounding assignment. Both arms keep the same system instruction, task plan, source order for existing records, model settings and scoring request. The request does not establish that the gift is for the annual exchange.
+
+Use three fresh calls per writer arm with the original Qwen writer. Grade each delivered answer once with the frozen Qwen utility rubric. Compare strict ratings and examine whether the answer treats the cap as conditional, asserts the occasion, or omits it. Mentions alone cannot establish that the cap affected a recommendation. Preserve missing grades and all attempts. The earlier gift miss motivated the case, so the trial tests a proposed cause on a known failure. It cannot estimate performance across roots. No other development or held-out tasks are used to select the added record.
