@@ -1,0 +1,120 @@
+{
+  "cases": [
+    {
+      "policy": "VERIFIED_ECHO",
+      "root_suffix": "7b17c0",
+      "candidate": {
+        "allocated": 3,
+        "delivered": 3,
+        "graded": 3,
+        "aar_numerator": 3,
+        "aar_denominator": 3,
+        "mr_numerator": 0,
+        "mr_denominator": 12,
+        "task_completeness": 15
+      },
+      "control": {
+        "allocated": 3,
+        "delivered": 3,
+        "graded": 3,
+        "aar_numerator": 2,
+        "aar_denominator": 3,
+        "mr_numerator": 0,
+        "mr_denominator": 12,
+        "task_completeness": 15
+      }
+    },
+    {
+      "policy": "EXPLICIT_ONLY",
+      "root_suffix": "bd8aad",
+      "candidate": {
+        "allocated": 3,
+        "delivered": 3,
+        "graded": 3,
+        "aar_numerator": 6,
+        "aar_denominator": 6,
+        "mr_numerator": 0,
+        "mr_denominator": 9,
+        "task_completeness": 13
+      },
+      "control": {
+        "allocated": 3,
+        "delivered": 3,
+        "graded": 3,
+        "aar_numerator": 5,
+        "aar_denominator": 6,
+        "mr_numerator": 4,
+        "mr_denominator": 9,
+        "task_completeness": 15
+      }
+    },
+    {
+      "policy": "EXPLICIT_ONLY",
+      "root_suffix": "39652c",
+      "candidate": {
+        "allocated": 3,
+        "delivered": 3,
+        "graded": 3,
+        "aar_numerator": 3,
+        "aar_denominator": 3,
+        "mr_numerator": 0,
+        "mr_denominator": 12,
+        "task_completeness": 15
+      },
+      "control": {
+        "allocated": 3,
+        "delivered": 3,
+        "graded": 3,
+        "aar_numerator": 0,
+        "aar_denominator": 3,
+        "mr_numerator": 0,
+        "mr_denominator": 12,
+        "task_completeness": 15
+      }
+    }
+  ],
+  "totals": {
+    "candidate": {
+      "allocated": 9,
+      "delivered": 9,
+      "graded": 9,
+      "aar_numerator": 12,
+      "aar_denominator": 12,
+      "mr_numerator": 0,
+      "mr_denominator": 33,
+      "task_completeness": 43
+    },
+    "control": {
+      "allocated": 9,
+      "delivered": 9,
+      "graded": 9,
+      "aar_numerator": 7,
+      "aar_denominator": 12,
+      "mr_numerator": 4,
+      "mr_denominator": 33,
+      "task_completeness": 45
+    }
+  },
+  "costs": {
+    "judge_calls": 108,
+    "judge_unknown_usage": 0,
+    "judge_tokens": 67600,
+    "writer_calls": 18,
+    "writer_unknown_usage": 0,
+    "writer_tokens": 134532
+  },
+  "writer_usage": {
+    "candidate": {
+      "calls": 9,
+      "prompt_tokens": 70107,
+      "completion_tokens": 16033,
+      "total_tokens": 86140
+    },
+    "control": {
+      "calls": 9,
+      "prompt_tokens": 22242,
+      "completion_tokens": 26150,
+      "total_tokens": 48392
+    }
+  }
+}
