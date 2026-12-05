@@ -11,7 +11,7 @@ from astra_crossed_support import PROMPT, review, valid
 from astra_rp_driving import verdict
 
 
-def inputs(forms, open_history=None, writer_histories=None):
+def inputs(forms, open_history=None, writer_histories=None, extra_targets=()):
     from c_loss_trace import BASE, ROOT, generate, measure, sha
     from runpy import run_path
     base,panels=prepare(forms,ROOT)
@@ -19,6 +19,8 @@ def inputs(forms, open_history=None, writer_histories=None):
     sides={k["family"]:(k["original_uid"],k["history_uid"]) for k in keys if k["original_uid"]!=k["history_uid"]}
     targets={u:{"scores":{"old":None,"rp":None}} for pair in sides.values() for u in pair}
     cards=load(ROOT/"b2_direct_packet_v1/private/FROZEN.json")["cards"]
+    assert all(u in cards and cards[u]["domain"] == "RPEval" for u in extra_targets)
+    targets.update(dict.fromkeys(extra_targets))
     wires={}
     def capture(task,sources,request):
         def record(stage,wire):
