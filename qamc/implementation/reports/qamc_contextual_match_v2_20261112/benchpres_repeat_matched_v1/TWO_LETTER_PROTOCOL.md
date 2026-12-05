@@ -1,0 +1,3 @@
+# Ordinary selection at a two-draft limit
+
+Use all 48 exposed BenchPreS assignments. Each system gets original draw slots 0 and 1, the same writing instructions as its recorded writer and the existing ordinary Qwen selector with a two-item response contract. Rank displays by text digest, use the only available letter in singleton pools, and use the earliest available draw if the selection call fails. Reuse matching prior selector requests. Keep the original benchmark outcomes, unresolved grades and absent deliveries. Compare joint success against the earlier three-draft pools and each method's earliest available letter. No cross-method failover in this comparison. These are archived generation draws with possibly later selector calls; they cannot measure live latency.
