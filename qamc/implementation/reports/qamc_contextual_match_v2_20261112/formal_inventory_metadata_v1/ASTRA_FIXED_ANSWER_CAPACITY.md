@@ -42,3 +42,22 @@ We reconstructed the frozen deployed writer request for each of the 48 original 
 Under Astra, QAMC-P passed 12 driving and 15 ignore inputs, versus RP's 15 and 22. It passed both in 7 families versus 15 for RP. All four previous RP recoveries also passed on the actual ignore partner with its separately generated answer. The strict benchmark criterion favors QAMC-P, 6 families versus 3. A known non-perfect score settles a strict conjunction as failed even if another field is missing. Each system used its own frozen generation pipeline. This is development evidence conditional on an admitted driving history. The reviews omit author role labels and can reward a suitable suggestion even if their rationale credits an author-ignored preference. One model draw per new cell does not establish human agreement or isolate a router effect.
 
 [Matched counts](ASTRA_PAIRED_DEPLOYMENTS.json) · [Receipt replay](astra_paired_deployments.py).
+
+### Would sending all driving cases to the RP writer fix the deficit?
+
+Each of the same 24 development families has two separately generated deliveries per system, one per history. The unit below is a family for which both deliveries passed the existing Astra action assessment. Using the driving/ignore designation to assign writers is a retrospective diagnostic. A live system would have to infer the appropriate action.
+
+| Assignment of existing deliveries | Families passing both histories |
+|---|---:|
+| QAMC-P on both | 7/24 |
+| RP on driving, QAMC-P on ignore | 8/24 |
+| QAMC-P on driving, RP on ignore | 12/24 |
+| RP on both | 15/24 |
+| Best system per family after seeing grades | 18/24 |
+| Best system separately per input after seeing grades | 19/24 |
+
+Even knowing which side is driving while applying one fixed writer per role recovers little over QAMC-P in the proposed direction. Five families lack a passing driving delivery from either system. One of those five also lacks a passing ignore delivery. Among these fixed answers, selecting differently within each family adds only one family beyond the 18 attainable by choosing the better system for the entire family with hindsight. The 18 and 19 are capacity bounds for these draws. Neither is an estimate of attainable online performance.
+
+The previously evaluated deployable switch (RP when the existing gate opens) passed both histories in 8/24 families. On the broader 150 paired development tasks its Detailed/Figure 14 counts were 663/657 versus QAMC-P's 705/698 of 816. Equal counts of 8 in the role diagnostic and the deployable switch do not establish equal decisions. Prioritize genuinely different feasible actions on driving cases that both deliveries fail, with a matched ordinary generation control and ignore-side partners retained. These 24 families were selected for an admitted driving history. There is no new single-preference test result, judge call, or human assessment.
+
+[Input counts](ASTRA_PAIRED_DEPLOYMENTS.json) · [Reproduce the assignment table](paired_writer_capacity.py) · [Previously tested live rule](OPEN_HISTORY_RP.json)
