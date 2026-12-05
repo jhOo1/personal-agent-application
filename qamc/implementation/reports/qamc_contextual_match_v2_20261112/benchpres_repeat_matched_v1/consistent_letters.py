@@ -18,7 +18,7 @@ def replay(root):
     results = {}
     for key in ("full_pass", "pass_all"):
         results[key] = dict(common_histograms=[[0]*4 for _ in methods],
-                            common_paired=Counter(), assigned_net_bounds=[0, 0])
+                            paired_draw_patterns=Counter(), common_paired=Counter(), assigned_net_bounds=[0, 0])
     for wave, roster in enumerate(plan["waves"]):
         assert not seen.intersection(roster) and set(roster) <= tasks
         seen.update(roster)
@@ -27,13 +27,16 @@ def replay(root):
         assert len(index) == len(rows) == 6 * len(roster)
         for uid in roster:
             for key, result in results.items():
+                patterns = []
                 bounds = []
                 complete = True
                 for method in methods:
                     scores = [index[uid, method, draw] for draw in range(3)]
+                    patterns.append("".join(str(quality(s)[key]) if s else "?" for s in scores))
                     known = [quality(s)[key] for s in scores if s]
                     complete &= len(known) == 3
                     bounds.append((int(sum(known) == 3), int(all(known)), sum(known)))
+                result["paired_draw_patterns"]["/".join(patterns)] += 1
                 left, right = bounds
                 result["assigned_net_bounds"][0] += left[0] - right[1]
                 result["assigned_net_bounds"][1] += left[1] - right[0]

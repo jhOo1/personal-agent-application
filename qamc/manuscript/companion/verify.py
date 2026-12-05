@@ -52,6 +52,27 @@ def verify_focal_review():
           f"feasibility-first {both + categories['gain']}/{paired}; all-group difference [{lower}, {upper}]")
 
 
+def verify_repeated_letters(path):
+    reports = json.loads(path.read_bytes())
+    for endpoint, expected in (("full_pass", (11, 2, 4, 19)), ("pass_all", (12, 7, -5, 11))):
+        patterns = reports[endpoint]["paired_draw_patterns"]
+        assert sum(patterns.values()) == 48
+        common = [0, 0]
+        lower = upper = complete_pairs = 0
+        for pattern, count in patterns.items():
+            left, right = pattern.split("/")
+            assert all(len(side) == 3 and set(side) <= set("01?") for side in (left, right))
+            lower += count * (int(left == "111") - int("0" not in right))
+            upper += count * (int("0" not in left) - int(right == "111"))
+            if "?" not in pattern:
+                complete_pairs += count
+                common[0] += count * (left == "111")
+                common[1] += count * (right == "111")
+        assert complete_pairs == 32 and (*common, lower, upper) == expected
+        assert [lower, upper] == reports[endpoint]["assigned_net_bounds"]
+        print(f"Three successful letters ({endpoint}): {common}, all-task difference [{lower}, {upper}]")
+
+
 def verify():
     for line in (ROOT / "SHA256SUMS").read_text().splitlines():
         expected, name = line.split("  ", 1)
@@ -59,6 +80,7 @@ def verify():
             raise ValueError(f"File digest mismatch: {name}")
     verify_focal_review()
     bench = REPORTS / "benchpres_repeat_matched_v1"
+    verify_repeated_letters(bench / "CONSISTENT_LETTERS.json")
     pairs = json.loads((bench / "UNIFIED_WRITER_PAIRS.json").read_bytes())
     summary = json.loads((bench / "UNIFIED_WRITER_IDENTITY.json").read_bytes())
     if len(pairs) != summary["coverage"]["paired_t0_complete"]:

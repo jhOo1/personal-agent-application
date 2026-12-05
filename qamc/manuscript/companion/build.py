@@ -10,7 +10,7 @@ REPORTS = Path("qamc/implementation/reports/qamc_contextual_match_v2_20261112")
 FILES = {
     "feasible_fallback_writer_v1": ("FOCAL_INDEXED.json", "FOCAL_EXPLICIT.json", "FOCAL_SCORE_AGREEMENT.json"),
     "named_reference_repeat_v1": ("RESULTS.json", "FIXED_GRADES.json"),
-    "benchpres_repeat_matched_v1": ("UNIFIED_WRITER_PAIRS.json", "UNIFIED_WRITER_IDENTITY.json"),
+    "benchpres_repeat_matched_v1": ("CONSISTENT_LETTERS.json", "UNIFIED_WRITER_PAIRS.json", "UNIFIED_WRITER_IDENTITY.json"),
     "persist_release_three_judge_v1": ("FROZEN_EXTERNAL_REPEATS.json", "NAMED_SOURCE_TRIAL.json",
         "RELEASE_DRAW_GRADES.json", "RANK_LEAVE_SOURCE_OUT.json", "RANK_SENSITIVITY.json",
         "PROXY_CONCORDANCE.json", "SUMMARY.json", "release_rank_replay.py", "rank_sensitivity.py",
