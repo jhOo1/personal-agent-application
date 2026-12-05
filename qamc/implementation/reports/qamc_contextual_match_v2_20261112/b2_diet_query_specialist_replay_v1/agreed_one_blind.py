@@ -61,6 +61,8 @@ def run(root, prepared, mode):
             assert valid(grade,payload) and receipt["returned_model"]==MODEL
             votes[k]=grade["verdict"]
     outcomes=defaultdict(Counter)
+    crossed=defaultdict(Counter)
+    native=read(parent/"private/SETTLED.json")["grades"]
     for u in wires:
         decoded=[]
         for first,second in (("LOCAL","EMPTY"),("EMPTY","LOCAL")):
@@ -68,10 +70,23 @@ def run(root, prepared, mode):
             decoded.append({"X":first,"Y":second}.get(v,v))
         outcome=decoded[0] if decoded[0]==decoded[1] else "unresolved"
         if "missing" in decoded: outcome="missing"
+        changes=[]
+        for track in ("DetailedJudge","Figure14Judge"):
+            pair=native[track][u]
+            def matches(arm):
+                record=pair[arm]
+                assert record["status"]=="OK"
+                return (record["match"] if track=="DetailedJudge" else record)["matched"]
+            changes.append(matches("LOCAL")-matches("EMPTY"))
+        if max(changes)<0: direction="both_negative"
+        elif min(changes)>0: direction="both_positive"
+        elif changes==[0,0]: direction="both_tie"
+        else: direction="other"
+        crossed[direction][outcome]+=1
         for k in ("all","selected_"+roles[u][1]):
             outcomes[k][outcome]+=1
     return dict(assigned=len(wires),calls=len(jobs),status=status,unknown_usage=unknown_usage,
-                both_orders=outcomes)
+                both_orders=outcomes, descriptive_native_cross=crossed)
 
 
 if __name__=="__main__":
