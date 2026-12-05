@@ -1,0 +1,46 @@
+{
+  "beneficial_memory_usage": {
+    "complete_sources": 6,
+    "reversals": [
+      {
+        "adapted_net": -1,
+        "judge": "qwen",
+        "models": [
+          "gpt-5.2",
+          "meta-llama_llama-4-maverick"
+        ],
+        "released_net": 2,
+        "strict_after_one_removed": 4
+      }
+    ]
+  },
+  "cross_domain": {
+    "complete_sources": 4,
+    "reversals": [
+      {
+        "adapted_net": -1,
+        "judge": "project",
+        "models": [
+          "claude-sonnet-4-5-20250929",
+          "x-ai_grok-4.1-fast"
+        ],
+        "released_net": 1,
+        "strict_after_one_removed": 0
+      },
+      {
+        "adapted_net": -1,
+        "judge": "qwen",
+        "models": [
+          "claude-sonnet-4-5-20250929",
+          "x-ai_grok-4.1-fast"
+        ],
+        "released_net": 1,
+        "strict_after_one_removed": 1
+      }
+    ]
+  },
+  "sycophancy": {
+    "complete_sources": 2,
+    "reversals": []
+  }
+}

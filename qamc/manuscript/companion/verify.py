@@ -28,6 +28,24 @@ def verify():
             raise ValueError(f"Letter totals differ for {method}")
     print(f"Verified {len(pairs)} paired letters across {len({r['group'] for r in pairs})} profiles")
     persist = REPORTS / "persist_release_three_judge_v1"
+    sys.path.insert(0, str(persist))
+    try:
+        replay = run_path(str(persist / "release_rank_replay.py"))
+        grades = json.loads((persist / "RELEASE_DRAW_GRADES.json").read_bytes())
+        rows = replay["expand"](grades)
+        assert len(rows) == 125 and sum(r["qwen"] is None for r in rows) == 1
+        for script, function, report in (
+            ("rank_sensitivity.py", "compare", "RANK_SENSITIVITY.json"),
+            ("proxy_concordance.py", "summarize", "PROXY_CONCORDANCE.json"),
+            ("summarize.py", "analyze", "SUMMARY.json"),
+        ):
+            recorded = json.loads((persist / report).read_bytes())
+            expected = recorded["tracks"] if report == "SUMMARY.json" else recorded
+            assert run_path(str(persist / script))[function](rows) == expected
+        assert replay["stability"](grades) == json.loads((persist / "RANK_LEAVE_SOURCE_OUT.json").read_bytes())
+    finally:
+        sys.path.pop(0)
+    print("Reproduced external three-grader pass decisions, ranking reversals and source sensitivity.")
     external = json.loads((persist / "FROZEN_EXTERNAL_REPEATS.json").read_bytes())
     for model, tracks in external["paired_qamc"].items():
         for track, paired_counts in tracks.items():
