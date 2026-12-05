@@ -20,9 +20,9 @@ def valid(v, pair):
                     and v["quote"+s] in pair[s] for s in ("X", "Y")))
 
 
-def review(pair, out):
+def review(pair, out, prompt=PROMPT, validator=valid):
     conf, _ = read_reference()
-    request = dict(model=MODEL, messages=[dict(role="system", content=PROMPT),
+    request = dict(model=MODEL, messages=[dict(role="system", content=prompt),
                    dict(role="user", content=json.dumps(pair, ensure_ascii=False))], stream=True, max_tokens=4096)
     atomic_json(out/"request.json", request)
     body = {**request, **{k: conf[k] for k in ("app", "quota_id", "user_id", "access_key")}}
@@ -51,7 +51,7 @@ def review(pair, out):
         answer = "".join(content)
         atomic_json(out/"answer.json", answer)
         obj = json.loads(answer.strip().removeprefix("```json").removesuffix("```").strip())
-        if not valid(obj, pair): raise ValueError("invalid_review")
+        if not validator(obj, pair): raise ValueError("invalid_review")
         atomic_json(out/"rating.json", obj)
         meta["status"] = "valid"
     except Exception as err:
