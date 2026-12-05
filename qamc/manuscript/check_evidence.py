@@ -8,6 +8,25 @@ HERE = Path(__file__).resolve().parent
 REPORTS = HERE.parent / "implementation/reports/qamc_contextual_match_v2_20261112"
 
 
+def check_grade_concordance(root, paper):
+    folder = root / "b2_diet_query_specialist_replay_v1"
+    strata = json.loads((folder / "RELEASED_RUBRIC_STRATA.json").read_bytes())
+    signs = json.loads((folder / "DEVELOPMENT_GRADE_CONCORDANCE.json").read_bytes())
+    report = json.loads((folder / "RELEASED_RUBRIC_RESULTS.json").read_bytes())
+    section = paper.split("Which errors survive a change of grader?", 1)[1].split(r"\paragraph", 1)[0]
+    for row in strata.values():
+        require(row["anchor_denominator"], row["rp_denominator"], "paired grader denominator")
+        phrase = f'{row["anchor_match"]} versus {row["rp_match"]} of {row["rp_denominator"]}'
+        require(phrase in section, True, "GPT-4.1 stratum Match")
+    applicable = [signs[key] for key in ("B_only", "contains_C")]
+    require(sum(x["paired"] for x in applicable), 11, "applicable task intersection")
+    require(sum(x.get("loss/loss/loss", 0) for x in applicable), 0, "common losses")
+    require(sum(x.get("loss/win/win", 0) for x in applicable), 2, "opposing preferences")
+    require(sum(report["Released"][a]["status"]["author_parse_failed"] for a in ("anchor", "rp")),
+            36, "released contract parse failures")
+    return 10
+
+
 def check_itinerary_strength(root, paper):
     folder = root / "b2_diet_query_specialist_replay_v1"
     draws = {}
@@ -2388,7 +2407,7 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     for fragment in sibling_claims:
         require(paper.count(fragment), 1, "identical-task exposure comparison")
     typical_checks = check_source_separated_panel(root, paper) + check_typical_panel(root, paper) + check_letter_grounding(root, paper) + check_deferred_plan(root, paper)
-    return check_itinerary_strength(root, paper) + check_shared_external_sources(root, paper) + check_crossed_calibration(root, paper) + check_selectivity_letters(root, paper) + check_repeated_transfer(root,paper) + check_paired_main(root,paper) + check_fixed_writer(root,paper) + check_anchor_opponents(root, paper) + check_dispatch_table(root, paper) + check_specialist35(root, paper) + check_letter_rubric(root, paper) + check_packet_writer_cross(root, paper) + check_paired_history_delivery(root, paper) + check_paired_history_ablation(root, paper) + check_identical_answers(root, paper) + check_cluster_ranges(root, paper) + typical_checks + 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    return check_grade_concordance(root, paper) + check_itinerary_strength(root, paper) + check_shared_external_sources(root, paper) + check_crossed_calibration(root, paper) + check_selectivity_letters(root, paper) + check_repeated_transfer(root,paper) + check_paired_main(root,paper) + check_fixed_writer(root,paper) + check_anchor_opponents(root, paper) + check_dispatch_table(root, paper) + check_specialist35(root, paper) + check_letter_rubric(root, paper) + check_packet_writer_cross(root, paper) + check_paired_history_delivery(root, paper) + check_paired_history_ablation(root, paper) + check_identical_answers(root, paper) + check_cluster_ranges(root, paper) + typical_checks + 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":
