@@ -64,10 +64,30 @@ def checked(originals, path):
 
 
 def compare(original, repeated):
-    second = checked(read_form(repeated / "reviewer_5_original.jsonl"), repeated / "returns/reviewer_5.jsonl")
-    first = {i: checked(read_form(original / f"reviewer_{i}.jsonl"), original.parent / f"returns/reviewer_{i}.jsonl") for i in range(1,5)}
+    repeat_rows = read_form(repeated / "reviewer_5_original.jsonl")
+    repeats = {r["item"]: r for r in repeat_rows}
+    links = json.loads((repeated / "coordinator_only.json").read_bytes())
+    if (len(repeat_rows) != 14 or len(links) != 14 or len(repeats) != 14
+            or {r["repeat"] for r in links} != set(repeats)):
+        raise ValueError("Invalid repeat allocation")
+    entries = json.loads((original / "coordinator_only.json").read_bytes())
+    families = {(e["form"], e["item"]): e["family"] for e in entries}
+    primary = {i: read_form(original / f"reviewer_{i}.jsonl") for i in range(1, 5)}
+    assigned = {(i, r["item"]): r for i, rows in primary.items() for r in rows}
+    seen_families = set()
+    for link in links:
+        key = (link["form"], link["first"])
+        first_row = assigned.get(key)
+        repeat_row = repeats[link["repeat"]]
+        if (key not in families or first_row is None or set(first_row) != set(repeat_row)
+                or any(first_row[k] != repeat_row[k] for k in first_row if k != "item")
+                or families[key] in seen_families):
+            raise ValueError("Repeat does not match a distinct original family and delivery")
+        seen_families.add(families[key])
+    second = checked(repeat_rows, repeated / "returns/reviewer_5.jsonl")
+    first = {i: checked(rows, original.parent / f"returns/reviewer_{i}.jsonl") for i, rows in primary.items()}
     cells = Counter()
-    for row in json.loads((repeated / "coordinator_only.json").read_bytes()):
+    for row in links:
         a = first[row["form"]].get(row["first"]) or "missing"
         b = second.get(row["repeat"]) or "missing"
         cells[a + "/" + b] += 1
