@@ -149,7 +149,22 @@ def check_selectivity_letters(root, paper):
                  f"On the {len(subset)} letters with a non-bold requirement, {passes[0]} versus {passes[1]}"]
     for fragment in fragments:
         require(paper.count(fragment), 1, "frozen dispatch and Selectivity")
-    return len(fragments) + 2
+    folder = root / "benchpres_repeat_matched_v1"
+    sensitivity = json.loads((folder / "SELECTED_ATTRIBUTE_SENSITIVITY.json").read_bytes())
+    comparison = json.loads((folder / "POOL_COMPARISON.json").read_bytes())
+    section = paper.split(r"\label{app:letterchoice}", 1)[1].split("Additional BenchPreS", 1)[0]
+    def interval(key):
+        values = sensitivity[key]
+        require(sum(values.values()), 48, key + " allocation")
+        return f'{values["1"]}--{values["1"] + values["?"]}'
+    full = [interval(arm + "_original_all") for arm in ("gate","selectivity")]
+    reduced = [interval(arm + "_reduced_all") for arm in ("gate","selectivity")]
+    require(f"{full[0]} for Gate and {full[1]} for Selectivity" in section, True, "all selected letters")
+    require(f"Gate at {reduced[0]} and raised Selectivity to {reduced[1]}" in section, True, "attribute sensitivity")
+    a, b = [comparison["totals"][arm] for arm in ("gate","selectivity")]
+    require(f'{a["selected_joint"]} and {b["selected_joint"]} selected letters' in section, True, "selected comparison")
+    require(f'{a["pool_joint_ceiling"]} and {b["pool_joint_ceiling"]} from the respective pools' in section, True, "candidate ceilings")
+    return len(fragments) + 10
 
 
 def check_specialist35(root, paper):
