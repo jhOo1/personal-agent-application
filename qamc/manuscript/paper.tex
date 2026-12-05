@@ -29,7 +29,16 @@ Does a better answer after reading a user's history mean the user needed a diffe
 \begin{figure*}[t]
 \centering
 \includegraphics[width=.98\textwidth]{figures/fixed_history_pairs.pdf}
-\caption{Same request, different histories. Bars count pairs for which both answers match all intended uses under both Qwen templates. Hatching marks unresolved outcomes. Above the divider, systems can use different writers. Below it, retention and withdrawal share the same writer; unaffected paths reuse archived grades. The lower table tests each unchanged text against both histories. Its first row compares texts from the two histories of origin. Its second row compares retaining and withdrawing evidence on the driving side. Among 26 source groups, the driving-side answer yields more shared passes in eight groups under every completion; 15 tie and three remain unresolved. The strict whole-answer gain did not replicate under GPT-4.1 (p.~\pageref{sec:fixedwritergrader}).}
+\par\smallskip
+{\small\begin{tabular}{@{}lccc@{}}
+\toprule
+Independent single-preference tasks & Ignore & Support & Drive \\
+\midrule
+QAMC-P, matched / paired & 31/31 & 13/20 & 16/30 \\
+Reconstructed RP, matched / paired & 10/31 & 19/20 & 29/30 \\
+\bottomrule
+\end{tabular}}
+\caption{When does history help? The bars show development pairs whose two answers both match their respective histories on both Qwen templates. Hatching denotes unresolved outcomes. The fresh comparison holds the writer fixed on intervened paths. The middle table tests whether one unchanged text passes under both histories. The strict whole-answer gain did not replicate under GPT-4.1 (p.~\pageref{sec:fixedwritergrader}). The bottom table shows a separate evaluation under the project single-preference judge. Among 81 of 88 independent assignments with paired grades, all 21 gains over RP came from Ignore and all 19 losses came from Support or Drive.}
 \label{fig:anchorpairs}
 \end{figure*}
 
