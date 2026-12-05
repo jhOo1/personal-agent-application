@@ -8,6 +8,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 REPORTS = Path("qamc/implementation/reports/qamc_contextual_match_v2_20261112")
 FILES = {
+    "named_reference_repeat_v1": ("RESULTS.json", "FIXED_GRADES.json"),
     "benchpres_repeat_matched_v1": ("UNIFIED_WRITER_PAIRS.json", "UNIFIED_WRITER_IDENTITY.json"),
     "persist_release_three_judge_v1": ("FROZEN_EXTERNAL_REPEATS.json", "NAMED_SOURCE_TRIAL.json"),
     "formal_inventory_metadata_v1": ("MODEL_ACTION_JOINT_COUNTS.json", "MODEL_ACTION_VOTES.json", "MODEL_ACTION_TASK_ONLY.json", "FIRST_READ_GROUP_PATTERNS.json", "FIRST_READ_RESULTS.json", "STRATUM_ROBUSTNESS.json", "stratum_robustness.py", "SINGLE_PAIRED_OUTCOMES.json", "first_read_scoring.py", "FIRST_READ_DEV_CHECK.json", "family_exposure_ceiling.py", "FAMILY_EXPOSURE_CEILING.json"),

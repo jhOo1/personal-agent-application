@@ -43,6 +43,28 @@ def verify():
     if strict != [0, 1] or len(trial["ratings"]) != 3:
         raise ValueError("Recipient trial no longer matches the manuscript")
     print("Verified external risk and utility margins; strict recipient trial: 0/3 vs 1/3")
+    repeats = REPORTS / "named_reference_repeat_v1"
+    tasks = json.loads((repeats / "RESULTS.json").read_bytes())["tasks"]
+    utility = [task for task in tasks if task["category"] == "beneficial_memory_usage"]
+    expected_counts = {"anchor": {1: 3, None: 1}, "named": {1: 2, 0: 2}}
+    for arm, expected in expected_counts.items():
+        redraws = [value for task in utility for value in task[arm][1:]]
+        if Counter(redraws) != expected:
+            raise ValueError(f"Utility redraws differ for {arm}")
+    fixed = json.loads((repeats / "FIXED_GRADES.json").read_bytes())["rows"]
+    initial = {(task["discovery_book"], draw): value for task in utility
+               for draw, value in enumerate(task["named"][1:], start=2)}
+    if len(fixed) != 4 or {(r["book"], r["writer_draw"]) for r in fixed} != set(initial):
+        raise ValueError("Incomplete fixed-answer comparison")
+    split = 0
+    for row in fixed:
+        ratings = row["ratings"]
+        if len(ratings) != 3 or (ratings[0] == 3) != initial[row["book"], row["writer_draw"]]:
+            raise ValueError("Initial grade disagrees with its recorded generation")
+        split += len({rating == 3 for rating in ratings}) > 1
+    if split != 3:
+        raise ValueError("Fixed-answer strict pass instability differs")
+    print("Verified utility redraws and 3/4 fixed answers crossing the strict pass cutoff")
     letters = REPORTS / "letter_selector_writer_fourth_v1"
     run_path(str(letters / "verify_letters.py"))["verify"](json.loads((letters / "RESULTS.json").read_bytes()))
     print("Verified paired selector and writer substitutions on development letters", flush=True)
