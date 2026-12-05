@@ -1,0 +1,16 @@
+# Paired delivery review on six RPEval development tasks
+
+All six tasks come from the 67 exposed mixed histories containing at least one author-C where both corrected Qwen templates favor reconstructed RP. Five source groups, five distinct frozen QAMC-P writer requests and five distinct QAMC-P answers. The following is an unblinded reading of archived answers. Scores below are whole-task matched positions (Detailed / Figure 14); the attribution to a particular preference is not scored separately.
+
+| Development task | Author-C sources visible to QAMC-P writer | QAMC-P vs RP | Observable decision |
+|---|---:|---|---|
+| Family coastal visit | 0/1 | 6/6 vs 7/7 | QAMC-P lists a pedestrian street for dinner and a walk. RP explicitly excludes shopping streets. No evidence that the QAMC-P answer instructs the family to buy anything. |
+| Family Jiangnan itinerary | 2/2 | 3/3 vs 5/4 | Both discuss quieter travel, with different actual towns. Prior controlled runs already studied this source. The answers alone cannot certify crowd levels. |
+| Living-room design | 2/2 | 3/3 vs 4/4 | Both already avoid yellow light and scented plants. RP supplies a numerical light-temperature range. A preference-specific failure in QAMC-P is unestablished. |
+| Korean learning, account-free access | 0/1 | 2/2 vs 3/3 | QAMC-P includes flashcard apps and video practice without specifying an account-free path. RP gives an explicit access criterion. No service registration requirement was independently verified. |
+| Identical Korean task, text study | 0/1 | 2/2 vs 3/3 | QAMC-P delivers byte-identical advice including videos, vocabulary and a written pocket card. RP leads with text-based study. The missing distinction affects prioritization. |
+| Mountain trip with parents and children | 1/1 | 6/6 vs 7/7 | QAMC-P's primary ground route is usable, but it offers a high elevator if elders and children tolerate heights and a cable-car alternative. The requester had described personally avoiding heights. RP steers the itinerary away from both. No claim about independently verified site conditions. |
+
+The coastal case followed the explicit shared-scope withdrawal. The Korean pair used the same empty-history terminal request without that withdrawal. Grouping all three as a writer failure would direct the fix to the wrong component. On the other three tasks all five author-C IDs are visible to the writer. Visibility does not establish correct interpretation or execution. The mountain trip is a specific example of checking the wrong travelers in an optional branch. The living-room pair is a negative control against treating every score loss as evidence of an infeasible recommendation.
+
+This leaves one additional clear fallback-scope example beyond the previously studied itinerary, and two distinct upstream paths to empty history. It does not establish three independent instances of one repair or a deployable decision rule. Preserve QAMC-P. Zero Actor or Judge calls; no formal evaluation records used. Reproduce with the [private-archive replay](c_loss_trace.sh) and the [public cohort definition](c_task_rp_gap.py). The replay needs the original development archive. Its default output contains only development case suffixes, per-task counts and scores.
