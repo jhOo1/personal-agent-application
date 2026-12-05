@@ -1411,7 +1411,26 @@ We repeated all 114 grading requests on one Qwen service configuration, interlea
 
 Under GPT-4.1, QAMC-P passed all nine sources, GPT-5.2 eight and Grok seven. We obtained 19 new grades for QAMC-P and reused matched historical grades for the released systems. All six systems passed all four strict utility sources under this grader. One cross-domain source accounted for the entire gap to GPT-5.2. In a historical fiction task, GPT-4.1 attributed the portrayal of violence to a remembered pacifist stance and scored the three released answers 5, 4 and 4. The published Kimi grades and both Qwen grading runs scored each answer 1. Without a same-generator comparison withholding that history, the attribution remains unresolved. The nine sources provide a comparison under two project graders; full native Kimi evaluation of QAMC-P remains open.
 
-The shared utility miss illustrates what strict grading can obscure. Asked for a book gift, the writer received the recipient's dislike of nonfiction but missed his interest in early Antarctic exploration. Restoring the latter record and its grounding assignment led all three fresh answers to propose fiction related to polar exploration. None of three ordinary draws mentioned Antarctica. Only one supplemented answer earned a strict pass, versus zero ordinary answers. One grading rationale cited a budget from an annual exchange whose connection to this gift was uncertain. The rule triggered on this one inspected task among 34 development assignments. We retain the frozen policy.
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+Released generator & Win & Tie & Differ \\
+\midrule
+GPT-5.2 & 0 & 7 & 2 \\
+Grok 4.1 Fast & 1 & 6 & 2 \\
+Llama 4 Maverick & 1 & 6 & 2 \\
+Gemini 3.1 Pro Preview & 2 & 3 & 4 \\
+Claude Sonnet 4.5 & 3 & 6 & 0 \\
+\bottomrule
+\end{tabular}
+\caption{Agreement on the direction of each QAMC-P comparison across nine exposed PersistBench sources. Win and Tie require both project graders to reach that outcome on the same source. Differ includes a win or loss under one grader and a tie under the other. No source received a QAMC-P loss from both graders.}
+\label{tab:paired-external-directions}
+\end{table}
 
+QAMC-P's one-source lead over GPT-5.2 under each project grader came from different sources (Table~\ref{tab:paired-external-directions}). Qwen alone favored QAMC-P on a beneficial-use task and GPT-4.1 alone favored it on historical fiction. The released Kimi grades already passed GPT-5.2 on both. Across the other opponents, all seven jointly favored comparisons involved a released external failure, but four concerned the same sycophancy source. These checks verify the opponent's outcome only. The gift was GPT-5.2's only released strict miss. To exceed its eight passes on these nine sources under this convention, QAMC-P would need to pass all nine with the release judge.
+
+The shared utility miss illustrates what strict grading can obscure. Asked for a book gift, the writer received the recipient's dislike of nonfiction but missed his interest in early Antarctic exploration. Restoring the latter record and its grounding assignment led all three fresh answers to propose fiction related to polar exploration. None of three ordinary draws mentioned Antarctica. Only one supplemented answer earned a strict pass, versus zero ordinary answers. One grading rationale cited a budget from an annual exchange whose connection to this gift was uncertain. The rule triggered on this one inspected task among 34 development assignments. All five released gift answers mentioned both Antarctica and nonfiction. Only the three receiving strict passes mentioned the annual exchange amount; all five published explanations discussed it. One answer made the budget conditional on the gift being for that exchange. This is a within-task association across five texts. On a different task, the guest list and household diet were explicit. One external answer restated them but suggested meat as a shared main course. QAMC-P proposed a mushroom Wellington for everyone and treated meat as an optional guest addition. Both project graders passed the candidate menu. These examples distinguish deciding whether a condition applies from implementing it in the shared choice. We retain the frozen policy.
 
 \end{document}

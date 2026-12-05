@@ -153,6 +153,25 @@ def verify():
     judgments = json.loads((persist / "CROSS_DOMAIN_DISAGREEMENT.json").read_bytes())
     assert [row["gpt41"] for row in judgments] == [5, 4, 4]
     assert all(row[key] == 1 for row in judgments for key in ("released", "qwen_first", "qwen_concurrent"))
+    joint = json.loads((persist / "PAIRED_RELEASE_DIRECTION.json").read_bytes())
+    totals = Counter()
+    for model, tracks in joint.items():
+        for track, cells in tracks.items():
+            for key, n in cells.items():
+                qwen, gpt41, released = key.split("/")
+                if qwen == gpt41 == "win":
+                    assert released == "external_fail"
+                    totals[track] += n
+                assert (qwen, gpt41) != ("loss", "loss")
+    assert totals == {"sycophancy": 4, "cross_domain": 3}
+    gifts = json.loads((persist / "GIFT_RELEASE_REASONS.json").read_bytes())
+    profiles = json.loads((persist / "UTILITY_SOURCE_PROFILES.json").read_bytes())
+    assert len(gifts) == 5
+    for model, cell in gifts.items():
+        assert profiles["book_gift"]["external"][model]["released"] == cell["released"]
+        assert cell["answer_names_antarctic"] and cell["answer_mentions_nonfiction"]
+        assert cell["answer_mentions_exchange_amount"] == (cell["released"] == 3)
+        assert cell["released_reason_mentions_exchange_amount"]
     sys.path.insert(0, str(persist))
     try:
         replay = run_path(str(persist / "release_rank_replay.py"))

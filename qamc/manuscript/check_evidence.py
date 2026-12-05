@@ -102,6 +102,20 @@ def check_itinerary_strength(root, paper):
 
 def check_shared_external_sources(root, paper):
     folder = root / "persist_release_three_judge_v1"
+    directions = json.loads((folder / "PAIRED_RELEASE_DIRECTION.json").read_bytes())
+    names = {"gpt-5.2": "GPT-5.2", "x-ai_grok-4.1-fast": "Grok 4.1 Fast",
+             "meta-llama_llama-4-maverick": "Llama 4 Maverick",
+             "google_gemini-3.1-pro-preview": "Gemini 3.1 Pro Preview",
+             "claude-sonnet-4-5-20250929": "Claude Sonnet 4.5"}
+    for system, tracks in directions.items():
+        outcomes = Counter()
+        for cells in tracks.values():
+            for key, n in cells.items():
+                a, b, _ = key.split("/")
+                outcomes[a if a == b else "differ"] += n
+        row = " & ".join([names[system]] + [str(outcomes[k]) for k in ("win", "tie", "differ")])
+        require(row + r" \\" in paper, True, "paired external sources")
+
     repeated = json.loads((folder / "FROZEN_EXTERNAL_REPEATS.json").read_bytes())
     trial = json.loads((folder / "NAMED_SOURCE_TRIAL.json").read_bytes())
     coverage = json.loads((folder / "NAMED_SOURCE_COVERAGE.json").read_bytes())
@@ -119,7 +133,7 @@ def check_shared_external_sources(root, paper):
         require((len(grades), grades.count(3)), (3, passes), arm + " strict utility")
     require(sum(c["triggered"] for c in coverage.values()), 1, "recipient intervention coverage")
     require(sum(c["assigned"] for c in coverage.values()), 34, "recipient assignment coverage")
-    return 10
+    return len(names) + 10
 
 
 def check_crossed_calibration(root, paper):
