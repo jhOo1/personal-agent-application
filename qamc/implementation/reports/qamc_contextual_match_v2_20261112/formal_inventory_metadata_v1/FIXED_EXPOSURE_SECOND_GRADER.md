@@ -1,0 +1,3 @@
+# Does restoring the same source change the native writer's Match under both graders?
+
+Use the complete prior 16-task development intervention, with the same task, writer and decoding configuration and one saved draw under each source condition. Recover every answer from its pinned original writer request. Apply the historical single-preference rubric with GPT-4.1, sharing exact same-service grades where possible. Report all assigned, four-score intersection, and paired gains/losses in the same direction under both identities, separately by author role. The two game formulations share a query and empty answer. The observed role distribution cannot be used as a runtime rule. No generation or reserved evaluation requests.
