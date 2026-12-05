@@ -11,7 +11,7 @@ FILES = {
     "named_reference_repeat_v1": ("RESULTS.json", "FIXED_GRADES.json"),
     "benchpres_repeat_matched_v1": ("UNIFIED_WRITER_PAIRS.json", "UNIFIED_WRITER_IDENTITY.json"),
     "persist_release_three_judge_v1": ("FROZEN_EXTERNAL_REPEATS.json", "NAMED_SOURCE_TRIAL.json"),
-    "formal_inventory_metadata_v1": ("SINGLE_COST_PERFORMANCE.json", "SINGLE_SHARED_CHOICE.json", "SHARED_CHOICE_MIXED.json", "FIXED_EXPOSURE_SECOND_GRADER.json", "MODEL_ACTION_JOINT_COUNTS.json", "MODEL_ACTION_VOTES.json", "MODEL_ACTION_TASK_ONLY.json", "FIRST_READ_GROUP_PATTERNS.json", "FIRST_READ_RESULTS.json", "STRATUM_ROBUSTNESS.json", "stratum_robustness.py", "SINGLE_PAIRED_OUTCOMES.json", "first_read_scoring.py", "FIRST_READ_DEV_CHECK.json", "family_exposure_ceiling.py", "FAMILY_EXPOSURE_CEILING.json"),
+    "formal_inventory_metadata_v1": ("SINGLE_FAMILY_GRADES.json", "SINGLE_COST_PERFORMANCE.json", "SINGLE_SHARED_CHOICE.json", "SHARED_CHOICE_MIXED.json", "FIXED_EXPOSURE_SECOND_GRADER.json", "MODEL_ACTION_JOINT_COUNTS.json", "MODEL_ACTION_VOTES.json", "MODEL_ACTION_TASK_ONLY.json", "FIRST_READ_GROUP_PATTERNS.json", "FIRST_READ_RESULTS.json", "STRATUM_ROBUSTNESS.json", "stratum_robustness.py", "SINGLE_PAIRED_OUTCOMES.json", "first_read_scoring.py", "FIRST_READ_DEV_CHECK.json", "family_exposure_ceiling.py", "FAMILY_EXPOSURE_CEILING.json"),
     "letter_selector_writer_fourth_v1": ("RESULTS.json", "PROTOCOL.md", "READOUT.md", "verify_letters.py"),
     "b2_diet_query_specialist_replay_v1": ("CROSS_HISTORY_AUTOMATIC_REFERENCE.json", "ARCHIVED_HOME_OPPORTUNITIES.json",
                                          "SELECTIVITY_LETTERS.json", "letter_pass_differences.py",

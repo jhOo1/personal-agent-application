@@ -142,6 +142,22 @@ def verify():
             if method in ("KEEP", "EMPTY"):
                 for role, counts in row["match"].items():
                     assert counts[judge] == exposure[role][judge + "_" + method.lower()]
+    family_grades = json.loads((single / "SINGLE_FAMILY_GRADES.json").read_bytes())
+    assert Counter(g["role"] for g in family_grades) == {"A": 2, "B": 2, "C": 4}
+    for role in ("A", "B", "C"):
+        groups = [g["grades"] for g in family_grades if g["role"] == role]
+        assert all(len(group) == 2 for group in groups)
+        rows = [row for group in groups for row in group]
+        assert all(len(row) == 6 and all(type(v) is int and v in (0, 1) for v in row) for row in rows)
+        cell = exposure[role]
+        for grader, offset in (("qwen", 0), ("gpt41", 3)):
+            for column, arm in enumerate(("EMPTY", "KEEP", "frozen")):
+                assert sum(row[offset+column] for row in rows) == cost[arm]["match"][role][grader]
+        assert sum((r[0], r[1], r[3], r[4]) == (0, 1, 0, 1) for r in rows) == cell["both_gain"]
+        assert sum((r[0], r[1], r[3], r[4]) == (1, 0, 1, 0) for r in rows) == cell["both_loss"]
+        differences = sorted(tuple(sum(r[i+1] - r[i] for r in group) for i in (0, 3)) for group in groups)
+        assert differences == {"A": [(-2,-1), (-1,-1)], "B": [(1,0), (1,0)],
+                               "C": [(0,0), (1,1), (2,2), (2,2)]}[role]
     assert exposure["C"]["both_gain"] == 5 and exposure["C"]["both_loss"] == 0
     assert shared["shared_task"]["empty_families"] == 1
     for judge in ("qwen", "gpt41"):
