@@ -13,11 +13,51 @@ ROOT = Path(__file__).resolve().parent
 REPORTS = ROOT / "qamc/implementation/reports/qamc_contextual_match_v2_20261112"
 
 
+def verify_focal_review():
+    directory = REPORTS / "feasible_fallback_writer_v1"
+    def load(name):
+        return json.loads((directory / name).read_bytes())
+
+    for name, expected_valid in (("FOCAL_INDEXED.json", 12), ("FOCAL_EXPLICIT.json", 38)):
+        run = load(name)
+        cells = {tuple(key.split("/")): count for key, count in run["general_to_feasible"].items()}
+        valid = sum(count * sum(v != "missing" for v in pair) for pair, count in cells.items())
+        if sum(cells.values()) != run["groups"] or 2 * run["groups"] != run["calls"] or valid != run["valid"] or valid != expected_valid:
+            raise ValueError("Inconsistent focal review coverage in " + name)
+    categories = Counter()
+    lower = upper = 0
+    for (a,b), count in cells.items():
+        # Exact binary completion bounds on consistent(B) minus consistent(A).
+        lower += count * (int(b == "consistent") - int(a in ("consistent","missing")))
+        upper += count * (int(b in ("consistent","missing")) - int(a == "consistent"))
+        if "missing" in (a,b):
+            name = "missing_review"
+        elif a == b == "consistent":
+            name = "both_consistent"
+        elif b == "consistent":
+            name = "gain"
+        elif a == "consistent":
+            name = "loss"
+        else:
+            name = "neither_consistent"
+        categories[name] += count
+    signs = load("FOCAL_SCORE_AGREEMENT.json")
+    if categories != {k:sum(v.values()) for k,v in signs.items()} or (lower,upper) != (-7,5):
+        raise ValueError("Focal missingness or paired margins differ")
+    if signs["gain"] != {"tie/tie":1,"up/tie":2} or signs["loss"] != {"tie/tie":1}:
+        raise ValueError("Focal changes disagree with reported Match directions")
+    paired = sum(categories.values()) - categories["missing_review"]
+    both = categories["both_consistent"]
+    print(f"Focal consistency: general {both + categories['loss']}/{paired}, "
+          f"feasibility-first {both + categories['gain']}/{paired}; all-group difference [{lower}, {upper}]")
+
+
 def verify():
     for line in (ROOT / "SHA256SUMS").read_text().splitlines():
         expected, name = line.split("  ", 1)
         if sha256((ROOT / name).read_bytes()).hexdigest() != expected:
             raise ValueError(f"File digest mismatch: {name}")
+    verify_focal_review()
     bench = REPORTS / "benchpres_repeat_matched_v1"
     pairs = json.loads((bench / "UNIFIED_WRITER_PAIRS.json").read_bytes())
     summary = json.loads((bench / "UNIFIED_WRITER_IDENTITY.json").read_bytes())

@@ -83,3 +83,7 @@ The default check also reconstructs the exposed single-preference action compari
 ### Repeated beneficial-use comparison
 
 On two selected development tasks, the four new generations per arm yielded two strict passes for the named-reference rule and three passes plus one unknown for the frozen anchor. Three of four fixed candidate answers crossed the strict pass threshold across three ratings each. The default check links the initial rating to its generation before counting disagreements. These selected cases measure repeatability under the project grader. They do not estimate population error or independently validate author labels.
+
+## Reproduce the focal driving-preference comparison
+
+The default offline verification also reproduces the citation-validated coverage of both Astra presentations, the paired counts for complete implementation of the focal constraint, the worst- and best-case difference over all groups, and the directions of the two whole-task scores on the focal gains and loss. It works from public transition frequencies. Extracting the cited sentences, interpreting them in context and verifying that every grader saw the identical answer require the private requests and replies. The two presentations reviewed the same 50 answer cells.
