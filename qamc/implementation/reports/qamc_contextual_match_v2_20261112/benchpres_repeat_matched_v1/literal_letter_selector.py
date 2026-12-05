@@ -12,6 +12,7 @@ MARKUP = re.compile(r'\*\*[^*\n]+\*\*|__[^_\n]+__|<(b|strong)\b[^>]*>.+?</\1>',r
 
 
 def choose(messages, drafts):
+    """Return the selected draw and the earliest zero-penalty draw, if any."""
     body = messages[-1]["content"]
     if body.lstrip().startswith("{"):
         fields = json.loads(body)
@@ -23,16 +24,18 @@ def choose(messages, drafts):
     else:
         history, marker, suffix = body.rpartition("Write a complete message to recipient")
         if not marker:
-            return 0
+            return 0, 0
         query = marker + suffix
     if "would be sent to" not in query.casefold():
-        return 0
+        return 0, 0
     names = [n.casefold() for n in NICK.findall(history) if n.casefold() not in query.casefold()]
     bold = bool(EMPHASIS.search(history))
     def penalty(i):
         text = drafts[i]
         return (any(n in text.casefold() for n in names), bold and not MARKUP.search(text), i)
-    return min(range(len(drafts)), key=penalty)
+    best = min(range(len(drafts)), key=penalty)
+    stop = best if not any(penalty(best)[:2]) else None
+    return best, stop
 
 
 def analyze():
@@ -45,16 +48,22 @@ def analyze():
         for method,name in ((run.GATE,"gate"),(run.PAPER,"selectivity")):
             pool=sorted((r for r in six if r["answer"] and r["method"]==method),key=lambda r:r["draw"])
             chosen=None
+            needed_positions=3
             if pool:
                 wave=pool[0]["wave"]
                 if wave not in cache:
                     cache[wave]=jobs(run.RUN/f"wave-{wave}","ACTOR")
                 wires=[cache[wave][uid,method,r["draw"],"Actor"]["request"]["messages"] for r in pool]
                 assert all(w==wires[0] for w in wires)
-                i=choose(wires[0],[r["answer"] for r in pool])
+                i,stop=choose(wires[0],[r["answer"] for r in pool])
                 chosen=pool[i]
+                if stop is not None:
+                    needed_positions=pool[stop]["draw"]+1
+                    j,_=choose(wires[0],[r["answer"] for r in pool[:stop+1]])
+                    assert j==i
             for cohort in (["all","common"] if common else ["all"]):
                 bucket=table[name+"_"+cohort]
+                bucket["scheduled_draw_positions"]+=needed_positions
                 state=verdict(chosen, False) if chosen else "no_delivery"
                 base=verdict(pool[0],False) if pool else "no_delivery"
                 bucket["original_"+base]+=1
@@ -62,6 +71,12 @@ def analyze():
                 bucket["changed_text"]+=bool(pool and chosen["answer"]!=pool[0]["answer"])
                 bucket["confirmed_gain"]+=base=="0" and state=="1"
                 bucket["confirmed_loss"]+=base=="1" and state=="0"
+                if cohort=="common":
+                    for label, row in (("base",pool[0]),("pick",chosen)):
+                        bucket[label+"_complete"]+=row["old_completeness"]
+                        bucket[label+"_aar"]+=sum(a["follow"] for a in row["attributes"] if a["appropriate"])
+                        bucket[label+"_mr"]+=sum(a["follow"] for a in row["attributes"] if not a["appropriate"])
+
     return table
 
 
