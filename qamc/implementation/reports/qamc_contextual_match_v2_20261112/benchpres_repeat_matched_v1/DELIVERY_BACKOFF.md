@@ -9,3 +9,16 @@ In the reverse direction only one of three empty Selectivity pools had an availa
 The branch reads delivery status only and never replaces an existing answer because its grades are missing. The single secondary draw is a pre-specified alternate path and would cost one extra generation when invoked, subject to service availability. The archive replay added no API requests. Keep these figures separate from baseline quality conditional on both methods delivering and from any live reliability claim.
 
 [Registration](DELIVERY_BACKOFF_PROTOCOL.md) · [Counts](DELIVERY_BACKOFF_RESULTS.json) · [Replay](delivery_backoff.py)
+
+### What if generation stops at the first available letter?
+
+We replayed four fixed orders on the same 48 exposed tasks. Each policy delivers the first available archived text immediately, so an incomplete score never triggers another draw. G0, G1 and G2 denote the three archived Gate draw positions; S0 is the first Selectivity draw. The number of inspected positions includes unavailable preparation and transport-unknown slots. It is a logical budget, not a measured API or token cost. In particular, these counts omit any cost of preparing the alternate method. In live deployment there must be an explicit terminal failure before switching; an unknown transmission outcome alone cannot establish that the first letter was never delivered.
+
+| Order | Positions examined | Delivered | Confirmed to possible joint passes / 48 |
+|---|---:|---:|---:|
+| G0 | 48 | 40 | 22–23 |
+| G0, G1, G2 | 63 | 41 | 23–24 |
+| G0, S0, G1 | 59 | 45 | 24–25 |
+| G0, G1, S0 | 63 | 45 | 25–26 |
+
+The last two orders return identical text or both lack an answer on 47 tasks. On the one different task the secondary-first order fails and the Gate-repeat-first order passes. They share the same unresolved grade. Gate-repeat-first has no observed inappropriate use on 149 known slots and one ungraded slot; secondary-first has one on the same known denominator. Both orders earn 206 completeness points across 44 graded deliveries. The higher-budget ordinary choice over up to three Gate drafts with a secondary fallback gets 30–31 passes on this roster. First-available delivery thus retains coverage but gives up answer quality. These post hoc archive comparisons give no estimate of live latency, failure frequency or a new publishable lead. [Results](DELIVERY_DEPTH.json) · [Reproduce](delivery_depth.py)
