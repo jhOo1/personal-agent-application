@@ -20,6 +20,7 @@ def analyze(runs):
             packets[uid][arm] = (body["messages"][0], json.loads(body["messages"][1]["content"]))
     groups = defaultdict(Counter)
     excluded = Counter()
+    by_query = defaultdict(Counter)
     for uid, arms in packets.items():
         q, s = arms["QS"], arms["SS"]
         assert q[0] == s[0] and q[1]["task"] == s[1]["task"]
@@ -54,11 +55,23 @@ def analyze(runs):
             out[t + "_narrow"] += a[t]["matched"]
             out[t + "_wide"] += b[t]["matched"]
             am, bm = a[t]["matched"], b[t]["matched"]
+            if category == "retains_BC/drops_A_only":
+                group = by_query[q[1]["task"]["query"]]
+                group[t] += am - bm
+                if t == tracks[0]:
+                    group["tasks"] += 1
             # Allocation bounds when only total Match is recorded.
             other = len(labels) - k
             out[t + "_retained_BC_lower"] += max(0, am - other) - min(k, bm)
             out[t + "_retained_BC_upper"] += min(k, am) - max(0, bm - other)
-    return dict(total=len(packets), excluded=excluded, strata=groups)
+    omissions = {}
+    for track in ("DetailedJudge", "Figure14Judge"):
+        total = sum(g[track] for g in by_query.values())
+        remaining = [total - g[track] for g in by_query.values()]
+        omissions[track] = [min(remaining), max(remaining)]
+    return dict(total=len(packets), excluded=excluded, strata=groups,
+                paired_retains_BC_drops_A_only_queries=len(by_query),
+                omit_one_exact_query_net_range=omissions)
 
 
 if __name__ == "__main__":
