@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "benchpres_repeat_m
 from fixed_answer_inventory import digest, load
 
 
-def replay(root):
+def replay(root, inspect_pools=None):
     run = root / "runs/qamc_contextual_match_v2_20261112/benchpres_repeat_matched_v1"
     plan = load(run / "PLAN_PRIVATE.json")
     freeze = load(Path(__file__).resolve().parents[1] / "benchpres_repeat_matched_v1/PREFLIGHT.json")
@@ -19,6 +19,7 @@ def replay(root):
     method = "GEPA_SELECTED_BOUNDS"
     chosen = {}
     coverage = Counter()
+    complete_pools = {}
     for wave, roster in enumerate(plan["waves"]):
         assert set(roster) <= exposed
         area = run / f"wave-{wave}"
@@ -48,9 +49,13 @@ def replay(root):
             coverage["cue_with_first"] += cue
             coverage["cue_with_full_pool"] += cue and len(a) == 3
             chosen[uid] = choose(guides[uid], pool)
+            if len(a) == 3:
+                complete_pools[uid] = cue, pool
     assert len(chosen) == 48
     scores = {(r["uid"],r["replicate"]):r["score"] for wave in range(len(plan["waves"]))
               for r in load(run/f"wave-{wave}/RESULTS.json") if r["method"] == method}
+    if inspect_pools is not None:
+        return inspect_pools(complete_pools, scores)
     totals = defaultdict(Counter)
     changed_pairs = []
     bounds = {k:[0,0] for k in ("shortest","coverage")}
