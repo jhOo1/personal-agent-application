@@ -1,0 +1,3 @@
+# Fixed development answers scored under two grader identities
+
+Use only the archived 16 exposed single-preference development assignments and the two frozen answer sets. Rebuild the same single-preference grading request, with GPT-4.1 in place of the project Qwen grader. Reuse a historical grade on an exact request match; keep a missing or ambiguous match unresolved. The two arms may therefore have different grading dates and service configurations. Compare only the intersection with both arms under both graders, by author intent, reporting grader disagreements and missing assignments. This is an assessment of measurement sensitivity. No new generation, change to published labels or inference on formally retained cases is part of this comparison.
