@@ -7,7 +7,7 @@ from ordinary_selection_capacity import passed
 from recipient_select import FORMAT, MODEL, PROMPTS, inventory, prepare_cases, run, sha, valid
 
 
-def summarize():
+def summarize(profile_rows=False):
     draws, _ = inventory()
     gate = prepare_cases(draws, run.GATE)
     external = prepare_cases(draws, run.PAPER)
@@ -36,6 +36,7 @@ def summarize():
             assert sha(run.read(p.with_name("request.json"))) == receipt["request_sha256"]
             cost[u,m,k] = receipt["usage"]["total_tokens"]
     cohorts = defaultdict(Counter)
+    profiles = defaultdict(Counter)
     for u, (data, rows) in external.items():
         first = next(r for r in gate[u][1] if r["draw"] == 0)
         cell = run.RUN.with_name("selectivity_letter_selection_v1") / sha([u,"ordinary"])
@@ -70,6 +71,11 @@ def summarize():
                 t["gate_prep"] += prep
                 t["gate_total"] += a + prep
                 t["gate_cheaper_tasks"] += a+prep < b
+                profile = profiles[first["profile_group"]]
+                ext_cost = b if needs_choice else b - receipt["usage"]["total_tokens"]
+                profile.update(tasks=1, pass_difference=g-guarded, tokens_saved=ext_cost-a-prep)
+    if profile_rows:
+        return list(profiles.values())
     return cohorts
 
 
