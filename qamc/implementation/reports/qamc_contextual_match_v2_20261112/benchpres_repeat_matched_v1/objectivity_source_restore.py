@@ -54,7 +54,7 @@ def main(dispatch):
     jobs=[bench.action(plan["protocols"]["generation"],uid,method,"Actor",draw,wire) for draw in range(3) for method,wire in methods.items()]
     if dispatch:
         area.mkdir(mode=0o700,exist_ok=False)
-        gate=bench.BudgetGate(area/"PACING.json",spacing=1.1,cooldown=60,limit=42)
+        gate=bench.BudgetGate(area/"PACING.json",spacing=3.2,cooldown=301,limit=42)
         bench.activate(gate)
         actors=bench.generate(plan,jobs,gate,area)
         results=bench.assess(plan,actors,gate,area)
