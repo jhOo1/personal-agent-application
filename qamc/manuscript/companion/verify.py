@@ -105,6 +105,28 @@ def verify():
             recorded = json.loads((persist / report).read_bytes())
             expected = recorded["tracks"] if report == "SUMMARY.json" else recorded
             assert run_path(str(persist / script))[function](rows) == expected
+        selection = json.loads((persist / "FROZEN_EXTERNAL_SOURCE_INDEX.json").read_bytes())
+        overlap = replay["expand"]({t: [grades[t][i] for i in indices] for t, indices in selection.items()})
+        assert len(overlap) == 95
+        calibration = json.loads((persist / "FROZEN_OPPONENT_CALIBRATION.json").read_bytes())
+        for model, tracks in calibration["systems"].items():
+            for track, expected in tracks.items():
+                draws = [r for r in overlap if r["model"] == model and r["category"] == track]
+                votes = []
+                for root in sorted({r["root"] for r in draws}):
+                    pair = tuple(replay["decision"]([r[j] for r in draws if r["root"] == root],
+                                                   track == "beneficial_memory_usage")
+                                 for j in ("released", "qwen"))
+                    assert None not in pair
+                    votes.append(pair)
+                assert len(votes) == expected["assigned"]
+                assert sum(a for a,b in votes) == expected["released_pass"]
+                assert sum(b for a,b in votes) == expected["proxy_pass"]
+                assert votes.count((True, False)) == expected.get("released_only", 0)
+                assert votes.count((False, True)) == expected.get("proxy_only", 0)
+        observed = run_path(str(persist / "frozen_comparison_requirements.py"))["compare"](
+            calibration, json.loads((persist / "FROZEN_EXTERNAL_REPEATS.json").read_bytes()))
+        assert json.loads(json.dumps(observed)) == json.loads((persist / "FROZEN_COMPARISON_REQUIREMENTS.json").read_bytes())
         assert replay["stability"](grades) == json.loads((persist / "RANK_LEAVE_SOURCE_OUT.json").read_bytes())
     finally:
         sys.path.pop(0)
