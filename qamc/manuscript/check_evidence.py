@@ -185,7 +185,15 @@ def check_selectivity_letters(root, paper):
     require(f'changed {guarded["selectivity_all"]["changed"]} Selectivity letters' in section, True, "changed comparator outputs")
     g0, g1 = [pass_span(literal[tag+"_all"],"selected_") for tag in ("gate","selectivity")]
     require(f"yielded {g0} versus {g1} across all assignments" in section, True, "literal comparator")
-    return len(fragments) + 14
+    cold = json.loads((folder / "COLD_SINGLE_GATE.json").read_bytes())["cold_cost_matched"]
+    first = json.loads((folder / "DELIVERY_BACKOFF_RESULTS.json").read_bytes())["gate_1"]["before"]
+    require(f"first draw alone passed on {first[0]}--{first[1]}" in section, True, "single draft all assignments")
+    counts = "/".join(str(cold[k]) for k in ("gate_pass", "external_pass", "guarded_pass"))
+    costs = "/".join(f"{cold[k]:,}" for k in ("gate_total", "external_total", "guarded_external_total"))
+    require(f"passed on {counts} tasks" in section, True, "joint quality at verified cost")
+    require(f"{costs} reported tokens" in section, True, "cold system cost")
+    require(f'on {cold["guarded_choice_calls"]} of the {cold["tasks"]} tasks' in section, True, "conditional choice costs")
+    return len(fragments) + 18
 
 
 def check_specialist35(root, paper):

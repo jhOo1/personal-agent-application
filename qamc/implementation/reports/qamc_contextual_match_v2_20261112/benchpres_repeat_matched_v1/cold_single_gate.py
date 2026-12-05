@@ -2,6 +2,7 @@
 import json
 from collections import Counter, defaultdict
 
+from guarded_choice import apply
 from ordinary_selection_capacity import passed
 from recipient_select import FORMAT, MODEL, PROMPTS, inventory, prepare_cases, run, sha, valid
 
@@ -46,6 +47,11 @@ def summarize():
             result = run.read(cell/"rating.json")
             assert valid(result,data)
             chosen = rows[result["choice"]-1]
+        draw_order = sorted(rows, key=lambda r: r["draw"])
+        drafts = [r["answer"] for r in draw_order]
+        choices = [apply(data["writing_instructions"], drafts, i) for i in range(len(rows))]
+        guarded = passed(draw_order[choices[draw_order.index(chosen)]])
+        needs_choice = len({drafts[i] for i in choices}) > 1
         g, s = passed(first), passed(chosen)
         a = cost[u,run.GATE,0]
         b = sum(cost[u,run.PAPER,k] for k in range(3)) + receipt["usage"]["total_tokens"]
@@ -56,6 +62,9 @@ def summarize():
             t = cohorts[scope]
             t.update(tasks=1, gate_pass=g, external_pass=s, gate_writer=a, external_total=b)
             t[f"paired_{g}_{s}"] += 1
+            t["guarded_pass"] += guarded
+            t["guarded_choice_calls"] += needs_choice
+            t["guarded_external_total"] += b if needs_choice else b - receipt["usage"]["total_tokens"]
             if scope == "cold_cost_matched":
                 prep, = upstream[u]
                 t["gate_prep"] += prep
