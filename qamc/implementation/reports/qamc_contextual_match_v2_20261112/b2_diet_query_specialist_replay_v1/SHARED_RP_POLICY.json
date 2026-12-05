@@ -1,0 +1,96 @@
+{
+  "distinct_by_role_and_prediction": {
+    "applicable/B": {
+      "fail/fail": 8,
+      "fail/pass": 2,
+      "pass/fail": 8,
+      "pass/pass": 4
+    },
+    "applicable/C": {
+      "fail/fail": 1,
+      "fail/pass": 3,
+      "pass/fail": 1
+    },
+    "ignore/A": {
+      "pass/pass": 1
+    },
+    "ignore/B": {
+      "fail/fail": 3,
+      "pass/fail": 12,
+      "pass/pass": 3
+    },
+    "ignore/C": {
+      "pass/fail": 1
+    }
+  },
+  "full_panel": {
+    "all": {
+      "Detailed_anchor": 704,
+      "Detailed_common": 151,
+      "Detailed_positions": 820,
+      "Detailed_switch": 688,
+      "Figure14_anchor": 699,
+      "Figure14_common": 151,
+      "Figure14_positions": 820,
+      "Figure14_switch": 686,
+      "assigned": 151,
+      "eligible": 85,
+      "switched": 10
+    },
+    "matched_sample": {
+      "Detailed_anchor": 241,
+      "Detailed_common": 47,
+      "Detailed_positions": 257,
+      "Detailed_switch": 239,
+      "Figure14_anchor": 236,
+      "Figure14_common": 47,
+      "Figure14_positions": 257,
+      "Figure14_switch": 233,
+      "assigned": 47,
+      "eligible": 47,
+      "switched": 6
+    },
+    "outside_matched_sample": {
+      "Detailed_anchor": 463,
+      "Detailed_common": 104,
+      "Detailed_positions": 563,
+      "Detailed_switch": 449,
+      "Figure14_anchor": 463,
+      "Figure14_common": 104,
+      "Figure14_positions": 563,
+      "Figure14_switch": 453,
+      "assigned": 104,
+      "eligible": 38,
+      "switched": 4
+    }
+  },
+  "thresholds": {
+    "B": {
+      "distinct_switched": 46,
+      "ignore_then_applicable_path": {
+        "empty/rp": 2,
+        "rp/rp": 30
+      },
+      "joint_transition": {
+        "fail/fail": 13,
+        "fail/pass": 3,
+        "pass/fail": 15,
+        "pass/pass": 1
+      }
+    },
+    "C": {
+      "distinct_switched": 6,
+      "ignore_then_applicable_path": {
+        "empty/empty": 25,
+        "empty/rp": 6,
+        "rp/empty": 1
+      },
+      "joint_transition": {
+        "fail/fail": 13,
+        "fail/pass": 3,
+        "pass/fail": 2,
+        "pass/pass": 14
+      }
+    }
+  }
+}

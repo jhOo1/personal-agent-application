@@ -18,9 +18,9 @@ def joint(sides):
     return "fail" if "fail" in sides else "unknown" if "unknown" in sides else "pass"
 
 
-def run():
+def aligned_inputs(empty_matches=None):
     pairs = []
-    audit(pairs)
+    audit(pairs, empty_matches)
     assigned = sorted(assigned_rows(),key=lambda r:(r["family"],r["inputs"],r["stratum"]))
     grades = read(HERE/"QWEN_WRITER_CORRECTION.json")["rows"]
     indexed = {}
@@ -28,6 +28,11 @@ def run():
         assert (source["family"],source["inputs"],source["stratum"]) == (row["task"],row["task_history"],row["stratum"])
         assert source["empty"] == row["scores"]["empty"] and source["rp"] == row["scores"]["rp"]
         indexed[source["uid"]] = row
+    return pairs, indexed
+
+
+def run():
+    pairs, indexed = aligned_inputs()
     states = defaultdict(Counter)
     unique = set()
     for a,b in pairs:

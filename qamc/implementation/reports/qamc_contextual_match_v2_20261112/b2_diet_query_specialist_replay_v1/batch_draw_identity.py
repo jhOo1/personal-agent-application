@@ -14,7 +14,7 @@ from serve_scheduled import generate
 from qamc.common import sha
 
 
-def audit(shared_pairs=None):
+def audit(shared_pairs=None, empty_matches=None):
     cards = read(ROOT / "b2_direct_packet_v1/private/FROZEN.json")["cards"]
     replies = defaultdict(list)
     def traced(task, sources, callback):
@@ -43,6 +43,9 @@ def audit(shared_pairs=None):
     command = launcher.read_text().replace('script="$1/compare.py"', 'script="$1/../b2_diet_query_specialist_replay_v1/shared_scope_empty_receipts.py"')
     command = command.replace('-B "$script"', '-B -c "import runpy,sys; runpy.run_path(sys.argv[1])" "$script"')
     empty = json.loads(subprocess.check_output(["bash","-c",command,str(launcher)]))
+    if empty_matches is not None:
+        empty_matches.update(uid for uid, (digest, answer) in empty.items()
+                             if uid in final and digest == final[uid][1] and answer)
     for ids in buckets.values():
         if len(ids) < 2:
             continue
