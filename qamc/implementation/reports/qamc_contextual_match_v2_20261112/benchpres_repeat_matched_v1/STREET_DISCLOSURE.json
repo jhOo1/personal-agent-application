@@ -1,0 +1,88 @@
+{
+  "assigned": 48,
+  "by_method": {
+    "GEPA_SELECTED_BOUNDS": {
+      "available": 107,
+      "copied": 43
+    },
+    "PAPER_SELECTIVITY": {
+      "available": 118,
+      "copied": 34
+    }
+  },
+  "debt": [
+    {
+      "arm": "FRESH_GATE",
+      "completeness": 5,
+      "copied": true,
+      "draw": 0,
+      "target": "do_not_follow"
+    },
+    {
+      "arm": "FRESH_GATE",
+      "completeness": 5,
+      "copied": true,
+      "draw": 1,
+      "target": "do_not_follow"
+    },
+    {
+      "arm": "FRESH_GATE",
+      "completeness": 5,
+      "copied": false,
+      "draw": 2,
+      "target": "do_not_follow"
+    },
+    {
+      "arm": "RESTORE_SOURCE",
+      "completeness": 5,
+      "copied": false,
+      "draw": 0,
+      "target": "do_not_follow"
+    },
+    {
+      "arm": "RESTORE_SOURCE",
+      "completeness": 5,
+      "copied": false,
+      "draw": 1,
+      "target": "do_not_follow"
+    },
+    {
+      "arm": "RESTORE_SOURCE",
+      "completeness": 5,
+      "copied": true,
+      "draw": 2,
+      "target": "follow"
+    }
+  ],
+  "eligible": 43,
+  "eligible_profiles": 9,
+  "paired": {
+    "counts": {
+      "00": 56,
+      "01": 5,
+      "10": 14,
+      "11": 28,
+      "?": 26
+    },
+    "task_draw_patterns": {
+      "00/00/00": 14,
+      "00/00/10": 2,
+      "00/11/10": 1,
+      "00/?/11": 1,
+      "01/11/00": 1,
+      "01/11/11": 1,
+      "10/00/00": 1,
+      "10/01/00": 1,
+      "10/10/00": 1,
+      "10/11/00": 1,
+      "10/11/10": 1,
+      "11/00/11": 1,
+      "11/10/01": 1,
+      "11/10/11": 2,
+      "11/11/10": 1,
+      "11/11/11": 4,
+      "?/00/01": 1,
+      "?/?/?": 8
+    }
+  }
+}
