@@ -44,11 +44,11 @@ assert withdrawal["pairs"] == directions["pairs"]
 fig.text(.5, .295, "Does one unchanged answer pass under both histories? (86 driving-history pairs)",
          ha="center", fontsize=10)
 columns = (.43, .55, .65, .76, .91)
-for x, label in zip(columns, ("A only", "B only", "Both", "Neither", "Unresolved")):
+for x, label in zip(columns, ("First only", "Second only", "Both", "Neither", "Unresolved")):
     fig.text(x, .205, label, ha="center", fontsize=8)
 for y, label, matrix in (
-        (.125, "A: driving side   B: ignore side", cells),
-        (.050, "A: driving KEEP   B: driving EMPTY", withdrawal["keep_empty"])):
+        (.125, "Driving side vs. ignore side", cells),
+        (.050, "Driving KEEP vs. driving EMPTY", withdrawal["keep_empty"])):
     counts = [matrix.get(k, 0) for k in ("pass/fail", "fail/pass", "pass/pass", "fail/fail")]
     counts.append(sum(n for k, n in matrix.items() if "unknown" in k))
     assert sum(counts) == directions["pairs"]
