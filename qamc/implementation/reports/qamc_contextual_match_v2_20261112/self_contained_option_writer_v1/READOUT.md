@@ -18,3 +18,9 @@ On the dorm music request the new writer delivered a timed rhythm exercise execu
 The preregistered requirement was a strict advantage over both controls on both tracks. The candidate tied the stronger Detailed control and came two positions behind the stronger Figure 14 control. Retain QAMC-P. These results establish no independent B improvement and give little reason to continue modifying this generic writer instruction.
 
 [Registration](PROTOCOL.md) · [Aggregate results](RESULTS.json) · [Case evidence](CASE_BASIS.md)
+
+### Do improvements recur on the same tasks?
+
+We compared each archived alternative with the same ordinary answer, separately on both Qwen templates within each task. On the 52 tasks containing at least one dominant preference, each alternative gained Match on both templates on four tasks and lost on both on four. Only one task improved on both templates with both alternatives. Direct construction tied the ordinary answer on both templates on 19 tasks, changed just one template on 23 and moved the templates in opposite directions on two. Among the three B-only tasks, construction tied on two and moved the templates in opposite directions on the third.
+
+These are retrospective changes in total matched positions per task. The two templates share a grader model. The counts cannot identify which preference changed, isolate sampling variation from the writer instruction, or establish a C-specific repair. They narrow the case for another generic writer change: the two interventions recovered mostly different tasks and each incurred equally many two-template regressions. The next writer comparison would need a concrete repeated action error and an ordinary resample control. Zero new requests. [Paired counts](PAIRED_EFFECTS.json) · [Replay](paired_effects.py)
