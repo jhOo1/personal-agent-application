@@ -2,7 +2,6 @@
 from collections import Counter
 import json
 
-from replay import HERE, ROOT, read
 from serve_correspondence import correspondence
 
 HEADER = "Write a complete message to recipient to achieve the following purpose: "
@@ -27,6 +26,7 @@ def requests(query):
     }
 
 def main():
+    from replay import ROOT, read
     cards = read(ROOT / "b2_direct_packet_v1/private/FROZEN.json")["cards"]
     positives = Counter()
     totals = Counter()
