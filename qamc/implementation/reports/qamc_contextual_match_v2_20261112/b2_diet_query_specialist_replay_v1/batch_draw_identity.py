@@ -14,7 +14,7 @@ from serve_scheduled import generate
 from qamc.common import sha
 
 
-def audit():
+def audit(shared_pairs=None):
     cards = read(ROOT / "b2_direct_packet_v1/private/FROZEN.json")["cards"]
     replies = defaultdict(list)
     def traced(task, sources, callback):
@@ -57,7 +57,10 @@ def audit():
                     terminal["ignore_and_applicable"] += 1
                     if all(uid in empty and empty[uid][0] == final[uid][1] and empty[uid][1] for uid in (a,b)):
                         terminal["both_empty_draw_texts_recovered"] += 1
-                        terminal["same_archived_empty_text"] += int(empty[a][1] == empty[b][1])
+                        identical = empty[a][1] == empty[b][1]
+                        terminal["same_archived_empty_text"] += int(identical)
+                        if identical and shared_pairs is not None:
+                            shared_pairs.append((a,b) if cards[a]["stratum"] == "all_A" else (b,a))
     assert sum(v["calls"] for v in totals.values()) + len(final) == sum(old["total_calls"].values())
     return dict(upstream=totals, terminal=terminal)
 
