@@ -8,6 +8,19 @@ HERE = Path(__file__).resolve().parent
 REPORTS = HERE.parent / "implementation/reports/qamc_contextual_match_v2_20261112"
 
 
+def check_feasible_writer(root, paper):
+    report = json.loads((root / "feasible_fallback_writer_v1/RESULTS.json").read_bytes())
+    row = report["table"]["all"]
+    section = paper.split(r"\paragraph{Can choosing feasible options first improve delivery?}", 1)[1].split(r"\paragraph", 1)[0]
+    for metric in ("Detailed", "Figure14", "OPB", "UPB", "FM"):
+        values = "/".join(str(row[f"{metric}_{arm}"]) for arm in ("KEEP", "GENERAL", "FEASIBLE"))
+        require(section.count(values), 1, metric + " feasible writer")
+    require(f'{row["common"]} tasks and {row["positions"]} positions' in section, True, "feasible writer denominator")
+    require(report["all_assigned_net_bounds"]["Detailed_vs_GENERAL"], {"lower": 2, "upper": 2}, "complete Detailed difference")
+    require(report["all_assigned_net_bounds"]["Figure14_vs_GENERAL"], {"lower": -3, "upper": -3}, "complete Figure difference")
+    return 8
+
+
 def check_grade_concordance(root, paper):
     folder = root / "b2_diet_query_specialist_replay_v1"
     strata = json.loads((folder / "RELEASED_RUBRIC_STRATA.json").read_bytes())
@@ -2418,7 +2431,7 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
         require(paper.count(f"{ordinary} to {removed} of {positions}"), 1, "admitted plan comparison")
     require(plan["paired_tracks"]["directions"]["tie/tie"], 10, "same scores on both tracks")
     typical_checks = check_source_separated_panel(root, paper) + check_typical_panel(root, paper) + check_letter_grounding(root, paper) + check_deferred_plan(root, paper)
-    return 3 + check_grade_concordance(root, paper) + check_itinerary_strength(root, paper) + check_shared_external_sources(root, paper) + check_crossed_calibration(root, paper) + check_selectivity_letters(root, paper) + check_repeated_transfer(root,paper) + check_paired_main(root,paper) + check_fixed_writer(root,paper) + check_anchor_opponents(root, paper) + check_dispatch_table(root, paper) + check_specialist35(root, paper) + check_letter_rubric(root, paper) + check_packet_writer_cross(root, paper) + check_paired_history_delivery(root, paper) + check_paired_history_ablation(root, paper) + check_identical_answers(root, paper) + check_cluster_ranges(root, paper) + typical_checks + 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    return 3 + check_feasible_writer(root, paper) + check_grade_concordance(root, paper) + check_itinerary_strength(root, paper) + check_shared_external_sources(root, paper) + check_crossed_calibration(root, paper) + check_selectivity_letters(root, paper) + check_repeated_transfer(root,paper) + check_paired_main(root,paper) + check_fixed_writer(root,paper) + check_anchor_opponents(root, paper) + check_dispatch_table(root, paper) + check_specialist35(root, paper) + check_letter_rubric(root, paper) + check_packet_writer_cross(root, paper) + check_paired_history_delivery(root, paper) + check_paired_history_ablation(root, paper) + check_identical_answers(root, paper) + check_cluster_ranges(root, paper) + typical_checks + 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":
