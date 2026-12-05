@@ -227,8 +227,8 @@ def check_paired_history_delivery(root, paper):
         require(scores(panel, candidate), (q1, q2), "same candidate on common history pairs")
 
     paired_section = paper.split(r"\paragraph{Can both answers to the same request be right?}", 1)[1].split(r"\paragraph", 1)[0]
-    for claim in (f"Across {n_pairs} history pairs", f"for {q1} pairs under Detailed and {q2} under Figure~14",
-                  f"did so for {r1} and {r2} pairs", f"specialist scored {d1} on each"):
+    for claim in (f"{n_pairs} pairs across {n_inputs} distinct inputs", f"QAMC passed {q1} and {q2} pairs",
+                  f"reconstructed RP passed {r1} and {r2}", f"specialist passed {d1} under both templates"):
         require(paired_section.count(claim), 1, "historical paired-history result: " + claim)
     results = paper.split(r"\paragraph{Can both answers to the same request be right?}", 1)[1].split(r"\paragraph", 1)[0]
     weighted = [100 * report[rp]["tracks"][track]["arms"][arm]["family_mean_joint"]
@@ -262,7 +262,7 @@ def check_paired_history_delivery(root, paper):
         require(bounds[track][rp][0], bounds[track][rp][1], "settled RP scores over all pairs")
     claims.extend([
         "{:+.2f} and {:+.2f} percentage points under Detailed, and {:+.2f} and {:+.2f} under Figure~14".format(*terms),
-        f"Each grader had {sum(changes[0])} pairs newly correct",
+        f"Each template had {sum(changes[0])} pairs newly correct",
         "{} improved only on the all-ignore answer, {} only on the answer with applicable history, "
         "and {} on both".format(*changes[0]),
         "Figure~14 counts were {}, {} and {}".format(*changes[1]),
@@ -361,7 +361,7 @@ def check_identical_answers(root, paper):
         f'For {cross["pairs_with_at_least_one_cross_direction"]} pairs, at least one QAMC answer had both grades',
         f'Both directions had grades for {cross["pairs_with_both_cross_directions"]} pairs',
         f'In {cross["pairs_with_at_least_one_generalizing_answer"]} of the '
-        f'{cross["pairs_with_at_least_one_cross_direction"]} pairs, an answer passed both graders',
+        f'{cross["pairs_with_at_least_one_cross_direction"]} pairs, an answer passed both templates',
     ]
     crossed = json.loads((root / "b2_fixed_answer_siblings_v1/SIDE_EFFECTS.json").read_bytes())
     b, c = [crossed[tag]["joint_passes_ignore_then_applicable"] for tag in ("B_only", "contains_C")]
@@ -455,7 +455,7 @@ def check_source_separated_panel(root, paper):
         (main, f"On {allocated[0]} source-separated RPEval tasks, QAMC gained " +
          "{} matched positions over RP under Detailed and {} under Figure~14, out of {}".format(*deltas(rp),rpe["assigned"]["positions"])),
         (main, "All-ignore tasks accounted for {} and {} of those gains".format(*deltas(rp,"all_A"))),
-        (main, "Tasks containing B but no C contributed {} and ${:+d}$, and C-bearing tasks contributed {} on each grader".format(
+        (main, "Tasks containing B but no C contributed {} and ${:+d}$, and C-bearing tasks contributed {} on each template".format(
             word(deltas(rp,"B_only")[0]), deltas(rp,"B_only")[1], word(deltas(rp,"contains_C")[0]))),
         (main, "Against General-One the gains were {} and {}".format(*(word(x) for x in deltas("GENERAL_ONE")))),
         (section,"complete primary comparisons covered {}, {} and {} tasks".format(*(word(complete[name]) for name in ("RPEval","BenchPreS","PersistBench")))),
