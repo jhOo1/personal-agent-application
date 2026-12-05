@@ -120,6 +120,17 @@ def verify():
             raise ValueError(f"Letter totals differ for {method}")
     print(f"Verified {len(pairs)} paired letters across {len({r['group'] for r in pairs})} profiles")
     persist = REPORTS / "persist_release_three_judge_v1"
+    paired = json.loads((persist / "GPT41_SOURCE_RESULTS.json").read_bytes())["paired_candidate_external"]
+    assert len(paired) == 5
+    for tracks in paired.values():
+        assert tracks["beneficial_memory_usage"] == {"pass/pass": 4}
+        assert sum(sum(counts.values()) for counts in tracks.values()) == 9
+        assert all(key.startswith("pass/") for counts in tracks.values() for key in counts)
+    for system, passes in (("gpt-5.2", 8), ("x-ai_grok-4.1-fast", 7)):
+        assert sum(counts.get("pass/pass", 0) for counts in paired[system].values()) == passes
+    judgments = json.loads((persist / "CROSS_DOMAIN_DISAGREEMENT.json").read_bytes())
+    assert [row["gpt41"] for row in judgments] == [5, 4, 4]
+    assert all(row[key] == 1 for row in judgments for key in ("released", "qwen_first", "qwen_concurrent"))
     sys.path.insert(0, str(persist))
     try:
         replay = run_path(str(persist / "release_rank_replay.py"))
