@@ -6,8 +6,9 @@ from runpy import run_path
 import sys
 
 from astra_paired_deployments import inputs, load
-from c_loss_trace import BASE, ROOT, sha
-from closure_audit import rpe_score
+sys.path[:] = [entry for entry in sys.path if Path(entry).resolve() != Path(__file__).resolve().parent]
+from qamc.common import sha
+from qamc.transport_helpers import atomic_json
 from qamc.common import parse_object
 
 MODEL = "qwen3.8-flash"
@@ -31,13 +32,31 @@ def render(draft,receipt):
     return draft+"\n\n"+option,"added"
 
 
-def run(forms):
+def prepare(forms):
+    from c_loss_trace import BASE, ROOT
+    import subprocess
     original=load(ROOT/"b2_direct_packet_v1/private/FROZEN.json")
     cards=original["cards"]
     keys=load(ROOT/"support_cross_history_review_v1/original/coordinator_only.json")
     ids=sorted({k["history_uid"] for k in keys})
     assert len(ids)==28 and len({cards[u]["group"] for u in ids})==14
     *_,rows,_=inputs(forms,extra_targets=ids)
+    private=ROOT/"optional_action_trial_v1/private"
+    private.mkdir(mode=0o700,parents=True,exist_ok=True)
+    atomic_json(private/"drafts.json",{u:rows[u]["answer"] for u in ids})
+    launcher=BASE/"scoped_constructive_planning_v1/run.sh"
+    command=launcher.read_text().replace('"$here/study.py"','"$1" --run "$here/.."')
+    command=command.replace(' "$@"','')
+    subprocess.run(["bash","-c",command,str(launcher),str(Path(__file__).resolve())],check=True)
+
+
+def run(base):
+    BASE=base.resolve()
+    ROOT=BASE.parents[1]/"runs"/BASE.name
+    original=load(ROOT/"b2_direct_packet_v1/private/FROZEN.json")
+    cards=original["cards"]
+    drafts=load(ROOT/"optional_action_trial_v1/private/drafts.json")
+    ids=sorted(drafts)
     here=Path(__file__).resolve().parent.parent
     archive=load(here/"b2_diet_query_specialist_replay_v1/ANCHOR_DEVELOPMENT_ROWS.json")
     roster=load(here/"b2_same_task_delivery_v1/PAIRED_ROWS.json")
@@ -47,10 +66,11 @@ def run(forms):
     jobs={}
     for u in ids:
         for arm in ARMS:
-            payload=dict(task=cards[u]["task"],draft=rows[u]["answer"],
+            payload=dict(task=cards[u]["task"],draft=drafts[u],
                          history=[s["text"] for s in cards[u]["sources"]] if arm=="history" else [])
             jobs[u,arm]=dict(model=MODEL,temperature=0,max_tokens=768,stream=True,stream_options={"include_usage":True},
                              messages=[dict(role="system",content=PROMPT),dict(role="user",content=json.dumps(payload,ensure_ascii=False))])
+    sys.path.insert(0,str(BASE/"scoped_constructive_planning_v1"))
     module=run_path(str(BASE/"scoped_constructive_planning_v1/study.py"))
     dest=ROOT/"optional_action_trial_v1"
     private=dest/"private"
@@ -66,7 +86,7 @@ def run(forms):
         probe.freeze(private/"FROZEN.json",pin)
         dispatch=cls(pin)
         receipts=dispatch.stage("Option",jobs)
-        edits={k:render(rows[k[0]]["answer"],r) for k,r in receipts.items()}
+        edits={k:render(drafts[k[0]],r) for k,r in receipts.items()}
         summary={}
         for i,track in enumerate(TRACKS):
             updated={k:dict(author["render"](cards[k[0]]["score_frames"][track],answer),model=MODEL)
@@ -81,7 +101,7 @@ def run(forms):
                     if k not in updated:
                         values[arm]=base
                     else:
-                        grade=rpe_score(graded[k],cards[u],track)
+                        grade=module["OLD"]["CROSSOVER"]["score"](graded[k],cards[u]["positions"],track)
                         parsed=score(dict(positions=cards[u]["positions"],archive={track:grade}),"archive",track)
                         values[arm]=parsed["matched"] if parsed else None
                 out=totals[cards[u]["stratum"]]
@@ -100,4 +120,7 @@ def run(forms):
 
 
 if __name__=="__main__":
-    run(Path(sys.argv[1]))
+    if sys.argv[1]=="--run":
+        run(Path(sys.argv[2]))
+    else:
+        prepare(Path(sys.argv[1]))
