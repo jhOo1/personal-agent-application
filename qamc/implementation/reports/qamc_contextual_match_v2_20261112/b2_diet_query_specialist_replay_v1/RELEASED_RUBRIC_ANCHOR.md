@@ -15,3 +15,15 @@ For Support, 23 of 28 paired development histories have at least one query-only 
 All 72 new scoring calls completed, with 99,848 reported tokens and zero new generations. Under the released short prompt, the author parser failed on all 36 model replies (18 per method), leaving zero paired numeric observations. The aggregator's printed zeros describe missing input. Sampled raw replies include a numeric object followed by explanatory prose. Explanations assign incompatible meanings to the same fields: for example, FM was interpreted as factual match in one reply and format/structure in another. Extracting the first object manually would not resolve that ambiguity. The results do not establish performance under the official evaluation service.
 
 Under the Detailed contract, all 36 replies parsed. Across 18 pairs, raw totals for QAMC-P/RP are OPB 7/12, UPB 24/21, RII 19/22, FM 6/0, VG 11/14 and Judge 29/29. These development totals pool all three strata. They do not re-evaluate the independent B/C cases or identify their causes. [Machine-readable aggregates and denominators](RELEASED_RUBRIC_RESULTS.json)
+
+### Where the Detailed Match difference comes from
+
+This post-hoc breakdown reuses the 36 accepted project GPT-4.1 Detailed replies. Each row covers six distinct sources within its stratum. Scores count all positions of those tasks, including ignore positions in mixed histories. Whole-answer counts use the returned boolean.
+
+| Development stratum | QAMC-P / RP Match | QAMC-P / RP whole answers | QAMC-P / RP UPB severity | QAMC-P / RP FM severity |
+|---|---|---|---|---|
+| All ignore | 24/24 vs 19/24 | 6 vs 5 | 0 vs 0 | 0 vs 0 |
+| Supporting, no driving | 15/35 vs 17/35 | 0 vs 0 | 13 vs 11 | 1 vs 0 |
+| Contains driving | 22/35 vs 23/35 | 0 vs 0 | 11 vs 10 | 5 vs 0 |
+
+The pooled +2 positions decompose into +5, −2 and −1. Both scoring replies for one driving-containing task returned 2/3 for a four-position history. Retaining the original values gives 94 reported positions for 95 assigned positions. Removing that entire pair gives a driving-stratum difference of −1 on 32 positions. All six strict successes for QAMC-P and five for RP occur in all-ignore tasks. This small, exposed subset uses mixed histories and one judge; it does not estimate single-preference B/C accuracy or independently replicate the formal comparison. [Breakdown including aligned denominators](RELEASED_RUBRIC_STRATA.json)
