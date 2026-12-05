@@ -63,3 +63,17 @@ We compared the two delivered answers within each of the same 26 tasks. For each
 With hindsight, choosing construction on these ten and ordinary elsewhere gains six positions on each grading template and nets seven supporting and ten driving votes. One of the ten still loses an individual action comparison. Excluding it gives the stricter sensitivity result in the linked counts. These comparisons use the very judgments on which the switches were selected. They establish that some complete existing answers contain compatible gains; deploying this choice would require a separate observable predictor. This does not justify expanding whole-answer reranking. The seven conflicting tasks motivate constructing a usable positive option and checking each option against an applicable restriction within the same answer. The existing sleep-audio example shows why both checks matter: a timer can invalidate the promised story even when the recording itself has been screened for intrusive sounds.
 
 [Reproduce from anonymized paired counts](joint_choice_capacity.py) · [Results](JOINT_CHOICE_CAPACITY.json)
+
+### Were the focal records actually present in the writer input?
+
+For each reviewed task we matched both deliveries to their writer receipts, verified identical user messages, and checked every visible source ID and its exact text against the frozen original source inventory. The grader-side persona is a separate author description at the same position. It can differ in wording from the original dialogue. We also matched the masked review request and its quotations to these two deliveries.
+
+| Author position and exposure | Ordinary preferred | Construction preferred | Equivalent |
+|---|---:|---:|---:|
+| B, visible | 13 | 11 | 5 |
+| B, withheld | 1 | 0 | 1 |
+| C, visible | 6 | 21 | 7 |
+
+In these 26 admitted tasks all 34 focal C records and 29 of 31 focal B records reached both writers. Additional recall could recover at most two missing B records and zero missing C records *on this panel*. The ordinary writer retained an advantage on some supporting actions even under identical evidence. This establishes a downstream trade-off on these paired draws. It leaves open whether either writer correctly interpreted the evidence, and provides no coverage estimate for tasks where the router suppressed all history. Both tested contracts already request feasible fallbacks and retention of flexible preferences. Repeating those instructions alone would not isolate a new execution mechanism.
+
+[Exposure counts](SUPPORT_EXPOSURE.json) · [Replay with the original development receipts](support_exposure.py)
