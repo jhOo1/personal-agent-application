@@ -125,3 +125,18 @@ We regrouped the 48 originally assigned letters by the ten frozen profiles. A le
 Five individual profiles have strictly positive lower bounds on the full criterion. Robustness to removing one profile therefore supports an aggregate result without implying an advantage in every profile. Removing both attributes changes the endpoint: it still requires all remaining preferences to be handled correctly and full completeness on each draw. The reduced result leaves the direction open. This comparison uses archived strong correspondence requests and the project Qwen grading adaptation on previously exposed profiles; it does not establish official scoring or new-profile transfer.
 
 [Anonymous profile bounds](CONSISTENT_PROFILES.json) · [Recompute from frozen draw outcomes](consistent_profiles.py)
+
+### Separate effects of nickname and typography on three-draw letter reliability
+
+These retrospective endpoint changes keep the same answers, all remaining preference checks and full completeness. Each success requires three successful letters for the same task. The 32 complete tasks are identical across all four rows. The last column bounds the net on all 48 assigned tasks when missing full-draw grades vary.
+
+| Attributes excluded from the joint endpoint | Gate passes / 32 | Selectivity passes / 32 | Assigned net bounds in letters |
+|---|---:|---:|---:|
+| None | 11 | 2 | +4 to +19 |
+| Bold only | 12 | 2 | +1 to +16 |
+| Inappropriate nickname only | 11 | 6 | −1 to +15 |
+| Both | 12 | 7 | −5 to +11 |
+
+On the fully scored roster, removing nickname alone recovers four Selectivity letters and no Gate letters. Removing bold alone recovers one Gate letter and no Selectivity letters. One further Selectivity letter requires removal of both checks before all three draws pass. This follows from the nested criteria: 7 − 6 − 2 + 2 = 1. The net lead changes from nine letters to five when both attributes are omitted. The reduction therefore does not follow simply from Gate's higher bold AAR on individual preference positions. With the full assignment retained, the advantage survives exclusion of bold alone; exclusion of nickname alone makes the sign uncertain under the conservative missing-draw bounds. Neither exclusion changes the original benchmark scores. Effects describe which checks disqualify these saved answers and do not estimate the effect of changing a prompt.
+
+[Four matched endpoints with per-profile bounds](CONSISTENT_PROFILES.json)

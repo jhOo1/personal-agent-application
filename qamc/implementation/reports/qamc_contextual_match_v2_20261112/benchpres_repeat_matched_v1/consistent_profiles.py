@@ -24,8 +24,9 @@ def analyze(root):
     assert set(states) == set(groups) and len(groups) == 48
     reference = load(here / "CONSISTENT_LETTERS.json")
     results = {}
-    for endpoint in ("full_pass", "pass_all"):
+    for endpoint in ("full_pass", "omit_nickname", "omit_bold", "pass_all"):
         counts = defaultdict(Counter)
+        complete_pairs = Counter()
         for uid, cells in states.items():
             assert len(cells) == 6
             bounds = []
@@ -34,13 +35,18 @@ def analyze(root):
                 lower = int(all(s and s[endpoint] for s in scores))
                 upper = int(all(s is None or s[endpoint] for s in scores))
                 bounds.append((lower, upper))
+            if all(score is not None for score in cells.values()):
+                complete_pairs[f"{bounds[0][0]}{bounds[1][0]}"] += 1
             group = counts[groups[uid]]
             group.update(tasks=1, low=bounds[0][0]-bounds[1][1], high=bounds[0][1]-bounds[1][0])
         rows = sorted(counts.values(), key=lambda c: (c["tasks"], c["low"], c["high"]))
         assert len(rows) == 10
         lo, hi = [sum(r[k] for r in rows) for k in ("low", "high")]
-        assert [lo, hi] == reference[endpoint]["assigned_net_bounds"]
-        results[endpoint] = dict(anonymous_profiles=rows, net_bounds=[lo,hi],
+        assert sum(complete_pairs.values()) == 32
+        if endpoint in reference:
+            assert [lo, hi] == reference[endpoint]["assigned_net_bounds"]
+            assert complete_pairs == reference[endpoint]["common_paired"]
+        results[endpoint] = dict(anonymous_profiles=rows, net_bounds=[lo,hi], complete_pairs=complete_pairs,
             equal_profile_rate_difference=[str(sum(Fraction(r[k],r["tasks"]) for r in rows)/len(rows)) for k in ("low","high")],
             worst_lower_after_one_omission=min(lo-r["low"] for r in rows),
             guaranteed_positive_omissions=sum(lo-r["low"]>0 for r in rows))
