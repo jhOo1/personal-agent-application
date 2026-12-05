@@ -39,6 +39,10 @@ def run(repo, dispatch):
     reference=read(grade.with_name("request.json"))
     answer=read(writer.with_name("response.json"))["answer"].strip()
     assert sha(reference)==read(grade)["request_sha256"] and reference["messages"][-1]["content"].count(answer)==1
+    return compare_writers(repo, name, dest, uid, jobs, reference, answer, dispatch)
+
+
+def compare_writers(repo, name, dest, uid, jobs, reference, answer, dispatch):
     if dispatch:
         dest.mkdir(mode=0o700,exist_ok=False)
         private=dest/"private";private.mkdir()
