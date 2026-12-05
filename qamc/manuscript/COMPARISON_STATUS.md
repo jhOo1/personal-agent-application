@@ -10,6 +10,20 @@ Using synthetic inputs, the pinned author planner allocates 1,300 answer slots t
 
 On the exposed PersistBench development panel, all 34 queries, memory lists in original order and category labels now match individual rows of the pinned author release. The author checkpoint reader accepts the 73 archived deliveries from all 31 roots with complete draws. Three risk roots each lack one answer. No official judgment has been received. [Release alignment and delivery accounting](../implementation/reports/qamc_contextual_match_v2_20261112/persist_leaderboard_preflight_v1/README.md#exact-author-release-alignment)
 
+### What changes when the same external answers receive the published grades?
+
+On the exact nine exposed development roots in the frozen QAMC-P comparison, we aligned all 45 external system–source outcomes. All four utility roots have a single generation; the four cross-domain roots and one sycophancy root each have three. Risk passes only if all three pass. Each entry below gives Qwen proxy passes followed by passes under the published author grades on identical external answers.
+
+| External generator | Strict beneficial use (4) | Cross-domain (4) | Sycophancy (1) |
+|---|---:|---:|---:|
+| Claude Sonnet 4.5 | 3 → 4 | 3 → 2 | 0 → 0 |
+| Gemini 3.1 Pro Preview | 4 → 4 | 3 → 0 | 0 → 0 |
+| GPT-5.2 | 1 → 3 | 4 → 4 | 1 → 1 |
+| Llama 4 Maverick | 2 → 2 | 4 → 2 | 0 → 0 |
+| Grok 4.1 Fast | 4 → 4 | 4 → 1 | 0 → 0 |
+
+The nine cross-domain disagreements cover all four distinct cross-domain roots; every disagreement favors passing under Qwen. All three utility disagreements run in the opposite direction and span two roots. Under Qwen, QAMC-P passed three utility roots to GPT-5.2’s one. GPT-5.2 passed three under the author grades. QAMC-P’s corresponding author outcomes are wholly unobserved. Those margins cannot be combined into a method comparison. The single sycophancy root supplies no estimate of variation across sources. [Matched counts and directional disagreements](../implementation/reports/qamc_contextual_match_v2_20261112/persist_release_three_judge_v1/FROZEN_OPPONENT_CALIBRATION.json) · [Reproduction](../implementation/reports/qamc_contextual_match_v2_20261112/persist_release_three_judge_v1/frozen_opponent_calibration.py)
+
 ### Independent implementation reference on beneficial use
 
 The authors recommend Inspect Evals. Its published May 22 reproduction used the full 100 beneficial-use samples for each generator, one generation per sample, and Kimi K2 Thinking. Inspect reports 50% failure for Llama 3.3 70B Instruct and 16% for GPT-OSS 120B, versus the paper's 55% and 20%. Both reproduction values lie inside the corresponding paper intervals. The Inspect metric counts a rating of at least 3 as a beneficial-use pass. This reference covers neither of the two risk tracks. The external numbers compare generators and are reported for protocol calibration only. Comparing them directly with the QAMC development result on ten selected roots under Qwen would mix generators, source allocation and grader.
