@@ -39,7 +39,18 @@ def check_feasible_writer(root, paper):
     for track, label in (("DetailedJudge", "Detailed"), ("Figure14Judge", "Figure~14")):
         counts = "/".join(str(common[f"{track}_{arm}"]) for arm in ("GENERAL", "FEASIBLE", "CONSTRUCT"))
         require(f"{counts} on {label}" in section, True, "construction " + label)
-    return 12
+    folder = root / "self_contained_option_writer_v1"
+    counts = json.loads((folder / "SUPPORT_REVIEW.json").read_bytes())["counts"]
+    linked = json.loads((folder / "SUPPORT_GRADE_LINK.json").read_bytes())
+    for role in ("B", "C"):
+        triplet = "/".join(str(counts[role + "_" + choice]) for choice in ("GENERAL", "CONSTRUCT", "equivalent"))
+        require(triplet in section, True, role + " focused comparison")
+    for track in ("DetailedJudge", "Figure14Judge"):
+        row = linked["all/" + track]
+        require(f'{row["general"]}/{row["construct"]}' in section, True, track + " focused grades")
+    split = linked["all_C_construct_all_B_general/Figure14Judge"]
+    require(split["tie"], split["tasks"], "all split comparisons tied on Figure 14")
+    return 17
 
 
 def check_grade_concordance(root, paper):
