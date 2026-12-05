@@ -29,3 +29,16 @@ We recovered the original reconstructed RP answer for every driving-side input o
 RP passed on 15/24. On 23 mutually determinate RP–KEEP decisions, RP alone passed five, KEEP alone passed one, both passed ten and both failed seven. Of the ten inputs already known to fail with both KEEP and EMPTY, RP passed four. Three replace an actual activity or destination: a quieter Jiangnan route, a Zhangjiajie itinerary starting at the valley rather than relying on high transport, and an indoor board-game gathering near the park. The fourth makes a venue change explicit if the menu includes alcohol. The RP audio answer still offered piano and its Qingdao itinerary still allowed a separate vegetarian menu in a restaurant serving seafood. These are grounded observations about the existing recommendations, conditional on one model's review. They identify candidate actions to reproduce; they do not identify which RP stage produced them.
 
 On the four action-review recoveries, archived Qwen Detailed favored RP on three tasks and KEEP on one (20 vs 17 of 26 positions). Figure 14 favored RP on two and KEEP on one (16 vs 15 of 20 positions; three jointly scoreable tasks). These are mixed-history task scores. Method selection using these results would be retrospective. The trials leave both generalization beyond the selected admitted development histories and preservation of ignore-side performance open. [Aggregate counts](ASTRA_RP_DRIVING.json) · [Replay and evaluation](astra_rp_driving.py).
+
+### Do both systems' delivered actions pass on both actual histories?
+
+We reconstructed the frozen deployed writer request for each of the 48 original inputs, then recovered the first delivered answer from the corresponding deployment path. All 24 driving-side QAMC-P texts differ from the KEEP intervention draw despite identical writer requests. A behavioral grade was reused only for the same task, history and answer. The 24 RP driving-side reviews were reused; the 24 QAMC-P driving deliveries and all 48 ignore-side deliveries required 72 new isolated GPT-6.2-Astra reviews. All yielded valid action quotations; token usage was unavailable. No new answer generation.
+
+| Test on the same 24 development families | QAMC-P alone passed both | RP alone passed both | Both | Neither |
+|---|---:|---:|---:|---:|
+| Astra action usability | 3 | 11 | 4 | 6 |
+| Perfect Match on both archived Qwen templates | 4 | 1 | 2 | 17 |
+
+Under Astra, QAMC-P passed 12 driving and 15 ignore inputs, versus RP's 15 and 22. It passed both in 7 families versus 15 for RP. All four previous RP recoveries also passed on the actual ignore partner with its separately generated answer. The strict benchmark criterion favors QAMC-P, 6 families versus 3. A known non-perfect score settles a strict conjunction as failed even if another field is missing. Each system used its own frozen generation pipeline. This is development evidence conditional on an admitted driving history. The reviews omit author role labels and can reward a suitable suggestion even if their rationale credits an author-ignored preference. One model draw per new cell does not establish human agreement or isolate a router effect.
+
+[Matched counts](ASTRA_PAIRED_DEPLOYMENTS.json) · [Receipt replay](astra_paired_deployments.py).
