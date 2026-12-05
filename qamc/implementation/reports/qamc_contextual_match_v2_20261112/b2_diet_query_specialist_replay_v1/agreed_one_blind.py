@@ -16,9 +16,8 @@ def read(p):
     return json.loads(p.read_bytes())
 
 
-def run(root, prepared, mode):
+def prepare(root, prepared):
     parent = root/"qamc_agreed_one_support_v1"
-    dest = root/"agreed_one_blind_comparison_v1"
     wires = read(prepared)
     cards = read(root/"b2_direct_packet_v1/private/FROZEN.json")["cards"]
     responses = {}
@@ -39,6 +38,13 @@ def run(root, prepared, mode):
             jobs[ident] = payload
             keys[u,first] = ident
     assert len(keys)==94
+    return jobs, keys
+
+def run(root, prepared, mode):
+    jobs,keys=prepare(root,prepared)
+    parent=root/"qamc_agreed_one_support_v1"
+    dest=root/"agreed_one_blind_comparison_v1"
+    wires=read(prepared)
     if mode=="run":
         dest.mkdir(parents=True,mode=0o700,exist_ok=False)
         order=list(jobs); random.Random(94361).shuffle(order)
