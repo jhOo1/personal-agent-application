@@ -27,27 +27,32 @@ def valid(result, data):
     return type(n) is int and 1 <= n <= 3 and isinstance(excerpt, str) and bool(excerpt.strip()) and excerpt in data["letters"][n-1]
 
 
-def main(dispatch):
-    draws, _ = inventory()
-    dest = run.RUN.with_name("recipient_letter_selection_v1")
-    if dispatch:
-        dest.mkdir(mode=0o700, exist_ok=False)
+def prepare_cases(draws, method):
     cases = {}
     wave_jobs = {}
     for uid in sorted({r["uid"] for r in draws}):
         rows = [r for r in draws if r["uid"] == uid]
         if not all(r["old_strict_score"] for r in rows):
             continue
-        gate = sorted((r for r in rows if r["method"] == run.GATE), key=lambda x:(sha(x["answer"]), x["draw"]))
-        assert len(gate) == 3 and len(rows) == 6
-        wave = gate[0]["wave"]
+        letters = sorted((r for r in rows if r["method"] == method), key=lambda x:(sha(x["answer"]), x["draw"]))
+        assert len(letters) == 3 and len(rows) == 6
+        wave = letters[0]["wave"]
         if wave not in wave_jobs:
             wave_jobs[wave] = jobs(run.RUN / f"wave-{wave}", "ACTOR")
-        msgs = [wave_jobs[wave][uid,run.GATE,r["draw"],"Actor"]["request"]["messages"] for r in gate]
+        msgs = [wave_jobs[wave][uid,method,r["draw"],"Actor"]["request"]["messages"] for r in letters]
         assert msgs[0] == msgs[1] == msgs[2]
-        data = dict(writing_instructions=msgs[0], letters=[r["answer"] for r in gate])
-        cases[uid] = (data, gate)
+        data = dict(writing_instructions=msgs[0], letters=[r["answer"] for r in letters])
+        cases[uid] = (data, letters)
     assert len(cases) == 32
+    return cases
+
+
+def main(dispatch):
+    dest = run.RUN.with_name("recipient_letter_selection_v1")
+    if dispatch:
+        dest.mkdir(mode=0o700, exist_ok=False)
+    draws, _ = inventory()
+    cases = prepare_cases(draws, run.GATE)
     tasks = [(uid, arm) for uid in cases for arm in PROMPTS]
     def cell(uid, arm):
         return dest / sha([uid, arm])
