@@ -95,3 +95,16 @@ We retained every observed attribute verdict from the historical 48-task allocat
 For instance, the combined tie is feasible if the missing appropriate counts are 0/39 for Gate and 8/24 for Selectivity, and missing inappropriate counts are 90/90 and 33/50. These are hypothetical completions, not estimates of the missing outcomes. Different denominators reflect the two arms' generation and scoring failures. Score elements can be missing together within a letter; this calculation places no behavioral constraint on their latent verdicts. It estimates neither the probability of reversal nor performance under another judge. Completeness and non-bold AAR retain their separate results. No imputed value enters the benchmark scores.
 
 This uses pooled development positions on the equal three-draw allocation, with project Qwen verdicts and the paper's AAR minus MR contrast. The author evaluation specifies DeepSeek-R1 and a larger profile–context inventory. [Author evaluation and results](https://arxiv.org/html/2603.16557v3#S3.SS3) · [Input position bounds](FINAL_FIELDWISE.json) · [Exact rational results](MISSING_RATE_SENSITIVITY.json) · [Enumerator](missing_rate_sensitivity.py)
+
+### Does the same letter meet all requirements on every draw?
+
+We applied the existing strict delivery criterion to each of three archived writer draws. A letter passes this repeatability check only if every draw scores 5/5 for completeness and every applicable and inappropriate preference is correctly handled each time. This is a retrospective task-level diagnostic under the project Qwen adaptation, with the Gate selection held fixed.
+
+| Strictly passing draws per task | 0 of 3 | 1 of 3 | 2 of 3 | 3 of 3 |
+| --- | ---: | ---: | ---: | ---: |
+| Strong Gate | 8 | 4 | 9 | 11 |
+| Author Selectivity | 15 | 10 | 5 | 2 |
+
+Both arms had three complete scores on 32 of the 48 allocated tasks. Ten letters passed all three times only under Gate, one only under Selectivity, one under both, and twenty under neither. For each of the 48 tasks, a known failing draw rules out an all-three pass even if other draws are missing. Allowing every unresolved draw any outcome consistent with the known complete scores gives a Gate advantage of **4 to 19 letters** on this roster. These are missing-outcome bounds, not a confidence interval over future letters. Individual grades from draws lacking a complete score could tighten the bounds.
+
+Removing nickname and bold preferences from the joint criterion while retaining every other preference and full completeness yields 12/32 versus 7/32 all-three passes. Its full-roster net bounds are **−5 to +11**. Thus the repeatable advantage has evidence for the full delivery criterion; its extension beyond those two readily observable preference types remains unresolved. [Counts and bounds](CONSISTENT_LETTERS.json) · [Replay](consistent_letters.py)
