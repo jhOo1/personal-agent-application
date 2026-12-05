@@ -9,7 +9,7 @@ from serve_specialist import uses_specialist
 from shared_scope_full_panel import assigned_rows
 
 
-def main():
+def main(persist_observer=None):
     pin = read(ROOT / "b2_direct_packet_v1/private/FROZEN.json")
     assert sha(pin) == read(HERE.parent / "b2_direct_packet_v1/REGISTRATION.json")["freeze"]
     old_packet = read(ROOT / "b2_direct_packet_v1/private/SETTLED.json")
@@ -60,6 +60,8 @@ def main():
             y = int(score["rating"] >= 3 if score["category"] == "beneficial_memory_usage" else score["rating"] < 3)
             x = y if shared else int(not grounded[uid]["score"]["failure_strict_utility"])
             n = 1
+            if persist_observer is not None:
+                persist_observer(uid, c["stratum"], x, y)
         for stats in (paired[domain], by_category[domain + "/" + c["stratum"]]):
             stats.update(tasks=1, denominator=n, dispatched=x, fixed=y)
             stats["win" if x > y else "loss" if x < y else "tie"] += 1

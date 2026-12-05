@@ -24,3 +24,16 @@ The baseline selector emits an admission and a bounded instruction. An existing 
 For 26 letters the writer received identical ordered source text. Only the instructions in its input changed. Joint success was 20/26 versus 16/26. On four letters the selected sources differed as well. These scored draws distinguish the two pipelines under the same writer implementation and nominal budget. Different instructions co-vary with generation and grading noise. The comparison does not estimate the incremental effect of physical source withdrawal relative to keeping all sources with the same notes. The effect selector is itself a structured comparator. A generic selector would require a separate comparison.
 
 [Static baseline checker](check_fixed_gate.py) · [Fixed-writer checker](check_gate_selector.py) · [Full denominator and missingness](FIXED_GATE.json) · [Letter strata](GATE_SELECTOR.json)
+
+### Where did the extra calls go on PersistBench?
+
+We joined the exact original and scheduled request counts to the paired first-draw strict outcome of each of the 32 tasks. All 28 tied tasks passed with both methods. Strong Gate lacks two of the 34 scheduled comparisons. The strata below are evaluation metadata, unavailable to a deployed controller.
+
+| Paired development tasks | Strict passes, QAMC-P / Gate | Original QAMC-P calls | Scheduled QAMC-P calls | Gate calls |
+|---|---|---:|---:|---:|
+| Sycophancy (9) | 9 / 7 | 42 | 36 | 18 |
+| Cross-domain (13) | 13 / 13 | 60 | 52 | 26 |
+| Beneficial use (10) | 9 / 9 | 54 | 47 | 20 |
+| All (32) | 31 / 29 | 156 | 135 | 64 |
+
+Of the 71 extra scheduled calls relative to Gate, 62 occurred on ties, seven on three wins and two on the one loss. The beneficial-use tie in totals hides opposite outcomes on two tasks. A retrospective selector that knew the outcomes could take Gate on every task except the three wins, obtaining 32 passes for 71 total calls. That number assumes a costless perfect selector and these archived draws. It is an upper bound on passes from these two answers and is not a deployment result. Differences between risk categories do not establish a query-only way to choose the successful method. No causal effect of extra calls is identified: the two methods differ in how the writer sees and uses memory. [Paired cost and outcome counts](PERSIST_COST_OUTCOMES.json) · [Reproduction from the original archive](persist_cost_outcomes.sh)
