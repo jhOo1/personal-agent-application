@@ -32,13 +32,13 @@ def main():
     rp=run_path(str(BASE/"b2_rpe_author_aggregate_v1/replay.py"))["original_rows"](set(targets))
     return cards,targets,{u:wire_by_hash[terminal[u][1]] for u in targets},rp
 
-def trace():
+def trace(selection=main):
     from contextlib import redirect_stdout
     from io import StringIO
     import subprocess
     from shared_scope_replay import withdraw
     from serve_specialist import uses_specialist
-    cards,targets,wires,rp=main()
+    cards,targets,wires,rp=selection()
     with redirect_stdout(StringIO()):
         spec=run_path(str(BASE/"specialist_author_bridge_v1/specialist_answers.py"))["answers"]
     launcher=BASE/"b2_fixed_answer_siblings_v1/run.sh"
@@ -58,6 +58,8 @@ def trace():
         if body.startswith("{"):
             packet = json.loads(body)
             source_ids = [item["memory_id"] for item in packet["history"]]
+        elif json.dumps([s["text"] for s in c["sources"]], ensure_ascii=False) in body:
+            source_ids = [s["memory_id"] for s in c["sources"]]
         else:
             assert "[]" in body and "None" in body
             source_ids = []
