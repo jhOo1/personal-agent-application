@@ -69,7 +69,7 @@ def summarize(rows):
     out = {}
     winners = []
     for idx,model in enumerate(("astra","qwen")):
-        bounds = [0,0]
+        bounds = {k:[0,0] for k in ("interaction","restrictive_loss","other_loss")}
         possible, definite = set(),set()
         for f, cells in pairs.items():
             v = [c[idx] for c in cells]
@@ -79,12 +79,14 @@ def summarize(rows):
                 possible.add(f)
                 if len(completions)==1:
                     definite.add(f)
-            contrasts = [(int(r[2]=="pass")-int(r[4]=="pass"))-(int(r[3]=="pass")-int(r[5]=="pass")) for r in completions]
-            bounds[0]+=min(contrasts)
-            bounds[1]+=max(contrasts)
-        out[model]=dict(primary=[len(definite),len(possible)],interaction=bounds)
+            deltas = [(int(r[2]=="pass")-int(r[4]=="pass"),int(r[3]=="pass")-int(r[5]=="pass")) for r in completions]
+            for key,values in (("restrictive_loss",[a for a,b in deltas]),("other_loss",[b for a,b in deltas]),("interaction",[a-b for a,b in deltas])):
+                bounds[key][0] += min(values)
+                bounds[key][1] += max(values)
+        out[model]=dict(primary=[len(definite),len(possible)],**bounds)
         winners.append((definite,possible))
-    return dict(assigned=24,verified=len(pairs),new_calls=len(rows),missing_new_usage=sum(read(j[-1]/"receipt.json").get("usage") is None for j in rows),
+    patterns = Counter("/".join(a for a,b in cells)+" | "+"/".join(b for a,b in cells) for cells in pairs.values())
+    return dict(pattern_counts=dict(sorted(patterns.items())),assigned=24,verified=len(pairs),new_calls=len(rows),missing_new_usage=sum(read(j[-1]/"receipt.json").get("usage") is None for j in rows),
                 comparisons=out,same_family_primary=[len(winners[0][i]&winners[1][i]) for i in (0,1)],astra_then_qwen=sorted(statuses.items()))
 
 

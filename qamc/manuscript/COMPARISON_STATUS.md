@@ -1,5 +1,9 @@
 # Paper comparison status and recovery
 
+## Model-review calibration on driving constraints
+
+With identical assessment messages, Qwen identified the full pattern in 7 to 9 of 15 families. The two assessors jointly identified 4 families. Their binary verdicts agreed in 60 of 86 jointly determinate cells. For Qwen the compatible-to-violating edit cost 13 net passes under the driving history and 0 to 2 under the other history. Qwen also wrote the original answers. [Paired public evidence](../implementation/reports/qamc_contextual_match_v2_20261112/crossed_action_second_judge_v1/READOUT.md)
+
 ## RPEval sensitivity to the source mix
 
 On the five-method complete intersection (148 tasks, 805 positions), we summed the difference in matched positions between the frozen system and the query-only writer within each of 35 conservative source groups. Detailed favors QAMC-P in 14 groups, ties in 10, and favors query-only in 11. Figure 14 gives 15, 13, and 7 respectively. Twelve groups favor QAMC-P on both templates and five favor query-only on both. The largest favorable group contributes 12 positions on each template. Omitting the three most favorable groups separately for each template reduces the observed margins from +24/+23 positions to +3/+3. This retrospective sensitivity check measures concentration in the observed development roster. The group bootstrap intervals against query-only include zero on both templates. Claims about improvements over query-only should specify the history stratum and the evaluation outcome. [Corrected task-level scores (`old` and `empty`)](../implementation/reports/qamc_contextual_match_v2_20261112/b2_diet_query_specialist_replay_v1/QWEN_WRITER_CORRECTION.json) · [Source-group intervals](../implementation/reports/qamc_contextual_match_v2_20261112/b2_diet_query_specialist_replay_v1/QWEN_ANCHOR_INTERVALS.json)

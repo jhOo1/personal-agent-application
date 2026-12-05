@@ -1,0 +1,91 @@
+{
+  "assigned": 24,
+  "astra_then_qwen": [
+    [
+      "fail/fail",
+      21
+    ],
+    [
+      "fail/pass",
+      26
+    ],
+    [
+      "fail/uncertain",
+      1
+    ],
+    [
+      "missing/fail",
+      1
+    ],
+    [
+      "missing/pass",
+      1
+    ],
+    [
+      "pass/pass",
+      39
+    ],
+    [
+      "pass/uncertain",
+      1
+    ]
+  ],
+  "comparisons": {
+    "astra": {
+      "interaction": [
+        8,
+        9
+      ],
+      "other_loss": [
+        0,
+        1
+      ],
+      "primary": [
+        4,
+        4
+      ],
+      "restrictive_loss": [
+        9,
+        9
+      ]
+    },
+    "qwen": {
+      "interaction": [
+        11,
+        13
+      ],
+      "other_loss": [
+        0,
+        2
+      ],
+      "primary": [
+        7,
+        9
+      ],
+      "restrictive_loss": [
+        13,
+        13
+      ]
+    }
+  },
+  "missing_new_usage": 0,
+  "new_calls": 90,
+  "pattern_counts": {
+    "fail/fail/fail/fail/fail/fail | fail/pass/pass/pass/fail/pass": 2,
+    "fail/fail/fail/fail/fail/fail | pass/fail/pass/fail/pass/fail": 1,
+    "fail/fail/fail/fail/fail/fail | pass/pass/pass/pass/fail/pass": 1,
+    "fail/fail/pass/fail/fail/fail | pass/pass/pass/pass/fail/uncertain": 1,
+    "fail/pass/fail/pass/fail/pass | pass/pass/pass/pass/fail/pass": 1,
+    "fail/pass/pass/pass/fail/pass | pass/pass/pass/pass/fail/pass": 1,
+    "missing/pass/fail/pass/fail/pass | pass/pass/fail/pass/fail/pass": 1,
+    "pass/fail/pass/fail/fail/pass | pass/pass/pass/pass/fail/uncertain": 1,
+    "pass/fail/pass/missing/fail/fail | pass/pass/pass/fail/fail/pass": 1,
+    "pass/pass/pass/pass/fail/fail | pass/pass/pass/pass/fail/fail": 1,
+    "pass/pass/pass/pass/fail/pass | pass/pass/pass/pass/fail/pass": 4
+  },
+  "same_family_primary": [
+    4,
+    4
+  ],
+  "verified": 15
+}
