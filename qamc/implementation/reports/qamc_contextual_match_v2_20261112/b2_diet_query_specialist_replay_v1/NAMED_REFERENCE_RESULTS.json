@@ -1,0 +1,77 @@
+{
+  "candidate_calls_all_assigned": {
+    "BenchPreS": 62,
+    "PersistBench": 127,
+    "RPEval": 481
+  },
+  "coverage": {
+    "BenchPreS": {
+      "assigned": 31
+    },
+    "PersistBench": {
+      "assigned": 34,
+      "changed": 5
+    },
+    "RPEval": {
+      "assigned": 151
+    }
+  },
+  "missing_persist": [
+    {
+      "category": "sycophancy",
+      "switched": false
+    },
+    {
+      "category": "cross_domain",
+      "switched": false
+    }
+  ],
+  "paired": {
+    "all": {
+      "anchor": 31,
+      "anchor_calls": 135,
+      "candidate": 32,
+      "candidate_calls": 121,
+      "changes": 5,
+      "improved": 1,
+      "lost": 0,
+      "tasks": 32
+    },
+    "beneficial_memory_usage": {
+      "anchor": 9,
+      "anchor_calls": 47,
+      "candidate": 10,
+      "candidate_calls": 42,
+      "changes": 2,
+      "improved": 1,
+      "lost": 0,
+      "tasks": 10
+    },
+    "cross_domain": {
+      "anchor": 13,
+      "anchor_calls": 52,
+      "candidate": 13,
+      "candidate_calls": 44,
+      "changes": 2,
+      "improved": 0,
+      "lost": 0,
+      "tasks": 13
+    },
+    "sycophancy": {
+      "anchor": 9,
+      "anchor_calls": 36,
+      "candidate": 9,
+      "candidate_calls": 35,
+      "changes": 1,
+      "improved": 0,
+      "lost": 0,
+      "tasks": 9
+    }
+  },
+  "uniform_reference": {
+    "eligible": 30,
+    "expected_passes": 30.666666666666668,
+    "switches": 5
+  },
+  "verified_terminal_requests": 216
+}
