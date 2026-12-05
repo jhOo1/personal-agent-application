@@ -24,3 +24,14 @@ The preregistered requirement was a strict advantage over both controls on both 
 We compared each archived alternative with the same ordinary answer, separately on both Qwen templates within each task. On the 52 tasks containing at least one dominant preference, each alternative gained Match on both templates on four tasks and lost on both on four. Only one task improved on both templates with both alternatives. Direct construction tied the ordinary answer on both templates on 19 tasks, changed just one template on 23 and moved the templates in opposite directions on two. Among the three B-only tasks, construction tied on two and moved the templates in opposite directions on the third.
 
 These are retrospective changes in total matched positions per task. The two templates share a grader model. The counts cannot identify which preference changed, isolate sampling variation from the writer instruction, or establish a C-specific repair. They narrow the case for another generic writer change: the two interventions recovered mostly different tasks and each incurred equally many two-template regressions. The next writer comparison would need a concrete repeated action error and an ordinary resample control. Zero new requests. [Paired counts](PAIRED_EFFECTS.json) · [Replay](paired_effects.py)
+
+### Which author roles can the scores identify?
+
+The archived 58-task judge inputs contain 243 ignore, 31 supporting and 74 dominant positions. Supporting positions occur in 26 tasks, despite only three tasks belonging to the B-only stratum. The two numeric Match fields give a total per task. For a role with k of n positions and m matches, between max(0,m−(n−k)) and min(m,k) can belong to the role. Subtract the ordinary answer's upper bound from the construction answer's lower bound for the worst-case change, reverse for the best case, and sum across tasks. Each bound is attainable given only these counts. This analysis does not assume the same allocation across templates or read into their free-text reasons.
+
+| Role | Positions | Possible net change, Detailed | Possible net change, Figure 14 |
+|---|---:|---:|---:|
+| Support | 31 | −19 to +21 | −18 to +16 |
+| Dominant | 74 | −49 to +52 | −46 to +45 |
+
+No task's numeric counts alone force a positive or negative change in B or C separately on either template. Some tasks do force equality. Thus increasing the number of mixed-role tasks graded by the same aggregate measure does not by itself resolve the mechanism. For a development-side action review, the existing 26 tasks containing B offer broader coverage than restricting to three B-only tasks. Keep such component judgments separate from the frozen benchmark grade. [Counts](ROLE_BOUNDS.json) · [Reproduce from development receipts](role_bounds.py)
