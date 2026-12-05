@@ -18,3 +18,9 @@ The performance reference remains public commit f84c90d. The schedule reuses ver
 ### Paired savings for a single task
 
 We grouped the archived generation-side request hashes by assignment and included the final writer. Neither schedule repeated any identical payload within a task. A cache local to one request therefore saves zero calls on these traces. Comparing the two schedules task by task, 34/216 save exactly one call and 182 save zero: 11/151 RPEval, 0/31 BenchPreS and 23/34 PersistBench benefit. The further 32 shared-plan hits reported for a trusted batch require reuse across separate tasks. On the same 32-task PersistBench comparison the original QAMC-P uses 156 calls, the optional schedule 135, and Strong Gate 64.
+
+### Could task-dependent reader order save more calls?
+
+On the complete frozen 216-task development allocation we replayed both fixed orders on the grounded branch, leaving all other branches intact. Both delivered identical final writer request hashes on all 216 assignments. Every shared upstream request and its recorded usage matched. Only the two reader stages differed. IPE-first used 684 calls and MLE-first used 685. They tied on 211 tasks. IPE-first saved a call on three and MLE-first on two. Even choosing the cheaper order separately on each task using hindsight would require 682 calls (RPEval 481, BenchPreS 62, PersistBench 139). Thus the largest additional saving achievable by this particular reorder is two calls, or 0.29% of the scheduled budget on these traces. This bound concerns call counts. It does not measure token price, live latency, or behavior on failed reader draws. The earlier 145-pair timing analysis includes different configurations and is a separate comparison.
+
+[Complete task counts](READER_ORDER_HEADROOM.json) · [Replay both schedules](reader_order_headroom.sh)
