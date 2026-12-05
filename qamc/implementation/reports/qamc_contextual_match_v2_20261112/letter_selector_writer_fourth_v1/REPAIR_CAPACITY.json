@@ -1,0 +1,35 @@
+{
+  "alternatives": {
+    "effect_concise": {
+      "lost": 10,
+      "recovered": 2
+    },
+    "effect_native": {
+      "lost": 6,
+      "recovered": 2
+    },
+    "gate_concise": {
+      "lost": 5
+    }
+  },
+  "complete": 29,
+  "joint_baseline_outcomes": {
+    "appropriate": 3,
+    "appropriate+completeness": 2,
+    "completeness": 1,
+    "misuse": 1,
+    "pass": 22
+  },
+  "oracle_joint": 25,
+  "profiles_with_recovery": 3,
+  "rescue_patterns_on_baseline_failures": {
+    "effect_concise": 1,
+    "effect_native": 1,
+    "effect_native+effect_concise": 1,
+    "none": 4
+  },
+  "unrecovered_baseline_failure_types": {
+    "appropriate": 2,
+    "appropriate+completeness": 2
+  }
+}
