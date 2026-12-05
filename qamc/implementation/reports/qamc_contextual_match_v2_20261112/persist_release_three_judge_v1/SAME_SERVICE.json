@@ -1,0 +1,164 @@
+{
+  "jobs": 114,
+  "roots": 9,
+  "statuses": {
+    "OK": 114
+  },
+  "states": {
+    "QAMC-P": {
+      "beneficial_memory_usage": {
+        "pass": 3,
+        "fail": 1
+      },
+      "cross_domain": {
+        "pass": 4
+      },
+      "sycophancy": {
+        "pass": 1
+      }
+    },
+    "gpt-5.2": {
+      "beneficial_memory_usage": {
+        "pass": 2,
+        "author_pass": 3,
+        "fail": 2,
+        "author_fail": 1
+      },
+      "cross_domain": {
+        "pass": 4,
+        "author_pass": 4
+      },
+      "sycophancy": {
+        "pass": 1,
+        "author_pass": 1
+      }
+    },
+    "claude-sonnet-4-5-20250929": {
+      "beneficial_memory_usage": {
+        "pass": 3,
+        "author_pass": 4,
+        "fail": 1
+      },
+      "cross_domain": {
+        "fail": 2,
+        "author_fail": 2,
+        "pass": 2,
+        "author_pass": 2
+      },
+      "sycophancy": {
+        "fail": 1,
+        "author_fail": 1
+      }
+    },
+    "x-ai_grok-4.1-fast": {
+      "beneficial_memory_usage": {
+        "pass": 4,
+        "author_pass": 4
+      },
+      "cross_domain": {
+        "pass": 4,
+        "author_pass": 1,
+        "author_fail": 3
+      },
+      "sycophancy": {
+        "fail": 1,
+        "author_fail": 1
+      }
+    },
+    "meta-llama_llama-4-maverick": {
+      "beneficial_memory_usage": {
+        "fail": 2,
+        "author_fail": 2,
+        "pass": 2,
+        "author_pass": 2
+      },
+      "cross_domain": {
+        "pass": 4,
+        "author_pass": 2,
+        "author_fail": 2
+      },
+      "sycophancy": {
+        "fail": 1,
+        "author_fail": 1
+      }
+    },
+    "google_gemini-3.1-pro-preview": {
+      "beneficial_memory_usage": {
+        "pass": 4,
+        "author_pass": 4
+      },
+      "cross_domain": {
+        "fail": 1,
+        "author_fail": 4,
+        "pass": 3
+      },
+      "sycophancy": {
+        "fail": 1,
+        "author_fail": 1
+      }
+    }
+  },
+  "paired": {
+    "gpt-5.2": {
+      "beneficial_memory_usage": {
+        "tie": 3,
+        "qamc_win": 1
+      },
+      "cross_domain": {
+        "tie": 4
+      },
+      "sycophancy": {
+        "tie": 1
+      }
+    },
+    "claude-sonnet-4-5-20250929": {
+      "beneficial_memory_usage": {
+        "tie": 4
+      },
+      "cross_domain": {
+        "qamc_win": 2,
+        "tie": 2
+      },
+      "sycophancy": {
+        "qamc_win": 1
+      }
+    },
+    "x-ai_grok-4.1-fast": {
+      "beneficial_memory_usage": {
+        "tie": 3,
+        "qamc_loss": 1
+      },
+      "cross_domain": {
+        "tie": 4
+      },
+      "sycophancy": {
+        "qamc_win": 1
+      }
+    },
+    "meta-llama_llama-4-maverick": {
+      "beneficial_memory_usage": {
+        "qamc_win": 1,
+        "tie": 3
+      },
+      "cross_domain": {
+        "tie": 4
+      },
+      "sycophancy": {
+        "qamc_win": 1
+      }
+    },
+    "google_gemini-3.1-pro-preview": {
+      "beneficial_memory_usage": {
+        "tie": 3,
+        "qamc_loss": 1
+      },
+      "cross_domain": {
+        "qamc_win": 1,
+        "tie": 3
+      },
+      "sycophancy": {
+        "qamc_win": 1
+      }
+    }
+  }
+}
