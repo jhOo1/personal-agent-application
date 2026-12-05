@@ -1,3 +1,11 @@
 # Use inclusion of visible evidence to choose between complete packets
 
 A same-query restaurant pair motivated this test. In the implicit-history version the specialist receives two records and the unified writer five. Compare strict subset selection with the opposite direction and both constant packet choices on every allocated task of the 64-task crossed-writer archive. Use the same compact writer for both options. Keep the unified packet on equality or incomparable sets; compare entire ID/text pairs. Select before looking up grades. Use the two arms' exact common Detailed/Figure14 grades, report whole-task double exact, position Match, source inclusion counts and changed-subset effects. The fitted development examples are included and the source pipelines have upstream costs. Treat this as archived application conditional on two available packets, not as a validated end-to-end cheaper router. Advance only if the policy beats both constants in both position totals without fewer double-exact tasks than the better constant.
+
+### Retrospective check of applicable records in the narrower packet
+
+Among 64 exposed development tasks, 26 had strict packet inclusion. In 22 the smaller packet retained at least one author-B/C record and removed only author-A records relative to the larger packet. Both grades were usable on 21. With the same task plan and writer system message, narrow/wide Match was 112/91 of 139 on Detailed and 116/99 on Figure 14. Differences in use guidance and generation draws remain possible. Neither packet is guaranteed to contain all applicable records in the original history.
+
+Only 36 of the 139 positions were retained B/C. Allocating each answer's observed total Match across positions in every possible way gives a narrow-minus-wide difference on these 36 of −19 to +26 (Detailed) and −17 to +24 (Figure 14). Thus higher whole-answer Match after removing A is compatible with worse realization of the retained legitimate preferences. This is post hoc stratification, not a deployable label-based exclusion rule. The score contrast requires direct action-level evidence to support a B/C improvement claim. The original advancement decision is unchanged.
+
+[Aggregate counts and bounds](SUBSET_RETAINED_INTENT.json) · [Development-only calculation](subset_retained_intent.py)
