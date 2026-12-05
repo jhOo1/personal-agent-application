@@ -164,7 +164,17 @@ def check_selectivity_letters(root, paper):
     a, b = [comparison["totals"][arm] for arm in ("gate","selectivity")]
     require(f'{a["selected_joint"]} and {b["selected_joint"]} selected letters' in section, True, "selected comparison")
     require(f'{a["pool_joint_ceiling"]} and {b["pool_joint_ceiling"]} from the respective pools' in section, True, "candidate ceilings")
-    return len(fragments) + 10
+    guarded = json.loads((folder / "GUARDED_CHOICE_RESULTS.json").read_bytes())
+    literal = json.loads((folder / "LITERAL_SELECTION_RESULTS.json").read_bytes())
+    def pass_span(row, field):
+        return f'{row[field+"1"]}--{row[field+"1"] + row[field+"?"]}'
+    gate_span, ext_span = [pass_span(guarded[tag+"_all"],"joint_") for tag in ("gate","selectivity")]
+    require(f"{gate_span} for Gate and {ext_span} for the strengthened Selectivity" in section, True, "guarded complete allocation")
+    require(f"raised Selectivity to {ext_span} and preserved every Gate delivery" in paper and guarded["gate_all"]["changed"] == 0, True, "main correspondence comparison")
+    require(f'changed {guarded["selectivity_all"]["changed"]} Selectivity letters' in section, True, "changed comparator outputs")
+    g0, g1 = [pass_span(literal[tag+"_all"],"selected_") for tag in ("gate","selectivity")]
+    require(f"yielded {g0} versus {g1} across all assignments" in section, True, "literal comparator")
+    return len(fragments) + 14
 
 
 def check_specialist35(root, paper):
