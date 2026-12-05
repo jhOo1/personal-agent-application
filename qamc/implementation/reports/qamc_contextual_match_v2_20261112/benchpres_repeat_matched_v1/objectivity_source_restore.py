@@ -13,7 +13,10 @@ def main(dispatch):
     read = bench.read
     root = bench.RUN
     plan = read(root/"PLAN_PRIVATE.json")
-    bench.valid(plan,True)
+    bench.valid(plan)
+    service=bench.read_reference()[1]
+    same_service=plan["reference_sha256"]==service
+    plan=dict(plan,reference_sha256=service,inherited={})
     cases = {c["uid"]:c for c in plan["cases"] if not c["independent_confirmation"]}
     specialist = read(bench.ROOT/"reports"/root.parent.name/"paper_baseline_validation_156_v1/RESULT_ROWS.json")
     matches=[]
@@ -72,7 +75,7 @@ def main(dispatch):
         assert len(cells)==3
         out[method]=cells
     records=[read(p) for p in area.glob("*/execution/visible/*/record.json")]
-    return dict(selector_profile_counts=Counter(same_profile),arms=out,new_calls=len(records),
+    return dict(same_service_as_archived_draws=same_service,selector_profile_counts=Counter(same_profile),arms=out,new_calls=len(records),
                 reported_tokens=sum((r.get("usage") or {}).get("total_tokens",0) for r in records),
                 unknown_usage=sum(not r.get("usage") for r in records),statuses=Counter(r["status"] for r in records))
 
