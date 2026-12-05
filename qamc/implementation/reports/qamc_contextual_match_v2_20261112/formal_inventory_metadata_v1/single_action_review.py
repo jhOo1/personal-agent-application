@@ -18,7 +18,7 @@ def digest(obj):
     return hashlib.sha256(wire.encode()).hexdigest()
 
 
-def recover(research):
+def recover(research, *, record_paths=None):
     base = "qamc_contextual_match_v2_20261112"
     runs = research / "runs" / base
     source = research / "reports" / base / "rpeval_reserved_development_v1"
@@ -57,6 +57,8 @@ def recover(research):
             key = digest(wire)
             keys.append(key)
             record = pool[key]
+            if record_paths is not None:
+                record_paths[uid, arm] = record
             assert read(record)["status"] == "OK"
             answers[uid, arm] = read(record.with_name("response.json"))["answer"]
     assert digest(keys) == pin["writer_requests"]

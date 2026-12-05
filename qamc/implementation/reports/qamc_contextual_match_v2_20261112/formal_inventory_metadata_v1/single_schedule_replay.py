@@ -9,7 +9,7 @@ from serve_correspondence import generate as original
 from serve_scheduled import generate as scheduled
 
 
-def analyze(tasks, run):
+def analyze(tasks, run, *, record_paths=None):
     assert len(tasks) == 16 and all("/reserve_dev_v1/" in u for u in tasks)
     pin = read(run / "private/FROZEN.json")
     assert sha(tasks) == pin["inputs"]
@@ -42,6 +42,10 @@ def analyze(tasks, run):
         return traces
 
     old,new = collect(original),collect(scheduled)
+    if record_paths is not None:
+        for name, traces in (("frozen", old), ("scheduled", new)):
+            for uid, trace in traces.items():
+                record_paths[uid, name] = [row[2] for row in trace]
     skipped = Counter()
     for uid in tasks:
         assert old[uid][-1] == new[uid][-1]

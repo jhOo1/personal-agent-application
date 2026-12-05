@@ -172,3 +172,18 @@ Both editors saw the identical request, source and numbered empty-history draft,
 On the 15 jointly scored tasks the totals were 9, 7 and 8. Both editors changed the anniversary playlist and passed. On the pet-flight task the ordinary editor adapted the harness for walking after landing and the specific editor adapted the tracker for unfamiliar streets. Both passed. The two B recoveries were shared. The specific editor also preserved one previously correct B that the ordinary editor lost. Both editors introduced errors on the three jointly scored A tasks. Even assigning the missing specific score a pass gives only 9/16 against the frozen 10/16. Retain the frozen system. These results use one automatic rating per changed answer and repeated development families. Combining this edit with conflict recovery has no measured score. The next comparison should use other eligible development families and include the archived IPE ranking rule as a lower-cost control.
 
 [Edit and scoring code](automatic_support_line.py) · [Paired score patterns, edit counts and dispatch](AUTO_SUPPORT_LINE.json)
+
+### Quality and cold inference work on exactly the same 16 development assignments
+
+The direct writer controls use the same native writer and decoding settings, with the sole raw source always visible or always absent. Each assignment receives one stored draw per endpoint. Grader columns use the same 16 assignments (eight task families) for every method. Scheduled scores replay the exact frozen final requests and answers.
+
+| Method | Logical calls | Prompt + completion tokens | Median sum of request durations per assignment | Qwen Match /16 | GPT-4.1 Match /16 |
+|---|---:|---:|---:|---:|---:|
+| No source | 16 | 3,556 + 4,438 | 6.07 s | 8 | 10 |
+| Always show source | 16 | 5,898 + 7,019 | 7.71 s | 12 | 13 |
+| QAMC-P | 40 | 17,396 + 42,058 | 24.01 s | 10 | 12 |
+| QAMC-P deferred schedule | 38 | 16,956 + 41,160 | 24.01 s | 10 | 12 |
+
+For isolated tasks, account for shared requests once per task; the earlier schedule table counts tokens once per physical receipt. Durations sum archived generation-stage service intervals along each synchronous path and exclude inter-task queueing, client delays and grading. They are not a fresh latency test. In the frozen trace IPE used 21,764 tokens, preparation 15,762 and final writing 13,810. The deferred schedule saves two calls on this roster but leaves the median unchanged.
+
+On these particular assignments, always showing the source uses 12,917 tokens versus 59,454 for the frozen system and obtains more matches under both grading identities. It loses on Ignore: 1/4 versus 4/4 with Qwen and 2/4 versus 4/4 with GPT-4.1. It gains on Dominate under both (7/8 versus 4/8). Half the roster is Dominate. This exposes the price of protecting Ignore and gives a strong low-cost control for a future candidate. It does not establish a preferred policy on another source mix or on the formal inventory. [Per-role counts, cost and stage breakdown](SINGLE_COST_PERFORMANCE.json) · [Receipt replay](single_cost_performance.py)

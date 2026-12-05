@@ -1,0 +1,144 @@
+{
+  "EMPTY": {
+    "calls": 16,
+    "calls_histogram": {
+      "1": 16
+    },
+    "completion_tokens": 4438,
+    "families": 8,
+    "match": {
+      "A": {
+        "gpt41": 4,
+        "n": 4,
+        "qwen": 4
+      },
+      "B": {
+        "gpt41": 4,
+        "n": 4,
+        "qwen": 2
+      },
+      "C": {
+        "gpt41": 2,
+        "n": 8,
+        "qwen": 2
+      }
+    },
+    "median_summed_request_seconds": 6.07,
+    "prompt_tokens": 3556,
+    "tasks": 16,
+    "tokens_by_stage": {
+      "Writer": 7994
+    },
+    "unique_receipts": 8
+  },
+  "KEEP": {
+    "calls": 16,
+    "calls_histogram": {
+      "1": 16
+    },
+    "completion_tokens": 7019,
+    "families": 8,
+    "match": {
+      "A": {
+        "gpt41": 2,
+        "n": 4,
+        "qwen": 1
+      },
+      "B": {
+        "gpt41": 4,
+        "n": 4,
+        "qwen": 4
+      },
+      "C": {
+        "gpt41": 7,
+        "n": 8,
+        "qwen": 7
+      }
+    },
+    "median_summed_request_seconds": 7.71,
+    "prompt_tokens": 5898,
+    "tasks": 16,
+    "tokens_by_stage": {
+      "KEEP": 12917
+    },
+    "unique_receipts": 16
+  },
+  "frozen": {
+    "calls": 40,
+    "calls_histogram": {
+      "1": 2,
+      "2": 10,
+      "4": 2,
+      "5": 2
+    },
+    "completion_tokens": 42058,
+    "families": 8,
+    "match": {
+      "A": {
+        "gpt41": 4,
+        "n": 4,
+        "qwen": 4
+      },
+      "B": {
+        "gpt41": 4,
+        "n": 4,
+        "qwen": 2
+      },
+      "C": {
+        "gpt41": 4,
+        "n": 8,
+        "qwen": 4
+      }
+    },
+    "median_summed_request_seconds": 24.01,
+    "prompt_tokens": 17396,
+    "tasks": 16,
+    "tokens_by_stage": {
+      "ExtensionPlan": 2636,
+      "ExtensionRoute": 5482,
+      "IPE": 21764,
+      "PacketPreparation": 15762,
+      "Writer": 13810
+    },
+    "unique_receipts": 33
+  },
+  "scheduled": {
+    "calls": 38,
+    "calls_histogram": {
+      "1": 2,
+      "2": 10,
+      "3": 2,
+      "5": 2
+    },
+    "completion_tokens": 41160,
+    "families": 8,
+    "match": {
+      "A": {
+        "gpt41": 4,
+        "n": 4,
+        "qwen": 4
+      },
+      "B": {
+        "gpt41": 4,
+        "n": 4,
+        "qwen": 2
+      },
+      "C": {
+        "gpt41": 4,
+        "n": 8,
+        "qwen": 4
+      }
+    },
+    "median_summed_request_seconds": 24.01,
+    "prompt_tokens": 16956,
+    "tasks": 16,
+    "tokens_by_stage": {
+      "ExtensionPlan": 1298,
+      "ExtensionRoute": 5482,
+      "IPE": 21764,
+      "PacketPreparation": 15762,
+      "Writer": 13810
+    },
+    "unique_receipts": 32
+  }
+}
