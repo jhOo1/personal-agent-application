@@ -13,6 +13,34 @@ ROOT = Path(__file__).resolve().parent
 REPORTS = ROOT / "qamc/implementation/reports/qamc_contextual_match_v2_20261112"
 
 
+def verify_support_comparison():
+    rows = json.loads((REPORTS / "self_contained_option_writer_v1/SUPPORT_NUMERIC_ROWS.json").read_bytes())
+    votes = {role: Counter() for role in ("B", "C")}
+    scores = {track: [0, 0] for track in ("DetailedJudge", "Figure14Judge")}
+    split = []
+    for row in rows:
+        for role, counts in votes.items():
+            counts.update(row[role])
+        for track, total in scores.items():
+            ordinary, construction = row[track]
+            if not (0 <= ordinary <= row["positions"] and 0 <= construction <= row["positions"]):
+                raise ValueError("Grade outside the task denominator")
+            total[0] += ordinary
+            total[1] += construction
+        if set(row["B"]) == {"GENERAL"} and set(row["C"]) == {"CONSTRUCT"}:
+            split.append(row["Figure14Judge"])
+    if len(rows) != 26 or sum(r["positions"] for r in rows) != 181:
+        raise ValueError("Unexpected scope of supporting-preference review")
+    if votes != {"B": {"GENERAL":14, "CONSTRUCT":11, "equivalent":6},
+                 "C": {"GENERAL":6, "CONSTRUCT":21, "equivalent":7}}:
+        raise ValueError("Focal judgments differ from the manuscript")
+    if scores != {"DetailedJudge":[146,150], "Figure14Judge":[156,152]}:
+        raise ValueError("Writer Match totals differ from the manuscript")
+    if len(split) != 4 or any(x != y for x, y in split):
+        raise ValueError("Opposite role preferences did not coincide with four tied tasks")
+    print("Reproduced 26 paired writer comparisons, 65 focal judgments and four tied split decisions")
+
+
 def verify_focal_review():
     directory = REPORTS / "feasible_fallback_writer_v1"
     def load(name):
@@ -79,6 +107,7 @@ def verify():
         if sha256((ROOT / name).read_bytes()).hexdigest() != expected:
             raise ValueError(f"File digest mismatch: {name}")
     verify_focal_review()
+    verify_support_comparison()
     bench = REPORTS / "benchpres_repeat_matched_v1"
     verify_repeated_letters(bench / "CONSISTENT_LETTERS.json")
     pairs = json.loads((bench / "UNIFIED_WRITER_PAIRS.json").read_bytes())
@@ -171,7 +200,7 @@ def verify():
     letters = REPORTS / "letter_selector_writer_fourth_v1"
     run_path(str(letters / "verify_letters.py"))["verify"](json.loads((letters / "RESULTS.json").read_bytes()))
     print("Verified paired selector and writer substitutions on development letters", flush=True)
-    from verify_anchor import verify as verify_anchor
+    verify_anchor = run_path(str(ROOT / "verify_anchor.py"))["verify"]
     verify_anchor(REPORTS / "b2_diet_query_specialist_replay_v1")
     anchor = REPORTS / "b2_diet_query_specialist_replay_v1"
     observed = subprocess.check_output([sys.executable, "-B", str(anchor / "source_only_group_check.py")], text=True)
