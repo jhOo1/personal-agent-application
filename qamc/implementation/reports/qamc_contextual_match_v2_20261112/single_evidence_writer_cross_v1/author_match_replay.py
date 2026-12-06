@@ -23,7 +23,7 @@ def pool(folders, service):
     return out
 
 
-def replay(repo):
+def replay(repo, export_families=False):
     reports=repo/"reports"/HERE.parent.name
     root=repo/"runs"/HERE.parent.name
     run=root/HERE.name
@@ -54,10 +54,14 @@ def replay(repo):
         pkt=json.loads(w["messages"][1]["content"])
         rp[pkt["query"],tuple(x["text"] for x in pkt["source_evidence"])]=sha(w)
     result={}
+    families={}
     audited=Counter()
     for row in rows:
         u=row["uid"]
         task=tasks[u]
+        family=families.setdefault(task["query"], [])
+        entry=dict(role=row["role"],match={},incomplete=[])
+        family.append(entry)
         for exposure in ("deployed_exposure","full"):
             keep=exposure=="full" or routes[u]["action"] not in EMPTY_ROUTES
             texts=[task["memories"][0]["text"]] if keep else []
@@ -69,15 +73,21 @@ def replay(repo):
                 assert type(j["match"]) is bool
                 value=int(j["match"])
                 cell=writer+"_"+exposure
+                entry["match"][cell]=value
                 old=row["scores"][cell]
                 if old is not None:
                     assert old==value
                 else:
+                    entry["incomplete"].append(cell)
                     assert "Judge" not in j
                     audited["incomplete_with_explicit_false" if not value else "incomplete_with_explicit_true"]+=1
                 for role in (row["role"],"all"):
                     result.setdefault(role,Counter())[cell]+=value
                 audited["logical_cells"]+=1
+    if export_families:
+        assert len(families)==8 and all(len(v)==2 for v in families.values())
+        return sorted((sorted(v,key=lambda row:json.dumps(row,sort_keys=True)) for v in families.values()),
+                      key=lambda pair:json.dumps(pair,sort_keys=True))
     external={}
     comparison={}
     saved=read(source/"RESULT_ROWS.json")

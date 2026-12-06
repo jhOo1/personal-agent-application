@@ -22,6 +22,8 @@ The default check also sums the 40 paired temperature-zero BenchPreS letters fro
 
 The default offline check also reconstructs the registered independent single-preference comparison (88 assignments, 43 groups) and its missing-score bounds from anonymous group patterns. For the separate BenchPreS cost analysis, it recomputes the available external draws per task from recorded costs, verifies the 16 versus 13 joint passes on 28 complete development tasks, and calculates the hindsight ceiling when token budgets can be pooled across tasks. Only numeric grades, costs and anonymous profile groupings are supplied for that comparison.
 
+The single-preference writer crossover includes 16 anonymized development assignments in eight query families. The default verifier reconstructs the four writing/exposure cells under strict grading and separate Boolean Match extraction. Within each family it sums the two matched outcomes before comparing full with deployed exposure. Both writing contracts improve in three families, both decline in two, both tie in two, and only the native writer improves in one. The two declining families are the two ignore families. These families had been used during development. Exact model receipts and regrading require the private archive.
+
 ## Exercise the generator
 
 Set up Python 3.12, install the tokenizer and populate its encoding cache before switching offline.
