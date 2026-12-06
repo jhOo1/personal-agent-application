@@ -37,9 +37,27 @@ def summarize(repo):
                 sums.setdefault(m,Counter()).update(dict(zip((*module["FIELDS"],"joint"),v)))
         return dict(assigned=len(group),common=complete,totals=sums,joint_transitions=transitions,
                     hybrid_minus_equal_joint_bounds=bounds)
+    cost_module=run_path(str(HERE.parent/"structured_letter_layout_v1/paired_cost.py"))
+    verified,_=cost_module["matched_rows"](repo)
+    extra={}
+    for path in (root/HERE.name/"Writer/visible").glob("*/record.json"):
+        receipt=read(path)
+        u=receipt["unit"]["root_id"]
+        if receipt["status"]=="OK" and receipt.get("usage"):
+            assert receipt["request_sha256"]==revised[u]["actor_request_sha256"]==cost_module["digest"](read(path.with_name("request.json")))
+            assert read(path.with_name("response.json"))["answer"]==revised[u]["answer"]
+            extra[u]=receipt["usage"]["total_tokens"]
+    cold=Counter()
+    for u,is_compiled,v in verified:
+        score=metrics(revised.get(u,external[u]))
+        if score is None or (not is_compiled and u not in extra):
+            continue
+        cold.update(tasks=1,hybrid_tokens=v["Hybrid"]["total_tokens"],equal_tokens=v["Selectivity"]["total_tokens"]+extra.get(u,0),
+                    hybrid_calls=v["Hybrid"]["calls"],equal_calls=1+int(not is_compiled),
+                    hybrid_pass=v["Hybrid"]["joint"],equal_pass=score[-1])
     ledger=result["ledger"]
     return dict(full=table(sorted(ids)),full_two=table(sorted(ids),False), revised_subset=table(sorted(revised)),compiled_subset=table(sorted(compiled)),
-                requests=result["stats"],status=Counter(r["status"] for r in ledger),
+                matched_cold_cost=cold,requests=result["stats"],status=Counter(r["status"] for r in ledger),
                 reported_tokens=sum((r.get("usage") or {}).get("total_tokens",0) or 0 for r in ledger),
                 unknown_usage=sum((r.get("usage") or {}).get("total_tokens") is None for r in ledger))
 

@@ -16,7 +16,7 @@ def digest(obj):
     return hashlib.sha256(json.dumps(obj,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()).hexdigest()
 
 
-def study(repo):
+def matched_rows(repo):
     root = repo/"runs"/HERE.parent.name
     reports = repo/"reports"/HERE.parent.name
     original = read(root/"selectivity_withdrawal_v1/private/SETTLED.json")["rows"]
@@ -69,14 +69,19 @@ def study(repo):
         for m, ks in costs.items():
             usage = [next(iter(receipts[uid,k])) for k in ks]
             vals[m] = dict(zip((*grade["FIELDS"],"joint"),scores[m])) | dict(zip(FIELDS,map(sum,zip(*usage)))) | {"calls":len(ks)}
-        rows.append((uid in compiled,vals))
+        rows.append((uid,uid in compiled,vals))
+    assert len(rows) + sum(exclusions.values()) == len(roster)
+    return rows, exclusions
+
+
+def study(repo):
+    rows, exclusions = matched_rows(repo)
     def totals(selected):
         return {m:{k:sum(r[m][k] for r in selected) for k in selected[0][m]}
                 for m in selected[0]} if selected else {}
     result = {name:dict(count=len(part),totals=totals(part)) for name,part in
-            (("common",[v for _,v in rows]),("compiled",[v for c,v in rows if c]),("fallback",[v for c,v in rows if not c]))}
+            (("common",[v for _,_,v in rows]),("compiled",[v for _,c,v in rows if c]),("fallback",[v for _,c,v in rows if not c]))}
     result["excluded_patterns"] = exclusions
-    assert len(rows) + sum(exclusions.values()) == len(roster)
     return result
 
 
