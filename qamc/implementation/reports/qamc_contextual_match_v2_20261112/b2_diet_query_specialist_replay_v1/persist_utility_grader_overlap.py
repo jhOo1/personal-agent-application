@@ -38,7 +38,7 @@ def analyze():
         by_wire[sha(w)]=(w,u)
     assert len(by_uid)==len(by_wire)==10
     found=defaultdict(set)
-    banks=["persist_breadth_live_competition_v1","persist_fixed_answer_judge_v1",
+    banks=["external_gpt41_candidate_v1","persist_breadth_live_competition_v1","persist_fixed_answer_judge_v1",
            "persist_repeated_judge_sensitivity_v1","persist_release_three_judge_v1",
            "persist_selected_crossjudge_fr3_v1","persist_utility_fresh_deployment_v1",
            "persist_utility_resolution_v1","persist_exposure_fr3_v1","persist_memgate_utility_replication_v1",
@@ -64,7 +64,8 @@ def analyze():
         upper+=int(any(v==3 for v in possible))-int(g==3)
     return dict(roots=10,qwen_qamc_vs_memgate={f"{q}/{m}":n for (q,m),n in counts.items()},
                 memgate_same_answer_qwen_vs_gpt={f"{m}/{g}":n for (m,g),n in transition.items()},
-                gpt_qamc_exact_roots=len(found),gpt_qamc_conflicting_roots=sum(len(v)>1 for v in found.values()),
+                gpt_qamc_exact_roots=len(found),
+                gpt_exact_pairs=dict(Counter(f"{next(iter(v))}/{by_uid[u][2]}" for u,v in found.items() if len(v)==1)),gpt_qamc_conflicting_roots=sum(len(v)>1 for v in found.values()),
                 gpt_strict_pass_difference_bounds=[lower,upper],searched_development_databases=databases)
 
 

@@ -2829,6 +2829,11 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
             fields.append("/".join(str(current[track].get(f"{arm}_{status}", 0)) for status in ("pass", "fail", "unknown")))
         require(paper.count(" & ".join(fields)), 1, "current full-deployment comparison")
         require(current["beneficial_memory_usage_partial_credit@1"][arm+"_pass"], 10, "partial implementation")
+    overlap = json.loads((root / "b2_diet_query_specialist_replay_v1/PERSIST_UTILITY_GRADER_OVERLAP.json").read_bytes())
+    require(overlap["gpt_exact_pairs"], {"3/3": 3, "3/2": 1}, "same-answer GPT utility pairs")
+    lo, hi = overlap["gpt_strict_pass_difference_bounds"]
+    require(f"paired difference of $[{lo},{hi:+d}]$" in paper,
+            True, "all-assignment GPT utility bounds")
     ma = json.loads((root / "b2_full_release_memadapter_v1/PREFERENCE_BOUNDS.json").read_bytes())
     det, fig = (ma["tracks"][k] for k in ("DetailedJudge", "Figure14Judge"))
     def interval(track):
