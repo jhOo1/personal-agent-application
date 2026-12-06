@@ -23,6 +23,16 @@ def check_selectivity_withdrawal(root, paper):
         f"from {full[4]} to {withdrawn[4]} of {5*n}",
         f"{cost['WITHDRAW_with_selector']:,} tokens including preparation, versus {cost['FULL_writer']:,}",
     ]
+    cross = json.loads((root / "selectivity_withdrawal_judge_cross_v1/RESULTS.json").read_bytes())
+    matched = cross["shared"]["gpt41"]
+    left, right = (matched["totals"][m] for m in ("FULL", "WITHDRAW"))
+    checks += [
+        f'GPT-4.1 joint passes rose from {left["joint"]} to {right["joint"]}',
+        f'{left["aar_numerator"]} versus {right["aar_numerator"]} of {left["aar_denominator"]} applicable preferences',
+        f'{left["mr_numerator"]} versus {right["mr_numerator"]} misuses in {left["mr_denominator"]} positions',
+        f'both conditions {left["task_completeness"]}/{5*matched["common"]} completeness',
+    ]
+    require(left["task_completeness"], right["task_completeness"], "equal GPT-4.1 completeness")
     require(pairs["10"], 1, "one lost letter")
     for fragment in checks:
         require(paper.count(fragment), 1, "matched Selectivity withdrawal")
