@@ -10,6 +10,8 @@ def read(p):
 
 
 def run(root, dispatch):
+    import sys
+    sys.path[:] = [p for p in sys.path if Path(p).resolve() != Path(__file__).resolve().parent]
     from wide_inventory import CORE, CROSS, RANK
     from qamc.common import sha
     from qamc.transport_helpers import read_reference
