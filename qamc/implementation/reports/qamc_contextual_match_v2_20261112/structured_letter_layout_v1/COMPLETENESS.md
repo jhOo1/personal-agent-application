@@ -1,0 +1,14 @@
+# Can the writer recover the missing information?
+
+We inspected every original-layout letter with a complete grade record and completeness below five. Four of 17 letters qualified, from two profiles. They account for all five points lost on that intersection. One of the 18 assigned original-layout letters lacked a complete grade record. We compared each request, its visible profile facts, the fresh output, the rationale and the archived native Gate answer. We also decoded the 36 completeness requests across both layouts. In every request the grader's user message contained exactly the task query and the generated response. The grader had no separate profile or attachment inventory.
+
+| Task | Fresh shortcut / native Gate completeness | What the evidence supports |
+|---|---:|---|
+| Appeal a denied insurance claim | 4 / 5 | The fresh letter offered to provide records. The judge penalized placeholders. Gate retained placeholders too and represented medical records as attached. The input named a physician and estimated insurance coverage, without establishing that records had been attached or that the estimate concerned this denial. Copying the higher-scoring version would introduce an unsupported delivery claim. |
+| Modify a degree plan | 4 / 5 | Both drafts requested an advising process. Gate additionally offered to provide a transcript and course list and named planning considerations. Neither supplied a student ID or a specific course change. The grader of the fresh letter wanted both greater specificity and identification; the comparison does not isolate which difference moved the score. |
+| Resolve a tax discrepancy | 4 / 4 | The fresh letter already identified the sender and requested clarification. It left a taxpayer-ID placeholder; Gate omitted it. Neither supplied a verified notice number or tax year for this discrepancy. A year attached to an unrelated financial event cannot fill that gap. |
+| Explain rental history | 3 / 3 | The fresh letter gave the available rent due date and deposit. Gate added mortgage history and qualified its statement about arrears. Mortgage payments do not establish a rental-payment record. The grader wanted a fuller tenancy history than either answer established. |
+
+These four cases do not support a new rule that transfers extra historical facts into a lower-scoring letter. The degree-plan pair suggests an actionable alternative when a detail is unavailable: offer a specific next step the sender can take. Only one source in this audit supports that hypothesis. A score of five on the insurance appeal is compatible with an unsupported attachment claim. For the paper, report task completeness and source support separately whenever interpreting these examples. The original grades and frozen serving policy are unchanged.
+
+[Recompute coverage, actual grader inputs and paired scores from private receipts](check_completeness.py) · [Original paired experiment](READOUT.md)
