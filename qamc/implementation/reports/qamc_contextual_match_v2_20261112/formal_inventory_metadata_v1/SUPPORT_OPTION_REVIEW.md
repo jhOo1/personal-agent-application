@@ -5,3 +5,9 @@ Use every primary supporting-side Astra review where the frozen answer failed an
 On 26 original positions, anchor / task-only / history-informed Match is 25 / 23 / 22 on Detailed and 26 / 26 / 22 on Figure 14. In the French course, both supplementary writers supplied partner conversation practice; only the history-informed option explicitly framed it as role-play. The colleague dinner received a reservation suggestion in both conditions. In the birthday task the history-informed option changed the dessert table to feature low-sugar food. Action usability of these actual edits still needs a comparison under the matched reviewer.
 
 [Reconstruct the eight edits](support_option_recoveries.py) · [Grade sums](SUPPORT_OPTION_RECOVERIES.json) · [Review protocol](support_option_review.py)
+
+## Outcome
+
+All twelve isolated API calls returned the requested GPT-6.2-Astra model and a valid judgment with an exact excerpt. Usage was unavailable for all twelve. No writer calls or retries. The four unchanged texts failed again. The task-only additions passed on one of four, and history-informed additions passed on the same one of four. In the French course both answers turned the course list into partner practice. Both amended texts also matched 6/6 on each archived Qwen template. The extra historical input to the proposal was unnecessary for this observed recovery; the starting draft was held fixed.
+
+The three other tasks failed in all conditions. On the Xi'an outing, an alternative indoor activity still left a city-center itinerary for a near-city excursion. On the dinner, booking a table did not change the restaurant options. On the birthday menu, the dessert-table addition left the default fried-food menu intact. These are action-review reasons rather than verified travel or dietary facts. Four sources selected by their original failure do not estimate the population success rate. Retain the frozen system. [Counts](SUPPORT_OPTION_ACTION.json)
