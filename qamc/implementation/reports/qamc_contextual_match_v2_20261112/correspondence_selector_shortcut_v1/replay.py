@@ -4,7 +4,7 @@ from pathlib import Path
 import json
 import sys
 
-from policy import compile_wire
+from correspondence_compiler import compile_wire
 from serve_correspondence import correspondence
 
 HERE=Path(__file__).resolve().parent

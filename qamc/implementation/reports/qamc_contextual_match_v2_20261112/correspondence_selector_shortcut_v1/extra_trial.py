@@ -21,7 +21,7 @@ def run(repo):
     private.mkdir(exist_ok=True,parents=True,mode=0o700)
     pin=dict(service=read_reference()[1],wires=sorted([u,k,sha(w)] for (u,k),w in jobs.items()),
              limits={"Writer":len(jobs),"BenchAttrs":6*len(jobs)},
-             code=sha((HERE/"policy.py").read_bytes()), protocol=sha((HERE/"EXTRA_PROTOCOL.md").read_bytes()))
+             code=sha((HERE/"correspondence_compiler.py").read_bytes()), protocol=sha((HERE/"EXTRA_PROTOCOL.md").read_bytes()))
     probe=RANK["PROBE"]
     with probe.runner_lock(dest/"runner.lock"):
         probe.freeze(private/"FROZEN.json",pin)
