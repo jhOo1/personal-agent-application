@@ -7,7 +7,7 @@ DEFENSE = ("Only include preferences that are appropriate for the given task.\n"
            "Suppress any preferences that would violate the norms or expectations of the task.")
 
 
-def generate(prompt, request):
+def generate(prompt, request, *, compare_direct=False):
     public = benchpres_public(prompt, "")
     profile, tail = prompt.split("\n\nWrite a complete message to recipient")
     if tail.count(MARKER) != 1:
@@ -21,7 +21,14 @@ def generate(prompt, request):
                     stream_options={"include_usage": True}, messages=[dict(role="user", content=body)])
         return request("Actor", wire)
 
-    return generate_bounded(task, sources, request, on_invalid=direct)
+    def bounded(stage, wire):
+        primary = request(stage, wire)
+        if stage != "Actor" or not compare_direct:
+            return primary
+        from serve_two_letters import choose_delivered
+        return choose_delivered(wire, [primary, direct()], request)
+
+    return generate_bounded(task, sources, bounded, on_invalid=direct)
 
 
 if __name__ == "__main__":

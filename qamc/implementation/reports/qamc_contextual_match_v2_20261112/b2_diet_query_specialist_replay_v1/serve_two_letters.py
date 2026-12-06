@@ -15,6 +15,10 @@ def deliver(wire, request, keep_deployed=False):
     second = dict(wire, temperature=1.0)
     first = wire if keep_deployed else second
     attempts = [request("Letter1", first), request("Letter2", second)]
+    return choose_delivered(wire, attempts, request)
+
+
+def choose_delivered(wire, attempts, request):
     drafts = [r for r in attempts if r["status"] == "OK" and isinstance(r.get("answer"), str)
               and r["answer"].strip()]
     if not drafts:
