@@ -1,0 +1,5 @@
+# Can an observable exception marker identify risky fallbacks?
+
+The Zhangjiajie example suggested that an optional recommendation beginning with an explicit insistence marker could reopen a previously excluded choice. A narrow candidate removes a standalone sentence after completed prose on the same line when the admitted packet contains a predicted C and the sentence opens with a conditional insistence marker. This mechanically leaves the surrounding itinerary intact. The trigger can also describe a legitimate option. Inspect every triggered answer, separating the known source group and other groups. Do not extend the vocabulary after reading the outputs.
+
+Test archived development writer draws on the 58-source-task roster and on the three recent 25-group program comparisons. Keep each writer and arm's denominators separate. Do not count repeated draws on the same source as independent opportunities. Treat this as applicability and collateral-damage screening before any new grading or deployment.
