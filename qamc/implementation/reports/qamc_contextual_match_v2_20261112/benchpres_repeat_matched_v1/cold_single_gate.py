@@ -7,7 +7,7 @@ from ordinary_selection_capacity import passed
 from recipient_select import FORMAT, MODEL, PROMPTS, inventory, prepare_cases, run, sha, valid
 
 
-def summarize(profile_rows=False):
+def summarize(profile_rows=False, two_call_costs=None):
     draws, _ = inventory()
     gate = prepare_cases(draws, run.GATE)
     external = prepare_cases(draws, run.PAPER)
@@ -68,6 +68,8 @@ def summarize(profile_rows=False):
             t["guarded_external_total"] += b if needs_choice else b - receipt["usage"]["total_tokens"]
             if scope == "cold_cost_matched":
                 prep, = upstream[u]
+                if two_call_costs is not None:
+                    two_call_costs[u] = (a + prep, sum(cost[u,run.PAPER,k] for k in (0,1)))
                 t["gate_prep"] += prep
                 t["gate_total"] += a + prep
                 t["gate_cheaper_tasks"] += a+prep < b
