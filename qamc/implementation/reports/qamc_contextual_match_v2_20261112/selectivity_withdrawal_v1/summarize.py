@@ -41,16 +41,19 @@ def summarize(repo):
         totals = {m:[sum(cells[u,m][k] for u in paired) for k in range(6)] for m in methods}
         return dict(assigned=len(ids), common=len(paired), totals=totals)
     methods = ("FULL","WITHDRAW")
+    transitions = Counter()
     bounds = [0,0]
     for u in profiles:
         a,b = (cells[u,m] for m in methods)
+        if a is not None and b is not None:
+            transitions[f"{a[-1]}{b[-1]}"] += 1
         bounds[0] += (b[-1] if b else 0) - (a[-1] if a else 1)
         bounds[1] += (b[-1] if b else 1) - (a[-1] if a else 0)
     receipts = [read(p) for p in dest.glob("*/visible/*/record.json")]
     return dict(fields=[*FIELDS,"joint"], primary=table(profiles,methods),
                 four_methods=table(profiles,(*methods,"PAPER_SELECTIVITY","GEPA_SELECTED_BOUNDS")),
                 profiles=[table([u for u,g in profiles.items() if g==group],methods) for group in sorted(set(profiles.values()))],
-                joint_delta_bounds=bounds, dispatch=Counter(r["status"] for r in receipts),
+                joint_transitions=dict(sorted(transitions.items())), joint_delta_bounds=bounds, dispatch=Counter(r["status"] for r in receipts),
                 tokens=sum((r.get("usage") or {}).get("total_tokens",0) for r in receipts),
                 unknown_usage=sum(not r.get("usage") for r in receipts))
 

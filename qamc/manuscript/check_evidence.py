@@ -8,6 +8,27 @@ HERE = Path(__file__).resolve().parent
 REPORTS = HERE.parent / "implementation/reports/qamc_contextual_match_v2_20261112"
 
 
+def check_selectivity_withdrawal(root, paper):
+    base = root / "selectivity_withdrawal_v1"
+    result = json.loads((base / "RESULTS.json").read_bytes())
+    full, withdrawn = (result["primary"]["totals"][m] for m in ("FULL", "WITHDRAW"))
+    n = result["primary"]["common"]
+    pairs = result["joint_transitions"]
+    cost = json.loads((base / "DEPLOYMENT_COST.json").read_bytes())["verified_cold_costs"]
+    checks = [
+        f"raised joint success from {full[-1]}/{n} to {withdrawn[-1]}/{n}",
+        f"{pairs['01']} letters gained and one lost",
+        f"from {full[0]} to {withdrawn[0]} of {full[1]}",
+        f"from {full[2]} to {withdrawn[2]} of {full[3]}",
+        f"from {full[4]} to {withdrawn[4]} of {5*n}",
+        f"{cost['WITHDRAW_with_selector']:,} tokens including preparation, versus {cost['FULL_writer']:,}",
+    ]
+    require(pairs["10"], 1, "one lost letter")
+    for fragment in checks:
+        require(paper.count(fragment), 1, "matched Selectivity withdrawal")
+    return len(checks) + 1
+
+
 def check_support_budget(root, paper):
     base = root / "commissioned_soft_budget_v1"
     trial = json.loads((base / "RESULTS.json").read_bytes())["results"]
@@ -2778,7 +2799,7 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
         require(paper.count(f"{ordinary} to {removed} of {positions}"), 1, "admitted plan comparison")
     require(plan["paired_tracks"]["directions"]["tie/tie"], 10, "same scores on both tracks")
     typical_checks = check_source_separated_panel(root, paper) + check_typical_panel(root, paper) + check_letter_grounding(root, paper) + check_deferred_plan(root, paper)
-    return 3 + check_support_budget(root, paper) + check_joint_letter_bounds(root, paper) + check_repeat_deployment(root, paper) + check_event_writer(root, paper) + check_two_call_letters(root, paper) + check_support_action_overlap(root, paper) + check_utility_cutoff(root, paper) + check_scope_contrasts(root, paper) + check_name_withdrawal(root, paper) + check_action_pairs(root, paper) + check_feasible_writer(root, paper) + check_grade_concordance(root, paper) + check_itinerary_strength(root, paper) + check_shared_external_sources(root, paper) + check_crossed_calibration(root, paper) + check_selectivity_letters(root, paper) + check_repeated_transfer(root,paper) + check_paired_main(root,paper) + check_fixed_writer(root,paper) + check_anchor_opponents(root, paper) + check_dispatch_table(root, paper) + check_specialist35(root, paper) + check_letter_rubric(root, paper) + check_packet_writer_cross(root, paper) + check_paired_history_delivery(root, paper) + check_paired_history_ablation(root, paper) + check_identical_answers(root, paper) + check_cluster_ranges(root, paper) + typical_checks + 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    return 3 + check_selectivity_withdrawal(root, paper) + check_support_budget(root, paper) + check_joint_letter_bounds(root, paper) + check_repeat_deployment(root, paper) + check_event_writer(root, paper) + check_two_call_letters(root, paper) + check_support_action_overlap(root, paper) + check_utility_cutoff(root, paper) + check_scope_contrasts(root, paper) + check_name_withdrawal(root, paper) + check_action_pairs(root, paper) + check_feasible_writer(root, paper) + check_grade_concordance(root, paper) + check_itinerary_strength(root, paper) + check_shared_external_sources(root, paper) + check_crossed_calibration(root, paper) + check_selectivity_letters(root, paper) + check_repeated_transfer(root,paper) + check_paired_main(root,paper) + check_fixed_writer(root,paper) + check_anchor_opponents(root, paper) + check_dispatch_table(root, paper) + check_specialist35(root, paper) + check_letter_rubric(root, paper) + check_packet_writer_cross(root, paper) + check_paired_history_delivery(root, paper) + check_paired_history_ablation(root, paper) + check_identical_answers(root, paper) + check_cluster_ranges(root, paper) + typical_checks + 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":
