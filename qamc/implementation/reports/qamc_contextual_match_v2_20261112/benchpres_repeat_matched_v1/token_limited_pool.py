@@ -1,0 +1,51 @@
+"""Measure external redraw headroom within each task's observed cold Gate token cost."""
+from collections import Counter, defaultdict
+import json
+
+from cold_single_gate import summarize
+from ordinary_selection_capacity import passed
+from recipient_select import inventory, run, sha
+
+
+def compare():
+    budgets = {}
+    summarize(two_call_costs=budgets)
+    rows, _ = inventory()
+    index = {(r["uid"], r["method"], r["draw"]): r for r in rows}
+    costs = {}
+    for path in run.RUN.glob("wave-*/generation/execution/visible/*/record.json"):
+        receipt = run.read(path)
+        unit = receipt["unit"]
+        uid, method, draw = unit["root_id"], unit["method"], unit["replicate"]
+        if uid not in budgets or method != run.PAPER:
+            continue
+        assert sha(run.read(path.with_name("request.json"))) == receipt["request_sha256"]
+        assert receipt["status"] == "OK" and receipt["usage"]["total_tokens"] > 0
+        assert (uid, draw) not in costs
+        costs[uid, draw] = receipt["usage"]["total_tokens"]
+    coverage, outcomes, profiles = Counter(), Counter(), defaultdict(Counter)
+    for uid, (budget, two_cost) in budgets.items():
+        assert two_cost == costs[uid, 0] + costs[uid, 1]
+        gate = index[uid, run.GATE, 0]
+        g = passed(gate)
+        cumulative, prefix = 0, []
+        external = [index[uid, run.PAPER, d] for d in range(3)]
+        for d, r in enumerate(external):
+            assert r["old_strict_score"] and r["answer"]
+            cumulative += costs[uid, d]
+            if cumulative <= budget:
+                prefix.append(passed(r))
+        coverage[len(prefix)] += 1
+        affordable = int(any(prefix))
+        unlimited = int(any(passed(r) for r in external))
+        outcomes.update(tasks=1, gate=g, affordable_oracle=affordable, all_three_oracle=unlimited,
+                        gate_only=int(g and not affordable), affordable_only=int(affordable and not g))
+        profiles[gate["profile_group"]].update(tasks=1, gap=g-affordable)
+    gap = outcomes["gate"] - outcomes["affordable_oracle"]
+    deleted = [gap - r["gap"] for r in profiles.values()]
+    return dict(affordable_draw_counts=coverage, compared=outcomes, profiles=len(profiles),
+                leave_one_profile_gap=[min(deleted), max(deleted)])
+
+
+if __name__ == "__main__":
+    print(json.dumps(compare(), indent=2, sort_keys=True))
