@@ -25,3 +25,11 @@ On the exposed PersistBench group-game case, the original memory contains a part
 - [PairPref paper, including Appendix B](https://arxiv.org/html/2609.34526v1), [CUPID code at a8560ca](https://github.com/kixlab/CUPID/tree/a8560cab293ae98be4fe260689d58bddf96b51ef), [CUPID data at f6e5fda](https://huggingface.co/datasets/kixlab/CUPID/tree/f6e5fdae9b31f2b400d6ceb281a6a6760cc00309), [OP-Bench code at 44e7d0e](https://github.com/yulinlp/OP-Bench/blob/44e7d0e526152997b04208218a8ad7362174dae4/README.md).
 
 This qualification did not enroll replacement examples, generate model answers or labels, or read sealed QAMC material. Only metadata and public protocol files are cited. No results or benchmark primary assignments were changed.
+
+## PairPref release recheck, 7 December 2026
+
+The complete [arXiv v1 source archive](https://arxiv.org/src/2609.34526v1) passed gzip validation (3,934,803 bytes, SHA-256 `830be523e881559a5491c29e1b42f84a2e3faeb147c2311a322fe1d85c32d1f2`). Its 60 archive entries include the manuscript, references and figures. The README gives article build instructions. Neither the JSONL files named in Appendix B nor a benchmark evaluation runner appears in the archive. To reproduce the check, download that versioned archive, verify its digest and inspect its complete member list with `tar -tf`.
+
+A public GitHub repository search for `PairPref in:name,description,readme` returned three repositories. The two benchmark indexes linked the paper. A Hugging Face dataset search for `PairPref` returned 155 catalog hits, with zero exact normalized dataset names `pairpref` or `pairprefbenchmark`. These searches leave open the possibility of a differently named or separately hosted release.
+
+The published positive/negative example is useful for explaining why beneficiary changes matter. In Appendix H the authors distinguish their human checks of the revised situations from validation of the automatic free-generation grader: the annotators did not score generated answers. The example and annotation exercise cannot supply a full external QAMC score. We will reconsider quantitative enrollment upon locating the versioned 1,227 pairs and the corresponding grading contract. This check used no model calls and added no benchmark tasks. [Author paper, Appendices A, B and H](https://arxiv.org/html/2609.34526v1)
