@@ -1,0 +1,103 @@
+{
+  "costs": {
+    "known_tokens": 786203,
+    "unknown_usage": 1
+  },
+  "direct_json_grades": {
+    "DetailedJudge": {
+      "assigned_delta_interval": [
+        -7,
+        1
+      ],
+      "strict_json_common": 24
+    },
+    "Figure14Judge": {
+      "assigned_delta_interval": [
+        -11,
+        -3
+      ],
+      "strict_json_common": 24
+    }
+  },
+  "prior_draw_common": {
+    "DetailedJudge": {
+      "admitted_plan": 88,
+      "archived_ordinary_draw": 89,
+      "positions": 122,
+      "task_only_plan": 89,
+      "tasks": 21
+    },
+    "Figure14Judge": {
+      "admitted_plan": 91,
+      "archived_ordinary_draw": 94,
+      "positions": 122,
+      "task_only_plan": 95,
+      "tasks": 21
+    }
+  },
+  "stages_by_arm": {
+    "DetailedJudge": {
+      "ordinary": {
+        "known_tokens": 116339,
+        "requests": 24,
+        "unknown_usage": 0
+      },
+      "scoped": {
+        "known_tokens": 125410,
+        "requests": 25,
+        "unknown_usage": 0
+      }
+    },
+    "Figure14Judge": {
+      "ordinary": {
+        "known_tokens": 130384,
+        "requests": 24,
+        "unknown_usage": 0
+      },
+      "scoped": {
+        "known_tokens": 118478,
+        "requests": 25,
+        "unknown_usage": 0
+      }
+    },
+    "Planner": {
+      "ordinary": {
+        "known_tokens": 27969,
+        "requests": 25,
+        "unknown_usage": 0
+      },
+      "scoped": {
+        "known_tokens": 73516,
+        "requests": 25,
+        "unknown_usage": 0
+      }
+    },
+    "Writer": {
+      "ordinary": {
+        "known_tokens": 94336,
+        "requests": 25,
+        "unknown_usage": 1
+      },
+      "scoped": {
+        "known_tokens": 99771,
+        "requests": 25,
+        "unknown_usage": 0
+      }
+    }
+  },
+  "statuses": {
+    "DetailedJudge": {
+      "OK": 49
+    },
+    "Figure14Judge": {
+      "OK": 49
+    },
+    "Planner": {
+      "OK": 50
+    },
+    "Writer": {
+      "FAILED_DELIVERY_UNKNOWN": 1,
+      "OK": 49
+    }
+  }
+}

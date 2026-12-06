@@ -1,4 +1,5 @@
 """Bind the already admitted evidence at planning time, with a task-only paired control."""
+from copy import deepcopy
 import json
 from pathlib import Path
 import sys
@@ -35,6 +36,15 @@ def apply(writer, receipt, compiler):
     packet["task_expert"] = plan
     message["content"] = json.dumps(packet, ensure_ascii=False)
     return status
+
+
+def generate(writer_template, exchange, compiler, *, expose=True):
+    """Replace the provisional plan; upstream passes an admitted writer template."""
+    writer = deepcopy(writer_template)
+    arm = "scoped" if expose else "ordinary"
+    receipt = exchange("Planner", request(writer, arm))
+    plan_status = apply(writer, receipt, compiler)
+    return {"plan_status": plan_status, "writer": exchange("Writer", writer)}
 
 
 if __name__ == "__main__":
