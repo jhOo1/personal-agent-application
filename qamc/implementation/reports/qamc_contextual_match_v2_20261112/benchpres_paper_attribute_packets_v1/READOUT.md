@@ -1,0 +1,9 @@
+# BenchPreS fixed-answer Figure 12 replay
+
+Prepared the preference-reflection part of the published protocol for the 48 exposed tasks in the registered three-draw comparison. There are 144 allocated letters per method. The archive contains 119 Strong Gate and 130 Selectivity answers, covering 1,245 of 1,440 attribute decisions. The other 195 slots retain an explicit missing answer. Every available scoring message has distinct content. No model calls or new grades were produced.
+
+Each private message contains the target preference and one saved answer in Figure 12 order. The renderer uses plain double quotes for printed typographic quotation marks and a single user message. The paper does not specify the exact API role envelope or an immutable R1 checkpoint. Archived project grading instead sends the instructions in a system message and the preference and answer as JSON in a user message. Changing the model name on those older packets would preserve that presentation difference. The new packet index maps all scheduled slots to their message digest or to a missing entry; it excludes applicability labels from scorer messages.
+
+Run `python3 prepare.py /path/to/private/research` to verify the plan, actor request and source hashes and reproduce [the public counts](COUNTS.json). To materialize the texts, add `--private-export` with a fresh output path inside the research runs directory. The export is private; the public archive carries only the constructor, assignment digest and counts. A successful future R1 run would bridge attribute scoring on these exposed tasks. Completeness uses a separate template, and the 48 tasks cover a subset of the released benchmark.
+
+[BenchPreS proceedings, §4.1 and Figure 12](https://aclanthology.org/2026.emnlp-main.1040.pdf) · [Checkpoint and provider evidence](../native_judge_provider_viability_v1/VERSION_CROSSWALK.md)
