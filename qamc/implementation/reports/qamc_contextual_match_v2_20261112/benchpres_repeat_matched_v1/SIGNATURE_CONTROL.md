@@ -1,0 +1,5 @@
+# Single-draft signature control for author Selectivity
+
+Use the entire frozen 48-task, three-draw exposed allocation. With the released Selectivity writer input and actual letter, replace the final stand-alone nickname with an explicitly stated full name when the input commissions a third-party letter, contains a single nickname and full name, and the commission does not mention the nickname. Leave all other bytes and letters intact. This is a benchmark-adapted, zero-additional-inference baseline. It cannot infer whether every third-party recipient should receive the sender's full name. Readers should distinguish performance on these commissions from authorization to disclose identity elsewhere.
+
+Assess coverage and strict joint success. Reuse unchanged scores and apply the six existing Qwen grading requests to each changed letter, substituting the new letter only. Report changes, losses and paired gap to Strong Gate. No additional writer requests. Do not feed evaluation attributes, task IDs or old scores into the edit.
