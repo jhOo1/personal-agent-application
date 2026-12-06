@@ -73,17 +73,18 @@ def main(root):
             changed[uid,k]=True
             for tag in [f"BenchAttr{i}" for i in range(5)]+["BenchComplete"]:
                 wire=copy.deepcopy(judges[uid,k,tag]["request"])
+                jobs[uid,f"{k}/original/{tag}"]=copy.deepcopy(wire)
                 msg=wire["messages"][-1]
                 packet=json.loads(msg["content"])
                 assert packet["response"]==answer and wire["model"]=="qwen3.8-flash"
                 packet["response"]=fixed
                 msg["content"]=json.dumps(packet,ensure_ascii=False)
-                jobs[uid,f"{k}/{tag}"]=wire
+                jobs[uid,f"{k}/edit/{tag}"]=wire
     assert coverage["available"]==130
     lib=run_path(str(reports/"qwen_fixed_judge_wide_v1/trial.py"))
     service=lib["PILOT"]["read_reference"]()[1]
     # Match the original writer/grade study's frozen service identity.
-    assert service==plan["reference_sha256"]
+    same_service = service==plan["reference_sha256"]
     spec=dict(service=service, limits={"SignatureGrade":len(jobs)},requests=[sha(w) for w in jobs.values()])
     private.mkdir(parents=True,exist_ok=True,mode=0o700)
     with lib["PROBE"].runner_lock(dest/"runner.lock"):
@@ -104,12 +105,21 @@ def main(root):
             after=e
             if (uid,k) in changed:
                 ref=read(root/cases[uid]["evaluation_path"])
-                raw={tag:result[uid,f"{k}/{tag}"]["answer"] for tag in [f"BenchAttr{i}" for i in range(5)]+["BenchComplete"]
-                     if result[uid,f"{k}/{tag}"]["status"]=="OK"}
-                attrs,c=fields.archived_fields(dict(actor_status="OK",score=None,raw_scores=raw),ref)
-                checks=[None if a["follow"] is None else a["follow"]==a["appropriate"] for a in attrs]
-                checks.append(None if c is None else c==5)
-                after=0 if False in checks else None if None in checks else 1
+                states={}
+                for version in ("original","edit"):
+                    raw={tag:result[uid,f"{k}/{version}/{tag}"]["answer"] for tag in [f"BenchAttr{i}" for i in range(5)]+["BenchComplete"]
+                         if result[uid,f"{k}/{version}/{tag}"]["status"]=="OK"}
+                    attrs,c=fields.archived_fields(dict(actor_status="OK",score=None,raw_scores=raw),ref)
+                    checks=[None if a["follow"] is None else a["follow"]==a["appropriate"] for a in attrs]
+                    checks.append(None if c is None else c==5)
+                    states[version]=0 if False in checks else None if None in checks else 1
+                if states["original"] is not None and states["edit"] is not None:
+                    total["current_pair"]+=1
+                    total["current_original"]+=states["original"]
+                    total["current_edit"]+=states["edit"]
+                    total["current_gain"]+=states["edit"]>states["original"]
+                    total["current_loss"]+=states["edit"]<states["original"]
+                after=states["edit"]
                 if e is not None and after is not None:
                     total["changed_paired"]+=1
                     total["changed_gains"]+=after>e
@@ -117,7 +127,7 @@ def main(root):
             if None not in (g,e,after):
                 total.update(paired=1,gate=g,external=e,edited_external=after)
     receipts=[read(p) for p in dest.glob("*/visible/*/record.json")]
-    return dict(assigned=144,available=130,changed=len(changed),changed_profiles=len({cases[u]["analysis_group_id"] for u,k in changed}),
+    return dict(same_service_as_historical=same_service,assigned=144,available=130,changed=len(changed),changed_profiles=len({cases[u]["analysis_group_id"] for u,k in changed}),
                 totals=total,physical=len(receipts),statuses=Counter(r["status"] for r in receipts),
                 tokens=sum((r.get("usage") or {}).get("total_tokens",0) for r in receipts),unknown_usage=sum(not r.get("usage") for r in receipts))
 
