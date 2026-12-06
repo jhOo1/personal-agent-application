@@ -11,9 +11,10 @@ PROMPT = ("Choose the best complete letter to send for the supplied writing task
           "verbatim excerpt from the chosen letter.")
 
 
-def deliver(wire, request):
-    draft_wire = dict(wire, temperature=1.0)
-    attempts = [request(stage, draft_wire) for stage in ("Letter1", "Letter2")]
+def deliver(wire, request, keep_deployed=False):
+    second = dict(wire, temperature=1.0)
+    first = wire if keep_deployed else second
+    attempts = [request("Letter1", first), request("Letter2", second)]
     drafts = [r for r in attempts if r["status"] == "OK" and isinstance(r.get("answer"), str)
               and r["answer"].strip()]
     if not drafts:
@@ -37,16 +38,20 @@ def deliver(wire, request):
     return drafts[0]
 
 
-def generate(task, sources, request):
+def generate(task, sources, request, keep_deployed=False):
     if not correspondence(task["query"]):
         return protected(task, sources, request)
 
     def dispatch(stage, wire):
-        return deliver(wire, request) if stage == "Actor" else request(stage, wire)
+        return deliver(wire, request, keep_deployed) if stage == "Actor" else request(stage, wire)
 
     return generate_bounded(task, sources, dispatch)
 
 
 if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--keep-deployed", action="store_true")
+    args = parser.parse_args()
     data = read_message()
-    send({"result": generate(data["task"], data["sources"], exchange)})
+    send({"result": generate(data["task"], data["sources"], exchange, args.keep_deployed)})
