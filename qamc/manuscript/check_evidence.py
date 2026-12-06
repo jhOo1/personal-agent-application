@@ -33,6 +33,15 @@ def check_selectivity_withdrawal(root, paper):
         f'both conditions {left["task_completeness"]}/{5*matched["common"]} completeness',
     ]
     require(left["task_completeness"], right["task_completeness"], "equal GPT-4.1 completeness")
+    name_control = root / "selectivity_name_only_control_v1"
+    name_scores = json.loads((name_control / "RESULTS.json").read_bytes())
+    name_cost = json.loads((name_control / "EXPOSURE_COST.json").read_bytes())["cold"]
+    nrow = name_scores["totals"]["NAME_ONLY"]
+    checks += [
+        f'joint passes reached {nrow["joint"]}/{name_scores["common"]}',
+        f'{nrow["task_completeness"]}/{5*name_scores["common"]} completeness',
+        f'the one-line control used {name_cost["NAME_ONLY_tokens"]:,} tokens',
+    ]
     require(pairs["10"], 1, "one lost letter")
     for fragment in checks:
         require(paper.count(fragment), 1, "matched Selectivity withdrawal")

@@ -266,6 +266,8 @@ def verify():
     letters = REPORTS / "letter_selector_writer_fourth_v1"
     run_path(str(letters / "verify_letters.py"))["verify"](json.loads((letters / "RESULTS.json").read_bytes()))
     print("Verified paired selector and writer substitutions on development letters", flush=True)
+    count = run_path(str(REPORTS / "selectivity_name_only_control_v1/verify_public.py"))["verify"]()
+    print("Correspondence intervention, assigned / dual-judge / three-policy letters:", *count)
     verify_anchor = run_path(str(ROOT / "verify_anchor.py"))["verify"]
     verify_anchor(REPORTS / "b2_diet_query_specialist_replay_v1")
     anchor = REPORTS / "b2_diet_query_specialist_replay_v1"
