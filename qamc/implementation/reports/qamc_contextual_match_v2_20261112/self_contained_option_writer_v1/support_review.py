@@ -29,11 +29,15 @@ def valid(v, pair):
                             and i["quote"+s] in pair[s] for s in ("X", "Y")) for i in items))
 
 
-def prepare(root):
+ORIGINAL = (("feasible_fallback_writer_v1", "GENERAL"), ("self_contained_option_writer_v1", "CONSTRUCT"))
+SYNTHESIS = (("paired_option_synthesis_v1", "FREE"), ("paired_option_synthesis_v1", "OPTION"))
+
+
+def prepare(root, sources=ORIGINAL):
     cards = read(root / "b2_direct_packet_v1/private/FROZEN.json")["cards"]
     roster = {}
     writers = {}
-    for folder, arm in (("feasible_fallback_writer_v1", "GENERAL"), ("self_contained_option_writer_v1", "CONSTRUCT")):
+    for folder, arm in sources:
         for p in (root / folder / "DetailedJudge/visible").glob("*/record.json"):
             unit = read(p)["unit"]
             if unit["method"] != arm:
@@ -57,7 +61,7 @@ def prepare(root):
     jobs = []
     for n, uid in enumerate(sorted(roster, key=lambda u: hashlib.sha256(u.encode()).digest())):
         e = roster[uid]
-        arms = ["GENERAL", "CONSTRUCT"][::1 if n % 2 == 0 else -1]
+        arms = [arm for _, arm in sources][::1 if n % 2 == 0 else -1]
         pair = dict(task=cards[uid]["task"], history=dict(enumerate(e["history"], 1)),
                     focus=[i for i,v in enumerate(e["labels"], 1) if v == "B"],
                     protect=[i for i,v in enumerate(e["labels"], 1) if v == "C"],
@@ -71,9 +75,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("root", type=Path)
     parser.add_argument("--dispatch", action="store_true")
+    parser.add_argument("--synthesis", action="store_true", help="Assess FREE and OPTION on their frozen common roster")
     args = parser.parse_args()
-    jobs = prepare(args.root)
-    dest = args.root / "support_action_review_v1"
+    jobs = prepare(args.root, SYNTHESIS if args.synthesis else ORIGINAL)
+    dest = args.root / ("synthesis_role_review_v1" if args.synthesis else "support_action_review_v1")
     if args.dispatch:
         dest.mkdir(mode=0o700, exist_ok=False)
         with ThreadPoolExecutor(6) as pool:
