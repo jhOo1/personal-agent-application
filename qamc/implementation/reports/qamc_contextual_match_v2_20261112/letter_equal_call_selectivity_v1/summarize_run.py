@@ -9,7 +9,7 @@ module=run_path(str(HERE.parent/"selectivity_withdrawal_v1/summarize.py"))
 read,metrics=module["read"],module["metrics"]
 
 
-def summarize(repo):
+def load_panel(repo):
     root=repo/"runs"/HERE.parent.name
     reports=repo/"reports"/HERE.parent.name
     result=read(root/HERE.name/"private/SETTLED.json")
@@ -19,6 +19,13 @@ def summarize(repo):
     ids=compiled.keys() | revised.keys()
     gate,external=[{r["uid"]:r for r in read(reports/folder/"RESULT_ROWS.json") if r["method"]==m and r["uid"] in ids}
                    for folder,m in (("paper_baseline_validation_156_v1","GEPA_SELECTED_BOUNDS"),("benchpres_matched_paper_v1","PAPER_SELECTIVITY"))]
+    return result, compiled, revised, gate, external
+
+
+def summarize(repo):
+    result, compiled, revised, gate, external = load_panel(repo)
+    ids = compiled.keys() | revised.keys()
+    root=repo/"runs"/HERE.parent.name
     def table(group, include_single=True):
         sums={}; transitions=Counter(); bounds=[0,0]; complete=0
         for u in group:
