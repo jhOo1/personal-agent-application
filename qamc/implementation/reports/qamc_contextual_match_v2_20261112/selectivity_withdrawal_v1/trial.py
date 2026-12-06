@@ -24,14 +24,15 @@ def run(repo):
     cards = {u:c for u,c in panel["cards"].items() if c["domain"]=="BenchPreS"}
     gates = {r["uid"]:r for r in read(base/"paper_baseline_validation_156_v1/RESULT_ROWS.json")
              if r["method"]=="GEPA_SELECTED_BOUNDS" and r["uid"] in cards}
-    jobs, history = {}, {}
+    jobs, history, original_services = {}, {}, set()
     for path in sorted((root/"benchpres_matched_paper_v1/generation").rglob("record.json")):
         rec = read(path)
         uid = rec["unit"]["root_id"]
         if uid not in cards or rec["unit"]["method"] != "PAPER_SELECTIVITY":
             continue
         w = read(path.with_name("request.json"))
-        assert sha(w)==rec["request_sha256"] and rec["reference_config_sha256"]==service
+        assert sha(w)==rec["request_sha256"]
+        original_services.add(rec["reference_config_sha256"])
         msg, = w["messages"]
         assert msg["role"]=="user" and w["model"]=="qwen3.8-flash"
         sources = cards[uid]["sources"]
@@ -42,7 +43,8 @@ def run(repo):
         assert removed and len(removed)==len(ids)
         assert all(sum(line.rstrip("\r\n")==v for line in lines)==1 for v in removed)
         revised = "".join(line for line in lines if line.rstrip("\r\n") not in removed)
-        assert revised.endswith(cards[uid]["task"]["query"]) or cards[uid]["task"]["query"] in revised
+        footer = msg["content"].rsplit("\n\n",1)[1]
+        assert footer.strip() and revised.endswith("\n\n"+footer)
         for arm,wire in (("FULL",w),("WITHDRAW",dict(w,messages=[dict(msg,content=revised)]))):
             assert (uid,arm) not in jobs
             jobs[uid,arm]=wire
@@ -51,7 +53,8 @@ def run(repo):
     dest=root/HERE.name
     private=dest/"private"
     private.mkdir(parents=True,exist_ok=True,mode=0o700)
-    pin=dict(service=service, requests=sorted([u,a,sha(w)] for (u,a),w in jobs.items()),
+    assert len(original_services)==1
+    pin=dict(service=service, original_service=next(iter(original_services)), requests=sorted([u,a,sha(w)] for (u,a),w in jobs.items()),
              limits=dict(Writer=len(jobs),BenchAttrs=len(jobs)*6))
     probe=RANK["PROBE"]
     with probe.runner_lock(dest/"runner.lock"):
