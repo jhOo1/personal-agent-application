@@ -1,5 +1,6 @@
 """Complete only the previously unassigned repeat slots on the correspondence path."""
 from copy import deepcopy
+from functools import lru_cache
 from qamc.contextual_match.usage_observability import UsageObservableSampler
 from qamc.transport_helpers import read_reference
 from proposals.qamc_protocol_alignment.sampling import sampling_key, RetainedSamplingAttempt
@@ -35,10 +36,16 @@ def fetch(uid, draw, stage, wire, service, live):
     return dict(status=rec["status"],answer=read(path.with_name("response.json"))["answer"] if rec["status"]=="OK" else None)
 
 
-def judge_template(uid,answer):
+@lru_cache(maxsize=1)
+def original_grade_inputs():
     parent = ROOT/"b2_direct_packet_v1/private"
     manifest = read(parent/"PersistNative_MANIFEST.json")
     rows = read(parent/"SETTLED.json")["rows"]
+    return manifest,rows
+
+
+def judge_template(uid,answer):
+    manifest,rows=original_grade_inputs()
     old = {(r["uid"],r["method"]):r["answer"] for r in rows if r["uid"]==uid}
     frames=[]
     for item in manifest["units"]:
