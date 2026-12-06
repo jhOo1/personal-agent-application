@@ -25,7 +25,8 @@ def audit(root):
         card = cards[uid]
         prompt = card["score_frames"]["DetailedJudge"]["messages"][-1]["content"]
         roles = re.search(r"【intent】[：:]\s*([ABC]+)", prompt)[1]
-        author = {s["memory_id"]: role for s, role in zip(card["sources"], roles, strict=True)}
+        assert len(card["sources"]) == len(roles)
+        author = {s["memory_id"]: role for s, role in zip(card["sources"], roles)}
         seen = {}
         scores = {}
         receipts = {}
