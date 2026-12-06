@@ -5,7 +5,7 @@ from serve_scheduled import generate
 from replay import read, ROOT, HERE
 from qamc.common import sha
 
-def analyze():
+def analyze(source_observer=None):
     cards = read(ROOT/"b2_direct_packet_v1/private/FROZEN.json")["cards"]
     gates = {r["uid"]: r for r in read(HERE.parent/"paper_baseline_validation_156_v1/RESULT_ROWS.json")
              if r["method"] == "GEPA_SELECTED_BOUNDS"}
@@ -67,6 +67,8 @@ def analyze():
                 kind = "same_sources_different_order"
             else:
                 kind = "different_sources_other_contract"
+        if source_observer is not None and kind == "different_sources_other_contract":
+            source_observer(uid, card, g, q_ids, g_ids)
         label = {1:"candidate_win", -1:"gate_win", 0:"tie"}.get(results.get(uid), "ungraded")
         strata.setdefault(kind, Counter())[label] += 1
         if label in ("candidate_win", "gate_win"):
