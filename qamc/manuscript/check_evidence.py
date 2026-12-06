@@ -54,6 +54,12 @@ def check_two_call_letters(root, paper):
         for pair, n in cold.items():
             counts[pair.split("/")[side]] += n
         claims.append(f'{counts["1"]}--{counts["1"] + counts["?"]} ' + ("and" if side == 0 else "of the same 48 assignments"))
+    recovery = json.loads((folder / "LETTER_RECOVERY.json").read_bytes())
+    flow, pairs = recovery["flow"], recovery["primary_candidate_joint"]
+    passed = sum(n for pair, n in pairs.items() if pair.endswith("/1"))
+    unknown = sum(n for pair, n in pairs.items() if pair.endswith("/?"))
+    claims.append(f'Deliveries rose from {flow["original"]} to {flow["original"] + flow["direct"]} '
+                  f'and joint passes to {passed}--{passed + unknown}/48')
     mixed = json.loads((folder / "ANCHORED_TWO_LETTERS.json").read_bytes())
     claims.extend([f'It changed {mixed["actions"]["changed"]} letters',
                    'from $%d$ to $%d$ across all 48' % tuple(mixed["net_bounds"]),
