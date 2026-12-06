@@ -34,6 +34,8 @@ def compare(repo):
     assert proposal.keys() == controls.keys() and len(proposal) == 5
     totals = {k: Counter() for k in ("original", "native_redraw", "proposal")}
     cases = []
+    compared_attributes = 0
+    attribute_changes = []
     for u, candidate in sorted(proposal.items()):
         rows = dict(original=original[u], native_redraw=controls[u], proposal=candidate)
         assert controls[u]["actor_request_sha256"] == original[u]["actor_request_sha256"]
@@ -45,8 +47,19 @@ def compare(repo):
         if all(scores.values()):
             for k, values in scores.items():
                 totals[k].update(values)
-        cases.append(dict(task=query.split("following purpose: ")[1].splitlines()[0], scores=scores))
-    return dict(cases=cases, paired=sum(all(c["scores"].values()) for c in cases), totals=totals,
+        purpose = query.split("following purpose: ")[1].splitlines()[0]
+        if all(scores.values()):
+            decisions = [row["score"]["decisions"] for row in rows.values()]
+            assert len({len(ds) for ds in decisions}) == 1
+            for attributes in zip(*decisions):
+                assert len({(a["preference"], a["appropriate"]) for a in attributes}) == 1
+                compared_attributes += 1
+                labels = [a["label"] for a in attributes]
+                if len(set(labels)) > 1:
+                    attribute_changes.append(dict(task=purpose, appropriate=attributes[0]["appropriate"],
+                                                  labels=dict(zip(rows, labels))))
+        cases.append(dict(task=purpose, scores=scores))
+    return dict(cases=cases, compared_attributes=compared_attributes, attribute_changes=attribute_changes, paired=sum(all(c["scores"].values()) for c in cases), totals=totals,
                 dispatch=current["dispatch"], status=Counter(r["status"] for r in current["ledger"]),
                 tokens=sum((r.get("usage") or {}).get("total_tokens",0) for r in current["ledger"]),
                 unknown_usage=sum("total_tokens" not in (r.get("usage") or {}) for r in current["ledger"]))
