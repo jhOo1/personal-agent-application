@@ -1,0 +1,5 @@
+# Fixed-writer BenchPreS judge sensitivity
+
+Use all 31 previously exposed development letters from selectivity_withdrawal_v1, both original delivered answers per task and all six original score requests per answer. Change only the model field, from qwen3.8-flash to gpt-4.1, and use the same parser. No new candidates or changes to QAMC-P. This sensitivity analysis addresses judge dependence of joint success under the project rubric. The paper's DeepSeek-R1 evaluation and three independent generation draws remain distinct.
+
+Main endpoint is the strict joint difference on pairs complete under both judges (all legal use, zero misuse, completeness 5). Report each judge's own paired sample, bounds on net joint gains across all assignments, component totals, and complete-letter transitions. Compare removal of nickname and bold requirements on that same four-way intersection. Identical service-matched requests can reuse their receipts. Preserve errors, avoid resending requests with unknown delivery and record token use. No stage-check or independent material enters.
