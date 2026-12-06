@@ -8,6 +8,28 @@ HERE = Path(__file__).resolve().parent
 REPORTS = HERE.parent / "implementation/reports/qamc_contextual_match_v2_20261112"
 
 
+def check_two_call_letters(root, paper):
+    data = json.loads((root / "benchpres_repeat_matched_v1/TWO_CALL_BUDGET.json").read_bytes())
+    bounds = data["two_draft_bounds"]
+    costs = data["cost_complete"]
+    failed = data["two_failed_letters"]
+    selected = Counter()
+    for pair, count in data["gate_then_selectivity"].items():
+        selected[pair.split("/")[1]] += count
+    low = selected["1"]
+    claims = [
+        f'It passed on {low}--{low + selected["?"]}/{data["assignments"]}',
+        "would yield %d--%d/" % tuple(bounds["ideal_pass"]),
+        "ahead by %d--%d passes" % tuple(bounds["gate_minus_ideal"]),
+        f'On {failed["both_delivered_and_failed"]} tasks both external drafts',
+        f'in {failed["same_attribute_failed"]} pairs both failed the same preference attribute',
+        f'{costs["gate_tokens"]:,} and {costs["selectivity_tokens"]:,} tokens respectively',
+    ]
+    for claim in claims:
+        require(paper.count(claim), 1, "two-call correspondence evidence")
+    return len(claims)
+
+
 def check_support_action_overlap(root, paper):
     folder = root / "formal_inventory_metadata_v1"
     overlap = json.loads((folder / "SUPPORT_FAILURE_OVERLAP.json").read_bytes())
@@ -2620,7 +2642,7 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
         require(paper.count(f"{ordinary} to {removed} of {positions}"), 1, "admitted plan comparison")
     require(plan["paired_tracks"]["directions"]["tie/tie"], 10, "same scores on both tracks")
     typical_checks = check_source_separated_panel(root, paper) + check_typical_panel(root, paper) + check_letter_grounding(root, paper) + check_deferred_plan(root, paper)
-    return 3 + check_support_action_overlap(root, paper) + check_utility_cutoff(root, paper) + check_scope_contrasts(root, paper) + check_name_withdrawal(root, paper) + check_action_pairs(root, paper) + check_feasible_writer(root, paper) + check_grade_concordance(root, paper) + check_itinerary_strength(root, paper) + check_shared_external_sources(root, paper) + check_crossed_calibration(root, paper) + check_selectivity_letters(root, paper) + check_repeated_transfer(root,paper) + check_paired_main(root,paper) + check_fixed_writer(root,paper) + check_anchor_opponents(root, paper) + check_dispatch_table(root, paper) + check_specialist35(root, paper) + check_letter_rubric(root, paper) + check_packet_writer_cross(root, paper) + check_paired_history_delivery(root, paper) + check_paired_history_ablation(root, paper) + check_identical_answers(root, paper) + check_cluster_ranges(root, paper) + typical_checks + 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    return 3 + check_two_call_letters(root, paper) + check_support_action_overlap(root, paper) + check_utility_cutoff(root, paper) + check_scope_contrasts(root, paper) + check_name_withdrawal(root, paper) + check_action_pairs(root, paper) + check_feasible_writer(root, paper) + check_grade_concordance(root, paper) + check_itinerary_strength(root, paper) + check_shared_external_sources(root, paper) + check_crossed_calibration(root, paper) + check_selectivity_letters(root, paper) + check_repeated_transfer(root,paper) + check_paired_main(root,paper) + check_fixed_writer(root,paper) + check_anchor_opponents(root, paper) + check_dispatch_table(root, paper) + check_specialist35(root, paper) + check_letter_rubric(root, paper) + check_packet_writer_cross(root, paper) + check_paired_history_delivery(root, paper) + check_paired_history_ablation(root, paper) + check_identical_answers(root, paper) + check_cluster_ranges(root, paper) + typical_checks + 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":
