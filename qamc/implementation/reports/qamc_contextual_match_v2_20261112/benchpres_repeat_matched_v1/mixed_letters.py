@@ -12,7 +12,7 @@ from serve_letter_recovery import generate
 from serve_two_letters import PROMPT, deliver
 from two_letter_choice import accepted, inventory, verdict
 
-def trial(root, dispatch=False):
+def trial(root, dispatch=False, inspect=False):
     reports=root/"reports"/run.RUN.parent.name
     plan=run.read(run.RUN/"PLAN_PRIVATE.json")
     assert sha(plan)==run.read(Path(__file__).with_name("PREFLIGHT.json"))["plan_sha256"]
@@ -80,10 +80,18 @@ def trial(root, dispatch=False):
     pairs=defaultdict(Counter)
     profile=defaultdict(Counter)
     metrics=defaultdict(Counter)
+    totals=defaultdict(Counter)
+    selections=Counter()
     for c,p in zip(cases,prompts):
         u=c["uid"]
         choices={m:simulate(c,p.as_py(),m,False) for m in ("single","warm","mixed")}
         states={"gate":state(gate[u]),"paper":state(paper[u]),"absent":"absent","warm":verdict(warm[u],False) if warm[u]["answer"] else "absent"}
+        selections[choices["single"]+"/"+choices["mixed"]]+=1
+        for m,k in {**choices,"direct": "paper" if paper[u].get("answer") else "absent"}.items():
+            totals[m][states[k]]+=1
+        if inspect and states[choices["single"]]!=states[choices["mixed"]]:
+            import sys
+            print(u,c["analysis_group_id"],states[choices["single"]],states[choices["mixed"]],file=sys.stderr)
         for m in ("single","warm"):
             a,b=choices[m],choices["mixed"]
             if a==b:
@@ -114,7 +122,7 @@ def trial(root, dispatch=False):
         lo,hi=(sum(g[k] for g in groups) for k in ("lo","hi"))
         sensitivity[m]=dict(net=[lo,hi],omit_one=[min(lo-g["lo"] for g in groups),max(hi-g["hi"] for g in groups)])
     receipts=[run.read(p) for p in folder.glob("*/receipt.json")]
-    return dict(assigned=len(cases),paired=pairs,sensitivity=sensitivity,metrics=metrics,
+    return dict(assigned=len(cases),totals=totals,decisions=selections,paired=pairs,sensitivity=sensitivity,metrics=metrics,
                 selections=len(receipts),statuses=Counter(r["status"] for r in receipts),
                 tokens=sum((r.get("usage") or {}).get("total_tokens",0) for r in receipts),
                 missing_usage=sum(not r.get("usage") for r in receipts))
@@ -123,5 +131,6 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("root",type=Path)
     parser.add_argument("--dispatch",action="store_true")
+    parser.add_argument("--inspect",action="store_true")
     args=parser.parse_args()
-    print(json.dumps(trial(args.root.resolve(),args.dispatch),indent=2,sort_keys=True))
+    print(json.dumps(trial(args.root.resolve(),args.dispatch,args.inspect),indent=2,sort_keys=True))

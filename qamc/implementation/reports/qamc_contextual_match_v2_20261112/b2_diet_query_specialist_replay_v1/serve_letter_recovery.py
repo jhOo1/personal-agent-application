@@ -32,4 +32,8 @@ def generate(prompt, request, *, compare_direct=False):
 
 
 if __name__ == "__main__":
-    send({"result": generate(read_message()["prompt"], exchange)})
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--compare-direct", action="store_true")
+    args = parser.parse_args()
+    send({"result": generate(read_message()["prompt"], exchange, compare_direct=args.compare_direct)})
