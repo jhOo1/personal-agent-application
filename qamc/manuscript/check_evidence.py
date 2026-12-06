@@ -23,7 +23,18 @@ def check_support_action_overlap(root, paper):
     for stage in ("primary_capacity", "repeated_capacity"):
         require(pairs[stage]["separate"], [12, 12], "separate usable answers")
         require(pairs[stage]["shared"], [12, 12], "shared usable answers")
-    return 7
+    completed = json.loads((folder / "COMPLETE_SUPPORT_REVIEW.json").read_bytes())
+    competitor = json.loads((folder / "MEMADAPTER_CROSSED_SUPPORT.json").read_bytes())
+    match = json.loads((folder / "SUPPORT_ACTION_MATCH.json").read_bytes())
+    joint = [completed["support_then_ignore"]["pass/pass"],
+             sum(n for k,n in competitor["rp_then_memadapter_joint"].items() if k.startswith("pass/")),
+             competitor["support_then_ignore"]["pass/pass"]]
+    require(paper.count("were %d/14, %d/14 and %d/14" % tuple(joint)), 1, "three systems on identical histories")
+    for track, name in (("Detailed", "Detailed Match"), ("Figure14", "Figure~14")):
+        totals = [sum(v[track+"_"+arm] for v in match.values()) for arm in ("qamc","rp")]
+        totals.append(competitor["whole_answer_match"][track])
+        require(paper.count(name+" counts were %d, %d and %d" % tuple(totals)), 1, "original supporting-side scores")
+    return 10
 
 
 def check_utility_cutoff(root, paper):
