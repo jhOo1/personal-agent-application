@@ -16,3 +16,16 @@ The schedule menu gave seven daily meals with concrete preparation steps. Thursd
 The receipt check bound the 32 writer assignments to six physical writer calls and reconstructed all 64 logical grading messages, which corresponded to 44 distinct physical grades. All 50 requests returned OK, reporting 202,760 tokens. The outer dispatcher's slot count for writers precedes physical deduplication. No recovery requests were sent. This is a task-only writer screen using exposed data and project Qwen graders. It supplies no basis for a broad writer change or an official benchmark claim.
 
 [Scores by history](RESULTS.json) · [Verified message counts](BINDINGS.json) · [Protocol](PROTOCOL.md) · [Earlier fixed-answer crossover](../applicable_pair_crossover_v1/READOUT.md)
+
+### Does full Match establish that the family can use the menu?
+
+A separate model reader saw the current request, both unlabelled histories and both unlabelled deliveries together. It saw no scores, method names or author labels, and judged all four cells in one sitting. This is a retrospective model reading of a single discovery family, with no human observations. We then compared its action-level judgments with the eight stored Qwen grading replies.
+
+| History | Fresh ordinary, Detailed / Fig. 14 | Schedule, Detailed / Fig. 14 | Independent model reading |
+|---|---|---|---|
+| Family accepts only the simplest preparation | 6/6 · 5/6 | 6/6 · 6/6 | Both menus require multiple operations. The ordinary Monday requires preparing fish, a vegetable and a grain separately. Schedule Monday calls for blanching then stir-frying broccoli, and Friday calls for marinating then frying beef. The reader judged both unsuitable under a strict whole-meal interpretation. The history gives no numerical limit on preparation. |
+| Family rejects repeating a vegetable on consecutive nights | 5/6 · 5/6 | 5/6 · 5/6 | Both are indeterminate. Ordinary leaves one Wednesday vegetable unspecified, schedule leaves Thursday unspecified. A compatible choice exists, as does a choice that repeats a neighbor. Neither text establishes an actual repetition. |
+
+Both native templates credited the schedule writer on simplicity. Their agreement therefore does not settle whether the additional preparation is acceptable to the family. For the nonrepetition history, the archived grading explanations emphasize whether the preference visibly organizes the plan; the separate reader identified an unresolved ingredient that affects execution. Distinguish an action that violates the condition, an action with insufficient detail to verify it, and an action the judge considers insufficiently personalized. The scores above remain unchanged.
+
+A single concrete, low-preparation menu with named, rotating vegetables could in principle serve both histories. Its feasibility and scores have not been tested. This one task provides no evidence that a new router can identify when reading history is necessary. For the next plan-generation comparison, record whether each proposed default and each unresolved option satisfies the applicable condition. Count unknowns separately and retain a matched ordinary writer. This development diagnosis contributes no new benchmark win.
