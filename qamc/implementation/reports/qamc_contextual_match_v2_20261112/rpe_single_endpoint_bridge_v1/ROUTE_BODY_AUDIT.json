@@ -1,0 +1,47 @@
+{
+  "by_role": {
+    "A": {
+      "external_body_only": 1,
+      "route_pass": 2
+    },
+    "B": {
+      "external_body_only": 1,
+      "route_pass": 8
+    },
+    "C": {
+      "all_fail": 1,
+      "external_body_only": 2,
+      "other_endpoint_pass": 2,
+      "route_pass": 4
+    }
+  },
+  "counts": {
+    "all_fail": 1,
+    "external_body_only": 4,
+    "missing": 3,
+    "other_endpoint_pass": 2,
+    "route_pass": 14
+  },
+  "replacement_on_task_branch": {
+    "DES2GEN_FULL": {
+      "00": 4,
+      "01": 3,
+      "10": 1,
+      "11": 13
+    },
+    "MEMADAPTER_FULL": {
+      "00": 4,
+      "01": 3,
+      "11": 14
+    },
+    "RPR_PAPER_FULL": {
+      "00": 5,
+      "01": 2,
+      "11": 14
+    },
+    "TASK_ONLY": {
+      "00": 7,
+      "11": 14
+    }
+  }
+}
