@@ -17,7 +17,7 @@ def setup():
     assert previous["service"] == cross.ext.PROBE.read_reference()[1]
     saved = cross.READ(cross.ROOT / "letter_direct_control_v1/private/SETTLED.json")["rows"]
     reused = {row["uid"] for row in saved if row["uid"] in previous["cards"]
-              and row["actor_request"] == native[row["uid"]]["actor_request"]}
+              and row["actor_request_sha256"] == cross.sha(native[row["uid"]]["actor_request"])}
     assert len(reused) == 1 and len(previous["cards"]) == 5
     cards = {}
     for uid, item in previous["cards"].items():
