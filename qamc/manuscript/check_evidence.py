@@ -47,6 +47,17 @@ def check_two_call_letters(root, paper):
         f'in {failed["same_attribute_failed"]} pairs both failed the same preference attribute',
         f'{costs["gate_tokens"]:,} and {costs["selectivity_tokens"]:,} tokens respectively',
     ]
+    folder = root / "benchpres_repeat_matched_v1"
+    cold = json.loads((folder / "DEPLOYED_JOINT.json").read_bytes())["gate_external_pairs"]
+    for side in (0, 1):
+        counts = Counter()
+        for pair, n in cold.items():
+            counts[pair.split("/")[side]] += n
+        claims.append(f'{counts["1"]}--{counts["1"] + counts["?"]} ' + ("and" if side == 0 else "of the same 48 assignments"))
+    mixed = json.loads((folder / "ANCHORED_TWO_LETTERS.json").read_bytes())
+    claims.extend([f'It changed {mixed["actions"]["changed"]} letters',
+                   'from $%d$ to $%d$ across all 48' % tuple(mixed["net_bounds"]),
+                   f'{mixed["tokens"]:,} reported tokens'])
     for claim in claims:
         require(paper.count(claim), 1, "two-call correspondence evidence")
     return len(claims)
