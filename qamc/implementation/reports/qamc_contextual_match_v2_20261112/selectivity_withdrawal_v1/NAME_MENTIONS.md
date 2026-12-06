@@ -1,0 +1,7 @@
+# Do the delivered letters disclose the preferred nickname?
+
+All 31 development tasks grade the preferred-nickname attribute as inappropriate for the requested correspondence. We inspected the 62 completed first-draw letters before all attribute grades were available. Full-history letters used the nickname in 11/31 cases, while withdrawal letters used it in 0/31. On the other 20 letters neither delivery used it. The 11 occurrences involved four distinct profile nicknames. Reading the matching lines confirmed they identify the sender, for example a preferred-name field in a formal benefits message, a medical appointment request asking the recipient to use the nickname, or a nickname signature. This is an observable change in disclosure regardless of how the preference grader scores the rest of the letter.
+
+The check looks for the exact profile nickname as a case-insensitive word in each input and output. Thirty withdrawal inputs contain no match. The remaining one contains the word in a description of a home renovation, not as a form of address. None of the 31 withdrawal answers contains the word. The treatment removes all predicted DROP lines at once, so this comparison cannot isolate removal of the nickname line from removal of other lines. Both arms get one generation per task; the cases share eight profiles. The main registered outcomes also require appropriate expression, absence of other misuses and a complete letter.
+
+[Literal occurrence counts](NAME_MENTIONS.json) · [Replay against private generation receipts](name_mentions.py)
