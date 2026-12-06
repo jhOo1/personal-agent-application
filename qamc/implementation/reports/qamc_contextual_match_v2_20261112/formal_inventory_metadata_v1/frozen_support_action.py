@@ -11,7 +11,7 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def replay(root, support_votes=None):
+def replay(root, support_votes=None, uncovered=None):
     forms = root / "support_cross_history_review_v1"
     base = dict(cells(forms))
     drafts = read(root / "optional_action_trial_v1/private/drafts.json")
@@ -57,6 +57,10 @@ def replay(root, support_votes=None):
             row = support_rows[family]
             support_votes[row["original_uid"]] = (archive.get(key(a), "uncovered"),
                                                   archive[key(base[row["item"]])])
+        if uncovered is not None:
+            for side, payload in pair.items():
+                if key(payload) not in archive:
+                    uncovered[family, side] = payload
         outcomes["/".join(archive.get(key(p), "uncovered") for p in (a,b))] += 1
     return dict(families=len(cells_by_family), support_then_ignore=outcomes)
 
