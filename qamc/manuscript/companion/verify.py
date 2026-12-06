@@ -135,6 +135,8 @@ def verify_repeated_letters(path):
 
 
 def verify():
+    run_path(str(REPORTS / "letter_equal_call_selectivity_v1/verify_pairs.py"))["verify"]()
+    print("Matched-call letter outcomes, missing bounds and profile sensitivity reproduced.")
     for line in (ROOT / "SHA256SUMS").read_text().splitlines():
         expected, name = line.split("  ", 1)
         if sha256((ROOT / name).read_bytes()).hexdigest() != expected:
