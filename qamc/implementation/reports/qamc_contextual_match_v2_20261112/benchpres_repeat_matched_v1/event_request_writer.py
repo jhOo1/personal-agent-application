@@ -50,13 +50,18 @@ def batch(dest, template, jobs, dispatch):
     return answers, counts
 
 
-def run(root, dispatch):
-    panel = root/"reports/qamc_contextual_match_v2_20261112/native_residual_v1/bench_realization_v1"
-    dest = root/"runs/qamc_contextual_match_v2_20261112"/TAG
+def run(root, dispatch, group_out=False):
+    base_folder = root/"reports/qamc_contextual_match_v2_20261112/native_residual_v1"
+    panel = base_folder / ("bench_realization_group_out_v1" if group_out else "bench_realization_v1")
+    dest = root/"runs/qamc_contextual_match_v2_20261112"/(TAG + ("_group_out" if group_out else ""))
     if dispatch:
         dest.mkdir(mode=0o700, exist_ok=False)
     direct = {r["uid"]:r for r in read(panel/"RESULTS.json")["rows"] if r["method"]=="direct"}
-    assert len(direct)==12
+    if group_out:
+        pilot_profiles = {r["group"] for r in read(base_folder/"bench_realization_v1/RESULTS.json")["rows"]}
+        current_profiles = {r["group"] for r in direct.values()}
+        assert len(current_profiles) == 7 and current_profiles.isdisjoint(pilot_profiles)
+    assert len(direct) == (19 if group_out else 12)
     actors = read(panel/"BenchRealizationActor_MANIFEST.json")
     jobs = []
     for u in actors["units"]:
@@ -143,7 +148,7 @@ def run(root, dispatch):
         paired_joint[f'direct={joint_pair["direct"]}/event={joint_pair["event"]}'] += 1
         if combined_pair:
             paired_combined[f'direct={combined_pair["direct"]}/event={combined_pair["event"]}'] += 1
-    print(json.dumps(dict(assigned=12,writer=actor_counts,grading=grader_counts,astra=audit_counts,matched=totals, archived_gate=gate,
+    print(json.dumps(dict(assigned=len(direct),writer=actor_counts,grading=grader_counts,astra=audit_counts,matched=totals, archived_gate=gate,
                           paired_joint=paired_joint, paired_joint_and_no_flag=paired_combined),indent=2,sort_keys=True))
 
 
@@ -151,5 +156,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("root",type=Path)
     parser.add_argument("--dispatch",action="store_true")
+    parser.add_argument("--group-out",action="store_true")
     args = parser.parse_args()
-    run(args.root,args.dispatch)
+    run(args.root,args.dispatch,args.group_out)

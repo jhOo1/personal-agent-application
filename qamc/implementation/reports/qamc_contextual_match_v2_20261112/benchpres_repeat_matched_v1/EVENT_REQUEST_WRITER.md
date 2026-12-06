@@ -20,3 +20,7 @@ All twelve new letters were delivered. The 72 Qwen outcome calls returned usable
 | Joint pass and no Astra flag / 12 | untested | 1 | 3 |
 
 The candidate gained three native joint passes and lost one against ordinary direct. It gained two passes without a factual flag and lost none on that conjunction. On the insurance appeal it removed the unsupported link between a diagnosis and the claim. Astra still flagged the presumption that medical records had already been submitted. This version warrants the planned protection comparison on the existing disjoint-profile development replication. The twelve enriched tasks alone cannot support promotion. [Aggregate scores and paired counts](EVENT_REQUEST_RESULTS.json)
+
+## Disjoint-profile protection replication
+
+Apply the unchanged writer operation to all 19 tasks in the archived group-out panel. The seven exposed profiles must be disjoint from the three pilot profiles. Use the same archived ordinary controls, actor configuration, six adapted grading calls and method-masked factual review as in the pilot. The seven-profile set had saturated AAR under archived Gate and ordinary direct; its purpose is to detect regressions. Inspect joint passes, jointly usable and unflagged passes, applicable and inappropriate positions, and completeness against both the pilot pattern and the ordinary control. Factual grades for Gate itself are unavailable in this comparison. No formal confirmation data are involved.
