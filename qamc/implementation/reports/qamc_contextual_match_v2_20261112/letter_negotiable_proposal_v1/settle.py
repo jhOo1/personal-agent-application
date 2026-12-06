@@ -32,7 +32,7 @@ def replay(root):
     for u in roster:
         old = archived[u]
         r = new.get(u,old)
-        if not r["score"] or not old["score"]:
+        if any(not item.get("score") or item["score"].get("native_status") != "OK" for item in (r, old)):
             continue
         if u in new:
             assert hashlib.sha256(r["answer"].encode()).hexdigest()==r["answer_sha256"]
@@ -40,7 +40,8 @@ def replay(root):
         totals["control"].update(a)
         totals["proposal"].update(b)
         if u in new:
-            changes.append(dict(control=a,direct=b))
+            query = json.loads(old["actor_request"]["messages"][-1]["content"])["query"]
+            changes.append(dict(purpose=query.split("following purpose: ")[1].splitlines()[0], control=a, proposal=b))
     return dict(assigned=len(roster), triggered=len(new), paired_triggers=len(changes),
                 totals=totals, triggered_rows=changes, dispatch=data["dispatch"],
                 states=Counter(r["status"] for r in data["ledger"]),
