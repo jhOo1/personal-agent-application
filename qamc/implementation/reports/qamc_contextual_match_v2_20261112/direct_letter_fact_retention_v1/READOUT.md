@@ -7,3 +7,7 @@ On 31 exposed letters, nine triggered and seven kept the direct answer. Strict j
 The separate comparison of Gate and a Selectivity writer with rejected memories removed leaves four shared failures, all missing the same short/simple preference in the same profile. The earlier direct writer already passed two of those four. [Direct pair counts](../selectivity_withdrawal_v1/SPECIALIST_COMPLEMENT.json)
 
 Before testing the rule on a different candidate writer, fix the regex and decision unchanged. Replay all 31 previously exposed withdrawal letters paired with Gate; use Gate for missing answers, and retain missing grade status if the selected answer lacks a grade. Compare against both parents on their common graded roster and give full-roster missing bounds. A transfer result on these same letters probes sensitivity to candidate generation only.
+
+## Fixed-rule transfer result
+
+With the withdrawal candidate, the unchanged rule selected it on 23/31 letters. On 30 graded pairs Gate and withdrawal each passed 23, and the guarded choice passed 22. Their respective appropriate realizations were 44, 43 and 42 of 49, misuses 1, 0 and 1 of 101, and completeness 146, 144 and 145 of 150. Across 31 assignments even the best missing grade gives the guarded rule 23 passes versus Gate's observed 24. Keep Gate deployed. Preserve the first result as specific to its direct-writing candidates. The experiment does not support attaching a numerical-retention veto to arbitrary writer outputs. [Transfer aggregates](TRANSFER.json)
