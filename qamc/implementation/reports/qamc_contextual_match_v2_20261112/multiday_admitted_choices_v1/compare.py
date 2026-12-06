@@ -10,10 +10,7 @@ def load(path):
     return json.loads(path.read_bytes())
 
 
-def compare(repo):
-    root = repo / "runs" / HERE.parent.name
-    run = root / HERE.name / "private"
-    cards = load(root / "b2_direct_packet_v1/private/FROZEN.json")["cards"]
+def archived_scores(cards):
     original = sorted(uid for uid,c in cards.items() if c["domain"]=="RPEval")
     refs = load(HERE.parent/"b2_same_task_delivery_v1/PAIRED_ROWS.json")
     corrected = load(HERE.parent/"b2_diet_query_specialist_replay_v1/QWEN_WRITER_CORRECTION.json")["rows"]
@@ -24,6 +21,14 @@ def compare(repo):
         assert ref["scores"]["RPR_PAPER_FULL"] == r["scores"]["rp"]
         assert ref["scores"]["RELEASED_MEMADAPTER"] == r["scores"]["memadapter"]
         anchors[uid] = r["scores"]
+    return anchors
+
+
+def compare(repo):
+    root = repo / "runs" / HERE.parent.name
+    run = root / HERE.name / "private"
+    cards = load(root / "b2_direct_packet_v1/private/FROZEN.json")["cards"]
+    anchors = archived_scores(cards)
     ids = sorted(u for u,a,_ in load(run/"FROZEN.json")["requests"] if a=="ordinary")
     fresh = load(run/"SETTLED.json")
     assert len(fresh["rows"]) == len(ids)
