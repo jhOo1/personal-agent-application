@@ -39,10 +39,14 @@ def run(repo):
     for uid in ids:
         wire = writers[uid]
         prompt = wire["messages"][-1]["content"]
-        if "<Personas>\n[]\n" in prompt:
+        if prompt.startswith("{"):
+            history = json.loads(prompt)["history"]
+        else:
+            persona_text = prompt.split("<Personas>\n", 1)[1].split("\n<Question>", 1)[0]
+            history = json.loads(persona_text)
+        if not history:
             continue
-        packet = json.loads(prompt)
-        assert packet["history"] and wire["model"] == "qwen3.8-flash"
+        assert wire["model"] == "qwen3.8-flash"
         card = panel["cards"][uid]
         rows[uid] = dict(query=card["task"]["query"], positions=card["positions"], scores={})
         jobs[uid, "ordinary"] = wire
