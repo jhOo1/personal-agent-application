@@ -15,7 +15,7 @@ FILES = {
         "NATURAL_OPPORTUNITY.json", "NATURAL_RP_REVIEW.json", "DEPLOYMENT_FOCAL_REVIEW.json",
         "OPTION_DISPOSITION.json"),
     "named_reference_repeat_v1": ("RESULTS.json", "FIXED_GRADES.json"),
-    "benchpres_repeat_matched_v1": ("CONSISTENT_LETTERS.json", "UNIFIED_WRITER_PAIRS.json", "UNIFIED_WRITER_IDENTITY.json"),
+    "benchpres_repeat_matched_v1": ("TOKEN_POOL_ROWS.json", "TOKEN_LIMITED_POOL.json", "CONSISTENT_LETTERS.json", "UNIFIED_WRITER_PAIRS.json", "UNIFIED_WRITER_IDENTITY.json"),
     "persist_release_three_judge_v1": ("FROZEN_EXTERNAL_REPEATS.json", "NAMED_SOURCE_TRIAL.json",
         "PAIRED_RELEASE_DIRECTION.json", "UTILITY_SOURCE_PROFILES.json", "GIFT_RELEASE_REASONS.json",
         "SAME_SERVICE.json", "GPT41_SOURCE_RESULTS.json", "CROSS_DOMAIN_DISAGREEMENT.json",
@@ -68,6 +68,7 @@ FILES = {
 def build(destination):
     members = {"README.md": (HERE / "README.md").read_bytes(),
                "verify.py": (HERE / "verify.py").read_bytes(),
+               "verify_letter_budget.py": (HERE / "verify_letter_budget.py").read_bytes(),
                "exercise_letter_scope.py": (HERE / "exercise_letter_scope.py").read_bytes(),
                "exercise_rp.py": (HERE / "exercise_rp.py").read_bytes(),
                "exercise_anchor.py": (HERE / "exercise_anchor.py").read_bytes(),

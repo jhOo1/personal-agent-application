@@ -7,7 +7,7 @@ from ordinary_selection_capacity import passed
 from recipient_select import inventory, run, sha
 
 
-def compare(external_only=None):
+def compare(external_only=None, profile_rows=None):
     budgets = {}
     summarize(two_call_costs=budgets)
     rows, _ = inventory()
@@ -35,6 +35,10 @@ def compare(external_only=None):
             cumulative += costs[uid, d]
             if cumulative <= budget:
                 prefix.append(passed(r))
+        if profile_rows is not None:
+            profile_rows[gate["profile_group"]].append(dict(
+                gate_tokens=budget, gate_pass=g, external_tokens=[costs[uid, d] for d in range(3)],
+                external_pass=[passed(r) for r in external]))
         coverage[len(prefix)] += 1
         affordable = int(any(prefix))
         if external_only is not None and affordable and not g:
@@ -50,4 +54,14 @@ def compare(external_only=None):
 
 
 if __name__ == "__main__":
-    print(json.dumps(compare(), indent=2, sort_keys=True))
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--numeric-rows", action="store_true")
+    args = parser.parse_args()
+    if args.numeric_rows:
+        by_profile = defaultdict(list)
+        compare(profile_rows=by_profile)
+        data = sorted((sorted(rows, key=json.dumps) for rows in by_profile.values()), key=json.dumps)
+    else:
+        data = compare()
+    print(json.dumps(data, indent=2, sort_keys=True))

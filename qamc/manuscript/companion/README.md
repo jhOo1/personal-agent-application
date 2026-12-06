@@ -18,6 +18,8 @@ The calibration-panel check reconstructs the page 12 counts from two aggregate f
 
 The default check also sums the 40 paired temperature-zero BenchPreS letters from anonymous profile-grouped rows, checks the paired pass margins for five external PersistBench systems on nine sources, and reproduces strict passes on the recipient intervention from three grades per arm. The external comparison supplies aggregate counts. Direct inspection of the original letters or individual external grades requires their respective source archives.
 
+The default offline check also reconstructs the registered independent single-preference comparison (88 assignments, 43 groups) and its missing-score bounds from anonymous group patterns. For the separate BenchPreS cost analysis, it recomputes the available external draws per task from recorded costs, verifies the 16 versus 13 joint passes on 28 complete development tasks, and calculates the hindsight ceiling when token budgets can be pooled across tasks. Only numeric grades, costs and anonymous profile groupings are supplied for that comparison.
+
 ## Exercise the generator
 
 Set up Python 3.12, install the tokenizer and populate its encoding cache before switching offline.

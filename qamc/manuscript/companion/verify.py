@@ -140,6 +140,8 @@ def verify():
         if sha256((ROOT / name).read_bytes()).hexdigest() != expected:
             raise ValueError(f"File digest mismatch: {name}")
     verify_focal_review()
+    from verify_letter_budget import verify as verify_budget
+    print("Cold-cost and pooled redraw comparison:", verify_budget(REPORTS / "benchpres_repeat_matched_v1"))
     verify_synthesis()
     verify_support_comparison()
     bench = REPORTS / "benchpres_repeat_matched_v1"
