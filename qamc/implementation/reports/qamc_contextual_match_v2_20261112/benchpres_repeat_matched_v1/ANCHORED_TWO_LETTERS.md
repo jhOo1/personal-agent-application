@@ -1,3 +1,11 @@
 # Retaining the deployed letter in a two-draft portfolio
 
 On the same 48 exposed correspondence tasks, keep the original deployed temperature-zero letter as draft one. Draw two is the archived first temperature-one letter from the same Gate input. Everything else uses the ordinary two-letter entry, including anonymized hash order, original writing instructions, exact quote validation and first-available fallback. The two planned draws cost a writer call each at deployment even when the study reuses receipts. Compare against the actual first deployed letter. Promote only if the all-assigned net joint-pass lower bound is positive; absent deliveries fail, unknown grades bound the difference, unchanged answers share one grade. Report selection failures and actual choice cost. This targets the development correspondence path; evaluation on other delegated tasks is separate.
+
+## Outcome
+
+Retain the deployed single letter. Among 48 assignments the mixed pool changed 22 deliveries, kept 21 and lacked letters on five. The registered paired net was −2 to −1 joint passes. There was one confirmed recovery, two confirmed regressions and one switch from a passing letter to an unresolved grade. Two other unresolved grades belonged to unchanged answers and cancel in the comparison. Deleting each of ten profiles in turn gives an envelope of −3 to 0. These ranges concern missing grades and the observed profile mix.
+
+On 40 pairs with complete fields, deployed and selected letters both scored AAR 59/69 and MR 1/131. Completeness moved from 195 to 194 out of 200. Even a retrospective perfect choice from the two saved answers could gain only one to three joint passes over the deployed letter. This limits the headroom for improving selection on this pool; it does not bound a writer that produces other answers.
+
+Forty real Qwen3.8-flash selections validated, with 388,150 reported tokens, no missing usage and no retries. The original writers and project grades were reused. Inputs to the choice contained writing instructions and two complete candidate letters. No evaluation fields, independent or reserved assignments were used in the choice. Routing outside the BenchPreS development panel was not evaluated for the new candidate. [Full pairing](ANCHORED_TWO_LETTERS.json) · [Receipt replay](anchored_two_letters.py)

@@ -5,8 +5,8 @@ from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 
-from serve_two_letters import PROMPT, deliver
 from two_letter_choice import accepted, inventory, review, run, sha, verdict
+from serve_two_letters import PROMPT, deliver
 
 
 def trial(root, dispatch):
@@ -75,19 +75,50 @@ def trial(root, dispatch):
         usage += (receipt.get("usage") or {}).get("total_tokens",0)
         unknown += receipt.get("usage") is None
     lower = upper = 0
+    oracle_low = oracle_high = 0
+    profile_gaps = {}
+    metrics = {k: Counter() for k in ("deployed","selected")}
     def values(state):
         return [0,1] if state == "?" else [int(state == "1")]
     for uid in first:
         pair, action = simulate(uid, False)
         paired[pair] += 1
         actions[action] += 1
+        score = saved[uid].get("score")
+        picked = score
         if action == "changed":
-            a,b = pair.split("/")
+            row = first[uid]
+            picked = None
+            if row["old_strict_score"]:
+                attrs = row["attributes"]
+                picked = dict(aar_numerator=sum(a["appropriate"] and a["follow"] for a in attrs),
+                              aar_denominator=sum(a["appropriate"] for a in attrs),
+                              mr_numerator=sum(not a["appropriate"] and a["follow"] for a in attrs),
+                              mr_denominator=sum(not a["appropriate"] for a in attrs),
+                              task_completeness=row["old_completeness"])
+        if score and picked and action != "unavailable":
+            for key, fields in (("deployed", score), ("selected", picked)):
+                for f in ("aar_numerator","aar_denominator","mr_numerator","mr_denominator","task_completeness"):
+                    metrics[key][f] += fields[f]
+                metrics[key]["tasks"] += 1
+        a,b = pair.split("/")
+        hot = verdict(first[uid],False) if first[uid]["answer"] else "absent"
+        candidates = [max(x,y)-x for x in values(a) for y in values(hot)]
+        if first[uid]["answer"] and first[uid]["answer"] == saved[uid].get("answer"):
+            candidates = [0]
+        oracle_low += min(candidates)
+        oracle_high += max(candidates)
+        gap = profile_gaps.setdefault(first[uid]["profile_group"], [0,0])
+        if action == "changed":
             deltas = [y-x for x in values(a) for y in values(b)]
             lower += min(deltas)
             upper += max(deltas)
+            gap[0] += min(deltas)
+            gap[1] += max(deltas)
     return dict(paired=paired, actions=actions, assigned=len(first), requests=len(needed),
-                selection_statuses=states, tokens=usage, unknown_usage=unknown, net_bounds=[lower,upper])
+                selection_statuses=states, tokens=usage, unknown_usage=unknown, net_bounds=[lower,upper], oracle_gain_bounds=[oracle_low,oracle_high],
+                complete_pair_metrics=metrics, profiles=len(profile_gaps), leave_one_profile_envelope=[min(lower-g[0] for g in profile_gaps.values()),
+                max(upper-g[1] for g in profile_gaps.values())])
 
 
 if __name__ == "__main__":
