@@ -39,6 +39,12 @@ def aggregate(previous,current):
     a,b = index(previous),index(current)
     assert a.keys()==b.keys()
     assert all(a[k]["answer_sha256"]==b[k]["answer_sha256"] for k in a)
+    for key in a:
+        if metrics(a[key]) is not None and metrics(b[key]) is not None:
+            def rubric(row):
+                return [(item["preference"], item["appropriate"]) for item in row["score"]["decisions"]]
+            if rubric(a[key]) != rubric(b[key]):
+                raise ValueError("Fixed answer has different attribute identities or applicability")
     ids = {u for u,_ in a}
     shared = {u for u in ids if all(metrics(c[u,m]) for c in (a,b) for m in ("FULL","WITHDRAW"))}
     groups = {a[u,"FULL"]["group"] for u in shared}
