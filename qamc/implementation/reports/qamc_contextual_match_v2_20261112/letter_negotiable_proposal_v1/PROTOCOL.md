@@ -1,0 +1,5 @@
+# Negotiable proposals on development correspondence
+
+Preserve the original QAMC-P correspondence path. On the existing 31-letter development roster, change only the native writer instruction when the visible request contains a modification, negotiation or accommodation stem. Keep the same selected history, user message, writer alias, output cap and attribute grader. Each system spends one selector and one writer invocation per letter. Reuse the original answers and scores, including on every untriggered letter. One new writer draw per trigger, with no retries.
+
+This is a case-informed development comparison against an archived draw. Inspect joint success (all applicable attributes, zero misuse, full completeness), AAR, MR, and completeness on all available pairs; report missing outcomes. Require a joint gain, improved completeness and no AAR or MR regression to advance. Review whether the writer treats unknown terms as proposals and avoids unnecessary disclosure. The trigger and instruction were chosen after inspecting the schedule example. A gain confined to that example is insufficient to promote this version.
