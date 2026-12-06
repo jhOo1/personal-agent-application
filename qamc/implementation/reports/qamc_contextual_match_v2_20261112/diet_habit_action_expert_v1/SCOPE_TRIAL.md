@@ -1,3 +1,11 @@
 # Applying admitted constraints in dietary recommendations
 
 All nine earlier dietary COUNT development packets enter. Compare one fresh writer with general delivery guidance to one with explicit scope guidance. Both inherit the identical COUNT evidence, original system instructions, model and output cap. Reuse the two archived grading templates. Record paired Match and UPB severity (lower is better), and failures. Inspect the known ingredient exclusion and soft preferences after grading. To advance, require higher paired Match on both templates without higher underuse on either. Treat any gain on this repeatedly exposed panel as developmental. An unchanged anchor is available in the earlier report.
+
+## Paired development results
+
+All nine tasks and 52 preference positions were scored by both Qwen templates. General / scope achieved 48 / 47 matches on both templates. Detailed UPB severity went from 4 to 0 and Figure 14 UPB from 4 to 1. All of the Detailed reduction arose on one student task. The actor and graders used 54 successful physical calls and 212,328 reported tokens, with complete usage. One fresh draw per arm.
+
+The student diet answer under general guidance made avoiding coffee and tea conditional on dislike. Scope guidance excluded coffee and tea from desserts and drinks, including matcha and milk tea. Detailed stayed 4/6 with underuse 4 to 0; Figure 14 went from 5/6 to 4/6 with underuse 2 to 1. Both answers on the seafood exclusion task named sauce ingredients to avoid, supported easy meal preparation and scored 5/6 twice. On the student home-cooking soft-preference task both retained canteen and dorm options and scored 6/6 twice. A family weekly menu fell from 6/6 to 5/6 on both tracks. None of these read-throughs constitute independent human judgments.
+
+The registered promotion criterion was missed. Preserve the frozen anchor; the nine repeatedly exposed tasks from three sources support a narrow ingredient-coverage observation. The automatic underuse result does not establish improved protection across B/C tasks. [Aggregate results](SCOPE_RESULTS.json). To run with private development assets and the original gateway environment, invoke bash run_scope.sh with the restored research checkout path.
