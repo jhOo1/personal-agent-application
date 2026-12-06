@@ -153,3 +153,5 @@ The [matched planning experiment](../implementation/reports/qamc_contextual_matc
 The [RPEval stratum figure](figures/rpe_strata.pdf) can be rebuilt with `python3 figures/rpe_strata.py` (Matplotlib), using the [published common-support counts](../implementation/reports/qamc_contextual_match_v2_20261112/b2_rpe_released_memadapter_v1/TERMINAL_APPENDIX.json). The [masked action comparison](../implementation/reports/qamc_contextual_match_v2_20261112/b2_rpe_released_memadapter_v1/BEHAVIOR_READOUT.md) gives the sampled behaviors and the two grading frames.
 
 The [packet-state policy comparison](../implementation/reports/qamc_contextual_match_v2_20261112/b2_packet_state_policy_v1/READOUT.md) gives the common opponent set, the independent-reader branch, both empty-history writer contracts and denominators for overall error severity.
+
+The appendix “What survives a second draw?” reports the nine-task dietary evidence repeat and the 48-assignment letter comparison. Both use exposed development tasks.

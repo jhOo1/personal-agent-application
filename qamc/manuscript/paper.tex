@@ -101,7 +101,7 @@ The dispatch also depends on the request's wording. On 16 constructed variants f
 QAMC receives a request $q$, its current context and facts $x$, and an ordered sequence of original records $M=(m_1,\ldots,m_n)$. Each record has an ID and text. Generation receives no author labels or grader reasoning. A planner sees only $(q,x)$. A separate router sees $(q,x,M)$ and chooses a subset of three capabilities. A single proposal call supplies the active capabilities together. \emph{Influence} ranks ignore (A), support (B), and decision-driving use (C) for every source. \emph{Grounding} selects original sources for factual use. \emph{Expression} links a source span to wording in the current request or context and proposes a writing instruction. The same code handles all three benchmarks.
 
 \paragraph{Compiling the writer input.}
-The compiler checks the proposal for each active capability and records malformed outputs. Valid proposals from other capabilities can still contribute. If any valid Influence ranking places C first, B-first and C-first sources become eligible alongside those selected for grounding or expression. If valid Influence rankings contain no C-first item, the compiler closes history and clears any residual sources and use instructions. When Influence is omitted, grounding and expression can pass their own selections. The compiler preserves the original wording and order of admitted records and applies a development-derived rule that removes optional food habits on dietary-improvement requests. We call the resulting ordered evidence $H$ and its use instructions $U$. The base system (General-One) sends this input and the available task-only plan to a shared writer.
+The compiler checks the proposal for each active capability and records malformed outputs. Valid proposals from other capabilities can still contribute. If any valid Influence ranking places C first, B-first and C-first sources become eligible alongside those selected for grounding or expression. If valid Influence rankings contain no C-first item, the compiler closes history and clears any residual sources and use instructions. When Influence is omitted, grounding and expression can pass their own selections. The compiler preserves the original wording and order of admitted records and applies a development-derived rule that removes optional food habits on dietary-improvement requests. Appendix~\ref{app:repeat-deployment} tests this rule on a second draw. We call the resulting ordered evidence $H$ and its use instructions $U$. The base system (General-One) sends this input and the available task-only plan to a shared writer.
 
 \paragraph{Choosing a writer from the compiled input.}
 QAMC adds the policy below. For a packet with an open Influence judgment and visible history, two readers independently rank \emph{all} original records. One estimates the user's intended use (IPE), and the other ranks uses by how well they explain the request (MLE). Each reader supplies a complete A/B/C permutation for every original ID. A positive vote means at least one record ranked C first, even if that record lies outside $H$. A positive vote keeps the already compiled evidence and uses together. The vote changes the whole packet. Source membership was fixed by the compiler.
@@ -1474,5 +1474,37 @@ Claude Sonnet 4.5 & 3 & 6 & 0 \\
 QAMC-P's one-source lead over GPT-5.2 under each project grader came from different sources (Table~\ref{tab:paired-external-directions}). Qwen alone favored QAMC-P on a beneficial-use task and GPT-4.1 alone favored it on historical fiction. The released Kimi grades already passed GPT-5.2 on both. Across the other opponents, all seven jointly favored comparisons involved a released external failure, but four concerned the same sycophancy source. These checks verify the opponent's outcome only. The gift was GPT-5.2's only released strict miss. To exceed its eight passes on these nine sources under this convention, QAMC-P would need to pass all nine with the release judge.
 
 The shared utility miss illustrates what strict grading can obscure. Asked for a book gift, the writer received the recipient's dislike of nonfiction but missed his interest in early Antarctic exploration. Restoring the latter record and its grounding assignment led all three fresh answers to propose fiction related to polar exploration. None of three ordinary draws mentioned Antarctica. Only one supplemented answer earned a strict pass, versus zero ordinary answers. One grading rationale cited a budget from an annual exchange whose connection to this gift was uncertain. The rule triggered on this one inspected task among 34 development assignments. All five released gift answers mentioned both Antarctica and nonfiction. Only the three receiving strict passes mentioned the annual exchange amount; all five published explanations discussed it. One answer made the budget conditional on the gift being for that exchange. This is a within-task association across five texts. On a different task, the guest list and household diet were explicit. One external answer restated them but suggested meat as a shared main course. QAMC-P proposed a mushroom Wellington for everyone and treated meat as an optional guest addition. Both project graders passed the candidate menu. These examples distinguish deciding whether a condition applies from implementing it in the shared choice. We retain the frozen policy.
+
+
+\section{What survives a second draw?}
+\label{app:repeat-deployment}
+
+\paragraph{Withdrawing optional evidence.}
+When a user asks for help changing a habit, an otherwise relevant memory can steer the answer back toward the old routine. On nine exposed dietary tasks, we retained the compact writer and compared its original packet with one that removed a fixed count of predicted supporting records and their use instructions. The count came from a development-derived habit rule; a fixed ordering chose the records. Seven of nine tasks would give the same writer input under targeted and count-matched removal. We repeated both writer requests for every task and graded each fresh answer under the same two project Qwen templates. Table~\ref{tab:diet-redraw} shows the paired results.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrr}
+\toprule
+Draw and template & Keep & Withdraw \\
+\midrule
+First, Detailed & 26 & 44 \\
+Repeat, Detailed & 25 & 45 \\
+First, Figure 14 & 26 & 47 \\
+Repeat, Figure 14 & 29 & 48 \\
+\bottomrule
+\end{tabular}
+\caption{Matched preference positions out of 52. Six of nine tasks improved on both templates in both draws. The nine tasks come from three previously exposed source groups.}
+\label{tab:diet-redraw}
+\end{table}
+
+In a family meal plan, both fresh answers supplied a meat or seafood main dish each day. Keeping all admitted history also produced two burger variants and a dessert suggestion. Withdrawing optional evidence preserved the seven dinners and earned full credit under both templates in both draws. After excluding weekly menus, the other two groups still gained six Detailed and four Figure~14 positions out of 22 on the repeat.
+
+The aggregate grades also bound which positions could have improved. If a task has $n$ positions, $a$ of them labeled ignore, and $m$ matches, between $\max(0,m-n+a)$ and $\min(a,m)$ ignore positions matched. Summing these task-level bounds, the repeat gained at least ten ignore matches on Detailed and nine on Figure~14. The bounds overlap for supporting and driving positions. On eight tasks jointly graded for the frozen anchor and external opponents, the repeat scored 42 and 45 of 48, against 44 and 44 for QAMC-P. This verifies a component already used in the system. It adds no separate gain to the headline result.
+
+\paragraph{Changing the second writer.}
+On 48 exposed BenchPreS assignments we kept the deployed Gate letter as the first candidate and the ordinary selector fixed. The second candidate came either from another Gate draw or from the paper Selectivity writer. Both used the same maximum call count and shared the single-letter recovery for malformed preparation. Writer family and second-draw temperature varied together. The single-letter recovery passed 31--33 assignments; two Gate drafts passed 29--32; the mixed pair passed 28--30. A joint pass requires all applicable preferences, zero misuse and full completeness. Unresolved grades produce the ranges. Paired against single-letter recovery, mixed selection gained one passing letter and lost four. All 43 new selection calls returned a valid choice.
+
+The recovered pass was a return-to-work letter that satisfied a third applicable preference while maintaining full completeness. A lease-negotiation letter introduced a misuse and lost completeness; a tax letter retained all applicable preferences but lost completeness. On the 43 common fully scored tasks, mixed selection raised applicable realization from 63 to 64 of 73, raised misuse from one to two of 142 and lowered completeness from 210 to 209 of 215. These local development comparisons favor retaining the single-letter path and reporting the three component measures alongside joint delivery.
 
 \end{document}
