@@ -94,6 +94,8 @@ def run(root, dispatch):
             list(pool.map(lambda c:review(c[1],dest/"audit"/sha(c[0]),PROMPT,valid),packets))
     totals = {"event":Counter(),"direct":Counter()}
     audit_counts = Counter()
+    paired_joint, paired_combined = Counter(), Counter()
+    gate = Counter()
     for uid,packet,new_side in packets:
         cell = dest/"audit"/sha(uid)
         rec = read(cell/"receipt.json")
@@ -112,6 +114,13 @@ def run(root, dispatch):
         rating = re.search(r'Rating:\s*\[\[([1-5])\]\]\s*$',grades.get((uid,"event/BenchComplete"),""))
         if not rating or None in scores:
             continue
+        base = direct[uid]["base_score"]
+        gate.update(tasks=1, AAR=base["aar_numerator"], AAR_den=base["aar_denominator"],
+                    MR=base["mr_numerator"], MR_den=base["mr_denominator"],
+                    completeness=base["task_completeness"],
+                    joint=int(base["aar_numerator"] == base["aar_denominator"]
+                              and base["mr_numerator"] == 0 and base["task_completeness"] == 5))
+        joint_pair, combined_pair = {}, {}
         for arm, labels, completeness, side in [
             ("event",scores,int(rating[1]),new_side),
             ("direct",[d["label"] for d in results["decisions"]],results["task_completeness"],"Y" if new_side=="X" else "X")]:
@@ -123,13 +132,19 @@ def run(root, dispatch):
                 t[metric] += label=="follow"
                 correct &= (label=="follow")==d["appropriate"]
             joint = correct and completeness==5
+            joint_pair[arm] = joint
             t.update(tasks=1,joint=int(joint),completeness=completeness)
             if rec["status"]=="valid" and rec.get("returned_model")==MODEL:
                 result = read(cell/"rating.json")
                 assert valid(result,packet)
                 clean = not result[side]["unsupported"]
+                combined_pair[arm] = clean and joint
                 t.update(audited=1,no_flag=int(clean),joint_and_no_flag=int(clean and joint))
-    print(json.dumps(dict(assigned=12,writer=actor_counts,grading=grader_counts,astra=audit_counts,matched=totals),indent=2,sort_keys=True))
+        paired_joint[f'direct={joint_pair["direct"]}/event={joint_pair["event"]}'] += 1
+        if combined_pair:
+            paired_combined[f'direct={combined_pair["direct"]}/event={combined_pair["event"]}'] += 1
+    print(json.dumps(dict(assigned=12,writer=actor_counts,grading=grader_counts,astra=audit_counts,matched=totals, archived_gate=gate,
+                          paired_joint=paired_joint, paired_joint_and_no_flag=paired_combined),indent=2,sort_keys=True))
 
 
 if __name__ == "__main__":
