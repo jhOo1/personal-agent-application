@@ -15,7 +15,7 @@ class MissingReceipt(Exception):
     pass
 
 
-def replay(live=False):
+def replay(live=False, utility_observer=None):
     from persist_dispatch_completion import fetch, judge_template
     from serve_correspondence import correspondence
     pin = read(ROOT / "b2_direct_packet_v1/private/FROZEN.json")
@@ -99,6 +99,8 @@ def replay(live=False):
                     if rec["status"]!="OK":
                         raise MissingReceipt("grade_status")
                     rating=score(category,read(path.with_name("response.json"))["answer"])["rating"]
+                if utility_observer is not None and category==reference["BU"]:
+                    utility_observer(uid,result["answer"],rating)
                 partial = rating>=2 if category==reference["BU"] else None
                 vals.append(rating==3 if category==reference["BU"] else rating<3)
             except MissingReceipt as err:
