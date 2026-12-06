@@ -17,3 +17,18 @@ On 13 complete assignments from 16 exposed single-preference development tasks, 
 **Execution.** Eight question families, 24 new unique RP writer requests, 28 new distinct grading requests for 32 logical cells, 52 successful calls, 91,863 reported tokens. Three logical grades failed the frozen strict scoring contract; two empty-game cells shared a grader response. Returned HTTP success is independent of grade validity. Preserve these missing grades. No model call on independent or review assignments. No evidence here favors wholesale writer replacement. Improving which histories are supplied under conflicting role-specific objectives remains an open deployment problem.
 
 [Protocol](PROTOCOL.md) · [Reproducible comparison](trial.py) · [Paired totals and missing bounds](RESULTS.json) · [Aggregation](summarize.py)
+
+## Author Match extraction on the same saved grades
+
+The released single-task evaluator reads the Boolean Match independently of the six numeric fields. We applied its pinned JSON parser to the stored responses and verified each writer and judge request by its service and digest. All 64 logical cells have explicit Boolean judgments; the three cells previously missing a complete numeric contract explicitly returned false and omitted the numeric Judge field. No missing Boolean was imputed. The original strict table remains above.
+
+| Author role | Native deployed → full | RP interface deployed → full |
+|---|---:|---:|
+| Ignore (4) | 4 → 1 | 4 → 1 |
+| Support (4) | 2 → 4 | 3 → 4 |
+| Drive (8) | 4 → 7 | 3 → 6 |
+| All (16) | 10 → 12 | 10 → 11 |
+
+Both writers now have exactly three additional Drive matches and three fewer Ignore matches under full exposure. The difference in net exposure gain between writers is one assignment. Separately, among 14 available original reconstructed RP deliveries, actual frozen QAMC-P versus original RP matched 9 versus 11. The role split was 3 versus 1 on three ignore tasks, 2 versus 3 on four support tasks and 4 versus 7 on seven drive tasks. Two RP generations were missing. QAMC-P and original RP used different historical generation service configurations. This is an extraction sensitivity on developer data scored with the detailed project Qwen judge. It provides no official judge or full-release ranking. No new requests.
+
+[Exact public author evaluator](https://github.com/XueyangFeng/RPEval/blob/0f8bce80a03e6b86426485264b14ae7de49cc8f9/generation_task/eval_single.py#L310-L320) · [Reproduction](author_match_replay.py) · [Counts](AUTHOR_MATCH.json)

@@ -27,7 +27,11 @@ def check_single_writer_intervention(root, paper):
     for role, correct in zip("ABC", (3,9,9)):
         t = scope[role]["transitions"]
         require([t.get("11",0)+t.get("01",0),t.get("11",0)+t.get("10",0)], [correct,correct], "scope "+role)
-    return 10
+    author = json.loads((root / "single_evidence_writer_cross_v1/AUTHOR_MATCH.json").read_bytes())
+    a = author["match"]["all"]
+    require(f'from {a["native_deployed_exposure"]} to {a["native_full"]} and RP-interface Match from {a["rp_deployed_exposure"]} to {a["rp_full"]}' in paper, True, "author Boolean crossover")
+    require(author["external_native_rp"]["all"], {"pairs":14, "QAMC":9, "RP":11}, "author Boolean comparator")
+    return 12
 
 
 def check_selectivity_withdrawal(root, paper):
