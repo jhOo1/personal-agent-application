@@ -7,7 +7,7 @@ from ordinary_selection_capacity import passed
 from recipient_select import inventory, run, sha
 
 
-def compare():
+def compare(external_only=None):
     budgets = {}
     summarize(two_call_costs=budgets)
     rows, _ = inventory()
@@ -37,6 +37,8 @@ def compare():
                 prefix.append(passed(r))
         coverage[len(prefix)] += 1
         affordable = int(any(prefix))
+        if external_only is not None and affordable and not g:
+            external_only.append(([index[uid, run.GATE, d] for d in range(3)], external[:len(prefix)]))
         unlimited = int(any(passed(r) for r in external))
         outcomes.update(tasks=1, gate=g, affordable_oracle=affordable, all_three_oracle=unlimited,
                         gate_only=int(g and not affordable), affordable_only=int(affordable and not g))
