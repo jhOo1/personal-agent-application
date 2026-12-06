@@ -36,7 +36,7 @@ def generate(task, sources, request):
     return generate_bounded(task, sources, request)
 
 
-def generate_bounded(task, sources, request):
+def generate_bounded(task, sources, request, *, on_invalid=None):
     """Run the same selector and writer for any task, with no dispatch."""
     public = PublicTask("", task["query"], tuple(Memory(s["memory_id"], s["text"]) for s in sources),
                         task["current_context"], tuple(task["facts"]))
@@ -50,6 +50,8 @@ def generate_bounded(task, sources, request):
     try:
         writer = gepa_selected.actor(public, decision["answer"], prompts, bridge, "GEPA_SELECTED_BOUNDS")
     except (ValueError, KeyError, TypeError):
+        if on_invalid is not None:
+            return on_invalid()
         return {"status": "INVALID_SELECTOR", "answer": None}
     return request("Actor", writer["request"])
 
