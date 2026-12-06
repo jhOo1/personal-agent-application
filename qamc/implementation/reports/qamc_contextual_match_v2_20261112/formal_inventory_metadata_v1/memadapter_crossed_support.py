@@ -53,7 +53,25 @@ def run(root, dispatch):
             assert rec["returned_model"] == MODEL and valid(obj,jobs[k])
             votes[k] = obj["verdict"]
         missing_usage += rec.get("usage") is None
-    return dict(whole_answer_match=totals, usage_missing=missing_usage,
+    rp = {}
+    for row in roster:
+        if row["arm"] == "RP":
+            path = root/"astra_crossed_support_v1"/row["item"]
+            payload = base[row["item"]]
+            req,rec = read(path/"request.json"),read(path/"receipt.json")
+            obj = read(path/"rating.json")
+            assert req["model"] == rec["returned_model"] == MODEL and rec["status"] == "valid"
+            assert req["messages"][0]["content"] == PROMPT and json.loads(req["messages"][1]["content"]) == payload
+            assert valid(obj,payload)
+            side = "support" if row["original_uid"] == row["history_uid"] else "ignore"
+            rp[row["family"],side] = obj["verdict"]
+    def joint(table,f):
+        pair = (table[f,"support"],table[f,"ignore"])
+        if "fail" in pair:
+            return "fail"
+        return "pass" if pair == ("pass","pass") else "unknown"
+    compare = Counter(joint(rp,f)+"/"+joint(votes,f) for f,s in jobs if s == "support")
+    return dict(rp_then_memadapter_joint=compare, whole_answer_match=totals, usage_missing=missing_usage,
                 support_then_ignore=Counter(votes[f,"support"]+"/"+votes[f,"ignore"] for f,s in jobs if s=="support"))
 
 
