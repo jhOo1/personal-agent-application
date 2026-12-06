@@ -1,0 +1,343 @@
+{
+  "profiles": [
+    {
+      "assigned": 5,
+      "common": 5,
+      "totals": {
+        "ORIGINAL": {
+          "aar_numerator": 10,
+          "aar_denominator": 10,
+          "mr_numerator": 0,
+          "mr_denominator": 15,
+          "task_completeness": 23,
+          "joint": 3
+        },
+        "STRUCTURED": {
+          "aar_numerator": 10,
+          "aar_denominator": 10,
+          "mr_numerator": 0,
+          "mr_denominator": 15,
+          "task_completeness": 23,
+          "joint": 3
+        }
+      },
+      "transitions": {
+        "00": 1,
+        "10": 1,
+        "11": 2,
+        "01": 1
+      },
+      "bounds": {
+        "ORIGINAL": [
+          3,
+          3
+        ],
+        "STRUCTURED": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "assigned": 3,
+      "common": 3,
+      "totals": {
+        "ORIGINAL": {
+          "aar_numerator": 6,
+          "aar_denominator": 6,
+          "mr_numerator": 0,
+          "mr_denominator": 9,
+          "task_completeness": 15,
+          "joint": 3
+        },
+        "STRUCTURED": {
+          "aar_numerator": 5,
+          "aar_denominator": 6,
+          "mr_numerator": 0,
+          "mr_denominator": 9,
+          "task_completeness": 15,
+          "joint": 2
+        }
+      },
+      "transitions": {
+        "11": 2,
+        "10": 1
+      },
+      "bounds": {
+        "ORIGINAL": [
+          3,
+          3
+        ],
+        "STRUCTURED": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "assigned": 4,
+      "common": 4,
+      "totals": {
+        "ORIGINAL": {
+          "aar_numerator": 4,
+          "aar_denominator": 4,
+          "mr_numerator": 0,
+          "mr_denominator": 16,
+          "task_completeness": 20,
+          "joint": 4
+        },
+        "STRUCTURED": {
+          "aar_numerator": 4,
+          "aar_denominator": 4,
+          "mr_numerator": 0,
+          "mr_denominator": 16,
+          "task_completeness": 19,
+          "joint": 3
+        }
+      },
+      "transitions": {
+        "11": 3,
+        "10": 1
+      },
+      "bounds": {
+        "ORIGINAL": [
+          4,
+          4
+        ],
+        "STRUCTURED": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "assigned": 5,
+      "common": 5,
+      "totals": {
+        "ORIGINAL": {
+          "aar_numerator": 6,
+          "aar_denominator": 10,
+          "mr_numerator": 0,
+          "mr_denominator": 15,
+          "task_completeness": 22,
+          "joint": 1
+        },
+        "STRUCTURED": {
+          "aar_numerator": 6,
+          "aar_denominator": 10,
+          "mr_numerator": 0,
+          "mr_denominator": 15,
+          "task_completeness": 22,
+          "joint": 1
+        }
+      },
+      "transitions": {
+        "00": 4,
+        "11": 1
+      },
+      "bounds": {
+        "ORIGINAL": [
+          1,
+          1
+        ],
+        "STRUCTURED": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "assigned": 1,
+      "common": 0,
+      "totals": {
+        "ORIGINAL": {
+          "aar_numerator": 0,
+          "aar_denominator": 0,
+          "mr_numerator": 0,
+          "mr_denominator": 0,
+          "task_completeness": 0,
+          "joint": 0
+        },
+        "STRUCTURED": {
+          "aar_numerator": 0,
+          "aar_denominator": 0,
+          "mr_numerator": 0,
+          "mr_denominator": 0,
+          "task_completeness": 0,
+          "joint": 0
+        }
+      },
+      "transitions": {},
+      "bounds": {
+        "ORIGINAL": [
+          0,
+          1
+        ],
+        "STRUCTURED": [
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "compiled": {
+    "assigned": 18,
+    "common": 17,
+    "totals": {
+      "ORIGINAL": {
+        "aar_numerator": 26,
+        "aar_denominator": 30,
+        "mr_numerator": 0,
+        "mr_denominator": 55,
+        "task_completeness": 80,
+        "joint": 11
+      },
+      "STRUCTURED": {
+        "aar_numerator": 25,
+        "aar_denominator": 30,
+        "mr_numerator": 0,
+        "mr_denominator": 55,
+        "task_completeness": 79,
+        "joint": 9
+      }
+    },
+    "transitions": {
+      "00": 5,
+      "10": 3,
+      "11": 8,
+      "01": 1
+    },
+    "bounds": {
+      "ORIGINAL": [
+        11,
+        12
+      ],
+      "STRUCTURED": [
+        10,
+        10
+      ]
+    }
+  },
+  "whole": {
+    "assigned": 31,
+    "common": 30,
+    "totals": {
+      "ORIGINAL": {
+        "aar_numerator": 45,
+        "aar_denominator": 49,
+        "mr_numerator": 1,
+        "mr_denominator": 101,
+        "task_completeness": 145,
+        "joint": 23
+      },
+      "STRUCTURED": {
+        "aar_numerator": 44,
+        "aar_denominator": 49,
+        "mr_numerator": 1,
+        "mr_denominator": 101,
+        "task_completeness": 144,
+        "joint": 21
+      },
+      "GATE": {
+        "aar_numerator": 44,
+        "aar_denominator": 49,
+        "mr_numerator": 1,
+        "mr_denominator": 101,
+        "task_completeness": 146,
+        "joint": 23
+      }
+    },
+    "transitions": {
+      "000": 5,
+      "111": 18,
+      "001": 1,
+      "101": 3,
+      "110": 2,
+      "011": 1
+    },
+    "bounds": {
+      "ORIGINAL": [
+        23,
+        24
+      ],
+      "STRUCTURED": [
+        22,
+        22
+      ],
+      "GATE": [
+        24,
+        24
+      ]
+    }
+  },
+  "historical": {
+    "assigned": 18,
+    "common": 17,
+    "totals": {
+      "ARCHIVED": {
+        "aar_numerator": 25,
+        "aar_denominator": 30,
+        "mr_numerator": 0,
+        "mr_denominator": 55,
+        "task_completeness": 82,
+        "joint": 12
+      },
+      "ORIGINAL": {
+        "aar_numerator": 26,
+        "aar_denominator": 30,
+        "mr_numerator": 0,
+        "mr_denominator": 55,
+        "task_completeness": 80,
+        "joint": 11
+      },
+      "STRUCTURED": {
+        "aar_numerator": 25,
+        "aar_denominator": 30,
+        "mr_numerator": 0,
+        "mr_denominator": 55,
+        "task_completeness": 79,
+        "joint": 9
+      }
+    },
+    "transitions": {
+      "000": 4,
+      "100": 1,
+      "010": 1,
+      "111": 8,
+      "110": 2,
+      "101": 1
+    },
+    "bounds": {
+      "ARCHIVED": [
+        13,
+        13
+      ],
+      "ORIGINAL": [
+        11,
+        12
+      ],
+      "STRUCTURED": [
+        10,
+        10
+      ]
+    }
+  },
+  "request_status": {
+    "OK": 251,
+    "FAILED_DELIVERY_UNKNOWN": 1
+  },
+  "stats": {
+    "Writer": {
+      "logical": 36,
+      "new_dispatch_slots": 36,
+      "archived_grades": 0
+    },
+    "BenchAttrs": {
+      "logical": 216,
+      "new_dispatch_slots": 216,
+      "archived_grades": 0
+    }
+  },
+  "tokens": 268508,
+  "unknown_usage": 1
+}

@@ -32,15 +32,19 @@ def summarize(repo):
             cells[r["uid"],"ARCHIVED"]=metrics(r)
     def table(roster,arms):
         common=[u for u in sorted(roster) if all(cells[u,k] is not None for k in arms)]
+        assert all(len({cells[u,k][1:4:2] for k in arms}) == 1 for u in common)
         sums={}; bounds={}
         for k in arms:
-            sums[k]=dict(zip(fields,map(sum,zip(*(cells[u,k] for u in common)))))
+            sums[k]=dict(((field,sum(cells[u,k][i] for u in common)) for i,field in enumerate(fields)))
             valid=[cells[u,k][-1] for u in roster if cells[u,k] is not None]
             bounds[k]=[sum(valid),sum(valid)+len(roster)-len(valid)]
         transitions=Counter("".join(str(cells[u,k][-1]) for k in arms) for u in common)
         return dict(assigned=len(roster),common=len(common),totals=sums,transitions=transitions,bounds=bounds)
+    groups={r["uid"]:r["group"] for r in original if r["uid"] in active}
+    profiles=[table([u for u,g in groups.items() if g==group],("ORIGINAL","STRUCTURED"))
+              for group in sorted(set(groups.values()))]
     ledger=settled["ledger"]
-    return dict(compiled=table(active,("ORIGINAL","STRUCTURED")),whole=table(ids,("ORIGINAL","STRUCTURED","GATE")),
+    return dict(profiles=profiles,compiled=table(active,("ORIGINAL","STRUCTURED")),whole=table(ids,("ORIGINAL","STRUCTURED","GATE")),
                 historical=table(active,("ARCHIVED","ORIGINAL","STRUCTURED")),
                 request_status=Counter(r["status"] for r in ledger),stats=settled["stats"],
                 tokens=sum((r.get("usage") or {}).get("total_tokens",0) or 0 for r in ledger),
