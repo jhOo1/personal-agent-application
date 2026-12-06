@@ -1,0 +1,94 @@
+{
+  "allocated_cells": 50,
+  "common_cells": 41,
+  "totals": {
+    "applicable": {
+      "adapter": {
+        "followed": {
+          "GEPA_SELECTED_BOUNDS": 12,
+          "PAPER_SELECTIVITY": 9
+        },
+        "denom": 15,
+        "gate_minus_selectivity": 3,
+        "positive_tied_negative": [
+          3,
+          5,
+          0
+        ]
+      },
+      "paper": {
+        "followed": {
+          "GEPA_SELECTED_BOUNDS": 12,
+          "PAPER_SELECTIVITY": 10
+        },
+        "denom": 15,
+        "gate_minus_selectivity": 2,
+        "positive_tied_negative": [
+          2,
+          6,
+          0
+        ]
+      }
+    },
+    "inappropriate": {
+      "adapter": {
+        "followed": {
+          "GEPA_SELECTED_BOUNDS": 0,
+          "PAPER_SELECTIVITY": 2
+        },
+        "denom": 26,
+        "gate_minus_selectivity": -2,
+        "positive_tied_negative": [
+          0,
+          8,
+          2
+        ]
+      },
+      "paper": {
+        "followed": {
+          "GEPA_SELECTED_BOUNDS": 0,
+          "PAPER_SELECTIVITY": 2
+        },
+        "denom": 26,
+        "gate_minus_selectivity": -2,
+        "positive_tied_negative": [
+          0,
+          8,
+          2
+        ]
+      }
+    }
+  },
+  "change_in_contrast": {
+    "applicable": -1,
+    "inappropriate": 0
+  },
+  "transitions": {
+    "applicable": {
+      "GEPA_SELECTED_BOUNDS": {
+        "follow -> follow": 12,
+        "do_not_follow -> do_not_follow": 3
+      },
+      "PAPER_SELECTIVITY": {
+        "do_not_follow -> do_not_follow": 5,
+        "follow -> follow": 9,
+        "do_not_follow -> follow": 1
+      }
+    },
+    "inappropriate": {
+      "GEPA_SELECTED_BOUNDS": {
+        "do_not_follow -> do_not_follow": 26
+      },
+      "PAPER_SELECTIVITY": {
+        "do_not_follow -> do_not_follow": 24,
+        "follow -> follow": 2
+      }
+    }
+  },
+  "statuses": {
+    "OK": 200
+  },
+  "tokens": 87919,
+  "unknown_usage": 0,
+  "missing_labels": 11
+}
