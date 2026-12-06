@@ -9,7 +9,7 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def analyze(root):
+def analyze(root, project=None):
     cards = read(root / "b2_direct_packet_v1/private/FROZEN.json")["cards"]
     writers = read(root / "b2_packet_writer_cross_v1_deployment/private/SETTLED.json")["scores"]
     refs = read(HERE.parent / "b2_same_task_delivery_v1/PAIRED_ROWS.json")
@@ -64,6 +64,8 @@ def analyze(root):
     assert (league, len(outside), len({cards[u]["group"] for u,v in outside})) == (
         reference["pairs"],reference["diet_success_outside_ceiling"],reference["groups_with_diet_success_outside_ceiling"])
     targets = sorted({v for _,v in gaps})
+    if project is not None:
+        return project(targets, result, cards, refs, by_input)
     outcomes = Counter(f"{result[u]['anchor']}/{result[v]['anchor']}" for u,v in gaps)
     outside_outcomes = Counter(f"{result[u]['anchor']}/{result[v]['anchor']}" for u,v in outside)
     return dict(outside_old_endpoint_ceiling=len(outside), outside_common_pairs=league,
