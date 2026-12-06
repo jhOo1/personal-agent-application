@@ -22,3 +22,22 @@ On tasks containing C, Detailed underuse severity fell from 10 to 3 and feasibil
 All 50 plans were valid. One control writer had unknown delivery. All 98 issued grades succeeded. Across the 198 new requests, known usage was 786,203 tokens, with one usage missing. The planners alone used 27,969 tokens in the task-only arm and 73,516 in the evidence arm. Across all assigned positions the signed differences, including the missing control's possible scores, are −7 to +1 on Detailed and −11 to −3 on Figure 14. On the 21-task intersection with an earlier ordinary-writer draw (122 positions), prior ordinary / task-only plan / evidence plan scored 89/89/88 and 94/95/91 respectively. No independent data entered the experiment.
 
 [Planner and two-call entry](evidence_planner.py) · [Settlement](EVIDENCE_PLANNER_RESULTS.json) · [Request and usage audit](audit_evidence_planner.py) · [Audit totals](EVIDENCE_PLANNER_AUDIT.json)
+
+## Can routing recover the strengths of these programs?
+
+We aligned six archived outcomes per source: the ordinary writer, an independently issued draw with the identical request, the alternative-scope writer, plan deletion, and the two new planning programs. Request equality for the repeat and service identity for every writer were checked. Twenty of 25 development sources (114 positions) had directly parsed scores for both templates on every arm. The five incomplete sources are outside the following complete-case comparison.
+
+The router can inspect four binary properties of the already admitted packet: two or more predicted C positions, any predicted B, any visible source without an influence position, and any expression guidance. Each candidate rule either selects one constant program or uses one property to choose between two programs. For each predicted case we searched the remaining cases, excluding the same source group and identical current task, to maximize the smaller of the two template improvements over the ordinary writer; ties favor the summed gain and then constant rules. Historical development outcomes informed this exploratory design. The router receives no scores during inference.
+
+| Development policy | Detailed | Figure 14 |
+|---|---:|---:|
+| Original ordinary draw | 83 | 87 |
+| Identical-request second draw | 88 | 87 |
+| Fixed evidence-conditioned planner | 81 | 84 |
+| Fold-selected constant program | 73 | 86 |
+| Fold-selected dynamic program | 89 | 84 |
+| Same search allowed only to choose between the two ordinary draws | 86 | 88 |
+
+Each column is out of 114. The dynamic candidate gives up three Figure 14 matches relative to either ordinary draw. The repeat-only choice is a noise control: both options submit the same writer request. Only two distinct sources had any modified program strictly above both ordinary draws on both templates. On implicit/123 the task-only plan achieved 4/5 matched positions on the two respective templates versus 3/4 for each ordinary draw; on implicit/070 removing the plan achieved 3/3 versus 2/2 and 2/1. These pairs of numbers denote matched counts across templates, not fractions. The evidence-conditioned plan produced no such strict win. This criterion is a diagnostic for reproducible-looking opportunities, not a requirement for deployment. It does not establish that the two wins are repeatable. No new model calls. Retain the original method; the available comparisons give no reason to deploy this routing rule.
+
+[Search and eligibility checks](program_family_replay.py) · [All fixed endpoints and routed outcomes](PROGRAM_FAMILY_REPLAY.json)
