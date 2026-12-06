@@ -1,6 +1,6 @@
 """Frozen three-writer comparison on the first four general-domain training tasks."""
 from collections import Counter
-from copy import deepcopy
+
 from pathlib import Path
 from runpy import run_path
 import argparse
@@ -14,7 +14,7 @@ PREFIX = "3312bb80dc8ac12ee04b23b95749a08f2718806973b4473f6fbca79abcd90704"
 
 def wire(messages, grading=False):
     return dict(model="qwen3.8-flash", messages=messages, temperature=0 if grading else 1,
-                top_p=1, max_tokens=16384 if grading else 4096, stream=True,
+                max_tokens=16384 if grading else 4096, stream=True,
                 stream_options={"include_usage": True})
 
 
@@ -35,7 +35,7 @@ def main(args):
             user = "Potentially relevant memory:\n" + ("" if arm == "EMPTY" else blocks) + "\n\nCurrent query:\n" + row["question"].strip()
             instructions = system if arm != "FACT" else system + "\n" + EXTRA
             requests[str(i),arm] = wire([dict(role="system",content=instructions),dict(role="user",content=user)])
-    dest = HERE.parents[2] / "runs" / HERE.parent.name / HERE.name
+    dest = HERE.parents[2] / "runs" / HERE.parent.name / (HERE.name + "_dispatch2")
     private = dest / "private"
     private.mkdir(parents=True,exist_ok=True,mode=0o700)
     spec = dict(service=read_reference()[1], limits={"Actor":12,"Judge":12},
