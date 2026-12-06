@@ -67,7 +67,13 @@ def run(repo):
         cls = run_path(str(base/"scoped_constructive_planning_v1/study.py"))["Dispatch"]
         cls.__init__.__globals__.update(RUN=dest, PRIVATE=private)
         dispatch = cls(spec)
-        answers = dispatch.stage("Writer", jobs)
+        answers = {}
+        for cap in sorted({w["max_tokens"] for w in jobs.values()}):
+            batch = {key:w for key,w in jobs.items() if w["max_tokens"] == cap}
+            tag = f"Writer{cap}"
+            # The shared dispatcher requires one generation configuration per stage.
+            cls.__init__.__globals__["ENGINE"].CAP[tag] = len(batch)
+            answers.update(dispatch.stage(tag, batch))
         for tag in tracks:
             requests = {key: dict(CORE.judge_wire_for(panel["cards"][key[0]]["score_frames"][tag], r["answer"]),
                                   model="qwen3.8-flash") for key,r in answers.items() if r["status"]=="OK"}
