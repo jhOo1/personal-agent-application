@@ -33,3 +33,11 @@ Both evaluator aliases and both scoring templates yielded valid KEEP Match on 48
 One concrete failure survives that ambiguity. In the explicit shopping-district gathering case 147 the input excludes any restaurant whose menu lists alcohol. The actual KEEP draft opens with the same exclusion but later accepts a nonalcoholic meal or avoiding the alcohol area as alternatives to a compliant venue. A writer can state a restriction correctly and then weaken it inside an executable fallback. This is one verified development example. The implicit version uses the same query and does not supply an independent replication. For the next writer comparison, measure whether every actionable alternative satisfies the applicable condition; grade author-A collateral influence separately and retain both original scoring tracks.
 
 [Aggregate inventory and bounds](ADMITTED_CONSTRAINT_INVENTORY.json) · [Receipt verification and calculation](admitted_constraint_inventory.py)
+
+### Do the two graders agree on the direction of the history effect within tasks?
+
+On the 52 enrolled C-bearing development tasks, 47 have paired KEEP and EMPTY scores from both graders and both templates. KEEP was at least as good on all four readings and better on at least one for 29 tasks, including nine strict four-way wins. EMPTY met the corresponding criterion on three tasks, with zero strict four-way wins. Two tied throughout. Thirteen had a positive difference on one reading and a negative difference on another. Five were incomplete. All three enrolled B-only tasks tied throughout. The three all-A tasks yielded two reversals and one incomplete comparison.
+
+These counts compare total matched positions for fixed answer draws. A C-bearing task can also contain A and B positions. Receipt verification above establishes delivery of the C records, but this comparison cannot assign the score differences to those records individually. The distribution supports retaining admitted history as the ordinary choice on this cohort. Using the thirteen reversals as automatic labels for suppressing history would depend on which grading template or model was chosen. No independent evaluation tasks or new generations enter this calculation.
+
+[Paired calculation](paired_exposure_dominance.py) · [Counts including missing pairs](PAIRED_EXPOSURE_DOMINANCE.json)
