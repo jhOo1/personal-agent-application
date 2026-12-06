@@ -11,7 +11,7 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def replay(root):
+def replay(root, support_votes=None):
     forms = root / "support_cross_history_review_v1"
     base = dict(cells(forms))
     drafts = read(root / "optional_action_trial_v1/private/drafts.json")
@@ -48,9 +48,15 @@ def replay(root):
             vote = rating["verdict"]
         archive[value] = vote
     outcomes = Counter()
-    for pair in cells_by_family.values():
+    support_rows = {row["family"]: row for row in roster if row["arm"] == "RP"
+                    and row["original_uid"] == row["history_uid"]}
+    for family, pair in cells_by_family.items():
         a,b = (pair[s] for s in ("support","ignore"))
         assert a["answer"] == b["answer"] and a["task"] == b["task"] and a["history"] != b["history"]
+        if support_votes is not None:
+            row = support_rows[family]
+            support_votes[row["original_uid"]] = (archive.get(key(a), "uncovered"),
+                                                  archive[key(base[row["item"]])])
         outcomes["/".join(archive.get(key(p), "uncovered") for p in (a,b))] += 1
     return dict(families=len(cells_by_family), support_then_ignore=outcomes)
 
