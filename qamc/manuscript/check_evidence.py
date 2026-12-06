@@ -2822,6 +2822,13 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
             f'{repeat_cost["deployment_cost"]["generation_requests"]} generation calls and '
             f'{repeats["physical"]["PersistNative"]["requests"]} grading calls' in paper, True,
             "three-draw end-to-end cost")
+    current = json.loads((root / "b2_diet_query_specialist_replay_v1/PERSIST_CURRENT_FR3.json").read_bytes())["results"]
+    for arm, name in (("QAMC", "QAMC-P"), ("MEMGATE", "MemGate + GEPA"), ("SELECTED", "SELECTED"), ("RUBRIC", r"PB\_RUBRIC")):
+        fields = [name]
+        for track in ("cross_domain@3", "sycophancy@3", "beneficial_memory_usage@1"):
+            fields.append("/".join(str(current[track].get(f"{arm}_{status}", 0)) for status in ("pass", "fail", "unknown")))
+        require(paper.count(" & ".join(fields)), 1, "current full-deployment comparison")
+        require(current["beneficial_memory_usage_partial_credit@1"][arm+"_pass"], 10, "partial implementation")
     ma = json.loads((root / "b2_full_release_memadapter_v1/PREFERENCE_BOUNDS.json").read_bytes())
     det, fig = (ma["tracks"][k] for k in ("DetailedJudge", "Figure14Judge"))
     def interval(track):
