@@ -182,6 +182,18 @@ def check_feasible_writer(root, paper):
     for track, label in (("DetailedJudge", "Detailed"), ("Figure14Judge", "Figure~14")):
         free, option = (synthesis["scores"][track][a] for a in ("FREE", "OPTION"))
         require(f"{free}/{option} on {label}" in section, True, "paired synthesis Match")
+    synth_dir = root / "paired_option_synthesis_v1"
+    focused = json.loads((synth_dir / "ROLE_REVIEW.json").read_bytes())["counts"]
+    agreement = json.loads((synth_dir / "ROLE_NATIVE_AGREEMENT.json").read_bytes())
+    require(sum(group["tasks"] for group in agreement.values()), synthesis["common"], "synthesis review roster")
+    require(f'{focused["valid"]} validated pairs' in section, True, "synthesis validated reviews")
+    for role, description in (("B", "supporting"), ("C", "driving")):
+        values = [focused[f"{role}_{name}"] for name in ("OPTION", "FREE", "equivalent")]
+        require("/".join(map(str, values)) + " " + description in section, True, "synthesis action judgments")
+        require(focused["assigned_" + role] - sum(values), 3, "unresolved synthesis positions")
+    require(agreement["OPTION"]["tasks"], 6, "eligible retrospective switches")
+    for track in ("DetailedJudge", "Figure14Judge"):
+        require(agreement["OPTION"][track + "_net"], -1, "retrospective switch difference")
     for role in ("B", "C"):
         triplet = "/".join(str(counts[role + "_" + choice]) for choice in ("GENERAL", "CONSTRUCT", "equivalent"))
         require(triplet in section, True, role + " focused comparison")
@@ -204,7 +216,7 @@ def check_feasible_writer(root, paper):
                    for v in alternatives.values()}
     require(both_tracks, {(4,5,6,6)}, "three paired option edits")
     require("All three edits scored 4/6 on Detailed and 5/6 on Figure~14." in paper, True, "course grades in text")
-    return 4 + 17 + 6
+    return 4 + 17 + 6 + 9
 
 
 def check_grade_concordance(root, paper):
