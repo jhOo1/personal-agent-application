@@ -8,6 +8,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 REPORTS = Path("qamc/implementation/reports/qamc_contextual_match_v2_20261112")
 FILES = {
+    "correspondence_selector_shortcut_v1": ("correspondence_compiler.py", "RESULTS.json"),
     "single_evidence_writer_cross_v1": ("ANONYMOUS_FAMILIES.json", "AUTHOR_MATCH.json", "RESULTS.json", "verify_family_cross.py"),
     "selectivity_name_only_control_v1": ("RESULTS.json", "ANONYMOUS_SCORES.json", "verify_public.py"),
     "selectivity_withdrawal_judge_cross_v1": ("RESULTS.json",),
@@ -42,7 +43,7 @@ FILES = {
                                          "all_pair_transfer.py", "GAIN_REPEAT_RESULTS.json", "REPEAT_TRANSFER_RESULTS.json",
                                          "GAIN_REVERSE.json", "gain_transfer_summary.py",
                                          "ANCHOR_RPE_OPPONENTS.json", "PAIR_WRITER_CONTRACTS.md",
-                                         "serve_correspondence.py", "correspondence_prompts.json",
+                                         "serve_compiled_letter.py", "serve_correspondence.py", "correspondence_prompts.json",
                                          "serve_scheduled.py", "SCHEDULED_REPLAY.json", "DEPLOYMENT_COST.json",
                                          "serve_protected_dispatch.py", "serve_shared_scope.py", "serve_specialist.py",
                                          "shared_scope_replay.py", "task_dispatch.py"),
