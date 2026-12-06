@@ -39,8 +39,12 @@ def compare(repo):
             scores = {k:anchors[u][k][i] for k in ("old","rp","memadapter")}
             scores.update(r["scores"][t])
             for family in (str(r["family"]), "all"):
-                f = results.setdefault(t,{}).setdefault(family,dict(assigned=0,common=0,positions=0,matched={}))
+                f = results.setdefault(t,{}).setdefault(family,dict(assigned=0,common=0,positions=0,matched={},delta_bounds=[0,0]))
                 f["assigned"] += 1
+                ordinary, specified = scores["ordinary"], scores["specified"]
+                n = r["positions"]
+                f["delta_bounds"][0] += (specified if specified is not None else 0) - (ordinary if ordinary is not None else n)
+                f["delta_bounds"][1] += (specified if specified is not None else n) - (ordinary if ordinary is not None else 0)
                 if any(v is None for v in scores.values()):
                     continue
                 f["common"] += 1
