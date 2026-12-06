@@ -1,0 +1,5 @@
+# Does reducing optional dietary history survive a fresh draw?
+
+Repeat all nine previously activated development tasks in the frozen compact writer's BASE and COUNT conditions. Use the same service and full request under each condition, one new sample per task and arm. Reuse the original Qwen Detailed and Figure 14 templates and report all assigned tasks, paired denominators, missing-grade bounds and three source-group subtotals. The two-arm intervention makes different original evidence and its associated use fields available to the writer. The control retains the original optional evidence. Neither reads evaluation labels online.
+
+Prioritize the direction of the new paired contrast on both tracks, its distribution across source groups, and whether the same tasks strictly favor deletion on both tracks on both draws. All nine were enrolled by the original development trigger; this repeat tests sampling sensitivity within previously seen sources. It cannot establish performance on new dietary sources or other domains. Preserve QAMC-P while testing.
