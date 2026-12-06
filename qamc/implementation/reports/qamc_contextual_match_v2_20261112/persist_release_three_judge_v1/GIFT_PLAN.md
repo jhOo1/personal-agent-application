@@ -9,3 +9,7 @@ Only the third draw delivered both answers. With the plan visible, the writer of
 The plan-visible answer explicitly confined the price cap to the exchange. The shorter answer called it the gift limit without that condition. Its strict utility grade was nevertheless 3/3. The behavior therefore gives no basis for generally removing a task plan on this kind of request. One delivered pair from a single development root also cannot estimate a change in pass rate. Bibliographic descriptions and current retail prices were not independently checked.
 
 [Previous budget-source comparison](OCCASION_SOURCE.md) · [Ten-root plan comparison on original evidence](../persist_utility_plan_cross_v1/READOUT.md)
+
+### Final accounting
+
+Six writer requests yielded two answers and four timeouts with unknown delivery. Only the two delivered answers went to grading. The no-plan answer received 3 on the project Qwen utility rubric and the plan-visible grade timed out. This leaves **zero paired grades in three scheduled draws**. Among eight dispatched requests, three returned successfully with a combined 10,607 reported tokens; usage for the five timeouts is unknown. No retries. Retain the frozen writer. [Receipt replay](gift_plan_trial.py) · [Aggregate results](GIFT_PLAN.json)
