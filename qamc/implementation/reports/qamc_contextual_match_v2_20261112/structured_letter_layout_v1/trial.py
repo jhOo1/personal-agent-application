@@ -4,7 +4,6 @@ from pathlib import Path
 from runpy import run_path
 import sys
 
-from serve_compiled_letter import compiled_request
 from extension_trial import TRANSFER
 from qamc.common import sha
 from qamc.transport_helpers import read_reference
@@ -12,6 +11,7 @@ from wide_inventory import RANK
 
 HERE=Path(__file__).resolve().parent
 BASE=HERE.parent.name
+compiled_request=run_path(str(HERE.parent/"b2_diet_query_specialist_replay_v1/serve_compiled_letter.py"))["compiled_request"]
 
 
 def read(path):
