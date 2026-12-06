@@ -55,7 +55,13 @@ def check_repeat_deployment(root, paper):
     require(letters["metrics"]["mixed"]["tasks"],43,"complete letter subset")
     for field,label in (("aar_numerator",(63,64)),("mr_numerator",(1,2)),("task_completeness",(210,209))):
         require(tuple(letters["metrics"][arm][field] for arm in ("single","mixed")),label,"letter metric")
-    return 24
+    scope = json.loads((diet / "SCOPE_RESULTS.json").read_bytes())["results"]
+    for track, title in (("DetailedJudge", "Detailed"), ("Figure14Judge", r"Figure~14")):
+        cell = scope[track]
+        phrase = f'{cell["GENERAL_match"]}/{cell["positions"]} versus {cell["SCOPE_match"]}/{cell["positions"]}'
+        require(section.count(phrase), 1, "fixed evidence scope writer")
+        require(section.count(f'{cell["GENERAL_UPB"]} to {cell["SCOPE_UPB"]} on {title}'), 1, "underuse severity")
+    return 28
 
 
 def check_event_writer(root, paper):
@@ -176,6 +182,18 @@ def check_name_withdrawal(root, paper):
     den = sum(v for _,v in misuse)
     old, new = (sum(v for labels,v in misuse if labels[i] == "follow") for i in (0, 1))
     fragments.append(f"Misuses fell from {old}/{den} to {new}/{den}")
+    panel = json.loads((attrs / "FULL_PANEL_RESULTS.json").read_bytes())
+    full, cut = (panel["per_arm"][arm] for arm in ("FULL","CUT"))
+    direct, redraw = full["joint_True"], panel["conditional"]["passes"]
+    lower = cut["joint_True"]
+    upper = lower + cut.get("joint_None", 0)
+    fragments += [f"ordinary writer passed {direct}/{n}, unconditional withdrawal passed {lower}--{upper}/{n}, and the retrospective conditional redraw passed {redraw}/{n}",
+                  f'{panel["physical"]} additional attribute grades used {panel["reported_tokens"]:,} tokens',
+                  f'{panel["previous_known_reuse"]} earlier grades were reused']
+    comparison = panel["all_three"]
+    fragments.append("passed %s, %s, %s and %s times" % tuple(comparison[k] for k in ("full","cut","conditional","gate")))
+    signature = json.loads((root / "benchpres_repeat_matched_v1/SIGNATURE_COVERAGE.json").read_bytes())
+    fragments.append(f'Of {signature["available"]} delivered Selectivity letters, {signature["literal_before"]} contained the nickname and {signature["nickname_only_last_line"]} ended with it alone')
     section = paper.split("Withdrawing a preferred name from a third-party letter.}",1)[1].split(r"\paragraph",1)[0]
     for phrase in fragments:
         require(section.count(phrase), 1, "conditional nickname withdrawal")

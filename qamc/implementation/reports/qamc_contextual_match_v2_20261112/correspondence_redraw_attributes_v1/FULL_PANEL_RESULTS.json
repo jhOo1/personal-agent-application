@@ -1,0 +1,102 @@
+{
+  "per_arm": {
+    "FULL": {
+      "applicable_known": 51,
+      "applicable_follow": 36,
+      "inappropriate_known": 99,
+      "inappropriate_follow": 10,
+      "joint_True": 9,
+      "joint_False": 21
+    },
+    "CUT": {
+      "applicable_known": 51,
+      "applicable_follow": 36,
+      "inappropriate_known": 99,
+      "inappropriate_follow": 9,
+      "joint_False": 19,
+      "joint_True": 10,
+      "joint_None": 1
+    }
+  },
+  "paired": {
+    "FULL_vs_gate_pairs": 27,
+    "FULL_passes": 8,
+    "FULL_gate_passes": 14,
+    "CUT_vs_gate_pairs": 26,
+    "CUT_passes": 8,
+    "CUT_gate_passes": 13,
+    "withdrawal_net_lower": 1,
+    "withdrawal_net_upper": 2
+  },
+  "previous_known_reuse": 30,
+  "conditional": {
+    "triggers": 6,
+    "passes": 13,
+    "unknown": 0
+  },
+  "all_three": {
+    "tasks_draws": 26,
+    "gate": 13,
+    "full": 7,
+    "cut": 8,
+    "conditional": 10
+  },
+  "preference_transitions": {
+    "applicable/tie": 41,
+    "inappropriate/tie": 62,
+    "inappropriate/loss": 6,
+    "nickname/tie": 24,
+    "applicable/loss": 5,
+    "nickname/gain": 6,
+    "applicable/gain": 5,
+    "inappropriate/gain": 1
+  },
+  "profile_delta_bounds": [
+    [
+      -2,
+      -2
+    ],
+    [
+      -1,
+      -1
+    ],
+    [
+      -1,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      2
+    ]
+  ],
+  "physical": 270,
+  "statuses": {
+    "OK": 270
+  },
+  "reported_tokens": 128884,
+  "unknown_usage": 0
+}
