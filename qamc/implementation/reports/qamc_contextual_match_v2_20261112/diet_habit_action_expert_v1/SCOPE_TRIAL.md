@@ -1,0 +1,3 @@
+# Applying admitted constraints in dietary recommendations
+
+All nine earlier dietary COUNT development packets enter. Compare one fresh writer with general delivery guidance to one with explicit scope guidance. Both inherit the identical COUNT evidence, original system instructions, model and output cap. Reuse the two archived grading templates. Record paired Match and UPB severity (lower is better), and failures. Inspect the known ingredient exclusion and soft preferences after grading. To advance, require higher paired Match on both templates without higher underuse on either. Treat any gain on this repeatedly exposed panel as developmental. An unchanged anchor is available in the earlier report.
