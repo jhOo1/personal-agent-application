@@ -13,7 +13,7 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def run(research, *, intervention=None, experiment="admitted_alternative_writer_v1"):
+def run(research, *, intervention=None, paired_planner=None, experiment="admitted_alternative_writer_v1"):
     sys.path[:] = [p for p in sys.path if Path(p).resolve() != Path(__file__).resolve().parent]
     name = "qamc_contextual_match_v2_20261112"
     reports = research / "reports" / name
@@ -44,7 +44,9 @@ def run(research, *, intervention=None, experiment="admitted_alternative_writer_
     for u in selected:
         jobs[u,"ordinary"]=wires[u]
         scoped=copy.deepcopy(wires[u])
-        if intervention is None:
+        if paired_planner is not None:
+            pass  # Both writer inputs are materialized after the planner receipts arrive.
+        elif intervention is None:
             scoped["messages"][0]["content"]+="\n"+GUIDE
         else:
             intervention(scoped)
@@ -55,11 +57,24 @@ def run(research, *, intervention=None, experiment="admitted_alternative_writer_
     tracks = lib["TRACKS"]
     pin=dict(service=service, roster=sha(selected), requests=sha(list(jobs.values())),
              limits={stage:len(jobs) for stage in ("Writer",*tracks)})
+    if paired_planner is not None:
+        plans = {key: paired_planner.request(wire, key[1]) for key, wire in jobs.items()}
+        pin.update(planners=sha(list(plans.values())))
+        pin["limits"]["Planner"] = len(plans)
     cls=scope["Dispatch"]
     cls.__init__.__globals__.update(RUN=run_dir,PRIVATE=private)
     with probe.runner_lock(run_dir/"runner.lock"):
         probe.freeze(private/"FROZEN.json",pin)
         dispatcher=cls(pin)
+        if paired_planner is not None:
+            decisions = dispatcher.stage("Planner", plans)
+            compiler = run_path(str(reports/"b2_packet_state_policy_v1/runtime_core.py"))["task_plan"]
+            planning = Counter()
+            for key, wire in jobs.items():
+                receipt = decisions[key]
+                status = paired_planner.apply(wire, receipt, compiler)
+                planning[key[1] + "/" + status] += 1
+            dispatcher.stats["plan_application"] = dict(planning)
         replies=dispatcher.stage("Writer",jobs)
         stats={}
         for track in tracks:
