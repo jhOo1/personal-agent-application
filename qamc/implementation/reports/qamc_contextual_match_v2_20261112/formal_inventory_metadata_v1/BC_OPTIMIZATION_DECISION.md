@@ -118,3 +118,19 @@ We sent both actual archived deployments on the previously chosen 14 supporting 
 Of 21 B positions, QAMC-P / RP were classified as supporting on 10 / 10, driving on 7 / 11 and absent on 4 / 0. On 62 A positions, the reviewer classified 16 / 32 as supporting or driving. Of 17 B positions withheld from QAMC-P, its answer already showed support on nine and drive on four. At three positions QAMC-P was absent and RP supplied a supporting action. Two involved variations of the *same* bedroom accent-color choice. The third was a creative fusion cuisine option in a colleague dinner recommendation. The fourth absence was gentle instrumental audio: RP used preferred piano music in its default bedtime sequence, classified as drive. A count of recovered mentions would conflate distinct behaviors and double-count the bedroom fix.
 
 This identifies two candidate task changes for testing: add a compatible small accent to one element of a room, or make a cuisine available to diners without narrowing the restaurant choice for the group. These examples favor a bounded alternative over wholesale reopening but do not establish a policy or benchmark gain. Test against a task-only option and keep cases where a suitable option is already present in the denominator. [Results](BLIND_SUPPORT_POSITIONS.json) · [Review prompt, reconstruction and decoder](blind_support_positions.py).
+
+### Did either history require a different existing answer?
+
+On the same 14 exposed task families, we compared the best shared text per family with the best text per history. Each family had two fixed texts, the RP answer generated on the supporting history and the task-only answer. We verified that each text and the request stayed identical across the two history presentations, and that both texts faced the same history on each side. A family passes only when both histories have a usable delivery under the Astra action review.
+
+| Choice among these two texts | First reviews | With previously scheduled repeat cells substituted |
+|---|---:|---:|
+| Best single text for both histories, chosen after grading | 12/14 | 12/14 |
+| Best text separately per history, chosen after grading | 12/14 | 12/14 |
+| RP text on supporting history and task-only text on ignore history | 9–10/14 | 9/14 |
+| Families that can pass only by switching texts | 0/14 | 0/14 |
+| Families for which at least one history has no passing text | 2/14 | 2/14 |
+
+We enumerated both outcomes for each unresolved cell before comparing the policies. The simple role assignment can discard a useful RP answer on the ignore side; the full-history generator may have produced an answer that also works there. The shared and separate choices are hindsight bounds on this two-text inventory. An online agent still has to produce or identify a useful answer, and other candidate texts or families could yield different results. The two uncovered families are a reason to investigate candidate quality before adding more switching logic. This replay required zero new calls and kept the original benchmark scores.
+
+[Receipt-checked counts](ASTRA_CROSSED_SUPPORT.json) · [Reproduction](astra_crossed_support.py)

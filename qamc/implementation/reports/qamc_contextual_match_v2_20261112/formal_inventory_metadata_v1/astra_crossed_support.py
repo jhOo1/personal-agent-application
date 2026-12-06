@@ -42,6 +42,29 @@ def dispatch(src, dest):
             list(pool.map(submit, jobs[1:]))
 
 
+def action_capacity(panels):
+    """Count families served by one text, or separate texts, under both histories."""
+    from itertools import product
+
+    order = ("RP_support", "RP_ignore", "EMPTY_support", "EMPTY_ignore")
+    totals = {k: [0, 0] for k in ("shared", "separate", "requires_switch",
+                                    "neither_policy", "rp_support_empty_ignore")}
+    for panel in panels.values():
+        choices = [[True] if panel[k] == "pass" else [False] if panel[k] == "fail"
+                   else [False, True] for k in order]
+        outcomes = {k: [] for k in totals}
+        for rs, ri, es, ei in product(*choices):
+            shared = (rs and ri) or (es and ei)
+            separate = (rs or es) and (ri or ei)
+            for k, value in zip(outcomes, (shared, separate, separate and not shared,
+                                          not separate, rs and ei)):
+                outcomes[k].append(value)
+        for k, values in outcomes.items():
+            totals[k][0] += min(values)
+            totals[k][1] += max(values)
+    return totals
+
+
 def summarize(src, dest):
     votes, statuses = {}, Counter()
     usage_missing = 0
@@ -65,13 +88,22 @@ def summarize(src, dest):
             votes[item] = result["verdict"]
     keys = json.loads((src/"original/coordinator_only.json").read_bytes())
     panels = defaultdict(dict)
+    inputs = defaultdict(dict)
     margins = defaultdict(Counter)
     for k in keys:
         history = "support" if k["original_uid"] == k["history_uid"] else "ignore"
         cell = k["arm"] + "_" + history
         assert cell not in panels[k["family"]]
         panels[k["family"]][cell] = votes[k["item"]]
+        inputs[k["family"]][cell] = payloads[k["item"]]
         margins[cell][votes[k["item"]]] += 1
+    for data in inputs.values():
+        assert len(data) == 4 and all(v["task"] == data["RP_support"]["task"] for v in data.values())
+        for arm in ("RP", "EMPTY"):
+            assert data[arm + "_support"]["answer"] == data[arm + "_ignore"]["answer"]
+            assert data[arm + "_support"]["history"] != data[arm + "_ignore"]["history"]
+        for history in ("support", "ignore"):
+            assert data["RP_" + history]["history"] == data["EMPTY_" + history]["history"]
     def joint_pass(by_family):
         joint = Counter()
         for panel in by_family.values():
@@ -82,6 +114,7 @@ def summarize(src, dest):
             joint[both("RP")+" / "+both("EMPTY")] += 1
         return joint
     joint = joint_pass(panels)
+    first_capacity = action_capacity(panels)
     repeated = json.loads((src/"independent_repeat/coordinator_only.json").read_bytes())
     assert len(repeated) == len({k["first"] for k in repeated}) == 14
     assert all(payloads[k["first"]] == payloads[k["repeat"]] for k in repeated)
@@ -91,7 +124,8 @@ def summarize(src, dest):
         if k["item"] in replacements:
             history = "support" if k["original_uid"] == k["history_uid"] else "ignore"
             panels[k["family"]][k["arm"] + "_" + history] = replacements[k["item"]]
-    return dict(repeat_substituted_RP_then_EMPTY=joint_pass(panels), sources=len(panels), usage_missing=usage_missing, statuses=statuses, marginal=margins, both_histories_RP_then_EMPTY=joint,
+    return dict(primary_capacity=first_capacity, repeated_capacity=action_capacity(panels),
+                repeat_substituted_RP_then_EMPTY=joint_pass(panels), sources=len(panels), usage_missing=usage_missing, statuses=statuses, marginal=margins, both_histories_RP_then_EMPTY=joint,
                 first_then_repeated=agreement)
 
 
