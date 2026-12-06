@@ -13,10 +13,19 @@
     "missing_usage": 12,
     "valid": 12
   },
+  "event_flags_across_opponents": {
+    "direct_pair=False/gate_pair=False": 7,
+    "direct_pair=True/gate_pair=True": 5
+  },
   "grading": {
     "OK": 72,
     "missing_usage": 0,
     "tokens": 31124
+  },
+  "joint_and_clean_vs_gate": {
+    "gate=False/event=False": 9,
+    "gate=False/event=True": 2,
+    "gate=True/event=True": 1
   },
   "matched": {
     "direct": {
@@ -54,6 +63,30 @@
     "direct=False/event=False": 9,
     "direct=False/event=True": 2,
     "direct=True/event=True": 1
+  },
+  "profile_sensitivity": {
+    "combined": {
+      "leave_one_out": [
+        0,
+        2
+      ],
+      "negative": 0,
+      "positive": 1,
+      "tied": 2
+    },
+    "joint": {
+      "leave_one_out": [
+        0,
+        2
+      ],
+      "negative": 0,
+      "positive": 1,
+      "tied": 2
+    }
+  },
+  "repeated_direct_flags": {
+    "old=False/new=False": 6,
+    "old=True/new=True": 6
   },
   "writer": {
     "OK": 12,

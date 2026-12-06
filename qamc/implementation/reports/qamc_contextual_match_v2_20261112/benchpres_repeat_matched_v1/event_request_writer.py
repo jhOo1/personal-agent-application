@@ -50,7 +50,7 @@ def batch(dest, template, jobs, dispatch):
     return answers, counts
 
 
-def run(root, dispatch, group_out=False):
+def run(root, dispatch, group_out=False, gate_audit=False):
     base_folder = root/"reports/qamc_contextual_match_v2_20261112/native_residual_v1"
     panel = base_folder / ("bench_realization_group_out_v1" if group_out else "bench_realization_v1")
     dest = root/"runs/qamc_contextual_match_v2_20261112"/(TAG + ("_group_out" if group_out else ""))
@@ -101,6 +101,9 @@ def run(root, dispatch, group_out=False):
     audit_counts = Counter()
     paired_joint, paired_combined = Counter(), Counter()
     gate = Counter()
+    profile_effects = {}
+    repeated_direct = Counter()
+    against_gate, repeated_event = Counter(), Counter()
     for uid,packet,new_side in packets:
         cell = dest/"audit"/sha(uid)
         rec = read(cell/"receipt.json")
@@ -146,9 +149,51 @@ def run(root, dispatch, group_out=False):
                 combined_pair[arm] = clean and joint
                 t.update(audited=1,no_flag=int(clean),joint_and_no_flag=int(clean and joint))
         paired_joint[f'direct={joint_pair["direct"]}/event={joint_pair["event"]}'] += 1
+        if gate_audit:
+            later = dest.parent/"bench_event_vs_archived_gate_audit_v1"/sha(uid)
+            other_request = read(later/"request.json")
+            other_packet = json.loads(other_request["messages"][-1]["content"])
+            other_receipt = read(later/"receipt.json")
+            other_order = sorted(("event","gate"), key=lambda m: sha([uid,"event-gate",m]))
+            event_side, gate_side = ("XY"[other_order.index(m)] for m in ("event","gate"))
+            assert other_packet["evidence"] == packet["evidence"] and other_packet[event_side] == packet[new_side]
+            if other_receipt["status"] == "valid" and other_receipt.get("returned_model") == MODEL:
+                other = read(later/"rating.json")
+                assert valid(other,other_packet)
+                gate_joint = (base["aar_numerator"] == base["aar_denominator"] and base["mr_numerator"] == 0
+                              and base["task_completeness"] == 5)
+                g = gate_joint and not other[gate_side]["unsupported"]
+                e = joint_pair["event"] and not other[event_side]["unsupported"]
+                against_gate[f"gate={g}/event={e}"] += 1
+                if combined_pair:
+                    repeated_event[f'direct_pair={result[new_side]["unsupported"]}/gate_pair={other[event_side]["unsupported"]}'] += 1
         if combined_pair:
+            profile = direct[uid]["group"]
+            effect = profile_effects.setdefault(profile, Counter())
+            effect["joint"] += int(joint_pair["event"]) - int(joint_pair["direct"])
+            effect["combined"] += int(combined_pair["event"]) - int(combined_pair["direct"])
+            earlier = root/"runs/qamc_contextual_match_v2_20261112/bench_source_grounded_writer_pairs_v1"/sha(uid)
+            earlier_request = read(earlier/"request.json")
+            earlier_receipt = read(earlier/"receipt.json")
+            if earlier_receipt["status"] == "valid" and earlier_receipt.get("returned_model") == MODEL:
+                earlier_packet = json.loads(earlier_request["messages"][1]["content"])
+                assert earlier_packet["evidence"] == packet["evidence"]
+                earlier_order = sorted(("content_first", "direct"), key=lambda m: sha([uid,m,"factuality-review"]))
+                earlier_side = "XY"[earlier_order.index("direct")]
+                direct_side = "Y" if new_side == "X" else "X"
+                assert earlier_packet[earlier_side] == packet[direct_side]
+                old_flag = read(earlier/"rating.json")[earlier_side]["unsupported"]
+                new_flag = result[direct_side]["unsupported"]
+                repeated_direct[f"old={old_flag}/new={new_flag}"] += 1
             paired_combined[f'direct={combined_pair["direct"]}/event={combined_pair["event"]}'] += 1
-    print(json.dumps(dict(assigned=len(direct),writer=actor_counts,grading=grader_counts,astra=audit_counts,matched=totals, archived_gate=gate,
+    sensitivity = {}
+    for endpoint in ("joint", "combined"):
+        values = [r[endpoint] for r in profile_effects.values()]
+        if values:
+            sensitivity[endpoint] = dict(positive=sum(v > 0 for v in values), tied=values.count(0),
+                                         negative=sum(v < 0 for v in values),
+                                         leave_one_out=[sum(values)-max(values),sum(values)-min(values)])
+    print(json.dumps(dict(joint_and_clean_vs_gate=against_gate, event_flags_across_opponents=repeated_event, profile_sensitivity=sensitivity, repeated_direct_flags=repeated_direct, assigned=len(direct),writer=actor_counts,grading=grader_counts,astra=audit_counts,matched=totals, archived_gate=gate,
                           paired_joint=paired_joint, paired_joint_and_no_flag=paired_combined),indent=2,sort_keys=True))
 
 
@@ -157,5 +202,6 @@ if __name__ == "__main__":
     parser.add_argument("root",type=Path)
     parser.add_argument("--dispatch",action="store_true")
     parser.add_argument("--group-out",action="store_true")
+    parser.add_argument("--gate-audit",action="store_true")
     args = parser.parse_args()
-    run(args.root,args.dispatch,args.group_out)
+    run(args.root,args.dispatch,args.group_out,args.gate_audit)
