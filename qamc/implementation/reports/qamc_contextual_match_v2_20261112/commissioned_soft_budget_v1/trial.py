@@ -6,7 +6,7 @@ from pathlib import Path
 from runpy import run_path
 import subprocess
 import sys
-from policy import choose, transform
+from support_budget import choose, transform
 
 HERE=Path(__file__).resolve().parent
 def read(p):
@@ -17,7 +17,7 @@ def run(repo):
     base=Path("reports/qamc_contextual_match_v2_20261112")
     root=repo/"runs"/base.name
     cards=read(root/"b2_direct_packet_v1/private/FROZEN.json")["cards"]
-    wires=json.loads(subprocess.check_output([sys.executable,"-B",str(HERE/"capture.py")],cwd=repo))
+    wires=json.loads(subprocess.check_output([sys.executable,"-P","-B",str(HERE/"capture.py")],cwd=repo))
     assert len(wires)==151
     groups=defaultdict(list)
     for uid,wire in wires.items():
