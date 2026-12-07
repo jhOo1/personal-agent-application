@@ -33,3 +33,15 @@ Restricting the comparison to draws with all three cold token counts yields 63 d
 The stricter intersection contains 18 letters with three complete score-and-cost pairs each. On these 54 draws QAMC passes 32 times versus 33 for Gate, uses 633,228 versus 806,374 tokens (21.5% less) and needs 90 versus 108 calls. Both have 82.22% AAR and 0% MR when the per-round attribute rates are averaged; completeness sums are 256 versus 258 out of 270. Selectivity uses 247,660 tokens and passes 14 times. These observed trade-offs are conditional on measurable usage. They do not establish noninferiority, a monetary-price ratio or a latency benefit. Deployment call counts reflect the actual path length charged independently for each draw; reused archived preparation is not claimed as a new physical request. On all 75 scored draws regardless of usage coverage, mean AAR/MR is 86.21%/0.43% for the integrated candidate and 85.23%/0.43% for Gate under the project judge.
 
 [Per-round costs and scores](LETTER_COST.json) · [Computation](letter_cost.py). Use the export launcher with mode `letter_cost` and the restored checkout.
+
+### Reusing preparation for three answers to the same letter
+
+The three archived writer draws used the same selected packet for a given letter. Count its matching selector request and response once per letter for both QAMC and Gate; retain every writer call. No preparation is shared across letters or systems. The same 18 letters and 54 observed answers give the following breakdown.
+
+| Method | Selector calls / tokens | Writer calls / tokens | Total calls / tokens | Joint passes |
+|---|---:|---:|---:|---:|
+| Integrated QAMC | 12 / 68,633 | 54 / 427,329 | 66 / 495,962 | 32 |
+| Strong Gate | 18 / 100,329 | 54 / 505,387 | 72 / 605,716 | 33 |
+| Selectivity | 0 / 0 | 54 / 247,660 | 54 / 247,660 | 14 |
+
+With shared preparation the token difference between QAMC and Gate is 109,754 (18.12% of Gate). The 31,696 difference in preparation and 78,058 difference in writing sum to this number. The comparison charges the matching observed selector once and verifies that charging it three times recovers the previously reported cold totals for each method. It reuses the same grades and makes no assumption about the output of a freshly sampled selector. The writer portion includes both input and output tokens; its reduction does not by itself show shorter delivered answers.
