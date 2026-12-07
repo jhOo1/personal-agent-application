@@ -491,6 +491,7 @@ if __name__ == "__main__":
     parser.add_argument("--sensitivity", action="store_true", help="Also repeat the grouped resampling")
     args = parser.parse_args()
     verify()
+    subprocess.run([sys.executable, "-B", str(ROOT / "exercise_dispatch.py")], check=True)
     subprocess.run([sys.executable, "-B", "verify_scores.py"],
                    cwd=REPORTS / "release_prompt_external_triplets_v1", check=True)
     if args.runtime:

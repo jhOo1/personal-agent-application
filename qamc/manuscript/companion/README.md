@@ -27,6 +27,10 @@ The default offline check also reconstructs the registered independent single-pr
 
 The single-preference writer crossover includes 16 anonymized development assignments in eight query families. The default verifier reconstructs the four writing/exposure cells under strict grading and separate Boolean Match extraction. Within each family it sums the two matched outcomes before comparing full with deployed exposure. Both writing contracts improve in three families, both decline in two, both tie in two, and only the native writer improves in one. The two declining families are the two ignore families. These families had been used during development. Exact model receipts and regrading require the private archive.
 
+## Exercise the integrated dispatch
+
+Run `python3 -B exercise_dispatch.py` from the extracted archive. The script calls the same input-only routing function as the integrated development system in the six-page manuscript. It probes the precedence of a reusable-template request, a recipient-only output instruction, the presence of current facts, delegation for an explicit brevity preference, and the time-limited language adaptation. These invented inputs show the branch actually taken, including surface dependence on the recipient marker. They have no benchmark scores. This offline exercise covers dispatch and writer choices. Reconstructing every downstream writer wire for the 216 exposed assignments requires the restored research archive.
+
 ## Exercise the generator
 
 Set up Python 3.12, install the tokenizer and populate its encoding cache before switching offline.

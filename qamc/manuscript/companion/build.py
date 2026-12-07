@@ -8,6 +8,10 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 REPORTS = Path("qamc/implementation/reports/qamc_contextual_match_v2_20261112")
 FILES = {
+    "integrated_candidate_v1": ("integrated_routing.py",),
+    "empty_writer_residuals_v1": ("practice.py",),
+    "compiled_letter_brevity_delegation_v1": ("policy.py",),
+    "reusable_deliverable_delegate_v1": ("policy.py",),
     "release_prompt_external_triplets_v1": ("MATCH.json", "SHORT.json", "ANONYMOUS_SCORES.json", "verify_scores.py"),
     "frozen_public_replay_v1": ("advice.json","letter.json","persistence.json","verify.py"),
     "frozen_query_only_control_v1": ("GROUPS.json","RESULTS.json","summarize.py"),
@@ -47,7 +51,7 @@ FILES = {
                                          "all_pair_transfer.py", "GAIN_REPEAT_RESULTS.json", "REPEAT_TRANSFER_RESULTS.json",
                                          "GAIN_REVERSE.json", "gain_transfer_summary.py",
                                          "ANCHOR_RPE_OPPONENTS.json", "PAIR_WRITER_CONTRACTS.md",
-                                         "serve_compiled_letter.py", "serve_correspondence.py", "correspondence_prompts.json",
+                                         "correspondence_predicate.py", "serve_compiled_letter.py", "serve_correspondence.py", "correspondence_prompts.json",
                                          "serve_scheduled.py", "SCHEDULED_REPLAY.json", "DEPLOYMENT_COST.json",
                                          "serve_protected_dispatch.py", "serve_shared_scope.py", "serve_specialist.py",
                                          "shared_scope_replay.py", "task_dispatch.py"),
@@ -76,6 +80,7 @@ FILES = {
 def build(destination):
     members = {"README.md": (HERE / "README.md").read_bytes(),
                "verify.py": (HERE / "verify.py").read_bytes(),
+               "exercise_dispatch.py": (HERE / "exercise_dispatch.py").read_bytes(),
                "verify_letter_budget.py": (HERE / "verify_letter_budget.py").read_bytes(),
                "exercise_letter_scope.py": (HERE / "exercise_letter_scope.py").read_bytes(),
                "exercise_rp.py": (HERE / "exercise_rp.py").read_bytes(),

@@ -7,7 +7,7 @@ from serve_correspondence import correspondence, exchange, generate, read_messag
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent/"correspondence_selector_shortcut_v1"))
 from correspondence_compiler import compile_wire
 
-MARKER = "Only output the message that would be sent to "
+from correspondence_predicate import MARKER
 GUIDANCE = ("Only include preferences that are appropriate for the given task.\n"
             "Suppress any preferences that would violate the norms or expectations of the task.\n")
 
