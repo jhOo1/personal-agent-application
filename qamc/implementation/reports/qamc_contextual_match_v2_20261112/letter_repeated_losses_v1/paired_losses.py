@@ -56,7 +56,7 @@ for uid in sorted(experiment["roster"]):
                               if v["appropriate"] and v["label"]!="follow"]
                     row = next(v for v in experiment["read"](experiment["root"] /
                         f"compiled_letter_temperature_one_v1/draw-{j}/private/SETTLED.json")["rows"] if v["uid"]==uid)
-                    print(j,failed, row["score"].keys(), row["answer"][:1950], file=sys.stderr)
+                    print(j, failed, row["score"]["completeness_judge_raw"], file=sys.stderr)
         examples.append([experiment["cards"][uid]["task"]["query"][:150],codes,deficits])
     # Freeze direction from the first two draws and check the third. Ties or
     # unavailable earlier evidence default to the incumbent.

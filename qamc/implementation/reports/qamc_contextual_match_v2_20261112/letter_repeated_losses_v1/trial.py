@@ -14,6 +14,7 @@ from extension_trial import TRANSFER
 here=Path(__file__).resolve().parent
 base=here.parent
 sys.path.insert(0,str(base/"compiled_letter_brevity_delegation_v1"))
+sys.modules.pop("policy",None)
 with redirect_stdout(StringIO()):
     ctx=run_path(str(base/"compiled_letter_brevity_delegation_v1/replay.py"))
 from importlib.util import spec_from_file_location,module_from_spec
@@ -72,14 +73,19 @@ affected={(r["uid"],int(r["method"].split("-")[1])) for r in rows}
 jobs={(r["uid"],r["method"]):ctx["panel"]["measures"](r["score"]) for r in data["rows"]}
 def totals(scope):
     out={s:Counter() for s in ("plain","emphasis")}
+    lower = upper = 0
     for u,j in scope:
         default=scores[u,j,"gate" if u in ctx["changed"] else "hybrid"]
         a,b=(jobs[u,f"{m}-{j}"] for m in out) if (u,j) in affected else (default,default)
+        if (u,j) in affected:
+            lower += (b["joint"] if b else 0) - (a["joint"] if a else 1)
+            upper += (b["joint"] if b else 1) - (a["joint"] if a else 0)
         if a is not None and b is not None:
             for m,v in zip(out,(a,b)):
                 out[m].update(v,valid=1)
-    return out
+    return dict(out, assigned_joint_delta_bounds=[lower,upper])
 print(json.dumps(dict(changed_draws=len(affected),changed_letters=len({u for u,j in affected}),
      changed=totals(affected),outside=totals([(u,j) for u,j in affected if "Review medication history" not in ctx["cards"][u]["task"]["query"]]),
+     common=totals(ctx["panel"]["matched"]),
      full=totals([(u,j) for u in ctx["roster"] for j in range(3)]),
      statuses=Counter(r["status"] for r in data["ledger"]),tokens=sum((r.get("usage") or {}).get("total_tokens",0) for r in data["ledger"])),indent=2))
