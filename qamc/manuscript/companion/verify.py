@@ -141,6 +141,12 @@ def verify():
         expected, name = line.split("  ", 1)
         if sha256((ROOT / name).read_bytes()).hexdigest() != expected:
             raise ValueError(f"File digest mismatch: {name}")
+    run_path(str(REPORTS / "frozen_public_replay_v1/verify.py"))["verify"]()
+    control = REPORTS / "frozen_query_only_control_v1"
+    output = subprocess.check_output([sys.executable, "-B", str(control/"summarize.py")])
+    if json.loads(output) != json.loads((control/"RESULTS.json").read_bytes()):
+        raise ValueError("Frozen query-only comparison differs")
+    print("Final three development panels and grouped query-only control reproduced.")
     verify_focal_review()
     from verify_letter_budget import verify as verify_budget
     print("Cold-cost and pooled redraw comparison:", verify_budget(REPORTS / "benchpres_repeat_matched_v1"))

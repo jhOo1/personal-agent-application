@@ -1,0 +1,48 @@
+"""Export only numeric score patterns for the final development comparisons."""
+import json
+from collections import Counter
+from contextlib import redirect_stdout
+from io import StringIO
+from pathlib import Path
+from runpy import run_path
+import sys
+
+base = Path(__file__).resolve().parent.parent
+mode = sys.argv[2]
+report, script = {
+    "advice": ("integrated_external_league_v1","league.py"),
+    "letter": ("compiled_letter_brevity_delegation_v1","replay.py"),
+    "persistence": ("reusable_deliverable_delegate_v1","panel.py"),
+}[mode]
+sys.path.insert(0,str(base/report))
+with redirect_stdout(StringIO()):
+    ctx = run_path(str(base/report/script))
+patterns = Counter()
+if mode == "advice":
+    columns = ["positions","detailed_qamc","figure14_qamc","detailed_ipe","figure14_ipe",
+               "detailed_rp","figure14_rp","detailed_memgate","figure14_memgate","detailed_memadapter","figure14_memadapter"]
+    for uid, arms in ctx["paired_rows"].items():
+        row = [ctx["cards"][uid]["positions"]]
+        for arm in ("integrated","ipec_fig17","rp","memgate_fig17","memadapter"):
+            row.extend(arms[arm])
+        patterns[tuple(row)] += 1
+elif mode == "letter":
+    columns = ["four_way_common","candidate","gate","selectivity"]
+    for uid in ctx["roster"]:
+        for draw in range(3):
+            scores = ctx["scores"]
+            method = "gate" if uid in ctx["changed"] else "hybrid"
+            def joint(name):
+                item = scores[uid,draw,name]
+                return item["joint"] if item is not None else -1
+            patterns[(int((uid,draw) in ctx["panel"]["matched"]),joint(method),joint("gate"),joint("selectivity"))]+=1
+else:
+    from persist_memgate_development import extract
+    external, _ = extract({u:c for u,c in ctx["cards"].items() if c["domain"]=="PersistBench"})
+    columns = ["track","candidate","memgate"]
+    for (uid,label),result in ctx["final_outcomes"].items():
+        if label=="partial":
+            continue
+        count = 1 if label=="beneficial_memory_usage" else 3
+        patterns[label,result,external[uid,"MEMGATE",count]] += 1
+print(json.dumps(dict(columns=columns,patterns=[[*key,v] for key,v in sorted(patterns.items())]),indent=2))

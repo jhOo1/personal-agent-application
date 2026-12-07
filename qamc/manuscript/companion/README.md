@@ -1,5 +1,8 @@
 # QAMC paper companion
 
+The default verifier reconstructs the final frozen development results from anonymous outcome counts. It checks all five systems on 818 advice positions, the 75 jointly graded letter draws out of 93, and all 34 persistence roots including unresolved grades. It also recomputes the strong query-only comparison and source-group resampling on 805 positions. These offline checks require no API credentials. The included counts support arithmetic replay; regenerating original answers or reassessing them requires the private inputs and model services.
+
+
 Extract the archive and run the commands below from its root. The default check uses Python 3.12's standard library and works offline. It checks the included files against SHA256SUMS and recomputes the complete paired-history analysis from 151 anonymized RPEval development rows. The manifest detects file changes after extraction.
 
 ```sh

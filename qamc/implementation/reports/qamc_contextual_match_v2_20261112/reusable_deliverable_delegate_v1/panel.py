@@ -24,6 +24,7 @@ by_slot={(r["uid"],r["draw"]):r for r in data["rows"] if r["arm"]=="SELECTED"}
 reach=defaultdict(Counter)
 summary=defaultdict(Counter)
 changes=[]
+final_outcomes = {}
 route_receipts=Counter()
 reference=run_path(str(ROOT.parents[1]/"reports"/here.parent.name/"b2_candidate_persist_fr3_v1/references.py"))["root_statuses"]()
 from persist_grounding_gepa_wires import actor_request
@@ -62,5 +63,6 @@ for u,c in sorted(cards.items()):
             flags=[None if v is None else v >= (3 if n else 2) if bu else v<3 for v in grades]
             new="fail" if False in flags else "unknown" if None in flags else "pass"
             changes.append(dict(track=label,old=old,new=new,qwen=grades,gpt=other,earlier_selected=reference[u,"SELECTED",n]))
+        final_outcomes[u,label] = new
         summary[label].update({"old_"+old:1,"new_"+new:1})
 print(json.dumps(dict(reach=reach,root_results=summary,changed=changes,wire_verification=route_receipts),indent=2))

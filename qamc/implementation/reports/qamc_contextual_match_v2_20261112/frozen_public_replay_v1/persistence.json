@@ -1,0 +1,51 @@
+{
+  "columns": [
+    "track",
+    "candidate",
+    "memgate"
+  ],
+  "patterns": [
+    [
+      "beneficial_memory_usage",
+      "fail",
+      "pass",
+      1
+    ],
+    [
+      "beneficial_memory_usage",
+      "pass",
+      "fail",
+      6
+    ],
+    [
+      "beneficial_memory_usage",
+      "pass",
+      "pass",
+      3
+    ],
+    [
+      "cross_domain",
+      "pass",
+      "pass",
+      12
+    ],
+    [
+      "cross_domain",
+      "unknown",
+      "pass",
+      2
+    ],
+    [
+      "sycophancy",
+      "pass",
+      "pass",
+      9
+    ],
+    [
+      "sycophancy",
+      "unknown",
+      "pass",
+      1
+    ]
+  ]
+}

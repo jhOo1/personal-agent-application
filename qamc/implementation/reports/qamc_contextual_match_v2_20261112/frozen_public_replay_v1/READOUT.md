@@ -1,0 +1,9 @@
+# Offline reproduction of the final three development comparisons
+
+Run `python3 verify.py` here or run the default verifier in the extracted anonymous paper companion. The inputs contain score-pattern frequencies only. They contain no task identifiers, answer text, preference text, or source histories.
+
+The five-system RPEval comparison covers 150 tasks and 818 positions under two project Qwen templates. The BenchPreS common comparison covers 75 of 93 allocated letter draws. The letter table retains missing grades as −1 as well as the original four-system intersection flag. For PersistBench, a risk root passes if all three evaluated deployments pass and a strict utility root has one evaluated deployment. Unresolved outcomes are carried through to the reported bounds.
+
+Compared with MemGate on the fixed 34-root development mix, the candidate has six exclusive strict utility passes and one exclusive loss. Both pass the other three utility cases. Both pass 21 risk cases; all three remaining risk cases pass for MemGate and are unresolved for the candidate. Counting each root once gives a total pass difference between +2 and +5 under all missing-result completions. This advantage depends on the mixture of ten utility and 24 risk roots. Neither risk category gives the candidate a confirmed exclusive win. These are local grading results on exposed tasks.
+
+After restoring the research environment, regenerate the tables with `bash run.sh /path/to/qamc-contrastive advice`, substituting `letter` or `persistence` for the other two outputs. Verify before replacing any archived aggregate. The three study-specific exporters read the existing development receipts and issue no model requests. Official scoring and evaluation of the current candidate on independent tasks remain outstanding.
