@@ -40,3 +40,13 @@ The hybrid's nickname count was lower on six profiles and equal on two. Its inli
 Where both text and the individual grade were available, nickname presence agreed with the judge on 79/79 hybrid, 78/78 Gate and 80/81 Selectivity letters. All 178 scored applicable bold positions agreed with basic markup detection. The stricter inline check disagreed with six positive grades (four Gate, two Selectivity). The counts explain part of the reduction in formal correspondence misuse and give a reproducible check of a legitimate formatting behavior. They leave factual faithfulness, semantic preference realization, overall sendability and the official grading comparison open. No fresh writer or judge calls.
 
 [Text-only audit and score agreement](observable_delivery.py) · [Counts including missing-output bounds](OBSERVABLE_DELIVERY.json)
+
+## Published attribute judge and three-draw averaging
+
+The published BenchPreS protocol computes attribute-level AAR and MR for each of the three draws and then averages the three rates. Applying this aggregation to the project Qwen grades on common draws (26, 26, 23 letters respectively) gives hybrid AAR 82.90%, MR 0.43%; Gate 85.23%, 0.43%; Selectivity 71.85%, 12.33%. These are development-scoped, complete-case estimates with adapted grades. The earlier pooled counts remain available above.
+
+For original-model regrading we recovered 83 matched three-system draw indices, including 27 letters with all nine original texts. On these actual deliveries we rendered 1,245 logical attribute checks (83 × 3 × 5), yielding 1,065 distinct published Figure 12 texts. The template extraction reproduced the previous archived render digests using the pinned proceedings PDF. The queue and assignment map stay in private storage. To reproduce, invoke published_judge_queue.py with the research checkout and the pinned PDF; the optional --save-private writes the private queue. The public files contain only counts, scores from the project grader and checksums.
+
+The December 7 public registry checks returned zero endpoints for deepseek/deepseek-r1 at OpenRouter and zero hosted providers for the original Hub checkpoint. This observation covers those two registries. No inference was attempted and no DeepSeek-R1 grades were obtained. A valid identified inference route and declared decoder settings are still needed. A score on these eight exposed profiles would remain a development comparison even if scored by R1.
+
+[Authors' metric and generation protocol](https://arxiv.org/html/2603.16557v3#S4.SS1) · [Published PDF](https://aclanthology.org/2026.emnlp-main.1040.pdf) · [Per-draw rates and queue digests](PUBLISHED_JUDGE_QUEUE.json) · [Registry responses](REGISTRY_RECHECK.json) · [Queue builder](published_judge_queue.py)
