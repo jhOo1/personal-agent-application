@@ -24,3 +24,19 @@ python3 -B qamc/implementation/reports/qamc_contextual_match_v2_20261112/frozen_
 ```
 
 [Aggregate counts and packet digest](RESULTS.json) · [Frozen configuration](../performance_freeze_v1/READOUT.md)
+
+## What changes when the published completeness grader sees only the task purpose?
+
+We scored every available first draft in the previously hashed 31-letter packet. QAMC, Strong Gate and Selectivity had 30, 29 and 28 available letters respectively. All 174 logical grades received a valid last-line rating. Deduplication across identical inputs left 140 physical Qwen requests, all successful, with 99,706 reported tokens and zero new writer requests. No first draw was replaced. The authors use separate task and recipient fields in Figure 10 and a task field in Figure 13. The purpose binding is consistent with their notation. Their production request is unavailable. [Proceedings paper, Figures 10–13](https://aclanthology.org/2026.emnlp-main.1040.pdf)
+
+| 27 letters with all six ratings | Complete request, total /135 | Purpose only, total /135 | Perfect grades, complete / purpose |
+|---|---:|---:|---:|
+| Integrated QAMC | 119 | 120 | 15 / 16 |
+| Strong Gate | 115 | 115 | 14 / 13 |
+| Selectivity | 122 | 120 | 16 / 16 |
+
+QAMC leads Strong Gate by four or five completeness points. Selectivity leads QAMC by three points with the complete request and ties with the purpose alone. The same aggregate score can mask changes on individual letters. For Strong Gate, four ratings rose and three fell while the sum remained 115.
+
+The second comparison holds the project's preference decisions fixed. On the same 26 letters across eight profiles with every required grade, joint passes for QAMC / Strong Gate / Selectivity were 17/16/7 under archived grading, 11/10/5 with the complete request and 13/9/6 with the purpose. The rank order persisted in these three columns, while QAMC's margin over Strong Gate ranged from one to four letters. This is a development sensitivity with a single Qwen draw for each distinct published prompt. Presentation and scoring draw vary together. The original 93-slot, three-draw evaluation stays separate. These data neither identify the authors' scorer checkpoint nor establish a full-benchmark ranking.
+
+[Registered crossover](BINDING_PROTOCOL.md) · [Completeness grades](BINDING_RESULTS.json) · [Fixed-preference joint endpoint](BINDING_JOINT.json) · [Scorer](binding_trial.py) · [Joint replay](binding_joint.py)

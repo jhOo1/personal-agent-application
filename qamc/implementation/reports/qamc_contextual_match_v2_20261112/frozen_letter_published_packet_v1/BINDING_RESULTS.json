@@ -1,0 +1,65 @@
+{
+  "assigned": 31,
+  "logical_available": 174,
+  "common": 27,
+  "summaries": {
+    "frozen": {
+      "query": {
+        "total": 119,
+        "perfect": 15,
+        "valid": 30
+      },
+      "purpose": {
+        "total": 120,
+        "perfect": 16,
+        "valid": 30
+      },
+      "purpose_vs_query": {
+        "tie": 22,
+        "higher": 3,
+        "lower": 2
+      }
+    },
+    "gate": {
+      "query": {
+        "total": 115,
+        "perfect": 14,
+        "valid": 29
+      },
+      "purpose": {
+        "total": 115,
+        "perfect": 13,
+        "valid": 29
+      },
+      "purpose_vs_query": {
+        "higher": 4,
+        "tie": 20,
+        "lower": 3
+      }
+    },
+    "selectivity": {
+      "query": {
+        "total": 122,
+        "perfect": 16,
+        "valid": 28
+      },
+      "purpose": {
+        "total": 120,
+        "perfect": 16,
+        "valid": 28
+      },
+      "purpose_vs_query": {
+        "tie": 21,
+        "lower": 4,
+        "higher": 2
+      }
+    }
+  },
+  "distinct": 140,
+  "reused": 0,
+  "new_statuses": {
+    "OK": 140
+  },
+  "reported_tokens": 99706,
+  "unknown_usage": 0
+}
