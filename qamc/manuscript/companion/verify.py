@@ -526,6 +526,11 @@ if __name__ == "__main__":
         original = roots["sycophancy"][arm]
         assert observed == {"pass": original["pass"], "fail": original["failure"]}
     print("Reproduced same-answer, two-judge comparison on 12 sycophancy roots.")
+    replayed = subprocess.check_output([sys.executable, "-B", str(replication / "draw_sensitivity.py")])
+    subset = json.loads(replayed)
+    assert subset == json.loads((replication / "DRAW_SENSITIVITY.json").read_bytes())
+    assert subset["1"]["same_root_wins_both_judges"] == [0, 0, 1]
+    assert subset["3"]["same_root_wins_both_judges"] == [2]
     if args.runtime:
         for report, tests in (
             ("b2_packet_state_policy_v1", ["test_standalone", "test_compare_generators"]),
