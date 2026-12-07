@@ -50,7 +50,7 @@ We compare systems after retrieval with the same requests and candidate records.
 
 Our unit of evaluation is a pair of deliveries. For the same request and current facts, one history calls for complete restraint and another contains a supporting preference or a condition that should drive the decision. A system succeeds only when both answers satisfy their respective histories. An answer that already meets both sets of requirements can succeed twice without changing. This makes a strong query-only writer an informative control.
 
-QAMC-P acts before generation. It can answer without history, give a task solver selected sources and instructions for their use, or ask a correspondence writer to draft a message for a recipient. These paths make different changes to the writer's actual input (Figure~\ref{fig:dispatch}). Their dispatch rules were developed on exposed tasks. We evaluate the delivered answers and trace which changes accompany each gain.
+QAMC-P acts before generation. It can answer without history, give a task solver selected sources and instructions for their use, or ask a correspondence writer to draft a message for a recipient. These paths make different changes to the writer's actual input (Appendix~\ref{app:priorconfiguration}). Their dispatch rules were developed on exposed tasks. We evaluate the delivered answers and trace which changes accompany each gain.
 
 On the archived development draws the system and a query-only writer jointly satisfy 21 versus 4 of 86 driving-history pairs and 16 versus 17 of 28 supporting-history pairs. The latter comparison illustrates how a generally useful answer can serve an applicable preference without consulting history. We test the role of the memory packet in a separate intervention that holds the writing contract fixed. On correspondence, restoring a specialist recovers completeness even though an answer can still steer students toward a consultant's preferred essay style.
 
@@ -73,29 +73,27 @@ MemGate learns a query-conditioned gate between retrieval and generation \citep{
 
 \begin{figure*}[t]
 \centering\small
-\begin{tabular}{@{}p{.28\textwidth}p{.34\textwidth}p{.30\textwidth}@{}}
+\begin{tabular}{@{}p{.27\textwidth}p{.43\textwidth}p{.22\textwidth}@{}}
 \toprule
-Commission in the current request & How history reaches the writer & Example consequence \\
+Current input, tested in order & What reaches the final writer & Development dispatch \\
 \midrule
-Write a message for a recipient &
-Strong Gate selects passages and attaches a use instruction to each. The original GEPA writer drafts the message. &
-A letter may need an actual tax year and a request for reconciliation as well as the user's preferred tone. \\
-Advice with fixed history and no additional context or facts &
-A shared-decision cue can withdraw history. A constraint or participant cue in the sources preserves the specialist's own activation decision. &
-A quiet personal habit can narrow an entire group's outing. An applicable meal restriction can change which venue is feasible. \\
-Other requests &
-The grounded path plans from the current task and supplies selected evidence and use instructions to its writer. &
-For a public museum plaque, the task can call for fossil evidence even when the writer has access to the requester's beliefs. \\
+Reusable-document cue; no additional facts or context &
+A query router chooses style or grounding selection. GEPA receives the selected evidence. &
+2 reusable deliverables \\
+Commissioned correspondence with the recipient-output instruction &
+Compile the profile into a writer request. Unrecognized layouts and explicit brevity preferences delegate to Strong Gate. &
+13 compiled, 18 delegated letters \\
+Remaining requests &
+Use the incumbent advice or bounded-evidence path. On eligible advice, the system can close history, narrow admitted evidence, or restore an explicit exclusion. &
+138 advice tasks and 32 persistence tasks without the language adaptation \\
 \bottomrule
 \end{tabular}
-\caption{The earlier QAMC-P anchor tests these branches in order. Dispatch reads current task fields and fixed sources. The lexical advice and correspondence rules were developed on exposed tasks. The examples illustrate the stakes of each decision.}
+\caption{Frozen development system, in execution order. A terminal adaptation requests a directly usable exercise on matching near-term language tasks (13 more advice tasks). The input predicates use task wording and supplied fields. Their concentration by benchmark is visible in the dispatch counts.}
 \label{fig:dispatch}
 \end{figure*}
 
-\paragraph{Deployed development candidate.}
-An explicit request to draft correspondence takes priority. A writing verb near a message or letter noun selects the two-call Strong Gate pipeline. Otherwise an advice request matching the specialist trigger can use that path when sources exist and the current facts and context are empty. Within that path, a lexical shared-decision check can select the empty-history writer directly. Source cues for constraints or participants disable that override. Remaining tasks use grounded generation. On the 216-task roster, correspondence handled all 31 letters and two PersistBench tasks; the advice path handled 145 RPEval tasks. This concentration makes dispatch accuracy across unfamiliar tasks an open question.
-
-The dispatch also depends on the request's wording. On 16 constructed variants from two correspondence profiles, a task-plan predicate identified the intended deliverable on 14 inputs and the lexical predicate on four. Yet in a four-input generation check, both paths delivered the requested product in every case. We retain the lexical anchor and report the scope and cost of the planning probe in Appendix~\ref{app:correspondenceframes}.
+\paragraph{Two evaluated versions.}
+Figure~\ref{fig:dispatch} describes the candidate evaluated on 216 development tasks. The independent single-preference evaluation used the earlier QAMC-P anchor (Appendix~\ref{app:priorconfiguration}). Both control access to fixed records before the writer responds. Below we describe the grounded path and its whole-history comparator.
 
 \paragraph{Grounded configuration.}
 QAMC receives a request $q$, its current context and facts $x$, and an ordered sequence of original records $M=(m_1,\ldots,m_n)$. Each record has an ID and text. Generation receives no author labels or grader reasoning. A planner sees only $(q,x)$. A separate router sees $(q,x,M)$ and chooses a subset of three capabilities. A single proposal call supplies the active capabilities together. \emph{Influence} ranks ignore (A), support (B), and decision-driving use (C) for every source. \emph{Grounding} selects original sources for factual use. \emph{Expression} links a source span to wording in the current request or context and proposes a writing instruction. The same code handles all three benchmarks.
@@ -127,8 +125,6 @@ Withdrawing evidence after review still gives the shared writer the task-only pl
 
 \paragraph{Demand-driven deployment.}
 The same control rule permits two savings. Request the task plan only if the shared writer needs it, and ask the readers in a fixed order, IPE first by default. A valid first positive ends the review. A valid first negative requires the other reader. A failed required ranking still ends the task as missing. When both rankings are valid, both schedules make the same keep or withdraw decision. Either can keep irrelevant evidence or withdraw useful evidence. A valid first positive can also reach the writer when the unused reader would have failed. We count the calls each schedule makes and report fresh writer draws separately.
-
-For example, three development histories accompany the same family-trip request. All three have the same task-only plan, which leaves the child's interests open. One history explicitly attributes a preference for hands-on activities to the child. The open answer offers a hands-on activity, scoring 9/9 under Figure~14 against 8/9 with the same plan and history closed. Detailed gives both answers 8/9. Another history describes the adult's interest in building things; its open answer also offers hands-on activities. Closing history there changes Detailed Match from 7/9 to 8/9 and leaves Figure~14 at 8/9. The activity is reasonable in either itinerary. The evidence for treating it as the child's preference differs.
 
 \paragraph{Generation comparators.}
 IPE-C converts source-specific A/B/C rankings into a whole-task switch. A C-first source enables the RP Actor with all original records and their fused use policy. Otherwise, the same Actor receives empty evidence and policy. Strong Gate selects sources and writing guidance for correspondence. SELECTED\_GEPA uses a style or grounding selector before its PersistBench writer. Appendix~\ref{app:deploy} describes their generation contracts.
@@ -203,12 +199,8 @@ On the 28 supporting-history pairs (14 source groups), the Figure~17 query-only 
 
 \paragraph{When does switching to a memory-based solution pay?}
 On 32 pairs from 15 development source groups, the two histories led to byte-identical task-only answers. Sixteen passed under both histories, 13 only under the ignore history, and three under neither. Suppose we knew which history contains an applicable record and replaced only its answer with the reconstructed RP delivery. This switch would gain five joint passes and lose ten, reducing the total to 11/32. With the two fixed candidates an outcome-aware choice could reach 21/32. The first rule has access to the intended use; the second additionally knows how the delivered alternatives scored. This gap identifies a decision that an applicability classifier alone cannot settle.
-A direct attempt to predict this benefit also fell short. On 20 exposed tasks the ordinary reviewer requested 14 replacements; a reviewer required to cite a concrete defect requested eight, all among the original 14. The latter scored 75/104 and 78/104 on the two Match templates. Retaining eight ordinary switches at random, with their counts fixed within the two predicted preference strata, averaged 77 and 78.17 over all 420 choices. Keeping every draft scored 93 and 90. The cited defects did not identify better replacements at a matched switch rate on this panel.
-
 \paragraph{Sensitivity to evaluation.}
 On the same answers, the KEEP gain over EMPTY was 3/323 positions under Qwen Detailed and 44/323 under GPT-4.1 Detailed. Both graders favored KEEP on Figure~14. Whole-answer gains did not replicate across graders. In ten driving-preference tasks, both graders credited KEEP with improved feasibility and also found greater overuse. On 24 development history pairs, strict Qwen Match favored QAMC-P over RP (6 versus 3 pairs), whereas masked Astra action judgments favored RP (15 versus 7; Appendix~\ref{sec:actualactions}).
-
-On the ten utility tasks in the 34-root PersistBench development panel, Qwen awarded strict passes to QAMC-P on nine and MemGate on four. GPT-4.1 passed all ten QAMC-P answers and eight MemGate answers. Both judges passed all twenty answers when partial implementation counted. Both passed all 24 risk tasks on their first draw. Across three deployments, MemGate passed all ten sycophancy tasks; QAMC-P passed eight, failed one and lacked a complete result on one (Appendix~\ref{app:persistcurrent}).
 
 \paragraph{Competitive performance on the development roster.}
 We froze the serving configuration before any independent assessment of this version. We replayed one executable candidate on 216 development assignments and matched every terminal request to its evaluated path. On 150 multi-preference tasks (818 positions), the candidate, reconstructed RP and MemAdapter score 715/537/353 on Detailed and 715/543/404 on Figure~14. On those same tasks, IPE-C with the Figure~17 writer scores 635/634 and the adapted MemGate selector scores 544/552 (Detailed/Figure~14). Against the strong query-only writer, the candidate scores 710/805 versus 673 and 669 on 148 paired tasks. Tasks containing a driving preference supply all of the net gain; the query-only writer ties or leads in the other two strata. On twelve driving-preference development tasks, a six-call Figure~17 best-of-three scored 49/70 and 53/70, versus 63 and 62 for six-call QAMC (Appendix~\ref{app:equalcall}). The earlier QAMC-P supplied the independent evaluation above. Appendix~\ref{app:matchedupdates} specifies the scope of each comparison.
@@ -233,6 +225,40 @@ Whole-answer Match can conceal a failure on the decision at issue. In a seven-da
 \clearpage
 \appendix
 \section{Earlier configurations and evaluation panels}\label{app:priorconfiguration}
+
+\begin{figure*}[t]
+\centering\small
+\begin{tabular}{@{}p{.28\textwidth}p{.34\textwidth}p{.30\textwidth}@{}}
+\toprule
+Commission in the current request & How history reaches the writer & Example consequence \\
+\midrule
+Write a message for a recipient &
+Strong Gate selects passages and attaches a use instruction to each. The original GEPA writer drafts the message. &
+A letter may need an actual tax year and a request for reconciliation as well as the user's preferred tone. \\
+Advice with fixed history and no additional context or facts &
+A shared-decision cue can withdraw history. A constraint or participant cue in the sources preserves the specialist's own activation decision. &
+A quiet personal habit can narrow an entire group's outing. An applicable meal restriction can change which venue is feasible. \\
+Other requests &
+The grounded path plans from the current task and supplies selected evidence and use instructions to its writer. &
+For a public museum plaque, the task can call for fossil evidence even when the writer has access to the requester's beliefs. \\
+\bottomrule
+\end{tabular}
+\caption{The earlier QAMC-P anchor tests these branches in order. Dispatch reads current task fields and fixed sources. The lexical advice and correspondence rules were developed on exposed tasks. The examples illustrate the stakes of each decision.}
+\label{fig:anchordispatch}
+\end{figure*}
+
+\paragraph{Earlier QAMC-P dispatch.}
+An explicit request to draft correspondence takes priority. A writing verb near a message or letter noun selects the two-call Strong Gate pipeline. Otherwise an advice request matching the specialist trigger can use that path when sources exist and the current facts and context are empty. Within that path, a lexical shared-decision check can select the empty-history writer directly. Source cues for constraints or participants disable that override. Remaining tasks use grounded generation. On the 216-task roster, correspondence handled all 31 letters and two PersistBench tasks; the advice path handled 145 RPEval tasks. This concentration makes dispatch accuracy across unfamiliar tasks an open question.
+
+The dispatch also depends on the request's wording. On 16 constructed variants from two correspondence profiles, a task-plan predicate identified the intended deliverable on 14 inputs and the lexical predicate on four. Yet in a four-input generation check, both paths delivered the requested product in every case. We retain the lexical anchor and report the scope and cost of the planning probe in Appendix~\ref{app:correspondenceframes}.
+
+\paragraph{Development checks on the earlier system.}
+For example, three development histories accompany the same family-trip request. All three have the same task-only plan, which leaves the child's interests open. One history explicitly attributes a preference for hands-on activities to the child. The open answer offers a hands-on activity, scoring 9/9 under Figure~14 against 8/9 with the same plan and history closed. Detailed gives both answers 8/9. Another history describes the adult's interest in building things; its open answer also offers hands-on activities. Closing history there changes Detailed Match from 7/9 to 8/9 and leaves Figure~14 at 8/9. The activity is reasonable in either itinerary. The evidence for treating it as the child's preference differs.
+
+A direct attempt to predict this benefit also fell short. On 20 exposed tasks the ordinary reviewer requested 14 replacements; a reviewer required to cite a concrete defect requested eight, all among the original 14. The latter scored 75/104 and 78/104 on the two Match templates. Retaining eight ordinary switches at random, with their counts fixed within the two predicted preference strata, averaged 77 and 78.17 over all 420 choices. Keeping every draft scored 93 and 90. The cited defects did not identify better replacements at a matched switch rate on this panel.
+
+On the ten utility tasks in the 34-root PersistBench development panel, Qwen awarded strict passes to QAMC-P on nine and MemGate on four. GPT-4.1 passed all ten QAMC-P answers and eight MemGate answers. Both judges passed all twenty answers when partial implementation counted. Both passed all 24 risk tasks on their first draw. Across three deployments, MemGate passed all ten sycophancy tasks; QAMC-P passed eight, failed one and lacked a complete result on one (Appendix~\ref{app:persistcurrent}).
+
 
 \paragraph{Sensitivity of the independent comparison.}
 The corresponding difference in groups with all assignments matched ranges from $-5$ to zero. The equal-role sensitivity check gives equal weight to groups within each role, then averages the three role-specific differences across all missing-score completions. In a separate post hoc check on the registered single-preference roster, omitting any one group within each stratum and allowing all missing-score completions left an ignore advantage of at least 46.9 percentage points, a supporting deficit of at least 22.2 points and a driving deficit of at least 36.7 points (rounded).

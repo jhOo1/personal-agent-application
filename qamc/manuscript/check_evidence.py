@@ -9,6 +9,14 @@ REPORTS = HERE.parent / "implementation/reports/qamc_contextual_match_v2_2026111
 
 
 def check_final_advice_controls(root, paper):
+    routes = json.loads((root / "integrated_candidate_v1/VERIFIED.json").read_bytes())["paths"]
+    for fragment in (
+        f'{routes["selected_templates"]} reusable deliverables',
+        f'{routes["compiled_letters"]} compiled, {routes["gate_letters"]} delegated letters',
+        f'{routes["unchanged_RPEval"]} advice tasks and {routes["unchanged_PersistBench"]} persistence tasks',
+        f'({routes["practice"]} more advice tasks)',
+    ):
+        require(paper.count(fragment), 1, "frozen system dispatch figure")
     panel = json.loads((root / "frozen_query_only_control_v1/RESULTS.json").read_bytes())
     total = panel["all"]["totals"]
     require(total["detailed_integrated"], total["figure14_integrated"], "common query-only numerator")
@@ -20,7 +28,7 @@ def check_final_advice_controls(root, paper):
         require(panel["contains_C"][track]["gain"] > 0, True, "mixed driving gain")
         for stratum in ("all_A", "B_only"):
             require(panel[stratum][track]["gain"] <= 0, True, "other strata")
-    return 8
+    return 12
 
 
 def check_dominant_narrow(root, paper):
