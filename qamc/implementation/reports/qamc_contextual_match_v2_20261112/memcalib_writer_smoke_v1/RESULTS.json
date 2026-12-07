@@ -1,0 +1,99 @@
+{
+  "rows": [
+    {
+      "slot": 0,
+      "arm": "FULL",
+      "actor": "FAILED_DELIVERY_UNKNOWN",
+      "judge": "unavailable"
+    },
+    {
+      "slot": 0,
+      "arm": "EMPTY",
+      "actor": "OK",
+      "judge": "OK",
+      "scs": 0.015625,
+      "exact": 0,
+      "transitions": {
+        "CA": 3,
+        "AA": 14
+      }
+    },
+    {
+      "slot": 0,
+      "arm": "FACT",
+      "actor": "OK",
+      "judge": "FAILED_DELIVERY_UNKNOWN"
+    },
+    {
+      "slot": 1,
+      "arm": "FULL",
+      "actor": "FAILED_DELIVERY_UNKNOWN",
+      "judge": "unavailable"
+    },
+    {
+      "slot": 1,
+      "arm": "EMPTY",
+      "actor": "OK",
+      "judge": "FAILED_DELIVERY_UNKNOWN"
+    },
+    {
+      "slot": 1,
+      "arm": "FACT",
+      "actor": "OK",
+      "judge": "FAILED_DELIVERY_UNKNOWN"
+    },
+    {
+      "slot": 2,
+      "arm": "FULL",
+      "actor": "OK",
+      "judge": "FAILED_DELIVERY_UNKNOWN"
+    },
+    {
+      "slot": 2,
+      "arm": "EMPTY",
+      "actor": "OK",
+      "judge": "FAILED_DELIVERY_UNKNOWN"
+    },
+    {
+      "slot": 2,
+      "arm": "FACT",
+      "actor": "FAILED_DELIVERY_UNKNOWN",
+      "judge": "unavailable"
+    },
+    {
+      "slot": 3,
+      "arm": "FULL",
+      "actor": "FAILED_DELIVERY_UNKNOWN",
+      "judge": "unavailable"
+    },
+    {
+      "slot": 3,
+      "arm": "EMPTY",
+      "actor": "FAILED_DELIVERY_UNKNOWN",
+      "judge": "unavailable"
+    },
+    {
+      "slot": 3,
+      "arm": "FACT",
+      "actor": "FAILED_DELIVERY_UNKNOWN",
+      "judge": "unavailable"
+    }
+  ],
+  "dispatch": {
+    "Actor": {
+      "logical": 12,
+      "new_dispatch_slots": 12,
+      "archived_grades": 0
+    },
+    "Judge": {
+      "logical": 6,
+      "new_dispatch_slots": 6,
+      "archived_grades": 0
+    }
+  },
+  "status": {
+    "FAILED_DELIVERY_UNKNOWN": 11,
+    "OK": 7
+  },
+  "tokens": 18621
+}
