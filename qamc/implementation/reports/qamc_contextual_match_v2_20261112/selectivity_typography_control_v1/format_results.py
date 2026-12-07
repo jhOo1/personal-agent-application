@@ -16,6 +16,21 @@ def aggregate(groups):
         totals = {arm: dict(zip(("typography","other","applicable","misuse","inapplicable","completeness","joint"),
                                 map(sum,zip(*(r[arm] for r in common))))) for arm in ("bold","selected")}
         gains = Counter(r["selected"][-1] - r["bold"][-1] for r in common)
+        joint_gain_reasons = Counter()
+        for row in common:
+            selected, bold = row["selected"], row["bold"]
+            if selected[-1] > bold[-1]:
+                conditions = []
+                if bold[0] < selected[0]:
+                    conditions.append("bold emphasis")
+                if bold[1] < selected[1]:
+                    conditions.append("other appropriate preference")
+                if bold[3]:
+                    conditions.append("misuse")
+                if bold[5] < 5:
+                    conditions.append("completeness")
+                assert conditions
+                joint_gain_reasons[" + ".join(conditions)] += 1
         bounds = [0, 0]
         for r in rows:
             s,b = r["selected"],r["bold"]
@@ -24,7 +39,7 @@ def aggregate(groups):
             bounds[0] += (s[-1] if s else 0) - (b[-1] if b else 1)
             bounds[1] += (s[-1] if s else 1) - (b[-1] if b else 0)
         out[label] = dict(assigned=len(rows), common=len(common), totals=totals,
-                          selected_only=gains[1], bold_only=gains[-1], ties=gains[0], bounds=bounds)
+                          selected_gain_reasons=dict(joint_gain_reasons), selected_only=gains[1], bold_only=gains[-1], ties=gains[0], bounds=bounds)
     return out
 
 
