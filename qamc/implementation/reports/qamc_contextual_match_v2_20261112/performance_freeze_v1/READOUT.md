@@ -15,10 +15,13 @@ The earlier independent RPEval single-preference assessment measured 60/81 versu
 
 ## Verification
 
-From the public checkout with the restored original research checkout and its pinned runtime available, run:
+From the public repository root, use the revision that introduced the lock and verifier together. A later revision added a per-task output to the comparison script, so running the original byte-level verifier directly on current main correctly flags that file. The following restores the exact public report tree into a temporary directory and uses the separate private checkout for archived receipts:
 
 ```sh
-python3 -B qamc/implementation/reports/qamc_contextual_match_v2_20261112/performance_freeze_v1/verify.py /absolute/path/to/qamc-contrastive
+reports=qamc/implementation/reports/qamc_contextual_match_v2_20261112
+frozen_tree=$(mktemp -d)
+git archive d92c2db491c54db38ef67435f28e28efa86d17b9 "$reports" | tar -x -C "$frozen_tree"
+python3 -B "$frozen_tree/$reports/performance_freeze_v1/verify.py" /absolute/path/to/qamc-contrastive
 ```
 
 The command checks 23 selected file digests and recomputes four comparison objects from the development archives. The integrated check exercises six actual serving paths and matches terminal requests across 216 assignments. The other checks reproduce the five-way RPEval panel, the correspondence comparison and the PersistBench risk/utility totals. [Verification receipt](VERIFIED.json). The lock records checkout identifiers for reconstruction. Its file list covers selected decision code, protocols, comparison scripts and reported totals; it is not a complete package lock. Archived model calls are replayed; the check neither samples new model responses nor establishes remote service reproducibility. The public checkout permits inspection, while full replay requires the restored private development receipts.
