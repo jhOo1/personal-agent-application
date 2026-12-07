@@ -531,6 +531,9 @@ if __name__ == "__main__":
     assert subset == json.loads((replication / "DRAW_SENSITIVITY.json").read_bytes())
     assert subset["1"]["same_root_wins_both_judges"] == [0, 0, 1]
     assert subset["3"]["same_root_wins_both_judges"] == [2]
+    role_bounds = subprocess.check_output([sys.executable, "-B", str(replay / "advice_role_bounds.py")])
+    assert json.loads(role_bounds) == json.loads((replay / "ADVICE_ROLE_BOUNDS.json").read_bytes())
+    assert json.loads(role_bounds)["contains_drive"]["detailed"]["BC"] == [129, -60, 95]
     if args.runtime:
         for report, tests in (
             ("b2_packet_state_policy_v1", ["test_standalone", "test_compare_generators"]),

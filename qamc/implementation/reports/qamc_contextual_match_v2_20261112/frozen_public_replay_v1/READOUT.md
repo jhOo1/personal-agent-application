@@ -45,3 +45,9 @@ The three archived writer draws used the same selected packet for a given letter
 | Selectivity | 0 / 0 | 54 / 247,660 | 54 / 247,660 | 14 |
 
 With shared preparation the token difference between QAMC and Gate is 109,754 (18.12% of Gate). The 31,696 difference in preparation and 78,058 difference in writing sum to this number. The comparison charges the matching observed selector once and verifies that charging it three times recovers the previously reported cold totals for each method. It reuses the same grades and makes no assumption about the output of a freshly sampled selector. The writer portion includes both input and output tokens; its reduction does not by itself show shorter delivered answers.
+
+### How much of the advantage over IPE-C can be credited to applicable positions?
+
+The 150 five-way complete development tasks contain 655 Ignore, 68 Support and 95 Drive positions. Within the 67 tasks containing Drive, 281 of 410 positions are Ignore. The candidate gains 66 and 62 matches on these tasks, but neither total identifies which positions changed. Using each task's original role counts and both systems' total matches, the combined Support/Drive difference on those tasks ranges from −60 to +95 on Detailed and −55 to +87 on Figure 14. On the full panel the corresponding bounds are −72 to +109 and −64 to +100. These are the tight marginal arithmetic limits from these inputs under arbitrary allocations of matches, not uncertainty intervals. Actual identified position verdicts or separately validated action judgments are needed for a narrower claim. Offline labels serve only to characterize fixed answers.
+
+[Anonymous role and score counts per task](ADVICE_ROLE_ROWS.json) · [Bound computation](advice_role_bounds.py) · [All roles and denominators](ADVICE_ROLE_BOUNDS.json)

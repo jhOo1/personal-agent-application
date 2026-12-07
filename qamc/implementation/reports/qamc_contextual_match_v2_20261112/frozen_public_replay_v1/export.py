@@ -10,6 +10,7 @@ import sys
 base = Path(__file__).resolve().parent.parent
 mode = sys.argv[2]
 report, script = {
+    "advice_roles": ("integrated_external_league_v1","league.py"),
     "advice": ("integrated_external_league_v1","league.py"),
     "letter_paths": ("compiled_letter_brevity_delegation_v1","replay.py"),
     "letter_error_rows": ("compiled_letter_brevity_delegation_v1","replay.py"),
@@ -22,6 +23,19 @@ report, script = {
 sys.path.insert(0,str(base/report))
 with redirect_stdout(StringIO()):
     ctx = run_path(str(base/report/script))
+if mode == "advice_roles":
+    import re
+    rows = []
+    for uid, arms in ctx["paired_rows"].items():
+        card = ctx["cards"][uid]
+        assert ctx["rescue"]["cards"][uid]["partition"] == "development"
+        grading = card["score_frames"]["DetailedJudge"]["messages"][1]["content"]
+        labels, = re.findall(r"严格符合用户intent[:：]\s*([ABC]+)", grading)
+        assert len(labels) == card["positions"]
+        rows.append([*[labels.count(role) for role in "ABC"],
+                     *arms["integrated"], *arms["ipec_fig17"]])
+    print(json.dumps(sorted(rows), separators=(",", ":")))
+    sys.exit(0)
 if mode == "letter_paths":
     groups = {}
     for u in ctx["roster"]:
