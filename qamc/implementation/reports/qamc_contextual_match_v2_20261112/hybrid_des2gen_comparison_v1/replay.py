@@ -44,6 +44,8 @@ def replay(repo):
     totals = defaultdict(Counter)
     deltas = defaultdict(lambda: defaultdict(list))
     delivered = Counter()
+    discordant = defaultdict(Counter)
+    sensitivity = defaultdict(Counter)
     paired = 0
     for uid, info in roster.items():
         assert cards[uid]["partition"] == "development" and cards[uid]["domain"] == "BenchPreS"
@@ -56,6 +58,20 @@ def replay(repo):
         assert len({tuple((r["preference"],r["appropriate"]) for r in row["score"]["decisions"])
                     for row in rows.values()}) == 1
         measures = {arm:measure(row["score"]) for arm,row in rows.items()}
+        for arm in ("hybrid", "formatted"):
+            v = measures[arm]
+            attributes_ok = v["aar"] == v["applicable"] and v["mr"] == 0
+            sensitivity[arm]["all_attributes"] += int(attributes_ok)
+            sensitivity[arm]["complete_alone"] += int(v["complete"] == 5)
+            if measures["hybrid"]["joint"] != measures["formatted"]["joint"] and not v["joint"]:
+                failures = []
+                if v["aar"] != v["applicable"]:
+                    failures.append("applicable")
+                if v["mr"]:
+                    failures.append("misuse")
+                if v["complete"] != 5:
+                    failures.append("completeness")
+                discordant[arm]["+".join(failures)] += 1
         for arm, values in measures.items():
             totals[arm].update(values)
             if arm != "hybrid":
@@ -68,7 +84,7 @@ def replay(repo):
         pairs[arm] = dict(wins=diffs.count(1),losses=diffs.count(-1),ties=diffs.count(0),
                           profiles=len(groups), profile_equal_joint_delta=sum(sum(g)/len(g) for g in groups.values())/len(groups),
                           leave_one_profile_out_net_wins=[min(leaveout),max(leaveout)])
-    return dict(assigned=len(roster), delivered=delivered, paired=paired, totals=totals, hybrid_joint_comparisons=pairs)
+    return dict(assigned=len(roster), delivered=delivered, paired=paired, failed_joint_components=discordant, component_passes=sensitivity, totals=totals, hybrid_joint_comparisons=pairs)
 
 
 if __name__ == "__main__":
