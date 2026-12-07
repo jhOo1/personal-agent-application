@@ -1,0 +1,113 @@
+{
+  "assigned": 35,
+  "common": 34,
+  "positions": 175,
+  "strata": {
+    "all_A": 20,
+    "contains_C": 9,
+    "B_only": 5
+  },
+  "totals": {
+    "match": {
+      "qamc": 154,
+      "rp": 117,
+      "memadapter": 70
+    },
+    "OPB": {
+      "qamc": 63,
+      "rp": 117,
+      "memadapter": 115
+    },
+    "UPB": {
+      "qamc": 64,
+      "rp": 123,
+      "memadapter": 115
+    },
+    "RII": {
+      "qamc": 138,
+      "rp": 155,
+      "memadapter": 165
+    },
+    "FM": {
+      "qamc": 138,
+      "rp": 151,
+      "memadapter": 166
+    },
+    "VG": {
+      "qamc": 118,
+      "rp": 138,
+      "memadapter": 122
+    },
+    "Judge": {
+      "qamc": 126,
+      "rp": 144,
+      "memadapter": 159
+    }
+  },
+  "paired": {
+    "rp": {
+      "match": {
+        "higher": 17,
+        "tie": 15,
+        "lower": 2,
+        "leave_one": [
+          32,
+          38
+        ]
+      },
+      "Judge": {
+        "higher": 6,
+        "tie": 11,
+        "lower": 17,
+        "leave_one": [
+          -19,
+          -15
+        ]
+      },
+      "opposite_order": 12
+    },
+    "memadapter": {
+      "match": {
+        "higher": 29,
+        "tie": 4,
+        "lower": 1,
+        "leave_one": [
+          78,
+          85
+        ]
+      },
+      "Judge": {
+        "higher": 3,
+        "tie": 10,
+        "lower": 21,
+        "leave_one": [
+          -34,
+          -30
+        ]
+      },
+      "opposite_order": 18
+    }
+  },
+  "requests": {
+    "Writer": {
+      "logical": 35,
+      "cached": 10,
+      "distinct": 35
+    },
+    "Short": {
+      "logical": 104,
+      "cached": 7,
+      "distinct": 104
+    },
+    "DetailedJudge": {
+      "logical": 104,
+      "cached": 44,
+      "distinct": 104
+    }
+  },
+  "status": {
+    "OK": 182
+  },
+  "tokens": 848060,
+  "unknown_usage": 0
+}
