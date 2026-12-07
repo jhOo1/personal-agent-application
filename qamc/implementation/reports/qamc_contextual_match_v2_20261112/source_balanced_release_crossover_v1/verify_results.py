@@ -1,5 +1,6 @@
 """Recompute the published complete-case table using the anonymous source rows."""
 import json
+from collections import Counter
 from pathlib import Path
 
 from strata import summarize
@@ -33,3 +34,15 @@ for other, recorded in table["paired"].items():
                                        lower=sum(x < 0 for x in diffs), leave_one=[min(omitted), max(omitted)])
     assert recorded["opposite_order"] == sum(x*y < 0 for x,y in zip(*differences.values()))
 print("All published score totals, paired contrasts, leave-one-group ranges and missing-score bounds verified.")
+
+delivery_rows = read("DELIVERY_ROWS.json")
+delivery = read("DELIVERY.json")
+assert len(delivery_rows) == delivery["groups"]
+ratings = Counter()
+for row in delivery_rows:
+    first, second = row["forward"], row["reverse"]
+    category = "missing" if None in (first, second) else first if first == second else "disagree"
+    assert row["delivery"] == category
+    ratings[category] += 1
+assert ratings == delivery["counts"]
+print("Order-balanced task-only outcomes verified.")
