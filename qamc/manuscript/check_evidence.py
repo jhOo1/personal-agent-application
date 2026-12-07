@@ -1272,6 +1272,20 @@ def check_later_comparisons(root, paper):
         f'{bench["common_draws"]} matched draws at temperature one, the hybrid, Gate and Selectivity jointly pass {a}, {b} and {c}',
         f'from {a} to {results["candidate"]["joint"]}, with every gain confined to one profile',
     ]
+    integrated = json.loads((root / "integrated_candidate_v1/VERIFIED.json").read_bytes())
+    aligned = integrated["matched_rpeval"]
+    practice = json.loads((root / "empty_writer_residuals_v1/PANEL.json").read_bytes())
+    risk = json.loads((root / "reusable_deliverable_delegate_v1/RESULTS.json").read_bytes())["root_results"]
+    claims.extend([
+        f'on {integrated["verified"]} development assignments',
+        f'{aligned["tasks"]} multi-preference tasks ({aligned["positions"]} positions)',
+        '/'.join(str(aligned[a+"_detailed"]) for a in ("entry","rp","memadapter")) + " on Detailed",
+        '/'.join(str(aligned[a+"_fig14"]) for a in ("entry","rp","memadapter")) + " on Figure~14",
+        f'on {results["candidate"]["joint"]}, {results["gate"]["joint"]} and {results["selectivity"]["joint"]}',
+        f'integrated candidate scores {practice["full_candidate"][0]}/820 under both templates',
+        f'strict utility remains {risk["beneficial_memory_usage"]["new_pass"]}/10',
+    ])
+    require(practice["full_candidate"][0], practice["full_candidate"][1], "integrated grades agree on full panel")
     for claim in claims:
         require(claim in paper, True, "later development candidates: "+claim)
     return len(claims)
