@@ -12,6 +12,7 @@ mode = sys.argv[2]
 report, script = {
     "advice": ("integrated_external_league_v1","league.py"),
     "letter_paths": ("compiled_letter_brevity_delegation_v1","replay.py"),
+    "letter_residuals": ("compiled_letter_brevity_delegation_v1","replay.py"),
     "letter_cost": ("compiled_letter_brevity_delegation_v1","replay.py"),
     "letter_repeats": ("compiled_letter_brevity_delegation_v1","replay.py"),
     "letter": ("compiled_letter_brevity_delegation_v1","replay.py"),
@@ -30,6 +31,10 @@ if mode == "letter_paths":
         letters = groups.setdefault(group,[])
         letters.append([[ctx["scores"][u,j,m]["joint"] for j in range(3)] for m in paths])
     print(json.dumps(sorted(sorted(v) for v in groups.values()),indent=2))
+    sys.exit(0)
+if mode == "letter_residuals":
+    from letter_residuals import summarize
+    print(json.dumps(summarize(ctx),indent=2))
     sys.exit(0)
 if mode == "letter_cost":
     from letter_cost import summarize
