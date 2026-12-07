@@ -1,0 +1,5 @@
+# Distinguish a bold metadata label from emphasis on the letter's message
+
+Test on four already exposed development draws of 31 letters. The fourth-draw tax letter motivated this rule. Use only actual admitted emphasis sources and the final letter. When the entire existing emphasis consists of a subject label on its own header line, preserve every existing byte and add one pair of Markdown emphasis delimiters to the first eligible substantive sentence. Respect explicit plain-text requests, existing body emphasis and the frozen title guard. Apply on either compiled or Gate letters. Leave every other delivery unchanged. Both comparison arms retain the earlier compiled-path formatting candidate.
+
+Compare every triggered original and amended delivery with the same project-Qwen grading frames. Report the fourth draw separately from the earlier three and disclose whether benefits occur outside the motivating letter. Reuse unchanged scores, count missing pairs explicitly, require a joint gain and preserve misuse and completeness to retain. No further draws to replace missing outcomes. No new writer calls.
