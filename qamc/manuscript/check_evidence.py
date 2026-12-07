@@ -1300,6 +1300,17 @@ def check_later_comparisons(root, paper):
     require(fresh["totals"]["first"],fresh["totals"]["guard"],"fresh unchanged deliveries")
     league = json.loads((root / "integrated_external_league_v1/RESULTS.json").read_bytes())
     full = league["common"]["all"]
+    abstract = paper.split(r"\begin{abstract}",1)[1].split(r"\end{abstract}",1)[0]
+    denom = full["positions"]
+    n = bench["common_draws"]
+    for phrase in (
+        f'{full["detailed_integrated"]}/{denom} preference positions under each',
+        f'{full["detailed_ipec_fig17"]}/{denom} and {full["fig14_ipec_fig17"]}/{denom} for a whole-history gate',
+        f'{results["candidate"]["joint"]}/{n} writing draws, compared with {results["gate"]["joint"]}/{n} for Strong Gate',
+        'Independent evidence concerns an earlier system',
+    ):
+        require(phrase in abstract, True, "abstract version and comparison: "+phrase)
+    require(full["detailed_integrated"], full["fig14_integrated"], "abstract both tracks")
     for key, label in (("ipec_fig17", "Figure~17 writer scores"), ("memgate_fig17", "adapted MemGate selector scores")):
         claims.append(f'{label} {full["detailed_"+key]}/{full["fig14_"+key]}')
     for metric in ("detailed","fig14"):
