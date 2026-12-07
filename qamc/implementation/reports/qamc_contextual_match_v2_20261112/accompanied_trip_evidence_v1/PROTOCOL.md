@@ -1,0 +1,5 @@
+# Accompanied itinerary evidence
+
+Three RP-favored, incomplete-evidence development tasks with structured writers involve family itineraries. On this visible task family preserve the previously prepared packet instead of narrowing it to dominant records. Existing selection, task plan, writer, and capacity checks apply. The intervention restores all previously admitted mixed evidence, including potentially irrelevant material. It does not restore the full archive. Use the unchanged deployed policy otherwise.
+
+Freeze before computing results on the complete roster. Check the terminal request for all 216 assignments. Reuse the incumbent score wherever requests agree. On changed advice inputs compare exact historical intact endpoints, and separately compare intact versus narrow on the paired contemporaneous writer trials where available. Retain score missingness. For promotion require improvement on both full-panel grading tracks and a dual-track gain outside the three motivating tasks on aggregate. The cohort is exposed and case-informed. No independent data or new inference.
