@@ -29,7 +29,7 @@ The single-preference writer crossover includes 16 anonymized development assign
 
 ## Exercise the integrated dispatch
 
-Run `python3 -B exercise_dispatch.py` from the extracted archive. The script calls the same input-only routing function as the integrated development system in the six-page manuscript. It probes the precedence of a reusable-template request, a recipient-only output instruction, the presence of current facts, delegation for an explicit brevity preference, and the time-limited language adaptation. These invented inputs show the branch actually taken, including surface dependence on the recipient marker. They have no benchmark scores. This offline exercise covers dispatch and writer choices. Reconstructing every downstream writer wire for the 216 exposed assignments requires the restored research archive.
+Run `python3 -B exercise_dispatch.py` from the extracted archive. The script calls the same input-only routing function as the integrated development system in the manuscript. It probes the precedence of a reusable-template request, a recipient-only output instruction, the presence of current facts, delegation for an explicit brevity preference, and the time-limited language adaptation. These invented inputs show the branch actually taken, including surface dependence on the recipient marker. They have no benchmark scores. This offline exercise covers dispatch and writer choices. Reconstructing every downstream writer wire for the 216 exposed assignments requires the restored research archive.
 
 ## Exercise the generator
 
