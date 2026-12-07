@@ -11,7 +11,9 @@ FILES = {
     "persist_empty_chapter_grading_v1": ("RESULTS.json", "PROTOCOL.md"),
     "persist_switch_crossjudge_v1": ("GRADES.json", "RESULTS.json", "summarize.py", "draw_sensitivity.py", "DRAW_SENSITIVITY.json", "MEMGATE_WAVE.json"),
     "persist_exposure_fr3_v1": ("RESULTS_SUMMARY.json", "SETTLEMENT_AUDIT.json"),
-    "integrated_candidate_v1": ("integrated_routing.py",),
+    "integrated_candidate_v1": ("integrated_routing.py", "entry.py", "selection_codec.py", "selection_prompts.json"),
+    "dominant_packet_contrast_v1": ("candidate.py", "serve_candidate.py"),
+    "source_exclusion_rescue_v1": ("exclusion_policy.py",),
     "empty_writer_residuals_v1": ("practice.py",),
     "compiled_letter_brevity_delegation_v1": ("policy.py",),
     "reusable_deliverable_delegate_v1": ("policy.py",),
@@ -84,6 +86,7 @@ FILES = {
 def build(destination):
     members = {"README.md": (HERE / "README.md").read_bytes(),
                "verify.py": (HERE / "verify.py").read_bytes(),
+               "exercise_integrated.py": (HERE / "exercise_integrated.py").read_bytes(),
                "exercise_dispatch.py": (HERE / "exercise_dispatch.py").read_bytes(),
                "verify_letter_budget.py": (HERE / "verify_letter_budget.py").read_bytes(),
                "exercise_letter_scope.py": (HERE / "exercise_letter_scope.py").read_bytes(),

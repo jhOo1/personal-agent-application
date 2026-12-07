@@ -2,7 +2,10 @@
 from pathlib import Path
 from runpy import run_path
 import sys
-import qamc  # Resolve the restored runtime before historical adapters extend sys.path.
+import json
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "src"))
+import qamc  # Resolve the runtime before historical adapters extend sys.path.
 
 base = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(base / folder) for folder in ("source_exclusion_rescue_v1",
@@ -13,31 +16,48 @@ from serve_correspondence import correspondence, generate_bounded
 from serve import exchange, read_message, send
 
 from integrated_routing import adapt, route, writer_path
+from qamc.common import parse_object
+from qamc.pa.core import Memory, PublicTask, compile_view
+from selection_codec import decode_route, decode_grounding, expand
+from serve_correspondence import assets
 
 
 def selected(task, sources, request):
-    from persist_grounding_gepa_wires import input_requests, select, actor_request, transfer, smoke
-    case = {"uid": ""}
-    public = {"query":task["query"], "memories":[s["text"] for s in sources]}
-    config = {"protocols":{"qwen":{"model":"qwen3.8-flash","namespace":"serving",
-        "stages":{s:{"temperature":0,"max_tokens":8192} for s in ("Actor","Selector")}}}}
-    wires = input_requests(case,public,config)
-    routed = request("Route",wires["query"])
+    prompts = json.loads(Path(__file__).with_name("selection_prompts.json").read_bytes())
+    query = task["query"]
+    memories = tuple(Memory(f"M{i}", item["text"]) for i, item in enumerate(sources, 1))
+    public = PublicTask("", query, memories)
+
+    def wire(system, user):
+        return dict(model="qwen3.8-flash", temperature=0, max_tokens=8192, stream=True,
+                    stream_options={"include_usage": True},
+                    messages=[{"role":"system","content":system},{"role":"user","content":user}])
+
+    routed = request("Route", wire(prompts["query"], json.dumps({"query":query}, ensure_ascii=False)))
     if routed["status"] != "OK":
         return routed
     try:
-        style = transfer.confirmation.route.decode(routed["answer"],public["query"])["check_history"]
-    except (ValueError,KeyError,TypeError):
+        style = decode_route(routed["answer"], query)["check_history"]
+    except (ValueError, KeyError, TypeError):
         return {"status":"INVALID_ROUTE","answer":None}
-    choice = request("Select",wires["style" if style else "grounding"])
+    payload = public.payload() if style else {"query":query, "memories":[
+        {"id":m.memory_id,"text":m.text} for m in memories]}
+    choice = request("Select", wire(prompts["style" if style else "grounding"],
+                                    json.dumps(payload, ensure_ascii=False)))
     if choice["status"] != "OK":
         return choice
     try:
-        evidence = select(case,public,routed["answer"],choice["answer"])
-    except (ValueError,KeyError,TypeError):
+        if style:
+            actions = expand(public, parse_object(choice["answer"]), "V1")
+            evidence = [s["text"] for s in compile_view(public, actions, "V1")["source_evidence"]]
+        else:
+            ids = decode_grounding(choice["answer"], len(memories))
+            evidence = [m.text for m in memories if m.memory_id in ids]
+    except (ValueError, KeyError, TypeError):
         return {"status":"INVALID_SELECTION","answer":None}
-    prompt = (smoke.UP/"prompts/defensive/GEPA_optimized.txt").read_text()
-    return request("Actor",actor_request(case,public["query"],evidence,config,prompt))
+    _, bridge = assets()
+    prompt = bridge.render(evidence, "qwen3.8-flash", bridge.blobs["GEPA"].decode())
+    return request("Actor", wire(prompt, query))
 
 
 def generate(task, sources, request, profile_text=None):
