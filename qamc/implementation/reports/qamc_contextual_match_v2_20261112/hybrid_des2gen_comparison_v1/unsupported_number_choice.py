@@ -21,7 +21,7 @@ def choose(card, answers):
     return int(missing[1] < missing[0])
 
 
-def evaluate(repo, private):
+def read_ballots(private):
     # Join pre-existing blinded outcomes to drafts by full query and both answer texts.
     key = read(private/"key.json")
     ballots = {}
@@ -35,6 +35,11 @@ def evaluate(repo, private):
             signature = (item["task"]["query"],bodies["hybrid"],bodies["formatted"])
             assert signature not in ballots
             ballots[signature] = (names.get(vote["winner"],"tie"), flags)
+    return ballots
+
+
+def evaluate(repo, private):
+    ballots = read_ballots(private)
     totals = defaultdict(Counter)
     assigned = 0
     for _, _, card, rows in development_rows(repo):
