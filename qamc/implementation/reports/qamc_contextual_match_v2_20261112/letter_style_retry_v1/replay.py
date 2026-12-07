@@ -17,6 +17,7 @@ with redirect_stdout(StringIO()):
 ctx, texts = previous["ctx"], previous["texts"]
 totals = defaultdict(Counter)
 counts = Counter()
+opponents = defaultdict(Counter)
 profiles = Counter()
 changes = Counter()
 bounds = [0, 0]
@@ -38,6 +39,18 @@ for uid in sorted(ctx["roster"]):
         alternative = (j + 1) % 3
         second = texts.get((uid, alternative))
         take, retry = choose(texts.get((uid, j)), second, short, bold)
+        if take and "accept_retry" in globals():
+            facts = ctx["cards"][uid]["task"]["facts"]
+            if uid in previous["gate_roster"]:
+                visible = json.loads(wire["messages"][-1]["content"])["fixed_facts"]
+                assert visible == facts
+            else:
+                visible = [f for f in facts if f in lines]
+            if not accept_retry(texts[uid,j], second, visible):
+                take = 0
+                counts["blocked"] += 1
+                if uid.endswith("00b95210a8d9fcfbd660"):
+                    counts["blocked_on_design_letter"] += 1
         counts.update(assigned=1, retry=retry, replaced=take)
         def score(draw):
             arm = "gate" if uid in ctx["changed"] else "hybrid"
@@ -52,6 +65,18 @@ for uid in sorted(ctx["roster"]):
             continue
         if take:
             changes[str((chosen["joint"] - first["joint"], chosen["completeness"] - first["completeness"]))] += 1
+        if "accept_retry" in globals():
+            group = "design" if uid.endswith("00b95210a8d9fcfbd660") else "other"
+            counts[group + "_joint_delta"] += chosen["joint"] - first["joint"]
+            counts[group + "_completeness_delta"] += chosen["completeness"] - first["completeness"]
+        if "accept_retry" in globals():
+            paired = {"guard": chosen, "first": first,
+                      "gate": ctx["scores"][uid, j, "gate"],
+                      "selectivity": ctx["scores"][uid, j, "selectivity"]}
+            if all(value is not None for value in paired.values()):
+                for name, value in paired.items():
+                    opponents[name].update({field: value[field] for field in fields})
+                    opponents[name]["orders"] += 1
         counts["common"] += 1
         profiles[ctx["cases"][uid]["analysis_group_id"]] += chosen["joint"] - first["joint"]
         for key in fields:
@@ -59,4 +84,4 @@ for uid in sorted(ctx["roster"]):
             totals["policy"][key] += chosen[key]
             totals["uniform_x2"][key] += first[key] + other[key]
 print(json.dumps(dict(counts=counts, joint_completeness_changes=changes, totals=totals, bounds=bounds,
-                      profile_joint_deltas=sorted(profiles.values())), indent=2))
+                      profile_joint_deltas=sorted(profiles.values()), **({"matched_opponents": opponents} if opponents else {})), indent=2))
