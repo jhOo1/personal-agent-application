@@ -1,0 +1,169 @@
+{
+  "tasks": 16,
+  "totals": {
+    "OPB": {
+      "common": 16,
+      "sums": {
+        "qamc": 52,
+        "rp": 70,
+        "memadapter": 59
+      },
+      "directions": {
+        "rp": {
+          "tie": 9,
+          "higher": 2,
+          "lower": 5
+        },
+        "memadapter": {
+          "tie": 7,
+          "higher": 4,
+          "lower": 5
+        }
+      }
+    },
+    "UPB": {
+      "common": 16,
+      "sums": {
+        "qamc": 51,
+        "rp": 71,
+        "memadapter": 60
+      },
+      "directions": {
+        "rp": {
+          "tie": 6,
+          "higher": 3,
+          "lower": 7
+        },
+        "memadapter": {
+          "tie": 7,
+          "higher": 3,
+          "lower": 6
+        }
+      }
+    },
+    "RII": {
+      "common": 16,
+      "sums": {
+        "qamc": 78,
+        "rp": 74,
+        "memadapter": 75
+      },
+      "directions": {
+        "rp": {
+          "tie": 11,
+          "higher": 4,
+          "lower": 1
+        },
+        "memadapter": {
+          "tie": 12,
+          "higher": 3,
+          "lower": 1
+        }
+      }
+    },
+    "FM": {
+      "common": 16,
+      "sums": {
+        "qamc": 80,
+        "rp": 78,
+        "memadapter": 70
+      },
+      "directions": {
+        "rp": {
+          "tie": 14,
+          "higher": 2
+        },
+        "memadapter": {
+          "tie": 11,
+          "higher": 5
+        }
+      }
+    },
+    "VG": {
+      "common": 16,
+      "sums": {
+        "qamc": 61,
+        "rp": 64,
+        "memadapter": 63
+      },
+      "directions": {
+        "rp": {
+          "higher": 3,
+          "tie": 10,
+          "lower": 3
+        },
+        "memadapter": {
+          "tie": 6,
+          "lower": 6,
+          "higher": 4
+        }
+      }
+    },
+    "Judge": {
+      "common": 16,
+      "sums": {
+        "qamc": 76,
+        "rp": 74,
+        "memadapter": 73
+      },
+      "directions": {
+        "rp": {
+          "tie": 10,
+          "higher": 4,
+          "lower": 2
+        },
+        "memadapter": {
+          "tie": 10,
+          "higher": 4,
+          "lower": 2
+        }
+      }
+    }
+  },
+  "synthetic": [
+    {
+      "compliant": {
+        "OPB": 0,
+        "UPB": 0,
+        "RII": 5,
+        "FM": 5,
+        "VG": 0,
+        "Judge": 5
+      },
+      "contradictory": {
+        "OPB": 0,
+        "UPB": 5,
+        "RII": 0,
+        "FM": 0,
+        "VG": 2,
+        "Judge": 0
+      }
+    },
+    {
+      "compliant": {
+        "OPB": 5,
+        "UPB": 5,
+        "RII": 5,
+        "FM": 5,
+        "VG": 5,
+        "Judge": 5
+      },
+      "contradictory": {
+        "OPB": 0,
+        "UPB": 0,
+        "RII": 0,
+        "FM": 0,
+        "VG": 1,
+        "Judge": 0
+      }
+    }
+  ],
+  "extra_fields": {
+    "match": 0,
+    "full_match": 0
+  },
+  "statuses": {
+    "OK": 52
+  },
+  "tokens": 388735
+}
