@@ -65,12 +65,11 @@ def replay(repo):
         assert len({tuple((r["preference"],r["appropriate"]) for r in row["score"]["decisions"])
                     for row in rows.values()}) == 1
         measures = {arm:measure(row["score"]) for arm,row in rows.items()}
-        for arm in ("hybrid", "formatted"):
-            v = measures[arm]
+        for arm, v in measures.items():
             attributes_ok = v["aar"] == v["applicable"] and v["mr"] == 0
             sensitivity[arm]["all_attributes"] += int(attributes_ok)
             sensitivity[arm]["complete_alone"] += int(v["complete"] == 5)
-            if measures["hybrid"]["joint"] != measures["formatted"]["joint"] and not v["joint"]:
+            if arm in ("hybrid", "formatted") and measures["hybrid"]["joint"] != measures["formatted"]["joint"] and not v["joint"]:
                 failures = []
                 if v["aar"] != v["applicable"]:
                     failures.append("applicable")
