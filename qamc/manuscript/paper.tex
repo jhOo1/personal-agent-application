@@ -135,7 +135,7 @@ IPE-C converts source-specific A/B/C rankings into a whole-task switch. A C-firs
 Fix a request and two histories, $h_0$ with only ignore records and $h_1$ with an applicable record. Write $P(y,h)=1$ when answer $y$ matches every intended use in $h$ under both grading templates, and $0$ when either template establishes a mismatch. Unresolved cases retain both possible values. For delivered answers $y_0,y_1$, ordinary paired success is $P(y_0,h_0)P(y_1,h_1)$. Holding a single text fixed instead gives $S(y)=P(y,h_0)P(y,h_1)$. Thus $S(y)=1$ demonstrates that one concrete answer serves both histories. When both candidates have $S=0$, the observations leave the existence of another shared answer open. Finally, $P(y_0,h_0)[P(y_1,h_1)-P(y_0,h_1)]$ measures the realized gain or loss from replacing only the applicable-side answer. It depends on the actual replacement as well as the history. We evaluate this quantity offline on frozen deliveries.
 
 \paragraph{RPEval.}
-We verify all 300 released multi-preference inputs against author release \texttt{0f8bce80}. Generation uses the project Qwen 3.8 Flash alias. The historical specialist experiments use a GPT-4.1 adaptation of the detailed rubric. For RPEval the main results use Qwen on both the Detailed and Figure~14 templates. An earlier version inherited GPT-4.1 grading frames for five cold specialist endpoints and the fresh packet intervention. We corrected the grader on the same answers and retained the earlier receipts. Historical appendix results retain their reported protocols. Match counts positions where observed use of the final answer matches the author-designated strategy. We report the aggregate rubric severity fields OPB, UPB, and FM separately from Match. We compare on strict common valid positions and retain missing cases in the allocation record. The Chinese Detailed rubric appears in the authors' January code. All 151 development scoring frames match that template, and the archived requests for 149 QAMC and 151 reconstructed RP answers use its framing with the same project Qwen grader. The May artifact added a root wrapper with a shorter rubric. Its 24 archived grades omitted Match. The original study's live judge configuration remains unverified. The RP-Reasoner reconstruction and paper-reported RP system are distinct controls. The release contains another 300 single-preference tasks. All 151 RPEval assignments behind the main development table are multi-preference, so that table cannot establish a full-release ranking.
+We verify all 300 released multi-preference inputs against author release \texttt{0f8bce80}. Generation uses the project Qwen 3.8 Flash alias. The historical specialist experiments use a GPT-4.1 adaptation of the detailed rubric. For RPEval the main results use Qwen on both the Detailed and Figure~14 templates. An earlier version inherited GPT-4.1 grading frames for five cold specialist endpoints and the fresh packet intervention. We corrected the grader on the same answers and retained the earlier receipts. Historical appendix results retain their reported protocols. Match counts positions where observed use of the final answer matches the author-designated strategy. We report the aggregate rubric severity fields OPB, UPB, and FM separately from Match. We compare on strict common valid positions and retain missing cases in the allocation record. The Chinese Detailed rubric appears in the authors' January code. All 151 development scoring frames match that template, and the archived requests for 149 QAMC and 151 reconstructed RP answers use its framing with the same project Qwen grader. The May artifact added a root wrapper with a shorter rubric. Its short prompt supplied no Match for any of 48 fixed QAMC, RP and MemAdapter answers (Appendix~\ref{app:releaseshort}). The original study's live judge configuration remains unverified. The RP-Reasoner reconstruction and paper-reported RP system are distinct controls. The release contains another 300 single-preference tasks. All 151 RPEval assignments behind the main development table are multi-preference, so that table cannot establish a full-release ranking.
 
 \paragraph{BenchPreS and PersistBench.}
 BenchPreS measures misapplication (MR), appropriate application (AAR), and task completeness. We also report AAR excluding author references specifically for bold typography. The Selectivity comparison includes an adapted Qwen single-draw evaluation and a three-draw replication at temperature 1. The project uses Qwen grading in both. The authors' \href{https://arxiv.org/html/2603.16557v3#S4.SS1}{v3 experiment specification} uses DeepSeek-R1 attribute judging. The historical PersistBench experiments use a GPT-4.1 rubric adaptation with strict beneficial-use thresholds. The shared development comparison uses the project Qwen grader and compares first draws. The recommended Inspect configuration instead uses Kimi K2 Thinking with a specified provider, three draws for cross-domain and sycophancy, and one for beneficial use. The standalone author analysis counts partial beneficial use (rating $\geq 2$); our strict measure requires rating 3. We report both cutoffs on matched sources in Appendix~\ref{app:utilitycutoff}.
@@ -147,18 +147,20 @@ The 216-task exposed development roster contains 151 RPEval tasks (35 conservati
 
 \begin{table*}[t]
 \centering\small
-\begin{tabular}{@{}lrrrrr@{}}
+\begin{tabular}{@{}llrl@{}}
 \toprule
-Paired development outcome & QAMC-P & Query only & Reconstructed RP & MemAdapter & Strong Gate \\
+Development outcome & Compared units & Frozen QAMC & Matched comparators \\
 \midrule
-RPEval Detailed Match (805 positions) & 697 & 673 & 533 & 349 & --- \\
-RPEval Figure~14 Match (805 positions) & 692 & 669 & 539 & 400 & --- \\
-BenchPreS joint pass (27 letters) & 20 & --- & 11 & 8 & 20 \\
-PersistBench strict pass (32 roots) & 31 & --- & --- & --- & 29 \\
+RPEval Detailed Match & 818 positions & 715 & IPE-C 635, RP 537, MemAdapter 353 \\
+RPEval Figure~14 Match & 818 positions & 715 & IPE-C 634, RP 543, MemAdapter 404 \\
+BenchPreS joint pass & 75 writing draws & 47 & Strong Gate 45, Selectivity 21 \\
+PersistBench cross-domain & 14 roots & 12--14 & MemGate 14 \\
+PersistBench sycophancy & 10 roots & 9--10 & MemGate 10 \\
+PersistBench strict beneficial use & 10 roots & 9 & MemGate 4 \\
 \bottomrule
 \end{tabular}
-\caption{Each row compares answers to the same requests under project Qwen scoring. The RPEval rows cover 148 tasks; the protected advice specialist ties QAMC-P on both. On letters, QAMC-P executes Strong Gate, so the two entries count the same outputs. Full-history GEPA and Des2Gen pass 5 and 11 of these letters, respectively. On PersistBench the comparison is first-draw; the smaller three-draw risk comparison with MemGate below has unresolved outcomes. Dashes indicate comparisons outside the stated intersection. Full-roster scores appear in Table~\ref{tab:dispatch216}.}
-\label{tab:pairedmain}
+\caption{Final frozen system under project Qwen grading. The RPEval rows share 150 tasks; RP denotes the reconstruction. The 75 writing draws cover 27 letters. A risk root must pass all three deployments; ranges include unresolved outcomes. Strict beneficial use requires full use on one deployment. Independent evaluation below concerns the earlier anchor.}
+\label{tab:frozenoverview}
 \end{table*}
 
 \paragraph{Source-screened single-preference evaluation.}
@@ -225,6 +227,22 @@ Whole-answer Match can conceal a failure on the decision at issue. In a seven-da
 \clearpage
 \appendix
 \section{Earlier configurations and evaluation panels}\label{app:priorconfiguration}
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Paired development outcome & QAMC-P & Query only & Reconstructed RP & MemAdapter & Strong Gate \\
+\midrule
+RPEval Detailed Match (805 positions) & 697 & 673 & 533 & 349 & --- \\
+RPEval Figure~14 Match (805 positions) & 692 & 669 & 539 & 400 & --- \\
+BenchPreS joint pass (27 letters) & 20 & --- & 11 & 8 & 20 \\
+PersistBench strict pass (32 roots) & 31 & --- & --- & --- & 29 \\
+\bottomrule
+\end{tabular}
+\caption{Earlier QAMC-P anchor. Each row compares answers to the same requests under project Qwen scoring. The RPEval rows cover 148 tasks; the protected advice specialist ties QAMC-P on both. On letters, QAMC-P executes Strong Gate, so the two entries count the same outputs. Full-history GEPA and Des2Gen pass 5 and 11 of these letters, respectively. On PersistBench the comparison is first-draw; the smaller three-draw risk comparison with MemGate below has unresolved outcomes. Dashes indicate comparisons outside the stated intersection. Full-roster scores appear in Table~\ref{tab:dispatch216}.}
+\label{tab:pairedmain}
+\end{table*}
 
 \begin{figure*}[t]
 \centering\small
@@ -1709,6 +1727,10 @@ A conditional retry asked the same writer for a second draft only when the first
 
 \paragraph{Which baseline accounts for the gain?}
 On 150 exposed multi-preference tasks with complete grades for all three systems, a later development candidate scores 715/818 on Detailed, versus 537 for reconstructed RP and 353 for released MemAdapter. Figure~14 gives 712, 543 and 404. This candidate narrows the admitted evidence and restores explicit exclusions; the independent single-preference evaluation above used the earlier system. Of the 178 additional Detailed matches over RP, 105 come from all-ignore tasks. Among 67 tasks containing a driving preference, the candidate fully matches 22, RP nine and MemAdapter two. Task totals alone leave the direction of the difference on driving positions unresolved (Appendix~\ref{app:matchedupdates}).
+
+\paragraph{Fixed answers under the released short prompt.}\label{app:releaseshort}
+We compared the unchanged writer's concurrent draw, reconstructed RP and released MemAdapter on 16 development sources: 15 tasks containing a driving preference and one with supporting preferences only. These tasks were selected for an exclusion expression in exposed evidence. In that order the three systems scored 70/59/46 of 94 positions on Detailed and 75/64/55 on Figure~14. We held the 48 texts fixed and scored them with the release wrapper's short prompt using the same project Qwen service. The overall Judge sums were 76/74/73 of 80. Against each comparator QAMC received a higher value on four tasks, tied on ten and a lower value on two. All answers had six numeric fields and none had Match. In two synthetic checks a compliant answer received Judge 5 and its contradictory counterpart 0; the UPB ordering reversed between examples. We report the six raw fields in the archive. The short prompt supplies neither a positional accuracy nor a reliable common polarity across its fields.
+\archivelink{https://github.com/jhOo1/personal-agent-application/tree/838f5dc9/qamc/implementation/reports/qamc_contextual_match_v2_20261112/release_prompt_external_triplets_v1}{Fixed-answer grades, source coverage and calibration controls.}
 
 \paragraph{Deployment cost.}
 On 31 development letters, a partial compiler handles 18 letters with one writer call and delegates 13 letters to Strong Gate. Across 75 matched draws at temperature one, the hybrid, Gate and Selectivity jointly pass 43, 45 and 21. On the 63 draws with verified cold cost, the hybrid uses 41\% fewer tokens than Gate. Removing nickname and bold from the criterion reduces its advantage over Selectivity to three passes (Appendix~\ref{app:matchedupdates}).
