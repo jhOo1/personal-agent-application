@@ -3,6 +3,7 @@ set -euo pipefail
 research=$(cd "${1:?pass the original research checkout}" && pwd)
 study=$(cd "$(dirname "$0")" && pwd)
 entry=replay.py
+if [[ ${2:-} == --group-sensitivity ]]; then entry=group_sensitivity.py; fi
 foundation="$research/reports/qamc_contextual_match_v2_20261112/figure17_memgate_wide_v1/run.sh"
 bash -c '
   eval "$(sed "\$d" "$0")"
