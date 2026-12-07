@@ -14,7 +14,13 @@ observed={}
 def record(uid,k,outcome):
     assert (uid,k) not in observed
     observed[uid,k]=outcome
-report=baseline["replay"](root_observer=record)
+baseline_answers = {}
+def capture(uid, draw, answer):
+    assert (uid, draw) not in baseline_answers and isinstance(answer, str) and answer.strip()
+    baseline_answers[uid, draw] = answer
+
+report=baseline["replay"](root_observer=record, answer_observer=capture)
+final_answers = dict(baseline_answers)
 assert report["results"]==read(prior/"PERSIST_CURRENT_FR3.json")["results"]
 cards=read(ROOT/"b2_direct_packet_v1/private/FROZEN.json")["cards"]
 plan=read(ROOT.parents[1]/"reports"/here.parent.name/"persist_author_controls_v2/PLAN.json")
@@ -58,6 +64,7 @@ for u,c in sorted(cards.items()):
                 assert read(path.with_name("request.json"))==wire
                 assert sha(read(path.with_name("response.json"))["answer"])==r["answer_sha256"]
                 route_receipts["matched_empty_actor"]+=1
+                final_answers[u,j] = read(path.with_name("response.json"))["answer"]
                 grades.append(r["Qwen"])
                 other.append(r["GPT"])
             flags=[None if v is None else v >= (3 if n else 2) if bu else v<3 for v in grades]

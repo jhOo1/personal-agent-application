@@ -21,11 +21,23 @@ report, script = {
     "letter_cost": ("compiled_letter_brevity_delegation_v1","replay.py"),
     "letter_repeats": ("compiled_letter_brevity_delegation_v1","replay.py"),
     "letter": ("compiled_letter_brevity_delegation_v1","replay.py"),
+    "author_checkpoint": ("reusable_deliverable_delegate_v1","panel.py"),
     "persistence": ("reusable_deliverable_delegate_v1","panel.py"),
 }[mode]
 sys.path.insert(0,str(base/report))
 with redirect_stdout(StringIO()):
     ctx = run_path(str(base/report/script))
+if mode == "author_checkpoint":
+    import os
+    sys.path.insert(0, str(base / "persist_leaderboard_preflight_v1"))
+    from export_integrated import prepare
+    destination = Path(os.environ["QAMC_PRIVATE_CHECKPOINT"]).resolve()
+    checkout = Path(sys.argv[1]).resolve()
+    if checkout / "runs" not in destination.parents:
+        raise ValueError("Choose a private destination under the original research runs")
+    result = prepare(ctx, checkout / "literature/qamc_pa_v1/PersistBench", destination)
+    print(json.dumps(result, indent=2, sort_keys=True))
+    sys.exit(0)
 if mode == "advice_loss_audit":
     from advice_loss_audit import audit
     print(json.dumps(audit(ctx), indent=2))

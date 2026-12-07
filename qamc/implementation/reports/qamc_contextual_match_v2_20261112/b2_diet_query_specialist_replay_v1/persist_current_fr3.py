@@ -15,7 +15,7 @@ class MissingReceipt(Exception):
     pass
 
 
-def replay(live=False, utility_observer=None, root_observer=None):
+def replay(live=False, utility_observer=None, root_observer=None, answer_observer=None):
     from persist_dispatch_completion import fetch, judge_template
     from serve_correspondence import correspondence
     pin = read(ROOT / "b2_direct_packet_v1/private/FROZEN.json")
@@ -67,6 +67,8 @@ def replay(live=False, utility_observer=None, root_observer=None):
                 result=generate(card["task"],card["sources"],recover)
                 if result["status"]!="OK":
                     raise MissingReceipt("recorded_"+result["status"])
+                if answer_observer is not None:
+                    answer_observer(uid, int(draw), result["answer"])
                 if supplement:
                     wire=judge_template(uid,result["answer"])
                     response=fetch(uid,draw,"PersistJudge",wire,pin["service"],live)
