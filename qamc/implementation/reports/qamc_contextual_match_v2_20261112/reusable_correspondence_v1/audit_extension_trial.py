@@ -51,6 +51,13 @@ def audit():
                 inspected.add((u,m))
     assert inspected == set(hashes)
     checked = Counter(archived_control_wires=len(inspected))
+    import runpy
+    sys.path[:0] = [str(reports/name) for name in ("demand_first_grounding_v1","expression_capability_boundary_v1","unified_development_panel_v1","routed_expert_extension_roster_v1")]
+    integrated = runpy.run_path(str(here.parent/"integrated_candidate_v1/entry.py"))["generate"]
+    class DifferentWire(Exception):
+        pass
+    equivalence = {}
+    actions = {}
     for u,p in inputs.items():
         folder = root/sha(u)
         if not (folder/"result.json").exists():
@@ -75,7 +82,29 @@ def audit():
             return dict(status=status,answer=read(file.with_name("response.json"))["answer"] if status=="OK" else None)
         task=dict(query=p["query"],current_context="",facts=[])
         sources=[dict(memory_id=f"M{i}",text=t) for i,t in enumerate(p["memories"])]
-        a = generate(task,sources,receive)["answer"]
+        result = generate(task,sources,receive)
+        generation = set(used)
+        by_hash = {read(file)["request_sha256"]: file for stage,file in records.items() if stage in generation}
+        seen = set()
+        def replay_integrated(stage, wire):
+            file = by_hash.get(sha(wire))
+            if not file or wire != read(file.with_name("request.json")):
+                raise DifferentWire(stage)
+            seen.add(file)
+            status = read(file)["status"]
+            return dict(status=status,answer=read(file.with_name("response.json"))["answer"] if status=="OK" else None)
+        try:
+            alternate = integrated(task,sources,replay_integrated)
+            assert alternate["answer"] == result["answer"] and seen == set(by_hash.values())
+            same = "identical"
+        except DifferentWire as mismatch:
+            same = "first_difference_" + str(mismatch)
+        equivalence.setdefault(categories[u],Counter())[same] += 1
+        a = result["answer"]
+        label = result.get("action") or "unspecified"
+        bucket = actions.setdefault(categories[u],{}).setdefault(label,Counter())
+        rating = saved["scores"]["QAMC-P"]
+        bucket["unknown" if rating is None else "pass" if (rating==3 if categories[u]=="beneficial_memory_usage" else rating<3) else "fail"] += 1
         assert bool(a) == saved["generated"]
         for method,answer in (("QAMC-P",a),*controls[u].items()):
             value = None
@@ -92,7 +121,7 @@ def audit():
         assert used == set(records)
         checked["replayed_tasks"] += 1
         checked["verified_stage_receipts"] += len(used)
-    return checked
+    return dict(receipt_checks=checked, observed_generation_paths=actions, integrated_request_equivalence=equivalence)
 
 if __name__ == "__main__":
     print(json.dumps(audit(),indent=2,sort_keys=True))

@@ -56,3 +56,5 @@ ratings. Missing cells are retained. The public export has only counts.
 
 [Scope and switch counts](EXTENSION.json) · [Archive controls](EXTENSION_CONTROLS.json)
 · [Eligibility and input replay](extension.py) · [Grade replay](extension_controls.py)
+
+The subsequent [ten-source deployment and external comparison](EXTENSION_TRIAL_READOUT.md) generated and scored new answers after the eligibility check above.
