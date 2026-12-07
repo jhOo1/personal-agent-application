@@ -11,6 +11,7 @@ base = Path(__file__).resolve().parent.parent
 mode = sys.argv[2]
 report, script = {
     "advice": ("integrated_external_league_v1","league.py"),
+    "letter_cost": ("compiled_letter_brevity_delegation_v1","replay.py"),
     "letter_repeats": ("compiled_letter_brevity_delegation_v1","replay.py"),
     "letter": ("compiled_letter_brevity_delegation_v1","replay.py"),
     "persistence": ("reusable_deliverable_delegate_v1","panel.py"),
@@ -18,6 +19,10 @@ report, script = {
 sys.path.insert(0,str(base/report))
 with redirect_stdout(StringIO()):
     ctx = run_path(str(base/report/script))
+if mode == "letter_cost":
+    from letter_cost import summarize
+    print(json.dumps(summarize(ctx),indent=2))
+    sys.exit(0)
 if mode == "letter_repeats":
     groups = {}
     for uid in ctx["roster"]:
