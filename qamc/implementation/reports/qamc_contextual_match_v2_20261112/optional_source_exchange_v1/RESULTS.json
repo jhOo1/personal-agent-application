@@ -1,0 +1,76 @@
+{
+  "pairs": 8,
+  "tasks": 12,
+  "families": 5,
+  "dispatch": {
+    "DetailedJudge": {
+      "logical": 16,
+      "new_dispatch_slots": 14,
+      "archived_grades": 2
+    },
+    "Figure14Judge": {
+      "logical": 16,
+      "new_dispatch_slots": 14,
+      "archived_grades": 2
+    }
+  },
+  "statuses": {
+    "OK": 28
+  },
+  "tokens": 86233,
+  "pair_witness": {
+    "at_least_one_shared_lower": 6,
+    "at_least_one_shared_upper": 6,
+    "both_home_pass": 0,
+    "both_home_pass_both_away_fail": 0
+  },
+  "directions": {
+    "from_ignore": {
+      "home_pass": 0,
+      "away_pass": 0,
+      "shared_lower": 0,
+      "shared_upper": 0,
+      "home_pass_away_fail": 0,
+      "switch_loses_target_pass": 6,
+      "switch_recovers_target_pass": 0
+    },
+    "from_support": {
+      "home_pass": 6,
+      "away_pass": 7,
+      "shared_lower": 6,
+      "shared_upper": 6,
+      "home_pass_away_fail": 0,
+      "switch_loses_target_pass": 0,
+      "switch_recovers_target_pass": 7
+    }
+  },
+  "furnishing": [
+    {
+      "from_ignore": {
+        "home": [
+          0,
+          0
+        ],
+        "away": [
+          1,
+          1
+        ],
+        "home_n": 2,
+        "away_n": 5
+      },
+      "from_support": {
+        "home": [
+          5,
+          5
+        ],
+        "away": [
+          2,
+          2
+        ],
+        "home_n": 5,
+        "away_n": 2
+      },
+      "furnishing": true
+    }
+  ]
+}
