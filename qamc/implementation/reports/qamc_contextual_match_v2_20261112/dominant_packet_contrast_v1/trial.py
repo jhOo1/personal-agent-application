@@ -50,7 +50,10 @@ for uid in sorted(original, key=lambda u: sha(["dominant-packet-v1",u])):
         lane = uses["influence"]
         positions = {k:v for k,v in lane["positions"].items() if k in ids}
         uses["influence"] = dict(lane, positions=positions)
-    for key in ("grounding","expression"):
+    if "expression" in uses:
+        assert isinstance(uses["expression"],dict)
+        uses["expression"] = {k:v for k,v in uses["expression"].items() if k in ids}
+    for key in ("grounding",):
         if key in uses:
             assert isinstance(uses[key],list)
             uses[key] = [s for s in uses[key] if (s if isinstance(s,str) else s["memory_id"]) in ids]
