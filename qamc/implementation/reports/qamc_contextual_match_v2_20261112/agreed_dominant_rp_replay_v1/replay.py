@@ -12,7 +12,13 @@ cards = json.loads((research / "runs" / here.parent.name / "b2_direct_packet_v1/
 cards = {u:c for u,c in cards.items() if c["domain"] == "RPEval"}
 rp = run_path(str(studies / "b2_rpe_author_aggregate_v1/replay.py"))["original_rows"](cards)
 grades = json.loads((here.parent / "b2_diet_query_specialist_replay_v1/QWEN_WRITER_CORRECTION.json").read_bytes())["rows"]
-indexed = {(r["task"],r["task_history"]): r for r in grades}
+indexed = {}
+for row in grades:
+    key = row["task"], row["task_history"]
+    if key in indexed:
+        for arm in ("old", "rp"):
+            assert indexed[key]["scores"][arm] == row["scores"][arm]
+    indexed[key] = row
 families, histories = {}, {}
 out = defaultdict(Counter)
 for u,c in sorted(cards.items()):
@@ -35,5 +41,5 @@ for u,c in sorted(cards.items()):
             counts[name+"_positions"] += c["positions"]
             counts[name+"_base"] += base
             counts[name+"_candidate"] += candidate
-assert out["all"]["assigned"] == len(indexed) == 151
+assert out["all"]["assigned"] == len(grades) == 151
 print(json.dumps(out,indent=2))
