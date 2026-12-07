@@ -334,6 +334,9 @@ def verify():
     print("Verified paired selector and writer substitutions on development letters", flush=True)
     directions = run_path(str(REPORTS / "single_evidence_writer_cross_v1/verify_family_cross.py"))["verify"]()
     print("Single-preference crossover reproduced on 8 families; (native, RP) family gain directions:", directions["all"])
+    folder = REPORTS / "selectivity_typography_control_v1"
+    format_report = json.loads((folder / "RESULTS.json").read_bytes())
+    assert run_path(str(folder / "format_results.py"))["aggregate"](format_report["groups"]) == format_report["results"]
     run_path(str(REPORTS / "selectivity_empty_control_v1/verify_public.py"))
     count = run_path(str(REPORTS / "selectivity_name_only_control_v1/verify_public.py"))["verify"]()
     print("Correspondence intervention, assigned / dual-judge / three-policy letters:", *count)
