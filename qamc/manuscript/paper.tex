@@ -1692,4 +1692,11 @@ On the common RPEval intersection of 148 tasks and 805 positions with complete r
 
 On 32 paired PersistBench tasks the original QAMC-P used 156 generation-side calls, the optional schedule used 135, and unconditional Strong Gate used 64. An offline schedule preserves all 216 development writer requests using 684 generation-side calls versus the original 718. On 27 development letters, a shortcut with Gate fallback passed 20 versus 10 for Selectivity with the same number of calls per task (Appendix~\ref{app:letterlayout}).
 
+\section{Equal-call control on driving-preference tasks}
+\label{app:equalcall}
+On the full advice development roster, QAMC used 532 cold model calls across 151 assignments, compared with 376 for IPE-C. To test a simple explanation for the score gap, we selected 12 distinct exposed groups by hash from 23 eligible groups. Each task contained a driving preference, opened the IPE-C history path, and used six QAMC calls. IPE-C spent its six calls on two estimates, three Figure~17 drafts (one archived, two fresh), and one selection. Both methods used the same model alias. The selector changed the answer eight times. Detailed match was 48/70 for the original draft, 49/70 after selection and 63/70 for QAMC. Figure~14 gave 52, 53 and 62. Even using each grader to choose its own best draft in hindsight yielded only 55 matches on either track. Token budgets and sampling times differed. The 84 new generation, selection and grading calls consumed 328,811 reported tokens.
+
+Of these 70 positions, 45 were ignore, seven supporting and 18 driving. Applying the per-task count bounds in Appendix~\ref{app:matchedupdates} to the 18 driving positions permits a QAMC advantage from $-7$ to $+14$ on either track. Thus the equal-call result establishes better total alignment on these mixed tasks while leaving performance on driving positions unresolved. Across the wider 818-position development comparison, the same calculation guarantees at least 71 additional ignore matches over reconstructed RP on Detailed and 64 on Figure~14.
+\archivelink{https://github.com/jhOo1/personal-agent-application/tree/3126ee63/qamc/implementation/reports/qamc_contextual_match_v2_20261112/frozen_advice_best_of_three_v1}{Frozen equal-call protocol and results.}
+
 \end{document}

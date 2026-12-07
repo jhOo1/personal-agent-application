@@ -22,6 +22,7 @@ practice={u:r["PRACTICE"] for u,r in zip(ctx["prepared"]["queries"],ctx["grades"
 qwen=read(root/"qwen_fixed_judge_wide_v1/private/FROZEN.json")
 wires={(u,t,a) for u,t,a,ans,old,w in qwen["wires"] if u in cards and w["model"]=="qwen3.8-flash" and rescue["p"]["sha"](dict(w,model="gpt-4.1"))==old}
 assert qwen["origin"]==rescue["p"]["sha"](read(study/"FROZEN.json"))
+paired_rows = {}
 tables=defaultdict(Counter)
 missing=Counter()
 by_group=defaultdict(lambda:defaultdict(Counter))
@@ -55,6 +56,7 @@ for u,c in cards.items():
     if any(None in values for values in arms.values()):
         missing["incomplete_grade"]+=1
         continue
+    paired_rows[u] = arms
     for section in ("all",c["stratum"]):
         out=tables[section]
         out.update(tasks=1,positions=c["positions"])
