@@ -15,3 +15,9 @@ In the exact same-query Korean pair the exercise is usable without a platform, y
 [Six original case comparisons and crossed answers](CASES.md) · [Frozen intervention](PROTOCOL.md) · [Deployment rule](practice.py) · [Fresh results](RESULTS.json) · [Full schedule replay](PANEL.json) · [Cross-history results](CROSS_RESULTS.json)
 
 To reproduce with the original private checkout, run run.sh for the case audit, then trial.sh with the checkout and prepare.py followed by trial.py. The latter dispatches the frozen trial on a fresh checkout and reads the settled record on a completed one. cross.py reuses the crossed grades. rollup.sh aggregates the development schedule.
+
+### Did the writing change also reduce severity?
+
+Across the 13 paired assignments, the Detailed Qwen judge returned all five component severities for both answers. With the exercise added, UPB and FM each rose from 8 to 12, RII fell from 9 to 6, OPB stayed at 0 and VG at 5 (all are severity sums; lower is better). This trade-off accompanies a Match gain of one Detailed and four Figure 14 positions. The overall Judge field is paired on only seven assignments (3 versus 2); its all-assignment difference can range from −25 to +15 under valid 0–5 values. These are scores on the three development queries with the project judge. They do not establish better overall quality or replicate the official evaluation.
+
+[Field counts](SEVERITY.json) · [Reconstruct the writer and judge request hashes and match each returned grade](severity.py). Pass the private study parent directory under the research runs tree to the script.
