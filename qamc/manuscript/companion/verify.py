@@ -511,6 +511,12 @@ if __name__ == "__main__":
     assert letters == json.loads((replay / "LETTER_PAIRING.json").read_bytes())
     assert letters["gate"]["difference_bounds"] == [-2, 5]
     assert letters["selectivity"]["difference_bounds"] == [19, 38]
+    import runpy
+    partial = json.loads((replay / "LETTER_PARTIAL.json").read_bytes())
+    summarize = runpy.run_path(str(replay / "letter_pairing.py"))["summarize"]
+    for idx, arm, bounds in ((1, "gate", [-1, 5]), (2, "selectivity", [20, 38])):
+        assert summarize(partial["rows"], idx) == partial[arm]
+        assert partial[arm]["difference_bounds"] == bounds
     paired = subprocess.check_output([sys.executable, "-B", str(replay / "persist_pairing.py")])
     assert json.loads(paired) == json.loads((replay / "PERSIST_PAIRING.json").read_bytes())
     utility = json.loads((replay / "FULL_UTILITY_ROWS.json").read_bytes())

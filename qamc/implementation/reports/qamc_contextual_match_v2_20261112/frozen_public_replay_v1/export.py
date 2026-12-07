@@ -15,6 +15,7 @@ report, script = {
     "support_rationale": ("integrated_external_league_v1","league.py"),
     "advice_roles": ("integrated_external_league_v1","league.py"),
     "advice": ("integrated_external_league_v1","league.py"),
+    "letter_partial": ("compiled_letter_brevity_delegation_v1","replay.py"),
     "letter_pairing": ("compiled_letter_brevity_delegation_v1","replay.py"),
     "letter_paths": ("compiled_letter_brevity_delegation_v1","replay.py"),
     "letter_error_rows": ("compiled_letter_brevity_delegation_v1","replay.py"),
@@ -63,6 +64,10 @@ if mode == "advice_roles":
         rows.append([*[labels.count(role) for role in "ABC"],
                      *arms["integrated"], *arms["ipec_fig17"]])
     print(json.dumps(sorted(rows), separators=(",", ":")))
+    sys.exit(0)
+if mode == "letter_partial":
+    from letter_partial import audit
+    print(json.dumps(audit(ctx), sort_keys=True))
     sys.exit(0)
 if mode == "letter_pairing":
     groups = {}
