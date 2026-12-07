@@ -11,6 +11,7 @@ base = Path(__file__).resolve().parent.parent
 mode = sys.argv[2]
 report, script = {
     "advice": ("integrated_external_league_v1","league.py"),
+    "letter_paths": ("compiled_letter_brevity_delegation_v1","replay.py"),
     "letter_cost": ("compiled_letter_brevity_delegation_v1","replay.py"),
     "letter_repeats": ("compiled_letter_brevity_delegation_v1","replay.py"),
     "letter": ("compiled_letter_brevity_delegation_v1","replay.py"),
@@ -19,6 +20,17 @@ report, script = {
 sys.path.insert(0,str(base/report))
 with redirect_stdout(StringIO()):
     ctx = run_path(str(base/report/script))
+if mode == "letter_paths":
+    groups = {}
+    for u in ctx["roster"]:
+        if not all((u,j) in ctx["panel"]["matched"] for j in range(3)):
+            continue
+        group = ctx["cases"][u]["analysis_group_id"]
+        paths = ("gate" if u in ctx["changed"] else "hybrid","gate","hybrid","selectivity")
+        letters = groups.setdefault(group,[])
+        letters.append([[ctx["scores"][u,j,m]["joint"] for j in range(3)] for m in paths])
+    print(json.dumps(sorted(sorted(v) for v in groups.values()),indent=2))
+    sys.exit(0)
 if mode == "letter_cost":
     from letter_cost import summarize
     print(json.dumps(summarize(ctx),indent=2))
