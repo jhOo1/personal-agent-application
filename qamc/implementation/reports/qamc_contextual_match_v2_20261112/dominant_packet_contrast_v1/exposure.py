@@ -11,8 +11,9 @@ def read(path):
     return json.loads(path.read_bytes())
 
 cards = read(root/"unified_development_panel_v1/private/FROZEN.json")["cards"]
+folder = "dominant_packet_remainder_v1" if "--remainder" in sys.argv[2:] else here.name
 units = defaultdict(dict)
-for p in (root/here.name/"Writer/visible").glob("*/record.json"):
+for p in (root/folder/"Writer/visible").glob("*/record.json"):
     rec = read(p)
     u,arm = (rec["unit"][k] for k in ("root_id","method"))
     card = cards[u]
@@ -43,15 +44,15 @@ for uid, arms in units.items():
         counts["withdrawn_" + pair][full[k]] += 1
     for label in set(full[k] for k in full.keys()-narrow.keys()):
         counts["tasks_losing_at_least_one"][label] += 1
-assert len(units)==12
-if len(sys.argv) > 2 and sys.argv[2] == "--paired":
+assert len(units)==(20 if folder=="dominant_packet_remainder_v1" else 12)
+if "--paired" in sys.argv[2:]:
     from hashlib import sha256
     def rank(uid):
         key = json.dumps(["dominant-packet-v1",uid],ensure_ascii=False,sort_keys=True,separators=(",",":"))
         return sha256(key.encode()).hexdigest()
-    settled = read(root/here.name/"private/SETTLED.json")
+    settled = read(root/folder/"private/SETTLED.json")
     order = sorted(units,key=rank)
-    wire_order = [m["unit"]["root_id"] for m in read(root/here.name/"private/Writer_MANIFEST.json")["units"] if m["unit"]["method"]=="KEEP"]
+    wire_order = [m["unit"]["root_id"] for m in read(root/folder/"private/Writer_MANIFEST.json")["units"] if m["unit"]["method"]=="KEEP"]
     assert order == wire_order
     counts = defaultdict(Counter)
     for u,r in zip(order,settled["rows"],strict=True):

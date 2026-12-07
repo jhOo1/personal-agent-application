@@ -2,6 +2,8 @@
 
 从[当前论文方法、性能锚点与复现版本](manuscript/UNIFIED_METHOD_FRAMING.md)开始。下文保留各阶段交接记录，其中对“当前方法”的描述应结合所属阶段阅读。
 
+**12 月 7 日性能候选。** 固定建议写手，仅在两位读器对已准入记忆的主导判断一致时收窄历史。冻结规则在第二批 20 道适格开发题上再次取得双轨增益。接入当前入口后，151 道 RPEval 开发题相对原 QAMC-P 为 704→717、699→712（各 820 位），含 C 任务贡献全部净增。Figure 14 仍检出漏用上升。原 QAMC-P 和既有独立评估保留；本候选只取得开发结果。[实验与可执行入口](implementation/reports/qamc_contextual_match_v2_20261112/dominant_packet_remainder_v1/READOUT.md)
+
 **12 月 4 日评分协议更正。** 当前开发性能锚点使用 QAMC-P。RPEval 固定写手对照的第一批评分和 5 个冷启动端点的补分实际调用了 GPT-4.1。重建原成稿的 Qwen 评分时，必须同时核对请求与返回的模型名。后续论文以更正表为准，历史报告保留原值。34 道典型题和 44 道阶段复查题均已使用，本轮更正仅涉及原开发面板。 [更正报告与逐题匿名数据](implementation/reports/qamc_contextual_match_v2_20261112/b2_diet_query_specialist_replay_v1/QWEN_WRITER_READOUT.md) · [论文工作稿](manuscript/paper.pdf)
 
 **同一请求换历史的终答检验。** 固定请求、上下文与当前事实，在 36 种任务下组成 112 对开发历史，要求全 A 和含 B/C 两份成稿各自整题全对。QAMC / 重建 RP 在 Detailed 为 28 / 10、Figure 14 为 32 / 17；普通 General-One 为 26、31，内部专项为 41、41。组合复用成稿，按任务等权和缺失界复核后对 RP 的优势仍在。即使忽略侧写手无历史、另一侧写手收到所有适用来源，QAMC 在 82 对中仅 17、19 对整对全对。研究问题因此落在同任务跨历史的终答表现上。适用侧整题改善不能归因到某个 B/C 位置。详见[原分、两侧贡献、缺失与公园案例](implementation/reports/qamc_contextual_match_v2_20261112/b2_same_task_delivery_v1/READOUT.md)和[两种分组下的开发成绩敏感性](implementation/reports/qamc_contextual_match_v2_20261112/b2_paired_cluster_sensitivity_v1/READOUT.md)。 固定同一份成稿的共同对照另见[双轨交叉评分审计](implementation/reports/qamc_contextual_match_v2_20261112/b2_fixed_answer_siblings_v1/README.md)：QAMC 的 21 个跨两轨成功对中，11 对已有证据表明至少一份原答在另一历史下也可得满分。
