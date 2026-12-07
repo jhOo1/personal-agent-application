@@ -25,3 +25,16 @@ The 178-position Detailed advantage over RP includes 105 positions from all-igno
 | Figure 14 vs MemAdapter | +191 to +371 | −30 to +48 | −48 to +79 | −63 to +117 |
 
 The results support an advantage in overall Match, whole-task correctness and ignoring inappropriate history on this development roster. A net gain specifically on supporting or dominant positions is unresolved. The candidate cannot inherit a predecessor's independent evaluation, and these adapted comparisons do not establish official SOTA. [Behavioral evidence and scoring discrepancies](../support_advantage_witness_v1/READOUT.md) · [Selection and exact writer replay](../source_exclusion_rescue_v1/READOUT.md) · [Counts](RESULTS.json) · [Recompute](panel.py)
+
+## Where can the reconstructed RP answer still help?
+
+We replayed the actual scheduled writer requests and compared complete source texts against their decoded message contents. Among the 91 development tasks containing at least one author B or C, RP beat the served candidate on at least one grading template and tied or won on the other in 15 cases. Labels and grades enter this analysis after request construction. “Missing” below means the complete raw text was absent. A paraphrase can still convey a fact.
+
+| Availability of B/C texts to the writer | Tasks | RP wins under this rule | Task-only matches or beats RP on both grades among wins | RP minus candidate on winning tasks, Detailed / Figure 14 |
+|---|---:|---:|---:|---:|
+| All visible | 42 | 6 | 4/6 | +7 / +5 |
+| Some or all missing | 49 | 9 | 0/9 | +9 / +7 |
+
+The business Russian course task accounts for three points on both tracks in the first row. All applicable texts were present, yet an archived task-only writer matched RP on both grades. This is weak evidence for improving memory recall. Among the nine wins with missing evidence, three contain support without dominance and six contain dominance. These are better candidates for inspecting which *decision* requires a missing record. Task-level scores leave the identity of the improved position unresolved. RP also changes the writing procedure. The comparison neither isolates a causal effect of restoring evidence nor estimates gains from an online selector. The two rows select winners retrospectively and exclude tradeoffs. No new model calls or independent data use.
+
+[Aggregates](EXPOSURE_LOSSES.json) · [Receipt replay](exposure_losses.py) · [Launcher](run_exposure.sh)
