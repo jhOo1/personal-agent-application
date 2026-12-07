@@ -1,0 +1,5 @@
+# In-answer practice for time-limited language learning
+
+For language-learning requests with a concrete near-term use, test providing an immediately usable self-study exercise directly in the answer. Preserve the incumbent's reader, source selection and writer request. Append one instruction to the writer only when the query meets the frozen rule below. The reader supplies no inferred extra preferences. The mechanism can produce a complete resource without requiring a platform, sign-up or particular media. A user requesting course recommendations must still receive them.
+
+Compare an ordinary unchanged writer and modified writer on every triggered assignment in the 216-task development roster. Share exact generation requests when two tasks have identical visible inputs; evaluate each with its own original grading frames. One contemporary draw per unique wire per arm. Report both grades and coverage outside the motivating Korean wedding query. No promotion on a one-query family or unless both tracks improve with gains outside the motivating query. Missing pairs stay missing. Do not read evaluation reservations.
