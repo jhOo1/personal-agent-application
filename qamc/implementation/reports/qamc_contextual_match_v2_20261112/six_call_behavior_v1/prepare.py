@@ -18,6 +18,7 @@ cards = verified["cards"]
 orig = read(root/"figure17_memgate_wide_v1/private/FROZEN.json")["cards"]
 rows = read(src/"private/SETTLED.json")["rows"]
 answers = {}
+wires = {}
 for folder in ("dominant_packet_contrast_v1", "dominant_packet_remainder_v1",
                "dominant_source_rescue_v1", "admitted_writer_factor_v1",
                "diet_habit_action_expert_v1","admitted_plan_ablation_v1",
@@ -43,10 +44,13 @@ for folder in ("dominant_packet_contrast_v1", "dominant_packet_remainder_v1",
         if (folder,rec["unit"]["method"]) != expected:
             continue
         if uid in rows and rec["status"]=="OK" and rec["request_sha256"]==verified["terminal"][uid][1]:
+            wire = read(path.with_name("request.json"))
+            assert verified["sha"](wire) == rec["request_sha256"]
+            wires[uid] = wire
             answers.setdefault(uid,set()).add(read(path.with_name("response.json"))["answer"])
 dest = root/here.name/"private"
 dest.mkdir(mode=0o700,parents=True,exist_ok=True)
-packets, keys = [], {}
+packets, keys, exposure = [], {}, {}
 for i, (uid,row) in enumerate(rows.items()):
     card = cards[uid]
     assert verified["rescue"]["cards"][uid]["partition"] == "development"
@@ -62,10 +66,22 @@ for i, (uid,row) in enumerate(rows.items()):
         selected = read(path.with_name("response.json"))["answer"]
     tag = f"T{i+1:02d}"
     first = hashlib.sha256((here.name+uid).encode()).digest()[0]%2==0
+    parts = []
+    for message in wires[uid]["messages"]:
+        body = message["content"]
+        parts.append(body)
+        try:
+            payload = json.loads(body)
+        except ValueError:
+            continue
+        if isinstance(payload,dict):
+            parts.extend(s["text"] for s in payload.get("history",[]) if isinstance(s,dict) and "text" in s)
+    exposure[tag] = {str(i):any(s["text"] in part for part in parts)
+                     for i,(s,g) in enumerate(zip(card["sources"],gold,strict=True),1) if g!="A"}
     keys[tag] = "X" if first else "Y"
     packets.append(dict(id=tag, task=card["task"], prefs=[dict(pos=j,role=g,text=s["text"]) for j,(g,s) in enumerate(zip(gold,card["sources"],strict=True),1) if g!="A"], X=frozen if first else selected, Y=selected if first else frozen))
 assert len(packets)==12 and sum(len(p["prefs"]) for p in packets)==25
-for name,value in (("packet",packets),("key",keys)):
+for name,value in (("packet",packets),("key",keys),("exposure",exposure)):
     path=dest/(name+".json")
     content=json.dumps(value,ensure_ascii=False,indent=2)
     if path.exists():

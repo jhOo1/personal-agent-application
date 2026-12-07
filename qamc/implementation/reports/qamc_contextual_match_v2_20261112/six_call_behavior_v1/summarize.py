@@ -38,4 +38,9 @@ for role in ("B","C"):
     agreement = Counter("/".join(readers[0][k]) if readers[0][k]==readers[1][k] else "disagree"
                         for k in subset)
     summary[role]=dict(positions=len(subset),readers=by_reader,pair_agreement=agreement)
+exposure = read("exposure.json")
+summary["agreed_C_discordance"] = dict(Counter(
+    "/".join(readers[0][k]) + (" source_present" if exposure[k[0]][str(k[1])] else " source_absent")
+    for k, role in roles.items() if role=="C" and readers[0][k]==readers[1][k]
+    and set(readers[0][k])=={"P","F"}))
 print(json.dumps(summary,indent=2))
