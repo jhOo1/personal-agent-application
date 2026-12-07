@@ -77,6 +77,18 @@ private=dest/"private"
 private.mkdir(parents=True,exist_ok=True,mode=0o700)
 conf,svc=read_reference()
 assert svc==service
+format_only = "--strict-format" in sys.argv
+original_private=private
+if format_only:
+    assert (original_private/"RESULT.json").is_file()
+    dest=root/"source_balanced_client_format_v1"
+    private=dest/"private"
+    private.mkdir(parents=True,exist_ok=True,mode=0o700)
+    schema=dict(type="object",properties={metric:dict(type="number",minimum=0,maximum=5) for metric in old["metrics"]},
+                required=list(old["metrics"]),additionalProperties=False)
+    for a in arms:
+        assert targets[uid,a]==read(original_private/a/"request.json")
+        targets[uid,a]=dict(targets[uid,a],response_format=dict(type="json_schema",json_schema=dict(name="RPEvalScores",strict=True,schema=schema)))
 def send(a):
     req=targets[uid,a]; folder=private/a
     folder.mkdir(exist_ok=False)
@@ -98,7 +110,7 @@ def send(a):
     atomic_json(folder/"receipt.json",result)
     return result
 with probe.runner_lock(dest/"runner.lock"):
-    probe.freeze(private/"FROZEN.json",dict(protocol=sha((here/"RELEASE_CLIENT_PROTOCOL.md").read_bytes()),service=service,uid=uid,requests={a:sha(targets[uid,a]) for a in arms}))
+    probe.freeze(private/"FROZEN.json",dict(protocol=sha((here/("FORMAT_PROBE.md" if format_only else "RELEASE_CLIENT_PROTOCOL.md")).read_bytes()),service=service,uid=uid,requests={a:sha(targets[uid,a]) for a in arms}))
     if not (private/"RESULT.json").exists():
         assert not any((private/a).exists() for a in arms), "Existing dispatch; inspect receipts without resending"
         with ThreadPoolExecutor(3) as pool:
@@ -109,5 +121,8 @@ with probe.runner_lock(dest/"runner.lock"):
                  six_numeric=sum(r.get("grades") is not None for r in results),usage_unknown=sum(not r.get("usage") for r in results),
                  tokens_reported=sum((r.get("usage") or {}).get("total_tokens",0) for r in results),
                  model_id_missing=sum(not r.get("returned_model") for r in results))
+        if format_only:
+            out={k:v for k,v in out.items() if k not in ("targets","distinct","exact_prior","same_messages_prior","eligible_roots")}
+            out["format_adaptation"]=True
         probe.freeze(private/"RESULT.json",out)
     print(json.dumps(read(private/"RESULT.json"),indent=2))

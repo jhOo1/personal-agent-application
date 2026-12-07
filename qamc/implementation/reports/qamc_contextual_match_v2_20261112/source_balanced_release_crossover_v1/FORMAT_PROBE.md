@@ -1,0 +1,3 @@
+# Numeric output format eligibility
+
+For exactly the three private GPT-4.1 requests already chosen by the release-client check, keep both messages, model alias, temperature, stop and nonstream transport fixed. Add only a strict response schema with six required numeric fields between zero and five and no additional properties. One request per distinct answer. Preserve raw replies. Evaluate with the same pinned author parser and log invalid replies, HTTP errors, missing model identity and cost. This checks feasibility of a format adaptation. A successful triplet would justify a paired study, not a method ranking; an incomplete triplet does not warrant expanding this format.
