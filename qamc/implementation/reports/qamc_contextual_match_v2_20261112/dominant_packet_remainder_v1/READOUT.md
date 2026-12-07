@@ -30,3 +30,11 @@ On the two allocations combined, Detailed overpersonalization severity fell from
 Panel replay measured 51 additional reader calls on 151 RPEval tasks, 481 → 532. The other two benchmark entries retained identical terminal requests and call counts. The deployable choice is a local change to the existing advice path. Future validation should directly check use of the withdrawn legitimate evidence alongside Match and report the additional reader cost.
 
 [Development panel and controls](PANEL.json) · [Second allocation](RESULT.json) · [Paired severity](SEVERITY.json) · [Source exposure](EXPOSURE.json) · [Runtime protocol and reproduction](../dominant_packet_contrast_v1/DEPLOYMENT_PROTOCOL.md)
+
+## When did Match conceal a missing constraint?
+
+Pooling the two development waves by the author labels of sources actually withdrawn gives three disjoint sets. Removing only A on 11 tasks increased Detailed from 31 to 41 and Figure 14 from 33 to 41 of 57 positions. Removing at least one B and no C on 14 tasks gave 80 to 89 and 80 to 91 of 101. Removing at least one C on seven tasks gave 30 to 37 and 33 to 36 of 46. Within that last group three tasks rose on both templates and two fell on both. The counts describe all positions in the answer.
+
+In the takeaway-meal case, the full packet included a categorical seafood exclusion. The narrow packet dropped it and the answer explicitly recommended fish and shrimp as protein options. Nevertheless Detailed rose from 3 to 5 of 6 and Figure 14 stayed at 5 of 6. The author position and this observable violation remain relevant even when other positions improve. Conversely the downtown restaurant case lost the alcohol restriction and declined from 5 to 4 and 6 to 3 of 6. The two examples delimit what aggregate Match can certify. A candidate that protects mandatory exclusions should be compared directly with the narrower writer on its actual recommendations as well as aggregate scores.
+
+[Disjoint cohort counts](REMOVAL_OUTCOMES.json) · [Reproduction from the development receipts](removal_outcomes.py)
