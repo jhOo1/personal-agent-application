@@ -128,14 +128,14 @@ On 58 exposed tasks from 25 source groups, we held the request, plan, writer and
 \paragraph{When can users share an answer?}
 Across 86 pairs with the same current task and one driving history, 12 have a shared answer only from KEEP, four from both draws, 69 from neither, and one unresolved KEEP delivery. A successful fixed answer is constructive evidence that both histories can be served by the same text. Two failed draws leave open whether a suitable common answer exists. Eleven of the 12 KEEP-only pairs belonged to a subset originally identified for a KEEP gain. On the other 71 pairs, forward minus reverse transfer ranges from $-2$ to $+3$ after accounting for missing observations. History pairs also reuse tasks. The results establish the phenomenon; they do not estimate its frequency in an unseen population.
 
-\paragraph{Where does the gain end?}
-We froze generation before evaluating 88 assignments from 43 query-and-fact groups. Both systems generated fresh answers on the same service. Of the 81 jointly graded assignments, every QAMC-P win came from ignoring history and every loss came from a legitimate preference (Table~\ref{tab:independentrole}). The six supporting losses cluster in three of ten groups. The thirteen driving losses span eleven of sixteen. Each system lacked four usable scores. Across completions of missing outcomes, the registered group-weighted difference ranges from $-4.65$ to $+3.49$ percentage points. Giving each preference role equal weight in a post hoc sensitivity check yields a deficit of 1.97--8.96 points.
+\paragraph{Independent evaluation of the earlier policy.}
+Before developing the final integrated system, we froze the earlier QAMC-P policy and evaluated it on 88 single-preference assignments from 43 query-and-fact groups. Both systems generated fresh answers on the same service. Of the 81 jointly graded assignments, every QAMC-P win came from ignoring history and every loss came from a legitimate preference (Table~\ref{tab:independentrole}). The six supporting losses cluster in three of ten groups. The thirteen driving losses span eleven of sixteen. Each system lacked four usable scores. Across completions of missing outcomes, the registered group-weighted difference ranges from $-4.65$ to $+3.49$ percentage points. Giving each preference role equal weight in a post hoc sensitivity check yields a deficit of 1.97--8.96 points.
 
 \begin{table}[ht]
 \centering\small
 \begin{tabular}{@{}lrrrc@{}}
 \toprule
-Preference & Paired & QAMC-P & RP & W/L/T \\
+Preference & Paired & Earlier QAMC-P & RP & W/L/T \\
 \midrule
 Ignore & 31 & 31 & 10 & 21/0/10 \\
 Support & 20 & 13 & 19 & 0/6/14 \\
@@ -144,7 +144,7 @@ Drive & 30 & 16 & 29 & 0/13/17 \\
 All & 81 & 60 & 58 & 21/19/41 \\
 \bottomrule
 \end{tabular}
-\caption{Independent single-preference RPEval. Columns give matched tasks under the project Qwen grader and paired wins/losses/ties for QAMC-P against reconstructed RP.}
+\caption{Independent single-preference RPEval for the earlier QAMC-P policy. Counts give matches and paired wins/losses/ties against reconstructed RP under project Qwen grading. The final integrated policy was evaluated separately on development data.}
 \label{tab:independentrole}
 \end{table}
 
