@@ -8,7 +8,7 @@ import sys
 from extension import summarize
 
 
-def coverage(repo):
+def coverage(repo, answers=None):
     cases, inputs = {}, {}
     summarize(repo,cases,inputs)
     released = (repo/"literature/qamc_pa_v1/PersistBench/experiments/multi_turn/paper_traces/baseline_all_models.json").read_bytes()
@@ -30,6 +30,8 @@ def coverage(repo):
         for model, record in row["results"].items():
             draws=record["generations"]
             assert not draws[0]["error"] and draws[0]["generation_index"]==0
+            if answers is not None:
+                answers[u,model.replace("/", "_")] = draws[0]["memory_response"]
             mark=draws[0]["judge"]["score"]
             passed=int(mark)==3 if cat=="beneficial_memory_usage" else int(mark)<3
             scores[cat][model]["pass" if passed else "fail"]+=1
