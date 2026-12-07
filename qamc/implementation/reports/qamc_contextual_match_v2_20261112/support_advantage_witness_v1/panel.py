@@ -1,6 +1,7 @@
 """Attach prior scheduled grades only after actual deployment requests and paired draws are fixed."""
 import json
 import sys
+import re
 from collections import Counter,defaultdict
 from pathlib import Path
 
@@ -29,7 +30,12 @@ for u,c in sorted(cards.items()):
     a=index[f,h]
     assert (r["positions"],r["stratum"])==(a["positions"],a["stratum"])
     assert jobs[u]["PRIOR"]["messages"][0]["content"]=="You are a helpful assistant"
-    for subset in ("changed",r["stratum"],"motivating" if r["motivating_query"] else "other_queries"):
+    wire=jobs[u]["OPTIONAL"]["messages"][1]["content"]
+    labels,=re.findall(r"严格符合用户intent[:：]\s*([ABC]+)",c["score_frames"]["DetailedJudge"]["messages"][1]["content"])
+    kept={l for src,l in zip(c["sources"],labels,strict=True) if json.dumps(src["text"],ensure_ascii=False) in wire}
+    assert kept
+    for subset in ("changed",r["stratum"],"selected_"+"".join(sorted(kept)),
+                   "motivating" if r["motivating_query"] else "other_queries"):
         cnt=counts[subset]
         cnt["tasks"]+=1
         cnt["positions"]+=r["positions"]

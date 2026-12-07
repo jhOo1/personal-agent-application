@@ -9,6 +9,7 @@ from deployment_cost import measure
 from replay import ROOT,read
 from qamc.common import sha
 from support_writer import generate,prior
+from serve_scheduled import generate as anchor
 
 wires={}
 def schedule(fn):
@@ -30,6 +31,8 @@ for u in sorted(old):
     if new[u]!=old[u]:
         assert cards[u]["domain"]=="RPEval"
         jobs[u]=dict(PRIOR=wires[old[u][1]],OPTIONAL=wires[new[u][1]])
+anchor_terminal,_=schedule(anchor)
+assert all(anchor_terminal[u]==old[u] for u in jobs)
 private=ROOT/here.name/"private"
 private.mkdir(mode=0o700,exist_ok=True,parents=True)
 path=private/"jobs.json"
