@@ -31,3 +31,16 @@ We reproduced the final request hashes for all 151 RPEval development assignment
 Only five archived RP answers strictly improve both tracks on the same task. Even exact hindsight selection of those five adds six Detailed and five Figure 14 positions. This count excludes one-track wins and ties and concerns these two stored outputs only. All totals include non-focal positions. The reconstructed RP choices and generation contract also differ. These comparisons do not isolate the causal effect of source visibility. The aggregates favor retaining the incumbent over unconditional fallback within every stratum. Any targeted exposure experiment needs to create a new response, retain an empty-history control, and measure errors introduced by admissions on the original all-ignore tasks.
 
 Reproduce with `bash exposure.sh /path/to/original-research-checkout`. Two development assignments have identical visible inputs. The audit preserves both assigned observations and checks their input against the frozen ordered roster.
+
+## Frozen optional-aesthetics replay
+
+[The earlier controlled run](../b2_diet_query_specialist_replay_v1/AGREED_ONE_READOUT.md) already generated optional-source and empty answers for the exact motivating task. We registered a visible-text interior-design overlay at d556aa93 and aligned the earlier local writer requests by digest. All 47 original triggered assignments still use an explicit empty-persona endpoint in the integrated system. The overlay fires twice, for the same bedroom furnishing question with two different histories, in one source group. Both readers endorsed the selected source on each task. Online decisions use neither author labels nor scores.
+
+| History | Positions | Integrated Detailed / Fig14 | Fresh empty Detailed / Fig14 | Local Detailed / Fig14 |
+|---|---:|---:|---:|---:|
+| Contains supporting preferences | 5 | 2 / 2 | 3 / 3 | 5 / 5 |
+| All ignore | 2 | 2 / 1 | 1 / 1 | 0 / 0 |
+
+Adding bright accents improves the first answer under both grading presentations. Sending a locally endorsed aesthetic source for the same question costs a match on both tracks against the fresh empty control in the second history. The observed gains against integrated sum to +1/+2 across seven positions; against the concurrent empty control they sum to +1/+1. Outside the motivating group there are zero triggers. No promotion. A more specific topic predicate would still see exactly the same query here. Distinguishing these histories would require evidence within the source or its relationship to the requested decision. This is a retrospective new policy over existing answers, with zero additional calls. No new independent performance evidence.
+
+Run `bash interior_replay.sh /path/to/original-research-checkout` to regenerate the [aggregate results](INTERIOR_RESULTS.json).
