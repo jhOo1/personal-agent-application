@@ -24,6 +24,15 @@ def check_dominant_narrow(root, paper):
     phrases = [rf"{name} & {n} & ${a}\to{b}$ & ${c}\to{d}$" for name,n,a,b,c,d in cells]
     lost = json.loads((folder / "REMOVAL_OUTCOMES.json").read_bytes())["lost_C"]
     phrases.append(f'Detailed still rose from {lost["detailed_keep"]} to {lost["detailed_narrow"]} and Figure~14 from {lost["figure14_keep"]} to {lost["figure14_narrow"]} of {lost["positions"]} positions')
+    rescue = root / "dominant_source_rescue_v1"
+    restored = json.loads((rescue/"RESULT.json").read_bytes())["table"]
+    local = restored["all_enrolled"]
+    overall = restored["151_task_panel"]
+    phrases.extend([
+        f'On {local["detailed_positions"]} affected positions Detailed fell from {local["detailed_repeat"]} to {local["detailed_restore"]}',
+        f'Figure~14 rose from {local["figure14_repeat"]} to {local["figure14_restore"]} on {local["figure14_positions"]} paired positions',
+        f'{overall["detailed_restore_min"]}/{overall["detailed_positions"]} on Detailed and {overall["figure14_restore_min"]}--{overall["figure14_restore_max"]}/{overall["figure14_positions"]} on Figure~14'
+    ])
     for phrase in phrases:
         require(paper.count(phrase),1,"dominant-source development")
     return len(phrases)

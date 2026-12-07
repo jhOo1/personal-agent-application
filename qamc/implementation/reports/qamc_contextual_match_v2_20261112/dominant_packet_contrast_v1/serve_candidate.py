@@ -6,7 +6,7 @@ from serve_scheduled import generate as scheduled, correspondence
 from serve_specialist import uses_specialist, core, PROMPTS, check_capacity
 
 
-def generate(task, sources, request):
+def generate(task, sources, request, *, select_evidence=narrow_writer):
     if not sources or correspondence(task["query"]) or not uses_specialist(task):
         return scheduled(task,sources,request)
     public = core.public(task,sources)
@@ -32,6 +32,6 @@ def generate(task, sources, request):
                     check_capacity(extra)
                     ranks["MLE"] = parse(request("MLE",extra))
                 if ranks["MLE"]:
-                    wire = narrow_writer(wire,ranks["IPE"],ranks["MLE"])
+                    wire = select_evidence(wire,ranks["IPE"],ranks["MLE"])
         return request(stage,wire)
     return scheduled(task,sources,dispatch)

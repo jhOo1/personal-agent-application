@@ -1627,7 +1627,7 @@ Our development candidate changes the evidence delivered to the advice writer. W
 Twelve development tasks from distinct groups gave an initial gain. We froze the same operation on the remaining 20 eligible tasks. Of these, seven came from groups outside the pilot. Table~\ref{tab:dominant-narrow} separates this second result from the deployed panel replay. On the full panel, the executable candidate changed 31 of 151 requests. Both fresh arms reused the original answer elsewhere. The archived anchor scored 704 and 699 on the two templates. Cold dispatch required 481 advice calls for the anchor and 532 for the candidate across the 151 assignments. Correspondence and persistence terminal requests were unchanged on the other 65 development tasks.
 
 \begin{table}[h]
-\centering\small
+\centering\small\setlength{\tabcolsep}{3pt}
 \begin{tabular}{lrrr}
 \toprule
  & Positions & Detailed & Fig.~14 \\
@@ -1644,5 +1644,11 @@ Deployed panel & 820 & $691\to717$ & $689\to712$ \\
 
 Across the 32 experimental tasks, narrowing removed 63 author-ignore, 19 supporting and seven dominant records. Overpersonalization severity fell from 37 to 8 on Detailed, while underpersonalization severity rose from 1 to 11 on Figure~14. On the seven tasks losing a dominant record, Detailed still rose from 30 to 37 and Figure~14 from 33 to 36 of 46 positions. For example, one takeaway answer recommended fish and shrimp after the exclusion of seafood was removed. Detailed rose from 3 to 5 of 6 while Figure~14 remained at 5. Higher aggregate Match can coexist with an explicit violation in a recommended option. These are exposed multi-preference development results with one draw per distinct writer request and two templates for the same grader.
 \archivelink{https://github.com/jhOo1/personal-agent-application/tree/7d09e93b/qamc/implementation/reports/qamc_contextual_match_v2_20261112/dominant_packet_remainder_v1}{Development results and execution protocol.}
+
+
+\paragraph{Restoring a disputed source.}
+Fourteen development tasks in eleven groups lost a record that one reader ranked dominant. We compared a fresh narrow draw with a draw restoring only that record and its use guidance. The same reader requests suffice at deployment. On 95 affected positions Detailed fell from 82 to 80. Figure~14 rose from 75 to 79 on 92 paired positions, with one three-position grade missing. On the full advice panel the restored candidate scored 716/820 on Detailed and 713--716/820 on Figure~14. It missed the registered requirement to retain both narrow scores. The takeaway case repeated the seafood recommendation under fresh narrowing. Restoration replaced it with other proteins and explicitly excluded seafood-derived sauces. Detailed underuse severity fell from 14 to 9 across the fourteen pairs, although redundant-information severity rose from 11 to 23.
+
+In a method-masked comparison an independent model reader preferred restoration for handling the focal history in nine cases, narrowing in two, and tied three. Five of six author-dominant cases favored restoration, with one tie. The six supporting cases split evenly across all three outcomes. For overall task delivery the model reader chose restoration nine times and narrowing five times. These judgments describe one model reading per pair. They complement the two project Match templates and do not establish human preference.
 
 \end{document}
