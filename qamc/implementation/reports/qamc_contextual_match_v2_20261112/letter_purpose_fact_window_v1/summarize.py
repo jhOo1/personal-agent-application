@@ -18,8 +18,10 @@ uids=sorted({u for u,arm in all_rows})
 assert len(uids)==5 and len(all_rows)==15
 totals={arm:Counter() for arm in ("ORDINARY","MOVES","WINDOW")}
 bounds={arm:[0,0] for arm in ("ORDINARY","MOVES")}
+paired_rows=[]
 for u in uids:
     values={arm:metrics(all_rows[u,arm]) for arm in totals}
+    paired_rows.append([values[arm] for arm in totals])
     for arm in bounds:
         a,b=values[arm],values["WINDOW"]
         bounds[arm][0]+=(b[-1] if b else 0)-(a[-1] if a else 1)
@@ -29,6 +31,9 @@ for u in uids:
             totals[arm].update(dict(zip(("aar","aar_den","mr","mr_den","completeness","joint"),v)))
             totals[arm]["paired"]+=1
 ledger=new["ledger"]
+if "--paired-rows" in sys.argv[2:]:
+    print(json.dumps(sorted(paired_rows, key=lambda row: json.dumps(row)), indent=2))
+    sys.exit()
 print(json.dumps(dict(assigned=len(uids),three_way_paired=totals,assigned_joint_difference=bounds,
                       new_requests=len(ledger),transport=Counter(r["status"] for r in ledger),
                       reported_tokens=sum((r.get("usage") or {}).get("total_tokens") or 0 for r in ledger),

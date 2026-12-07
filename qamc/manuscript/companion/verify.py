@@ -191,6 +191,12 @@ def verify():
     if json.loads(output) != json.loads((control/"RESULTS.json").read_bytes()):
         raise ValueError("Frozen query-only comparison differs")
     print("Final three development panels and grouped query-only control reproduced.")
+    moves = json.loads((REPORTS / "letter_purpose_fact_window_v1/PAIRED_ROWS.json").read_bytes())
+    assert len(moves) == 5 and all(len(row) == 3 for row in moves)
+    for arm, completeness in enumerate((22, 20, 18)):
+        assert sum(row[arm][4] for row in moves) == completeness
+        assert sum(row[arm][2] for row in moves) == 0
+        assert sum(row[arm][5] for row in moves) == 1
     verify_focal_review()
     from verify_letter_budget import verify as verify_budget
     print("Cold-cost and pooled redraw comparison:", verify_budget(REPORTS / "benchpres_repeat_matched_v1"))
