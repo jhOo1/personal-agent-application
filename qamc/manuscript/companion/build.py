@@ -13,7 +13,7 @@ FILES = {
     "compiled_letter_brevity_delegation_v1": ("policy.py",),
     "reusable_deliverable_delegate_v1": ("policy.py",),
     "release_prompt_external_triplets_v1": ("MATCH.json", "SHORT.json", "ANONYMOUS_SCORES.json", "verify_scores.py"),
-    "frozen_public_replay_v1": ("advice.json","letter.json","persistence.json","verify.py"),
+    "frozen_public_replay_v1": ("advice.json","letter.json","letter_repeats.json","letter_stability.py","persistence.json","verify.py"),
     "frozen_query_only_control_v1": ("GROUPS.json","RESULTS.json","summarize.py"),
     "letter_equal_call_selectivity_v1": ("ANONYMOUS_PAIRS.json", "RESULTS.json", "ATTRIBUTE_SCOPE.json", "verify_pairs.py"),
     "correspondence_selector_shortcut_v1": ("correspondence_compiler.py", "RESULTS.json"),

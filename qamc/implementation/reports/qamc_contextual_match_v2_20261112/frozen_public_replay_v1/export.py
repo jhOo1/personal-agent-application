@@ -11,12 +11,30 @@ base = Path(__file__).resolve().parent.parent
 mode = sys.argv[2]
 report, script = {
     "advice": ("integrated_external_league_v1","league.py"),
+    "letter_repeats": ("compiled_letter_brevity_delegation_v1","replay.py"),
     "letter": ("compiled_letter_brevity_delegation_v1","replay.py"),
     "persistence": ("reusable_deliverable_delegate_v1","panel.py"),
 }[mode]
 sys.path.insert(0,str(base/report))
 with redirect_stdout(StringIO()):
     ctx = run_path(str(base/report/script))
+if mode == "letter_repeats":
+    groups = {}
+    for uid in ctx["roster"]:
+        profile = ctx["cases"][uid]["analysis_group_id"]
+        method = "gate" if uid in ctx["changed"] else "hybrid"
+        draws = []
+        for draw in range(3):
+            if (uid, draw) not in ctx["panel"]["matched"]:
+                draws.append(None)
+                continue
+            scores = ctx["scores"]
+            draws.append(scores[uid,draw,method]["joint"] - scores[uid,draw,"gate"]["joint"])
+        groups.setdefault(profile, []).append(draws)
+    # Preserve the nesting and draw order without publishing identities or text.
+    anonymous = [sorted(group, key=json.dumps) for group in groups.values()]
+    print(json.dumps(sorted(anonymous,key=json.dumps), indent=2))
+    sys.exit(0)
 patterns = Counter()
 if mode == "advice":
     columns = ["positions","detailed_qamc","figure14_qamc","detailed_ipe","figure14_ipe",
