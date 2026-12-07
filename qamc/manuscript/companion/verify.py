@@ -197,6 +197,14 @@ def verify():
         assert sum(row[arm][4] for row in moves) == completeness
         assert sum(row[arm][2] for row in moves) == 0
         assert sum(row[arm][5] for row in moves) == 1
+    cross = REPORTS / "letter_expression_fact_cross_v1"
+    crossed = json.loads((cross/"RESULTS.json").read_bytes())
+    rows = json.loads((cross/"RESIDUALS.json").read_bytes())
+    assert sorted(map(sum, crossed["paired_joint"])) == sorted(r["cross_joint"] for r in rows)
+    assert all(r["distinct_texts"] == 9 for r in rows)
+    assert sum(r["nine_full"] == 0 for r in rows) == 2
+    assert sum(r["nine_joint"] > 0 for r in rows) == 3
+    assert [sum(col) for col in zip(*crossed["paired_joint"])] == [0,1,0,1]
     verify_focal_review()
     from verify_letter_budget import verify as verify_budget
     print("Cold-cost and pooled redraw comparison:", verify_budget(REPORTS / "benchpres_repeat_matched_v1"))
