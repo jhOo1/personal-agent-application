@@ -491,6 +491,8 @@ if __name__ == "__main__":
     parser.add_argument("--sensitivity", action="store_true", help="Also repeat the grouped resampling")
     args = parser.parse_args()
     verify()
+    subprocess.run([sys.executable, "-B", "verify_scores.py"],
+                   cwd=REPORTS / "release_prompt_external_triplets_v1", check=True)
     if args.runtime:
         for report, tests in (
             ("b2_packet_state_policy_v1", ["test_standalone", "test_compare_generators"]),

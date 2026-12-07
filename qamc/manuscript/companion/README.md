@@ -110,3 +110,11 @@ The bottom table of Figure 1 uses the independent single-preference assessment. 
 The default verifier sums the 26 development tasks in `SUPPORT_NUMERIC_ROWS.json`. Each anonymous row contains focal B and C vote counts, a position denominator, and both template grades in ordinary/construction order. Sorting by numeric content removes original presentation order. The verifier recomputes both score changes and counts tasks where all B and C votes favor opposite writers and Figure 14 ties. The archive supports checking arithmetic and task-level pairing. The original texts and quotations used to validate model judgments remain private.
 
 The default verification reconstructs the call-matched letter comparison from 31 anonymous paired records grouped by profile. The records contain attribute categories, appropriate-use flags, reflection judgments and completeness ratings. They retain missing outcomes. The check reproduces paired AAR, MR, completeness, joint passes, worst-case missing bounds and the distribution of profile contributions after removing nickname and bold. Token counts in the accompanying aggregates use the private deployment receipts; the public grade records alone cannot authenticate usage.
+
+The default check also reconstructs the fixed-answer external comparison on 16
+exposed source groups (one task each, 94 preference positions). Anonymous
+per-task scores reproduce both Match presentations, paired wins/ties/losses,
+leave-one-group-out minima, and all six numerical release-prompt fields for
+three writers. The two synthetic controls are separate. The export excludes
+task and source identifiers, answers, and grader prose. Checking the original
+requests or commissioning new grades requires the restricted inputs.
