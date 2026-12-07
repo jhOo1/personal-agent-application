@@ -14,7 +14,7 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def run(repo):
+def run(repo, second_only=False):
     root=repo/"runs"/BASE
     plan=read(root/"benchpres_repeat_matched_v1/PLAN_PRIVATE.json")
     rule_path=HERE.parent/"compiled_letter_third_draw_v1"
@@ -41,6 +41,13 @@ def run(repo):
             for name,w in arms[::1 if (i+draw)%2 else -1]:
                 jobs[u,name+str(draw)]=w
     dest=root/HERE.name
+    if second_only:
+        # The first stage coalesces identical messages. Only the ten original
+        # physical draws ending in 1 exist. Dispatch the other ten separately.
+        manifest=read(dest/"private/Writer_MANIFEST.json")["units"]
+        assert {tuple((r["unit"]["root_id"],r["unit"]["method"])) for r in manifest}=={k for k in jobs if k[1].endswith("1")}
+        jobs={k:w for k,w in jobs.items() if k[1].endswith("2")}
+        dest=dest/"second_physical"
     private=dest/"private"
     private.mkdir(exist_ok=True,parents=True,mode=0o700)
     pin=dict(service=read_reference()[1],wires=sorted([*k,sha(w)] for k,w in jobs.items()),
@@ -64,4 +71,4 @@ def run(repo):
 
 
 if __name__=="__main__":
-    run(Path(sys.argv[1]).resolve())
+    run(Path(sys.argv[1]).resolve(), "--second-only" in sys.argv[2:])
