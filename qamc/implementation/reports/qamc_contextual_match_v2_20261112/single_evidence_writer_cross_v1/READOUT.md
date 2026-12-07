@@ -77,3 +77,5 @@ The full-history crossover had two development expressions on which at least one
 The displayed 1/4, 2/4 and 4/4 describe deliberately selected drafts on two tasks. This does not estimate an end-to-end algorithm gain. The two writers on the drinks task share the same inferred preference. The edits differ in length, location and content, and only one judge draw is available per edit. Keep the deployed writer unchanged. These cases do not qualify a general rule for deleting the last suggestion or for turning soft preferences into categorical exclusions.
 
 [Registered intervention](RESIDUAL_PROTOCOL.md) · [Eight results](RESIDUAL_RESULTS.json) · [Replay](residual_intervention.py)
+
+The [speaker exposure trial](SPEAKER_VIEW.md) re-generated all eight dialogue expressions with full transcripts and with only user turns. Every paired grade tied, and both policies traded two Ignore matches for two Drive matches relative to the native writer with deployed exposure.

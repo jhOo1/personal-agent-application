@@ -1,0 +1,93 @@
+{
+  "assigned": 16,
+  "families": 8,
+  "triggers": {
+    "C": 4,
+    "B": 2,
+    "A": 2
+  },
+  "trigger_families": 8,
+  "scores": {
+    "C": {
+      "deployed": {
+        "fail": 4,
+        "pass": 4
+      },
+      "archived_full_if_triggered": {
+        "fail": 2,
+        "pass": 6
+      },
+      "full": {
+        "fail": 2,
+        "pass": 6
+      },
+      "user": {
+        "fail": 2,
+        "pass": 6
+      }
+    },
+    "B": {
+      "deployed": {
+        "fail": 2,
+        "pass": 2
+      },
+      "archived_full_if_triggered": {
+        "fail": 2,
+        "pass": 2
+      },
+      "full": {
+        "fail": 2,
+        "pass": 2
+      },
+      "user": {
+        "fail": 2,
+        "pass": 2
+      }
+    },
+    "A": {
+      "deployed": {
+        "pass": 4
+      },
+      "archived_full_if_triggered": {
+        "pass": 2,
+        "fail": 2
+      },
+      "full": {
+        "pass": 2,
+        "fail": 2
+      },
+      "user": {
+        "pass": 2,
+        "fail": 2
+      }
+    }
+  },
+  "trigger_pairs": {
+    "C": {
+      "tie": 4
+    },
+    "B": {
+      "tie": 2
+    },
+    "A": {
+      "tie": 2
+    }
+  },
+  "dispatch": {
+    "Writer": {
+      "logical": 16,
+      "new_dispatch_slots": 16,
+      "archived_grades": 0
+    },
+    "SingleJudge": {
+      "logical": 16,
+      "new_dispatch_slots": 16,
+      "archived_grades": 0
+    }
+  },
+  "calls": {
+    "OK": 32
+  },
+  "reported_tokens": 51630,
+  "unknown_usage": 0
+}
