@@ -1,0 +1,5 @@
+# Development-only causal probe of residual drive errors
+
+On the archived 16 single-preference development expressions, take every expression for which either full-exposure writer failed the released Boolean Match extraction. This outcome-selected diagnostic yields two expressions from different query families and four full-exposure drafts, including one passing control. Match is from the project's Qwen judge.
+
+For each saved draft with three or more single-line recommendations, remove either the first recommendation or the last recommendation. Count a standalone trailing conditional recommendation as the last option. Preserve all other text and numbering. Use the same judge contract, service and author Boolean parser with one draw per edited answer. Keep missing grades. Record the original Match, both interventions, task counts and token use. Compare direct changes on the same draft. The first-option deletion controls for generic shortening but does not equalize removed token count or position. This diagnoses fixed outputs only. It cannot establish a deployed edit rule, the correctness of the author's interpretation, or an independent performance gain.
