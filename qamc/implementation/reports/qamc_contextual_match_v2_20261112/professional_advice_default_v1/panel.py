@@ -35,6 +35,9 @@ index = {(r["task"],r["task_history"]):r for r in scores}
 family, history, result, totals = {}, {}, [], [0,0]
 eligible = [u for u,c in cards.items() if c["sources"] and triggered(c["task"])]
 assert changed <= set(eligible)
+narrow_receipts = {}
+for folder in ("dominant_packet_contrast_v1","dominant_packet_remainder_v1"):
+    narrow_receipts.update(p["wave"](folder)[1])
 for u,c in sorted(cards.items()):
     if c["domain"] != "RPEval":
         assert u not in changed
@@ -51,7 +54,7 @@ for u,c in sorted(cards.items()):
     base = r["scores"]["old"]
     if u in previous["choices"]:
         base = p["rows"][u]["restore"]
-    elif u in p["original"] and p["old"][u][1] == p["wave"]("dominant_packet_contrast_v1")[1].get((u,"NARROW"),p["wave"]("dominant_packet_remainder_v1")[1].get((u,"NARROW"))):
+    elif u in p["original"] and p["old"][u][1] == narrow_receipts.get((u,"NARROW")):
         base = p["original"][u]["narrow"]
     after = r["scores"]["empty"]
     diff = [b-a for a,b in zip(base,after,strict=True)]
