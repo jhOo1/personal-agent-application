@@ -20,7 +20,22 @@ def summarize(repo):
     cells = {(r["uid"],r["method"]):r for r in rows}
     assert all(r["method"].endswith("2") for r in physical["rows"])
     assert trial["stats"]["Writer"]["new_dispatch_slots"] == physical["stats"]["Writer"]["new_dispatch_slots"] == 10
+    # Tie each independently generated answer to its actual writer receipt.
+    starts = {}
+    for folder in (root/HERE.name,root/HERE.name/"second_physical"):
+        for path in (folder/"Writer/visible").glob("*/record.json"):
+            receipt = read(path)
+            uid,arm = (receipt["unit"][field] for field in ("root_id","method"))
+            assert (uid,arm) not in starts and receipt["request_sha256"]==cells[uid,arm]["actor_request_sha256"]
+            if receipt["status"]=="OK":
+                assert read(path.with_name("response.json"))["answer"]==cells[uid,arm]["answer"]
+            starts[uid,arm] = receipt["started_unix"]
+    assert set(starts)==set(cells)
     ids = sorted({uid for uid,_ in cells})
+    for uid in ids:
+        for name in ("NATIVE","DIRECT"):
+            assert starts[uid,name+"1"] != starts[uid,name+"2"]
+            assert cells[uid,name+"1"]["actor_request_sha256"]==cells[uid,name+"2"]["actor_request_sha256"]
     assert len(ids)==5 and len(cells)==20
     old_gate = {r["uid"]:r for r in read(repo/"reports"/base/"paper_baseline_validation_156_v1/RESULT_ROWS.json")
                 if r["uid"] in ids and r["method"]=="GEPA_SELECTED_BOUNDS"}
