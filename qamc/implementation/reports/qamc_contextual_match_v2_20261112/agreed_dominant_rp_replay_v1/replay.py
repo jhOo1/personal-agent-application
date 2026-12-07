@@ -28,6 +28,11 @@ for u,c in sorted(cards.items()):
     row = indexed[key]
     assert (row["positions"],row["stratum"]) == (c["positions"],c["stratum"])
     switch = any(x["ipe_order"][0] == x["mle_order"][0] == "C" for x in rp[u]["aggregation"])
+    if switch:
+        base, alternative = (row["scores"][arm] for arm in ("old","rp"))
+        if None not in base + alternative:
+            signs = tuple("win" if b>a else "loss" if b<a else "tie" for a,b in zip(base,alternative))
+            out["triggered_signs"]["/".join(signs)] += 1
     for group in ("all",c["stratum"]):
         counts = out[group]
         counts["assigned"] += 1
