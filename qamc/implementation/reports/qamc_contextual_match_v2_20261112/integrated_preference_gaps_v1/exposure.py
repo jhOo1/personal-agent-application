@@ -42,6 +42,7 @@ def content_strings(text):
     yield from walk(data)
 
 writer_state = {}
+writer_requests = {}
 stats = Counter()
 focus = {}
 empty = Counter()
@@ -67,6 +68,7 @@ def capture(task,sources,request):
                 empty["tasks_with_C"] += "C" in gold
             flags=[any(source["text"] in s for s in strings) for source in sources]
             writer_state[uid] = (task_only, tuple(flags))
+            writer_requests[uid] = wire
             for role, exposed in zip(gold,flags,strict=True):
                 stats[role+"_total"]+=1
                 stats[role+"_verbatim"]+=exposed
