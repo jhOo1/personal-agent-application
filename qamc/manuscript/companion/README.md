@@ -3,6 +3,8 @@
 The default verifier reconstructs the final frozen development results from anonymous outcome counts. It checks all five systems on 818 advice positions, the 75 jointly graded letter draws out of 93, and all 34 persistence roots including unresolved grades. It also recomputes the strong query-only comparison and source-group resampling on 805 positions. These offline checks require no API credentials. The included counts support arithmetic replay; regenerating original answers or reassessing them requires the private inputs and model services.
 
 
+For the seven-page anonymous manuscript, the Results table and its two follow-up checks can be verified with the single command below. On 24 tasks with supporting preferences and no driving preference, the recovered grader explanations narrow QAMC to 24–32 and IPE-C to 28–30 supporting matches out of 34. Separately, the fixed-writer check partitions 86 history pairs by overlap with the original discovery sources. On the 44 pairs from 16 other development sources, it recovers one KEEP-only shared pass, 42 ties and one unresolved result. These pairs come from the development roster. The 44-task phase evaluation described later is a different dataset. Historical figure and page references below refer to the longer evidence edition unless explicitly identified as the anonymous manuscript.
+
 Extract the archive and run the commands below from its root. The default check uses Python 3.12's standard library and works offline. It checks the included files against SHA256SUMS and recomputes the complete paired-history analysis from 151 anonymized RPEval development rows. The manifest detects file changes after extraction.
 
 ```sh

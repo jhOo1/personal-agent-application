@@ -307,6 +307,14 @@ def verify():
     if json.loads(actual) != json.loads((anchor / "WITHDRAWAL_SHARED.json").read_bytes()):
         raise ValueError("Fixed-writer shared-answer counts differ from component grades")
     print("Reproduced fixed-writer transfer, including the unresolved KEEP delivery", flush=True)
+    split_bytes = subprocess.check_output([sys.executable, "-B", str(anchor / "withdrawal_source_split.py")])
+    split = json.loads(split_bytes)
+    assert split == json.loads((anchor / "WITHDRAWAL_SOURCE_SPLIT.json").read_bytes())
+    assert sum(row["pairs"] for row in split.values()) == 86
+    outside = split["other_sources"]
+    assert (outside["pairs"], outside["sources"], outside["intervened_pairs"]) == (44, 16, 40)
+    assert outside["net_bounds"] == [1, 2] and split["same_sources"]["net_bounds"] == [0, 0]
+    print("Shared answers outside discovery sources: one KEEP-only, 42 ties, one unresolved on 44 pairs.")
     witnesses = subprocess.check_output([sys.executable, "-B", str(anchor / "withdrawal_witness_sources.py")])
     if json.loads(witnesses) != json.loads((anchor / "WITHDRAWAL_WITNESS_SOURCES.json").read_bytes()):
         raise ValueError("Repeat coverage or alternate-control overlap differs")
@@ -544,6 +552,15 @@ if __name__ == "__main__":
             low += max(0, total + b - n) if value is None else value
             high += min(total, b) if value is None else value
         assert (low, high) == expected
+    candidate = json.loads((replay / "CANDIDATE_SUPPORT.json").read_bytes())
+    assert candidate["fields"] == ["support_positions", "lower", "upper", "basis"]
+    rows = candidate["rows"]
+    assert Counter(r[0] for r in rows) == Counter(r["support"] for r in support_rows)
+    assert Counter(r[3] for r in rows) == {"endpoint": 15, "rationale": 3, "task_total_only": 6}
+    assert all(0 <= lo <= hi <= n and (basis == "task_total_only" or lo == hi)
+               for n, lo, hi, basis in rows)
+    assert [sum(row[i] for row in rows) for i in range(3)] == candidate["totals"] == [34, 24, 32]
+    print("Supporting positions: QAMC 24–32 and IPE-C 28–30 of 34 after rationale coding.")
     if args.runtime:
         for report, tests in (
             ("b2_packet_state_policy_v1", ["test_standalone", "test_compare_generators"]),
