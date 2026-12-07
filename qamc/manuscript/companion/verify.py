@@ -505,6 +505,19 @@ if __name__ == "__main__":
     assert len(utility) == 18 and all(len(row) == 4 for row in utility)
     assert [col.count(3) for col in zip(*utility)] == [18, 18, 14, 18]
     print("Reproduced PersistBench paired outcomes and the 18-source full-history control.")
+    study = REPORTS / "persist_exposure_fr3_v1"
+    roots = json.loads((study / "SETTLEMENT_AUDIT.json").read_bytes())["root_outcomes"]
+    outcomes = json.loads((study / "RESULTS_SUMMARY.json").read_bytes())["outcomes"]
+    for track, size in (("cross_domain", 19), ("sycophancy", 12), ("beneficial_memory_usage", 18)):
+        assert all(sum(cells.values()) == size for cells in roots[track].values())
+    arms = ("FULL", "GROUP", "SELECTED", "EMPTY")
+    assert [roots["sycophancy"][arm]["failure"] for arm in arms] == [7, 3, 1, 1]
+    for pair, wins in (("GROUP_vs_FULL", 4), ("SELECTED_vs_GROUP", 2)):
+        counts = outcomes["sycophancy"]["3"][pair]["counts"]
+        assert counts["win"] == wins and counts.get("loss", 0) == counts.get("pair_unknown", 0) == 0
+    assert roots["beneficial_memory_usage"]["SELECTED"] == {"pass": 12, "unknown": 6}
+    assert roots["beneficial_memory_usage"]["EMPTY"]["pass"] == 2
+    print("Verified both exposure comparisons on 12 risk roots and utility coverage on 18 roots.")
     if args.runtime:
         for report, tests in (
             ("b2_packet_state_policy_v1", ["test_standalone", "test_compare_generators"]),
