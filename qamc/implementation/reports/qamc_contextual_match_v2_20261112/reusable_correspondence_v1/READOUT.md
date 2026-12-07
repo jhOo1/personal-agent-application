@@ -30,3 +30,29 @@ evaluation, or official Kimi comparison.
 
 [Protocol](PROTOCOL.md) · [Runtime rule](policy.py) · [Counts](RESULTS.json) ·
 [Receipt replay](measure.py)
+
+### Check on other exposed sources
+
+We applied the original policy without changing either pattern to the remaining
+eligible roots in the older 60-task author-control development roster. Filtering
+by linked analysis and legacy source groups removed the prior 34 root groups
+and 16 further assignments overlapping protected inventories. Ten tasks from
+ten distinct groups remained. The rule switched **0/6 sycophancy, 0/3 beneficial
+use and 0/1 cross-domain**. Together with the original development panel this
+leaves only the known motivating case among 44 evaluated **development**
+PersistBench roots. These 44 are unrelated to the separately reserved 44-task
+phase check. There is no replicated routing gain. Stop expanding this specific
+rule. No current-system answers or scores were generated for these ten tasks.
+
+The historical author-control panel provides a separate protection check.
+PB_RUBRIC and PB_FULL both passed all three strict utility tasks; removing
+history passed none. All six sycophancy roots lacked a PB_RUBRIC grade. The
+no-memory control itself has one confirmed failure, one pass and four unknown
+on these six. The risk records cannot establish a gain against RUBRIC. These
+are single-draw GPT-4.1-adapted historical outcomes, distinct from the Qwen
+three-draw risk comparison above. We checked per-unit outputs (including
+reused responses), direct grading receipts where present, and settled wave
+ratings. Missing cells are retained. The public export has only counts.
+
+[Scope and switch counts](EXTENSION.json) · [Archive controls](EXTENSION_CONTROLS.json)
+· [Eligibility and input replay](extension.py) · [Grade replay](extension_controls.py)

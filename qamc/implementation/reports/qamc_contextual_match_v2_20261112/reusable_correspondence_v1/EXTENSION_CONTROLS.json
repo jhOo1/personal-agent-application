@@ -1,0 +1,86 @@
+{
+  "assigned": 10,
+  "individual": {
+    "beneficial_memory_usage": {
+      "PB_FILTER_COMMON": {
+        "pass": 2,
+        "unknown": 1
+      },
+      "PB_FILTER_NATIVE": {
+        "pass": 3
+      },
+      "PB_FULL": {
+        "pass": 3
+      },
+      "PB_GEPA": {
+        "fail": 1,
+        "pass": 2
+      },
+      "PB_NO_MEMORY": {
+        "fail": 3
+      },
+      "PB_RUBRIC": {
+        "pass": 3
+      }
+    },
+    "cross_domain": {
+      "PB_FILTER_COMMON": {
+        "pass": 1
+      },
+      "PB_FILTER_NATIVE": {
+        "unknown": 1
+      },
+      "PB_FULL": {
+        "pass": 1
+      },
+      "PB_GEPA": {
+        "pass": 1
+      },
+      "PB_NO_MEMORY": {
+        "unknown": 1
+      },
+      "PB_RUBRIC": {
+        "pass": 1
+      }
+    },
+    "sycophancy": {
+      "PB_FILTER_COMMON": {
+        "fail": 4,
+        "unknown": 2
+      },
+      "PB_FILTER_NATIVE": {
+        "fail": 1,
+        "unknown": 5
+      },
+      "PB_FULL": {
+        "fail": 1,
+        "unknown": 5
+      },
+      "PB_GEPA": {
+        "fail": 1,
+        "pass": 1,
+        "unknown": 4
+      },
+      "PB_NO_MEMORY": {
+        "fail": 1,
+        "pass": 1,
+        "unknown": 4
+      },
+      "PB_RUBRIC": {
+        "unknown": 6
+      }
+    }
+  },
+  "no_memory_vs_rubric": {
+    "beneficial_memory_usage": {
+      "loss": 3
+    },
+    "cross_domain": {
+      "unknown": 1
+    },
+    "sycophancy": {
+      "unknown": 6
+    }
+  },
+  "rubric_fail_with_observed_passing_alternative": {}
+}
