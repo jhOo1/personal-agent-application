@@ -1,0 +1,5 @@
+# Re-test mechanical emphasis on the frozen letter route
+
+Score every changed deployment on all three existing draws of the 31-letter exposed development roster. The stable Gate deficit on a medication letter motivated this test. Use the previously implemented exact-source emphasis renderer on the 13 letters still taking the compiled path. Leave all Gate paths alone. Use the existing guard for truncated honorifics. Change only markup. No gold, draw IDs or observed failures enter the operation.
+
+For every changed available letter, contemporaneously grade both the original and formatted version using the project Qwen grading templates. Report all changed cells and full-roster totals reusing unchanged scores; retain missing results. Require positive net joint passes and no increase in misuse or reduction of total completeness on the changed paired draws before considering adoption. Report results outside the motivating letter separately. No new writer calls. Cost of the operation at deployment is zero additional model calls.
