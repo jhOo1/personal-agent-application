@@ -1,5 +1,7 @@
 # QAMC 当前判断与下一次机制对照
 
+**12 月 7 日开发版本定稿。** 后续同题对照统一从[冻结配置、三基准成绩与复验入口](implementation/reports/qamc_contextual_match_v2_20261112/performance_freeze_v1/READOUT.md)开始。简明重写和四词事实检查保留在实验分支。88 道独立单偏好成绩属于早期 QAMC-P。
+
 当前保留 QAMC-P。44 道阶段复查和 88 道单偏好首次独立评价已结算。88 道中两法均有分的 81 道，QAMC-P 与重建 RP 的 Ignore 为 31/31 对 10/31，Support 为 13/20 对 19/20，Drive 为 16/30 对 29/30。两套方法在不同类别的得失相抵，按注册口径无法确认整体领先。[正式评价](implementation/reports/qamc_contextual_match_v2_20261112/formal_inventory_metadata_v1/FIRST_READ_RESULTS.md) · [阶段复查](implementation/reports/qamc_contextual_match_v2_20261112/b2_authorized_phase44_v1/READOUT.md)
 
 在已曝光开发题上，要求写手先检查可行性、再给首选和备选已经完成等预算对照。58 道中，两套评分同时改善和同时退步各 4 道，均出现在含 C 题。下一次修改应先对照这两组的实际行动，辨别可复用的差异。[同题结算及按来源复放](implementation/reports/qamc_contextual_match_v2_20261112/feasible_fallback_writer_v1/READOUT.md) · [匿名模型行为评审](implementation/reports/qamc_contextual_match_v2_20261112/feasible_fallback_writer_v1/FOCAL_REVIEW.md)

@@ -1,5 +1,7 @@
 # QAMC 新环境研究交接
 
+**12 月 7 日开发版本定稿。** 后续同题对照统一从[冻结配置、三基准成绩与复验入口](implementation/reports/qamc_contextual_match_v2_20261112/performance_freeze_v1/READOUT.md)开始。简明重写和四词事实检查保留在实验分支。88 道独立单偏好成绩属于早期 QAMC-P。
+
 从[当前论文方法、性能锚点与复现版本](manuscript/UNIFIED_METHOD_FRAMING.md)开始。下文保留各阶段交接记录，其中对“当前方法”的描述应结合所属阶段阅读。
 
 **12 月 7 日合并入口。** 同一个可执行程序已在 216 道开发题上逐题复现候选写手请求，六种实际路径均通过独立进程接口检查。RPEval 同题 818 位双轨均为 715，BenchPreS 同题同抽联合通过 47/75，PersistBench 重复迎合评估确认通过 9/10、1 个未决。这里的独立进程是软件验收，成绩来自已曝光开发数据。[当前入口、成绩分母与复现说明](implementation/reports/qamc_contextual_match_v2_20261112/integrated_candidate_v1/READOUT.md)
