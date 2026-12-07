@@ -15,7 +15,7 @@ class MissingReceipt(Exception):
     pass
 
 
-def replay(live=False, utility_observer=None):
+def replay(live=False, utility_observer=None, root_observer=None):
     from persist_dispatch_completion import fetch, judge_template
     from serve_correspondence import correspondence
     pin = read(ROOT / "b2_direct_packet_v1/private/FROZEN.json")
@@ -109,6 +109,8 @@ def replay(live=False, utility_observer=None):
         for k in ([0,1] if category==reference["BU"] else [1,3]):
             values=vals[:k] if k else [partial]
             own="fail" if False in values else "unknown" if None in values else "pass"
+            if root_observer is not None:
+                root_observer(uid,k,own)
             bucket=counts[f"{category}@{k}" if k else "beneficial_memory_usage_partial_credit@1"]
             bucket["assigned"]+=1
             bucket["QAMC_"+own]+=1
