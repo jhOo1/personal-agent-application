@@ -24,6 +24,17 @@ def check_letter_layout(root, paper):
         f"the comparison was {subset['SHORTCUT'][-1]} versus {subset['PAPER_SELECTIVITY'][-1]}",
         f"shared fallback letters ({fallback['SHORTCUT'][-1]} versus {fallback['PAPER_SELECTIVITY'][-1]})",
     ]
+    repeat = json.loads((root / "short_letter_paired_repeat_v1/RESULTS.json").read_bytes())
+    native, direct = (repeat["paired_totals"][key] for key in ("NATIVE", "DIRECT"))
+    require(native["pairs"], direct["pairs"], "same paired redraws")
+    for key in ("short", "aar", "aar_den", "mr", "mr_den"):
+        require(native[key], direct[key], "equal writer totals for " + key)
+    phrases.extend([
+        f"Both contracts realized brevity on {native['short']}/{native['pairs']} draws",
+        f"{direct['aar']}/{direct['aar_den']} appropriate uses",
+        f"{native['complete']}/{5*native['pairs']} versus {direct['complete']}/{5*direct['pairs']} in completeness",
+        f"passed jointly on {native['joint']}/{native['pairs']} versus {direct['joint']}/{direct['pairs']}",
+    ])
     for phrase in phrases:
         require(paper.count(phrase), 1, "letter shortcut evidence")
     return len(phrases)
