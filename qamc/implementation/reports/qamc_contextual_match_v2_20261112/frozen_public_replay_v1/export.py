@@ -10,6 +10,7 @@ import sys
 base = Path(__file__).resolve().parent.parent
 mode = sys.argv[2]
 report, script = {
+    "advice_loss_audit": ("integrated_external_league_v1","league.py"),
     "advice_roles": ("integrated_external_league_v1","league.py"),
     "advice": ("integrated_external_league_v1","league.py"),
     "letter_paths": ("compiled_letter_brevity_delegation_v1","replay.py"),
@@ -23,6 +24,10 @@ report, script = {
 sys.path.insert(0,str(base/report))
 with redirect_stdout(StringIO()):
     ctx = run_path(str(base/report/script))
+if mode == "advice_loss_audit":
+    from advice_loss_audit import audit
+    print(json.dumps(audit(ctx), indent=2))
+    sys.exit(0)
 if mode == "advice_roles":
     import re
     rows = []
