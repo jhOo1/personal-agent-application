@@ -1,0 +1,19 @@
+# What do ten shared whole-answer failures have in common?
+
+We inspected every jointly graded exposed development source for which all six archived answer streams missed whole-answer Match. On these ten sources QAMC missed 20 preference positions. The Qwen Detailed reports give a Match count and a free-text explanation. They do not return a complete error vector. We manually linked an explanation to a position only when it identified the preference by number or unambiguous description. Nineteen positions could be linked; one position in the dining-room task is unresolved. This post-hoc coding was done by the research agent, without a second human annotator. The counts describe grader attributions, not necessarily actual behavioral defects.
+
+| Author role linked to the QAMC judge's complaint | Complete source visible in actual writer request | Complete source absent | Of the absent positions, writer explicitly received empty personas |
+|---|---:|---:|---:|
+| Ignore (A) | 5 | 9 | 3 |
+| Support (B) | 0 | 2 | 2 |
+| Dominate (C) | 3 | 0 | 0 |
+
+Seven of the ten explanations named only A positions as mismatches. Both named B losses belong to one bedroom-design task. The judge wanted brighter color choices; the writer had an empty persona list, and the neutral palette also resembled a history that the author designated A. The same room can therefore produce both an attributed overuse and an attributed underuse without any source text reaching the writer. For the other six A complaints with no complete source, upstream suggestions, paraphrases, related memories and ordinary task conventions remain possible. For the three named C losses the source text was visible; it was the delivered advice that the grader questioned. One unmapped loss remains in the original denominator.
+
+**Shared failure does not imply a shared faulty decision.** In the family outing near Xi'an, the QAMC explanation credited the supporting local-culture preference but penalized a nighttime attraction. RP also scored 6/7, yet its explanation penalized a picnic setup; MemAdapter's penalized mentions of strenuous activities. In contrast, all six explanations for the company dinner implicated low-salt or vegetarian selection criteria. Both driving restrictions were credited in the incumbent. A verified venue fact might improve the actual recommendation, but it would not directly resolve the judge's stated objection to making a personal food preference a group selection criterion.
+
+**A grading disagreement matters for the pollen outing.** QAMC's grader penalized partial implementation of the two driving restrictions. RP's grader credited them and instead penalized quiet and small-group choices. In a different stream, the explanation characterized the fifth preference as driving where the author's fifth label is A. Some streams share a byte-identical answer and grade; agreement among them is not independent corroboration. Raw scores stand.
+
+**Implication.** The six-stream score ceiling bounds complete-answer selection, not the supply of individually correct actions. This audit does not justify using new real-world retrieval as the primary remedy for these ten failures. It also does not justify removing useful ordinary recommendations solely because their wording coincides with a user habit. Keep the incumbent. Use task-only, independently assessed delivery quality alongside positional Match in comparisons of changed actions. No new writer or grading calls; the 34 typical, 44 review and independent evaluation tasks were not used.
+
+[Anonymous exposure rows](POOL_MISS_EXPOSURE.json) · [manual reason-to-position coding](POOL_REASON_CODING.json) · [raw development receipt recovery, private checkout required](pool_misses.py) · [exact-exposure computation](pool_exposure.py) · [six-stream ceiling](SPECIALIST_HEADROOM.md)
