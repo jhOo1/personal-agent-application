@@ -24,6 +24,7 @@ wires={(u,t,a) for u,t,a,ans,old,w in qwen["wires"] if u in cards and w["model"]
 assert qwen["origin"]==rescue["p"]["sha"](read(study/"FROZEN.json"))
 tables=defaultdict(Counter)
 missing=Counter()
+by_group=defaultdict(lambda:defaultdict(Counter))
 for u,c in cards.items():
     if c["domain"]!="RPEval":
         continue
@@ -61,5 +62,15 @@ for u,c in cards.items():
             for t,v in zip(("detailed","fig14"),pair,strict=True):
                 assert 0<=v<=c["positions"]
                 out[t+"_"+arm]+=v
+                by_group[section][arm,t][c["group"]]+=arms["integrated"][0 if t=="detailed" else 1]-v
 assert tables["all"]["tasks"]+sum(missing.values())==151
-print(json.dumps(dict(common=tables,missing=missing),indent=2))
+checks = {}
+for section, methods in by_group.items():
+    checks[section] = {}
+    for (arm,t),g in methods.items():
+        if arm == "integrated":
+            continue
+        checks[section][arm+"_"+t] = dict(groups=len(g),wins=sum(v>0 for v in g.values()),
+            ties=sum(v==0 for v in g.values()),losses=sum(v<0 for v in g.values()),
+            remove_one_group_gain=[sum(g.values())-max(g.values()),sum(g.values())-min(g.values())])
+print(json.dumps(dict(common=tables,missing=missing,group_sensitivity=checks),indent=2))
