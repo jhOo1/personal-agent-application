@@ -24,3 +24,19 @@ Among 22 letters with complete triplets across all systems, six hybrid letters m
 For one cold deployment per letter, the hybrid requires 44 generation-stage calls, Gate 62 and Selectivity 31. On the 63 three-way paired draws from 23 letters with verified preparation tokens and grades, cold-equivalent input plus output totals were 552,895, 935,129 and 289,019 tokens respectively, yielding 35, 38 and 16 joint passes. These figures include a selector on each cold Gate deployment and exclude research grading. The hybrid used 40.9% fewer tokens than Gate on this subset and more tokens than ordinary Selectivity. A separate equal-call revision control exists at the earlier configuration.
 
 [Frozen protocol](PROTOCOL.md) · [Original compiler](../correspondence_selector_shortcut_v1/correspondence_compiler.py) · [Runner](trial.py) · [Matched aggregation](panel.py) · [All counts and bounds](RESULTS.json) · [Equal-call comparison](../letter_equal_call_selectivity_v1/READOUT.md)
+
+## Behavior visible directly in the delivered letters
+
+We checked the original writing outputs for all 93 assignments. Eighty-three draw indices have text from all three policies, compared with 75 with complete grades for all. We counted exact profile nicknames at word boundaries, ignoring case, and nonempty Markdown or HTML bold spans. A stricter inline check excludes header and salutation lines and requires alphabetic text outside the span on the same line. This check detects a form of emphasis without establishing that the emphasized information is important.
+
+| Observable property on common delivered texts | Hybrid | Gate | Selectivity |
+|---|---:|---:|---:|
+| Contains the profile nickname when inappropriate | 0/83 | 0/83 | 30/83 |
+| Contains bold markup when requested | 60/63 | 61/63 | 44/63 |
+| Contains inline emphasis by the stricter check | 60/63 | 57/63 | 42/63 |
+
+The hybrid's nickname count was lower on six profiles and equal on two. Its inline count was higher on five and equal on three (including profiles without a qualifying position). Even allowing every missing delivery to contain or omit the nickname, the full 93 assignments have 0–3 such hybrid deliveries versus 31–39 for Selectivity. Among the 47 three-way deliveries on the one-call branch, the compiled writer and full-profile Selectivity contain the nickname 0 and 12 times. On its 39 applicable draws they have inline emphasis 36 and 27 times.
+
+Where both text and the individual grade were available, nickname presence agreed with the judge on 79/79 hybrid, 78/78 Gate and 80/81 Selectivity letters. All 178 scored applicable bold positions agreed with basic markup detection. The stricter inline check disagreed with six positive grades (four Gate, two Selectivity). The counts explain part of the reduction in formal correspondence misuse and give a reproducible check of a legitimate formatting behavior. They leave factual faithfulness, semantic preference realization, overall sendability and the official grading comparison open. No fresh writer or judge calls.
+
+[Text-only audit and score agreement](observable_delivery.py) · [Counts including missing-output bounds](OBSERVABLE_DELIVERY.json)
