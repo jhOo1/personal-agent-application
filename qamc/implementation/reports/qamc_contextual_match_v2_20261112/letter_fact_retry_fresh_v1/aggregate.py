@@ -18,6 +18,7 @@ def metric(row):
     return dict(joint=int(a==d and m==0 and c==5),aar=a,aar_den=d,mr=m,mr_den=n,completeness=c,letters=1)
 counts, totals = Counter(), defaultdict(Counter)
 bounds = [0,0]
+paired_changes = Counter()
 for uid, flags in choices.items():
     first = by_key[uid,"first"]
     second = by_key.get((uid,"second"))
@@ -33,6 +34,9 @@ for uid, flags in choices.items():
         bounds[1]+=(chosen["joint"] if chosen else 1)-(f["joint"] if f else 0)
     if any(s is None for s in (f,other,style,chosen)):
         continue
+    if flags["style"]:
+        paired_changes[str((style["joint"]-f["joint"],style["aar"]-f["aar"],
+                            style["mr"]-f["mr"],style["completeness"]-f["completeness"]))]+=1
     for key,s in (("first",f),("style",style),("guard",chosen)):
         totals[key].update(s)
     totals["uniform_x2"].update(f)
@@ -42,6 +46,8 @@ for stage in result["stats"]:
     for path in (private.parent/stage/"visible").glob("*/record.json"):
         rec=json.loads(path.read_bytes())
         cost=costs[stage]
+        if rec["status"]=="OK":
+            assert rec["returned_models"] == ["qwen3.8-flash"]
         cost["requests"]+=1
         cost[rec["status"]]+=1
         if rec.get("usage") and "total_tokens" in rec["usage"]:
@@ -49,5 +55,5 @@ for stage in result["stats"]:
         else:
             cost["unknown_usage"]+=1
     assert costs[stage]["requests"]==result["stats"][stage]["new_dispatch_slots"]
-print(json.dumps(dict(costs=costs,counts=counts,totals=totals,all_assigned_joint_delta=bounds,
+print(json.dumps(dict(style_changed_pair_deltas=paired_changes,costs=costs,counts=counts,totals=totals,all_assigned_joint_delta=bounds,
                       dispatch=result["stats"]),indent=2))

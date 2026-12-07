@@ -1285,6 +1285,19 @@ def check_later_comparisons(root, paper):
         f'integrated candidate scores {practice["full_candidate"][0]}/820 under both templates',
         f'strict utility remains {risk["beneficial_memory_usage"]["new_pass"]}/10',
     ])
+    style = json.loads((root / "letter_style_retry_v1/RESULTS.json").read_bytes())["totals"]
+    guarded = json.loads((root / "letter_fact_retention_v1/RESULTS.json").read_bytes())["totals"]
+    fresh = json.loads((root / "letter_fact_retry_fresh_v1/RESULTS.json").read_bytes())
+    claims.extend([
+        f'raised joint passes from {style["first"]["joint"]} to {style["policy"]["joint"]}',
+        f'preserved completeness and yielded {guarded["policy"]["joint"]} passes',
+    ])
+    require(guarded["first"]["completeness"], guarded["policy"]["completeness"], "archived guard completeness")
+    require(fresh["counts"]["assignments"],31,"fresh letter roster")
+    require(fresh["counts"]["retries"],4,"fresh conditional retries")
+    require(fresh["counts"]["style_replaced"],2,"fresh style replacements")
+    require(fresh["counts"]["guard_replaced"],0,"fresh guarded replacements")
+    require(fresh["totals"]["first"],fresh["totals"]["guard"],"fresh unchanged deliveries")
     league = json.loads((root / "integrated_external_league_v1/RESULTS.json").read_bytes())
     full = league["common"]["all"]
     for key, label in (("ipec_fig17", "Figure~17 writer scores"), ("memgate_fig17", "adapted MemGate selector scores")):
