@@ -69,13 +69,19 @@ def run(pairs,wires,found,attempted):
     delta=sum(n*(int(a==3)-int(b==3)) for (a,b),n in pairs_gpt.items())
     low=delta-sum(v==3 for v in missing)
     ledger=settled["ledger"]
+    agreement=Counter()
+    for u,(qa,qm,gm) in pairs.items():
+        if u in rated:
+            qdiff=int(qa==3)-int(qm==3)
+            gdiff=int(rated[u]==3)-int(gm==3)
+            agreement[f"{qdiff}/{gdiff}"]+=1
     print(json.dumps(dict(assigned=len(pairs),reused=len(found),previous_attempt_without_score=len(attempted)-len(found),
         new_requests=len(ledger),statuses=Counter(r["status"] for r in ledger),
         tokens=sum((r.get("usage") or {}).get("total_tokens",0) for r in ledger),
         unknown_usage=sum("total_tokens" not in (r.get("usage") or {}) for r in ledger),
         matched_gpt_ratings={f"{a}/{b}":n for (a,b),n in sorted(pairs_gpt.items())},
         qwen_ratings=dict(Counter(f"{a}/{b}" for a,b,_ in pairs.values())),
-        gpt_net_strict_range=[low,low+len(missing)]),indent=2))
+        qwen_gpt_paired_directions=agreement,gpt_net_strict_range=[low,low+len(missing)]),indent=2))
 
 
 if __name__=="__main__":
