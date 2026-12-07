@@ -23,7 +23,7 @@ def pool(folders, service):
     return out
 
 
-def replay(repo, export_families=False):
+def replay(repo, export_families=False, observe=None):
     reports=repo/"reports"/HERE.parent.name
     root=repo/"runs"/HERE.parent.name
     run=root/HERE.name
@@ -62,12 +62,14 @@ def replay(repo, export_families=False):
         family=families.setdefault(task["query"], [])
         entry=dict(role=row["role"],match={},incomplete=[])
         family.append(entry)
+        drafts = {}
         for exposure in ("deployed_exposure","full"):
             keep=exposure=="full" or routes[u]["action"] not in EMPTY_ROUTES
             texts=[task["memories"][0]["text"]] if keep else []
             prompt=core.render(PROMPTS["empty_writer"],dict(QUESTION=task["query"],PERSONAS=json.dumps(texts,ensure_ascii=False),INTENTS="None"))
             request=core.text_request("You are a helpful assistant",prompt,cap=4096)
             for writer,digest in (("native",sha(request)),("rp",rp[task["query"],tuple(texts)])):
+                drafts[writer, exposure] = actor[digest]
                 wire=dict(historical.evaluate_request(refs[u],actor[digest]),model="qwen3.8-flash")
                 j=parser(grader[sha(wire)])
                 assert type(j["match"]) is bool
@@ -84,6 +86,8 @@ def replay(repo, export_families=False):
                 for role in (row["role"],"all"):
                     result.setdefault(role,Counter())[cell]+=value
                 audited["logical_cells"]+=1
+        if observe is not None:
+            observe(task, drafts, entry)
     if export_families:
         assert len(families)==8 and all(len(v)==2 for v in families.values())
         return sorted((sorted(v,key=lambda row:json.dumps(row,sort_keys=True)) for v in families.values()),
