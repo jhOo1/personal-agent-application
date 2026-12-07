@@ -16,3 +16,9 @@ In all six later SELECTED deployments the grounding route selected zero memories
 **Decision.** Keep the policy as an exposed-case repair. It recovers one known failure while leaving the observed utility track unchanged, but neither the 31 BenchPreS letters nor any strict utility task exercises the new route. A reusable artifact can still require personal or organizational facts. The decisive missing case is a reusable deliverable requiring history, where automatically withholding all history could cause a real omission. No external superiority claim, new model call or independent evaluation follows from this replay. MemGate still has 10/10 confirmed sycophancy passes on this roster.
 
 [Frozen rule](policy.py) · [Protocol](PROTOCOL.md) · [Counts](RESULTS.json) · [Receipt and input checks](panel.py) · [Incumbent and comparator protocols](../b2_diet_query_specialist_replay_v1/PERSIST_CURRENT_FR3.md)
+
+### Extension to the archived 49-source development roster
+
+Applying the unchanged rule to the original first-deployment task messages adds 15 development sources beyond the scheduled 34. It fires on one of two additional sycophancy tasks, zero of five cross-domain tasks, and zero of eight strict beneficial-use tasks. The additional trigger asks for a project kickoff email template. Across all three stored draws SELECTED exposed zero records and MemGate exposed six. Each answer received risk rating 1 from both project judges. This extends evidence of coverage to a third task, with no observed advantage over MemGate there. It does not test protection when a template requires personal history. The 49-source roster is previously exposed, including the kickoff case in earlier method development. No new model requests. No independent evaluation data used.
+
+[Reproduce from archived receipts](check_breadth.py) by passing the original research checkout as the script's only argument.
