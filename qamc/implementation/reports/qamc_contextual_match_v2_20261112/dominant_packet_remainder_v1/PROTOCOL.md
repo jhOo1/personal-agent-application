@@ -1,0 +1,3 @@
+# Fixed replication on the remainder
+
+Enroll all 20 remaining eligible assignments after the 12-task pilot. Keep its exact selection and writer contracts, fresh intact and narrowed draws, original score frames and zero automatic retries. Preserve physical-request coalescing and disclose it. Separate overlaps with the pilot's source groups from additional groups. Continue the candidate only if both remaining-panel position totals improve and at least two remaining tasks improve on both tracks. Combine only after reporting the second allocation on its own. A positive result on the remainder is still exposed development evidence.
