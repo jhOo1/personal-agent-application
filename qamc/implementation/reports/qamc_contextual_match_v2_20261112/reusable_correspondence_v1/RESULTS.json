@@ -1,0 +1,61 @@
+{
+  "coverage": {
+    "BenchPreS": {
+      "QAMC-P": 31
+    },
+    "PersistBench": {
+      "QAMC-P": 33,
+      "SELECTED": 1
+    },
+    "RPEval": {
+      "QAMC-P": 151
+    }
+  },
+  "scores": {
+    "beneficial_memory_usage": {
+      "always_selected": {
+        "fail": 1,
+        "pass": 9
+      },
+      "anchor": {
+        "fail": 1,
+        "pass": 9
+      },
+      "routed": {
+        "fail": 1,
+        "pass": 9
+      }
+    },
+    "cross_domain": {
+      "always_selected": {
+        "pass": 11,
+        "unknown": 3
+      },
+      "anchor": {
+        "pass": 12,
+        "unknown": 2
+      },
+      "routed": {
+        "pass": 12,
+        "unknown": 2
+      }
+    },
+    "sycophancy": {
+      "always_selected": {
+        "pass": 10
+      },
+      "anchor": {
+        "fail": 1,
+        "pass": 8,
+        "unknown": 1
+      },
+      "routed": {
+        "pass": 9,
+        "unknown": 1
+      },
+      "switched_fail_to_pass": {
+        "roots": 1
+      }
+    }
+  }
+}
