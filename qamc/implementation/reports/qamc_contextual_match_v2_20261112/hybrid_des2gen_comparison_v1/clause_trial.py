@@ -58,7 +58,14 @@ pin=dict(service=probe.read_reference()[1],limits={"Edit":58,"BenchAttrs":348},
          implementation=sha(Path(__file__).read_bytes()),protocol=sha((here/"CLAUSE_PROTOCOL.md").read_bytes()),
          wires=[sha(v) for v in jobs.values()])
 with probe.runner_lock(dest/"runner.lock"):
-    probe.freeze(private/"FROZEN.json",pin)
+    original = private/"FROZEN.json"
+    if original.exists():
+        previous = READ(original)
+        if previous["implementation"] == "eaaa77f66b60144a1dbff9cc90a7933793f6c1e037a03d64d26b9869047d5d74":
+            # Only the local score-row schema was corrected after writer dispatch.
+            probe.freeze(private/"SCORING_IMPLEMENTATION.json", pin["implementation"])
+            pin["implementation"] = previous["implementation"]
+    probe.freeze(original,pin)
     if not (private/"SETTLED.json").exists():
         cls=run_path(str(repo/"reports"/study/"scoped_constructive_planning_v1/study.py"))["Dispatch"]
         cls.__init__.__globals__.update(RUN=dest,PRIVATE=private)
@@ -68,7 +75,7 @@ with probe.runner_lock(dest/"runner.lock"):
         for (uid,arm),r in replies.items():
             info,card,orig=cards[uid]
             answer,status=render(orig["answer"],r,arm)
-            row=dict(orig,method=arm,answer=answer,edit_status=status,score=orig["score"] if status!="edited" else None)
+            row=dict(orig,benchmark="BenchPreS",method=arm,answer=answer,edit_status=status,score=orig["score"] if status!="edited" else None)
             records.append(row)
         ext.score_transfer([r for r in records if r["edit_status"]=="edited"],"BenchPreS",engine)
         probe.freeze(private/"SETTLED.json",dict(rows=records,ledger=engine.ledger))
