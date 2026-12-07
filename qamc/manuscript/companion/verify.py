@@ -534,6 +534,16 @@ if __name__ == "__main__":
     role_bounds = subprocess.check_output([sys.executable, "-B", str(replay / "advice_role_bounds.py")])
     assert json.loads(role_bounds) == json.loads((replay / "ADVICE_ROLE_BOUNDS.json").read_bytes())
     assert json.loads(role_bounds)["contains_drive"]["detailed"]["BC"] == [129, -60, 95]
+    support_rows = json.loads((replay / "SUPPORT_RATIONALE_ROWS.json").read_bytes())
+    assert len(support_rows) == 24 and sum(r["support"] for r in support_rows) == 34
+    for arm, expected in (("candidate", (21, 33)), ("specialist", (28, 30))):
+        low = high = 0
+        for row in support_rows:
+            total, b, n = row[arm + "_total"], row["support"], row["size"]
+            value = row.get(arm + "_support")
+            low += max(0, total + b - n) if value is None else value
+            high += min(total, b) if value is None else value
+        assert (low, high) == expected
     if args.runtime:
         for report, tests in (
             ("b2_packet_state_policy_v1", ["test_standalone", "test_compare_generators"]),
