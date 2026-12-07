@@ -49,6 +49,11 @@ for (u,arm,t),wire in jobs.items():
     if matches:
         status,raw=c.receipt(c.REPO/matches[0]["path"],wire,base["service"],set(cards))
         if status=="OK":
+            parsed=json.loads(raw.strip().removeprefix("```json").removesuffix("```").strip())
+            field="match" if t=="DetailedJudge" else "MICRO"
+            numerator,denominator=map(int,parsed[field].split("/"))
+            row=target[selected[u]]
+            assert (numerator,denominator)==(row["scores"][arm][c.TRACKS.index(t)],row["positions"])
             items[u]["reasons"][arm+"_"+t]=raw
 out=c.ROOT/here.name/"private"
 out.mkdir(mode=0o700,parents=True,exist_ok=True)
