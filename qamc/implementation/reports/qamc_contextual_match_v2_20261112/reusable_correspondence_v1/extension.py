@@ -9,7 +9,7 @@ import sys
 from policy import route
 
 
-def summarize(repo, eligible_out=None):
+def summarize(repo, eligible_out=None, public_out=None):
     reports = repo / "reports" / Path(__file__).resolve().parent.parent.name
     runs = repo / "runs" / reports.name
     audit = run_path(str(reports / "formal_inventory_metadata_v1/inventory.py"))
@@ -63,6 +63,8 @@ def summarize(repo, eligible_out=None):
             row = json.loads(raw)
             payload = {k:row[k] for k in ("query","memories")}
             assert digest(payload) == case["public_sha256"] and case["category"] == row["failure_type"]
+            if public_out is not None:
+                public_out[case["uid"]] = payload
             counts[case["category"]] += 1
             switches[case["category"]] += route(payload["query"]) == "SELECTED"
     assert {checksum.hexdigest()} == digests and sum(counts.values()) == len(eligible)
