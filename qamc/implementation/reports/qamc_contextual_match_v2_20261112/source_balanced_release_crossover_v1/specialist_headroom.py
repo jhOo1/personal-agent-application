@@ -9,7 +9,8 @@ here = Path(__file__).resolve().parent
 inv = run_path(str(here/"history_opportunity.py"))
 archive, study = inv["archive"], inv["study"]
 root = study["root"]
-private = root/"strong_candidate_headroom_v1/private"
+attempt = root/"strong_candidate_headroom_v1"
+private = root/"strong_candidate_headroom_archive_v1/private"
 private.mkdir(parents=True, exist_ok=True, mode=0o700)
 read, probe = study["read"], study["probe"]
 wide = root/"figure17_memgate_wide_v1/private"
@@ -28,7 +29,8 @@ by_hash = {sha(w):w for w in requests.values()}
 found = dict(archive["grades"])
 # Eligible for reuse only when the precise message and service match.
 for name in ("figure17_memgate_wide_v1","b2_rpe_rp_qwen_rescore_v1","dominant_packet_contrast_v1",
-             "dominant_packet_remainder_v1","source_balanced_release_crossover_v1","branch_transaction_dev_v1"):
+             "dominant_packet_remainder_v1","source_balanced_release_crossover_v1","branch_transaction_dev_v1",
+             "qwen_fixed_judge_wide_v1","qwen_fixed_judge_crossover_v1"):
     for p in (root/name).glob("Detailed*/visible/*/record.json"):
         r = read(p)
         h = r["request_sha256"]
@@ -36,16 +38,13 @@ for name in ("figure17_memgate_wide_v1","b2_rpe_rp_qwen_rescore_v1","dominant_pa
             assert read(p.with_name("request.json")) == by_hash[h]
             found[h] = dict(status=r["status"],answer=read(p.with_name("response.json"))["answer"] if r["status"]=="OK" else None)
 jobs = {(h,"grade"):w for h,w in by_hash.items() if h not in found}
+assert not jobs, "This replay permits no new requests"
 pin = dict(service=study["service"], protocol=sha((here/"SPECIALIST_HEADROOM_PROTOCOL.md").read_bytes()),
            requests=sorted(by_hash), cached=sorted(found), limits={"Detailed":len(jobs)})
 with probe.runner_lock(private.parent/"runner.lock"):
     probe.freeze(private/"FROZEN.json",pin)
     if not (private/"RESULT.json").exists():
-        cls = run_path(str(study["base"]/"scoped_constructive_planning_v1/study.py"))["Dispatch"]
-        cls.__init__.__globals__.update(RUN=private.parent,PRIVATE=private)
-        eng = cls(pin)
-        fresh = eng.stage("Detailed",jobs)
-        found.update({k[0]:v for k,v in fresh.items()})
+        attempts = [read(f) for f in attempt.glob("Detailed/visible/*/record.json")]
         rows = []
         for u in archive["wires"]:
             c = inv["cards"][u]
@@ -65,6 +64,6 @@ with probe.runner_lock(private.parent/"runner.lock"):
                 row["scores"][m]=grade
             rows.append(row)
         probe.freeze(private/"RESULT.json",dict(rows=sorted(rows,key=lambda r:json.dumps(r,sort_keys=True)),
-                     logical=len(requests),distinct=len(by_hash),fresh=len(fresh),status=Counter(r["status"] for r in eng.ledger),
-                     tokens=sum((r.get("usage") or {}).get("total_tokens",0) for r in eng.ledger),unknown_usage=sum(not r.get("usage") for r in eng.ledger)))
+                     logical=len(requests),distinct=len(by_hash),fresh=0,interrupted_attempt=Counter(r["status"] for r in attempts),
+                     tokens=sum((r.get("usage") or {}).get("total_tokens",0) for r in attempts),unknown_usage=sum(not r.get("usage") for r in attempts)))
     print(json.dumps(read(private/"RESULT.json"),indent=2))
