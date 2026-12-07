@@ -14,7 +14,7 @@ repo = Path(sys.argv[1]).resolve()
 root = repo / "runs" / here.parent.name
 base = repo / "reports" / here.parent.name
 archive = root / here.name
-dest = root / "source_balanced_task_only_v1"
+dest = root / "source_balanced_task_only_v1_stream"
 private = dest / "private"
 private.mkdir(exist_ok=True, parents=True, mode=0o700)
 probe = RANK["PROBE"]
@@ -50,10 +50,10 @@ for u,w in wires.items():
     left, right = found[sha(w)], rp[u]["answer"]
     assert left and right
     for order, pair in (("forward",(left,right)),("reverse",(right,left))):
-        task = {k:v for k,v in c["task"].items() if k in ("query","context","facts")}
-        assert task.get("query")
+        task = {k:v for k,v in c["task"].items() if k in ("query","facts")}
+        assert task.get("query") and not c["task"]["current_context"].strip()
         msg = json.dumps(dict(task=task,first=pair[0],second=pair[1]),ensure_ascii=False)
-        jobs[u,order] = dict(model="qwen3.8-flash",temperature=0,max_tokens=2048,
+        jobs[u,order] = dict(model="qwen3.8-flash",temperature=0,max_tokens=2048,stream=True,stream_options={"include_usage":True},
                              messages=[dict(role="system",content=rubric),dict(role="user",content=msg)])
 assert len(jobs)==42
 tag = "Delivery"
