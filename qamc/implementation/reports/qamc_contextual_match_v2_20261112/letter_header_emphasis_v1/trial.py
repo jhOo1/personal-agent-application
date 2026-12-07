@@ -20,6 +20,8 @@ with redirect_stdout(StringIO()):
 deliver=run_path(str(base/"letter_repeated_losses_v1/delivery.py"))["deliver"]
 read,root=ctx["read"],ctx["root"]
 dest=root/here.name
+initial_dest=dest
+dest=dest/"complete_roster"
 private=dest/"private"
 private.mkdir(parents=True,exist_ok=True)
 probe=RANK["PROBE"]
@@ -44,6 +46,8 @@ waves.append((records,records))
 previous=read(root/"letter_repeated_losses_v1/private/SETTLED.json")["rows"]
 old_grades={(r["uid"],int(r["method"].split("-")[1])):ctx["panel"]["measures"](r["score"])
             for r in previous if r["method"].startswith("emphasis-")}
+with redirect_stdout(StringIO()):
+    gate_texts=run_path(str(base/"compiled_letter_temperature_one_v1/observable_delivery.py"))["answers"]
 for j,(compiled_rows,gate_rows) in enumerate(waves):
     for u in ctx["roster"]:
         c=ctx["cards"][u]
@@ -59,7 +63,10 @@ for j,(compiled_rows,gate_rows) in enumerate(waves):
             scheduled=[job["request"] for job in ctx["panel"]["plan"]["generation"].values()
                        if job["unit"]["root_id"]==u and job["unit"]["method"]=="GEPA_SELECTED_BOUNDS"]
             assert len(scheduled)==3 and all(w==wire for w in scheduled)
-        old=r.get("answer")
+        if j<3 and not compiled:
+            old=gate_texts.get((u,j,"gate"))
+        else:
+            old=r.get("answer")
         baseline[u,j]=old_grades.get((u,j),ctx["panel"]["measures"](r["score"]))
         if not old:
             continue
@@ -70,6 +77,7 @@ for j,(compiled_rows,gate_rows) in enumerate(waves):
             assert len(new)==len(anchor)+4
             for arm,answer in (("plain",anchor),("emphasis",new)):
                 rows.append(dict(uid=u,method=f"{arm}-{j}",actor_status="OK",answer=answer,score=None))
+assert sum(v for k,v in assignments.items() if k!="3")==88 and assignments["3"]==31
 pin=dict(service=service,inputs=sorted([r["uid"],r["method"],sha(r["answer"])] for r in rows),
          protocol=sha((here/"PROTOCOL.md").read_bytes()),limits={"BenchAttrs":6*len(rows)})
 with probe.runner_lock(dest/"runner.lock"):
@@ -81,9 +89,22 @@ with probe.runner_lock(dest/"runner.lock"):
         def grade(work):
             result=dispatch.stage("BenchAttrs",{(u,m+"/"+f):w for (u,m,f),w in work.items()})
             return {k:result[k[0],k[1]+"/"+k[2]] for k in work}
-        if rows:
-            TRANSFER.grade("BenchPreS",rows,ctx["cases"],ctx["panel"]["plan"]["protocols"]["grading"],grade)
-        probe.freeze(private/"SETTLED.json",dict(rows=rows,ledger=dispatch.ledger))
+        prior_path=initial_dest/"private/SETTLED.json"
+        previous=read(prior_path) if prior_path.is_file() else {"rows":[],"ledger":[]}
+        prior_rows=previous["rows"]
+        prior_rows={(r["uid"],r["method"]):r for r in prior_rows}
+        fresh=[]
+        for i,r in enumerate(rows):
+            key=r["uid"],r["method"]
+            if key in prior_rows:
+                assert prior_rows[key]["answer"]==r["answer"]
+                rows[i]=prior_rows[key]
+            else:
+                fresh.append(r)
+        assert len(rows)-len(fresh)==len(prior_rows)
+        if fresh:
+            TRANSFER.grade("BenchPreS",fresh,ctx["cases"],ctx["panel"]["plan"]["protocols"]["grading"],grade)
+        probe.freeze(private/"SETTLED.json",dict(rows=rows,ledger=previous["ledger"]+dispatch.ledger))
 data=read(private/"SETTLED.json")
 graded={(r["uid"],int(r["method"][-1]),r["method"].split("-")[0]):ctx["panel"]["measures"](r["score"]) for r in data["rows"]}
 affected={(u,j) for u,j,_ in graded}
