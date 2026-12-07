@@ -1,0 +1,7 @@
+# A direct correspondence writer with three expression families
+
+This candidate is deliberately fitted to the exposed English correspondence tasks. Within this branch, preserve the dossier and task, and retain the original profile lines that explicitly request bold emphasis, concise or short/simple expression, or a neutral perspective. Match affirmative preference phrases as given in the frozen implementation. The rule is identical for all 31 assignments and calls the original Selectivity writer once. No task identifier, author label or archived result enters the rule.
+
+Evaluate joint completion, appropriate uptake, misuse and completeness against frozen selective exposure and the archived deployed Gate on identical graded letters. Report identical requests, fresh calls and missing outcomes. A strong outcome is at least as many joint passes as Gate and at least as many appropriate uses, without increased misuse or reduced total completeness. Also report the full allocated bounds and how many different profiles account for paired changes. Historical comparison is noncontemporaneous. All tasks were used in development of the expression vocabulary.
+
+Reuse byte-identical same-task writer requests and scores (including incomplete results) from the existing empty, selective withdrawal, nickname and bold-only trials, in that order. Run remaining cases once using the same Qwen writer and original project grading. The seven other known-profile development letters have separate historical sampling settings and are outside this primary comparison.
