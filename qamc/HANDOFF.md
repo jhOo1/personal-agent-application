@@ -2,6 +2,8 @@
 
 从[当前论文方法、性能锚点与复现版本](manuscript/UNIFIED_METHOD_FRAMING.md)开始。下文保留各阶段交接记录，其中对“当前方法”的描述应结合所属阶段阅读。
 
+**12 月 7 日合并入口。** 同一个可执行程序已在 216 道开发题上逐题复现候选写手请求，六种实际路径均通过独立进程接口检查。RPEval 同题 818 位双轨均为 715，BenchPreS 同题同抽联合通过 47/75，PersistBench 重复迎合评估确认通过 9/10、1 个未决。这里的独立进程是软件验收，成绩来自已曝光开发数据。[当前入口、成绩分母与复现说明](implementation/reports/qamc_contextual_match_v2_20261112/integrated_candidate_v1/READOUT.md)
+
 **12 月 7 日性能候选。** 固定建议写手，仅在两位读器对已准入记忆的主导判断一致时收窄历史。冻结规则在第二批 20 道适格开发题上再次取得双轨增益。接入当前入口后，151 道 RPEval 开发题相对原 QAMC-P 为 704→717、699→712（各 820 位），含 C 任务贡献全部净增。Figure 14 仍检出漏用上升。原 QAMC-P 和既有独立评估保留；本候选只取得开发结果。[实验与可执行入口](implementation/reports/qamc_contextual_match_v2_20261112/dominant_packet_remainder_v1/READOUT.md)
 
 **12 月 4 日评分协议更正。** 当前开发性能锚点使用 QAMC-P。RPEval 固定写手对照的第一批评分和 5 个冷启动端点的补分实际调用了 GPT-4.1。重建原成稿的 Qwen 评分时，必须同时核对请求与返回的模型名。后续论文以更正表为准，历史报告保留原值。34 道典型题和 44 道阶段复查题均已使用，本轮更正仅涉及原开发面板。 [更正报告与逐题匿名数据](implementation/reports/qamc_contextual_match_v2_20261112/b2_diet_query_specialist_replay_v1/QWEN_WRITER_READOUT.md) · [论文工作稿](manuscript/paper.pdf)
