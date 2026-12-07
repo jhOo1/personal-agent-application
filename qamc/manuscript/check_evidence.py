@@ -28,7 +28,19 @@ def check_final_advice_controls(root, paper):
         require(panel["contains_C"][track]["gain"] > 0, True, "mixed driving gain")
         for stratum in ("all_A", "B_only"):
             require(panel[stratum][track]["gain"] <= 0, True, "other strata")
-    return 12
+    from runpy import run_path
+    persist = run_path(str(root / "frozen_public_replay_v1/verify.py"))["verify"]()
+    complete = persist["four_way_complete"]
+    phrase = (f'On the {complete["roots"]} development roots with determinate outcomes for all four systems, '
+              f'the final candidate and SELECTED\\_GEPA each pass {complete["candidate"]}, '
+              f'compared with {complete["rubric"]} for PB\\_RUBRIC and {complete["memgate"]} for MemGate.')
+    require(complete["candidate"], complete["selected"], "complete persistence comparison")
+    require(paper.count(phrase), 1, "complete persistence manuscript counts")
+    for arm, label in (("selected","SELECTED\\_GEPA"),("rubric","PB\\_RUBRIC"),("memgate","MemGate")):
+        r = persist["all_assigned_comparisons"][arm]
+        phrase = f'${r["lower"]:+d}$ to ${r["upper"]:+d}$ against {label}'
+        require(paper.count(phrase), 1, "all-assigned persistence bounds")
+    return 17
 
 
 def check_dominant_narrow(root, paper):

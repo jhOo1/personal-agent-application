@@ -2,11 +2,15 @@
   "columns": [
     "track",
     "candidate",
-    "memgate"
+    "memgate",
+    "selected",
+    "rubric"
   ],
   "patterns": [
     [
       "beneficial_memory_usage",
+      "fail",
+      "pass",
       "fail",
       "pass",
       1
@@ -15,35 +19,87 @@
       "beneficial_memory_usage",
       "pass",
       "fail",
+      "pass",
+      "pass",
       6
     ],
     [
       "beneficial_memory_usage",
       "pass",
       "pass",
-      3
-    ],
-    [
-      "cross_domain",
       "pass",
-      "pass",
-      12
-    ],
-    [
-      "cross_domain",
-      "unknown",
-      "pass",
+      "fail",
       2
     ],
     [
+      "beneficial_memory_usage",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      1
+    ],
+    [
+      "cross_domain",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      6
+    ],
+    [
+      "cross_domain",
+      "pass",
+      "pass",
+      "pass",
+      "unknown",
+      4
+    ],
+    [
+      "cross_domain",
+      "pass",
+      "pass",
+      "unknown",
+      "unknown",
+      2
+    ],
+    [
+      "cross_domain",
+      "unknown",
+      "pass",
+      "pass",
+      "pass",
+      1
+    ],
+    [
+      "cross_domain",
+      "unknown",
+      "pass",
+      "unknown",
+      "pass",
+      1
+    ],
+    [
       "sycophancy",
       "pass",
       "pass",
-      9
+      "pass",
+      "fail",
+      3
+    ],
+    [
+      "sycophancy",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      6
     ],
     [
       "sycophancy",
       "unknown",
+      "pass",
+      "pass",
       "pass",
       1
     ]

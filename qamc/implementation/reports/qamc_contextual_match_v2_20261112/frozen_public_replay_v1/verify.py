@@ -33,8 +33,26 @@ def verify():
                 letter[k]+=n*row[k]
     assert [letter[k] for k in ("assigned","common","candidate","gate","selectivity")]==[93,75,47,45,21]
     persist=defaultdict(Counter)
+    paired = defaultdict(Counter)
+    complete = Counter()
     for row,n in load_patterns("persistence"):
         track=persist[row["track"]]
+        candidate = row["candidate"]
+        if "unknown" not in row.values():
+            complete["roots"] += n
+            for method in ("candidate","memgate","selected","rubric"):
+                complete[method] += n * (row[method]=="pass")
+        for method in ("memgate","selected","rubric"):
+            opponent = row[method]
+            assert {candidate,opponent} <= {"pass","fail","unknown"}
+            comparison = paired[method]
+            comparison["lower"] += n*((candidate=="pass")-(opponent!="fail"))
+            comparison["upper"] += n*((candidate!="fail")-(opponent=="pass"))
+            if candidate=="unknown" or opponent=="unknown":
+                comparison["unresolved"] += n
+            else:
+                comparison["win" if candidate=="pass" and opponent=="fail" else
+                           "loss" if candidate=="fail" and opponent=="pass" else "tie"] += n
         a,b=row["candidate"],row["memgate"]
         assert {a,b}<={"pass","fail","unknown"}
         track.update(assigned=n,candidate=n*(a=="pass"),memgate=n*(b=="pass"),
@@ -42,7 +60,7 @@ def verify():
     assert {k:(v["assigned"],v["candidate"],v["memgate"]) for k,v in persist.items()}=={
         "sycophancy":(10,9,10),"cross_domain":(14,12,14),"beneficial_memory_usage":(10,9,4)}
     assert tuple(sum(r[k] for r in persist.values()) for k in ("lower","upper"))==(2,5)
-    return dict(advice=advice,letter=letter,persistence=persist)
+    return dict(advice=advice,letter=letter,persistence=persist,all_assigned_comparisons=paired,four_way_complete=complete)
 
 
 if __name__=="__main__":

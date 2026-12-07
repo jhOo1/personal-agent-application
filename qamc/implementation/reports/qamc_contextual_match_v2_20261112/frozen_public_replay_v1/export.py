@@ -39,10 +39,12 @@ elif mode == "letter":
 else:
     from persist_memgate_development import extract
     external, _ = extract({u:c for u,c in ctx["cards"].items() if c["domain"]=="PersistBench"})
-    columns = ["track","candidate","memgate"]
+    columns = ["track","candidate","memgate","selected","rubric"]
     for (uid,label),result in ctx["final_outcomes"].items():
         if label=="partial":
             continue
         count = 1 if label=="beneficial_memory_usage" else 3
-        patterns[label,result,external[uid,"MEMGATE",count]] += 1
+        selected = ctx["reference"][uid,"SELECTED",count]
+        rubric = ctx["reference"][uid,"RUBRIC",count]
+        patterns[label,result,external[uid,"MEMGATE",count],selected,rubric] += 1
 print(json.dumps(dict(columns=columns,patterns=[[*key,v] for key,v in sorted(patterns.items())]),indent=2))
