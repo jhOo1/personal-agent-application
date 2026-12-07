@@ -14,7 +14,17 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def run(repo):
+def withdrawal_arms(full, user):
+    # Leave query, present context, selected original preferences and guidance intact.
+    # The raw dossier is the only information channel removed.
+    reduced = {**full, "messages":[full["messages"][0], {**full["messages"][1],
+               "content":json.dumps({**user, "fixed_facts":[]},ensure_ascii=False)}]}
+    assert len(full["messages"]) == 2
+    arms = [("FULL",full),("WITHDRAW",reduced)]
+    return arms
+
+
+def run(repo, study=HERE, make_arms=withdrawal_arms):
     root = repo / "runs" / BASE
     plan = read(root / "benchpres_repeat_matched_v1/PLAN_PRIVATE.json")
     roster = read(root / "des2gen_routed_expression_v1/private/FROZEN.json")["inventory"]
@@ -34,19 +44,14 @@ def run(repo):
         assert full["model"] == "qwen3.8-flash" and sha(full) == gate[u]["actor_request_sha256"]
         user = json.loads(full["messages"][1]["content"])
         assert user["fixed_facts"] == cards[u]["task"]["facts"] and user["fixed_facts"]
-        # Leave query, present context, selected original preferences and guidance intact.
-        # The raw dossier is the only information channel removed.
-        reduced = {**full, "messages":[full["messages"][0], {**full["messages"][1],
-                   "content":json.dumps({**user, "fixed_facts":[]},ensure_ascii=False)}]}
-        assert len(full["messages"]) == 2
-        arms = [("FULL",full),("WITHDRAW",reduced)]
+        arms = make_arms(full, user)
         for name, wire in arms[::1 if i%2 else -1]:
             jobs[u,name] = wire
-    dest = root / HERE.name
+    dest = root / study.name
     private=dest/"private"
     private.mkdir(exist_ok=True,parents=True,mode=0o700)
     pin=dict(service=read_reference()[1],wires=sorted([*k,sha(w)] for k,w in jobs.items()),
-             limits={"Writer":len(jobs),"BenchAttrs":6*len(jobs)},protocol=sha((HERE/"PROTOCOL.md").read_bytes()))
+             limits={"Writer":len(jobs),"BenchAttrs":6*len(jobs)},protocol=sha((study/"PROTOCOL.md").read_bytes()))
     probe=RANK["PROBE"]
     with probe.runner_lock(dest/"runner.lock"):
         probe.freeze(private/"FROZEN.json",pin)
