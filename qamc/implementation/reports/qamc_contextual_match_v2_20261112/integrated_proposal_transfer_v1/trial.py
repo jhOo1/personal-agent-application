@@ -85,7 +85,18 @@ for u in routes:
     transitions["win" if delta>0 else "loss" if delta<0 else "tie"]+=1
     if delta>0:
         winning.add(ctx["cases"][u]["analysis_group_id"])
+# Supplementary first-wave development replay. Reuse one common incumbent draw
+# per untouched task, preserving unavailable grades and the same denominator.
+roster_totals={m:v.copy() for m,v in totals.items()}
+missing_unchanged=0
+for u in sorted(set(ctx["roster"])-set(routes)):
+    v=ctx["scores"][u,0,"gate" if u in ctx["changed"] else "hybrid"]
+    if v is None:
+        missing_unchanged+=1
+    else:
+        for t in roster_totals.values():
+            t.update(v)
 print(json.dumps(dict(roster=31,triggers=dict(Counter(routes.values())),paired_totals=totals,transitions=transitions,
-    winning_profiles=len(winning),dispatch=data["dispatch"],calls=Counter(r["status"] for r in data["ledger"]),
+    first_wave_totals=roster_totals,unchanged_missing=missing_unchanged,winning_profiles=len(winning),dispatch=data["dispatch"],calls=Counter(r["status"] for r in data["ledger"]),
     reported_tokens=sum((r.get("usage") or {}).get("total_tokens",0) for r in data["ledger"]),
     unknown_usage=sum(not r.get("usage") for r in data["ledger"])),indent=2))
