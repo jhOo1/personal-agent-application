@@ -1,0 +1,5 @@
+# Matched GPT-4.1 Figure 14 scoring on the existing 18-task development crossover
+
+Retain the archived anchor and reconstructed RP answers and roster from the released-short versus Detailed crossover: six tasks per author stratum, six distinct source groups within each stratum. Recover each answer by verifying the full archived GPT-4.1 Detailed wire against the original template. Substitute the identical answer into that task's existing project Figure 14 frame and change the model alias to GPT-4.1 at temperature zero. Reuse exact service-matched receipts from the named development banks, preserving failures. Score each remaining distinct request once. No new actors, tasks, held-out reads or tuning.
+
+Report paired micro matches only for parseable, denominator-aligned grades, macro outcomes separately, and all-assigned net bounds. Show total and stratum-level QAMC-P vs reconstructed RP. Compare the existing GPT Detailed and Qwen Figure 14 scores on identical support where possible. The reconstructed Figure 14 instruction includes a project syntax contract. This is a grader sensitivity check, distinct from an official score or leaderboard run.
