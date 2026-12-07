@@ -1300,6 +1300,12 @@ def check_later_comparisons(root, paper):
     require(fresh["totals"]["first"],fresh["totals"]["guard"],"fresh unchanged deliveries")
     league = json.loads((root / "integrated_external_league_v1/RESULTS.json").read_bytes())
     full = league["common"]["all"]
+    stability = json.loads((root / "frozen_letter_paired_stability_v1/RESULTS.json").read_bytes())
+    gate_bounds = stability["joint"]["gate"]["assignment_bounds"]
+    require((gate_bounds["draw_low"],gate_bounds["draw_high"]),(-2,5),"assigned Gate gap")
+    require(stability["without_name_or_bold"]["selectivity"]["assignment_bounds"]["draw_low"],3,"reduced assigned lower bound")
+    sel_low = stability["joint"]["selectivity"]["assignment_bounds"]["draw_low"]
+    claims.append(f'Against Selectivity it has at least {sel_low} extra passes, or at least three when nickname and bold are excluded.')
     abstract = paper.split(r"\begin{abstract}",1)[1].split(r"\end{abstract}",1)[0]
     denom = full["positions"]
     n = bench["common_draws"]
