@@ -1,0 +1,5 @@
+# Workplace objective default
+
+Evaluate a case-informed, query-conditioned one-call specialization of the current candidate. A professional advice request naming a workplace participant and a business purpose with no separate context/fact block uses the existing query-only native writer directly. Other tasks retain the explicit-limit candidate. The Russian-course example and the 24 soft-stratum archive were inspected in designing the rule. This is exposed development only.
+
+Replay all 216 assignments. Distinguish changed requests from unchanged requests with fewer upstream calls. Require exact scheduled terminal and query-only writer hashes, both score tracks, full denominators, and source and task-family concentration. Report gains outside the motivating query separately. Retain as a performance lead only if both tracks improve and more than one distinct query contributes; otherwise reject promotion. Accounts of improvements from a single family belong in the diagnostic record. Risks include suppressing genuinely applicable workplace constraints.
