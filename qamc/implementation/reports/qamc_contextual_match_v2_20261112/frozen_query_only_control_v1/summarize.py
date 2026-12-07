@@ -28,5 +28,13 @@ for stratum in ["all",*sorted({r["stratum"] for r in rows})]:
             group_equal_mean_pp=round(sum(100*d/n for d,n in delta)/len(delta),2),
             omit_one_gain=[gain-max(d for d,n in delta),gain-min(d for d,n in delta)],
             group_bootstrap_pp=[round(percentages[249],2),round(percentages[9749],2)])
+    signs = Counter()
+    for block in blocks.values():
+        comparison = []
+        for track in ("detailed", "figure14"):
+            difference = block[track+"_integrated"] - block[track+"_query_only"]
+            comparison.append("win" if difference > 0 else "loss" if difference < 0 else "tie")
+        signs["/".join(comparison)] += 1
+    result["paired_template_directions"] = dict(sorted(signs.items()))
     results[stratum]=result
 print(json.dumps(results,indent=2))

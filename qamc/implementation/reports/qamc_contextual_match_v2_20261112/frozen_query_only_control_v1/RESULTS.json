@@ -46,6 +46,16 @@
         1.66,
         8.34
       ]
+    },
+    "paired_template_directions": {
+      "loss/loss": 3,
+      "loss/tie": 3,
+      "loss/win": 1,
+      "tie/loss": 2,
+      "tie/tie": 7,
+      "tie/win": 1,
+      "win/tie": 2,
+      "win/win": 16
     }
   },
   "B_only": {
@@ -95,6 +105,10 @@
         0.0,
         0.0
       ]
+    },
+    "paired_template_directions": {
+      "loss/tie": 2,
+      "tie/tie": 12
     }
   },
   "all_A": {
@@ -144,6 +158,11 @@
         -4.8,
         0.0
       ]
+    },
+    "paired_template_directions": {
+      "loss/loss": 1,
+      "loss/tie": 1,
+      "tie/tie": 31
     }
   },
   "contains_C": {
@@ -193,6 +212,14 @@
         6.0,
         16.67
       ]
+    },
+    "paired_template_directions": {
+      "loss/loss": 3,
+      "loss/tie": 2,
+      "tie/loss": 2,
+      "tie/win": 1,
+      "win/tie": 2,
+      "win/win": 17
     }
   }
 }

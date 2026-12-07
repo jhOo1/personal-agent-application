@@ -16,3 +16,7 @@ Across the 35 source groups, wins/ties/losses against query-only were 18/10/7 on
 The comparison uses the frozen project Qwen grading adaptation. It reuses each system's own writer contract, archived scores and compute schedule; it does not isolate history exposure with a common writer. No new model requests or independent evaluation data were used. For the same query-only scores in the earlier comparison, see the [corrected judge readout](../b2_diet_query_specialist_replay_v1/QWEN_WRITER_READOUT.md).
 
 Run `python3 summarize.py` in this directory to reproduce the full tables and intervals from [anonymous group sums](GROUPS.json). Rebuilding those sums uses `bash run.sh /absolute/path/to/qamc-contrastive` and the restored development receipts. [Machine-readable results](RESULTS.json)
+
+## Agreement across grading templates within the same source
+
+Of 27 groups contributing a driving-containing task, 17 favored QAMC on both templates and three favored query-only on both. In each of the other seven groups one template tied. The smallest net gain after omitting any one group was 35 preference positions on either template. Among the 14 groups contributing supporting-without-driving tasks, 12 tied on both templates and two favored query-only on Detailed and tied on Figure 14. None favored QAMC on either template. A group can contribute to more than one stratum. The comparison sums all preference positions within a task. It cannot attribute a match to the supporting or driving position itself. The templates share the same Qwen judge and delivered answers.
