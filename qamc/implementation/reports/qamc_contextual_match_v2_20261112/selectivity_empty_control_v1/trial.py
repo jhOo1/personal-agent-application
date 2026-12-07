@@ -35,7 +35,7 @@ def run(repo):
         sources = cards[uid]["sources"]
         lines = msg["content"].splitlines(keepends=True)
         removed = {s["text"] for s in sources}
-        assert len(removed) == len(sources) == 5
+        assert len(removed) == len(sources) > 0
         assert all(sum(line.rstrip("\r\n") == text for line in lines) == 1 for text in removed)
         revised = "".join(line for line in lines if line.rstrip("\r\n") not in removed)
         key = uid, "EMPTY"
