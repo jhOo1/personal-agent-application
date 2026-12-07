@@ -26,7 +26,7 @@ def measure(score):
                 joint=int(a == n and m == 0 and c == 5))
 
 
-def replay(repo):
+def development_rows(repo):
     study = Path(__file__).resolve().parent.parent.name
     runs = repo / "runs" / study
     def private(name, file):
@@ -41,16 +41,23 @@ def replay(repo):
     fmt = index(private(des, "SETTLED.json")["rows"], "DES2GEN_FORMATTED")
     assert set(cheap) <= set(roster)
     assert set(fmt) == {u for u,v in roster.items() if v["changed"]}
+    for uid, info in roster.items():
+        assert cards[uid]["partition"] == "development" and cards[uid]["domain"] == "BenchPreS"
+        rows = dict(hybrid=cheap.get(uid, gate[uid]), gate=gate[uid],
+                    des=base.get(uid), formatted=fmt.get(uid, base.get(uid)))
+        yield uid, info, cards[uid], rows
+
+
+def replay(repo):
     totals = defaultdict(Counter)
     deltas = defaultdict(lambda: defaultdict(list))
     delivered = Counter()
     discordant = defaultdict(Counter)
     sensitivity = defaultdict(Counter)
     paired = 0
-    for uid, info in roster.items():
-        assert cards[uid]["partition"] == "development" and cards[uid]["domain"] == "BenchPreS"
-        rows = dict(hybrid=cheap.get(uid, gate[uid]), gate=gate[uid],
-                    des=base.get(uid), formatted=fmt.get(uid, base.get(uid)))
+    assigned = 0
+    for uid, info, _, rows in development_rows(repo):
+        assigned += 1
         for arm, row in rows.items():
             delivered[arm] += bool(row and row.get("answer"))
         if any(not row or not row.get("score") for row in rows.values()):
@@ -84,7 +91,7 @@ def replay(repo):
         pairs[arm] = dict(wins=diffs.count(1),losses=diffs.count(-1),ties=diffs.count(0),
                           profiles=len(groups), profile_equal_joint_delta=sum(sum(g)/len(g) for g in groups.values())/len(groups),
                           leave_one_profile_out_net_wins=[min(leaveout),max(leaveout)])
-    return dict(assigned=len(roster), delivered=delivered, paired=paired, failed_joint_components=discordant, component_passes=sensitivity, totals=totals, hybrid_joint_comparisons=pairs)
+    return dict(assigned=assigned, delivered=delivered, paired=paired, failed_joint_components=discordant, component_passes=sensitivity, totals=totals, hybrid_joint_comparisons=pairs)
 
 
 if __name__ == "__main__":
