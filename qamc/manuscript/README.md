@@ -1,5 +1,8 @@
 # QAMC paper working draft
 
+**Start with the six-page anonymous paper.** [Manuscript PDF](submission.pdf) · [LaTeX source](submission.tex) · [clean-build source package](submission-source.zip). The long working edition below retains the experimental history. The concise edition reports the integrated development schedule, the different version evaluated independently, the fixed-writer and fixed-answer interventions, and the strongest measured limits. The materials have not been submitted.
+
+
 **Integrated development candidate.** The main results now distinguish the executed 216-task composition from the QAMC-P anchor used for the independent single-preference evaluation. The combined entry, RP and MemAdapter score 715/537/353 and 715/543/404 on 818 matched RPEval positions. BenchPreS has 47/75 joint passes, and the repeated PersistBench sycophancy comparison has nine confirmed passes and one unresolved source. The appendix reports which task formats triggered each branch. [Implementation and matched evidence](../implementation/reports/qamc_contextual_match_v2_20261112/integrated_candidate_v1/READOUT.md)
 
 The five-way development comparison has the same 150 tasks and 818 positions. The integrated writer scores 715 on both tracks, IPE-C with the Figure 17 writer scores 635/634, and the adapted MemGate selector with that writer scores 544/552. The advantage over IPE-C persists after dropping any one source group. On supporting-without-driving tasks most groups tie. [Comparable totals, grader identity and group sensitivity](../implementation/reports/qamc_contextual_match_v2_20261112/integrated_external_league_v1/READOUT.md)
