@@ -100,7 +100,7 @@ def measure(pool, rows):
                                                        or "known_profile" for u in pool).items()))}
 
 
-def main(*, capture_rpe=None):
+def main(*, capture_rpe=None, persist_groups=None):
     meta = read(REPORTS / CATALOG)
     require(meta["task_text_or_reference_answers_exported"] is False and
             digest(meta) == "b78c5b07668019efdd6cfcd3efd0928815ab629b73f1df687d34eed2cc81dd9f", "Release catalog changed")
@@ -187,6 +187,19 @@ def main(*, capture_rpe=None):
             summary[name][bench] = {k: measure(v, rows) for k,v in (
                 ("inventory",start), ("no_direct_assignment_or_saved_match",unused),
                 ("also_no_observed_source_component",fresh), ("also_no_exact_observed_question",new_queries))}
+            if persist_groups is not None and name == "reserved_after_development_transfer" and bench == "persistbench":
+                categories = defaultdict(Counter)
+                for uid in new_queries:
+                    categories[groups[uid]][rows[uid]["category"]] += 1
+                patterns = Counter(tuple(sorted(counts.items())) for counts in categories.values())
+                persist_groups.update({
+                    "task_rows": len(new_queries),
+                    "source_components": len(categories),
+                    "component_patterns": [
+                        {"task_rows_by_category": dict(pattern), "components": count}
+                        for pattern, count in sorted(patterns.items())
+                    ],
+                })
             if name == "reserved_after_development_transfer" and bench == "rpeval":
                 if capture_rpe is not None:
                     capture_rpe.update({u: rows[u] for u in sorted(new_queries)})

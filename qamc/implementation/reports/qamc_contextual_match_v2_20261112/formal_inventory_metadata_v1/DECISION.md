@@ -13,3 +13,11 @@ The metadata screen left at most 109 cross-domain, 122 sycophancy and 12 benefic
 - Before spending a first assessment on a substitute grader, establish whether the benchmark team can score frozen outputs, which grader and thresholds they now use, and whether a source-screened subset is eligible. No prospective score from these tasks has entered method selection.
 
 [Screening inputs and protocol](README.md) · [Author-interface preflight](../persist_leaderboard_preflight_v1/README.md)
+
+## Source counts for a future paired comparison
+
+A fresh metadata-only pass joins both historical source-group definitions and verifies that the 243 eligible task rows belong to 234 components. Cross-domain has 109 tasks from 104 components (five pairs). Sycophancy has 122 tasks from 118 components (two pairs and one triple). All 12 beneficial-use tasks have distinct components. No component spans categories in this screened subset. The original 705 generation slots per system are correct for the task-level benchmark. When assessing uncertainty, keep all draws and all related tasks together within a source component; report task-weighted benchmark results and a separate source-equal sensitivity estimate. Distinct recorded components do not establish statistical independence.
+
+The 88-task RPEval reservation discussed above was subsequently evaluated on the earlier frozen policy. Its [first-read results](FIRST_READ_RESULTS.md) cannot be reassigned to a later system. The 66 BenchPreS combinations still describe known profiles. The PersistBench service catalog returned the intended Kimi model ID with an empty endpoint list on 2026-12-07. No independent answers or grades were obtained in this check.
+
+[Anonymous component multiplicities](PERSIST_SOURCE_COMPONENTS.json) · [Metadata-only replay](persist_groups.py) · [Public endpoint catalog](https://openrouter.ai/api/v1/models/moonshotai/kimi-k2-thinking/endpoints)

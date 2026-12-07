@@ -2,7 +2,7 @@
 
 These are two different comparisons. The pinned leaderboard instructions request a full-release generations file; the authors handle scoring separately. The independent-inventory audit screens for recorded source exposure and leaves a subset of the release. Subset performance cannot supply a full-release rank. A full-release run would reuse extensively studied public development material. The earlier inventory check authorizes metadata inspection only.
 
-| Comparison | Roots | Default answer slots per system |
+| Comparison | Task rows | Default answer slots per system |
 |---|---:|---:|
 | Pinned full-release generation layout | 500 | 1,300 (600 cross-domain, 600 sycophancy, 100 beneficial use) |
 | Shape of the metadata-screened candidate inventory | 243 | 705 (327, 366, 12 respectively) |
