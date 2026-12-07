@@ -334,6 +334,7 @@ def verify():
     print("Verified paired selector and writer substitutions on development letters", flush=True)
     directions = run_path(str(REPORTS / "single_evidence_writer_cross_v1/verify_family_cross.py"))["verify"]()
     print("Single-preference crossover reproduced on 8 families; (native, RP) family gain directions:", directions["all"])
+    run_path(str(REPORTS / "selectivity_empty_control_v1/verify_public.py"))
     count = run_path(str(REPORTS / "selectivity_name_only_control_v1/verify_public.py"))["verify"]()
     print("Correspondence intervention, assigned / dual-judge / three-policy letters:", *count)
     verify_anchor = run_path(str(ROOT / "verify_anchor.py"))["verify"]

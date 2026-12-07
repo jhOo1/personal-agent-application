@@ -1,5 +1,7 @@
 # QAMC paper companion
 
+The four-way letter comparison includes anonymous grades for full profile, nickname withdrawal, selective withdrawal and no profile. The request and factual dossier stay visible in all four conditions.
+
 The default verifier reconstructs the final frozen development results from anonymous outcome counts. It checks all five systems on 818 advice positions, the 75 jointly graded letter draws out of 93, and all 34 persistence roots including unresolved grades. It also recomputes the strong query-only comparison and source-group resampling on 805 positions. These offline checks require no API credentials. The included counts support arithmetic replay; regenerating original answers or reassessing them requires the private inputs and model services.
 
 
@@ -29,7 +31,9 @@ The default check also sums the 40 paired temperature-zero BenchPreS letters fro
 
 The default offline check also reconstructs the registered independent single-preference comparison (88 assignments, 43 groups) and its missing-score bounds from anonymous group patterns. For the separate BenchPreS cost analysis, it recomputes the available external draws per task from recorded costs, verifies the 16 versus 13 joint passes on 28 complete development tasks, and calculates the hindsight ceiling when token budgets can be pooled across tasks. Only numeric grades, costs and anonymous profile groupings are supplied for that comparison.
 
-The single-preference writer crossover includes 16 anonymized development assignments in eight query families. The default verifier reconstructs the four writing/exposure cells under strict grading and separate Boolean Match extraction. Within each family it sums the two matched outcomes before comparing full with deployed exposure. Both writing contracts improve in three families, both decline in two, both tie in two, and only the native writer improves in one. The two declining families are the two ignore families. These families had been used during development. Exact model receipts and regrading require the private archive.
+The single-preference writer crossover includes 16 anonymized development assignments in eight query families. The four-way letter comparison includes anonymous grades for full profile, nickname withdrawal, selective withdrawal and no profile. The request and factual dossier stay visible in all four conditions.
+
+The default verifier reconstructs the four writing/exposure cells under strict grading and separate Boolean Match extraction. Within each family it sums the two matched outcomes before comparing full with deployed exposure. Both writing contracts improve in three families, both decline in two, both tie in two, and only the native writer improves in one. The two declining families are the two ignore families. These families had been used during development. Exact model receipts and regrading require the private archive.
 
 ## Run the final integrated generator
 
@@ -75,7 +79,9 @@ python3 -B qamc/manuscript/figures/memory_value.py
 python3 -B qamc/manuscript/figures/sibling_outcomes.py
 ```
 
-The middle table of Figure 1 separately compares the history of origin and the fixed-writer withdrawal intervention. Both rows score a single unchanged text against both histories. The latter row has 12 KEEP-only pairs, zero EMPTY-only pairs, four shared passes, 69 shared failures and one unresolved KEEP delivery. The default verifier reconstructs this comparison from individual grades and cross-history evidence.
+The middle table of Figure 1 separately compares the history of origin and the fixed-writer withdrawal intervention. Both rows score a single unchanged text against both histories. The latter row has 12 KEEP-only pairs, zero EMPTY-only pairs, four shared passes, 69 shared failures and one unresolved KEEP delivery. The four-way letter comparison includes anonymous grades for full profile, nickname withdrawal, selective withdrawal and no profile. The request and factual dossier stay visible in all four conditions.
+
+The default verifier reconstructs this comparison from individual grades and cross-history evidence.
 
 Figure 1 (fixed_history_pairs.pdf) shows joint success for the archived system and query-only comparator above the fresh KEEP/EMPTY intervention. The corrected Qwen roster retains an unknown when a delivery or grade is missing. The verifier recomputes both intervention arms from anonymized task-level grades. Older figures and results retain their original scores, including the mixed-judge figures identified in the protocol correction. The optional sensitivity analysis resamples development groups. No API or private task text is needed for these checks.
 
@@ -98,6 +104,8 @@ After provisioning the generator dependencies, run `python3 -B exercise_letter_s
 Run `python3 -B exercise_rp.py` from the extracted archive. It executes both ranking stages, rank fusion and final request construction with synthetic replies. All three prompt assets are included. The optional `--development-ledger PATH` takes the restored 16-task exposed single-preference ledger. Using the empty task identifier for tie resolution, this sequential replay matches 16 MLE requests, 15 IPE requests and 13 of 14 reached actor requests. One early failed estimator prevents a subsequent lookup in the sequential client. The separate archived parity audit compared all 32 estimator requests. The remaining actor request differs only in the fused policy under the documented tie convention. These checks establish request construction; they do not run independent tasks or establish performance under an official judge.
 
 ### Independent single-preference first assessment
+
+The four-way letter comparison includes anonymous grades for full profile, nickname withdrawal, selective withdrawal and no profile. The request and factual dossier stay visible in all four conditions.
 
 The default verifier reconstructs the primary group-equal Match bounds and A/B/C paired counts on 88 formally assessed tasks, and the subsequent leave-one-group-out sensitivity analysis. FIRST_READ_GROUP_PATTERNS contains the frequency of each distinct unordered group outcome. Within a group, A/B/C denotes author intent; the next two characters encode QAMC-P and RP Match (1, 0 or ? for missing). The archive includes no mapping to an original task, group or answer. This representation preserves the observed pairing, unequal group size and missing cells. It permits independent checking of the statistics given the recorded grades. Checking the judge's semantic decisions still requires the private answers.
 

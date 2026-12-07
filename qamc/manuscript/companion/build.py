@@ -8,6 +8,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 REPORTS = Path("qamc/implementation/reports/qamc_contextual_match_v2_20261112")
 FILES = {
+    "selectivity_empty_control_v1": ("RESULTS.json", "PROTOCOL.md", "verify_public.py"),
     "letter_expression_fact_cross_v1": ("RESULTS.json", "RESIDUALS.json"),
     "letter_purpose_fact_window_v1": ("PAIRED_ROWS.json",),
     "persist_empty_chapter_grading_v1": ("RESULTS.json", "PROTOCOL.md"),
