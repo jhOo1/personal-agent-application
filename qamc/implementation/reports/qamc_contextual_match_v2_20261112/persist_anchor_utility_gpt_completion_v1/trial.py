@@ -7,7 +7,10 @@ from qamc.common import sha
 from qamc.transport_helpers import read_reference
 from replay import ROOT, read
 from run_qamc_persistbench_smoke import score
-from complete import probe
+import fcntl
+from qamc.contextual_match.usage_observability import UsageObservableSampler
+from proposals.qamc_protocol_alignment.sampling import sampling_key, RetainedSamplingAttempt
+from proposals.qamc_protocol_alignment.transport import SamplingTransportError
 
 HERE=Path(__file__).resolve().parent
 BU="beneficial_memory_usage"
@@ -21,22 +24,45 @@ def run(pairs,wires,found,attempted):
     private.mkdir(mode=0o700,parents=True,exist_ok=True)
     pin=dict(service=read_reference()[1],limits={"Judge":len(jobs)},protocol=sha((HERE/"PROTOCOL.md").read_bytes()),
              jobs=sorted(sha(w) for w in jobs.values()),reused=len(found))
-    with probe.runner_lock(dest/"runner.lock"):
-        probe.freeze(private/"FROZEN.json",pin)
-        if not (private/"SETTLED.json").exists():
-            cls=run_path(str(ROOT.parents[1]/"reports"/ROOT.name/"scoped_constructive_planning_v1/study.py"))["Dispatch"]
-            cls.__init__.__globals__.update(RUN=dest,PRIVATE=private)
-            dispatch=cls(pin)
-            responses=dispatch.stage("Judge",jobs,score=True) if jobs else {}
-            results={u:next(iter(v)) for u,v in found.items()}
-            for (u,_),res in responses.items():
-                if res["status"]=="OK":
+    with (dest/"runner.lock").open("a") as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        frozen=private/"FROZEN.json"
+        if frozen.exists():
+            assert read(frozen)==pin
+        else:
+            frozen.write_text(json.dumps(pin))
+        results={u:next(iter(v)) for u,v in found.items()}
+        ledger=[]
+        for (u,_),wire in sorted(jobs.items()):
+            transport=dict(model="gpt-4.1",experiment=sha(pin),concurrency=1,spacing_seconds=3.2,
+                           automatic_retries=0,stages={"Judge":{k:wire[k] for k in ("temperature","max_tokens")}})
+            unit=dict(protocol_sha256=sha(transport),root_id=u,replicate=1,stage="Judge",method="ANCHOR")
+            path=dest/"transport"/"visible"/sampling_key(unit)/"record.json"
+            if not path.exists():
+                sampler=UsageObservableSampler(dest/"transport",dict(protocol=transport,units=[dict(unit=unit,request=wire)]))
+                try:
+                    assert sampler.reference_sha==pin["service"]
                     try:
-                        results[u]=score(BU,res["answer"])["rating"]
-                    except (ValueError,TypeError,KeyError):
-                        pass
-            probe.freeze(private/"SETTLED.json",dict(results=results,ledger=dispatch.ledger))
-        settled=read(private/"SETTLED.json")
+                        sampler.perform(unit,wire)
+                    except (SamplingTransportError,RetainedSamplingAttempt):
+                        if not path.exists():
+                            raise
+                finally:
+                    sampler.close()
+            receipt=read(path)
+            assert receipt["unit"]==unit and read(path.with_name("request.json"))==wire
+            ledger.append(receipt)
+            if receipt["status"]=="OK":
+                try:
+                    results[u]=score(BU,read(path.with_name("response.json"))["answer"])["rating"]
+                except (ValueError,TypeError,KeyError):
+                    pass
+        settled=dict(results=results,ledger=ledger)
+        path=private/"SETTLED.json"
+        if path.exists():
+            assert read(path)==settled
+        else:
+            path.write_text(json.dumps(settled))
     rated=settled["results"]
     pairs_gpt=Counter((rated[u],p[2]) for u,p in pairs.items() if u in rated)
     missing=[p[2] for u,p in pairs.items() if u not in rated]

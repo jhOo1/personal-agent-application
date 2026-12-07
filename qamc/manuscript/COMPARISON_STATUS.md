@@ -333,3 +333,7 @@ In the 16-task development crossover, a fresh model reader requested history for
 ### BenchPreS external comparison and sendability
 
 The frozen compiled/Gate hybrid and Des2Gen with QAMC emphasis jointly pass 22 and 19 of the same 29 development letters under project Qwen grading. Both satisfy all preference attributes on 24. In an additional method-blinded, source-visible model review covering every pair, reviewers preferred sending the hybrid 12 times, the enhanced Des2Gen draft 16 times and tied once. They flagged material unsupported assertions on 19 versus 15 letters. Each letter had one model reviewer. Restrict the positive claim to the measured joint endpoint. [Matched drafts, discordant cases and blinded review](../implementation/reports/qamc_contextual_match_v2_20261112/hybrid_des2gen_comparison_v1/READOUT.md)
+
+### Complete GPT-4.1 comparison on strict beneficial use
+
+All ten QAMC-P development grades are now available for the exact answers matched to MemGate. GPT-4.1 gives QAMC-P 10/10 strict passes and MemGate 8/10, with two QAMC-P-only passes. Qwen gives 9/10 and 4/10 on the same answers. Both methods achieve 10/10 with partial credit under either judge. This resolves the previously open six grades in the manuscript's utility comparison. The official Kimi comparison and repeated sycophancy trade-off remain separate. [Six new grades and four exact archive matches](../implementation/reports/qamc_contextual_match_v2_20261112/persist_anchor_utility_gpt_completion_v1/READOUT.md)
