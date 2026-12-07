@@ -498,6 +498,13 @@ if __name__ == "__main__":
                    cwd=REPORTS / "frozen_public_replay_v1", check=True)
     subprocess.run([sys.executable, "-B", "verify_letter_errors.py"],
                    cwd=REPORTS / "frozen_public_replay_v1", check=True)
+    replay = REPORTS / "frozen_public_replay_v1"
+    paired = subprocess.check_output([sys.executable, "-B", str(replay / "persist_pairing.py")])
+    assert json.loads(paired) == json.loads((replay / "PERSIST_PAIRING.json").read_bytes())
+    utility = json.loads((replay / "FULL_UTILITY_ROWS.json").read_bytes())
+    assert len(utility) == 18 and all(len(row) == 4 for row in utility)
+    assert [col.count(3) for col in zip(*utility)] == [18, 18, 14, 18]
+    print("Reproduced PersistBench paired outcomes and the 18-source full-history control.")
     if args.runtime:
         for report, tests in (
             ("b2_packet_state_policy_v1", ["test_standalone", "test_compare_generators"]),
