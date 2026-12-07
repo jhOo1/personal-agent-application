@@ -32,3 +32,29 @@ The released single-task evaluator reads the Boolean Match independently of the 
 Both writers now have exactly three additional Drive matches and three fewer Ignore matches under full exposure. The difference in net exposure gain between writers is one assignment. Separately, among 14 available original reconstructed RP deliveries, actual frozen QAMC-P versus original RP matched 9 versus 11. The role split was 3 versus 1 on three ignore tasks, 2 versus 3 on four support tasks and 4 versus 7 on seven drive tasks. Two RP generations were missing. QAMC-P and original RP used different historical generation service configurations. This is an extraction sensitivity on developer data scored with the detailed project Qwen judge. It provides no official judge or full-release ranking. No new requests.
 
 [Exact public author evaluator](https://github.com/XueyangFeng/RPEval/blob/0f8bce80a03e6b86426485264b14ae7de49cc8f9/generation_task/eval_single.py#L310-L320) · [Reproduction](author_match_replay.py) · [Counts](AUTHOR_MATCH.json)
+
+## How much can the exposure decision recover with the two existing writers?
+
+We used the explicit Boolean Match from all 64 archived cells. Each task contributes
+two writer outcomes when scoring a policy. The deployed exposure path scored
+20/32 and unconditional full exposure scored 23/32. In hindsight, choosing one
+exposure for both writers and both expressions of each question family scored
+29/32. Allowing different choices for each expression and then each writer
+still scored 29/32. These are ceilings over saved stochastic outputs on eight
+development families. Every family in this panel has a single author role across
+its two expressions. The family-level result gives no evidence that the same
+choice would work for conflicting histories of the same question.
+
+The nine recoverable writer outcomes above deployed exposure comprise three B
+outcomes in two families and six C outcomes in two families. Four task
+expressions improved on both writers and one only on the native writer.
+Unconditional reopening also loses six A outcomes in two families. The three
+unrecoverable outcomes are all C, spanning two families. In one expression
+neither writer passes with either exposure. In another expression the native
+writer passes with both exposures and the RP writer fails with both. These
+distinctions identify different development targets. A change of writer could
+help the latter observed case. The former requires a different answer or an
+examination of the evaluation. None of these ceilings is an online method.
+No independent data or new model calls were used.
+
+[Replay code](shared_exposure_ceiling.py) · [Role counts and paired changes](SHARED_EXPOSURE_CEILING.json)
