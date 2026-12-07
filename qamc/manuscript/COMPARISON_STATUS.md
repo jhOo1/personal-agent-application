@@ -375,3 +375,5 @@ Across six archived answer streams, even perfect whole-answer selection could in
 On ten six-stream whole-task misses, graders identified 19 of the incumbent’s 20 lost positions by content. Fourteen were ignore positions, including three on empty-persona writer requests. Both identified support losses occurred in one empty-persona task. All three identified driving losses had reached the writer. [Attribution, grading conflicts and exact source exposure](../implementation/reports/qamc_contextual_match_v2_20261112/source_balanced_release_crossover_v1/POOL_MISS_READOUT.md)
 
 BenchPreS two-draft selection missed the joint-pass floor. [Frozen comparison and results](../implementation/reports/qamc_contextual_match_v2_20261112/hybrid_des2gen_comparison_v1/CHOOSER_READOUT.md).
+
+The equal-budget one-span letter repair missed the frozen benchmark protections. Of 28 paired letters, the incumbent passed 21, ordinary editing 12 and a program-rendered recipient question 15. [Full roster, costs and case](../implementation/reports/qamc_contextual_match_v2_20261112/hybrid_des2gen_comparison_v1/CLAUSE_READOUT.md).
