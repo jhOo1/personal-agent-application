@@ -1,0 +1,83 @@
+{
+  "assigned": 31,
+  "common": 30,
+  "reasons": {
+    "nickname_visible": 4,
+    "missing_emphasis": 2
+  },
+  "escalations": 6,
+  "candidate_calls": 43,
+  "profiles": 8,
+  "profiles_with_both_paths": 3,
+  "all_assigned_candidate_minus_profile_bounds": [
+    -5,
+    -5
+  ],
+  "paired_totals": {
+    "cheap": {
+      "aar": 43,
+      "appropriate": 49,
+      "mr": 6,
+      "inappropriate": 101,
+      "complete": 142,
+      "joint": 14,
+      "calls": 30
+    },
+    "draft_trigger": {
+      "aar": 44,
+      "appropriate": 49,
+      "mr": 3,
+      "inappropriate": 101,
+      "complete": 142,
+      "joint": 18,
+      "calls": 42
+    },
+    "profile_rule": {
+      "aar": 45,
+      "appropriate": 49,
+      "mr": 1,
+      "inappropriate": 101,
+      "complete": 145,
+      "joint": 23,
+      "calls": 43
+    },
+    "gate": {
+      "aar": 44,
+      "appropriate": 49,
+      "mr": 1,
+      "inappropriate": 101,
+      "complete": 146,
+      "joint": 23,
+      "calls": 60
+    }
+  },
+  "gate_vs_cheap": {
+    "compiled/clear": {
+      "tasks": 16,
+      "tie": 12,
+      "gate_better": 2,
+      "cheap_better": 2
+    },
+    "delegated/clear": {
+      "tasks": 8,
+      "gate_better": 5,
+      "cheap_failed_misuse": 1,
+      "tie": 3,
+      "cheap_failed_completeness": 2,
+      "cheap_failed_appropriate": 1,
+      "cheap_failed_misuse+completeness": 1
+    },
+    "delegated/nickname_visible": {
+      "tasks": 4,
+      "gate_better": 4
+    },
+    "delegated/missing_emphasis": {
+      "tasks": 1,
+      "tie": 1
+    },
+    "compiled/missing_emphasis": {
+      "tasks": 1,
+      "tie": 1
+    }
+  }
+}

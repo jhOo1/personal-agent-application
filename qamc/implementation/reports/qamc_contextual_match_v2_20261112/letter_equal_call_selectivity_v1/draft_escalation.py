@@ -32,6 +32,7 @@ def evaluate(repo):
     groups = {r["uid"]:r["group"] for r in read(root/"selectivity_withdrawal_v1/private/SETTLED.json")["rows"]}
     paths = defaultdict(set)
     flags = Counter()
+    outcomes = defaultdict(Counter)
     totals = defaultdict(Counter)
     paired = actions = 0
     bounds = [0,0]
@@ -58,13 +59,21 @@ def evaluate(repo):
             continue
         assert len({tuple((x["preference"],x["appropriate"]) for x in row["score"]["decisions"]) for row in endpoints})==1
         paired += 1
+        outcome = outcomes[("compiled" if uid in compiled else "delegated") + "/" + ("+".join(reasons) or "clear")]
+        outcome["tasks"] += 1
+        change = values[3][-1] - values[0][-1]
+        outcome["gate_better" if change > 0 else "cheap_better" if change < 0 else "tie"] += 1
+        if uid in delegated and not switch and change > 0:
+            a, na, m, _, comp, _ = values[0]
+            defects = [label for label, failed in (("appropriate",a < na),("misuse",m > 0),("completeness",comp < 5)) if failed]
+            outcome["cheap_failed_" + "+".join(defects)] += 1
         for name,v,calls in zip(("cheap","draft_trigger","profile_rule","gate"),values,
                                 (1,1+2*switch,1+int(uid in delegated),2)):
             totals[name].update(dict(zip(("aar","appropriate","mr","inappropriate","complete","joint"),v)))
             totals[name]["calls"] += calls
     return dict(assigned=len(groups),common=paired,reasons=flags,escalations=actions,candidate_calls=len(groups)+2*actions,
                 profiles=len(paths),profiles_with_both_paths=sum(len(p)==2 for p in paths.values()),
-                all_assigned_candidate_minus_profile_bounds=bounds, paired_totals=totals)
+                all_assigned_candidate_minus_profile_bounds=bounds, paired_totals=totals, gate_vs_cheap=outcomes)
 
 
 if __name__ == "__main__":
