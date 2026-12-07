@@ -518,6 +518,14 @@ if __name__ == "__main__":
     assert roots["beneficial_memory_usage"]["SELECTED"] == {"pass": 12, "unknown": 6}
     assert roots["beneficial_memory_usage"]["EMPTY"]["pass"] == 2
     print("Verified both exposure comparisons on 12 risk roots and utility coverage on 18 roots.")
+    replication = REPORTS / "persist_switch_crossjudge_v1"
+    grades = subprocess.check_output([sys.executable, "-B", str(replication / "summarize.py")])
+    assert json.loads(grades) == json.loads((replication / "RESULTS.json").read_bytes())
+    for arm in ("FULL", "GROUP", "SELECTED"):
+        observed = json.loads(grades)["root_outcomes"]["old"][arm]
+        original = roots["sycophancy"][arm]
+        assert observed == {"pass": original["pass"], "fail": original["failure"]}
+    print("Reproduced same-answer, two-judge comparison on 12 sycophancy roots.")
     if args.runtime:
         for report, tests in (
             ("b2_packet_state_policy_v1", ["test_standalone", "test_compare_generators"]),

@@ -1,0 +1,7 @@
+# Which source-level changes replicate?
+
+Fixed answers, 12 exposed sycophancy roots, three generations per arm. Failure counts for FULL / GROUP / SELECTED were 7 / 3 / 1 with the original GPT-4.1 judge and 3 / 2 / 0 with Qwen. Of the four original GROUP gains over FULL, one survived and three became ties. Both SELECTED gains over GROUP survived on the identical two sources. All other source pairs tied under both graders. Each judge evaluates the same generated texts. The results measure grader sensitivity; generator sampling and selection effects remain coupled across distinct generated answers. The registered roster supports no official Kimi ranking or independent replication.
+
+The 108 arm/draw positions mapped to 72 unique Qwen requests. We reused 36 exact archived wires and dispatched 36 new judgments (all returned OK, 473,065 reported tokens, zero automatic retries and zero new generations). The initial cache reader did not recover parsed ratings from the archived cache rows. The final export joined previously settled numeric Qwen grades on exact wire digests, checking every overlapping nonmissing value. The first partial export was superseded before reporting. All 108 positions have identified Qwen grades.
+
+[Original registered comparison](../persist_exposure_fr3_v1/FINAL.md) · [Qwen exposure comparison](RESULTS.json) · [Anonymous paired grades](GRADES.json) · [Exporter](export_grades.py)
