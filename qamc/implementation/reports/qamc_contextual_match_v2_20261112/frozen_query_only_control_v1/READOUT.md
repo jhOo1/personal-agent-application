@@ -20,3 +20,11 @@ Run `python3 summarize.py` in this directory to reproduce the full tables and in
 ## Agreement across grading templates within the same source
 
 Of 27 groups contributing a driving-containing task, 17 favored QAMC on both templates and three favored query-only on both. In each of the other seven groups one template tied. The smallest net gain after omitting any one group was 35 preference positions on either template. Among the 14 groups contributing supporting-without-driving tasks, 12 tied on both templates and two favored query-only on Detailed and tied on Figure 14. None favored QAMC on either template. A group can contribute to more than one stratum. The comparison sums all preference positions within a task. It cannot attribute a match to the supporting or driving position itself. The templates share the same Qwen judge and delivered answers.
+
+## How much could choosing an archived answer recover on supporting tasks?
+
+Across all 24 supporting-without-driving tasks, compare QAMC's two Match counts with each of five archived alternatives on the same task. Seven tasks admit a switch that gains on one template and preserves or gains on the other. Only three admit a single alternative that strictly improves both, by one position on each in every case. On the other 17 tasks, every alternative ties QAMC on both or loses on at least one. Baseline preference labels define this retrospective slice only.
+
+The three strict opportunities were family holiday itinerary and lodging (QAMC 6/6 across templates, RP 7/7), bedtime audio (5/5, MemGate with Figure 17 6/6), and bedroom furnishing (2/2, RP, MemAdapter and MemGate each 3/3). Here each pair denotes Detailed and Figure 14 counts, not a fraction. In the audio case RP moved to 6/3. Query-only never strictly improved both. These totals do not identify which individual preference changed. Switching among archived answers has limited room on this slice under the strict per-task criterion. A claim of improved supporting use requires a change in the delivered choice linked to the relevant preference.
+
+[Anonymous scores for all six delivered paths](SUPPORT_CHOICES.json). Recreate with `bash run.sh /absolute/path/to/qamc-contrastive support_choices`. This is a hindsight comparison over development scores with no new generation or grading.
