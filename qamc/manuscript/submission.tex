@@ -118,6 +118,8 @@ PersistBench strict beneficial use & 10 roots & 9 & MemGate 4 \\
 \paragraph{Reproducibility and serving cost.}
 The fixed candidate uses \texttt{qwen3.8-flash} and accepts an ordered source list and optional original profile layout. Logged upstream responses reproduced the expected terminal request on all 216 development assignments. This checks the composed implementation, including failure propagation; it does not resample stochastic readers. The reusable-document path uses three calls: routing, selection and writing. The final correspondence path uses one call on 13 letters and two on 18, hence 49 cold generation-stage calls on 31 letters versus 62 for Strong Gate. BenchPreS draws use writing temperature one. The language exercise adaptation adds text to an existing writer request and incurs no extra call. Serving costs exclude development search and evaluation.
 
+On RPEval, giving each of the 35 development source groups equal weight yields gains over IPE-C of 8.10 percentage points on Detailed and 9.09 on Figure~14. Removing any one source leaves at least 6.99 and 7.93 points, respectively.
+
 \paragraph{How much does the exposure decision explain?}
 Across the 150 RPEval tasks in Table~\ref{tab:frozenoverview}, omitting any one source group leaves at least 64 additional positional matches over IPE-C on each template. A task-only writer is a stronger comparator than this gap suggests. On 148 common tasks the final system scores 710/805 compared with 673 on Detailed and 669 on Figure~14 for task-only writing. Tasks containing a driving preference supply the net gain. Within the 24 tasks containing support but no driving record, the margins over IPE-C are three Detailed and seven Figure~14 positions out of 144. These totals include ignore positions. Some advice and specialist comparisons also change the writing contract, so we next hold it fixed.
 
@@ -149,8 +151,6 @@ All & 81 & 60 & 58 & 21/19/41 \\
 
 \paragraph{Withdrawing history in correspondence.}
 With the same Selectivity writer and generation budget, full history versus withholding only the lines rejected by the frozen correspondence selector gave six versus 23 joint passes on 30 letters. The paired changes were 18 wins and one loss. All applicable attributes remained visible. On those letters, appropriate use rose from 36 to 43 of 49, misuses fell from 14 to zero of 101, and completeness rose from 142 to 144 of 150. Removing only the preferred-name line yielded 16 joint passes. Under GPT-4.1 grading of the same answers, full history and selective withdrawal yielded eight and 18 joint passes. These results isolate a concrete benefit of restricting exposure in a recipient-facing task.
-
-On RPEval, giving each of the 35 development source groups equal weight yields gains over IPE-C of 8.10 percentage points on Detailed and 9.09 on Figure~14. Removing any one source leaves at least 6.99 and 7.93 points, respectively.
 
 Across 75 jointly scored draws of 27 letters, the integrated system scores 47 joint passes against 45 for Gate and 21 for Selectivity. On all 93 assigned draws, resolving missing grades could put the system two behind or five ahead of Gate. Four additional passes from a brevity-based delegation rule came from one profile. In a separate 29-letter comparison of the earlier hybrid with formatted Des2Gen, the hybrid led 22 to 19 on joint passes, while blinded model reviewers preferred sending the Des2Gen letter 16 times, the hybrid 12 times, with one tie.
 
