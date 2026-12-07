@@ -11,6 +11,8 @@ Extract the archive and run the commands below from its root. The default check 
 python3.12 -B verify.py
 ```
 
+To verify the actual numbers printed in Figure 1 and Table 1 of the separate submission source package, supply its path with `python3.12 -B verify.py --submission-source /path/to/submission-source.zip`. This also runs the default checks.
+
 The default check reconstructs the fixed Selectivity writer intervention on both judges and the Qwen name-only control. Anonymous numerical scores retain pairing and profile clusters. Missing grades remain explicit. The private source lines and delivered text are required to rerun the graders.
 
 For the current QAMC-P, the default check independently reconstructs Figure 1 on 114 pairs and corrected Qwen Match totals on the 148 tasks with complete scores from all five systems. It reconstructs the repeated shared-answer result from per-history grades on both draws. The 15 pairs reuse 12 applicable assignments. Against every enrolled partner, nine assignments supplied a shared answer initially and six on both draws. Five of ten groups supplied a repeated witness and four did so for every enrolled pair. These are conditional counts on first-draw gains. It reconstructs the 15 confirmed fixed-writer gains, verifies their two answer-exchange directions, and recalculates the correspondence selector-by-writer comparison from anonymous letter-level grades. The anonymous table contains only within-panel group identifiers, strata, position counts and scores; it recovers no original questions or historical text.

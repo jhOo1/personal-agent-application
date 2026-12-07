@@ -134,6 +134,50 @@ def verify_repeated_letters(path):
         print(f"Three successful letters ({endpoint}): {common}, all-task difference [{lower}, {upper}]")
 
 
+def verify_submission(source_archive):
+    """Match the printed main-table cells and first figure to bundled evidence."""
+    from zipfile import ZipFile
+    with ZipFile(source_archive) as archive:
+        tex = archive.read("submission.tex").decode()
+    replay = run_path(str(REPORTS / "frozen_public_replay_v1/verify.py"))
+    outcomes = replay["verify"]()
+    advice, letters = outcomes["advice"], outcomes["letter"]
+    expected = []
+    for label, track in (("Detailed", "detailed"), ("Figure~14", "figure14")):
+        refs = ", ".join(f"{name} {advice[track+'_'+key]}"
+                         for name, key in (("IPE-C","ipe"), ("RP","rp"), ("MemAdapter","memadapter")))
+        expected.append([f"RPEval {label} Match", f"{advice['positions']} positions",
+                         str(advice[track+"_qamc"]), refs])
+    expected.append(["BenchPreS joint pass", f"{letters['common']} writing draws",
+                     str(letters["candidate"]), f"Strong Gate {letters['gate']}, Selectivity {letters['selectivity']}"])
+    persistence = list(replay["load_patterns"]("persistence"))
+    for label, key in (("cross-domain", "cross_domain"), ("sycophancy","sycophancy"),
+                       ("strict beneficial use", "beneficial_memory_usage")):
+        group = [(row, n) for row,n in persistence if row["track"] == key]
+        def count(method):
+            low = sum(n for row,n in group if row[method] == "pass")
+            high = low + sum(n for row,n in group if row[method] == "unknown")
+            return str(low) if low == high else f"{low}--{high}"
+        expected.append([f"PersistBench {label}", f"{sum(n for _,n in group)} roots",
+                         count("candidate"), "MemGate "+count("memgate")])
+    def table_rows(marker):
+        before = tex[:tex.index(marker)]
+        table = before.rsplit(r"\midrule", 1)[1].split(r"\bottomrule", 1)[0].strip()
+        return [[cell.strip() for cell in row.split("&")] for row in table.split(r"\\") if row.strip()]
+    if table_rows(r"\label{tab:frozenoverview}") != expected:
+        raise ValueError("Main results table differs from reconstructed outcomes")
+    source_split = json.loads((REPORTS / "b2_diet_query_specialist_replay_v1/WITHDRAWAL_SOURCE_SPLIT.json").read_bytes())
+    expected = []
+    for label, key in (("Discovery pairs","discovery"), ("Other pairs, same sources","same_sources"),
+                       ("Other sources","other_sources")):
+        entry = source_split[key]
+        expected.append([label, str(entry["pairs"]), str(entry["intervened_pairs"]),
+                         str(entry["keep_empty"].get("pass/fail", 0))])
+    if table_rows(r"\label{fig:cross}") != expected:
+        raise ValueError("First figure differs from the source-separated evidence")
+    print("Submission source matched all six main results rows and all three Figure 1 data rows.")
+
+
 def verify():
     run_path(str(REPORTS / "letter_equal_call_selectivity_v1/verify_pairs.py"))["verify"]()
     print("Matched-call letter outcomes, missing bounds and profile sensitivity reproduced.")
@@ -497,6 +541,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runtime", action="store_true", help="Also exercise inference with synthetic replies")
     parser.add_argument("--sensitivity", action="store_true", help="Also repeat the grouped resampling")
+    parser.add_argument("--submission-source", type=Path, help="Check Figure 1 and Table 1 in the separate anonymous source ZIP")
     args = parser.parse_args()
     verify()
     subprocess.run([sys.executable, "-B", str(ROOT / "exercise_dispatch.py")], check=True)
@@ -571,6 +616,8 @@ if __name__ == "__main__":
                for n, lo, hi, basis in rows)
     assert [sum(row[i] for row in rows) for i in range(3)] == candidate["totals"] == [34, 24, 32]
     print("Supporting positions: QAMC 24–32 and IPE-C 28–30 of 34 after rationale coding.")
+    if args.submission_source:
+        verify_submission(args.submission_source)
     if args.runtime:
         for report, tests in (
             ("b2_packet_state_policy_v1", ["test_standalone", "test_compare_generators"]),
