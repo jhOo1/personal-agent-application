@@ -18,8 +18,11 @@ repo = Path(sys.argv[1]).resolve()
 parent = here.parent
 prior = parent / "integrated_letter_residuals_v1"
 sys.path.insert(0, str(prior))
+prior_policy = sys.modules.pop("policy", None)
 with redirect_stdout(StringIO()):
     saved = run_path(str(prior / "replay.py"))
+if prior_policy is not None:
+    sys.modules["policy"] = prior_policy
 ctx = saved["ctx"]
 choose = run_path(str(parent / "letter_style_retry_v1/policy.py"))["choose"]
 preserves = run_path(str(parent / "letter_fact_retention_v1/policy.py"))["preserves"]

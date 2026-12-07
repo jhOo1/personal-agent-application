@@ -58,6 +58,8 @@ for uid in sorted(ctx["roster"]):
         first = score(j)
         chosen = score(alternative) if take else first
         other = score(alternative) if retry and second else first
+        if retry and "observe_pair" in globals():
+            observe_pair(first, other, take, bool(second))
         if take:
             bounds[0] += (chosen["joint"] if chosen else 0) - (first["joint"] if first else 1)
             bounds[1] += (chosen["joint"] if chosen else 1) - (first["joint"] if first else 0)
