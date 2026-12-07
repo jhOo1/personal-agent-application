@@ -8,15 +8,20 @@ import json
 import re
 import sys
 
-from wide_inventory import CORE, CROSS, RANK, TRACKS
 from qamc.transport_helpers import read_reference
 from qamc.common import sha
 
 here = Path(__file__).resolve().parent
 base = here.parent
 repo = Path(sys.argv[1]).resolve()
+initial_paths = sys.path.copy()
+sys.path.insert(0,str(base/"integrated_candidate_v1"))
 with redirect_stdout(StringIO()):
     archived = run_path(str(base/"integrated_candidate_v1/verify.py"))
+sys.path[:] = initial_paths
+sys.modules.pop("deployment_cost",None)
+from wide_inventory import CORE, CROSS, RANK, TRACKS
+assert tuple(TRACKS)==("DetailedJudge","Figure14Judge")
 read, root, cards = (archived[k] for k in ("read","root","cards"))
 frame_bank = read(root/"figure17_memgate_wide_v1/private/FROZEN.json")
 frames = frame_bank["cards"]
