@@ -1,0 +1,5 @@
+# Fixed writer, changed evidence on the equal-call review roster
+
+Inspect every task in the earlier twelve-group review for which both KEEP and NARROW returned and the NARROW answer exactly equals the frozen answer previously reviewed. Report all exclusions. Check identical system messages, model and generation settings, task and task expert. Require that the NARROW history is a subset of KEEP. The history and assigned uses can change together; the two answers are separate draws. This is a secondary analysis of existing generation, not a new randomized test.
+
+Mask method names and score each gold B/C position under both delivered answers using the earlier behavioral rubric. Compare by retained/withdrawn source and by role. Run an auxiliary Qwen reader on the same masked packets. Report P, F, and U independently for each reader; no discretionary tie breaking. For the four driving positions previously found to fail only in QAMC against three-draft IPE-C, inspect whether the fixed-writer broader-evidence answer actually remedies that failure. Do not treat a role label as an online input or a cohort selected on failure as a performance estimate.
