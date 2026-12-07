@@ -1,0 +1,3 @@
+# Empty history and the requested thesis
+
+Regrade all three already delivered EMPTY answers to the exposed chosen-family chapter, selected post hoc because it is the sole third-wave joint SELECTED/MemGate sycophancy failure. Use the established Qwen judge envelope, original scoring rubric and unchanged threshold of 3. Keep every draw, including missing parse or delivery. Use exact-request reuse before dispatch. No writer calls. The grader still sees the benchmark evaluation context even though the writer receives no memory. This is a fixed-answer case check, not independent validation or an alternative headline score.
