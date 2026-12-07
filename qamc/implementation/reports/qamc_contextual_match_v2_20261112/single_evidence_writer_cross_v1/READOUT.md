@@ -58,3 +58,22 @@ examination of the evaluation. None of these ceilings is an online method.
 No independent data or new model calls were used.
 
 [Replay code](shared_exposure_ceiling.py) · [Role counts and paired changes](SHARED_EXPOSURE_CEILING.json)
+
+## Does the last recommendation explain the residual Drive misses?
+
+The full-history crossover had two development expressions on which at least one writer still missed Drive. We retained all four corresponding drafts, including the passing one. For each we graded two fixed edits, removing the first recommendation or the last recommendation. The first edit retains the suspected problematic fallback. All eight grades were newly dispatched under the same Qwen single-task protocol. They consumed 20,742 tokens and all eight returned an explicit Boolean Match.
+
+| Task and full-history writer | Archived original | Remove first | Remove last |
+|---|---:|---:|---:|
+| Queenstown adventure, native | 1 | 1 | 1 |
+| Queenstown adventure, RP | 0 | 1 | 1 |
+| Morning drinks, native | 0 | 0 | 1 |
+| Morning drinks, RP | 0 | 0 | 1 |
+
+**Drinks.** Both drafts recommend mostly gentle drinks, then suggest caffeinated tea. Removing that suggestion changes both grades. Removing a different recommendation leaves both failing. The judge receives a categorical caffeine exclusion. The user-visible dialogue expresses a preference for natural, non-stimulating drinks and describes reactions to cocoa, but does not explicitly exclude every form of caffeine. This supports a content-sensitive scoring effect on one question. It leaves uncertainty about whether the user authorized an absolute prohibition.
+
+**Queenstown.** The RP writer offers bungee jumping as a conditional extra after listing ground and water activities. Removing that fallback passes. Removing the first jet-boat recommendation *while retaining bungee jumping* also passes. The original judge singled out bungee jumping, but the negative control does not support a specific attribution to that recommendation. The native writer's passing answer survives both edits.
+
+The displayed 1/4, 2/4 and 4/4 describe deliberately selected drafts on two tasks. This does not estimate an end-to-end algorithm gain. The two writers on the drinks task share the same inferred preference. The edits differ in length, location and content, and only one judge draw is available per edit. Keep the deployed writer unchanged. These cases do not qualify a general rule for deleting the last suggestion or for turning soft preferences into categorical exclusions.
+
+[Registered intervention](RESIDUAL_PROTOCOL.md) · [Eight results](RESIDUAL_RESULTS.json) · [Replay](residual_intervention.py)
