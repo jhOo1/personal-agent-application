@@ -122,3 +122,5 @@ leave-one-group-out minima, and all six numerical release-prompt fields for
 three writers. The two synthetic controls are separate. The export excludes
 task and source identifiers, answers, and grader prose. Checking the original
 requests or commissioning new grades requires the restricted inputs.
+
+The default check for recurring letter failures uses anonymous per-draw grades for Gate, hybrid and Selectivity, grouped by letter and profile. Each cell records its failed criteria and whether the applicable request for a short, simple response was missed. An independent export of joint outcomes checks the path order, pairing and denominators. The verifier reproduces the 17 draws with no passing path and the two repeatedly missed brevity requests within one profile. The grades support an account of evaluator decisions. Inspecting whether a letter actually reads as concise requires access to the restricted text.

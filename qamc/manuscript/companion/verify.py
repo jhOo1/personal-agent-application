@@ -496,6 +496,8 @@ if __name__ == "__main__":
                    cwd=REPORTS / "release_prompt_external_triplets_v1", check=True)
     subprocess.run([sys.executable, "-B", "letter_stability.py"],
                    cwd=REPORTS / "frozen_public_replay_v1", check=True)
+    subprocess.run([sys.executable, "-B", "verify_letter_errors.py"],
+                   cwd=REPORTS / "frozen_public_replay_v1", check=True)
     if args.runtime:
         for report, tests in (
             ("b2_packet_state_policy_v1", ["test_standalone", "test_compare_generators"]),
