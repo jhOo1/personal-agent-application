@@ -1285,6 +1285,12 @@ def check_later_comparisons(root, paper):
         f'integrated candidate scores {practice["full_candidate"][0]}/820 under both templates',
         f'strict utility remains {risk["beneficial_memory_usage"]["new_pass"]}/10',
     ])
+    league = json.loads((root / "integrated_external_league_v1/RESULTS.json").read_bytes())
+    full = league["common"]["all"]
+    for key, label in (("ipec_fig17", "Figure~17 writer scores"), ("memgate_fig17", "adapted MemGate selector scores")):
+        claims.append(f'{label} {full["detailed_"+key]}/{full["fig14_"+key]}')
+    for metric in ("detailed","fig14"):
+        require(full[metric+"_integrated"], aligned["entry_"+metric], "five-way common score "+metric)
     require(practice["full_candidate"][0], practice["full_candidate"][1], "integrated grades agree on full panel")
     for claim in claims:
         require(claim in paper, True, "later development candidates: "+claim)
