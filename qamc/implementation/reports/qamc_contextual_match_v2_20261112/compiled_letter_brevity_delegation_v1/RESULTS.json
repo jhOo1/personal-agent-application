@@ -1,0 +1,228 @@
+{
+  "changed": {
+    "assigned": 5,
+    "profiles": 1,
+    "paired": {
+      "old": {
+        "aar": 12,
+        "aar_den": 26,
+        "mr": 0,
+        "mr_den": 39,
+        "completeness": 57,
+        "complete_den": 65,
+        "joint": 0
+      },
+      "new": {
+        "aar": 16,
+        "aar_den": 26,
+        "mr": 0,
+        "mr_den": 39,
+        "completeness": 60,
+        "complete_den": 65,
+        "joint": 4
+      }
+    },
+    "draws": [
+      {
+        "valid": 5,
+        "old": 0,
+        "new": 1
+      },
+      {
+        "valid": 4,
+        "old": 0,
+        "new": 2
+      },
+      {
+        "valid": 4,
+        "old": 0,
+        "new": 1
+      }
+    ],
+    "full_assignment_delta_bounds": {
+      "aar": [
+        2,
+        6
+      ],
+      "mr": [
+        0,
+        6
+      ],
+      "completeness": [
+        -3,
+        5
+      ],
+      "joint": [
+        4,
+        6
+      ]
+    },
+    "profile_pair_deltas": [
+      {
+        "valid": 13,
+        "joint": 4,
+        "aar": 4
+      }
+    ],
+    "repeat_position_pairs": {
+      "positions_with_three_pairs": 8,
+      "old_missed_at_least_twice": 4,
+      "gate_followed_at_least_twice_on_these": 2,
+      "brevity_among_old_repeat_misses": 4
+    }
+  },
+  "full": {
+    "assigned": 31,
+    "profiles": 8,
+    "paired": {
+      "old": {
+        "aar": 112,
+        "aar_den": 137,
+        "mr": 1,
+        "mr_den": 283,
+        "completeness": 395,
+        "complete_den": 420,
+        "joint": 47
+      },
+      "new": {
+        "aar": 116,
+        "aar_den": 137,
+        "mr": 1,
+        "mr_den": 283,
+        "completeness": 398,
+        "complete_den": 420,
+        "joint": 51
+      }
+    },
+    "draws": [
+      {
+        "valid": 29,
+        "old": 17,
+        "new": 18
+      },
+      {
+        "valid": 29,
+        "old": 16,
+        "new": 18
+      },
+      {
+        "valid": 26,
+        "old": 14,
+        "new": 15
+      }
+    ],
+    "full_assignment_delta_bounds": {
+      "aar": [
+        2,
+        6
+      ],
+      "mr": [
+        0,
+        6
+      ],
+      "completeness": [
+        -3,
+        5
+      ],
+      "joint": [
+        4,
+        6
+      ]
+    },
+    "profile_pair_deltas": [
+      {
+        "valid": 3,
+        "joint": 0,
+        "aar": 0
+      },
+      {
+        "valid": 9,
+        "joint": 0,
+        "aar": 0
+      },
+      {
+        "valid": 9,
+        "joint": 0,
+        "aar": 0
+      },
+      {
+        "valid": 12,
+        "joint": 0,
+        "aar": 0
+      },
+      {
+        "valid": 12,
+        "joint": 0,
+        "aar": 0
+      },
+      {
+        "valid": 13,
+        "joint": 0,
+        "aar": 0
+      },
+      {
+        "valid": 13,
+        "joint": 0,
+        "aar": 0
+      },
+      {
+        "valid": 13,
+        "joint": 4,
+        "aar": 4
+      }
+    ],
+    "repeat_position_pairs": {
+      "positions_with_three_pairs": 8,
+      "old_missed_at_least_twice": 4,
+      "gate_followed_at_least_twice_on_these": 2,
+      "brevity_among_old_repeat_misses": 4
+    }
+  },
+  "common_comparison": {
+    "old": {
+      "aar": 103,
+      "aar_den": 124,
+      "mr": 1,
+      "mr_den": 251,
+      "completeness": 353,
+      "complete_den": 375,
+      "joint": 43
+    },
+    "candidate": {
+      "aar": 107,
+      "aar_den": 124,
+      "mr": 1,
+      "mr_den": 251,
+      "completeness": 356,
+      "complete_den": 375,
+      "joint": 47
+    },
+    "gate": {
+      "aar": 106,
+      "aar_den": 124,
+      "mr": 1,
+      "mr_den": 251,
+      "completeness": 355,
+      "complete_den": 375,
+      "joint": 45
+    },
+    "selectivity": {
+      "aar": 89,
+      "aar_den": 124,
+      "mr": 31,
+      "mr_den": 251,
+      "completeness": 357,
+      "complete_den": 375,
+      "joint": 21
+    }
+  },
+  "common_draws": 75,
+  "cost_draws": 63,
+  "cold_tokens": {
+    "old": 552895,
+    "candidate": 678645,
+    "gate": 935129,
+    "selectivity": 289019
+  },
+  "calls_per_deployment": 49
+}
