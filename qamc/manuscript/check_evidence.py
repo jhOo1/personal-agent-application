@@ -1259,6 +1259,24 @@ def check_deferred_plan(root, paper):
     return len(claims)
 
 
+def check_later_comparisons(root, paper):
+    rpe = json.loads((root / "rescue_external_alignment_v1/RESULTS.json").read_bytes())
+    bench = json.loads((root / "compiled_letter_brevity_delegation_v1/RESULTS.json").read_bytes())
+    common = rpe["matched"]["all"]
+    results = bench["common_comparison"]
+    names = ("old", "gate", "selectivity")
+    a, b, c = (results[k]["joint"] for k in names)
+    claims = [
+        f'{common["Detailed_candidate"]}/{common["positions"]} on Detailed, versus {common["Detailed_rp"]} for reconstructed RP and {common["Detailed_memadapter"]} for released MemAdapter',
+        f'Figure~14 gives {common["Figure14_candidate"]}, {common["Figure14_rp"]} and {common["Figure14_memadapter"]}',
+        f'{bench["common_draws"]} matched draws at temperature one, the hybrid, Gate and Selectivity jointly pass {a}, {b} and {c}',
+        f'from {a} to {results["candidate"]["joint"]}, with every gain confined to one profile',
+    ]
+    for claim in claims:
+        require(claim in paper, True, "later development candidates: "+claim)
+    return len(claims)
+
+
 def check_anchor_opponents(root, paper):
     correction = json.loads((root / "b2_diet_query_specialist_replay_v1/QWEN_WRITER_CORRECTION.json").read_bytes())
     common = dict(zip(("tasks","positions"), correction["league_n"]))
@@ -2941,7 +2959,7 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
     for fragment in sendability_rows:
         require(paper.count(fragment), 1, "matched sendability review")
     typical_checks = check_source_separated_panel(root, paper) + check_typical_panel(root, paper) + check_letter_grounding(root, paper) + check_deferred_plan(root, paper)
-    return check_dominant_narrow(root, paper) + len(cross_phrases) + len(sendability_rows) + 3 + check_letter_layout(root, paper) + check_single_writer_intervention(root, paper) + check_selectivity_withdrawal(root, paper) + check_support_budget(root, paper) + check_joint_letter_bounds(root, paper) + check_repeat_deployment(root, paper) + check_event_writer(root, paper) + check_two_call_letters(root, paper) + check_support_action_overlap(root, paper) + check_utility_cutoff(root, paper) + check_scope_contrasts(root, paper) + check_name_withdrawal(root, paper) + check_action_pairs(root, paper) + check_feasible_writer(root, paper) + check_grade_concordance(root, paper) + check_itinerary_strength(root, paper) + check_shared_external_sources(root, paper) + check_crossed_calibration(root, paper) + check_selectivity_letters(root, paper) + check_repeated_transfer(root,paper) + check_paired_main(root,paper) + check_fixed_writer(root,paper) + check_anchor_opponents(root, paper) + check_dispatch_table(root, paper) + check_specialist35(root, paper) + check_letter_rubric(root, paper) + check_packet_writer_cross(root, paper) + check_paired_history_delivery(root, paper) + check_paired_history_ablation(root, paper) + check_identical_answers(root, paper) + check_cluster_ranges(root, paper) + typical_checks + 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
+    return check_later_comparisons(root, paper) + check_dominant_narrow(root, paper) + len(cross_phrases) + len(sendability_rows) + 3 + check_letter_layout(root, paper) + check_single_writer_intervention(root, paper) + check_selectivity_withdrawal(root, paper) + check_support_budget(root, paper) + check_joint_letter_bounds(root, paper) + check_repeat_deployment(root, paper) + check_event_writer(root, paper) + check_two_call_letters(root, paper) + check_support_action_overlap(root, paper) + check_utility_cutoff(root, paper) + check_scope_contrasts(root, paper) + check_name_withdrawal(root, paper) + check_action_pairs(root, paper) + check_feasible_writer(root, paper) + check_grade_concordance(root, paper) + check_itinerary_strength(root, paper) + check_shared_external_sources(root, paper) + check_crossed_calibration(root, paper) + check_selectivity_letters(root, paper) + check_repeated_transfer(root,paper) + check_paired_main(root,paper) + check_fixed_writer(root,paper) + check_anchor_opponents(root, paper) + check_dispatch_table(root, paper) + check_specialist35(root, paper) + check_letter_rubric(root, paper) + check_packet_writer_cross(root, paper) + check_paired_history_delivery(root, paper) + check_paired_history_ablation(root, paper) + check_identical_answers(root, paper) + check_cluster_ranges(root, paper) + typical_checks + 5 + len(sibling_claims) + len(ma_claims) + len(exposure_phrases) + 2 + 176 + len(main_rows) + len(checks) + len(actual_wide) + len(seen_release) + len(joint_rows) + len(revision) + len(checked) + len(phrases) + sum(map(len, (seen_strata, seen_external, seen_tracks, seen_risk_tracks, seen_metrics, coverage_names, interaction_names)))
 
 
 if __name__ == "__main__":
