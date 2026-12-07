@@ -116,7 +116,7 @@ PersistBench strict beneficial use & 10 roots & 9 & MemGate 4 \\
 \end{table*}
 
 \paragraph{Reproducibility and serving cost.}
-The candidate uses \texttt{qwen3.8-flash}. Replaying archived upstream responses reproduced all 216 development terminal requests. Reusable documents require three calls. Correspondence requires one call on 13 letters and two on 18 (49 total versus Gate's 62). On 18 fully costed three-draw letters, QAMC passed 32 versus 33 of 54 draws, using 21.5\% fewer cold tokens. Sharing selection within each letter saved 18.1\% (495,962 versus 605,716 tokens). Costs exclude development and grading.
+The candidate uses \texttt{qwen3.8-flash}. Replaying archived upstream responses reproduced all 216 development terminal requests. Reusable documents require three calls. Correspondence requires one call on 13 letters and two on 18 (49 total versus Gate's 62). On 18 fully costed three-draw letters, QAMC passed 32 versus 33 of 54 draws, using 21.5\% fewer cold tokens. Sharing selection within each letter saved 18.1\% (495,962 versus 605,716 tokens). Costs exclude development and grading. Across all 93 assigned letter draws, 54 shared the same delivery with Gate. Allowing either outcome for each missing unshared grade gives a joint-pass difference of $-2$ to $+5$ against Gate and $+19$ to $+38$ against Selectivity.
 
 On RPEval, giving each of the 35 development source groups equal weight yields gains over IPE-C of 8.10 percentage points on Detailed and 9.09 on Figure~14. Removing any one source leaves at least 6.99 and 7.93 points, respectively.
 

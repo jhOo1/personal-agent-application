@@ -507,6 +507,10 @@ if __name__ == "__main__":
     subprocess.run([sys.executable, "-B", "verify_letter_errors.py"],
                    cwd=REPORTS / "frozen_public_replay_v1", check=True)
     replay = REPORTS / "frozen_public_replay_v1"
+    letters = json.loads(subprocess.check_output([sys.executable, "-B", str(replay / "letter_pairing.py")]))
+    assert letters == json.loads((replay / "LETTER_PAIRING.json").read_bytes())
+    assert letters["gate"]["difference_bounds"] == [-2, 5]
+    assert letters["selectivity"]["difference_bounds"] == [19, 38]
     paired = subprocess.check_output([sys.executable, "-B", str(replay / "persist_pairing.py")])
     assert json.loads(paired) == json.loads((replay / "PERSIST_PAIRING.json").read_bytes())
     utility = json.loads((replay / "FULL_UTILITY_ROWS.json").read_bytes())

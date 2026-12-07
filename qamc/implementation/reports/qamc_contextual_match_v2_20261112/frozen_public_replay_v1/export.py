@@ -15,6 +15,7 @@ report, script = {
     "support_rationale": ("integrated_external_league_v1","league.py"),
     "advice_roles": ("integrated_external_league_v1","league.py"),
     "advice": ("integrated_external_league_v1","league.py"),
+    "letter_pairing": ("compiled_letter_brevity_delegation_v1","replay.py"),
     "letter_paths": ("compiled_letter_brevity_delegation_v1","replay.py"),
     "letter_error_rows": ("compiled_letter_brevity_delegation_v1","replay.py"),
     "letter_residuals": ("compiled_letter_brevity_delegation_v1","replay.py"),
@@ -62,6 +63,19 @@ if mode == "advice_roles":
         rows.append([*[labels.count(role) for role in "ABC"],
                      *arms["integrated"], *arms["ipec_fig17"]])
     print(json.dumps(sorted(rows), separators=(",", ":")))
+    sys.exit(0)
+if mode == "letter_pairing":
+    groups = {}
+    for uid in ctx["roster"]:
+        shared = uid in ctx["changed"] or uid not in ctx["panel"]["compiled"]
+        method = "gate" if shared else "hybrid"
+        draws = []
+        for j in range(3):
+            row = [ctx["scores"][uid, j, arm] for arm in (method, "gate", "selectivity")]
+            draws.append([None if v is None else v["joint"] for v in row])
+        group = ctx["cases"][uid]["analysis_group_id"]
+        groups.setdefault(group, []).append([shared, draws])
+    print(json.dumps(sorted([sorted(v, key=json.dumps) for v in groups.values()], key=json.dumps)))
     sys.exit(0)
 if mode == "letter_paths":
     groups = {}
