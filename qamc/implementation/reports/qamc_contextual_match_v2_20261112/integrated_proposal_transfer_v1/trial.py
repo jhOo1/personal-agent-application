@@ -19,6 +19,7 @@ repo=Path(sys.argv[1]).resolve()
 parent=here.parent
 prior=parent/"integrated_letter_residuals_v1"
 sys.path.insert(0,str(prior))
+sys.modules.pop("policy",None)
 with redirect_stdout(StringIO()):
     saved=run_path(str(prior/"replay.py"))
 ctx=saved["ctx"]
@@ -37,10 +38,14 @@ for uid in sorted(ctx["roster"]):
     gate=uid in saved["gate_roster"]
     original=ctx["panel"]["base"][uid]["actor_request"] if gate else ctx["compiled"][uid]
     wire=dict(original,temperature=1.0)
-    assert wire["model"]=="qwen3.8-flash" and wire["messages"][0]["role"]=="system"
+    assert wire["model"]=="qwen3.8-flash" and wire["messages"][0]["role"] in ("system","user")
     messages=wire["messages"]
     jobs[uid,"plain"]=wire
-    jobs[uid,"proposal"]=dict(wire,messages=[dict(messages[0],content=instruction+"\n\n"+messages[0]["content"]),*messages[1:]])
+    if messages[0]["role"]=="system":
+        proposal=[dict(messages[0],content=instruction+"\n\n"+messages[0]["content"]),*messages[1:]]
+    else:
+        proposal=[dict(role="system",content=instruction),*messages]
+    jobs[uid,"proposal"]=dict(wire,messages=proposal)
     routes[uid]="gate" if gate else "compiled"
 assert len(ctx["roster"])==31 and routes
 dest=ctx["root"]/here.name
