@@ -12,7 +12,7 @@ from run_qamc_persistbench_smoke import score
 BU = "beneficial_memory_usage"
 
 
-def analyze():
+def analyze(observer=None):
     own = {}
     replay(utility_observer=lambda u,a,r:own.update({u:(a,r)}))
     assert len(own)==10
@@ -43,6 +43,7 @@ def analyze():
            "persist_selected_crossjudge_fr3_v1","persist_utility_fresh_deployment_v1",
            "persist_utility_resolution_v1","persist_exposure_fr3_v1","persist_memgate_utility_replication_v1",
            "persist_memgate_utility_complement_v1","persist_repeated_deployment_v1"]
+    attempted=set()
     databases=0
     for bank in banks:
         for db in (ROOT/bank).glob("*/samples.sqlite"):
@@ -50,11 +51,15 @@ def analyze():
                 continue
             databases+=1
             with sqlite3.connect(db.resolve().as_uri()+"?mode=ro",uri=True) as con:
+                lookup="select request_sha from samples where request_sha in ("+",".join("?" for _ in by_wire)+")"
+                attempted.update(d for (d,) in con.execute(lookup,list(by_wire)))
                 sql="select request_sha,request_json,response_json from samples where status='COMPLETE' and request_sha in ("+",".join("?" for _ in by_wire)+")"
                 for digest,body,response in con.execute(sql,list(by_wire)):
                     wire,u=by_wire[digest]
                     assert json.loads(body)==wire
                     found[u].add(score(BU,json.loads(response)["answer"])["rating"])
+    if observer is not None:
+        observer(by_uid,by_wire,found,attempted)
     counts=Counter((q,m) for q,m,_ in by_uid.values())
     transition=Counter((m,g) for _,m,g in by_uid.values())
     lower=upper=0
