@@ -27,7 +27,12 @@ with probe.runner_lock(dest/"runner.lock"):
         cls=run_path(str(research/"reports"/here.parent.name/"scoped_constructive_planning_v1/study.py"))["Dispatch"]
         cls.__init__.__globals__.update(RUN=dest,PRIVATE=private)
         engine=cls(pin)
-        answers=engine.stage("Writer",jobs)
+        answers={}
+        for sampling in sorted({(w["temperature"],w["max_tokens"]) for w in jobs.values()}):
+            subset={k:w for k,w in jobs.items() if (w["temperature"],w["max_tokens"])==sampling}
+            tag=f"Writer{sampling[1]}T{sampling[0]}"
+            cls.__init__.__globals__["ENGINE"].CAP[tag]=len(subset)
+            answers.update(engine.stage(tag,subset))
         rows={u:dict(positions=c["n"],archived=c["archived"],stratum=c["stratum"]) for u,c in cases.items()}
         for track in TRACKS:
             work={k:dict(CORE.judge_wire_for(cases[k[0]]["frames"][track],v["answer"]),model="qwen3.8-flash")
