@@ -4,7 +4,7 @@ from pathlib import Path
 from runpy import run_path
 import sys
 
-from policy import render
+from format_exposure import render
 from extension_trial import SHARED, score_transfer
 from qamc.common import sha
 from qamc.transport_helpers import read_reference
@@ -56,7 +56,7 @@ def run(repo):
     private = dest/"private"
     private.mkdir(exist_ok=True,parents=True,mode=0o700)
     pin = dict(service=service, limits={"Writer":len(jobs),"BenchAttrs":6*len(jobs)},
-               reused={u:r["method"] for u,r in reused.items()},policy=sha((HERE/"policy.py").read_bytes()),
+               reused={u:r["method"] for u,r in reused.items()},policy=sha((HERE/"format_exposure.py").read_bytes()),
                wires=sorted([u,a,sha(w)] for (u,a),w in jobs.items()),
                code=sha(Path(__file__).read_bytes()),protocol=sha((HERE/"PROTOCOL.md").read_bytes()))
     probe=RANK["PROBE"]
