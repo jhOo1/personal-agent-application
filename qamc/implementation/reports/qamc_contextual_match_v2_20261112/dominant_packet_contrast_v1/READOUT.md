@@ -1,0 +1,11 @@
+# Fixed-writer evidence narrowing passes its development pilot
+
+On the 58 exposed tasks with fixed writer requests, 32 had both a visible jointly top-C record and other visible records. The frozen sampling rule enrolled one task from each of 12 development source groups. With identical writer, task, plan, decoding and two fresh arms, narrowing increased Detailed from 53 to 63 of 75 and Figure 14 from 53 to 61. Six groups improved on both tracks and two regressed on both. Full-task matches changed from two to three and from four to four. The preregistered pilot threshold was met. Each distinct writer request received one draw. All 24 generations and 48 project Qwen grades succeeded, using 357,349 reported tokens.
+
+The 15 retained records were all author-C. The omitted records included all 29 visible A records, seven B records and two C records. On five tasks where only A was removed, both templates increased from 13 to 21 of 27. On the other seven tasks, Detailed rose from 40 to 42 of 48 and Figure 14 stayed at 40. These retrospective strata describe the changes. Their author labels are unavailable to the policy.
+
+On a retirement trip, narrowing preserved the family's wish to avoid crowded destinations. Both writers avoided three named tourist towns. The narrower packet omitted the separate family spending restriction and the original answer gave more explicit low-cost lodging and dining guidance. On the downtown restaurant task the narrower answer avoided music bars for noise, while the intact answer explicitly excluded sake bars and recommended alcohol-free choices. Neither text verifies that every venue complies with a venue-wide alcohol restriction. Both omitted C records had been rated C by the IPE reader and B by the MLE reader. A single generation per arm cannot identify the score attributable to each change.
+
+Retain this as a performance candidate. A second development allocation uses the remaining eligible tasks without altering the writer or rule. This pilot is conditional on a mixed packet, uses an exposed development cohort and project grades, and does not establish an improvement over frozen QAMC-P on the full benchmark.
+
+[Protocol](PROTOCOL.md) · [Scores](RESULT.json) · [Actual writer exposure](EXPOSURE.json) · [Retrospective strata](REMOVAL_EFFECT.json)

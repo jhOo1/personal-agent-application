@@ -31,6 +31,7 @@ The manuscript keeps the three benchmarks on separate scoring protocols. It repo
 
 | Evidence | Authoritative project report |
 |---|---|
+| Do two readers agreeing on a dominant preference justify switching writers or dropping the other evidence? | [151-task writer switch](../implementation/reports/qamc_contextual_match_v2_20261112/agreed_dominant_rp_replay_v1/READOUT.md) · [Fixed-writer evidence contrast](../implementation/reports/qamc_contextual_match_v2_20261112/dominant_packet_contrast_v1/READOUT.md) |
 | Completed first-draw check on 44 previously exposed tasks from separate sources | [Three-benchmark results, pairwise denominators and all-assigned bounds](../implementation/reports/qamc_contextual_match_v2_20261112/b2_authorized_phase44_v1/READOUT.md) · [Masked behavioral review](../implementation/reports/qamc_contextual_match_v2_20261112/b2_authorized_phase44_v1/BEHAVIOR.json) |
 | Does routing improve both answers when downstream processing is held fixed? | [Four-cell scores, equal-task effects, interactions, and actual route differences on 111 development pairs](../implementation/reports/qamc_contextual_match_v2_20261112/b2_same_task_factorial_v1/READOUT.md) |
 | Identical delivered text across different histories | [Completed query-only comparison](../implementation/reports/qamc_contextual_match_v2_20261112/b2_fixed_answer_siblings_v1/COMPLETION_READOUT.md) · [Earlier fixed-writer comparisons](../implementation/reports/qamc_contextual_match_v2_20261112/b2_fixed_answer_siblings_v1/README.md) |

@@ -53,10 +53,10 @@ for uid in sorted(original, key=lambda u: sha(["dominant-packet-v1",u])):
     if "expression" in uses:
         assert isinstance(uses["expression"],dict)
         uses["expression"] = {k:v for k,v in uses["expression"].items() if k in ids}
-    for key in ("grounding",):
-        if key in uses:
-            assert isinstance(uses[key],list)
-            uses[key] = [s for s in uses[key] if (s if isinstance(s,str) else s["memory_id"]) in ids]
+    if "grounding" in uses:
+        grounding = uses["grounding"]
+        assert isinstance(grounding,list)
+        uses["grounding"] = [s for s in grounding if (s if isinstance(s,str) else s["memory_id"]) in ids]
     narrowed = dict(packet, history=history, uses=uses)
     assert json.dumps(packet,ensure_ascii=False) == user["content"]
     jobs[uid,"KEEP"] = wire
