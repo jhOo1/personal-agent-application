@@ -169,6 +169,15 @@ def verify_submission(source_archive):
         row = fresh_summary["tracks"][track]["complete"]
         expected.append([f"{label} Match", f"{row['positions']} positions",
                          str(row["qamc"]), str(row["rp"]), "Reconstructed RP"])
+    adapter_folder = REPORTS / "rpe_memadapter_fresh_external_v1"
+    adapter = json.loads((adapter_folder / "SUMMARY.json").read_bytes())
+    adapter_counts = []
+    for track in ("DetailedJudge", "Figure14Judge"):
+        matches = adapter[track]["QAMC_vs_MEMADAPTER"]["both_tracks_common"]
+        assert matches["tasks"] == 35 and matches["positions"] == 177
+        assert matches["match"][0] == fresh_summary["tracks"][track]["complete"]["qamc"]
+        adapter_counts.append(f"{matches['match'][1]}/177")
+    assert f"MemAdapter method scores {' and '.join(adapter_counts)}" in tex
     for name, key in (("Strong Gate", "gate"), ("Selectivity", "selectivity")):
         expected.append(["Joint pass", f"{letters['common']} draws (27 letters)",
                          str(letters["candidate"]), str(letters[key]), name])
@@ -687,6 +696,11 @@ if __name__ == "__main__":
         output = subprocess.check_output([sys.executable, "-B", *command], cwd=fresh)
         assert json.loads(output) == json.loads((fresh / expected).read_bytes())
     print("Fresh RPEval full-pipeline results and role bounds reproduced on 35 groups.")
+    adapter = REPORTS / "rpe_memadapter_fresh_external_v1"
+    for script, expected in (("summarize.py", "SUMMARY.json"), ("severity.py", "SEVERITY_SUMMARY.json")):
+        output = subprocess.check_output([sys.executable, "-B", script], cwd=adapter)
+        assert json.loads(output) == json.loads((adapter / expected).read_bytes())
+    print("Released MemAdapter Match and Detailed severity reproduced on the 35 groups.")
     letters = REPORTS / "frozen_letter_external_comparison_v1"
     external = subprocess.check_output([sys.executable, "-B", "summarize.py"], cwd=letters)
     assert json.loads(external) == json.loads((letters / "SUMMARY.json").read_bytes())
