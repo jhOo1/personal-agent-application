@@ -154,7 +154,7 @@ def verify_submission(source_archive):
 
     def numeric_rows(table):
         clean = re.sub(r"\\addlinespace\[\d+pt\]", "", table)
-        clean = re.sub(r"\\textbf\{(\d+)\}", r"\1", clean)
+        clean = re.sub(r"\\textbf\{(\d+(?: / \d+)?)\}", r"\1", clean)
         return [[cell.strip() for cell in row.split("&")] for row in clean.split(r"\\") if "&" in row]
 
     expected = [[name, str(advice["detailed_" + key]), str(advice["figure14_" + key])]
@@ -163,21 +163,23 @@ def verify_submission(source_archive):
     if numeric_rows(table_rows(r"\label{tab:archived-advice}")) != expected:
         raise ValueError("Archived advice table differs from reconstructed outcomes")
 
-    expected = []
     fresh_summary = json.loads((REPORTS / "integrated_fresh_rpeval_v1/SUMMARY.json").read_bytes())
-    for label, track in (("Detailed", "DetailedJudge"), ("Figure~14", "Figure14Judge")):
-        row = fresh_summary["tracks"][track]["complete"]
-        expected.append([f"{label} Match", f"{row['positions']} positions",
-                         str(row["qamc"]), str(row["rp"]), "Reconstructed RP"])
     adapter_folder = REPORTS / "rpe_memadapter_fresh_external_v1"
     adapter = json.loads((adapter_folder / "SUMMARY.json").read_bytes())
+    tracks = []
     adapter_counts = []
     for track in ("DetailedJudge", "Figure14Judge"):
+        row = fresh_summary["tracks"][track]["complete"]
         matches = adapter[track]["QAMC_vs_MEMADAPTER"]["both_tracks_common"]
-        assert matches["tasks"] == 35 and matches["positions"] == 177
-        assert matches["match"][0] == fresh_summary["tracks"][track]["complete"]["qamc"]
-        adapter_counts.append(f"{matches['match'][1]}/177")
-    assert f"MemAdapter method scores {' and '.join(adapter_counts)}" in tex
+        assert matches["tasks"] == 35 and matches["positions"] == row["positions"] == 177
+        assert matches["match"][0] == row["qamc"]
+        tracks.append(row)
+        adapter_counts.append(str(matches["match"][1]))
+    candidate_scores = " / ".join(str(row["qamc"]) for row in tracks)
+    rp_scores = " / ".join(str(row["rp"]) for row in tracks)
+    expected = [["Detailed / Figure~14 Match", "177 positions", candidate_scores, rp_scores, "Reconstructed RP"],
+                ["Detailed / Figure~14 Match", "177 positions", candidate_scores,
+                 " / ".join(adapter_counts), "MemAdapter (later run)"]]
     for name, key in (("Strong Gate", "gate"), ("Selectivity", "selectivity")):
         expected.append(["Joint pass", f"{letters['common']} draws (27 letters)",
                          str(letters["candidate"]), str(letters[key]), name])
@@ -256,7 +258,7 @@ def verify_submission(source_archive):
                          count("candidate"), count("memgate"), "Adapted MemGate"])
     main_table = table_rows(r"\label{tab:frozenoverview}")
     headers = re.findall(r"\\multicolumn\{5\}\{@\{\}l\}\{\\textbf\{([^}]+)\}\}", main_table)
-    assert headers == ["RPEval, fresh inference (35 tasks)", "BenchPreS",
+    assert headers == ["RPEval, matched development tasks (35 sources)", "BenchPreS",
                        "PersistBench, archived inference"]
     if numeric_rows(main_table) != expected:
         raise ValueError("Main results table differs from reconstructed outcomes")

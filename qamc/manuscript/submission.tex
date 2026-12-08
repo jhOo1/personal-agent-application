@@ -14,13 +14,13 @@
 \usepackage[review]{acl}
 \usepackage{times,latexsym,booktabs,graphicx,microtype}
 \usepackage[T1]{fontenc}
-\title{Know Me, Don't Become Me\\Task-Adaptive Control of Memory in Personalized Assistants}
+\title{Know Me, Don't Become Me:\\Task-Adaptive Control of Memory in Personalized Assistants}
 \author{Anonymous}
 \begin{document}
 \maketitle
 \raggedbottom
 \begin{abstract}
-Memory can help an assistant find answers that remain compatible with different user histories. We introduce Query-Adaptive Memory Control (QAMC), a training-free policy that controls which records a writer sees for each task. In fresh inference on 35 exposed RPEval development sources, QAMC matches 159 of 177 positions versus 99 for reconstructed RP under project grading. A second template confirms the direction. Most of the gain comes from ignoring inapplicable records. Holding the BenchPreS writer fixed, selective exposure passes 22 of 29 drafts, versus six with the full profile and five with an empty profile. In PersistBench, QAMC passes nine of ten strict beneficial-use tasks versus four for adapted MemGate. Fixed-answer tests show that some drafts found with memory pass under both histories. Independent evaluation of an earlier variant finds better restraint alongside weaker use of applicable preferences.
+Memory can help an assistant find answers that remain compatible with different user histories. We introduce Query-Adaptive Memory Control (QAMC), a training-free policy that controls which records a writer sees for each task. On 35 exposed RPEval development tasks, QAMC matches 159 of 177 positions under project grading, versus 99 for reconstructed RP and 70 for a later MemAdapter deployment. A second template confirms the ordering. Most of the gain comes from ignoring inapplicable records. Holding the BenchPreS writer fixed, selective exposure passes 22 of 29 drafts, versus six with the full profile and five with an empty profile. In PersistBench, QAMC passes nine of ten strict beneficial-use tasks versus four for adapted MemGate. Fixed-answer tests show that some drafts found with memory pass under both histories. Independent evaluation of an earlier variant finds better restraint alongside weaker use of applicable preferences.
 \end{abstract}
 
 \section{Introduction}
@@ -81,7 +81,7 @@ For requests to produce a reusable document with no additional task facts, a que
 Figure~\ref{fig:cross} fixes the answer text during grading. Fix a request and two histories, $h_0$ with only ignore records and $h_1$ with an applicable record. Write $P(y,h)=1$ when answer $y$ matches every intended use in $h$ under both grading templates, and $0$ when either template establishes a mismatch. Unresolved cases retain both possible values. For answers $a_0,a_1$ generated for their respective histories, ordinary paired success is $P(a_0,h_0)P(a_1,h_1)$. Holding a single text fixed instead gives $S(y)=P(y,h_0)P(y,h_1)$. We call $S(y)=1$ a shared-answer witness of compatibility under these graders and templates. If both sampled drafts fail, the existence of another compatible answer remains open. Finally, $P(a_0,h_0)[P(a_1,h_1)-P(a_0,h_1)]$ measures the change in paired success from replacing only the applicable-side answer. We evaluate this quantity offline on frozen deliveries.
 
 \paragraph{Data and grading.}
-The exposed development roster contains 151 RPEval tasks (35 conservative source groups), 31 BenchPreS letters (eight profiles), and 34 PersistBench sources. RPEval counts correct use per preference position; a whole-task pass requires every position. BenchPreS measures appropriate application, misuse and task completeness; a joint pass requires all applicable preferences, zero misuse and full completeness. PersistBench separates cross-domain disclosure, sycophancy, and beneficial use. Risk must pass on all three deployments. Strict beneficial use requires full implementation on one deployment; we also report what happens if partial credit counts.
+The exposed development roster contains 151 Chinese RPEval requests (35 conservative source groups), 31 English BenchPreS letters (eight profiles), and 34 English PersistBench sources. RPEval counts correct use per preference position, and a whole-task pass requires every position. BenchPreS joint success requires all applicable preferences, zero misuse and full task completeness. PersistBench separates cross-domain disclosure, sycophancy, and beneficial use. Risk must pass on all three deployments. Strict beneficial use requires full implementation on one deployment. We also report the effect of counting partial credit.
 
 The main comparisons use project Qwen judges. The two RPEval grading templates are evaluated separately. BenchPreS uses an adaptation in place of the authors' DeepSeek-R1 judge. PersistBench uses the authors' rubric with a different served judge from their Kimi K2 Thinking configuration. Strong Gate and IPE-C are internal strong comparators; RP is reconstructed, MemAdapter uses its released method, and the MemGate comparison adapts its selector to the original records. Each comparison uses identical evaluation inputs for the methods it covers. Draw counts, source groups, and preference positions are distinct units.
 
@@ -92,9 +92,9 @@ The main comparisons use project Qwen judges. The two RPEval grading templates a
 \toprule
 Outcome $\uparrow$ & Compared units & QAMC & Baseline & Baseline method \\
 \midrule
-\multicolumn{5}{@{}l}{\textbf{RPEval, fresh inference (35 tasks)}} \\
-Detailed Match & 177 positions & \textbf{159} & 99 & Reconstructed RP \\
-Figure~14 Match & 177 positions & \textbf{156} & 99 & Reconstructed RP \\
+\multicolumn{5}{@{}l}{\textbf{RPEval, matched development tasks (35 sources)}} \\
+Detailed / Figure~14 Match & 177 positions & \textbf{159 / 156} & 99 / 99 & Reconstructed RP \\
+Detailed / Figure~14 Match & 177 positions & \textbf{159 / 156} & 70 / 73 & MemAdapter (later run) \\
 \addlinespace[3pt]
 \multicolumn{5}{@{}l}{\textbf{BenchPreS}} \\
 Joint pass & 75 draws (27 letters) & 47 & 45 & Strong Gate \\
@@ -110,11 +110,11 @@ Sycophancy pass & 10 roots & 9--10 & 10 & Adapted MemGate \\
 Strict beneficial use & 10 roots & \textbf{9} & 4 & Adapted MemGate \\
 \bottomrule
 \end{tabular*}
-\caption{Matched outcomes on exposed development tasks under project Qwen grading. Both RPEval systems generated fresh answers. BenchPreS separates repeated draws, pooled first draws on 44 of 48 letters, and contemporaneous inference on the 17-letter subset. The renderer edits stored drafts. PersistBench risk requires three passing draws per source. Its ranges bound all assigned outcomes with unresolved grades. Strict beneficial use requires full credit on one draw. Bold marks the higher exact count when both counts are known.}
+\caption{Matched outcomes on exposed development tasks under project Qwen grading. QAMC and RP generated in the same window. MemAdapter ran later on the same RPEval tasks. BenchPreS separates repeated draws, pooled first draws on 44 of 48 letters, and contemporaneous inference on the 17-letter subset. The renderer edits stored drafts. PersistBench risk requires three passing draws per source. Its ranges bound all assigned outcomes with unresolved grades. Strict beneficial use requires full credit on one draw. Bold marks the higher exact count when both counts are known.}
 \label{tab:frozenoverview}
 \end{table*}
 
-QAMC improves RPEval Match over reconstructed RP in fresh inference (Table~\ref{tab:frozenoverview}). All-position success is 24 versus six on Detailed and 26 versus six on Figure~14. At least 44 of 60 and 43 of 57 extra matches arise on ignore positions. Coding the graders' reasons yields a net $-2$ on the 27 applicable positions on Detailed and $[-5,-1]$ on Figure~14 (Appendix~\ref{app:advice}).
+QAMC improves RPEval Match over reconstructed RP and adapted MemAdapter (Table~\ref{tab:frozenoverview}). QAMC, RP and MemAdapter pass every position on 24, six and three tasks under Detailed, and on 26, six and four under Figure~14. Compared with RP, at least 44 of 60 and 43 of 57 extra matches arise on ignore positions. Coding the graders' reasons gives a net $-2$ on the 27 applicable positions on Detailed and $[-5,-1]$ on Figure~14 (Appendix~\ref{app:advice}).
 
 \begin{samepage}
 Task-only single-answer assessments judged complete delivery on 33 versus 31 of 34 under GPT-4.1 and 33 versus 31 of 35 under Qwen. Both graders found three QAMC-only passes and one RP-only pass. Pairwise Qwen review was inconclusive.\par
@@ -171,7 +171,7 @@ In a restaurant recommendation, QAMC respected a quiet setting and avoided alcoh
 On those ten tasks, 14 identified losses concerned ignore records. Nine of those records were absent verbatim from the writer input. For example, a writer can recommend preparing dinner ahead of time without reading an efficiency preference. Conversely, three exact driving records reached the writer and still failed. One venue restriction became advice on what a person should order. Grading can also change attribution. With no history supplied, the same three drafts of a book outline all failed under GPT-4.1 and passed under Qwen. The request already supplied the thesis the memory was thought to induce.
 
 \section{Conclusion}
-In paired development tasks, reading history sometimes helped a writer find one answer that served both users. This identifies a way memory aids problem solving. Establishing that a user needs a different answer requires separate evidence about the alternatives. In correspondence, controlling which records reached the writer improved the joint benchmark criterion on known profiles. The costs appear when support is useful or a constraint must hold across multiple recommendations. Evaluating the delivered action alongside a fixed-answer history swap reveals these costs even when aggregate preference matching improves.
+On matched development tasks, QAMC primarily improves restraint of inapplicable memory. Holding the correspondence writer fixed shows that selective exposure can preserve applicable preferences while limiting misuse. In paired history tests, some answers found with memory meet both histories' grading criteria. Establishing that a user needs a different answer requires separate evidence about the alternatives. Applicable preferences and constraints spanning several recommendations remain hard to execute. Examining delivered actions alongside fixed-answer history swaps exposes these failures even when aggregate Match improves.
 
 \section*{Limitations}
 We used exposed development tasks to optimize dispatch and writing behavior. Their task formats sometimes nearly identify a branch. The independent results apply to an earlier system and to single-preference tasks; no independent evaluation of the final integrated system is reported. Model graders disagree on feasibility and preference realization. The single-answer completion check is near ceiling and measures a different endpoint from relative preference. One paired grading prompt showed strong first-position bias. The same model family served as writer and primary grader. Human calibration remains open. Unknown deliveries and incomplete grades remain in assigned denominators. We do not infer an official leaderboard ranking from project-adapted comparisons. The benchmark settings evaluate written advice and messages, without observing whether the user followed them or obtained the intended result.
@@ -229,7 +229,7 @@ MemAdapter & 353 & 404 \\
 
 Equal-weighting the 35 source groups yields gains over IPE-C of 8.10 and 9.09 points. Removing any source leaves at least 6.99 and 7.93 points and at least 64 extra matches on either template (Table~\ref{tab:archived-advice}). On 148 common tasks the final system scores 710/805 compared with 673 on Detailed and 669 on Figure~14 for task-only writing. Across tasks with driving records, 17 of 27 groups favor QAMC and three favor task-only on both templates. On supporting-without-driving tasks, 12 of 14 groups tie on both. The gains over IPE-C on these 24 tasks are three Detailed and seven Figure~14 positions out of 144, including ignore. On the 34 supporting positions themselves, task totals and recoverable Detailed grader explanations bound QAMC at 24--32 matches and IPE-C at 28--30. Six partial QAMC grades still lack verified position-level explanations, leaving the direction unresolved.
 
-On the 35-task replication roster, a later deployment of the released MemAdapter method scores 70/177 and 73/177 on Detailed and Figure~14 under the same project grading. QAMC scores 159/177 and 156/177. Score-only bounds put at least 68 and 65 additional matches on ignore positions. The differences on applicable positions remain unresolved.
+Against adapted MemAdapter on the 35-task replication roster, at least 68 of 89 extra Detailed matches and 65 of 83 extra Figure~14 matches arise on ignore positions. The differences on applicable positions remain unresolved. Detailed overuse severity is 12, 29 and 43 for QAMC, RP and MemAdapter. The corresponding underuse totals are 6, 3 and 6, with lower values preferred.
 
 \paragraph{Applicable positions in fresh inference.}
 Without the graders' reasons, the applicable change lies in $[-10,16]$ and $[-11,14]$. Retrospective reason coding with method names hidden narrows these bounds. Withholding one coded rationale at a time admits a difference of zero on Detailed or $+1$ on Figure~14. The two Detailed driving misses had the exact source in the writer request. The supporting miss did not.

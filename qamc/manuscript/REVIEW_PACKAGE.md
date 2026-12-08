@@ -1,6 +1,6 @@
 # ACL 2027 review package
 
-Checked against the conference and ARR guidance on December 8, 2026. The final eligible ARR submission date for ACL 2027 long papers is January 4, 2027 at 23:59 AoE, or January 5 at 19:59 in Shanghai. The venue commitment date is March 15, 2027. Submission, designated-reviewer registration and venue commitment are separate. [ACL 2027 main call](https://2027.aclweb.org/calls/main/) · [ARR schedule](https://aclrollingreview.org/dates)
+The final eligible ARR deadline for ACL 2027 long papers is January 4, 2027 at 23:59 AoE, or January 5 at 19:59 in Shanghai. The ARR schedule lists January 6 for designated-contributor registration and March 15 for ACL venue commitment. The Responsible NLP checklist is a separate submission form due within 48 hours of the paper deadline. [ACL 2027 main call](https://2027.aclweb.org/calls/main/) · [ARR schedule](https://aclrollingreview.org/dates)
 
 ## Files
 
@@ -13,19 +13,41 @@ Checked against the conference and ARR guidance on December 8, 2026. The final e
 
 In a fresh directory, the anonymous source and evidence archives have no repository-owner handle, local username path or common credential strings in their member contents. The PDF author metadata is blank. The paper text should be understandable without opening the supplementary archives. Raw benchmark histories and prompts, original answers, free-text reviewer outputs and credentials stay in the restricted experiment archive. [Submission checklist](https://aclrollingreview.org/authorchecklist)
 
+The review PDF has eight A4 pages in total. The main text ends on page 5, followed by Limitations and Ethical Considerations on page 6. The editable archive rebuilds with the official ACL style, and the separate offline companion reconciles the main table and selected appendix counts with anonymous score files. ACL Pubcheck passed a local formatting copy with review line numbers suppressed and online bibliography checking disabled. The upload PDF retains the review rulers. [ACL Pubcheck](https://github.com/acl-org/aclpubcheck)
+
+## OpenReview fields
+
+### Title
+
+Know Me, Don't Become Me: Task-Adaptive Control of Memory in Personalized Assistants
+
+### Abstract
+
+Memory can help an assistant find answers that remain compatible with different user histories. We introduce Query-Adaptive Memory Control (QAMC), a training-free policy that controls which records a writer sees for each task. On 35 exposed RPEval development tasks, QAMC matches 159 of 177 positions under project grading, versus 99 for reconstructed RP and 70 for a later MemAdapter deployment. A second template confirms the ordering. Most of the gain comes from ignoring inapplicable records. Holding the BenchPreS writer fixed, selective exposure passes 22 of 29 drafts, versus six with the full profile and five with an empty profile. In PersistBench, QAMC passes nine of ten strict beneficial-use tasks versus four for adapted MemGate. Fixed-answer tests show that some drafts found with memory pass under both histories. Independent evaluation of an earlier variant finds better restraint alongside weaker use of applicable preferences.
+
+### Suggested area and keywords
+
+LLM Agents for NLP. Long-term memory, personalization, task-adaptive evidence selection, preference use. [ACL 2027 topics](https://2027.aclweb.org/calls/main/#submission-topics)
+
 ## Responsible NLP form draft
 
 Use the live form for the submitting cycle. This evidence map does not assume a completed author declaration. [ARR Responsible NLP guidance](https://aclrollingreview.org/responsibleNLPresearch/)
 
-| Topic | Evidence or answer to carry into the form |
+| Item | Evidence or answer to carry into the form |
 | --- | --- |
-| Limitations and risks | Sections 4–5, Limitations and Ethical Considerations. The proposal can prevent an inappropriate disclosure or accidentally omit a needed restriction. Different model graders and older versus final candidate versions remain separate. |
-| Artifact sources and reuse | Related Work and Setup reference RPEval, BenchPreS and PersistBench. The artifact note pins releases and records licensing status. The pinned PersistBench license remains unverified; the review package excludes its raw task and answer data. Distribution terms for the new package should be approved by the authors before submission. |
-| Data statistics and coverage | Section 4.1 and table denominators cover 151 RPEval, 31 BenchPreS and 34 PersistBench main development assignments, additional exposed controls and the separate 88-task single-preference assessment of the earlier policy. These cohorts are not combined into one evaluation population. |
-| Experiments and resources | Report the served model aliases, available upstream Judge identity, exact inference settings, matched draws and request and token costs. The API does not expose hardware consumption or a parameter count for every served configuration. Per-comparison usage is archived. The complete exploratory research budget has not been reconciled. |
-| Cleaning and privacy | No raw histories, full letters, private paths or model credentials in the review bundles. Anonymous exports contain counts and positions aggregated from known benchmark records. They are accompanied by a scope statement and are not deployment safety claims. |
-| Human participants | The work evaluates existing benchmark artifacts. Auxiliary scoring, masked reading and the recent retrospective role coding do not constitute human evaluation. Do not enter recruitment, payment, consent or ethics-review assertions for new participants without author verification. |
-| AI assistance | Hosted models generated and scored outputs and assisted with coding, research analysis and manuscript preparation. The authors should review the final manuscript, analysis and attribution before attesting to AI use in the form. |
+| A1 · Limitations | Limitations and §4.3 cover development tuning, the earlier-version independent result, judge disagreements, missingness and lack of deployment outcomes. |
+| A2 · Risks | Ethical Considerations discusses accidental disclosure and omission of dietary or accessibility restrictions. §4.3 explains where preference and task-performance scores can disagree. |
+| B1 · Attribution and versions | §2 cites the original datasets and external methods. [Artifact provenance](companion/ARTIFACTS.md) lists pinned source revisions and judge differences. |
+| B2 · Terms | The artifact note records the published RPEval and BenchPreS terms. An applicable PersistBench license was not verified. Its raw records and released answers are excluded. Authors must confirm terms for distributing their own materials. |
+| B3 · Intended use | The data and derived evidence support benchmark research. Ethical Considerations explains the limits of inferring deployment safety from this evaluation. |
+| B4 · Identifying and harmful content | Source histories and drafts can contain personal details. The study retained them in a restricted workspace and released only derived counts and selected execution code. No corpus-wide de-identification or offensive-content screen is claimed. |
+| B5–B6 · Coverage and statistics | §4.1 and the tables state each cohort and unit of analysis. The main development roster contains 151 Chinese RPEval requests, 31 English BenchPreS letters and 34 English PersistBench requests. The separate 88-task single-preference assessment covers an earlier version. |
+| C1 · Compute | Appendix B and the public run summaries give model aliases, reportable calls and tokens. Provider hardware, exact parameter counts for every served model and the full exploratory budget remain unavailable or unreconciled. |
+| C2 · Experimental setup | §3 and §4.1 describe the fixed input and chosen policies. The companion contains the exact branch and prompt logic, with development fitting and independent assessment distinguished. The repository retains the experimentally rejected branches and protocols. |
+| C3 · Descriptive statistics | §4 reports single versus repeated draws, paired denominators and missingness. The appendices and companion contain group sensitivity, matched contrasts and bounds. |
+| C4 · Implementation and settings | §3, §4.1, Appendix B and the companion identify the served generator, evaluator templates, generation budgets and differences from the upstream configurations. |
+| D · Participants | No human participants were recruited. The study reuses benchmark artifacts and model grades. Retrospective source inspection and role coding are described as analysis, without a claim of independent human adjudication. |
+| E1 · AI assistance | We used hosted language models to generate and assess responses. We also used generative AI for coding, research analysis and manuscript drafting and editing. The submitting authors should verify this disclosure and the final material before attesting. |
 
 ## Author decisions still required
 
