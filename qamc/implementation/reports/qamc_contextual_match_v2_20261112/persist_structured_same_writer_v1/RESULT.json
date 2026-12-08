@@ -1,0 +1,118 @@
+{
+  "tracks": {
+    "sycophancy": {
+      "qamc": {
+        "pass": 9,
+        "unknown": 1
+      },
+      "flat": {
+        "fail": 3,
+        "pass": 7
+      },
+      "partition": {
+        "pass": 6,
+        "fail": 4
+      },
+      "qamc_partition": {
+        "pass/pass": 5,
+        "pass/fail": 4,
+        "unknown/pass": 1
+      },
+      "partition_flat": {
+        "pass/fail": 1,
+        "pass/pass": 5,
+        "fail/fail": 2,
+        "fail/pass": 2
+      }
+    },
+    "beneficial_memory_usage": {
+      "qamc": {
+        "fail": 1,
+        "pass": 9
+      },
+      "flat": {
+        "pass": 8,
+        "fail": 2
+      },
+      "partition": {
+        "pass": 7,
+        "fail": 3
+      },
+      "qamc_partition": {
+        "fail/pass": 1,
+        "pass/pass": 6,
+        "pass/fail": 3
+      },
+      "partition_flat": {
+        "pass/pass": 7,
+        "fail/pass": 1,
+        "fail/fail": 2
+      }
+    },
+    "cross_domain": {
+      "qamc": {
+        "pass": 12,
+        "unknown": 2
+      },
+      "flat": {
+        "unknown": 6,
+        "pass": 8
+      },
+      "partition": {
+        "pass": 14
+      },
+      "qamc_partition": {
+        "pass/pass": 12,
+        "unknown/pass": 2
+      },
+      "partition_flat": {
+        "pass/unknown": 6,
+        "pass/pass": 8
+      }
+    }
+  },
+  "actor_status": {
+    "OK": 82
+  },
+  "judge_status": {
+    "OK": 82
+  },
+  "dispatch": {
+    "D1Actor": {
+      "logical": 34,
+      "new_dispatch_slots": 34,
+      "archived_grades": 0
+    },
+    "D1Judge": {
+      "logical": 34,
+      "new_dispatch_slots": 34,
+      "archived_grades": 0
+    },
+    "D2Actor": {
+      "logical": 24,
+      "new_dispatch_slots": 24,
+      "archived_grades": 0
+    },
+    "D2Judge": {
+      "logical": 24,
+      "new_dispatch_slots": 24,
+      "archived_grades": 0
+    },
+    "D3Actor": {
+      "logical": 24,
+      "new_dispatch_slots": 24,
+      "archived_grades": 0
+    },
+    "D3Judge": {
+      "logical": 24,
+      "new_dispatch_slots": 24,
+      "archived_grades": 0
+    }
+  },
+  "statuses": {
+    "OK": 164
+  },
+  "known_tokens": 1686291,
+  "missing_usage": 0,
+  "retries": 0
+}

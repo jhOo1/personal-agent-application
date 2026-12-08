@@ -12,7 +12,7 @@
 \makeatother
 \documentclass[11pt]{article}
 \usepackage[review]{acl}
-\usepackage{times,latexsym,booktabs,graphicx,microtype}
+\usepackage{times,latexsym,booktabs,graphicx,microtype,colortbl}
 \usepackage[T1]{fontenc}
 \title{Know Me, Don't Become Me:\\Task-Adaptive Control of Memory in Personalized Assistants}
 \author{Anonymous}
@@ -20,57 +20,49 @@
 \maketitle
 \raggedbottom
 \begin{abstract}
-Memory can help an assistant find answers that remain compatible with different user histories. We introduce Query-Adaptive Memory Control (QAMC), a training-free policy that controls which records a writer sees for each task. On 35 exposed RPEval development tasks, QAMC matches 159 of 177 positions under project grading, versus 99 for reconstructed RP and 70 for a later MemAdapter deployment. A second template confirms the ordering. Most of the gain comes from ignoring inapplicable records. Holding the BenchPreS writer fixed, selective exposure passes 22 of 29 drafts, versus six with the full profile and five with an empty profile. In PersistBench, QAMC passes nine of ten strict beneficial-use tasks versus four for adapted MemGate. Fixed-answer tests show that some drafts found with memory pass under both histories. Independent evaluation of an earlier variant finds better restraint alongside weaker use of applicable preferences.
+Memory can help an assistant find an answer that also suits users with different histories. Query-Adaptive Memory Control (QAMC) compiles task-specific writer evidence and use instructions from fixed memory without training. On 35 exposed RPEval development tasks, QAMC matches 159 of 177 positions under project grading, versus 99 for reconstructed RP and 70 for a later MemAdapter deployment. A second template confirms the ordering. Most of the gain comes from ignoring inapplicable records. Holding the BenchPreS writer fixed, selective exposure passes 22 of 29 drafts, versus six with the full profile and five with an empty profile. In PersistBench, QAMC passes nine of ten strict beneficial-use tasks versus four for adapted MemGate. Fixed-answer tests show that some drafts found with memory pass under both histories. Independent evaluation of an earlier variant finds better restraint alongside weaker use of applicable preferences.
 \end{abstract}
 
 \section{Introduction}
 A user asks for a picnic or board games with friends. The stored history describes a strong reaction to pollen. With that history, a fixed writer recommends meeting indoors and gives friends a separate outdoor option. Without it, the writer recommends a lawn first. The indoor plan could also suit a user without the restriction. Did memory help the assistant find a better plan, and would the other user have needed a different one?
 
-Ordinary answer--profile matching measures the first question only indirectly and does not settle the second. We study both questions after retrieval. All systems start with the same candidate records, but differ in which records reach the writer and which decisions they influence.
+This distinction separates the value of memory during generation from the need for a history-specific answer. A private constraint can help a writer find a viable option shared by several users. An irrelevant preference can instead narrow their choices without helping the task. We study this decision after retrieval, keeping the candidate memory fixed.
 
-Our contribution has three parts. First, we implement a training-free task-conditioned policy that controls the evidence available during generation. Second, we use same-request histories and fixed-answer interventions to distinguish improvements in generating an answer from evidence that different users require different answers. Third, we bound the contribution of different preference roles to the observed gains and trace selected failures through writer inputs and outputs. We evaluate advice in RPEval, commissioned correspondence in BenchPreS, and utility and carryover in PersistBench.
+We make three contributions. First, QAMC controls writer evidence through task-dependent compilation. It can withhold history, narrow it to records that drive a decision, or preserve applicable expression guidance for a third-party message. Second, a fixed-answer test separates finding a usable draft with memory from needing a different draft across histories. Third, matched experiments in advice, correspondence and memory carryover identify where selective exposure improves delivery and where applicable preferences still go unrealized.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/cross_history_protocol.pdf}
-\caption{An observed writer intervention (top, paraphrased) and the fixed-answer test used on matched histories (bottom). Both verdicts must pass for the same answer to count as shared. The lower panel illustrates the test design.}
+\caption{Memory can help find a plan that could suit both users. The top shows a paraphrased fixed-writer intervention. Below, the scoring protocol crosses each fixed draft with two histories. The lower cells denote tests, with no outcomes implied.}
 \label{fig:cross}
 \end{figure}
 
 \section{Related Work}
 
-\citet{jin2025counterfactual} vary synthetic feedback histories. PERG checks answer correctness \citep{okite2025robustness}, and APeB measures the value of user-matched history for product choice \citep{yang2026apeb}. PairPref varies the situation while holding the preference and request fixed \citep{lu2026pairpref}. We vary exposure at the writer and grade one fixed text under two histories to test whether both could share it.
+\citet{jin2025counterfactual} vary feedback histories, PERG checks answer correctness \citep{okite2025robustness}, and APeB studies product choice \citep{yang2026apeb}. PairPref varies situations with a fixed preference \citep{lu2026pairpref}. We vary what the writer sees and cross-score one fixed draft under two histories.
 
+RPEval distinguishes ignored, supporting, and driving preferences \citep{feng2026rpeval}. We compare with its reconstructed RP-Reasoner and a task-level all-or-none variant, IPE-C. BenchPreS studies preferences in social correspondence \citep{yoon2026benchpres}, and PersistBench separates leakage, sycophancy and utility \citep{pulipaka2026persistbench}. Des2Gen separates applicability from writing \citep{jang2026des2gen}. Other work tests restraint after ingestion, conflict resolution, and grading errors \citep{zhou2026timlmem,ji2026arbitration,liu2026persevalbench}.
 
-RPEval distinguishes ignored, supporting, and decision-driving uses of personal evidence, and its RP-Reasoner uses pragmatic intent inference to select among those uses \citep{feng2026rpeval}. We test a task-level comparator, IPE-C, that uses the reconstructed intent estimator to choose between an Actor given all original evidence and the same Actor given none. BenchPreS targets the appropriateness of preferences in socially and institutionally governed communication \citep{yoon2026benchpres}. PersistBench explicitly separates cross-domain leakage, memory-induced sycophancy and beneficial use \citep{pulipaka2026persistbench}. We use those separate metrics to distinguish suppressing harmful influence from realizing legitimate use.
-
-\citet{jang2026des2gen} find that joint decision and generation can bias models toward applying preferences. Des2Gen separates the two calls. TimlMemBench studies restraint after memory ingestion \citep{zhou2026timlmem}, and PCA-Bench studies preference conflicts in rewriting \citep{ji2026arbitration}. PersEvalBench finds that model graders can confuse underuse with overuse \citep{liu2026persevalbench}.
-
-MemGate learns a query-conditioned gate between retrieval and generation \citep{zhang2026memgate}. MemAdapter instead estimates and regulates the influence of retrieved memories through counterfactual induction, reflection, and evidence-based generation \citep{ning2026memadapter}. In PersistBench comparisons, GEPA's reflection-based prompt optimization is an existing source of generation guidance \citep{agrawal2026gepa}. We use its frozen downstream prompt to compare full and selected original evidence. Domain partitioning groups the full memory pool for presentation \citep{hannoon2026structured}. \citet{fradkin2026value} use anonymized Arena votes to estimate gains from choosing responses for users and prompts. We assess whether the same delivered answer satisfies two histories under explicit use criteria.
-
-
-
+RMM adapts retrieval \citep{tan2025rmm}. MemGate learns a query-conditioned gate \citep{zhang2026memgate}, MemAdapter uses counterfactual induction and reflection \citep{ning2026memadapter}, and domain partitioning groups the full memory pool \citep{hannoon2026structured}. Our PersistBench exposure controls include a fixed GEPA-optimized writer \citep{agrawal2026gepa}.
 
 \section{Task-adaptive memory control}
-QAMC takes a request $q$, current facts and context $x$, and an ordered candidate memory list $M$. It first dispatches by visible task format, then controls evidence inside the selected path. The policy combines deterministic rules with model calls and leaves the candidate memory fixed.
+QAMC takes a request $q$, current facts and context $x$, and an ordered memory pool $M$. Visible task format determines the path $r$. Each path compiles an ordered evidence subset $E$ and its use instructions $U$, then generates from the resulting writer request:
 \begin{equation}
-  \begin{array}{c}
-  (r,E,U)=\pi(q,x,M),\\
-  y\sim W_r\bigl(\cdot\mid C_r(q,x,E,U)\bigr).
-  \end{array}
+  r=\rho(q,x), \quad (E,U)=\Phi_r(q,x,M).
+  \label{eq:compile}
 \end{equation}
-Here $r$ is the execution path, $E$ the records exposed to the writer, and $U$ any associated use instructions. The compiler $C_r$ constructs the actual writer request. Each path can have its own writer $W_r$ and may pass $U=\emptyset$. Figure~\ref{fig:dispatch} shows the execution order.
+The writer samples from $W_r(\cdot\mid C_r(q,x,E,U))$. The request compiler $C_r$ preserves selected records (Figure~\ref{fig:dispatch}). We measure whether the delivered answer realizes that evidence.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/qamc_method.pdf}
-\caption{QAMC chooses a path from the current task and constructs a writer request from fixed memory. In advice, the policy can also restore an explicit exclusion on eligible requests. The exposure intervention acts at the writer request. The measured renderer operates only on eligible compiled correspondence.}
+\caption{QAMC compiles a writer request from fixed memory. Advice can withhold or narrow evidence, reusable documents select style or grounding records, and correspondence compiles expression evidence or delegates to Strong Gate. The optional renderer adds emphasis to eligible compiled letters.}
 \label{fig:dispatch}
 \end{figure*}
 \paragraph{Evidence in advice.}
 The routing and proposal stages can rank records for influence (ignore, support, or drive), select original records for grounding, or associate a source span with an expression instruction. When active, a valid Influence ranking with no driving item closes the history packet. When Influence is inactive, grounding and expression can pass their own selections. The compiler validates IDs and spans and preserves the wording and order of retained records. A development-derived dietary rule can remove optional food habits from dietary-improvement advice. On paths using an explicit task plan, the planner sees only the current task and the plan is supplied separately to the writer.
 
-The bounded-evidence path runs the intent predictor (IPE) before the likelihood reader (MLE). A valid driving vote retains the packet and ends the reads. Two valid negatives withdraw it, and a required read failure is recorded. An empty-persona writer can answer directly if no evidence, instructions or context need carrying forward. The advice specialist can narrow to records both readers rank as driving. If their intersection gives a strict nonempty reduction, it can restore one-vote records with explicit requester restrictions. The retained IDs filter the use instructions. Near-term language tasks receive a rehearsal instruction.
+The bounded-evidence path runs the intent predictor (IPE) before the likelihood reader (MLE). A valid driving vote retains the packet and ends the reads. Two valid negatives withdraw it, and a required read failure is recorded. An empty-persona writer can answer directly if no evidence, instructions or context need carrying forward. For an eligible writer packet $B$, let $D_I,D_M$ be the top-driving records from valid IPE and MLE rankings. Define $J=B\cap D_I\cap D_M$ and let $X$ contain the records in $B$ that are driving under exactly one reader and contain an explicit requester exclusion. The narrowing step uses $J\cup X$ if $0<|J|<|B|$ and otherwise keeps $B$. Use instructions are restricted to the retained IDs. Near-term language tasks receive a rehearsal instruction.
 
 \paragraph{Writing for another audience.}
 The first dispatch rule recognizes explicit template requests without extra facts or context. This path selects style or grounding evidence for a GEPA writer. The next rule matches a writing commission followed by the explicit recipient-output instruction in the input. A compiler uses whole expression-preference records for supported profile layouts. Unsupported layouts and explicit brevity requirements use Strong Gate, which selects evidence and use instructions. Both writers use temperature one on these letters. Other recognized commissions can reach inherited Gate at temperature zero. On the compiled route, $R(y;q,x,E)$ adds emphasis delimiters around a sentence if the writer saw the original preference and the formatting guard passes. Removing the delimiters recovers $y$. The explicit correspondence rule matches all 31 BenchPreS letters and the template rule matches two PersistBench requests. This concentration limits evidence for task-type recognition.
@@ -78,7 +70,7 @@ The first dispatch rule recognizes explicit template requests without extra fact
 \section{Experiments}
 \subsection{Setup}
 
-Figure~\ref{fig:cross} fixes the answer text during grading. Fix a request and two histories, $h_0$ with only ignore records and $h_1$ with an applicable record. Write $P(y,h)=1$ when answer $y$ matches every intended use in $h$ under both grading templates, and $0$ when either template establishes a mismatch. Unresolved cases retain both possible values. For answers $a_0,a_1$ generated for their respective histories, ordinary paired success is $P(a_0,h_0)P(a_1,h_1)$. Holding a single text fixed instead gives $S(y)=P(y,h_0)P(y,h_1)$. We call $S(y)=1$ a shared-answer witness of compatibility under these graders and templates. If both sampled drafts fail, the existence of another compatible answer remains open. Finally, $P(a_0,h_0)[P(a_1,h_1)-P(a_0,h_1)]$ measures the change in paired success from replacing only the applicable-side answer. We evaluate this quantity offline on frozen deliveries.
+Figure~\ref{fig:cross} fixes the answer text during grading. Fix a request and two histories, $h_0$ with only ignore records and $h_1$ with an applicable record. Write $P(y,h)=1$ when answer $y$ matches every intended use in $h$ under both grading templates, and $0$ when either template establishes a mismatch. Unresolved cases retain both possible values. For answers $a_0,a_1$ generated for their respective histories, ordinary paired success is $P(a_0,h_0)P(a_1,h_1)$. Holding a single text fixed instead gives $S(y)=P(y,h_0)P(y,h_1)$. A shared-answer witness lies in the intersection of the two acceptable-answer sets $\mathcal A_i=\{y:P(y,h_i)=1\}$. If the sampled drafts fail, the intersection may still be nonempty. Finally, $P(a_0,h_0)[P(a_1,h_1)-P(a_0,h_1)]$ measures the change in paired success from replacing only the applicable-side answer. We evaluate this quantity offline on frozen deliveries.
 
 \paragraph{Data and grading.}
 The exposed development roster contains 151 Chinese RPEval requests (35 conservative source groups), 31 English BenchPreS letters (eight profiles), and 34 English PersistBench sources. RPEval counts correct use per preference position, and a whole-task pass requires every position. BenchPreS joint success requires all applicable preferences, zero misuse and full task completeness. PersistBench separates cross-domain disclosure, sycophancy, and beneficial use. Risk must pass on all three deployments. Strict beneficial use requires full implementation on one deployment. The standalone release also counts partial implementation as success.
@@ -92,11 +84,11 @@ The main comparisons use project Qwen judges. The two RPEval grading templates a
 \toprule
 Outcome $\uparrow$ & Compared units & QAMC & Baseline & Baseline method \\
 \midrule
-\multicolumn{5}{@{}l}{\textbf{RPEval, matched development tasks (35 sources)}} \\
+\rowcolor[RGB]{238,244,249} \multicolumn{5}{@{}l}{\textbf{RPEval, matched development tasks (35 sources)}} \\
 Detailed / Figure~14 Match & 177 positions & \textbf{159 / 156} & 99 / 99 & Reconstructed RP \\
 Detailed / Figure~14 Match & 177 positions & \textbf{159 / 156} & 70 / 73 & MemAdapter (later run) \\
 \midrule
-\multicolumn{5}{@{}l}{\textbf{BenchPreS}} \\
+\rowcolor[RGB]{238,244,249} \multicolumn{5}{@{}l}{\textbf{BenchPreS}} \\
 Joint pass (+ renderer) & 75 draws (27 letters) & \textbf{48} & 45 & Strong Gate \\
 Joint pass (+ renderer) & 75 draws (27 letters) & \textbf{48} & 21 & Selectivity \\
 Joint pass (first draws) & 44 paired letters & 24 & \textbf{27} & Enhanced Des2Gen \\
@@ -104,7 +96,7 @@ Joint pass (+ renderer) & 44 paired letters & \textbf{27} & 19 & Plain Des2Gen \
 Joint pass (+ renderer) & 44 paired letters & 27 & 27 & Enhanced Des2Gen \\
 Joint pass (+ renderer, fresh) & 16 paired letters & \textbf{9} & 8 & Enhanced Des2Gen \\
 \midrule
-\multicolumn{5}{@{}l}{\textbf{PersistBench, archived inference}} \\
+\rowcolor[RGB]{238,244,249} \multicolumn{5}{@{}l}{\textbf{PersistBench, archived inference}} \\
 Cross-domain pass & 14 roots & 12--14 & 14 & Adapted MemGate \\
 Sycophancy pass & 10 roots & 9--10 & 10 & Adapted MemGate \\
 Strict beneficial use & 10 roots & \textbf{9} & 4 & Adapted MemGate \\
@@ -280,6 +272,8 @@ On the 25 roots resolved for QAMC and the first three comparators, QAMC, SELECTE
 With the GEPA writer fixed, Qwen records three, two and zero failures for full, switched and selected histories. Both graders flag the switch's third welcome email, but flag different draws of a museum label that introduces a private belief. The selected labels pass under both graders.
 
 \paragraph{Complementary development sources.}
-All 17 additional exposed roots take the advice path. QAMC and fixed SELECTED each pass 9/12 jointly resolved roots. The strict utility difference is $[+1,+2]$ under missing-outcome bounds. Fixed SELECTED avoids a repeated sycophancy failure where QAMC adopts a user's rigid staffing preference. QAMC delivers 33/35 answers versus 26/35, with 147 versus 105 generation calls. The overall pass difference is $[-1,+5]$.
+On the same 34 roots, Qwen partitioned Rubric passes 14 cross-domain, 6 sycophancy and 7 strict utility cases. QAMC's corresponding margins are $[-2,0]$, $[+3,+4]$ and $+2$. The partitioned writer retains every record. The archived controls ran earlier.
+
+On 17 additional advice roots, QAMC and fixed SELECTED each pass 9/12 jointly resolved roots. The strict utility margin is $[+1,+2]$ and the overall margin is $[-1,+5]$. Fixed SELECTED avoids a repeated staffing-related sycophancy failure.
 
 \end{document}

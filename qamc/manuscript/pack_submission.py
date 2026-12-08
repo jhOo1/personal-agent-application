@@ -18,7 +18,16 @@ files = {
     "submission.tex": tex,
     "references.bib": (root / "references.bib").read_bytes(),
     "submission.bbl": (build / "submission.bbl").read_bytes(),
-    "BUILD.txt": b"Compile submission.tex with latexmk -pdf using the official ACL style, acl_natbib.bst, and Helvetica fonts. The figures directory includes vector PDFs used by LaTeX and the editable SVG masters. The included submission.bbl comes from the checked PDF build.\n",
+    "BUILD.txt": b"""Rebuild with a current TeX Live installation and Helvetica-compatible fonts.
+Fetch acl.sty and acl_natbib.bst from the official upstream revision:
+https://github.com/acl-org/acl-style-files/tree/d5adc823ff0f80f98c80405ca0ab66c68e684409
+Expected SHA-256:
+19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de  acl.sty
+6fbb306202290f4b68e74ac1460a8b27398500cb6dfeb4492e74c457eae7cd1e  acl_natbib.bst
+Place both files next to submission.tex and run: latexmk -pdf submission.tex
+The figure directory contains the vector PDFs and their editable SVG masters.
+The included submission.bbl comes from the checked build.
+""",
 }
 for stem in ("cross_history_protocol", "qamc_method"):
     figure = f"figures/{stem}"

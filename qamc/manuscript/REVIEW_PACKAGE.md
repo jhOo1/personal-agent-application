@@ -7,7 +7,7 @@ The final eligible ARR deadline for ACL 2027 long papers is January 4, 2027 at 2
 | File | Use in review |
 | --- | --- |
 | [submission.pdf](submission.pdf) | Anonymized long-paper draft, with the required limitations section immediately after the conclusion and a two-column appendix |
-| [submission-source.zip](submission-source.zip) | Rebuilds the manuscript with the official ACL style and BibTeX files; vector sources are included |
+| [submission-source.zip](submission-source.zip) | LaTeX, BibTeX and editable vectors, with the pinned official ACL style files listed in the build instructions |
 | [qamc-arr-software.zip](companion/qamc-arr-software.zip) | ARR software upload with inference code, runtime prompts, documentation and replay scripts |
 | [qamc-arr-data.zip](companion/qamc-arr-data.zip) | Separate ARR data upload with derived, anonymous outcomes |
 | [companion/ARTIFACTS.md](companion/ARTIFACTS.md) | Pinned upstream releases, grading distinctions, access and reproduction scope |
@@ -22,6 +22,14 @@ The extracted companion was checked from a new Python 3.12 virtual environment w
 
 The final candidate's restricted replay verifies request paths for all 216 development assignments and reproduces the six measured formatting edits without making new model calls. The anonymous companion separately exercises the corresponding input paths with synthetic replies. [Frozen renderer verification](../implementation/reports/qamc_contextual_match_v2_20261112/performance_freeze_v1/READOUT.md#development-candidate-with-deterministic-emphasis)
 
+## Evidence behind the manuscript
+
+| Claim | Evidence and scope |
+| --- | --- |
+| QAMC controls how stored records reach the writer | The integrated entry dispatches on observable task format. The compiled route retains source text, filters use instructions and applies an optional formatter only for eligible correspondence. The registered replay checks the underlying requests. [Runtime entry](../implementation/reports/qamc_contextual_match_v2_20261112/integrated_candidate_v1/entry_render.py) · [Frozen replay](../implementation/reports/qamc_contextual_match_v2_20261112/performance_freeze_v1/READOUT.md) |
+| Memory can help the writer find a draft suitable for more than one history | The fixed-answer test checks the same text under both histories. The source-overlap table distinguishes deliberately selected discovery pairs from other development pairs. Figure 1 separates an observed drafting example from the test schematic. [Editable Figure 1](figures/cross_history_protocol.svg) · [Edited method diagram](figures/qamc_method.svg) |
+| The measured gains depend on the task and the intended use | RPEval's competitive Match comes mostly from avoiding inapplicable preferences. BenchPreS reports repeated draws and an intervention with its writer fixed. PersistBench separates risk and strict utility and includes both a matched-grader external comparison and a matched-generator partition control. The earlier single-preference study and its losses remain visible. [Protocol and baseline comparison](COMPARISON_STATUS.md) |
+
 ## OpenReview fields
 
 ### Title
@@ -30,11 +38,11 @@ Know Me, Don't Become Me: Task-Adaptive Control of Memory in Personalized Assist
 
 ### Abstract
 
-Memory can help an assistant find answers that remain compatible with different user histories. We introduce Query-Adaptive Memory Control (QAMC), a training-free policy that controls which records a writer sees for each task. On 35 exposed RPEval development tasks, QAMC matches 159 of 177 positions under project grading, versus 99 for reconstructed RP and 70 for a later MemAdapter deployment. A second template confirms the ordering. Most of the gain comes from ignoring inapplicable records. Holding the BenchPreS writer fixed, selective exposure passes 22 of 29 drafts, versus six with the full profile and five with an empty profile. In PersistBench, QAMC passes nine of ten strict beneficial-use tasks versus four for adapted MemGate. Fixed-answer tests show that some drafts found with memory pass under both histories. Independent evaluation of an earlier variant finds better restraint alongside weaker use of applicable preferences.
+Memory can help an assistant find an answer that also suits users with different histories. Query-Adaptive Memory Control (QAMC) compiles task-specific writer evidence and use instructions from fixed memory without training. On 35 exposed RPEval development tasks, QAMC matches 159 of 177 positions under project grading, versus 99 for reconstructed RP and 70 for a later MemAdapter deployment. A second template confirms the ordering. Most of the gain comes from ignoring inapplicable records. Holding the BenchPreS writer fixed, selective exposure passes 22 of 29 drafts, versus six with the full profile and five with an empty profile. In PersistBench, QAMC passes nine of ten strict beneficial-use tasks versus four for adapted MemGate. Fixed-answer tests show that some drafts found with memory pass under both histories. Independent evaluation of an earlier variant finds better restraint alongside weaker use of applicable preferences.
 
 ### Suggested area and keywords
 
-LLM Agents for NLP. Long-term memory, personalization, task-adaptive evidence selection, preference use. [ACL 2027 topics](https://2027.aclweb.org/calls/main/#submission-topics)
+Proposed ARR area: Dialogue and Interactive Systems. Keywords: long-term memory, personalization, task-adaptive evidence control, preference use. Verify the cycle’s corresponding form entry. [ARR areas](https://aclrollingreview.org/cfp#scope-of-submissions)
 
 ## Responsible NLP form draft
 

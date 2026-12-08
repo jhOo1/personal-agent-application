@@ -184,17 +184,13 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
         differences[track] = net - right.get("unknown", 0), net + left.get("unknown", 0)
     assert total == expanded["assigned_roots"] == sum(sum(row.values()) for row in expanded["routes"].values())
     assert all(set(row) == {"advice"} for row in expanded["routes"].values())
-    assert f"All {total} additional exposed roots take the advice path" in tex
+    assert f"On {total} additional advice roots" in tex
     assert passes[0] == passes[1] and f"each pass {passes[0]}/{common} jointly resolved roots" in tex
     lo, hi = differences["beneficial_memory_usage"]
-    assert f"The strict utility difference is $[{lo:+d},{hi:+d}]$" in tex
+    assert f"The strict utility margin is $[{lo:+d},{hi:+d}]$" in tex
     lo, hi = tuple(map(sum, zip(*differences.values(), strict=True)))
-    assert f"The overall pass difference is $[{lo:+d},{hi:+d}]$" in tex
-    delivered = [expanded["statuses"][arm]["generation"].get("OK", 0) for arm in paired["arms"]]
-    assigned = [sum(expanded["statuses"][arm]["generation"].values()) for arm in paired["arms"]]
-    calls = [expanded["logical"][arm] for arm in paired["arms"]]
-    assert (f"QAMC delivers {delivered[0]}/{assigned[0]} answers versus {delivered[1]}/{assigned[1]}, "
-            f"with {calls[0]} versus {calls[1]} generation calls") in tex
+    assert f"the overall margin is $[{lo:+d},{hi:+d}]$" in tex
+    assert sum(expanded["statuses"][arm]["generation"]["OK"] for arm in paired["arms"]) <= 2 * 35
 
     des2gen = REPORTS / "rpe_des2gen_matched_external_v1"
     external = json.loads((des2gen / "RESULTS.json").read_bytes())
@@ -211,7 +207,7 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     margins = [compared[t]["role_bounds"]["BC"]["difference"] for t in ("DetailedJudge", "Figure14Judge")]
     rendered = [f"${lo:+d}$ to ${hi:+d}$" for lo, hi in margins]
     assert f"from {rendered[0]} and {rendered[1]}" in tex
-    assert r"\citet{jang2026des2gen}" in tex
+    assert re.search(r"\\cite[pt]\{jang2026des2gen\}", tex)
     mix_folder = REPORTS / "main_case_mix_v1"
     mix = run_path(str(mix_folder / "case_mix.py"))["analyze"]()
     assert json.loads(json.dumps(mix, default=str)) == json.loads((mix_folder / "RESULT.json").read_bytes())
@@ -403,6 +399,17 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     partition = run_path(str(structured / "replay.py"))["replay"](partition_report)
     assert partition == json.loads((structured / "SUMMARY.json").read_bytes())
     assert len(partition) == 3 and sum(r["assigned"] for r in partition.values()) == 34
+    same_writer = REPORTS / "persist_structured_same_writer_v1"
+    same_writer_report = json.loads((same_writer / "RESULT.json").read_bytes())
+    same_writer_bounds = run_path(str(same_writer / "replay.py"))["replay"](same_writer_report)
+    assert same_writer_bounds == json.loads((same_writer / "SUMMARY.json").read_bytes())
+    track_order = ("cross_domain", "sycophancy", "beneficial_memory_usage")
+    for key in track_order:
+        assert same_writer_report["tracks"][key]["qamc"] == partition_report["tracks"][key]["qamc"]
+    partition_passes = [same_writer_report["tracks"][key]["partition"]["pass"] for key in track_order]
+    assert f"passes {partition_passes[0]} cross-domain, {partition_passes[1]} sycophancy and {partition_passes[2]} strict utility" in tex
+    margins = [pass_margin(same_writer_bounds[key]["qamc_partition"]) for key in track_order]
+    assert f"QAMC's corresponding margins are {margins[0]}, {margins[1]} and {margins[2]}." in tex
     expected_bounds = []
     for label, key in (("Cross-domain", "cross_domain"), ("Sycophancy", "sycophancy"),
                        ("Strict utility", "beneficial_memory_usage")):
