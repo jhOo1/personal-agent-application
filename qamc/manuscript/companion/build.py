@@ -91,6 +91,7 @@ FILES = {
 
 def build(destination):
     members = {"README.md": (HERE / "README.md").read_bytes(),
+               "ARTIFACTS.md": (HERE / "ARTIFACTS.md").read_bytes(),
                "verify.py": (HERE / "verify.py").read_bytes(),
                "exercise_integrated.py": (HERE / "exercise_integrated.py").read_bytes(),
                "exercise_dispatch.py": (HERE / "exercise_dispatch.py").read_bytes(),

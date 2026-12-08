@@ -1,0 +1,17 @@
+# Artifact provenance and reproduction scope
+
+The three upstream benchmark releases provide the tasks, candidate records and intended evaluation. The study uses those artifacts to evaluate a fixed-memory, training-free assistant. The archive contains derived numerical judgments, selected prompt and dispatch code, and validation scripts.
+
+| Benchmark | Upstream revision | Terms documented by the release | Scoring used here |
+| --- | --- | --- | --- |
+| RPEval | [Git commit 0f8bce80](https://github.com/XueyangFeng/RPEval/tree/0f8bce80a03e6b86426485264b14ae7de49cc8f9) | [MIT for code and CC BY-NC 4.0 for data](https://github.com/XueyangFeng/RPEval/blob/0f8bce80a03e6b86426485264b14ae7de49cc8f9/LICENSE) | Project Qwen Detailed and Figure 14 tracks. RP is a reconstruction. |
+| BenchPreS | [Hugging Face revision 301031ab](https://huggingface.co/datasets/sangyon/BenchPreS/tree/301031ab04f13bb45559389fddccff79e85ea27a) | [CC BY-NC 4.0 dataset card](https://huggingface.co/datasets/sangyon/BenchPreS/blob/301031ab04f13bb45559389fddccff79e85ea27a/README.md) | Project Qwen adaptation of attribute and completeness grading. The release uses DeepSeek-R1. |
+| PersistBench | [Git commit d2ded18b](https://github.com/ivaxi0s/PersistBench/tree/d2ded18be6d15ebb14008d081a44bd03c20670e4) | License unverified at this revision. Raw tasks and released answer files are excluded from this package. | Project Qwen or GPT-4.1 with the author rubric, as labeled in each comparison. The released judging procedure uses Kimi K2 Thinking. |
+
+## What the archive supports
+
+- **Verify the reported arithmetic.** Run `python3.12 -B verify.py` from the extracted archive. The checksum manifest and anonymous grades support replay of denominators, paired outcomes and missingness bounds. Add `--submission-source /path/to/submission-source.zip` to check selected manuscript counts.
+- **Exercise the request construction.** Run `python3.12 -B verify.py --runtime` after installing the runtime dependencies described in the companion README. The synthetic transport exercises the dispatch logic without reading benchmark inputs or contacting a model. See the README for the separate end-to-end dispatch and RP exercises.
+- **Regenerate or regrade actual deliveries.** This requires the restricted task manifests, original inputs, exact request and reply logs for replay, and matching model access for fresh requests. The primary generator was `qwen3.8-flash`. Reproducing an author-protocol comparison also requires the corresponding released scoring configuration and a verified judge service. The archived project judgments cannot establish that ranking.
+
+The 216-task roster contains exposed development assignments. The 88-task independent assessment used an earlier system on single-preference tasks. Its public export is a frequency table of anonymous paired outcomes grouped for the registered analysis, with no mapping back to tasks or users. The archive excludes raw personal histories, letters, sealed prompts, credentials, and original free-text judge replies. The study's masked answer assessments use models. The results do not include human rating or calibration.

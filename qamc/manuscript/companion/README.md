@@ -1,11 +1,13 @@
 # QAMC paper companion
 
+See [artifact provenance and reproduction scope](ARTIFACTS.md) for upstream versions, licenses and scoring protocols.
+
 The four-way letter comparison includes anonymous grades for full profile, nickname withdrawal, selective withdrawal and no profile. The request and factual dossier stay visible in all four conditions.
 
 The default verifier reconstructs the final frozen development results from anonymous outcome counts. It checks all five systems on 818 advice positions, the 75 jointly graded letter draws out of 93, and all 34 persistence roots including unresolved grades. It also recomputes the strong query-only comparison and source-group resampling on 805 positions. These offline checks require no API credentials. The included counts support arithmetic replay; regenerating original answers or reassessing them requires the private inputs and model services.
 
 
-For the seven-page anonymous manuscript, the Results table and its two follow-up checks can be verified with the single command below. On 24 tasks with supporting preferences and no driving preference, the recovered grader explanations narrow QAMC to 24–32 and IPE-C to 28–30 supporting matches out of 34. Separately, the fixed-writer check partitions 86 history pairs by overlap with the original discovery sources. On the 44 pairs from 16 other development sources, it recovers one KEEP-only shared pass, 42 ties and one unresolved result. These pairs come from the development roster. The 44-task phase evaluation described later is a different dataset. Historical figure and page references below refer to the longer evidence edition unless explicitly identified as the anonymous manuscript.
+For the anonymous manuscript, the main results and two follow-up checks can be verified with the single command below. On 24 tasks with supporting preferences and no driving preference, the recovered grader explanations narrow QAMC to 24–32 and IPE-C to 28–30 supporting matches out of 34. Separately, the fixed-writer check partitions 86 history pairs by overlap with the original discovery sources. On the 44 pairs from 16 other development sources, it recovers one KEEP-only shared pass, 42 ties and one unresolved result. These pairs come from the development roster. The 44-task phase evaluation described later is a different dataset. Historical figure and page references below refer to the longer evidence edition unless explicitly identified as the anonymous manuscript.
 
 Extract the archive and run the commands below from its root. The default check uses Python 3.12's standard library and works offline. It checks the included files against SHA256SUMS and recomputes the complete paired-history analysis from 151 anonymized RPEval development rows. The manifest detects file changes after extraction.
 
@@ -13,7 +15,7 @@ Extract the archive and run the commands below from its root. The default check 
 python3.12 -B verify.py
 ```
 
-To verify the actual numbers printed in Figure 1 and Table 1 of the separate submission source package, supply its path with `python3.12 -B verify.py --submission-source /path/to/submission-source.zip`. This also runs the default checks.
+To verify the selected table entries and case counts in the separate manuscript source package, supply its path with `python3.12 -B verify.py --submission-source /path/to/submission-source.zip`. This also runs the default checks.
 
 The default check reconstructs the fixed Selectivity writer intervention on both judges and the Qwen name-only control. Anonymous numerical scores retain pairing and profile clusters. Missing grades remain explicit. The private source lines and delivered text are required to rerun the graders.
 
