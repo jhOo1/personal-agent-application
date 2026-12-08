@@ -134,7 +134,7 @@ def verify_repeated_letters(path):
         print(f"Three successful letters ({endpoint}): {common}, all-task difference [{lower}, {upper}]")
 
 
-def verify_submission(source_archive, joined, role_comparison):
+def verify_submission(source_archive, joined, role_comparison, endpoints):
     """Match the printed results and verification tables to bundled evidence."""
     import re
     from zipfile import ZipFile
@@ -205,6 +205,11 @@ def verify_submission(source_archive, joined, role_comparison):
               for track in ("DetailedJudge", "Figure14Judge")]
     ranges = [f"$[{lo:+d},{hi:+d}]$" for lo, hi in bounds]
     assert f"Withholding one reason widens these margins to {ranges[0]} and {ranges[1]}" in tex
+    common = endpoints["task_totals_only"]["BC"]["both"]
+    attributed = endpoints["rationale_conditioned"]["BC"]["both"]
+    assert common["possible_repair"] == attributed["guaranteed_repair"] == 1
+    assert f'Of the {common["assigned"]} tasks with applicable preferences, at most one' in tex
+    assert endpoints["rationale_conditioned"]["C"]["both"]["possible_repair"] == 0
     pair_audit = REPORTS / "fresh_rpeval_delivery_audit_v1"
     pair_summary = json.loads((pair_audit / "SUMMARY.json").read_bytes())
     assert not pair_summary["supports_task_delivery_advantage"]
@@ -753,6 +758,8 @@ if __name__ == "__main__":
     print("Released MemAdapter Match and Detailed severity reproduced on the 35 groups.")
     role_comparison = run_path(str(adapter / "role_comparison.py"))["verify"]()
     print("Reproduced the three-arm RPEval role comparison and rationale sensitivity.")
+    endpoints = run_path(str(adapter / "protected_endpoint.py"))["verify"]()
+    print("Reproduced protected repairs on the same saved RPEval answers under both templates.")
     letters = REPORTS / "frozen_letter_external_comparison_v1"
     external = subprocess.check_output([sys.executable, "-B", "summarize.py"], cwd=letters)
     assert json.loads(external) == json.loads((letters / "SUMMARY.json").read_bytes())
@@ -830,7 +837,7 @@ if __name__ == "__main__":
     assert [sum(row[i] for row in rows) for i in range(3)] == candidate["totals"] == [34, 24, 32]
     print("Supporting positions: QAMC 24–32 and IPE-C 28–30 of 34 after rationale coding.")
     if args.submission_source:
-        verify_submission(args.submission_source, joined, role_comparison)
+        verify_submission(args.submission_source, joined, role_comparison, endpoints)
     if args.runtime:
         for report, tests in (
             ("b2_packet_state_policy_v1", ["test_standalone", "test_compare_generators"]),

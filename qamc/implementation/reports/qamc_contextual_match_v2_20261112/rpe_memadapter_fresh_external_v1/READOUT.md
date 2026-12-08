@@ -32,6 +32,21 @@ The comparison reuses the same 35 exposed sources and two project grading templa
 
 [Anonymous role evidence and computed bounds](ROLE_COMPARISON.json) · [Replay](role_comparison.py). Run `python3.12 -B role_comparison.py` from this directory to reproduce the table. Pass the original research checkout as its only argument to export again from the existing private requests and receipts. The script does not call a model or access a reserved evaluation.
 
+## Can intact alternative answers repair an applicable miss?
+
+We examine whether either fixed alternative answer repairs a QAMC support or drive miss while preserving every position that the QAMC answer already matches, including ignore positions. In the two-template test, the same alternative text must repair a common position under both templates. The replay enumerates every position-level assignment consistent with each task total. A guaranteed repair has one fixed alternative that succeeds in every completion. A possible repair succeeds in at least one completion. We report the score-only and retrospective rationale-conditioned views separately. These criteria use labels offline and are not a routing rule.
+
+| Grading view | Applicable tasks | QAMC has a miss | At least one protected repair |
+| --- | ---: | ---: | ---: |
+| Detailed, with coded reasons | 14 | 3 | 2 |
+| Figure 14, with coded reasons | 14 | 2–4 | 1–2 |
+| Both templates, same position, scores only | 14 | 0–7 | 0–1 |
+| Both templates, same position, with coded reasons | 14 | 1 | 1 |
+
+The only two-template witness is supporting use in the shared dining-room task. Both grades count QAMC and reconstructed RP at 2/7 and MemAdapter at 3/7. MemAdapter proposes a small display with a joint photo while still avoiding fabric and prominent fragrances. It also carries four inapplicable preferences into the design. The witness concerns one repair and does not establish that its entire answer is better. The alternative on one of the two Detailed driving misses meets the protected criterion under Detailed alone. No driving position is identified as a shared miss under both templates after coding, although Detailed identifies two. The consensus criterion therefore cannot settle whether those hard constraints were delivered. This narrowly defines where reranking could help on the three saved answers. It leaves open producing a different answer.
+
+The anonymous replay adopts the existing reason coding, including unresolved positions. Joint score signatures are grouped without task IDs and the original position order is removed. [Anonymous assignments and bounds](PROTECTED_ENDPOINT.json) · [Recompute and export](protected_endpoint.py). Run `python3.12 -B protected_endpoint.py` from this directory. Pass the original checkout as its only argument to reconstruct the export from the frozen 35-task development receipts. Zero new requests.
+
 ## Secondary severity fields
 
 In the stored Detailed severity fields, QAMC/RP/MemAdapter totals are 12/29/43 for OPB, 6/3/6 for UPB, 23/77/104 for RII, 12/26/28 for FM and 17/40/94 for VG over all 35 tasks. Lower values indicate lower severity. The nine tasks containing a driving preference have FM totals 10/12/10. Thus a large Match advantage over MemAdapter can coexist with equal underuse overall and equal feasibility severity on driving tasks. The overall Judge field is available for all three systems on 23 tasks. These are secondary readings of the same Detailed assessments, with no new rating or per-position adjudication.
