@@ -124,6 +124,8 @@ def collect_members():
     members = {"README.md": (HERE / "README.md").read_bytes(),
                "ARTIFACTS.md": (HERE / "ARTIFACTS.md").read_bytes(),
                "verify.py": (HERE / "verify.py").read_bytes(),
+               "run_qamc.py": (HERE / "run_qamc.py").read_bytes(),
+               "exercise_http_adapter.py": (HERE / "exercise_http_adapter.py").read_bytes(),
                "exercise_integrated.py": (HERE / "exercise_integrated.py").read_bytes(),
                "exercise_dispatch.py": (HERE / "exercise_dispatch.py").read_bytes(),
                "verify_letter_budget.py": (HERE / "verify_letter_budget.py").read_bytes(),

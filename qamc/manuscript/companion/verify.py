@@ -931,7 +931,7 @@ if __name__ == "__main__":
             subprocess.run([sys.executable, "-B", "-m", "unittest", "-v", *tests],
                            cwd=REPORTS / report, check=True)
     if args.deployment:
-        for script in ("exercise_integrated.py", "exercise_rp.py"):
+        for script in ("exercise_integrated.py", "exercise_rp.py", "exercise_http_adapter.py"):
             subprocess.run([sys.executable, "-B", str(ROOT / script)], check=True)
     if args.sensitivity:
         subprocess.run([sys.executable, "-B", "analyze.py", "--check"],
