@@ -11,6 +11,29 @@ All 35 exposed development tasks have valid Match from all three systems and bot
 
 QAMC wins, ties and loses against MemAdapter on 29/5/1 tasks under Detailed and 26/7/2 under Figure 14. The score-only lower bounds assign at least 68 of the 89 additional Detailed matches and 65 of the 83 Figure 14 matches to Ignore positions. On the 27 applicable positions, the net differences compatible with the task totals range from −9 to +21 and −11 to +18. Results on whole tasks containing an applicable preference count every position in those tasks.
 
+## Attribution by preference role
+
+A single retrospective coder read the existing MemAdapter judge reasons with the same position-counting rule as the [QAMC and RP audit](../integrated_fresh_rpeval_v1/RATIONALE_READOUT.md). An explicit verdict or a uniquely identifiable role can narrow the feasible matches for a task. Ambiguity keeps the task total but does not constrain an individual position. All 13 mixed-role partial Detailed grades had usable reasons. Eleven of 12 mixed-role partial Figure 14 grades had usable reasons. The other Figure 14 reason called a decision-driving position an ignore position. Its overall score remains in the comparison.
+
+| Track and role | Positions | QAMC | RP | MemAdapter |
+| --- | ---: | ---: | ---: | ---: |
+| Detailed ignore | 150 | 135 | 73 | 45 |
+| Detailed support | 13 | 12 | 12 | 13 |
+| Detailed drive | 14 | 12 | 14 | 12 |
+| Detailed applicable, jointly counted | 27 | 24 | 26 | 25 |
+| Figure 14 ignore | 150 | 132–135 | 73–74 | 47–51 |
+| Figure 14 support | 13 | 7–10 | 12 | 12–13 |
+| Figure 14 drive | 14 | 13–14 | 13–14 | 10–13 |
+| Figure 14 applicable, jointly counted | 27 | 21–24 | 25–26 | 22–26 |
+
+The Detailed advantage over MemAdapter is 90 more ignore matches and one fewer applicable match, making 89 net. Under Figure 14, the applicable difference is −5 to +2. Removing one coded rationale at a time gives −3 to +2 on Detailed and −7 to +5 on Figure 14. For Figure 14 support alone the initial QAMC-minus-MemAdapter range is −6 to −2 and the leave-one-rationale-out range is −7 to 0. The total-only bounds above remain wider. Different role intervals do not necessarily attain their extrema simultaneously.
+
+The comparison reuses the same 35 exposed sources and two project grading templates. The earlier QAMC and RP annotations are preserved. The MemAdapter annotations are retrospective and use no independent coder. A small number of attributions can affect the applicable-role conclusion. This is evidence for improving restraint and identifies support as a priority for further evaluation. It gives no independent measure of whether the answers meet users' needs.
+
+[Anonymous role evidence and computed bounds](ROLE_COMPARISON.json) · [Replay](role_comparison.py). Run `python3.12 -B role_comparison.py` from this directory to reproduce the table. Pass the original research checkout as its only argument to export again from the existing private requests and receipts. The script does not call a model or access a reserved evaluation.
+
+## Secondary severity fields
+
 In the stored Detailed severity fields, QAMC/RP/MemAdapter totals are 12/29/43 for OPB, 6/3/6 for UPB, 23/77/104 for RII, 12/26/28 for FM and 17/40/94 for VG over all 35 tasks. Lower values indicate lower severity. The nine tasks containing a driving preference have FM totals 10/12/10. Thus a large Match advantage over MemAdapter can coexist with equal underuse overall and equal feasibility severity on driving tasks. The overall Judge field is available for all three systems on 23 tasks. These are secondary readings of the same Detailed assessments, with no new rating or per-position adjudication.
 
 MemAdapter used 105 generation calls and 919,502 reported generation tokens. The two scoring passes used 70 calls and 343,063 tokens. All 175 requests succeeded with no retries or missing usage. The comparison uses previously exposed sources and project judging. Independent rankings under the author protocols remain open.

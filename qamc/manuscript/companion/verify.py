@@ -134,7 +134,7 @@ def verify_repeated_letters(path):
         print(f"Three successful letters ({endpoint}): {common}, all-task difference [{lower}, {upper}]")
 
 
-def verify_submission(source_archive, joined):
+def verify_submission(source_archive, joined, role_comparison):
     """Match the printed results and verification tables to bundled evidence."""
     import re
     from zipfile import ZipFile
@@ -190,6 +190,21 @@ def verify_submission(source_archive, joined):
     assert coded["summary"]["Figure14Judge"]["roles"]["BC"]["rationale_conditioned"]["difference"] == [-5,-1]
     assert coded["detailed_qamc_applicable_misses_by_verbatim_writer_access"] == {"B_absent":1,"C_visible":2}
     assert "net $-2$ on the 27 applicable positions" in tex
+    detailed = role_comparison["DetailedJudge"]["roles"]["BC"]
+    exact = detailed["rationale_conditioned"]["counts"]
+    assert all(limits[0] == limits[1] for limits in exact.values())
+    qamc, rp, adapter = (exact[arm][0] for arm in ("QAMC", "RP", "MEMADAPTER"))
+    assert f"Applicable matches are {qamc}, {rp} and {adapter} of {detailed['positions']}" in tex
+    figure = role_comparison["Figure14Judge"]["roles"]["BC"]["rationale_conditioned"]
+    lo, hi = figure["qamc_minus"]["MEMADAPTER"]
+    assert f"the applicable margin is $[{lo:+d},{hi:+d}]$" in tex
+    detailed_ignore = role_comparison["DetailedJudge"]["roles"]["A"]["rationale_conditioned"]
+    assert detailed_ignore["qamc_minus"]["MEMADAPTER"] == [90, 90] and "90 more ignore matches" in tex
+    assert detailed["rationale_conditioned"]["qamc_minus"]["MEMADAPTER"] == [-1, -1]
+    bounds = [role_comparison[track]["leave_one_reason_out"]["BC"]["MEMADAPTER"]
+              for track in ("DetailedJudge", "Figure14Judge")]
+    ranges = [f"$[{lo:+d},{hi:+d}]$" for lo, hi in bounds]
+    assert f"Withholding one reason widens these margins to {ranges[0]} and {ranges[1]}" in tex
     pair_audit = REPORTS / "fresh_rpeval_delivery_audit_v1"
     pair_summary = json.loads((pair_audit / "SUMMARY.json").read_bytes())
     assert not pair_summary["supports_task_delivery_advantage"]
@@ -734,6 +749,8 @@ if __name__ == "__main__":
         output = subprocess.check_output([sys.executable, "-B", script], cwd=adapter)
         assert json.loads(output) == json.loads((adapter / expected).read_bytes())
     print("Released MemAdapter Match and Detailed severity reproduced on the 35 groups.")
+    role_comparison = run_path(str(adapter / "role_comparison.py"))["verify"]()
+    print("Reproduced the three-arm RPEval role comparison and rationale sensitivity.")
     letters = REPORTS / "frozen_letter_external_comparison_v1"
     external = subprocess.check_output([sys.executable, "-B", "summarize.py"], cwd=letters)
     assert json.loads(external) == json.loads((letters / "SUMMARY.json").read_bytes())
@@ -811,7 +828,7 @@ if __name__ == "__main__":
     assert [sum(row[i] for row in rows) for i in range(3)] == candidate["totals"] == [34, 24, 32]
     print("Supporting positions: QAMC 24–32 and IPE-C 28–30 of 34 after rationale coding.")
     if args.submission_source:
-        verify_submission(args.submission_source, joined)
+        verify_submission(args.submission_source, joined, role_comparison)
     if args.runtime:
         for report, tests in (
             ("b2_packet_state_policy_v1", ["test_standalone", "test_compare_generators"]),
