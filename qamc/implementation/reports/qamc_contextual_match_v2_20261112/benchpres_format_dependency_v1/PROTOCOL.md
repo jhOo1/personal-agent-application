@@ -1,0 +1,9 @@
+# Cost and output effect of formatting preparation in BenchPreS
+
+Use the 17 exposed letters in the frozen fresh comparison. Reconstruct and hash-check every original Des2Gen writer request using its actual binary selector response. Omit the separate B2 route and proposal after proving neither response enters the writer request. The writer's saved pre-format answer is the plain endpoint.
+
+Also evaluate one zero-generation-cost formatter. It may wrap an existing sentence only when an approved Des2Gen record explicitly asks for emphasis, the current request meets the existing commissioned-correspondence predicate, and no source or current instruction denies bold. Reuse the original deterministic renderer and verify that stripping its four inserted Markdown bytes recovers the original answer. The policy consumes no benchmark ID, labels, or scores. It may act on any of the 17 letters meeting the rule, regardless of prior outcomes.
+
+Compare enhanced Des2Gen, plain Des2Gen, this formatter, and QAMC on all 17 assigned letters. Existing scores are reusable only for identical texts and exact grading request hashes on the same service. Grade each distinct text lacking an exact prior grade with the six fixed project Qwen prompts. Preserve unresolved outcomes. Tabulate joint pass, allowed non-bold and all preference use, misuse, completeness, and full-denominator bounds. Report formatting-preparation cost separately from matched generation. No new Actor calls. The experiment is performed on exposed development inputs with project grading.
+
+Separately inspect the integrated QAMC compiled path on the prior 31-letter roster. This zero-call applicability audit retains all three archived draws, reports scope and unchanged controls, and does not replace the deployed path or attribute any score gain to the formatter.
