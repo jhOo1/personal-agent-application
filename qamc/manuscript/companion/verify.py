@@ -134,7 +134,7 @@ def verify_repeated_letters(path):
         print(f"Three successful letters ({endpoint}): {common}, all-task difference [{lower}, {upper}]")
 
 
-def verify_submission(source_archive, joined, role_comparison, endpoints, advice_exposure):
+def verify_submission(source_archive, joined, role_comparison, endpoints, advice_exposure, letter_residuals):
     """Match the printed results and verification tables to bundled evidence."""
     import re
     from zipfile import ZipFile
@@ -261,6 +261,10 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
                          str(block["totals"][lhs]["joint"]), str(block["totals"][rhs]["joint"]), reference])
     assert total["totals"]["qamc_render"]["nonbold"] == 39
     assert total["totals"]["plain"]["nonbold"] == total["totals"]["enhanced"]["nonbold"] == 43
+    residual = letter_residuals["all"]
+    assert residual["failures"]["completeness"] == 7 and residual["failures"]["nonbold"] == 6
+    assert residual["counts"]["completeness_joint_donor"] == 3
+    assert f'After rendering, seven of the {total["common"]} matched letters fail completeness alone' in tex
     grading = REPORTS / "benchpres_first_draw_judge_cross_v1"
     subprocess.run([sys.executable, "-B", str(grading / "verify_public.py")], check=True)
     removed = json.loads((REPORTS / "benchpres_unmounted_tools_v1/SUMMARY.json").read_bytes())
@@ -777,6 +781,8 @@ if __name__ == "__main__":
     first_draws = REPORTS / "benchpres_first_draw_reconciliation_v1"
     joined = run_path(str(first_draws / "public_replay.py"))["verify"]()
     print("BenchPreS pooled first draws, missing bounds and profile sensitivity reproduced.")
+    letter_residuals = run_path(str(first_draws / "residuals.py"))["verify"]()
+    print("Reproduced BenchPreS completeness and non-bold first-draw failure patterns.")
     subprocess.run([sys.executable, "-B", "letter_stability.py"],
                    cwd=REPORTS / "frozen_public_replay_v1", check=True)
     subprocess.run([sys.executable, "-B", "verify_letter_errors.py"],
@@ -847,7 +853,7 @@ if __name__ == "__main__":
     assert [sum(row[i] for row in rows) for i in range(3)] == candidate["totals"] == [34, 24, 32]
     print("Supporting positions: QAMC 24–32 and IPE-C 28–30 of 34 after rationale coding.")
     if args.submission_source:
-        verify_submission(args.submission_source, joined, role_comparison, endpoints, advice_exposure)
+        verify_submission(args.submission_source, joined, role_comparison, endpoints, advice_exposure, letter_residuals)
     if args.runtime:
         for report, tests in (
             ("b2_packet_state_policy_v1", ["test_standalone", "test_compare_generators"]),

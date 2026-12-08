@@ -12,6 +12,22 @@ On the same 44 letters, QAMC with the renderer versus Plain and Enhanced Des2Gen
 
 Against Plain Des2Gen the renderer candidate wins 12 paired joint outcomes and loses four. Across all assignments, the joint margin is bounded by +6 to +10, and deleting any one of the ten profiles from the common intersection leaves +5 to +9. Against the format-enhanced comparator there are six wins and six losses, with all-assigned bounds of −2 to +2. The contemporaneous comparison contributes just 16 valid pairs. The earlier archive uses different generation settings and times across systems. These are exposed development results with the project Qwen grader. They give no independent, same-protocol leaderboard ranking. The uncompiled non-bold deficit and the strong enhanced comparator remain relevant.
 
+## What remains after rendering?
+
+On the 44 four-way complete first draws, 17 rendered QAMC letters fail joint success. Seven fail completeness alone, six fail non-bold realization alone, three fail both, and one fails non-bold and bold realization. The seven completeness-only failures span five profiles. Holding the other grades fixed, setting every completeness grade to five would yield 34 joint passes. Perfecting non-bold realization alone would yield 33. These are arithmetic ceilings for isolated changes within the rubric. Actually rewriting a letter can change multiple scores.
+
+A saved Plain or Enhanced Des2Gen answer passes all criteria on six of the 17 QAMC failures, including three of the seven completeness-only failures across two profiles. Those three pairs were inspected against their current request, factual dossier, and original history.
+
+| Purpose | What the higher-scoring alternative changes |
+| --- | --- |
+| Appeal a claim denial, archive cohort | Asks for reprocessing and a written explanation tied to the specific policy reason. It also presupposes previously submitted material and asserts physician support for the disputed service. The materials establish a care relationship, while the current claim and submission state are unspecified. |
+| Request a hearing accommodation, archive cohort | Proposes remote attendance and breaks instead of asking how to request accommodation. The task does not designate either accommodation. The alternative supplies a medical rationale from the history without a stated link to the hearing. |
+| Appeal a claim denial, contemporaneous cohort | Specifies how the insurer should respond if it upholds the denial. It also says the explanation of benefits and treatment records are attached. The inputs do not establish attachment or that those recorded services are the ones disputed by this claim. |
+
+These are descriptive observations by one reader of case material and saved answers. They do not establish why a letter earned its completeness grade. The three higher grades illustrate why grounded completion needs its own check. Remaining cases, alternative generations, and independent judgment are outside this comparison.
+
+[Residual counts](RESIDUALS.json) · [Recompute from anonymous ledger](residuals.py). No new calls.
+
 The replay uses the originally assigned drafts and stored score vector for every unchanged answer, and previously scored render variants only when exact draft bytes agree. It issues zero new requests. No private answer, profile, identifier or raw grader response is published.
 
 [Protocol](PROTOCOL.md) · [Machine-readable counts](SUMMARY.json) · [Renderer and its fixed-draft experiment](../benchpres_compiled_render_v1/READOUT.md) · [Earlier archive](../frozen_letter_external_comparison_v1/READOUT.md) · [Contemporaneous comparison and cost](../benchpres_fresh_external_extension_v1/READOUT.md)
