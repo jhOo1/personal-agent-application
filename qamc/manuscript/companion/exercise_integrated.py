@@ -1,6 +1,8 @@
 """Exercise the complete serving entry with invented tasks and local replies."""
+import hashlib
 import json
 from pathlib import Path
+import subprocess
 import sys
 
 base = Path(__file__).resolve().parent / "qamc/implementation/reports/qamc_contextual_match_v2_20261112"
@@ -66,13 +68,33 @@ def compiled_example(extra_instruction, actor_answer):
     assert stage == "Actor" and len(messages) == 1
     assert preferred in messages[0]["content"] and nickname not in messages[0]["content"]
     assert base["answer"] == actor_answer
-    return refined["answer"]
+    return (dict(task=task, sources=sources, profile_text=profile), wire, refined["answer"])
+
+
+def exercise_renderer_stdio(inputs, wire, original, rendered):
+    """Replay the measured candidate's single-call branch through its public CLI."""
+    canonical = json.dumps(wire, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    digest = hashlib.sha256(canonical.encode()).hexdigest()
+    receipt = dict(stage="Actor", request_sha256=digest, status="OK", answer=original)
+    command = [sys.executable, "-B", str(base / "integrated_candidate_v1/entry_render.py")]
+    code = subprocess.run(command, input=json.dumps(inputs)+"\n"+json.dumps(receipt)+"\n",
+                          text=True, capture_output=True, timeout=30, check=True)
+    request, response = map(json.loads, code.stdout.splitlines())
+    assert request == dict(stage="Actor", request_sha256=digest, request=wire)
+    assert response == {"result": {**receipt, "answer": rendered}}
+    unrelated = {**receipt, "request_sha256": "0" * 64}
+    rejected = subprocess.run(command, input=json.dumps(inputs)+"\n"+json.dumps(unrelated)+"\n",
+                              text=True, capture_output=True, timeout=30)
+    assert rejected.returncode != 0 and len(rejected.stdout.splitlines()) == 1
+    assert "Receipt does not match pending stage and request" in rejected.stderr
 
 
 statement = "Could you send a copy of the receipt for our records?"
 answer = "Dear coordinator,\n\n" + statement + "\n\nBest regards"
 styled = answer.replace(statement, "**" + statement + "**")
-assert compiled_example("",answer) == styled
-assert compiled_example("",styled) == styled
-assert compiled_example("Please use plain text.",answer) == answer
-print("Compiled correspondence preserved the writer request and honored explicit emphasis eligibility.")
+inputs, wire, edited = compiled_example("", answer)
+assert edited == styled
+assert compiled_example("", styled)[2] == styled
+assert compiled_example("Please use plain text.", answer)[2] == answer
+exercise_renderer_stdio(inputs, wire, answer, edited)
+print("Compiled correspondence reused the exact writer wire and rejected a mismatched CLI receipt.")
