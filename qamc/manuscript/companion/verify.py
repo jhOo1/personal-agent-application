@@ -172,6 +172,13 @@ def verify_submission(source_archive):
     for name, key in (("Strong Gate", "gate"), ("Selectivity", "selectivity")):
         expected.append(["Joint pass", f"{letters['common']} draws (27 letters)",
                          str(letters["candidate"]), str(letters[key]), name])
+    rationale = REPORTS / "integrated_fresh_rpeval_v1"
+    coded = json.loads((rationale / "RATIONALE_ROLE_SUMMARY.json").read_bytes())
+    assert run_path(str(rationale / "rationale_role_audit.py"))["aggregate"](coded["rows"]) == coded["summary"]
+    assert coded["summary"]["DetailedJudge"]["roles"]["BC"]["rationale_conditioned"]["difference"] == [-2,-2]
+    assert coded["summary"]["Figure14Judge"]["roles"]["BC"]["rationale_conditioned"]["difference"] == [-5,-1]
+    assert coded["detailed_qamc_applicable_misses_by_verbatim_writer_access"] == {"B_absent":1,"C_visible":2}
+    assert "net $-2$ on the 27 applicable positions" in tex
     bench = json.loads((REPORTS / "frozen_letter_external_comparison_v1/SUMMARY.json").read_bytes())
     joint = bench["joint"]["paired"]
     expected.append(["Joint pass", f"{joint['paired']} first draws ({joint['paired']} letters)",
