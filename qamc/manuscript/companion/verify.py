@@ -260,6 +260,26 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
         units = f"{current_letters['common_draws']} draws ({current_letters['common_letters']} letters)"
         expected.append(["Joint pass (+ renderer)", units,
                          str(current_letters["common"]["qamc"]["joint"]), str(current_letters["common"][key]["joint"]), name])
+    cost_dir = REPORTS / "rpe_matched_cost_v1"
+    cost_rows = json.loads((cost_dir / "ANONYMOUS_COSTS.json").read_bytes())
+    costs = run_path(str(cost_dir / "replay.py"))["replay"](cost_rows)
+    assert costs == json.loads((cost_dir / "SUMMARY.json").read_bytes())
+    assert costs["tasks"] == 35 and costs["positions"] == 177
+    original_cost = json.loads((REPORTS / "integrated_fresh_rpeval_v1/RESULT.json").read_bytes())
+    later_cost = json.loads((adapter_folder / "RESULTS.json").read_bytes())
+    comparisons = {"QAMC": candidate_scores, "RP": rp_scores, "MEMADAPTER": " / ".join(adapter_counts)}
+    for key, pair in comparisons.items():
+        current = costs["totals"][key]
+        assert f'{current["detailed"]} / {current["figure14"]}' == pair
+        if key == "MEMADAPTER":
+            for measure in ("calls", "tokens"):
+                assert current[measure] == sum(later_cost["costs"][stage][measure]
+                                               for stage in ("Stage1", "Stage2", "Stage3"))
+        else:
+            original = original_cost["cost_by_stage"]["generation_" + key]
+            assert current["calls"] == original["requests"] and current["tokens"] == original["reported_tokens"]
+    for arm, name in (("RP", "RP"), ("MEMADAPTER", "MemAdapter")):
+        assert f'{-costs["pairwise"][arm]["percent_token_difference"]}\\% fewer generation tokens than {name}' in tex
     rationale = REPORTS / "integrated_fresh_rpeval_v1"
     coded = json.loads((rationale / "RATIONALE_ROLE_SUMMARY.json").read_bytes())
     assert run_path(str(rationale / "rationale_role_audit.py"))["aggregate"](coded["rows"]) == coded["summary"]
