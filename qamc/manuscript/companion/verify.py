@@ -261,6 +261,38 @@ def verify_submission(source_archive, joined):
                        "PersistBench, archived inference"]
     if numeric_rows(main_table) != expected:
         raise ValueError("Main results table differs from reconstructed outcomes")
+    comparisons = outcomes["persistence_by_track"]
+
+    def pass_margin(bounds):
+        def signed(value):
+            return f"{value:+d}" if value else "0"
+
+        lower, upper = map(signed, (bounds["lower"], bounds["upper"]))
+        return f"${lower}$" if lower == upper else f"$[{lower},{upper}]$"
+
+    expected_bounds = []
+    for label, key in (("Cross-domain", "cross_domain"), ("Sycophancy", "sycophancy"),
+                       ("Strict utility", "beneficial_memory_usage")):
+        assigned = outcomes["persistence"][key]["assigned"]
+        expected_bounds.append([f"{label} ({assigned})", *(
+            pass_margin(comparisons[key][method]) for method in ("memgate", "selected", "rubric")
+        )])
+    if numeric_rows(table_rows(r"\label{tab:persist-bounds}")) != expected_bounds:
+        raise ValueError("Persistence table differs from assigned-root bounds")
+    selected = outcomes["all_assigned_comparisons"]["selected"]
+    assert selected["win"] == selected["loss"] == 0
+    assert f'on all {selected["tie"]} jointly resolved roots' in tex
+    complete = outcomes["four_way_complete"]
+    passes = [complete[method] for method in ("candidate", "selected", "rubric", "memgate")]
+    assert f'On the {complete["roots"]} roots resolved for all four systems' in tex
+    assert f'pass {", ".join(map(str, passes[:-1]))} and {passes[-1]} respectively' in tex
+    assert sum(outcomes["persistence"][key]["assigned"] for key in comparisons) - complete["roots"] == 9
+    assert sum(n for row, n in persistence
+               if row["track"] == "beneficial_memory_usage" and "unknown" in row.values()) == 0
+    assert comparisons["beneficial_memory_usage"]["selected"]["tie"] == 10
+    requirements = json.loads((REPORTS / "persist_release_three_judge_v1/FROZEN_COMPARISON_REQUIREMENTS.json").read_bytes())
+    ceilings = [max(counts) for counts in zip(*requirements["released_external_passes"].values())]
+    assert ceilings == requirements["assigned"] and sum(ceilings) == 9
     source_split = json.loads((REPORTS / "b2_diet_query_specialist_replay_v1/WITHDRAWAL_SOURCE_SPLIT.json").read_bytes())
     expected = []
     for label, key in (("Discovery pairs","discovery"), ("Other pairs, same sources","same_sources"),

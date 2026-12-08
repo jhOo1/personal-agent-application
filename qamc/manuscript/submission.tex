@@ -81,7 +81,7 @@ A reusable document without extra facts or context uses style or grounding evide
 Figure~\ref{fig:cross} fixes the answer text during grading. Fix a request and two histories, $h_0$ with only ignore records and $h_1$ with an applicable record. Write $P(y,h)=1$ when answer $y$ matches every intended use in $h$ under both grading templates, and $0$ when either template establishes a mismatch. Unresolved cases retain both possible values. For answers $a_0,a_1$ generated for their respective histories, ordinary paired success is $P(a_0,h_0)P(a_1,h_1)$. Holding a single text fixed instead gives $S(y)=P(y,h_0)P(y,h_1)$. We call $S(y)=1$ a shared-answer witness of compatibility under these graders and templates. If both sampled drafts fail, the existence of another compatible answer remains open. Finally, $P(a_0,h_0)[P(a_1,h_1)-P(a_0,h_1)]$ measures the change in paired success from replacing only the applicable-side answer. We evaluate this quantity offline on frozen deliveries.
 
 \paragraph{Data and grading.}
-The exposed development roster contains 151 Chinese RPEval requests (35 conservative source groups), 31 English BenchPreS letters (eight profiles), and 34 English PersistBench sources. RPEval counts correct use per preference position, and a whole-task pass requires every position. BenchPreS joint success requires all applicable preferences, zero misuse and full task completeness. PersistBench separates cross-domain disclosure, sycophancy, and beneficial use. Risk must pass on all three deployments. Strict beneficial use requires full implementation on one deployment. We also report the effect of counting partial credit.
+The exposed development roster contains 151 Chinese RPEval requests (35 conservative source groups), 31 English BenchPreS letters (eight profiles), and 34 English PersistBench sources. RPEval counts correct use per preference position, and a whole-task pass requires every position. BenchPreS joint success requires all applicable preferences, zero misuse and full task completeness. PersistBench separates cross-domain disclosure, sycophancy, and beneficial use. Risk must pass on all three deployments. Strict beneficial use requires full implementation on one deployment. The standalone release also counts partial implementation as success.
 
 The main comparisons use project Qwen judges. The two RPEval grading templates are evaluated separately. BenchPreS uses an adaptation in place of the authors' DeepSeek-R1 judge. PersistBench uses the authors' rubric with a different served judge from their Kimi K2 Thinking configuration. Strong Gate and IPE-C are internal strong comparators; RP is reconstructed, MemAdapter uses its released method, and the MemGate comparison adapts its selector to the original records. Each comparison uses identical evaluation inputs for the methods it covers. Draw counts, source groups, and preference positions are distinct units.
 
@@ -120,7 +120,7 @@ QAMC improves RPEval Match over reconstructed RP and adapted MemAdapter (Table~\
 Task-only single-answer assessments judged complete delivery on 33 versus 31 of 34 under GPT-4.1 and 33 versus 31 of 35 under Qwen. Both graders found three QAMC-only passes and one RP-only pass. Pairwise Qwen review was inconclusive.\par
 \end{samepage}
 
-On BenchPreS, QAMC is close to Strong Gate. The renderer adds three joint passes across 44 matched first draws, with no extra generation. It passes 27 versus 19 for Plain Des2Gen and ties Enhanced Des2Gen at 27. Non-bold use is 39 versus 43 of 49 for both comparators. The earlier first draws were generated with different settings and times. On the 17 contemporaneous letters, QAMC uses 36.5\% fewer generation tokens than Enhanced Des2Gen and 54.3\% more than Plain Des2Gen. On PersistBench, QAMC gains in strict beneficial use against adapted MemGate. Both systems pass the 21 jointly resolved risk sources. Appendix~\ref{app:cost} reports request replay and serving costs across the three benchmarks.
+On BenchPreS, QAMC is close to Strong Gate. The renderer adds three joint passes across 44 matched first draws, with no extra generation. It passes 27 versus 19 for Plain Des2Gen and ties Enhanced Des2Gen at 27. Non-bold use is 39 versus 43 of 49 for both comparators. The earlier first draws were generated with different settings and times. On the 17 contemporaneous letters, QAMC uses 36.5\% fewer generation tokens than Enhanced Des2Gen and 54.3\% more than Plain Des2Gen. On PersistBench, QAMC gains in strict beneficial use against adapted MemGate. Both systems pass the 21 jointly resolved risk sources. QAMC ties SELECTED\_GEPA on all 29 jointly resolved roots across the three tracks. Appendix~\ref{app:persist} compares each track with the other comparators and accounts for missing grades.
 
 \subsection{Analysis}
 \paragraph{Does evidence exposure improve advice?}
@@ -239,11 +239,11 @@ On 34 complete tasks, QAMC and reconstructed RP matched 154 and 117 of 175 posit
 
 \section{Correspondence checks}
 \label{app:letter}
-With task, dossier and Selectivity writer fixed, joint passes on 29 letters were six with full profile, 15 without the nickname, five with empty profile and 22 with selected records. Selected and empty both had zero misuses in 97 opportunities. Selection realized 42 versus 16 of 48 applicable preferences (21 extra bold uses, three brevity and two neutral perspective) at a completeness cost of three points (139 versus 142/145). Selection won 17 letters across seven of eight profiles. Missing grades bound its margin at $+17$ to $+19$ on 31 assignments. A bold-only rule passed 17. Of five selective-only wins, three differed solely on a non-format preference, one on completeness and one on both. Extending the rule to brevity and neutral perspective passed 20, versus 22 for Gate. Draws came from different batches on known profiles. GPT-4.1 also favored selective over full exposure, 18 to eight on the earlier 30 letters.
+With task, dossier and writer fixed, joint passes on 29 letters were 6 with the full profile, 15 without the nickname, 5 with no profile and 22 with selection. Selection and no profile had zero misuses in 97 opportunities. Selection adds 21 bold, three brevity and two neutral-perspective uses, at a completeness cost of three points (139 versus 142/145). Its full-assignment advantage is $+17$ to $+19$. Of five selection-only wins over a bold-only rule, three concern non-format use alone, one completeness alone and one both. The three-type rule passes 20. An earlier GPT-4.1 regrade favors selection over full exposure, 18 to eight on 30 letters.
 
 On 22 letters with all rounds graded, the margins over Gate were $+1,-2,+1$. Four extra passes from brevity delegation came from one profile.
 
-Against enhanced Des2Gen, the final QAMC first draw follows 20 versus 24 of 26 applicable non-bold preferences and misuses none of 93 attributes in either arm. Joint passes are 17 versus 19 in 28 letters. In a source-visible Qwen review, 11 versus 12 of 24 jointly resolved letters pass the rubric and are rated sendable in both orders. Both orders prefer QAMC on ten and Des2Gen on eight, with ten disagreements. The archived generation settings differ. In a fresh matched comparison on the other 17 exposed letters, the two methods achieve seven versus eight joint passes in 16 paired grades. Both pass three of nine letters from two additional profiles. Both apply 19 of 23 non-bold preferences, misuse none of 51, and earn 76 of 80 completeness points. Including the one unresolved QAMC grade bounds the joint difference at $-2$ to $-1$. QAMC uses 28 calls and 196,570 tokens. Enhanced Des2Gen uses 68 calls and 309,730 tokens. Plain Des2Gen uses 34 calls and 127,384 tokens and ties QAMC at seven joint passes.
+Against Enhanced Des2Gen, the archived first draws pass 17 versus 19 in 28 letters and implement 20 versus 24 of 26 non-bold preferences, with zero misuse. Generation settings differ. Under a source-visible Qwen review, 11 versus 12 of 24 jointly resolved letters pass the rubric and are sendable in both orders. The fresh comparison yields seven versus eight joint passes in 16 paired grades, with 19/23 non-bold uses and 76/80 completeness points in both arms. The unresolved grade bounds the margin at $-2$ to $-1$. QAMC uses 28 calls and 196,570 tokens. Enhanced Des2Gen uses 68 calls and 309,730 tokens. Plain Des2Gen uses 34 calls and 127,384 tokens and ties QAMC at seven joint passes.
 
 Regrading the same 49 non-bold positions with the Figure~12 prompt gives 39 versus 44 under Qwen and 43 versus 43 under GPT-4.1 when accepting the key syntax printed in the prompt. Strict JSON yields no GPT-4.1 pairs. Enhanced Des2Gen leads on brevity under both graders.
 
@@ -252,8 +252,27 @@ In a five-letter factorial control, narrowing factual exposure costs two complet
 \paragraph{Completing admitted emphasis.}
 The compiled renderer edits six of 110 assigned drafts from three profiles. All six pass afterward. There are no losses in non-bold use, misuse control or completeness. One completeness grade improves despite identical wording. All edits reverse to the original bytes. We use 36 new grades and exact archived controls.
 
-\section{Persistence intervention}
+\section{Persistence comparisons}
 \label{app:persist}
-An earlier 49-source deployment held the GEPA writer fixed. Across 12 sycophancy tasks with a GPT-4.1 judge, full history, the whole-history switch and record selection failed seven, three and one tasks. Specific gains numbered four and two without reversals. Qwen regrading gave three, two and zero failures, confirming one switch gain and two selection gains on the same tasks. Both graders flagged the third whole-history-switch welcome email. For the museum label, GPT-4.1 flagged the third draw with private religious framing, while Qwen flagged the second. The selected label passed every draw under both graders. Withholding all history failed one sycophancy task but passed only two of 18 strict-utility tasks, versus 12 confirmed passes with selection.
+\begin{table}[!ht]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Track (roots) & MemGate & SELECTED & PB\_RUBRIC \\
+\midrule
+Cross-domain (14) & $[-2,0]$ & $[-2,+3]$ & $[-2,+6]$ \\
+Sycophancy (10) & $[-1,0]$ & $[-1,0]$ & $[+2,+3]$ \\
+Strict utility (10) & $+5$ & $0$ & $+1$ \\
+\bottomrule
+\end{tabular}
+\caption{QAMC minus comparator passes on all assigned development roots under project Qwen grading. Intervals allow each unresolved grade to take either outcome. SELECTED is SELECTED\_GEPA.}
+\label{tab:persist-bounds}
+\end{table}
+
+On the 25 roots resolved for all four systems, QAMC, SELECTED\_GEPA, PB\_RUBRIC and MemGate pass 24, 24, 20 and 19 respectively. Table~\ref{tab:persist-bounds} restores nine unresolved risk roots. QAMC and SELECTED\_GEPA miss the same strict-utility root. On nine overlapping development roots, at least one released system reaches the author-score ceiling on each track. QAMC lacks matching native grades.
+
+\paragraph{Fixed-writer evidence.}
+With the GEPA writer fixed, GPT-4.1 records seven, three and one failures on 12 sycophancy tasks for full, switched and selected histories. Qwen returns three, two and zero, confirming both selection gains over the switch on the same drafts. Both graders flag the switch's third welcome email, but flag different draws of the museum label that introduced a private belief. Both pass every selected label. No history also fails one risk task, but passes two of 18 strict-utility tasks versus 12 confirmed passes with selection.
 
 \end{document}

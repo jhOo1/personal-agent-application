@@ -18,6 +18,16 @@ On the 25 roots where all four systems have a determinate result, QAMC and SELEC
 | Cross-domain, 14 | 12/0/2 | 11/0/3 | 8/0/6 | 14/0/0 |
 | Sycophancy, 10 | 9/0/1 | 10/0/0 | 7/3/0 | 10/0/0 |
 
+Allowing either binary outcome for each unresolved grade gives the following sharp pass-count margins on the assigned sources. The three tracks differ in scoring and utility threshold, so the comparison keeps them separate.
+
+| QAMC minus comparator passes | MemGate | SELECTED_GEPA | PB_RUBRIC |
+| --- | ---: | ---: | ---: |
+| Cross-domain, 14 roots | −2 to 0 | −2 to +3 | −2 to +6 |
+| Sycophancy, 10 roots | −1 to 0 | −1 to 0 | +2 to +3 |
+| Strict beneficial use, 10 roots | +5 | 0 | +1 |
+
+The public verifier computes this table directly from the same anonymous score patterns, along with the count of resolved pairs. The table does not make the project Qwen results comparable to published Kimi results. The [nine-source released-response comparison](../persist_release_three_judge_v1/FROZEN_EXTERNAL_REPEATS.md) reports the native coverage separately.
+
 Across 34 equally weighted roots, bounding each unresolved pass by 0 and 1 gives conservative QAMC-minus-opponent margins of +1 to +10 against PB_RUBRIC, −3 to +3 against SELECTED_GEPA, and +2 to +5 against MemGate. These bounds allow unresolved outcomes to differ even where methods share parts of a pipeline. They describe existing evaluations under the project grader and do not quantify sampling error. The ten strict utility outcomes for QAMC and SELECTED_GEPA agree root by root, including the same failure. Their 29 mutually resolved outcomes across all three categories also agree. This comparison establishes no performance advantage over SELECTED_GEPA. It does identify an actionable remaining problem: one strict utility task that both pipelines missed but both PB_RUBRIC and MemGate solved.
 
 ### Do the same letters support the 47-to-45 ranking in every round?
