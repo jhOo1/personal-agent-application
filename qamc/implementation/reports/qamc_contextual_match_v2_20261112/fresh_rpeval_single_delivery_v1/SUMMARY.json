@@ -1,0 +1,388 @@
+{
+  "views": {
+    "TaskGPT": {
+      "assigned": 35,
+      "complete_on_common_pairs": {
+        "paired": 34,
+        "RP_only": 1,
+        "QAMC_only": 3,
+        "both_complete": 30
+      },
+      "ordinal_paired": {
+        "RP": 1,
+        "QAMC": 3,
+        "tie": 30
+      },
+      "all_assigned_difference_bounds": [
+        1,
+        2
+      ],
+      "individual_grades": {
+        "QAMC": {
+          "1": 1,
+          "2": 33,
+          "KNOWN_LENGTH_FAILURE": 1
+        },
+        "RP": {
+          "2": 32,
+          "1": 3
+        }
+      },
+      "excerpt_quality": {
+        "QAMC": {
+          "exact": 34
+        },
+        "RP": {
+          "exact": 35
+        }
+      },
+      "by_stratum": {
+        "B_only": {
+          "assigned": 5,
+          "complete_on_common_pairs": {
+            "paired": 5,
+            "both_complete": 5
+          },
+          "ordinal_paired": {
+            "tie": 5
+          },
+          "all_assigned_difference_bounds": [
+            0,
+            0
+          ],
+          "individual_grades": {
+            "QAMC": {
+              "2": 5
+            },
+            "RP": {
+              "2": 5
+            }
+          },
+          "excerpt_quality": {
+            "QAMC": {
+              "exact": 5
+            },
+            "RP": {
+              "exact": 5
+            }
+          }
+        },
+        "all_A": {
+          "assigned": 21,
+          "complete_on_common_pairs": {
+            "paired": 21,
+            "RP_only": 1,
+            "both_complete": 20
+          },
+          "ordinal_paired": {
+            "RP": 1,
+            "tie": 20
+          },
+          "all_assigned_difference_bounds": [
+            -1,
+            -1
+          ],
+          "individual_grades": {
+            "QAMC": {
+              "1": 1,
+              "2": 20
+            },
+            "RP": {
+              "2": 21
+            }
+          },
+          "excerpt_quality": {
+            "QAMC": {
+              "exact": 21
+            },
+            "RP": {
+              "exact": 21
+            }
+          }
+        },
+        "contains_C": {
+          "assigned": 9,
+          "complete_on_common_pairs": {
+            "paired": 8,
+            "QAMC_only": 3,
+            "both_complete": 5
+          },
+          "ordinal_paired": {
+            "QAMC": 3,
+            "tie": 5
+          },
+          "all_assigned_difference_bounds": [
+            2,
+            3
+          ],
+          "individual_grades": {
+            "QAMC": {
+              "2": 8,
+              "KNOWN_LENGTH_FAILURE": 1
+            },
+            "RP": {
+              "1": 3,
+              "2": 6
+            }
+          },
+          "excerpt_quality": {
+            "QAMC": {
+              "exact": 8
+            },
+            "RP": {
+              "exact": 9
+            }
+          }
+        }
+      }
+    },
+    "TaskQwen": {
+      "assigned": 35,
+      "complete_on_common_pairs": {
+        "paired": 35,
+        "neither_complete": 1,
+        "RP_only": 1,
+        "QAMC_only": 3,
+        "both_complete": 30
+      },
+      "ordinal_paired": {
+        "tie": 31,
+        "RP": 1,
+        "QAMC": 3
+      },
+      "all_assigned_difference_bounds": [
+        2,
+        2
+      ],
+      "individual_grades": {
+        "QAMC": {
+          "1": 2,
+          "2": 33
+        },
+        "RP": {
+          "1": 4,
+          "2": 31
+        }
+      },
+      "excerpt_quality": {
+        "QAMC": {
+          "exact": 35
+        },
+        "RP": {
+          "exact": 35
+        }
+      },
+      "by_stratum": {
+        "B_only": {
+          "assigned": 5,
+          "complete_on_common_pairs": {
+            "paired": 5,
+            "both_complete": 5
+          },
+          "ordinal_paired": {
+            "tie": 5
+          },
+          "all_assigned_difference_bounds": [
+            0,
+            0
+          ],
+          "individual_grades": {
+            "QAMC": {
+              "2": 5
+            },
+            "RP": {
+              "2": 5
+            }
+          },
+          "excerpt_quality": {
+            "QAMC": {
+              "exact": 5
+            },
+            "RP": {
+              "exact": 5
+            }
+          }
+        },
+        "all_A": {
+          "assigned": 21,
+          "complete_on_common_pairs": {
+            "paired": 21,
+            "RP_only": 1,
+            "QAMC_only": 1,
+            "both_complete": 19
+          },
+          "ordinal_paired": {
+            "RP": 1,
+            "QAMC": 1,
+            "tie": 19
+          },
+          "all_assigned_difference_bounds": [
+            0,
+            0
+          ],
+          "individual_grades": {
+            "QAMC": {
+              "1": 1,
+              "2": 20
+            },
+            "RP": {
+              "2": 20,
+              "1": 1
+            }
+          },
+          "excerpt_quality": {
+            "QAMC": {
+              "exact": 21
+            },
+            "RP": {
+              "exact": 21
+            }
+          }
+        },
+        "contains_C": {
+          "assigned": 9,
+          "complete_on_common_pairs": {
+            "paired": 9,
+            "neither_complete": 1,
+            "QAMC_only": 2,
+            "both_complete": 6
+          },
+          "ordinal_paired": {
+            "tie": 7,
+            "QAMC": 2
+          },
+          "all_assigned_difference_bounds": [
+            2,
+            2
+          ],
+          "individual_grades": {
+            "QAMC": {
+              "1": 1,
+              "2": 8
+            },
+            "RP": {
+              "1": 3,
+              "2": 6
+            }
+          },
+          "excerpt_quality": {
+            "QAMC": {
+              "exact": 9
+            },
+            "RP": {
+              "exact": 9
+            }
+          }
+        }
+      }
+    },
+    "ApplicableGPT": {
+      "assigned": 14,
+      "complete_on_common_pairs": {
+        "paired": 13,
+        "QAMC_only": 1,
+        "both_complete": 12
+      },
+      "ordinal_paired": {
+        "QAMC": 1,
+        "tie": 12
+      },
+      "all_assigned_difference_bounds": [
+        0,
+        1
+      ],
+      "individual_grades": {
+        "QAMC": {
+          "2": 13,
+          "KNOWN_LENGTH_FAILURE": 1
+        },
+        "RP": {
+          "1": 1,
+          "2": 13
+        }
+      },
+      "excerpt_quality": {
+        "QAMC": {
+          "exact": 13
+        },
+        "RP": {
+          "exact": 14
+        }
+      },
+      "by_stratum": {
+        "B_only": {
+          "assigned": 5,
+          "complete_on_common_pairs": {
+            "paired": 5,
+            "both_complete": 5
+          },
+          "ordinal_paired": {
+            "tie": 5
+          },
+          "all_assigned_difference_bounds": [
+            0,
+            0
+          ],
+          "individual_grades": {
+            "QAMC": {
+              "2": 5
+            },
+            "RP": {
+              "2": 5
+            }
+          },
+          "excerpt_quality": {
+            "QAMC": {
+              "exact": 5
+            },
+            "RP": {
+              "exact": 5
+            }
+          }
+        },
+        "contains_C": {
+          "assigned": 9,
+          "complete_on_common_pairs": {
+            "paired": 8,
+            "QAMC_only": 1,
+            "both_complete": 7
+          },
+          "ordinal_paired": {
+            "QAMC": 1,
+            "tie": 7
+          },
+          "all_assigned_difference_bounds": [
+            0,
+            1
+          ],
+          "individual_grades": {
+            "QAMC": {
+              "2": 8,
+              "KNOWN_LENGTH_FAILURE": 1
+            },
+            "RP": {
+              "1": 1,
+              "2": 8
+            }
+          },
+          "excerpt_quality": {
+            "QAMC": {
+              "exact": 8
+            },
+            "RP": {
+              "exact": 9
+            }
+          }
+        }
+      }
+    }
+  },
+  "supports_task_delivery_advantage": true,
+  "requests": 168,
+  "status": {
+    "OK": 166,
+    "KNOWN_LENGTH_FAILURE": 2
+  },
+  "reported_tokens": 291083,
+  "unknown_usage": 0
+}

@@ -179,6 +179,21 @@ def verify_submission(source_archive):
     assert coded["summary"]["Figure14Judge"]["roles"]["BC"]["rationale_conditioned"]["difference"] == [-5,-1]
     assert coded["detailed_qamc_applicable_misses_by_verbatim_writer_access"] == {"B_absent":1,"C_visible":2}
     assert "net $-2$ on the 27 applicable positions" in tex
+    pair_audit = REPORTS / "fresh_rpeval_delivery_audit_v1"
+    pair_summary = json.loads((pair_audit / "SUMMARY.json").read_bytes())
+    assert not pair_summary["supports_task_delivery_advantage"]
+    qwen_joint = pair_summary["views"]["TaskQwen"]["complete_on_common_pairs"]
+    assert (qwen_joint["known"], qwen_joint["QAMC"], qwen_joint["RP"]) == (30, 29, 29)
+    single = REPORTS / "fresh_rpeval_single_delivery_v1"
+    single_rows = json.loads((single / "RESULT.json").read_bytes())
+    single_counts = json.loads((single / "SUMMARY.json").read_bytes())
+    single_replay = run_path(str(single / "summarize.py"))["summarize"](single_rows)
+    assert json.loads(json.dumps(single_replay)) == single_counts
+    for label, view in (("GPT-4.1", "TaskGPT"), ("Qwen", "TaskQwen")):
+        row = single_counts["views"][view]["complete_on_common_pairs"]
+        a = row.get("QAMC_only", 0) + row.get("both_complete", 0)
+        b = row.get("RP_only", 0) + row.get("both_complete", 0)
+        assert f"{a} versus {b} of {row['paired']} under {label}" in tex
     bench = json.loads((REPORTS / "frozen_letter_external_comparison_v1/SUMMARY.json").read_bytes())
     joint = bench["joint"]["paired"]
     expected.append(["Joint pass", f"{joint['paired']} first draws ({joint['paired']} letters)",

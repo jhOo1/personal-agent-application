@@ -30,6 +30,8 @@ FILES = {
     "frozen_query_only_control_v1": ("GROUPS.json","RESULTS.json","summarize.py"),
     "integrated_fresh_rpeval_v1": ("RESULT.json", "SUMMARY.json", "ROLE_BOUNDS.json", "summarize.py", "role_bounds.py",
                                    "RATIONALE_ROLE_SUMMARY.json", "rationale_role_audit.py"),
+    "fresh_rpeval_delivery_audit_v1": ("REGISTRATION.json", "SUMMARY.json", "MATCH_OVERLAP.json"),
+    "fresh_rpeval_single_delivery_v1": ("REGISTRATION.json", "RESULT.json", "SUMMARY.json", "summarize.py"),
     "frozen_letter_external_comparison_v1": ("RESULT.json", "SUMMARY.json", "summarize.py"),
     "benchpres_fresh_external_extension_v1": ("REGISTRATION.json", "SUMMARY.json", "settle.py"),
     "benchpres_format_dependency_v1": ("REGISTRATION.json", "SUMMARY.json", "COMPILED_SCOPE.json"),
