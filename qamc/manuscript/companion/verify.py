@@ -187,7 +187,13 @@ def verify_submission(source_archive):
     rows = [[cell.strip() for cell in row.split("&")] for row in split.split(r"\\") if "&" in row]
     if rows != expected:
         raise ValueError("Appendix table differs from the source-separated evidence")
-    print("Submission source matched six main results rows and three source-split appendix rows.")
+    short = json.loads((REPORTS / "source_balanced_release_crossover_v1/RESULTS.json").read_bytes())
+    paragraph = tex.split(r"\paragraph{Released short grading prompt.}", 1)[1].split("\n\n", 1)[0]
+    match, rating = short["totals"]["match"], short["totals"]["Judge"]
+    assert f'{short["common"]} complete tasks' in paragraph
+    assert f'{match["qamc"]} and {match["rp"]} of {short["positions"]} positions' in paragraph
+    assert f'{rating["qamc"]} and {rating["rp"]} out of {5 * short["common"]}' in paragraph
+    print("Submission source matched the main table, source-split table and released-prompt comparison.")
 
 
 def verify():
@@ -593,6 +599,8 @@ if __name__ == "__main__":
     subprocess.run([sys.executable, "-B", str(ROOT / "exercise_dispatch.py")], check=True)
     subprocess.run([sys.executable, "-B", "verify_scores.py"],
                    cwd=REPORTS / "release_prompt_external_triplets_v1", check=True)
+    subprocess.run([sys.executable, "-B", "verify_results.py"],
+                   cwd=REPORTS / "source_balanced_release_crossover_v1", check=True)
     subprocess.run([sys.executable, "-B", "letter_stability.py"],
                    cwd=REPORTS / "frozen_public_replay_v1", check=True)
     subprocess.run([sys.executable, "-B", "verify_letter_errors.py"],
