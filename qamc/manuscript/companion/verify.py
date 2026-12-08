@@ -134,7 +134,7 @@ def verify_repeated_letters(path):
         print(f"Three successful letters ({endpoint}): {common}, all-task difference [{lower}, {upper}]")
 
 
-def verify_submission(source_archive, joined, role_comparison, endpoints):
+def verify_submission(source_archive, joined, role_comparison, endpoints, advice_exposure):
     """Match the printed results and verification tables to bundled evidence."""
     import re
     from zipfile import ZipFile
@@ -210,6 +210,13 @@ def verify_submission(source_archive, joined, role_comparison, endpoints):
     assert common["possible_repair"] == attributed["guaranteed_repair"] == 1
     assert f'Of the {common["assigned"]} tasks with applicable preferences, at most one' in tex
     assert endpoints["rationale_conditioned"]["C"]["both"]["possible_repair"] == 0
+    support_empty = advice_exposure["B"]["empty_personas"]
+    count = support_empty["positions"]
+    matched = support_empty["matches"]["both"][0]
+    assert f"at least {matched} of {count} supporting positions match under both templates" in tex
+    driving = advice_exposure["C"]["verbatim"]
+    assert driving["positions"] - driving["matches"]["figure14"][1] == 1
+    assert f'At least one of {driving["positions"]} verbatim driving records still fails' in tex
     pair_audit = REPORTS / "fresh_rpeval_delivery_audit_v1"
     pair_summary = json.loads((pair_audit / "SUMMARY.json").read_bytes())
     assert not pair_summary["supports_task_delivery_advantage"]
@@ -760,6 +767,9 @@ if __name__ == "__main__":
     print("Reproduced the three-arm RPEval role comparison and rationale sensitivity.")
     endpoints = run_path(str(adapter / "protected_endpoint.py"))["verify"]()
     print("Reproduced protected repairs on the same saved RPEval answers under both templates.")
+    exposure_script = REPORTS / "frozen_public_replay_v1/advice_exposure_bounds.py"
+    advice_exposure = run_path(str(exposure_script))["verify"]()
+    print("Reproduced role-specific Match bounds for the archived writer-exposure groups.")
     letters = REPORTS / "frozen_letter_external_comparison_v1"
     external = subprocess.check_output([sys.executable, "-B", "summarize.py"], cwd=letters)
     assert json.loads(external) == json.loads((letters / "SUMMARY.json").read_bytes())
@@ -837,7 +847,7 @@ if __name__ == "__main__":
     assert [sum(row[i] for row in rows) for i in range(3)] == candidate["totals"] == [34, 24, 32]
     print("Supporting positions: QAMC 24–32 and IPE-C 28–30 of 34 after rationale coding.")
     if args.submission_source:
-        verify_submission(args.submission_source, joined, role_comparison, endpoints)
+        verify_submission(args.submission_source, joined, role_comparison, endpoints, advice_exposure)
     if args.runtime:
         for report, tests in (
             ("b2_packet_state_policy_v1", ["test_standalone", "test_compare_generators"]),

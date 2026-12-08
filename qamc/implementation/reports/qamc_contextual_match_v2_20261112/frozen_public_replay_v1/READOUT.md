@@ -78,6 +78,23 @@ We then audited the entire supporting-without-driving stratum (24 tasks, 34 supp
 
 The corresponding integrated-writer audit narrows its interval to **24–32 of 34**. Fifteen task grades determine every position directly. Nine partial grades had a unique recovered answer for the reconstructed writer request in the searched archives. For three, an exact grading request and matching score explanation locate the supporting successes. The explanations credit the role-play lesson and the local culture suggestion, and credit one of three supporting records in the color-palette answer. The remaining six retain per-task arithmetic bounds. The difference from the specialist's 28–30 therefore remains unresolved. There were zero new model calls. [Anonymous task counts](CANDIDATE_SUPPORT.json) · [Reconstruction and coding](candidate_support.py). Use the `candidate_support` export mode with a restored archive.
 
+### How many applicable positions can match without seeing their record?
+
+We aligned the 150 five-way complete RPEval assignments with their exact archived terminal writer requests. Each original position is classified as present verbatim, absent from an explicit empty-persona input, or other. Other covers nonempty packets without the full source and can include summaries. If a source appears verbatim, it counts in the verbatim column even if the original wording is available through the task fields. This is a writer-input measure. Routes may have used history upstream.
+
+| Applicable role | Writer exposure | Positions | Detailed matched | Figure 14 matched | Same position matched under both |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Support | Empty personas | 32 | 19–31 | 20–31 | 15–31 |
+| Support | Verbatim | 16 | 5–16 | 7–16 | 4–16 |
+| Support | Other | 20 | 9–20 | 11–20 | 6–20 |
+| Drive | Empty personas | 9 | 2–9 | 2–9 | 2–9 |
+| Drive | Verbatim | 82 | 35–82 | 40–81 | 23–81 |
+| Drive | Other | 4 | 1–4 | 0–4 | 0–4 |
+
+Bounds use only recorded Match totals and exact exposure counts. For each task and category of size $s$, if the two marginal match intervals are $[L_1,U_1]$ and $[L_2,U_2]$, the shared-match count is bounded by $[\max(0,L_1+L_2-s),\min(U_1,U_2)]$. We sum across assignments. Row endpoints are separate marginal bounds and need not coexist. At least 15 supporting positions match under both graders even at the empty-persona endpoint. At least one verbatim driving position misses on Figure 14. Choosing different routes changes the mix of tasks and histories, so these comparisons do not estimate the effect of admitting one more source. In particular, lack of verbatim exposure alone cannot be treated as a missed preference or used to infer how the answer was obtained.
+
+[Anonymous exposure counts and bounds](ADVICE_EXPOSURE_BOUNDS.json) · [Replay](advice_exposure_bounds.py). Use `python3.12 -B advice_exposure_bounds.py` in this directory, or `bash run.sh /path/to/qamc-contrastive advice_exposure_bounds` with the restored development archive to regenerate the export. No new inference or evaluation exposure.
+
 ### Paired joint-pass comparisons across all assigned letter draws
 
 On 93 draws of 31 development letters, the final candidate and Strong Gate shared the same physical draw on 54; a missing shared score contributes exactly zero paired difference. On the 39 remaining draws spanning four profiles, 33 have paired grades: eight candidate wins, 18 ties and seven losses. The full-assignment joint-pass difference can range from −2 to +5 versus Gate. Against Selectivity the observed comparisons are 34 wins, 38 ties and seven losses; even adverse completion of the missing outcomes leaves a net +19 (+38 at the upper bound). These bounds use a separate denominator for each comparator and assign each missing unshared score either binary outcome. They describe recorded development assignments. [Anonymous profile-grouped draws](LETTER_PAIRING_ROWS.json) · [Paired arithmetic](letter_pairing.py) · [Equal-profile sensitivity and counts](LETTER_PAIRING.json). Rebuild rows via the development-only letter_pairing export.

@@ -14,6 +14,7 @@ report, script = {
     "candidate_support": ("integrated_external_league_v1","league.py"),
     "support_rationale": ("integrated_external_league_v1","league.py"),
     "advice_roles": ("integrated_external_league_v1","league.py"),
+    "advice_exposure_bounds": ("integrated_external_league_v1","league.py"),
     "advice": ("integrated_external_league_v1","league.py"),
     "letter_partial": ("compiled_letter_brevity_delegation_v1","replay.py"),
     "letter_pairing": ("compiled_letter_brevity_delegation_v1","replay.py"),
@@ -51,6 +52,11 @@ if mode == "candidate_support":
 if mode == "support_rationale":
     from support_rationale import audit
     print(json.dumps(audit(ctx), indent=2))
+    sys.exit(0)
+if mode == "advice_exposure_bounds":
+    from advice_exposure_bounds import export, summarize
+    rows = export(ctx)
+    print(json.dumps(dict(rows=rows, summary=summarize(rows)), indent=2, sort_keys=True))
     sys.exit(0)
 if mode == "advice_roles":
     import re
