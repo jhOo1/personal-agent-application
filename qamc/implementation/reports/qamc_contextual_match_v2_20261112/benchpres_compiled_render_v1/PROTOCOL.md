@@ -1,0 +1,7 @@
+# Test deterministic emphasis on the integrated compiled letter path
+
+Measure only the proposed formatter. The 31-letter archive contributes all three fixed draws, and the remaining 17 exposed letters contribute their single fresh draw. The policy is evaluated on all 110 assigned deliveries. It may change a delivered answer only on the integrated compiled correspondence path, when a retained exact original preference line permits emphasis. Recognize text and negations with the existing deterministic renderer. Permit insertion of the four Markdown delimiter bytes only. Preserve all other paths and every byte of unchanged answers. Select interventions before reading their grades. Sealed, independent, and phase-check results are ineligible.
+
+Grade every changed text with the identical project Qwen contract and same verified serving configuration. Keep the already returned outcome for each byte-identical original and each untouched endpoint. Use no new generation, no new evidence selection, and no retry of an earlier grade. Retain unresolved scores in full-denominator bounds.
+
+A candidate passes only with a positive joint-pass increment on the 17-letter roster, positive overall joint passage across at least two development profiles, increased applicable emphasis, and no measured loss of task completeness, appropriate non-bold application or misuse control on any changed endpoint. Fractional or missing support cannot satisfy the condition. This tests a local execution mechanism on exposed data.
