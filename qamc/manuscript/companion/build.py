@@ -7,6 +7,14 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 REPORTS = Path("qamc/implementation/reports/qamc_contextual_match_v2_20261112")
+EXECUTABLE_JSON = frozenset(
+    REPORTS / directory / name
+    for directory, name in (
+        ("integrated_candidate_v1", "selection_prompts.json"),
+        ("b2_diet_query_specialist_replay_v1", "correspondence_prompts.json"),
+        ("b2_packet_state_policy_v1", "runtime_prompts.json"),
+    )
+)
 FILES = {
     "selectivity_three_expression_v1": ("three_expression.py", "three_results.py", "RESULTS.json", "PROTOCOL.md"),
     "selectivity_typography_control_v1": ("PROTOCOL.md", "RESULTS.json", "format_exposure.py", "format_results.py"),
@@ -110,7 +118,7 @@ FILES = {
 }
 
 
-def build(destination):
+def collect_members():
     members = {"README.md": (HERE / "README.md").read_bytes(),
                "ARTIFACTS.md": (HERE / "ARTIFACTS.md").read_bytes(),
                "verify.py": (HERE / "verify.py").read_bytes(),
@@ -147,6 +155,10 @@ def build(destination):
     members["SHA256SUMS"] = "".join(
         f"{sha256(data).hexdigest()}  {name}\n" for name, data in sorted(members.items())
     ).encode()
+    return members
+
+
+def write_archive(destination, members):
     with ZipFile(destination, "w") as archive:
         for name, data in sorted(members.items()):
             entry = ZipInfo(name, (1980, 1, 1, 0, 0, 0))
@@ -155,7 +167,23 @@ def build(destination):
             archive.writestr(entry, data, compress_type=ZIP_DEFLATED)
 
 
+def build(destination, arr_directory=None):
+    members = collect_members()
+    write_archive(destination, members)
+    if arr_directory is None:
+        return
+    assert {path.as_posix() for path in EXECUTABLE_JSON} <= members.keys()
+    data = {name: body for name, body in members.items()
+            if Path(name).suffix == ".json" and Path(name) not in EXECUTABLE_JSON}
+    software = {name: body for name, body in members.items() if name not in data}
+    arr_directory.mkdir(parents=True, exist_ok=True)
+    write_archive(arr_directory / "qamc-arr-software.zip", software)
+    write_archive(arr_directory / "qamc-arr-data.zip", data)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("destination", type=Path)
-    build(parser.parse_args().destination)
+    parser.add_argument("--arr-directory", type=Path, help="Also build separate ARR software and data archives")
+    args = parser.parse_args()
+    build(args.destination, args.arr_directory)

@@ -8,8 +8,11 @@ The final eligible ARR deadline for ACL 2027 long papers is January 4, 2027 at 2
 | --- | --- |
 | [submission.pdf](submission.pdf) | Anonymized long-paper draft, with the required limitations section immediately after the conclusion and a two-column appendix |
 | [submission-source.zip](submission-source.zip) | Rebuilds the manuscript with the official ACL style and BibTeX files; vector sources are included |
-| [companion/qamc-companion.zip](companion/qamc-companion.zip) | Optional anonymized material for arithmetic replay and synthetic inference checks |
+| [qamc-arr-software.zip](companion/qamc-arr-software.zip) | ARR software upload with inference code, runtime prompts, documentation and replay scripts |
+| [qamc-arr-data.zip](companion/qamc-arr-data.zip) | Separate ARR data upload with derived, anonymous outcomes |
 | [companion/ARTIFACTS.md](companion/ARTIFACTS.md) | Pinned upstream releases, grading distinctions, access and reproduction scope |
+
+The combined [local companion ZIP](companion/qamc-companion.zip) reconstructs the same tree for local use. For review, upload the software and data ZIPs separately. The submitting authors can use the LaTeX ZIP for editing. Reviewers only need the PDF and any optional review archives selected for upload. [ARR instructions on supplementary material](https://aclrollingreview.org/cfp#optional-supplementary-materials-appendices-software-and-data)
 
 In a fresh directory, the anonymous source and evidence archives have no repository-owner handle, local username path or common credential strings in their member contents. The PDF author metadata is blank. The paper text should be understandable without opening the supplementary archives. Raw benchmark histories and prompts, original answers, free-text reviewer outputs and credentials stay in the restricted experiment archive. [Submission checklist](https://aclrollingreview.org/authorchecklist)
 
@@ -55,8 +58,8 @@ Use the live form for the submitting cycle. This evidence map does not assume a 
 
 ## Author decisions still required
 
-- Confirm author order, affiliations, OpenReview profiles and ORCID records. Select the designated contributor and confirm their eligibility.
-- Review the disclosure on any publicly identifiable project materials, approval of artifact distribution, and the Responsible NLP form. Review all result claims against the final frozen evidence package.
+- Confirm author order and complete OpenReview profiles for all authors, including affiliation history, ORCID, emails, conflicts and publication links where applicable. Select a qualified, willing service contributor and confirm registration after submission.
+- The existing development archive is public under an identifiable account and includes the manuscript. Review this disclosure against the live preprint-status options before attesting. Use the anonymous uploads for review. Confirm artifact distribution and the Responsible NLP form against the final evidence package.
 - Check the live ARR venue and form before uploading. This working archive has no submitted OpenReview manuscript or ACL commitment.
 
 Sources for author actions appear in the [ARR author guidance](https://aclrollingreview.org/authors) and [ARR schedule](https://aclrollingreview.org/dates).

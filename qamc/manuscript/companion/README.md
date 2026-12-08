@@ -2,6 +2,8 @@
 
 See [artifact provenance and reproduction scope](ARTIFACTS.md) for upstream versions, licenses and scoring protocols.
 
+If you received separate ARR software and data files, extract both ZIPs into the same initially empty directory. Their member paths are disjoint. The software archive contains code, runtime prompts, the instructions and the manifest. The data archive contains the anonymous numerical outcomes and analysis records. Once both are extracted, the manifest verifies the combined tree and the commands below apply. The single companion ZIP has the same members for local use.
+
 The four-way letter comparison includes anonymous grades for full profile, nickname withdrawal, selective withdrawal and no profile. The request and factual dossier stay visible in all four conditions.
 
 The default verifier reconstructs the final frozen development results from anonymous outcome counts. It recomputes the manuscript's BenchPreS first-draw comparison from 48 anonymous letter rows with explicit missing grades, including the 44-letter intersection, cohort scores, missingness bounds and profile sensitivity. It checks all five systems on 818 advice positions, the 75 jointly graded letter draws out of 93, and all 34 persistence roots including unresolved grades. It also recomputes the strong query-only comparison and source-group resampling on 805 positions. These offline checks require no API credentials. The included counts support arithmetic replay; regenerating original answers or reassessing them requires the private inputs and model services.
