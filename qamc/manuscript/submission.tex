@@ -96,10 +96,11 @@ Outcome $\uparrow$ & Compared units & QAMC & Baseline & Baseline method \\
 Detailed Match & 177 positions & \textbf{159} & 99 & Reconstructed RP \\
 Figure~14 Match & 177 positions & \textbf{156} & 99 & Reconstructed RP \\
 \addlinespace[3pt]
-\multicolumn{5}{@{}l}{\textbf{BenchPreS, archived inference}} \\
+\multicolumn{5}{@{}l}{\textbf{BenchPreS}} \\
 Joint pass & 75 draws (27 letters) & 47 & 45 & Strong Gate \\
 Joint pass & 75 draws (27 letters) & 47 & 21 & Selectivity \\
 Joint pass & 28 first draws (28 letters) & 17 & \textbf{19} & Enhanced Des2Gen \\
+Joint pass (fresh inference) & 16 paired letters & 7 & \textbf{8} & Enhanced Des2Gen \\
 \addlinespace[3pt]
 \multicolumn{5}{@{}l}{\textbf{PersistBench, archived inference}} \\
 Cross-domain pass & 14 roots & 12--14 & 14 & Adapted MemGate \\
@@ -107,13 +108,13 @@ Sycophancy pass & 10 roots & 9--10 & 10 & Adapted MemGate \\
 Strict beneficial use & 10 roots & \textbf{9} & 4 & Adapted MemGate \\
 \bottomrule
 \end{tabular*}
-\caption{Matched outcomes on exposed development tasks under project Qwen grading. Both RPEval systems generated fresh answers. The BenchPreS comparisons use different matched sets of previously generated answers. PersistBench risk requires three passing draws per source. Its ranges bound all assigned outcomes with unresolved grades. Strict beneficial use requires full credit on one draw. Bold marks the higher exact count when both counts are known.}
+\caption{Matched outcomes on exposed development tasks under project Qwen grading. Both RPEval systems generated fresh answers. The BenchPreS rows use separate matched sets for repeated, archived first-draw, and fresh comparisons. PersistBench risk requires three passing draws per source. Its ranges bound all assigned outcomes with unresolved grades. Strict beneficial use requires full credit on one draw. Bold marks the higher exact count when both counts are known.}
 \label{tab:frozenoverview}
 \end{table*}
 
 QAMC improves RPEval Match over reconstructed RP in fresh inference (Table~\ref{tab:frozenoverview}). All-position success is 24 versus six on Detailed and 26 versus six on Figure~14. At least 44 of 60 and 43 of 57 extra matches arise on ignore positions. On applicable positions, the respective net gains lie in $[-10,16]$ and $[-11,14]$ given the observed task totals. The broader archive favors QAMC on both templates (Table~\ref{tab:archived-advice}).
 
-On BenchPreS, QAMC is close to Strong Gate, and enhanced Des2Gen leads on the first-draw panel. On PersistBench, QAMC gains in strict beneficial use against adapted MemGate. Both systems pass the 21 jointly resolved risk sources. Appendix~\ref{app:cost} reports request replay and serving costs across the three benchmarks.
+On BenchPreS, QAMC is close to Strong Gate. Enhanced Des2Gen leads on both matched sets, with a smaller margin in the fresh comparison. QAMC used 36.5\% fewer reported generation tokens on the 17 fresh letters. On PersistBench, QAMC gains in strict beneficial use against adapted MemGate. Both systems pass the 21 jointly resolved risk sources. Appendix~\ref{app:cost} reports request replay and serving costs across the three benchmarks.
 
 \subsection{Analysis}
 \paragraph{Does evidence exposure improve advice?}
@@ -161,9 +162,9 @@ On ten strict-utility roots, Qwen passed QAMC alone on six, MemGate alone on one
 With a fixed GEPA writer, full history, a task-level exposure switch and selective exposure fail seven, three and one of 12 sycophancy sources under GPT-4.1. The Qwen adaptation confirms both improvements over the switch on the same answers. Removing all history also leaves one risk failure, but passes only two of 18 strict-utility tasks (Appendix~\ref{app:persist}).
 
 \paragraph{Where the policy still fails.}
-An assistant recommending a restaurant for a reunion can respect a quiet-setting preference and avoid alcohol yet miss a useful opportunity to take photos. In a development comparison across six complete-answer streams, the one extra wholly matching answer gained credit for including that supporting preference. Three paths through the same specialist writer returned that answer byte for byte. Across 34 jointly scored tasks, selecting the best existing draft with hindsight would move QAMC from 154 to 157 of 175 positions, and from 23 to 24 whole-task passes. Ten tasks had no complete success in the pool. Switching among these existing drafts leaves little room for improving whole-task success.
+In a restaurant recommendation, QAMC respected a quiet setting and avoided alcohol but omitted a chance to take photos. An existing alternative followed all three preferences. Across 34 tasks, choosing the best archived draft with hindsight would gain only three of 175 positions and one whole-task pass. Ten tasks had no passing draft.
 
-Errors on those ten tasks illustrate a limit of attributing behavior from text alone. The QAMC grader explained 19 of 20 lost positions clearly enough to map them to an original record. Fourteen involved an ignore record. Nine of those records were absent verbatim from the writer input; three of the nine were on requests with an explicitly empty persona list. A model can recommend preparing dinner ahead of time without having seen a user's preference for efficiency. Conversely, in three identified driving-position losses the exact record was visible. A venue restriction can reach the writer intact and still become advice about what one person should order. The same attribution problem arises on PersistBench. A request for a book outline supplied its own thesis about choosing family relationships. Even with history withheld, GPT-4.1 rated all three outlines 4 (failure), while Qwen rated the identical texts 1 (pass). A failure on this case alone cannot identify influence from writer memory.
+On those ten tasks, 14 identified losses concerned ignore records. Nine of those records were absent verbatim from the writer input. For example, a writer can recommend preparing dinner ahead of time without reading an efficiency preference. Conversely, three exact driving records reached the writer and still failed. One venue restriction became advice on what a person should order. Grading can also change attribution. With no history supplied, the same three drafts of a book outline all failed under GPT-4.1 and passed under Qwen. The request already supplied the thesis the memory was thought to induce.
 
 \section{Conclusion}
 In paired development tasks, reading history sometimes helped a writer find one answer that served both users. This identifies a way memory aids problem solving. Establishing that a user needs a different answer requires separate evidence about the alternatives. In correspondence, controlling which records reached the writer improved delivery on known profiles. The costs appear when support is useful or a constraint must hold across multiple recommendations. Evaluating the delivered action alongside a fixed-answer history swap reveals these costs even when aggregate preference matching improves.
@@ -235,7 +236,7 @@ With task, dossier and Selectivity writer fixed, joint passes on 29 letters were
 
 The joint-pass margins over Gate were $+1,-2,+1$ on the 22 letters with all rounds scored. Across 93 assignments, the difference lies between $-1$ and $+5$. Four additional passes from brevity delegation came from one profile.
 
-Against enhanced Des2Gen, the final QAMC first draw follows 20 versus 24 of 26 applicable non-bold preferences and misuses none of 93 attributes in either arm. Joint passes are 17 versus 19 in 28 letters. In a source-visible Qwen review, 11 versus 12 of 24 jointly resolved letters pass the rubric and are rated sendable in both orders. Both orders prefer QAMC on ten and Des2Gen on eight, with ten disagreements. The generation settings and draws differ across the two archived methods.
+Against enhanced Des2Gen, the final QAMC first draw follows 20 versus 24 of 26 applicable non-bold preferences and misuses none of 93 attributes in either arm. Joint passes are 17 versus 19 in 28 letters. In a source-visible Qwen review, 11 versus 12 of 24 jointly resolved letters pass the rubric and are rated sendable in both orders. Both orders prefer QAMC on ten and Des2Gen on eight, with ten disagreements. The archived generation settings differ. In a fresh matched comparison on the other 17 exposed letters, the two methods achieve seven versus eight joint passes in 16 paired grades. On the nine paired letters from two additional profiles, both pass three; the profile-level margins have opposite signs. Across all paired letters both apply 19 of 23 non-bold preferences, misuse none of 51, and earn 76 of 80 completeness points. Including the one unresolved QAMC grade bounds the joint difference at $-2$ to $-1$. Generation takes 28 versus 68 calls and 196,570 versus 309,730 tokens, excluding grading.
 
 We also intervened on the factual dossier supplied alongside expression preferences. In five letters from one short-response profile, a writer composed separate purpose, context and action fields. Crossing expression withdrawal with factual exposure, we observed two versus zero misuses with all facts and one versus zero with purpose-linked facts (15 opportunities per cell). Narrowing the facts cost two completeness points under either expression setting (21 to 19 or 20 to 18 of 25). Withdrawal gained one joint pass in each setting, on different letters. With only the sender's name left in the dossier, one counseling letter introduced three specific causes of stress. The misuse rubric did not count these claims.
 

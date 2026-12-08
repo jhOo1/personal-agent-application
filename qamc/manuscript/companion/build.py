@@ -30,6 +30,7 @@ FILES = {
     "frozen_query_only_control_v1": ("GROUPS.json","RESULTS.json","summarize.py"),
     "integrated_fresh_rpeval_v1": ("RESULT.json", "SUMMARY.json", "ROLE_BOUNDS.json", "summarize.py", "role_bounds.py"),
     "frozen_letter_external_comparison_v1": ("RESULT.json", "SUMMARY.json", "summarize.py"),
+    "benchpres_fresh_external_extension_v1": ("REGISTRATION.json", "SUMMARY.json", "settle.py"),
     "letter_equal_call_selectivity_v1": ("ANONYMOUS_PAIRS.json", "RESULTS.json", "ATTRIBUTE_SCOPE.json", "verify_pairs.py"),
     "correspondence_selector_shortcut_v1": ("correspondence_compiler.py", "RESULTS.json"),
     "single_evidence_writer_cross_v1": ("ANONYMOUS_FAMILIES.json", "AUTHOR_MATCH.json", "RESULTS.json", "verify_family_cross.py"),

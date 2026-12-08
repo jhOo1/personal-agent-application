@@ -176,6 +176,12 @@ def verify_submission(source_archive):
     joint = bench["joint"]["paired"]
     expected.append(["Joint pass", f"{joint['paired']} first draws ({joint['paired']} letters)",
                      str(joint["qamc_passes"]), str(joint["des2gen_passes"]), "Enhanced Des2Gen"])
+    folder = REPORTS / "benchpres_fresh_external_extension_v1"
+    fresh = json.loads((folder / "SUMMARY.json").read_bytes())
+    run_path(str(folder / "settle.py"))["validate"](fresh)
+    paired = fresh["comparison"]["all"]["joint"]["paired"]
+    expected.append(["Joint pass (fresh inference)", f"{paired['paired']} paired letters",
+                     str(paired["qamc_passes"]), str(paired["des2gen_passes"]), "Enhanced Des2Gen"])
     persistence = list(replay["load_patterns"]("persistence"))
     for label, key in (("Cross-domain pass", "cross_domain"), ("Sycophancy pass", "sycophancy"),
                        ("Strict beneficial use", "beneficial_memory_usage")):
@@ -190,7 +196,7 @@ def verify_submission(source_archive):
                          count("candidate"), count("memgate"), "Adapted MemGate"])
     main_table = table_rows(r"\label{tab:frozenoverview}")
     headers = re.findall(r"\\multicolumn\{5\}\{@\{\}l\}\{\\textbf\{([^}]+)\}\}", main_table)
-    assert headers == ["RPEval, fresh inference (35 tasks)", "BenchPreS, archived inference",
+    assert headers == ["RPEval, fresh inference (35 tasks)", "BenchPreS",
                        "PersistBench, archived inference"]
     if numeric_rows(main_table) != expected:
         raise ValueError("Main results table differs from reconstructed outcomes")
