@@ -44,6 +44,7 @@ FILES = {
                                         "SEVERITY_ROWS.json", "SEVERITY_SUMMARY.json",
                                         "ROLE_COMPARISON.json", "role_comparison.py",
                                         "PROTECTED_ENDPOINT.json", "protected_endpoint.py"),
+    "persist_structured_final_pairs_v1": ("RESULT.json", "SUMMARY.json", "replay.py"),
     "rpe_matched_cost_v1": ("ANONYMOUS_COSTS.json", "SUMMARY.json", "replay.py"),
     "rpe_des2gen_matched_external_v1": ("RESULTS.json", "SUMMARY.json", "summarize.py", "PROTOCOL.md"),
     "main_case_mix_v1": ("case_mix.py", "RESULT.json"),

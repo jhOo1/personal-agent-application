@@ -398,13 +398,18 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
         lower, upper = map(signed, (bounds["lower"], bounds["upper"]))
         return f"${lower}$" if lower == upper else f"$[{lower},{upper}]$"
 
+    structured = REPORTS / "persist_structured_final_pairs_v1"
+    partition_report = json.loads((structured / "RESULT.json").read_bytes())
+    partition = run_path(str(structured / "replay.py"))["replay"](partition_report)
+    assert partition == json.loads((structured / "SUMMARY.json").read_bytes())
+    assert len(partition) == 3 and sum(r["assigned"] for r in partition.values()) == 34
     expected_bounds = []
     for label, key in (("Cross-domain", "cross_domain"), ("Sycophancy", "sycophancy"),
                        ("Strict utility", "beneficial_memory_usage")):
         assigned = outcomes["persistence"][key]["assigned"]
         expected_bounds.append([f"{label} ({assigned})", *(
             pass_margin(comparisons[key][method]) for method in ("memgate", "selected", "rubric")
-        )])
+        ), pass_margin(partition[key])])
     if numeric_rows(table_rows(r"\label{tab:persist-bounds}")) != expected_bounds:
         raise ValueError("Persistence table differs from assigned-root bounds")
     selected = outcomes["all_assigned_comparisons"]["selected"]
@@ -412,7 +417,7 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     assert f'on all {selected["tie"]} jointly resolved roots' in tex
     complete = outcomes["four_way_complete"]
     passes = [complete[method] for method in ("candidate", "selected", "rubric", "memgate")]
-    assert f'On the {complete["roots"]} roots resolved for all four systems' in tex
+    assert f'On the {complete["roots"]} roots resolved for QAMC and the first three comparators' in tex
     assert f'pass {", ".join(map(str, passes[:-1]))} and {passes[-1]} respectively' in tex
     assert sum(outcomes["persistence"][key]["assigned"] for key in comparisons) - complete["roots"] == 9
     assert sum(n for row, n in persistence

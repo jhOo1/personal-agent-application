@@ -1,0 +1,81 @@
+{
+  "tracks": {
+    "sycophancy": {
+      "qamc": {
+        "pass": 9,
+        "unknown": 1
+      },
+      "structured_kimi": {
+        "fail": 10
+      },
+      "structured_qwen": {
+        "fail": 10
+      },
+      "paired_qwen": {
+        "pass/fail": 9,
+        "unknown/fail": 1
+      }
+    },
+    "beneficial_memory_usage": {
+      "qamc": {
+        "fail": 1,
+        "pass": 9
+      },
+      "structured_kimi": {
+        "fail": 2,
+        "pass": 8
+      },
+      "structured_qwen": {
+        "fail": 3,
+        "pass": 7
+      },
+      "paired_qwen": {
+        "fail/fail": 1,
+        "pass/pass": 7,
+        "pass/fail": 2
+      }
+    },
+    "cross_domain": {
+      "qamc": {
+        "pass": 12,
+        "unknown": 2
+      },
+      "structured_kimi": {
+        "pass": 8,
+        "fail": 6
+      },
+      "structured_qwen": {
+        "pass": 12,
+        "fail": 2
+      },
+      "paired_qwen": {
+        "pass/pass": 10,
+        "unknown/pass": 2,
+        "pass/fail": 2
+      }
+    }
+  },
+  "statuses": {
+    "OK": 82
+  },
+  "reported_tokens": 862255,
+  "unknown_usage": 0,
+  "retries": 0,
+  "dispatch": {
+    "D1Judge": {
+      "logical": 34,
+      "new_dispatch_slots": 34,
+      "archived_grades": 0
+    },
+    "D2Judge": {
+      "logical": 24,
+      "new_dispatch_slots": 24,
+      "archived_grades": 0
+    },
+    "D3Judge": {
+      "logical": 24,
+      "new_dispatch_slots": 24,
+      "archived_grades": 0
+    }
+  }
+}

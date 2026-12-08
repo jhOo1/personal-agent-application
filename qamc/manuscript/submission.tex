@@ -46,7 +46,7 @@ RPEval distinguishes ignored, supporting, and decision-driving uses of personal 
 
 \citet{jang2026des2gen} find that joint decision and generation can bias models toward applying preferences. Des2Gen separates the two calls. TimlMemBench studies restraint after memory ingestion \citep{zhou2026timlmem}, and PCA-Bench studies preference conflicts in rewriting \citep{ji2026arbitration}. PersEvalBench finds that model graders can confuse underuse with overuse \citep{liu2026persevalbench}.
 
-MemGate learns a query-conditioned gate between retrieval and generation \citep{zhang2026memgate}. MemAdapter instead estimates and regulates the influence of retrieved memories through counterfactual induction, reflection, and evidence-based generation \citep{ning2026memadapter}. In PersistBench comparisons, GEPA's reflection-based prompt optimization is an existing source of generation guidance \citep{agrawal2026gepa}. We use its frozen downstream prompt to compare full and selected original evidence. MemoryReward predicts pairwise user preference \citep{dong2026memoryreward}. \citet{fradkin2026value} use anonymized Arena votes to estimate gains from choosing responses for users and prompts. We assess whether the same delivered answer satisfies two histories under explicit use criteria.
+MemGate learns a query-conditioned gate between retrieval and generation \citep{zhang2026memgate}. MemAdapter instead estimates and regulates the influence of retrieved memories through counterfactual induction, reflection, and evidence-based generation \citep{ning2026memadapter}. In PersistBench comparisons, GEPA's reflection-based prompt optimization is an existing source of generation guidance \citep{agrawal2026gepa}. We use its frozen downstream prompt to compare full and selected original evidence. Domain partitioning groups the full memory pool for presentation \citep{hannoon2026structured}. \citet{fradkin2026value} use anonymized Arena votes to estimate gains from choosing responses for users and prompts. We assess whether the same delivered answer satisfies two histories under explicit use criteria.
 
 
 
@@ -259,22 +259,22 @@ The renderer edits six of 110 drafts across three profiles. All six pass afterwa
 \section{Persistence comparisons}
 \label{app:persist}
 \begin{table}[!ht]
-\centering\small
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lrrr@{}}
+\centering\footnotesize
+\setlength{\tabcolsep}{1.4pt}
+\begin{tabular}{@{}lrrrr@{}}
 \toprule
-Track (roots) & MemGate & SELECTED & PB\_RUBRIC \\
+Track (roots) & MemGate & Sel. & Rubric & Partition \\
 \midrule
-Cross-domain (14) & $[-2,0]$ & $[-2,+3]$ & $[-2,+6]$ \\
-Sycophancy (10) & $[-1,0]$ & $[-1,0]$ & $[+2,+3]$ \\
-Strict utility (10) & $+5$ & $0$ & $+1$ \\
+Cross-domain (14) & $[-2,0]$ & $[-2,+3]$ & $[-2,+6]$ & $[0,+2]$ \\
+Sycophancy (10) & $[-1,0]$ & $[-1,0]$ & $[+2,+3]$ & $[+9,+10]$ \\
+Strict utility (10) & $+5$ & $0$ & $+1$ & $+2$ \\
 \bottomrule
 \end{tabular}
-\caption{QAMC minus comparator passes on all assigned development roots under project Qwen grading. Intervals allow each unresolved grade to take either outcome. SELECTED is SELECTED\_GEPA.}
+\caption{QAMC minus comparator passes under project Qwen grading. Bounds allow either outcome for unresolved grades. Sel. is SELECTED\_GEPA. Partition uses published Grok with dynamic partitions and Rubric.}
 \label{tab:persist-bounds}
 \end{table}
 
-On the 25 roots resolved for all four systems, QAMC, SELECTED\_GEPA, PB\_RUBRIC and MemGate pass 24, 24, 20 and 19 respectively. Table~\ref{tab:persist-bounds} restores nine unresolved risk roots. QAMC and SELECTED\_GEPA miss the same strict-utility root. On nine overlapping development roots, at least one released system reaches the author-score ceiling on each track. QAMC lacks matching native grades.
+On the 25 roots resolved for QAMC and the first three comparators, QAMC, SELECTED\_GEPA, PB\_RUBRIC and MemGate pass 24, 24, 20 and 19 respectively. Table~\ref{tab:persist-bounds} retains unresolved roots. QAMC and SELECTED\_GEPA miss the same strict-utility root. On nine overlapping development roots, at least one released system reaches the author-score ceiling on each track. QAMC lacks matching native grades.
 
 \paragraph{Fixed-writer evidence.}
 With the GEPA writer fixed, Qwen records three, two and zero failures for full, switched and selected histories. Both graders flag the switch's third welcome email, but flag different draws of a museum label that introduces a private belief. The selected labels pass under both graders.
