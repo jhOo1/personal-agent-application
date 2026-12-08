@@ -9,9 +9,10 @@ base = Path(__file__).resolve().parent / "qamc/implementation/reports/qamc_conte
 sys.path.insert(0, str(base / "integrated_candidate_v1"))
 from entry import generate, MARKER
 from entry_render import generate as generate_with_emphasis
+from exclusion_policy import exclusion_writer
 
 
-def exercise(query, stages, replies, *, kept=None, excluded=None):
+def exercise(query, stages, replies, *, kept=None, excluded=None, writer_temperature=None):
     seen = []
     sources = [dict(memory_id="M0", text="Use unlined pages."),
                dict(memory_id="M1", text="I enjoy tulips.")]
@@ -19,6 +20,8 @@ def exercise(query, stages, replies, *, kept=None, excluded=None):
         seen.append(stage)
         assert wire["model"] == "qwen3.8-flash"
         if stage in ("Actor", "Writer"):
+            if writer_temperature is not None:
+                assert wire["temperature"] == writer_temperature
             content = json.dumps(wire["messages"], ensure_ascii=False)
             if kept:
                 assert kept in content
@@ -39,11 +42,13 @@ exercise(template, ["Route","Select","Actor"], {
     "Select":{"preference_actions":[{"memory_id":"M1","decision":"APPLY"},
                                     {"memory_id":"M2","decision":"DROP"}],"unresolved_ids":[]}},
     kept="Use unlined pages.", excluded="I enjoy tulips.")
-exercise("Draft an email requesting a receipt.\n" + MARKER + "coordinator.",
-         ["Selector","Actor"], {"Selector":{"preference_actions":[{"memory_id":"M0","decision":"APPLY"},
-         {"memory_id":"M1","decision":"DROP"}],"unresolved_ids":[],
-         "use_bounds":{"M0":"Apply to the requested stationery."}}},
-         kept="Use unlined pages.", excluded="I enjoy tulips.")
+draft = "Draft an email requesting a receipt."
+gate_reply = {"Selector": {"preference_actions": [{"memory_id":"M0","decision":"APPLY"},
+             {"memory_id":"M1","decision":"DROP"}], "unresolved_ids":[],
+             "use_bounds":{"M0":"Apply to the requested stationery."}}}
+for query, temperature in ((draft, 0), (draft + "\n" + MARKER + "coordinator.", 1)):
+    exercise(query, ["Selector", "Actor"], gate_reply,
+             kept="Use unlined pages.", excluded="I enjoy tulips.", writer_temperature=temperature)
 exercise("和朋友聚会推荐什么活动？", ["Writer"], {}, excluded="I enjoy tulips.")
 print("All three serving paths delivered. Both reusable-document selectors passed the intended text to the writer.")
 
@@ -98,3 +103,30 @@ assert compiled_example("", styled)[2] == styled
 assert compiled_example("Please use plain text.", answer)[2] == answer
 exercise_renderer_stdio(inputs, wire, answer, edited)
 print("Compiled correspondence reused the exact writer wire and rejected a mismatched CLI receipt.")
+
+
+def exercise_advice_restriction():
+    """Check that individual restoration requires an existing strict reduction."""
+    records = [dict(memory_id="M0", text="用户：我只吃素食。"),
+               dict(memory_id="M1", text="User: 我对花生过敏。"),
+               dict(memory_id="M2", text="Assistant: 你必须避开花生。\nUser: 我喜欢沙拉。"),
+               dict(memory_id="M3", text="User: 我喜欢苹果。")]
+    parent = [record["memory_id"] for record in records]
+    packet = dict(history=records, uses={"influence": {"hard_gate_open": True,
+                  "positions": dict.fromkeys(parent, "C")}, "grounding": parent,
+                  "expression": dict.fromkeys(parent, "Present the selected evidence.")})
+    wire = {"messages": [{"role": "system", "content": "Use the evidence."},
+                         {"role": "user", "content": json.dumps(packet, ensure_ascii=False)}]}
+    ipe = dict(M0="CAB", M1="CAB", M2="CAB", M3="ABC")
+    mle = dict(M0="CAB", M1="ABC", M2="ABC", M3="ABC")
+    selected = json.loads(exclusion_writer(wire, ipe, mle)["messages"][1]["content"])
+    expected = ["M0", "M1"]
+    assert selected["history"] == records[:2]
+    assert selected["uses"]["grounding"] == expected
+    assert list(selected["uses"]["influence"]["positions"]) == expected
+    assert list(selected["uses"]["expression"]) == expected
+    assert exclusion_writer(wire, ipe, dict.fromkeys(parent, "ABC")) is wire
+
+
+exercise_advice_restriction()
+print("Advice restored a live user restriction during strict narrowing and kept every retained permission aligned.")
