@@ -134,15 +134,48 @@ def verify_repeated_letters(path):
         print(f"Three successful letters ({endpoint}): {common}, all-task difference [{lower}, {upper}]")
 
 
+def verify_exposure_figure(svg):
+    """Check every plotted count against the archived matched panels."""
+    from xml.etree import ElementTree
+
+    labels = {node.text for node in ElementTree.fromstring(svg).iter("{http://www.w3.org/2000/svg}text")}
+
+    def report(folder, filename="RESULTS.json"):
+        return json.loads((REPORTS / folder / filename).read_bytes())
+
+    advice = report("b2_diet_query_specialist_replay_v1", "QWEN_WRITER_CORRECTION.json")
+    arms = ("KEEP", "EMPTY", "empty")
+    rows = [row for row in advice["rows"] if row["intervened"]
+            and all(row["scores"].get(arm) is not None
+                    and None not in row["scores"][arm] for arm in arms)]
+    for arm in arms:
+        passes = sum(row["scores"][arm] == [row["positions"]] * 2 for row in rows)
+        assert f"{passes}/{len(rows)}" in labels
+
+    letters = report("selectivity_empty_control_v1")
+    totals = letters["totals"]
+    count = letters["common"]
+    for arm in ("WITHDRAW", "FULL", "EMPTY"):
+        assert f'{totals[arm]["joint"]}/{count}' in labels
+    bold = report("selectivity_typography_control_v1")["results"]["all"]
+    fitted = report("selectivity_three_expression_v1")["results"]["selected_paired"]
+    assert bold["common"] == fitted["common"] == count
+    controls = f'Bold-only {bold["totals"]["bold"]["joint"]}/{count}'
+    controls += f'   ·   Three fitted rules {fitted["totals"]["three"][-1]}/{count}'
+    assert controls in labels
+    print("Reconstructed the eight exposure-figure counts from the archived grades.")
+
+
 def verify_submission(source_archive, joined, role_comparison, endpoints, advice_exposure, letter_residuals):
     """Match the printed results and verification tables to bundled evidence."""
     import re
     from zipfile import ZipFile
     with ZipFile(source_archive) as archive:
         tex = archive.read("submission.tex").decode()
-        for stem in ("cross_history_protocol", "qamc_method"):
+        for stem in ("cross_history_protocol", "qamc_method", "fixed_writer_exposure"):
             assert archive.read(f"figures/{stem}.pdf").startswith(b"%PDF")
             assert archive.read(f"figures/{stem}.svg").startswith(b"<svg")
+        verify_exposure_figure(archive.read("figures/fixed_writer_exposure.svg"))
     replay = run_path(str(REPORTS / "frozen_public_replay_v1/verify.py"))
     outcomes = replay["verify"]()
     advice, current_letters = outcomes["advice"], outcomes["letter"]
@@ -381,7 +414,7 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
                          count("candidate"), count("memgate"), "Adapted MemGate"])
     main_table = table_rows(r"\label{tab:frozenoverview}")
     headers = re.findall(r"\\multicolumn\{5\}\{@\{\}l\}\{\\textbf\{([^}]+)\}\}", main_table)
-    assert headers == ["RPEval, matched development tasks (35 sources)", "BenchPreS",
+    assert headers == ["RPEval, matched development tasks (35 sources)", "BenchPreS, correspondence",
                        "PersistBench, archived inference"]
     if numeric_rows(main_table) != expected:
         raise ValueError("Main results table differs from reconstructed outcomes")

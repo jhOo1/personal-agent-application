@@ -1,0 +1,228 @@
+"""Draw the three anonymous paper figures as editable SVGs.
+
+Run this file in any directory. To render each SVG to a vector PDF, pass
+--pdf with svglib and reportlab installed.
+"""
+
+from argparse import ArgumentParser
+from html import escape
+from pathlib import Path
+
+INK = "#162B40"
+MUTED = "#4E6073"
+LINE = "#C9D7E4"
+BLUE = "#235EAB"
+PALE_BLUE = "#EDF4FF"
+TEAL = "#087F72"
+PALE_TEAL = "#E9F7F2"
+AMBER = "#8B561C"
+PALE_AMBER = "#FCF2DE"
+PAPER = "#F7F9FC"
+WHITE = "#FFFFFF"
+
+# Original single-weight drawings. Each path lives in a 24 x 24 icon grid.
+ICONS = {
+    "person": ("M4 21c0-4 3-6 8-6s8 2 8 6", "M12 3a4 4 0 1 0 0 8 4 4 0 1 0 0-8"),
+    "cards": ("M8 3h10l3 3v13H8z", "M5 6H3v16h14v-1", "M11 9h7m-7 4h7m-7 3h5"),
+    "message": ("M3 4h18v13H9l-6 4z", "M7 8h10M7 12h6"),
+    "letter": ("M3 5h18v14H3z", "m3 6 9 7 9-7"),
+    "branch": ("M4 12h8m0 0v-7h7m-7 7h7m-7 0v7h7", "m17 3 2 2-2 2m0 3 2 2-2 2m0 3 2 2-2 2"),
+    "park": ("M2 22h20m-16 0v-6m-4 0 4-6 4 6z", "m9 16 4-6 4 6zM13 16v6", "M19 3a2 2 0 1 0 0 4 2 2 0 1 0 0-4"),
+    "room": ("m2 11 10-8 10 8m-3-2v12H5V9", "M8 13h8v6H8z"),
+    "agent": ("M5 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z", "M12 7V3m-2 0h4M1 11v5m22-5v5M9 12h.1m5.9 0h.1M9 16h6"),
+}
+
+
+class Figure:
+    def __init__(self, stem, width, height, description):
+        self.stem = stem
+        self.parts = [
+            f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+            f'viewBox="0 0 {width} {height}" role="img" aria-labelledby="title">',
+            f'<title id="title">{escape(description)}</title>',
+        ]
+
+    def rect(self, x, y, w, h, fill, stroke="none", radius=8):
+        self.parts.append(
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{radius}" '
+            f'fill="{fill}" stroke="{stroke}" stroke-width="1.2"/>'
+        )
+
+    def dot(self, x, y, radius, color):
+        self.parts.append(f'<circle cx="{x}" cy="{y}" r="{radius}" fill="{color}"/>')
+
+    def label(self, x, y, value, size=17, color=INK, bold=False, align="start"):
+        weight = "bold" if bold else "normal"
+        self.parts.append(
+            f'<text x="{x}" y="{y}" font-family="Bitstream Vera Sans, Helvetica, sans-serif" font-size="{size}" '
+            f'font-weight="{weight}" fill="{color}" text-anchor="{align}">{escape(value)}</text>'
+        )
+
+    def path(self, commands, color=LINE, width=1.6):
+        self.parts.append(
+            f'<path d="{commands}" fill="none" stroke="{color}" stroke-width="{width}" '
+            'stroke-linecap="round" stroke-linejoin="round"/>'
+        )
+
+    def arrow(self, x1, y, x2, color=BLUE):
+        self.path(f"M{x1} {y}H{x2} m-5 -5 5 5-5 5", color)
+
+    def icon(self, name, x, y, size, color=BLUE):
+        self.parts.append(f'<g transform="translate({x} {y}) scale({size / 24})">')
+        for commands in ICONS[name]:
+            self.path(commands, color, 1.65)
+        self.parts.append("</g>")
+
+    def title(self, x, y, letter, title, accent):
+        self.rect(x, y - 18, 23, 23, accent, radius=5)
+        self.label(x + 11.5, y - 1, letter, 15, WHITE, True, "middle")
+        self.label(x + 32, y, title, 21, INK, True)
+
+    def file(self, directory, pdf):
+        svg = directory / (self.stem + ".svg")
+        svg.write_text("\n".join(self.parts + ["</svg>", ""]), encoding="utf-8")
+        if pdf:
+            import reportlab
+            from reportlab import rl_config
+            from reportlab.graphics import renderPDF
+            from svglib.svglib import register_font, svg2rlg
+
+            font_dir = Path(reportlab.__file__).parent / "fonts"
+            register_font("Bitstream Vera Sans", str(font_dir / "Vera.ttf"))
+            register_font("Bitstream Vera Sans", str(font_dir / "VeraBd.ttf"), weight="bold")
+            rl_config.useA85 = False
+            drawing = svg2rlg(str(svg))
+            renderPDF.drawToFile(drawing, str(svg.with_suffix(".pdf")), invariant=1)
+
+
+def motivation():
+    f = Figure("cross_history_protocol", 526, 310,
+               "Observed picnic drafts followed by an outcome-free crossed-history grading design.")
+    f.rect(1, 1, 524, 175, PAPER, LINE, 11)
+    f.title(13, 26, "A", "Same task, two drafts", BLUE)
+    f.label(513, 25, "OBSERVED", 16, BLUE, True, "end")
+    f.icon("person", 14, 37, 22)
+    f.label(45, 54, "“Picnic or board games with friends?”", 19)
+    f.rect(13, 64, 239, 65, WHITE, LINE)
+    f.rect(274, 64, 239, 65, PALE_TEAL)
+    f.icon("park", 24, 79, 34, BLUE)
+    f.icon("room", 284, 79, 34, TEAL)
+    f.label(70, 89, "EMPTY", 16, BLUE, True)
+    f.label(70, 113, "Lawn first", 21, INK, True)
+    f.label(331, 89, "KEEP + USES", 16, TEAL, True)
+    f.label(331, 113, "Indoors first", 19, INK, True)
+    f.path("M22 148h14m-10-4 4 4-4 4", TEAL)
+    f.label(46, 154, "Could the indoor plan suit both histories?", 18, INK, True)
+
+    f.rect(1, 183, 524, 126, WHITE, LINE, 11)
+    f.title(13, 210, "B", "Score each unchanged draft twice", TEAL)
+    f.label(513, 228, "OFFLINE TEST", 15, TEAL, True, "end")
+    for x, title in ((245, "Ignore"), (369, "Applicable")):
+        f.label(x, 249, title, 15, MUTED, True, "middle")
+    for row, name in enumerate(("Ignore draft", "Applicable draft")):
+        y = 255 + row * 24
+        f.label(15, y + 16, name, 15, INK)
+        for column, x in enumerate((193, 313)):
+            f.rect(x, y, 105, 21, PAPER, LINE, 4)
+            f.label(x + 52.5, y + 15, f"P(a{row}, h{column})", 16, MUTED, False, "middle")
+    return f
+
+
+def framework():
+    f = Figure("qamc_method", 1000, 381,
+               "Three task paths compile distinct writer prompts. The advice inset shows conditional reading and narrowing.")
+    f.rect(1, 1, 998, 379, WHITE, LINE, 12)
+    f.rect(1, 1, 186, 379, PAPER, LINE, 12)
+    f.title(13, 29, "1", "Dispatch", BLUE)
+    f.title(203, 29, "2", "Select evidence and instructions", TEAL)
+    f.title(662, 29, "3", "Writer and delivery", BLUE)
+
+    f.icon("message", 16, 57, 28)
+    f.label(16, 110, "Task + context", 17, INK, True)
+    f.label(16, 132, "Task form", 15, MUTED)
+    f.path("M88 151h70v28h27m-27-28V73h27m-27 54h27", BLUE, 1.6)
+    for y in (73, 127, 179):
+        f.arrow(181, y, 199, BLUE)
+    f.path("M15 191h143", LINE)
+    f.icon("cards", 16, 209, 29, TEAL)
+    f.label(16, 260, "Fixed memory", 17, INK, True)
+    f.label(16, 281, "Ordered records", 14, MUTED)
+    for x, name in ((16, "m1"), (58, "m2"), (100, "m3")):
+        f.rect(x, 298, 35, 27, WHITE, LINE, 5)
+        f.label(x + 17.5, 316, name, 15, TEAL, True, "middle")
+    f.label(16, 354, "Fixed per task", 14, MUTED)
+
+    rows = (
+        (47, PALE_BLUE, "Reusable template", "Style or grounding evidence", "GEPA writer delivers document", "cards", BLUE),
+        (101, PALE_AMBER, "Commissioned letter", "Expression evidence or Gate delegation", "Compiled or Gate letter writer", "letter", AMBER),
+        (155, PALE_TEAL, "Advice and other tasks", "Withdraw, retain or narrow the packet", "Evidence-conditioned answer", "agent", TEAL),
+    )
+    for y, fill, route, control, delivery, icon, accent in rows:
+        f.rect(203, y, 780, 48, fill, radius=7)
+        f.label(215, y + 20, route, 17, accent, True)
+        f.label(215, y + 39, control, 15)
+        f.arrow(611, y + 24, 646, accent)
+        f.icon(icon, 658, y + 10, 23, accent)
+        f.label(690, y + 21, delivery, 16, INK, True)
+        if icon == "letter":
+            f.label(690, y + 39, "Gate skips optional emphasis", 14, MUTED)
+        if icon == "agent":
+            f.label(690, y + 39, "The writer can receive no history", 14, MUTED)
+    f.path("M560 202v14m-4-4 4 4 4-4", TEAL)
+    f.rect(203, 217, 780, 148, PAPER, LINE, 9)
+    f.label(216, 240, "Advice detail: bounded-evidence path", 18, TEAL, True)
+    f.label(216, 263, "Driving IPE vote keeps packet", 16)
+    f.label(216, 287, "Read MLE only if required", 16)
+    f.label(216, 311, "Two valid negatives withdraw", 16)
+    f.label(216, 335, "Narrow only if 0 < |J| < |B|", 16, INK, True)
+    f.label(216, 354, "Other retained packets stay intact", 14, MUTED)
+
+    f.path("M507 243v106", LINE)
+    for x, label in ((526, "Packet B"), (641, "IPE"), (732, "MLE"), (826, "Result")):
+        f.label(x, 257, label, 15, MUTED, True)
+    for y, record, ipe, mle, result, fill, accent in (
+        (279, "m1", "drive", "drive", "keep in J", PALE_TEAL, TEAL),
+        (303, "m2*", "other", "drive", "keep in X", PALE_AMBER, AMBER),
+        (327, "m3", "other", "other", "withhold", WHITE, MUTED),
+    ):
+        f.rect(519, y - 16, 447, 21, fill, radius=4)
+        for x, value in ((526, record), (641, ipe), (732, mle), (826, result)):
+            f.label(x, y, value, 15, accent, x in (526, 826))
+    f.label(526, 350, "* Explicit requester exclusion", 14, AMBER)
+    f.label(959, 350, "E = [m1, m2]", 16, INK, True, "end")
+    return f
+
+
+def exposure():
+    f = Figure("fixed_writer_exposure", 530, 282,
+               "Matched fixed-writer interventions on advice and correspondence, with exact counts.")
+    f.title(13, 24, "A", "Advice · exact under both templates", BLUE)
+    f.title(13, 158, "B", "Letters · joint passes", TEAL)
+    for y_base, maximum, rows in (
+        (54, 55, (("KEEP", 17, TEAL), ("EMPTY", 5, "#8796A7"), ("Query only", 6, BLUE))),
+        (188, 29, (("Selected", 22, TEAL), ("Full", 6, "#8796A7"), ("Empty", 5, "#A9B4C1"))),
+    ):
+        for i, (name, value, color) in enumerate(rows):
+            y = y_base + 26 * i
+            f.label(14, y + 5, name, 16, INK, i == 0)
+            f.rect(126, y - 9, 293, 13, PAPER, radius=3)
+            f.rect(126, y - 9, 293 * value / maximum, 13, color, radius=3)
+            f.label(435, y + 5, f"{value}/{maximum}", 18, INK, i == 0)
+    f.path("M13 126h501")
+    f.rect(13, 255, 501, 24, PALE_AMBER, radius=4)
+    f.label(22, 272, "Bold-only 17/29   ·   Three fitted rules 20/29", 17, AMBER)
+    return f
+
+
+def main():
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--pdf", action="store_true", help="also write vector PDF companions")
+    parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parent)
+    args = parser.parse_args()
+    args.output.mkdir(parents=True, exist_ok=True)
+    for build in (motivation, framework, exposure):
+        build().file(args.output, args.pdf)
+
+
+if __name__ == "__main__":
+    main()

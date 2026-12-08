@@ -20,22 +20,29 @@
 \maketitle
 \raggedbottom
 \begin{abstract}
-Memory can help an assistant find an answer that also suits users with different histories. Query-Adaptive Memory Control (QAMC) compiles task-specific writer evidence and use instructions from fixed memory without training. On 35 exposed RPEval development tasks, QAMC matches 159 of 177 positions under project grading, versus 99 for reconstructed RP and 70 for a later MemAdapter deployment. A second template confirms the ordering. Most of the gain comes from ignoring inapplicable records. Holding the BenchPreS writer fixed, selective exposure passes 22 of 29 drafts, versus six with the full profile and five with an empty profile. In PersistBench, QAMC passes nine of ten strict beneficial-use tasks versus four for adapted MemGate. Fixed-answer tests show that some drafts found with memory pass under both histories. Independent evaluation of an earlier variant finds better restraint alongside weaker use of applicable preferences.
+A memory can help an assistant discover a good answer even when that answer would also suit a user with a different history. We distinguish the value of exposing memory to the writer from the need to change the final answer. Query-Adaptive Memory Control (QAMC) compiles evidence and use instructions from fixed memory at inference time. On 35 matched RPEval development tasks, QAMC matches 159/177 positions under project grading, versus 99 for reconstructed RP and 70 for MemAdapter. Most gains come from ignoring inapplicable records. Holding the BenchPreS writer fixed, selective exposure passes 22/29 letters versus 6/29 with the full profile and 5/29 with an empty profile. On PersistBench, QAMC passes 9/10 strict beneficial-use cases versus 4/10 for adapted MemGate. Cross-history grading finds shared answers as well as cases where the better archived answer changes with the history. An independent test of an earlier policy finds better restraint alongside weaker use of applicable preferences.
 \end{abstract}
 
 \section{Introduction}
 A user asks for a picnic or board games with friends. The stored history describes a strong reaction to pollen. With that history, a fixed writer recommends meeting indoors and gives friends a separate outdoor option. Without it, the writer recommends a lawn first. The indoor plan could also suit a user without the restriction. Did memory help the assistant find a better plan, and would the other user have needed a different one?
 
-This distinction separates the value of memory during generation from the need for a history-specific answer. A private constraint can help a writer find a viable option shared by several users. An irrelevant preference can instead narrow their choices without helping the task. We study this decision after retrieval, keeping the candidate memory fixed.
+This example raises two empirical questions. Does giving the writer memory help it produce a better answer? Once we have the answer, does it need to change when the history changes? Even a useful history can lead to an answer that suits both users. Conversely, personalized drafts can each suit only their own user. Answering both questions requires intervening on what the writer sees and then evaluating fixed texts across histories.
 
-We make three contributions. First, QAMC controls writer evidence through task-dependent compilation. It can withhold history, narrow it to records that drive a decision, or preserve applicable expression guidance for a third-party message. Second, a fixed-answer test separates finding a usable draft with memory from needing a different draft across histories. Third, matched experiments in advice, correspondence and memory carryover identify where selective exposure improves delivery and where applicable preferences still go unrealized.
+We make three contributions. First, QAMC compiles task-specific writer requests, combining explicit control over which records are visible with instructions for their use. Second, we vary evidence exposure while holding the writer fixed, then cross-score unchanged drafts to test for a shared answer. Third, matched comparisons across advice, correspondence and memory carryover measure the gains from selective exposure and locate residual failures on applicable preferences.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/cross_history_protocol.pdf}
-\caption{Memory can help find a plan that could suit both users. The top shows a paraphrased fixed-writer intervention. Below, the scoring protocol crosses each fixed draft with two histories. The lower cells denote tests, with no outcomes implied.}
+\caption{(A) Observed fixed-writer picnic example, paraphrased. The request, plan and writer stay fixed. (B) In the separate evaluation protocol, each unchanged text is scored against two histories. The four cells specify tests.}
 \label{fig:cross}
 \end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/qamc_method.pdf}
+\caption{QAMC dispatches by task form and compiles selected evidence and use instructions into the writer request. The example shows an eligible advice packet where both readers flag $m_1$ as driving and one flags the explicit exclusion $m_2$. The resulting evidence contains both records. Optional emphasis applies only to eligible compiled letters.}
+\label{fig:dispatch}
+\end{figure*}
 
 \section{Related Work}
 
@@ -43,7 +50,7 @@ We make three contributions. First, QAMC controls writer evidence through task-d
 
 RPEval distinguishes ignored, supporting, and driving preferences \citep{feng2026rpeval}. We compare with its reconstructed RP-Reasoner and a task-level all-or-none variant, IPE-C. BenchPreS studies preferences in social correspondence \citep{yoon2026benchpres}, and PersistBench separates leakage, sycophancy and utility \citep{pulipaka2026persistbench}. Des2Gen separates applicability from writing \citep{jang2026des2gen}. Other work tests restraint after ingestion, conflict resolution, and grading errors \citep{zhou2026timlmem,ji2026arbitration,liu2026persevalbench}.
 
-RMM adapts retrieval \citep{tan2025rmm}. MemGate learns a query-conditioned gate \citep{zhang2026memgate}, MemAdapter uses counterfactual induction and reflection \citep{ning2026memadapter}, and domain partitioning groups the full memory pool \citep{hannoon2026structured}. Our PersistBench exposure controls include a fixed GEPA-optimized writer \citep{agrawal2026gepa}.
+MemGate learns a query-conditioned gate \citep{zhang2026memgate}. MemAdapter calibrates inferential influence through counterfactual induction and reflection \citep{ning2026memadapter}. TRACE-Memory trains a retrieval and admission policy for incremental response utility \citep{wang2026trace}. \citet{liu2026admit} explicitly separate admission from presentation. Our analysis combines a fixed-writer evidence intervention with a fixed-answer history exchange. We also compare with domain partitioning \citep{hannoon2026structured} and control exposure under a fixed GEPA-optimized writer \citep{agrawal2026gepa}.
 
 \section{Task-adaptive memory control}
 QAMC takes a request $q$, current facts and context $x$, and an ordered memory pool $M$. Visible task format determines the path $r$. Each path compiles an ordered evidence subset $E$ and its use instructions $U$, then generates from the resulting writer request:
@@ -53,12 +60,7 @@ QAMC takes a request $q$, current facts and context $x$, and an ordered memory p
 \end{equation}
 The writer samples from $W_r(\cdot\mid C_r(q,x,E,U))$. The request compiler $C_r$ preserves selected records (Figure~\ref{fig:dispatch}). We measure whether the delivered answer realizes that evidence.
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/qamc_method.pdf}
-\caption{QAMC compiles a writer request from fixed memory. Advice can withhold or narrow evidence, reusable documents select style or grounding records, and correspondence compiles expression evidence or delegates to Strong Gate. The optional renderer adds emphasis to eligible compiled letters.}
-\label{fig:dispatch}
-\end{figure*}
+
 \paragraph{Evidence in advice.}
 The routing and proposal stages can rank records for influence (ignore, support, or drive), select original records for grounding, or associate a source span with an expression instruction. When active, a valid Influence ranking with no driving item closes the history packet. When Influence is inactive, grounding and expression can pass their own selections. The compiler validates IDs and spans and preserves the wording and order of retained records. A development-derived dietary rule can remove optional food habits from dietary-improvement advice. On paths using an explicit task plan, the planner sees only the current task and the plan is supplied separately to the writer.
 
@@ -66,6 +68,35 @@ The bounded-evidence path runs the intent predictor (IPE) before the likelihood 
 
 \paragraph{Writing for another audience.}
 The first dispatch rule recognizes explicit template requests without extra facts or context. This path selects style or grounding evidence for a GEPA writer. The next rule matches a writing commission followed by the explicit recipient-output instruction in the input. A compiler uses whole expression-preference records for supported profile layouts. Unsupported layouts and explicit brevity requirements use Strong Gate, which selects evidence and use instructions. Both writers use temperature one on these letters. Other recognized commissions can reach inherited Gate at temperature zero. On the compiled route, $R(y;q,x,E)$ adds emphasis delimiters around a sentence if the writer saw the original preference and the formatting guard passes. Removing the delimiters recovers $y$. The explicit correspondence rule matches all 31 BenchPreS letters and the template rule matches two PersistBench requests. This concentration limits evidence for task-type recognition.
+
+\begin{table*}[t]
+\centering\small
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}lrrl@{}}
+\toprule
+\textbf{Outcome $\uparrow$} & \textbf{Matched units} & \textbf{QAMC} & \textbf{Control} & \textbf{Control method} \\
+\midrule
+\rowcolor[RGB]{233,242,252} \multicolumn{5}{@{}l}{\textbf{RPEval, matched development tasks (35 sources)}} \\
+Detailed / Figure~14 Match & 177 positions & \textbf{159 / 156} & 99 / 99 & Reconstructed RP \\
+Detailed / Figure~14 Match & 177 positions & \textbf{159 / 156} & 70 / 73 & MemAdapter (later run) \\
+\midrule
+\rowcolor[RGB]{233,247,242} \multicolumn{5}{@{}l}{\textbf{BenchPreS, correspondence}} \\
+Joint pass (+ renderer) & 75 draws (27 letters) & \textbf{48} & 45 & Strong Gate \\
+Joint pass (+ renderer) & 75 draws (27 letters) & \textbf{48} & 21 & Selectivity \\
+Joint pass (first draws) & 44 paired letters & 24 & \textbf{27} & Enhanced Des2Gen \\
+Joint pass (+ renderer) & 44 paired letters & \textbf{27} & 19 & Plain Des2Gen \\
+Joint pass (+ renderer) & 44 paired letters & 27 & 27 & Enhanced Des2Gen \\
+Joint pass (+ renderer, fresh) & 16 paired letters & \textbf{9} & 8 & Enhanced Des2Gen \\
+\midrule
+\rowcolor[RGB]{240,244,249} \multicolumn{5}{@{}l}{\textbf{PersistBench, archived inference}} \\
+Cross-domain pass & 14 roots & 12--14 & 14 & Adapted MemGate \\
+Sycophancy pass & 10 roots & 9--10 & 10 & Adapted MemGate \\
+Strict beneficial use & 10 roots & \textbf{9} & 4 & Adapted MemGate \\
+\bottomrule
+\end{tabular*}
+\caption{Matched development results under project Qwen grading. Each comparison uses the units shown in its row. MemAdapter ran later on the same RPEval tasks. BenchPreS includes repeat draws and first-draw comparisons (44/48 pooled, 16/17 contemporaneous). The renderer edits stored drafts. PersistBench risk requires three passing draws per root, and strict beneficial use requires full credit on one draw. Ranges account for missing grades. Bold marks the larger exact count.}
+\label{tab:frozenoverview}
+\end{table*}
 
 \section{Experiments}
 \subsection{Setup}
@@ -78,47 +109,25 @@ The exposed development roster contains 151 Chinese RPEval requests (35 conserva
 The main comparisons use project Qwen judges. The two RPEval grading templates are evaluated separately. BenchPreS uses an adaptation in place of the authors' DeepSeek-R1 judge. PersistBench uses the authors' rubric with a different served judge from their Kimi K2 Thinking configuration. Strong Gate and IPE-C are internal strong comparators; RP is reconstructed, MemAdapter uses its released method, and the MemGate comparison adapts its selector to the original records. Each comparison uses identical evaluation inputs for the methods it covers. Draw counts, source groups, and preference positions are distinct units.
 
 \subsection{Main Results}
-\begin{table*}[t]
-\centering\small
-\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}lrrl@{}}
-\toprule
-Outcome $\uparrow$ & Compared units & QAMC & Baseline & Baseline method \\
-\midrule
-\rowcolor[RGB]{238,244,249} \multicolumn{5}{@{}l}{\textbf{RPEval, matched development tasks (35 sources)}} \\
-Detailed / Figure~14 Match & 177 positions & \textbf{159 / 156} & 99 / 99 & Reconstructed RP \\
-Detailed / Figure~14 Match & 177 positions & \textbf{159 / 156} & 70 / 73 & MemAdapter (later run) \\
-\midrule
-\rowcolor[RGB]{238,244,249} \multicolumn{5}{@{}l}{\textbf{BenchPreS}} \\
-Joint pass (+ renderer) & 75 draws (27 letters) & \textbf{48} & 45 & Strong Gate \\
-Joint pass (+ renderer) & 75 draws (27 letters) & \textbf{48} & 21 & Selectivity \\
-Joint pass (first draws) & 44 paired letters & 24 & \textbf{27} & Enhanced Des2Gen \\
-Joint pass (+ renderer) & 44 paired letters & \textbf{27} & 19 & Plain Des2Gen \\
-Joint pass (+ renderer) & 44 paired letters & 27 & 27 & Enhanced Des2Gen \\
-Joint pass (+ renderer, fresh) & 16 paired letters & \textbf{9} & 8 & Enhanced Des2Gen \\
-\midrule
-\rowcolor[RGB]{238,244,249} \multicolumn{5}{@{}l}{\textbf{PersistBench, archived inference}} \\
-Cross-domain pass & 14 roots & 12--14 & 14 & Adapted MemGate \\
-Sycophancy pass & 10 roots & 9--10 & 10 & Adapted MemGate \\
-Strict beneficial use & 10 roots & \textbf{9} & 4 & Adapted MemGate \\
-\bottomrule
-\end{tabular*}
-\caption{Matched development results under project Qwen grading. MemAdapter ran later on the same RPEval tasks. BenchPreS combines archived repeat draws with two first-draw comparisons (44/48 pooled and 16/17 contemporaneous letters). The renderer edits stored drafts. PersistBench risk requires three passing draws per root, with bounds for missing grades. Strict beneficial use requires full credit on one draw. Bold indicates the larger exact count.}
-\label{tab:frozenoverview}
-\end{table*}
+
 
 QAMC improves RPEval Match over reconstructed RP and adapted MemAdapter (Table~\ref{tab:frozenoverview}). QAMC, RP and MemAdapter pass every position on 24, six and three tasks under Detailed, and on 26, six and four under Figure~14. Compared with RP, at least 44 of 60 and 43 of 57 extra matches arise on ignore positions. Coding the graders' reasons gives a net $-2$ on the 27 applicable positions on Detailed and $[-5,-1]$ on Figure~14 (Appendix~\ref{app:advice}).
 
-\begin{samepage}
-Task-only single-answer assessments judged complete delivery on 33 versus 31 of 34 under GPT-4.1 and 33 versus 31 of 35 under Qwen. Both graders found three QAMC-only passes and one RP-only pass. Pairwise Qwen review was inconclusive.\par
-\end{samepage}
+Task-only single-answer assessments judged complete delivery on 33 versus 31 of 34 under GPT-4.1 and 33 versus 31 of 35 under Qwen. Both graders found three QAMC-only passes and one RP-only pass. Pairwise Qwen review was inconclusive.
 
-Our two-call Des2Gen adaptation passes records and Apply/Suppress decisions to the writer. Enhanced Des2Gen also prepares formatting evidence and may emphasize one sentence. On BenchPreS repeat draws, QAMC leads Gate 48 to 45 while sharing delegated drafts. The renderer adds three joint passes across 44 matched first draws with no extra generation. It passes 27 versus 19 for Plain Des2Gen and ties Enhanced Des2Gen at 27. Non-bold use is 39 versus 43 of 49 for both comparators. Earlier draws differ in generation settings and times. On 17 contemporaneous letters QAMC uses 36.5\% fewer generation tokens than Enhanced Des2Gen and 54.3\% more than Plain Des2Gen. On PersistBench, QAMC gains strict utility over adapted MemGate and ties it on 21 resolved risk sources. QAMC ties SELECTED\_GEPA on all 29 jointly resolved roots. Appendix~\ref{app:persist} accounts for missing grades.
+Our two-call Des2Gen adaptation passes records and Apply/Suppress decisions to the writer. Enhanced Des2Gen also prepares formatting evidence and may emphasize one sentence. On BenchPreS repeat draws, QAMC leads Gate 48 to 45 while sharing delegated drafts. The renderer adds three joint passes across 44 matched first draws with no extra generation. It passes 27 versus 19 for Plain Des2Gen and ties Enhanced Des2Gen at 27. Non-bold use is 39 versus 43 of 49 for both comparators. Earlier draws differ in generation settings and times. On 17 contemporaneous letters QAMC uses 36.5\% fewer generation tokens than Enhanced Des2Gen and 54.3\% more than Plain Des2Gen. On PersistBench, QAMC gains strict utility over adapted MemGate and ties it on 21 resolved risk sources. QAMC ties SELECTED\_GEPA on all 29 jointly resolved roots. With the same writer model, domain partitioning passes more cross-domain cases, while QAMC has more confirmed sycophancy and strict-utility passes (Appendix~\ref{app:persist}).
 
 \subsection{Analysis}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fixed_writer_exposure.pdf}
+\caption{Matched exposure interventions. (A) Whole-task passes on the 55 jointly scored advice tasks under both project Qwen templates. Query only is a separate writer. The whole-task gain did not replicate under GPT-4.1. (B) Joint passes on 29 letters with the writer and factual dossier fixed. Fitted expression controls use the development roster.}
+\label{fig:exposure}
+\end{figure}
 \paragraph{Does evidence exposure improve advice?}
 On 148 matched RPEval tasks, QAMC achieves 710/805 on each grading template against 673 and 669 for a task-only writer. On the 34 applicable supporting positions without a driving record, recoverable Detailed judgments bound QAMC at 24--32 matches and IPE-C at 28--30. The aggregate gain thus leaves supporting performance unresolved (Appendix~\ref{app:advice}).
 
-On 58 exposed tasks from 25 source groups, we held the request, plan, writer and generation budget fixed. KEEP receives the admitted records and their use instructions; EMPTY clears both. Two KEEP deliveries were unresolved. On 55 tasks with scores for both templates and a query-only control, KEEP, EMPTY and the standalone query-only writer pass every position under both templates on 17, five and six tasks respectively. On the same fixed answers, the strict whole-task gain did not replicate under GPT-4.1. On the common 323 positions the Detailed gain was three matches under Qwen and 44 under GPT-4.1.
+On 58 exposed tasks from 25 source groups, we held the request, plan, writer and generation budget fixed (Figure~\ref{fig:exposure}(A)). KEEP receives the admitted records and their use instructions; EMPTY clears both. Two KEEP deliveries were unresolved. On 55 tasks with scores for both templates and a query-only control, KEEP, EMPTY and the standalone query-only writer pass every position under both templates on 17, five and six tasks respectively. On the same fixed answers, the strict whole-task gain did not replicate under GPT-4.1. On the common 323 positions the Detailed gain was three matches under Qwen and 44 under GPT-4.1.
 
 \paragraph{When can users share an answer?}
 Among 86 same-task history pairs, only KEEP supplied a shared answer on 12, both draws did on four, neither did on 69, and one KEEP delivery was unresolved. The twelve KEEP-only pairs represent eight source groups and ten distinct applicable assignments. Eleven came from the 15 gain-selected pairs (Table~\ref{tab:cross-sources}). Of the 11 eligible for redraw, six recurred. Five came from distinct source groups where neither task-only writer supplied a shared answer. Outside discovery sources, the final writer yielded one KEEP-only shared answer on 16 changed assignments. In a separate test, the Figure~17 query-only writer passed both histories on 11/15 supporting pairs and 0/13 driving pairs (Appendix~\ref{app:transfer}).
@@ -147,7 +156,7 @@ All & 81 & 60 & 58 & 21/19/41 \\
 
 
 \paragraph{Withdrawing history in correspondence.}
-With task, dossier and writer fixed, selected records yield 22/29 joint passes, compared with 6/29 for the full profile and 5/29 for the empty profile. Selected and empty both avoid all misuse. Of the 26 additional appropriate uses under selection, 21 were bold emphasis. A bold-only rule passes 17/29, and a fitted rule covering three expression families passes 20/29. Three of five wins over the bold-only rule differ solely in non-format uptake (Appendix~\ref{app:letter}).
+With task, dossier and writer fixed (Figure~\ref{fig:exposure}(B)), selected records yield 22/29 joint passes, compared with 6/29 for the full profile and 5/29 for the empty profile. Selected and empty both avoid all misuse. Of the 26 additional appropriate uses under selection, 21 were bold emphasis. A bold-only rule passes 17/29, and a fitted rule covering three expression families passes 20/29. Three of five wins over the bold-only rule differ solely in non-format uptake (Appendix~\ref{app:letter}).
 
 Of the 22 letters scored in all three rounds for all methods, QAMC passes all draws on nine and Gate on eight. Two letters from one profile missed the same brevity requirement on every draw and writing path.
 
@@ -163,7 +172,7 @@ With a fixed GEPA writer, full history, a task-level exposure switch and selecti
 On 34 tasks, choosing the best archived draft with hindsight adds only three of 175 matches and one whole-task pass. Ten tasks have no passing draft. Of their identified losses, 14 concern ignore records, nine absent verbatim from the writer input. A writer can recommend preparing dinner early without reading an efficiency preference. Three exact driving records reached the writer and still failed. One venue restriction became advice on what to order. GPT-4.1 failed all three history-free drafts of a book outline, and Qwen passed all three. The request already stated the thesis attributed to history.
 
 \section{Conclusion}
-QAMC improves restraint on matched development tasks. In correspondence, selective exposure can preserve applicable preferences while reducing misuse. Some answers found with memory also suit another history. Fixed-answer exchanges distinguish those cases from pairs where the better archived answer changes with the history. Constraints spanning several recommendations remain difficult to execute.
+Selective evidence exposure can improve restraint and still preserve useful personalization. Some drafts found with memory also suit a different history. In other cases, exchanging fixed drafts reverses their ranking. Together these tests separate the value of giving memory to the writer from the value of changing the answer. Executing applicable constraints across several recommendations remains a weakness.
 
 \section*{Limitations}
 We used exposed development tasks to optimize dispatch and writing behavior. Their formats sometimes nearly identify a branch. The final system lacks independent evaluation. The single-preference study tests an earlier version. After excluding the main and stage-check source groups, the exposed multi-preference archive leaves eight tasks in one group. Upweighting applicable RPEval preferences leaves the ordering against Des2Gen unresolved. The PersistBench advantage over MemGate depends on the weight of strict utility. Model graders disagree on feasibility and preference realization. The single-answer completion check is near ceiling and measures a different endpoint from pairwise preference. A paired prompt showed strong first-position bias. The same model family served as writer and primary grader. Human calibration remains open. Assigned denominators retain unknown deliveries and incomplete grades. Project-adapted comparisons do not establish an official ranking. We evaluate written advice and messages without observing real outcomes.
