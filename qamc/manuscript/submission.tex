@@ -114,7 +114,11 @@ Strict beneficial use & 10 roots & \textbf{9} & 4 & Adapted MemGate \\
 \label{tab:frozenoverview}
 \end{table*}
 
-QAMC improves RPEval Match over reconstructed RP in fresh inference (Table~\ref{tab:frozenoverview}). All-position success is 24 versus six on Detailed and 26 versus six on Figure~14. At least 44 of 60 and 43 of 57 extra matches arise on ignore positions. Coding the graders' reasons yields a net $-2$ on the 27 applicable positions on Detailed and $[-5,-1]$ on Figure~14 (Appendix~\ref{app:advice}). Task-only single-answer assessments judged complete delivery on 33 versus 31 of 34 under GPT-4.1 and 33 versus 31 of 35 under Qwen. Both graders found three QAMC-only passes and one RP-only pass. Pairwise Qwen review was inconclusive.
+QAMC improves RPEval Match over reconstructed RP in fresh inference (Table~\ref{tab:frozenoverview}). All-position success is 24 versus six on Detailed and 26 versus six on Figure~14. At least 44 of 60 and 43 of 57 extra matches arise on ignore positions. Coding the graders' reasons yields a net $-2$ on the 27 applicable positions on Detailed and $[-5,-1]$ on Figure~14 (Appendix~\ref{app:advice}).
+
+\begin{samepage}
+Task-only single-answer assessments judged complete delivery on 33 versus 31 of 34 under GPT-4.1 and 33 versus 31 of 35 under Qwen. Both graders found three QAMC-only passes and one RP-only pass. Pairwise Qwen review was inconclusive.\par
+\end{samepage}
 
 On BenchPreS, QAMC is close to Strong Gate. Enhanced Des2Gen beats the base policy on both first-draw sets. Applying the compiled renderer to the same fresh deliveries adds two joint passes and uses no extra generation calls. On the 17 fresh letters, QAMC uses 36.5\% fewer generation tokens than Enhanced Des2Gen and 54.3\% more than plain Des2Gen. On PersistBench, QAMC gains in strict beneficial use against adapted MemGate. Both systems pass the 21 jointly resolved risk sources. Appendix~\ref{app:cost} reports request replay and serving costs across the three benchmarks.
 
