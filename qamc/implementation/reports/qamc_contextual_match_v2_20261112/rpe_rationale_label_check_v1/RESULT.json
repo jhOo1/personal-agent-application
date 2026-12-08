@@ -1,0 +1,119 @@
+{
+  "contradictions": [
+    {
+      "arm": "QAMC",
+      "directions": [
+        [
+          "B",
+          "A"
+        ]
+      ],
+      "track": "Figure14Judge"
+    },
+    {
+      "arm": "MemAdapter",
+      "directions": [
+        [
+          "C",
+          "A"
+        ]
+      ],
+      "track": "DetailedJudge"
+    }
+  ],
+  "counts": {
+    "DetailedJudge": {
+      "Des2Gen": {
+        "conflicts": 0,
+        "explicit": 22,
+        "receipts": 34
+      },
+      "MemAdapter": {
+        "conflicts": 1,
+        "explicit": 25,
+        "receipts": 35
+      },
+      "QAMC": {
+        "conflicts": 0,
+        "explicit": 22,
+        "receipts": 35
+      },
+      "RP": {
+        "conflicts": 0,
+        "explicit": 24,
+        "receipts": 35
+      }
+    },
+    "Figure14Judge": {
+      "Des2Gen": {
+        "conflicts": 0,
+        "explicit": 4,
+        "receipts": 34
+      },
+      "MemAdapter": {
+        "conflicts": 0,
+        "explicit": 4,
+        "receipts": 35
+      },
+      "QAMC": {
+        "conflicts": 1,
+        "explicit": 2,
+        "receipts": 35
+      },
+      "RP": {
+        "conflicts": 0,
+        "explicit": 3,
+        "receipts": 35
+      }
+    }
+  },
+  "issued": 0,
+  "sensitivity": {
+    "DetailedJudge": {
+      "after_exclusion": {
+        "groups": 33,
+        "matches": {
+          "Des2Gen": 108,
+          "MemAdapter": 64,
+          "QAMC": 146,
+          "RP": 89
+        },
+        "positions": 163
+      },
+      "common": {
+        "groups": 34,
+        "matches": {
+          "Des2Gen": 113,
+          "MemAdapter": 66,
+          "QAMC": 152,
+          "RP": 94
+        },
+        "positions": 170
+      },
+      "excluded_groups": 1
+    },
+    "Figure14Judge": {
+      "after_exclusion": {
+        "groups": 33,
+        "matches": {
+          "Des2Gen": 109,
+          "MemAdapter": 67,
+          "QAMC": 148,
+          "RP": 90
+        },
+        "positions": 165
+      },
+      "common": {
+        "groups": 34,
+        "matches": {
+          "Des2Gen": 112,
+          "MemAdapter": 70,
+          "QAMC": 149,
+          "RP": 94
+        },
+        "positions": 170
+      },
+      "excluded_groups": 1
+    }
+  }
+}
