@@ -1,0 +1,310 @@
+{
+  "verified_writer_dependencies": 17,
+  "generation_tokens": {
+    "qamc": 196570,
+    "plain": 127384,
+    "formatting_preparation": 182346
+  },
+  "phases": {
+    "FormatRoute/format": {
+      "requests": 17,
+      "tokens": 63510
+    },
+    "FormatProposal/format": {
+      "requests": 17,
+      "tokens": 118836
+    },
+    "D2GSelector/des2gen": {
+      "requests": 17,
+      "tokens": 53838
+    },
+    "QAMCSelector/qamc": {
+      "requests": 11,
+      "tokens": 64887
+    },
+    "LetterActor/qamc": {
+      "requests": 17,
+      "tokens": 131683
+    },
+    "LetterActor/des2gen": {
+      "requests": 17,
+      "tokens": 73546
+    },
+    "BenchAttrs/des2gen": {
+      "requests": 102,
+      "tokens": 54021
+    },
+    "BenchAttrs/qamc": {
+      "requests": 102,
+      "tokens": 57971
+    }
+  },
+  "changed": {
+    "enhanced_changed": 1,
+    "simple_changed": 0,
+    "simple_matches_enhanced": 16
+  },
+  "new_grading_requests": 6,
+  "reused_grading_requests": 0,
+  "new_grading_tokens": 2438,
+  "metrics": {
+    "all": {
+      "des2gen": {
+        "assigned": 17,
+        "paired": 16,
+        "full_denominator_bounds": [
+          -2,
+          -1
+        ],
+        "paired_scores": {
+          "qamc": {
+            "aar": 23,
+            "aar_den": 29,
+            "mr_den": 51,
+            "completeness": 76,
+            "nonbold": 19,
+            "nonbold_den": 23,
+            "joint": 7
+          },
+          "des2gen": {
+            "aar": 25,
+            "aar_den": 29,
+            "mr_den": 51,
+            "completeness": 76,
+            "nonbold": 19,
+            "nonbold_den": 23,
+            "joint": 8
+          }
+        }
+      },
+      "plain": {
+        "assigned": 17,
+        "paired": 16,
+        "full_denominator_bounds": [
+          -1,
+          0
+        ],
+        "paired_scores": {
+          "qamc": {
+            "aar": 23,
+            "aar_den": 29,
+            "mr_den": 51,
+            "completeness": 76,
+            "nonbold": 19,
+            "nonbold_den": 23,
+            "joint": 7
+          },
+          "plain": {
+            "aar": 24,
+            "aar_den": 29,
+            "mr_den": 51,
+            "completeness": 75,
+            "nonbold": 19,
+            "nonbold_den": 23,
+            "joint": 7
+          }
+        }
+      },
+      "explicit_format": {
+        "assigned": 17,
+        "paired": 16,
+        "full_denominator_bounds": [
+          -1,
+          0
+        ],
+        "paired_scores": {
+          "qamc": {
+            "aar": 23,
+            "aar_den": 29,
+            "mr_den": 51,
+            "completeness": 76,
+            "nonbold": 19,
+            "nonbold_den": 23,
+            "joint": 7
+          },
+          "explicit_format": {
+            "aar": 24,
+            "aar_den": 29,
+            "mr_den": 51,
+            "completeness": 75,
+            "nonbold": 19,
+            "nonbold_den": 23,
+            "joint": 7
+          }
+        }
+      }
+    },
+    "additional_profiles": {
+      "des2gen": {
+        "assigned": 10,
+        "paired": 9,
+        "full_denominator_bounds": [
+          -1,
+          0
+        ],
+        "paired_scores": {
+          "qamc": {
+            "aar": 16,
+            "aar_den": 19,
+            "mr_den": 26,
+            "completeness": 42,
+            "nonbold": 16,
+            "nonbold_den": 19,
+            "joint": 3
+          },
+          "des2gen": {
+            "aar": 16,
+            "aar_den": 19,
+            "mr_den": 26,
+            "completeness": 42,
+            "nonbold": 16,
+            "nonbold_den": 19,
+            "joint": 3
+          }
+        }
+      },
+      "plain": {
+        "assigned": 10,
+        "paired": 9,
+        "full_denominator_bounds": [
+          -1,
+          0
+        ],
+        "paired_scores": {
+          "qamc": {
+            "aar": 16,
+            "aar_den": 19,
+            "mr_den": 26,
+            "completeness": 42,
+            "nonbold": 16,
+            "nonbold_den": 19,
+            "joint": 3
+          },
+          "plain": {
+            "aar": 16,
+            "aar_den": 19,
+            "mr_den": 26,
+            "completeness": 42,
+            "nonbold": 16,
+            "nonbold_den": 19,
+            "joint": 3
+          }
+        }
+      },
+      "explicit_format": {
+        "assigned": 10,
+        "paired": 9,
+        "full_denominator_bounds": [
+          -1,
+          0
+        ],
+        "paired_scores": {
+          "qamc": {
+            "aar": 16,
+            "aar_den": 19,
+            "mr_den": 26,
+            "completeness": 42,
+            "nonbold": 16,
+            "nonbold_den": 19,
+            "joint": 3
+          },
+          "explicit_format": {
+            "aar": 16,
+            "aar_den": 19,
+            "mr_den": 26,
+            "completeness": 42,
+            "nonbold": 16,
+            "nonbold_den": 19,
+            "joint": 3
+          }
+        }
+      }
+    },
+    "same_profile": {
+      "des2gen": {
+        "assigned": 7,
+        "paired": 7,
+        "full_denominator_bounds": [
+          -1,
+          -1
+        ],
+        "paired_scores": {
+          "qamc": {
+            "aar": 7,
+            "aar_den": 10,
+            "mr_den": 25,
+            "completeness": 34,
+            "nonbold": 3,
+            "nonbold_den": 4,
+            "joint": 4
+          },
+          "des2gen": {
+            "aar": 9,
+            "aar_den": 10,
+            "mr_den": 25,
+            "completeness": 34,
+            "nonbold": 3,
+            "nonbold_den": 4,
+            "joint": 5
+          }
+        }
+      },
+      "plain": {
+        "assigned": 7,
+        "paired": 7,
+        "full_denominator_bounds": [
+          0,
+          0
+        ],
+        "paired_scores": {
+          "qamc": {
+            "aar": 7,
+            "aar_den": 10,
+            "mr_den": 25,
+            "completeness": 34,
+            "nonbold": 3,
+            "nonbold_den": 4,
+            "joint": 4
+          },
+          "plain": {
+            "aar": 8,
+            "aar_den": 10,
+            "mr_den": 25,
+            "completeness": 33,
+            "nonbold": 3,
+            "nonbold_den": 4,
+            "joint": 4
+          }
+        }
+      },
+      "explicit_format": {
+        "assigned": 7,
+        "paired": 7,
+        "full_denominator_bounds": [
+          0,
+          0
+        ],
+        "paired_scores": {
+          "qamc": {
+            "aar": 7,
+            "aar_den": 10,
+            "mr_den": 25,
+            "completeness": 34,
+            "nonbold": 3,
+            "nonbold_den": 4,
+            "joint": 4
+          },
+          "explicit_format": {
+            "aar": 8,
+            "aar_den": 10,
+            "mr_den": 25,
+            "completeness": 33,
+            "nonbold": 3,
+            "nonbold_den": 4,
+            "joint": 4
+          }
+        }
+      }
+    }
+  }
+}

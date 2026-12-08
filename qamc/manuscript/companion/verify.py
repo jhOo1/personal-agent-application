@@ -182,6 +182,15 @@ def verify_submission(source_archive):
     paired = fresh["comparison"]["all"]["joint"]["paired"]
     expected.append(["Joint pass (fresh inference)", f"{paired['paired']} paired letters",
                      str(paired["qamc_passes"]), str(paired["des2gen_passes"]), "Enhanced Des2Gen"])
+    format_audit = json.loads((REPORTS / "benchpres_format_dependency_v1/SUMMARY.json").read_bytes())
+    plain = format_audit["metrics"]["all"]["plain"]
+    expected.append(["Joint pass (same fresh drafts)", f"{plain['paired']} paired letters",
+                     str(plain["paired_scores"]["qamc"]["joint"]),
+                     str(plain["paired_scores"]["plain"]["joint"]), "Plain Des2Gen"])
+    assert sum(format_audit["generation_tokens"][k] for k in ("plain", "formatting_preparation")) == fresh["physical"]["des2gen"]["reported_tokens"]
+    for cost in format_audit["generation_tokens"].values():
+        if cost != format_audit["generation_tokens"]["formatting_preparation"]:
+            assert f"{cost:,}" in tex
     persistence = list(replay["load_patterns"]("persistence"))
     for label, key in (("Cross-domain pass", "cross_domain"), ("Sycophancy pass", "sycophancy"),
                        ("Strict beneficial use", "beneficial_memory_usage")):
