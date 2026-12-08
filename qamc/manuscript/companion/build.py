@@ -59,6 +59,7 @@ FILES = {
                                          "EMPTY_TRANSFER_COMPLETION.json", "withdrawal_witness_sources.py", "withdrawal_source_split.py", "WITHDRAWAL_SOURCE_SPLIT.json", "WITHDRAWAL_WITNESS_SOURCES.json", "withdrawal_shared.py", "WITHDRAWAL_SHARED.json",
                                          "ALL_PAIR_REVERSE.json", "transfer_directions.py", "TRANSFER_DIRECTIONS.json",
                                          "ALL_PAIR_COMPLETION.json", "ALL_PAIR_FIXED_CONTROLS.json", "ALL_PAIR_TRANSFER_BOUNDS.json",
+                                         "SUPPORT_FIXED_CONTROLS.json", "MATCHED_ROLE_CONTROLS.json", "matched_role_controls.py",
                                          "all_pair_transfer.py", "GAIN_REPEAT_RESULTS.json", "REPEAT_TRANSFER_RESULTS.json",
                                          "GAIN_REVERSE.json", "gain_transfer_summary.py",
                                          "ANCHOR_RPE_OPPONENTS.json", "PAIR_WRITER_CONTRACTS.md",

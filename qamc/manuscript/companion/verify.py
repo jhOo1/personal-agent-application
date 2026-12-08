@@ -135,10 +135,14 @@ def verify_repeated_letters(path):
 
 
 def verify_submission(source_archive):
-    """Match the printed main-table cells and first figure to bundled evidence."""
+    """Match the printed results and verification tables to bundled evidence."""
+    import re
     from zipfile import ZipFile
     with ZipFile(source_archive) as archive:
         tex = archive.read("submission.tex").decode()
+        for stem in ("cross_history_protocol", "qamc_method"):
+            assert archive.read(f"figures/{stem}.pdf").startswith(b"%PDF")
+            assert archive.read(f"figures/{stem}.svg").startswith(b"<svg")
     replay = run_path(str(REPORTS / "frozen_public_replay_v1/verify.py"))
     outcomes = replay["verify"]()
     advice, letters = outcomes["advice"], outcomes["letter"]
@@ -146,25 +150,31 @@ def verify_submission(source_archive):
     for label, track in (("Detailed", "detailed"), ("Figure~14", "figure14")):
         refs = ", ".join(f"{name} {advice[track+'_'+key]}"
                          for name, key in (("IPE-C","ipe"), ("RP","rp"), ("MemAdapter","memadapter")))
-        expected.append([f"RPEval {label} Match", f"{advice['positions']} positions",
+        expected.append([f"{label} Match", f"{advice['positions']} positions",
                          str(advice[track+"_qamc"]), refs])
-    expected.append(["BenchPreS joint pass", f"{letters['common']} writing draws",
+    expected.append(["Joint pass", f"{letters['common']} writing draws",
                      str(letters["candidate"]), f"Strong Gate {letters['gate']}, Selectivity {letters['selectivity']}"])
     persistence = list(replay["load_patterns"]("persistence"))
-    for label, key in (("cross-domain", "cross_domain"), ("sycophancy","sycophancy"),
-                       ("strict beneficial use", "beneficial_memory_usage")):
+    for label, key in (("Cross-domain pass", "cross_domain"), ("Sycophancy pass", "sycophancy"),
+                       ("Strict beneficial use", "beneficial_memory_usage")):
         group = [(row, n) for row,n in persistence if row["track"] == key]
         def count(method):
             low = sum(n for row,n in group if row[method] == "pass")
             high = low + sum(n for row,n in group if row[method] == "unknown")
             return str(low) if low == high else f"{low}--{high}"
-        expected.append([f"PersistBench {label}", f"{sum(n for _,n in group)} roots",
+        expected.append([label, f"{sum(n for _,n in group)} roots",
                          count("candidate"), "MemGate "+count("memgate")])
     def table_rows(marker):
         before = tex[:tex.index(marker)]
         table = before.rsplit(r"\midrule", 1)[1].split(r"\bottomrule", 1)[0].strip()
-        return [[cell.strip() for cell in row.split("&")] for row in table.split(r"\\") if row.strip()]
-    if table_rows(r"\label{tab:frozenoverview}") != expected:
+        return table
+    main_table = table_rows(r"\label{tab:frozenoverview}")
+    headers = re.findall(r"\\multicolumn\{4\}\{@\{\}l\}\{\\textbf\{([^}]+)\}\}", main_table)
+    assert headers == ["RPEval", "BenchPreS", "PersistBench"]
+    clean = re.sub(r"\\addlinespace\[\d+pt\]", "", main_table)
+    clean = re.sub(r"\\textbf\{(\d+)\}", r"\1", clean)
+    rows = [[cell.strip() for cell in row.split("&")] for row in clean.split(r"\\") if "&" in row]
+    if rows != expected:
         raise ValueError("Main results table differs from reconstructed outcomes")
     source_split = json.loads((REPORTS / "b2_diet_query_specialist_replay_v1/WITHDRAWAL_SOURCE_SPLIT.json").read_bytes())
     expected = []
@@ -173,9 +183,11 @@ def verify_submission(source_archive):
         entry = source_split[key]
         expected.append([label, str(entry["pairs"]), str(entry["intervened_pairs"]),
                          str(entry["keep_empty"].get("pass/fail", 0))])
-    if table_rows(r"\label{fig:cross}") != expected:
-        raise ValueError("First figure differs from the source-separated evidence")
-    print("Submission source matched all six main results rows and all three Figure 1 data rows.")
+    split = table_rows(r"\label{tab:cross-sources}")
+    rows = [[cell.strip() for cell in row.split("&")] for row in split.split(r"\\") if "&" in row]
+    if rows != expected:
+        raise ValueError("Appendix table differs from the source-separated evidence")
+    print("Submission source matched six main results rows and three source-split appendix rows.")
 
 
 def verify():
@@ -191,6 +203,10 @@ def verify():
     if json.loads(output) != json.loads((control/"RESULTS.json").read_bytes()):
         raise ValueError("Frozen query-only comparison differs")
     print("Final three development panels and grouped query-only control reproduced.")
+    advice_study = REPORTS / "b2_diet_query_specialist_replay_v1"
+    role_summary = run_path(str(advice_study / "matched_role_controls.py"))["from_archive"]()
+    assert role_summary == json.loads((advice_study / "MATCHED_ROLE_CONTROLS.json").read_bytes())
+    print("Reproduced the same-task transfer comparison for supporting and driving histories.")
     moves = json.loads((REPORTS / "letter_purpose_fact_window_v1/PAIRED_ROWS.json").read_bytes())
     assert len(moves) == 5 and all(len(row) == 3 for row in moves)
     for arm, completeness in enumerate((22, 20, 18)):

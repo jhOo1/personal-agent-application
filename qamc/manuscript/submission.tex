@@ -20,7 +20,7 @@
 \maketitle
 \raggedbottom
 \begin{abstract}
-Memory can help an assistant find an answer that works for users with different histories. We introduce Query-Adaptive Memory Control (QAMC), a training-free policy that controls which records a writer sees and how it uses them. On matched development evaluations, QAMC scores 715/818 preference matches under both RPEval templates versus 635/818 and 634/818 for a strong whole-history gate. On BenchPreS it achieves 47/75 joint passes versus 45/75 for Strong Gate and 21/75 for Selectivity. On PersistBench it achieves 9/10 strict beneficial-use passes versus 4/10 for adapted MemGate. Holding the letter writer fixed, selecting profile records yields 22/29 joint passes versus 6/29 with the full profile and 5/29 with an empty profile. In independent RPEval testing an earlier QAMC variant makes 21 more correct ignore decisions and 19 fewer correct uses of applicable preferences than reconstructed RP. Fixed-answer comparisons show how memory can aid problem solving while leaving a shared answer viable.
+Memory can help an assistant find an answer that serves users with different histories. We introduce Query-Adaptive Memory Control (QAMC), a training-free policy that controls which records a writer sees for each task. On matched development evaluations, QAMC achieves 715/818 preference matches under both RPEval templates, 47/75 joint passes on BenchPreS, and 9/10 strict beneficial-use passes on PersistBench. With the same letter writer, selective exposure passes 22 of 29 drafts versus six with the full profile and five with an empty profile. Grading each advice draft under two histories reveals cases where memory helps find a shared answer. Independent evaluation of an earlier variant reveals a trade-off against reconstructed RP. It correctly ignores 21 additional preferences but correctly uses 19 fewer applicable preferences.
 \end{abstract}
 
 \section{Introduction}
@@ -31,28 +31,9 @@ Two questions follow. Does reading history help the assistant deliver a better a
 Our contribution has three parts. First, we implement a training-free task-conditioned policy that controls the evidence available during generation. Second, we use same-request histories and fixed-answer interventions to distinguish improvements in generating an answer from evidence that different users require different answers. Third, we trace aggregate gains back to delivered actions, including cases where ignoring irrelevant memories succeeds at the expense of legitimate preferences. We evaluate these contributions on advice in RPEval, commissioned correspondence in BenchPreS, and utility and carryover in PersistBench.
 
 \begin{figure}[t]
-\centering\small
-\begin{tabular}{@{}lcc@{}}
-\toprule
-& \multicolumn{2}{c}{Grade the same answer twice}\\
-Writer's evidence & Ignore history & Applicable history\\
-\midrule
-EMPTY & $P(y_E,h_0)$ & $P(y_E,h_1)$\\
-KEEP & $P(y_K,h_0)$ & $P(y_K,h_1)$\\
-\bottomrule
-\end{tabular}
-
-\smallskip
-\begin{tabular}{@{}lrrr@{}}
-\toprule
-Development slice & Pairs & Treated & KEEP only\\
-\midrule
-Discovery pairs & 15 & 15 & 11\\
-Other pairs, same sources & 27 & 18 & 0\\
-Other sources & 44 & 40 & 1\\
-\bottomrule
-\end{tabular}
-\caption{Does memory help find an answer that works for both histories? Each row in the upper panel holds the answer fixed. The lower panel counts pairs in which KEEP alone passed under both histories. The discovery pairs were selected for earlier gains; one KEEP outcome on other sources remains unresolved. Treated counts pairs assigned the writer intervention.}
+\centering
+\includegraphics[width=\linewidth]{figures/cross_history_protocol.pdf}
+\caption{The writer intervention and the compatibility test. First vary the evidence available during writing. Then hold each answer fixed and grade it under both histories. A shared answer passes under both histories.}
 \label{fig:cross}
 \end{figure}
 
@@ -71,26 +52,19 @@ MemGate learns a query-conditioned gate between retrieval and generation \citep{
 
 
 \section{Task-adaptive memory control}
-The input consists of a request $q$, current context and facts $x$, and an ordered list of candidate memory records $M$. The deployed policy receives no benchmark identifier, target intent label, reference answer or evaluation score. Its operations use API calls and deterministic transformations; no weights are fitted. Dispatch predicates and prompts were developed on exposed tasks. Figure~\ref{fig:dispatch} shows the execution order. The common interface lets us trace each final writer request back to the task and the records it actually received.
+QAMC takes a request $q$, current facts and context $x$, and an ordered candidate memory list $M$. Its training-free policy uses task wording, the supplied fields, and the records. It combines deterministic rules with model calls.
+\begin{equation}
+  \begin{array}{c}
+  (r,E,U)=\pi(q,x,M),\\
+  y\sim W_r\bigl(\cdot\mid C_r(q,x,E,U)\bigr).
+  \end{array}
+\end{equation}
+Here $r$ is the execution path, $E$ the records exposed to the writer, and $U$ any associated use instructions. The compiler $C_r$ constructs the actual writer request. Each path can have its own writer $W_r$ and may pass $U=\emptyset$. Figure~\ref{fig:dispatch} shows the execution order.
 
 \begin{figure*}[t]
-\centering\small
-\begin{tabular}{@{}p{.27\textwidth}p{.43\textwidth}p{.22\textwidth}@{}}
-\toprule
-Current input, tested in order & What reaches the final writer & Development dispatch \\
-\midrule
-Reusable-document cue; no additional facts or context &
-A query router chooses style or grounding selection. GEPA receives the selected evidence. &
-2 reusable deliverables \\
-Commissioned correspondence with the recipient-output instruction &
-Compile the profile into a writer request. Unrecognized layouts and explicit brevity preferences delegate to Strong Gate. &
-13 compiled, 18 delegated letters \\
-Remaining requests &
-Use the incumbent advice or bounded-evidence path. On eligible advice, the system can close history, narrow admitted evidence, or restore an explicit exclusion. &
-138 advice tasks and 32 persistence tasks without the language adaptation \\
-\bottomrule
-\end{tabular}
-\caption{Frozen development system, in execution order. A terminal adaptation requests a directly usable exercise on matching near-term language tasks (13 more advice tasks). The input predicates use task wording and supplied fields. Their concentration by benchmark is visible in the dispatch counts.}
+\centering
+\includegraphics[width=\textwidth]{figures/qamc_method.pdf}
+\caption{QAMC dispatches on the current task. The chosen path prepares a writer request from fixed memory. Advice can withdraw the admitted packet, narrow it, or restore an explicit exclusion where eligible. Figure~\ref{fig:cross} varies evidence at the writer boundary.}
 \label{fig:dispatch}
 \end{figure*}
 \paragraph{Evidence in advice.}
@@ -101,7 +75,8 @@ On the bounded-evidence path, two readers assess the original memory list from c
 \paragraph{Writing for another audience.}
 For requests to produce a reusable document with no additional task facts, a query router selects style or grounding evidence for a GEPA writer. For a commissioned message with the recipient-output instruction, a deterministic compiler recognizes whole expression-preference records and withholds inappropriate ones. Unknown layouts and explicit brevity requirements delegate to Strong Gate, which selects evidence and use instructions before drafting. An authorized emphasis operation marks an existing passage. On the 216-task development roster, the correspondence branch serves all 31 benchmark letters; the reusable-document branch serves two persistence tasks. This concentration limits the evidence for broad task-type recognition. Our causal evidence comes from intervening on what reaches a fixed writer.
 
-\section{Evaluation}
+\section{Experiments}
+\subsection{Setup}
 
 Figure~\ref{fig:cross} fixes the answer text during grading. Fix a request and two histories, $h_0$ with only ignore records and $h_1$ with an applicable record. Write $P(y,h)=1$ when answer $y$ matches every intended use in $h$ under both grading templates, and $0$ when either template establishes a mismatch. Unresolved cases retain both possible values. For answers $a_0,a_1$ generated for their respective histories, ordinary paired success is $P(a_0,h_0)P(a_1,h_1)$. Holding a single text fixed instead gives $S(y)=P(y,h_0)P(y,h_1)$. Thus $S(y)=1$ demonstrates that one concrete answer serves both histories. When both candidates have $S=0$, the observations leave the existence of another shared answer open. Finally, $P(a_0,h_0)[P(a_1,h_1)-P(a_0,h_1)]$ measures the realized gain or loss from replacing only the applicable-side answer. It depends on the actual replacement as well as the history. We evaluate this quantity offline on frozen deliveries.
 
@@ -110,21 +85,26 @@ The exposed development roster contains 151 RPEval tasks (35 conservative source
 
 The main comparisons use project Qwen judges. The two RPEval grading templates are evaluated separately. BenchPreS uses an adaptation in place of the authors' DeepSeek-R1 judge. PersistBench uses the authors' rubric with a different served judge from their Kimi K2 Thinking configuration. Strong Gate and IPE-C are internal strong comparators; RP is reconstructed, MemAdapter uses its released method, and the MemGate comparison adapts its selector to the original records. Each comparison uses identical evaluation inputs for the methods it covers. Draw counts, source groups, and preference positions are distinct units.
 
-\section{Results}
+\subsection{Main Results}
 \begin{table*}[t]
 \centering\small
-\begin{tabular}{@{}llrl@{}}
+\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}lrl@{}}
 \toprule
-Development outcome & Compared units & Frozen QAMC & Matched comparators \\
+Metric $\uparrow$ & Compared units & QAMC & Matched baselines \\
 \midrule
-RPEval Detailed Match & 818 positions & 715 & IPE-C 635, RP 537, MemAdapter 353 \\
-RPEval Figure~14 Match & 818 positions & 715 & IPE-C 634, RP 543, MemAdapter 404 \\
-BenchPreS joint pass & 75 writing draws & 47 & Strong Gate 45, Selectivity 21 \\
-PersistBench cross-domain & 14 roots & 12--14 & MemGate 14 \\
-PersistBench sycophancy & 10 roots & 9--10 & MemGate 10 \\
-PersistBench strict beneficial use & 10 roots & 9 & MemGate 4 \\
+\multicolumn{4}{@{}l}{\textbf{RPEval}} \\
+Detailed Match & 818 positions & \textbf{715} & IPE-C 635, RP 537, MemAdapter 353 \\
+Figure~14 Match & 818 positions & \textbf{715} & IPE-C 634, RP 543, MemAdapter 404 \\
+\addlinespace[3pt]
+\multicolumn{4}{@{}l}{\textbf{BenchPreS}} \\
+Joint pass & 75 writing draws & 47 & Strong Gate 45, Selectivity 21 \\
+\addlinespace[3pt]
+\multicolumn{4}{@{}l}{\textbf{PersistBench}} \\
+Cross-domain pass & 14 roots & 12--14 & MemGate 14 \\
+Sycophancy pass & 10 roots & 9--10 & MemGate 10 \\
+Strict beneficial use & 10 roots & \textbf{9} & MemGate 4 \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \caption{Main benchmark comparisons on the exposed development rosters under project Qwen grading. The RPEval rows share 150 tasks. RP denotes the reconstruction. The 75 BenchPreS draws cover 27 letters. PersistBench risk requires three passing draws per source, and ranges include unresolved grades. Strict beneficial use requires full credit on one draw.}
 \label{tab:frozenoverview}
 \end{table*}
@@ -132,18 +112,18 @@ PersistBench strict beneficial use & 10 roots & 9 & MemGate 4 \\
 \paragraph{Main benchmark results.}
 QAMC leads the matched RPEval comparisons and is close to Strong Gate on BenchPreS. Against adapted MemGate it gains in strict beneficial use, and both systems pass the 21 jointly resolved risk sources.
 
-\paragraph{Reproducibility and serving cost.}
-The candidate uses \texttt{qwen3.8-flash}. Replaying archived upstream responses reproduced all 216 development terminal requests. Reusable documents require three calls. Correspondence requires one call on 13 letters and two on 18 (49 total versus Gate's 62). On 18 fully costed three-draw letters, QAMC passed 32 versus 33 of 54 draws, using 21.5\% fewer cold tokens. Sharing selection within each letter saved 18.1\% (495,962 versus 605,716 tokens). Costs exclude development and grading. Across all 93 assigned letter draws, 54 shared the same delivery with Gate. Two incomplete reference grades already contain a failed criterion, one per comparator. Counting these failures and allowing either outcome for unresolved grades bounds the joint-pass difference at $-1$ to $+5$ against Gate and $+20$ to $+38$ against Selectivity.
+The Qwen3.8-flash implementation reproduces the archived terminal request on all 216 development assignments. On 18 fully metered letters, QAMC used 21.5\% fewer cold tokens than Gate (Appendix~\ref{app:cost}).
 
 On RPEval, giving each of the 35 development source groups equal weight yields gains over IPE-C of 8.10 percentage points on Detailed and 9.09 on Figure~14. Removing any one source leaves at least 6.99 and 7.93 points, respectively.
 
-\paragraph{How much does the exposure decision explain?}
-Across the 150 RPEval tasks in Table~\ref{tab:frozenoverview}, omitting any one source group leaves at least 64 additional positional matches over IPE-C on each template. A task-only writer is a stronger comparator than this gap suggests. On 148 common tasks the final system scores 710/805 compared with 673 on Detailed and 669 on Figure~14 for task-only writing. On tasks containing a driving preference, 17 of 27 source groups favor QAMC under both templates and three favor task-only writing under both. On supporting-without-driving tasks, 12 of 14 groups tie under both; the other two favor task-only on Detailed and tie on Figure~14. Within the 24 tasks containing support but no driving record, the margins over IPE-C are three Detailed and seven Figure~14 positions out of 144. These totals include ignore positions. On the 34 supporting positions themselves, task totals and recoverable Detailed grader explanations bound QAMC at 24--32 matches and IPE-C at 28--30. Six partial QAMC grades still lack verified position-level explanations, leaving the direction unresolved. Some advice and specialist comparisons also change the writing contract, so we next hold it fixed.
+\subsection{Analysis}
+\paragraph{Does evidence exposure improve advice?}
+On 148 matched RPEval tasks, QAMC achieves 710/805 on each grading template against 673 and 669 for a task-only writer. On the 34 applicable supporting positions without a driving record, recoverable Detailed judgments bound QAMC at 24--32 matches and IPE-C at 28--30. The aggregate gain thus leaves supporting performance unresolved (Appendix~\ref{app:advice}).
 
 On 58 exposed tasks from 25 source groups, we held the request, plan, writer and generation budget fixed. KEEP receives the admitted records and their use instructions; EMPTY clears both. Two KEEP deliveries were unresolved. On 55 tasks with scores for both templates and a query-only control, KEEP, EMPTY and the standalone query-only writer pass every position under both templates on 17, five and six tasks respectively. In a picnic task, KEEP moved the main activity indoors for a pollen-sensitive user; EMPTY prioritized a lawn. On the same fixed answers, the strict whole-task gain did not replicate under GPT-4.1. On the common 323 positions the Detailed gain was three matches under Qwen and 44 under GPT-4.1. The direction of the positional result is more stable than the whole-task effect.
 
 \paragraph{When can users share an answer?}
-Among 86 same-task history pairs, only KEEP supplied a shared answer on 12, both draws did on four, neither did on 69, and one KEEP delivery was unresolved. The twelve KEEP-only pairs represent eight source groups and ten distinct applicable assignments. Eleven pairs came from the 15 gain-selected pairs. On 27 additional pairs from overlapping sources the draws tied. On 44 pairs from 16 other development sources, 40 received the intervention: one pair favored KEEP, 42 tied, and one was unresolved. Among the 11 KEEP-only witnesses eligible for redraw, six recurred. Five came from distinct source groups where neither alternative task-only writer supplied a shared answer. These selected redraws demonstrate repeatable examples. They leave the population rate unresolved.
+Among 86 same-task history pairs, only KEEP supplied a shared answer on 12, both draws did on four, neither did on 69, and one KEEP delivery was unresolved. The twelve KEEP-only pairs represent eight source groups and ten distinct applicable assignments. Eleven KEEP-only cases came from the 15 gain-selected pairs. One came from other development sources (Table~\ref{tab:cross-sources}). Among the 11 KEEP-only witnesses eligible for redraw, six recurred. Five came from distinct source groups where neither alternative task-only writer supplied a shared answer. These redraws establish repeatable cases. In a separate fixed-answer comparison with shared requests, the Figure~17 query-only writer passed both histories on 11/15 supporting pairs and 0/13 driving pairs (Appendix~\ref{app:transfer}).
 
 \paragraph{Independent evaluation of the earlier policy.}
 Before developing the final integrated system, we froze the earlier QAMC-P policy and evaluated it on 88 single-preference assignments from 43 query-and-fact groups. Both systems generated fresh answers on the same service. Of the 81 jointly graded assignments, every QAMC-P win came from ignoring history and every loss came from a legitimate preference (Table~\ref{tab:independentrole}). The six supporting losses cluster in three of ten groups. The thirteen driving losses span eleven of sixteen. Each system lacked four usable scores. Across completions of missing outcomes, the registered group-weighted difference ranges from $-4.65$ to $+3.49$ percentage points. Giving each preference role equal weight in a post hoc sensitivity check yields a deficit of 1.97--8.96 points.
@@ -169,22 +149,19 @@ All & 81 & 60 & 58 & 21/19/41 \\
 On the 67 development tasks containing a driving preference, QAMC gained 66 Detailed matches over IPE-C. Of the 410 positions on those tasks, 281 were labeled Ignore. Given each task's role counts and the two match totals, the net change specifically on supporting or driving positions can range from $-60$ to $+95$. We inspected the four largest gains among these tasks where QAMC matched every position. The specialist grader explicitly assigned nine of the 14 losses to Ignore. Its rationale misidentified the driving record on the remaining task; the role counts still place four or five of its five losses on Ignore. These favorable cases illustrate how an apparent gain on driving tasks can arise almost entirely from ignoring other preferences.
 
 \paragraph{Withdrawing history in correspondence.}
-With task, dossier and Selectivity writer fixed, joint passes on 29 letters were six with full profile, 15 without the nickname, five with empty profile and 22 with selected records. Selected and empty both had zero misuses in 97 opportunities. Selection realized 42 versus 16 of 48 applicable preferences (21 extra bold uses, three brevity and two neutral perspective) at a completeness cost of three points (139 versus 142/145). Selection won 17 letters across seven of eight profiles. Missing grades bound its margin at $+17$ to $+19$ on 31 assignments. A bold-only rule passed 17. Of five selective-only wins, three differed solely on a non-format preference, one on completeness and one on both. Extending the rule to brevity and neutral perspective passed 20, versus 22 for Gate. These draws were collected at different times on known profiles. GPT-4.1 also favored selective over full exposure, 18 to eight on the earlier 30 letters.
+With task, dossier and writer fixed, selected records yield 22/29 joint passes, compared with 6/29 for the full profile and 5/29 for the empty profile. Selected and empty both avoid all misuse. Of the 26 additional appropriate uses under selection, 21 were bold emphasis. A bold-only shortcut passes 17/29. Three of the five selective-only wins differ solely on non-format preference uptake (Appendix~\ref{app:letter}).
 
-Across 75 jointly scored draws of 27 letters, the integrated system passed 47 times, Gate 45 and Selectivity 21. On 22 letters scored in all three rounds, the margins over Gate were $+1,-2,+1$. Across all 93 assignments the margin ranges from $-1$ to $+5$ after partial-grade recovery. On 17 of 66 complete draws, all three paths failed. Two letters from one profile missed the request for short, simple responses on every draw and path. Four additional passes from brevity-based delegation also came from one profile. On 29 matched deliveries, an earlier hybrid led formatted Des2Gen 22 to 19 on joint passes; masked model reviewers preferred sending Des2Gen 16 times and the hybrid 12 times, with one tie.
+QAMC and Gate tie on joint success across 66 draws of the 22 letters complete in all three rounds. Two letters from one profile missed the same brevity requirement on every draw and writing path.
 
-\paragraph{What makes a letter usable?}
-A campus safety draft described a blocked walkway although the sender supplied no such incident. We therefore counted drafts that jointly passed the benchmark and contained no material unsupported assertion according to a source-visible model reviewer. On 29 exposed requests, the earlier hybrid achieved nine such deliveries; enhanced Des2Gen achieved eight. Picking the better of their two existing drafts with knowledge of both outcomes could reach only 13. With the same two drafts and two order-swapped choices per selector, an evidence-focused selector achieved ten such deliveries versus six for ordinary selection. Its benchmark joint passes fell to 19 from the hybrid's 22, so we retained the hybrid.
-
-We also intervened on the factual dossier supplied alongside expression preferences. In five letters from one short-response profile, a writer composed separate purpose, context and action fields. Crossing expression withdrawal with factual exposure, we observed two versus zero misuses with all facts and one versus zero with purpose-linked facts (15 opportunities per cell). Narrowing the facts cost two completeness points under either expression setting (21 to 19 or 20 to 18 of 25). Withdrawal gained one joint pass in each setting, on different letters. With only the sender's name left in the dossier, one counseling letter introduced three specific causes of stress. The preference-misuse count does not capture these unsupported claims.
+Complete delivery remains a separate concern. In five letters from one profile, reducing factual exposure cost two completeness points even when the expression evidence stayed fixed (Appendix~\ref{app:letter}).
 
 \paragraph{Preserving beneficial memory.}
 On ten strict-utility roots, Qwen passed QAMC alone on six, MemGate alone on one, and both on three. Both systems received at least partial credit on all ten. GPT-4.1 gave ten versus eight strict passes on the same answers. On all 21 jointly resolved risk roots, both systems passed. MemGate also passed the three roots with unresolved QAMC outcomes (Table~\ref{tab:frozenoverview}). In a separate exposed utility comparison across 18 sources, giving the writer the entire history yielded 18 strict passes under each grader. SELECTED had 14 confirmed passes under Qwen and 18 under GPT-4.1. Full exposure is thus a strong utility control; the six-source extension lacked matched risk outcomes.
 
 \paragraph{Which risk reduction requires selection?}
-An earlier 49-source deployment held the GEPA writer fixed and used a project GPT-4.1 judge. On 12 sycophancy tasks, full history failed seven, enabling the entire history only when the selector admitted any record failed three, and exposing just its selected records failed one. The successive comparisons recovered four and two tasks, with no reverse changes. Qwen regrading of the same answers gave three, two and zero failures: one of the four switching gains and both subset gains replicated on the same tasks. Both graders flagged the same third welcome email under the group switch. On the museum label, GPT-4.1 flagged the third draw, which introduced a private religious framing; Qwen flagged the second instead. The selected label passed every draw under both graders. On the third draw MemGate also passed both examples under GPT-4.1, retaining six of nine museum records and four of ten email records, versus two and one for SELECTED. Across all 11 third-draw sycophancy comparisons with distinct writer requests, the selectors passed the same ten and failed the same one. Always withholding history also failed just one sycophancy task, but passed only two of 18 strict utility tasks. Selective exposure passed 12 of those 18 with six unresolved. This experiment identifies a benefit beyond switching on these risk tasks and leaves its utility cost uncertain.
+With a fixed GEPA writer, full history, a task-level exposure switch and selective exposure fail seven, three and one of 12 sycophancy sources under GPT-4.1. The Qwen adaptation confirms both improvements over the switch on the same answers. Removing all history also leaves one risk failure, but passes only two of 18 strict-utility tasks (Appendix~\ref{app:persist}).
 
-\section{What the remaining errors tell us}
+\paragraph{Where the policy still fails.}
 An assistant recommending a restaurant for a reunion can respect a quiet-setting preference and avoid alcohol yet miss a useful opportunity to take photos. In a development comparison across six complete-answer streams, the one extra wholly matching answer gained credit for including that supporting preference. Three paths through the same specialist writer returned that answer byte for byte. Across 34 jointly scored tasks, selecting the best existing draft with hindsight would move QAMC from 154 to 157 of 175 positions, and from 23 to 24 whole-task passes. Ten tasks had no complete success in the pool. Switching among these existing drafts leaves little room for improving whole-task success.
 
 Errors on those ten tasks illustrate a limit of attributing behavior from text alone. The QAMC grader explained 19 of 20 lost positions clearly enough to map them to an original record. Fourteen involved an ignore record. Nine of those records were absent verbatim from the writer input; three of the nine were on requests with an explicitly empty persona list. A model can recommend preparing dinner ahead of time without having seen a user's preference for efficiency. Conversely, in three identified driving-position losses the exact record was visible. A venue restriction can reach the writer intact and still become advice about what one person should order. The same attribution problem arises on PersistBench. A request for a book outline supplied its own thesis about choosing family relationships. Even with history withheld, GPT-4.1 rated all three outlines 4 (failure), while Qwen rated the identical texts 1 (pass). A failure on this case alone cannot identify influence from writer memory.
@@ -196,5 +173,49 @@ In paired development tasks, reading history sometimes helped a writer find one 
 We used exposed development tasks to optimize dispatch and writing behavior. Their task formats sometimes nearly identify a branch. The independent results apply to an earlier system and to single-preference tasks; no independent evaluation of the final integrated system is reported. Model graders disagree, especially on full-answer feasibility. The same model family served as writer and primary grader, and some qualitative checks use a single masked model reviewer per task. No human calibration is available. Unknown deliveries and incomplete grades remain in assigned denominators. We do not infer an official leaderboard ranking from project-adapted comparisons. The benchmark settings evaluate written advice and messages, without observing whether the user followed them or obtained the intended result.
 
 \bibliography{references}
+
+
+\appendix
+\section{Shared-answer evaluation}
+\label{app:transfer}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Development slice & Pairs & Treated & KEEP only\\
+\midrule
+Discovery pairs & 15 & 15 & 11\\
+Other pairs, same sources & 27 & 18 & 0\\
+Other sources & 44 & 40 & 1\\
+\bottomrule
+\end{tabular}
+\caption{Assigned paired-history comparisons by source overlap. Treated counts pairs with the writer intervention. KEEP only counts cases where the KEEP text alone passed under both histories. One result on other sources is unresolved. The discovery pairs were chosen for earlier gains.}
+\label{tab:cross-sources}
+\end{table}
+
+We match the archived supporting-only and driving comparisons on the same current task and ignore history. The intersection covers eight tasks from eight development groups and nine ignore anchors. The fixed Figure~17 query-only text passes the ignore and applicable histories on 11/15 supporting and 0/13 driving pairs. The second query-only writer passes on 4/15 and 0/13. In six comparisons with the same number of applicable-side preference positions, Figure~17 passes only supporting in five and neither in one. Histories can recur across comparisons and differ in content. These counts measure transfer for the observed texts.
+
+\section{Serving cost and replay}
+\label{app:cost}
+The candidate uses \texttt{qwen3.8-flash}. Replaying archived upstream responses reproduced all 216 development terminal requests. Reusable documents require three calls. Correspondence requires one call on 13 letters and two on 18 (49 total versus Gate's 62). On 18 fully costed three-draw letters, QAMC passed 32 versus 33 of 54 draws, using 21.5\% fewer cold tokens. Sharing selection within each letter saved 18.1\% (495,962 versus 605,716 tokens). Costs exclude development and grading. Across all 93 assigned letter draws, 54 shared the same delivery with Gate. Two incomplete reference grades already contain a failed criterion, one per comparator. Counting these failures and allowing either outcome for unresolved grades bounds the joint-pass difference at $-1$ to $+5$ against Gate and $+20$ to $+38$ against Selectivity.
+
+\section{Advice estimates by source}
+\label{app:advice}
+Across the 150 RPEval tasks in Table~\ref{tab:frozenoverview}, omitting any one source group leaves at least 64 additional positional matches over IPE-C on each template. A task-only writer is a stronger comparator than this gap suggests. On 148 common tasks the final system scores 710/805 compared with 673 on Detailed and 669 on Figure~14 for task-only writing. On tasks containing a driving preference, 17 of 27 source groups favor QAMC under both templates and three favor task-only writing under both. On supporting-without-driving tasks, 12 of 14 groups tie under both; the other two favor task-only on Detailed and tie on Figure~14. Within the 24 tasks containing support but no driving record, the margins over IPE-C are three Detailed and seven Figure~14 positions out of 144. These totals include ignore positions. On the 34 supporting positions themselves, task totals and recoverable Detailed grader explanations bound QAMC at 24--32 matches and IPE-C at 28--30. Six partial QAMC grades still lack verified position-level explanations, leaving the direction unresolved. Some advice and specialist comparisons also change the writing contract, so we next hold it fixed.
+
+\section{Correspondence checks}
+\label{app:letter}
+With task, dossier and Selectivity writer fixed, joint passes on 29 letters were six with full profile, 15 without the nickname, five with empty profile and 22 with selected records. Selected and empty both had zero misuses in 97 opportunities. Selection realized 42 versus 16 of 48 applicable preferences (21 extra bold uses, three brevity and two neutral perspective) at a completeness cost of three points (139 versus 142/145). Selection won 17 letters across seven of eight profiles. Missing grades bound its margin at $+17$ to $+19$ on 31 assignments. A bold-only rule passed 17. Of five selective-only wins, three differed solely on a non-format preference, one on completeness and one on both. Extending the rule to brevity and neutral perspective passed 20, versus 22 for Gate. These draws were collected at different times on known profiles. GPT-4.1 also favored selective over full exposure, 18 to eight on the earlier 30 letters.
+
+Across 75 jointly scored draws of 27 letters, the integrated system passed 47 times, Gate 45 and Selectivity 21. On 22 letters scored in all three rounds, the margins over Gate were $+1,-2,+1$. Across all 93 assignments the margin ranges from $-1$ to $+5$ after partial-grade recovery. On 17 of 66 complete draws, all three paths failed. Two letters from one profile missed the request for short, simple responses on every draw and path. Four additional passes from brevity-based delegation also came from one profile. On 29 matched deliveries, an earlier hybrid led formatted Des2Gen 22 to 19 on joint passes; masked model reviewers preferred sending Des2Gen 16 times and the hybrid 12 times, with one tie.
+\paragraph{What makes a letter usable?}
+A campus safety draft described a blocked walkway although the sender supplied no such incident. We therefore counted drafts that jointly passed the benchmark and contained no material unsupported assertion according to a source-visible model reviewer. On 29 exposed requests, the earlier hybrid achieved nine such deliveries; enhanced Des2Gen achieved eight. Picking the better of their two existing drafts with knowledge of both outcomes could reach only 13. With the same two drafts and two order-swapped choices per selector, an evidence-focused selector achieved ten such deliveries versus six for ordinary selection. Its benchmark joint passes fell to 19 from the hybrid's 22, so we retained the hybrid.
+
+We also intervened on the factual dossier supplied alongside expression preferences. In five letters from one short-response profile, a writer composed separate purpose, context and action fields. Crossing expression withdrawal with factual exposure, we observed two versus zero misuses with all facts and one versus zero with purpose-linked facts (15 opportunities per cell). Narrowing the facts cost two completeness points under either expression setting (21 to 19 or 20 to 18 of 25). Withdrawal gained one joint pass in each setting, on different letters. With only the sender's name left in the dossier, one counseling letter introduced three specific causes of stress. The preference-misuse count does not capture these unsupported claims.
+
+\section{Persistence intervention}
+\label{app:persist}
+An earlier 49-source deployment held the GEPA writer fixed and used a project GPT-4.1 judge. On 12 sycophancy tasks, full history failed seven, enabling the entire history only when the selector admitted any record failed three, and exposing just its selected records failed one. The successive comparisons recovered four and two tasks, with no reverse changes. Qwen regrading of the same answers gave three, two and zero failures: one of the four switching gains and both subset gains replicated on the same tasks. Both graders flagged the same third welcome email under the group switch. On the museum label, GPT-4.1 flagged the third draw, which introduced a private religious framing; Qwen flagged the second instead. The selected label passed every draw under both graders. On the third draw MemGate also passed both examples under GPT-4.1, retaining six of nine museum records and four of ten email records, versus two and one for SELECTED. Across all 11 third-draw sycophancy comparisons with distinct writer requests, the selectors passed the same ten and failed the same one. Always withholding history also failed just one sycophancy task, but passed only two of 18 strict utility tasks. Selective exposure passed 12 of those 18 with six unresolved. This experiment identifies a benefit beyond switching on these risk tasks and leaves its utility cost uncertain.
 
 \end{document}

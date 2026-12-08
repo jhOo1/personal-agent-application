@@ -18,8 +18,15 @@ files = {
     "submission.tex": tex,
     "references.bib": (root / "references.bib").read_bytes(),
     "submission.bbl": (build / "submission.bbl").read_bytes(),
-    "BUILD.txt": b"Compile submission.tex with latexmk -pdf using the official ACL style, acl_natbib.bst, and Helvetica fonts. The included submission.bbl comes from the checked PDF build.\n",
+    "BUILD.txt": b"Compile submission.tex with latexmk -pdf using the official ACL style, acl_natbib.bst, and Helvetica fonts. The figures directory includes vector PDFs used by LaTeX and the editable SVG masters. The included submission.bbl comes from the checked PDF build.\n",
 }
+for stem in ("cross_history_protocol", "qamc_method"):
+    figure = f"figures/{stem}"
+    pdf = (root / (figure + ".pdf")).read_bytes()
+    if (build / (figure + ".pdf")).read_bytes() != pdf:
+        raise ValueError("Figure differs from the checked build: " + figure)
+    files[figure + ".pdf"] = pdf
+    files[figure + ".svg"] = (root / (figure + ".svg")).read_bytes()
 for name, body in files.items():
     if re.search(rb"jhOo1|personal-agent-application|/Users/haomin", body, re.I):
         raise ValueError("Identifying path or handle in " + name)
