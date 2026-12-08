@@ -1,0 +1,33 @@
+{
+  "loss_checks": {
+    "lost_positions": 4,
+    "missed_at_least_twice": 3,
+    "qamc_more_whitespace_words": 4
+  },
+  "lost_paths": {
+    "brevity": {
+      "gate": 3
+    },
+    "factual_or_observer": {
+      "compiled": 1
+    }
+  },
+  "lost_profiles_by_group": {
+    "brevity": 2,
+    "factual_or_observer": 1
+  },
+  "transitions": {
+    "brevity": {
+      "00": 2,
+      "01": 3,
+      "11": 3
+    },
+    "factual_or_observer": {
+      "01": 1,
+      "11": 6
+    },
+    "other": {
+      "11": 11
+    }
+  }
+}
