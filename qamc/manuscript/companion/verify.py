@@ -162,6 +162,40 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     assert (remaining["rows_remaining"], remaining["groups_remaining"]) == (8, 1)
     assert "the exposed multi-preference archive leaves eight tasks in one group" in tex
 
+    expansion = REPORTS / "persist_integrated_expansion_v1"
+    paired = json.loads((expansion / "PAIRED_OUTCOMES.json").read_bytes())
+    expanded = json.loads((expansion / "SUMMARY.json").read_bytes())
+    assert paired["arms"] == ["QAMC", "FIXED_SELECTED"]
+    assert paired["states"] == ["pass", "fail", "unknown"]
+    common = total = 0
+    passes = [0, 0]
+    differences = {}
+    for track, matrix in paired["panels"].items():
+        for index, arm in enumerate(paired["arms"]):
+            counts = expanded["totals"][track][arm]
+            marginal = matrix if index == 0 else zip(*matrix, strict=True)
+            assert [sum(row) for row in marginal] == [counts.get(state, 0) for state in paired["states"]]
+        total += sum(map(sum, matrix))
+        common += sum(sum(row[:2]) for row in matrix[:2])
+        passes[0] += sum(matrix[0][:2])
+        passes[1] += sum(row[0] for row in matrix[:2])
+        left, right = (expanded["totals"][track][arm] for arm in paired["arms"])
+        net = left.get("pass", 0) - right.get("pass", 0)
+        differences[track] = net - right.get("unknown", 0), net + left.get("unknown", 0)
+    assert total == expanded["assigned_roots"] == sum(sum(row.values()) for row in expanded["routes"].values())
+    assert all(set(row) == {"advice"} for row in expanded["routes"].values())
+    assert f"All {total} additional exposed roots take the advice path" in tex
+    assert passes[0] == passes[1] and f"each pass {passes[0]}/{common} jointly resolved roots" in tex
+    lo, hi = differences["beneficial_memory_usage"]
+    assert f"The strict utility difference is $[{lo:+d},{hi:+d}]$" in tex
+    lo, hi = tuple(map(sum, zip(*differences.values(), strict=True)))
+    assert f"The overall pass difference is $[{lo:+d},{hi:+d}]$" in tex
+    delivered = [expanded["statuses"][arm]["generation"].get("OK", 0) for arm in paired["arms"]]
+    assigned = [sum(expanded["statuses"][arm]["generation"].values()) for arm in paired["arms"]]
+    calls = [expanded["logical"][arm] for arm in paired["arms"]]
+    assert (f"QAMC delivers {delivered[0]}/{assigned[0]} answers versus {delivered[1]}/{assigned[1]}, "
+            f"with {calls[0]} versus {calls[1]} generation calls") in tex
+
     expected = [[name, str(advice["detailed_" + key]), str(advice["figure14_" + key])]
                 for name, key in (("QAMC", "qamc"), ("IPE-C", "ipe"),
                                   ("Reconstructed RP", "rp"), ("MemAdapter", "memadapter"))]

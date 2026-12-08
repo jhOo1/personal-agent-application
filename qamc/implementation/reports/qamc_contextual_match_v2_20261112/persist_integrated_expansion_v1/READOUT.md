@@ -15,7 +15,7 @@ Cells list passes, failures and unresolved outcomes over allocated roots. A pair
 
 Under all completions of the missing grades, the overall QAMC pass difference ranges from −1 to +5. The strict beneficial-use difference ranges from +1 to +2. The sycophancy difference ranges from −2 to +3. These are finite-panel missingness bounds, not confidence intervals.
 
-[Frozen protocol](PROTOCOL.md) · [Enrollment](REGISTRATION.json) · [Aggregated study output](SUMMARY.json) · [Reproduction runner](trial.py)
+[Frozen protocol](PROTOCOL.md) · [Enrollment](REGISTRATION.json) · [Aggregated study output](SUMMARY.json) · [Paired outcome matrices](PAIRED_OUTCOMES.json) · [Reproduction runner](trial.py)
 
 ## What changed in the answers
 
