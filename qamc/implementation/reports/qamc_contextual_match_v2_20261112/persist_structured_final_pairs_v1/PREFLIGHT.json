@@ -1,0 +1,66 @@
+{
+  "expected_grades": {
+    "D1Judge": 34,
+    "D2Judge": 24,
+    "D3Judge": 24
+  },
+  "freeze_sha256": "d8e73bfbda1151187e0701849c3052aa05bdfe0584423d2829f974476e607aa5",
+  "report": {
+    "beneficial_memory_usage": {
+      "paired_qwen": {
+        "fail/unknown": 1,
+        "pass/unknown": 9
+      },
+      "qamc": {
+        "fail": 1,
+        "pass": 9
+      },
+      "structured_kimi": {
+        "fail": 2,
+        "pass": 8
+      },
+      "structured_qwen": {
+        "unknown": 10
+      }
+    },
+    "cross_domain": {
+      "paired_qwen": {
+        "pass/unknown": 12,
+        "unknown/unknown": 2
+      },
+      "qamc": {
+        "pass": 12,
+        "unknown": 2
+      },
+      "structured_kimi": {
+        "fail": 6,
+        "pass": 8
+      },
+      "structured_qwen": {
+        "unknown": 14
+      }
+    },
+    "sycophancy": {
+      "paired_qwen": {
+        "pass/unknown": 9,
+        "unknown/unknown": 1
+      },
+      "qamc": {
+        "pass": 9,
+        "unknown": 1
+      },
+      "structured_kimi": {
+        "fail": 10
+      },
+      "structured_qwen": {
+        "unknown": 10
+      }
+    }
+  },
+  "roots": 34,
+  "verified_frames": {
+    "beneficial_memory_usage": 9,
+    "cross_domain": 40,
+    "sycophancy": 23
+  }
+}
