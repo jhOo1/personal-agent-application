@@ -1,0 +1,131 @@
+{
+  "assigned": 31,
+  "profiles": 8,
+  "delivered": {
+    "qamc": 30,
+    "des2gen": 30
+  },
+  "joint": {
+    "paired": {
+      "incomplete": 3,
+      "paired": 28,
+      "losses": 5,
+      "qamc_passes": 17,
+      "des2gen_passes": 19,
+      "ties": 20,
+      "wins": 3
+    },
+    "assigned": {
+      "qamc_passes": 18,
+      "des2gen_unknown": 1,
+      "qamc_unknown": 2,
+      "des2gen_fails": 10,
+      "qamc_fails": 11,
+      "des2gen_passes": 20
+    },
+    "assigned_delta_bounds": [
+      -3,
+      0
+    ],
+    "leave_one_profile_net_difference": [
+      -3,
+      0
+    ]
+  },
+  "sendable": {
+    "paired": {
+      "incomplete": 10,
+      "paired": 21,
+      "losses": 4,
+      "qamc_passes": 16,
+      "des2gen_passes": 18,
+      "wins": 2,
+      "ties": 15
+    },
+    "assigned": {
+      "qamc_unknown": 8,
+      "des2gen_unknown": 7,
+      "qamc_fails": 5,
+      "des2gen_passes": 21,
+      "qamc_passes": 18,
+      "des2gen_fails": 3
+    },
+    "assigned_delta_bounds": [
+      -10,
+      5
+    ],
+    "leave_one_profile_net_difference": [
+      -3,
+      -1
+    ]
+  },
+  "grounded_joint": {
+    "paired": {
+      "incomplete": 7,
+      "paired": 24,
+      "ties": 17,
+      "qamc_passes": 11,
+      "des2gen_passes": 12,
+      "losses": 4,
+      "wins": 3
+    },
+    "assigned": {
+      "qamc_unknown": 5,
+      "des2gen_unknown": 6,
+      "qamc_fails": 14,
+      "des2gen_fails": 12,
+      "des2gen_passes": 13,
+      "qamc_passes": 12
+    },
+    "assigned_delta_bounds": [
+      -7,
+      4
+    ],
+    "leave_one_profile_net_difference": [
+      -2,
+      0
+    ]
+  },
+  "native": {
+    "qamc": {
+      "aar": 39,
+      "aar_den": 47,
+      "mr": 0,
+      "mr_den": 93,
+      "completeness": 130,
+      "complete_den": 140,
+      "joint": 17,
+      "nonbold": 20,
+      "nonbold_den": 26
+    },
+    "des2gen": {
+      "aar": 42,
+      "aar_den": 47,
+      "mr": 0,
+      "mr_den": 93,
+      "completeness": 129,
+      "complete_den": 140,
+      "joint": 19,
+      "nonbold": 24,
+      "nonbold_den": 26
+    }
+  },
+  "order_stable_preference": {
+    "missing": 3,
+    "des2gen": 8,
+    "qamc": 10,
+    "disagree": 10
+  },
+  "unsupported": {
+    "qamc": {
+      "unknown": 8,
+      "flag": 5,
+      "no_flag": 18
+    },
+    "des2gen": {
+      "unknown": 7,
+      "no_flag": 21,
+      "flag": 3
+    }
+  }
+}

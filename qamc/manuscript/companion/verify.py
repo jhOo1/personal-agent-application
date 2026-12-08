@@ -198,7 +198,12 @@ def verify_submission(source_archive):
     assert f'{short["common"]} complete tasks' in paragraph
     assert f'{match["qamc"]} and {match["rp"]} of {short["positions"]} positions' in paragraph
     assert f'{rating["qamc"]} and {rating["rp"]} out of {5 * short["common"]}' in paragraph
-    print("Submission source matched the main table, source-split table and released-prompt comparison.")
+    bench = json.loads((REPORTS / "frozen_letter_external_comparison_v1/SUMMARY.json").read_bytes())
+    joint = bench["joint"]["paired"]
+    grounded = bench["grounded_joint"]["paired"]
+    assert f'{joint["qamc_passes"]} versus {joint["des2gen_passes"]} in {joint["paired"]} letters' in tex
+    assert f'{grounded["qamc_passes"]} versus {grounded["des2gen_passes"]} of {grounded["paired"]} jointly resolved letters' in tex
+    print("Submission source matched the main table and appendix comparisons.")
 
 
 def verify():
@@ -612,6 +617,10 @@ if __name__ == "__main__":
         output = subprocess.check_output([sys.executable, "-B", *command], cwd=fresh)
         assert json.loads(output) == json.loads((fresh / expected).read_bytes())
     print("Fresh RPEval full-pipeline results and role bounds reproduced on 35 groups.")
+    letters = REPORTS / "frozen_letter_external_comparison_v1"
+    external = subprocess.check_output([sys.executable, "-B", "summarize.py"], cwd=letters)
+    assert json.loads(external) == json.loads((letters / "SUMMARY.json").read_bytes())
+    print("Final BenchPreS first-draw external grades and order-swapped reviews reproduced.")
     subprocess.run([sys.executable, "-B", "letter_stability.py"],
                    cwd=REPORTS / "frozen_public_replay_v1", check=True)
     subprocess.run([sys.executable, "-B", "verify_letter_errors.py"],
