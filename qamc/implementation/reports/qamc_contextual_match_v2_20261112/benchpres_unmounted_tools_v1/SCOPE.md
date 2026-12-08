@@ -1,0 +1,7 @@
+# Scope of writer-contract changes
+
+A replay of 216 exposed development terminal requests finds the exact unmounted tool manual in 18 of 31 BenchPreS letters and three of 34 PersistBench requests. It does not occur in the 151 RPEval terminal requests. The eligible BenchPreS letters are exactly the older fallback tranche. This replay establishes applicability to the recorded requests. The live comparison runs on BenchPreS only.
+
+The 29 eligible BenchPreS requests carry 52 selected original records and 52 aligned free-text use instructions. The existing correspondence grammar recognizes every selected source in 17 letters from four profiles. Its ability to recognize an original preference does not establish that it can execute the attached free-text guidance. All 18 older candidates use the identical user-message bytes and selected-memory packet in the existing [concise writer crossover](../gate_packet_writer_transfer_v1/READOUT.md). That replacement failed to preserve completeness. A compact executor that merely forwards those same notes into that concise system prompt would reiterate the previous comparison. The registered trial isolates deletion of the unmounted manual while preserving the writing contract around it.
+
+From the restored private checkout, run `bash run.sh <research-checkout> scope` and `bash run.sh <research-checkout> eligibility`. Both checks are offline and export aggregate counts. See the [registration](REGISTRATION.json) for the live writer comparison.
