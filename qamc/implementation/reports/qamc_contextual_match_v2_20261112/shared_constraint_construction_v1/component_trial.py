@@ -26,13 +26,14 @@ action spans over restating a constraint. If the task provides no applicable har
 {"slots":[],"rules":[],"parts":[]}."""
 
 
-def construct(plan, packet, options):
+def construct(plan, packet, options, *, rule_limit=5):
     if plan["rules"] == []:
         return "no_rule", None, None
     labels, rules = plan["slots"], plan["rules"]
     assert 2 <= len(labels) <= 4 and len(set(labels)) == len(labels)
     assert all(isinstance(label,str) and 1 <= len(label.strip()) <= 65 for label in labels)
-    assert 1 <= len(rules) <= 5 and len(plan["parts"]) <= 24
+    assert len(rules) >= 1 and len(plan["parts"]) <= 24
+    assert rule_limit is None or len(rules) <= rule_limit
     evidence = [packet["query"], *packet["history"]]
     requirements = []
     for i, rule in enumerate(rules):
@@ -70,7 +71,7 @@ def construct(plan, packet, options):
     return state,render(within),render(cross)
 
 
-def run():
+def run(*, remove_rule_limit=False):
     research = Path(sys.argv[1]).resolve()
     old=run_path(str(research/"reports"/HERE.parent.name/"verified_option_replacement_v1/trial.py"))
     read,engine,probe=(old[x] for x in ("read","engine","probe"))
@@ -102,12 +103,36 @@ def run():
             assert (tag,uid) not in saved
             saved[tag,uid]=wire
     assert len(qualifications)==11 and len(saved)==22
-    dest=source.with_name("shared_constraint_component_trial_v1")
+    original=source.with_name("shared_constraint_component_trial_v1")
+    if not remove_rule_limit and (original/"private/SETTLED.json").exists():
+        return read(original/"private/SETTLED.json")
+    dest=original.with_name("shared_constraint_component_uncapped_v1") if remove_rule_limit else original
     private=dest/"private"
     private.mkdir(parents=True,exist_ok=True,mode=0o700)
+    original_grades={}
+    prepared={}
+    if remove_rule_limit:
+        original_pin=read(original/"private/FROZEN.json")
+        assert original_pin["service"]==service
+        assert original_pin["qualifications"]==[[u,sha(w)] for (u,_),w in sorted(qualifications.items())]
+        for path in sorted((original/"Qualify/visible").glob("*/record.json")):
+            rec=read(path)
+            uid=rec["unit"]["root_id"]
+            assert rec["reference_config_sha256"]==service and rec["request_sha256"]==sha(qualifications[uid,"shared"])
+            prepared[uid,"shared"]=dict(status=rec["status"],answer=read(path.with_name("response.json"))["answer"])
+        assert prepared.keys()==qualifications.keys()
+        for tag in ("RpeDetail","RpePaper","PersistGPT","PersistQwen"):
+            for path in sorted((original/tag/"visible").glob("*/record.json")):
+                rec=read(path)
+                assert rec["reference_config_sha256"]==service
+                request=read(path.with_name("request.json"))
+                assert rec["request_sha256"]==sha(request)
+                if rec["status"]=="OK":
+                    original_grades[tag,rec["request_sha256"]]=dict(status=rec["status"],answer=read(path.with_name("response.json"))["answer"])
+    protocol_file="UNCAPPED_PROTOCOL.md" if remove_rule_limit else "COMPONENT_TRIAL.md"
     pin=dict(service=service,historical_service=historical_service,qualifications=[[u,sha(w)] for (u,_),w in sorted(qualifications.items())],
              grading=[[t,u,sha(w)] for (t,u),w in sorted(saved.items())],code=sha(Path(__file__).read_bytes()),
-             protocol=sha((HERE/"COMPONENT_TRIAL.md").read_bytes()),executor=sha((HERE/"executor.py").read_bytes()))
+             protocol=sha((HERE/protocol_file).read_bytes()),executor=sha((HERE/"executor.py").read_bytes()))
     engine.RUN=probe.RUN=dest
     engine.OUT=probe.OUT=private
     ledger=[]
@@ -122,11 +147,12 @@ def run():
             return read(terminal)
         answers={}
         status={}
-        for (u,_),r in stage("Qualify",qualifications).items():
+        proposals=prepared if remove_rule_limit else stage("Qualify",qualifications)
+        for (u,_),r in proposals.items():
             label,a,b="qualification_missing",None,None
             if r["status"]=="OK":
                 try:
-                    label,a,b=construct(parse_object(r["answer"]),cards[u],options[u])
+                    label,a,b=construct(parse_object(r["answer"]),cards[u],options[u],rule_limit=None if remove_rule_limit else 5)
                 except (ValueError,TypeError,KeyError,AssertionError):
                     label="invalid_qualification"
             status[u]=label
@@ -144,7 +170,10 @@ def run():
                     continue
                 wire=saved[tag,u]
                 new[u,a]=dict(wire,messages=[dict(m,content=m["content"].replace(normal[u],text)) for m in wire["messages"]])
-            for (u,a), reply in stage(tag,new).items():
+            cached={(u,a):original_grades[tag,sha(w)] for (u,a),w in new.items()
+                    if (tag,sha(w)) in original_grades}
+            fresh={key:w for key,w in new.items() if key not in cached}
+            for (u,a), reply in (cached | stage(tag,fresh)).items():
                 outcome=dict(status=reply["status"])
                 if reply["status"]=="OK":
                     try:
@@ -158,7 +187,7 @@ def run():
                         outcome["status"]="INVALID_GRADE"
                 grades[u,a][tag]=outcome
         probe.freeze(private/"ANSWERS.json",[[u,a,text] for (u,a),text in answers.items()])
-        result=dict(allocated=len(prior),regraded_reference=historical_service!=service,statuses=Counter(status.values()),requests=Counter(
+        result=dict(allocated=len(prior),uncapped_recovery=remove_rule_limit,regraded_reference=historical_service!=service,statuses=Counter(status.values()),requests=Counter(
             r["unit"]["stage"]+"_"+r["status"] for r in ledger),
             tokens=sum((r.get("usage") or {}).get("total_tokens",0) for r in ledger),
             retries=sum(r["automatic_retries"] for r in ledger),
@@ -171,4 +200,4 @@ def run():
 
 
 if __name__=="__main__":
-    print(json.dumps(run(),indent=2,sort_keys=True))
+    print(json.dumps(run(remove_rule_limit="--uncap" in sys.argv[2:]),indent=2,sort_keys=True))

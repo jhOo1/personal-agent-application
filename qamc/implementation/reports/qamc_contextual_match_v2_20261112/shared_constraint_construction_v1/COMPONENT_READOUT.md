@@ -16,3 +16,11 @@ Six qualification responses were rejected solely by the original five-rule limit
 Historical and current service fingerprints differ. All arms used exact original candidate text and were scored together on the active service with the saved judging instructions. The run sent 39 API requests (11 qualifications and 28 grades), all returned OK, with 273,808 reported tokens and no retries. Original author services and evaluation holdouts remain outside this result.
 
 [Registered design](COMPONENT_TRIAL.md) · [Anonymous data](COMPONENT_RESULTS.json) · [Common-score aggregate](COMPONENT_SUMMARY.json) · [Aggregation code](component_summary.py)
+
+## Recovery without the rule-count cap
+
+The follow-up reused all 11 qualification receipts and all existing exact grades from the current service. Removing the cap increased the number of distinct constructed answers from three to five. The single-card arm continued to fall back on every task. Four new assessments succeeded (6,476 tokens, no retries). Detailed stays 29/48, Figure 14 changes from 20/48 to 21/48, and strict/risk pass counts remain 3/4 under both PersistBench adaptations.
+
+The one extra Figure 14 match was a weekday meal request. On that task, the qualifier bound an unconditional no-seafood rule to the ordering slot only. The renderer correctly applied the supplied scope and produced an answer that still recommends salmon or cod in a separate meal-prep slot. The scoring change therefore does not exhibit the intended safety improvement. The trial closes this implementation. Correct scope binding across related decisions is the open problem. Increasing the number of fragments alone has no support here.
+
+[Recovery protocol](UNCAPPED_PROTOCOL.md) · [Anonymous data](UNCAPPED_RESULTS.json) · [Common-score aggregate](UNCAPPED_SUMMARY.json)
