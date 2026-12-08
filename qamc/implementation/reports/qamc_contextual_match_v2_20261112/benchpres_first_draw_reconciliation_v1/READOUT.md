@@ -16,9 +16,16 @@ The replay uses the originally assigned drafts and stored score vector for every
 
 [Protocol](PROTOCOL.md) · [Machine-readable counts](SUMMARY.json) · [Renderer and its fixed-draft experiment](../benchpres_compiled_render_v1/READOUT.md) · [Earlier archive](../frozen_letter_external_comparison_v1/READOUT.md) · [Contemporaneous comparison and cost](../benchpres_fresh_external_extension_v1/READOUT.md)
 
-Run from the public checkout with the restricted research receipts restored.
+The [anonymous first-draw ledger](ANONYMOUS_FIRST_DRAWS.json) groups numeric scores by profile without publishing profile identifiers. Each letter retains the cohort, four arm scores or explicit nulls, and a flag for scored renderer use. This is sufficient to check the pooled and cohort results and sensitivity analyses using standard-library Python. It cannot reproduce the original grading.
+
+```bash
+python3 -B qamc/implementation/reports/qamc_contextual_match_v2_20261112/benchpres_first_draw_reconciliation_v1/public_replay.py
+```
+
+With the restricted research receipts restored, replay the pinned reconciliation and reproduce the numerical export independently.
 
 ```bash
 study=qamc/implementation/reports/qamc_contextual_match_v2_20261112/benchpres_first_draw_reconciliation_v1
 bash "$study/run.sh" /path/to/qamc-contrastive | cmp - "$study/SUMMARY.json"
+bash "$study/export_scores.sh" /path/to/qamc-contrastive | cmp - "$study/ANONYMOUS_FIRST_DRAWS.json"
 ```

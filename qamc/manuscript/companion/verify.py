@@ -134,7 +134,7 @@ def verify_repeated_letters(path):
         print(f"Three successful letters ({endpoint}): {common}, all-task difference [{lower}, {upper}]")
 
 
-def verify_submission(source_archive):
+def verify_submission(source_archive, joined):
     """Match the printed results and verification tables to bundled evidence."""
     import re
     from zipfile import ZipFile
@@ -149,11 +149,11 @@ def verify_submission(source_archive):
 
     def table_rows(marker):
         before = tex[:tex.index(marker)]
-        table = before.rsplit(r"\midrule", 1)[1].split(r"\bottomrule", 1)[0].strip()
-        return table
+        table = before.rsplit(r"\toprule", 1)[1]
+        return table.split(r"\midrule", 1)[1].split(r"\bottomrule", 1)[0].strip()
 
     def numeric_rows(table):
-        clean = re.sub(r"\\addlinespace\[\d+pt\]", "", table)
+        clean = re.sub(r"\\midrule|\\addlinespace\[\d+pt\]", "", table)
         clean = re.sub(r"\\textbf\{(\d+(?: / \d+)?)\}", r"\1", clean)
         return [[cell.strip() for cell in row.split("&")] for row in clean.split(r"\\") if "&" in row]
 
@@ -218,7 +218,6 @@ def verify_submission(source_archive):
     assert rendering["passes_gate"] and not any(rendering["blockers"].values())
     changed = rendering["splits"]["fresh"]
     increment = changed["after_joint"] - changed["before_joint"]
-    joined = json.loads((REPORTS / "benchpres_first_draw_reconciliation_v1/SUMMARY.json").read_bytes())
     assert joined["issued"] == 0
     assert joined["scored_first_draw_edits"] == {"archive": 1, "fresh": 2}
     total = joined["results"]["all"]
@@ -707,6 +706,9 @@ if __name__ == "__main__":
     external = subprocess.check_output([sys.executable, "-B", "summarize.py"], cwd=letters)
     assert json.loads(external) == json.loads((letters / "SUMMARY.json").read_bytes())
     print("Final BenchPreS first-draw external grades and order-swapped reviews reproduced.")
+    first_draws = REPORTS / "benchpres_first_draw_reconciliation_v1"
+    joined = run_path(str(first_draws / "public_replay.py"))["verify"]()
+    print("BenchPreS pooled first draws, missing bounds and profile sensitivity reproduced.")
     subprocess.run([sys.executable, "-B", "letter_stability.py"],
                    cwd=REPORTS / "frozen_public_replay_v1", check=True)
     subprocess.run([sys.executable, "-B", "verify_letter_errors.py"],
@@ -777,7 +779,7 @@ if __name__ == "__main__":
     assert [sum(row[i] for row in rows) for i in range(3)] == candidate["totals"] == [34, 24, 32]
     print("Supporting positions: QAMC 24–32 and IPE-C 28–30 of 34 after rationale coding.")
     if args.submission_source:
-        verify_submission(args.submission_source)
+        verify_submission(args.submission_source, joined)
     if args.runtime:
         for report, tests in (
             ("b2_packet_state_policy_v1", ["test_standalone", "test_compare_generators"]),

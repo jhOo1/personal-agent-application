@@ -95,7 +95,7 @@ Outcome $\uparrow$ & Compared units & QAMC & Baseline & Baseline method \\
 \multicolumn{5}{@{}l}{\textbf{RPEval, matched development tasks (35 sources)}} \\
 Detailed / Figure~14 Match & 177 positions & \textbf{159 / 156} & 99 / 99 & Reconstructed RP \\
 Detailed / Figure~14 Match & 177 positions & \textbf{159 / 156} & 70 / 73 & MemAdapter (later run) \\
-\addlinespace[3pt]
+\midrule
 \multicolumn{5}{@{}l}{\textbf{BenchPreS}} \\
 Joint pass & 75 draws (27 letters) & 47 & 45 & Strong Gate \\
 Joint pass & 75 draws (27 letters) & 47 & 21 & Selectivity \\
@@ -103,14 +103,14 @@ Joint pass (first draws) & 44 paired letters & 24 & \textbf{27} & Enhanced Des2G
 Joint pass (+ renderer) & 44 paired letters & \textbf{27} & 19 & Plain Des2Gen \\
 Joint pass (+ renderer) & 44 paired letters & 27 & 27 & Enhanced Des2Gen \\
 Joint pass (+ renderer, fresh) & 16 paired letters & \textbf{9} & 8 & Enhanced Des2Gen \\
-\addlinespace[3pt]
+\midrule
 \multicolumn{5}{@{}l}{\textbf{PersistBench, archived inference}} \\
 Cross-domain pass & 14 roots & 12--14 & 14 & Adapted MemGate \\
 Sycophancy pass & 10 roots & 9--10 & 10 & Adapted MemGate \\
 Strict beneficial use & 10 roots & \textbf{9} & 4 & Adapted MemGate \\
 \bottomrule
 \end{tabular*}
-\caption{Matched outcomes on exposed development tasks under project Qwen grading. QAMC and RP generated in the same window. MemAdapter ran later on the same RPEval tasks. BenchPreS separates repeated draws, pooled first draws on 44 of 48 letters, and contemporaneous inference on the 17-letter subset. The renderer edits stored drafts. PersistBench risk requires three passing draws per source. Its ranges bound all assigned outcomes with unresolved grades. Strict beneficial use requires full credit on one draw. Bold marks the higher exact count when both counts are known.}
+\caption{Matched development results under project Qwen grading. RPEval generations for QAMC and RP share a run window. MemAdapter was run later on the same tasks. BenchPreS reports repeated draws and matched first draws (44 of 48 pooled letters and 16 of 17 contemporaneous letters). Rendering edits stored drafts. PersistBench risk requires three passing draws per root, with bounds for missing grades. Strict beneficial use requires full credit on one draw. Bold indicates the larger exact count.}
 \label{tab:frozenoverview}
 \end{table*}
 
