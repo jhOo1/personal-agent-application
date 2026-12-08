@@ -13,6 +13,21 @@ The pre-render candidate comes from the [brevity delegation study](../compiled_l
 
 The common scored draws cover 27 letters, and 22 have complete grades in all three rounds. Joint success requires every applicable attribute, zero misuse, and completeness of 5. The applicable and inappropriate counts are preference opportunities. Leaving out any one profile leaves final QAMC ahead by 1–3 draws versus Gate and 21–27 versus Selectivity on this intersection. This is sensitivity within the exposed roster.
 
+### Which path accounts for the difference?
+
+The pairwise joins below use every draw with valid grades for the two methods shown. They have different denominators from the three-method table.
+
+| QAMC path | Comparator | Draws with both grades / assigned | Before rendering | Final QAMC | Comparator | Final wins / losses |
+|---|---|---:|---:|---:|---:|---:|
+| Delegated, 18 letters | Strong Gate | 47 / 54 | 26 | 26 | 26 | 0 / 0 |
+| Compiled, 13 letters | Strong Gate | 33 / 39 | 23 | 26 | 22 | 8 / 4 |
+| Delegated, 18 letters | Selectivity | 45 / 54 | 25 | 25 | 8 | 21 / 4 |
+| Compiled, 13 letters | Selectivity | 34 / 39 | 24 | 26 | 14 | 14 / 2 |
+
+The compiled-versus-Gate pair covers four profiles. The three rendered gains in that pair account for three of its four extra joint passes. The remaining one-pass margin compares the full pre-render compiled path with Gate. Since delegation defines this slice and was designed on exposed data, the result estimates neither a general router advantage nor an independent causal effect of the compiled writer.
+
+### Missing grades
+
 Across all 93 assignments, assigning each missing outcome either admissible value bounds the final QAMC-minus-baseline joint-pass difference at +2 to +9 against Gate and +23 to +42 against Selectivity. The bounds count shared Gate/QAMC draws only once for the difference. The three-method AAR, misuse and completeness columns use common grades. Missingness bounds for those outcomes are available by pair in the summary.
 
 No new model calls or newly opened tasks. The public replay verifies the join's aggregate from anonymous counts. With the private research checkout, `bash export.sh /path/to/qamc-contrastive` can reconstruct those counts from recorded results. Public verification runs with `python3 replay.py` and requires Python 3.10 or newer.

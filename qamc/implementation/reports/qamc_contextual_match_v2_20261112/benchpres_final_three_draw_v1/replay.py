@@ -67,6 +67,28 @@ def margins(letters, comparator):
             "shared_gate_letters": shared_letters}
 
 
+def by_correspondence_path(profiles):
+    paths = {"delegated": defaultdict(Counter), "compiled": defaultdict(Counter)}
+    for profile in profiles:
+        for name, counts in paths.items():
+            letters = [letter for letter in profile if letter["delegated"] == (name == "delegated")]
+            if not letters:
+                continue
+            for opponent in ("gate", "selectivity"):
+                block = counts[opponent]
+                block.update(profiles=1, letters=len(letters), assigned_draws=3 * len(letters))
+                for letter in letters:
+                    for row in letter["grades"]:
+                        before, final, control = (row[key] for key in ("before", "qamc", opponent))
+                        if final is None or control is None:
+                            continue
+                        assert before is not None
+                        block.update(common_draws=1, before=before["joint"], qamc=final["joint"],
+                                     opponent=control["joint"], wins=int(final["joint"] > control["joint"]),
+                                     losses=int(final["joint"] < control["joint"]))
+    return paths
+
+
 def replay(profiles):
     assigned = [row for profile in profiles for row in profile]
     assert profiles and all(profiles) and assigned
@@ -115,7 +137,8 @@ def replay(profiles):
             "common_draws": sum(d["count"] for d in per_draw), "common_per_draw": per_draw, "common": common,
             "common_complete_triplets": complete, "common_passed_all_three": full_triplets,
             "mean_draw_rates": means, "common_leave_one_profile_out": omission,
-            "pairwise": {arm: margins(assigned, arm) for arm in ("gate", "selectivity")}}
+            "pairwise": {arm: margins(assigned, arm) for arm in ("gate", "selectivity")},
+            "by_correspondence_path": by_correspondence_path(profiles)}
 
 
 if __name__ == "__main__":

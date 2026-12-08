@@ -255,6 +255,11 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     assert current_letters == json.loads((three_draw / "SUMMARY.json").read_bytes())
     assert current_letters["common_draws"] == letters["common"]
     assert current_letters["common"]["before"]["joint"] == letters["candidate"]
+    compiled = current_letters["by_correspondence_path"]["compiled"]["gate"]
+    delegated = current_letters["by_correspondence_path"]["delegated"]["gate"]
+    assert delegated["qamc"] == delegated["opponent"] and delegated["wins"] == delegated["losses"] == 0
+    assert (f'on {compiled["letters"]} compiled letters, {compiled["common_draws"]} pairwise draws yield '
+            f'{compiled["before"]}, {compiled["qamc"]} and {compiled["opponent"]} joint passes') in tex.lower()
     for name, key in (("Strong Gate", "gate"), ("Selectivity", "selectivity")):
         assert current_letters["common"][key]["joint"] == letters[key]
         bounds = current_letters["pairwise"][key]["all_assigned_difference_bounds"]["joint"]
