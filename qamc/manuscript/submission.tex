@@ -64,7 +64,7 @@ Here $r$ is the execution path, $E$ the records exposed to the writer, and $U$ a
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/qamc_method.pdf}
-\caption{QAMC chooses a path from the current task and constructs a writer request from fixed memory. In advice, the policy can also restore an explicit exclusion on eligible requests. The exposure intervention in Figure~\ref{fig:cross} acts at the writer request.}
+\caption{QAMC chooses a path from the current task and constructs a writer request from fixed memory. In advice, the policy can also restore an explicit exclusion on eligible requests. The exposure intervention acts at the writer request. The measured renderer operates only on eligible compiled correspondence.}
 \label{fig:dispatch}
 \end{figure*}
 \paragraph{Evidence in advice.}
@@ -73,7 +73,7 @@ A task-only planner identifies the requested deliverable. The routing and propos
 On the bounded-evidence path, two readers assess the original memory list from complementary prompts. IPE estimates intended use; MLE ranks candidate uses by how well they explain the request. Either reader ranking a record as driving is sufficient to keep the compiled packet. If neither votes to retain it, the shared writer receives the plan with the records and use instructions removed. An empty-persona writer can instead answer directly when no packet, active instructions or current context need carrying forward. A required reader failure is recorded. Evaluating the readers sequentially permits an early exit on a valid positive vote. The final development schedule also narrows admitted advice evidence, restores explicit exclusions on eligible paths, and requests a usable rehearsal exercise on near-term language tasks.
 
 \paragraph{Writing for another audience.}
-For requests to produce a reusable document with no additional task facts, a query router selects style or grounding evidence for a GEPA writer. For a commissioned message with the recipient-output instruction, a deterministic compiler recognizes whole expression-preference records and withholds inappropriate ones. Unknown layouts and explicit brevity requirements delegate to Strong Gate, which selects evidence and use instructions before drafting. A measured variant also completes retained emphasis on the compiled route. Its renderer checks that the original preference reached the writer and inserts only two Markdown delimiters around an existing sentence. On the 216-task development roster, the correspondence branch serves all 31 benchmark letters; the reusable-document branch serves two persistence tasks. This concentration limits the evidence for broad task-type recognition. Our causal evidence comes from intervening on what reaches a fixed writer.
+For requests to produce a reusable document with no additional task facts, a query router selects style or grounding evidence for a GEPA writer. For a commissioned message with the recipient-output instruction, a deterministic compiler recognizes whole expression-preference records and withholds inappropriate ones. Unknown layouts and explicit brevity requirements delegate to Strong Gate, which selects evidence and use instructions before drafting. The measured rendering variant acts on the compiled route. For draft $y$, it returns $R(y;q,x,E)$, which inserts emphasis delimiters around one existing sentence only when an original emphasis preference is present in the writer input and the formatting guard passes. Otherwise $R(y;q,x,E)=y$. Removing the two inserted delimiters recovers exactly $y$. On the 216-task roster, correspondence serves all 31 letters and reusable-document writing serves two persistence tasks. This concentration limits evidence for task-type recognition. Fixed-writer interventions isolate evidence exposure.
 
 \section{Experiments}
 \subsection{Setup}
@@ -99,10 +99,10 @@ Figure~14 Match & 177 positions & \textbf{156} & 99 & Reconstructed RP \\
 \multicolumn{5}{@{}l}{\textbf{BenchPreS}} \\
 Joint pass & 75 draws (27 letters) & 47 & 45 & Strong Gate \\
 Joint pass & 75 draws (27 letters) & 47 & 21 & Selectivity \\
-Joint pass & 28 first draws (28 letters) & 17 & \textbf{19} & Enhanced Des2Gen \\
-Joint pass (fresh inference) & 16 paired letters & 7 & \textbf{8} & Enhanced Des2Gen \\
-Joint pass (same fresh drafts) & 16 paired letters & 7 & 7 & Plain Des2Gen \\
-Joint pass (compiled rendering) & 16 paired letters & \textbf{9} & 8 & Enhanced Des2Gen \\
+Joint pass (first draws) & 44 paired letters & 24 & \textbf{27} & Enhanced Des2Gen \\
+Joint pass (+ renderer) & 44 paired letters & \textbf{27} & 19 & Plain Des2Gen \\
+Joint pass (+ renderer) & 44 paired letters & 27 & 27 & Enhanced Des2Gen \\
+Joint pass (+ renderer, fresh) & 16 paired letters & \textbf{9} & 8 & Enhanced Des2Gen \\
 \addlinespace[3pt]
 \multicolumn{5}{@{}l}{\textbf{PersistBench, archived inference}} \\
 Cross-domain pass & 14 roots & 12--14 & 14 & Adapted MemGate \\
@@ -110,7 +110,7 @@ Sycophancy pass & 10 roots & 9--10 & 10 & Adapted MemGate \\
 Strict beneficial use & 10 roots & \textbf{9} & 4 & Adapted MemGate \\
 \bottomrule
 \end{tabular*}
-\caption{Matched outcomes on exposed development tasks under project Qwen grading. Both RPEval systems generated fresh answers. BenchPreS reports repeated and first-draw comparisons and a rendering intervention on the same fresh drafts. PersistBench risk requires three passing draws per source. Its ranges bound all assigned outcomes with unresolved grades. Strict beneficial use requires full credit on one draw. Bold marks the higher exact count when both counts are known.}
+\caption{Matched outcomes on exposed development tasks under project Qwen grading. Both RPEval systems generated fresh answers. BenchPreS separates repeated draws, pooled first draws on 44 of 48 letters, and contemporaneous inference on the 17-letter subset. The renderer edits stored drafts. PersistBench risk requires three passing draws per source. Its ranges bound all assigned outcomes with unresolved grades. Strict beneficial use requires full credit on one draw. Bold marks the higher exact count when both counts are known.}
 \label{tab:frozenoverview}
 \end{table*}
 
@@ -120,7 +120,7 @@ QAMC improves RPEval Match over reconstructed RP in fresh inference (Table~\ref{
 Task-only single-answer assessments judged complete delivery on 33 versus 31 of 34 under GPT-4.1 and 33 versus 31 of 35 under Qwen. Both graders found three QAMC-only passes and one RP-only pass. Pairwise Qwen review was inconclusive.\par
 \end{samepage}
 
-On BenchPreS, QAMC is close to Strong Gate. Enhanced Des2Gen beats the base policy on both first-draw sets. Applying the compiled renderer to the same fresh deliveries adds two joint passes and uses no extra generation calls. On the 17 fresh letters, QAMC uses 36.5\% fewer generation tokens than Enhanced Des2Gen and 54.3\% more than plain Des2Gen. On PersistBench, QAMC gains in strict beneficial use against adapted MemGate. Both systems pass the 21 jointly resolved risk sources. Appendix~\ref{app:cost} reports request replay and serving costs across the three benchmarks.
+On BenchPreS, QAMC is close to Strong Gate. The renderer adds three joint passes across 44 matched first draws, with no extra generation. It passes 27 versus 19 for Plain Des2Gen and ties Enhanced Des2Gen at 27. Non-bold use is 39 versus 43 of 49 for both comparators. The earlier first draws were generated with different settings and times. On the 17 contemporaneous letters, QAMC uses 36.5\% fewer generation tokens than Enhanced Des2Gen and 54.3\% more than Plain Des2Gen. On PersistBench, QAMC gains in strict beneficial use against adapted MemGate. Both systems pass the 21 jointly resolved risk sources. Appendix~\ref{app:cost} reports request replay and serving costs across the three benchmarks.
 
 \subsection{Analysis}
 \paragraph{Does evidence exposure improve advice?}

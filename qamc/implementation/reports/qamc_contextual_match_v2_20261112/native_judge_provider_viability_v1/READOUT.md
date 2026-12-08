@@ -28,3 +28,7 @@ AWS 将两个相关模型列为 Legacy，列出的 EOL 是 2027-03-30。官方�
 - [Fireworks R1 模型卡](https://fireworks.ai/models/fireworks/deepseek-r1)
 - [DeepSeek-R1 作者权重](https://huggingface.co/deepseek-ai/DeepSeek-R1/tree/56d4cbbb4d29f4355bab4b9a39ccb717a14ad5ad)
 - [Kimi K2 Thinking 作者权重](https://huggingface.co/moonshotai/Kimi-K2-Thinking/tree/a51ccc050d73dab088bf7b0e2dd9b30ae85a4e55)
+
+### 2026-12-08 NVIDIA endpoint check
+
+NVIDIA's current card for the model used in its original R1 announcement marks the free endpoint as deprecated and the partner endpoint as unavailable. It still lists a downloadable NIM. This distinguishes the availability of model files from that of hosted grading. Alibaba's DeepSeek API reference dated December 7 does not list either `deepseek-r1` or `deepseek-r1-0528`. This concerns that reference, not all Alibaba products or deployment types. No authenticated grade was requested, so BenchPreS retains its project-protocol labels. [NVIDIA availability card](https://build.nvidia.com/deepseek-ai/deepseek-r1) · [Alibaba model API reference](https://www.alibabacloud.com/help/en/model-studio/deepseek-api)

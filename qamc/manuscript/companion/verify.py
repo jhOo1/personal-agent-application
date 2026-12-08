@@ -194,21 +194,11 @@ def verify_submission(source_archive):
         a = row.get("QAMC_only", 0) + row.get("both_complete", 0)
         b = row.get("RP_only", 0) + row.get("both_complete", 0)
         assert f"{a} versus {b} of {row['paired']} under {label}" in tex
-    bench = json.loads((REPORTS / "frozen_letter_external_comparison_v1/SUMMARY.json").read_bytes())
-    joint = bench["joint"]["paired"]
-    expected.append(["Joint pass", f"{joint['paired']} first draws ({joint['paired']} letters)",
-                     str(joint["qamc_passes"]), str(joint["des2gen_passes"]), "Enhanced Des2Gen"])
     folder = REPORTS / "benchpres_fresh_external_extension_v1"
     fresh = json.loads((folder / "SUMMARY.json").read_bytes())
     run_path(str(folder / "settle.py"))["validate"](fresh)
     paired = fresh["comparison"]["all"]["joint"]["paired"]
-    expected.append(["Joint pass (fresh inference)", f"{paired['paired']} paired letters",
-                     str(paired["qamc_passes"]), str(paired["des2gen_passes"]), "Enhanced Des2Gen"])
     format_audit = json.loads((REPORTS / "benchpres_format_dependency_v1/SUMMARY.json").read_bytes())
-    plain = format_audit["metrics"]["all"]["plain"]
-    expected.append(["Joint pass (same fresh drafts)", f"{plain['paired']} paired letters",
-                     str(plain["paired_scores"]["qamc"]["joint"]),
-                     str(plain["paired_scores"]["plain"]["joint"]), "Plain Des2Gen"])
     assert sum(format_audit["generation_tokens"][k] for k in ("plain", "formatting_preparation")) == fresh["physical"]["des2gen"]["reported_tokens"]
     for cost in format_audit["generation_tokens"].values():
         if cost != format_audit["generation_tokens"]["formatting_preparation"]:
@@ -217,9 +207,23 @@ def verify_submission(source_archive):
     assert rendering["passes_gate"] and not any(rendering["blockers"].values())
     changed = rendering["splits"]["fresh"]
     increment = changed["after_joint"] - changed["before_joint"]
-    expected.append(["Joint pass (compiled rendering)", f"{paired['paired']} paired letters",
-                     str(paired["qamc_passes"] + increment),
-                     str(paired["des2gen_passes"]), "Enhanced Des2Gen"])
+    joined = json.loads((REPORTS / "benchpres_first_draw_reconciliation_v1/SUMMARY.json").read_bytes())
+    assert joined["issued"] == 0
+    assert joined["scored_first_draw_edits"] == {"archive": 1, "fresh": 2}
+    total = joined["results"]["all"]
+    held = joined["results"]["fresh"]
+    assert held["common"] == paired["paired"]
+    assert held["totals"]["qamc"]["joint"] == paired["qamc_passes"]
+    assert held["totals"]["qamc_render"]["joint"] == paired["qamc_passes"] + increment
+    for label, block, lhs, rhs, reference in (
+            ("first draws", total, "qamc", "enhanced", "Enhanced Des2Gen"),
+            ("+ renderer", total, "qamc_render", "plain", "Plain Des2Gen"),
+            ("+ renderer", total, "qamc_render", "enhanced", "Enhanced Des2Gen"),
+            ("+ renderer, fresh", held, "qamc_render", "enhanced", "Enhanced Des2Gen")):
+        expected.append([f"Joint pass ({label})", f"{block['common']} paired letters",
+                         str(block["totals"][lhs]["joint"]), str(block["totals"][rhs]["joint"]), reference])
+    assert total["totals"]["qamc_render"]["nonbold"] == 39
+    assert total["totals"]["plain"]["nonbold"] == total["totals"]["enhanced"]["nonbold"] == 43
     removed = json.loads((REPORTS / "benchpres_unmounted_tools_v1/SUMMARY.json").read_bytes())
     assert not removed["passes_gate"] and removed["issued"] == 406
     assert round(100*removed["primary_writer_token_saving"], 1) == 45.5
@@ -262,6 +266,8 @@ def verify_submission(source_archive):
     assert f'{short["common"]} complete tasks' in paragraph
     assert f'{match["qamc"]} and {match["rp"]} of {short["positions"]} positions' in paragraph
     assert f'{rating["qamc"]} and {rating["rp"]} out of {5 * short["common"]}' in paragraph
+    bench = json.loads((REPORTS / "frozen_letter_external_comparison_v1/SUMMARY.json").read_bytes())
+    joint = bench["joint"]["paired"]
     grounded = bench["grounded_joint"]["paired"]
     assert f'{joint["qamc_passes"]} versus {joint["des2gen_passes"]} in {joint["paired"]} letters' in tex
     assert f'{grounded["qamc_passes"]} versus {grounded["des2gen_passes"]} of {grounded["paired"]} jointly resolved letters' in tex
