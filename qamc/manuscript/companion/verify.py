@@ -138,7 +138,8 @@ def verify_exposure_figure(svg):
     """Check every plotted count against the archived matched panels."""
     from xml.etree import ElementTree
 
-    labels = {node.text for node in ElementTree.fromstring(svg).iter("{http://www.w3.org/2000/svg}text")}
+    labels = Counter(node.text for node in ElementTree.fromstring(svg).iter("{http://www.w3.org/2000/svg}text"))
+    expected = Counter()
 
     def report(folder, filename="RESULTS.json"):
         return json.loads((REPORTS / folder / filename).read_bytes())
@@ -150,19 +151,19 @@ def verify_exposure_figure(svg):
                     and None not in row["scores"][arm] for arm in arms)]
     for arm in arms:
         passes = sum(row["scores"][arm] == [row["positions"]] * 2 for row in rows)
-        assert f"{passes}/{len(rows)}" in labels
+        expected[f"{passes}/{len(rows)}"] += 1
 
     letters = report("selectivity_empty_control_v1")
     totals = letters["totals"]
     count = letters["common"]
     for arm in ("WITHDRAW", "FULL", "EMPTY"):
-        assert f'{totals[arm]["joint"]}/{count}' in labels
+        expected[f'{totals[arm]["joint"]}/{count}'] += 1
     bold = report("selectivity_typography_control_v1")["results"]["all"]
     fitted = report("selectivity_three_expression_v1")["results"]["selected_paired"]
     assert bold["common"] == fitted["common"] == count
-    controls = f'Bold-only {bold["totals"]["bold"]["joint"]}/{count}'
-    controls += f'   ·   Three fitted rules {fitted["totals"]["three"][-1]}/{count}'
-    assert controls in labels
+    expected[f'{bold["totals"]["bold"]["joint"]}/{count}'] += 1
+    expected[f'{fitted["totals"]["three"][-1]}/{count}'] += 1
+    assert all(labels[value] == frequency for value, frequency in expected.items())
     print("Reconstructed the eight exposure-figure counts from the archived grades.")
 
 
@@ -488,6 +489,21 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     grounded = bench["grounded_joint"]["paired"]
     assert f'{joint["qamc_passes"]} versus {joint["des2gen_passes"]} in {joint["paired"]} letters' in tex
     assert f'{grounded["qamc_passes"]} versus {grounded["des2gen_passes"]} of {grounded["paired"]} jointly resolved letters' in tex
+    audit = json.loads((REPORTS / "integrated_candidate_v1/NARROWING_AUDIT.json").read_bytes())
+    narrow = audit["exact_wire_strata"]["narrow_requests"]
+    restore = audit["exact_wire_strata"]["restored_requests"]
+    broad = audit["archived_contrast"]
+    routes = audit["routes"]
+    paragraph = tex.split(r"\section{Narrowing and exclusion recovery}", 1)[1]
+    assert f'{routes["narrow_requests"]} of those {sum(routes.values())}' in paragraph
+    assert f'{audit["verified_assignments"]} development assignments' in paragraph
+    assert f'from {broad["detailed_broad"]} to {broad["detailed_narrow"]}' in paragraph
+    assert f'from {broad["figure14_broad"]} to {broad["figure14_narrow"]}' in paragraph
+    for row in (narrow, restore):
+        for track in ("detailed", "figure14"):
+            assert f'{row[track + "_before"]} versus {row[track + "_after"]}' in paragraph
+        assert f'{row["detailed_positions"]} positions' in paragraph
+    print("Submission source matched the exact-request narrowing audit.")
     print("Submission source matched the main table and appendix comparisons.")
 
 

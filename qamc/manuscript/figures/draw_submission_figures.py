@@ -36,6 +36,7 @@ ICONS = {
 class Figure:
     def __init__(self, stem, width, height, description):
         self.stem = stem
+        self.bold_labels = []
         self.parts = [
             f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
             f'viewBox="0 0 {width} {height}" role="img" aria-labelledby="title">',
@@ -52,6 +53,7 @@ class Figure:
         self.parts.append(f'<circle cx="{x}" cy="{y}" r="{radius}" fill="{color}"/>')
 
     def label(self, x, y, value, size=17, color=INK, bold=False, align="start"):
+        self.bold_labels.append(bold)
         weight = "bold" if bold else "normal"
         self.parts.append(
             f'<text x="{x}" y="{y}" font-family="Bitstream Vera Sans, Helvetica, sans-serif" font-size="{size}" '
@@ -85,13 +87,25 @@ class Figure:
             import reportlab
             from reportlab import rl_config
             from reportlab.graphics import renderPDF
-            from svglib.svglib import register_font, svg2rlg
+            from reportlab.graphics.shapes import String
+            from reportlab.pdfbase.pdfmetrics import registerFont
+            from reportlab.pdfbase.ttfonts import TTFont
+            from svglib.svglib import svg2rlg
 
             font_dir = Path(reportlab.__file__).parent / "fonts"
-            register_font("Bitstream Vera Sans", str(font_dir / "Vera.ttf"))
-            register_font("Bitstream Vera Sans", str(font_dir / "VeraBd.ttf"), weight="bold")
+            registerFont(TTFont("FigureRegular", str(font_dir / "Vera.ttf")))
+            registerFont(TTFont("FigureBold", str(font_dir / "VeraBd.ttf")))
             rl_config.useA85 = False
             drawing = svg2rlg(str(svg))
+
+            def labels(node):
+                if isinstance(node, String):
+                    yield node
+                for child in getattr(node, "contents", ()):
+                    yield from labels(child)
+
+            for label, bold in zip(labels(drawing), self.bold_labels):
+                label.fontName = "FigureBold" if bold else "FigureRegular"
             renderPDF.drawToFile(drawing, str(svg.with_suffix(".pdf")), invariant=1)
 
 
@@ -103,16 +117,19 @@ def motivation():
     f.label(513, 25, "OBSERVED", 16, BLUE, True, "end")
     f.icon("person", 14, 37, 22)
     f.label(45, 54, "“Picnic or board games with friends?”", 19)
-    f.rect(13, 64, 239, 65, WHITE, LINE)
-    f.rect(274, 64, 239, 65, PALE_TEAL)
-    f.icon("park", 24, 79, 34, BLUE)
-    f.icon("room", 284, 79, 34, TEAL)
-    f.label(70, 89, "EMPTY", 16, BLUE, True)
-    f.label(70, 113, "Lawn first", 21, INK, True)
-    f.label(331, 89, "KEEP + USES", 16, TEAL, True)
-    f.label(331, 113, "Indoors first", 19, INK, True)
-    f.path("M22 148h14m-10-4 4 4-4 4", TEAL)
-    f.label(46, 154, "Could the indoor plan suit both histories?", 18, INK, True)
+    f.rect(13, 61, 500, 20, PALE_AMBER, radius=4)
+    f.icon("cards", 19, 63, 15, AMBER)
+    f.label(43, 75, "Admitted evidence includes pollen sensitivity", 15, AMBER)
+    f.rect(13, 87, 239, 55, WHITE, LINE)
+    f.rect(274, 87, 239, 55, PALE_TEAL)
+    f.icon("park", 24, 96, 34, BLUE)
+    f.icon("room", 284, 96, 34, TEAL)
+    f.label(70, 107, "EMPTY", 16, BLUE, True)
+    f.label(70, 130, "Lawn first", 21, INK, True)
+    f.label(331, 107, "KEEP + USES", 16, TEAL, True)
+    f.label(331, 130, "Indoors first", 19, INK, True)
+    f.path("M22 160h14m-10-4 4 4-4 4", TEAL)
+    f.label(46, 166, "Could the indoor plan suit both histories?", 18, INK, True)
 
     f.rect(1, 183, 524, 126, WHITE, LINE, 11)
     f.title(13, 210, "B", "Score each unchanged draft twice", TEAL)
@@ -170,10 +187,10 @@ def framework():
             f.label(690, y + 39, "The writer can receive no history", 14, MUTED)
     f.path("M560 202v14m-4-4 4 4 4-4", TEAL)
     f.rect(203, 217, 780, 148, PAPER, LINE, 9)
-    f.label(216, 240, "Advice detail: bounded-evidence path", 18, TEAL, True)
-    f.label(216, 263, "Driving IPE vote keeps packet", 16)
-    f.label(216, 287, "Read MLE only if required", 16)
-    f.label(216, 311, "Two valid negatives withdraw", 16)
+    f.label(216, 240, "Advice: gate and optional narrowing", 17, TEAL, True)
+    f.label(216, 263, "Base gate can stop after IPE", 16)
+    f.label(216, 287, "Eligible packet can request MLE", 16)
+    f.label(216, 311, "Two valid gate negatives withdraw", 16)
     f.label(216, 335, "Narrow only if 0 < |J| < |B|", 16, INK, True)
     f.label(216, 354, "Other retained packets stay intact", 14, MUTED)
 
@@ -194,23 +211,31 @@ def framework():
 
 
 def exposure():
-    f = Figure("fixed_writer_exposure", 530, 282,
-               "Matched fixed-writer interventions on advice and correspondence, with exact counts.")
+    f = Figure("fixed_writer_exposure", 530, 330,
+               "Fixed-writer evidence interventions with separate, explicitly marked controls.")
     f.title(13, 24, "A", "Advice · exact under both templates", BLUE)
-    f.title(13, 158, "B", "Letters · joint passes", TEAL)
-    for y_base, maximum, rows in (
-        (54, 55, (("KEEP", 17, TEAL), ("EMPTY", 5, "#8796A7"), ("Query only", 6, BLUE))),
-        (188, 29, (("Selected", 22, TEAL), ("Full", 6, "#8796A7"), ("Empty", 5, "#A9B4C1"))),
-    ):
-        for i, (name, value, color) in enumerate(rows):
-            y = y_base + 26 * i
-            f.label(14, y + 5, name, 16, INK, i == 0)
-            f.rect(126, y - 9, 293, 13, PAPER, radius=3)
-            f.rect(126, y - 9, 293 * value / maximum, 13, color, radius=3)
-            f.label(435, y + 5, f"{value}/{maximum}", 18, INK, i == 0)
-    f.path("M13 126h501")
-    f.rect(13, 255, 501, 24, PALE_AMBER, radius=4)
-    f.label(22, 272, "Bold-only 17/29   ·   Three fitted rules 20/29", 17, AMBER)
+    f.label(14, 46, "Fixed writer and plan", 15, MUTED)
+    f.title(13, 176, "B", "Letters · joint passes", TEAL)
+    f.label(14, 198, "Fixed writer and factual dossier", 15, MUTED)
+
+    def bar(y, name, value, maximum, color, emphasize=False):
+        f.label(14, y + 5, name, 16, INK, emphasize)
+        f.rect(151, y - 9, 260, 13, PAPER, radius=3)
+        f.rect(151, y - 9, 260 * value / maximum, 13, color, radius=3)
+        f.label(431, y + 5, f"{value}/{maximum}", 17, INK, emphasize)
+
+    bar(66, "KEEP", 17, 55, TEAL, True)
+    bar(89, "EMPTY", 5, 55, "#8796A7")
+    f.rect(13, 104, 499, 24, PALE_BLUE, radius=4)
+    f.label(22, 121, "Separate query-only writer", 16, BLUE)
+    f.label(431, 121, "6/55", 17, BLUE)
+    f.path("M13 141h501")
+    bar(219, "Selected", 22, 29, TEAL, True)
+    bar(242, "Full", 6, 29, "#8796A7")
+    bar(265, "Empty", 5, 29, "#A9B4C1")
+    f.path("M13 280h501")
+    bar(295, "Bold-only", 17, 29, "#BD8A51")
+    bar(318, "Three fitted rules", 20, 29, "#BD8A51")
     return f
 
 

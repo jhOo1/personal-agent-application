@@ -29,3 +29,9 @@ Use the restored research runtime, its pinned upstream PersistBench checkout and
 ## Compiled emphasis candidate
 
 The optional [rendering entry](entry_render.py) completes retained compiled-letter emphasis after generation. It preserves the base entry and all model requests. Replay matches the model request traces for 151 RPEval, 31 BenchPreS and 34 PersistBench tasks, and the six scored edits are reproduced, including both fresh edited letters through the CLI. The [registered formatting comparison](../benchpres_compiled_render_v1/READOUT.md) covers 110 assigned development draws.
+
+## Which controlled narrowing requests does the final entry actually use?
+
+Read-only replay joins the terminal requests of the final entry to the writer manifests of the 32 previously exposed advice tasks used in the two controlled narrowing waves. On the complete 216-task development replay, 25 are exact matches to the narrow endpoint and five to an exact exclusion-restoration endpoint from a separate wave. Of the two other requests, one is handled by the language-practice adaptation and one was outside the deployed narrowing specialist. The archived narrow input preserved the task and plan while changing the actual memory text and its use instructions. The split is retrospective, with no fresh model or judge calls. Full Match and supporting-preference use remain separate claims.
+
+[Aggregate only](NARROWING_AUDIT.json) · [Rejoin code](narrowing_audit.py). With the original research checkout restored, run `bash narrowing_audit.sh /path/to/qamc-contrastive` from this directory. The command replays the verified development archive. The public checkout contains no original task texts or request hashes for this analysis.
