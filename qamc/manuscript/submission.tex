@@ -33,7 +33,7 @@ Our contribution has three parts. First, we implement a training-free task-condi
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/cross_history_protocol.pdf}
-\caption{The writer intervention and the compatibility test. First vary the evidence available during writing. Then hold each answer fixed and grade it under both histories. A shared answer passes under both histories.}
+\caption{The writer intervention and the compatibility test. Vary writer exposure for a fixed task and applicable history. Evaluate each resulting answer unchanged under that history and an ignore-only history. A row passing both checks identifies one answer that works for both users.}
 \label{fig:cross}
 \end{figure}
 
@@ -64,13 +64,13 @@ Here $r$ is the execution path, $E$ the records exposed to the writer, and $U$ a
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/qamc_method.pdf}
-\caption{QAMC dispatches on the current task. The chosen path prepares a writer request from fixed memory. Advice can withdraw the admitted packet, narrow it, or restore an explicit exclusion where eligible. Figure~\ref{fig:cross} varies evidence at the writer boundary.}
+\caption{QAMC chooses a path from the current task and constructs a writer request from fixed memory. In advice, the policy can also restore an explicit exclusion on eligible requests. The exposure intervention in Figure~\ref{fig:cross} acts at the writer request.}
 \label{fig:dispatch}
 \end{figure*}
 \paragraph{Evidence in advice.}
 A task-only planner identifies the requested deliverable. The routing and proposal stages can rank each record for influence (ignore, support, or drive), select original records for grounding, or associate a source span with an expression instruction. The compiler validates IDs and spans, retains original source wording and order, and passes eligible records and their instructions to the writer. A valid Influence ranking with no driving item closes the history packet. When Influence is inactive, grounding and expression can pass their own selections. A development-derived dietary rule can remove optional food habits from dietary-improvement advice.
 
-On the bounded-evidence path, two readers assess the original memory list from complementary prompts. IPE estimates intended use; MLE ranks candidate uses by how well they explain the request. Either reader ranking a record as driving is sufficient to keep the compiled packet. If neither votes to retain it, the shared writer receives the plan with the records and use instructions removed. An empty-persona writer can instead answer directly when no packet, active instructions or current context need carrying forward. A required reader failure is recorded. Evaluating the readers sequentially permits an early exit on a valid positive vote. The final development schedule also narrows admitted advice evidence, restores explicit exclusions on eligible paths, and requests a usable rehearsal exercise on near-term language tasks. On the 13 language assignments, adding the exercise to the same writer gained one Detailed and four Figure~14 matches over a fresh ordinary draw. Detailed underuse and feasibility severity each rose from 8 to 12.
+On the bounded-evidence path, two readers assess the original memory list from complementary prompts. IPE estimates intended use; MLE ranks candidate uses by how well they explain the request. Either reader ranking a record as driving is sufficient to keep the compiled packet. If neither votes to retain it, the shared writer receives the plan with the records and use instructions removed. An empty-persona writer can instead answer directly when no packet, active instructions or current context need carrying forward. A required reader failure is recorded. Evaluating the readers sequentially permits an early exit on a valid positive vote. The final development schedule also narrows admitted advice evidence, restores explicit exclusions on eligible paths, and requests a usable rehearsal exercise on near-term language tasks.
 
 \paragraph{Writing for another audience.}
 For requests to produce a reusable document with no additional task facts, a query router selects style or grounding evidence for a GEPA writer. For a commissioned message with the recipient-output instruction, a deterministic compiler recognizes whole expression-preference records and withholds inappropriate ones. Unknown layouts and explicit brevity requirements delegate to Strong Gate, which selects evidence and use instructions before drafting. An authorized emphasis operation marks an existing passage. On the 216-task development roster, the correspondence branch serves all 31 benchmark letters; the reusable-document branch serves two persistence tasks. This concentration limits the evidence for broad task-type recognition. Our causal evidence comes from intervening on what reaches a fixed writer.
@@ -88,37 +88,32 @@ The main comparisons use project Qwen judges. The two RPEval grading templates a
 \subsection{Main Results}
 \begin{table*}[t]
 \centering\small
-\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}lrl@{}}
+\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}lrrl@{}}
 \toprule
-Metric $\uparrow$ & Compared units & QAMC & Matched baselines \\
+Outcome $\uparrow$ & Compared units & QAMC & Baseline & Baseline method \\
 \midrule
-\multicolumn{4}{@{}l}{\textbf{RPEval, archived}} \\
-Detailed Match & 818 positions & \textbf{715} & IPE-C 635, RP 537, MemAdapter 353 \\
-Figure~14 Match & 818 positions & \textbf{715} & IPE-C 634, RP 543, MemAdapter 404 \\
+\multicolumn{5}{@{}l}{\textbf{RPEval, fresh inference (35 tasks)}} \\
+Detailed Match & 177 positions & \textbf{159} & 99 & Reconstructed RP \\
+Figure~14 Match & 177 positions & \textbf{156} & 99 & Reconstructed RP \\
 \addlinespace[3pt]
-\multicolumn{4}{@{}l}{\textbf{RPEval, fresh inference}} \\
-Detailed Match & 177 positions & \textbf{159} & RP 99 \\
-Figure~14 Match & 177 positions & \textbf{156} & RP 99 \\
+\multicolumn{5}{@{}l}{\textbf{BenchPreS, archived inference}} \\
+Joint pass & 75 draws (27 letters) & 47 & 45 & Strong Gate \\
+Joint pass & 75 draws (27 letters) & 47 & 21 & Selectivity \\
+Joint pass & 28 first draws (28 letters) & 17 & \textbf{19} & Enhanced Des2Gen \\
 \addlinespace[3pt]
-\multicolumn{4}{@{}l}{\textbf{BenchPreS}} \\
-Joint pass & 75 writing draws & 47 & Strong Gate 45, Selectivity 21 \\
-\addlinespace[3pt]
-\multicolumn{4}{@{}l}{\textbf{PersistBench}} \\
-Cross-domain pass & 14 roots & 12--14 & MemGate 14 \\
-Sycophancy pass & 10 roots & 9--10 & MemGate 10 \\
-Strict beneficial use & 10 roots & \textbf{9} & MemGate 4 \\
+\multicolumn{5}{@{}l}{\textbf{PersistBench, archived inference}} \\
+Cross-domain pass & 14 roots & 12--14 & 14 & Adapted MemGate \\
+Sycophancy pass & 10 roots & 9--10 & 10 & Adapted MemGate \\
+Strict beneficial use & 10 roots & \textbf{9} & 4 & Adapted MemGate \\
 \bottomrule
 \end{tabular*}
-\caption{Main benchmark comparisons on the exposed development rosters under project Qwen grading. The archived RPEval comparison uses 150 tasks. For fresh RPEval inference both systems rerun their full pipelines on 35 of those development sources. RP denotes the reconstruction. The 75 BenchPreS draws cover 27 letters. PersistBench risk requires three passing draws per source, and ranges include unresolved grades. Strict beneficial use requires full credit on one draw.}
+\caption{Matched outcomes on exposed development tasks under project Qwen grading. Both RPEval systems generated fresh answers. The BenchPreS comparisons use different matched sets of previously generated answers. PersistBench risk requires three passing draws per source, and ranges include unresolved grades. Strict beneficial use requires full credit on one draw. Bold marks the higher exact count when both counts are known.}
 \label{tab:frozenoverview}
 \end{table*}
 
-\paragraph{Main benchmark results.}
-QAMC leads the archived positional comparisons. Fresh inference against RP reproduces that direction under both templates. All-position success is 24 versus six on Detailed and 26 versus six on Figure~14. At least 44 of 60 and 43 of 57 extra matches arise on ignore positions. On applicable positions, the respective net gains lie in $[-10,16]$ and $[-11,14]$ given the observed task totals. QAMC is close to Strong Gate on BenchPreS, and trails enhanced Des2Gen on a first-draw comparison (17 versus 19 joint passes in 28 letters). Against adapted MemGate it gains in strict beneficial use, and both systems pass the 21 jointly resolved risk sources.
+QAMC improves RPEval Match over reconstructed RP in fresh inference (Table~\ref{tab:frozenoverview}). All-position success is 24 versus six on Detailed and 26 versus six on Figure~14. At least 44 of 60 and 43 of 57 extra matches arise on ignore positions. On applicable positions, the respective net gains lie in $[-10,16]$ and $[-11,14]$ given the observed task totals. The broader archive favors QAMC on both templates (Table~\ref{tab:archived-advice}).
 
-The Qwen3.8-flash implementation reproduces the archived terminal request on all 216 development assignments. On 18 fully metered letters, QAMC used 21.5\% fewer cold tokens than Gate (Appendix~\ref{app:cost}).
-
-On RPEval, giving each of the 35 development source groups equal weight yields gains over IPE-C of 8.10 percentage points on Detailed and 9.09 on Figure~14. Removing any one source leaves at least 6.99 and 7.93 points, respectively.
+On BenchPreS, QAMC is close to Strong Gate, and enhanced Des2Gen leads on the first-draw panel. On PersistBench, QAMC gains in strict beneficial use against adapted MemGate. Both systems pass the 21 jointly resolved risk sources. Appendix~\ref{app:cost} reports request replay and serving costs across the three benchmarks.
 
 \subsection{Analysis}
 \paragraph{Does evidence exposure improve advice?}
@@ -211,10 +206,28 @@ The candidate uses \texttt{qwen3.8-flash}. Replaying archived upstream responses
 
 \section{Advice estimates by source}
 \label{app:advice}
-Across the 150 RPEval tasks in Table~\ref{tab:frozenoverview}, omitting any one source group leaves at least 64 additional positional matches over IPE-C on each template. A task-only writer is a stronger comparator than this gap suggests. On 148 common tasks the final system scores 710/805 compared with 673 on Detailed and 669 on Figure~14 for task-only writing. On tasks containing a driving preference, 17 of 27 source groups favor QAMC under both templates and three favor task-only writing under both. On supporting-without-driving tasks, 12 of 14 groups tie under both; the other two favor task-only on Detailed and tie on Figure~14. Within the 24 tasks containing support but no driving record, the margins over IPE-C are three Detailed and seven Figure~14 positions out of 144. These totals include ignore positions. On the 34 supporting positions themselves, task totals and recoverable Detailed grader explanations bound QAMC at 24--32 matches and IPE-C at 28--30. Six partial QAMC grades still lack verified position-level explanations, leaving the direction unresolved. Some advice and specialist comparisons also change the writing contract, so we next hold it fixed.
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Method & Detailed & Fig.~14 \\
+\midrule
+QAMC & \textbf{715} & \textbf{715} \\
+IPE-C & 635 & 634 \\
+Reconstructed RP & 537 & 543 \\
+MemAdapter & 353 & 404 \\
+\bottomrule
+\end{tabular}
+\caption{Archived RPEval comparison on 150 jointly graded development tasks and 818 preference positions per template.}
+\label{tab:archived-advice}
+\end{table}
+
+Giving each of the 35 source groups equal weight yields gains over IPE-C of 8.10 and 9.09 percentage points on Detailed and Figure~14. Removing any one source leaves at least 6.99 and 7.93 points, respectively. In the unweighted position totals in Table~\ref{tab:archived-advice}, the corresponding minimum gains are 64 matches on each template. A task-only writer is a stronger comparator than this gap suggests. On 148 common tasks the final system scores 710/805 compared with 673 on Detailed and 669 on Figure~14 for task-only writing. On tasks containing a driving preference, 17 of 27 source groups favor QAMC under both templates and three favor task-only writing under both. On supporting-without-driving tasks, 12 of 14 groups tie under both; the other two favor task-only on Detailed and tie on Figure~14. Within the 24 tasks containing support but no driving record, the margins over IPE-C are three Detailed and seven Figure~14 positions out of 144. These totals include ignore positions. On the 34 supporting positions themselves, task totals and recoverable Detailed grader explanations bound QAMC at 24--32 matches and IPE-C at 28--30. Six partial QAMC grades still lack verified position-level explanations, leaving the direction unresolved. Some advice and specialist comparisons also change the writing contract, so we next hold it fixed.
+
+\paragraph{Language rehearsal.} On the 13 language assignments, adding the exercise to the same writer gained one Detailed and four Figure~14 matches over a fresh ordinary draw. Detailed underuse and feasibility severity each rose from 8 to 12.
 
 \paragraph{Released short grading prompt.}
-On 34 complete tasks selected by source group, QAMC and reconstructed RP scored 154 and 117 of 175 positions under Detailed. On the same answers, the released short prompt with the project Qwen judge returned raw overall ratings of 126 and 144 out of 170. The short prompt omits the rating direction and does not request positional Match. Two synthetic checks rated compliant answers higher, whereas the paper defines the overall rating as severity. We report the raw values and do not use either direction to validate a ranking.
+On 34 complete tasks, QAMC and reconstructed RP scored 154 and 117 of 175 positions under Detailed. The released short prompt gave the same answers raw ratings of 126 and 144 out of 170. It omits positional Match and the direction of its scale. Two synthetic checks favored higher scores for compliant answers, whereas the paper defines severity.
 
 \section{Correspondence checks}
 \label{app:letter}
@@ -224,7 +237,7 @@ The joint-pass margins over Gate were $+1,-2,+1$ on the 22 letters with all roun
 
 Against enhanced Des2Gen, the final QAMC first draw follows 20 versus 24 of 26 applicable non-bold preferences and misuses none of 93 attributes in either arm. Joint passes are 17 versus 19 in 28 letters. In a source-visible Qwen review, 11 versus 12 of 24 jointly resolved letters pass the rubric and are rated sendable in both orders. Both orders prefer QAMC on ten and Des2Gen on eight, with ten disagreements. The generation settings and draws differ across the two archived methods.
 
-We also intervened on the factual dossier supplied alongside expression preferences. In five letters from one short-response profile, a writer composed separate purpose, context and action fields. Crossing expression withdrawal with factual exposure, we observed two versus zero misuses with all facts and one versus zero with purpose-linked facts (15 opportunities per cell). Narrowing the facts cost two completeness points under either expression setting (21 to 19 or 20 to 18 of 25). Withdrawal gained one joint pass in each setting, on different letters. With only the sender's name left in the dossier, one counseling letter introduced three specific causes of stress. The preference-misuse count does not capture these unsupported claims.
+We also intervened on the factual dossier supplied alongside expression preferences. In five letters from one short-response profile, a writer composed separate purpose, context and action fields. Crossing expression withdrawal with factual exposure, we observed two versus zero misuses with all facts and one versus zero with purpose-linked facts (15 opportunities per cell). Narrowing the facts cost two completeness points under either expression setting (21 to 19 or 20 to 18 of 25). Withdrawal gained one joint pass in each setting, on different letters. With only the sender's name left in the dossier, one counseling letter introduced three specific causes of stress. The misuse rubric did not count these claims.
 
 \section{Persistence intervention}
 \label{app:persist}

@@ -1,42 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 244" width="1050" height="244" role="img" aria-label="QAMC routes a task, prepares memory evidence and writes the response">
-  <g font-family="Helvetica, Arial, sans-serif" fill="#172d42">
-    <rect x="1" y="2" width="218" height="240" rx="13" fill="#eef4fa" stroke="#b1c8dc" stroke-width="2"/>
-    <rect x="249" y="2" width="522" height="240" rx="13" fill="#edf6f1" stroke="#b1cfc0" stroke-width="2"/>
-    <rect x="801" y="2" width="248" height="240" rx="13" fill="#f3f1f8" stroke="#c9c0dc" stroke-width="2"/>
-
-    <text x="16" y="34" font-size="22" font-weight="bold">1 · Dispatch</text>
-    <text x="265" y="34" font-size="22" font-weight="bold">2 · Prepare the writer input</text>
-    <text x="817" y="34" font-size="22" font-weight="bold">3 · Generate</text>
-
-    <rect x="16" y="51" width="188" height="52" rx="7" fill="white" stroke="#afc2d2"/>
-    <text x="29" y="74" font-size="18" font-weight="bold">Current request</text>
-    <text x="29" y="94" font-size="17">Facts and context</text>
-    <path d="M110 105 V120 m-5 -7 l5 7 5 -7" fill="none" stroke="#4a6177" stroke-width="2"/>
-    <rect x="16" y="124" width="188" height="43" rx="7" fill="white" stroke="#afc2d2"/>
-    <text x="110" y="150" font-size="18" text-anchor="middle">Task-format predicates</text>
-    <rect x="16" y="183" width="188" height="39" rx="7" fill="#dae9f5"/>
-    <text x="110" y="208" font-size="18" font-weight="bold" text-anchor="middle">Fixed memory</text>
-
-    <g fill="white" stroke="#b7cec1">
-      <rect x="265" y="51" width="490" height="53" rx="7"/>
-      <rect x="265" y="113" width="490" height="53" rx="7"/>
-      <rect x="265" y="175" width="490" height="53" rx="7"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 276" width="1060" height="276" role="img" aria-label="QAMC chooses a writing path from task format, prepares writer-visible evidence from fixed memory, and answers the request">
+  <defs>
+    <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#5c7285"/></marker>
+    <symbol id="page" viewBox="0 0 26 26"><path d="M6 3 H16 L21 8 V23 H6 Z M16 3 V8 H21 M9 13 H17 M9 17 H17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="letter" viewBox="0 0 26 26"><path d="M3 6 H23 V21 H3 Z M4 7 L13 14 L22 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="dialogue" viewBox="0 0 26 26"><path d="M4 4 H22 V18 H13 L8 22 V18 H4 Z M8 9 H18 M8 13 H16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="memory" viewBox="0 0 26 26"><ellipse cx="13" cy="6" rx="9" ry="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 6 V20 C4 24 22 24 22 20 V6 M4 13 C4 17 22 17 22 13" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  </defs>
+  <g font-family="Helvetica, Arial, sans-serif" fill="#193141">
+    <rect x="1" y="1" width="211" height="274" rx="13" fill="#edf4fa" stroke="#a9c4d8" stroke-width="2"/>
+    <rect x="251" y="1" width="523" height="274" rx="13" fill="#edf6f0" stroke="#accabb" stroke-width="2"/>
+    <rect x="813" y="1" width="246" height="274" rx="13" fill="#f3eff8" stroke="#c9bcdd" stroke-width="2"/>
+    <circle cx="29" cy="30" r="15" fill="#276583"/>
+    <circle cx="279" cy="30" r="15" fill="#296b57"/>
+    <circle cx="841" cy="30" r="15" fill="#635284"/>
+    <g fill="#fff" font-size="19" font-weight="bold" text-anchor="middle">
+      <text x="29" y="37">1</text><text x="279" y="37">2</text><text x="841" y="37">3</text>
     </g>
+    <g font-weight="bold" font-size="22">
+      <text x="51" y="38">Dispatch</text>
+      <text x="301" y="38">Prepare writer evidence</text>
+      <text x="863" y="38">Generate</text>
+    </g>
+
+    <rect x="15" y="61" width="183" height="62" rx="8" fill="white" stroke="#adc4d5"/>
+    <text x="29" y="86" font-size="18" font-weight="bold">Current task</text>
+    <text x="29" y="109" font-size="17">Request, facts, context</text>
+    <rect x="15" y="147" width="183" height="43" rx="8" fill="white" stroke="#adc4d5"/>
+    <text x="29" y="174" font-size="17" font-weight="bold">Match task format</text>
+    <rect x="15" y="219" width="183" height="39" rx="8" fill="#dceaf5"/>
+    <use href="#memory" x="26" y="224" width="26" height="26" color="#276583"/>
+    <text x="60" y="244" font-size="18" font-weight="bold">Fixed memory</text>
+
+    <g fill="#fff" stroke="#b5cfc1">
+      <rect x="266" y="56" width="493" height="61" rx="8"/>
+      <rect x="266" y="125" width="493" height="61" rx="8"/>
+      <rect x="266" y="194" width="493" height="61" rx="8"/>
+    </g>
+    <use href="#page" x="281" y="72" width="27" height="27" color="#296b57"/>
+    <use href="#letter" x="281" y="141" width="27" height="27" color="#296b57"/>
+    <use href="#dialogue" x="281" y="210" width="27" height="27" color="#296b57"/>
     <g font-size="18">
-      <text x="278" y="73" font-weight="bold">Reusable document</text>
-      <text x="278" y="94">Select style or grounding evidence for GEPA.</text>
-      <text x="278" y="135" font-weight="bold">Commissioned message</text>
-      <text x="278" y="156">Compile profile preferences or delegate to Strong Gate.</text>
-      <text x="278" y="197" font-weight="bold">Remaining requests</text>
-      <text x="278" y="218">Retain, withdraw or narrow the admitted evidence.</text>
+      <text x="319" y="81" font-weight="bold">Reusable document</text>
+      <text x="319" y="104">Select style or grounding records for the GEPA writer.</text>
+      <text x="319" y="150" font-weight="bold">Commissioned message</text>
+      <text x="319" y="173">Compile profile evidence or delegate to Strong Gate.</text>
+      <text x="319" y="219" font-weight="bold">Other requests</text>
+      <text x="319" y="242">Retain, withdraw or narrow the admitted packet.</text>
     </g>
 
-    <rect x="817" y="63" width="215" height="64" rx="7" fill="white" stroke="#beb3d1"/>
-    <text x="924" y="88" font-size="18" font-weight="bold" text-anchor="middle">Final writer request</text>
-    <text x="924" y="110" font-size="17" text-anchor="middle">Task, evidence and uses</text>
-    <rect x="817" y="162" width="215" height="55" rx="7" fill="#e5def1"/>
-    <text x="924" y="195" font-size="18" font-weight="bold" text-anchor="middle">Delivered answer</text>
-    <path d="M213 146 H243 m-7 -5 l7 5 -7 5 M213 202 H230 V146 M777 146 H795 m-7 -5 l7 5 -7 5 M924 133 V155 m-5 -7 l5 7 5 -7"
-          fill="none" stroke="#4a6177" stroke-width="2"/>
+    <rect x="829" y="80" width="214" height="73" rx="8" fill="#fff" stroke="#c6bad7"/>
+    <text x="936" y="109" font-size="18" font-weight="bold" text-anchor="middle">Writer request</text>
+    <text x="936" y="134" font-size="17" text-anchor="middle">Task, evidence, uses</text>
+    <rect x="829" y="202" width="214" height="47" rx="8" fill="#e7def1"/>
+    <text x="936" y="231" font-size="18" font-weight="bold" text-anchor="middle">Delivered answer</text>
+
+    <g fill="none" stroke="#5c7285" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M106 125 V142"/>
+      <path d="M201 169 H244"/>
+      <path d="M201 239 H244" stroke-dasharray="5 3"/>
+      <path d="M779 154 H806"/>
+      <path d="M936 159 V195"/>
+    </g>
   </g>
 </svg>

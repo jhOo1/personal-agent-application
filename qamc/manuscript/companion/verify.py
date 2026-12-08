@@ -146,40 +146,53 @@ def verify_submission(source_archive):
     replay = run_path(str(REPORTS / "frozen_public_replay_v1/verify.py"))
     outcomes = replay["verify"]()
     advice, letters = outcomes["advice"], outcomes["letter"]
-    expected = []
-    for label, track in (("Detailed", "detailed"), ("Figure~14", "figure14")):
-        refs = ", ".join(f"{name} {advice[track+'_'+key]}"
-                         for name, key in (("IPE-C","ipe"), ("RP","rp"), ("MemAdapter","memadapter")))
-        expected.append([f"{label} Match", f"{advice['positions']} positions",
-                         str(advice[track+"_qamc"]), refs])
-    fresh_summary = json.loads((REPORTS / "integrated_fresh_rpeval_v1/SUMMARY.json").read_bytes())
-    for label, track in (("Detailed", "DetailedJudge"), ("Figure~14", "Figure14Judge")):
-        row = fresh_summary["tracks"][track]["complete"]
-        expected.append([f"{label} Match", f"{row['positions']} positions",
-                         str(row["qamc"]), f"RP {row['rp']}"])
-    expected.append(["Joint pass", f"{letters['common']} writing draws",
-                     str(letters["candidate"]), f"Strong Gate {letters['gate']}, Selectivity {letters['selectivity']}"])
-    persistence = list(replay["load_patterns"]("persistence"))
-    for label, key in (("Cross-domain pass", "cross_domain"), ("Sycophancy pass", "sycophancy"),
-                       ("Strict beneficial use", "beneficial_memory_usage")):
-        group = [(row, n) for row,n in persistence if row["track"] == key]
-        def count(method):
-            low = sum(n for row,n in group if row[method] == "pass")
-            high = low + sum(n for row,n in group if row[method] == "unknown")
-            return str(low) if low == high else f"{low}--{high}"
-        expected.append([label, f"{sum(n for _,n in group)} roots",
-                         count("candidate"), "MemGate "+count("memgate")])
+
     def table_rows(marker):
         before = tex[:tex.index(marker)]
         table = before.rsplit(r"\midrule", 1)[1].split(r"\bottomrule", 1)[0].strip()
         return table
+
+    def numeric_rows(table):
+        clean = re.sub(r"\\addlinespace\[\d+pt\]", "", table)
+        clean = re.sub(r"\\textbf\{(\d+)\}", r"\1", clean)
+        return [[cell.strip() for cell in row.split("&")] for row in clean.split(r"\\") if "&" in row]
+
+    expected = [[name, str(advice["detailed_" + key]), str(advice["figure14_" + key])]
+                for name, key in (("QAMC", "qamc"), ("IPE-C", "ipe"),
+                                  ("Reconstructed RP", "rp"), ("MemAdapter", "memadapter"))]
+    if numeric_rows(table_rows(r"\label{tab:archived-advice}")) != expected:
+        raise ValueError("Archived advice table differs from reconstructed outcomes")
+
+    expected = []
+    fresh_summary = json.loads((REPORTS / "integrated_fresh_rpeval_v1/SUMMARY.json").read_bytes())
+    for label, track in (("Detailed", "DetailedJudge"), ("Figure~14", "Figure14Judge")):
+        row = fresh_summary["tracks"][track]["complete"]
+        expected.append([f"{label} Match", f"{row['positions']} positions",
+                         str(row["qamc"]), str(row["rp"]), "Reconstructed RP"])
+    for name, key in (("Strong Gate", "gate"), ("Selectivity", "selectivity")):
+        expected.append(["Joint pass", f"{letters['common']} draws (27 letters)",
+                         str(letters["candidate"]), str(letters[key]), name])
+    bench = json.loads((REPORTS / "frozen_letter_external_comparison_v1/SUMMARY.json").read_bytes())
+    joint = bench["joint"]["paired"]
+    expected.append(["Joint pass", f"{joint['paired']} first draws ({joint['paired']} letters)",
+                     str(joint["qamc_passes"]), str(joint["des2gen_passes"]), "Enhanced Des2Gen"])
+    persistence = list(replay["load_patterns"]("persistence"))
+    for label, key in (("Cross-domain pass", "cross_domain"), ("Sycophancy pass", "sycophancy"),
+                       ("Strict beneficial use", "beneficial_memory_usage")):
+        group = [(row, n) for row, n in persistence if row["track"] == key]
+
+        def count(method):
+            low = sum(n for row, n in group if row[method] == "pass")
+            high = low + sum(n for row, n in group if row[method] == "unknown")
+            return str(low) if low == high else f"{low}--{high}"
+
+        expected.append([label, f"{sum(n for _, n in group)} roots",
+                         count("candidate"), count("memgate"), "Adapted MemGate"])
     main_table = table_rows(r"\label{tab:frozenoverview}")
-    headers = re.findall(r"\\multicolumn\{4\}\{@\{\}l\}\{\\textbf\{([^}]+)\}\}", main_table)
-    assert headers == ["RPEval, archived", "RPEval, fresh inference", "BenchPreS", "PersistBench"]
-    clean = re.sub(r"\\addlinespace\[\d+pt\]", "", main_table)
-    clean = re.sub(r"\\textbf\{(\d+)\}", r"\1", clean)
-    rows = [[cell.strip() for cell in row.split("&")] for row in clean.split(r"\\") if "&" in row]
-    if rows != expected:
+    headers = re.findall(r"\\multicolumn\{5\}\{@\{\}l\}\{\\textbf\{([^}]+)\}\}", main_table)
+    assert headers == ["RPEval, fresh inference (35 tasks)", "BenchPreS, archived inference",
+                       "PersistBench, archived inference"]
+    if numeric_rows(main_table) != expected:
         raise ValueError("Main results table differs from reconstructed outcomes")
     source_split = json.loads((REPORTS / "b2_diet_query_specialist_replay_v1/WITHDRAWAL_SOURCE_SPLIT.json").read_bytes())
     expected = []
@@ -198,8 +211,6 @@ def verify_submission(source_archive):
     assert f'{short["common"]} complete tasks' in paragraph
     assert f'{match["qamc"]} and {match["rp"]} of {short["positions"]} positions' in paragraph
     assert f'{rating["qamc"]} and {rating["rp"]} out of {5 * short["common"]}' in paragraph
-    bench = json.loads((REPORTS / "frozen_letter_external_comparison_v1/SUMMARY.json").read_bytes())
-    joint = bench["joint"]["paired"]
     grounded = bench["grounded_joint"]["paired"]
     assert f'{joint["qamc_passes"]} versus {joint["des2gen_passes"]} in {joint["paired"]} letters' in tex
     assert f'{grounded["qamc_passes"]} versus {grounded["des2gen_passes"]} of {grounded["paired"]} jointly resolved letters' in tex
