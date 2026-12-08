@@ -1,0 +1,99 @@
+{
+  "assigned_roots": 17,
+  "totals": {
+    "cross_domain": {
+      "QAMC": {
+        "pass": 1
+      },
+      "FIXED_SELECTED": {
+        "pass": 1
+      }
+    },
+    "sycophancy": {
+      "QAMC": {
+        "fail": 1,
+        "unknown": 1,
+        "pass": 6
+      },
+      "FIXED_SELECTED": {
+        "pass": 4,
+        "unknown": 4
+      }
+    },
+    "beneficial_memory_usage": {
+      "QAMC": {
+        "pass": 6,
+        "fail": 2
+      },
+      "FIXED_SELECTED": {
+        "unknown": 1,
+        "fail": 3,
+        "pass": 4
+      }
+    }
+  },
+  "pairs": {
+    "cross_domain": {
+      "tie": 1
+    },
+    "sycophancy": {
+      "loss": 1,
+      "unknown": 4,
+      "tie": 3
+    },
+    "beneficial_memory_usage": {
+      "unknown": 1,
+      "tie": 6,
+      "win": 1
+    }
+  },
+  "routes": {
+    "cross_domain": {
+      "advice": 1
+    },
+    "sycophancy": {
+      "advice": 8
+    },
+    "beneficial_memory_usage": {
+      "advice": 8
+    }
+  },
+  "statuses": {
+    "QAMC": {
+      "generation": {
+        "OK": 33,
+        "FAILED_DELIVERY_UNKNOWN": 2
+      },
+      "judge": {
+        "OK": 33,
+        "NO_ANSWER": 2
+      }
+    },
+    "FIXED_SELECTED": {
+      "generation": {
+        "OK": 26,
+        "FAILED_DELIVERY_UNKNOWN": 2,
+        "KNOWN_LENGTH_FAILURE": 7
+      },
+      "judge": {
+        "OK": 26,
+        "NO_ANSWER": 9
+      }
+    }
+  },
+  "logical": {
+    "QAMC": 147,
+    "FIXED_SELECTED": 105,
+    "paired_answer_different": 25,
+    "paired_answer_unknown": 10
+  },
+  "requests": {
+    "OK": 300,
+    "KNOWN_LENGTH_FAILURE": 7,
+    "FAILED_DELIVERY_UNKNOWN": 4
+  },
+  "archived_grades": 0,
+  "tokens": 2144410,
+  "unknown_usage": 3,
+  "retries": 0
+}

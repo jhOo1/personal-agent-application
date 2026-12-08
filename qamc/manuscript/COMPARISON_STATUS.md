@@ -379,3 +379,7 @@ On ten six-stream whole-task misses, graders identified 19 of the incumbent’s 
 BenchPreS two-draft selection missed the joint-pass floor. [Frozen comparison and results](../implementation/reports/qamc_contextual_match_v2_20261112/hybrid_des2gen_comparison_v1/CHOOSER_READOUT.md).
 
 The equal-budget one-span letter repair missed the frozen benchmark protections. Of 28 paired letters, the incumbent passed 21, ordinary editing 12 and a program-rendered recipient question 15. [Full roster, costs and case](../implementation/reports/qamc_contextual_match_v2_20261112/hybrid_des2gen_comparison_v1/CLAUSE_READOUT.md).
+
+## Complementary PersistBench development sources
+
+On 17 previously exposed roots outside the main PersistBench panel and protected checks, the frozen integrated entry and its fixed SELECTED branch each passed 9 of 12 jointly resolved roots. The integrated advice branch won one strict beneficial-use comparison and lost one sycophancy comparison. It completed 33/35 draws; Fixed SELECTED completed 26/35. The allocated-panel pass difference ranges from −1 to +5 under all resolutions of missing grades. The frozen design and main manuscript table are retained. [Protocol, results, costs and case evidence](../implementation/reports/qamc_contextual_match_v2_20261112/persist_integrated_expansion_v1/READOUT.md)
