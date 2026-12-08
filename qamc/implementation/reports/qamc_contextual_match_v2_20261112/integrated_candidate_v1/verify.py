@@ -54,6 +54,7 @@ bank = {s:receipts("D1"+s) for s in ("Route","Select","Actor")}
 paths = Counter()
 examples = {}
 traces = {}
+terminal_wires = {}
 def replay(task,sources,request):
     chosen = False
     trace = []
@@ -68,6 +69,8 @@ def replay(task,sources,request):
             assert read(path.with_name("request.json"))==wire and read(path)["status"]=="OK"
             step[2] = {"status":"OK","answer":read(path.with_name("response.json"))["answer"]}
             return step[2]
+        if stage in ("Actor", "Writer"):
+            terminal_wires[sha(wire)] = wire
         if chosen and stage=="Actor":
             assert read(bank[stage][sha(wire)].with_name("request.json"))==wire
         step[2] = request(stage,wire)
