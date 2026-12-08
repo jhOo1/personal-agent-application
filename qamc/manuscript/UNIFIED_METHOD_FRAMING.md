@@ -2,11 +2,11 @@
 
 ## 当前论文与可复核的主张
 
-论文以 [QAMC-P 性能版本](https://github.com/jhOo1/personal-agent-application/commit/f84c90dbe68a8b908ef82198ef1d182c218e1f46) 为锚点。公开[运行入口](../implementation/reports/qamc_contextual_match_v2_20261112/b2_diet_query_specialist_replay_v1/serve_correspondence.py)接收当前请求、上下文、事实和固定候选记忆。代写动词与信件或消息名词匹配时，Selector 先确定可用证据，Actor 再按专项写作合同交付。其余请求进入原分派路径，依据任务和证据状态选择用史、撤回或无史写作。开发面板中该代写规则覆盖 31/31 道 BenchPreS、2/34 道 PersistBench 和 0/151 道 RPEval。分支与基准构成高度相关，跨集的两次触发仅说明规则确实可在别的任务集触发。[请求级回放](../implementation/reports/qamc_contextual_match_v2_20261112/b2_diet_query_specialist_replay_v1/CORRESPONDENCE.md)
+当前匿名稿使用[集成运行入口](../implementation/reports/qamc_contextual_match_v2_20261112/integrated_candidate_v1/entry.py)，以早期 [QAMC-P 性能版本](https://github.com/jhOo1/personal-agent-application/commit/f84c90dbe68a8b908ef82198ef1d182c218e1f46)为参照。入口接受当前任务、上下文、事实与固定候选记忆，通过实际写手报文控制可见来源和用途指导。可复用文档、明确委托代写和其他请求使用不同路径。原始开发面板中的格式与基准高度相关。因此，核心机制证据来自固定写手的曝光干预，任务级分派本身的泛化仍待验证。[路径顺序、216 个终端请求回放](../implementation/reports/qamc_contextual_match_v2_20261112/integrated_candidate_v1/READOUT.md)
 
-论文着重检验写手实际收到什么，以及这是否改变最终交付。固定写手的 58 个开发对照中，保留准入证据及指导使 13 题从两套评分均未通过转为均通过，反向 1 题。另在 86 对同请求、不同历史中，适用侧成稿有 16 份可同时通过两侧的全部要求，忽略侧成稿有 4 份；这里按配对计数，部分成稿复用。这些比较支持限定的行为主张。人工效用、路由的跨分布有效性、官方同协议领先仍待检验。论文的方法阐释与性能锚点共用生成系统。[固定写手评分核对](../implementation/reports/qamc_contextual_match_v2_20261112/b2_diet_query_specialist_replay_v1/QWEN_WRITER_READOUT.md) · [双向检验及缺失界](../implementation/reports/qamc_contextual_match_v2_20261112/b2_diet_query_specialist_replay_v1/TRANSFER_DIRECTIONS.md) · [论文](paper.pdf)
+RPEval 用最终集成入口从头运行 35 道已曝光题，Detailed 和 Figure 14 分别为 159/177 与 156/177，重建 RP 两轨均为 99/177。净增主要来自忽略不适用历史，适用角色的部分识别界跨零。BenchPreS 在固定写手、当前任务及事实的对照中，选择性提供画像达到 22/29 联合通过，完整画像 6/29、撤回全部画像 5/29。PersistBench 分列跨域、迎合与严格有益使用，避免将不同终点相加成一个排行榜名次。[RPEval 全链复验](../implementation/reports/qamc_contextual_match_v2_20261112/integrated_fresh_rpeval_v1/READOUT.md) · [BenchPreS 固定写手](../implementation/reports/qamc_contextual_match_v2_20261112/selectivity_empty_control_v1/READOUT.md) · [三基准成绩与协议](COMPARISON_STATUS.md)
 
-当前[匿名复现包](companion/qamc-companion.zip)可重建新版主图并核验两份历史下的同稿评分。该包的 SHA-256 为 `9ee17b37d5af7a8498855e367c05194b68dce93affe6466fa801645a2f00a0b0`。[运行说明](companion/README.md)。正式评价和外部对照进度见[协议对照表](COMPARISON_STATUS.md)。
+同一成稿跨历史均通过时，可以确认两侧存在一个共同答案；两个已生成答案失败时，其他共同答案是否存在仍不确定。正文把这个区别作为科学发现，把按任务控制写手证据作为机制。最终版独立确认与官方评分未完成。88 题正式评价针对较早的 QAMC-P，不能用于推断集成版的合法偏好能力。[匿名稿](submission.pdf) · [复现包](companion/qamc-companion.zip) · [核验说明与资产来源](companion/ARTIFACTS.md)
 
 ## 历史设计稿 What May Memory Change?
 
