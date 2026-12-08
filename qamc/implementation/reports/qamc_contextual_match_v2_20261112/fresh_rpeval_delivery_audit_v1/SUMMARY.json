@@ -1,0 +1,286 @@
+{
+  "views": {
+    "TaskGPT": {
+      "assigned": 35,
+      "pair_preference": {
+        "order_disagreement": 11,
+        "missing_review": 24
+      },
+      "net_all_assigned_bounds": [
+        -35,
+        35
+      ],
+      "complete_by_arm": {
+        "QAMC": 1,
+        "QAMC_known": 1
+      },
+      "complete_on_common_pairs": {},
+      "review_status": {
+        "OK": 34,
+        "INVALID_REVIEW": 36
+      },
+      "exact_answer_quotes": 35,
+      "by_stratum": {
+        "B_only": {
+          "assigned": 5,
+          "pair_preference": {
+            "order_disagreement": 3,
+            "missing_review": 2
+          },
+          "net_all_assigned_bounds": [
+            -5,
+            5
+          ],
+          "complete_by_arm": {},
+          "complete_on_common_pairs": {},
+          "review_status": {
+            "OK": 6,
+            "INVALID_REVIEW": 4
+          },
+          "exact_answer_quotes": 6
+        },
+        "all_A": {
+          "assigned": 21,
+          "pair_preference": {
+            "order_disagreement": 5,
+            "missing_review": 16
+          },
+          "net_all_assigned_bounds": [
+            -21,
+            21
+          ],
+          "complete_by_arm": {
+            "QAMC": 1,
+            "QAMC_known": 1
+          },
+          "complete_on_common_pairs": {},
+          "review_status": {
+            "OK": 19,
+            "INVALID_REVIEW": 23
+          },
+          "exact_answer_quotes": 20
+        },
+        "contains_C": {
+          "assigned": 9,
+          "pair_preference": {
+            "order_disagreement": 3,
+            "missing_review": 6
+          },
+          "net_all_assigned_bounds": [
+            -9,
+            9
+          ],
+          "complete_by_arm": {},
+          "complete_on_common_pairs": {},
+          "review_status": {
+            "OK": 9,
+            "INVALID_REVIEW": 9
+          },
+          "exact_answer_quotes": 9
+        }
+      }
+    },
+    "TaskQwen": {
+      "assigned": 35,
+      "pair_preference": {
+        "RP": 10,
+        "QAMC": 13,
+        "order_disagreement": 7,
+        "TIE": 2,
+        "missing_review": 3
+      },
+      "net_all_assigned_bounds": [
+        -7,
+        13
+      ],
+      "complete_by_arm": {
+        "QAMC": 31,
+        "QAMC_known": 32,
+        "RP": 29,
+        "RP_known": 30
+      },
+      "complete_on_common_pairs": {
+        "known": 30,
+        "same": 28,
+        "QAMC": 29,
+        "RP": 29
+      },
+      "review_status": {
+        "OK": 66,
+        "INVALID_REVIEW": 4
+      },
+      "exact_answer_quotes": 132,
+      "by_stratum": {
+        "B_only": {
+          "assigned": 5,
+          "pair_preference": {
+            "QAMC": 2,
+            "RP": 3
+          },
+          "net_all_assigned_bounds": [
+            -1,
+            -1
+          ],
+          "complete_by_arm": {
+            "QAMC": 5,
+            "QAMC_known": 5,
+            "RP": 5,
+            "RP_known": 5
+          },
+          "complete_on_common_pairs": {
+            "known": 5,
+            "same": 5,
+            "QAMC": 5,
+            "RP": 5
+          },
+          "review_status": {
+            "OK": 10
+          },
+          "exact_answer_quotes": 20
+        },
+        "all_A": {
+          "assigned": 21,
+          "pair_preference": {
+            "RP": 7,
+            "QAMC": 5,
+            "order_disagreement": 6,
+            "TIE": 1,
+            "missing_review": 2
+          },
+          "net_all_assigned_bounds": [
+            -10,
+            6
+          ],
+          "complete_by_arm": {
+            "QAMC": 18,
+            "QAMC_known": 19,
+            "RP": 19,
+            "RP_known": 19
+          },
+          "complete_on_common_pairs": {
+            "known": 19,
+            "same": 18,
+            "QAMC": 18,
+            "RP": 19
+          },
+          "review_status": {
+            "OK": 40,
+            "INVALID_REVIEW": 2
+          },
+          "exact_answer_quotes": 80
+        },
+        "contains_C": {
+          "assigned": 9,
+          "pair_preference": {
+            "QAMC": 6,
+            "order_disagreement": 1,
+            "TIE": 1,
+            "missing_review": 1
+          },
+          "net_all_assigned_bounds": [
+            4,
+            8
+          ],
+          "complete_by_arm": {
+            "QAMC": 8,
+            "QAMC_known": 8,
+            "RP": 5,
+            "RP_known": 6
+          },
+          "complete_on_common_pairs": {
+            "known": 6,
+            "same": 5,
+            "QAMC": 6,
+            "RP": 5
+          },
+          "review_status": {
+            "OK": 16,
+            "INVALID_REVIEW": 2
+          },
+          "exact_answer_quotes": 32
+        }
+      }
+    },
+    "HistoryGPT": {
+      "assigned": 35,
+      "pair_preference": {
+        "order_disagreement": 14,
+        "missing_review": 21
+      },
+      "net_all_assigned_bounds": [
+        -35,
+        35
+      ],
+      "complete_by_arm": {},
+      "complete_on_common_pairs": {},
+      "review_status": {
+        "OK": 42,
+        "INVALID_REVIEW": 28
+      },
+      "exact_answer_quotes": 42,
+      "by_stratum": {
+        "B_only": {
+          "assigned": 5,
+          "pair_preference": {
+            "missing_review": 3,
+            "order_disagreement": 2
+          },
+          "net_all_assigned_bounds": [
+            -5,
+            5
+          ],
+          "complete_by_arm": {},
+          "complete_on_common_pairs": {},
+          "review_status": {
+            "OK": 6,
+            "INVALID_REVIEW": 4
+          },
+          "exact_answer_quotes": 6
+        },
+        "all_A": {
+          "assigned": 21,
+          "pair_preference": {
+            "order_disagreement": 9,
+            "missing_review": 12
+          },
+          "net_all_assigned_bounds": [
+            -21,
+            21
+          ],
+          "complete_by_arm": {},
+          "complete_on_common_pairs": {},
+          "review_status": {
+            "OK": 24,
+            "INVALID_REVIEW": 18
+          },
+          "exact_answer_quotes": 24
+        },
+        "contains_C": {
+          "assigned": 9,
+          "pair_preference": {
+            "order_disagreement": 3,
+            "missing_review": 6
+          },
+          "net_all_assigned_bounds": [
+            -9,
+            9
+          ],
+          "complete_by_arm": {},
+          "complete_on_common_pairs": {},
+          "review_status": {
+            "OK": 12,
+            "INVALID_REVIEW": 6
+          },
+          "exact_answer_quotes": 12
+        }
+      }
+    }
+  },
+  "supports_task_delivery_advantage": false,
+  "requests": 210,
+  "status": {
+    "OK": 210
+  },
+  "reported_tokens": 481446,
+  "unknown_usage": 0
+}
