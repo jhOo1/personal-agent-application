@@ -28,7 +28,7 @@ A user asks for a picnic or board games with friends. The stored history describ
 
 Ordinary answer--profile matching measures the first question only indirectly and does not settle the second. We study both questions after retrieval. All systems start with the same candidate records, but differ in which records reach the writer and which decisions they influence.
 
-Our contribution has three parts. First, we implement a training-free task-conditioned policy that controls the evidence available during generation. Second, we use same-request histories and fixed-answer interventions to distinguish improvements in generating an answer from evidence that different users require different answers. Third, we measure gains by preference role and audit selected cases against the writer's actual inputs and outputs. We evaluate these contributions on advice in RPEval, commissioned correspondence in BenchPreS, and utility and carryover in PersistBench.
+Our contribution has three parts. First, we implement a training-free task-conditioned policy that controls the evidence available during generation. Second, we use same-request histories and fixed-answer interventions to distinguish improvements in generating an answer from evidence that different users require different answers. Third, we bound the contribution of different preference roles to the observed gains and trace selected failures through writer inputs and outputs. We evaluate advice in RPEval, commissioned correspondence in BenchPreS, and utility and carryover in PersistBench.
 
 \begin{figure}[t]
 \centering
