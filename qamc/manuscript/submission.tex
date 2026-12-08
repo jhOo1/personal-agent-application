@@ -24,16 +24,16 @@ Memory can help an assistant find an answer that serves users with different his
 \end{abstract}
 
 \section{Introduction}
-A family asks for a seaside itinerary. Its history rules out activities near or in the water. An assistant can honor that constraint by recommending a distant viewpoint. It can also avoid the water by dropping the family's goal of seeing the sea. Both responses acknowledge the same memory; only the first preserves what the family came to do. In another task, an assistant can recommend the same indoor board game to two users even though only one has an outdoor restriction. An unchanged answer can be precisely the right outcome.
+A user asks for a picnic or board games with friends. The stored history describes a strong reaction to pollen. With that history, a fixed writer recommends meeting indoors and gives friends a separate outdoor option. Without it, the writer recommends a lawn first. The indoor plan could also suit a user without the restriction. Did memory help the assistant find a better plan, and would the other user have needed a different one?
 
-Two questions follow. Does reading history help the assistant deliver a better answer? And does this user actually need a different answer? Ordinary answer--profile matching measures the first only indirectly and does not settle the second. We study both questions after retrieval: all systems start with the same candidate records, but differ in which records reach the writer and which decisions they influence.
+Ordinary answer--profile matching measures the first question only indirectly and does not settle the second. We study both questions after retrieval. All systems start with the same candidate records, but differ in which records reach the writer and which decisions they influence.
 
 Our contribution has three parts. First, we implement a training-free task-conditioned policy that controls the evidence available during generation. Second, we use same-request histories and fixed-answer interventions to distinguish improvements in generating an answer from evidence that different users require different answers. Third, we measure gains by preference role and audit selected cases against the writer's actual inputs and outputs. We evaluate these contributions on advice in RPEval, commissioned correspondence in BenchPreS, and utility and carryover in PersistBench.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/cross_history_protocol.pdf}
-\caption{The writer intervention and the compatibility test. Vary writer exposure for a fixed task and applicable history. Evaluate each resulting answer unchanged under that history and an ignore-only history. A row passing both checks identifies one answer that works for both users.}
+\caption{An observed writer intervention (top, paraphrased) and the fixed-answer test used on matched histories (bottom). Both verdicts must pass for the same answer to count as shared. The lower panel illustrates the test design.}
 \label{fig:cross}
 \end{figure}
 

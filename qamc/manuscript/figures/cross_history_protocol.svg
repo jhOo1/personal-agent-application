@@ -1,49 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 300" width="490" height="300" role="img" aria-label="Generate two drafts by varying writer exposure. Grade each draft unchanged against both histories.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 300" width="490" height="300" role="img" aria-label="Observed picnic example and a schematic of the fixed-answer test across two histories">
   <defs>
-    <marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#567084"/></marker>
+    <marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#466478"/></marker>
   </defs>
   <g font-family="Helvetica, Arial, sans-serif" fill="#193141">
-    <rect x="1" y="1" width="488" height="126" rx="11" fill="#edf4fa" stroke="#a9c4d8" stroke-width="2"/>
-    <circle cx="28" cy="26" r="13" fill="#276583"/>
-    <text x="28" y="32" font-size="18" text-anchor="middle" fill="#fff" font-weight="bold">1</text>
-    <text x="49" y="33" font-size="21" font-weight="bold">Vary what the writer sees</text>
-    <text x="17" y="56" font-size="17" fill="#365568">Same request, plan, writer and budget</text>
-    <rect x="17" y="67" width="306" height="23" rx="5" fill="#dceaf5"/>
-    <rect x="17" y="96" width="306" height="23" rx="5" fill="#fff" stroke="#b6cad8"/>
-    <g font-size="18">
-      <text x="24" y="85"><tspan font-weight="bold">KEEP</tspan><tspan x="104">Admitted records + uses</tspan></text>
-      <text x="24" y="114"><tspan font-weight="bold">EMPTY</tspan><tspan x="104">No records or uses</tspan></text>
-      <text x="466" y="85" text-anchor="end" font-weight="bold">Draft K</text>
-      <text x="466" y="114" text-anchor="end" font-weight="bold">Draft E</text>
+    <rect x="1" y="1" width="488" height="137" rx="11" fill="#edf4fa" stroke="#a9c4d8" stroke-width="2"/>
+    <circle cx="27" cy="24" r="13" fill="#276583"/>
+    <text x="27" y="30" font-size="18" text-anchor="middle" fill="#fff" font-weight="bold">1</text>
+    <text x="48" y="31" font-size="21" font-weight="bold">Vary the writer's exposure</text>
+    <text x="17" y="55" font-size="18" fill="#365568">Observed task: picnic or board games with friends</text>
+    <g fill="#fff" stroke="#b6cad8">
+      <rect x="17" y="65" width="202" height="26" rx="5"/>
+      <rect x="17" y="101" width="202" height="26" rx="5"/>
     </g>
-    <g stroke="#567084" stroke-width="2" marker-end="url(#tip)">
-      <path d="M334 78 H389"/><path d="M334 107 H389"/>
+    <g font-size="17">
+      <text x="26" y="84"><tspan font-weight="bold">KEEP</tspan><tspan x="91">Pollen sensitivity</tspan></text>
+      <text x="26" y="120"><tspan font-weight="bold">EMPTY</tspan><tspan x="91">No history</tspan></text>
+      <text x="270" y="84" font-weight="bold">Suggests meeting indoors</text>
+      <text x="270" y="120" font-weight="bold">Recommends a lawn first</text>
     </g>
-    <rect x="1" y="137" width="488" height="162" rx="11" fill="#edf6f0" stroke="#accabb" stroke-width="2"/>
-    <circle cx="28" cy="162" r="13" fill="#296b57"/>
-    <text x="28" y="168" font-size="18" text-anchor="middle" fill="#fff" font-weight="bold">2</text>
-    <text x="49" y="169" font-size="21" font-weight="bold">Grade each draft under both histories</text>
-    <g font-size="17" text-anchor="middle">
-      <text x="188" y="196">Ignore-only</text>
-      <text x="316" y="196">Applicable</text>
-      <text x="441" y="196">Shared iff</text>
+    <g stroke="#466478" stroke-width="2" marker-end="url(#tip)">
+      <path d="M226 78 H258"/><path d="M226 114 H258"/>
+    </g>
+
+    <rect x="1" y="147" width="488" height="152" rx="11" fill="#edf6f0" stroke="#accabb" stroke-width="2"/>
+    <circle cx="27" cy="170" r="13" fill="#296b57"/>
+    <text x="27" y="176" font-size="18" text-anchor="middle" fill="#fff" font-weight="bold">2</text>
+    <text x="48" y="177" font-size="21" font-weight="bold">Test the same answer under two histories</text>
+    <g font-size="16" fill="#315949" text-anchor="middle">
+      <text x="161" y="207">Ignore-only history</text>
+      <text x="301" y="207">Applicable history</text>
+      <text x="435" y="207">Shared if</text>
     </g>
     <g fill="#fff" stroke="#b6cfc1">
-      <rect x="133" y="204" width="110" height="27" rx="5"/>
-      <rect x="259" y="204" width="114" height="27" rx="5"/>
-      <rect x="133" y="238" width="110" height="27" rx="5"/>
-      <rect x="259" y="238" width="114" height="27" rx="5"/>
+      <rect x="99" y="215" width="125" height="27" rx="5"/>
+      <rect x="238" y="215" width="125" height="27" rx="5"/>
+      <rect x="99" y="250" width="125" height="27" rx="5"/>
+      <rect x="238" y="250" width="125" height="27" rx="5"/>
     </g>
-    <g font-size="18">
-      <text x="19" y="224" font-weight="bold">Draft K</text>
-      <text x="19" y="258" font-weight="bold">Draft E</text>
+    <g font-size="17">
+      <text x="17" y="234" font-weight="bold">Draft K</text>
+      <text x="17" y="269" font-weight="bold">Draft E</text>
       <g text-anchor="middle">
-        <text x="188" y="223">Pass / fail</text><text x="316" y="223">Pass / fail</text>
-        <text x="188" y="257">Pass / fail</text><text x="316" y="257">Pass / fail</text>
-        <text x="441" y="223" font-weight="bold">Both pass</text>
-        <text x="441" y="257" font-weight="bold">Both pass</text>
+        <text x="161" y="234">Pass / fail</text>
+        <text x="301" y="234">Pass / fail</text>
+        <text x="161" y="269">Pass / fail</text>
+        <text x="301" y="269">Pass / fail</text>
+        <text x="435" y="234" font-weight="bold">Both pass</text>
+        <text x="435" y="269" font-weight="bold">Both pass</text>
       </g>
     </g>
-    <text x="17" y="287" font-size="17" fill="#315949">Each row grades the exact same answer text.</text>
   </g>
 </svg>
