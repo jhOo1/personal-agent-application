@@ -145,7 +145,7 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
             assert archive.read(f"figures/{stem}.svg").startswith(b"<svg")
     replay = run_path(str(REPORTS / "frozen_public_replay_v1/verify.py"))
     outcomes = replay["verify"]()
-    advice, letters = outcomes["advice"], outcomes["letter"]
+    advice, current_letters = outcomes["advice"], outcomes["letter"]
 
     def table_rows(marker):
         before = tex[:tex.index(marker)]
@@ -249,24 +249,17 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     expected = [["Detailed / Figure~14 Match", "177 positions", candidate_scores, rp_scores, "Reconstructed RP"],
                 ["Detailed / Figure~14 Match", "177 positions", candidate_scores,
                  " / ".join(adapter_counts), "MemAdapter (later run)"]]
-    three_draw = REPORTS / "benchpres_final_three_draw_v1"
-    three_draw_rows = json.loads((three_draw / "ANONYMOUS_DRAWS.json").read_bytes())
-    current_letters = run_path(str(three_draw / "replay.py"))["replay"](three_draw_rows)
-    assert current_letters == json.loads((three_draw / "SUMMARY.json").read_bytes())
-    assert current_letters["common_draws"] == letters["common"]
-    assert current_letters["common"]["before"]["joint"] == letters["candidate"]
     compiled = current_letters["by_correspondence_path"]["compiled"]["gate"]
     delegated = current_letters["by_correspondence_path"]["delegated"]["gate"]
     assert delegated["qamc"] == delegated["opponent"] and delegated["wins"] == delegated["losses"] == 0
     assert (f'on {compiled["letters"]} compiled letters, {compiled["common_draws"]} pairwise draws yield '
             f'{compiled["before"]}, {compiled["qamc"]} and {compiled["opponent"]} joint passes') in tex.lower()
     for name, key in (("Strong Gate", "gate"), ("Selectivity", "selectivity")):
-        assert current_letters["common"][key]["joint"] == letters[key]
         bounds = current_letters["pairwise"][key]["all_assigned_difference_bounds"]["joint"]
         assert f"$[{bounds['lower']:+d},{bounds['upper']:+d}]$ against {name.removeprefix('Strong ')}" in tex
         units = f"{current_letters['common_draws']} draws ({current_letters['common_letters']} letters)"
         expected.append(["Joint pass (+ renderer)", units,
-                         str(current_letters["common"]["qamc"]["joint"]), str(letters[key]), name])
+                         str(current_letters["common"]["qamc"]["joint"]), str(current_letters["common"][key]["joint"]), name])
     rationale = REPORTS / "integrated_fresh_rpeval_v1"
     coded = json.loads((rationale / "RATIONALE_ROLE_SUMMARY.json").read_bytes())
     assert run_path(str(rationale / "rationale_role_audit.py"))["aggregate"](coded["rows"]) == coded["summary"]
@@ -440,7 +433,10 @@ def verify():
         expected, name = line.split("  ", 1)
         if sha256((ROOT / name).read_bytes()).hexdigest() != expected:
             raise ValueError(f"File digest mismatch: {name}")
-    run_path(str(REPORTS / "frozen_public_replay_v1/verify.py"))["verify"]()
+    frozen = run_path(str(REPORTS / "frozen_public_replay_v1/verify.py"))["verify"]()
+    letters = frozen["letter"]
+    scores = ", ".join(str(letters["common"][arm]["joint"]) for arm in ("qamc", "gate", "selectivity"))
+    print(f'Final repeated BenchPreS joint passes on {letters["common_draws"]} common draws: {scores}.')
     control = REPORTS / "frozen_query_only_control_v1"
     output = subprocess.check_output([sys.executable, "-B", str(control/"summarize.py")])
     if json.loads(output) != json.loads((control/"RESULTS.json").read_bytes()):

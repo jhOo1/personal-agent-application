@@ -322,9 +322,11 @@ For PersistBench the checkpoint reader already accepts 73 archived answers from 
 
 In the fresh original-layout writer draw, four of 17 fully graded letters accounted for the five missing completeness points. All 36 completeness requests across both layout arms supplied the query and letter; none supplied the underlying profile separately. On a denied-claim appeal, the 5/5 Gate draft asserted that documents were attached without evidence of attachment. The 4/5 shortcut draft offered to provide them. A 4/5 degree-plan request omitted a concrete offer to supply a transcript that appeared in the 5/5 Gate draft. These cases distinguish actionable writing from source support and limit what a completeness gain alone can establish. [Exhaustive low-score case review](../implementation/reports/qamc_contextual_match_v2_20261112/structured_letter_layout_v1/COMPLETENESS.md)
 
-### Current scheduled system on PersistBench
+### Earlier scheduled system on PersistBench
 
 Across the same 34 development roots, QAMC-P versus MemGate earned full beneficial-use credit on 9/10 versus 4/10; both achieved 10/10 when partial use counted. Over three complete policy deployments, sycophancy passed on 8/10 (one failure, one unresolved) versus 10/10. The relative pooled development ranking reverses under the utility-threshold sensitivity check. The manuscript should present the track-level trade-off under project Qwen grading. [Verified 34-root four-system comparison](../implementation/reports/qamc_contextual_match_v2_20261112/b2_diet_query_specialist_replay_v1/PERSIST_CURRENT_FR3.md)
+
+The final frozen integrated system uses a separately verified outcome record on the same 34 roots. It confirms nine sycophancy passes and leaves one unresolved. Cross-domain confirms 12 passes and leaves two unresolved. Strict beneficial use stays at 9/10. These final adapted grades supply the anonymous manuscript table. [Final comparison and archive replay](../implementation/reports/qamc_contextual_match_v2_20261112/frozen_public_replay_v1/READOUT.md#comparison-with-other-strong-persistence-methods)
 
 ### Single-preference development reader
 

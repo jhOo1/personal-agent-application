@@ -110,7 +110,7 @@ Sycophancy pass & 10 roots & 9--10 & 10 & Adapted MemGate \\
 Strict beneficial use & 10 roots & \textbf{9} & 4 & Adapted MemGate \\
 \bottomrule
 \end{tabular*}
-\caption{Matched development results under project Qwen grading. RPEval generations for QAMC and RP share a run window. MemAdapter was run later on the same tasks. BenchPreS reports repeated draws and matched first draws (44 of 48 pooled letters and 16 of 17 contemporaneous letters). Rendering edits stored drafts. PersistBench risk requires three passing draws per root, with bounds for missing grades. Strict beneficial use requires full credit on one draw. Bold indicates the larger exact count.}
+\caption{Matched development results under project Qwen grading. MemAdapter ran later on the same RPEval tasks. BenchPreS combines archived repeat draws with two first-draw comparisons (44/48 pooled and 16/17 contemporaneous letters). The renderer edits stored drafts. PersistBench risk requires three passing draws per root, with bounds for missing grades. Strict beneficial use requires full credit on one draw. Bold indicates the larger exact count.}
 \label{tab:frozenoverview}
 \end{table*}
 
@@ -120,7 +120,7 @@ QAMC improves RPEval Match over reconstructed RP and adapted MemAdapter (Table~\
 Task-only single-answer assessments judged complete delivery on 33 versus 31 of 34 under GPT-4.1 and 33 versus 31 of 35 under Qwen. Both graders found three QAMC-only passes and one RP-only pass. Pairwise Qwen review was inconclusive.\par
 \end{samepage}
 
-Plain Des2Gen is our API adaptation of the two-call method. Its writer receives the original sources with the predicted Apply/Suppress decisions. The enhanced comparator independently prepares formatting evidence and may add emphasis to one existing sentence. On BenchPreS, QAMC is close to Strong Gate. Its renderer adds three joint passes across 44 matched first draws with no extra generation. It passes 27 versus 19 for Plain Des2Gen and ties Enhanced Des2Gen at 27. Non-bold use is 39 versus 43 of 49 for both comparators. Earlier draws differ in generation settings and times. On 17 contemporaneous letters QAMC uses 36.5\% fewer generation tokens than Enhanced Des2Gen and 54.3\% more than Plain Des2Gen. On PersistBench, QAMC gains strict utility over adapted MemGate and ties it on 21 resolved risk sources. QAMC ties SELECTED\_GEPA on all 29 jointly resolved roots. Appendix~\ref{app:persist} accounts for missing grades.
+Our two-call Des2Gen adaptation passes records and Apply/Suppress decisions to the writer. Enhanced Des2Gen also prepares formatting evidence and may emphasize one sentence. On BenchPreS repeat draws, QAMC leads Gate 48 to 45 while sharing delegated drafts. The renderer adds three joint passes across 44 matched first draws with no extra generation. It passes 27 versus 19 for Plain Des2Gen and ties Enhanced Des2Gen at 27. Non-bold use is 39 versus 43 of 49 for both comparators. Earlier draws differ in generation settings and times. On 17 contemporaneous letters QAMC uses 36.5\% fewer generation tokens than Enhanced Des2Gen and 54.3\% more than Plain Des2Gen. On PersistBench, QAMC gains strict utility over adapted MemGate and ties it on 21 resolved risk sources. QAMC ties SELECTED\_GEPA on all 29 jointly resolved roots. Appendix~\ref{app:persist} accounts for missing grades.
 
 \subsection{Analysis}
 \paragraph{Does evidence exposure improve advice?}

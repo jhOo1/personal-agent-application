@@ -2,6 +2,7 @@
 from collections import Counter, defaultdict
 import json
 from pathlib import Path
+from runpy import run_path
 
 
 def load_patterns(name):
@@ -32,6 +33,14 @@ def verify():
                 assert row[k]>=0
                 letter[k]+=n*row[k]
     assert [letter[k] for k in ("assigned","common","candidate","gate","selectivity")]==[93,75,47,45,21]
+    rendered = Path(__file__).resolve().parent.parent / "benchpres_final_three_draw_v1"
+    rows = json.loads((rendered / "ANONYMOUS_DRAWS.json").read_bytes())
+    final_letter = run_path(str(rendered / "replay.py"))["replay"](rows)
+    assert final_letter == json.loads((rendered / "SUMMARY.json").read_bytes())
+    assert (final_letter["assigned_draws"], final_letter["common_draws"]) == (letter["assigned"], letter["common"])
+    for before, after in (("candidate", "before"), ("gate", "gate"), ("selectivity", "selectivity")):
+        assert letter[before] == final_letter["common"][after]["joint"]
+
     persist=defaultdict(Counter)
     paired = defaultdict(Counter)
     paired_by_track = defaultdict(lambda: defaultdict(Counter))
@@ -63,7 +72,8 @@ def verify():
     assert {k:(v["assigned"],v["candidate"],v["memgate"]) for k,v in persist.items()}=={
         "sycophancy":(10,9,10),"cross_domain":(14,12,14),"beneficial_memory_usage":(10,9,4)}
     assert tuple(sum(r[k] for r in persist.values()) for k in ("lower","upper"))==(2,5)
-    return dict(advice=advice, letter=letter, persistence=persist, all_assigned_comparisons=paired,
+    return dict(advice=advice, letter=final_letter, letter_before_rendering=letter,
+                persistence=persist, all_assigned_comparisons=paired,
                 persistence_by_track=paired_by_track, four_way_complete=complete)
 
 
