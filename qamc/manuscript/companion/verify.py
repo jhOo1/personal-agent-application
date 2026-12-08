@@ -212,6 +212,12 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     rendered = [f"${lo:+d}$ to ${hi:+d}$" for lo, hi in margins]
     assert f"from {rendered[0]} and {rendered[1]}" in tex
     assert r"\citet{jang2026des2gen}" in tex
+    mix_folder = REPORTS / "main_case_mix_v1"
+    mix = run_path(str(mix_folder / "case_mix.py"))["analyze"]()
+    assert json.loads(json.dumps(mix, default=str)) == json.loads((mix_folder / "RESULT.json").read_bytes())
+    assert all(lo < 0 < hi for lo, hi in
+               (row["half_applicable_margin"] for row in mix["rpeval"]["des2gen"].values()))
+    assert "Assigning half the total weight to applicable positions admits either ranking." in tex
 
     expected = [[name, str(advice["detailed_" + key]), str(advice["figure14_" + key])]
                 for name, key in (("QAMC", "qamc"), ("IPE-C", "ipe"),
