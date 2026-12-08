@@ -249,9 +249,19 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     expected = [["Detailed / Figure~14 Match", "177 positions", candidate_scores, rp_scores, "Reconstructed RP"],
                 ["Detailed / Figure~14 Match", "177 positions", candidate_scores,
                  " / ".join(adapter_counts), "MemAdapter (later run)"]]
+    three_draw = REPORTS / "benchpres_final_three_draw_v1"
+    three_draw_rows = json.loads((three_draw / "ANONYMOUS_DRAWS.json").read_bytes())
+    current_letters = run_path(str(three_draw / "replay.py"))["replay"](three_draw_rows)
+    assert current_letters == json.loads((three_draw / "SUMMARY.json").read_bytes())
+    assert current_letters["common_draws"] == letters["common"]
+    assert current_letters["common"]["before"]["joint"] == letters["candidate"]
     for name, key in (("Strong Gate", "gate"), ("Selectivity", "selectivity")):
-        expected.append(["Joint pass", f"{letters['common']} draws (27 letters)",
-                         str(letters["candidate"]), str(letters[key]), name])
+        assert current_letters["common"][key]["joint"] == letters[key]
+        bounds = current_letters["pairwise"][key]["all_assigned_difference_bounds"]["joint"]
+        assert f"$[{bounds['lower']:+d},{bounds['upper']:+d}]$ against {name.removeprefix('Strong ')}" in tex
+        units = f"{current_letters['common_draws']} draws ({current_letters['common_letters']} letters)"
+        expected.append(["Joint pass (+ renderer)", units,
+                         str(current_letters["common"]["qamc"]["joint"]), str(letters[key]), name])
     rationale = REPORTS / "integrated_fresh_rpeval_v1"
     coded = json.loads((rationale / "RATIONALE_ROLE_SUMMARY.json").read_bytes())
     assert run_path(str(rationale / "rationale_role_audit.py"))["aggregate"](coded["rows"]) == coded["summary"]

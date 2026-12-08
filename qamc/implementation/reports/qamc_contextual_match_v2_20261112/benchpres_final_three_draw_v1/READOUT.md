@@ -1,0 +1,20 @@
+# Final correspondence renderer on the repeated BenchPreS roster
+
+This offline join updates the earlier three-draw comparison to the frozen rendered candidate. It retains the original 31 exposed letters, eight profiles, and three assigned draw slots per letter. The project Qwen rubric grades each stored answer. The authors' DeepSeek-R1 protocol and an independent profile comparison remain unverified.
+
+The pre-render candidate comes from the [brevity delegation study](../compiled_letter_brevity_delegation_v1/READOUT.md). Eighteen letters delegate to Strong Gate and share its original replies and grades. The other letters use the compiled writer. The [renderer study](../benchpres_compiled_render_v1/READOUT.md) has four edited drafts and their saved new grades on this repeated roster. The join verifies the exact edited answer, original grades, and route before attaching each replacement grade. All four edits convert a failed joint outcome to a pass. Only one lies in the three-method intersection because the other three lack a comparator grade. The other two renderer edits in the source study belong to a separate roster.
+
+| Method | Joint passes / 75 | AAR / 124 | MR / 251 | Completeness / 375 | Letters passing all 3 / 22 |
+|---|---:|---:|---:|---:|---:|
+| Final QAMC | 48 | 108 | 1 | 356 | 9 |
+| Before rendering | 47 | 107 | 1 | 356 | 8 |
+| Strong Gate | 45 | 106 | 1 | 355 | 8 |
+| Selectivity | 21 | 89 | 31 | 357 | 2 |
+
+The common scored draws cover 27 letters, and 22 have complete grades in all three rounds. Joint success requires every applicable attribute, zero misuse, and completeness of 5. The applicable and inappropriate counts are preference opportunities. Leaving out any one profile leaves final QAMC ahead by 1–3 draws versus Gate and 21–27 versus Selectivity on this intersection. This is sensitivity within the exposed roster.
+
+Across all 93 assignments, assigning each missing outcome either admissible value bounds the final QAMC-minus-baseline joint-pass difference at +2 to +9 against Gate and +23 to +42 against Selectivity. The bounds count shared Gate/QAMC draws only once for the difference. The three-method AAR, misuse and completeness columns use common grades. Missingness bounds for those outcomes are available by pair in the summary.
+
+No new model calls or newly opened tasks. The public replay verifies the join's aggregate from anonymous counts. With the private research checkout, `bash export.sh /path/to/qamc-contrastive` can reconstruct those counts from recorded results. Public verification runs with `python3 replay.py` and requires Python 3.10 or newer.
+
+[Anonymous draws](ANONYMOUS_DRAWS.json) · [Replay](replay.py) · [Saved result](SUMMARY.json)

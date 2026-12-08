@@ -97,8 +97,8 @@ Detailed / Figure~14 Match & 177 positions & \textbf{159 / 156} & 99 / 99 & Reco
 Detailed / Figure~14 Match & 177 positions & \textbf{159 / 156} & 70 / 73 & MemAdapter (later run) \\
 \midrule
 \multicolumn{5}{@{}l}{\textbf{BenchPreS}} \\
-Joint pass & 75 draws (27 letters) & 47 & 45 & Strong Gate \\
-Joint pass & 75 draws (27 letters) & 47 & 21 & Selectivity \\
+Joint pass (+ renderer) & 75 draws (27 letters) & \textbf{48} & 45 & Strong Gate \\
+Joint pass (+ renderer) & 75 draws (27 letters) & \textbf{48} & 21 & Selectivity \\
 Joint pass (first draws) & 44 paired letters & 24 & \textbf{27} & Enhanced Des2Gen \\
 Joint pass (+ renderer) & 44 paired letters & \textbf{27} & 19 & Plain Des2Gen \\
 Joint pass (+ renderer) & 44 paired letters & 27 & 27 & Enhanced Des2Gen \\
@@ -157,7 +157,7 @@ All & 81 & 60 & 58 & 21/19/41 \\
 \paragraph{Withdrawing history in correspondence.}
 With task, dossier and writer fixed, selected records yield 22/29 joint passes, compared with 6/29 for the full profile and 5/29 for the empty profile. Selected and empty both avoid all misuse. Of the 26 additional appropriate uses under selection, 21 were bold emphasis. A bold-only rule passes 17/29, and a fitted rule covering three expression families passes 20/29. Three of five wins over the bold-only rule differ solely in non-format uptake (Appendix~\ref{app:letter}).
 
-QAMC and Gate tie on joint success across 66 draws of the 22 letters complete in all three rounds. Two letters from one profile missed the same brevity requirement on every draw and writing path.
+Of the 22 letters scored in all three rounds for all methods, QAMC passes all draws on nine and Gate on eight. Two letters from one profile missed the same brevity requirement on every draw and writing path.
 
 Complete delivery remains a separate concern. In five letters from one profile, reducing factual exposure cost two completeness points even when the expression evidence stayed fixed (Appendix~\ref{app:letter}).
 
@@ -210,7 +210,7 @@ Outside the discovery sources, withholding evidence and use instructions changes
 
 \section{Serving cost and replay}
 \label{app:cost}
-Replay reproduced all 216 writer requests given archived upstream responses. Reusable documents require three calls. Correspondence uses 49 calls across 31 letters versus Gate's 62. On 18 letters with full cost records, QAMC passes 32 versus 33 of 54 draws using 21.5\% fewer cold generation tokens. Sharing selection reduces the saving to 18.1\%. Omitting an unmounted manual reduces writer tokens by 45.5\% but fails the completeness criterion. Across 93 assigned letter draws, missing-outcome bounds on the joint-pass difference are $[-1,+5]$ against Gate and $[+20,+38]$ against Selectivity.
+Replay reproduced all 216 writer requests given archived upstream responses. Reusable documents require three calls. Correspondence uses 49 calls across 31 letters versus Gate's 62. On 18 letters with full cost records, QAMC passes 32 versus 33 of 54 draws using 21.5\% fewer cold generation tokens. Sharing selection reduces the saving to 18.1\%. Omitting an unmounted manual reduces writer tokens by 45.5\% but fails the completeness criterion. Four repeated drafts received renderer edits. One is in the three-method intersection and raises the QAMC count from 47 to 48. Across 93 assigned draws, missing-outcome bounds on the final joint-pass difference are $[+2,+9]$ against Gate and $[+23,+42]$ against Selectivity. QAMC reuses the same archived Gate draws on 18 delegated letters.
 
 \section{Advice estimates by source}
 \label{app:advice}

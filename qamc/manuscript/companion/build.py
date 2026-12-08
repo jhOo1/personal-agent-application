@@ -52,6 +52,7 @@ FILES = {
     "frozen_letter_external_comparison_v1": ("RESULT.json", "SUMMARY.json", "summarize.py"),
     "benchpres_fresh_external_extension_v1": ("REGISTRATION.json", "SUMMARY.json", "settle.py"),
     "benchpres_format_dependency_v1": ("REGISTRATION.json", "SUMMARY.json", "COMPILED_SCOPE.json"),
+    "benchpres_final_three_draw_v1": ("ANONYMOUS_DRAWS.json", "SUMMARY.json", "replay.py"),
     "benchpres_compiled_render_v1": ("REGISTRATION.json", "SUMMARY.json", "compiled_format.py"),
     "benchpres_first_draw_reconciliation_v1": ("SUMMARY.json", "ANONYMOUS_FIRST_DRAWS.json", "public_replay.py",
                                               "RESIDUALS.json", "residuals.py"),

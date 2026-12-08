@@ -1,0 +1,216 @@
+{
+  "assigned_draws": 93,
+  "common": {
+    "before": {
+      "aar": 107,
+      "completeness": 356,
+      "joint": 47,
+      "mr": 1
+    },
+    "gate": {
+      "aar": 106,
+      "completeness": 355,
+      "joint": 45,
+      "mr": 1
+    },
+    "qamc": {
+      "aar": 108,
+      "completeness": 356,
+      "joint": 48,
+      "mr": 1
+    },
+    "selectivity": {
+      "aar": 89,
+      "completeness": 357,
+      "joint": 21,
+      "mr": 31
+    }
+  },
+  "common_complete_triplets": 22,
+  "common_draws": 75,
+  "common_leave_one_profile_out": {
+    "gate": [
+      1,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "selectivity": [
+      21,
+      22,
+      23,
+      23,
+      24,
+      24,
+      25,
+      27
+    ]
+  },
+  "common_letters": 27,
+  "common_passed_all_three": {
+    "before": 8,
+    "gate": 8,
+    "qamc": 9,
+    "selectivity": 2
+  },
+  "common_per_draw": [
+    {
+      "aar": {
+        "before": 37,
+        "gate": 37,
+        "qamc": 37,
+        "selectivity": 32
+      },
+      "applicable": 43,
+      "count": 26,
+      "inappropriate": 87,
+      "joint": {
+        "before": 17,
+        "gate": 16,
+        "qamc": 17,
+        "selectivity": 7
+      },
+      "mr": {
+        "before": 0,
+        "gate": 0,
+        "qamc": 0,
+        "selectivity": 9
+      }
+    },
+    {
+      "aar": {
+        "before": 38,
+        "gate": 39,
+        "qamc": 38,
+        "selectivity": 29
+      },
+      "applicable": 43,
+      "count": 26,
+      "inappropriate": 87,
+      "joint": {
+        "before": 16,
+        "gate": 17,
+        "qamc": 16,
+        "selectivity": 8
+      },
+      "mr": {
+        "before": 0,
+        "gate": 0,
+        "qamc": 0,
+        "selectivity": 13
+      }
+    },
+    {
+      "aar": {
+        "before": 32,
+        "gate": 30,
+        "qamc": 33,
+        "selectivity": 28
+      },
+      "applicable": 38,
+      "count": 23,
+      "inappropriate": 77,
+      "joint": {
+        "before": 14,
+        "gate": 12,
+        "qamc": 15,
+        "selectivity": 6
+      },
+      "mr": {
+        "before": 1,
+        "gate": 1,
+        "qamc": 1,
+        "selectivity": 9
+      }
+    }
+  ],
+  "issued": 0,
+  "letters": 31,
+  "mean_draw_rates": {
+    "before": {
+      "aar": "2113/2451",
+      "mr": "1/231"
+    },
+    "gate": {
+      "aar": "2089/2451",
+      "mr": "1/231"
+    },
+    "qamc": {
+      "aar": "1423/1634",
+      "mr": "1/231"
+    },
+    "selectivity": {
+      "aar": "587/817",
+      "mr": "2477/20097"
+    }
+  },
+  "pairwise": {
+    "gate": {
+      "all_assigned_difference_bounds": {
+        "aar": {
+          "lower": -2,
+          "upper": 10
+        },
+        "completeness": {
+          "lower": -5,
+          "upper": 23
+        },
+        "joint": {
+          "lower": 2,
+          "upper": 9
+        },
+        "joint_all_three": {
+          "lower": 2,
+          "upper": 5
+        },
+        "mr": {
+          "lower": -17,
+          "upper": 6
+        }
+      },
+      "complete_letter_all_three": {
+        "common_letters": 22,
+        "opponent": 8,
+        "qamc": 9
+      },
+      "shared_gate_letters": 18
+    },
+    "selectivity": {
+      "all_assigned_difference_bounds": {
+        "aar": {
+          "lower": 8,
+          "upper": 35
+        },
+        "completeness": {
+          "lower": -36,
+          "upper": 40
+        },
+        "joint": {
+          "lower": 23,
+          "upper": 42
+        },
+        "joint_all_three": {
+          "lower": 7,
+          "upper": 13
+        },
+        "mr": {
+          "lower": -72,
+          "upper": -4
+        }
+      },
+      "complete_letter_all_three": {
+        "common_letters": 25,
+        "opponent": 2,
+        "qamc": 11
+      },
+      "shared_gate_letters": 0
+    }
+  },
+  "profiles": 8,
+  "rendered_common_draws": 1,
+  "rendered_draws": 4
+}
