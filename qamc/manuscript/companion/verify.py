@@ -207,6 +207,15 @@ def verify():
     role_summary = run_path(str(advice_study / "matched_role_controls.py"))["from_archive"]()
     assert role_summary == json.loads((advice_study / "MATCHED_ROLE_CONTROLS.json").read_bytes())
     print("Reproduced the same-task transfer comparison for supporting and driving histories.")
+    final_exposure = json.loads((REPORTS / "integrated_candidate_v1/FINAL_EXPOSURE_RESULTS.json").read_bytes())
+    by_group = Counter()
+    for rows in final_exposure["grouped_tasks"]:
+        by_group.update(rows)
+    assert len(final_exposure["grouped_tasks"]) == final_exposure["source_groups"] == 11
+    assert dict(by_group) == final_exposure["tasks"] == {"pass/fail": 1, "fail/fail": 15}
+    assert final_exposure["pairs"] == {"pass/fail": 1, "fail/fail": 21}
+    assert final_exposure["home"] == {"keep": {"pass":2, "fail":14}, "empty": {"fail":16}}
+    print("Reproduced grouped final-writer outcomes outside the discovery sources.")
     moves = json.loads((REPORTS / "letter_purpose_fact_window_v1/PAIRED_ROWS.json").read_bytes())
     assert len(moves) == 5 and all(len(row) == 3 for row in moves)
     for arm, completeness in enumerate((22, 20, 18)):

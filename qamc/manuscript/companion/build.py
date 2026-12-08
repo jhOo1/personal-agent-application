@@ -16,7 +16,7 @@ FILES = {
     "persist_empty_chapter_grading_v1": ("RESULTS.json", "PROTOCOL.md"),
     "persist_switch_crossjudge_v1": ("GRADES.json", "RESULTS.json", "summarize.py", "draw_sensitivity.py", "DRAW_SENSITIVITY.json", "MEMGATE_WAVE.json"),
     "persist_exposure_fr3_v1": ("RESULTS_SUMMARY.json", "SETTLEMENT_AUDIT.json"),
-    "integrated_candidate_v1": ("integrated_routing.py", "entry.py", "selection_codec.py", "selection_prompts.json"),
+    "integrated_candidate_v1": ("integrated_routing.py", "entry.py", "selection_codec.py", "selection_prompts.json", "FINAL_EXPOSURE_RESULTS.json"),
     "dominant_packet_contrast_v1": ("candidate.py", "serve_candidate.py"),
     "source_exclusion_rescue_v1": ("exclusion_policy.py",),
     "empty_writer_residuals_v1": ("practice.py",),
