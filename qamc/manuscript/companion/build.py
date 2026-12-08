@@ -37,6 +37,7 @@ FILES = {
     "benchpres_format_dependency_v1": ("REGISTRATION.json", "SUMMARY.json", "COMPILED_SCOPE.json"),
     "benchpres_compiled_render_v1": ("REGISTRATION.json", "SUMMARY.json", "compiled_format.py"),
     "benchpres_first_draw_reconciliation_v1": ("SUMMARY.json",),
+    "benchpres_first_draw_judge_cross_v1": ("REGISTRATION.json", "RESULTS.json", "verify_public.py"),
     "benchpres_unmounted_tools_v1": ("REGISTRATION.json", "SUMMARY.json", "CROSS_PATH_SCOPE.json"),
     "letter_equal_call_selectivity_v1": ("ANONYMOUS_PAIRS.json", "RESULTS.json", "ATTRIBUTE_SCOPE.json", "verify_pairs.py"),
     "correspondence_selector_shortcut_v1": ("correspondence_compiler.py", "RESULTS.json"),

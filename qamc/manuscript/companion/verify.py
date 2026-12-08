@@ -224,6 +224,8 @@ def verify_submission(source_archive):
                          str(block["totals"][lhs]["joint"]), str(block["totals"][rhs]["joint"]), reference])
     assert total["totals"]["qamc_render"]["nonbold"] == 39
     assert total["totals"]["plain"]["nonbold"] == total["totals"]["enhanced"]["nonbold"] == 43
+    grading = REPORTS / "benchpres_first_draw_judge_cross_v1"
+    subprocess.run([sys.executable, "-B", str(grading / "verify_public.py")], check=True)
     removed = json.loads((REPORTS / "benchpres_unmounted_tools_v1/SUMMARY.json").read_bytes())
     assert not removed["passes_gate"] and removed["issued"] == 406
     assert round(100*removed["primary_writer_token_saving"], 1) == 45.5
