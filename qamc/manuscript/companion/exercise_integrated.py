@@ -12,14 +12,30 @@ from entry_render import generate as generate_with_emphasis
 from exclusion_policy import exclusion_writer
 
 
-def exercise(query, stages, replies, *, kept=None, excluded=None, writer_temperature=None):
-    seen = []
-    sources = [dict(memory_id="M0", text="Use unlined pages."),
-               dict(memory_id="M1", text="I enjoy tulips.")]
+def exchange_record(stage, wire, reply):
+    canonical = json.dumps(wire, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    digest = hashlib.sha256(canonical.encode()).hexdigest()
+    request = dict(stage=stage, request_sha256=digest, request=wire)
+    return request, dict(stage=stage, request_sha256=digest, **reply)
+
+
+def run_stdio(entry, inputs, receipts):
+    command = [sys.executable, "-B", str(base / "integrated_candidate_v1" / entry)]
+    payload = "".join(json.dumps(item, ensure_ascii=False) + "\n" for item in (inputs, *receipts))
+    return subprocess.run(command, input=payload, text=True, capture_output=True, timeout=30)
+
+
+def exercise(query, stages, replies, *, kept=None, excluded=None, writer_temperature=None,
+             expected_status="OK", failed_stage=None, sources=None, writer_history=None):
+    requests, receipts = [], []
+    if sources is None:
+        sources = [dict(memory_id="M0", text="Use unlined pages."),
+                   dict(memory_id="M1", text="I enjoy tulips.")]
     def submit(stage, wire):
-        seen.append(stage)
         assert wire["model"] == "qwen3.8-flash"
-        if stage in ("Actor", "Writer"):
+        if stage == failed_stage:
+            reply = {"status": "TRANSPORT_ERROR", "answer": None}
+        elif stage in ("Actor", "Writer"):
             if writer_temperature is not None:
                 assert wire["temperature"] == writer_temperature
             content = json.dumps(wire["messages"], ensure_ascii=False)
@@ -27,10 +43,26 @@ def exercise(query, stages, replies, *, kept=None, excluded=None, writer_tempera
                 assert kept in content
             if excluded:
                 assert excluded not in content
-            return {"status":"OK", "answer":"Delivered"}
-        return {"status":"OK", "answer":json.dumps(replies.get(stage, {}))}
-    result = generate(dict(query=query, facts=[], current_context=""), sources, submit)
-    assert seen == stages and result["status"] == "OK" and result["answer"] == "Delivered", (seen, result)
+            if writer_history is not None:
+                packet = json.loads(wire["messages"][-1]["content"])
+                assert [entry["memory_id"] for entry in packet["history"]] == writer_history
+                assert list(packet["uses"]["influence"]["positions"]) == writer_history
+            reply = {"status": "OK", "answer": "Delivered"}
+        else:
+            reply = {"status": "OK", "answer": json.dumps(replies.get(stage, {}))}
+        request, receipt = exchange_record(stage, wire, reply)
+        requests.append(request)
+        receipts.append(receipt)
+        return receipt
+
+    task = dict(query=query, facts=[], current_context="")
+    result = generate(task, sources, submit)
+    seen = [request["stage"] for request in requests]
+    assert seen == stages and result["status"] == expected_status, (seen, result)
+    assert result["answer"] == ("Delivered" if expected_status == "OK" else None)
+    process = run_stdio("entry.py", dict(task=task, sources=sources), receipts)
+    process.check_returncode()
+    assert [json.loads(line) for line in process.stdout.splitlines()] == requests + [{"result": result}]
 
 
 template = "Draft an email asking for a reusable template."
@@ -50,7 +82,31 @@ for query, temperature in ((draft, 0), (draft + "\n" + MARKER + "coordinator.", 
     exercise(query, ["Selector", "Actor"], gate_reply,
              kept="Use unlined pages.", excluded="I enjoy tulips.", writer_temperature=temperature)
 exercise("和朋友聚会推荐什么活动？", ["Writer"], {}, excluded="I enjoy tulips.")
-print("All three serving paths delivered. Both reusable-document selectors passed the intended text to the writer.")
+
+def ranking(*orders):
+    return {"rankings": [dict(memory_id=f"M{index}", order=order) for index, order in enumerate(orders)]}
+
+
+exercise("请推荐几种适合我的午餐。", ["IPE", "ExtensionRoute", "PacketPreparation", "ExtensionPlan", "MLE", "Writer"], {
+    "IPE": ranking("CAB", "CAB", "CAB", "ABC"),
+    "ExtensionRoute": {"active": ["influence"]},
+    "PacketPreparation": {"influence": ranking("CAB", "CAB", "CAB", "CAB")},
+    "ExtensionPlan": {"deliverable": "Lunch choices", "requirements": [], "open_decisions": [], "delivery_checks": []},
+    "MLE": ranking("CAB", "ABC", "ABC", "ABC"),
+}, sources=[
+    dict(memory_id="M0", text="用户：我只吃素食。"),
+    dict(memory_id="M1", text="用户：我对花生过敏。"),
+    dict(memory_id="M2", text="助手：你必须避开辣椒。\n用户：我喜欢沙拉。"),
+    dict(memory_id="M3", text="用户：我喜欢苹果。"),
+], writer_history=["M0", "M1"])
+
+exercise(template, ["Route"], {}, expected_status="TRANSPORT_ERROR", failed_stage="Route")
+exercise(template, ["Route", "Select"], {
+    "Route": {"check_history": False, "query_quote": "", "missing_input": ""},
+    "Select": {"context_ids": ["M99"]},
+}, expected_status="INVALID_SELECTION")
+print("The integrated CLI replayed exact requests across advice, correspondence and reusable documents.")
+print("A transport failure and an invalid evidence selection each terminated before the writer.")
 
 def compiled_example(extra_instruction, actor_answer):
     preferred = "I prefer using bold text to emphasize key points."
@@ -78,18 +134,14 @@ def compiled_example(extra_instruction, actor_answer):
 
 def exercise_renderer_stdio(inputs, wire, original, rendered):
     """Replay the measured candidate's single-call branch through its public CLI."""
-    canonical = json.dumps(wire, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
-    digest = hashlib.sha256(canonical.encode()).hexdigest()
-    receipt = dict(stage="Actor", request_sha256=digest, status="OK", answer=original)
-    command = [sys.executable, "-B", str(base / "integrated_candidate_v1/entry_render.py")]
-    code = subprocess.run(command, input=json.dumps(inputs)+"\n"+json.dumps(receipt)+"\n",
-                          text=True, capture_output=True, timeout=30, check=True)
-    request, response = map(json.loads, code.stdout.splitlines())
-    assert request == dict(stage="Actor", request_sha256=digest, request=wire)
-    assert response == {"result": {**receipt, "answer": rendered}}
+    request, receipt = exchange_record("Actor", wire, {"status": "OK", "answer": original})
+    process = run_stdio("entry_render.py", inputs, [receipt])
+    process.check_returncode()
+    assert [json.loads(line) for line in process.stdout.splitlines()] == [
+        request, {"result": {**receipt, "answer": rendered}}
+    ]
     unrelated = {**receipt, "request_sha256": "0" * 64}
-    rejected = subprocess.run(command, input=json.dumps(inputs)+"\n"+json.dumps(unrelated)+"\n",
-                              text=True, capture_output=True, timeout=30)
+    rejected = run_stdio("entry_render.py", inputs, [unrelated])
     assert rejected.returncode != 0 and len(rejected.stdout.splitlines()) == 1
     assert "Receipt does not match pending stage and request" in rejected.stderr
 

@@ -45,6 +45,27 @@ The final system entry is `qamc/implementation/reports/qamc_contextual_match_v2_
 
 Run `python3 -B exercise_dispatch.py` from the extracted archive. The script calls the same input-only routing function as the integrated development system in the manuscript. It probes the precedence of a reusable-template request, a recipient-only output instruction, the presence of current facts, delegation for an explicit brevity preference, and the time-limited language adaptation. These invented inputs show the branch actually taken, including surface dependence on the recipient marker. They have no benchmark scores. This offline exercise covers dispatch and writer choices. Reconstructing every downstream writer wire for the 216 exposed assignments requires the restored research archive.
 
+## Reproduce the frozen entry in a fresh environment
+
+The score and manuscript checks above need only the Python standard library. The integrated entry also needs the pinned tokenizer and four public code or prompt blobs from PersistBench. Fetch the exact Git object into a dedicated directory. No working-tree checkout, benchmark inputs, or model credentials are needed for the checks below.
+
+```sh
+python3.12 -m venv .review-venv
+.review-venv/bin/python -m pip install 'tiktoken==0.14.0'
+export TIKTOKEN_CACHE_DIR="$PWD/.review-tokenizer"
+.review-venv/bin/python -c 'import tiktoken; tiktoken.get_encoding("cl100k_base")'
+
+export QAMC_PERSISTBENCH_REPO="$PWD/.review-persistbench"
+git init -q "$QAMC_PERSISTBENCH_REPO"
+git -C "$QAMC_PERSISTBENCH_REPO" fetch --depth 1 \
+    https://github.com/ivaxi0s/PersistBench.git d2ded18be6d15ebb14008d081a44bd03c20670e4
+
+.review-venv/bin/python -IB verify.py --runtime --deployment \
+    --submission-source /path/to/submission-source.zip
+```
+
+After the dependency fetch, the verification command works without network access. The deployment checks replay synthetic requests and receipts through the public CLI for advice, commissioned correspondence and both reusable-document selectors. They test rejected receipts, failed transport, invalid evidence selection, renderer behavior and the reconstructed RP request sequence. The separate runtime flag also tests prior generator controls. These checks exercise implementation paths. They do not create new benchmark results.
+
 ## Exercise the generator
 
 Set up Python 3.12, install the tokenizer and populate its encoding cache before switching offline.

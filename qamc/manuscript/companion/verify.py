@@ -374,7 +374,7 @@ def verify():
     assert sum(r["nine_joint"] > 0 for r in rows) == 3
     assert [sum(col) for col in zip(*crossed["paired_joint"])] == [0,1,0,1]
     verify_focal_review()
-    from verify_letter_budget import verify as verify_budget
+    verify_budget = run_path(str(ROOT / "verify_letter_budget.py"))["verify"]
     print("Cold-cost and pooled redraw comparison:", verify_budget(REPORTS / "benchpres_repeat_matched_v1"))
     verify_synthesis()
     verify_support_comparison()
@@ -729,6 +729,8 @@ def verify():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runtime", action="store_true", help="Also exercise inference with synthetic replies")
+    parser.add_argument("--deployment", action="store_true",
+                        help="Also exercise frozen QAMC and RP entry points with local synthetic replies")
     parser.add_argument("--sensitivity", action="store_true", help="Also repeat the grouped resampling")
     parser.add_argument("--submission-source", type=Path, help="Check Figure 1 and Table 1 in the separate anonymous source ZIP")
     args = parser.parse_args()
@@ -836,6 +838,9 @@ if __name__ == "__main__":
         ):
             subprocess.run([sys.executable, "-B", "-m", "unittest", "-v", *tests],
                            cwd=REPORTS / report, check=True)
+    if args.deployment:
+        for script in ("exercise_integrated.py", "exercise_rp.py"):
+            subprocess.run([sys.executable, "-B", str(ROOT / script)], check=True)
     if args.sensitivity:
         subprocess.run([sys.executable, "-B", "analyze.py", "--check"],
                        cwd=REPORTS / "b2_paired_cluster_sensitivity_v1", check=True)
