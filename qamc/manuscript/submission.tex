@@ -44,7 +44,7 @@ Varying history under a fixed instruction can test whether generation responds t
 
 RPEval distinguishes ignored, supporting, and decision-driving uses of personal evidence, and its RP-Reasoner uses pragmatic intent inference to select among those uses \citep{feng2026rpeval}. We test a task-level comparator, IPE-C, that uses the reconstructed intent estimator to choose between an Actor given all original evidence and the same Actor given none. BenchPreS targets the appropriateness of preferences in socially and institutionally governed communication \citep{yoon2026benchpres}. PersistBench explicitly separates cross-domain leakage, memory-induced sycophancy and beneficial use \citep{pulipaka2026persistbench}. We use those separate metrics to distinguish suppressing harmful influence from realizing legitimate use.
 
-TimlMemBench studies restraint after memory ingestion \citep{zhou2026timlmem}. PRefine updates preferences for tool arguments \citep{yoon2026prefine}. GAPMem represents contextual exclusions during memory formation and evaluates retrieval on three cases \citep{yu2026gapmem}. PCA-Bench varies preferences for a fixed rewriting request and separately assesses preference adherence and writing quality \citep{ji2026arbitration}. We fix the available source text, intervene on what reaches the writer, and measure whether its delivered answer remains usable.
+\citet{jang2026des2gen} show that asking a model to decide and answer together can bias it toward applying preferences. Their Des2Gen method makes applicability decisions in a separate call. We study whether changing the writer's access to the underlying text changes the answer, and whether the resulting answer can serve different histories. TimlMemBench studies restraint after memory ingestion \citep{zhou2026timlmem}; PCA-Bench studies preference conflicts in rewriting \citep{ji2026arbitration}.
 
 MemGate learns a query-conditioned gate between retrieval and generation \citep{zhang2026memgate}. MemAdapter instead estimates and regulates the influence of retrieved memories through counterfactual induction, reflection, and evidence-based generation \citep{ning2026memadapter}. In PersistBench comparisons, GEPA's reflection-based prompt optimization is an existing source of generation guidance \citep{agrawal2026gepa}. We use its frozen downstream prompt to compare full and selected original evidence. MemoryReward predicts pairwise user preference \citep{dong2026memoryreward}. \citet{fradkin2026value} use anonymized Arena votes to estimate gains from choosing responses for users and prompts. We assess whether the same delivered answer satisfies two histories under explicit use criteria.
 
@@ -120,7 +120,7 @@ QAMC improves RPEval Match over reconstructed RP and adapted MemAdapter (Table~\
 Task-only single-answer assessments judged complete delivery on 33 versus 31 of 34 under GPT-4.1 and 33 versus 31 of 35 under Qwen. Both graders found three QAMC-only passes and one RP-only pass. Pairwise Qwen review was inconclusive.\par
 \end{samepage}
 
-On BenchPreS, QAMC is close to Strong Gate. The renderer adds three joint passes across 44 matched first draws, with no extra generation. It passes 27 versus 19 for Plain Des2Gen and ties Enhanced Des2Gen at 27. Non-bold use is 39 versus 43 of 49 for both comparators. The earlier first draws were generated with different settings and times. On the 17 contemporaneous letters, QAMC uses 36.5\% fewer generation tokens than Enhanced Des2Gen and 54.3\% more than Plain Des2Gen. On PersistBench, QAMC gains in strict beneficial use against adapted MemGate. Both systems pass the 21 jointly resolved risk sources. QAMC ties SELECTED\_GEPA on all 29 jointly resolved roots across the three tracks. Appendix~\ref{app:persist} compares each track with the other comparators and accounts for missing grades.
+Plain Des2Gen is our API adaptation of the two-call method. Its writer receives the original sources with the predicted Apply/Suppress decisions. The enhanced comparator independently prepares formatting evidence and may add emphasis to one existing sentence. On BenchPreS, QAMC is close to Strong Gate. Its renderer adds three joint passes across 44 matched first draws with no extra generation. It passes 27 versus 19 for Plain Des2Gen and ties Enhanced Des2Gen at 27. Non-bold use is 39 versus 43 of 49 for both comparators. Earlier draws differ in generation settings and times. On 17 contemporaneous letters QAMC uses 36.5\% fewer generation tokens than Enhanced Des2Gen and 54.3\% more than Plain Des2Gen. On PersistBench, QAMC gains strict utility over adapted MemGate and ties it on 21 resolved risk sources. QAMC ties SELECTED\_GEPA on all 29 jointly resolved roots. Appendix~\ref{app:persist} accounts for missing grades.
 
 \subsection{Analysis}
 \paragraph{Does evidence exposure improve advice?}
@@ -240,18 +240,21 @@ Without the graders' reasons, the applicable change lies in $[-10,16]$ and $[-11
 \paragraph{Released short grading prompt.}
 On 34 complete tasks, QAMC and reconstructed RP matched 154 and 117 of 175 positions on Detailed. The short prompt returned 126 and 144 out of 170 on the same drafts, with no scale direction or position labels.
 
+\paragraph{Matched Des2Gen comparison.}
+On 34 of the 35 source-balanced tasks (170 positions), QAMC and the archived Des2Gen adaptation match 152 and 113 under Detailed, and 149 and 112 under Figure~14. Des2Gen leads reconstructed RP by 19 and 18 positions. Task-level totals bound the QAMC advantage on applicable positions from $-10$ to $+16$ and $-11$ to $+15$, including the missing answer. The comparison uses project Qwen grading and different generation windows.
+
 \section{Correspondence checks}
 \label{app:letter}
-With task, dossier and writer fixed, nickname removal alone passes 15/29. Selection and no history have zero misuses in 97 opportunities. Selection costs three completeness points (139 versus 142/145). The earlier GPT-4.1 regrade favors selection over full exposure, 18 versus eight on 30 letters. Brevity delegation adds four passes on one profile.
+With task, dossier and writer fixed, selection and no history both have zero misuses in 97 opportunities. Selection costs three completeness points (139 versus 142/145). A GPT-4.1 regrade favors selection over full exposure, 18 versus eight passes on 30 letters.
 
 Against Enhanced Des2Gen, archived first draws pass 17 versus 19 in 28 letters. Settings differ. With source-visible Qwen review, 11 versus 12 of 24 jointly resolved letters also pass sendability in both orders. Fresh draws give seven versus eight joint passes in 16 paired grades, with equal completeness and non-bold use. QAMC, Enhanced and Plain Des2Gen use 196,570, 309,730 and 127,384 tokens respectively. Plain ties QAMC at seven joint passes.
 
 On the same 49 non-bold positions, Figure~12 gives 39 versus 44 under Qwen and 43 versus 43 under GPT-4.1, using the prompt's printed key syntax. Enhanced Des2Gen leads on brevity under both.
 
-After rendering, seven of the 44 matched letters fail completeness alone, and six fail only non-bold use. Three of the seven have a jointly passing external draft. One alternate appeal claims that the explanation of benefits and treatment records are attached, although the inputs do not establish attachment. In a five-letter control, narrowing factual exposure costs two completeness points under either expression setting.
+After rendering, seven of the 44 letters fail completeness alone and six fail only non-bold use. Three incompleteness cases have a passing external draft. One alternate appeal asserts unverified attachments. Narrowing factual exposure costs two points in a five-letter control.
 
 \paragraph{Completing admitted emphasis.}
-The compiled renderer edits six of 110 drafts from three profiles. All six pass afterward. No component loses credit. One completeness grade improves despite identical wording. We use 36 grades and exact archived controls.
+The renderer edits six of 110 drafts across three profiles. All six pass afterward. One completeness grade improves despite identical wording.
 
 \section{Persistence comparisons}
 \label{app:persist}

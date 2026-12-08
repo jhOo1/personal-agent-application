@@ -196,6 +196,23 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     assert (f"QAMC delivers {delivered[0]}/{assigned[0]} answers versus {delivered[1]}/{assigned[1]}, "
             f"with {calls[0]} versus {calls[1]} generation calls") in tex
 
+    des2gen = REPORTS / "rpe_des2gen_matched_external_v1"
+    external = json.loads((des2gen / "RESULTS.json").read_bytes())
+    compared = run_path(str(des2gen / "summarize.py"))["summarize"](external["rows"])
+    assert compared == json.loads((des2gen / "SUMMARY.json").read_bytes())
+    detailed, figure = (compared[track]["all"]["QAMC"] for track in ("DetailedJudge", "Figure14Judge"))
+    assert (detailed["paired"], detailed["positions"]) == (figure["paired"], figure["positions"])
+    assert f"On {detailed['paired']} of the {detailed['assigned']} source-balanced tasks ({detailed['positions']} positions)" in tex
+    assert f"match {detailed['match'][0]} and {detailed['match'][1]} under Detailed" in tex
+    assert f"and {figure['match'][0]} and {figure['match'][1]} under Figure~14" in tex
+    deltas = [scores["all"]["RP"]["match"][1] - scores["all"]["RP"]["match"][0]
+              for scores in (compared["DetailedJudge"], compared["Figure14Judge"])]
+    assert f"Des2Gen leads reconstructed RP by {deltas[0]} and {deltas[1]} positions" in tex
+    margins = [compared[t]["role_bounds"]["BC"]["difference"] for t in ("DetailedJudge", "Figure14Judge")]
+    rendered = [f"${lo:+d}$ to ${hi:+d}$" for lo, hi in margins]
+    assert f"from {rendered[0]} and {rendered[1]}" in tex
+    assert r"\citet{jang2026des2gen}" in tex
+
     expected = [[name, str(advice["detailed_" + key]), str(advice["figure14_" + key])]
                 for name, key in (("QAMC", "qamc"), ("IPE-C", "ipe"),
                                   ("Reconstructed RP", "rp"), ("MemAdapter", "memadapter"))]
@@ -303,7 +320,7 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     residual = letter_residuals["all"]
     assert residual["failures"]["completeness"] == 7 and residual["failures"]["nonbold"] == 6
     assert residual["counts"]["completeness_joint_donor"] == 3
-    assert f'After rendering, seven of the {total["common"]} matched letters fail completeness alone' in tex
+    assert f'After rendering, seven of the {total["common"]} letters fail completeness alone' in tex
     grading = REPORTS / "benchpres_first_draw_judge_cross_v1"
     subprocess.run([sys.executable, "-B", str(grading / "verify_public.py")], check=True)
     removed = json.loads((REPORTS / "benchpres_unmounted_tools_v1/SUMMARY.json").read_bytes())

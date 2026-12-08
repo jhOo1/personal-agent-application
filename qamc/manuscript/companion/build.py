@@ -36,6 +36,7 @@ FILES = {
                                         "SEVERITY_ROWS.json", "SEVERITY_SUMMARY.json",
                                         "ROLE_COMPARISON.json", "role_comparison.py",
                                         "PROTECTED_ENDPOINT.json", "protected_endpoint.py"),
+    "rpe_des2gen_matched_external_v1": ("RESULTS.json", "SUMMARY.json", "summarize.py", "PROTOCOL.md"),
     "fresh_rpeval_delivery_audit_v1": ("REGISTRATION.json", "SUMMARY.json", "MATCH_OVERLAP.json"),
     "fresh_rpeval_single_delivery_v1": ("REGISTRATION.json", "RESULT.json", "SUMMARY.json", "summarize.py"),
     "frozen_letter_external_comparison_v1": ("RESULT.json", "SUMMARY.json", "summarize.py"),
