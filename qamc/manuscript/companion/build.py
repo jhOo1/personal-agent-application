@@ -46,6 +46,7 @@ FILES = {
                                         "PROTECTED_ENDPOINT.json", "protected_endpoint.py"),
     "rpe_des2gen_matched_external_v1": ("RESULTS.json", "SUMMARY.json", "summarize.py", "PROTOCOL.md"),
     "main_case_mix_v1": ("case_mix.py", "RESULT.json"),
+    "travel_opponent_trace_v1": ("CROSSED.json",),
     "fresh_rpeval_delivery_audit_v1": ("REGISTRATION.json", "SUMMARY.json", "MATCH_OVERLAP.json"),
     "fresh_rpeval_single_delivery_v1": ("REGISTRATION.json", "RESULT.json", "SUMMARY.json", "summarize.py"),
     "frozen_letter_external_comparison_v1": ("RESULT.json", "SUMMARY.json", "summarize.py"),

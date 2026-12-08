@@ -218,6 +218,13 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     assert all(lo < 0 < hi for lo, hi in
                (row["half_applicable_margin"] for row in mix["rpeval"]["des2gen"].values()))
     assert "Assigning half the total weight to applicable positions admits either ranking." in tex
+    trip = json.loads((REPORTS / "travel_opponent_trace_v1/CROSSED.json").read_bytes())
+    assert trip["statuses"] == {"OK": 8}
+    rp, adapter = (trip["table"][arm]["opponent"] for arm in ("rp", "memadapter"))
+    for index in range(2):
+        assert rp["own"][index] == trip["positions"]["rp"] > adapter["cross"][index]
+        assert adapter["own"][index] == trip["positions"]["memadapter"] > rp["cross"][index]
+    assert "reconstructed RP and MemAdapter each pass all preferences only under their own history" in tex
 
     expected = [[name, str(advice["detailed_" + key]), str(advice["figure14_" + key])]
                 for name, key in (("QAMC", "qamc"), ("IPE-C", "ipe"),
