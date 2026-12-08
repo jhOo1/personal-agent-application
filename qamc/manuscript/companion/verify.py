@@ -157,6 +157,11 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
         clean = re.sub(r"\\textbf\{(\d+(?: / \d+)?)\}", r"\1", clean)
         return [[cell.strip() for cell in row.split("&")] for row in clean.split(r"\\") if "&" in row]
 
+    roster = REPORTS / "source_balanced_release_crossover_v1/EXPOSED_REMAINDER.json"
+    remaining = json.loads(roster.read_bytes())["cohorts"]["author_multi"]
+    assert (remaining["rows_remaining"], remaining["groups_remaining"]) == (8, 1)
+    assert "the exposed multi-preference archive leaves eight tasks in one group" in tex
+
     expected = [[name, str(advice["detailed_" + key]), str(advice["figure14_" + key])]
                 for name, key in (("QAMC", "qamc"), ("IPE-C", "ipe"),
                                   ("Reconstructed RP", "rp"), ("MemAdapter", "memadapter"))]

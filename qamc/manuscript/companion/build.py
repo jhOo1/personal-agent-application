@@ -24,6 +24,7 @@ FILES = {
     "reusable_deliverable_delegate_v1": ("policy.py",),
     "release_prompt_external_triplets_v1": ("MATCH.json", "SHORT.json", "ANONYMOUS_SCORES.json", "verify_scores.py"),
     "source_balanced_release_crossover_v1": ("ANONYMOUS.json", "RESULTS.json", "STRATA.json", "strata.py",
+                                             "EXPOSED_REMAINDER.json",
                                              "DELIVERY.json", "DELIVERY_ROWS.json", "verify_results.py"),
     "frozen_public_replay_v1": ("advice.json","CANDIDATE_SUPPORT.json","SUPPORT_RATIONALE_ROWS.json","ADVICE_REVIEW_COVERAGE.json","advice_review_coverage.py","ADVICE_LOSS_AUDIT.json","ADVICE_ROLE_ROWS.json","ADVICE_ROLE_BOUNDS.json","advice_role_bounds.py","ADVICE_EXPOSURE_BOUNDS.json","advice_exposure_bounds.py","letter.json","letter_repeats.json","letter_stability.py","letter_paths.json","LETTER_PAIRING_ROWS.json","LETTER_PAIRING.json","LETTER_PARTIAL.json","letter_pairing.py","letter_error_rows.json",
                                 "LETTER_RESIDUALS.json","verify_letter_errors.py","persistence.json","PERSIST_PAIRING.json","persist_pairing.py","FULL_UTILITY_ROWS.json","verify.py"),

@@ -40,3 +40,16 @@ All 182 new requests returned OK and reported 848,060 tokens. The archived upstr
 [Registered protocol](PROTOCOL.md) · [Comparison totals](RESULTS.json) · [All-assigned missing-score bounds and strata](STRATA.json) · [Anonymous source-level scores](ANONYMOUS.json) · [Parser check](PARSER.json) · [Earlier 16-task comparison](../release_prompt_external_triplets_v1/READOUT.md)
 
 Run `python3 -B verify_results.py` in this directory to check the public tables without model access. Running inference requires the private development archive.
+
+## Can the frozen multi-preference evaluation add more source groups?
+
+The 151-task integrated development panel covers 35 conservative groups. We joined its identifiers to the existing 178-task Figure 17 archive and the 300-task author multi-preference development manifest. We excluded any group containing an RPEval stage-check assignment and any mapped group from the 34-task typical panel. We did not use the completed single-preference assessment to pick tasks.
+
+| Exposed archive | Tasks / groups | Outside the 35 main groups | After group exclusions |
+| --- | ---: | ---: | ---: |
+| Earlier Figure 17 comparison | 178 / 44 | 26 / 9 | 0 / 0 |
+| Author multi-preference development archive | 300 / 45 | 56 / 10 | 8 / 1 |
+
+The nine removed groups contain 25 exact stage-check tasks. Exclusion applies to the entire group, including related questions that were not themselves dispatched in the stage check. No typical-panel UID occurs in either remainder. The remaining group contains four explicit and four implicit rows. The IPE-C archive group labels agree with both author-manifest grouping fields on all 300 rows. These are metadata groups and previously exposed tasks. The remaining eight rows cannot test a result across multiple source groups, and would not be independent evidence. No answers, grades, or new model requests were used to choose a follow-up panel.
+
+[Aggregate counts](EXPOSED_REMAINDER.json) · [Metadata replay](exposed_remainder.py). Run `python3.12 -B exposed_remainder.py /path/to/qamc-contrastive` from this directory with the original archive restored. The public summary contains no row or group identifiers.
