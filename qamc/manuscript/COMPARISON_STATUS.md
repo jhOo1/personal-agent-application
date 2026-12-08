@@ -383,3 +383,7 @@ The equal-budget one-span letter repair missed the frozen benchmark protections.
 ## Complementary PersistBench development sources
 
 On 17 previously exposed roots outside the main PersistBench panel and protected checks, the frozen integrated entry and its fixed SELECTED branch each passed 9 of 12 jointly resolved roots. The integrated advice branch won one strict beneficial-use comparison and lost one sycophancy comparison. It completed 33/35 draws; Fixed SELECTED completed 26/35. The allocated-panel pass difference ranges from −1 to +5 under all resolutions of missing grades. The frozen design and main manuscript table are retained. [Protocol, results, costs and case evidence](../implementation/reports/qamc_contextual_match_v2_20261112/persist_integrated_expansion_v1/READOUT.md)
+
+## Reusing preparation for alternative drafts
+
+On 18 later PersistBench development draws, complete preparation reuse skips all 56 upstream calls but changes the writer request on 12 draws. Six changed writer inputs contain different original history evidence. Reusing only the capability route preserves 15 delivered answers and two missing outcomes, saving 17 calls on those matching draws. One draw changes the evidence-preparation request. This is a serving-cost replay, with no new generation or quality measurement. The paper retains independent preparation for repeated evaluation. [Prototype and paired replay](../implementation/reports/qamc_contextual_match_v2_20261112/same_task_prepare_v1/READOUT.md)
