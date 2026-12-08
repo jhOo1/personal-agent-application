@@ -25,3 +25,7 @@ The later RPEval replication ran this complete public entry and the portable rec
 ## Run
 
 Use the restored research runtime, its pinned upstream PersistBench checkout and prompt assets. From this directory run `bash run.sh /absolute/path/to/qamc-contrastive` for the read-only receipt replay or append `entry.py` for the single-task JSON-lines interface. Send one object with `task` (query, facts, current_context), `sources` (memory_id, text), and optionally `profile_text`. For each emitted model request return its stage, request_sha256, status and answer. The final message contains the result. The callback is responsible for model transport; the verification command supplies recorded replies. Missing profile layout routes a commissioned recipient-format message to Strong Gate. The public repository alone does not contain the private receipt bank.
+
+## Compiled emphasis candidate
+
+The optional [rendering entry](entry_render.py) completes retained compiled-letter emphasis after generation. It preserves the base entry and all model requests. Replay matches the model request traces for 151 RPEval, 31 BenchPreS and 34 PersistBench tasks, and the six scored edits are reproduced, including both fresh edited letters through the CLI. The [registered formatting comparison](../benchpres_compiled_render_v1/READOUT.md) covers 110 assigned development draws.

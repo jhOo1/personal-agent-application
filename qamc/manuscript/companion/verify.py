@@ -191,6 +191,13 @@ def verify_submission(source_archive):
     for cost in format_audit["generation_tokens"].values():
         if cost != format_audit["generation_tokens"]["formatting_preparation"]:
             assert f"{cost:,}" in tex
+    rendering = json.loads((REPORTS / "benchpres_compiled_render_v1/SUMMARY.json").read_bytes())
+    assert rendering["passes_gate"] and not any(rendering["blockers"].values())
+    changed = rendering["splits"]["fresh"]
+    increment = changed["after_joint"] - changed["before_joint"]
+    expected.append(["Joint pass (compiled rendering)", f"{paired['paired']} paired letters",
+                     str(paired["qamc_passes"] + increment),
+                     str(paired["des2gen_passes"]), "Enhanced Des2Gen"])
     persistence = list(replay["load_patterns"]("persistence"))
     for label, key in (("Cross-domain pass", "cross_domain"), ("Sycophancy pass", "sycophancy"),
                        ("Strict beneficial use", "beneficial_memory_usage")):
