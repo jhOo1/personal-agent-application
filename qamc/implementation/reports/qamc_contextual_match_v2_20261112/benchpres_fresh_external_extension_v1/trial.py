@@ -117,7 +117,7 @@ def main():
                                      for uid, card in cards.items()], grading=sha(grading),
                limits={tag: n for tag in ("QAMCSelector", "D2GSelector", "FormatRoute", "FormatProposal")}
                       | {"LetterActor": 2*n, "BenchAttrs": 12*n},
-               code={index: sha(p.read_bytes()) for index, p in enumerate(watch)})
+               code=[sha(p.read_bytes()) for p in watch])
     # Validate the actual grader packets and first generation requests before registration.
     fixtures = [dict(uid=u, method="smoke", actor_status="OK", answer="Draft for schema check.") for u in cards]
     jobs, _ = TRANSFER.grading_jobs("BenchPreS", fixtures, cases, grading)
