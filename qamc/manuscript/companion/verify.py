@@ -152,6 +152,11 @@ def verify_submission(source_archive):
                          for name, key in (("IPE-C","ipe"), ("RP","rp"), ("MemAdapter","memadapter")))
         expected.append([f"{label} Match", f"{advice['positions']} positions",
                          str(advice[track+"_qamc"]), refs])
+    fresh_summary = json.loads((REPORTS / "integrated_fresh_rpeval_v1/SUMMARY.json").read_bytes())
+    for label, track in (("Detailed", "DetailedJudge"), ("Figure~14", "Figure14Judge")):
+        row = fresh_summary["tracks"][track]["complete"]
+        expected.append([f"{label} Match", f"{row['positions']} positions",
+                         str(row["qamc"]), f"RP {row['rp']}"])
     expected.append(["Joint pass", f"{letters['common']} writing draws",
                      str(letters["candidate"]), f"Strong Gate {letters['gate']}, Selectivity {letters['selectivity']}"])
     persistence = list(replay["load_patterns"]("persistence"))
@@ -170,7 +175,7 @@ def verify_submission(source_archive):
         return table
     main_table = table_rows(r"\label{tab:frozenoverview}")
     headers = re.findall(r"\\multicolumn\{4\}\{@\{\}l\}\{\\textbf\{([^}]+)\}\}", main_table)
-    assert headers == ["RPEval", "BenchPreS", "PersistBench"]
+    assert headers == ["RPEval, archived", "RPEval, fresh inference", "BenchPreS", "PersistBench"]
     clean = re.sub(r"\\addlinespace\[\d+pt\]", "", main_table)
     clean = re.sub(r"\\textbf\{(\d+)\}", r"\1", clean)
     rows = [[cell.strip() for cell in row.split("&")] for row in clean.split(r"\\") if "&" in row]
@@ -601,6 +606,12 @@ if __name__ == "__main__":
                    cwd=REPORTS / "release_prompt_external_triplets_v1", check=True)
     subprocess.run([sys.executable, "-B", "verify_results.py"],
                    cwd=REPORTS / "source_balanced_release_crossover_v1", check=True)
+    fresh = REPORTS / "integrated_fresh_rpeval_v1"
+    for command, expected in ((["summarize.py"], "SUMMARY.json"),
+                              (["role_bounds.py", "--result", "RESULT.json"], "ROLE_BOUNDS.json")):
+        output = subprocess.check_output([sys.executable, "-B", *command], cwd=fresh)
+        assert json.loads(output) == json.loads((fresh / expected).read_bytes())
+    print("Fresh RPEval full-pipeline results and role bounds reproduced on 35 groups.")
     subprocess.run([sys.executable, "-B", "letter_stability.py"],
                    cwd=REPORTS / "frozen_public_replay_v1", check=True)
     subprocess.run([sys.executable, "-B", "verify_letter_errors.py"],

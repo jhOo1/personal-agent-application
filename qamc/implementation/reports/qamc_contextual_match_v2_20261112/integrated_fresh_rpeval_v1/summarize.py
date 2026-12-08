@@ -40,4 +40,14 @@ if __name__ == "__main__":
     results = {track: summarize(rows, track) for track in ("DetailedJudge", "Figure14Judge")}
     reproducible = all(r["complete"]["qamc"] > r["complete"]["rp"]
                        and r["difference_bounds"][0] > 0 for r in results.values())
-    print(json.dumps(dict(tracks=results, preregistered_direction_passed=reproducible), indent=2))
+    common = [row for row in rows
+              if "archive_detailed" in row
+              and None not in row["archive_detailed"]
+              and None not in row["scores"]["DetailedJudge"]]
+    same_rows = dict(
+        tasks=len(common), positions=sum(row["positions"] for row in common),
+        archived=[sum(row["archive_detailed"][i] for row in common) for i in range(2)],
+        fresh=[sum(row["scores"]["DetailedJudge"][i] for row in common) for i in range(2)],
+    )
+    print(json.dumps(dict(tracks=results, detailed_matched_to_archive=same_rows,
+                          preregistered_direction_passed=reproducible), indent=2))

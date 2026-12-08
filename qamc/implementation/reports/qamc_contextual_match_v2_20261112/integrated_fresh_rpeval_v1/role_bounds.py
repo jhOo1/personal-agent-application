@@ -6,6 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import subprocess
 
 
 def reads(path):
@@ -32,13 +33,26 @@ def request_costs(run):
     return by_step
 
 
+def archived_detailed(root, research, keys):
+    directory = "source_balanced_release_crossover_v1"
+    runner = Path(__file__).resolve().parent.parent / directory / "run.sh"
+    wires = json.loads(subprocess.check_output(
+        ["bash", str(runner), str(research), "prepare.py"]))
+    prior = root / directory / "private"
+    assert list(wires) == keys and digest(wires) == reads(prior / "FROZEN.json")["terminal"]
+    return reads(prior / "RESULT.json")["rows"]
+
+
 def export(research):
     root = research / "runs" / Path(__file__).resolve().parent.parent.name
     private = root / Path(__file__).resolve().parent.name / "private"
     result = reads(private / "RESULT.json")
     pinned = reads(private / "FROZEN.json")
     cards = reads(root / "b2_direct_packet_v1/private/FROZEN.json")["cards"]
-    for (key, expected_digest), row in zip(pinned["cases"], result["rows"], strict=True):
+    old = archived_detailed(root, research, [key for key, _ in pinned["cases"]])
+    for (key, expected_digest), row, original in zip(pinned["cases"], result["rows"], old, strict=True):
+        assert all(row[field] == original[field] for field in ("positions", "stratum"))
+        row["archive_detailed"] = [original["scores"][arm]["match"] for arm in ("qamc", "rp")]
         card = cards[key]
         assert card["domain"] == "RPEval" and digest(card) == expected_digest
         assert card["positions"] == row["positions"] and card["stratum"] == row["stratum"]

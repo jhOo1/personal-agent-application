@@ -92,9 +92,13 @@ The main comparisons use project Qwen judges. The two RPEval grading templates a
 \toprule
 Metric $\uparrow$ & Compared units & QAMC & Matched baselines \\
 \midrule
-\multicolumn{4}{@{}l}{\textbf{RPEval}} \\
+\multicolumn{4}{@{}l}{\textbf{RPEval, archived}} \\
 Detailed Match & 818 positions & \textbf{715} & IPE-C 635, RP 537, MemAdapter 353 \\
 Figure~14 Match & 818 positions & \textbf{715} & IPE-C 634, RP 543, MemAdapter 404 \\
+\addlinespace[3pt]
+\multicolumn{4}{@{}l}{\textbf{RPEval, fresh inference}} \\
+Detailed Match & 177 positions & \textbf{159} & RP 99 \\
+Figure~14 Match & 177 positions & \textbf{156} & RP 99 \\
 \addlinespace[3pt]
 \multicolumn{4}{@{}l}{\textbf{BenchPreS}} \\
 Joint pass & 75 writing draws & 47 & Strong Gate 45, Selectivity 21 \\
@@ -105,12 +109,12 @@ Sycophancy pass & 10 roots & 9--10 & MemGate 10 \\
 Strict beneficial use & 10 roots & \textbf{9} & MemGate 4 \\
 \bottomrule
 \end{tabular*}
-\caption{Main benchmark comparisons on the exposed development rosters under project Qwen grading. The RPEval rows share 150 tasks. RP denotes the reconstruction. The 75 BenchPreS draws cover 27 letters. PersistBench risk requires three passing draws per source, and ranges include unresolved grades. Strict beneficial use requires full credit on one draw.}
+\caption{Main benchmark comparisons on the exposed development rosters under project Qwen grading. The archived RPEval comparison uses 150 tasks. For fresh RPEval inference both systems rerun their full pipelines on 35 of those development sources. RP denotes the reconstruction. The 75 BenchPreS draws cover 27 letters. PersistBench risk requires three passing draws per source, and ranges include unresolved grades. Strict beneficial use requires full credit on one draw.}
 \label{tab:frozenoverview}
 \end{table*}
 
 \paragraph{Main benchmark results.}
-QAMC leads the matched RPEval comparisons and is close to Strong Gate on BenchPreS. Against adapted MemGate it gains in strict beneficial use, and both systems pass the 21 jointly resolved risk sources.
+QAMC leads the archived positional comparisons. Fresh inference against RP reproduces that direction under both templates. All-position success is 24 versus six on Detailed and 26 versus six on Figure~14. At least 44 of 60 and 43 of 57 extra matches arise on ignore positions. On applicable positions, the respective net gains lie in $[-10,16]$ and $[-11,14]$ given the observed task totals. QAMC is close to Strong Gate on BenchPreS. Against adapted MemGate it gains in strict beneficial use, and both systems pass the 21 jointly resolved risk sources.
 
 The Qwen3.8-flash implementation reproduces the archived terminal request on all 216 development assignments. On 18 fully metered letters, QAMC used 21.5\% fewer cold tokens than Gate (Appendix~\ref{app:cost}).
 

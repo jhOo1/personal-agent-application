@@ -28,6 +28,7 @@ FILES = {
     "frozen_public_replay_v1": ("advice.json","CANDIDATE_SUPPORT.json","SUPPORT_RATIONALE_ROWS.json","ADVICE_REVIEW_COVERAGE.json","advice_review_coverage.py","ADVICE_LOSS_AUDIT.json","ADVICE_ROLE_ROWS.json","ADVICE_ROLE_BOUNDS.json","advice_role_bounds.py","letter.json","letter_repeats.json","letter_stability.py","letter_paths.json","LETTER_PAIRING_ROWS.json","LETTER_PAIRING.json","LETTER_PARTIAL.json","letter_pairing.py","letter_error_rows.json",
                                 "LETTER_RESIDUALS.json","verify_letter_errors.py","persistence.json","PERSIST_PAIRING.json","persist_pairing.py","FULL_UTILITY_ROWS.json","verify.py"),
     "frozen_query_only_control_v1": ("GROUPS.json","RESULTS.json","summarize.py"),
+    "integrated_fresh_rpeval_v1": ("RESULT.json", "SUMMARY.json", "ROLE_BOUNDS.json", "summarize.py", "role_bounds.py"),
     "letter_equal_call_selectivity_v1": ("ANONYMOUS_PAIRS.json", "RESULTS.json", "ATTRIBUTE_SCOPE.json", "verify_pairs.py"),
     "correspondence_selector_shortcut_v1": ("correspondence_compiler.py", "RESULTS.json"),
     "single_evidence_writer_cross_v1": ("ANONYMOUS_FAMILIES.json", "AUTHOR_MATCH.json", "RESULTS.json", "verify_family_cross.py"),
