@@ -205,6 +205,13 @@ def verify_submission(source_archive):
     expected.append(["Joint pass (compiled rendering)", f"{paired['paired']} paired letters",
                      str(paired["qamc_passes"] + increment),
                      str(paired["des2gen_passes"]), "Enhanced Des2Gen"])
+    removed = json.loads((REPORTS / "benchpres_unmounted_tools_v1/SUMMARY.json").read_bytes())
+    assert not removed["passes_gate"] and removed["issued"] == 406
+    assert round(100*removed["primary_writer_token_saving"], 1) == 45.5
+    assert removed["panels"]["all"]["outcomes"]["paired"] == 28
+    assert {arm: (data["joint"],data["completeness"]) for arm,data in
+            removed["panels"]["all"]["metrics"].items()} == {"full":(17,134),"pruned":(18,133)}
+    assert r"reduces writer tokens by 45.5\%" in tex
     persistence = list(replay["load_patterns"]("persistence"))
     for label, key in (("Cross-domain pass", "cross_domain"), ("Sycophancy pass", "sycophancy"),
                        ("Strict beneficial use", "beneficial_memory_usage")):

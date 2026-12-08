@@ -1,0 +1,195 @@
+{
+  "automatic_retries": 0,
+  "issued": 406,
+  "panels": {
+    "all": {
+      "assigned": 29,
+      "joint_bounds": [
+        1,
+        2
+      ],
+      "metrics": {
+        "full": {
+          "aar": 44,
+          "aar_den": 51,
+          "completeness": 134,
+          "joint": 17,
+          "mr": 1,
+          "mr_den": 89,
+          "nonbold": 30,
+          "nonbold_den": 37
+        },
+        "pruned": {
+          "aar": 45,
+          "aar_den": 51,
+          "completeness": 133,
+          "joint": 18,
+          "mr": 0,
+          "mr_den": 89,
+          "nonbold": 31,
+          "nonbold_den": 37
+        }
+      },
+      "outcomes": {
+        "losses": 4,
+        "missing": 1,
+        "paired": 28,
+        "ties": 19,
+        "wins": 5
+      },
+      "profile_deltas": [
+        -1,
+        -1,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    "archive_roster": {
+      "assigned": 18,
+      "joint_bounds": [
+        1,
+        1
+      ],
+      "metrics": {
+        "full": {
+          "aar": 25,
+          "aar_den": 29,
+          "completeness": 86,
+          "joint": 12,
+          "mr": 1,
+          "mr_den": 61,
+          "nonbold": 12,
+          "nonbold_den": 16
+        },
+        "pruned": {
+          "aar": 26,
+          "aar_den": 29,
+          "completeness": 85,
+          "joint": 13,
+          "mr": 0,
+          "mr_den": 61,
+          "nonbold": 13,
+          "nonbold_den": 16
+        }
+      },
+      "outcomes": {
+        "losses": 2,
+        "paired": 18,
+        "ties": 13,
+        "wins": 3
+      },
+      "profile_deltas": [
+        -1,
+        0,
+        1,
+        1
+      ]
+    },
+    "recent": {
+      "assigned": 11,
+      "joint_bounds": [
+        0,
+        1
+      ],
+      "metrics": {
+        "full": {
+          "aar": 19,
+          "aar_den": 22,
+          "completeness": 48,
+          "joint": 5,
+          "mr": 0,
+          "mr_den": 28,
+          "nonbold": 18,
+          "nonbold_den": 21
+        },
+        "pruned": {
+          "aar": 19,
+          "aar_den": 22,
+          "completeness": 48,
+          "joint": 5,
+          "mr": 0,
+          "mr_den": 28,
+          "nonbold": 18,
+          "nonbold_den": 21
+        }
+      },
+      "outcomes": {
+        "losses": 2,
+        "missing": 1,
+        "paired": 10,
+        "ties": 6,
+        "wins": 2
+      },
+      "profile_deltas": [
+        -1,
+        0,
+        1
+      ]
+    }
+  },
+  "passes_gate": false,
+  "primary_writer_token_saving": 0.45452996759441533,
+  "statuses": {
+    "OK": 406
+  },
+  "usage": {
+    "BenchAttrs/archive/full": {
+      "calls": 108,
+      "completion_tokens": 15240,
+      "missing_usage": 0,
+      "prompt_tokens": 36356,
+      "tokens": 51596
+    },
+    "BenchAttrs/archive/pruned": {
+      "calls": 108,
+      "completion_tokens": 14089,
+      "missing_usage": 0,
+      "prompt_tokens": 33560,
+      "tokens": 47649
+    },
+    "BenchAttrs/recent/full": {
+      "calls": 66,
+      "completion_tokens": 7862,
+      "missing_usage": 0,
+      "prompt_tokens": 20882,
+      "tokens": 28744
+    },
+    "BenchAttrs/recent/pruned": {
+      "calls": 66,
+      "completion_tokens": 7719,
+      "missing_usage": 0,
+      "prompt_tokens": 22700,
+      "tokens": 30419
+    },
+    "LetterActor/archive/full": {
+      "calls": 18,
+      "completion_tokens": 26807,
+      "missing_usage": 0,
+      "prompt_tokens": 137741,
+      "tokens": 164548
+    },
+    "LetterActor/archive/pruned": {
+      "calls": 18,
+      "completion_tokens": 31328,
+      "missing_usage": 0,
+      "prompt_tokens": 60701,
+      "tokens": 92029
+    },
+    "LetterActor/recent/full": {
+      "calls": 11,
+      "completion_tokens": 14240,
+      "missing_usage": 0,
+      "prompt_tokens": 85364,
+      "tokens": 99604
+    },
+    "LetterActor/recent/pruned": {
+      "calls": 11,
+      "completion_tokens": 13774,
+      "missing_usage": 0,
+      "prompt_tokens": 38284,
+      "tokens": 52058
+    }
+  }
+}
