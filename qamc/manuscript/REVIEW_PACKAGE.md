@@ -8,6 +8,7 @@ The final eligible ARR deadline for ACL 2027 long papers is January 4, 2027 at 2
 | --- | --- |
 | [submission.pdf](submission.pdf) | Anonymized long-paper draft, with the required limitations section immediately after the conclusion and a two-column appendix |
 | [submission-source.zip](submission-source.zip) | LaTeX, BibTeX and editable vectors, with the pinned official ACL style files listed in the build instructions |
+| [review-preview.png](review-preview.png) | Rendered pages 1, 2 and 4 for collaborators reviewing the figures and main table |
 | [qamc-arr-software.zip](companion/qamc-arr-software.zip) | ARR software upload with inference code, runtime prompts, documentation and replay scripts |
 | [qamc-arr-data.zip](companion/qamc-arr-data.zip) | Separate ARR data upload with derived, anonymous outcomes |
 | [companion/ARTIFACTS.md](companion/ARTIFACTS.md) | Pinned upstream releases, grading distinctions, access and reproduction scope |
@@ -16,7 +17,7 @@ The combined [local companion ZIP](companion/qamc-companion.zip) reconstructs th
 
 In a fresh directory, the anonymous source and evidence archives have no repository-owner handle, local username path or common credential strings in their member contents. The PDF author metadata is blank. The paper text should be understandable without opening the supplementary archives. Raw benchmark histories and prompts, original answers, free-text reviewer outputs and credentials stay in the restricted experiment archive. [Submission checklist](https://aclrollingreview.org/authorchecklist)
 
-The submission PDF has nine A4 pages, including references and appendices. The conclusion is followed by Limitations, Ethical Considerations and an anonymized acknowledgement of generative AI use. The editable archive rebuilds with the official ACL style. The offline companion reconciles the manuscript with anonymous results, including the RPEval history-swap example, the 35-source Des2Gen comparison, all 48 assigned BenchPreS first draws, the path-specific comparison on the repeated letter roster and the 17-root complementary PersistBench comparison. The upload PDF retains the review rulers. [ARR submission checklist](https://aclrollingreview.org/authorchecklist)
+The submission PDF has nine A4 pages, including references and appendices. The conclusion is followed by Limitations, Ethical Considerations and an anonymized acknowledgement of generative AI use. The editable archive rebuilds with the official ACL style. The offline companion reconciles the manuscript with anonymous results, including the RPEval history-swap example, the 35 assigned Des2Gen sources with 34 graded intersections, all 48 assigned BenchPreS first draws, the path-specific comparison on the repeated letter roster and the 17-root complementary PersistBench comparison. The upload PDF retains the review rulers. A layout-only copy with review labels hidden passes ACL Pubcheck. Figures and result tables were also inspected in the rendered review PDF. [ARR submission checklist](https://aclrollingreview.org/authorchecklist)
 
 The extracted companion was checked from a new Python 3.12 virtual environment with an empty user directory. After provisioning the tokenizer and pinned public Git object, the verification uses no external service. The checks replay the main table, reconstructed RP and integrated CLI requests, including full advice narrowing, both document selectors and compiled correspondence. The bundled API adapter is tested against a loopback mock endpoint for exact request transmission, rendering and failure handling. [Fresh environment instructions](companion/README.md#reproduce-the-frozen-entry-in-a-fresh-environment)
 
@@ -42,11 +43,11 @@ The anonymous main results table includes the 34-task RPEval Des2Gen intersectio
 
 ### Title
 
-Know Me, Don't Become Me: Task-Adaptive Control of Memory in Personalized Assistants
+Know Me, Don't Become Me: Compiling Memory for Personalized Assistants
 
 ### Abstract
 
-A memory can help an assistant discover a good answer even when that answer would also suit a user with a different history. We distinguish the value of exposing memory to the writer from the need to change the final answer. Query-Adaptive Memory Control (QAMC) compiles evidence and use instructions from fixed memory at inference time. On 35 matched RPEval development tasks, QAMC matches 159/177 positions under project grading, versus 99 for reconstructed RP and 70 for MemAdapter. Most gains come from ignoring inapplicable records. Holding the BenchPreS writer fixed, selective exposure passes 22/29 letters versus 6/29 with the full profile and 5/29 with an empty profile. On PersistBench, QAMC passes 9/10 strict beneficial-use cases versus 4/10 for adapted MemGate. Cross-history grading finds shared answers as well as cases where the better archived answer changes with the history. An independent test of an earlier policy finds better restraint alongside weaker use of applicable preferences.
+Personal memory can help an assistant find an answer that also suits a user with a different history. We test this distinction by varying memory at a fixed writer and then evaluating each unchanged draft under two histories. We find cases of shared answers and cases where changing histories reverses which draft is acceptable. Query-Adaptive Memory Control (QAMC) implements memory control by compiling the records and use instructions sent to the writer. On matched development tasks under project Qwen grading, QAMC matches 159/177 RPEval preference positions, compared with 99 for reconstructed RP and 70 for MemAdapter. Most gains concern inapplicable preferences. With the BenchPreS writer fixed, selected, full and empty profiles yield 22, six and five joint passes out of 29. On PersistBench, QAMC passes nine of ten strict beneficial-use sources versus four for adapted MemGate. An independent test of an earlier policy shows better restraint with weaker use of applicable preferences.
 
 ### Suggested area and keywords
 

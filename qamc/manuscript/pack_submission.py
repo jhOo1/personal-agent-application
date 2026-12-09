@@ -8,6 +8,13 @@ root = Path(__file__).resolve().parent
 build = Path(sys.argv[1])
 tex = (root / "submission.tex").read_bytes()
 assert (build / "submission.tex").read_bytes() == tex
+review = (root / "REVIEW_PACKAGE.md").read_text()
+manuscript = tex.decode()
+title = re.search(r"^\\title\{([^\n]+)\}$", manuscript, re.M)[1].replace(r"\\", " ")
+abstract = re.search(r"\\begin\{abstract\}\s*(.*?)\s*\\end\{abstract\}", manuscript, re.S)[1]
+if f"### Title\n\n{title}\n\n### Abstract\n\n{abstract}\n\n" not in review:
+    raise ValueError("OpenReview title and abstract must match submission.tex")
+
 log = (build / "submission.log").read_text(errors="replace")
 for issue in ("undefined references", "multiply defined", "Overfull", "Fatal error"):
     if issue in log:
