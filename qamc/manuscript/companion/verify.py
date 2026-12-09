@@ -445,6 +445,7 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
             lo = sum(n for row, n in group if row[arm] == "pass")
             hi = lo + sum(n for row, n in group if row[arm] == "unknown")
             results.append(percent(lo, n) if lo == hi else f"{percent(lo, n)}--{percent(hi, n)}")
+    assert r"unresolved QAMC outcomes (Table~\ref{tab:persist-native})" in tex
     if numeric_rows(table_rows(r"\label{tab:persist-native}")) != list(persist_rows.values()):
         raise ValueError("Persistence extension differs from assigned-root pass rates")
     main_table = tex[:tex.index(r"\label{tab:frozenoverview}")].rsplit(r"\toprule", 1)[1]
