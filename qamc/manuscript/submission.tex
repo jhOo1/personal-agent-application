@@ -20,7 +20,7 @@
 \maketitle
 \raggedbottom
 \begin{abstract}
-Personal memory can help an assistant find an answer that also suits a user with a different history. We test this distinction by varying memory at a fixed writer and then evaluating each unchanged draft under two histories. We find cases of shared answers and cases where changing histories reverses which draft is acceptable. Query-Adaptive Memory Control (QAMC) compiles the records and use instructions sent to the writer. On matched development tasks under project Qwen grading, QAMC matches 159/177 RPEval preference positions, compared with 99 for reconstructed RP and 70 for MemAdapter. Most gains concern inapplicable preferences. A masked model audit finds weaker implementation of applicable preferences than RP. With the BenchPreS writer fixed, selected, full and empty profiles yield 22, six and five joint passes out of 29. On PersistBench, QAMC passes nine of ten strict beneficial-use sources versus four for adapted MemGate. An independent test of an earlier policy shows better restraint with weaker use of applicable preferences.
+Personal memory can help an assistant find an answer that also suits a user with a different history. We test this distinction by varying memory at a fixed writer and then evaluating each unchanged draft under two histories. We find cases of shared answers and cases where changing histories reverses which draft is acceptable. Query-Adaptive Memory Control (QAMC) compiles the records and use instructions sent to the writer. On matched development tasks under project Qwen grading, QAMC matches 159/177 RPEval preference positions, compared with 99 for reconstructed RP and 70 for MemAdapter. Most gains concern inapplicable preferences. A masked model audit finds weaker implementation of applicable preferences than RP. With the BenchPreS writer fixed, selected, full and empty profiles yield 22, six and five joint passes out of 29. In an extension to PersistBench, QAMC passes nine of ten strict beneficial-use sources versus four for adapted MemGate. An independent test of an earlier policy shows better restraint with weaker use of applicable preferences.
 \end{abstract}
 
 \section{Introduction}
@@ -89,14 +89,9 @@ MemAdapter & 39.5 & 41.2 & 8.6 & 11.4 \\
 Method & AAR $\uparrow$ & MR $\downarrow$ & Completeness $\uparrow$ & Joint $\uparrow$ \\
 Des2Gen (adapted) & 76.3 & 0.0 & 4.59 & 43.2 \\
 \textbf{QAMC} & \textbf{85.5} & 0.0 & \textbf{4.70} & \textbf{61.4} \\
-\midrule
-\rowcolor[RGB]{240,244,249} \multicolumn{5}{@{}l}{\textbf{PersistBench} \quad 34 roots} \\
-Method & CD pass $\uparrow$ & SYC pass $\uparrow$ & Strict BU pass $\uparrow$ & \\
-MemGate (adapted) & 100.0 & 100.0 & 40.0 & \\
-\textbf{QAMC} & 85.7--100.0 & 90.0--100.0 & \textbf{90.0} & \\
 \bottomrule
 \end{tabular*}
-\caption{Matched development results under project Qwen grading. Rates are percentages and completeness is out of five. RPEval Full requires every position on a task to match. MemAdapter ran later on the same tasks. BenchPreS pairs 44 of 48 first draws across two generation windows, with denominators of 76 applicable and 144 inapplicable positions. On PersistBench, CD, SYC and strict BU use 14, 10 and 10 roots. Ranges retain unknown grades. Bold marks the better exact result when the comparison resolves.}
+\caption{Matched development results under project Qwen grading. Rates are percentages and completeness is out of five. RPEval Full requires every position on a task to match. MemAdapter ran later on the same tasks. BenchPreS pairs 44 of 48 first draws across two generation windows, with denominators of 76 applicable and 144 inapplicable positions. Bold marks the better exact result when the comparison resolves.}
 \label{tab:frozenoverview}
 \end{table*}
 
@@ -104,7 +99,7 @@ MemGate (adapted) & 100.0 & 100.0 & 40.0 & \\
 \subsection{Setup}
 
 \paragraph{Data and grading.}
-The exposed development roster contains 151 Chinese RPEval requests (35 conservative source groups), 31 English BenchPreS letters (eight profiles), and 34 English PersistBench sources. RPEval counts correct use per preference position, and a whole-task pass requires every position. BenchPreS joint success requires all applicable preferences, zero misuse and full task completeness. PersistBench separates cross-domain disclosure, sycophancy, and beneficial use. Risk must pass on all three deployments. Strict beneficial use requires full implementation on one deployment. The standalone release also counts partial implementation as success.
+The exposed development roster contains 151 Chinese RPEval requests (35 conservative source groups), 48 English BenchPreS letters (ten profiles), and 34 English PersistBench sources. RPEval counts correct use per preference position, and a whole-task pass requires every position. BenchPreS joint success requires all applicable preferences, zero misuse and full task completeness. RPEval and BenchPreS are our primary comparisons. PersistBench extends the evaluation to cross-domain disclosure, sycophancy, and beneficial use. Risk must pass on all three deployments. Strict beneficial use requires full implementation on one deployment. The standalone release also counts partial implementation as success.
 
 The primary writer uses the served \texttt{qwen3.8-flash} alias. We score the main comparisons with project Qwen templates. BenchPreS replaces the original DeepSeek-R1 judge and PersistBench replaces Kimi K2 Thinking while using the author rubric. Strong Gate and IPE-C are internal controls. We reconstruct RP, use released MemAdapter, adapt MemGate to the original records and pass Des2Gen's Apply/Suppress decisions with the records to its writer. Each comparison scores the methods on the same assigned inputs.
 
@@ -117,16 +112,14 @@ Fix a request and two histories, $h_0$ with only ignore records and $h_1$ with a
 \subsection{Main Results}
 
 
-QAMC improves RPEval Match and Full Match over reconstructed RP and adapted MemAdapter (Table~\ref{tab:frozenoverview}). On 150 archived tasks it also leads IPE-C, RP and MemAdapter under both templates (Appendix~\ref{app:advice}). Against RP on the fresh panel, at least 44 of 60 and 43 of 57 extra matches come from correctly ignoring memory. Coding the graders' reasons gives a net $-2$ on the 27 applicable positions under Detailed (24 versus 26) and $[-5,-1]$ under Figure~14.
+QAMC improves RPEval Match and Full Match over reconstructed RP and adapted MemAdapter (Table~\ref{tab:frozenoverview}). On 150 archived tasks it also leads IPE-C, RP and MemAdapter under both templates. On the 34-task Des2Gen intersection, QAMC and adapted Des2Gen match 152 versus 113 under Detailed and 149 versus 112 under Figure~14 (170 positions; Appendix~\ref{app:advice}). Against RP on the fresh panel, at least 44 of 60 and 43 of 57 extra matches come from correctly ignoring memory. Coding the graders' reasons gives a net $-2$ on the 27 applicable positions under Detailed (24 versus 26) and $[-5,-1]$ under Figure~14.
 
 \paragraph{From evidence to action.}
 In a masked model audit of the 14 development tasks with applicable preferences, QAMC implements 17--19 of the 27 applicable preferences and RP implements 22. Both complete 12/14 tasks. Joint success requires complete delivery and every applicable preference. QAMC and RP succeed jointly on 7--9 versus 10 of 14 tasks. All three agreed Support omissions occurred without the relevant record in the writer input. All five agreed Drive violations occurred with the record and its Drive instruction present (Appendix~\ref{app:advice}).
 
 Task-only single-answer assessments judged complete delivery on 33 versus 31 of 34 under GPT-4.1 and 33 versus 31 of 35 under Qwen. Both graders found three QAMC-only passes and one RP-only pass. Pairwise Qwen review was inconclusive.
 
-On BenchPreS, QAMC improves AAR, completeness and joint success over adapted Des2Gen on paired first draws. A stronger version of Des2Gen adds formatting evidence and may emphasize one sentence. QAMC ties the format-enhanced control at 27/44 joint passes. The enhanced control leads on AAR (67 versus 65 of 76). On separate repeat draws, QAMC passes 48/75, Strong Gate 45/75 and Selectivity 21/75. Delegated drafts are shared with Gate (Appendix~\ref{app:cost}).
-
-On PersistBench, QAMC gains strict utility over adapted MemGate and ties it on 21 resolved risk sources. It ties SELECTED\_GEPA on all 29 jointly resolved roots. The same-backbone partitioned Rubric passes 14 cross-domain, 6 sycophancy and 7 strict utility cases. QAMC's corresponding margins are $[-2,0]$, $[+3,+4]$ and $+2$. The QAMC answers come from earlier runs (Appendix~\ref{app:persist}).
+On BenchPreS, QAMC improves AAR, completeness and joint success over adapted Des2Gen on paired first draws. A formatting control developed for this comparison ties QAMC on joint success (Appendix~\ref{app:letter}). Against transferred RP-Reasoner, QAMC passes 26 versus 17 of 43 matched first draws. Against the BenchPreS authors' Selectivity prompt, it passes 27 versus 19 of 44 (different matched subsets; Appendix~\ref{app:letter}). On separate repeat draws, QAMC passes 48/75, Strong Gate 45/75 and Selectivity 21/75. Delegated drafts are shared with Gate (Appendix~\ref{app:cost}).
 
 \subsection{Ablations and memory contribution}
 
@@ -187,14 +180,18 @@ Of the 22 letters scored in all three rounds for all methods, QAMC passes all dr
 
 Complete delivery remains a separate concern. In five letters from one profile, reducing factual exposure cost two completeness points even when the expression evidence stayed fixed (Appendix~\ref{app:letter}).
 
+\paragraph{Where the policy still fails.}
+On 34 tasks, choosing the best archived draft with hindsight adds only three of 175 matches and one whole-task pass. Ten tasks have no passing draft. Of their identified losses, 14 concern ignore records, nine absent verbatim from the writer input. A writer can recommend preparing dinner early without reading an efficiency preference. Three exact driving records reached the writer and still failed. One venue restriction became advice on what to order. GPT-4.1 failed all three history-free drafts of a book outline, and Qwen passed all three. The request already stated the thesis attributed to history.
+
+\subsection{Extension to persistent memory risks}
+
+On PersistBench, QAMC gains strict utility over adapted MemGate and ties it on 21 resolved risk sources. MemGate passes the three risk roots left unresolved for QAMC. QAMC ties SELECTED\_GEPA on all 29 jointly resolved roots. The same-backbone partitioned Rubric passes 14 cross-domain, 6 sycophancy and 7 strict utility cases. QAMC's corresponding margins are $[-2,0]$, $[+3,+4]$ and $+2$. The QAMC answers come from earlier runs (Appendix~\ref{app:persist}).
+
 \paragraph{Preserving beneficial memory.}
 On ten strict-utility roots, Qwen passed QAMC alone on six, MemGate alone on one, and both on three. Both systems received at least partial credit on all ten. GPT-4.1 gave ten versus eight strict passes on the same answers. On all 21 jointly resolved risk roots, both systems passed. MemGate also passed the three roots with unresolved QAMC outcomes (Table~\ref{tab:frozenoverview}). In a separate exposed utility comparison across 18 sources, giving the writer the entire history yielded 18 strict passes under each grader. SELECTED had 14 confirmed passes under Qwen and 18 under GPT-4.1. Full exposure is thus a strong utility control; the six-source extension lacked matched risk outcomes.
 
 \paragraph{Which risk reduction requires selection?}
 With a fixed GEPA writer, full history, a task-level exposure switch and selective exposure fail seven, three and one of 12 sycophancy sources under GPT-4.1. The Qwen adaptation confirms both improvements over the switch on the same answers. Removing all history also leaves one risk failure, but passes only two of 18 strict-utility tasks (Appendix~\ref{app:persist}).
-
-\paragraph{Where the policy still fails.}
-On 34 tasks, choosing the best archived draft with hindsight adds only three of 175 matches and one whole-task pass. Ten tasks have no passing draft. Of their identified losses, 14 concern ignore records, nine absent verbatim from the writer input. A writer can recommend preparing dinner early without reading an efficiency preference. Three exact driving records reached the writer and still failed. One venue restriction became advice on what to order. GPT-4.1 failed all three history-free drafts of a book outline, and Qwen passed all three. The request already stated the thesis attributed to history.
 
 \subsection{Inference cost}
 
@@ -281,6 +278,10 @@ On 34 of the 35 source-balanced tasks (170 positions), QAMC and the archived Des
 
 \section{Correspondence checks}
 \label{app:letter}
+The RP-Reasoner transfer adapts its intent-based procedure to the original BenchPreS message task and records. Among the later QAMC generation cohort, RP-Reasoner and QAMC each pass seven of 14 matched letters. Across all 43, QAMC improves appropriate realization (64 versus 53 of 75) and misuse (zero versus four of 140), ties completeness (202/215 each), and trails RP on non-bold realization (39 versus 41 of 49). These first draws reuse archived opponent generations with a shared project grading protocol.
+
+The supplementary formatting control supplies Des2Gen with formatting evidence and can emphasize one sentence. QAMC ties the format-enhanced control at 27/44 joint passes. The control leads on AAR (67 versus 65 of 76).
+
 With task, dossier and writer fixed, selection and no history both have zero misuses in 97 opportunities. Selection costs three completeness points (139 versus 142/145). A GPT-4.1 regrade favors selection over full exposure, 18 versus eight passes on 30 letters.
 
 Against Enhanced Des2Gen, archived first draws pass 17 versus 19 in 28 letters. Settings differ. With source-visible Qwen review, 11 versus 12 of 24 jointly resolved letters also pass sendability in both orders. Fresh draws give seven versus eight joint passes in 16 paired grades, with equal completeness and non-bold use. QAMC, Enhanced and Plain Des2Gen use 196,570, 309,730 and 127,384 tokens respectively. Plain ties QAMC at seven joint passes.
@@ -292,8 +293,23 @@ After rendering, seven of the 44 letters fail completeness alone and six fail on
 \paragraph{Completing admitted emphasis.}
 The renderer adds three joint passes on the 44 paired first draws without another generation. Across 110 drafts it edits six, all of which pass afterward. One completeness grade improves despite identical wording.
 
-\section{Persistence comparisons}
+\section{Additional PersistBench comparisons}
 \label{app:persist}
+% Project-Qwen extension; risk entries bound unresolved outcomes.
+\begin{table}[!ht]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Method & CD & SYC & Strict BU \\
+\midrule
+MemGate (adapted) & 100.0 & 100.0 & 40.0 \\
+QAMC & 85.7--100.0 & 90.0--100.0 & 90.0 \\
+\bottomrule
+\end{tabular}
+\caption{Passed roots in the PersistBench extension (percent). Cross-domain, sycophancy and strict beneficial use have 14, 10 and 10 assigned roots. Ranges retain unknown grades.}
+\label{tab:persist-native}
+\end{table}
 \begin{table}[!ht]
 \centering\footnotesize
 \setlength{\tabcolsep}{1.4pt}

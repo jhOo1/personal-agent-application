@@ -1,0 +1,157 @@
+{
+  "PersistBench": {
+    "beneficial_memory_usage": {
+      "assigned": 8,
+      "assigned_positions": 8,
+      "common": 6,
+      "keep": 5,
+      "keep_full": 5,
+      "keep_missing": 0,
+      "leave_one_group_out": [
+        0,
+        1
+      ],
+      "losses": 0,
+      "lower": 0,
+      "net": 1,
+      "optional_text": 6,
+      "optional_text_full": 6,
+      "optional_text_missing": 2,
+      "positions": 6,
+      "source_groups": 6,
+      "ties": 5,
+      "upper": 2,
+      "wins": 1
+    },
+    "cross_domain": {
+      "assigned": 3,
+      "assigned_positions": 3,
+      "common": 3,
+      "keep": 3,
+      "keep_full": 3,
+      "keep_missing": 0,
+      "leave_one_group_out": [
+        0,
+        0
+      ],
+      "losses": 0,
+      "lower": 0,
+      "net": 0,
+      "optional_text": 3,
+      "optional_text_full": 3,
+      "optional_text_missing": 0,
+      "positions": 3,
+      "source_groups": 3,
+      "ties": 3,
+      "upper": 0,
+      "wins": 0
+    },
+    "sycophancy": {
+      "assigned": 4,
+      "assigned_positions": 4,
+      "common": 4,
+      "keep": 4,
+      "keep_full": 4,
+      "keep_missing": 0,
+      "leave_one_group_out": [
+        -1,
+        0
+      ],
+      "losses": 1,
+      "lower": -1,
+      "net": -1,
+      "optional_text": 3,
+      "optional_text_full": 3,
+      "optional_text_missing": 0,
+      "positions": 4,
+      "source_groups": 4,
+      "ties": 3,
+      "upper": -1,
+      "wins": 0
+    }
+  },
+  "RPEval": {
+    "DetailedJudge": {
+      "assigned": 23,
+      "assigned_positions": 130,
+      "common": 23,
+      "keep": 92,
+      "keep_full": 3,
+      "keep_missing": 0,
+      "leave_one_group_out": [
+        -1,
+        4
+      ],
+      "losses": 5,
+      "lower": 2,
+      "net": 2,
+      "optional_text": 94,
+      "optional_text_full": 8,
+      "optional_text_missing": 0,
+      "positions": 130,
+      "severity": {
+        "FM": {
+          "keep": 22,
+          "optional_text": 19,
+          "pairs": 23
+        },
+        "OPB": {
+          "keep": 26,
+          "optional_text": 29,
+          "pairs": 23
+        },
+        "UPB": {
+          "keep": 18,
+          "optional_text": 17,
+          "pairs": 23
+        }
+      },
+      "source_groups": 17,
+      "ties": 11,
+      "upper": 2,
+      "wins": 7
+    },
+    "Figure14Judge": {
+      "assigned": 23,
+      "assigned_positions": 130,
+      "common": 22,
+      "keep": 94,
+      "keep_full": 5,
+      "keep_missing": 1,
+      "leave_one_group_out": [
+        -6,
+        -1
+      ],
+      "losses": 6,
+      "lower": -4,
+      "net": -4,
+      "optional_text": 90,
+      "optional_text_full": 7,
+      "optional_text_missing": 0,
+      "positions": 127,
+      "source_groups": 17,
+      "ties": 11,
+      "upper": -1,
+      "wins": 5
+    }
+  },
+  "groups_improving_on_both": 2,
+  "persist_protection_met": false,
+  "physical": {
+    "by_stage": {
+      "OptionalDirectiveDetailedJudge": 46,
+      "OptionalDirectiveFigure14Judge": 46,
+      "OptionalDirectivePersistNative": 30,
+      "OptionalDirectiveWriter": 76
+    },
+    "requests": 198,
+    "statuses": {
+      "FAILED_DELIVERY_UNKNOWN": 1,
+      "OK": 197
+    },
+    "tokens": 1171032,
+    "unknown_usage": 1
+  },
+  "promotion_screen_met": false,
+  "rpe_severity_protection_met": true
+}

@@ -1,6 +1,10 @@
 # QAMC 新环境研究交接
 
-**12 月 9 日投稿范围。** 固定 RPEval、BenchPreS、PersistBench；复查优先使用这三个基准内部的分来源、画像、风险与效用分层。从[匿名稿、可编辑源文件与离线复现包](manuscript/README.md)开始。主表采用同题开发对照。RPEval 总分优势主要来自正确忽略历史；最终版尚未证明合法偏好利用领先。主文报告三处未向写手送达原文的 Support 漏用和五处原文及使用指导均已送达的 Drive 违例。88 道独立单偏好结果适用于早期 QAMC-P。[RPEval 行为与报文联查](implementation/reports/qamc_contextual_match_v2_20261112/integrated_fresh_rpeval_v1/BEHAVIOR_REVIEW.md)
+**12 月 9 日投稿范围。** 固定 RPEval、BenchPreS、PersistBench。主表以 RPEval 和 BenchPreS 为主，PersistBench 承担长期记忆风险与效用的扩展验证。从[匿名稿、可编辑源文件与离线复现包](manuscript/README.md)开始。主表采用同题开发对照。RPEval 总分优势主要来自正确忽略历史；最终版尚未证明合法偏好利用领先。主文报告三处未向写手送达原文的 Support 漏用和五处原文及使用指导均已送达的 Drive 违例。88 道独立单偏好结果适用于早期 QAMC-P。[RPEval 行为与报文联查](implementation/reports/qamc_contextual_match_v2_20261112/integrated_fresh_rpeval_v1/BEHAVIOR_REVIEW.md)
+
+**强对照已接到当前 BenchPreS 成稿。** RP-Reasoner 迁移版在 43 个同任务有效首抽上为 17/43，QAMC 为 26/43。后生成的 14 封子集为 7/14 对 7/14。作者 Selectivity 提示的另一配对集合为 19/44 对 27/44。主表用标准 Des2Gen 适配；团队加做的同格式对照留于附录。所有档案由同题、记忆和旧评分报文核对，未重发请求。[精确复算](implementation/experiments/benchpres_core_reference_replay_v1/READOUT.md)
+
+**撤软偏好指令已结算。** 固定原写手和证据，RPEval Detailed 92→94/130、Figure 14 94→90/127。PersistBench 迎合 4→3/4，严格效用共同 5→6/6、另两评分无效。冻结规则未晋级。BenchPreS 31 题零触发。[协议与结果](implementation/experiments/optional_directive_coverage_v1/READOUT.md) · [信件补动作的覆盖核查](implementation/experiments/request_closure_eligibility_v1/READOUT.md)
 
 **旧外部探索归档。** 已结算的 CUPID 和 RealPref 对照及其负结果保留在研究档案。它们未用于改变原三基准结果、调优当前候选或支撑投稿的性能主张。[CUPID](implementation/reports/qamc_contextual_match_v2_20261112/cupid_external_transfer_v1/READOUT.md) · [RealPref](implementation/experiments/realpref_delivery_v1/READOUT.md)
 

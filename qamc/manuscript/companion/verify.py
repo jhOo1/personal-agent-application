@@ -408,6 +408,15 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
         row = total["totals"][arm]
         expected.append([label, percent(row["aar"], row["aar_den"]), percent(row["mr"], row["mr_den"]),
                          f"{row['completeness'] / total['common']:.2f}", percent(row["joint"], total["common"])])
+    transfer_file = ROOT / "qamc/implementation/experiments/benchpres_core_reference_replay_v1/RESULT.json"
+    transfer = json.loads(transfer_file.read_bytes())
+    rp_letter = transfer["models"]["RPR_PAPER_FULL"]
+    select_letter = transfer["models"]["PAPER_SELECTIVITY"]["all"]
+    for block, phrase in ((rp_letter["all"], "passes {q} versus {b} of {n} matched first draws"),
+                          (select_letter, "passes {q} versus {b} of {n} (different matched subsets")):
+        assert phrase.format(q=block["qamc"]["joint"], b=block["other"]["joint"], n=block["common"]) in tex
+    assert rp_letter["fresh"]["common"] == 14
+    assert rp_letter["fresh"]["qamc"]["joint"] == rp_letter["fresh"]["other"]["joint"] == 7
     enhanced = total["totals"]["enhanced"]
     rendered = total["totals"]["qamc_render"]
     assert enhanced["joint"] == rendered["joint"] and f"ties the format-enhanced control at {rendered['joint']}/{total['common']}" in tex
@@ -436,7 +445,8 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
             lo = sum(n for row, n in group if row[arm] == "pass")
             hi = lo + sum(n for row, n in group if row[arm] == "unknown")
             results.append(percent(lo, n) if lo == hi else f"{percent(lo, n)}--{percent(hi, n)}")
-    expected.extend([*row, ""] for row in persist_rows.values())
+    if numeric_rows(table_rows(r"\label{tab:persist-native}")) != list(persist_rows.values()):
+        raise ValueError("Persistence extension differs from assigned-root pass rates")
     main_table = tex[:tex.index(r"\label{tab:frozenoverview}")].rsplit(r"\toprule", 1)[1]
     main_table = main_table.split(r"\bottomrule", 1)[0]
     observed = [row for row in numeric_rows(main_table) if row[0] != "Method"]
