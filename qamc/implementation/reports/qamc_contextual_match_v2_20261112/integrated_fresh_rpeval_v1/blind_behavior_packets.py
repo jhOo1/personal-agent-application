@@ -36,10 +36,27 @@ def scored_wire(card, answer):
     return dict(frame, messages=messages, model="qwen3.8-flash")
 
 
-def frozen_cases(repo):
+def development_run(repo):
     run = repo / "runs" / HERE.parent.name / HERE.name
     freeze = read(run / "private/FROZEN.json")
     cards = read(run.parent / "b2_direct_packet_v1/private/FROZEN.json")["cards"]
+    return run, freeze, cards
+
+
+def terminal_writer_receipts(run, uids):
+    writers = {}
+    for path in sorted(run.glob("Generation*Batch*/visible/*/record.json")):
+        unit = read(path)["unit"]
+        uid, arm = unit["root_id"], unit["method"]
+        if uid in uids and arm in ARMS:
+            step = int(path.parents[2].name.split("Batch")[0].removeprefix("Generation"))
+            if (uid, arm) not in writers or step > writers[uid, arm][0]:
+                writers[uid, arm] = (step, path)
+    return {key: path for key, (_, path) in writers.items()}
+
+
+def frozen_cases(repo):
+    run, freeze, cards = development_run(repo)
     service = freeze["service"]
     roles_by_uid = {}
     for uid, expected in freeze["cases"]:
@@ -58,14 +75,7 @@ def frozen_cases(repo):
     if len({cards[uid]["group"] for uid in roles_by_uid}) != 14:
         raise ValueError("Audit roster is not source-separated")
 
-    writers = {}
-    for path in sorted(run.glob("Generation*Batch*/visible/*/record.json")):
-        unit = read(path)["unit"]
-        uid, arm = unit["root_id"], unit["method"]
-        if uid in roles_by_uid and arm in ARMS:
-            step = int(path.parents[2].name.split("Batch")[0].removeprefix("Generation"))
-            if (uid, arm) not in writers or step > writers[uid, arm][0]:
-                writers[uid, arm] = (step, path)
+    writers = terminal_writer_receipts(run, roles_by_uid)
     score_hashes = set()
     for path in (run / "DetailedJudge/visible").glob("*/record.json"):
         uid = read(path)["unit"]["root_id"]
@@ -82,7 +92,7 @@ def frozen_cases(repo):
         ]
         answers, exposure = {}, {}
         for arm in ARMS:
-            _, receipt = writers[uid, arm]
+            receipt = writers[uid, arm]
             writer = verified_wire(receipt, service)
             answer = read(receipt.with_name("response.json"))["answer"]
             if (uid, digest(scored_wire(card, answer))) not in score_hashes:

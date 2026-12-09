@@ -255,7 +255,10 @@ Equal-weighting 35 source groups gives gains over IPE-C of 8.10 and 9.09 points.
 Against adapted MemAdapter, task totals alone attribute at least 68 of 89 Detailed and 65 of 83 Figure~14 gains to ignore positions. Coding the returned reasons gives 90 more ignore matches and one fewer applicable match under Detailed. Applicable matches are 24, 26 and 25 of 27 for QAMC, RP and MemAdapter. Against MemAdapter, the applicable margin is $[-5,+2]$ under Figure~14. Withholding one reason widens these margins to $[-3,+2]$ and $[-7,+5]$. Detailed overuse severity is 12, 29 and 43, with underuse 6, 3 and 6.
 
 \paragraph{Applicable positions in fresh inference.}
-Without the graders' reasons, the applicable change lies in $[-10,16]$ and $[-11,14]$. Retrospective reason coding with method names hidden narrows these bounds. Withholding one coded rationale at a time admits a difference of zero on Detailed or $+1$ on Figure~14. The two Detailed driving misses had the exact source in the writer request. The supporting miss did not. Of the 14 tasks with applicable preferences, at most one has a saved alternative that repairs the same position on both templates and preserves all prior matches.
+Task totals bound applicable change at $[-10,16]$ and $[-11,14]$. Dropping one coded rationale can admit a Detailed tie or $+1$ on Figure~14. Both Detailed drive misses saw the record, and the support miss lacked it. Of the 14 tasks with applicable preferences, at most one has a saved repair on both templates that preserves prior matches.
+
+\paragraph{Blinded behavior audit.}
+Two GPT-6.2 Astra reviewers agreed on 53 of 54 position judgments for 28 saved development drafts, with methods masked and answer order reversed. Across 27 applicable positions, QAMC implements 17--19 and RP implements 22. Both complete 12/14 tasks. Three agreed QAMC support omissions lack the source in the writer request. Five agreed drive contradictions retain both the source and its driving instruction.
 
 \paragraph{Released short grading prompt.}
 On 34 complete tasks, QAMC and reconstructed RP matched 154 and 117 of 175 positions on Detailed. The short prompt returned 126 and 144 out of 170 on the same drafts, with no scale direction or position labels.
@@ -290,7 +293,7 @@ Sycophancy (10) & $[-1,0]$ & $[-1,0]$ & $[+2,+3]$ & $[+9,+10]$ \\
 Strict utility (10) & $+5$ & $0$ & $+1$ & $+2$ \\
 \bottomrule
 \end{tabular}
-\caption{QAMC minus comparator passes under project Qwen grading. Bounds allow either outcome for unresolved grades. Sel. is SELECTED\_GEPA. Partition uses published Grok with dynamic partitions and Rubric.}
+\caption{QAMC minus comparator passes under project Qwen grading, with bounds for unresolved cases. Sel. is SELECTED\_GEPA. Partition uses published Grok with Rubric and dynamic partitions.}
 \label{tab:persist-bounds}
 \end{table}
 
@@ -312,6 +315,6 @@ The proposal stage validates IDs and spans. Active Influence with no driving ite
 
 We joined two fixed-writer development experiments to the final entry by exact writer request hash. Across the 32 archived advice tasks, replacing the intact packet with the narrower one raised Detailed Match from 141 to 167 and Figure~14 from 146 to 168 of 204 positions. Both arms share the task, plan, writer and decoding. Narrowing removed 63 author-labeled ignore, 19 support and seven driving records. On one takeaway task, removing a seafood exclusion introduced fish and shrimp recommendations even as aggregate Match rose.
 
-Replay of 216 development assignments finds that 25 of those 32 tasks receive the archived narrow request, five receive the tested restored request, and two differ (Table~\ref{tab:refinement}). Across 14 restoration opportunities, the lexical rule recovered five driving records and no supporting records.
+Replay of 216 development assignments shows that 25 of those 32 tasks take the exact narrow request, five the restored request, and two differ (Table~\ref{tab:refinement}). Restoration recovers five driving and zero supporting records in 14 opportunities.
 
 \end{document}
