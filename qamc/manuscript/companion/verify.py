@@ -481,6 +481,13 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     rows = [[cell.strip() for cell in row.split("&")] for row in split.split(r"\\") if "&" in row]
     if rows != expected:
         raise ValueError("Appendix table differs from the source-separated evidence")
+    final = json.loads((REPORTS / "integrated_candidate_v1/FINAL_EXPOSURE_RESULTS.json").read_bytes())
+    total = sum(final["tasks"].values())
+    keep = sum(count for outcome, count in final["tasks"].items() if outcome.startswith("pass/"))
+    empty = sum(count for outcome, count in final["tasks"].items() if outcome.endswith("/pass"))
+    cross = tex.split(r"\paragraph{When can users share an answer?}", 1)[1].split("\n\n", 1)[0]
+    assert f"{total} development tasks in {final['source_groups']} groups" in cross
+    assert f"{keep}/{total} tasks versus {empty}/{total} for EMPTY" in cross
     short = json.loads((REPORTS / "source_balanced_release_crossover_v1/RESULTS.json").read_bytes())
     paragraph = tex.split(r"\paragraph{Released short grading prompt.}", 1)[1].split("\n\n", 1)[0]
     match, rating = short["totals"]["match"], short["totals"]["Judge"]

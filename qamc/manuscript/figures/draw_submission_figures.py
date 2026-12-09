@@ -136,7 +136,7 @@ def motivation():
     f.label(15, 232, "Offline test · answer text stays fixed", 15, TEAL, True)
     for x, title in ((233, "Ignore history"), (402, "Applicable history")):
         f.label(x, 249, title, 15, MUTED, True, "middle")
-    for row, name in enumerate(("Ignore draft", "Applicable draft")):
+    for row, name in enumerate(("Draft A", "Draft B")):
         y = 255 + row * 24
         f.label(15, y + 16, name, 15, INK)
         for column, x in enumerate((180, 349)):
