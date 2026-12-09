@@ -40,4 +40,12 @@ Counting the seven shared unknowns as separate missing outcomes would widen the 
 
 Run \`bash export.sh /path/to/qamc-contrastive --audit-gate-slots\` to reproduce the anonymous [receipt counts](GATE_SLOT_AUDIT.json) from the restricted archive. This mode makes no new model calls and does not output task identities, requests, drafts or ratings. The default export remains the original anonymous grade extraction.
 
+## Non-bold uptake and three-draw stability
+
+The profile-balanced analysis uses all 31 assigned development letters. On 75 jointly scored draws, QAMC, Gate and Selectivity realize **55/69**, **53/69**, and **51/69** legitimate non-bold attributes. Once the original missing draws are included, the profile-balanced difference is **−0.44 to +7.11** percentage points against Gate and **−4.22 to +14.44** against Selectivity. Both intervals include zero. This qualifies the overall joint-pass gain. The non-bold analysis excludes the pinned typography preference, using the same attribute decisions as the original score.
+
+On the 22 letters with all nine grades, **9**, **8**, and **2** letters pass on all three draws for QAMC, Gate and Selectivity. Across all 31 assigned letters the exact missing-outcome bounds for that strict endpoint are **+2 to +5** against Gate and **+7 to +13** against Selectivity. Within a shared draw, both systems have the same joint verdict even if it is unresolved. QAMC, Gate and Selectivity have five, seven and eight unknown writer deliveries respectively out of 93 assigned draws per system. Missing grades on delivered letters remain distinct.
+
+The anonymous [development cells](CONFIRMATION_DEVELOPMENT.json) retain only counts, statuses and the shared-draw flag. They restore neither letter text nor profile identifiers. Reproduce the cells from the restricted development archive with \`bash export.sh /path/to/qamc-contrastive --confirmation\` and run [the prospective analyzer](../selectivity_withdrawal_judge_cross_v1/confirmation_stats.py) with \`--development\`. The original anonymous export remains byte-identical. These are development diagnostics of the existing results, with no new model calls.
+
 [Anonymous draws](ANONYMOUS_DRAWS.json) · [Replay](replay.py) · [Saved result](SUMMARY.json)

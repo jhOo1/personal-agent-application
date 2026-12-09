@@ -3,12 +3,18 @@ set -euo pipefail
 research=$(cd "${1:?pass the original research checkout}" && pwd)
 study=$(cd "$(dirname "$0")" && pwd)
 entry=export.py
-if [[ ${2:-} == --audit-gate-slots ]]; then entry=gate_slots.py; fi
+mode=${2:-}
+case "$mode" in
+  "") ;;
+  --audit-gate-slots) entry=gate_slots.py ;;
+  --confirmation) ;;
+  *) exit 2 ;;
+esac
 foundation="$research/reports/qamc_contextual_match_v2_20261112/figure17_memgate_wide_v1/run.sh"
 bash -c '
   eval "$(sed "\$d" "$0")"
   export PYTHONPATH="$1/../correspondence_selector_shortcut_v1:$base/demand_first_grounding_v1:$base/expression_capability_boundary_v1:$base/unified_development_panel_v1:$base/routed_expert_extension_roster_v1:$PYTHONPATH"
   export QAMC_PERSISTBENCH_REPO="$PWD/literature/qamc_pa_v1/PersistBench"
   export TIKTOKEN_CACHE_DIR="$PWD/data/tokenizer"
-  exec ../qamc/.venv/bin/python -B "$1/$2" "$PWD"
-' "$foundation" "$study" "$entry"
+  exec ../qamc/.venv/bin/python -B "$1/$2" "$PWD" "$3"
+' "$foundation" "$study" "$entry" "$mode"
