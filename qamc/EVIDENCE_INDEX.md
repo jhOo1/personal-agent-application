@@ -4,6 +4,8 @@
 
 | 主题 | 公开入口 | 原路径与恢复材料 |
 |---|---|---|
+| 12 月 9 日匿名稿和 RPEval 角色核验 | [投稿源码与复现包](manuscript/README.md)、[模型复核汇总](implementation/reports/qamc_contextual_match_v2_20261112/integrated_fresh_rpeval_v1/BEHAVIOR_REVIEW.md)、[作用域试验](implementation/experiments/scoped_option_enforcement_v1/READOUT.md) | 匿名稿为公开归档 `ab6e41e5`。35 题原始冻结与服务回执在原仓库 `runs/qamc_contextual_match_v2_20261112/integrated_fresh_rpeval_v1/`。行为审查分配、原文、作答和回执在执行机的受限研究储存中。新试验在公开归档 `0a057b92` 只含代码和聚合。 |
+| CUPID 独立外部对照 | [原协议与结算](implementation/reports/qamc_contextual_match_v2_20261112/cupid_external_transfer_v1/READOUT.md)、[单副本容量离线核验](implementation/reports/qamc_contextual_match_v2_20261112/cupid_external_transfer_v1/capacity_development/README.md) | 独立外部对照冻结版本为公开归档 `13757288`。原始计划、源数据、模型回执与服务配置仅在受限研究储存，迁移包对这一批的覆盖为 UNKNOWN。容量核验另外使用原仓库两批旧开发输入。 |
 | B5 | [选择器](implementation/src/qamc/coverage_selector.py)、[提示](implementation/prompts/coverage_selector.md) | `reports/qamc_coverage_revision/{RESULTS.md,PAIRED_ANALYSIS.md,SCORER_AUDIT.md,FROZEN_CONFIG.json,MANIFEST_48.jsonl}`；逐题数据仅私有。 |
 | C5 与论文方法差距 | [历史时间线](RESULTS_TIMELINE.md)、[强对照索引](STRONG_METHODS.md) | `reports/qamc_contextual_match_v2_20261112/paper_baseline_validation_156_v1/` 中各阶段评审与失败归因；具体 254 题同分母的原始汇总文件定位 UNKNOWN。 |
 | IPE-C | [端点报告](reports/IPE-C-READOUT.md)、[复现入口](implementation/reports/qamc_contextual_match_v2_20261112/ipe_c_two_endpoint_completion_v1/complete_endpoints.py) | `reports/qamc_contextual_match_v2_20261112/ipe_c_two_endpoint_completion_v1/{FROZEN.json,RESULTS.json,RPEvalJudge_MANIFEST.json}`。旧端点及精确哈希在结果内。估计器模板与融合依赖见原仓库 `proposals/qamc_rpreasoner_paper/{appendix_prompts_v1.json,engine.py}`；公开代码快照未导出该目录。 |

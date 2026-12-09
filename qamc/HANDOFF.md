@@ -1,5 +1,9 @@
 # QAMC 新环境研究交接
 
+**12 月 9 日投稿状态。** 从[匿名稿、可编辑源文件与离线复现包](manuscript/README.md)开始。主表采用同题开发对照。RPEval 总分优势主要来自正确忽略历史，当前最终版尚未证明合法偏好利用领先。主文第 4 页报告三处未向写手送达原文的 Support 漏用和五处原文及使用指导均已送达的 Drive 违例。88 道独立单偏好结果只适用于早期 QAMC-P。冻结最终版的 CUPID 外部比较缺失较多，未通过预先判据。[RPEval 行为与报文联查](implementation/reports/qamc_contextual_match_v2_20261112/integrated_fresh_rpeval_v1/BEHAVIOR_REVIEW.md) · [CUPID 外部比较](implementation/reports/qamc_contextual_match_v2_20261112/cupid_external_transfer_v1/READOUT.md)
+
+**12 月 9 日算法决策。** 保留论文所用冻结算法。闭合整组选项作用域的试验只改变一份答案，原生分未通过门槛。双读器一致的 Support 恢复诊断也没有足够证据支持部署。使用已存聚合核验，旧模型请求和正式封存都无需打开。[同候选作用域试验及 Support 诊断](implementation/experiments/scoped_option_enforcement_v1/READOUT.md)
+
 **12 月 7 日开发版本定稿。** 后续同题对照统一从[冻结配置、三基准成绩与复验入口](implementation/reports/qamc_contextual_match_v2_20261112/performance_freeze_v1/READOUT.md)开始。简明重写和四词事实检查保留在实验分支。88 道独立单偏好成绩属于早期 QAMC-P。
 
 从[当前论文方法、性能锚点与复现版本](manuscript/UNIFIED_METHOD_FRAMING.md)开始。下文保留各阶段交接记录，其中对“当前方法”的描述应结合所属阶段阅读。
