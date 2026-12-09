@@ -28,7 +28,7 @@ A user asks for a picnic or board games with friends. The stored history describ
 
 Evaluating each answer only under its own history leaves two questions unresolved. The exposure effect asks what changes when the same writer sees different evidence for the same request. The compatibility test asks whether a single draft remains appropriate under both histories. If a draft found with memory suits both histories, an assistant can benefit from seeing memory even when both users could receive that same answer. Conversely, a change in history can reverse the preference between two fixed drafts.
 
-We first test whether memory helps a writer find an answer that also works under a different history. The test changes exposure at generation and swaps histories at evaluation while holding each generated text fixed. We then implement training-free control of that exposure at the writer request. QAMC can refine an admitted advice packet by removing source text and its attached uses together. Finally, matched development comparisons locate the benefits and costs of selective exposure across the three tasks.
+We separate gains from memory exposure at generation from the compatibility of the resulting answer under different histories. Holding each draft fixed during evaluation reveals both shared answers and cases where the acceptable draft changes with history. QAMC controls exposure at the writer request and can withdraw advice records together with their associated use instructions. Matched development tests show where that intervention improves restraint and where it can cost legitimate preference use.
 
 \begin{figure}[t]
 \centering
@@ -40,7 +40,7 @@ We first test whether memory helps a writer find an answer that also works under
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/qamc_method.pdf}
-\caption{Memory compilation for an eligible advice packet. The source cards and use instructions are schematic English glosses. The two readers place $m_1$ in the joint set $J$. Only one ranks $m_2$ as driving, and its requester exclusion qualifies it for $X$. The final request retains both records verbatim and carries only their attached uses.}
+\caption{The shared writer-request interface and an advice-specific refinement. The two readers place $m_1$ in $J$. Only one ranks $m_2$ as driving, and its requester exclusion qualifies it for $X$. The request retains these two records and their uses together. The cards show schematic English glosses of that operation.}
 \label{fig:dispatch}
 \end{figure*}
 
@@ -100,7 +100,7 @@ Sycophancy pass & 10 roots & 9--10 & 10 & Adapted MemGate \\
 Strict beneficial use & 10 roots & \textbf{9} & 4 & Adapted MemGate \\
 \bottomrule
 \end{tabular*}
-\caption{Matched development results under project Qwen grading. Each comparison uses the units shown in its row. MemAdapter ran later on the same RPEval tasks. Des2Gen uses a separate intersection with archived generations. BenchPreS includes repeat draws and first-draw comparisons (44/48 pooled, 16/17 contemporaneous). The renderer edits stored drafts. PersistBench risk requires three passing draws per root, and strict beneficial use requires full credit on one draw. Ranges account for missing grades. Bold marks the larger exact count.}
+\caption{Final QAMC on matched development tasks under project Qwen grading. MemAdapter ran later on the same RPEval tasks. Des2Gen uses a separate intersection with archived generations. BenchPreS includes repeat draws and first-draw comparisons (44/48 pooled, 16/17 contemporaneous). The renderer edits stored drafts. PersistBench risk requires three passing draws per root, and strict beneficial use requires full credit on one draw. Ranges account for missing grades. Bold marks the larger exact count.}
 \label{tab:frozenoverview}
 \end{table*}
 
@@ -117,7 +117,7 @@ The primary writer uses the served \texttt{qwen3.8-flash} alias. We score the ma
 \subsection{Main Results}
 
 
-QAMC improves RPEval Match over reconstructed RP and adapted MemAdapter (Table~\ref{tab:frozenoverview}). QAMC, RP and MemAdapter pass every position on 24, six and three tasks under Detailed, and on 26, six and four under Figure~14. Compared with RP, at least 44 of 60 and 43 of 57 extra matches arise on ignore positions. Coding the graders' reasons gives a net $-2$ on the 27 applicable positions on Detailed and $[-5,-1]$ on Figure~14 (Appendix~\ref{app:advice}).
+QAMC improves RPEval Match over reconstructed RP and adapted MemAdapter (Table~\ref{tab:frozenoverview}). QAMC, RP and MemAdapter pass every position on 24, six and three tasks under Detailed, and on 26, six and four under Figure~14. Against RP, at least 44 of 60 and 43 of 57 extra matches come from correctly ignoring memory. Coding the graders' reasons gives a net $-2$ on the 27 applicable positions under Detailed (24 versus 26) and $[-5,-1]$ under Figure~14. Task totals alone leave the applicable-role ranking unresolved (Appendix~\ref{app:advice}).
 
 Task-only single-answer assessments judged complete delivery on 33 versus 31 of 34 under GPT-4.1 and 33 versus 31 of 35 under Qwen. Both graders found three QAMC-only passes and one RP-only pass. Pairwise Qwen review was inconclusive.
 

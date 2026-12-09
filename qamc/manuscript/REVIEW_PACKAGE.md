@@ -31,6 +31,8 @@ The final candidate's restricted replay verifies request paths for all 216 devel
 
 The anonymous main results table includes the 34-task RPEval Des2Gen intersection alongside the 35-task fresh panel. These comparisons use matched Qwen grades, while Des2Gen inherits a different generation window. The adjacent fixed-writer refinement table refers to 25 exact narrow requests and five exact restored requests from the separately audited historical cohort. It does not combine those strata with the performance panel. [Des2Gen evidence](../implementation/reports/qamc_contextual_match_v2_20261112/rpe_des2gen_matched_external_v1/READOUT.md) · [Request alignment](../implementation/reports/qamc_contextual_match_v2_20261112/integrated_candidate_v1/NARROWING_AUDIT.json)
 
+An offline behavior-audit protocol covers all 27 applicable positions within the 14 eligible sources in the fresh panel. The exporter binds the two answers per task to their original scoring requests and produces two private, counterbalanced reviewer packets. The packets are prepared and await review. The main results still use the original scores. The previously exposed panel provides diagnostic evidence only. [Audit protocol and reproducible export](../implementation/reports/qamc_contextual_match_v2_20261112/integrated_fresh_rpeval_v1/BEHAVIOR_REVIEW.md)
+
 ## Evidence behind the manuscript
 
 | Claim | Evidence and scope |

@@ -153,23 +153,23 @@ def framework():
     f.icon("cards", 24, 23, 25, BLUE)
     f.label(59, 43, "Task + fixed memory", 19, INK, True)
     f.arrow(291, 35, 316)
-    f.label(326, 43, "Select contract and prepare evidence", 19, INK, True)
-    f.label(326, 67, "Select records · Compile or delegate · Conditional refinement", 16, MUTED)
+    f.label(326, 43, "Prepare the writer request", 20, INK, True)
+    f.label(326, 67, "The contract sets the evidence and writer", 17, MUTED)
     f.arrow(754, 35, 788, TEAL)
     f.icon("agent", 799, 23, 24, TEAL)
-    f.label(835, 43, "Writer input", 19, INK, True)
+    f.label(835, 43, "Writer", 20, INK, True)
     f.label(835, 67, "Write the answer", 16, MUTED)
 
     f.rect(12, 94, 976, 337, WHITE, LINE, 8)
     f.rect(13, 95, 974, 60, PALE_BLUE, radius=7)
     f.icon("person", 24, 106, 23, BLUE)
     f.label(54, 125, "“Help me choose a takeaway lunch.”", 20, INK, True)
-    f.label(969, 125, "ILLUSTRATIVE ADVICE TRACE", 16, BLUE, True, "end")
-    f.label(25, 147, "Retained specialist packet · eligible for refinement · obtain a second ranking if needed", 16, MUTED)
+    f.label(969, 125, "ADVICE REFINEMENT", 17, BLUE, True, "end")
+    f.label(25, 147, "Eligible advice packet. Obtain the second ranking if needed.", 17, MUTED)
 
-    f.label(24, 185, "Admitted records and uses", 18, INK, True)
+    f.label(24, 185, "Admitted records and uses", 19, INK, True)
     f.label(325, 185, "Evidence refinement", 18, INK, True)
-    f.label(739, 185, "Writer evidence", 18, INK, True)
+    f.label(739, 185, "Actual writer request", 19, INK, True)
     for x, heading in ((335, "Prior"), (425, "Query fit"), (542, "Decision")):
         f.label(x, 209, heading, 16, MUTED, True)
 
@@ -207,9 +207,9 @@ def framework():
         key, record, use = example[:3]
         tint, accent = example[-2:]
         source(724, 233 + i * 53, 246, key, record, use, tint, accent)
-    f.label(739, 361, "Same text and order", 16, TEAL, True)
-    f.label(25, 400, "Keep J plus X when J is a nonempty, strict subset. Otherwise retain the admitted packet.", 16, INK, True)
-    f.label(25, 422, "The earlier admission step can send an empty history.", 16, MUTED)
+    f.label(739, 361, "Verbatim, in source order", 16, TEAL, True)
+    f.label(25, 400, "Keep J plus X when J is a nonempty, strict subset. Otherwise retain the admitted packet.", 17, INK, True)
+    f.label(25, 422, "The earlier admission step can send an empty history.", 17, MUTED)
     return f
 
 
