@@ -600,7 +600,13 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
                         for direction in pair["directions"]) for pair in applicable)
     family_coverage = run_path(str(applicable_path / "family_coverage.py"))["summarize"](applicable)
     assert count == {0: 2, 1: 3, 2: 1} and len(family_coverage) == 4
-    assert "Four have a shared draft. In two, each draft passes only its own history." in tex
+    request_identity = json.loads((applicable_path / "FRAME_IDENTITY.json").read_bytes())
+    identity_counts = run_path(str(applicable_path / "frame_identity.py"))["summarize"](
+        applicable, request_identity["identical_grade_requests"])
+    assert identity_counts == request_identity["shared_draft_counts"]
+    assert identity_counts == {"same_both": {"2": 1}, "one_same": {}, "changed_both": {"0": 2, "1": 3}}
+    assert "One pair renders identical grading requests" in tex
+    assert "Of the five pairs whose requests differ under both templates, three have a shared draft" in tex
     final = json.loads((REPORTS / "integrated_candidate_v1/FINAL_EXPOSURE_RESULTS.json").read_bytes())
     total = sum(final["tasks"].values())
     keep = sum(count for outcome, count in final["tasks"].items() if outcome.startswith("pass/"))
