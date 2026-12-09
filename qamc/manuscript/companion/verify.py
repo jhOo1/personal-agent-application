@@ -303,13 +303,36 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     def percent(numerator, denominator):
         return f"{100 * numerator / denominator:.1f}"
 
-    expected = []
-    for label, matches, whole in (
-            ("Reconstructed RP", [row["rp"] for row in tracks], [row["full_rp"] for row in tracks]),
-            ("MemAdapter", list(map(int, adapter_counts)), adapter_full),
-            ("QAMC", [row["qamc"] for row in tracks], [row["full_qamc"] for row in tracks])):
-        expected.append([label, *(percent(value, row["positions"]) for value, row in zip(matches, tracks)),
-                         *(percent(value, row["tasks"]) for value, row in zip(whole, tracks))])
+    quality = json.loads((REPORTS / "rpeval_generative_quality_audit_v1/RESULTS.json").read_bytes())
+    quality_columns = ("Micro", "Macro", "Judge", "FB", "UPB", "RII", "LF", "VG")
+    methods = (("RP", "Reconstructed RP"), ("MEMADAPTER", "MemAdapter"),
+               ("DES2GEN_FULL", "Des2Gen (adapted)"), ("QAMC", "QAMC"))
+
+    def quality_rows(track, judge_tasks):
+        panel = quality[track]["with_Des2Gen"]
+        fields = panel["fieldwise"]
+        assert panel["assigned"] == 35 and panel["answer_common"] == 34
+        assert panel["complete_all"] == fields["Judge"]["tasks"] == judge_tasks
+        assert fields["Micro"]["denominator"] == 170
+        assert all(fields[f]["tasks"] == 34 for f in quality_columns if f != "Judge")
+        assert all(bound[1] < 0 for bound in panel["all_present_answers_judge_diff_bounds"].values())
+        return [[label, *(percent(fields[f]["totals"][arm], fields[f]["denominator"])
+                          if f in ("Micro", "Macro")
+                          else f"{fields[f]['totals'][arm] / fields[f]['denominator']:.2f}"
+                          for f in quality_columns)] for arm, label in methods]
+
+    for i, track in enumerate(("DetailedJudge", "Figure14Judge")):
+        fields = quality[track]["paper_triple"]["fieldwise"]
+        assert fields["Micro"]["totals"] == {
+            "QAMC": tracks[i]["qamc"], "RP": tracks[i]["rp"], "MEMADAPTER": int(adapter_counts[i])}
+        assert fields["Macro"]["totals"] == {
+            "QAMC": tracks[i]["full_qamc"], "RP": tracks[i]["full_rp"], "MEMADAPTER": adapter_full[i]}
+    expected = quality_rows("Figure14Judge", 23)
+    if numeric_rows(table_rows(r"\label{tab:detailed-quality}")) != quality_rows("DetailedJudge", 19):
+        raise ValueError("Detailed quality table differs from the aggregate")
+    assert "same 23 valid tasks per method" in tex and "same 19 valid tasks per method" in tex
+    low, high = quality["Figure14Judge"]["with_Des2Gen"]["all_present_answers_judge_diff_bounds"]["RP"]
+    assert f"at {-high} to {-low} summed points on 34 shared tasks" in tex
     compiled = current_letters["by_correspondence_path"]["compiled"]["gate"]
     delegated = current_letters["by_correspondence_path"]["delegated"]["gate"]
     assert delegated["qamc"] == delegated["opponent"] and delegated["wins"] == delegated["losses"] == 0
@@ -344,7 +367,7 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     assert coded["summary"]["DetailedJudge"]["roles"]["BC"]["rationale_conditioned"]["difference"] == [-2,-2]
     assert coded["summary"]["Figure14Judge"]["roles"]["BC"]["rationale_conditioned"]["difference"] == [-5,-1]
     assert coded["detailed_qamc_applicable_misses_by_verbatim_writer_access"] == {"B_absent":1,"C_visible":2}
-    assert "net $-2$ on the 27 applicable positions" in tex
+    assert "24 versus 26 Detailed matches on the 27 applicable positions" in tex
     detailed = role_comparison["DetailedJudge"]["roles"]["BC"]
     exact = detailed["rationale_conditioned"]["counts"]
     assert all(limits[0] == limits[1] for limits in exact.values())
