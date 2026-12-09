@@ -41,13 +41,16 @@ python3 figures/draw_submission_figures.py --pdf
 The included submission.bbl comes from the checked build.
 """,
 }
-for stem in ("cross_history_protocol", "qamc_method", "fixed_writer_exposure"):
+for stem in ("cross_history_protocol", "qamc_method"):
     figure = f"figures/{stem}"
     pdf = (root / (figure + ".pdf")).read_bytes()
     if (build / (figure + ".pdf")).read_bytes() != pdf:
         raise ValueError("Figure differs from the checked build: " + figure)
     files[figure + ".pdf"] = pdf
     files[figure + ".svg"] = (root / (figure + ".svg")).read_bytes()
+for icon in (root / "figures/icons").iterdir():
+    if icon.suffix == ".svg" or icon.name in ("LICENSE", "README.md"):
+        files[f"figures/icons/{icon.name}"] = icon.read_bytes()
 for name, body in files.items():
     if re.search(rb"jhOo1|personal-agent-application|/Users/haomin", body, re.I):
         raise ValueError("Identifying path or handle in " + name)

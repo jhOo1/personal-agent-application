@@ -19,12 +19,33 @@ trials = verified["alignment"]["narrow"]
 read, sha = p["read"], p["sha"]
 
 narrow_hash = {}
+score_receipts = {}
+tracks = {"DetailedJudge": ("OPB", "UPB", "RII", "FM", "VG", "Judge"),
+          "Figure14Judge": ("FB", "UPB", "RII", "LF", "VG", "Judge")}
 for folder in ("dominant_packet_contrast_v1", "dominant_packet_remainder_v1"):
     for row in read(p["ROOT"] / folder / "private/Writer_MANIFEST.json")["units"]:
         unit = row["unit"]
         if unit["method"] == "NARROW":
             narrow_hash[unit["root_id"]] = sha(row["request"])
+    for stage in tracks:
+        study = p["ROOT"] / folder
+        manifest = read(study / "private" / f"{stage}_MANIFEST.json")["units"]
+        frozen = {(row["unit"]["root_id"], row["unit"]["method"]): sha(row["request"])
+                  for row in manifest}
+        for path in (study / stage / "visible").glob("*/record.json"):
+            receipt = read(path)
+            unit = receipt["unit"]
+            uid, method = unit["root_id"], unit["method"]
+            key = uid, method, stage
+            assert key not in score_receipts
+            assert receipt["status"] == "OK" and receipt["returned_models"] == ["qwen3.8-flash"]
+            assert receipt["request_sha256"] == frozen[uid, method]
+            raw = read(path.with_name("response.json"))["answer"].strip()
+            if raw.startswith("```"):
+                raw = raw.split("\n", 1)[1].rsplit("```", 1)[0]
+            score_receipts[key] = json.loads(raw)
 restore_hash = {u: rescue["terminal"][u][1] for u in rescue["choices"]}
+severity = {stage: {field: Counter() for field in fields} for stage, fields in tracks.items()}
 routes = Counter()
 wide = Counter()
 other_paths = Counter()
@@ -35,6 +56,14 @@ for uid, digest in narrow_hash.items():
     if actual == digest:
         route = "narrow_requests"
         grades = wave["keep"], wave["narrow"]
+        for stage, measures in severity.items():
+            before, after = (score_receipts[uid, method, stage] for method in ("KEEP", "NARROW"))
+            for field, counts in measures.items():
+                values = str(before.get(field)), str(after.get(field))
+                if all(value in ("0", "1", "2", "3", "4", "5") for value in values):
+                    counts.update(pairs=1, before=int(values[0]), after=int(values[1]))
+                else:
+                    counts["missing_pairs"] += 1
     elif actual == restore_hash.get(uid):
         route = "restored_requests"
         grades = rescue["rows"][uid]["narrow"], rescue["rows"][uid]["restore"]
@@ -56,4 +85,4 @@ for uid, digest in narrow_hash.items():
 assert len(narrow_hash) == len(trials["fresh"]) == 32
 print(json.dumps(dict(verified_assignments=len(verified["terminal"]), routes=routes,
                       archived_contrast=wide, exact_wire_strata=grade_matches,
-                      other_paths=other_paths), indent=2, sort_keys=True))
+                      narrow_severity=severity, other_paths=other_paths), indent=2, sort_keys=True))

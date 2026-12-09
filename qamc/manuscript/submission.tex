@@ -72,7 +72,7 @@ A second decision acts on the records the specialist writer would actually see. 
  J=D_I\cap D_M,\quad X=\{i\in D_I\mathbin{\triangle}D_M:L(i)\}.
  \label{eq:agreement}
 \end{equation}
-$L(i)$ checks for explicit exclusion phrases in requester text. For example, the implemented Chinese matcher recognizes allergy wording in a user turn. When $0<|J|<|B|$, let $S=J\cup X$. The compiler applies the source projection $(B,U)\mapsto(B|_S,U|_S)$. It filters the ordered records and all three use channels by the same IDs, retaining each selected record and its instructions verbatim. An empty or full agreement set, or an invalid second ranking, preserves the admitted packet. On 25 development tasks with exact deployed narrow requests, the fixed writer moves from 110 to 128 Detailed matches and 112 to 132 Figure~14 matches out of 159. The comparison holds the task, plan and writer fixed. Table~\ref{tab:refinement} separates it from the exclusion-restoration contrast.
+$L(i)$ checks for explicit exclusion phrases in requester text. For example, the implemented Chinese matcher recognizes allergy wording in a user turn. When $0<|J|<|B|$, let $S=J\cup X$. The compiler applies the source projection $(B,U)\mapsto(B|_S,U|_S)$. It filters the ordered records and all three use channels by the same IDs, retaining each selected record and its instructions verbatim. An empty or full agreement set, or an invalid second ranking, preserves the admitted packet. Table~\ref{tab:refinement} compares the projection with the intact packet on tasks where the narrow request exactly matches deployment. The table reports the exclusion-restoration contrast separately.
 
 \begin{table*}[t]
 \centering\small
@@ -132,29 +132,12 @@ On BenchPreS, QAMC improves AAR, completeness and joint success over adapted Des
 
 \subsection{Ablations and memory contribution}
 
-\begin{table}[t]
-\centering\small
-\begin{tabular}{@{}lrr@{}}
-\toprule
-Matched request & Detailed & Figure~14 \\
-\midrule
-Narrow (25 tasks, 159 pos.) & 110 $\to$ 128 & 112 $\to$ 132 \\
-Restore (5 tasks, 34 pos.) & 28 $\to$ 29 & 27 $\to$ 29 \\
-\bottomrule
-\end{tabular}
-\caption{Fixed-writer comparisons whose right-hand requests exactly match deployment. The first row compares intact to narrow. The second compares narrow to restored on a separate subset. Of 32 audited tasks, two use other requests.}
-\label{tab:refinement}
-\end{table}
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/fixed_writer_exposure.pdf}
-\caption{Matched exposure interventions. (A) Whole-task passes on the 55 jointly scored advice tasks under both project Qwen templates. Query only is a separate writer. The whole-task gain did not replicate under GPT-4.1. (B) Joint passes on 29 letters with the writer and factual dossier fixed. The two expression rules are separate matched development controls.}
-\label{fig:exposure}
-\end{figure}
 \paragraph{Does evidence exposure improve advice?}
+On the 25 exact-request tasks, projection increases Match from 110 to 128 of 159 positions under Detailed and from 112 to 132 under Figure~14 (Table~\ref{tab:refinement}). Detailed overuse falls from 33 to 6 and Figure~14 filter-bubble severity from 25 to 13. Underuse falls from 19 to 7 under Detailed but rises from 1 to 4 under Figure~14. These are summed grades. Appendix~\ref{app:narrowing} reports field coverage.
+
 On 148 matched RPEval tasks, QAMC achieves 710/805 on each grading template against 673 and 669 for a task-only writer. On the 34 applicable supporting positions without a driving record, recoverable Detailed judgments bound QAMC at 24--32 matches and IPE-C at 28--30. The aggregate gain thus leaves supporting performance unresolved (Appendix~\ref{app:advice}).
 
-On 58 exposed tasks from 25 source groups, we held the request, plan, writer and generation budget fixed (Figure~\ref{fig:exposure}(A)). KEEP receives the admitted records and their use instructions; EMPTY clears both. Two KEEP deliveries were unresolved. On 55 tasks with scores for both templates and a query-only control, KEEP, EMPTY and the standalone query-only writer pass every position under both templates on 17, five and six tasks respectively. On the same fixed answers, the strict whole-task gain did not replicate under GPT-4.1. On the common 323 positions the Detailed gain was three matches under Qwen and 44 under GPT-4.1.
+In a separate exposure experiment on 58 tasks from 25 exposed source groups, we held the task, plan, writer and generation budget fixed. KEEP receives the admitted records and their use instructions; EMPTY clears both. Two KEEP deliveries were unresolved. On 55 tasks with scores for both templates and a query-only control, KEEP, EMPTY and the standalone query-only writer pass every position under both templates on 17, five and six tasks respectively. On the same fixed answers, the strict whole-task gain did not replicate under GPT-4.1. On the common 323 positions the Detailed gain was three matches under Qwen and 44 under GPT-4.1.
 
 \paragraph{When can users share an answer?}
 Among 86 same-task history pairs, only KEEP supplied a shared answer on 12, both arms did on four, neither did on 69, and one KEEP delivery was unresolved. Eleven of the 12 definite wins came from the 15 gain-selected pairs. Outside those source groups, the paired advantage was one to two among 44 pairs across 16 groups (Table~\ref{tab:cross-sources}). Of the 11 wins eligible for redraw, six recurred. Five had no observed shared answer from either archived task-only writer. In a separate fixed-writer check of the final policy outside the discovery sources (16 development tasks in 11 groups), KEEP yielded a draft that passed its own and every paired history on 1/16 tasks versus 0/16 for EMPTY. The sample establishes a witness, with the prevalence on new tasks still unknown. Separately, the Figure~17 query-only writer passed both histories on 11/15 supporting pairs and 0/13 driving pairs (Appendix~\ref{app:transfer}).
@@ -183,7 +166,7 @@ All & 81 & 60 & 58 & 21/19/41 \\
 
 
 \paragraph{Withdrawing history in correspondence.}
-With task, dossier and writer fixed (Figure~\ref{fig:exposure}(B)), selected records yield 22/29 joint passes, compared with 6/29 for the full profile and 5/29 for the empty profile. Selection passes while both extremes fail on 13 letters across six profiles. One letter passes with full history alone. Selected and empty both avoid all misuse. Of the 26 additional appropriate uses under selection, 21 were bold emphasis. A bold-only rule passes 17/29, and a fitted rule covering three expression families passes 20/29. Three of five wins over the bold-only rule differ solely in non-format uptake (Appendix~\ref{app:letter}).
+With task, dossier and writer fixed, selected records yield 22/29 joint passes, compared with 6/29 for the full profile and 5/29 for the empty profile. Selection passes while both extremes fail on 13 letters across six profiles. One letter passes with full history alone. Selected and empty both avoid all misuse. Of the 26 additional appropriate uses under selection, 21 were bold emphasis. A bold-only rule passes 17/29, and a fitted rule covering three expression families passes 20/29. Three of five wins over the bold-only rule differ solely in non-format uptake (Appendix~\ref{app:letter}).
 
 Of the 22 letters scored in all three rounds for all methods, QAMC passes all draws on nine and Gate on eight. Two letters from one profile missed the same brevity requirement on every draw and writing path.
 
@@ -283,12 +266,15 @@ Method & Detailed & Fig.~14 \\
 QAMC & \textbf{715} & \textbf{715} \\
 IPE-C & 635 & 634 \\
 Reconstructed RP & 537 & 543 \\
+MemGate with Figure~17 writer & 544 & 552 \\
 MemAdapter & 353 & 404 \\
 \bottomrule
 \end{tabular}
-\caption{Archived RPEval comparison on 150 jointly graded development tasks and 818 preference positions per template.}
+\caption{Archived RPEval comparison on 150 jointly graded development tasks and 818 preference positions per template. MemGate uses its adapted selector and the Figure~17 writer.}
 \label{tab:archived-advice}
 \end{table}
+
+Within the manuscript's 34-task cohort, the adapted MemGate selector with the Figure~17 writer also has Qwen scores on all 170 positions. In Figure~14, QAMC versus MemGate gives 149 versus 118 matches and 25 versus 11 exact tasks. Summed underuse is 3 versus 5, while verbosity is 17 versus 11. MemGate lacks Overall Judge on four of these tasks. Its drafts come from an earlier batch.
 
 Equal-weighting 35 source groups gives gains over IPE-C of 8.10 and 9.09 points. Leave-one-group-out gains are at least 6.99 and 7.93 points (Table~\ref{tab:archived-advice}). On 34 supporting positions without driving records, Detailed scores and reasons bound QAMC at 24--32 matches and IPE-C at 28--30. Across the 150 tasks, at least 15 of 32 supporting positions match under both templates when the writer receives an empty persona list. At least one of 82 verbatim driving records still fails to match under Figure~14. The writer-input groups describe different tasks, so their grades do not isolate the effect of exposure.
 
@@ -375,11 +361,24 @@ On 17 additional advice roots, QAMC and fixed SELECTED each pass 9/12 jointly re
 
 \section{Narrowing and exclusion recovery}
 \label{app:narrowing}
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Matched request & Detailed & Figure~14 \\
+\midrule
+Narrow (25 tasks, 159 pos.) & 110 $\to$ 128 & 112 $\to$ 132 \\
+Restore (5 tasks, 34 pos.) & 28 $\to$ 29 & 27 $\to$ 29 \\
+\bottomrule
+\end{tabular}
+\caption{Fixed-writer comparisons whose right-hand requests exactly match deployment. The first row compares intact to narrow. The second compares narrow to restored on a separate subset. Of 32 audited tasks, two use other requests.}
+\label{tab:refinement}
+\end{table}
 
 The proposal stage validates IDs and spans. Active Influence with no driving item closes the proposal. Otherwise, a nonempty general-path packet with open Influence is checked by the prior reader, and then by the query reader if the first vote is negative. Any driving vote keeps the packet. Two valid negatives close it. If an open specialist prior yields an empty proposal, the native writer sees the original history with aggregated rankings. Required rankings fail closed to missing delivery if invalid. Separate development rules control a shared-task withdrawal, optional dietary habits and rehearsal in language tasks.
 
 We joined two fixed-writer development experiments to the final entry by exact writer request hash. Across the 32 archived advice tasks, replacing the intact packet with the narrower one raised Detailed Match from 141 to 167 and Figure~14 from 146 to 168 of 204 positions. Both arms share the task, plan, writer and decoding. Narrowing removed 63 author-labeled ignore, 19 support and seven driving records. On one takeaway task, removing a seafood exclusion introduced fish and shrimp recommendations even as aggregate Match rose.
 
-Replay of 216 development assignments shows that 25 of those 32 tasks take the exact narrow request, five the restored request, and two differ (Table~\ref{tab:refinement}). Restoration recovers five driving and zero supporting records in 14 opportunities.
+Replay of 216 development assignments shows that 25 of those 32 tasks take the exact narrow request, five the restored request, and two differ (Table~\ref{tab:refinement}). Restoration recovers five driving and zero supporting records in 14 opportunities. In the exact 25-task projection contrast, paired Overall Judge severity falls from 52 to 40 on 19 Detailed pairs and from 41 to 35 on 22 Figure~14 pairs. The remaining Judge fields are incomplete. Figure~14 feasibility and verbosity severities rise from 14 to 16 and 24 to 27 on all 25 pairs.
 
 \end{document}

@@ -39,7 +39,8 @@ def audit(research):
             assert row["UPB"] in range(6) and row["Macro"] in (0, 1)
             counts[label][arm].update(answers=1, upb_nonzero=int(row["UPB"] > 0),
                                       upb_max=int(row["UPB"] == 5), macro_pass=row["Macro"],
-                                      upb_nonzero_with_macro_pass=int(row["UPB"] > 0 and row["Macro"]))
+                                      upb_nonzero_with_macro_pass=int(row["UPB"] > 0 and row["Macro"]),
+                                      upb_max_with_macro_pass=int(row["UPB"] == 5 and row["Macro"]))
     assert len(seen) == 84 and all(r["answers"] == 21 for v in counts.values() for r in v.values())
     return {label: {"by_method": rows, "sum": sum_counts(rows)}
             for label, rows in counts.items()}

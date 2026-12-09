@@ -134,49 +134,19 @@ def verify_repeated_letters(path):
         print(f"Three successful letters ({endpoint}): {common}, all-task difference [{lower}, {upper}]")
 
 
-def verify_exposure_figure(svg):
-    """Check every plotted count against the archived matched panels."""
-    from xml.etree import ElementTree
-
-    labels = Counter(node.text for node in ElementTree.fromstring(svg).iter("{http://www.w3.org/2000/svg}text"))
-    expected = Counter()
-
-    def report(folder, filename="RESULTS.json"):
-        return json.loads((REPORTS / folder / filename).read_bytes())
-
-    advice = report("b2_diet_query_specialist_replay_v1", "QWEN_WRITER_CORRECTION.json")
-    arms = ("KEEP", "EMPTY", "empty")
-    rows = [row for row in advice["rows"] if row["intervened"]
-            and all(row["scores"].get(arm) is not None
-                    and None not in row["scores"][arm] for arm in arms)]
-    for arm in arms:
-        passes = sum(row["scores"][arm] == [row["positions"]] * 2 for row in rows)
-        expected[f"{passes}/{len(rows)}"] += 1
-
-    letters = report("selectivity_empty_control_v1")
-    totals = letters["totals"]
-    count = letters["common"]
-    for arm in ("WITHDRAW", "FULL", "EMPTY"):
-        expected[f'{totals[arm]["joint"]}/{count}'] += 1
-    bold = report("selectivity_typography_control_v1")["results"]["all"]
-    fitted = report("selectivity_three_expression_v1")["results"]["selected_paired"]
-    assert bold["common"] == fitted["common"] == count
-    expected[f'{bold["totals"]["bold"]["joint"]}/{count}'] += 1
-    expected[f'{fitted["totals"]["three"][-1]}/{count}'] += 1
-    assert all(labels[value] == frequency for value, frequency in expected.items())
-    print("Reconstructed the eight exposure-figure counts from the archived grades.")
-
-
 def verify_submission(source_archive, joined, role_comparison, endpoints, advice_exposure, letter_residuals):
     """Match the printed results and verification tables to bundled evidence."""
     import re
     from zipfile import ZipFile
     with ZipFile(source_archive) as archive:
         tex = archive.read("submission.tex").decode()
-        for stem in ("cross_history_protocol", "qamc_method", "fixed_writer_exposure"):
+        for stem in ("cross_history_protocol", "qamc_method"):
             assert archive.read(f"figures/{stem}.pdf").startswith(b"%PDF")
             assert archive.read(f"figures/{stem}.svg").startswith(b"<svg")
-        verify_exposure_figure(archive.read("figures/fixed_writer_exposure.svg"))
+        assert {name for name in archive.namelist() if name.endswith(".pdf")} == {
+            "figures/qamc_method.pdf", "figures/cross_history_protocol.pdf"
+        }
+        assert "figures/icons/LICENSE" in archive.namelist()
     diagnostics = run_path(str(ROOT / "submission_diagnostics.py"))
     diagnostics["verify_diagnostics"](tex, REPORTS, REPORTS.parent.parent / "experiments")
     print("Verified the submission's masked advice audit and archived matched letter controls.")
@@ -279,6 +249,17 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     expected = [[name, str(advice["detailed_" + key]), str(advice["figure14_" + key])]
                 for name, key in (("QAMC", "qamc"), ("IPE-C", "ipe"),
                                   ("Reconstructed RP", "rp"), ("MemAdapter", "memadapter"))]
+    wide = json.loads((REPORTS / "integrated_external_league_v1/RESULTS.json").read_bytes())["common"]["all"]
+    assert wide["tasks"] == 150 and wide["positions"] == 818
+    assert [wide["detailed_integrated"], wide["fig14_integrated"]] == [715, 715]
+    expected.insert(3, [r"MemGate with Figure~17 writer",
+                        str(wide["detailed_memgate_fig17"]), str(wide["fig14_memgate_fig17"])])
+    fresh_gate = json.loads((REPORTS / "integrated_external_league_v1/FRESH_MEMGATE.json").read_bytes())
+    metrics = fresh_gate["qwen"]["Figure14Judge"]
+    assert fresh_gate["assigned_tasks"] == 34 and fresh_gate["new_requests"] == 0
+    for key, qamc, gate in (("Micro", 149, 118), ("Macro", 25, 11), ("UPB", 3, 5), ("VG", 17, 11)):
+        assert metrics[key] == dict(pairs=34, positions=170, qamc=qamc, memgate=gate)
+    assert "149 versus 118 matches and 25 versus 11 exact tasks" in tex
     if numeric_rows(table_rows(r"\label{tab:archived-advice}")) != expected:
         raise ValueError("Archived advice table differs from reconstructed outcomes")
 
@@ -355,7 +336,9 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     g = consistency["GPT-4.1"]["sum"]
     q = consistency["Qwen"]["sum"]
     assert g["answers"] == q["answers"] == 4 * ignore["tasks"]
-    assert q["upb_nonzero"] == 0 and g["upb_nonzero_with_macro_pass"] == 2
+    assert q["upb_nonzero"] == q["upb_max_with_macro_pass"] == 0
+    assert g["upb_nonzero_with_macro_pass"] == g["upb_max_with_macro_pass"] == 2
+    assert "Two maximum-severity drafts also receive full Macro credit." in tex
     assert f"Across the {g['answers']} drafts for {ignore['tasks']} all-ignore tasks" in tex
     assert f"nonzero UPB to {g['upb_nonzero']} drafts and the maximum to {g['upb_max']}" in tex
     a, b = (applicable["gpt"][m]["total"] for m in ("QAMC", "RP"))
@@ -600,6 +583,15 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
         direction = [f"{row[track + '_before']} $\\to$ {row[track + '_after']}" for track in ("detailed", "figure14")]
         expected_refinement.append([f"{label} ({units})", *direction])
     assert numeric_rows(table_rows(r"\label{tab:refinement}")) == expected_refinement
+    detailed, figure = (audit["narrow_severity"][track] for track in ("DetailedJudge", "Figure14Judge"))
+    for fields, key, before, after in (
+        (detailed, "OPB", 33, 6), (figure, "FB", 25, 13),
+        (detailed, "UPB", 19, 7), (figure, "UPB", 1, 4),
+        (figure, "LF", 14, 16), (figure, "VG", 24, 27),
+    ):
+        assert fields[key] == dict(before=before, after=after, pairs=25)
+    assert detailed["Judge"] == dict(before=52, after=40, pairs=19, missing_pairs=6)
+    assert figure["Judge"] == dict(before=41, after=35, pairs=22, missing_pairs=3)
     print("Submission source matched the exact-request narrowing audit.")
     crossover = ROOT / "qamc/implementation/experiments/fixed_packet_writer_cross_v1/RESULT.json"
     readout = json.loads(crossover.read_bytes())
