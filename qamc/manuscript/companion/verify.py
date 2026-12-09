@@ -604,6 +604,26 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
         direction = [f"{row[track + '_before']} $\\to$ {row[track + '_after']}" for track in ("detailed", "figure14")]
         expected_refinement.append([f"{label} ({units})", *direction])
     assert numeric_rows(table_rows(r"\label{tab:refinement}")) == expected_refinement
+    projection_dir = REPORTS / "integrated_candidate_v1"
+    export = json.loads((projection_dir / "PROJECTION_ROLES.json").read_bytes())
+    role_summary = run_path(str(projection_dir / "projection_roles.py"))["summarize"](export["anonymous_rows"])
+    assert role_summary == export["summary"]
+    assert (role_summary["assigned"], role_summary["positions"]) == (routes["narrow_requests"], 159)
+    for track in ("detailed", "figure14"):
+        for end in ("before", "after"):
+            assert role_summary["tracks"][track]["match"][end] == narrow[track + "_" + end]
+    assert role_summary["same_count_preflight"]["prior"]["same_wire"] == 25
+    assert role_summary["same_count_preflight"]["query"]["same_wire"] == 21
+    assert export["archive_search"]["prior_all_drive"] == dict(same_wire=24, extra_sources=1)
+    assert "produces all 25 deployed requests exactly" in tex
+    assert "gives 24 of the 25 requests without using that count" in tex
+    for track, key in (("detailed", "DetailedJudge"), ("figure14", "Figure14Judge")):
+        bc = role_summary["tracks"][track]["bounds"]["BC"]
+        assert bc["positions"] == 48
+        assert f'$[{bc["lower"]},{bc["upper"]}]$' in paragraph
+        lo, hi = export["archive_search"]["judge_delta_bounds"][key]
+        assert f"$[{lo},{hi}]$" in paragraph
+
     detailed, figure = (audit["narrow_severity"][track] for track in ("DetailedJudge", "Figure14Judge"))
     for fields, key, before, after in (
         (detailed, "OPB", 33, 6), (figure, "FB", 25, 13),
