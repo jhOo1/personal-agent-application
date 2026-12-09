@@ -304,22 +304,20 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
         return f"{100 * numerator / denominator:.1f}"
 
     quality = json.loads((REPORTS / "rpeval_generative_quality_audit_v1/RESULTS.json").read_bytes())
+    regrade = json.loads((REPORTS / "rpeval_generative_quality_regrade_v1/RESULTS.json").read_bytes())
+    assert (regrade["tasks"], regrade["positions"], regrade["writer_requests"]) == (34, 170, 0)
     quality_columns = ("Micro", "Macro", "Judge", "FB", "UPB", "RII", "LF", "VG")
     methods = (("RP", "Reconstructed RP"), ("MEMADAPTER", "MemAdapter"),
                ("DES2GEN_FULL", "Des2Gen (adapted)"), ("QAMC", "QAMC"))
 
-    def quality_rows(track, judge_tasks):
-        panel = quality[track]["with_Des2Gen"]
+    def quality_rows(panel):
         fields = panel["fieldwise"]
-        assert panel["assigned"] == 35 and panel["answer_common"] == 34
-        assert panel["complete_all"] == fields["Judge"]["tasks"] == judge_tasks
-        assert fields["Micro"]["denominator"] == 170
-        assert all(fields[f]["tasks"] == 34 for f in quality_columns if f != "Judge")
-        assert all(bound[1] < 0 for bound in panel["all_present_answers_judge_diff_bounds"].values())
-        return [[label, *(percent(fields[f]["totals"][arm], fields[f]["denominator"])
-                          if f in ("Micro", "Macro")
-                          else f"{fields[f]['totals'][arm] / fields[f]['denominator']:.2f}"
-                          for f in quality_columns)] for arm, label in methods]
+        def score(f, arm):
+            total, n = fields[f]["totals"][arm], fields[f]["denominator"]
+            if not n:
+                return "--"
+            return percent(total, n) if f in ("Micro", "Macro") else f"{total / n:.2f}"
+        return [[label, *(score(f, arm) for f in quality_columns)] for arm, label in methods]
 
     for i, track in enumerate(("DetailedJudge", "Figure14Judge")):
         fields = quality[track]["paper_triple"]["fieldwise"]
@@ -327,12 +325,34 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
             "QAMC": tracks[i]["qamc"], "RP": tracks[i]["rp"], "MEMADAPTER": int(adapter_counts[i])}
         assert fields["Macro"]["totals"] == {
             "QAMC": tracks[i]["full_qamc"], "RP": tracks[i]["full_rp"], "MEMADAPTER": adapter_full[i]}
-    expected = quality_rows("Figure14Judge", 23)
-    if numeric_rows(table_rows(r"\label{tab:detailed-quality}")) != quality_rows("DetailedJudge", 19):
+    for track, stage in (("DetailedJudge", "QwenDetailed"), ("Figure14Judge", "QwenFigure14")):
+        original = quality[track]["with_Des2Gen"]["fieldwise"]
+        fresh = regrade["outcomes"][stage]
+        assert sum(fresh["fields_added"]["Judge"].values()) == sum(
+            row["Judge"] for row in quality[track]["with_Des2Gen"]["invalid_or_missing_fields"].values())
+        for field in quality_columns:
+            if field != "Judge":
+                assert original[field] == fresh["results"]["fieldwise"][field]
+    expected = [row for stage in ("QwenFigure14", "GPTFigure14")
+                for row in quality_rows(regrade["outcomes"][stage]["results"])]
+    details = quality_rows(regrade["outcomes"]["QwenDetailed"]["results"])
+    if numeric_rows(table_rows(r"\label{tab:detailed-quality}")) != details:
         raise ValueError("Detailed quality table differs from the aggregate")
-    assert "same 23 valid tasks per method" in tex and "same 19 valid tasks per method" in tex
-    low, high = quality["Figure14Judge"]["with_Des2Gen"]["all_present_answers_judge_diff_bounds"]["RP"]
-    assert f"at {-high} to {-low} summed points on 34 shared tasks" in tex
+    qwen, gpt = (regrade["outcomes"][s]["results"]["fieldwise"] for s in ("QwenFigure14", "GPTFigure14"))
+    assert all(qwen[f]["denominator"] == gpt[f]["denominator"] for f in quality_columns)
+    for label, method, fields in (("with Qwen", "QAMC", qwen), ("with GPT-4.1", "QAMC", gpt)):
+        judge = fields["Judge"]["totals"]
+        assert f'{judge[method]} versus {judge["RP"]}' in tex and label in tex
+    slices = json.loads((REPORTS / "rpeval_generative_quality_regrade_v1/UPB_BY_ROLE.json").read_bytes())
+    for model, scores in (("qwen", qwen), ("gpt", gpt)):
+        for method, _ in methods:
+            assert sum(r[model][method]["total"] for r in slices.values()) == scores["UPB"]["totals"][method]
+    ignore, applicable = (slices[k] for k in ("all_ignore", "any_applicable"))
+    a, b = (ignore["gpt"][m]["total"] for m in ("QAMC", "RP"))
+    assert f"{a} versus {b} UPB points to QAMC and RP across the {ignore['tasks']} all-ignore tasks" in tex
+    a, b = (applicable["gpt"][m]["total"] for m in ("QAMC", "RP"))
+    c, d = (applicable["qwen"][m]["total"] for m in ("QAMC", "RP"))
+    assert f"GPT-4.1 UPB is {a} versus {b} and Qwen Figure~14 gives {c} versus {d}" in tex
     compiled = current_letters["by_correspondence_path"]["compiled"]["gate"]
     delegated = current_letters["by_correspondence_path"]["delegated"]["gate"]
     assert delegated["qamc"] == delegated["opponent"] and delegated["wins"] == delegated["losses"] == 0

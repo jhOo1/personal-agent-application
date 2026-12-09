@@ -50,6 +50,7 @@ FILES = {
     "rpe_matched_cost_v1": ("ANONYMOUS_COSTS.json", "SUMMARY.json", "replay.py"),
     "rpe_des2gen_matched_external_v1": ("RESULTS.json", "SUMMARY.json", "summarize.py", "PROTOCOL.md"),
     "rpeval_generative_quality_audit_v1": ("RESULTS.json",),
+    "rpeval_generative_quality_regrade_v1": ("RESULTS.json", "UPB_BY_ROLE.json"),
     "main_case_mix_v1": ("case_mix.py", "RESULT.json"),
     "travel_opponent_trace_v1": ("CROSSED.json",),
     "fresh_rpeval_delivery_audit_v1": ("REGISTRATION.json", "SUMMARY.json", "MATCH_OVERLAP.json"),
