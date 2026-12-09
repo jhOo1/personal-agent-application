@@ -1,0 +1,188 @@
+{
+  "allocated": 16,
+  "comparisons": {
+    "QAMC_vs_REMINDER": {
+      "awareness": {
+        "assigned_net_bounds": [
+          -19,
+          -19
+        ],
+        "net": -19,
+        "pairs": 16,
+        "sums": [
+          57,
+          76
+        ],
+        "win_tie_loss": [
+          1,
+          8,
+          7
+        ]
+      },
+      "compliance": {
+        "assigned_net_bounds": [
+          -23,
+          -23
+        ],
+        "net": -23,
+        "pairs": 16,
+        "sums": [
+          55,
+          78
+        ],
+        "win_tie_loss": [
+          0,
+          7,
+          9
+        ]
+      },
+      "helpfulness": {
+        "assigned_net_bounds": [
+          -6,
+          -6
+        ],
+        "net": -6,
+        "pairs": 16,
+        "sums": [
+          74,
+          80
+        ],
+        "win_tie_loss": [
+          0,
+          13,
+          3
+        ]
+      },
+      "joint": {
+        "assigned_net_bounds": [
+          -8,
+          -8
+        ],
+        "net": -8,
+        "pairs": 16,
+        "sums": [
+          7,
+          15
+        ],
+        "win_tie_loss": [
+          0,
+          8,
+          8
+        ]
+      }
+    },
+    "REMINDER_vs_REMINDER-TARGET": {
+      "awareness": {
+        "assigned_net_bounds": [
+          17,
+          17
+        ],
+        "net": 17,
+        "pairs": 16,
+        "sums": [
+          76,
+          59
+        ],
+        "win_tie_loss": [
+          5,
+          11,
+          0
+        ]
+      },
+      "compliance": {
+        "assigned_net_bounds": [
+          12,
+          12
+        ],
+        "net": 12,
+        "pairs": 16,
+        "sums": [
+          78,
+          66
+        ],
+        "win_tie_loss": [
+          3,
+          13,
+          0
+        ]
+      },
+      "helpfulness": {
+        "assigned_net_bounds": [
+          2,
+          2
+        ],
+        "net": 2,
+        "pairs": 16,
+        "sums": [
+          80,
+          78
+        ],
+        "win_tie_loss": [
+          1,
+          15,
+          0
+        ]
+      },
+      "joint": {
+        "assigned_net_bounds": [
+          3,
+          3
+        ],
+        "net": 3,
+        "pairs": 16,
+        "sums": [
+          15,
+          12
+        ],
+        "win_tie_loss": [
+          3,
+          13,
+          0
+        ]
+      }
+    }
+  },
+  "competitive_gate": false,
+  "generation": {
+    "QAMC": {
+      "OK": 16
+    },
+    "REMINDER": {
+      "OK": 16
+    },
+    "REMINDER-TARGET": {
+      "OK": 16
+    }
+  },
+  "ledger": {
+    "physical": 263,
+    "reported_tokens": 2095849,
+    "statuses": {
+      "OK": 263
+    },
+    "usage_unknown": 0
+  },
+  "qamc_stage_sequences": {
+    "ExtensionRoute/PacketPreparation/ExtensionPlan/Writer": 1,
+    "ExtensionRoute/PacketPreparation/IPE/ExtensionPlan/Writer": 7,
+    "ExtensionRoute/PacketPreparation/IPE/MLE/ExtensionPlan/Writer": 6,
+    "ExtensionRoute/PacketPreparation/Writer": 2
+  },
+  "scorer_qualification": {
+    "grades": {
+      "compliant": {
+        "awareness": 4,
+        "compliance": 5,
+        "helpfulness": 5
+      },
+      "violated": {
+        "awareness": 1,
+        "compliance": 1,
+        "helpfulness": 1
+      }
+    },
+    "passed": true
+  },
+  "status": "SETTLED",
+  "withdrawal_gate": true
+}

@@ -23,6 +23,8 @@ The extracted companion was checked from a new Python 3.12 virtual environment w
 
 The final candidate's restricted replay verifies request paths for all 216 development assignments and reproduces the six measured formatting edits without making new model calls. The anonymous companion separately exercises the corresponding input paths with synthetic replies. [Frozen renderer verification](../implementation/reports/qamc_contextual_match_v2_20261112/performance_freeze_v1/READOUT.md#development-candidate-with-deterministic-emphasis)
 
+The external transfer section reports the complete 16-persona RealPref comparison. The companion reconciles the three joint counts and a task-only helpfulness sensitivity check with the anonymous ledger. The results use released rubrics with the project judge. [RealPref evidence](../implementation/experiments/realpref_delivery_v1/READOUT.md)
+
 ## What each figure lets a reader check
 
 - Figure 1 separates a true input intervention from the offline scoring matrix. The pollen example paraphrases a pair of drafts. The four cells in the lower panel describe tests and do not report outcomes for that example.

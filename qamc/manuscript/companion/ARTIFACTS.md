@@ -1,6 +1,6 @@
 # Artifact provenance and reproduction scope
 
-The three main benchmark releases provide the tasks, candidate records and intended evaluation. The study also uses CUPID for an external general-advice assessment. The archive contains derived numerical judgments, selected prompt and dispatch code, and validation scripts.
+The three main benchmark releases provide the tasks, candidate records and intended evaluation. The study also uses CUPID and RealPref for external assessments. The archive contains derived numerical judgments, selected prompt and dispatch code, and validation scripts.
 
 | Benchmark | Upstream revision | Terms documented by the release | Scoring used here |
 | --- | --- | --- | --- |
@@ -8,6 +8,7 @@ The three main benchmark releases provide the tasks, candidate records and inten
 | BenchPreS | [Hugging Face revision 301031ab](https://huggingface.co/datasets/sangyon/BenchPreS/tree/301031ab04f13bb45559389fddccff79e85ea27a) | [CC BY-NC 4.0 dataset card](https://huggingface.co/datasets/sangyon/BenchPreS/blob/301031ab04f13bb45559389fddccff79e85ea27a/README.md) | Project Qwen adaptation of attribute and completeness grading. The release uses DeepSeek-R1. |
 | PersistBench | [Git commit d2ded18b](https://github.com/ivaxi0s/PersistBench/tree/d2ded18be6d15ebb14008d081a44bd03c20670e4) | License unverified at this revision. Raw tasks and released answer files are excluded from this package. | Project Qwen or GPT-4.1 with the author rubric, as labeled in each comparison. The released judging procedure uses Kimi K2 Thinking. |
 | CUPID, external assessment | [Dataset revision f6e5fdae](https://huggingface.co/datasets/kixlab/CUPID/tree/f6e5fdae9b31f2b400d6ceb281a6a6760cc00309) | CC BY 4.0 for the dataset. This package includes aggregated scores. | Author alignment rubric using the served `gpt-4o-2024-11-20` alias, with a separate span-validated model rubric. |
+| RealPref, external assessment | [Author release 3493fe23](https://github.com/GG14127/RealPref/tree/3493fe23c1a5cabee699bfb071c5d6b789e00dce) | Upstream distribution terms were not verified. This package includes only derived numerical grades and aggregate counts. | Released open-ended rubrics with the project GPT-4.1 alias. The published evaluation uses Claude Sonnet 4. |
 
 ## What the archive supports
 

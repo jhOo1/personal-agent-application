@@ -545,6 +545,24 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     assert f"RP moves from {rd[0]} to {rd[1]} and {rf[0]} to {rf[1]}" in stress
     assert f"All {readout['audit']['INVALID_AUDIT']} new behavior reviews fail output validation" in stress
     print("Submission source matched the fixed terminal writer crossover.")
+    study = ROOT / "qamc/implementation/experiments/realpref_delivery_v1"
+    realpref = json.loads((study / "RESULT.json").read_bytes())
+    assert realpref == run_path(str(study / "settle.py"))["settle"](json.loads((study / "ANONYMOUS.json").read_bytes()))
+    assert not realpref["competitive_gate"] and realpref["withdrawal_gate"]
+    primary, withdrawal = [realpref["comparisons"][name] for name in ("QAMC_vs_REMINDER", "REMINDER_vs_REMINDER-TARGET")]
+    assert primary["joint"]["pairs"] == withdrawal["joint"]["pairs"] == realpref["allocated"] == 16
+    q, r = primary["joint"]["sums"]
+    _, t = withdrawal["joint"]["sums"]
+    assert f"jointly pass {q}, {r} and {t} tasks under project grading" in tex
+    for field in ("compliance", "helpfulness"):
+        q, r = primary[field]["sums"]
+        _, t = withdrawal[field]["sums"]
+        assert f"{field} totals are {q}, {r} and {t} out of {realpref['allocated'] * 5}" in tex
+    quality = json.loads((study / "QUALITY_RESULT.json").read_bytes())
+    assert quality["paired_quality_passes"] == [16, 16]
+    q, r = quality["paired_quality_sums"]
+    assert f"pass all 16 on that dimension ({q} and {r} of 80)" in tex
+    print("Submission source matched the separate RealPref assessment.")
     print("Submission source matched the main table and appendix comparisons.")
 
 

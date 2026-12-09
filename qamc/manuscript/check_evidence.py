@@ -61,9 +61,9 @@ def check_submission_cupid():
         (f"differs by ${full['paired_difference_mean']:+.2f}$ versus full history and "
          f"${empty['paired_difference_mean']:+.2f}$ versus empty history"),
         f"use {full['paired']} paired grades against full and {empty['paired']} against empty history",
-        f"Among {eligible} eligible fixed-writer requests",
-        f"scores ${expanded['paired_difference_mean']:+.2f}$ over full record exposure ({expanded['paired']} pairs)",
-        (f"and ${withdrawn['paired_difference_mean']:+.2f}$ over withdrawal of the records and uses "
+        f"Of {eligible} eligible fixed-writer requests",
+        f"scores ${expanded['paired_difference_mean']:+.2f}$ over full exposure ({expanded['paired']} pairs)",
+        (f"and ${withdrawn['paired_difference_mean']:+.2f}$ over withdrawal "
          f"({withdrawn['paired']} pairs)"),
     ]
     require(result["positive_system_result"], False, "external registered decision")
