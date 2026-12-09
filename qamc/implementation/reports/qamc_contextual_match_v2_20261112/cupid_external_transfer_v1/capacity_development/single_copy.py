@@ -12,7 +12,7 @@ def single_copy_preparation(wire):
     memories = []
     for memory in evidence["memories"]:
         span_id = memory["memory_id"] + ":S0"
-        if memory["spans"] == {span_id: memory["text"]}:
+        if "text" in memory and memory["spans"] == {span_id: memory["text"]}:
             memory = {key: value for key, value in memory.items() if key != "text"}
         memories.append(memory)
     if memories == evidence["memories"]:
