@@ -1,0 +1,27 @@
+{
+  "distinct_requests": 3,
+  "fixtures": {
+    "both": {
+      "expected": "111",
+      "passed": true,
+      "response": "111",
+      "transport": "OK"
+    },
+    "mixed": {
+      "expected": "001",
+      "passed": false,
+      "response": "010",
+      "transport": "OK"
+    },
+    "unavailable": {
+      "expected": "1?0",
+      "passed": true,
+      "response": "1?0",
+      "transport": "OK"
+    }
+  },
+  "reported_tokens": 528,
+  "statuses": {
+    "OK": 3
+  }
+}

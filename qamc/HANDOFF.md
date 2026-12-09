@@ -6,6 +6,8 @@
 
 **容量旁支结算。** 四个老 CUPID 开发来源中，原 QAMC 没有交付，单副本准备恢复两份回答，作者全史对照四份均交付。恢复稿没有达到预定质量门槛。剩下一个真实超限发生在后续读器，正式外部结果不用于调整此分支。[冻结协议、原分和失败账本](implementation/reports/qamc_contextual_match_v2_20261112/cupid_external_transfer_v1/capacity_development/OVERFLOW_READOUT.md)
 
+**固定终端请求的写手交叉。** 在原部署已送达预测 Drive 的八个开发根上，仅把末端切换为 GPT-4.1。QAMC 的原生两轨由 40→39、41→35，重建 RP 由 33→40、31→38，分母各为 52。行为复核失败另记。新稿第 9 页及匿名复现包保留该反证，不更换部署。[协议与结算](implementation/experiments/fixed_packet_writer_cross_v1/READOUT.md)
+
 **12 月 7 日开发版本定稿。** 后续同题对照统一从[冻结配置、三基准成绩与复验入口](implementation/reports/qamc_contextual_match_v2_20261112/performance_freeze_v1/READOUT.md)开始。简明重写和四词事实检查保留在实验分支。88 道独立单偏好成绩属于早期 QAMC-P。
 
 从[当前论文方法、性能锚点与复现版本](manuscript/UNIFIED_METHOD_FRAMING.md)开始。下文保留各阶段交接记录，其中对“当前方法”的描述应结合所属阶段阅读。

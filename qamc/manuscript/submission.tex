@@ -46,7 +46,7 @@ We separate gains from memory exposure at generation from the compatibility of t
 
 \section{Related Work}
 
-Personalization studies change feedback histories \citep{jin2025counterfactual}, vary situations with a fixed preference \citep{lu2026pairpref}, and route among already-generated answers using estimated user utility \citep{fradkin2026value}. Human ratings also show a gap between memory-conditioned generation and user preference \citep{dong2026memoryreward}. We intervene at generation and test whether one observed draft satisfies multiple histories under a benchmark rubric.
+Personalization studies change feedback histories \citep{jin2025counterfactual}, vary situations with a fixed preference \citep{lu2026pairpref}, and route among already-generated answers using estimated user utility \citep{fradkin2026value}. Human ratings show a gap between memory-conditioned generation and user preference \citep{dong2026memoryreward}. Direct recall can also diverge from natural integration in conversation \citep{sumida2026memuse}. Stage and trajectory audits trace where retrieved or delivered evidence fails to influence behavior \citep{wang2026memorybreak,xu2026pointofuse}. We intervene at generation and test whether one observed draft satisfies multiple histories under a benchmark rubric.
 
 RP-Reasoner aggregates two intent rankings to select a personalization intent. We retain those estimates to decide what evidence enters the writer request. RPEval distinguishes ignored, supporting, and driving preferences \citep{feng2026rpeval}. We compare with its reconstructed RP-Reasoner and a task-level all-or-none variant, IPE-C. BenchPreS studies preferences in social correspondence \citep{yoon2026benchpres}, and PersistBench separates leakage, sycophancy and utility \citep{pulipaka2026persistbench}. Des2Gen separates applicability from writing \citep{jang2026des2gen}. Other work tests restraint after ingestion, conflict resolution, and grading errors \citep{zhou2026timlmem,ji2026arbitration,liu2026persevalbench}.
 
@@ -272,6 +272,9 @@ Task totals bound applicable change at $[-10,16]$ and $[-11,14]$. Dropping one c
 
 \paragraph{Blinded behavior audit.}
 Two GPT-6.2 Astra model readings agreed on 53 of 54 position judgments for 28 saved development drafts, with methods masked and answer order reversed. The range in the main results retains one disagreement and one jointly unresolved QAMC driving position. One retained venue constraint governed the venue's menu, while the answer implemented it only as advice about the user's order.
+
+\paragraph{Changing only the final writer.}
+On eight exposed tasks with a predicted driving record in QAMC's terminal request, we retain each method's exact request and change only the writer alias. On the common 52 positions, QAMC moves from 40 to 39 on Detailed and 41 to 35 on Figure~14. RP moves from 33 to 40 and 31 to 38. The Qwen draws are archived and the GPT-4.1 draws are new. All 16 new behavior reviews fail output validation, leaving role-level changes unmeasured.
 
 \paragraph{Released short grading prompt.}
 On 34 complete tasks, QAMC and reconstructed RP matched 154 and 117 of 175 positions on Detailed. The short prompt returned 126 and 144 out of 170 on the same drafts, with no scale direction or position labels.

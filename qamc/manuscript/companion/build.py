@@ -142,6 +142,8 @@ def collect_members():
         for name in names:
             path = REPORTS / directory / name
             members[path.as_posix()] = (ROOT / path).read_bytes()
+    crossover = Path("qamc/implementation/experiments/fixed_packet_writer_cross_v1/RESULT.json")
+    members[crossover.as_posix()] = (ROOT / crossover).read_bytes()
     source = Path("qamc/implementation/src/qamc")
     runtime = [source / "__init__.py", source / "common.py",
                source / "pa/__init__.py", source / "pa/core.py",

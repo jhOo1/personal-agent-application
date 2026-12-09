@@ -19,4 +19,6 @@ The BenchPreS first-draw ledger contains scores or explicit missing grades for f
 
 The additional RPEval source inventory is an aggregate derived from the old development and stage-check metadata. Recomputing its source exclusions requires the restricted manifests. The published counts identify eight already-exposed tasks in a single group outside the main and stage-check groups. They do not add an independent cohort.
 
+The terminal writer crossover contains anonymous shared-set counts for eight other exposed source groups in the primary development roster. Both memory policies retain their archived request and change only the requested final model alias in the new draws. The aggregate preserves the invalid behavioral endpoint and the two original scoring contracts.
+
 The 216-task roster contains exposed development assignments. The 88-task independent assessment used an earlier system on single-preference tasks. Its public export is a frequency table of anonymous paired outcomes grouped for the registered analysis, with no mapping back to tasks or users. The archive excludes raw personal histories, letters, sealed prompts, credentials, and original free-text judge replies. The study's masked answer assessments use models. The results do not include human rating or calibration.

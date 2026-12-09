@@ -532,6 +532,19 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
                 row["assigned_difference_sum_bounds"]) == (count, delta, bounds)
         assert f"${delta:+.2f}$" in tex
     print("Submission source matched the separate CUPID assessment.")
+    crossover = ROOT / "qamc/implementation/experiments/fixed_packet_writer_cross_v1/RESULT.json"
+    readout = json.loads(crossover.read_bytes())
+    stress = tex.split(r"\paragraph{Changing only the final writer.}", 1)[1].split(r"\paragraph", 1)[0]
+    detail, figure = [readout["native"][track] for track in ("DetailedJudge", "Figure14Judge")]
+    assert detail["common_tasks"] == figure["common_tasks"] == readout["active"] == 8
+    assert detail["common_positions"] == figure["common_positions"] == 52
+    qd, qf, rd, rf = [tuple(track["quartet_match"][method + "-" + writer]
+                            for writer in ("qwen", "gpt"))
+                      for method in ("qamc", "rp") for track in (detail, figure)]
+    assert f"QAMC moves from {qd[0]} to {qd[1]} on Detailed and {qf[0]} to {qf[1]}" in stress
+    assert f"RP moves from {rd[0]} to {rd[1]} and {rf[0]} to {rf[1]}" in stress
+    assert f"All {readout['audit']['INVALID_AUDIT']} new behavior reviews fail output validation" in stress
+    print("Submission source matched the fixed terminal writer crossover.")
     print("Submission source matched the main table and appendix comparisons.")
 
 
