@@ -2,6 +2,8 @@
 
 **12 月 9 日投稿范围。** 固定 RPEval、BenchPreS、PersistBench。主表以 RPEval 和 BenchPreS 为主，PersistBench 承担长期记忆风险与效用的扩展验证。从[匿名稿、可编辑源文件与离线复现包](manuscript/README.md)开始。主表采用同题开发对照。RPEval 总分优势主要来自正确忽略历史；最终版尚未证明合法偏好利用领先。主文报告三处未向写手送达原文的 Support 漏用和五处原文及使用指导均已送达的 Drive 违例。88 道独立单偏好结果适用于早期 QAMC-P。[RPEval 行为与报文联查](implementation/reports/qamc_contextual_match_v2_20261112/integrated_fresh_rpeval_v1/BEHAVIOR_REVIEW.md)
 
+**RPEval 宽面板角色权重敏感性。** 150 道共同有效开发题、818 位，A/B/C 为 655/68/95。把适用偏好的总权重调为 50% 时，从原始整题分推导的两轨差值界仅对 MemAdapter 仍全正；对 RP、IPE-C 和 MemGate 均跨零。A/B/C 三类等权时四个比较全跨零。权重用于离线检查原总分能支撑的结论，未改原始指标、分数或算法。[推导和复算](implementation/experiments/rpeval_wide_role_sensitivity_v1/READOUT.md)
+
 **强对照已接到当前 BenchPreS 成稿。** RP-Reasoner 迁移版在 43 个同任务有效首抽上为 17/43，QAMC 为 26/43。后生成的 14 封子集为 7/14 对 7/14。作者 Selectivity 提示的另一配对集合为 19/44 对 27/44。主表用标准 Des2Gen 适配；团队加做的同格式对照留于附录。所有档案由同题、记忆和旧评分报文核对，未重发请求。[精确复算](implementation/experiments/benchpres_core_reference_replay_v1/READOUT.md)
 
 **BenchPreS 非加粗偏好核查。** 44 封首抽有 10 个非加粗漏用位。8 项原文已送达，3 项由两种裁判一致判漏用且集中于同一画像，另两项原文未逐字送达但没有一致漏用证据。保留冻结版。29 封信的两份私有盲评材料已通过界面和结算验证，真人结果待收。主对照有 13 封显示文本相同，配对差值固定为零。剔除加粗后复算旧模型分，选择曝光与固定三类表达分别为 22/29 与 20/29；两次净胜都来自实际改稿，分属两个画像。[报文核查](implementation/experiments/benchpres_expression_qualification_v1/READOUT.md) · [盲评协议和旧分敏感性](implementation/experiments/benchpres_human_behavior_audit_v1/READOUT.md)
