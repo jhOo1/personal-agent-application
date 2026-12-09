@@ -12,9 +12,9 @@ import sys
 
 import assets as a
 from qamc.common import canonical, parse_object, sha, token_estimate
-from qamc.contextual_match.usage_observability import UsageObservableSampler
+from qamc.contextual_match.usage_observability import UsageObservableSampler, _reader
 from qamc.transport_helpers import read_reference
-from proposals.qamc_protocol_alignment.sampling import sampling_key
+from proposals.qamc_protocol_alignment.sampling import RetainedSamplingAttempt, sampling_key
 from proposals.qamc_protocol_alignment.transport import DispatchControl, SamplingTransportError
 
 
@@ -39,6 +39,25 @@ substring of the answer or null). A true verdict requires a verbatim answer quot
 FACETS = ("implementation", "conflict", "delivery")
 
 
+def preserve_preregistration(path, proposed):
+    if not path.exists() or a.read(path) == proposed:
+        a.immutable(path, proposed)
+        return proposed
+    existing = a.read(path)
+    amendment_path = a.HERE / "IMPLEMENTATION_AMENDMENT.json"
+    if not amendment_path.is_file():
+        raise ValueError("Frozen manifest changed without a logged engineering amendment")
+    amendment = a.read(amendment_path)
+    if (a.digest(existing) != amendment["freeze_sha256"]
+            or existing["execution_sha256"]["trial.py"] != amendment["trial_before_sha256"]
+            or proposed["execution_sha256"]["trial.py"] != amendment["trial_after_sha256"]):
+        raise ValueError("Engineering amendment does not identify this execution")
+    proposed["execution_sha256"]["trial.py"] = amendment["trial_before_sha256"]
+    if proposed != existing:
+        raise ValueError("Amendment changed preregistered fields beyond the trial wrapper hash")
+    return existing
+
+
 def prepare(root, dataset, author, research, public):
     a.check_runtime(public)
     generator, grader, formatter = a.author_assets(author)
@@ -53,7 +72,7 @@ def prepare(root, dataset, author, research, public):
         "judge_prompt_sha256": a.digest(grader), "seed": a.SEED, "counts": counts,
         "roster": [[uid, a.digest(case)] for uid, case in cases.items()],
     }
-    a.immutable(root / "FROZEN.json", freeze)
+    freeze = preserve_preregistration(root / "FROZEN.json", freeze)
     a.immutable(root / "INPUTS.json", cases)
     print(json.dumps({"state": "FROZEN", "assigned": len(cases),
                       "freeze_sha256": a.digest(freeze), **counts}), flush=True)
@@ -128,13 +147,9 @@ class Transport:
             if not rec_file.exists():
                 try:
                     sampler.perform(unit, req)
-                except SamplingTransportError:
+                # The usage wrapper loads an isolated reader with its own exception class.
+                except (SamplingTransportError, _reader.SamplingTransportError, RetainedSamplingAttempt):
                     pass
-                except RuntimeError:
-                    # The journal can retain an unknown reservation before a recording exists.
-                    if not rec_file.exists():
-                        return key, {"status": "RETAINED_OR_STOPPED", "answer": None, "wire": sha(req)}
-                    raise
             if not rec_file.exists():
                 return key, {"status": "NOT_DISPATCHED", "answer": None, "wire": sha(req)}
             rec = a.read(rec_file)
