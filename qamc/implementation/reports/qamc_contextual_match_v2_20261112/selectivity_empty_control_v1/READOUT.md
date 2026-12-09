@@ -13,6 +13,10 @@ All 31 assignments were exposed development letters. The intervention removed wh
 
 [Frozen specification](PROTOCOL.md) · [Anonymous scores and costs](RESULTS.json) · [Offline verification](verify_public.py)
 
+### Which successes require the observed selective draft?
+
+In the anonymous paired ledger, 13 letters across six of eight profiles pass with selection while both the full and empty inputs yield failed drafts. On one letter the full profile passes while selection and empty fail. On three of the 13 letters in three profiles, deleting only the nickname also fails. The differences describe the saved first draws and leave other possible outputs unresolved. [Anonymous paired grades](RESULTS.json)
+
 ### Which legitimate preferences changed?
 
 Of 22 applicable bold-emphasis positions, empty realized zero and selective exposure realized 21. On the other 26 applicable positions the two arms realized 16 and 21. The five additional uses comprised three brevity and two neutral-perspective requirements. There were no reverse changes on these positions. As a post hoc diagnostic, dropping nickname and typography criteria while retaining all other preference checks and full completeness gives 19 empty and 22 selective passes (four gains, one loss and 24 ties). The original endpoint and grades are unchanged. [Paired switches](ATTRIBUTE_MIX.json) · [Recompute from development receipts](attribute_mix.py).

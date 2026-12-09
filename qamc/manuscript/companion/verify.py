@@ -177,6 +177,23 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
             assert archive.read(f"figures/{stem}.pdf").startswith(b"%PDF")
             assert archive.read(f"figures/{stem}.svg").startswith(b"<svg")
         verify_exposure_figure(archive.read("figures/fixed_writer_exposure.svg"))
+    selection_report = json.loads((REPORTS / "selectivity_empty_control_v1/RESULTS.json").read_bytes())
+    unique_passes, unique_profiles, displaced, full_only = 0, 0, 0, 0
+    for profile in selection_report["anonymous_profiles"]:
+        profile_passes = 0
+        for row in profile:
+            if not all(row.values()):
+                continue
+            selected = row["WITHDRAW"][-1]
+            full, empty = row["FULL"][-1], row["EMPTY"][-1]
+            profile_passes += int(selected and not (full or empty))
+            displaced += int(not selected and (full or empty))
+            full_only += int(full and not (selected or empty))
+        unique_passes += profile_passes
+        unique_profiles += int(profile_passes > 0)
+    assert (unique_passes, unique_profiles, displaced, full_only) == (13, 6, 1, 1)
+    assert f"both extremes fail on {unique_passes} letters across six profiles." in tex
+    assert "One letter passes with full history alone." in tex
     replay = run_path(str(REPORTS / "frozen_public_replay_v1/verify.py"))
     outcomes = replay["verify"]()
     advice, current_letters = outcomes["advice"], outcomes["letter"]
