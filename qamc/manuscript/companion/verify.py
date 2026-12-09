@@ -581,6 +581,26 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     assert derived["writes"] == recovery["source_groups"] == derived["prior_drive_same_request"] == 5
     assert derived["positions"] == 34 and recovery["new_model_requests"] == 0
     assert "Keeping all prior-Drive records also reproduces all five exact restored requests" in tex
+    anchor = REPORTS / "b2_diet_query_specialist_replay_v1"
+    crossed = json.loads(subprocess.check_output([sys.executable, "-B", str(anchor / "crossed_exposure.py")]))
+    assert crossed == json.loads((anchor / "CROSSED_EXPOSURE.json").read_bytes())
+    all_pairs = crossed["all"]
+    assert all_pairs["own_keep_empty"]["pass/fail"] == 16
+    assert all_pairs["keep_ignore_among_own_keep_wins"] == {"pass": 12, "fail": 4}
+    assert all_pairs["coverage"] == {"complete_pairs": 4, "keep_ignore_known": 20, "empty_ignore_known": 4}
+    assert all_pairs["strict_reversals_bounds"] == [0, 5]
+    assert "KEEP alone passes the applicable history on 16 of 86 paired comparisons" in tex
+    assert "Twelve of those KEEP drafts also pass the ignore partner and four fail it" in tex
+    assert "Only four pairs have all four verdicts" in tex
+    assert "Completions of missing verdicts allow zero to five reversals" in tex
+
+    applicable_path = REPORTS / "applicable_pair_crossover_v1"
+    applicable = json.loads((applicable_path / "RESULTS.json").read_bytes())["pairs"]
+    count = Counter(sum(all(s == direction["positions"] for s in direction["scores"].values())
+                        for direction in pair["directions"]) for pair in applicable)
+    family_coverage = run_path(str(applicable_path / "family_coverage.py"))["summarize"](applicable)
+    assert count == {0: 2, 1: 3, 2: 1} and len(family_coverage) == 4
+    assert "Four have a shared draft. In two, each draft passes only its own history." in tex
     final = json.loads((REPORTS / "integrated_candidate_v1/FINAL_EXPOSURE_RESULTS.json").read_bytes())
     total = sum(final["tasks"].values())
     keep = sum(count for outcome, count in final["tasks"].items() if outcome.startswith("pass/"))
