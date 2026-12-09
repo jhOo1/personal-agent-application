@@ -32,4 +32,12 @@ Across all 93 assignments, assigning each missing outcome either admissible valu
 
 No new model calls or newly opened tasks. The public replay verifies the join's aggregate from anonymous counts. With the private research checkout, `bash export.sh /path/to/qamc-contrastive` can reconstruct those counts from recorded results. Public verification runs with `python3 replay.py` and requires Python 3.10 or newer.
 
+## Why shared failures do not create a difference against Gate
+
+A read-only replay binds each of the 54 delegated draw slots to the frozen writer request, the matching Gate transport receipt and exactly the same output of the final QAMC wrapper. For delivered texts it rebuilds the five attribute and one completeness requests from that text, verifies the grading receipts, and recomputes the archived grade. There are 47 scored slots, five shared unknown writer deliveries and two shared unknown grades. An unresolved draw remains unresolved for each system's absolute performance. Its paired difference is exactly zero because both systems used the same scheduled draw and grading record.
+
+Counting the seven shared unknowns as separate missing outcomes would widen the 93-draw joint-pass difference against Gate from **+2 to +9** to **−5 to +16**. The corresponding profile-balanced interval would widen from **+2.99 to +9.79** to **−2.85 to +15.62** percentage points. These are missing-outcome bounds for the exposed development roster. The replay authenticates the basis for coupling. It does not estimate performance on additional tasks or certify coupling in any future run.
+
+Run \`bash export.sh /path/to/qamc-contrastive --audit-gate-slots\` to reproduce the anonymous [receipt counts](GATE_SLOT_AUDIT.json) from the restricted archive. This mode makes no new model calls and does not output task identities, requests, drafts or ratings. The default export remains the original anonymous grade extraction.
+
 [Anonymous draws](ANONYMOUS_DRAWS.json) · [Replay](replay.py) · [Saved result](SUMMARY.json)
