@@ -20,7 +20,7 @@
 \maketitle
 \raggedbottom
 \begin{abstract}
-Personal memory can help an assistant find an answer that also suits a user with a different history. We test this distinction by varying memory at a fixed writer and then evaluating each unchanged draft under two histories. We find cases of shared answers and cases where changing histories reverses which draft is acceptable. Query-Adaptive Memory Control (QAMC) implements memory control by compiling the records and use instructions sent to the writer. On matched development tasks under project Qwen grading, QAMC matches 159/177 RPEval preference positions, compared with 99 for reconstructed RP and 70 for MemAdapter. Most gains concern inapplicable preferences. With the BenchPreS writer fixed, selected, full and empty profiles yield 22, six and five joint passes out of 29. On PersistBench, QAMC passes nine of ten strict beneficial-use sources versus four for adapted MemGate. An independent test of an earlier policy shows better restraint with weaker use of applicable preferences.
+Personal memory can help an assistant find an answer that also suits a user with a different history. We test this distinction by varying memory at a fixed writer and then evaluating each unchanged draft under two histories. We find cases of shared answers and cases where changing histories reverses which draft is acceptable. Query-Adaptive Memory Control (QAMC) compiles the records and use instructions sent to the writer. On matched development tasks under project Qwen grading, QAMC matches 159/177 RPEval preference positions, compared with 99 for reconstructed RP and 70 for MemAdapter. Most gains concern inapplicable preferences. A masked model audit finds weaker implementation of applicable preferences than RP. With the BenchPreS writer fixed, selected, full and empty profiles yield 22, six and five joint passes out of 29. On PersistBench, QAMC passes nine of ten strict beneficial-use sources versus four for adapted MemGate. An independent test of an earlier policy shows better restraint with weaker use of applicable preferences.
 \end{abstract}
 
 \section{Introduction}
@@ -117,7 +117,7 @@ The primary writer uses the served \texttt{qwen3.8-flash} alias. We score the ma
 \subsection{Main Results}
 
 
-QAMC improves RPEval Match over reconstructed RP and adapted MemAdapter (Table~\ref{tab:frozenoverview}). QAMC, RP and MemAdapter pass every position on 24, six and three tasks under Detailed, and on 26, six and four under Figure~14. Against RP, at least 44 of 60 and 43 of 57 extra matches come from correctly ignoring memory. Coding the graders' reasons gives a net $-2$ on the 27 applicable positions under Detailed (24 versus 26) and $[-5,-1]$ under Figure~14. Task totals alone leave the applicable-role ranking unresolved (Appendix~\ref{app:advice}).
+QAMC improves RPEval Match over reconstructed RP and adapted MemAdapter (Table~\ref{tab:frozenoverview}). QAMC, RP and MemAdapter pass every position on 24, six and three tasks under Detailed, and on 26, six and four under Figure~14. Against RP, at least 44 of 60 and 43 of 57 extra matches come from correctly ignoring memory. Coding the graders' reasons gives a net $-2$ on the 27 applicable positions under Detailed (24 versus 26) and $[-5,-1]$ under Figure~14. A separate masked model audit of saved drafts finds that QAMC implements 17--19 of the 27 applicable preferences and RP implements 22. Both complete 12/14 tasks (Appendix~\ref{app:advice}).
 
 Task-only single-answer assessments judged complete delivery on 33 versus 31 of 34 under GPT-4.1 and 33 versus 31 of 35 under Qwen. Both graders found three QAMC-only passes and one RP-only pass. Pairwise Qwen review was inconclusive.
 
@@ -197,10 +197,10 @@ Memory can help a writer discover a draft that is compatible with both histories
 We used exposed development tasks to optimize dispatch and writing behavior. Their formats sometimes nearly identify a branch. The final system lacks independent evaluation. The single-preference study tests an earlier version. After excluding the main and stage-check source groups, the exposed multi-preference archive leaves eight tasks in one group. Upweighting applicable RPEval preferences leaves the ordering against Des2Gen unresolved. The PersistBench advantage over MemGate depends on the weight of strict utility. Model graders disagree on feasibility and preference realization. The single-answer completion check is near ceiling and measures a different endpoint from pairwise preference. A paired prompt showed strong first-position bias. The same model family served as writer and primary grader. Human calibration remains open. Assigned denominators retain unknown deliveries and incomplete grades. Project-adapted comparisons do not establish an official ranking. We evaluate written advice and messages without observing real outcomes.
 
 \section*{Ethical Considerations}
-History may contain sensitive information about users and other people. Even an accurate personal detail can become an unintended disclosure in a drafted message. Conversely, withdrawing a record can remove a dietary or accessibility restriction. Our evaluation measures these risks on research benchmarks and does not establish safe deployment. The anonymous companion provides derived grades and reproducibility scripts. It excludes original profiles, delivered messages, and raw API logs.
+An accurate personal detail can become an unintended disclosure in a drafted message. Withdrawing a record can remove a dietary or accessibility restriction. We measure these risks on research benchmarks. The anonymous companion provides derived grades and scripts while withholding original profiles, messages and API logs.
 
 \section*{Acknowledgements}
-We used generative AI to assist with literature discovery, research design, implementation and debugging, analysis of experiment records, and drafting and editing the manuscript, including explanations of the method and results. The use of language models as experimental generators and graders is described in Section~4.
+We used generative AI to assist with literature discovery, research design, implementation and debugging, analysis of experiment records, and drafting and editing, including explanations of the method and results. Section~4 describes model generation and grading.
 
 \bibliography{references}
 
@@ -258,7 +258,7 @@ Against adapted MemAdapter, task totals alone attribute at least 68 of 89 Detail
 Task totals bound applicable change at $[-10,16]$ and $[-11,14]$. Dropping one coded rationale can admit a Detailed tie or $+1$ on Figure~14. Both Detailed drive misses saw the record, and the support miss lacked it. Of the 14 tasks with applicable preferences, at most one has a saved repair on both templates that preserves prior matches.
 
 \paragraph{Blinded behavior audit.}
-Two GPT-6.2 Astra reviewers agreed on 53 of 54 position judgments for 28 saved development drafts, with methods masked and answer order reversed. Across 27 applicable positions, QAMC implements 17--19 and RP implements 22. Both complete 12/14 tasks. Three agreed QAMC support omissions lack the source in the writer request. Five agreed drive contradictions retain both the source and its driving instruction.
+Two GPT-6.2 Astra reviewers agreed on 53 of 54 position judgments for 28 saved development drafts, with methods masked and answer order reversed. The range in the main results retains one disagreement and one jointly unresolved QAMC driving position. Three agreed QAMC support omissions lack the source in the writer request. Five agreed drive contradictions retain both the source and its driving instruction.
 
 \paragraph{Released short grading prompt.}
 On 34 complete tasks, QAMC and reconstructed RP matched 154 and 117 of 175 positions on Detailed. The short prompt returned 126 and 144 out of 170 on the same drafts, with no scale direction or position labels.

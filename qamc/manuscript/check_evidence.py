@@ -27,15 +27,17 @@ def check_submission_behavior():
     require(all(row["verbatim_visible"] and row["writer_role"] == "C"
                 for row in contradictions), True, "visible drive guidance")
     require(delivery["passes"]["QAMC"], delivery["passes"]["RP"], "equal task delivery")
+    main_results = tex.split(r"\subsection{Main Results}", 1)[1].split(r"\subsection{Analysis}", 1)[0]
     claims = [
-        f"agreed on {agreement[0]} of {agreement[1]} position judgments",
-        f"Across {targets['assigned']} applicable positions, QAMC implements {qamc}--{qamc + unknown}",
-        f"and RP implements {rp}",
+        f"QAMC implements {qamc}--{qamc + unknown} of the {targets['assigned']} applicable preferences",
+        f"and RP implements {rp}.",
         f"Both complete {delivery['passes']['QAMC']}/{delivery['assigned']} tasks",
     ]
     for claim in claims:
-        require(tex.count(claim), 1, "submission behavior audit: " + claim)
-    return len(claims) + 5
+        require(main_results.count(claim), 1, "submission main results: " + claim)
+    agreement_claim = f"agreed on {agreement[0]} of {agreement[1]} position judgments"
+    require(tex.count(agreement_claim), 1, "submission behavior-audit agreement")
+    return len(claims) + 6
 
 
 def check_source_balanced_delivery(root, paper):
