@@ -1,12 +1,18 @@
 # Candidate external check for applicable-memory use
 
-**Design only.** The blinded model audit concerns saved development answers and leaves independent evidence for the final QAMC system open. The documented RPEval screen leaves ten single-preference items across five groups outside the previous reservation and zero multi-preference items. The eight remaining multi-preference items in the exposed archive constitute one development group. The two counts use different source screens. [Independent inventory](../formal_inventory_metadata_v1/DECISION.md) · [Exposed archive](../source_balanced_release_crossover_v1/EXPOSED_REMAINDER.json)
+**Offline feasibility only.** The blinded model audit concerns saved development answers and leaves independent evidence for the final QAMC system open. The documented RPEval screen leaves ten single-preference items across five groups outside the previous reservation and zero multi-preference items. The eight remaining multi-preference items in the exposed archive constitute one development group. The two counts use different source screens. [Independent inventory](../formal_inventory_metadata_v1/DECISION.md) · [Exposed archive](../source_balanced_release_crossover_v1/EXPOSED_REMAINDER.json)
 
 ## Public candidate and contract
 
 The published CUPID dataset provides 756 English cases grouped by persona, with eight prior interaction sessions per case. Its Contrastive category uses earlier interactions with differing preferences for related contexts. This makes it suitable for probing whether an answer acts on the correct applicable preference with a plausible distractor in history. CUPID measures contextual alignment and uses neither RPEval's role labels nor QAMC's fixed-draft history swap. Report a separate external transfer result if evaluated. [Paper](https://arxiv.org/abs/2508.01674) · [Data and CC BY 4.0 license](https://huggingface.co/datasets/kixlab/CUPID)
 
 At the checked release revision `a8560cab293ae98be4fe260689d58bddf96b51ef`, the published generator receives the current request and the prior dialogue texts. The formatter preserves message order and speaker identity in eight sessions. It omits populated per-session preference metadata. The generation judge then receives the current request, the model response, the gold current preference, and its checklist. The 1–10 result is judged by GPT-4o in the paper. Use the actual published prompt, parser, and reported judge when available. Label any judge substitution and keep error statuses visible alongside the release-compatible score. [Evaluation flow](https://github.com/kixlab/CUPID/blob/a8560cab293ae98be4fe260689d58bddf96b51ef/evaluation/pipeline/evaluate.py#L120-L162) · [Session formatting](https://github.com/kixlab/CUPID/blob/a8560cab293ae98be4fe260689d58bddf96b51ef/utils/formatting.py) · [Published rubric](https://arxiv.org/html/2508.01674v2#A2)
+
+## What the frozen implementation can test
+
+An invented eight-session English lunch fixture reproduced the author's full-log formatting exactly when its eight QAMC input records were reconstructed as a single log. The public serving entry excluded inserted evaluator-only fields from all five simulated requests. It used general advice, retained the proposed three-record packet, and skipped the dual-reader refinement. This is consistent with the source code. Access to the specialized refinement requires a query containing one of the Chinese request patterns. The disputed-exclusion recovery also checks Chinese lexical cues in a recognized requester turn. A faithful unmodified English input is suited to an external test of general memory control. Evidence about the paper's specialist refinement requires eligible queries and observed executions of that refinement. [Specialist predicate](../b2_diet_query_specialist_replay_v1/task_dispatch.py) · [Request patterns](../b2_decision_need_v1/policy.py) · [Refinement call site](../dominant_packet_contrast_v1/serve_candidate.py) · [Recovery rule](../source_exclusion_rescue_v1/exclusion_policy.py)
+
+Run the [fixture](external_format_smoke.py) with Python 3.11+, the deployed QAMC tokenizer dependency and a local checkout at the author revision above. It reads only the author's formatter and invented input.
 
 ## Minimal feasible comparison
 
@@ -16,4 +22,4 @@ At the checked release revision `a8560cab293ae98be4fe260689d58bddf96b51ef`, the 
 
 PairPref is more directly applicable to a counterfactual applicability test because the paired contexts change which preference should be used. The current review verified its paper and example protocol. A downloadable full test roster with usable terms was not verified. Its free-generation grader is also distinct from a direct audit of viable task actions. [PairPref](https://arxiv.org/abs/2609.34526)
 
-No dataset roster was selected or dispatched, and no writer or grader was called for this feasibility check.
+No dataset roster was selected or dispatched. The English smoke test used injected receipts and made zero live writer and grader requests.
