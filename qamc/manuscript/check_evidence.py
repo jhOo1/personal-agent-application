@@ -35,6 +35,8 @@ def check_submission_behavior():
         f"Both complete {delivery['passes']['QAMC']}/{delivery['assigned']} tasks",
         (f"on {joint['passes']['QAMC']}--{joint['passes']['QAMC'] + joint['unknown']['QAMC']}"
          f" versus {joint['passes']['RP']} of {joint['assigned']} tasks"),
+        "All three agreed Support omissions occurred without the relevant record in the writer input.",
+        "All five agreed Drive violations occurred with the record and its Drive instruction present",
     ]
     for claim in claims:
         require(main_results.count(claim), 1, "submission main results: " + claim)
