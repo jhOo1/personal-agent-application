@@ -4,6 +4,8 @@
 
 **12 月 9 日算法决策。** 保留论文所用冻结算法。闭合整组选项作用域的试验只改变一份答案，原生分未通过门槛。双读器一致的 Support 恢复诊断也没有足够证据支持部署。使用已存聚合核验，旧模型请求和正式封存都无需打开。[同候选作用域试验及 Support 诊断](implementation/experiments/scoped_option_enforcement_v1/READOUT.md)
 
+**容量旁支结算。** 四个老 CUPID 开发来源中，原 QAMC 没有交付，单副本准备恢复两份回答，作者全史对照四份均交付。恢复稿没有达到预定质量门槛。剩下一个真实超限发生在后续读器，正式外部结果不用于调整此分支。[冻结协议、原分和失败账本](implementation/reports/qamc_contextual_match_v2_20261112/cupid_external_transfer_v1/capacity_development/OVERFLOW_READOUT.md)
+
 **12 月 7 日开发版本定稿。** 后续同题对照统一从[冻结配置、三基准成绩与复验入口](implementation/reports/qamc_contextual_match_v2_20261112/performance_freeze_v1/READOUT.md)开始。简明重写和四词事实检查保留在实验分支。88 道独立单偏好成绩属于早期 QAMC-P。
 
 从[当前论文方法、性能锚点与复现版本](manuscript/UNIFIED_METHOD_FRAMING.md)开始。下文保留各阶段交接记录，其中对“当前方法”的描述应结合所属阶段阅读。

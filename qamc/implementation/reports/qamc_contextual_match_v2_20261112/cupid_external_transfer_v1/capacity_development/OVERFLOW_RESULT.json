@@ -1,0 +1,124 @@
+{
+  "actual_preparation_token_estimates": [
+    [
+      33159,
+      17024
+    ],
+    [
+      35730,
+      18243
+    ],
+    [
+      35815,
+      18288
+    ]
+  ],
+  "anonymous_cohorts": {
+    "estimated_overflow": [
+      {
+        "author-full": {
+          "generation": "OK",
+          "native_score": 4
+        },
+        "original": {
+          "final_writer_reached": false,
+          "generation": "LOCAL_CAPACITY",
+          "native_score": null,
+          "preparation_stage_seen": false
+        },
+        "overflow-only": {
+          "final_writer_reached": true,
+          "generation": "OK",
+          "native_score": 4,
+          "preparation_stage_seen": true
+        }
+      },
+      {
+        "author-full": {
+          "generation": "OK",
+          "native_score": 8
+        },
+        "original": {
+          "final_writer_reached": false,
+          "generation": "LOCAL_CAPACITY",
+          "native_score": null,
+          "preparation_stage_seen": false
+        },
+        "overflow-only": {
+          "final_writer_reached": false,
+          "generation": "LOCAL_CAPACITY",
+          "native_score": null,
+          "preparation_stage_seen": true
+        }
+      },
+      {
+        "author-full": {
+          "generation": "OK",
+          "native_score": null
+        },
+        "original": {
+          "final_writer_reached": false,
+          "generation": "LOCAL_CAPACITY",
+          "native_score": null,
+          "preparation_stage_seen": false
+        },
+        "overflow-only": {
+          "final_writer_reached": true,
+          "generation": "OK",
+          "native_score": null,
+          "preparation_stage_seen": true
+        }
+      }
+    ],
+    "under_limit_control": [
+      {
+        "author-full": {
+          "generation": "OK",
+          "native_score": 10
+        },
+        "original": {
+          "final_writer_reached": true,
+          "generation": "FAILED_DELIVERY_UNKNOWN",
+          "native_score": null,
+          "preparation_stage_seen": true
+        },
+        "overflow-only": {
+          "final_writer_reached": true,
+          "generation": "FAILED_DELIVERY_UNKNOWN",
+          "native_score": null,
+          "preparation_stage_seen": true
+        }
+      }
+    ]
+  },
+  "control_checks": {
+    "equal_stage_trace": true,
+    "equal_terminal_status": true,
+    "same_answer": null,
+    "same_writer_request": true
+  },
+  "generations": {
+    "author-full": {
+      "OK": 4
+    },
+    "original": {
+      "FAILED_DELIVERY_UNKNOWN": 1,
+      "LOCAL_CAPACITY": 3
+    },
+    "overflow-only": {
+      "FAILED_DELIVERY_UNKNOWN": 1,
+      "LOCAL_CAPACITY": 1,
+      "OK": 2
+    }
+  },
+  "ledger": {
+    "physical": 24,
+    "reported_tokens": 333216,
+    "statuses": {
+      "FAILED_DELIVERY_UNKNOWN": 1,
+      "OK": 23
+    },
+    "usage_unknown": 1
+  },
+  "tasks": 4
+}
