@@ -112,6 +112,15 @@ def write_forms(rows, dest):
     Random(seed).shuffle(ranked)
     groups = {group: f"G{i:02d}" for i, group in enumerate(sorted({x[0] for x in rows}), 1)}
     summaries = {}
+    shared_with_selected = Counter()
+    draft_classes = []
+    for _, _, row in ranked:
+        by_text = {}
+        classes = {arm: by_text.setdefault(answer, len(by_text))
+                   for arm, answer in row["answers"].items()}
+        draft_classes.append(classes)
+        for arm in ARMS.keys() - {"WITHDRAW"}:
+            shared_with_selected[arm] += int(classes[arm] == classes["WITHDRAW"])
     input_html = (HERE / "review.html").read_text()
     for reviewer in ("reader-1", "reader-2"):
         token = sha(f"{seed}/{reviewer}")[:18]
@@ -127,7 +136,8 @@ def write_forms(rows, dest):
             displayed = dict(zip(LABELS, (row["answers"][key] for key in order), strict=True))
             cases.append(dict(case=case_id, **{k: v for k, v in row.items() if k != "answers"}, answers=displayed))
             answers[case_id] = dict(profile=groups[group], appropriate=appropriate,
-                                    arms=dict(zip(LABELS, order, strict=True)))
+                                    arms=dict(zip(LABELS, order, strict=True)),
+                                    draft_classes=draft_classes[i - 1])
         payload = json.dumps(dict(token=token, cases=cases), ensure_ascii=True).replace("<", r"\u003c")
         (dest / f"{reviewer}.html").write_text(input_html.replace("/* PACKET_DATA */ null", payload))
         summaries[token] = answers
@@ -135,7 +145,9 @@ def write_forms(rows, dest):
     summary = {"letters": len(rows), "profiles": len(groups), "forms": 2,
                "draft_slots_per_form": len(rows) * len(ARMS), "method_calls": 0,
                "nonformat_positions_per_arm": sum(len(f) for _, f, _ in rows),
-               "nonformat_slot_count_per_letter": dict(Counter(len(r[1]) for r in rows))}
+               "nonformat_slot_count_per_letter": dict(Counter(len(r[1]) for r in rows)),
+               "shared_drafts_with_selected": dict(sorted(shared_with_selected.items())),
+               "unique_displayed_drafts": sum(len(set(classes.values())) for classes in draft_classes)}
     (dest / "PACKET_SUMMARY.json").write_text(json.dumps(summary, indent=2))
     print(json.dumps(summary, indent=2))
 

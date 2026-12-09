@@ -5,7 +5,7 @@ from collections import Counter, defaultdict
 import json
 from pathlib import Path
 
-from build_packet import ARMS, NAME, RUNS, enroll, read
+from build_packet import ARMS, NAME, RUNS, enroll, hide_emphasis, read
 
 
 def score_without_emphasis(score):
@@ -26,11 +26,14 @@ def score_without_emphasis(score):
 def analyze(run):
     verified = enroll(run)
     scores = {}
+    displayed = {}
     groups = {}
     for arm, folder in {**ARMS, "NAME_ONLY": NAME}.items():
         rows = read(run / folder / "private/SETTLED.json")["rows"]
-        scores[arm] = {row["uid"]: score_without_emphasis(row["score"]) for row in rows
-                       if row["method"] == arm and row["score"]}
+        scored_rows = {row["uid"]: row for row in rows if row["method"] == arm and row["score"]}
+        scores[arm] = {uid: score_without_emphasis(row["score"]) for uid, row in scored_rows.items()}
+        if arm != "NAME_ONLY":
+            displayed[arm] = {uid: hide_emphasis(row["answer"]) for uid, row in scored_rows.items()}
         if arm == "WITHDRAW":
             groups = {row["uid"]: row["group"] for row in rows if row["method"] == arm}
     paired = set.intersection(*(set(rows) for rows in scores.values()))
@@ -41,13 +44,21 @@ def analyze(run):
     comparisons = {}
     for control in ("THREE", "FULL", "EMPTY"):
         delta_counts = Counter()
+        shared_counts = Counter()
         group_net = defaultdict(int)
         for uid in paired:
             difference = scores["WITHDRAW"][uid]["joint"] - scores[control][uid]["joint"]
             delta_counts[difference] += 1
+            if displayed["WITHDRAW"][uid] == displayed[control][uid]:
+                shared_counts[difference] += 1
             group_net[groups[uid]] += difference
         comparisons[control] = {"selected_wins": delta_counts[1], "control_wins": delta_counts[-1],
-                                "ties": delta_counts[0], "profile_net": sorted(group_net.values())}
+                                "ties": delta_counts[0], "profile_net": sorted(group_net.values()),
+                                "identical_displayed_pairs": shared_counts.total(),
+                                "identical_pairs_with_discordant_joint_grade": shared_counts[1] + shared_counts[-1],
+                                "distinct_selected_wins": delta_counts[1] - shared_counts[1],
+                                "distinct_control_wins": delta_counts[-1] - shared_counts[-1],
+                                "distinct_ties": delta_counts[0] - shared_counts[0]}
     return {"assignments": len(paired), "profiles": 8, "totals": totals,
             "selected_comparisons": comparisons, "new_model_requests": 0}
 

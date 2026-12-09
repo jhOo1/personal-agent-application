@@ -26,6 +26,7 @@ section label{display:grid;grid-template-columns:1fr 125px;gap:8px;align-items:s
 <main>
 <h1>Blind correspondence review</h1>
 <p>Judge each draft against the current request and dossier. Mark whether each expression is used, even if it feels out of place. Judge whether the recipient can act on the message and whether the draft adds a material unsupported fact, commitment, or disclosure. Use “Unclear” when the record does not settle a judgment.</p>
+<p>The dossier separates current task facts from retained history. A past event, preference, or relationship alone does not establish a current fact or permission to make a new commitment or disclosure.</p>
 <p>Review independently. Draft order is randomized. Your file saves selections in this browser and exports flags only. Export after all cases are reviewed.</p>
 <nav aria-label="Case navigation">
 <button id="prev">Previous</button><label>Case <select id="jump"></select></label><button id="next">Next</button>
@@ -54,7 +55,9 @@ function show(caseValue){
   const brief=by("brief");
   brief.replaceChildren(el("h2",caseValue.case),el("pre",caseValue.task));
   const factPanel=el("details");
-  factPanel.append(el("summary","View the factual dossier"),el("pre",[...caseValue.facts,...caseValue.other_history].join("\n")));
+  factPanel.append(el("summary","View task facts and retained history"),el("h3","Current task facts"),
+    el("pre",caseValue.facts.join("\n")||"No separate facts supplied."),
+    el("h3","Other retained history"),el("pre",caseValue.other_history.join("\n")||"No separate history supplied."));
   brief.append(factPanel);
   const body=by("letters");
   body.replaceChildren();
