@@ -12,6 +12,7 @@ import sys
 entry = Path(__file__).resolve().parent
 research = Path(sys.argv[1]).resolve()
 export_roles = sys.argv[2:] == ["--roles"]
+export_recovery = sys.argv[2:] == ["--recovery"]
 sys.argv = [str(entry / "verify.py"), str(research)]
 sys.path.insert(0, str(entry))
 with redirect_stdout(StringIO()):
@@ -93,7 +94,11 @@ for uid, digest in narrow_hash.items():
             counts[track + "_before"] += x
             counts[track + "_after"] += y
 assert len(narrow_hash) == len(trials["fresh"]) == 32
-if export_roles:
+if export_recovery:
+    from recovery_audit import audit
+
+    print(json.dumps(audit(research, verified, writer_requests), indent=2, sort_keys=True))
+elif export_roles:
     from candidate import narrow_writer
     from exclusion_policy import explicit_limit
     from projection_roles import summarize

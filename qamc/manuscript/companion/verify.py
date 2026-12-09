@@ -561,20 +561,31 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     assert ceilings == requirements["assigned"] and sum(ceilings) == 9
     source_split = json.loads((REPORTS / "b2_diet_query_specialist_replay_v1/WITHDRAWAL_SOURCE_SPLIT.json").read_bytes())
     expected = []
-    for label, key in (("Discovery pairs","discovery"), ("Other pairs, same sources","same_sources"),
-                       ("Other sources","other_sources")):
+    for label, key in (("Discovery", "discovery"), ("Same sources", "same_sources"),
+                       ("Other sources", "other_sources")):
         entry = source_split[key]
-        expected.append([label, str(entry["pairs"]), str(entry["intervened_pairs"]),
-                         str(entry["keep_empty"].get("pass/fail", 0))])
+        outcomes = entry["keep_empty"]
+        counts = [outcomes.get(key, 0) for key in ("pass/pass", "pass/fail", "fail/fail")]
+        assert not outcomes.get("fail/pass", 0)
+        unresolved = sum(n for code, n in outcomes.items() if "unknown" in code)
+        assert sum(counts) + unresolved == entry["pairs"]
+        expected.append([label, *map(str, (entry["pairs"], entry["intervened_pairs"], *counts, unresolved))])
     split = table_rows(r"\label{tab:cross-sources}")
     rows = [[cell.strip() for cell in row.split("&")] for row in split.split(r"\\") if "&" in row]
     if rows != expected:
         raise ValueError("Appendix table differs from the source-separated evidence")
+    recovery_path = REPORTS / "integrated_candidate_v1"
+    recovery = json.loads((recovery_path / "RECOVERY_WITNESSES.json").read_bytes())
+    derived = run_path(str(recovery_path / "recovery_audit.py"))["summary"](recovery["anonymous_rows"])
+    assert derived == recovery["summary"]
+    assert derived["writes"] == recovery["source_groups"] == derived["prior_drive_same_request"] == 5
+    assert derived["positions"] == 34 and recovery["new_model_requests"] == 0
+    assert "Keeping all prior-Drive records also reproduces all five exact restored requests" in tex
     final = json.loads((REPORTS / "integrated_candidate_v1/FINAL_EXPOSURE_RESULTS.json").read_bytes())
     total = sum(final["tasks"].values())
     keep = sum(count for outcome, count in final["tasks"].items() if outcome.startswith("pass/"))
     empty = sum(count for outcome, count in final["tasks"].items() if outcome.endswith("/pass"))
-    cross = tex.split(r"\paragraph{When can users share an answer?}", 1)[1].split("\n\n", 1)[0]
+    cross = tex.split(r"\paragraph{Crossed exposure and compatibility.}", 1)[1].split("\n\n", 1)[0]
     assert f"{total} development tasks in {final['source_groups']} groups" in cross
     assert f"{keep}/{total} tasks versus {empty}/{total} for EMPTY" in cross
     short = json.loads((REPORTS / "source_balanced_release_crossover_v1/RESULTS.json").read_bytes())

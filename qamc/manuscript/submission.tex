@@ -20,7 +20,7 @@
 \maketitle
 \raggedbottom
 \begin{abstract}
-Personal memory can help an assistant find an answer that would also suit a user with a different history. To distinguish how an answer was found from where it works, we vary the evidence given to a fixed writer and assess each resulting draft unchanged under two histories. Query-Adaptive Memory Control (QAMC) compiles the writer's input for the current task. On advice requests it projects memory records and their use instructions together. On 34 matched RPEval development tasks, QAMC reaches 87.6\% Micro-ACC and 73.5\% Macro-ACC under Qwen and retains an accuracy lead over reconstructed RP under GPT-4.1. The graders disagree on overall severity and assign QAMC greater underuse severity than RP. On 44 BenchPreS development letters, QAMC passes 27 versus 19 for adapted Des2Gen. The PersistBench extension shows a gain in strict beneficial use over adapted MemGate alongside a risk trade-off.
+Personal memory can help an assistant find a draft that also fits a different history. Our crossed evaluation varies exposure for a fixed writer and scores each unchanged draft under both histories, revealing shared drafts and ranking reversals. We also introduce Query-Adaptive Memory Control (QAMC), which compiles the writer request by controlling which source records and associated uses enter generation. On 34 matched RPEval development tasks, QAMC reaches 87.6\% Micro-ACC and 73.5\% Macro-ACC under Qwen and retains an accuracy lead over reconstructed RP under GPT-4.1. The graders disagree on overall severity and both assign QAMC greater underuse severity than RP. On 44 BenchPreS development letters, QAMC passes 27 versus 19 for adapted Des2Gen. On PersistBench, QAMC improves strict beneficial use over adapted MemGate alongside a risk trade-off.
 \end{abstract}
 
 \section{Introduction}
@@ -28,7 +28,7 @@ A user asks for a picnic or board games with friends. The stored history describ
 
 Scoring each draft only under the history that produced it confounds two questions. First, does giving the writer access to history improve its answer for the current user? Second, does the resulting answer also work under a different history? An indoor plan could pass both evaluations, even if the writer found it only after seeing the pollen restriction. Other histories can make one draft acceptable and another unsuitable. A crossed evaluation can distinguish these outcomes by varying exposure at generation and swapping histories at scoring without rewriting the drafts.
 
-QAMC makes the writer request the point of intervention. A task-conditioned contract specifies how to combine the current request with evidence and instructions. For advice, the compiler uses two rankings to select source IDs and carries forward the matching records and uses together. For delegated writing, the contract specifies which profile evidence to supply to a recipient-facing writer. The experiments tie these operations to deployed prompts and inspect final drafts for both misuse and omission. Fixed-writer interventions test the compiler, while the crossed tests establish concrete shared-draft cases. Their prevalence on new sources remains open.
+We study how to control memory before it reaches the writer. We make three contributions. \textbf{Evaluation.} We cross fixed-writer exposure with fixed-draft grading to separate discovery from compatibility. \textbf{Method.} QAMC compiles writer requests under task-conditioned contracts and projects advice sources with their attached uses. \textbf{Evidence.} We test changes to actual requests and compare final drafts on RPEval, BenchPreS and, as an extension, PersistBench.
 
 \begin{figure}[t]
 \centering
@@ -46,14 +46,14 @@ QAMC makes the writer request the point of intervention. A task-conditioned cont
 
 \section{Related Work}
 
-Personalization studies change feedback histories \citep{jin2025counterfactual}, vary situations with a fixed preference \citep{lu2026pairpref}, and route among already-generated answers using estimated user utility \citep{fradkin2026value}. Human ratings show a gap between memory-conditioned generation and user preference \citep{dong2026memoryreward}. Direct recall can also diverge from natural integration in conversation \citep{sumida2026memuse}. Stage and trajectory audits trace where retrieved or delivered evidence fails to influence behavior \citep{wang2026memorybreak,xu2026pointofuse}. We intervene at generation and test whether one observed draft satisfies multiple histories under a benchmark rubric.
+Personalization studies change feedback histories \citep{jin2025counterfactual}, vary situations with a fixed preference \citep{lu2026pairpref}, and route among already-generated answers using estimated user utility \citep{fradkin2026value}. Human ratings show a gap between memory-conditioned generation and user preference \citep{dong2026memoryreward}. Direct recall can also diverge from natural integration in conversation \citep{sumida2026memuse}. Stage and trajectory audits trace where retrieved or delivered evidence fails to influence behavior \citep{wang2026memorybreak,xu2026pointofuse}. Our diagnostic couples a fixed-writer exposure contrast with rescoring each unchanged draft under both histories. The two comparisons test discovery and compatibility separately under the benchmark rubric.
 
 RP-Reasoner aggregates two intent rankings to select a personalization intent. We retain those estimates to decide what evidence enters the writer request. RPEval distinguishes ignored, supporting, and driving preferences \citep{feng2026rpeval}. We compare with its reconstructed RP-Reasoner and a task-level all-or-none variant, IPE-C. BenchPreS studies preferences in social correspondence \citep{yoon2026benchpres}, and PersistBench separates leakage, sycophancy and utility \citep{pulipaka2026persistbench}. Des2Gen separates applicability from writing \citep{jang2026des2gen}. Other work tests restraint after ingestion, conflict resolution, and grading errors \citep{zhou2026timlmem,ji2026arbitration,liu2026persevalbench}.
 
 MemGate learns a query-conditioned gate \citep{zhang2026memgate}. MemAdapter calibrates inferential influence through counterfactual induction and reflection \citep{ning2026memadapter}. TRACE-Memory trains a retrieval and admission policy for incremental response utility \citep{wang2026trace}. \citet{liu2026admit} translate memory attributes into admission decisions and compare presentations of admitted evidence. Our experiments instead separate the effect of exposure on a fixed writer from the compatibility of the resulting draft under two histories. Both approaches can control which original records the writer sees. We also compare with domain partitioning \citep{hannoon2026structured} and control exposure under a fixed GEPA-optimized writer \citep{agrawal2026gepa}.
 
-\section{Contract-conditioned memory compilation}
-A writing contract specifies how the assistant prepares evidence and instructions for a deliverable. QAMC selects a contract $r=\rho(q,x)$ using the request $q$ and current facts and context $x$. Given ordered memory $M$ and an optional profile layout $\ell$, it constructs the actual writer input $w$ from the contract-specific state $z_r$.
+\section{Source-linked memory compilation}
+QAMC operates on the actual writer request. A writing contract determines how the assistant prepares source evidence and instructions for a deliverable. QAMC selects a contract $r=\rho(q,x)$ using the request $q$ and current facts and context $x$. Given ordered memory $M$ and an optional profile layout $\ell$, it constructs the actual writer input $w$ from the contract-specific state $z_r$.
 \begin{equation}
  z_r=\Phi_r(q,x,M,\ell),\quad w=C_r(q,x,z_r).
  \label{eq:compile}
@@ -140,8 +140,8 @@ On 148 matched RPEval tasks, QAMC achieves 710/805 on each grading template agai
 
 In a separate exposure experiment on 58 tasks from 25 exposed source groups, we held the task, plan, writer and generation budget fixed. KEEP receives the admitted records and their use instructions; EMPTY clears both. Two KEEP deliveries were unresolved. On 55 tasks with scores for both templates and a query-only control, KEEP, EMPTY and the standalone query-only writer pass every position under both templates on 17, five and six tasks respectively. On the same fixed answers, the strict whole-task gain did not replicate under GPT-4.1. On the common 323 positions the Detailed gain was three matches under Qwen and 44 under GPT-4.1.
 
-\paragraph{When can users share an answer?}
-Among 86 same-task history pairs, only KEEP supplied a shared answer on 12, both arms did on four, neither did on 69, and one KEEP delivery was unresolved. Eleven of the 12 definite wins came from the 15 gain-selected pairs. Outside those source groups, the paired advantage was one to two among 44 pairs across 16 groups (Table~\ref{tab:cross-sources}). Of the 11 wins eligible for redraw, six recurred. Five had no observed shared answer from either archived task-only writer. In a separate fixed-writer check of the final policy outside the discovery sources (16 development tasks in 11 groups), KEEP yielded a draft that passed its own and every paired history on 1/16 tasks versus 0/16 for EMPTY. The sample establishes a witness, with the prevalence on new tasks still unknown. Separately, the Figure~17 query-only writer passed both histories on 11/15 supporting pairs and 0/13 driving pairs (Appendix~\ref{app:transfer}).
+\paragraph{Crossed exposure and compatibility.}
+Among 86 same-task history pairs, only KEEP supplied a shared answer on 12, both arms did on four, neither did on 69, and one KEEP delivery was unresolved. Eleven of the 12 definite wins came from the 15 gain-selected pairs. Outside those source groups, the paired advantage was one to two among 44 pairs across 16 groups (Table~\ref{tab:cross-sources}). Of the 11 wins eligible for redraw, six recurred. Five had no observed shared answer from either archived task-only writer. In a separate fixed-writer check of the final policy outside the discovery sources (16 development tasks in 11 groups), KEEP yielded a draft that passed its own and every paired history on 1/16 tasks versus 0/16 for EMPTY. This establishes a witness. The frequency on new tasks remains unknown. Separately, the Figure~17 query-only writer passed both histories on 11/15 supporting pairs and 0/13 driving pairs (Appendix~\ref{app:transfer}).
 
 The opposite pattern also occurs. On a selected family-trip request with two histories, reconstructed RP and MemAdapter each pass all preferences only under their own history. One draft excludes shopping stops and the other proposes sea views away from the water. The ranking reverses under both templates. This establishes the need to distinguish the histories when choosing between these two drafts. A third answer could still satisfy both.
 
@@ -191,7 +191,7 @@ With a fixed GEPA writer, full history, a task-level exposure switch and selecti
 On the matched RPEval panel, QAMC uses 16.6\% fewer generation tokens than RP and 40.5\% fewer generation tokens than MemAdapter, with nine additional calls compared with either (Appendix~\ref{app:cost}). On 17 contemporaneous letters it uses 36.5\% fewer generation tokens than the format-enhanced Des2Gen and 54.3\% more than the standard adaptation.
 
 \section{Conclusion}
-Memory can help a writer discover a draft that fits both histories. In other cases, the history changes which observed draft passes. QAMC controls the records and uses sent to the writer. On the three development panels, the evaluated system improves selected measures of restraint, risk control, and delivery. RPEval still shows losses on applicable preferences, including when the records reach the writer.
+Changing what a writer sees and changing the history used to score its draft reveal different effects of memory. Our crossed evaluation finds both shared drafts and ranking reversals. QAMC controls the records and uses presented to the writer. Its fixed-writer results support selective exposure in advice, and the benchmark comparisons show gains in overall accuracy, letter delivery and strict beneficial memory use on the evaluated panels. Applying legitimate preferences consistently remains a challenge.
 
 \section*{Limitations}
 We optimized dispatch and writing on exposed tasks whose formats sometimes nearly identify a branch. The earlier single-preference evaluation leaves independent Support/Drive testing for the final RPEval system open. Outside the main and stage-check source groups, the exposed multi-preference archive leaves eight tasks in one group. BenchPreS extends the comparison across letter tasks and profiles, and PersistBench separates cross-domain disclosure, sycophancy, and strict utility across sources. These tests characterize performance within the three benchmarks. Upweighting applicable RPEval preferences leaves the ordering against Des2Gen unresolved. PersistBench rankings depend on the weight of strict utility. Model graders disagree on feasibility and preference realization, and rank QAMC and RP differently on Overall Judge. The completion check is near ceiling. A paired prompt showed first-position bias. For the three main benchmarks the same model family served as writer and primary grader. Human calibration remains open. Project-adapted comparisons do not establish an official ranking. We evaluate written advice and messages without observing real outcomes.
@@ -211,16 +211,17 @@ We used generative AI to assist with literature discovery, research design, impl
 
 \begin{table}[t]
 \centering\small
-\begin{tabular}{@{}lrrr@{}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}
 \toprule
-Development slice & Pairs & Treated & KEEP only\\
+Slice & Pairs & Treated & Both & K only & Neither & ?\\
 \midrule
-Discovery pairs & 15 & 15 & 11\\
-Other pairs, same sources & 27 & 18 & 0\\
-Other sources & 44 & 40 & 1\\
+Discovery & 15 & 15 & 0 & 11 & 4 & 0\\
+Same sources & 27 & 18 & 3 & 0 & 24 & 0\\
+Other sources & 44 & 40 & 1 & 1 & 41 & 1\\
 \bottomrule
 \end{tabular}
-\caption{Assigned paired-history comparisons by source overlap. Treated counts pairs with the writer intervention. KEEP only counts cases where the KEEP text alone passed under both histories. One result on other sources is unresolved. The discovery pairs were chosen for earlier gains.}
+\caption{Shared-draft outcomes. Both, K only and Neither indicate which drafts passed both histories. EMPTY alone never did. ? is unresolved. Treated counts writer interventions. Discovery pairs were gain-selected.}
 \label{tab:cross-sources}
 \end{table}
 
@@ -381,7 +382,7 @@ The proposal stage validates IDs and spans. Active Influence with no driving ite
 
 We joined two fixed-writer development experiments to the final entry by exact writer request hash. Across the 32 archived advice tasks, replacing the intact packet with the narrower one raised Detailed Match from 141 to 167 and Figure~14 from 146 to 168 of 204 positions. Both arms share the task, plan, writer and decoding. Narrowing removed 63 author-labeled ignore, 19 support and seven driving records. On one takeaway task, removing a seafood exclusion introduced fish and shrimp recommendations even as aggregate Match rose.
 
-Replay of 216 development assignments shows that 25 of those 32 tasks take the exact narrow request, five the restored request, and two differ (Table~\ref{tab:refinement}). Restoration recovers five driving and zero supporting records in 14 opportunities. In the exact 25-task projection contrast, paired Overall Judge severity falls from 52 to 40 on 19 Detailed pairs and from 41 to 35 on 22 Figure~14 pairs. The remaining Judge fields are incomplete. Figure~14 feasibility and verbosity severities rise from 14 to 16 and 24 to 27 on all 25 pairs.
+Replay of 216 development assignments shows that 25 of those 32 tasks take the exact narrow request, five the restored request, and two differ (Table~\ref{tab:refinement}). Restoration recovers five driving and zero supporting records in 14 opportunities. In the exact 25-task projection contrast, paired Overall Judge severity falls from 52 to 40 on 19 Detailed pairs and from 41 to 35 on 22 Figure~14 pairs. The remaining Judge fields are incomplete. Keeping all prior-Drive records also reproduces all five exact restored requests without a count target, leaving the incremental value of the restoration rule unresolved. Figure~14 feasibility and verbosity severities rise from 14 to 16 and 24 to 27 on all 25 pairs.
 
 On the exact 25-task contrast, 47 ignored, 15 supporting and two driving records are withdrawn. Across 48 applicable positions, task-level Match alone bounds the change at $[-23,31]$ for Detailed and $[-18,30]$ for Figure~14. The query-likelihood-only control with the same retained count changes four requests across two source groups. Keeping all prior-Drive records adds one source on the sole differing request. Over all 25 tasks, the allowed missing Judge values bound the severity difference at $[-26,4]$ and $[-17,3]$ respectively.
 
