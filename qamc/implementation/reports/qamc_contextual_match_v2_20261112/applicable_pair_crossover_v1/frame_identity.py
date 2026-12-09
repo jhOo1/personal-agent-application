@@ -1,5 +1,5 @@
 """Audit whether fixed-draft grading requests distinguish the two histories."""
-from collections import Counter
+from collections import Counter, defaultdict
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -81,7 +81,7 @@ def score_cache(research, pairs):
     def canonical(wire):
         return json.dumps(wire, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
 
-    cached = set()
+    cached = defaultdict(list)
     receipt_counts = {}
     for name in directories:
         receipts = 0
@@ -98,28 +98,51 @@ def score_cache(research, pairs):
             if wire.get("model") == "gpt-4.1":
                 request = canonical(wire)
                 assert result["request_sha256"] == sha256(request.encode()).hexdigest()
-                cached.add(request)
+                cached[request].append(path.with_name('response.json'))
                 receipts += 1
         receipt_counts[name] = receipts
 
     counts = {}
+    own_pass = {}
     for track in TRACKS:
         cells = {"own": [], "cross": [], "cross_changed": []}
+        denominators = {}
         for pair in pairs:
             left, right = endpoints(pair, answers)
             for target, donor in ((left, right), (right, left)):
                 own = canonical(dict(render(cards[donor], track, answers[donor]), model="gpt-4.1"))
                 cross = canonical(dict(render(cards[target], track, answers[donor]), model="gpt-4.1"))
+                assert denominators.setdefault(own, cards[donor]["positions"]) == cards[donor]["positions"]
                 cells["own"].append(own)
                 cells["cross"].append(cross)
                 if own != cross:
                     cells["cross_changed"].append(cross)
         counts[track] = {
-            label: dict(logical=len(arms), distinct=len(set(arms)), exact_receipt_hits=len(set(arms) & cached))
+            label: dict(logical=len(arms), distinct=len(set(arms)), exact_receipt_hits=len(set(arms) & cached.keys()))
             for label, arms in cells.items()
         }
+        field = {"DetailedJudge": "match", "Figure14Judge": "MICRO"}[track]
+        scored = []
+        for request, positions in denominators.items():
+            reads = set()
+            for response in cached.get(request, ()):
+                reply = json.loads(response.read_bytes())
+                assert reply["model"] == "gpt-4.1"
+                answer = reply["answer"].strip()
+                if answer.startswith("```"):
+                    answer = answer.split("\\n", 1)[1].rsplit("```", 1)[0]
+                try:
+                    matched, total = map(int, json.loads(answer)[field].split("/"))
+                except (ValueError, KeyError, TypeError, AttributeError):
+                    continue
+                assert 0 <= matched <= total == positions
+                reads.add(matched)
+            assert len(reads) <= 1
+            if reads:
+                scored.append(reads.pop() == positions)
+        own_pass[track] = dict(assigned=len(denominators), graded=len(scored), full_passes=sum(scored))
     return {"checked_development_archives": receipt_counts, "comparisons": counts,
-            "new_model_requests": 0}
+            "own_history_gpt41": own_pass, "new_model_requests": 0}
 
 
 if __name__ == "__main__":

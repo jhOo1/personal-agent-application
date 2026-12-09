@@ -607,6 +607,11 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     assert identity_counts == {"same_both": {"2": 1}, "one_same": {}, "changed_both": {"0": 2, "1": 3}}
     assert "One pair renders identical grading requests" in tex
     assert "Of the five pairs whose requests differ under both templates, three have a shared draft" in tex
+    second_grader = json.loads((applicable_path / "GPT41_SCORE_CACHE.json").read_bytes())
+    assert all(row == {"assigned": 9, "graded": 9, "full_passes": 0}
+               for row in second_grader["own_history_gpt41"].values())
+    assert second_grader["own_history_gpt41"].keys() == {"DetailedJudge", "Figure14Judge"}
+    assert "GPT-4.1 gives 0/9 own-history passes under either template" in tex
     final = json.loads((REPORTS / "integrated_candidate_v1/FINAL_EXPOSURE_RESULTS.json").read_bytes())
     total = sum(final["tasks"].values())
     keep = sum(count for outcome, count in final["tasks"].items() if outcome.startswith("pass/"))
