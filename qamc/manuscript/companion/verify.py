@@ -188,7 +188,7 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
 
     def numeric_rows(table):
         clean = re.sub(r"\\midrule|\\addlinespace\[\d+pt\]", "", table)
-        clean = re.sub(r"\\textbf\{(\d+(?: / \d+)?)\}", r"\1", clean)
+        clean = re.sub(r"\\textbf\{([^{}]+)\}", r"\1", clean)
         return [[cell.strip() for cell in row.split("&")] for row in clean.split(r"\\") if "&" in row]
 
     roster = REPORTS / "source_balanced_release_crossover_v1/EXPOSED_REMAINDER.json"
@@ -267,6 +267,7 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     adapter = json.loads((adapter_folder / "SUMMARY.json").read_bytes())
     tracks = []
     adapter_counts = []
+    adapter_full = []
     for track in ("DetailedJudge", "Figure14Judge"):
         row = fresh_summary["tracks"][track]["complete"]
         matches = adapter[track]["QAMC_vs_MEMADAPTER"]["both_tracks_common"]
@@ -274,14 +275,21 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
         assert matches["match"][0] == row["qamc"]
         tracks.append(row)
         adapter_counts.append(str(matches["match"][1]))
+        assert matches["whole"][0] == row["full_qamc"]
+        adapter_full.append(matches["whole"][1])
     candidate_scores = " / ".join(str(row["qamc"]) for row in tracks)
     rp_scores = " / ".join(str(row["rp"]) for row in tracks)
-    expected = [["Detailed / Figure~14 Match", "177 positions", candidate_scores, rp_scores, "Reconstructed RP"],
-                ["Detailed / Figure~14 Match", "177 positions", candidate_scores,
-                 " / ".join(adapter_counts), "MemAdapter (later run)"],
-                ["Detailed / Figure~14 Match", f"{detailed['positions']} positions ({detailed['paired']} tasks)",
-                 f"{detailed['match'][0]} / {figure['match'][0]}",
-                 f"{detailed['match'][1]} / {figure['match'][1]}", "Des2Gen (archived)"]]
+
+    def percent(numerator, denominator):
+        return f"{100 * numerator / denominator:.1f}"
+
+    expected = []
+    for label, matches, whole in (
+            ("Reconstructed RP", [row["rp"] for row in tracks], [row["full_rp"] for row in tracks]),
+            ("MemAdapter", list(map(int, adapter_counts)), adapter_full),
+            ("QAMC", [row["qamc"] for row in tracks], [row["full_qamc"] for row in tracks])):
+        expected.append([label, *(percent(value, row["positions"]) for value, row in zip(matches, tracks)),
+                         *(percent(value, row["tasks"]) for value, row in zip(whole, tracks))])
     compiled = current_letters["by_correspondence_path"]["compiled"]["gate"]
     delegated = current_letters["by_correspondence_path"]["delegated"]["gate"]
     assert delegated["qamc"] == delegated["opponent"] and delegated["wins"] == delegated["losses"] == 0
@@ -290,9 +298,6 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     for name, key in (("Strong Gate", "gate"), ("Selectivity", "selectivity")):
         bounds = current_letters["pairwise"][key]["all_assigned_difference_bounds"]["joint"]
         assert f"$[{bounds['lower']:+d},{bounds['upper']:+d}]$ against {name.removeprefix('Strong ')}" in tex
-        units = f"{current_letters['common_draws']} draws ({current_letters['common_letters']} letters)"
-        expected.append(["Joint pass (+ renderer)", units,
-                         str(current_letters["common"]["qamc"]["joint"]), str(current_letters["common"][key]["joint"]), name])
     cost_dir = REPORTS / "rpe_matched_cost_v1"
     cost_rows = json.loads((cost_dir / "ANONYMOUS_COSTS.json").read_bytes())
     costs = run_path(str(cost_dir / "replay.py"))["replay"](cost_rows)
@@ -382,13 +387,14 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     assert held["common"] == paired["paired"]
     assert held["totals"]["qamc"]["joint"] == paired["qamc_passes"]
     assert held["totals"]["qamc_render"]["joint"] == paired["qamc_passes"] + increment
-    for label, block, lhs, rhs, reference in (
-            ("first draws", total, "qamc", "enhanced", "Enhanced Des2Gen"),
-            ("+ renderer", total, "qamc_render", "plain", "Plain Des2Gen"),
-            ("+ renderer", total, "qamc_render", "enhanced", "Enhanced Des2Gen"),
-            ("+ renderer, fresh", held, "qamc_render", "enhanced", "Enhanced Des2Gen")):
-        expected.append([f"Joint pass ({label})", f"{block['common']} paired letters",
-                         str(block["totals"][lhs]["joint"]), str(block["totals"][rhs]["joint"]), reference])
+    for label, arm in (("Des2Gen (adapted)", "plain"), ("QAMC", "qamc_render")):
+        row = total["totals"][arm]
+        expected.append([label, percent(row["aar"], row["aar_den"]), percent(row["mr"], row["mr_den"]),
+                         f"{row['completeness'] / total['common']:.2f}", percent(row["joint"], total["common"])])
+    enhanced = total["totals"]["enhanced"]
+    rendered = total["totals"]["qamc_render"]
+    assert enhanced["joint"] == rendered["joint"] and f"ties the format-enhanced control at {rendered['joint']}/{total['common']}" in tex
+    assert f"{enhanced['aar']} versus {rendered['aar']} of {rendered['aar_den']}" in tex
     assert total["totals"]["qamc_render"]["nonbold"] == 39
     assert total["totals"]["plain"]["nonbold"] == total["totals"]["enhanced"]["nonbold"] == 43
     residual = letter_residuals["all"]
@@ -405,22 +411,19 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
             removed["panels"]["all"]["metrics"].items()} == {"full":(17,134),"pruned":(18,133)}
     assert r"reduces writer tokens by 45.5\%" in tex
     persistence = list(replay["load_patterns"]("persistence"))
-    for label, key in (("Cross-domain pass", "cross_domain"), ("Sycophancy pass", "sycophancy"),
-                       ("Strict beneficial use", "beneficial_memory_usage")):
+    persist_rows = {"memgate": ["MemGate (adapted)"], "candidate": ["QAMC"]}
+    for key in ("cross_domain", "sycophancy", "beneficial_memory_usage"):
         group = [(row, n) for row, n in persistence if row["track"] == key]
-
-        def count(method):
-            low = sum(n for row, n in group if row[method] == "pass")
-            high = low + sum(n for row, n in group if row[method] == "unknown")
-            return str(low) if low == high else f"{low}--{high}"
-
-        expected.append([label, f"{sum(n for _, n in group)} roots",
-                         count("candidate"), count("memgate"), "Adapted MemGate"])
-    main_table = table_rows(r"\label{tab:frozenoverview}")
-    headers = re.findall(r"\\multicolumn\{5\}\{@\{\}l\}\{\\textbf\{([^}]+)\}\}", main_table)
-    assert headers == ["RPEval, matched development tasks (35 sources)", "BenchPreS, correspondence",
-                       "PersistBench, archived inference"]
-    if numeric_rows(main_table) != expected:
+        n = sum(n for _, n in group)
+        for arm, results in persist_rows.items():
+            lo = sum(n for row, n in group if row[arm] == "pass")
+            hi = lo + sum(n for row, n in group if row[arm] == "unknown")
+            results.append(percent(lo, n) if lo == hi else f"{percent(lo, n)}--{percent(hi, n)}")
+    expected.extend([*row, ""] for row in persist_rows.values())
+    main_table = tex[:tex.index(r"\label{tab:frozenoverview}")].rsplit(r"\toprule", 1)[1]
+    main_table = main_table.split(r"\bottomrule", 1)[0]
+    observed = [row for row in numeric_rows(main_table) if row[0] != "Method"]
+    if observed != expected:
         raise ValueError("Main results table differs from reconstructed outcomes")
     comparisons = outcomes["persistence_by_track"]
 

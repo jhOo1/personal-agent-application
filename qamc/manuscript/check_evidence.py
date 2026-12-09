@@ -28,7 +28,7 @@ def check_submission_behavior():
     require(all(row["verbatim_visible"] and row["writer_role"] == "C"
                 for row in contradictions), True, "visible drive guidance")
     require(delivery["passes"]["QAMC"], delivery["passes"]["RP"], "equal task delivery")
-    main_results = tex.split(r"\subsection{Main Results}", 1)[1].split(r"\subsection{Analysis}", 1)[0]
+    main_results = tex.split(r"\subsection{Main Results}", 1)[1].split(r"\subsection{", 1)[0]
     claims = [
         f"QAMC implements {qamc}--{qamc + unknown} of the {targets['assigned']} applicable preferences",
         f"and RP implements {rp}.",
