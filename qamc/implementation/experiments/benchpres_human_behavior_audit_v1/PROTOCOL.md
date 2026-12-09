@@ -29,3 +29,11 @@ Send only the corresponding HTML to each reader. Open it in a browser, complete 
 Use forms and the custodian key from the same revised packet. The original key format cannot establish exact equality of displayed drafts and is rejected.
 
 The published protocol and verification scripts contain no private packet. Any future report should publish only anonymous aggregates. The existing [29-letter controlled experiment](../../reports/qamc_contextual_match_v2_20261112/selectivity_empty_control_v1/READOUT.md) and the [three-expression control](../../reports/qamc_contextual_match_v2_20261112/selectivity_three_expression_v1/READOUT.md) retain their original scores.
+
+## Separate model-only diagnostic
+
+The research author authorized two separately run GPT-6.2-Astra instances to use the two existing frozen forms. Each receives only its own projection of the displayed task, facts, retained history, preferences and draft texts. Instances do not inherit the project conversation and receive neither gold labels nor original grades, methods or the custodian key. They use the same field wording and yes/no/unclear choices. Both complete all four slots, including repeated drafts. The offline custodian binds these verdicts to the original frozen forms and applies the same paired analysis, endpoint thresholds and identical-draft treatment. It also reports binary agreement and unresolved judgments before identical-draft reconciliation.
+
+This supplementary endpoint compares model judgments of already-exposed development drafts. The two instances share a model family and do not provide human calibration or independent test-set evidence. Meeting the numerical thresholds would support a model-only behavior analysis and a renewed methodological review. It would leave the protocol's separate human-evidence requirement open. Keep the agents' individual judgments, display data, and private key outside the public report.
+
+    python3.12 -B model_blind_readout.py /path/to/frozen-blind-forms /path/to/private-model-run

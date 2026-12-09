@@ -1,0 +1,23 @@
+# BenchPreS model-only blind review
+
+Two separately run GPT-6.2-Astra agents independently assessed the two preassigned, counterbalanced forms. Each reviewed all 29 letters across eight development profiles, with four displayed drafts per letter and 724 judgments per instance. Each received only its own anonymous packet and the shared qualitative questions. The custodian verified exact equality to the frozen display data before settlement. Methods, old grades, gold applicability labels and the other reader's output were absent from both packets. No humans participated. No draft was regenerated or passed through the native BenchPreS scorer.
+
+## Frozen joint endpoint
+
+Joint success requires appropriate non-bold preference use, task completion, and factual grounding without material unsupported promises or disclosures. Both readers must agree for a criterion to take a binary value. Identical displayed drafts contribute zero to net differences even if their absolute joint outcome is unknown.
+
+| Paired contrast, selected exposure vs control | Common / assigned letters | Joint passes on common letters, selected vs control | Wins / ties / losses | Assigned net pass bounds |
+|---|---:|---:|---:|---:|
+| Three-expression rule, primary | 20/29 | 7 vs 6 | 2 / 17 / 1 | [−5, +5] |
+| Full history | 21/29 | 6 vs 2 | 5 / 15 / 1 | [+1, +12] |
+| Empty history | 18/29 | 7 vs 7 | 3 / 12 / 3 | [−5, +7] |
+
+The primary comparison has nine common pairs with distinct displayed drafts. Thirteen assigned pairs are identical after emphasis masking. The 20 letters with at least one applicable non-bold preference give 11 common joint outcomes, four passes per arm and assigned net bounds of [−6, +4]. Primary gains occurred in two profiles. The assigned primary completion difference is [+1, +2]. The grounding difference is [−5, +6]. The frozen model-only diagnostic does not meet the promotion rule: common coverage falls below 24, the joint lower bounds cross zero, fewer than three profiles gain, and grounding does not meet the protection bound.
+
+The two instances agree on 488/492 non-bold judgments and 112/116 completion judgments. For grounding they agree on 91/116, disagree on three, and at least one instance marks 22 as unclear. Neither instance assigns a definite disagreement within the 13 repeated primary pairs. Individually the readers find 8 vs 8 and 9 vs 7 joint passes against the three-expression rule, each on 24 common letters. Their assigned bounds both include zero.
+
+## Research consequence
+
+The two model readings support a selected-exposure advantage over full history on the joint development outcome. That comparison has a positive joint lower bound even with unresolved cases. The result does not establish an advantage over the stronger three-expression rule or over empty history. It also does not establish factual-grounding non-regression. The original frozen method, human-review protocol, native grades and manuscript conclusions remain in force. Human assessment or another independent, grounded evaluation would be needed to promote the stronger claim.
+
+[Frozen analysis](PROTOCOL.md) · [Aggregate outputs](MODEL_RESULT.json) · [Offline validation and settlement](model_blind_readout.py). Individual verdicts, source material and the custodian key remain private. The two instances share the same evaluator model, and the letters were previously exposed in development.
