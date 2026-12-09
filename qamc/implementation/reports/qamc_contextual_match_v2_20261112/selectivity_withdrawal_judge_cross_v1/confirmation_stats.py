@@ -26,12 +26,12 @@ def validate(profiles):
             draws = letter["grades"]
             applicable = letter["applicable"]
             assert len(draws) == 3 and type(applicable) is int and 0 <= applicable <= 5
-            assert type(letter["delegated"]) is bool
             for draw in draws:
-                assert set(draw) == set(ARMS)
-                if letter["delegated"]:
+                assert set(draw) == {*ARMS, "verified_shared"}
+                assert type(draw["verified_shared"]) is bool
+                if draw["verified_shared"]:
                     assert draw["qamc"] == draw["gate"]
-                for grade in (g for g in draw.values() if g is not None):
+                for grade in (draw[arm] for arm in ARMS if draw[arm] is not None):
                     assert set(grade) == set(METRICS)
                     assert all(type(v) is int for v in grade.values())
                     assert 0 <= grade["aar"] <= applicable
@@ -56,8 +56,8 @@ def profile_counts(letters, opponent):
         applicable = letter["applicable"]
         scales = {"joint": (0, 1, 1), "aar": (0, applicable, applicable),
                   "mr": (0, 5 - applicable, 5 - applicable), "completeness": (1, 5, 1)}
-        shared = opponent == "gate" and letter["delegated"]
         for draw in letter["grades"]:
+            shared = opponent == "gate" and draw["verified_shared"]
             a, b = draw["qamc"], draw[opponent]
             joint["shared_draws"] += shared
             if a is not None and b is not None:
@@ -93,11 +93,11 @@ def common_totals(profiles):
             for draw in letter["grades"]:
                 for arm in ARMS:
                     missing[arm] += draw[arm] is None
-                if any(grade is None for grade in draw.values()):
+                if any(draw[arm] is None for arm in ARMS):
                     continue
                 denominators.update(draws=1, aar=letter["applicable"], mr=5 - letter["applicable"])
-                for arm, grade in draw.items():
-                    totals[arm].update(grade)
+                for arm in ARMS:
+                    totals[arm].update(draw[arm])
     return {"denominators": denominators, "passes_and_scores": totals, "missing_draws": missing}
 
 
@@ -141,8 +141,12 @@ def summarize(profiles):
 def development_fixture():
     profiles = json.loads((ARCHIVE / "ANONYMOUS_DRAWS.json").read_bytes())
     run_path(str(ARCHIVE / "replay.py"))["replay"](profiles)
-    return [[{**row, "grades": [{k: draw[k] for k in ARMS} for draw in row["grades"]]}
-             for row in profile] for profile in profiles]
+    # The published development replay certifies three shared slots on each delegated letter.
+    return [[{
+        "applicable": row["applicable"],
+        "grades": [dict({arm: draw[arm] for arm in ARMS}, verified_shared=row["delegated"])
+                   for draw in row["grades"]],
+    } for row in profile] for profile in profiles]
 
 
 if __name__ == "__main__":
