@@ -113,7 +113,7 @@ def motivation():
     f = Figure("cross_history_protocol", 526, 310,
                "Observed picnic drafts followed by an outcome-free crossed-history grading design.")
     f.rect(1, 1, 524, 175, PAPER, LINE, 11)
-    f.title(13, 26, "A", "Change what the writer sees", BLUE)
+    f.title(13, 26, "A", "Discover a different plan", BLUE)
     f.label(513, 25, "OBSERVED", 16, BLUE, True, "end")
     f.icon("person", 14, 37, 22)
     f.label(45, 54, "“Picnic or board games with friends?”", 19)
@@ -132,8 +132,8 @@ def motivation():
     f.label(46, 166, "Could the indoor plan suit both histories?", 18, INK, True)
 
     f.rect(1, 183, 524, 126, WHITE, LINE, 11)
-    f.title(13, 210, "B", "Change the history used to score", TEAL)
-    f.label(15, 232, "Offline test · answer text stays fixed", 15, TEAL, True)
+    f.title(13, 210, "B", "Test whether the plan can be shared", TEAL)
+    f.label(15, 232, "Same text · scored under each history", 15, TEAL, True)
     for x, title in ((233, "Ignore history"), (402, "Applicable history")):
         f.label(x, 249, title, 15, MUTED, True, "middle")
     for row, name in enumerate(("Draft A", "Draft B")):
@@ -152,30 +152,31 @@ def framework():
     f.rect(12, 12, 976, 68, PAPER, radius=8)
     f.icon("cards", 24, 23, 25, BLUE)
     f.label(59, 43, "Task + fixed memory", 19, INK, True)
-    f.arrow(291, 35, 316)
-    f.label(326, 43, "Prepare the writer request", 20, INK, True)
-    f.label(326, 67, "The contract sets the evidence and writer", 17, MUTED)
-    f.arrow(754, 35, 788, TEAL)
-    f.icon("agent", 799, 23, 24, TEAL)
-    f.label(835, 43, "Writer", 20, INK, True)
-    f.label(835, 67, "Write the answer", 16, MUTED)
+    f.label(59, 67, "Current facts and ordered records", 15, MUTED)
+    f.arrow(340, 36, 369)
+    f.label(387, 43, "Compile the writer input", 20, INK, True)
+    f.label(387, 67, "The task sets the writing contract", 16, MUTED)
+    f.arrow(746, 36, 775, TEAL)
+    f.icon("agent", 790, 23, 24, TEAL)
+    f.label(825, 43, "Writer", 20, INK, True)
+    f.label(825, 67, "Produces the answer", 15, MUTED)
 
     f.rect(12, 94, 976, 337, WHITE, LINE, 8)
     f.rect(13, 95, 974, 60, PALE_BLUE, radius=7)
     f.icon("person", 24, 106, 23, BLUE)
     f.label(54, 125, "“Help me choose a takeaway lunch.”", 20, INK, True)
-    f.label(969, 125, "ADVICE REFINEMENT", 17, BLUE, True, "end")
-    f.label(25, 147, "Eligible advice packet. Obtain the second ranking if needed.", 17, MUTED)
+    f.label(969, 125, "ADVICE CONTRACT", 17, BLUE, True, "end")
+    f.label(25, 147, "Refine the admitted packet before sending it to the writer.", 17, MUTED)
 
-    f.label(24, 185, "Admitted records and uses", 19, INK, True)
-    f.label(325, 185, "Evidence refinement", 18, INK, True)
-    f.label(739, 185, "Actual writer request", 19, INK, True)
+    f.label(24, 185, "Source records + uses", 19, INK, True)
+    f.label(325, 185, "Project by source ID", 18, INK, True)
+    f.label(739, 185, "Compiled writer input", 19, INK, True)
     for x, heading in ((335, "Prior"), (425, "Query fit"), (542, "Decision")):
         f.label(x, 209, heading, 16, MUTED, True)
 
     examples = (
         ("m1", "Prefers vegetarian", "Prioritize vegetarian", "drive", "drive",
-         "Keep · J", "Agreement", PALE_TEAL, TEAL),
+         "Keep · J", "Two driving votes", PALE_TEAL, TEAL),
         ("m2", "User: peanut allergy", "Exclude peanuts", "other", "drive",
          "Keep · X", "Explicit exclusion", PALE_AMBER, AMBER),
         ("m3", "Likes quiet restaurants", "Consider quiet venues", "other", "other",
@@ -200,15 +201,18 @@ def framework():
         f.label(542, y + 21, decision, 17, accent, True)
         f.label(542, y + 41, detail, 15, MUTED)
 
-    f.arrow(688, 269, 712, TEAL)
     f.rect(717, 201, 260, 178, WHITE, TEAL, 8)
     f.label(739, 226, "Task + plan if present", 16, INK, True)
     for i, example in enumerate(examples[:2]):
         key, record, use = example[:3]
         tint, accent = example[-2:]
         source(724, 233 + i * 53, 246, key, record, use, tint, accent)
+        start_y = 245 + 55 * i
+        end_y = 258 + 53 * i
+        f.path(f"M682 {start_y}H699V{end_y}H720m-5 -4 5 4-5 4", accent, 2)
+    f.path("M682 355h15m0-5v10", MUTED)
     f.label(739, 361, "Verbatim, in source order", 16, TEAL, True)
-    f.label(25, 400, "Keep J plus X when J is a nonempty, strict subset. Otherwise retain the admitted packet.", 17, INK, True)
+    f.label(25, 400, "Keep records and uses for J plus X if J is a nonempty strict subset. Otherwise keep the packet.", 16, INK, True)
     f.label(25, 422, "The earlier admission step can send an empty history.", 17, MUTED)
     return f
 
@@ -219,7 +223,7 @@ def exposure():
     f.rect(1, 1, 528, 136, PAPER, LINE, 9)
     f.rect(1, 148, 528, 209, WHITE, LINE, 9)
     f.title(13, 24, "A", "Advice · exact under both templates", BLUE)
-    f.label(14, 46, "Fixed writer and plan", 15, MUTED)
+    f.label(14, 46, "Qwen grades · fixed writer and plan", 15, MUTED)
     f.title(13, 176, "B", "Letters · joint passes", TEAL)
     f.label(14, 198, "Fixed writer and factual dossier", 15, MUTED)
 

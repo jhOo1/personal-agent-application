@@ -349,7 +349,15 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
             assert sum(r[model][method]["total"] for r in slices.values()) == scores["UPB"]["totals"][method]
     ignore, applicable = (slices[k] for k in ("all_ignore", "any_applicable"))
     a, b = (ignore["gpt"][m]["total"] for m in ("QAMC", "RP"))
-    assert f"{a} versus {b} UPB points to QAMC and RP across the {ignore['tasks']} all-ignore tasks" in tex
+    assert f"the GPT-4.1 QAMC/RP UPB totals are {a} versus {b}" in tex
+    consistency_file = REPORTS / "rpeval_generative_quality_regrade_v1/RUBRIC_CONSISTENCY.json"
+    consistency = json.loads(consistency_file.read_bytes())
+    g = consistency["GPT-4.1"]["sum"]
+    q = consistency["Qwen"]["sum"]
+    assert g["answers"] == q["answers"] == 4 * ignore["tasks"]
+    assert q["upb_nonzero"] == 0 and g["upb_nonzero_with_macro_pass"] == 2
+    assert f"Across the {g['answers']} drafts for {ignore['tasks']} all-ignore tasks" in tex
+    assert f"nonzero UPB to {g['upb_nonzero']} drafts and the maximum to {g['upb_max']}" in tex
     a, b = (applicable["gpt"][m]["total"] for m in ("QAMC", "RP"))
     c, d = (applicable["qwen"][m]["total"] for m in ("QAMC", "RP"))
     assert f"GPT-4.1 UPB is {a} versus {b} and Qwen Figure~14 gives {c} versus {d}" in tex

@@ -45,3 +45,7 @@ Qwen Figure 14 originally had 14 absent Judge fields over the four methods. Ten 
 All 179 requests succeeded (43 Qwen and 136 GPT-4.1). They used 434,861 reported tokens, with no automatic retries, no unknown usage and no writer calls. The designated archive lookup yielded no compatible reusable completions. The 34-source roster was previously exposed. This is a fixed-answer grader sensitivity comparison and does not establish an independent benchmark or official leaderboard result.
 
 [Aggregate scores and receipt counts](RESULTS.json). Reproduce with `python3.12 -B trial.py /path/to/qamc-contrastive replay`, using the research checkout's `src` and repository root on `PYTHONPATH`. Run `upb_by_role.py` with the same checkout and environment for the independent stratum join. Both commands are read-only and make zero model calls.
+
+## Internal rubric consistency on all-ignore answers
+
+Among the 84 complete drafts for the 21 all-ignore tasks, GPT-4.1 assigns nonzero UPB on 47, assigns UPB=5 on 29, and assigns both UPB=5 and full Macro credit on two of them. Qwen assigns zero UPB on all 84. These counts require the original aligned requests and saved verdicts. They establish a grading inconsistency against the specified usage on this slice. The 13 applicable tasks and their UPB difference stay in the analysis. Native results and primary tables retain all registered answers. [Counts](RUBRIC_CONSISTENCY.json) · [Offline receipt check](rubric_consistency.py)

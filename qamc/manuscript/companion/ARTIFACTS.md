@@ -29,3 +29,5 @@ The 216-task roster contains exposed development assignments. The 88-task indepe
 The eight-metric RPEval generative results come from frozen project Qwen receipts under two author-derived rubrics. The anonymous JSON gives paired metric numerators and denominators, complete-case sensitivity and missing-score bounds. The submission-source verifier checks both printed tables. Full receipts and the original persona text remain restricted.
 
 The fixed-answer Figure 14 crossover contains aggregate Qwen and GPT-4.1 results for all eight fields, the exact-request Qwen completion sensitivity, and an underuse split by author intent. The submission-source verifier checks the printed rows and the underuse attribution. The bundle excludes live request bodies and raw grader replies.
+
+The all-ignore rubric consistency audit uses the same 84 frozen drafts and raw, matched Figure 14 judgments. Its anonymous counts are verified in the paper appendix. It is a diagnostic and does not change any registered metric.
