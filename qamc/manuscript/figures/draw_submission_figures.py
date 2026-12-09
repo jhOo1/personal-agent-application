@@ -113,7 +113,7 @@ def motivation():
     f = Figure("cross_history_protocol", 526, 310,
                "Observed picnic drafts followed by an outcome-free crossed-history grading design.")
     f.rect(1, 1, 524, 175, PAPER, LINE, 11)
-    f.title(13, 26, "A", "Same task, two drafts", BLUE)
+    f.title(13, 26, "A", "Change what the writer sees", BLUE)
     f.label(513, 25, "OBSERVED", 16, BLUE, True, "end")
     f.icon("person", 14, 37, 22)
     f.label(45, 54, "“Picnic or board games with friends?”", 19)
@@ -132,74 +132,87 @@ def motivation():
     f.label(46, 166, "Could the indoor plan suit both histories?", 18, INK, True)
 
     f.rect(1, 183, 524, 126, WHITE, LINE, 11)
-    f.title(13, 210, "B", "Score each unchanged draft twice", TEAL)
-    f.label(513, 228, "OFFLINE TEST", 15, TEAL, True, "end")
-    for x, title in ((245, "Ignore"), (369, "Applicable")):
+    f.title(13, 210, "B", "Change the history used to score", TEAL)
+    f.label(15, 232, "Offline test · answer text stays fixed", 15, TEAL, True)
+    for x, title in ((233, "Ignore history"), (402, "Applicable history")):
         f.label(x, 249, title, 15, MUTED, True, "middle")
     for row, name in enumerate(("Ignore draft", "Applicable draft")):
         y = 255 + row * 24
         f.label(15, y + 16, name, 15, INK)
-        for column, x in enumerate((193, 313)):
+        for column, x in enumerate((180, 349)):
             f.rect(x, y, 105, 21, PAPER, LINE, 4)
             f.label(x + 52.5, y + 15, f"P(a{row}, h{column})", 16, MUTED, False, "middle")
     return f
 
 
 def framework():
-    f = Figure("qamc_method", 1000, 381,
-               "Contract-conditioned memory compilation. A worked advice example tracks source text and its attached uses into the writer request.")
-    f.rect(1, 1, 998, 379, WHITE, LINE, 12)
-    f.icon("message", 17, 14, 27, BLUE)
-    f.label(54, 31, "Task specification", 19, INK, True)
-    f.arrow(292, 24, 331)
-    f.label(347, 31, "Prepare contract-specific evidence", 19, INK, True)
-    f.arrow(734, 24, 771)
-    f.icon("agent", 785, 10, 26, BLUE)
-    f.label(820, 31, "Writer request", 18, INK, True)
-    # Compact overview. Each contract has its own writer and evidence format.
-    for x, title, line1, line2, fill in (
-        (12, "Select original records", "Template request without context", "GEPA uses style or grounding records", PALE_BLUE),
-        (338, "Compile or delegate", "Commission with recipient instruction", "Profile compiler or Strong Gate", PALE_AMBER),
-        (664, "Control the evidence packet", "Advice and remaining requests", "Eligible specialist packet shown below", PALE_TEAL),
+    f = Figure("qamc_method", 1000, 421,
+               "One illustrative advice packet: original record cards, paired intent readings, and the resulting writer request.")
+    f.rect(1, 1, 998, 419, WHITE, LINE, 12)
+    f.rect(13, 12, 974, 46, PAPER, radius=8)
+    f.icon("person", 27, 23, 22, BLUE)
+    f.label(59, 41, "User request", 16, BLUE, True)
+    f.label(187, 41, "“Help me choose a takeaway lunch.”", 19, INK, True)
+    f.label(973, 41, "ILLUSTRATIVE ADVICE TRACE", 15, TEAL, True, "end")
+
+    f.label(20, 89, "Admitted records and uses", 18, INK, True)
+    f.label(342, 89, "Refine evidence", 18, INK, True)
+    f.icon("agent", 772, 68, 25, TEAL)
+    f.label(806, 89, "Writer request", 18, INK, True)
+    f.label(349, 119, "Intent prior", 15, MUTED, True)
+    f.label(459, 119, "Query fit", 15, MUTED, True)
+    f.label(568, 119, "Decision", 15, MUTED, True)
+
+    for y, index, record, use, prior, query, decision, detail, tint, accent in (
+        (132, "1", "Prefers vegetarian meals", "Prioritize vegetarian options", "drive", "drive",
+         "Keep · J", "Both rank drive first", PALE_TEAL, TEAL),
+        (194, "2", "User: allergic to peanuts", "Exclude dishes with peanuts", "other", "drive",
+         "Keep · X", "Explicit exclusion", PALE_AMBER, AMBER),
+        (256, "3", "Likes quiet restaurants", "Consider quiet venues", "other", "other",
+         "Withhold", "Drop record and use", PAPER, MUTED),
     ):
-        f.rect(x, 51, 320, 77, fill, radius=7)
-        f.label(x + 12, 75, title, 17, INK, True)
-        f.label(x + 12, 97, line1, 15, MUTED)
-        f.label(x + 12, 117, line2, 15, INK)
-    f.path("M930 130v10m-4-4 4 4 4-4", TEAL)
-    f.rect(12, 145, 972, 222, PAPER, LINE, 8)
-    f.label(26, 171, "Inside an admitted advice packet", 20, TEAL, True)
-    f.label(966, 170, "Illustrative records · two valid rankings", 15, MUTED, align="end")
-    f.path("M26 183h940", LINE)
-    f.label(29, 208, "Source and attached use", 16, INK, True)
-    f.label(325, 208, "Prior", 16, INK, True)
-    f.label(408, 208, "Query fit", 16, INK, True)
-    f.label(536, 208, "Refinement", 16, INK, True)
-    for y, key, use, prior, query, action, shade in (
-        (236, "m1", "u1", "drive", "drive", "Agreement (J)", PALE_TEAL),
-        (266, "m2", "u2", "other", "drive", "Explicit exclusion (X)", PALE_AMBER),
-        (296, "m3", "u3", "other", "other", "Withhold", WHITE),
+        f.rect(19, y, 299, 52, tint, radius=6)
+        f.rect(26, y + 11, 38, 28, WHITE, radius=4)
+        f.label(45, y + 30, "m" + index, 15, accent, True, "middle")
+        f.label(74, y + 21, record, 15, INK, True)
+        f.label(74, y + 42, use, 14, MUTED)
+        f.path(f"M318 {y + 26}h20", accent)
+        f.rect(339, y, 393, 52, tint, radius=6)
+        for x, read in ((348, prior), (458, query)):
+            f.rect(x, y + 13, 69, 26, WHITE, radius=13)
+            f.label(x + 34.5, y + 31, read, 15, accent if read == "drive" else MUTED,
+                    read == "drive", "middle")
+        f.label(568, y + 21, decision, 16, accent, True)
+        f.label(568, y + 41, detail, 14, MUTED)
+
+    f.arrow(734, 191, 762, TEAL)
+    f.rect(768, 112, 211, 195, WHITE, TEAL, 8)
+    f.label(780, 140, "Task + plan if present", 15, INK, True)
+    f.path("M781 150h185", LINE)
+    for y, source, use, fill, accent in (
+        (163, "m1  Vegetarian meals", "u1  Prioritize vegetarian", PALE_TEAL, TEAL),
+        (221, "m2  Peanut allergy", "u2  Exclude peanuts", PALE_AMBER, AMBER),
     ):
-        f.rect(27, y - 20, 676, 27, shade, radius=4)
-        f.icon("cards", 33, y - 16, 18, MUTED)
-        f.label(63, y, key + "  +  " + use, 16, INK, True)
-        f.label(325, y, prior, 15)
-        f.label(408, y, query, 15)
-        f.label(536, y, action, 15)
-    f.arrow(705, 257, 729, TEAL)
-    f.rect(737, 192, 231, 115, WHITE, TEAL, 7)
-    f.label(749, 217, "Compiled input", 17, TEAL, True)
-    f.label(749, 245, "Records    [m1, m2]", 17, INK)
-    f.label(749, 271, "Uses         [u1, u2]", 17, INK)
-    f.label(749, 293, "Original order preserved", 14, MUTED)
-    f.label(28, 333, "Apply only when the joint driving set is a nonempty, strict subset of the packet.", 16, INK)
-    f.label(28, 355, "Otherwise keep the admitted packet. A separate, earlier gate can withdraw history altogether.", 15, MUTED)
+        f.rect(780, y, 186, 50, fill, radius=4)
+        f.label(789, y + 20, source, 14, accent, True)
+        f.label(789, y + 40, use, 14, INK)
+    f.label(780, 294, "Original order preserved", 14, MUTED)
+
+    f.label(20, 333, "Narrow eligible packets to J plus X only when J is a nonempty, strict subset.", 16, INK, True)
+    f.label(20, 355, "Keep other admitted packets intact. The earlier gate can withdraw the entire history.", 15, MUTED)
+    f.rect(13, 369, 974, 39, PAPER, radius=7)
+    f.label(24, 393, "Other contracts", 15, INK, True)
+    f.label(169, 393, "Select records for GEPA", 15, BLUE)
+    f.path("M365 381v15", LINE)
+    f.label(382, 393, "Compile recipient profile or delegate to Strong Gate", 15, AMBER)
     return f
 
 
 def exposure():
-    f = Figure("fixed_writer_exposure", 530, 330,
+    f = Figure("fixed_writer_exposure", 530, 358,
                "Fixed-writer evidence interventions with separate, explicitly marked controls.")
+    f.rect(1, 1, 528, 136, PAPER, LINE, 9)
+    f.rect(1, 148, 528, 209, WHITE, LINE, 9)
     f.title(13, 24, "A", "Advice · exact under both templates", BLUE)
     f.label(14, 46, "Fixed writer and plan", 15, MUTED)
     f.title(13, 176, "B", "Letters · joint passes", TEAL)
@@ -207,8 +220,8 @@ def exposure():
 
     def bar(y, name, value, maximum, color, emphasize=False):
         f.label(14, y + 5, name, 16, INK, emphasize)
-        f.rect(151, y - 9, 260, 13, PAPER, radius=3)
-        f.rect(151, y - 9, 260 * value / maximum, 13, color, radius=3)
+        f.rect(183, y - 9, 228, 13, "#E4EAF1", radius=3)
+        f.rect(183, y - 9, 228 * value / maximum, 13, color, radius=3)
         f.label(431, y + 5, f"{value}/{maximum}", 17, INK, emphasize)
 
     bar(66, "KEEP", 17, 55, TEAL, True)
@@ -216,13 +229,13 @@ def exposure():
     f.rect(13, 104, 499, 24, PALE_BLUE, radius=4)
     f.label(22, 121, "Separate query-only writer", 16, BLUE)
     f.label(431, 121, "6/55", 17, BLUE)
-    f.path("M13 141h501")
     bar(219, "Selected", 22, 29, TEAL, True)
     bar(242, "Full", 6, 29, "#8796A7")
     bar(265, "Empty", 5, 29, "#A9B4C1")
     f.path("M13 280h501")
     bar(295, "Bold-only", 17, 29, "#BD8A51")
     bar(318, "Three fitted rules", 20, 29, "#BD8A51")
+    f.label(14, 344, "21 of 26 extra uses vs. Empty involved emphasis.", 15, AMBER)
     return f
 
 

@@ -22,6 +22,12 @@ The extracted companion was checked from a new Python 3.12 virtual environment w
 
 The final candidate's restricted replay verifies request paths for all 216 development assignments and reproduces the six measured formatting edits without making new model calls. The anonymous companion separately exercises the corresponding input paths with synthetic replies. [Frozen renderer verification](../implementation/reports/qamc_contextual_match_v2_20261112/performance_freeze_v1/READOUT.md#development-candidate-with-deterministic-emphasis)
 
+## What each figure lets a reader check
+
+- Figure 1 separates a true input intervention from the offline scoring matrix. The pollen example paraphrases a pair of drafts. The four cells in the lower panel describe tests and do not report outcomes for that example.
+- Figure 2 traces an illustrative record and its attached use through the deployed advice refinement. The example is schematic. The implementation validates two complete rankings, then conditionally changes the history and its uses. The specialist's earlier IPE-only admission and the general path's two-reader gate differ. The manuscript describes the fallback to the native writer after an empty specialist proposal. [Dispatch](../implementation/reports/qamc_contextual_match_v2_20261112/integrated_candidate_v1/integrated_routing.py) · [Conditional refinement](../implementation/reports/qamc_contextual_match_v2_20261112/dominant_packet_contrast_v1/serve_candidate.py) · [Specialist](../implementation/reports/qamc_contextual_match_v2_20261112/b2_diet_query_specialist_replay_v1/serve_specialist.py) · [General path](../implementation/reports/qamc_contextual_match_v2_20261112/b2_demand_driven_readers_v1/readers.py)
+- Figure 3 displays matched development interventions. The advice chart keeps the separate writer outside the fixed-writer contrast. In letters, the two fitted controls and the emphasis count show how much of the measured gain can plausibly be explained by expression rules.
+
 ## Evidence behind the manuscript
 
 | Claim | Evidence and scope |
