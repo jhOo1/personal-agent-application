@@ -245,7 +245,7 @@ def framework():
     f.rect(312, 143, 554, 260, "#F7F6FB", "#E3DCEC", 20)
     f.path("M439 115v28", "#8F79B3", 1.8, "3 5")
     f.tip(439, 144, 90, "#6D568E")
-    f.label(332, 173, "Advice trace · source-linked projection", 22, INK, True)
+    f.label(332, 173, "Advice trace · source-linked projection", 23, INK, True)
     f.label(332, 195, "Valid rankings and 0 < |J| < |B|", 17, MUTED)
 
     sources = (
@@ -276,7 +276,7 @@ def framework():
     for y, label, icon, ids in ((211, "Intent prior", "history", (sources[0],)),
                                (297, "Query fit", "search", (sources[0], sources[1]))):
         f.rect(344, y, 173, 62, WHITE, "#D9D1E7", 12)
-        f.label(357, y+24, label, 18, "#4E416A", True)
+        f.label(357, y+24, label, 19, "#4E416A", True)
         f.icon(icon, 482, y+10, 21, "#695687")
         f.label(357, y+48, "Drive", 16, MUTED)
         for k, (key, _, _, ink, tint) in enumerate(ids):
@@ -290,10 +290,10 @@ def framework():
     f.tip(574, 299, 0, "#8B7AA3")
 
     f.rect(577, 212, 150, 62, PALE_TEAL, "#A9CCC1", 12)
-    f.label(589, 237, "Agreement J", 17, TEAL, True)
+    f.label(589, 237, "Agreement J", 18, TEAL, True)
     f.label(589, 259, "Both drive", 16, TEAL)
     f.rect(577, 282, 150, 74, PALE_AMBER, "#E4C999", 12)
-    f.label(589, 305, "Exclusions X", 17, AMBER, True)
+    f.label(589, 305, "Exclusions X", 18, AMBER, True)
     f.label(589, 326, "One drives +", 16, AMBER)
     f.label(589, 346, "requester restriction", 13, AMBER)
 

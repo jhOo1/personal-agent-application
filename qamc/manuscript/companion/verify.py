@@ -314,9 +314,30 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
         for field in quality_columns:
             if field != "Judge":
                 assert original[field] == fresh["results"]["fieldwise"][field]
-    expected = [row for stage in ("QwenFigure14", "GPTFigure14")
-                for row in quality_rows(regrade["outcomes"][stage]["results"])]
+    completion = json.loads((REPORTS / "integrated_external_league_v1/MEMGATE_JUDGE.json").read_bytes())
+    assert (completion["assigned_tasks"], completion["positions"], completion["writer_requests"]) == (34, 170, 0)
+
+    def memgate_row(track):
+        row = completion["qwen"][track]
+        assert row["judge_tasks"] == 34
+        assert row["field_provenance"] == dict(original=30, exact_wire=3, format_completion=1, missing=0)
+        assert row["judge_bounds"] == [row["totals"]["Judge"]] * 2
+        assert sum(stage["physical"] for stage in row["ledger"].values()) == 5
+        assert all(stage["OK"] == stage["physical"] for stage in row["ledger"].values())
+        for field in quality_columns:
+            if field != "Judge":
+                before = fresh_gate["qwen"][track][field]
+                assert before["pairs"] == 34 and before["positions"] == 170
+                assert before["memgate"] == row["totals"][field]
+        total = row["totals"]
+        return ["MemGate (adapted)", percent(total["Micro"], 170), percent(total["Macro"], 34),
+                *(f"{total[f] / 34:.2f}" for f in quality_columns[2:])]
+
+    qwen_rows = quality_rows(regrade["outcomes"]["QwenFigure14"]["results"])
+    qwen_rows.insert(-1, memgate_row("Figure14Judge"))
+    expected = qwen_rows + quality_rows(regrade["outcomes"]["GPTFigure14"]["results"])
     details = quality_rows(regrade["outcomes"]["QwenDetailed"]["results"])
+    details.insert(-1, memgate_row("DetailedJudge"))
     if numeric_rows(table_rows(r"\label{tab:detailed-quality}")) != details:
         raise ValueError("Detailed quality table differs from the aggregate")
     qwen, gpt = (regrade["outcomes"][s]["results"]["fieldwise"] for s in ("QwenFigure14", "GPTFigure14"))

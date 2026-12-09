@@ -11,7 +11,7 @@ REPORTS = Path(__file__).resolve().parent.parent
 ARMS = ("QAMC", "RP", "MEMADAPTER", "DES2GEN_FULL")
 
 
-def audit(research):
+def matched_panel(research):
     replay = run_path(str(REPORTS / "rpeval_generative_quality_audit_v1/replay.py"))
     read = replay["read"]
     cards, grades, answers = replay["fresh_grades"](research)
@@ -32,7 +32,7 @@ def audit(research):
         assert wide[uid]["frames"][track] == frame
         assert sha(replay["answer_slot"](frame, wire)) == answer_hash
         assert sha(dict(wire, model="gpt-4.1")) == old_hash
-        requests[uid, track] = sha(wire)
+        requests[uid, track] = wire
 
     tracks = {}
     for track in replay["TRACKS"]:
@@ -55,11 +55,19 @@ def audit(research):
                 receipts[digest] = record["answer"]
 
         parsed = {
-            uid: replay["grade"](receipts[requests[uid, track]], track, card["positions"])
+            uid: replay["grade"](receipts[sha(requests[uid, track])], track, card["positions"])
             for uid, card in cards.items()
         }
+        tracks[track] = parsed
+    return pin["service"], cards, grades, requests, tracks
+
+
+def audit(research):
+    _, cards, grades, _, tracks = matched_panel(research)
+    results = {}
+    for track, parsed in tracks.items():
         totals = {}
-        for metric in ("Micro", "Macro", *replay["FIELDS"]):
+        for metric in parsed[next(iter(parsed))]:
             paired = [(uid, row[metric], grades[track][uid]["QAMC"][metric])
                       for uid, row in parsed.items()
                       if row[metric] is not None and grades[track][uid]["QAMC"][metric] is not None]
@@ -69,8 +77,8 @@ def audit(research):
                 "memgate": sum(value for _, value, _ in paired),
                 "qamc": sum(value for _, _, value in paired),
             }
-        tracks[track] = totals
-    return {"assigned_tasks": len(cards), "new_requests": 0, "qwen": tracks}
+        results[track] = totals
+    return {"assigned_tasks": len(cards), "new_requests": 0, "qwen": results}
 
 
 if __name__ == "__main__":

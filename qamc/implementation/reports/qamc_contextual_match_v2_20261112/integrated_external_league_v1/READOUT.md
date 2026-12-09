@@ -24,3 +24,14 @@ The archive also covers every one of the 34 development tasks and 170 preference
 | Detailed | 152 / 123 of 170 | 23 / 12 of 34 |
 
 In Figure 14, QAMC reduces underuse severity from 5 to 3 against MemGate but increases verbosity from 11 to 17. Both are sums over 34 tasks. Each MemGate template has four missing Judge values. On the original frozen grades the Judge field is jointly present in 25 Figure 14 and 26 Detailed pairs; the aggregate below retains those denominators. It uses the original QAMC grade dictionary before Judge completion. There were no new model requests. [Eight metrics and paired coverage](FRESH_MEMGATE.json) · [Offline link reconstruction](fresh_memgate.py)
+
+### Completed Overall Judge on the matched drafts
+
+We used the registered fixed-answer scoring protocol on the eight missing fields. All 10 physical Qwen scoring requests returned OK, including the format-only completions. The service reported 32,299 tokens. No new answers were generated. Original grades and missing values remain in the previous export.
+
+| Qwen template | Valid Judge | Micro ↑ | Macro ↑ | Judge ↓ | FB ↓ | UPB ↓ | RII ↓ | LF ↓ | VG ↓ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Figure 14 | 34/34 | 69.4 | 32.4 | 1.676 | 0.794 | 0.147 | 1.088 | 0.412 | 0.324 |
+| Detailed | 34/34 | 72.4 | 35.3 | 1.912 | 0.618 | 0.353 | 1.735 | 0.647 | 0.529 |
+
+Micro and Macro are percentages. The six severities use the 0–5 scale. The rows evaluate the adapted selector with the earlier Figure 17 writer. The controlled grader crossover for the four other methods remains a separate analysis of the four-method fixed outputs. [Protocol](MEMGATE_JUDGE_PROTOCOL.md) · [Aggregate and call ledger](MEMGATE_JUDGE.json) · [Receipt replay](complete_memgate_judge.py)

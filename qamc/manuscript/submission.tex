@@ -20,15 +20,15 @@
 \maketitle
 \raggedbottom
 \begin{abstract}
-Personal memory can help an assistant find a plan that also works for a user with a different history. We separate memory's effect on a fixed writer from the suitability of each unchanged draft across histories. Query-Adaptive Memory Control (QAMC) compiles task-specific writer inputs and filters advice records together with their attached uses. On 34 matched RPEval development tasks it reaches 87.6\% Micro-ACC and 73.5\% Macro-ACC under Qwen and leads reconstructed RP on both accuracies under GPT-4.1. Overall severity favors QAMC under Qwen and RP under GPT-4.1. Both graders find higher underuse for QAMC. On 44 BenchPreS development letters, QAMC passes 27 versus 19 for adapted Des2Gen. With a fixed writer, selected, full and empty history yield 22, six and five joint passes out of 29. On PersistBench, QAMC passes nine of ten strict beneficial-use sources versus four for adapted MemGate. An independent test of an earlier policy finds better restraint and weaker applicable preference use.
+Personal memory can help an assistant find an answer that would also suit a user with a different history. To distinguish how an answer was found from where it works, we vary the evidence given to a fixed writer and assess each resulting draft unchanged under two histories. Query-Adaptive Memory Control (QAMC) compiles the writer's input for the current task. On advice requests it projects memory records and their use instructions together. On 34 matched RPEval development tasks, QAMC reaches 87.6\% Micro-ACC and 73.5\% Macro-ACC under Qwen and retains an accuracy lead over reconstructed RP under GPT-4.1. The graders disagree on overall severity and assign QAMC greater underuse severity than RP. On 44 BenchPreS development letters, QAMC passes 27 versus 19 for adapted Des2Gen. The PersistBench extension shows a gain in strict beneficial use over adapted MemGate alongside a risk trade-off.
 \end{abstract}
 
 \section{Introduction}
 A user asks for a picnic or board games with friends. The stored history describes a strong reaction to pollen. With that history, a fixed writer recommends meeting indoors and gives friends a separate outdoor option. Without it, the writer recommends a lawn first. The indoor plan could also suit a user without the restriction. Did memory help the assistant find a better plan, and would the other user have needed a different one?
 
-Evaluating each answer only under its own history leaves two questions unresolved. The exposure effect asks what changes when the same writer sees different evidence for the same request. The compatibility test asks whether a single draft remains appropriate under both histories. If a draft found with memory suits both histories, an assistant can benefit from seeing memory even when both users could receive that same answer. Conversely, a change in history can reverse the preference between two fixed drafts.
+Scoring each draft only under the history that produced it confounds two questions. First, does giving the writer access to history improve its answer for the current user? Second, does the resulting answer also work under a different history? An indoor plan could pass both evaluations, even if the writer found it only after seeing the pollen restriction. Other histories can make one draft acceptable and another unsuitable. A crossed evaluation can distinguish these outcomes by varying exposure at generation and swapping histories at scoring without rewriting the drafts.
 
-We separate finding an answer from deciding who can use it. Holding each draft fixed during evaluation reveals both shared answers and cases where the acceptable draft changes with history. We introduce QAMC, a task-conditioned compiler that controls which original evidence enters the writer request and what use instructions accompany it. In advice, QAMC keeps or withdraws each record together with its attached uses. Matched development trials trace this intervention to the actual writer inputs and measure both restraint and legitimate use.
+QAMC makes the writer request the point of intervention. A task-conditioned contract specifies how to combine the current request with evidence and instructions. For advice, the compiler uses two rankings to select source IDs and carries forward the matching records and uses together. For delegated writing, the contract specifies which profile evidence to supply to a recipient-facing writer. The experiments tie these operations to deployed prompts and inspect final drafts for both misuse and omission. Fixed-writer interventions test the compiler, while the crossed tests establish concrete shared-draft cases. Their prevalence on new sources remains open.
 
 \begin{figure}[t]
 \centering
@@ -67,12 +67,12 @@ An explicit template request without additional facts or context selects style o
 On the advice specialist, the intent-prior (IPE) and query-likelihood (MLE) prompts come from RP-Reasoner \citep{feng2026rpeval}. The first ranks ignore, support and drive by inferred user intent. The second ranks those uses by how well they explain the request. The advice specialist attempts a packet if the prior ranks any record as driving. A valid prior without a driving vote leads to the empty-persona writer. A retained packet can carry original records, uses for influence, grounding or expression, and a separately generated task-only plan. Appendix~\ref{app:narrowing} gives the distinct general-path gate and empty-packet fallback.
 
 \paragraph{Refining a retained packet.}
-A second decision acts on the records the specialist writer would actually see. Write $B$ for their IDs in source order and $U$ for their attached uses. Refinement requires at least two visible records and a prior driving vote on one of them. The system obtains the query ranking if it has not already requested it. With two valid rankings, let $D_I,D_M$ contain the visible records ranked drive first by each reader. Define
+A second decision acts on the records the specialist writer would actually see. Write $B=((i,b_i))_{i\in I_B}$ for the original records $b_i$ with IDs $i$ in source order, and $U$ for the use instructions keyed by those IDs. Refinement requires at least two visible records and a prior driving vote on one of them. The system obtains the query ranking if it has not already requested it. With two valid rankings, let $D_I,D_M$ contain the visible records ranked drive first by each reader. Define
 \begin{equation}
  J=D_I\cap D_M,\quad X=\{i\in D_I\mathbin{\triangle}D_M:L(i)\}.
  \label{eq:agreement}
 \end{equation}
-$L(i)$ checks for explicit exclusion phrases in requester text. For example, the implemented Chinese matcher recognizes allergy wording in a user turn. When $0<|J|<|B|$, let $S=J\cup X$. The compiler applies the source projection $(B,U)\mapsto(B|_S,U|_S)$. It filters the ordered records and all three use channels by the same IDs, retaining each selected record and its instructions verbatim. An empty or full agreement set, or an invalid second ranking, preserves the admitted packet. Table~\ref{tab:refinement} compares the projection with the intact packet on tasks where the narrow request exactly matches deployment. The table reports the exclusion-restoration contrast separately.
+$L(i)$ checks for explicit exclusion phrases in requester text. For example, the implemented Chinese matcher recognizes allergy wording in a user turn. When $0<|J|<|B|$, let $S=J\cup X$. The compiler applies the source projection $(B,U)\mapsto(B|_S,U|_S)$. Both restrictions use the same ID set. The resulting prompt preserves each selected record and its instructions verbatim, and a removed record leaves no instructions in any of the three channels. An empty or full agreement set, or an invalid second ranking, preserves the admitted packet. Table~\ref{tab:refinement} compares the projection with the intact packet on tasks where the narrow request exactly matches deployment. The table reports the exclusion-restoration contrast separately.
 
 \begin{table*}[t]
 \centering\small
@@ -84,7 +84,8 @@ Method & Micro $\uparrow$ & Macro $\uparrow$ & Judge $\downarrow$ & FB $\downarr
 Reconstructed RP & 55.3 & 17.6 & 2.00 & 0.91 & \textbf{0.00} & 1.71 & 0.41 & 1.00 \\
 MemAdapter & 41.2 & 11.8 & 2.82 & 1.09 & 0.06 & 2.32 & 0.50 & 2.71 \\
 Des2Gen (adapted) & 65.9 & 29.4 & 2.59 & 1.26 & \textbf{0.00} & 1.71 & 0.38 & 2.79 \\
-\textbf{QAMC} & \textbf{87.6} & \textbf{73.5} & \textbf{0.65} & \textbf{0.26} & 0.09 & \textbf{0.35} & \textbf{0.15} & \textbf{0.50} \\
+MemGate (adapted) & 69.4 & 32.4 & 1.68 & 0.79 & 0.15 & 1.09 & 0.41 & \textbf{0.32} \\
+\textbf{QAMC} & \textbf{87.6} & \textbf{73.5} & \textbf{0.65} & \textbf{0.26} & 0.09 & \textbf{0.35} & \textbf{0.15} & 0.50 \\
 \midrule
 \rowcolor[RGB]{242,245,248} \multicolumn{9}{@{}l}{\textbf{RPEval grading sensitivity} \quad GPT-4.1 $\cdot$ Figure 14} \\
 Reconstructed RP & 47.1 & 20.6 & \textbf{2.21} & 0.94 & \textbf{1.29} & 1.38 & \textbf{0.00} & 1.12 \\
@@ -100,7 +101,7 @@ Des2Gen (adapted) & 76.3 & 0.0 & 4.59 & 43.2 \\
 \textbf{QAMC} & \textbf{85.5} & 0.0 & \textbf{4.70} & \textbf{61.4} \\
 \bottomrule
 \end{tabular*}
-\caption{Matched development drafts. Both Figure 14 graders see the same 136 frozen drafts spanning 34 tasks and 170 preference positions. Accuracies are percentages. Judge and the five error severities average 0--5 scores. BenchPreS uses Qwen and pairs 44 of 48 first draws, with 76 applicable and 144 inapplicable positions.}
+\caption{Matched development drafts. Both Figure 14 graders see the same 136 frozen drafts spanning 34 tasks and 170 preference positions. Qwen additionally grades archived drafts from the adapted MemGate selector with the Figure 17 writer. Accuracies are percentages. Judge and the five error severities average 0--5 scores. BenchPreS uses Qwen and pairs 44 of 48 first draws, with 76 applicable and 144 inapplicable positions.}
 \label{tab:frozenoverview}
 \end{table*}
 
@@ -113,15 +114,15 @@ The exposed development roster contains 151 Chinese RPEval requests (35 conserva
 The primary writer uses the served \texttt{qwen3.8-flash} alias. We score with Qwen using adapted author rubrics. RPEval reconstructs Figure 14 with a JSON format contract \citep{feng2026rpeval}. GPT-4.1 regrades the same frozen drafts by changing only the model alias. We complete missing Qwen Judge fields separately and retain the original accuracy and error scores (Appendix~\ref{app:advice}). BenchPreS replaces the original DeepSeek-R1 judge and PersistBench replaces Kimi K2 Thinking while using the author rubric. Strong Gate and IPE-C are internal controls. We reconstruct RP, use released MemAdapter, adapt MemGate to the original records and pass Des2Gen's Apply/Suppress decisions with the records to its writer. Each comparison scores the methods on the same assigned inputs.
 
 \paragraph{Comparison cohorts.}
-The main RPEval panel uses one task per conservative source group. QAMC and RP generated fresh answers in the same window. MemAdapter and archived Des2Gen use separate generation windows. BenchPreS pools first draws from two generation windows. Its repeat-draw study retains the common scores from three scheduled drafts per letter.
+The main RPEval panel uses one task per conservative source group. QAMC and RP generated fresh answers in the same window. MemAdapter, archived Des2Gen and adapted MemGate use separate generation windows. For MemGate we reuse the archived Figure~17 writer; it has Qwen grades only in this comparison. BenchPreS pools first draws from two generation windows. Its repeat-draw study retains the common scores from three scheduled drafts per letter.
 
 \paragraph{Controlled exposure and compatibility.}
-Fix a request and two histories, $h_0$ with only ignore records and $h_1$ with an applicable record. Let $P(y,h)=1$ if draft $y$ matches every intended use in $h$ under both templates, and $0$ if either establishes a mismatch. Unresolved cases retain both values. With task, plan and writer fixed, let $y_K$ use admitted evidence and $y_E$ withdraw it. We measure discovery gain by $P(y_K,h_1)-P(y_E,h_1)$. Comparing $S(y_K)$ and $S(y_E)$ for $S(y)=P(y,h_0)P(y,h_1)$ tests compatibility of each unchanged draft across histories (Figure~\ref{fig:cross}). A witness has $S(y)=1$. Other drafts may satisfy both histories when the sampled drafts fail.
+Fix a request and two histories, $h_0$ with only ignore records and $h_1$ with an applicable record. Let $P(y,h)=1$ if draft $y$ matches every intended use in $h$ under both templates, and $0$ if either establishes a mismatch. Unresolved cases retain both values. With task, plan and writer fixed, let $y_K$ use admitted evidence and $y_E$ withdraw it. We measure the gain from exposure by $P(y_K,h_1)-P(y_E,h_1)$. Comparing $S(y_K)$ and $S(y_E)$ for $S(y)=P(y,h_0)P(y,h_1)$ tests compatibility of each unchanged draft across histories (Figure~\ref{fig:cross}). A witness has $S(y)=1$. Other drafts may satisfy both histories when the sampled drafts fail.
 
 \subsection{Main Results}
 
 
-Both Figure~14 graders give QAMC higher RPEval Micro- and Macro-ACC and fewer filter-bubble, redundancy and verbosity errors than the three baselines (Table~\ref{tab:frozenoverview}). The Micro gain over RP shrinks from 55 to five of 170 positions. QAMC has lower Overall Judge severity than MemAdapter and Des2Gen with either grader. The comparison with RP changes direction, from 22 versus 68 summed points with Qwen to 82 versus 75 with GPT-4.1. Both graders give QAMC higher underuse than RP and Des2Gen. The gap against RP persists on tasks with applicable preferences (Appendix~\ref{app:advice}). GPT-4.1 assigns zero feasibility errors to all drafts.
+Both Figure~14 graders give QAMC higher RPEval Micro- and Macro-ACC and fewer filter-bubble, redundancy and verbosity errors than the three methods assessed by both judges (Table~\ref{tab:frozenoverview}). QAMC also leads adapted MemGate on both accuracies under Qwen, with higher verbosity severity. The Micro gain over RP shrinks from 55 to five of 170 positions. QAMC has lower Overall Judge severity than MemAdapter and Des2Gen with either grader. The comparison with RP changes direction, from 22 versus 68 summed points with Qwen to 82 versus 75 with GPT-4.1. Both graders give QAMC higher underuse than RP and Des2Gen. The gap against RP persists on tasks with applicable preferences (Appendix~\ref{app:advice}). GPT-4.1 assigns zero feasibility errors to all drafts.
 
 \paragraph{From evidence to action.}
 In a masked model audit of the 14 development tasks with applicable preferences, QAMC implements 17--19 of the 27 applicable preferences and RP implements 22. Both complete 12/14 tasks. Joint success requires complete delivery and every applicable preference. QAMC and RP succeed jointly on 7--9 versus 10 of 14 tasks. All three agreed Support omissions occurred without the relevant record in the writer input. All five agreed Drive violations occurred with the record and its Drive instruction present (Appendix~\ref{app:advice}).
@@ -242,10 +243,11 @@ Method & Micro $\uparrow$ & Macro $\uparrow$ & Judge $\downarrow$ & FB $\downarr
 Reconstructed RP & 55.3 & 17.6 & 2.44 & 0.85 & 0.09 & 2.21 & 0.74 & 1.15 \\
 MemAdapter & 38.8 & 8.8 & 3.26 & 1.24 & 0.18 & 2.97 & 0.79 & 2.65 \\
 Des2Gen (adapted) & 66.5 & 23.5 & 2.85 & 1.32 & \textbf{0.06} & 2.29 & 0.74 & 2.59 \\
+MemGate (adapted) & 72.4 & 35.3 & 1.91 & 0.62 & 0.35 & 1.74 & 0.65 & 0.53 \\
 \textbf{QAMC} & \textbf{89.4} & \textbf{67.6} & \textbf{0.88} & \textbf{0.35} & 0.18 & \textbf{0.68} & \textbf{0.35} & \textbf{0.50} \\
 \bottomrule
 \end{tabular*}
-\caption{Qwen Detailed on the same frozen drafts. The assessment uses 34 tasks and 170 preference positions. Accuracies are percentages and the six severities are means on a 0--5 scale. Detailed calls FB and LF OPB and FM.}
+\caption{Qwen Detailed on the same 34 tasks and 170 preference positions as Table~\ref{tab:frozenoverview}, including adapted MemGate. Accuracies are percentages and the six severities are means on a 0--5 scale. Detailed calls FB and LF OPB and FM.}
 \label{tab:detailed-quality}
 \end{table*}
 
@@ -274,7 +276,7 @@ MemAdapter & 353 & 404 \\
 \label{tab:archived-advice}
 \end{table}
 
-Within the manuscript's 34-task cohort, the adapted MemGate selector with the Figure~17 writer also has Qwen scores on all 170 positions. In Figure~14, QAMC versus MemGate gives 149 versus 118 matches and 25 versus 11 exact tasks. Summed underuse is 3 versus 5, while verbosity is 17 versus 11. MemGate lacks Overall Judge on four of these tasks. Its drafts come from an earlier batch.
+Within the manuscript's 34-task cohort, the adapted MemGate selector with the Figure~17 writer also has Qwen scores on all 170 positions. In Figure~14, QAMC versus MemGate gives 149 versus 118 matches and 25 versus 11 exact tasks. Summed underuse is 3 versus 5, while verbosity is 17 versus 11. For MemGate, we supplemented the four unavailable Overall Judge fields per template on the original drafts. We retain every other original grade. Its drafts come from an earlier generation batch.
 
 Equal-weighting 35 source groups gives gains over IPE-C of 8.10 and 9.09 points. Leave-one-group-out gains are at least 6.99 and 7.93 points (Table~\ref{tab:archived-advice}). On 34 supporting positions without driving records, Detailed scores and reasons bound QAMC at 24--32 matches and IPE-C at 28--30. Across the 150 tasks, at least 15 of 32 supporting positions match under both templates when the writer receives an empty persona list. At least one of 82 verbatim driving records still fails to match under Figure~14. The writer-input groups describe different tasks, so their grades do not isolate the effect of exposure.
 

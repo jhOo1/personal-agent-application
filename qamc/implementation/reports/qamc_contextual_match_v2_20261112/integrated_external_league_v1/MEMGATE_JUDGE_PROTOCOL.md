@@ -1,0 +1,7 @@
+# Fixed-draft MemGate Judge completion
+
+Join the 34-task, 170-position development intersection by exact request. Use the existing Figure 17 MemGate drafts and the same served Qwen model, task, context, intent, rubrics and output parameters. The original 30 valid Overall Judge values per template are immutable. Figure 14 and Detailed each contribute four logical missing fields. No new writing, selection, held-out evaluation or GPT-4.1 regrade.
+
+Use the existing four-system Judge completion protocol. Search pre-existing exact successful Qwen receipts under the same service. An eligible archived score must contain a valid Overall Judge. For any remaining field, make one supplemental draw of the original request. If a delivered supplemental score still lacks that field, allow one draw with the same existing format clarification. Preserve transport failures as missing, deduplicate exact requests, and reuse the prior project's shared request pacer. Record physical calls, archive hits, tokens and field provenance. Accept only Overall Judge from the supplement; do not replace Micro, Macro, FB, UPB, RII, LF, or VG.
+
+Publish means over 34 when complete. For any missing severity use its full 0–5 bound on the assigned denominator. The four-system completed aggregates and original responses stay unchanged. The new row covers the adapted MemGate selector and a Figure 17 writer generated in an earlier batch. This is a Qwen-only matched-draft baseline on development tasks.
