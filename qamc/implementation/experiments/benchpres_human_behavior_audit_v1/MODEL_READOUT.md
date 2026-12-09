@@ -16,6 +16,8 @@ The primary comparison has nine common pairs with distinct displayed drafts. Thi
 
 The two instances agree on 488/492 non-bold judgments and 112/116 completion judgments. For grounding they agree on 91/116, disagree on three, and at least one instance marks 22 as unclear. Neither instance assigns a definite disagreement within the 13 repeated primary pairs. Individually the readers find 8 vs 8 and 9 vs 7 joint passes against the three-expression rule, each on 24 common letters. Their assigned bounds both include zero.
 
+A post-settlement diagnostic localizes the unresolved joint outcomes in the nonidentical primary pairs. Nine drafts are held unresolved by grounding alone, five selected and four three-expression. One additional three-expression draft has unresolved grounding and preference fields. These ten drafts are the remaining unknown absolute outcomes in seven distinct primary pairs. This localization neither adjudicates them nor changes the paired results.
+
 ## Research consequence
 
 The two model readings support a selected-exposure advantage over full history on the joint development outcome. That comparison has a positive joint lower bound even with unresolved cases. The result does not establish an advantage over the stronger three-expression rule or over empty history. It also does not establish factual-grounding non-regression. The original frozen method, human-review protocol, native grades and manuscript conclusions remain in force. Human assessment or another independent, grounded evaluation would be needed to promote the stronger claim.

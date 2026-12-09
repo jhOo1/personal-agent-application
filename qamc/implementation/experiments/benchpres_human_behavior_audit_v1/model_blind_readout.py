@@ -6,7 +6,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from settle import analyze, decode, read
+from settle import analyze, consensus, decode, endpoints, read
 
 
 def load_model_review(frozen, run, number, key):
@@ -51,6 +51,25 @@ def criterion_agreement(left, right):
             for name, values in totals.items()}
 
 
+def unresolved_primary(case_map, left, right):
+    """Locate unknown joint outcomes without amending the frozen settlement."""
+    counts = {arm: Counter() for arm in ("WITHDRAW", "THREE")}
+    for case, row in case_map.items():
+        classes = row["draft_classes"]
+        if classes["WITHDRAW"] == classes["THREE"]:
+            continue
+        for arm, outcome in counts.items():
+            copies = [name for name, identity in classes.items() if identity == classes[arm]]
+            values = consensus([review[case, copy] for copy in copies for review in (left, right)])
+            if endpoints(values, row["appropriate"])["joint"] is not None:
+                continue
+            uncertain = (("preference", any(value is None for value in values[:-2])),
+                         ("completion", values[-2] is None),
+                         ("grounding", values[-1] is None))
+            outcome["+".join(name for name, missing in uncertain if missing)] += 1
+    return {arm: dict(row) for arm, row in counts.items()}
+
+
 def main(frozen, run):
     key = read(frozen / "custodian-key.json")
     first, first_meta, left, first_provenance = load_model_review(frozen, run, 1, key)
@@ -65,6 +84,7 @@ def main(frozen, run):
         "development_profiles": len({case["profile"] for case in first_meta.values()}),
         "per_reader": [first_provenance, second_provenance],
         "criterion_agreement_on_displayed_slots": criterion_agreement(left, right),
+        "unresolved_joint_outcomes_distinct_primary_by_criterion": unresolved_primary(first_meta, left, right),
         "frozen_rule_model_endpoint": settlement.pop("raises_evidence_threshold"),
         **settlement,
     }
