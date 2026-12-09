@@ -27,6 +27,8 @@ files = {
     "submission.bbl": (build / "submission.bbl").read_bytes(),
     "figures/draw_submission_figures.py": (root / "figures/draw_submission_figures.py").read_bytes(),
     "BUILD.txt": b"""Rebuild with a current TeX Live installation and Helvetica-compatible fonts.
+If kpsewhich phvb.tfm returns no path, install the TeX Live helvetic package:
+tlmgr install helvetic
 Fetch acl.sty and acl_natbib.bst from the official upstream revision:
 https://github.com/acl-org/acl-style-files/tree/d5adc823ff0f80f98c80405ca0ab66c68e684409
 Expected SHA-256:

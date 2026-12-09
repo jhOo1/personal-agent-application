@@ -135,11 +135,13 @@ The correspondence appendix on page 58 traces a targeted writer intervention fro
 
 ## Verify table values
 
-Run `python3 check_evidence.py` in this directory. It checks the main numeric tables and selected quantitative claims against the public evidence. It does not read private case traces or dispatch any requests.
+Run `python3.12 -B check_evidence.py` in this directory to verify the main numeric tables and selected quantitative claims from the public evidence, offline.
 
 ## Build
 
 Run from this directory. Use a TeX Live installation with `latexmk`, pdfLaTeX, BibTeX, the common ACL dependencies and Times/Helvetica fonts. The build runs in an isolated directory and requires no tokens or benchmark data.
+
+On a minimal TeX Live installation, run `tlmgr install helvetic` if `kpsewhich phvb.tfm` returns no path. The ACL style loads that font metric directly.
 
 ```sh
 build_dir="$(mktemp -d)"
