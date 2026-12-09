@@ -4,6 +4,8 @@ Two private, independently randomized forms are ready for blind evaluation. Each
 
 Before receiving ratings, we revised the protocol to account for identical displayed drafts. There are 99 distinct drafts within letters across 116 review slots. The primary pair shares an identical draft on 13 of 29 letters after masking. Those 13 paired differences are fixed at zero, even if readers disagree about a repeated draft or leave it unjudged. With no ratings, the assigned net bound is therefore −16 to +16. A synthetic check on the actual packet sets opposite votes for all 13 repeated pairs and confirms that they cannot generate wins. The same 29 letters and all decision thresholds remain in force. The reviewer interface now distinguishes current task facts from historical information and explains how to assess present claims and authorization.
 
+The 16 primary pairs with different drafts span five profiles, with 1, 3, 3, 4, and 5 changed pairs. Fifteen pairs have an applicable non-bold preference and span four profiles, with 3, 3, 4, and 5 changed pairs. Thus the requirement for gains across three profiles is achievable on the assigned drafts. The eight-profile overall coverage includes profiles that cannot contribute a win because the two drafts are identical. These are enrollment counts, measured before collecting ratings.
+
 ## Existing model grades with the emphasis criterion omitted
 
 This retrospective sensitivity analysis uses the same 29 letters and existing project Qwen grades. It removes the bold criterion from each arm's joint outcome and keeps task completeness. There are 26 applicable and 97 inapplicable non-bold opportunities per arm.

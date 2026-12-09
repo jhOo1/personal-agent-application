@@ -121,6 +121,13 @@ def write_forms(rows, dest):
         draft_classes.append(classes)
         for arm in ARMS.keys() - {"WITHDRAW"}:
             shared_with_selected[arm] += int(classes[arm] == classes["WITHDRAW"])
+    primary_distinct = Counter()
+    primary_applicable_distinct = Counter()
+    for (group, appropriate, _), classes in zip(ranked, draft_classes, strict=True):
+        if classes["WITHDRAW"] != classes["THREE"]:
+            primary_distinct[group] += 1
+            if any(appropriate):
+                primary_applicable_distinct[group] += 1
     input_html = (HERE / "review.html").read_text()
     for reviewer in ("reader-1", "reader-2"):
         token = sha(f"{seed}/{reviewer}")[:18]
@@ -147,6 +154,8 @@ def write_forms(rows, dest):
                "nonformat_positions_per_arm": sum(len(f) for _, f, _ in rows),
                "nonformat_slot_count_per_letter": dict(Counter(len(r[1]) for r in rows)),
                "shared_drafts_with_selected": dict(sorted(shared_with_selected.items())),
+               "primary_distinct_profile_sizes": sorted(primary_distinct.values()),
+               "primary_applicable_distinct_profile_sizes": sorted(primary_applicable_distinct.values()),
                "unique_displayed_drafts": sum(len(set(classes.values())) for classes in draft_classes)}
     (dest / "PACKET_SUMMARY.json").write_text(json.dumps(summary, indent=2))
     print(json.dumps(summary, indent=2))
