@@ -4,45 +4,15 @@ import json
 from pathlib import Path
 import re
 
+from companion.submission_diagnostics import verify_diagnostics
+
 HERE = Path(__file__).resolve().parent
 REPORTS = HERE.parent / "implementation/reports/qamc_contextual_match_v2_20261112"
 
 
 def check_submission_behavior():
-    tex = (HERE / "submission.tex").read_text()
-    folder = REPORTS / "integrated_fresh_rpeval_v1"
-    audit = json.loads((folder / "BEHAVIOR_REVIEW_AGGREGATE.json").read_bytes())
-    consensus = audit["consensus"]
-    targets, delivery = consensus["applicable"], consensus["delivery"]
-    joint = consensus["joint_delivery_and_preferences"]
-    qamc, rp = (targets["passes"][arm] for arm in ("QAMC", "RP"))
-    unknown = targets["unknown"]["QAMC"]
-    agreement = audit["agreement"]["exact_preference"]
-    qamc_guidance = [row for row in audit["agreed_failures_by_writer_guidance"]
-                     if row["arm"] == "QAMC"]
-    omissions = [row for row in qamc_guidance if row["role"] == "support"]
-    contradictions = [row for row in qamc_guidance if row["role"] == "drive"]
-    require(sum(row["count"] for row in omissions), 3, "agreed support omissions")
-    require(all(not row["verbatim_visible"] for row in omissions), True, "absent support")
-    require(sum(row["count"] for row in contradictions), 5, "agreed drive contradictions")
-    require(all(row["verbatim_visible"] and row["writer_role"] == "C"
-                for row in contradictions), True, "visible drive guidance")
-    require(delivery["passes"]["QAMC"], delivery["passes"]["RP"], "equal task delivery")
-    main_results = tex.split(r"\subsection{Main Results}", 1)[1].split(r"\subsection{", 1)[0]
-    claims = [
-        f"QAMC implements {qamc}--{qamc + unknown} of the {targets['assigned']} applicable preferences",
-        f"and RP implements {rp}.",
-        f"Both complete {delivery['passes']['QAMC']}/{delivery['assigned']} tasks",
-        (f"on {joint['passes']['QAMC']}--{joint['passes']['QAMC'] + joint['unknown']['QAMC']}"
-         f" versus {joint['passes']['RP']} of {joint['assigned']} tasks"),
-        "All three agreed Support omissions occurred without the relevant record in the writer input.",
-        "All five agreed Drive violations occurred with the record and its Drive instruction present",
-    ]
-    for claim in claims:
-        require(main_results.count(claim), 1, "submission main results: " + claim)
-    agreement_claim = f"agreed on {agreement[0]} of {agreement[1]} position judgments"
-    require(tex.count(agreement_claim), 1, "submission behavior-audit agreement")
-    return len(claims) + 6
+    return verify_diagnostics((HERE / "submission.tex").read_text(), REPORTS,
+                              REPORTS.parent.parent / "experiments")
 
 
 def check_source_balanced_delivery(root, paper):

@@ -177,6 +177,9 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
             assert archive.read(f"figures/{stem}.pdf").startswith(b"%PDF")
             assert archive.read(f"figures/{stem}.svg").startswith(b"<svg")
         verify_exposure_figure(archive.read("figures/fixed_writer_exposure.svg"))
+    diagnostics = run_path(str(ROOT / "submission_diagnostics.py"))
+    diagnostics["verify_diagnostics"](tex, REPORTS, REPORTS.parent.parent / "experiments")
+    print("Verified the submission's masked advice audit and archived matched letter controls.")
     selection_report = json.loads((REPORTS / "selectivity_empty_control_v1/RESULTS.json").read_bytes())
     unique_passes, unique_profiles, displaced, full_only = 0, 0, 0, 0
     for profile in selection_report["anonymous_profiles"]:
