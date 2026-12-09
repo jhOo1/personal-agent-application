@@ -28,7 +28,7 @@ A user asks for a picnic or board games with friends. The stored history describ
 
 Evaluating each answer only under its own history leaves two questions unresolved. The exposure effect asks what changes when the same writer sees different evidence for the same request. The compatibility test asks whether a single draft remains appropriate under both histories. If a draft found with memory suits both histories, an assistant can benefit from seeing memory even when both users could receive that same answer. Conversely, a change in history can reverse the preference between two fixed drafts.
 
-We make three contributions. First, we specify memory control at the writer request. QAMC conditionally withdraws or refines advice evidence, dropping a removed record and its attached uses together. Recipient-facing writing uses its own evidence contract. Second, we separate discovery from compatibility experimentally. We vary the evidence in a fixed writer contract and use crossed histories to test the same answer under different requirements. Third, matched development comparisons identify where exposure matters. Ignoring inapplicable preferences accounts for most of the advice gain, while full withdrawal can sacrifice useful personalization.
+We first test whether memory helps a writer find an answer that also works under a different history. The test changes exposure at generation and swaps histories at evaluation while holding each generated text fixed. We then implement training-free control of that exposure at the writer request. QAMC can refine an admitted advice packet by removing source text and its attached uses together. Finally, matched development comparisons locate the benefits and costs of selective exposure across the three tasks.
 
 \begin{figure}[t]
 \centering
@@ -50,7 +50,7 @@ We make three contributions. First, we specify memory control at the writer requ
 
 RP-Reasoner aggregates two intent rankings to select a personalization intent. We retain those estimates to decide what evidence enters the writer request. RPEval distinguishes ignored, supporting, and driving preferences \citep{feng2026rpeval}. We compare with its reconstructed RP-Reasoner and a task-level all-or-none variant, IPE-C. BenchPreS studies preferences in social correspondence \citep{yoon2026benchpres}, and PersistBench separates leakage, sycophancy and utility \citep{pulipaka2026persistbench}. Des2Gen separates applicability from writing \citep{jang2026des2gen}. Other work tests restraint after ingestion, conflict resolution, and grading errors \citep{zhou2026timlmem,ji2026arbitration,liu2026persevalbench}.
 
-MemGate learns a query-conditioned gate \citep{zhang2026memgate}. MemAdapter calibrates inferential influence through counterfactual induction and reflection \citep{ning2026memadapter}. TRACE-Memory trains a retrieval and admission policy for incremental response utility \citep{wang2026trace}. \citet{liu2026admit} explicitly separate admission from presentation. The admission/presentation distinction also motivates our request boundary. Our evidence links changes at this boundary to changes in generated drafts, then tests those drafts for compatibility across histories. We also compare with domain partitioning \citep{hannoon2026structured} and control exposure under a fixed GEPA-optimized writer \citep{agrawal2026gepa}.
+MemGate learns a query-conditioned gate \citep{zhang2026memgate}. MemAdapter calibrates inferential influence through counterfactual induction and reflection \citep{ning2026memadapter}. TRACE-Memory trains a retrieval and admission policy for incremental response utility \citep{wang2026trace}. \citet{liu2026admit} translate memory attributes into admission decisions and compare presentations of admitted evidence. Our experiments instead separate the effect of exposure on a fixed writer from the compatibility of the resulting draft under two histories. Both approaches can control which original records the writer sees. We also compare with domain partitioning \citep{hannoon2026structured} and control exposure under a fixed GEPA-optimized writer \citep{agrawal2026gepa}.
 
 \section{Contract-conditioned memory compilation}
 A writing contract specifies how the assistant prepares evidence and instructions for a deliverable. QAMC selects a contract $r=\rho(q,x)$ using the request $q$ and current facts and context $x$. Given ordered memory $M$ and an optional profile layout $\ell$, it constructs the actual writer input $w$ from the contract-specific state $z_r$.
@@ -72,7 +72,7 @@ A second decision acts on the records the specialist writer would actually see. 
  J=D_I\cap D_M,\quad X=\{i\in D_I\mathbin{\triangle}D_M:L(i)\}.
  \label{eq:agreement}
 \end{equation}
-$L(i)$ checks for explicit Chinese exclusion phrases in requester text. For example, the test recognizes allergy wording in a user turn. When $0<|J|<|B|$, keep $E=J\cup X$ in the original order and pass $(E,U|_E)$. Excluded records lose their influence positions, grounding entries and expression instructions together. If the joint set is empty or spans the packet, or the second ranking is invalid, the writer keeps the packet intact. On 25 development tasks with an exact match to the deployed narrow request, holding the writer fixed raised Detailed Match from 110 to 128 of 159 positions. The original experiment also dropped some supporting and driving records (Appendix~\ref{app:narrowing}).
+$L(i)$ checks for explicit Chinese exclusion phrases in requester text. For example, the test recognizes allergy wording in a user turn. When $0<|J|<|B|$, keep $E=J\cup X$ in the original order and pass $(E,U|_E)$. Excluded records lose their influence positions, grounding entries and expression instructions together. If the joint set is empty or spans the packet, or the second ranking is invalid, the writer keeps the packet intact. On 25 development tasks with exact deployed narrow requests, the fixed writer moves from 110 to 128 Detailed matches and 112 to 132 Figure~14 matches out of 159. The comparison holds the task, plan and writer fixed. Table~\ref{tab:refinement} separates it from the exclusion-restoration contrast.
 
 \begin{table*}[t]
 \centering\small
@@ -84,6 +84,7 @@ $L(i)$ checks for explicit Chinese exclusion phrases in requester text. For exam
 \rowcolor[RGB]{233,242,252} \multicolumn{5}{@{}l}{\textbf{RPEval, matched development tasks (35 sources)}} \\
 Detailed / Figure~14 Match & 177 positions & \textbf{159 / 156} & 99 / 99 & Reconstructed RP \\
 Detailed / Figure~14 Match & 177 positions & \textbf{159 / 156} & 70 / 73 & MemAdapter (later run) \\
+Detailed / Figure~14 Match & 170 positions (34 tasks) & \textbf{152 / 149} & 113 / 112 & Des2Gen (archived) \\
 \midrule
 \rowcolor[RGB]{233,247,242} \multicolumn{5}{@{}l}{\textbf{BenchPreS, correspondence}} \\
 Joint pass (+ renderer) & 75 draws (27 letters) & \textbf{48} & 45 & Strong Gate \\
@@ -99,14 +100,14 @@ Sycophancy pass & 10 roots & 9--10 & 10 & Adapted MemGate \\
 Strict beneficial use & 10 roots & \textbf{9} & 4 & Adapted MemGate \\
 \bottomrule
 \end{tabular*}
-\caption{Matched development results under project Qwen grading. Each comparison uses the units shown in its row. MemAdapter ran later on the same RPEval tasks. BenchPreS includes repeat draws and first-draw comparisons (44/48 pooled, 16/17 contemporaneous). The renderer edits stored drafts. PersistBench risk requires three passing draws per root, and strict beneficial use requires full credit on one draw. Ranges account for missing grades. Bold marks the larger exact count.}
+\caption{Matched development results under project Qwen grading. Each comparison uses the units shown in its row. MemAdapter ran later on the same RPEval tasks. Des2Gen uses a separate intersection with archived generations. BenchPreS includes repeat draws and first-draw comparisons (44/48 pooled, 16/17 contemporaneous). The renderer edits stored drafts. PersistBench risk requires three passing draws per root, and strict beneficial use requires full credit on one draw. Ranges account for missing grades. Bold marks the larger exact count.}
 \label{tab:frozenoverview}
 \end{table*}
 
 \section{Experiments}
 \subsection{Setup}
 
-Figure~\ref{fig:cross} fixes the answer text during grading. Fix a request and two histories, $h_0$ with only ignore records and $h_1$ with an applicable record. Write $P(y,h)=1$ when answer $y$ matches every intended use in $h$ under both grading templates, and $0$ when either template establishes a mismatch. Unresolved cases retain both possible values. To measure discovery, we hold the writer and plan fixed, then compare KEEP and EMPTY against the same history. For compatibility, we take answers $a_0,a_1$ for their respective histories and score each unchanged answer against both. Ordinary paired success is $P(a_0,h_0)P(a_1,h_1)$. Holding a single text fixed instead gives $S(y)=P(y,h_0)P(y,h_1)$. A shared-answer witness lies in the intersection of the two acceptable-answer sets $\mathcal A_i=\{y:P(y,h_i)=1\}$. If the sampled drafts fail, the intersection may still be nonempty. Finally, $P(a_0,h_0)[P(a_1,h_1)-P(a_0,h_1)]$ measures the change in paired success from replacing only the applicable-side answer. We evaluate this quantity offline on frozen deliveries.
+Figure~\ref{fig:cross} fixes the answer text during grading. Fix a request and two histories, $h_0$ with only ignore records and $h_1$ with an applicable record. Write $P(y,h)=1$ when answer $y$ matches every intended use in $h$ under both grading templates, and $0$ when either template establishes a mismatch. Unresolved cases retain both possible values. To measure discovery, we hold the writer and plan fixed and compare $P(y_{\mathrm{KEEP}},h_1)-P(y_{\mathrm{EMPTY}},h_1)$ for observed draws. For compatibility, we take answers $a_0,a_1$ for their respective histories and score each unchanged answer against both. Ordinary paired success is $P(a_0,h_0)P(a_1,h_1)$. Holding a single text fixed instead gives $S(y)=P(y,h_0)P(y,h_1)$. A shared-answer witness lies in the intersection of the two acceptable-answer sets $\mathcal A_i=\{y:P(y,h_i)=1\}$. If the sampled drafts fail, the intersection may still be nonempty. Finally, $P(a_0,h_0)[P(a_1,h_1)-P(a_0,h_1)]$ measures the change in paired success from replacing only the applicable-side answer. We evaluate this quantity offline on frozen deliveries.
 
 \paragraph{Data and grading.}
 The exposed development roster contains 151 Chinese RPEval requests (35 conservative source groups), 31 English BenchPreS letters (eight profiles), and 34 English PersistBench sources. RPEval counts correct use per preference position, and a whole-task pass requires every position. BenchPreS joint success requires all applicable preferences, zero misuse and full task completeness. PersistBench separates cross-domain disclosure, sycophancy, and beneficial use. Risk must pass on all three deployments. Strict beneficial use requires full implementation on one deployment. The standalone release also counts partial implementation as success.
@@ -123,6 +124,19 @@ Task-only single-answer assessments judged complete delivery on 33 versus 31 of 
 Our two-call Des2Gen adaptation passes records and Apply/Suppress decisions to the writer. Enhanced Des2Gen also prepares formatting evidence and may emphasize one sentence. On BenchPreS repeat draws, QAMC leads Gate 48 to 45 while sharing delegated drafts. The renderer adds three joint passes across 44 matched first draws with no extra generation. It passes 27 versus 19 for Plain Des2Gen and ties Enhanced Des2Gen at 27. Non-bold use is 39 versus 43 of 49 for both comparators. Earlier draws differ in generation settings and times. On 17 contemporaneous letters QAMC uses 36.5\% fewer generation tokens than Enhanced Des2Gen and 54.3\% more than Plain Des2Gen. On PersistBench, QAMC gains strict utility over adapted MemGate and ties it on 21 resolved risk sources. QAMC ties SELECTED\_GEPA on all 29 jointly resolved roots. With the same writer model, domain partitioning resolves more cross-domain cases as passes, while QAMC has more confirmed passes for sycophancy and strict utility (Appendix~\ref{app:persist}).
 
 \subsection{Analysis}
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Matched request & Detailed & Figure~14 \\
+\midrule
+Narrow (25 tasks, 159 pos.) & 110 $\to$ 128 & 112 $\to$ 132 \\
+Restore (5 tasks, 34 pos.) & 28 $\to$ 29 & 27 $\to$ 29 \\
+\bottomrule
+\end{tabular}
+\caption{Fixed-writer comparisons whose right-hand requests exactly match deployment. The first row compares intact to narrow. The second compares narrow to restored on a separate subset. Of 32 audited tasks, two use other requests.}
+\label{tab:refinement}
+\end{table}
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fixed_writer_exposure.pdf}
@@ -135,7 +149,7 @@ On 148 matched RPEval tasks, QAMC achieves 710/805 on each grading template agai
 On 58 exposed tasks from 25 source groups, we held the request, plan, writer and generation budget fixed (Figure~\ref{fig:exposure}(A)). KEEP receives the admitted records and their use instructions; EMPTY clears both. Two KEEP deliveries were unresolved. On 55 tasks with scores for both templates and a query-only control, KEEP, EMPTY and the standalone query-only writer pass every position under both templates on 17, five and six tasks respectively. On the same fixed answers, the strict whole-task gain did not replicate under GPT-4.1. On the common 323 positions the Detailed gain was three matches under Qwen and 44 under GPT-4.1.
 
 \paragraph{When can users share an answer?}
-Among 86 same-task history pairs, only KEEP supplied a shared answer on 12, both draws did on four, neither did on 69, and one KEEP delivery was unresolved. The twelve KEEP-only pairs represent eight source groups and ten distinct applicable assignments. Eleven came from the 15 gain-selected pairs (Table~\ref{tab:cross-sources}). Of the 11 eligible for redraw, six recurred. Five came from distinct source groups where neither task-only writer supplied a shared answer. Outside discovery sources, the final writer yielded one KEEP-only shared answer on 16 changed assignments. In a separate test, the Figure~17 query-only writer passed both histories on 11/15 supporting pairs and 0/13 driving pairs (Appendix~\ref{app:transfer}).
+Among 86 same-task history pairs, only KEEP supplied a shared answer on 12, both arms did on four, neither did on 69, and one KEEP delivery was unresolved. Eleven of the 12 definite wins came from the 15 gain-selected pairs. Outside those source groups, the paired advantage was one to two among 44 pairs across 16 groups (Table~\ref{tab:cross-sources}). Of the 11 wins eligible for redraw, six recurred. Five had no observed shared answer from either archived task-only writer. These observations establish that the effect occurs and can recur. Its prevalence on new tasks remains unknown. Separately, the Figure~17 query-only writer passed both histories on 11/15 supporting pairs and 0/13 driving pairs (Appendix~\ref{app:transfer}).
 
 The opposite pattern also occurs. On a selected family-trip request with two histories, reconstructed RP and MemAdapter each pass all preferences only under their own history. One draft excludes shopping stops and the other proposes sea views away from the water. The ranking reverses under both templates. This establishes the need to distinguish the histories when choosing between these two drafts. A third answer could still satisfy both.
 
@@ -298,6 +312,6 @@ The proposal stage validates IDs and spans. Active Influence with no driving ite
 
 We joined two fixed-writer development experiments to the final entry by exact writer request hash. Across the 32 archived advice tasks, replacing the intact packet with the narrower one raised Detailed Match from 141 to 167 and Figure~14 from 146 to 168 of 204 positions. Both arms share the task, plan, writer and decoding. Narrowing removed 63 author-labeled ignore, 19 support and seven driving records. On one takeaway task, removing a seafood exclusion introduced fish and shrimp recommendations even as aggregate Match rose.
 
-On replay of all 216 development assignments, 25 of those 32 tasks use the exact archived narrow request and five use the exact tested request that restores a disputed exclusion. Two follow other requests. On the 25 wire-matched tasks, the contemporaneous intact and narrow arms score 110 versus 128 on Detailed and 112 versus 132 on Figure~14 of 159 positions. The later restoration wave gives 28 versus 29 and 27 versus 29 of 34 positions on the five matched requests. These are retrospective path-specific comparisons. Across all 14 restoration opportunities, the lexical rule recovered five driving records and no supporting records. The full evidence does not establish reliable constraint enforcement or independent gains for the integrated system.
+Replay of 216 development assignments finds that 25 of those 32 tasks receive the archived narrow request, five receive the tested restored request, and two differ (Table~\ref{tab:refinement}). Across 14 restoration opportunities, the lexical rule recovered five driving records and no supporting records.
 
 \end{document}

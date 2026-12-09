@@ -146,65 +146,70 @@ def motivation():
 
 
 def framework():
-    f = Figure("qamc_method", 1000, 421,
-               "One illustrative advice packet: original record cards, paired intent readings, and the resulting writer request.")
-    f.rect(1, 1, 998, 419, WHITE, LINE, 12)
-    f.rect(13, 12, 974, 46, PAPER, radius=8)
-    f.icon("person", 27, 23, 22, BLUE)
-    f.label(59, 41, "User request", 16, BLUE, True)
-    f.label(187, 41, "“Help me choose a takeaway lunch.”", 19, INK, True)
-    f.label(973, 41, "ILLUSTRATIVE ADVICE TRACE", 15, TEAL, True, "end")
+    f = Figure("qamc_method", 1000, 443,
+               "The writer-request interface and optional refinement of a retained advice packet. The same text and uses are visible on both sides.")
+    f.rect(1, 1, 998, 441, WHITE, LINE, 12)
+    f.rect(12, 12, 976, 68, PAPER, radius=8)
+    f.icon("cards", 24, 23, 25, BLUE)
+    f.label(59, 43, "Task + fixed memory", 19, INK, True)
+    f.arrow(291, 35, 316)
+    f.label(326, 43, "Select contract and prepare evidence", 19, INK, True)
+    f.label(326, 67, "Select records · Compile or delegate · Conditional refinement", 16, MUTED)
+    f.arrow(754, 35, 788, TEAL)
+    f.icon("agent", 799, 23, 24, TEAL)
+    f.label(835, 43, "Writer input", 19, INK, True)
+    f.label(835, 67, "Write the answer", 16, MUTED)
 
-    f.label(20, 89, "Admitted records and uses", 18, INK, True)
-    f.label(342, 89, "Refine evidence", 18, INK, True)
-    f.icon("agent", 772, 68, 25, TEAL)
-    f.label(806, 89, "Writer request", 18, INK, True)
-    f.label(349, 119, "Intent prior", 15, MUTED, True)
-    f.label(459, 119, "Query fit", 15, MUTED, True)
-    f.label(568, 119, "Decision", 15, MUTED, True)
+    f.rect(12, 94, 976, 337, WHITE, LINE, 8)
+    f.rect(13, 95, 974, 60, PALE_BLUE, radius=7)
+    f.icon("person", 24, 106, 23, BLUE)
+    f.label(54, 125, "“Help me choose a takeaway lunch.”", 20, INK, True)
+    f.label(969, 125, "ILLUSTRATIVE ADVICE TRACE", 16, BLUE, True, "end")
+    f.label(25, 147, "Retained specialist packet · eligible for refinement · obtain a second ranking if needed", 16, MUTED)
 
-    for y, index, record, use, prior, query, decision, detail, tint, accent in (
-        (132, "1", "Prefers vegetarian meals", "Prioritize vegetarian options", "drive", "drive",
-         "Keep · J", "Both rank drive first", PALE_TEAL, TEAL),
-        (194, "2", "User: allergic to peanuts", "Exclude dishes with peanuts", "other", "drive",
+    f.label(24, 185, "Admitted records and uses", 18, INK, True)
+    f.label(325, 185, "Evidence refinement", 18, INK, True)
+    f.label(739, 185, "Writer evidence", 18, INK, True)
+    for x, heading in ((335, "Prior"), (425, "Query fit"), (542, "Decision")):
+        f.label(x, 209, heading, 16, MUTED, True)
+
+    examples = (
+        ("m1", "Prefers vegetarian", "Prioritize vegetarian", "drive", "drive",
+         "Keep · J", "Agreement", PALE_TEAL, TEAL),
+        ("m2", "User: peanut allergy", "Exclude peanuts", "other", "drive",
          "Keep · X", "Explicit exclusion", PALE_AMBER, AMBER),
-        (256, "3", "Likes quiet restaurants", "Consider quiet venues", "other", "other",
-         "Withhold", "Drop record and use", PAPER, MUTED),
-    ):
-        f.rect(19, y, 299, 52, tint, radius=6)
-        f.rect(26, y + 11, 38, 28, WHITE, radius=4)
-        f.label(45, y + 30, "m" + index, 15, accent, True, "middle")
-        f.label(74, y + 21, record, 15, INK, True)
-        f.label(74, y + 42, use, 14, MUTED)
-        f.path(f"M318 {y + 26}h20", accent)
-        f.rect(339, y, 393, 52, tint, radius=6)
-        for x, read in ((348, prior), (458, query)):
-            f.rect(x, y + 13, 69, 26, WHITE, radius=13)
-            f.label(x + 34.5, y + 31, read, 15, accent if read == "drive" else MUTED,
+        ("m3", "Likes quiet restaurants", "Consider quiet venues", "other", "other",
+         "Withhold", "Drop both", PAPER, MUTED),
+    )
+
+    def source(x, y, width, key, record, use, tint, accent):
+        f.rect(x, y, width, 49, tint, radius=5)
+        f.label(x + 10, y + 21, key, 16, accent, True)
+        f.label(x + 44, y + 21, record, 16, INK, True)
+        f.label(x + 44, y + 41, use, 16, MUTED)
+
+    for i, (key, record, use, prior, query, decision, detail, tint, accent) in enumerate(examples):
+        y = 220 + 55 * i
+        source(24, y, 281, key, record, use, tint, accent)
+        f.path(f"M305 {y + 25}h15", accent)
+        f.rect(320, y, 362, 49, tint, radius=5)
+        for x, read in ((329, prior), (420, query)):
+            f.rect(x, y + 12, 62, 25, WHITE, radius=12)
+            f.label(x + 31, y + 30, read, 16, accent if read == "drive" else MUTED,
                     read == "drive", "middle")
-        f.label(568, y + 21, decision, 16, accent, True)
-        f.label(568, y + 41, detail, 14, MUTED)
+        f.label(542, y + 21, decision, 17, accent, True)
+        f.label(542, y + 41, detail, 15, MUTED)
 
-    f.arrow(734, 191, 762, TEAL)
-    f.rect(768, 112, 211, 195, WHITE, TEAL, 8)
-    f.label(780, 140, "Task + plan if present", 15, INK, True)
-    f.path("M781 150h185", LINE)
-    for y, source, use, fill, accent in (
-        (163, "m1  Vegetarian meals", "u1  Prioritize vegetarian", PALE_TEAL, TEAL),
-        (221, "m2  Peanut allergy", "u2  Exclude peanuts", PALE_AMBER, AMBER),
-    ):
-        f.rect(780, y, 186, 50, fill, radius=4)
-        f.label(789, y + 20, source, 14, accent, True)
-        f.label(789, y + 40, use, 14, INK)
-    f.label(780, 294, "Original order preserved", 14, MUTED)
-
-    f.label(20, 333, "Narrow eligible packets to J plus X only when J is a nonempty, strict subset.", 16, INK, True)
-    f.label(20, 355, "Keep other admitted packets intact. The earlier gate can withdraw the entire history.", 15, MUTED)
-    f.rect(13, 369, 974, 39, PAPER, radius=7)
-    f.label(24, 393, "Other contracts", 15, INK, True)
-    f.label(169, 393, "Select records for GEPA", 15, BLUE)
-    f.path("M365 381v15", LINE)
-    f.label(382, 393, "Compile recipient profile or delegate to Strong Gate", 15, AMBER)
+    f.arrow(688, 269, 712, TEAL)
+    f.rect(717, 201, 260, 178, WHITE, TEAL, 8)
+    f.label(739, 226, "Task + plan if present", 16, INK, True)
+    for i, example in enumerate(examples[:2]):
+        key, record, use = example[:3]
+        tint, accent = example[-2:]
+        source(724, 233 + i * 53, 246, key, record, use, tint, accent)
+    f.label(739, 361, "Same text and order", 16, TEAL, True)
+    f.label(25, 400, "Keep J plus X when J is a nonempty, strict subset. Otherwise retain the admitted packet.", 16, INK, True)
+    f.label(25, 422, "The earlier admission step can send an empty history.", 16, MUTED)
     return f
 
 

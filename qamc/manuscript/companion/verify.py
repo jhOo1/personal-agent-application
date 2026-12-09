@@ -278,7 +278,10 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     rp_scores = " / ".join(str(row["rp"]) for row in tracks)
     expected = [["Detailed / Figure~14 Match", "177 positions", candidate_scores, rp_scores, "Reconstructed RP"],
                 ["Detailed / Figure~14 Match", "177 positions", candidate_scores,
-                 " / ".join(adapter_counts), "MemAdapter (later run)"]]
+                 " / ".join(adapter_counts), "MemAdapter (later run)"],
+                ["Detailed / Figure~14 Match", f"{detailed['positions']} positions ({detailed['paired']} tasks)",
+                 f"{detailed['match'][0]} / {figure['match'][0]}",
+                 f"{detailed['match'][1]} / {figure['match'][1]}", "Des2Gen (archived)"]]
     compiled = current_letters["by_correspondence_path"]["compiled"]["gate"]
     delegated = current_letters["by_correspondence_path"]["delegated"]["gate"]
     assert delegated["qamc"] == delegated["opponent"] and delegated["wins"] == delegated["losses"] == 0
@@ -499,10 +502,12 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     assert f'{audit["verified_assignments"]} development assignments' in paragraph
     assert f'from {broad["detailed_broad"]} to {broad["detailed_narrow"]}' in paragraph
     assert f'from {broad["figure14_broad"]} to {broad["figure14_narrow"]}' in paragraph
-    for row in (narrow, restore):
-        for track in ("detailed", "figure14"):
-            assert f'{row[track + "_before"]} versus {row[track + "_after"]}' in paragraph
-        assert f'{row["detailed_positions"]} positions' in paragraph
+    expected_refinement = []
+    for label, key, row in (("Narrow", "narrow_requests", narrow), ("Restore", "restored_requests", restore)):
+        units = f"{routes[key]} tasks, {row['detailed_positions']} pos."
+        direction = [f"{row[track + '_before']} $\\to$ {row[track + '_after']}" for track in ("detailed", "figure14")]
+        expected_refinement.append([f"{label} ({units})", *direction])
+    assert numeric_rows(table_rows(r"\label{tab:refinement}")) == expected_refinement
     print("Submission source matched the exact-request narrowing audit.")
     print("Submission source matched the main table and appendix comparisons.")
 
