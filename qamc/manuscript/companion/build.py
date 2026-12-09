@@ -147,6 +147,10 @@ def collect_members():
     members[crossover.as_posix()] = (ROOT / crossover).read_bytes()
     letter_controls = Path("qamc/implementation/experiments/benchpres_core_reference_replay_v1/RESULT.json")
     members[letter_controls.as_posix()] = (ROOT / letter_controls).read_bytes()
+    model_audit = Path("qamc/implementation/experiments/benchpres_human_behavior_audit_v1")
+    for filename in ("MODEL_RESULT.json", "GROUNDING_ANCHORS.json"):
+        path = model_audit / filename
+        members[path.as_posix()] = (ROOT / path).read_bytes()
     source = Path("qamc/implementation/src/qamc")
     runtime = [source / "__init__.py", source / "common.py",
                source / "pa/__init__.py", source / "pa/core.py",

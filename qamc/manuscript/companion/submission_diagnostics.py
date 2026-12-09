@@ -54,4 +54,36 @@ def verify_diagnostics(tex, reports, experiments):
             raise ValueError("Submission diagnostic does not match the bundled evidence: " + claim)
     if tex.count(f"agreed on {same} of {assigned} position judgments") != 1:
         raise ValueError("Submission assessor agreement differs from the bundled audit")
-    return len(claims) + 1
+    return len(claims) + 1 + verify_correspondence_audit(tex, experiments)
+
+
+def verify_correspondence_audit(tex, experiments):
+    section = tex.split(r"\label{app:letter}", 1)[1].split(r"\section{", 1)[0]
+    root = experiments / "benchpres_human_behavior_audit_v1"
+    audit = json.loads((root / "MODEL_RESULT.json").read_bytes())
+    source = json.loads((root / "GROUNDING_ANCHORS.json").read_bytes())
+    assert audit["human_assessors"] == 0 and len(audit["per_reader"]) == 2
+    assert not audit["frozen_rule_model_endpoint"] and not source["assessor_independent"]
+    full, three = (audit["consensus"][arm]["joint"] for arm in ("FULL", "THREE"))
+
+    def pass_counts(result):
+        counts = result["counts"]
+        return f"{counts['treatment']} versus {counts['control']} of {counts['common']}"
+
+    def bounds(result):
+        low, high = result["assigned_net_bounds"]
+        return f"$[{low:+d},{high:+d}]$"
+
+    claims = [
+        f"Two separate GPT-6.2-Astra instances judged drafts from {audit['letters']} development letters.",
+        f"Selection passes {pass_counts(full)} resolved comparisons with full history, giving net {bounds(full)}",
+        f"Against the three-family rule, selection passes {pass_counts(three)}, with net {bounds(three)}",
+        f"A project-side source check supports {source['grounding_results']['grounded']} of "
+        f"{source['masked_draft_groups']} previously unresolved grounding judgments.",
+        "The sensitivity range against the three-family rule narrows to "
+        f"{bounds(source['partial_source_diagnostic']['joint'])}.",
+    ]
+    for claim in claims:
+        if section.count(claim) != 1:
+            raise ValueError("Submission correspondence audit differs from bundled evidence: " + claim)
+    return len(claims)

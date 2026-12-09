@@ -8,7 +8,7 @@ The final eligible ARR deadline for ACL 2027 long papers is January 4, 2027 at 2
 | --- | --- |
 | [submission.pdf](submission.pdf) | Anonymized long-paper draft, with the required limitations section immediately after the conclusion and a two-column appendix |
 | [submission-source.zip](submission-source.zip) | LaTeX, BibTeX and editable vectors, with the pinned official ACL style files listed in the build instructions |
-| [review-preview.png](review-preview.png) | Rendered pages 1, 2, 4, 5, 6 and 10 showing the figures, main results and limitations |
+| [review-preview.png](review-preview.png) | Rendered pages 1, 2, 4, 5, 6, 7, 9 and 10 showing figures, results, limitations and the correspondence appendix |
 | [qamc-arr-software.zip](companion/qamc-arr-software.zip) | ARR software upload with inference code, runtime prompts, documentation and replay scripts |
 | [qamc-arr-data.zip](companion/qamc-arr-data.zip) | Separate ARR data upload with derived, anonymous outcomes |
 | [companion/ARTIFACTS.md](companion/ARTIFACTS.md) | Pinned upstream releases, grading distinctions, access and reproduction scope |
@@ -32,6 +32,8 @@ The final candidate's restricted replay verifies request paths for all 216 devel
 The main table compares matched RPEval and BenchPreS cohorts. PersistBench is an extension under its own rubric. It presents both Match and Full Match for RPEval, and the 44 paired first draws for BenchPreS. The appendix reports all three PersistBench outcomes with unresolved roots preserved. The 34-task RPEval Des2Gen intersection and the format-enhanced letter comparison retain their own protocol descriptions in the text and appendix. The fixed-writer refinement table separately reports 25 exact narrow requests and five exact restored requests. [Des2Gen evidence](../implementation/reports/qamc_contextual_match_v2_20261112/rpe_des2gen_matched_external_v1/READOUT.md) · [Request alignment](../implementation/reports/qamc_contextual_match_v2_20261112/integrated_candidate_v1/NARROWING_AUDIT.json)
 
 The blinded behavior audit covers all 27 applicable positions within the 14 eligible sources in the fresh panel. Two GPT-6.2 Astra instances assessed 28 fixed answers in counterbalanced order. Their consensus gives QAMC 17–19 implementations and RP 22, with equal task delivery. Appendix C reports this development diagnostic alongside the rationale analysis. The submission-source verifier now checks those aggregate judgments and the separate BenchPreS RP and Selectivity paired counts in the merged ARR software and data archives. The main results use the original benchmark scores. [Audit results and reproducible export](../implementation/reports/qamc_contextual_match_v2_20261112/integrated_fresh_rpeval_v1/BEHAVIOR_REVIEW.md)
+
+The correspondence appendix separately reports a two-instance model audit of 29 archived letters with emphasis masked. The joint advantage over full history survives worst-case treatment of unresolved judgments. The comparison with the three-family expression rule remains indeterminate, including after the project-side source check. [Model and source audits](../implementation/experiments/benchpres_human_behavior_audit_v1/MODEL_READOUT.md)
 
 ## Evidence behind the manuscript
 
