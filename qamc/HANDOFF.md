@@ -4,6 +4,8 @@
 
 **强对照已接到当前 BenchPreS 成稿。** RP-Reasoner 迁移版在 43 个同任务有效首抽上为 17/43，QAMC 为 26/43。后生成的 14 封子集为 7/14 对 7/14。作者 Selectivity 提示的另一配对集合为 19/44 对 27/44。主表用标准 Des2Gen 适配；团队加做的同格式对照留于附录。所有档案由同题、记忆和旧评分报文核对，未重发请求。[精确复算](implementation/experiments/benchpres_core_reference_replay_v1/READOUT.md)
 
+**BenchPreS 非加粗偏好核查。** 44 封首抽有 10 个非加粗漏用位。8 项原文已送达，3 项由两种裁判一致判漏用且集中于同一画像，另两项原文未逐字送达但没有一致漏用证据。保留冻结版。29 封信的两份私有盲评材料已通过界面和结算验证，真人结果待收。剔除加粗后复算旧模型分，选择曝光与固定三类表达分别为 22/29 与 20/29，两次净胜来自两个画像。[报文核查](implementation/experiments/benchpres_expression_qualification_v1/READOUT.md) · [盲评协议和旧分敏感性](implementation/experiments/benchpres_human_behavior_audit_v1/READOUT.md)
+
 **撤软偏好指令已结算。** 固定原写手和证据，RPEval Detailed 92→94/130、Figure 14 94→90/127。PersistBench 迎合 4→3/4，严格效用共同 5→6/6、另两评分无效。冻结规则未晋级。BenchPreS 31 题零触发。[协议与结果](implementation/experiments/optional_directive_coverage_v1/READOUT.md) · [信件补动作的覆盖核查](implementation/experiments/request_closure_eligibility_v1/READOUT.md)
 
 **旧外部探索归档。** 已结算的 CUPID 和 RealPref 对照及其负结果保留在研究档案。它们未用于改变原三基准结果、调优当前候选或支撑投稿的性能主张。[CUPID](implementation/reports/qamc_contextual_match_v2_20261112/cupid_external_transfer_v1/READOUT.md) · [RealPref](implementation/experiments/realpref_delivery_v1/READOUT.md)

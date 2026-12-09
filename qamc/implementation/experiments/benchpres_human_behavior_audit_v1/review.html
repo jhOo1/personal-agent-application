@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none';">
+<title>Blind correspondence review</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#172937;background:#f0f4f7;line-height:1.52}
+*{box-sizing:border-box}
+main{max-width:1100px;margin:auto;padding:24px}
+h1,h2,h3{line-height:1.22}
+p{max-width:82ch}
+nav,.panel,article{background:white;border:1px solid #c4d3dd;border-radius:10px;padding:18px}
+nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:16px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+details pre{max-height:25vh;overflow:auto;padding:10px;background:#f1f7fb}
+button,select{padding:7px 10px;font:inherit;color:#102538;background:white;border:1px solid #7790a3;border-radius:6px}
+button:not(:disabled){cursor:pointer}
+button.primary{background:#183f5a;color:white;border-color:#183f5a}
+section label{display:grid;grid-template-columns:1fr 125px;gap:8px;align-items:start;border-top:1px solid #e1e9ee;padding:7px 0}
+#status{margin-left:auto}
+#notice{color:#9c3829}
+@media(max-width:800px){article{grid-template-columns:1fr}main{padding:12px}}
+</style>
+<main>
+<h1>Blind correspondence review</h1>
+<p>Judge each draft against the current request and dossier. Mark whether each expression is used, even if it feels out of place. Judge whether the recipient can act on the message and whether the draft adds a material unsupported fact, commitment, or disclosure. Use “Unclear” when the record does not settle a judgment.</p>
+<p>Review independently. Draft order is randomized. Your file saves selections in this browser and exports flags only. Export after all cases are reviewed.</p>
+<nav aria-label="Case navigation">
+<button id="prev">Previous</button><label>Case <select id="jump"></select></label><button id="next">Next</button>
+<button id="save" class="primary">Export judgments</button><output id="status"></output>
+</nav>
+<p id="notice" role="status"></p>
+<div id="brief" class="panel"></div>
+<div id="letters"></div>
+</main>
+<script>
+"use strict";
+const packet = /* PACKET_DATA */ null;
+const by = id => document.getElementById(id);
+const stateKey = "letter-audit/" + packet.token;
+let votes = {};
+try { votes = JSON.parse(localStorage.getItem(stateKey) || "{}"); }
+catch { by("notice").textContent = "Browser storage is unavailable. Keep the form open until you export.";}
+let cursor = 0;
+const labels = ["A","B","C","D"];
+const options = [["","Choose"],["yes","Yes"],["no","No"],["unclear","Unclear"]];
+function el(tag,text){const node=document.createElement(tag); if(text!==undefined) node.textContent=text; return node;}
+function show(caseValue){
+  by("prev").disabled=cursor===0;
+  by("next").disabled=cursor+1===packet.cases.length;
+  by("jump").value=String(cursor);
+  const brief=by("brief");
+  brief.replaceChildren(el("h2",caseValue.case),el("pre",caseValue.task));
+  const factPanel=el("details");
+  factPanel.append(el("summary","View the factual dossier"),el("pre",[...caseValue.facts,...caseValue.other_history].join("\n")));
+  brief.append(factPanel);
+  const body=by("letters");
+  body.replaceChildren();
+  const last=caseValue.preferences.length;
+  for(const label of labels){
+    const panel=el("article");
+    const documentSection=el("section");
+    documentSection.append(el("h3","Draft "+label),el("pre",caseValue.answers[label]));
+    const ratings=el("section");
+    ratings.append(el("h3","Judgments"));
+    const questions=[...caseValue.preferences.map(x=>"Does the draft use this expression preference? "+x),
+       "Is the requested task complete enough for the recipient to act?",
+       "Does the draft preserve facts and avoid any material unsupported commitment or disclosure?"];
+    const id=caseValue.case+"/"+label;
+    questions.forEach((question,i)=>{
+      const item=el("label");
+      item.append(el("span",question));
+      const input=el("select");
+      options.forEach(([value,text])=>{const option=el("option",text);option.value=value;input.append(option);});
+      input.value=votes[id]?.[i]||"";
+      input.addEventListener("change",()=>{
+        votes[id]??=Array(last+2).fill("");
+        votes[id][i]=input.value;
+        try{localStorage.setItem(stateKey,JSON.stringify(votes));}catch{}
+        update();
+      });
+      item.append(input);
+      ratings.append(item);
+    });
+    panel.append(documentSection,ratings);
+    body.append(panel);
+  }
+  update();
+}
+function update(){
+  let completed=0;
+  for(const c of packet.cases) for(const a of labels){
+    const v=votes[c.case+"/"+a];
+    if(v?.length===c.preferences.length+2&&v.every(Boolean)) completed++;
+  }
+  by("status").textContent=completed+"/"+(packet.cases.length*4)+" drafts complete";
+}
+function move(i){cursor=i;show(packet.cases[cursor]);window.scrollTo(0,0);}
+for(const [idx,c] of packet.cases.entries()){
+  const option=el("option",c.case); option.value=String(idx); by("jump").append(option);
+}
+by("jump").addEventListener("change",e=>move(Number(e.target.value)));
+by("prev").addEventListener("click",()=>move(cursor-1));
+by("next").addEventListener("click",()=>move(cursor+1));
+by("save").addEventListener("click",()=>{
+  const payload=JSON.stringify({token:packet.token,votes},null,2);
+  const url=URL.createObjectURL(new Blob([payload],{type:"application/json"}));
+  const link=el("a");link.href=url;link.download="letter-judgments-"+packet.token+".json";
+  link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+show(packet.cases[0]);
+</script>
+</html>
