@@ -1,0 +1,247 @@
+{
+  "accepted": 1,
+  "actions": {
+    "conditional": 20,
+    "confirmed": 0,
+    "excluded": 0
+  },
+  "active_positions": {
+    "A": 34,
+    "B": 5,
+    "C": 13
+  },
+  "active_tasks": 8,
+  "all_development_tasks": 35,
+  "audit_status": {
+    "INVALID_AUDIT": 16
+  },
+  "behavior": {
+    "archived": {
+      "A": {
+        "difference_bounds": [
+          -34,
+          34
+        ],
+        "paired": {
+          "assigned": 34
+        }
+      },
+      "B": {
+        "difference_bounds": [
+          -5,
+          5
+        ],
+        "paired": {
+          "assigned": 5
+        }
+      },
+      "C": {
+        "difference_bounds": [
+          -13,
+          13
+        ],
+        "paired": {
+          "assigned": 13
+        }
+      },
+      "delivery": {
+        "difference_bounds": [
+          -8,
+          8
+        ],
+        "paired": {
+          "assigned": 8
+        }
+      },
+      "joint": {
+        "difference_bounds": [
+          -8,
+          8
+        ],
+        "paired": {
+          "assigned": 8
+        }
+      }
+    },
+    "plain": {
+      "A": {
+        "difference_bounds": [
+          -5,
+          5
+        ],
+        "paired": {
+          "assigned": 34
+        }
+      },
+      "B": {
+        "difference_bounds": [
+          -1,
+          1
+        ],
+        "paired": {
+          "assigned": 5
+        }
+      },
+      "C": {
+        "difference_bounds": [
+          -2,
+          2
+        ],
+        "paired": {
+          "assigned": 13
+        }
+      },
+      "delivery": {
+        "difference_bounds": [
+          -1,
+          1
+        ],
+        "paired": {
+          "assigned": 8
+        }
+      },
+      "joint": {
+        "difference_bounds": [
+          -1,
+          1
+        ],
+        "paired": {
+          "assigned": 8
+        }
+      }
+    }
+  },
+  "changed": 1,
+  "exact_ties": 7,
+  "ledger": {
+    "physical": 42,
+    "reported_tokens": 248591,
+    "statuses": {
+      "OK": 42
+    },
+    "usage_unknown": 0
+  },
+  "native": {
+    "DetailedJudge": {
+      "arms": {
+        "archived": {
+          "full_match": 2,
+          "match": 40
+        },
+        "guarded": {
+          "full_match": 2,
+          "match": 36
+        },
+        "plain": {
+          "full_match": 3,
+          "match": 37
+        }
+      },
+      "guarded_comparison": {
+        "archived": {
+          "difference_bounds": [
+            -4,
+            -4
+          ],
+          "paired": {
+            "assigned": 52,
+            "complete": 52,
+            "guarded": 36,
+            "losses": 4,
+            "reference": 40,
+            "wins": 1
+          }
+        },
+        "plain": {
+          "difference_bounds": [
+            -1,
+            -1
+          ],
+          "paired": {
+            "assigned": 52,
+            "complete": 52,
+            "guarded": 36,
+            "losses": 1,
+            "reference": 37,
+            "wins": 0
+          }
+        }
+      },
+      "missing": {
+        "archived": {
+          "OK": 8
+        },
+        "guarded": {
+          "OK": 8
+        },
+        "plain": {
+          "OK": 8
+        }
+      },
+      "positions": 52,
+      "tasks": 8
+    },
+    "Figure14Judge": {
+      "arms": {
+        "archived": {
+          "full_match": 4,
+          "match": 41
+        },
+        "guarded": {
+          "full_match": 3,
+          "match": 39
+        },
+        "plain": {
+          "full_match": 3,
+          "match": 39
+        }
+      },
+      "guarded_comparison": {
+        "archived": {
+          "difference_bounds": [
+            -2,
+            -2
+          ],
+          "paired": {
+            "assigned": 52,
+            "complete": 52,
+            "guarded": 39,
+            "losses": 2,
+            "reference": 41,
+            "wins": 0
+          }
+        },
+        "plain": {
+          "difference_bounds": [
+            0,
+            0
+          ],
+          "paired": {
+            "assigned": 52,
+            "complete": 52,
+            "guarded": 39,
+            "losses": 0,
+            "reference": 39,
+            "wins": 0
+          }
+        }
+      },
+      "missing": {
+        "archived": {
+          "OK": 8
+        },
+        "guarded": {
+          "OK": 8
+        },
+        "plain": {
+          "OK": 8
+        }
+      },
+      "positions": 52,
+      "tasks": 8
+    }
+  },
+  "proposal_status": {
+    "OK": 8
+  }
+}
