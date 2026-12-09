@@ -17,3 +17,11 @@ Four discovery grades were already settled. Of the twenty remaining logical scor
 ### Can one delivery cover a whole task family?
 
 The six pairwise comparisons share histories. Counting each distinct history once yields nine histories in four task families. The complete directed score matrices permit choosing one of the observed deliveries for every identical task request. With retrospective knowledge of both grades, the best such choice passes both templates on 3/3, 2/2, 1/2 and 1/2 histories respectively (7/9 overall). In particular, the same Yunnan itinerary passes all three histories. Counting each history's own answer gives 9/9 by enrollment. The resulting two-history difference measures the cost of committing to one of these observed texts per task. It does not establish how to select the shared text online, whether new answers could cover the remaining histories, or how often the trade-off arises. [Exact family reconstruction](family_coverage.py).
+
+### Exact requests and a second grader
+
+Replaying the six pairs with the original fixed drafts shows that one pair renders the same exact grading request under both histories on both templates. This pair accounts for the case in which both drafts pass across histories. For the five pairs whose grading requests actually change, three have one shared draft and two have a strict reversal. [Exact request identity](FRAME_IDENTITY.json)
+
+We checked seven named development archives for exact service-matched GPT-4.1 grading receipts. All nine distinct own-history requests per template have receipts. The only exact cross-history hits come from the pair with identical grading requests. No changed cross-history request has a matching receipt. Completing all five changed pairs would require nine new distinct GPT-4.1 requests per template. This is an eligibility and deduplication count. No second-grader cross-history results were generated. A different grader tests judge sensitivity on fixed development answers. It cannot independently confirm the final QAMC system or estimate frequency on new sources.
+
+[Archive coverage](GPT41_SCORE_CACHE.json) · [Read-only reproduction](frame_identity.py)

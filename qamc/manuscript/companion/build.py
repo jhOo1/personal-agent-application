@@ -71,7 +71,7 @@ FILES = {
     "selectivity_name_only_control_v1": ("RESULTS.json", "ANONYMOUS_SCORES.json", "verify_public.py"),
     "selectivity_withdrawal_judge_cross_v1": ("RESULTS.json",),
     "applicable_pair_crossover_v1": ("READOUT.md", "RESULTS.json", "family_coverage.py",
-                                      "FRAME_IDENTITY.json", "frame_identity.py"),
+                                      "FRAME_IDENTITY.json", "frame_identity.py", "GPT41_SCORE_CACHE.json"),
     "crossed_action_second_judge_v1": ("PROTOCOL.md", "READOUT.md", "RESULTS.json", "verify_public.py"),
     "paired_option_synthesis_v1": ("ANONYMOUS_SCORES.json", "PLAYLIST.json", "RESULTS.json"),
     "self_contained_option_writer_v1": ("SUPPORT_NUMERIC_ROWS.json", "SUPPORT_EXPOSURE.json"),

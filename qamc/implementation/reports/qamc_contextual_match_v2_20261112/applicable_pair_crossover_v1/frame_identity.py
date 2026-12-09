@@ -1,5 +1,6 @@
 """Audit whether fixed-draft grading requests distinguish the two histories."""
 from collections import Counter
+from hashlib import sha256
 import json
 from pathlib import Path
 import sys
@@ -28,10 +29,9 @@ def render(card, track, answer):
     return dict(frame, messages=messages, model="qwen3.8-flash")
 
 
-def audit(research, pairs):
+def archived_inputs(research):
     archive = research / "runs" / HERE.parent.name
     frozen = json.loads((archive / "b2_direct_packet_v1/private/FROZEN.json").read_bytes())
-    cards = frozen["cards"]
     answers = {}
     for path in archive.glob("qamc_p_fixed_writer_history_v1*/Writer*/visible/*/record.json"):
         receipt = json.loads(path.read_bytes())
@@ -40,12 +40,20 @@ def audit(research, pairs):
         uid = receipt["unit"]["root_id"]
         assert uid not in answers and receipt["reference_config_sha256"] == frozen["service"]
         answers[uid] = json.loads(path.with_name("response.json").read_bytes())["answer"]
+    return archive, frozen, answers
+
+
+def endpoints(pair, answers):
+    return tuple(next(uid for uid in answers if uid.endswith("/" + "/".join(side)))
+                 for side in pair["histories"])
+
+
+def audit(research, pairs):
+    _, frozen, answers = archived_inputs(research)
+    cards = frozen["cards"]
     identities = []
     for pair in pairs:
-        left, right = (
-            next(uid for uid in answers if uid.endswith("/" + "/".join(side)))
-            for side in pair["histories"]
-        )
+        left, right = endpoints(pair, answers)
         a, b = cards[left], cards[right]
         assert a["task"] == b["task"] and a["sources"] != b["sources"] and answers[left] != answers[right]
         same = []
@@ -57,9 +65,68 @@ def audit(research, pairs):
     return {"identical_grade_requests": identities, "shared_draft_counts": summarize(pairs, identities)}
 
 
+def score_cache(research, pairs):
+    archive, frozen, answers = archived_inputs(research)
+    cards = frozen["cards"]
+    directories = (
+        "qamc_p_fixed_writer_history_v1_independent",
+        "qamc_p_fixed_writer_history_v1",
+        "sleep_history_crossover_v1",
+        "applicable_pair_crossover_v1",
+        "applicable_failure_transfer_v1",
+        "rpeval_generative_quality_regrade_v1",
+        "rpeval_released_judge_bridge_v1",
+    )
+
+    def canonical(wire):
+        return json.dumps(wire, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
+
+    cached = set()
+    receipt_counts = {}
+    for name in directories:
+        receipts = 0
+        for path in (archive / name).rglob("record.json"):
+            req = path.with_name("request.json")
+            if not req.is_file():
+                continue
+            result = json.loads(path.read_bytes())
+            if (result["status"] != "OK"
+                    or result.get("reference_config_sha256") != frozen["service"]
+                    or result.get("returned_models") != ["gpt-4.1"]):
+                continue
+            wire = json.loads(req.read_bytes())
+            if wire.get("model") == "gpt-4.1":
+                request = canonical(wire)
+                assert result["request_sha256"] == sha256(request.encode()).hexdigest()
+                cached.add(request)
+                receipts += 1
+        receipt_counts[name] = receipts
+
+    counts = {}
+    for track in TRACKS:
+        cells = {"own": [], "cross": [], "cross_changed": []}
+        for pair in pairs:
+            left, right = endpoints(pair, answers)
+            for target, donor in ((left, right), (right, left)):
+                own = canonical(dict(render(cards[donor], track, answers[donor]), model="gpt-4.1"))
+                cross = canonical(dict(render(cards[target], track, answers[donor]), model="gpt-4.1"))
+                cells["own"].append(own)
+                cells["cross"].append(cross)
+                if own != cross:
+                    cells["cross_changed"].append(cross)
+        counts[track] = {
+            label: dict(logical=len(arms), distinct=len(set(arms)), exact_receipt_hits=len(set(arms) & cached))
+            for label, arms in cells.items()
+        }
+    return {"checked_development_archives": receipt_counts, "comparisons": counts,
+            "new_model_requests": 0}
+
+
 if __name__ == "__main__":
     pairs = json.loads((HERE / "RESULTS.json").read_bytes())["pairs"]
-    if len(sys.argv) == 2:
+    if len(sys.argv) == 3 and sys.argv[2] == "--score-cache":
+        print(json.dumps(score_cache(Path(sys.argv[1]).resolve(), pairs), indent=2, sort_keys=True))
+    elif len(sys.argv) == 2:
         print(json.dumps(audit(Path(sys.argv[1]).resolve(), pairs), indent=2, sort_keys=True))
     else:
         report = json.loads((HERE / "FRAME_IDENTITY.json").read_bytes())
