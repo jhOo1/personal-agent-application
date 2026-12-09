@@ -1,0 +1,22 @@
+{
+  "changed_fields": [
+    "per-case retention of the frozen serving program's exact capacity exception",
+    "recognition of both pinned engineering amendments"
+  ],
+  "freeze_sha256": "63df886e4a73af728649e0d768cb31454070ea60ada91e0717591693c032211b",
+  "prior_physical_receipts": 90,
+  "prior_status_counts": {
+    "FAILED_DELIVERY_UNKNOWN": 1,
+    "KNOWN_LENGTH_FAILURE": 5,
+    "OK": 84
+  },
+  "offline_replay": {
+    "matching_qamc_first_requests": 30,
+    "next_packet_preparation_requests": 28,
+    "capacity_exceptions_before_next_request": 2
+  },
+  "resumption": "Keep both oversized QAMC rows as LOCAL_CAPACITY with no answer. Replay every first-stage receipt exactly and dispatch only unclaimed requests for the other paths.",
+  "stop_cause": "The frozen entry rejected oversized packet preparation before emitting a request. The original process wrapper aborted all remaining cases when interpreting that child exit.",
+  "trial_after_sha256": "faf5964a7b303dbb9c08109fbe36279fa704d9e21c327097f8834f8772f0bd2b",
+  "trial_before_sha256": "0bbb4ec15ec2c40cbb079cd4ccf7d328b78e5dae4462ea5e40262440e3b08063"
+}

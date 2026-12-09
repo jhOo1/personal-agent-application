@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+from tempfile import TemporaryFile
 
 import assets as a
 from qamc.common import canonical, parse_object, sha, token_estimate
@@ -44,15 +45,17 @@ def preserve_preregistration(path, proposed):
         a.immutable(path, proposed)
         return proposed
     existing = a.read(path)
-    amendment_path = a.HERE / "IMPLEMENTATION_AMENDMENT.json"
-    if not amendment_path.is_file():
-        raise ValueError("Frozen manifest changed without a logged engineering amendment")
-    amendment = a.read(amendment_path)
-    if (a.digest(existing) != amendment["freeze_sha256"]
-            or existing["execution_sha256"]["trial.py"] != amendment["trial_before_sha256"]
-            or proposed["execution_sha256"]["trial.py"] != amendment["trial_after_sha256"]):
+    frozen_digest = a.digest(existing)
+    original = existing["execution_sha256"]["trial.py"]
+    expected = original
+    for filename in ("IMPLEMENTATION_AMENDMENT.json", "CAPACITY_AMENDMENT.json"):
+        amendment = a.read(a.HERE / filename)
+        if amendment["freeze_sha256"] != frozen_digest or amendment["trial_before_sha256"] != expected:
+            raise ValueError(f"Engineering amendment does not match the frozen chain: {filename}")
+        expected = amendment["trial_after_sha256"]
+    if proposed["execution_sha256"]["trial.py"] != expected:
         raise ValueError("Engineering amendment does not identify this execution")
-    proposed["execution_sha256"]["trial.py"] = amendment["trial_before_sha256"]
+    proposed["execution_sha256"]["trial.py"] = original
     if proposed != existing:
         raise ValueError("Amendment changed preregistered fields beyond the trial wrapper hash")
     return existing
@@ -167,8 +170,10 @@ class Transport:
 
 class Serving:
     def __init__(self, case):
+        self.stderr = TemporaryFile(mode="w+t", encoding="utf-8")
         self.proc = subprocess.Popen([sys.executable, "-B", str(ENTRY)],
-                                     stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+                                     stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                     stderr=self.stderr, text=True)
         self.stages = []
         self.last_writer = None
         self.writer_reply = None
@@ -181,6 +186,14 @@ class Serving:
     def event(self):
         line = self.proc.stdout.readline()
         if not line:
+            self.proc.wait(timeout=3)
+            self.stderr.seek(0)
+            trace = self.stderr.read()
+            # The frozen child rejects the oversized request before emitting it.
+            if (self.proc.returncode != 0
+                    and trace.rstrip().endswith("ValueError: Input exceeds the configured transport limit")
+                    and any(frame.endswith("in check_capacity") for frame in trace.splitlines())):
+                return {"status": "LOCAL_CAPACITY", "answer": None}, None
             raise RuntimeError("Frozen serving process ended before returning a result")
         event = json.loads(line)
         if "result" in event:
@@ -209,6 +222,7 @@ class Serving:
             self.proc.wait()
         finally:
             self.proc.stdout.close()
+            self.stderr.close()
 
 
 def serve(transport, cases, generator):
