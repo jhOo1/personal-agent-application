@@ -117,7 +117,10 @@ The primary writer uses the served \texttt{qwen3.8-flash} alias. We score the ma
 \subsection{Main Results}
 
 
-QAMC improves RPEval Match over reconstructed RP and adapted MemAdapter (Table~\ref{tab:frozenoverview}). QAMC, RP and MemAdapter pass every position on 24, six and three tasks under Detailed, and on 26, six and four under Figure~14. Against RP, at least 44 of 60 and 43 of 57 extra matches come from correctly ignoring memory. Coding the graders' reasons gives a net $-2$ on the 27 applicable positions under Detailed (24 versus 26) and $[-5,-1]$ under Figure~14. A separate masked model audit of saved drafts finds that QAMC implements 17--19 of the 27 applicable preferences and RP implements 22. Both complete 12/14 tasks (Appendix~\ref{app:advice}).
+QAMC improves RPEval Match over reconstructed RP and adapted MemAdapter (Table~\ref{tab:frozenoverview}). QAMC, RP and MemAdapter pass every position on 24, six and three tasks under Detailed, and on 26, six and four under Figure~14. Against RP, at least 44 of 60 and 43 of 57 extra matches come from correctly ignoring memory. Coding the graders' reasons gives a net $-2$ on the 27 applicable positions under Detailed (24 versus 26) and $[-5,-1]$ under Figure~14.
+
+\paragraph{Applicable-preference realization.}
+In a separate masked model audit of 14 development sources, QAMC implements 17--19 of the 27 applicable preferences and RP implements 22. Both complete 12/14 tasks. The two systems complete the task and implement every applicable preference on 7--9 versus 10 of 14 tasks (Appendix~\ref{app:advice}).
 
 Task-only single-answer assessments judged complete delivery on 33 versus 31 of 34 under GPT-4.1 and 33 versus 31 of 35 under Qwen. Both graders found three QAMC-only passes and one RP-only pass. Pairwise Qwen review was inconclusive.
 
@@ -190,11 +193,14 @@ With a fixed GEPA writer, full history, a task-level exposure switch and selecti
 \paragraph{Where the policy still fails.}
 On 34 tasks, choosing the best archived draft with hindsight adds only three of 175 matches and one whole-task pass. Ten tasks have no passing draft. Of their identified losses, 14 concern ignore records, nine absent verbatim from the writer input. A writer can recommend preparing dinner early without reading an efficiency preference. Three exact driving records reached the writer and still failed. One venue restriction became advice on what to order. GPT-4.1 failed all three history-free drafts of a book outline, and Qwen passed all three. The request already stated the thesis attributed to history.
 
+\paragraph{Transfer to new contexts.}
+The frozen general advice path delivers 21 of 30 new CUPID Contrastive tasks \citep{kim2025cupid}, versus 30 with full history and 25 with empty history using the author prompt and the same backbone. Native alignment differs by $-0.19$ versus full history and $+2.40$ versus empty history on observed pairs. The registered success criteria are unmet (Appendix~\ref{app:cupid}).
+
 \section{Conclusion}
 Memory can help a writer discover a draft that is compatible with both histories. In other cases, the history changes which of two observed drafts passes. QAMC controls which original records and use instructions a writer receives. More selective inputs improve restraint in our development comparisons, while using applicable preferences consistently remains an open problem.
 
 \section*{Limitations}
-We used exposed development tasks to optimize dispatch and writing behavior. Their formats sometimes nearly identify a branch. The final system lacks independent evaluation. The single-preference study tests an earlier version. After excluding the main and stage-check source groups, the exposed multi-preference archive leaves eight tasks in one group. Upweighting applicable RPEval preferences leaves the ordering against Des2Gen unresolved. The PersistBench advantage over MemGate depends on the weight of strict utility. Model graders disagree on feasibility and preference realization. The single-answer completion check is near ceiling and measures a different endpoint from pairwise preference. A paired prompt showed strong first-position bias. The same model family served as writer and primary grader. Human calibration remains open. Assigned denominators retain unknown deliveries and incomplete grades. Project-adapted comparisons do not establish an official ranking. We evaluate written advice and messages without observing real outcomes.
+We optimized dispatch and writing on exposed tasks whose formats sometimes nearly identify a branch. The earlier single-preference evaluation leaves independent Support/Drive testing for the final RPEval system open. Outside the main and stage-check source groups, the exposed multi-preference archive leaves eight tasks in one group. CUPID tests only the final English general advice path, with substantial missingness. Upweighting applicable RPEval preferences leaves the ordering against Des2Gen unresolved. PersistBench rankings depend on the weight of strict utility. Model graders disagree on feasibility and preference realization. The completion check is near ceiling. A paired prompt showed first-position bias. For the three main benchmarks the same model family served as writer and primary grader. Human calibration remains open. Project-adapted comparisons do not establish an official ranking. We evaluate written advice and messages without observing real outcomes.
 
 \section*{Ethical Considerations}
 An accurate personal detail can become an unintended disclosure in a drafted message. Withdrawing a record can remove a dietary or accessibility restriction. We measure these risks on research benchmarks. The anonymous companion provides derived grades and scripts while withholding original profiles, messages and API logs.
@@ -316,5 +322,14 @@ The proposal stage validates IDs and spans. Active Influence with no driving ite
 We joined two fixed-writer development experiments to the final entry by exact writer request hash. Across the 32 archived advice tasks, replacing the intact packet with the narrower one raised Detailed Match from 141 to 167 and Figure~14 from 146 to 168 of 204 positions. Both arms share the task, plan, writer and decoding. Narrowing removed 63 author-labeled ignore, 19 support and seven driving records. On one takeaway task, removing a seafood exclusion introduced fish and shrimp recommendations even as aggregate Match rose.
 
 Replay of 216 development assignments shows that 25 of those 32 tasks take the exact narrow request, five the restored request, and two differ (Table~\ref{tab:refinement}). Restoration recovers five driving and zero supporting records in 14 opportunities.
+
+\section{CUPID transfer protocol}
+\label{app:cupid}
+
+We registered one task per persona after screening previously examined sources and exact duplicates. All arms use Qwen3.8-Flash. QAMC receives the same eight dialogues as the author-prompt full-history control. We use the author alignment rubric with the served \texttt{gpt-4o-2024-11-20} alias (1--10). A separate model rubric tests checklist implementation, no conflicting use and full delivery.
+
+Native alignment differences use 16 paired grades against full and 15 against empty history. Over all 30 assignments, the difference bounds are $[-3.67,+1.43]$ and $[-2.10,+4.20]$. Joint successes are 8/10 versus 8/10 and 7/7 versus 3/7. Twenty-five behavioral grades failed the exact-span check. QAMC has six writer length failures, two input capacity failures and one stream failure.
+
+Among 17 eligible fixed-writer requests, compiled evidence scores $+0.10$ over full record exposure (10 pairs) and $+2.08$ over withdrawal of the records and uses (12 pairs). Both assigned-cohort bounds include zero. The withdrawal leaves other upstream state intact. The English cohort does not trigger the advice-specific projection in Figure~\ref{fig:dispatch}.
 
 \end{document}

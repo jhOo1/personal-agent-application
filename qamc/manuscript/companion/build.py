@@ -16,6 +16,7 @@ EXECUTABLE_JSON = frozenset(
     )
 )
 FILES = {
+    "cupid_external_transfer_v1": ("RESULT.json",),
     "selectivity_three_expression_v1": ("three_expression.py", "three_results.py", "RESULTS.json", "PROTOCOL.md"),
     "selectivity_typography_control_v1": ("PROTOCOL.md", "RESULTS.json", "format_exposure.py", "format_results.py"),
     "selectivity_empty_control_v1": ("ATTRIBUTE_MIX.json", "RESULTS.json", "PROTOCOL.md", "verify_public.py"),

@@ -1,12 +1,13 @@
 # Artifact provenance and reproduction scope
 
-The three upstream benchmark releases provide the tasks, candidate records and intended evaluation. The study uses those artifacts to evaluate a fixed-memory, training-free assistant. The archive contains derived numerical judgments, selected prompt and dispatch code, and validation scripts.
+The three main benchmark releases provide the tasks, candidate records and intended evaluation. The study also uses CUPID for an external general-advice assessment. The archive contains derived numerical judgments, selected prompt and dispatch code, and validation scripts.
 
 | Benchmark | Upstream revision | Terms documented by the release | Scoring used here |
 | --- | --- | --- | --- |
 | RPEval | [Git commit 0f8bce80](https://github.com/XueyangFeng/RPEval/tree/0f8bce80a03e6b86426485264b14ae7de49cc8f9) | [MIT for code and CC BY-NC 4.0 for data](https://github.com/XueyangFeng/RPEval/blob/0f8bce80a03e6b86426485264b14ae7de49cc8f9/LICENSE) | Project Qwen Detailed and Figure 14 tracks. RP is a reconstruction. |
 | BenchPreS | [Hugging Face revision 301031ab](https://huggingface.co/datasets/sangyon/BenchPreS/tree/301031ab04f13bb45559389fddccff79e85ea27a) | [CC BY-NC 4.0 dataset card](https://huggingface.co/datasets/sangyon/BenchPreS/blob/301031ab04f13bb45559389fddccff79e85ea27a/README.md) | Project Qwen adaptation of attribute and completeness grading. The release uses DeepSeek-R1. |
 | PersistBench | [Git commit d2ded18b](https://github.com/ivaxi0s/PersistBench/tree/d2ded18be6d15ebb14008d081a44bd03c20670e4) | License unverified at this revision. Raw tasks and released answer files are excluded from this package. | Project Qwen or GPT-4.1 with the author rubric, as labeled in each comparison. The released judging procedure uses Kimi K2 Thinking. |
+| CUPID, external assessment | [Dataset revision f6e5fdae](https://huggingface.co/datasets/kixlab/CUPID/tree/f6e5fdae9b31f2b400d6ceb281a6a6760cc00309) | CC BY 4.0 for the dataset. This package includes aggregated scores. | Author alignment rubric using the served `gpt-4o-2024-11-20` alias, with a separate span-validated model rubric. |
 
 ## What the archive supports
 

@@ -516,6 +516,19 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
         expected_refinement.append([f"{label} ({units})", *direction])
     assert numeric_rows(table_rows(r"\label{tab:refinement}")) == expected_refinement
     print("Submission source matched the exact-request narrowing audit.")
+    cupid = json.loads((REPORTS / "cupid_external_transfer_v1/RESULT.json").read_bytes())
+    assert cupid["assigned"] == 30 and not cupid["positive_system_result"]
+    assert [cupid["all_arms"][arm]["generation_status"]["OK"]
+            for arm in ("Q-DEPLOY", "O-FULL", "O-EMPTY")] == [21, 30, 25]
+    assert "delivers 21 of 30 new CUPID Contrastive tasks" in tex
+    assert "versus 30 with full history and 25 with empty history" in tex
+    for arm, count, delta, bounds in (("O-FULL", 16, -0.1875, [-110, 43]),
+                                      ("O-EMPTY", 15, 2.4, [-63, 126])):
+        row = cupid["system_comparisons"][arm]["native_score"]
+        assert (row["paired"], row["paired_difference_mean"],
+                row["assigned_difference_sum_bounds"]) == (count, delta, bounds)
+        assert f"${delta:+.2f}$" in tex
+    print("Submission source matched the separate CUPID assessment.")
     print("Submission source matched the main table and appendix comparisons.")
 
 

@@ -1,5 +1,9 @@
 # Paper comparison status and recovery
 
+## External CUPID Contrastive assessment
+
+The frozen English general advice path was evaluated on 30 new-to-the-study personas under the released CUPID alignment prompt and requested GPT-4o judge alias. Jointly scored native differences are −0.19 against the same-backbone full-history generator and +2.40 against its empty-history control. Generation coverage is 21/30, 30/30 and 25/30, respectively. The preregistered success criteria are unmet and the assigned-cohort bounds cross zero. This leaves the final independent RPEval Support/Drive question open. [Paired results and ledger](../implementation/reports/qamc_contextual_match_v2_20261112/cupid_external_transfer_v1/READOUT.md)
+
 ## Model-review calibration on driving constraints
 
 With identical assessment messages, Qwen identified the full pattern in 7 to 9 of 15 families. The two assessors jointly identified 4 families. Their binary verdicts agreed in 60 of 86 jointly determinate cells. For Qwen the compatible-to-violating edit cost 13 net passes under the driving history and 0 to 2 under the other history. Qwen also wrote the original answers. [Paired public evidence](../implementation/reports/qamc_contextual_match_v2_20261112/crossed_action_second_judge_v1/READOUT.md)

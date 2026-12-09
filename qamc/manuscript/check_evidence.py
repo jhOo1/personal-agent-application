@@ -14,6 +14,7 @@ def check_submission_behavior():
     audit = json.loads((folder / "BEHAVIOR_REVIEW_AGGREGATE.json").read_bytes())
     consensus = audit["consensus"]
     targets, delivery = consensus["applicable"], consensus["delivery"]
+    joint = consensus["joint_delivery_and_preferences"]
     qamc, rp = (targets["passes"][arm] for arm in ("QAMC", "RP"))
     unknown = targets["unknown"]["QAMC"]
     agreement = audit["agreement"]["exact_preference"]
@@ -32,12 +33,41 @@ def check_submission_behavior():
         f"QAMC implements {qamc}--{qamc + unknown} of the {targets['assigned']} applicable preferences",
         f"and RP implements {rp}.",
         f"Both complete {delivery['passes']['QAMC']}/{delivery['assigned']} tasks",
+        (f"on {joint['passes']['QAMC']}--{joint['passes']['QAMC'] + joint['unknown']['QAMC']}"
+         f" versus {joint['passes']['RP']} of {joint['assigned']} tasks"),
     ]
     for claim in claims:
         require(main_results.count(claim), 1, "submission main results: " + claim)
     agreement_claim = f"agreed on {agreement[0]} of {agreement[1]} position judgments"
     require(tex.count(agreement_claim), 1, "submission behavior-audit agreement")
     return len(claims) + 6
+
+
+def check_submission_cupid():
+    tex = (HERE / "submission.tex").read_text()
+    result = json.loads((REPORTS / "cupid_external_transfer_v1/RESULT.json").read_bytes())
+    counts = [result["all_arms"][arm]["generation_status"]["OK"]
+              for arm in ("Q-DEPLOY", "O-FULL", "O-EMPTY")]
+    full, empty = (result["system_comparisons"][arm]["native_score"]
+                   for arm in ("O-FULL", "O-EMPTY"))
+    eligible = result["fixed_writer_eligibility"]["ELIGIBLE"]
+    expanded, withdrawn = (result["conditional_native_comparisons"][arm]
+                          for arm in ("Q-FULL", "Q-WITHDRAW"))
+    claims = [
+        f"delivers {counts[0]} of {result['assigned']} new CUPID Contrastive tasks",
+        f"versus {counts[1]} with full history and {counts[2]} with empty history",
+        (f"differs by ${full['paired_difference_mean']:+.2f}$ versus full history and "
+         f"${empty['paired_difference_mean']:+.2f}$ versus empty history"),
+        f"use {full['paired']} paired grades against full and {empty['paired']} against empty history",
+        f"Among {eligible} eligible fixed-writer requests",
+        f"scores ${expanded['paired_difference_mean']:+.2f}$ over full record exposure ({expanded['paired']} pairs)",
+        (f"and ${withdrawn['paired_difference_mean']:+.2f}$ over withdrawal of the records and uses "
+         f"({withdrawn['paired']} pairs)"),
+    ]
+    require(result["positive_system_result"], False, "external registered decision")
+    for claim in claims:
+        require(tex.count(claim), 1, "submission external evaluation: " + claim)
+    return len(claims) + 1
 
 
 def check_source_balanced_delivery(root, paper):
@@ -3163,5 +3193,5 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
 
 
 if __name__ == "__main__":
-    print(f"Verified {check()} archive and {check_submission_behavior()} submission "
+    print(f"Verified {check()} archive and {check_submission_behavior() + check_submission_cupid()} submission "
           "comparisons against the public evidence")

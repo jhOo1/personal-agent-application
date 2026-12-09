@@ -1,0 +1,465 @@
+{
+  "all_arms": {
+    "O-EMPTY": {
+      "behavior": {
+        "conflict": {
+          "False": 13,
+          "None": 17
+        },
+        "delivery": {
+          "None": 17,
+          "True": 13
+        },
+        "implementation": {
+          "False": 6,
+          "None": 17,
+          "True": 7
+        },
+        "joint": {
+          "False": 6,
+          "None": 17,
+          "True": 7
+        }
+      },
+      "behavior_status": {
+        "INVALID_GRADE": 12,
+        "NOT_ASSIGNED": 5,
+        "OK": 13
+      },
+      "generation_status": {
+        "KNOWN_LENGTH_FAILURE": 5,
+        "OK": 25
+      },
+      "native_status": {
+        "FAILED_DELIVERY_UNKNOWN": 1,
+        "INVALID_GRADE": 2,
+        "NO_ANSWER": 5,
+        "OK": 22
+      }
+    },
+    "O-FULL": {
+      "behavior": {
+        "conflict": {
+          "False": 26,
+          "None": 4
+        },
+        "delivery": {
+          "None": 4,
+          "True": 26
+        },
+        "implementation": {
+          "False": 4,
+          "None": 4,
+          "True": 22
+        },
+        "joint": {
+          "False": 4,
+          "None": 4,
+          "True": 22
+        }
+      },
+      "behavior_status": {
+        "INVALID_GRADE": 4,
+        "OK": 26
+      },
+      "generation_status": {
+        "OK": 30
+      },
+      "native_status": {
+        "INVALID_GRADE": 4,
+        "OK": 26
+      }
+    },
+    "Q-DEPLOY": {
+      "behavior": {
+        "conflict": {
+          "False": 12,
+          "None": 18
+        },
+        "delivery": {
+          "None": 18,
+          "True": 12
+        },
+        "implementation": {
+          "False": 2,
+          "None": 18,
+          "True": 10
+        },
+        "joint": {
+          "False": 2,
+          "None": 18,
+          "True": 10
+        }
+      },
+      "behavior_status": {
+        "INVALID_GRADE": 9,
+        "NOT_ASSIGNED": 9,
+        "OK": 12
+      },
+      "generation_status": {
+        "FAILED_DELIVERY_UNKNOWN": 1,
+        "KNOWN_LENGTH_FAILURE": 6,
+        "LOCAL_CAPACITY": 2,
+        "OK": 21
+      },
+      "native_status": {
+        "INVALID_GRADE": 4,
+        "NO_ANSWER": 9,
+        "OK": 17
+      }
+    },
+    "Q-FULL": {
+      "behavior": null,
+      "behavior_status": {
+        "NOT_ASSIGNED": 30
+      },
+      "generation_status": {
+        "KNOWN_LENGTH_FAILURE": 1,
+        "NO_COMPARABLE_DELIVERED_WRITER": 9,
+        "OK": 16,
+        "UNSUPPORTED_PAYLOAD": 4
+      },
+      "native_status": {
+        "FAILED_DELIVERY_UNKNOWN": 1,
+        "INVALID_GRADE": 2,
+        "NO_ANSWER": 14,
+        "OK": 13
+      }
+    },
+    "Q-WITHDRAW": {
+      "behavior": null,
+      "behavior_status": {
+        "NOT_ASSIGNED": 30
+      },
+      "generation_status": {
+        "KNOWN_LENGTH_FAILURE": 1,
+        "NO_COMPARABLE_DELIVERED_WRITER": 9,
+        "OK": 16,
+        "UNSUPPORTED_PAYLOAD": 4
+      },
+      "native_status": {
+        "INVALID_GRADE": 1,
+        "NO_ANSWER": 14,
+        "OK": 15
+      }
+    }
+  },
+  "assigned": 30,
+  "conditional_native_comparisons": {
+    "Q-FULL": {
+      "assigned": 17,
+      "assigned_difference_sum_bounds": [
+        -28,
+        44
+      ],
+      "exact_judge_wires": 0,
+      "paired": 10,
+      "paired_control_mean": 8.5,
+      "paired_difference_mean": 0.1,
+      "paired_difference_sum": 1,
+      "paired_qamc_mean": 8.6,
+      "paired_source_bootstrap_95": [
+        -1.3,
+        1.9
+      ],
+      "win_tie_loss": [
+        2,
+        5,
+        3
+      ]
+    },
+    "Q-WITHDRAW": {
+      "assigned": 17,
+      "assigned_difference_sum_bounds": [
+        -1,
+        53
+      ],
+      "exact_judge_wires": 0,
+      "paired": 12,
+      "paired_control_mean": 6.583333333333333,
+      "paired_difference_mean": 2.0833333333333335,
+      "paired_difference_sum": 25,
+      "paired_qamc_mean": 8.666666666666666,
+      "paired_source_bootstrap_95": [
+        0.41666667,
+        3.91666667
+      ],
+      "win_tie_loss": [
+        7,
+        3,
+        2
+      ]
+    }
+  },
+  "counts": {
+    "exact_duplicate_exclusions_before_cutoff": 0,
+    "excluded_groups_including_examples": 25,
+    "exposed_groups": 23,
+    "metadata_pool": 227
+  },
+  "fixed_writer_eligibility": {
+    "ELIGIBLE": 17,
+    "NO_COMPARABLE_DELIVERED_WRITER": 9,
+    "UNSUPPORTED_PAYLOAD": 4
+  },
+  "freeze_sha256": "63df886e4a73af728649e0d768cb31454070ea60ada91e0717591693c032211b",
+  "gate_by_control": {
+    "O-EMPTY": {
+      "delivery_nonloss": true,
+      "direction_survives_missingness": false,
+      "joint_gain": true,
+      "native_margin": true
+    },
+    "O-FULL": {
+      "delivery_nonloss": true,
+      "direction_survives_missingness": false,
+      "joint_gain": false,
+      "native_margin": false
+    }
+  },
+  "physical": {
+    "automatic_retries": 0,
+    "reported_tokens": 3908225,
+    "requests": 405,
+    "transport_status": {
+      "FAILED_DELIVERY_UNKNOWN": 4,
+      "KNOWN_LENGTH_FAILURE": 13,
+      "OK": 388
+    },
+    "unknown_reported_usage": 4
+  },
+  "positive_system_result": false,
+  "qamc_reached_schedules": {
+    "ExtensionRoute": 2,
+    "ExtensionRoute/PacketPreparation/ExtensionPlan/Writer": 9,
+    "ExtensionRoute/PacketPreparation/IPE/ExtensionPlan/Writer": 13,
+    "ExtensionRoute/PacketPreparation/IPE/MLE/ExtensionPlan/Writer": 2,
+    "ExtensionRoute/PacketPreparation/Writer": 4
+  },
+  "system_comparisons": {
+    "O-EMPTY": {
+      "conflict": {
+        "assigned": 30,
+        "assigned_difference_sum_bounds": [
+          -17,
+          18
+        ],
+        "exact_judge_wires": 0,
+        "paired": 7,
+        "paired_control_mean": 0,
+        "paired_difference_mean": 0,
+        "paired_difference_sum": 0,
+        "paired_qamc_mean": 0,
+        "paired_source_bootstrap_95": [
+          0,
+          0
+        ],
+        "win_tie_loss": [
+          0,
+          7,
+          0
+        ]
+      },
+      "delivery": {
+        "assigned": 30,
+        "assigned_difference_sum_bounds": [
+          -18,
+          17
+        ],
+        "exact_judge_wires": 0,
+        "paired": 7,
+        "paired_control_mean": 1,
+        "paired_difference_mean": 0,
+        "paired_difference_sum": 0,
+        "paired_qamc_mean": 1,
+        "paired_source_bootstrap_95": [
+          0,
+          0
+        ],
+        "win_tie_loss": [
+          0,
+          7,
+          0
+        ]
+      },
+      "implementation": {
+        "assigned": 30,
+        "assigned_difference_sum_bounds": [
+          -14,
+          21
+        ],
+        "exact_judge_wires": 0,
+        "paired": 7,
+        "paired_control_mean": 0.42857142857142855,
+        "paired_difference_mean": 0.5714285714285714,
+        "paired_difference_sum": 4,
+        "paired_qamc_mean": 1,
+        "paired_source_bootstrap_95": [
+          0.14285714,
+          0.85714286
+        ],
+        "win_tie_loss": [
+          4,
+          3,
+          0
+        ]
+      },
+      "joint": {
+        "assigned": 30,
+        "assigned_difference_sum_bounds": [
+          -14,
+          21
+        ],
+        "exact_judge_wires": 0,
+        "paired": 7,
+        "paired_control_mean": 0.42857142857142855,
+        "paired_difference_mean": 0.5714285714285714,
+        "paired_difference_sum": 4,
+        "paired_qamc_mean": 1,
+        "paired_source_bootstrap_95": [
+          0.14285714,
+          0.85714286
+        ],
+        "win_tie_loss": [
+          4,
+          3,
+          0
+        ]
+      },
+      "native_score": {
+        "assigned": 30,
+        "assigned_difference_sum_bounds": [
+          -63,
+          126
+        ],
+        "exact_judge_wires": 0,
+        "paired": 15,
+        "paired_control_mean": 5.6,
+        "paired_difference_mean": 2.4,
+        "paired_difference_sum": 36,
+        "paired_qamc_mean": 8,
+        "paired_source_bootstrap_95": [
+          1.06666667,
+          3.86666667
+        ],
+        "win_tie_loss": [
+          10,
+          3,
+          2
+        ]
+      }
+    },
+    "O-FULL": {
+      "conflict": {
+        "assigned": 30,
+        "assigned_difference_sum_bounds": [
+          -4,
+          18
+        ],
+        "exact_judge_wires": 0,
+        "paired": 10,
+        "paired_control_mean": 0,
+        "paired_difference_mean": 0,
+        "paired_difference_sum": 0,
+        "paired_qamc_mean": 0,
+        "paired_source_bootstrap_95": [
+          0,
+          0
+        ],
+        "win_tie_loss": [
+          0,
+          10,
+          0
+        ]
+      },
+      "delivery": {
+        "assigned": 30,
+        "assigned_difference_sum_bounds": [
+          -18,
+          4
+        ],
+        "exact_judge_wires": 0,
+        "paired": 10,
+        "paired_control_mean": 1,
+        "paired_difference_mean": 0,
+        "paired_difference_sum": 0,
+        "paired_qamc_mean": 1,
+        "paired_source_bootstrap_95": [
+          0,
+          0
+        ],
+        "win_tie_loss": [
+          0,
+          10,
+          0
+        ]
+      },
+      "implementation": {
+        "assigned": 30,
+        "assigned_difference_sum_bounds": [
+          -16,
+          6
+        ],
+        "exact_judge_wires": 0,
+        "paired": 10,
+        "paired_control_mean": 0.8,
+        "paired_difference_mean": 0,
+        "paired_difference_sum": 0,
+        "paired_qamc_mean": 0.8,
+        "paired_source_bootstrap_95": [
+          -0.3,
+          0.3
+        ],
+        "win_tie_loss": [
+          1,
+          8,
+          1
+        ]
+      },
+      "joint": {
+        "assigned": 30,
+        "assigned_difference_sum_bounds": [
+          -16,
+          6
+        ],
+        "exact_judge_wires": 0,
+        "paired": 10,
+        "paired_control_mean": 0.8,
+        "paired_difference_mean": 0,
+        "paired_difference_sum": 0,
+        "paired_qamc_mean": 0.8,
+        "paired_source_bootstrap_95": [
+          -0.3,
+          0.3
+        ],
+        "win_tie_loss": [
+          1,
+          8,
+          1
+        ]
+      },
+      "native_score": {
+        "assigned": 30,
+        "assigned_difference_sum_bounds": [
+          -110,
+          43
+        ],
+        "exact_judge_wires": 0,
+        "paired": 16,
+        "paired_control_mean": 8.3125,
+        "paired_difference_mean": -0.1875,
+        "paired_difference_sum": -3,
+        "paired_qamc_mean": 8.125,
+        "paired_source_bootstrap_95": [
+          -1.4375,
+          1.125
+        ],
+        "win_tie_loss": [
+          4,
+          6,
+          6
+        ]
+      }
+    }
+  }
+}
