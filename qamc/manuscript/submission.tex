@@ -14,13 +14,13 @@
 \usepackage[review]{acl}
 \usepackage{times,latexsym,booktabs,graphicx,microtype,colortbl}
 \usepackage[T1]{fontenc}
-\title{Know Me, Don't Become Me:\\Task-Adaptive Control of Memory in Personalized Assistants}
+\title{Know Me, Don't Become Me:\\Compiling Memory for Personalized Assistants}
 \author{Anonymous}
 \begin{document}
 \maketitle
 \raggedbottom
 \begin{abstract}
-A memory can help an assistant discover a good answer even when that answer would also suit a user with a different history. We distinguish the value of exposing memory to the writer from the need to change the final answer. Query-Adaptive Memory Control (QAMC) compiles evidence and use instructions from fixed memory at inference time. On 35 matched RPEval development tasks, QAMC matches 159/177 positions under project grading, versus 99 for reconstructed RP and 70 for MemAdapter. Most gains come from ignoring inapplicable records. Holding the BenchPreS writer fixed, selective exposure passes 22/29 letters versus 6/29 with the full profile and 5/29 with an empty profile. On PersistBench, QAMC passes 9/10 strict beneficial-use cases versus 4/10 for adapted MemGate. Cross-history grading finds shared answers as well as cases where the better archived answer changes with the history. An independent test of an earlier policy finds better restraint alongside weaker use of applicable preferences.
+A memory can help an assistant discover a good answer even when that answer would also suit a user with a different history. We distinguish the value of exposing memory to the writer from the need to change the final answer. Query-Adaptive Memory Control (QAMC) compiles fixed memory into the request sent to the writer. The deliverable determines how records enter that request. For eligible advice, agreement between two intent estimates narrows the visible evidence, with an exception for explicit exclusions. On 35 matched RPEval development tasks, QAMC matches 159/177 positions under project grading, versus 99 for reconstructed RP and 70 for MemAdapter. Most gains come from ignoring inapplicable records. Holding the BenchPreS writer fixed, selective exposure passes 22/29 letters versus 6/29 with the full profile and 5/29 with an empty profile. On PersistBench, QAMC passes 9/10 strict beneficial-use cases versus 4/10 for adapted MemGate. Cross-history grading finds shared answers as well as cases where the better archived answer changes with the history. An independent test of an earlier policy finds better restraint alongside weaker use of applicable preferences.
 \end{abstract}
 
 \section{Introduction}
@@ -28,7 +28,7 @@ A user asks for a picnic or board games with friends. The stored history describ
 
 This example raises two empirical questions. Does giving the writer memory help it produce a better answer? Once we have the answer, does it need to change when the history changes? Even a useful history can lead to an answer that suits both users. Conversely, personalized drafts can each suit only their own user. Answering both questions requires intervening on what the writer sees and then evaluating fixed texts across histories.
 
-We make three contributions. First, QAMC compiles task-specific writer requests, combining explicit control over which records are visible with instructions for their use. Second, we vary evidence exposure while holding the writer fixed, then cross-score unchanged drafts to test for a shared answer. Third, matched comparisons across advice, correspondence and memory carryover measure the gains from selective exposure and locate residual failures on applicable preferences.
+We make three contributions. First, we make the writer request the unit of memory control. Removing a source from an advice packet also removes its attached uses. In a letter, exposure can instead be restricted to expression records while the factual dossier stays fixed. Second, two interventions distinguish discovery from compatibility. We vary the input to a fixed writer, then vary the history used to grade a fixed answer. Third, matched development comparisons identify where exposure matters. Ignoring inapplicable preferences accounts for most of the advice gain, while full withdrawal can sacrifice useful personalization.
 
 \begin{figure}[t]
 \centering
@@ -40,7 +40,7 @@ We make three contributions. First, QAMC compiles task-specific writer requests,
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/qamc_method.pdf}
-\caption{QAMC dispatches by task form and compiles selected evidence and use instructions into the writer request. The example shows an eligible advice packet where both readers flag $m_1$ as driving and one flags the explicit exclusion $m_2$. The resulting evidence contains both records. Optional emphasis applies only to eligible compiled letters.}
+\caption{What reaches the writer depends on the requested deliverable. In the illustrative advice packet, the intent-prior and query-likelihood readers agree on $m_1$. Only one flags $m_2$, but its wording explicitly excludes an option for the requester. The writer receives both original records and their uses. It receives neither $m_3$ nor its use instruction. Optional emphasis applies only to eligible compiled letters.}
 \label{fig:dispatch}
 \end{figure*}
 
@@ -50,23 +50,29 @@ We make three contributions. First, QAMC compiles task-specific writer requests,
 
 RPEval distinguishes ignored, supporting, and driving preferences \citep{feng2026rpeval}. We compare with its reconstructed RP-Reasoner and a task-level all-or-none variant, IPE-C. BenchPreS studies preferences in social correspondence \citep{yoon2026benchpres}, and PersistBench separates leakage, sycophancy and utility \citep{pulipaka2026persistbench}. Des2Gen separates applicability from writing \citep{jang2026des2gen}. Other work tests restraint after ingestion, conflict resolution, and grading errors \citep{zhou2026timlmem,ji2026arbitration,liu2026persevalbench}.
 
-MemGate learns a query-conditioned gate \citep{zhang2026memgate}. MemAdapter calibrates inferential influence through counterfactual induction and reflection \citep{ning2026memadapter}. TRACE-Memory trains a retrieval and admission policy for incremental response utility \citep{wang2026trace}. \citet{liu2026admit} explicitly separate admission from presentation. Our analysis combines a fixed-writer evidence intervention with a fixed-answer history exchange. We also compare with domain partitioning \citep{hannoon2026structured} and control exposure under a fixed GEPA-optimized writer \citep{agrawal2026gepa}.
+MemGate learns a query-conditioned gate \citep{zhang2026memgate}. MemAdapter calibrates inferential influence through counterfactual induction and reflection \citep{ning2026memadapter}. TRACE-Memory trains a retrieval and admission policy for incremental response utility \citep{wang2026trace}. \citet{liu2026admit} explicitly separate admission from presentation. QAMC uses intent rankings to control the text transmitted to a writer. We test the effect of that boundary with a fixed writer, then use a fixed-answer history exchange to test whether an answer needs to differ across users. We also compare with domain partitioning \citep{hannoon2026structured} and control exposure under a fixed GEPA-optimized writer \citep{agrawal2026gepa}.
 
-\section{Task-adaptive memory control}
-QAMC takes a request $q$, current facts and context $x$, an ordered memory pool $M$, and an optional profile layout $\ell$. Visible task form determines the path $r=\rho(q,x)$. Each path builds its own intermediate representation $z_r$ and compiles the writer request $w$:
+\section{Contract-conditioned memory compilation}
+A writing contract specifies how the assistant prepares evidence and instructions for a deliverable. QAMC selects a contract $r=\rho(q,x)$ using the request $q$ and current facts and context $x$. Given ordered memory $M$ and an optional profile layout $\ell$, it constructs the actual writer input $w$ from the contract-specific state $z_r$.
 \begin{equation}
-  z_r=\Phi_r(q,x,M,\ell), \quad w=C_r(q,x,z_r).
-  \label{eq:compile}
+ z_r=\Phi_r(q,x,M,\ell),\quad w=C_r(q,x,z_r).
+ \label{eq:compile}
 \end{equation}
-The writer samples an answer conditioned on $w$. For advice, $z_r$ can contain evidence $E$, use instructions $U$ and a task plan. A template path passes the selected evidence to a fixed GEPA writing contract. Correspondence either compiles the validated raw profile layout or delegates selection and writing to Gate (Figure~\ref{fig:dispatch}).
+This state can consist of selected source text, a profile ready for a recipient, or an advice packet with source-linked uses. $C_r$ places that state into the selected writer's prompt. The interface is shared. The intermediate state and writer depend on the contract (Figure~\ref{fig:dispatch}).
 
-\paragraph{Evidence in advice.}
-The routing and proposal stages can rank records for influence (ignore, support, or drive), select original records for grounding, or associate a source span with an expression instruction. When active, a valid Influence ranking with no driving item closes the history packet. When Influence is inactive, grounding and expression can pass their own selections. The compiler validates IDs and spans and preserves the wording and order of retained records. A development-derived dietary rule can remove optional food habits from dietary-improvement advice. On paths using an explicit task plan, the planner sees only the current task and the plan is supplied separately to the writer.
+\paragraph{Specializing the contract.}
+An explicit template request without additional facts or context selects style or grounding evidence for a fixed GEPA writer. A writing commission with an explicit recipient-output instruction takes the structured path. A supported profile layout compiles whole expression records directly. Unsupported layouts and explicit brevity requirements delegate evidence and use selection to Strong Gate. Both letter writers use temperature one. Only eligible compiled letters receive a formatting pass that inserts removable emphasis delimiters. The remaining requests enter the adaptive path, which can also delegate other recognized commissions to Gate at temperature zero. The correspondence rule matches all 31 BenchPreS letters. The template rule matches two PersistBench requests.
 
-The base gate reads IPE first. A valid driving vote opens the gate without consulting MLE for that decision. Two valid negatives withdraw history. The advice adapter has a separate, later test: when the specialist writer packet contains at least two visible records and IPE ranks one of them as driving, it can request MLE if that ranking is unavailable. An invalid additional ranking leaves the packet intact. For an eligible packet $B$ with two valid rankings, let $D_I,D_M$ be the top-driving records. Define $J=B\cap D_I\cap D_M$. Let $X$ contain records in $B$ that exactly one reader ranks as driving and whose wording passes a requester-exclusion rule. When $0<|J|<|B|$, the compiler passes $J\cup X$, preserving original order and dropping uses tied to removed records. Otherwise it preserves $B$. Near-term language tasks can add a rehearsal instruction. Appendix~\ref{app:narrowing} separates the archived narrowing effect from its use in the final system.
+\paragraph{From intent estimates to exposure.}
+On the advice specialist, the intent-prior (IPE) and query-likelihood (MLE) prompts come from RP-Reasoner \citep{feng2026rpeval}. The first ranks ignore, support and drive by inferred user intent. The second ranks those uses by how well they explain the request. At admission, a valid prior ranking with a driving vote opens the history gate immediately. Two valid negative readings withdraw the history. A retained packet can carry original records, uses for influence, grounding or expression, and a separately generated task-only plan.
 
-\paragraph{Writing for another audience.}
-The first dispatch rule recognizes explicit template requests without extra facts or context. This path selects style or grounding evidence for a GEPA writer. The next rule matches a writing commission followed by the explicit recipient-output instruction in the input. A compiler uses whole expression-preference records for supported profile layouts. Unsupported layouts and explicit brevity requirements use Strong Gate, which selects evidence and use instructions. Both writers use temperature one on these letters. Other recognized commissions can reach inherited Gate at temperature zero. On the compiled route, $R(y;q,x,E)$ adds emphasis delimiters around a sentence if the writer saw the original preference and the formatting guard passes. Removing the delimiters recovers $y$. The explicit correspondence rule matches all 31 BenchPreS letters and the template rule matches two PersistBench requests. This concentration limits evidence for task-type recognition.
+\paragraph{Refining a retained packet.}
+A second decision acts on the records the specialist writer would actually see. Write $B$ for their IDs in source order and $U$ for their attached uses. Refinement requires at least two visible records and a prior driving vote on one of them. The system obtains the query ranking if it has not already requested it. With two valid rankings, let $D_I,D_M$ contain the visible records ranked drive first by each reader. Define
+\begin{equation}
+ J=D_I\cap D_M,\quad X=\{i\in D_I\mathbin{\triangle}D_M:L(i)\}.
+ \label{eq:agreement}
+\end{equation}
+$L(i)$ checks for explicit Chinese exclusion phrases in requester text. For example, the test recognizes allergy wording in a user turn. When $0<|J|<|B|$, keep $E=J\cup X$ in the original order and pass $(E,U|_E)$. Excluded records lose their influence positions, grounding entries and expression instructions together. If the joint set is empty or spans the packet, or the second ranking is invalid, the writer keeps the packet intact. On 25 development tasks with an exact match to the deployed narrow request, holding the writer fixed raised Detailed Match from 110 to 128 of 159 positions. The original experiment also dropped some supporting and driving records (Appendix~\ref{app:narrowing}).
 
 \begin{table*}[t]
 \centering\small
@@ -287,6 +293,9 @@ On 17 additional advice roots, QAMC and fixed SELECTED each pass 9/12 jointly re
 
 \section{Narrowing and exclusion recovery}
 \label{app:narrowing}
+
+On the adaptive path, the proposal stage validates IDs and spans. An active Influence channel closes its packet on a valid ranking with no driving item. With Influence inactive, grounding and expression can pass their own selections. A development-derived diet rule can remove optional food habits on dietary-improvement tasks. A terminal instruction can add rehearsal on near-term language tasks. These rules specialize particular requests.
+
 We joined two fixed-writer development experiments to the final entry by exact writer request hash. Across the 32 archived advice tasks, replacing the intact packet with the narrower one raised Detailed Match from 141 to 167 and Figure~14 from 146 to 168 of 204 positions. Both arms share the task, plan, writer and decoding. Narrowing removed 63 author-labeled ignore, 19 support and seven driving records. On one takeaway task, removing a seafood exclusion introduced fish and shrimp recommendations even as aggregate Match rose.
 
 On replay of all 216 development assignments, 25 of those 32 tasks use the exact archived narrow request and five use the exact tested request that restores a disputed exclusion. Two follow other requests. On the 25 wire-matched tasks, the contemporaneous intact and narrow arms score 110 versus 128 on Detailed and 112 versus 132 on Figure~14 of 159 positions. The later restoration wave gives 28 versus 29 and 27 versus 29 of 34 positions on the five matched requests. These are retrospective path-specific comparisons. Across all 14 restoration opportunities, the lexical rule recovered five driving records and no supporting records. The full evidence does not establish reliable constraint enforcement or independent gains for the integrated system.

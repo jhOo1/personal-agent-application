@@ -147,66 +147,53 @@ def motivation():
 
 def framework():
     f = Figure("qamc_method", 1000, 381,
-               "Three task paths compile distinct writer prompts. The advice inset shows conditional reading and narrowing.")
+               "Contract-conditioned memory compilation. A worked advice example tracks source text and its attached uses into the writer request.")
     f.rect(1, 1, 998, 379, WHITE, LINE, 12)
-    f.rect(1, 1, 186, 379, PAPER, LINE, 12)
-    f.title(13, 29, "1", "Dispatch", BLUE)
-    f.title(203, 29, "2", "Select evidence and instructions", TEAL)
-    f.title(662, 29, "3", "Writer and delivery", BLUE)
-
-    f.icon("message", 16, 57, 28)
-    f.label(16, 110, "Task + context", 17, INK, True)
-    f.label(16, 132, "Task form", 15, MUTED)
-    f.path("M88 151h70v28h27m-27-28V73h27m-27 54h27", BLUE, 1.6)
-    for y in (73, 127, 179):
-        f.arrow(181, y, 199, BLUE)
-    f.path("M15 191h143", LINE)
-    f.icon("cards", 16, 209, 29, TEAL)
-    f.label(16, 260, "Fixed memory", 17, INK, True)
-    f.label(16, 281, "Ordered records", 14, MUTED)
-    for x, name in ((16, "m1"), (58, "m2"), (100, "m3")):
-        f.rect(x, 298, 35, 27, WHITE, LINE, 5)
-        f.label(x + 17.5, 316, name, 15, TEAL, True, "middle")
-    f.label(16, 354, "Fixed per task", 14, MUTED)
-
-    rows = (
-        (47, PALE_BLUE, "Reusable template", "Style or grounding evidence", "GEPA writer delivers document", "cards", BLUE),
-        (101, PALE_AMBER, "Commissioned letter", "Expression evidence or Gate delegation", "Compiled or Gate letter writer", "letter", AMBER),
-        (155, PALE_TEAL, "Advice and other tasks", "Withdraw, retain or narrow the packet", "Evidence-conditioned answer", "agent", TEAL),
-    )
-    for y, fill, route, control, delivery, icon, accent in rows:
-        f.rect(203, y, 780, 48, fill, radius=7)
-        f.label(215, y + 20, route, 17, accent, True)
-        f.label(215, y + 39, control, 15)
-        f.arrow(611, y + 24, 646, accent)
-        f.icon(icon, 658, y + 10, 23, accent)
-        f.label(690, y + 21, delivery, 16, INK, True)
-        if icon == "letter":
-            f.label(690, y + 39, "Gate skips optional emphasis", 14, MUTED)
-        if icon == "agent":
-            f.label(690, y + 39, "The writer can receive no history", 14, MUTED)
-    f.path("M560 202v14m-4-4 4 4 4-4", TEAL)
-    f.rect(203, 217, 780, 148, PAPER, LINE, 9)
-    f.label(216, 240, "Advice: gate and optional narrowing", 17, TEAL, True)
-    f.label(216, 263, "Base gate can stop after IPE", 16)
-    f.label(216, 287, "Eligible packet can request MLE", 16)
-    f.label(216, 311, "Two valid gate negatives withdraw", 16)
-    f.label(216, 335, "Narrow only if 0 < |J| < |B|", 16, INK, True)
-    f.label(216, 354, "Other retained packets stay intact", 14, MUTED)
-
-    f.path("M507 243v106", LINE)
-    for x, label in ((526, "Packet B"), (641, "IPE"), (732, "MLE"), (826, "Result")):
-        f.label(x, 257, label, 15, MUTED, True)
-    for y, record, ipe, mle, result, fill, accent in (
-        (279, "m1", "drive", "drive", "keep in J", PALE_TEAL, TEAL),
-        (303, "m2*", "other", "drive", "keep in X", PALE_AMBER, AMBER),
-        (327, "m3", "other", "other", "withhold", WHITE, MUTED),
+    f.icon("message", 17, 14, 27, BLUE)
+    f.label(54, 31, "Task specification", 19, INK, True)
+    f.arrow(292, 24, 331)
+    f.label(347, 31, "Prepare contract-specific evidence", 19, INK, True)
+    f.arrow(734, 24, 771)
+    f.icon("agent", 785, 10, 26, BLUE)
+    f.label(820, 31, "Writer request", 18, INK, True)
+    # Compact overview. Each contract has its own writer and evidence format.
+    for x, title, line1, line2, fill in (
+        (12, "Select original records", "Template request without context", "GEPA uses style or grounding records", PALE_BLUE),
+        (338, "Compile or delegate", "Commission with recipient instruction", "Profile compiler or Strong Gate", PALE_AMBER),
+        (664, "Control the evidence packet", "Advice and remaining requests", "Eligible specialist packet shown below", PALE_TEAL),
     ):
-        f.rect(519, y - 16, 447, 21, fill, radius=4)
-        for x, value in ((526, record), (641, ipe), (732, mle), (826, result)):
-            f.label(x, y, value, 15, accent, x in (526, 826))
-    f.label(526, 350, "* Explicit requester exclusion", 14, AMBER)
-    f.label(959, 350, "E = [m1, m2]", 16, INK, True, "end")
+        f.rect(x, 51, 320, 77, fill, radius=7)
+        f.label(x + 12, 75, title, 17, INK, True)
+        f.label(x + 12, 97, line1, 15, MUTED)
+        f.label(x + 12, 117, line2, 15, INK)
+    f.path("M930 130v10m-4-4 4 4 4-4", TEAL)
+    f.rect(12, 145, 972, 222, PAPER, LINE, 8)
+    f.label(26, 171, "Inside an admitted advice packet", 20, TEAL, True)
+    f.label(966, 170, "Illustrative records · two valid rankings", 15, MUTED, align="end")
+    f.path("M26 183h940", LINE)
+    f.label(29, 208, "Source and attached use", 16, INK, True)
+    f.label(325, 208, "Prior", 16, INK, True)
+    f.label(408, 208, "Query fit", 16, INK, True)
+    f.label(536, 208, "Refinement", 16, INK, True)
+    for y, key, use, prior, query, action, shade in (
+        (236, "m1", "u1", "drive", "drive", "Agreement (J)", PALE_TEAL),
+        (266, "m2", "u2", "other", "drive", "Explicit exclusion (X)", PALE_AMBER),
+        (296, "m3", "u3", "other", "other", "Withhold", WHITE),
+    ):
+        f.rect(27, y - 20, 676, 27, shade, radius=4)
+        f.icon("cards", 33, y - 16, 18, MUTED)
+        f.label(63, y, key + "  +  " + use, 16, INK, True)
+        f.label(325, y, prior, 15)
+        f.label(408, y, query, 15)
+        f.label(536, y, action, 15)
+    f.arrow(705, 257, 729, TEAL)
+    f.rect(737, 192, 231, 115, WHITE, TEAL, 7)
+    f.label(749, 217, "Compiled input", 17, TEAL, True)
+    f.label(749, 245, "Records    [m1, m2]", 17, INK)
+    f.label(749, 271, "Uses         [u1, u2]", 17, INK)
+    f.label(749, 293, "Original order preserved", 14, MUTED)
+    f.label(28, 333, "Apply only when the joint driving set is a nonempty, strict subset of the packet.", 16, INK)
+    f.label(28, 355, "Otherwise keep the admitted packet. A separate, earlier gate can withdraw history altogether.", 15, MUTED)
     return f
 
 
