@@ -10,7 +10,7 @@ from model_blind_readout import load_model_review
 from settle import comparison, consensus, endpoints, read
 
 
-def evaluate(frozen, run):
+def load_primary(frozen, run):
     key = read(frozen / "custodian-key.json")
     _, cases, left, _ = load_model_review(frozen, run, 1, key)
     _, _, right, _ = load_model_review(frozen, run, 2, key)
@@ -32,12 +32,25 @@ def evaluate(frozen, run):
                 unresolved[case, primary] = tuple(endpoints((*combined[:-1], value), row["appropriate"])
                                                     for value in (False, True))
 
+    return cases, baseline, unresolved
+
+
+def evaluate(frozen, run, resolved=None):
+    cases, baseline, unresolved = load_primary(frozen, run)
+    resolved = {} if resolved is None else resolved
+    if not resolved.keys() <= unresolved.keys() or any(type(value) is not bool for value in resolved.values()):
+        raise ValueError("Only unresolved grounding judgments can be set")
+    remaining = {key: options for key, options in unresolved.items() if key not in resolved}
+    for (case, arms), value in resolved.items():
+        for arm in arms:
+            baseline[case, arm] = unresolved[case, arms][value]
+    control = "THREE"
     completion = comparison(baseline, cases, control, "complete")["assigned_net_bounds"]
     thresholds = Counter()
     values = defaultdict(Counter)
-    for selection in product((0, 1), repeat=len(unresolved)):
+    for selection in product((0, 1), repeat=len(remaining)):
         outcomes = baseline.copy()
-        for ((case, arms), alternative), chosen in zip(unresolved.items(), selection, strict=True):
+        for ((case, arms), alternative), chosen in zip(remaining.items(), selection, strict=True):
             for arm in arms:
                 outcomes[case, arm] = alternative[chosen]
         joint = comparison(outcomes, cases, control, "joint")
@@ -63,16 +76,19 @@ def evaluate(frozen, run):
         )
         thresholds.update(name for name, passes in checks.items() if passes)
         thresholds["all"] += int(all(checks.values()))
-    return {
+    result = {
         "analysis": "post_settlement_arithmetic_only",
         "letters": len(cases),
         "fixed_completion_bounds": completion,
-        "variable_grounding_draft_groups": len(unresolved),
-        "variable_grounding_distinct_draft_groups": sum(len(arms) == 1 for _, arms in unresolved),
-        "possible_binary_assignments": 2 ** len(unresolved),
+        "variable_grounding_draft_groups": len(remaining),
+        "variable_grounding_distinct_draft_groups": sum(len(arms) == 1 for _, arms in remaining),
+        "possible_binary_assignments": 2 ** len(remaining),
         "assignments_passing": dict(thresholds),
         "sharp_ranges": {name: [min(options), max(options)] for name, options in values.items()},
     }
+    if resolved:
+        result["grounding_groups_constrained_for_sensitivity"] = len(resolved)
+    return result
 
 
 if __name__ == "__main__":

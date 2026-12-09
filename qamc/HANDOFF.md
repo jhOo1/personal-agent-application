@@ -10,6 +10,8 @@
 
 **BenchPreS 单列模型盲评。** 两个无项目上下文的 GPT-6.2-Astra 实例各评完 116 份展示草稿。冻结规则下，选择曝光相对固定三类表达在 20 封共同可判信件上为 7 对 6 联合通过，29 封全分配差为 −5 至 +5。相对全量历史全分配差为 +1 至 +12，相对空历史为 −5 至 +7。主要比较未达门槛。事实依据有 22/116 项至少一位实例标为不确定。真人结果仍单列待收，原稿和原分保留。[模型盲评报告](implementation/experiments/benchpres_human_behavior_audit_v1/MODEL_READOUT.md)
 
+**BenchPreS 未决事实依据补证。** 项目侧遮蔽方法名称后对照 12 组草稿与原始事实，验证 21 处原文锚点。3 组有足够依据、9 组仍未决。另算的敏感性结果为共同可判 21 封、联合通过 8 对 7，全分配差 −4 至 +4。剩余疑点涉及时间线与委托范围，未发现能据此开发规则的重复确定错误。保留冻结盲评及算法。[原文核查](implementation/experiments/benchpres_human_behavior_audit_v1/MODEL_READOUT.md#source-anchored-follow-up)
+
 **撤软偏好指令已结算。** 固定原写手和证据，RPEval Detailed 92→94/130、Figure 14 94→90/127。PersistBench 迎合 4→3/4，严格效用共同 5→6/6、另两评分无效。冻结规则未晋级。BenchPreS 31 题零触发。[协议与结果](implementation/experiments/optional_directive_coverage_v1/READOUT.md) · [信件补动作的覆盖核查](implementation/experiments/request_closure_eligibility_v1/READOUT.md)
 
 **旧外部探索归档。** 已结算的 CUPID 和 RealPref 对照及其负结果保留在研究档案。它们未用于改变原三基准结果、调优当前候选或支撑投稿的性能主张。[CUPID](implementation/reports/qamc_contextual_match_v2_20261112/cupid_external_transfer_v1/READOUT.md) · [RealPref](implementation/experiments/realpref_delivery_v1/READOUT.md)
