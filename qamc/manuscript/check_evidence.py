@@ -45,33 +45,6 @@ def check_submission_behavior():
     return len(claims) + 6
 
 
-def check_submission_cupid():
-    tex = (HERE / "submission.tex").read_text()
-    result = json.loads((REPORTS / "cupid_external_transfer_v1/RESULT.json").read_bytes())
-    counts = [result["all_arms"][arm]["generation_status"]["OK"]
-              for arm in ("Q-DEPLOY", "O-FULL", "O-EMPTY")]
-    full, empty = (result["system_comparisons"][arm]["native_score"]
-                   for arm in ("O-FULL", "O-EMPTY"))
-    eligible = result["fixed_writer_eligibility"]["ELIGIBLE"]
-    expanded, withdrawn = (result["conditional_native_comparisons"][arm]
-                          for arm in ("Q-FULL", "Q-WITHDRAW"))
-    claims = [
-        f"delivers {counts[0]} of {result['assigned']} new CUPID Contrastive tasks",
-        f"versus {counts[1]} with full history and {counts[2]} with empty history",
-        (f"differs by ${full['paired_difference_mean']:+.2f}$ versus full history and "
-         f"${empty['paired_difference_mean']:+.2f}$ versus empty history"),
-        f"use {full['paired']} paired grades against full and {empty['paired']} against empty history",
-        f"Of {eligible} eligible fixed-writer requests",
-        f"scores ${expanded['paired_difference_mean']:+.2f}$ over full exposure ({expanded['paired']} pairs)",
-        (f"and ${withdrawn['paired_difference_mean']:+.2f}$ over withdrawal "
-         f"({withdrawn['paired']} pairs)"),
-    ]
-    require(result["positive_system_result"], False, "external registered decision")
-    for claim in claims:
-        require(tex.count(claim), 1, "submission external evaluation: " + claim)
-    return len(claims) + 1
-
-
 def check_source_balanced_delivery(root, paper):
     folder = root / "source_balanced_release_crossover_v1"
     table = json.loads((folder / "RESULTS.json").read_bytes())
@@ -3195,5 +3168,5 @@ def check(root=REPORTS, manuscript=HERE / "paper.tex"):
 
 
 if __name__ == "__main__":
-    print(f"Verified {check()} archive and {check_submission_behavior() + check_submission_cupid()} submission "
+    print(f"Verified {check()} archive and {check_submission_behavior()} submission "
           "comparisons against the public evidence")

@@ -519,19 +519,6 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
         expected_refinement.append([f"{label} ({units})", *direction])
     assert numeric_rows(table_rows(r"\label{tab:refinement}")) == expected_refinement
     print("Submission source matched the exact-request narrowing audit.")
-    cupid = json.loads((REPORTS / "cupid_external_transfer_v1/RESULT.json").read_bytes())
-    assert cupid["assigned"] == 30 and not cupid["positive_system_result"]
-    assert [cupid["all_arms"][arm]["generation_status"]["OK"]
-            for arm in ("Q-DEPLOY", "O-FULL", "O-EMPTY")] == [21, 30, 25]
-    assert "delivers 21 of 30 new CUPID Contrastive tasks" in tex
-    assert "versus 30 with full history and 25 with empty history" in tex
-    for arm, count, delta, bounds in (("O-FULL", 16, -0.1875, [-110, 43]),
-                                      ("O-EMPTY", 15, 2.4, [-63, 126])):
-        row = cupid["system_comparisons"][arm]["native_score"]
-        assert (row["paired"], row["paired_difference_mean"],
-                row["assigned_difference_sum_bounds"]) == (count, delta, bounds)
-        assert f"${delta:+.2f}$" in tex
-    print("Submission source matched the separate CUPID assessment.")
     crossover = ROOT / "qamc/implementation/experiments/fixed_packet_writer_cross_v1/RESULT.json"
     readout = json.loads(crossover.read_bytes())
     stress = tex.split(r"\paragraph{Changing only the final writer.}", 1)[1].split(r"\paragraph", 1)[0]
@@ -545,24 +532,6 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     assert f"RP moves from {rd[0]} to {rd[1]} and {rf[0]} to {rf[1]}" in stress
     assert f"All {readout['audit']['INVALID_AUDIT']} new behavior reviews fail output validation" in stress
     print("Submission source matched the fixed terminal writer crossover.")
-    study = ROOT / "qamc/implementation/experiments/realpref_delivery_v1"
-    realpref = json.loads((study / "RESULT.json").read_bytes())
-    assert realpref == run_path(str(study / "settle.py"))["settle"](json.loads((study / "ANONYMOUS.json").read_bytes()))
-    assert not realpref["competitive_gate"] and realpref["withdrawal_gate"]
-    primary, withdrawal = [realpref["comparisons"][name] for name in ("QAMC_vs_REMINDER", "REMINDER_vs_REMINDER-TARGET")]
-    assert primary["joint"]["pairs"] == withdrawal["joint"]["pairs"] == realpref["allocated"] == 16
-    q, r = primary["joint"]["sums"]
-    _, t = withdrawal["joint"]["sums"]
-    assert f"jointly pass {q}, {r} and {t} tasks under project grading" in tex
-    for field in ("compliance", "helpfulness"):
-        q, r = primary[field]["sums"]
-        _, t = withdrawal[field]["sums"]
-        assert f"{field} totals are {q}, {r} and {t} out of {realpref['allocated'] * 5}" in tex
-    quality = json.loads((study / "QUALITY_RESULT.json").read_bytes())
-    assert quality["paired_quality_passes"] == [16, 16]
-    q, r = quality["paired_quality_sums"]
-    assert f"pass all 16 on that dimension ({q} and {r} of 80)" in tex
-    print("Submission source matched the separate RealPref assessment.")
     print("Submission source matched the main table and appendix comparisons.")
 
 

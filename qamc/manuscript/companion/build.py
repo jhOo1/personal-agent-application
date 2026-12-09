@@ -16,7 +16,6 @@ EXECUTABLE_JSON = frozenset(
     )
 )
 FILES = {
-    "cupid_external_transfer_v1": ("RESULT.json",),
     "selectivity_three_expression_v1": ("three_expression.py", "three_results.py", "RESULTS.json", "PROTOCOL.md"),
     "selectivity_typography_control_v1": ("PROTOCOL.md", "RESULTS.json", "format_exposure.py", "format_results.py"),
     "selectivity_empty_control_v1": ("ATTRIBUTE_MIX.json", "RESULTS.json", "PROTOCOL.md", "verify_public.py"),
@@ -144,10 +143,6 @@ def collect_members():
             members[path.as_posix()] = (ROOT / path).read_bytes()
     crossover = Path("qamc/implementation/experiments/fixed_packet_writer_cross_v1/RESULT.json")
     members[crossover.as_posix()] = (ROOT / crossover).read_bytes()
-    realpref = Path("qamc/implementation/experiments/realpref_delivery_v1")
-    for name in ("ANONYMOUS.json", "RESULT.json", "COMPUTE.json", "WRITER_EXPOSURE.json", "QUALITY_RESULT.json", "settle.py"):
-        path = realpref / name
-        members[path.as_posix()] = (ROOT / path).read_bytes()
     source = Path("qamc/implementation/src/qamc")
     runtime = [source / "__init__.py", source / "common.py",
                source / "pa/__init__.py", source / "pa/core.py",

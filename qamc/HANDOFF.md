@@ -1,8 +1,8 @@
 # QAMC 新环境研究交接
 
-**RealPref 外部评估。** 16 个公开合成画像全数有三维分。QAMC 联合通过 7/16，作者原始提醒 15/16，同提醒撤回目标偏好会话 12/16。独立于参考偏好的有用性复核两臂均 16/16。10 个完整目标会话送达的 QAMC 终答中，7 个达偏好遵循门槛。一道家庭菜单题两段均送达，但仍把西式与融合菜加入选项。结果进入外部边界，未用于调优或修改原三基准分。[结算及计量](implementation/experiments/realpref_delivery_v1/READOUT.md)
+**12 月 9 日投稿范围。** 固定 RPEval、BenchPreS、PersistBench；复查优先使用这三个基准内部的分来源、画像、风险与效用分层。从[匿名稿、可编辑源文件与离线复现包](manuscript/README.md)开始。主表采用同题开发对照。RPEval 总分优势主要来自正确忽略历史；最终版尚未证明合法偏好利用领先。主文报告三处未向写手送达原文的 Support 漏用和五处原文及使用指导均已送达的 Drive 违例。88 道独立单偏好结果适用于早期 QAMC-P。[RPEval 行为与报文联查](implementation/reports/qamc_contextual_match_v2_20261112/integrated_fresh_rpeval_v1/BEHAVIOR_REVIEW.md)
 
-**12 月 9 日投稿状态。** 从[匿名稿、可编辑源文件与离线复现包](manuscript/README.md)开始。主表采用同题开发对照。RPEval 总分优势主要来自正确忽略历史，当前最终版尚未证明合法偏好利用领先。主文第 4 页报告三处未向写手送达原文的 Support 漏用和五处原文及使用指导均已送达的 Drive 违例。88 道独立单偏好结果只适用于早期 QAMC-P。冻结最终版的 CUPID 外部比较缺失较多，未通过预先判据。[RPEval 行为与报文联查](implementation/reports/qamc_contextual_match_v2_20261112/integrated_fresh_rpeval_v1/BEHAVIOR_REVIEW.md) · [CUPID 外部比较](implementation/reports/qamc_contextual_match_v2_20261112/cupid_external_transfer_v1/READOUT.md)
+**旧外部探索归档。** 已结算的 CUPID 和 RealPref 对照及其负结果保留在研究档案。它们未用于改变原三基准结果、调优当前候选或支撑投稿的性能主张。[CUPID](implementation/reports/qamc_contextual_match_v2_20261112/cupid_external_transfer_v1/READOUT.md) · [RealPref](implementation/experiments/realpref_delivery_v1/READOUT.md)
 
 **12 月 9 日算法决策。** 保留论文所用冻结算法。闭合整组选项作用域的试验只改变一份答案，原生分未通过门槛。双读器一致的 Support 恢复诊断也没有足够证据支持部署。使用已存聚合核验，旧模型请求和正式封存都无需打开。[同候选作用域试验及 Support 诊断](implementation/experiments/scoped_option_enforcement_v1/READOUT.md)
 
