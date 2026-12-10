@@ -45,10 +45,10 @@ class Matched:
                             self.index[digest].append(file)
         self.stats = {}
 
-    def stage(self, tag, jobs, *, fresh=False):
+    def stage(self, tag, jobs, *, fresh=False, model="qwen3.8-flash"):
         logical = {}
         for (uid,arm), wire in sorted(jobs.items()):
-            assert uid in self.reg["roster"] and wire["model"] == "qwen3.8-flash"
+            assert uid in self.reg["roster"] and wire["model"] == model
             key = (uid,sha(wire)) if fresh else ("",sha(wire))
             logical.setdefault(key, (uid,arm,wire))
         binding = self.private/(tag+"_bindings.json")
@@ -67,7 +67,7 @@ class Matched:
                 if valid:
                     matches[sha(key)] = min(valid)[1]
             pin(binding,matches)
-        protocol = dict(study=self.private.parent.name, registration=sha(self.reg),stage=tag,automatic_retries=0,model="qwen3.8-flash",concurrency=8,spacing_seconds=3.1,
+        protocol = dict(study=self.private.parent.name, registration=sha(self.reg),stage=tag,automatic_retries=0,model=model,concurrency=8,spacing_seconds=3.1,
                         stages={f"{tag}_{w['temperature']}_{w['max_tokens']}": {field:w[field] for field in ("temperature","max_tokens")} for w in jobs.values()})
         rows, paths = [], {}
         for key,(uid,arm,wire) in logical.items():
@@ -108,7 +108,11 @@ class Matched:
             status = rec.get("status","UNKNOWN")
             if rec:
                 assert rec["reference_config_sha256"] == self.service and read(path.with_name("request.json")) == logical[key][2]
-            answer = read(path.with_name("response.json"))["answer"] if status == "OK" else None
+            answer = None
+            if status == "OK":
+                response = read(path.with_name("response.json"))
+                assert response["model"] == model and rec["returned_models"] == [model]
+                answer = response["answer"]
             receipts[key] = dict(status=status,answer=answer,request_sha256=key[1])
             if sha(key) not in matches:
                 stats[status] += 1
