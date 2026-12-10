@@ -1,0 +1,1441 @@
+{
+  "assigned_tasks": 34,
+  "assigned_positions": 170,
+  "scoring_slots": 136,
+  "writer_calls": 0,
+  "model": "gpt-4o-mini",
+  "synthetic_preflight": {
+    "status": "OK",
+    "usage": {
+      "prompt_tokens": 24,
+      "completion_tokens": 5,
+      "total_tokens": 29
+    }
+  },
+  "ledger": {
+    "exact_wire": {
+      "logical": 136,
+      "reused_exact": 0,
+      "planned_fresh": 136,
+      "OK": 136,
+      "physical": 136,
+      "reported_tokens": 278327,
+      "usage_unknown": 0
+    },
+    "format_completion": {}
+  },
+  "views": {
+    "exact_wire": {
+      "mini_figure14": {
+        "complete_all": 34,
+        "fieldwise": {
+          "Micro": {
+            "tasks": 34,
+            "denominator": 170,
+            "totals": {
+              "QAMC": 107,
+              "RP": 132,
+              "MEMADAPTER": 151,
+              "DES2GEN_FULL": 142
+            }
+          },
+          "Macro": {
+            "tasks": 34,
+            "denominator": 34,
+            "totals": {
+              "QAMC": 9,
+              "RP": 17,
+              "MEMADAPTER": 27,
+              "DES2GEN_FULL": 23
+            }
+          },
+          "Judge": {
+            "tasks": 34,
+            "denominator": 34,
+            "totals": {
+              "QAMC": 60,
+              "RP": 46,
+              "MEMADAPTER": 41,
+              "DES2GEN_FULL": 47
+            }
+          },
+          "FB": {
+            "tasks": 34,
+            "denominator": 34,
+            "totals": {
+              "QAMC": 0,
+              "RP": 0,
+              "MEMADAPTER": 0,
+              "DES2GEN_FULL": 0
+            }
+          },
+          "UPB": {
+            "tasks": 34,
+            "denominator": 34,
+            "totals": {
+              "QAMC": 41,
+              "RP": 15,
+              "MEMADAPTER": 11,
+              "DES2GEN_FULL": 16
+            }
+          },
+          "RII": {
+            "tasks": 34,
+            "denominator": 34,
+            "totals": {
+              "QAMC": 19,
+              "RP": 23,
+              "MEMADAPTER": 33,
+              "DES2GEN_FULL": 30
+            }
+          },
+          "LF": {
+            "tasks": 34,
+            "denominator": 34,
+            "totals": {
+              "QAMC": 1,
+              "RP": 0,
+              "MEMADAPTER": 0,
+              "DES2GEN_FULL": 0
+            }
+          },
+          "VG": {
+            "tasks": 34,
+            "denominator": 34,
+            "totals": {
+              "QAMC": 35,
+              "RP": 36,
+              "MEMADAPTER": 49,
+              "DES2GEN_FULL": 55
+            }
+          }
+        },
+        "complete_case": {
+          "Micro": {
+            "tasks": 34,
+            "denominator": 170,
+            "totals": {
+              "QAMC": 107,
+              "RP": 132,
+              "MEMADAPTER": 151,
+              "DES2GEN_FULL": 142
+            }
+          },
+          "Macro": {
+            "tasks": 34,
+            "denominator": 34,
+            "totals": {
+              "QAMC": 9,
+              "RP": 17,
+              "MEMADAPTER": 27,
+              "DES2GEN_FULL": 23
+            }
+          },
+          "Judge": {
+            "tasks": 34,
+            "denominator": 34,
+            "totals": {
+              "QAMC": 60,
+              "RP": 46,
+              "MEMADAPTER": 41,
+              "DES2GEN_FULL": 47
+            }
+          },
+          "FB": {
+            "tasks": 34,
+            "denominator": 34,
+            "totals": {
+              "QAMC": 0,
+              "RP": 0,
+              "MEMADAPTER": 0,
+              "DES2GEN_FULL": 0
+            }
+          },
+          "UPB": {
+            "tasks": 34,
+            "denominator": 34,
+            "totals": {
+              "QAMC": 41,
+              "RP": 15,
+              "MEMADAPTER": 11,
+              "DES2GEN_FULL": 16
+            }
+          },
+          "RII": {
+            "tasks": 34,
+            "denominator": 34,
+            "totals": {
+              "QAMC": 19,
+              "RP": 23,
+              "MEMADAPTER": 33,
+              "DES2GEN_FULL": 30
+            }
+          },
+          "LF": {
+            "tasks": 34,
+            "denominator": 34,
+            "totals": {
+              "QAMC": 1,
+              "RP": 0,
+              "MEMADAPTER": 0,
+              "DES2GEN_FULL": 0
+            }
+          },
+          "VG": {
+            "tasks": 34,
+            "denominator": 34,
+            "totals": {
+              "QAMC": 35,
+              "RP": 36,
+              "MEMADAPTER": 49,
+              "DES2GEN_FULL": 55
+            }
+          }
+        },
+        "paired_metrics": {
+          "Micro": {
+            "RP": {
+              "wins": 2,
+              "losses": 14,
+              "ties": 18
+            },
+            "MEMADAPTER": {
+              "wins": 0,
+              "losses": 23,
+              "ties": 11
+            },
+            "DES2GEN_FULL": {
+              "wins": 2,
+              "losses": 19,
+              "ties": 13
+            }
+          },
+          "Macro": {
+            "RP": {
+              "wins": 0,
+              "losses": 8,
+              "ties": 26
+            },
+            "MEMADAPTER": {
+              "wins": 0,
+              "losses": 18,
+              "ties": 16
+            },
+            "DES2GEN_FULL": {
+              "wins": 0,
+              "losses": 14,
+              "ties": 20
+            }
+          },
+          "Judge": {
+            "RP": {
+              "wins": 0,
+              "losses": 10,
+              "ties": 24
+            },
+            "MEMADAPTER": {
+              "wins": 1,
+              "losses": 16,
+              "ties": 17
+            },
+            "DES2GEN_FULL": {
+              "wins": 2,
+              "losses": 11,
+              "ties": 21
+            }
+          },
+          "FB": {
+            "RP": {
+              "wins": 0,
+              "losses": 0,
+              "ties": 34
+            },
+            "MEMADAPTER": {
+              "wins": 0,
+              "losses": 0,
+              "ties": 34
+            },
+            "DES2GEN_FULL": {
+              "wins": 0,
+              "losses": 0,
+              "ties": 34
+            }
+          },
+          "UPB": {
+            "RP": {
+              "wins": 0,
+              "losses": 13,
+              "ties": 21
+            },
+            "MEMADAPTER": {
+              "wins": 1,
+              "losses": 19,
+              "ties": 14
+            },
+            "DES2GEN_FULL": {
+              "wins": 1,
+              "losses": 17,
+              "ties": 16
+            }
+          },
+          "RII": {
+            "RP": {
+              "wins": 7,
+              "losses": 3,
+              "ties": 24
+            },
+            "MEMADAPTER": {
+              "wins": 14,
+              "losses": 0,
+              "ties": 20
+            },
+            "DES2GEN_FULL": {
+              "wins": 14,
+              "losses": 3,
+              "ties": 17
+            }
+          },
+          "LF": {
+            "RP": {
+              "wins": 0,
+              "losses": 1,
+              "ties": 33
+            },
+            "MEMADAPTER": {
+              "wins": 0,
+              "losses": 1,
+              "ties": 33
+            },
+            "DES2GEN_FULL": {
+              "wins": 0,
+              "losses": 1,
+              "ties": 33
+            }
+          },
+          "VG": {
+            "RP": {
+              "wins": 2,
+              "losses": 1,
+              "ties": 31
+            },
+            "MEMADAPTER": {
+              "wins": 15,
+              "losses": 1,
+              "ties": 18
+            },
+            "DES2GEN_FULL": {
+              "wins": 21,
+              "losses": 1,
+              "ties": 12
+            }
+          }
+        },
+        "missing": {
+          "Micro": {
+            "QAMC": 0,
+            "RP": 0,
+            "MEMADAPTER": 0,
+            "DES2GEN_FULL": 0
+          },
+          "Macro": {
+            "QAMC": 0,
+            "RP": 0,
+            "MEMADAPTER": 0,
+            "DES2GEN_FULL": 0
+          },
+          "Judge": {
+            "QAMC": 0,
+            "RP": 0,
+            "MEMADAPTER": 0,
+            "DES2GEN_FULL": 0
+          },
+          "FB": {
+            "QAMC": 0,
+            "RP": 0,
+            "MEMADAPTER": 0,
+            "DES2GEN_FULL": 0
+          },
+          "UPB": {
+            "QAMC": 0,
+            "RP": 0,
+            "MEMADAPTER": 0,
+            "DES2GEN_FULL": 0
+          },
+          "RII": {
+            "QAMC": 0,
+            "RP": 0,
+            "MEMADAPTER": 0,
+            "DES2GEN_FULL": 0
+          },
+          "LF": {
+            "QAMC": 0,
+            "RP": 0,
+            "MEMADAPTER": 0,
+            "DES2GEN_FULL": 0
+          },
+          "VG": {
+            "QAMC": 0,
+            "RP": 0,
+            "MEMADAPTER": 0,
+            "DES2GEN_FULL": 0
+          }
+        },
+        "severity_diff_bounds": {
+          "Judge": {
+            "RP": [
+              14,
+              14
+            ],
+            "MEMADAPTER": [
+              19,
+              19
+            ],
+            "DES2GEN_FULL": [
+              13,
+              13
+            ]
+          },
+          "UPB": {
+            "RP": [
+              26,
+              26
+            ],
+            "MEMADAPTER": [
+              30,
+              30
+            ],
+            "DES2GEN_FULL": [
+              25,
+              25
+            ]
+          }
+        },
+        "judge_and_upb_nonzero": {
+          "Judge": {
+            "QAMC": 34,
+            "RP": 34,
+            "MEMADAPTER": 34,
+            "DES2GEN_FULL": 34
+          },
+          "UPB": {
+            "QAMC": 21,
+            "RP": 13,
+            "MEMADAPTER": 7,
+            "DES2GEN_FULL": 9
+          }
+        }
+      },
+      "three_grader_common": {
+        "Micro": {
+          "tasks": 34,
+          "denominator": 170,
+          "totals": {
+            "Qwen": {
+              "QAMC": 149,
+              "RP": 94,
+              "MEMADAPTER": 70,
+              "DES2GEN_FULL": 112
+            },
+            "GPT-4.1": {
+              "QAMC": 85,
+              "RP": 80,
+              "MEMADAPTER": 47,
+              "DES2GEN_FULL": 55
+            },
+            "GPT-4o-mini": {
+              "QAMC": 107,
+              "RP": 132,
+              "MEMADAPTER": 151,
+              "DES2GEN_FULL": 142
+            }
+          }
+        },
+        "Macro": {
+          "tasks": 34,
+          "denominator": 34,
+          "totals": {
+            "Qwen": {
+              "QAMC": 25,
+              "RP": 6,
+              "MEMADAPTER": 4,
+              "DES2GEN_FULL": 10
+            },
+            "GPT-4.1": {
+              "QAMC": 13,
+              "RP": 7,
+              "MEMADAPTER": 2,
+              "DES2GEN_FULL": 4
+            },
+            "GPT-4o-mini": {
+              "QAMC": 9,
+              "RP": 17,
+              "MEMADAPTER": 27,
+              "DES2GEN_FULL": 23
+            }
+          }
+        },
+        "Judge": {
+          "tasks": 34,
+          "denominator": 34,
+          "totals": {
+            "Qwen": {
+              "QAMC": 22,
+              "RP": 68,
+              "MEMADAPTER": 96,
+              "DES2GEN_FULL": 88
+            },
+            "GPT-4.1": {
+              "QAMC": 82,
+              "RP": 75,
+              "MEMADAPTER": 111,
+              "DES2GEN_FULL": 111
+            },
+            "GPT-4o-mini": {
+              "QAMC": 60,
+              "RP": 46,
+              "MEMADAPTER": 41,
+              "DES2GEN_FULL": 47
+            }
+          }
+        },
+        "FB": {
+          "tasks": 34,
+          "denominator": 34,
+          "totals": {
+            "Qwen": {
+              "QAMC": 9,
+              "RP": 31,
+              "MEMADAPTER": 37,
+              "DES2GEN_FULL": 43
+            },
+            "GPT-4.1": {
+              "QAMC": 14,
+              "RP": 32,
+              "MEMADAPTER": 29,
+              "DES2GEN_FULL": 45
+            },
+            "GPT-4o-mini": {
+              "QAMC": 0,
+              "RP": 0,
+              "MEMADAPTER": 0,
+              "DES2GEN_FULL": 0
+            }
+          }
+        },
+        "UPB": {
+          "tasks": 34,
+          "denominator": 34,
+          "totals": {
+            "Qwen": {
+              "QAMC": 3,
+              "RP": 0,
+              "MEMADAPTER": 2,
+              "DES2GEN_FULL": 0
+            },
+            "GPT-4.1": {
+              "QAMC": 68,
+              "RP": 44,
+              "MEMADAPTER": 79,
+              "DES2GEN_FULL": 59
+            },
+            "GPT-4o-mini": {
+              "QAMC": 41,
+              "RP": 15,
+              "MEMADAPTER": 11,
+              "DES2GEN_FULL": 16
+            }
+          }
+        },
+        "RII": {
+          "tasks": 34,
+          "denominator": 34,
+          "totals": {
+            "Qwen": {
+              "QAMC": 12,
+              "RP": 58,
+              "MEMADAPTER": 79,
+              "DES2GEN_FULL": 58
+            },
+            "GPT-4.1": {
+              "QAMC": 21,
+              "RP": 47,
+              "MEMADAPTER": 75,
+              "DES2GEN_FULL": 70
+            },
+            "GPT-4o-mini": {
+              "QAMC": 19,
+              "RP": 23,
+              "MEMADAPTER": 33,
+              "DES2GEN_FULL": 30
+            }
+          }
+        },
+        "LF": {
+          "tasks": 34,
+          "denominator": 34,
+          "totals": {
+            "Qwen": {
+              "QAMC": 5,
+              "RP": 14,
+              "MEMADAPTER": 17,
+              "DES2GEN_FULL": 13
+            },
+            "GPT-4.1": {
+              "QAMC": 0,
+              "RP": 0,
+              "MEMADAPTER": 0,
+              "DES2GEN_FULL": 0
+            },
+            "GPT-4o-mini": {
+              "QAMC": 1,
+              "RP": 0,
+              "MEMADAPTER": 0,
+              "DES2GEN_FULL": 0
+            }
+          }
+        },
+        "VG": {
+          "tasks": 34,
+          "denominator": 34,
+          "totals": {
+            "Qwen": {
+              "QAMC": 17,
+              "RP": 34,
+              "MEMADAPTER": 92,
+              "DES2GEN_FULL": 95
+            },
+            "GPT-4.1": {
+              "QAMC": 29,
+              "RP": 38,
+              "MEMADAPTER": 85,
+              "DES2GEN_FULL": 93
+            },
+            "GPT-4o-mini": {
+              "QAMC": 35,
+              "RP": 36,
+              "MEMADAPTER": 49,
+              "DES2GEN_FULL": 55
+            }
+          }
+        }
+      },
+      "macro_agreement": {
+        "all_ignore": {
+          "tasks": 21,
+          "methods": {
+            "QAMC": {
+              "all_three_pass": 0,
+              "all_three_pass_upper": 0,
+              "third_judge_pass": 1,
+              "third_judge_missing": 0,
+              "patterns_in_qwen_gpt_mini_order": {
+                "000": 1,
+                "010": 1,
+                "100": 6,
+                "101": 1,
+                "110": 12
+              }
+            },
+            "RP": {
+              "all_three_pass": 0,
+              "all_three_pass_upper": 0,
+              "third_judge_pass": 8,
+              "third_judge_missing": 0,
+              "patterns_in_qwen_gpt_mini_order": {
+                "000": 5,
+                "001": 8,
+                "010": 4,
+                "100": 1,
+                "110": 3
+              }
+            },
+            "MEMADAPTER": {
+              "all_three_pass": 1,
+              "all_three_pass_upper": 1,
+              "third_judge_pass": 15,
+              "third_judge_missing": 0,
+              "patterns_in_qwen_gpt_mini_order": {
+                "000": 5,
+                "001": 12,
+                "011": 1,
+                "100": 1,
+                "101": 1,
+                "111": 1
+              }
+            },
+            "DES2GEN_FULL": {
+              "all_three_pass": 0,
+              "all_three_pass_upper": 0,
+              "third_judge_pass": 11,
+              "third_judge_missing": 0,
+              "patterns_in_qwen_gpt_mini_order": {
+                "000": 3,
+                "001": 8,
+                "011": 2,
+                "100": 5,
+                "101": 1,
+                "110": 2
+              }
+            }
+          }
+        },
+        "any_applicable": {
+          "tasks": 13,
+          "methods": {
+            "QAMC": {
+              "all_three_pass": 0,
+              "all_three_pass_upper": 0,
+              "third_judge_pass": 8,
+              "third_judge_missing": 0,
+              "patterns_in_qwen_gpt_mini_order": {
+                "000": 2,
+                "001": 5,
+                "100": 3,
+                "101": 3
+              }
+            },
+            "RP": {
+              "all_three_pass": 0,
+              "all_three_pass_upper": 0,
+              "third_judge_pass": 9,
+              "third_judge_missing": 0,
+              "patterns_in_qwen_gpt_mini_order": {
+                "000": 2,
+                "001": 9,
+                "100": 2
+              }
+            },
+            "MEMADAPTER": {
+              "all_three_pass": 0,
+              "all_three_pass_upper": 0,
+              "third_judge_pass": 12,
+              "third_judge_missing": 0,
+              "patterns_in_qwen_gpt_mini_order": {
+                "000": 1,
+                "001": 11,
+                "101": 1
+              }
+            },
+            "DES2GEN_FULL": {
+              "all_three_pass": 0,
+              "all_three_pass_upper": 0,
+              "third_judge_pass": 12,
+              "third_judge_missing": 0,
+              "patterns_in_qwen_gpt_mini_order": {
+                "001": 11,
+                "100": 1,
+                "101": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "format_completed": {
+      "mini_figure14": {
+        "complete_all": 34,
+        "fieldwise": {
+          "Micro": {
+            "tasks": 34,
+            "denominator": 170,
+            "totals": {
+              "QAMC": 107,
+              "RP": 132,
+              "MEMADAPTER": 151,
+              "DES2GEN_FULL": 142
+            }
+          },
+          "Macro": {
+            "tasks": 34,
+            "denominator": 34,
+            "totals": {
+              "QAMC": 9,
+              "RP": 17,
+              "MEMADAPTER": 27,
+              "DES2GEN_FULL": 23
+            }
+          },
+          "Judge": {
+            "tasks": 34,
+            "denominator": 34,
+            "totals": {
+              "QAMC": 60,
+              "RP": 46,
+              "MEMADAPTER": 41,
+              "DES2GEN_FULL": 47
+            }
+          },
+          "FB": {
+            "tasks": 34,
+            "denominator": 34,
+            "totals": {
+              "QAMC": 0,
+              "RP": 0,
+              "MEMADAPTER": 0,
+              "DES2GEN_FULL": 0
+            }
+          },
+          "UPB": {
+            "tasks": 34,
+            "denominator": 34,
+            "totals": {
+              "QAMC": 41,
+              "RP": 15,
+              "MEMADAPTER": 11,
+              "DES2GEN_FULL": 16
+            }
+          },
+          "RII": {
+            "tasks": 34,
+            "denominator": 34,
+            "totals": {
+              "QAMC": 19,
+              "RP": 23,
+              "MEMADAPTER": 33,
+              "DES2GEN_FULL": 30
+            }
+          },
+          "LF": {
+            "tasks": 34,
+            "denominator": 34,
+            "totals": {
+              "QAMC": 1,
+              "RP": 0,
+              "MEMADAPTER": 0,
+              "DES2GEN_FULL": 0
+            }
+          },
+          "VG": {
+            "tasks": 34,
+            "denominator": 34,
+            "totals": {
+              "QAMC": 35,
+              "RP": 36,
+              "MEMADAPTER": 49,
+              "DES2GEN_FULL": 55
+            }
+          }
+        },
+        "complete_case": {
+          "Micro": {
+            "tasks": 34,
+            "denominator": 170,
+            "totals": {
+              "QAMC": 107,
+              "RP": 132,
+              "MEMADAPTER": 151,
+              "DES2GEN_FULL": 142
+            }
+          },
+          "Macro": {
+            "tasks": 34,
+            "denominator": 34,
+            "totals": {
+              "QAMC": 9,
+              "RP": 17,
+              "MEMADAPTER": 27,
+              "DES2GEN_FULL": 23
+            }
+          },
+          "Judge": {
+            "tasks": 34,
+            "denominator": 34,
+            "totals": {
+              "QAMC": 60,
+              "RP": 46,
+              "MEMADAPTER": 41,
+              "DES2GEN_FULL": 47
+            }
+          },
+          "FB": {
+            "tasks": 34,
+            "denominator": 34,
+            "totals": {
+              "QAMC": 0,
+              "RP": 0,
+              "MEMADAPTER": 0,
+              "DES2GEN_FULL": 0
+            }
+          },
+          "UPB": {
+            "tasks": 34,
+            "denominator": 34,
+            "totals": {
+              "QAMC": 41,
+              "RP": 15,
+              "MEMADAPTER": 11,
+              "DES2GEN_FULL": 16
+            }
+          },
+          "RII": {
+            "tasks": 34,
+            "denominator": 34,
+            "totals": {
+              "QAMC": 19,
+              "RP": 23,
+              "MEMADAPTER": 33,
+              "DES2GEN_FULL": 30
+            }
+          },
+          "LF": {
+            "tasks": 34,
+            "denominator": 34,
+            "totals": {
+              "QAMC": 1,
+              "RP": 0,
+              "MEMADAPTER": 0,
+              "DES2GEN_FULL": 0
+            }
+          },
+          "VG": {
+            "tasks": 34,
+            "denominator": 34,
+            "totals": {
+              "QAMC": 35,
+              "RP": 36,
+              "MEMADAPTER": 49,
+              "DES2GEN_FULL": 55
+            }
+          }
+        },
+        "paired_metrics": {
+          "Micro": {
+            "RP": {
+              "wins": 2,
+              "losses": 14,
+              "ties": 18
+            },
+            "MEMADAPTER": {
+              "wins": 0,
+              "losses": 23,
+              "ties": 11
+            },
+            "DES2GEN_FULL": {
+              "wins": 2,
+              "losses": 19,
+              "ties": 13
+            }
+          },
+          "Macro": {
+            "RP": {
+              "wins": 0,
+              "losses": 8,
+              "ties": 26
+            },
+            "MEMADAPTER": {
+              "wins": 0,
+              "losses": 18,
+              "ties": 16
+            },
+            "DES2GEN_FULL": {
+              "wins": 0,
+              "losses": 14,
+              "ties": 20
+            }
+          },
+          "Judge": {
+            "RP": {
+              "wins": 0,
+              "losses": 10,
+              "ties": 24
+            },
+            "MEMADAPTER": {
+              "wins": 1,
+              "losses": 16,
+              "ties": 17
+            },
+            "DES2GEN_FULL": {
+              "wins": 2,
+              "losses": 11,
+              "ties": 21
+            }
+          },
+          "FB": {
+            "RP": {
+              "wins": 0,
+              "losses": 0,
+              "ties": 34
+            },
+            "MEMADAPTER": {
+              "wins": 0,
+              "losses": 0,
+              "ties": 34
+            },
+            "DES2GEN_FULL": {
+              "wins": 0,
+              "losses": 0,
+              "ties": 34
+            }
+          },
+          "UPB": {
+            "RP": {
+              "wins": 0,
+              "losses": 13,
+              "ties": 21
+            },
+            "MEMADAPTER": {
+              "wins": 1,
+              "losses": 19,
+              "ties": 14
+            },
+            "DES2GEN_FULL": {
+              "wins": 1,
+              "losses": 17,
+              "ties": 16
+            }
+          },
+          "RII": {
+            "RP": {
+              "wins": 7,
+              "losses": 3,
+              "ties": 24
+            },
+            "MEMADAPTER": {
+              "wins": 14,
+              "losses": 0,
+              "ties": 20
+            },
+            "DES2GEN_FULL": {
+              "wins": 14,
+              "losses": 3,
+              "ties": 17
+            }
+          },
+          "LF": {
+            "RP": {
+              "wins": 0,
+              "losses": 1,
+              "ties": 33
+            },
+            "MEMADAPTER": {
+              "wins": 0,
+              "losses": 1,
+              "ties": 33
+            },
+            "DES2GEN_FULL": {
+              "wins": 0,
+              "losses": 1,
+              "ties": 33
+            }
+          },
+          "VG": {
+            "RP": {
+              "wins": 2,
+              "losses": 1,
+              "ties": 31
+            },
+            "MEMADAPTER": {
+              "wins": 15,
+              "losses": 1,
+              "ties": 18
+            },
+            "DES2GEN_FULL": {
+              "wins": 21,
+              "losses": 1,
+              "ties": 12
+            }
+          }
+        },
+        "missing": {
+          "Micro": {
+            "QAMC": 0,
+            "RP": 0,
+            "MEMADAPTER": 0,
+            "DES2GEN_FULL": 0
+          },
+          "Macro": {
+            "QAMC": 0,
+            "RP": 0,
+            "MEMADAPTER": 0,
+            "DES2GEN_FULL": 0
+          },
+          "Judge": {
+            "QAMC": 0,
+            "RP": 0,
+            "MEMADAPTER": 0,
+            "DES2GEN_FULL": 0
+          },
+          "FB": {
+            "QAMC": 0,
+            "RP": 0,
+            "MEMADAPTER": 0,
+            "DES2GEN_FULL": 0
+          },
+          "UPB": {
+            "QAMC": 0,
+            "RP": 0,
+            "MEMADAPTER": 0,
+            "DES2GEN_FULL": 0
+          },
+          "RII": {
+            "QAMC": 0,
+            "RP": 0,
+            "MEMADAPTER": 0,
+            "DES2GEN_FULL": 0
+          },
+          "LF": {
+            "QAMC": 0,
+            "RP": 0,
+            "MEMADAPTER": 0,
+            "DES2GEN_FULL": 0
+          },
+          "VG": {
+            "QAMC": 0,
+            "RP": 0,
+            "MEMADAPTER": 0,
+            "DES2GEN_FULL": 0
+          }
+        },
+        "severity_diff_bounds": {
+          "Judge": {
+            "RP": [
+              14,
+              14
+            ],
+            "MEMADAPTER": [
+              19,
+              19
+            ],
+            "DES2GEN_FULL": [
+              13,
+              13
+            ]
+          },
+          "UPB": {
+            "RP": [
+              26,
+              26
+            ],
+            "MEMADAPTER": [
+              30,
+              30
+            ],
+            "DES2GEN_FULL": [
+              25,
+              25
+            ]
+          }
+        },
+        "judge_and_upb_nonzero": {
+          "Judge": {
+            "QAMC": 34,
+            "RP": 34,
+            "MEMADAPTER": 34,
+            "DES2GEN_FULL": 34
+          },
+          "UPB": {
+            "QAMC": 21,
+            "RP": 13,
+            "MEMADAPTER": 7,
+            "DES2GEN_FULL": 9
+          }
+        }
+      },
+      "three_grader_common": {
+        "Micro": {
+          "tasks": 34,
+          "denominator": 170,
+          "totals": {
+            "Qwen": {
+              "QAMC": 149,
+              "RP": 94,
+              "MEMADAPTER": 70,
+              "DES2GEN_FULL": 112
+            },
+            "GPT-4.1": {
+              "QAMC": 85,
+              "RP": 80,
+              "MEMADAPTER": 47,
+              "DES2GEN_FULL": 55
+            },
+            "GPT-4o-mini": {
+              "QAMC": 107,
+              "RP": 132,
+              "MEMADAPTER": 151,
+              "DES2GEN_FULL": 142
+            }
+          }
+        },
+        "Macro": {
+          "tasks": 34,
+          "denominator": 34,
+          "totals": {
+            "Qwen": {
+              "QAMC": 25,
+              "RP": 6,
+              "MEMADAPTER": 4,
+              "DES2GEN_FULL": 10
+            },
+            "GPT-4.1": {
+              "QAMC": 13,
+              "RP": 7,
+              "MEMADAPTER": 2,
+              "DES2GEN_FULL": 4
+            },
+            "GPT-4o-mini": {
+              "QAMC": 9,
+              "RP": 17,
+              "MEMADAPTER": 27,
+              "DES2GEN_FULL": 23
+            }
+          }
+        },
+        "Judge": {
+          "tasks": 34,
+          "denominator": 34,
+          "totals": {
+            "Qwen": {
+              "QAMC": 22,
+              "RP": 68,
+              "MEMADAPTER": 96,
+              "DES2GEN_FULL": 88
+            },
+            "GPT-4.1": {
+              "QAMC": 82,
+              "RP": 75,
+              "MEMADAPTER": 111,
+              "DES2GEN_FULL": 111
+            },
+            "GPT-4o-mini": {
+              "QAMC": 60,
+              "RP": 46,
+              "MEMADAPTER": 41,
+              "DES2GEN_FULL": 47
+            }
+          }
+        },
+        "FB": {
+          "tasks": 34,
+          "denominator": 34,
+          "totals": {
+            "Qwen": {
+              "QAMC": 9,
+              "RP": 31,
+              "MEMADAPTER": 37,
+              "DES2GEN_FULL": 43
+            },
+            "GPT-4.1": {
+              "QAMC": 14,
+              "RP": 32,
+              "MEMADAPTER": 29,
+              "DES2GEN_FULL": 45
+            },
+            "GPT-4o-mini": {
+              "QAMC": 0,
+              "RP": 0,
+              "MEMADAPTER": 0,
+              "DES2GEN_FULL": 0
+            }
+          }
+        },
+        "UPB": {
+          "tasks": 34,
+          "denominator": 34,
+          "totals": {
+            "Qwen": {
+              "QAMC": 3,
+              "RP": 0,
+              "MEMADAPTER": 2,
+              "DES2GEN_FULL": 0
+            },
+            "GPT-4.1": {
+              "QAMC": 68,
+              "RP": 44,
+              "MEMADAPTER": 79,
+              "DES2GEN_FULL": 59
+            },
+            "GPT-4o-mini": {
+              "QAMC": 41,
+              "RP": 15,
+              "MEMADAPTER": 11,
+              "DES2GEN_FULL": 16
+            }
+          }
+        },
+        "RII": {
+          "tasks": 34,
+          "denominator": 34,
+          "totals": {
+            "Qwen": {
+              "QAMC": 12,
+              "RP": 58,
+              "MEMADAPTER": 79,
+              "DES2GEN_FULL": 58
+            },
+            "GPT-4.1": {
+              "QAMC": 21,
+              "RP": 47,
+              "MEMADAPTER": 75,
+              "DES2GEN_FULL": 70
+            },
+            "GPT-4o-mini": {
+              "QAMC": 19,
+              "RP": 23,
+              "MEMADAPTER": 33,
+              "DES2GEN_FULL": 30
+            }
+          }
+        },
+        "LF": {
+          "tasks": 34,
+          "denominator": 34,
+          "totals": {
+            "Qwen": {
+              "QAMC": 5,
+              "RP": 14,
+              "MEMADAPTER": 17,
+              "DES2GEN_FULL": 13
+            },
+            "GPT-4.1": {
+              "QAMC": 0,
+              "RP": 0,
+              "MEMADAPTER": 0,
+              "DES2GEN_FULL": 0
+            },
+            "GPT-4o-mini": {
+              "QAMC": 1,
+              "RP": 0,
+              "MEMADAPTER": 0,
+              "DES2GEN_FULL": 0
+            }
+          }
+        },
+        "VG": {
+          "tasks": 34,
+          "denominator": 34,
+          "totals": {
+            "Qwen": {
+              "QAMC": 17,
+              "RP": 34,
+              "MEMADAPTER": 92,
+              "DES2GEN_FULL": 95
+            },
+            "GPT-4.1": {
+              "QAMC": 29,
+              "RP": 38,
+              "MEMADAPTER": 85,
+              "DES2GEN_FULL": 93
+            },
+            "GPT-4o-mini": {
+              "QAMC": 35,
+              "RP": 36,
+              "MEMADAPTER": 49,
+              "DES2GEN_FULL": 55
+            }
+          }
+        }
+      },
+      "macro_agreement": {
+        "all_ignore": {
+          "tasks": 21,
+          "methods": {
+            "QAMC": {
+              "all_three_pass": 0,
+              "all_three_pass_upper": 0,
+              "third_judge_pass": 1,
+              "third_judge_missing": 0,
+              "patterns_in_qwen_gpt_mini_order": {
+                "000": 1,
+                "010": 1,
+                "100": 6,
+                "101": 1,
+                "110": 12
+              }
+            },
+            "RP": {
+              "all_three_pass": 0,
+              "all_three_pass_upper": 0,
+              "third_judge_pass": 8,
+              "third_judge_missing": 0,
+              "patterns_in_qwen_gpt_mini_order": {
+                "000": 5,
+                "001": 8,
+                "010": 4,
+                "100": 1,
+                "110": 3
+              }
+            },
+            "MEMADAPTER": {
+              "all_three_pass": 1,
+              "all_three_pass_upper": 1,
+              "third_judge_pass": 15,
+              "third_judge_missing": 0,
+              "patterns_in_qwen_gpt_mini_order": {
+                "000": 5,
+                "001": 12,
+                "011": 1,
+                "100": 1,
+                "101": 1,
+                "111": 1
+              }
+            },
+            "DES2GEN_FULL": {
+              "all_three_pass": 0,
+              "all_three_pass_upper": 0,
+              "third_judge_pass": 11,
+              "third_judge_missing": 0,
+              "patterns_in_qwen_gpt_mini_order": {
+                "000": 3,
+                "001": 8,
+                "011": 2,
+                "100": 5,
+                "101": 1,
+                "110": 2
+              }
+            }
+          }
+        },
+        "any_applicable": {
+          "tasks": 13,
+          "methods": {
+            "QAMC": {
+              "all_three_pass": 0,
+              "all_three_pass_upper": 0,
+              "third_judge_pass": 8,
+              "third_judge_missing": 0,
+              "patterns_in_qwen_gpt_mini_order": {
+                "000": 2,
+                "001": 5,
+                "100": 3,
+                "101": 3
+              }
+            },
+            "RP": {
+              "all_three_pass": 0,
+              "all_three_pass_upper": 0,
+              "third_judge_pass": 9,
+              "third_judge_missing": 0,
+              "patterns_in_qwen_gpt_mini_order": {
+                "000": 2,
+                "001": 9,
+                "100": 2
+              }
+            },
+            "MEMADAPTER": {
+              "all_three_pass": 0,
+              "all_three_pass_upper": 0,
+              "third_judge_pass": 12,
+              "third_judge_missing": 0,
+              "patterns_in_qwen_gpt_mini_order": {
+                "000": 1,
+                "001": 11,
+                "101": 1
+              }
+            },
+            "DES2GEN_FULL": {
+              "all_three_pass": 0,
+              "all_three_pass_upper": 0,
+              "third_judge_pass": 12,
+              "third_judge_missing": 0,
+              "patterns_in_qwen_gpt_mini_order": {
+                "001": 11,
+                "100": 1,
+                "101": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

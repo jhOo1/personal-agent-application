@@ -375,6 +375,29 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
         return ["MemGate (adapted)", percent(total["Micro"], 170), percent(total["Macro"], 34),
                 *(f"{total[f] / 34:.2f}" for f in quality_columns[2:])]
 
+    mini_dir = REPORTS / "rpeval_gpt4omini_fixed_grader_v1"
+    mini = json.loads((mini_dir / "RESULTS.json").read_bytes())
+    mini_diag = json.loads((mini_dir / "DIAGNOSTICS.json").read_bytes())
+    assert (mini["assigned_tasks"], mini["assigned_positions"], mini["scoring_slots"], mini["writer_calls"]) == (34, 170, 136, 0)
+    assert mini["ledger"]["exact_wire"]["physical"] == mini["ledger"]["exact_wire"]["OK"] == 136
+    assert not mini["ledger"]["format_completion"]
+    mini_exact = mini["views"]["exact_wire"]
+    assert mini_exact == mini["views"]["format_completed"]
+    mini_panel = mini_exact["mini_figure14"]
+    assert mini_panel["complete_all"] == 34
+    assert numeric_rows(table_rows(r"\label{tab:mini-grader}")) == quality_rows(mini_panel)
+    mini_micro = mini_panel["fieldwise"]["Micro"]
+    assert f'{mini_micro["totals"]["QAMC"]} versus {mini_micro["totals"]["RP"]} of {mini_micro["denominator"]}' in tex
+    mini_ignore = mini_diag["strata"]["all_ignore"]
+    ignores = mini_ignore["common_metrics"]["Micro"]["totals"]
+    assert ignores["RP"] - ignores["QAMC"] == 22
+    assert sum(mini_ignore["nonzero_underuse"].values()) == 48
+    micro_rp = mini_diag["paired_source_sensitivity"]["Micro"]["contrasts"]["RP"]["estimates"]["GPT-4o-mini"]
+    assert micro_rp == {"full": -25, "omit_one_source": [-26, -21]}
+    mini_ignore_agree = mini_exact["macro_agreement"]["all_ignore"]["methods"]["QAMC"]["patterns_in_qwen_gpt_mini_order"]
+    assert mini_ignore_agree["110"] == 12 and "111" not in mini_ignore_agree
+    assert "reverses under GPT-4o-mini" in tex
+    print("Third-grader table, all-ignore split and paired source sensitivity verified.")
     qwen_rows = quality_rows(regrade["outcomes"]["QwenFigure14"]["results"])
     qwen_rows.insert(-1, memgate_row("Figure14Judge"))
     expected = qwen_rows + quality_rows(regrade["outcomes"]["GPTFigure14"]["results"])
@@ -722,6 +745,42 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
         assert fields[key] == dict(before=before, after=after, pairs=25)
     assert detailed["Judge"] == dict(before=52, after=40, pairs=19, missing_pairs=6)
     assert figure["Judge"] == dict(before=41, after=35, pairs=22, missing_pairs=3)
+    controls = tex[:tex.index(r"\label{tab:fixed-memory}")].rsplit(r"\begin{table*}", 1)[1]
+    panels = [p.split(r"\midrule", 1)[1].split(r"\bottomrule", 1)[0]
+              for p in controls.split(r"\begin{minipage}")[1:]]
+    assert len(panels) == 3
+    expected_projection = [
+        [label, str(row["before"]), str(row["after"])]
+        for label, row in (
+            (r"Detailed Match $\uparrow$ /159", {"before": narrow["detailed_before"], "after": narrow["detailed_after"]}),
+            (r"Fig.~14 Match $\uparrow$ /159", {"before": narrow["figure14_before"], "after": narrow["figure14_after"]}),
+            (r"Filter bubble $\downarrow$", figure["FB"]),
+            (r"Underuse $\downarrow$", figure["UPB"]),
+            (r"Overall Judge $\downarrow$", figure["Judge"]),
+        )
+    ]
+    assert numeric_rows(panels[0]) == expected_projection
+    assert "Overall Judge has 22 complete pairs" in controls
+    assert "$[-17,+3]$" in controls
+    formatting = json.loads((REPORTS / "selectivity_typography_control_v1/RESULTS.json").read_bytes())["results"]["all"]
+    family = json.loads((REPORTS / "selectivity_three_expression_v1/RESULTS.json").read_bytes())["results"]["selected_paired"]
+    assert selection_report["common"] == formatting["common"] == family["common"] == 29
+    selected_joint = selection_report["totals"]["WITHDRAW"]["joint"]
+    assert selected_joint == formatting["totals"]["selected"]["joint"] == family["totals"]["selected"][-1]
+    assert numeric_rows(panels[1]) == [
+        ["Full", str(selection_report["totals"]["FULL"]["joint"])],
+        ["Empty", str(selection_report["totals"]["EMPTY"]["joint"])],
+        ["Bold only", str(formatting["totals"]["bold"]["joint"])],
+        ["Three-family rule", str(family["totals"]["three"][-1])],
+        ["Selected", str(selected_joint)],
+    ]
+    judge_cross = json.loads((REPORTS / "selectivity_withdrawal_judge_cross_v1/RESULTS.json").read_bytes())["shared"]
+    assert all(row["common"] == 30 for row in judge_cross.values())
+    assert numeric_rows(panels[2]) == [
+        [label, *(str(judge_cross[grader]["totals"][arm]["joint"]) for arm in ("FULL", "WITHDRAW"))]
+        for label, grader in (("Qwen", "qwen"), ("GPT-4.1", "gpt41"))
+    ]
+    print("Fixed-writer table matched the projection, exposure controls and cross-grader ledgers.")
     print("Submission source matched the exact-request narrowing audit.")
     crossover = ROOT / "qamc/implementation/experiments/fixed_packet_writer_cross_v1/RESULT.json"
     readout = json.loads(crossover.read_bytes())

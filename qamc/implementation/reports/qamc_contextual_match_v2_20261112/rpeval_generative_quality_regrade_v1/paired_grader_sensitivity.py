@@ -80,7 +80,7 @@ def mixed_role_bounds(cards, qwen, gpt):
     return {"tasks": len(roles_by_task), "by_grader": result}
 
 
-def replay(research):
+def reconstruct(research):
     cards, original, answers = TRIAL["AUDIT"]["fresh_grades"](research)
     cards = {uid: card for uid, card in cards.items() if all((uid, arm) in answers for arm in ARMS)}
     assert len(cards) == len({c["group"] for c in cards.values()}) == 34
@@ -116,7 +116,12 @@ def replay(research):
                for grade in collection.values() for a in ARMS for f in METRICS)
     aggregate = TRIAL["summarize_cross"](cards, qwen, gpt)
     assert aggregate == READ(HERE / "RESULTS.json")["crossover"]
-    return {"source_groups": len(cards), "preference_positions": aggregate["Micro"]["denominator"],
+    return cards, answers, qwen, gpt
+
+
+def replay(research):
+    cards, _, qwen, gpt = reconstruct(research)
+    return {"source_groups": len(cards), "preference_positions": sum(c["positions"] for c in cards.values()),
             "new_model_calls": 0, "contrasts": differences(cards, qwen, gpt),
             "macro_joint": macro_joint(cards, qwen, gpt),
             "mixed_role_bounds": mixed_role_bounds(cards, qwen, gpt)}
