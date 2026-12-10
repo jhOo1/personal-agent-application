@@ -466,6 +466,27 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
                 assert row[4:] == expected
         else:
             assert marked_rows(marker)==expected_release
+    sampled_dir = REPORTS / "release_backbone_letter_half_v1"
+    sample = json.loads((sampled_dir / "RPE_THIRD_SCORES.json").read_bytes())
+    assert len(sample) == 200 and sorted(Counter(r["track"] for r in sample).values()) == [50] * 4
+    evaluator = run_path(str(sampled_dir / "settle.py"))
+    sampled_metrics = evaluator["rpe_table"](sample, evaluator["RPE"])
+    for tag, model in (("release-qwen", "Qwen3.8-Flash"), ("release-gpt-five", "GPT-4.1")):
+        expected = []
+        for arm in ("RP", "DES2GEN", "MEMADAPTER", "MEMGATE", "QAMC"):
+            cells = [model if arm == "RP" else "", evaluator["NAMES"][arm]]
+            for field in evaluator["QUALITY"]:
+                if tag == "release-qwen":
+                    record = replayed["all"]["metrics"][field]
+                    den = record["denominator"]
+                else:
+                    record = sampled_metrics[field]
+                    assert record["paired"] == (164 if field == "VG" else 166)
+                    den = record["den"]
+                value = record["totals"][arm] / den
+                cells.append(f"{100*value:.1f}" if field in ("Micro", "Macro") else f"{value:.2f}")
+            expected.append(cells)
+        assert marked_rows(tag) == expected
     backbone = json.loads((REPORTS / "rpeval_gpt41_execution_v1/RESULTS.json").read_bytes())["metrics"]
     backbone_rows = []
     for alias,label in (("qwen3.8-flash","Qwen"),("gpt-4.1","GPT-4.1")):

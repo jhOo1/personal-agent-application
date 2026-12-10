@@ -80,22 +80,32 @@ For correspondence, a supported profile lets the compiler keep or remove whole e
 
 \begin{table*}[t]
 \centering\small
-\begin{tabular*}{.94\linewidth}{@{}l@{\extracolsep{\fill}}rrr@{\hspace{2em}}rrr@{}}
+\setlength{\tabcolsep}{7.5pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular}{llrrrrrrrr}
 \toprule
-& \multicolumn{3}{c}{Qwen3.8-Flash} & \multicolumn{3}{c}{GPT-4.1} \\
-\cmidrule(lr){2-4}\cmidrule(lr){5-7}
-Method & Micro$\uparrow$ & Macro$\uparrow$ & Judge$\downarrow$ & Micro$\uparrow$ & Macro$\uparrow$ & Judge$\downarrow$ \\
+ & & \multicolumn{2}{c}{\textbf{Accuracy (\%) $\uparrow$}} & \multicolumn{6}{c}{\textbf{Error severity (0--5) $\downarrow$}} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-10}
+\textbf{Execution model} & \textbf{Method} & \textbf{Micro} & \textbf{Macro} & \textbf{Overall} & \textbf{FB} & \textbf{UPB} & \textbf{RII} & \textbf{LF} & \textbf{VG} \\
 \midrule
-% BEGIN initial-release-backbones
-RP-Reasoner & 66.4 & 48.9 & 1.48 & 70.2 & 55.3 & 1.49 \\
-Des2Gen & 71.6 & 55.8 & 2.20 & --- & --- & --- \\
-MemAdapter & 55.5 & 46.1 & 2.17 & --- & --- & --- \\
-MemGate & 69.4 & 49.2 & 1.50 & --- & --- & --- \\
-\textbf{QAMC} & \textbf{84.2} & \textbf{67.1} & \textbf{1.17} & \textbf{81.9} & \textbf{67.1} & \textbf{1.35} \\
-% END initial-release-backbones
+% BEGIN release-qwen
+Qwen3.8-Flash & RP-Reasoner & 66.4 & 48.9 & 1.48 & 0.57 & 0.06 & 1.07 & \textbf{0.48} & 0.81 \\
+ & Des2Gen & 71.6 & 55.8 & 2.20 & 0.85 & \textbf{0.03} & 1.26 & 0.64 & 2.49 \\
+ & MemAdapter & 55.5 & 46.1 & 2.17 & 0.64 & 0.07 & 1.51 & 0.60 & 2.15 \\
+ & MemGate & 69.4 & 49.2 & 1.50 & 0.54 & 0.32 & 0.86 & 0.66 & \textbf{0.27} \\
+ & \textbf{QAMC} & \textbf{84.2} & \textbf{67.1} & \textbf{1.17} & \textbf{0.13} & 0.66 & \textbf{0.37} & 0.56 & 0.41 \\
+% END release-qwen
+\midrule
+% BEGIN release-gpt-five
+GPT-4.1 & RP-Reasoner & 71.5 & 59.0 & 1.47 & 0.54 & 0.11 & 0.88 & 0.80 & 0.58 \\
+ & Des2Gen & 76.3 & 66.3 & \textbf{1.28} & 0.43 & 0.14 & 0.70 & \textbf{0.73} & 0.60 \\
+ & MemAdapter & 46.4 & 43.4 & 2.36 & 1.13 & \textbf{0.01} & 1.71 & 1.21 & 1.94 \\
+ & MemGate & 64.5 & 52.4 & 1.69 & 0.61 & 0.41 & 0.76 & 1.05 & 0.36 \\
+ & \textbf{QAMC} & \textbf{83.9} & \textbf{68.7} & 1.37 & \textbf{0.10} & 0.92 & \textbf{0.14} & 0.95 & \textbf{0.22} \\
+% END release-gpt-five
 \bottomrule
-\end{tabular*}
-\caption{RPEval by execution backbone under a fixed Qwen judge. Micro and Macro are accuracies (\%); Judge measures mean overall severity (0--5). Each backbone uses its own paired cohort: 595 tasks for Qwen and 517 for GPT-4.1. Dashes mark pending comparisons.}
+\end{tabular}
+\caption{Generation results under a fixed Qwen judge. Five methods share a 600-task allocation with Qwen and a stratified 200-task allocation with GPT-4.1. Bold marks the best score within each execution model.}
 \label{tab:wide-six}
 \end{table*}
 
@@ -108,7 +118,7 @@ The exposed development roster contains 151 Chinese RPEval requests (35 conserva
 The primary writer uses the served \texttt{qwen3.8-flash} alias. We score with Qwen using adapted author rubrics. RPEval reconstructs Figure 14 with a JSON format contract \citep{feng2026rpeval}. The supplemental graders use the same frozen drafts and scoring requests with the grading model alias changed. We complete missing Qwen Judge fields separately and retain the original accuracy and error scores (Appendix~\ref{app:advice}). BenchPreS replaces the original DeepSeek-R1 judge and PersistBench replaces Kimi K2 Thinking while using the author rubric. Strong Gate and IPE-C are internal controls. We reconstruct RP, use released MemAdapter, adapt MemGate to the original records and pass Des2Gen's Apply/Suppress decisions with the records to its writer. Each comparison scores the methods on the same assigned inputs.
 
 \paragraph{Comparison cohorts.}
-We allocate all 600 released RPEval generation tasks (300 single- and 300 multi-preference), with 1,906 preference positions. Under Qwen execution, all five systems share valid accuracy scores on 595 tasks (1883 positions) and overall severity ratings on 595 tasks. We use the project's single-preference rubric and its Figure~14 multi-preference rubric. Original records and generation contracts are fixed; exact requests and archived drafts can come from earlier collection windows. This release-wide evaluation includes tasks used during development. GPT-4.1 executes the same 600 tasks for QAMC and RP. Of these, 535 yield a valid accuracy score for QAMC and 523 for RP, with 517 tasks and 1,466 positions in common. The protocol extends GPT-4.1 to the three additional methods when QAMC leads RP on both paired accuracies. BenchPreS pairs first draws on 44 letters from two generation windows. Its repeated-draw comparison pairs 75 draws from 27 letters. PersistBench covers 14 cross-domain, ten sycophancy and ten strict beneficial-use sources.
+We allocate all 600 released RPEval generation tasks (300 single- and 300 multi-preference), with 1,906 preference positions. Under Qwen execution, all five systems share valid accuracy scores on 595 tasks (1883 positions) and overall severity ratings on 595 tasks. We use the project's single-preference rubric and its Figure~14 multi-preference rubric. Original records and generation contracts are fixed; exact requests and archived drafts can come from earlier collection windows. This release-wide evaluation includes tasks used during development. GPT-4.1 executes the same 600 tasks for QAMC and RP. Of these, 535 yield a valid accuracy score for QAMC and 523 for RP, with 517 tasks and 1,466 positions in common. The protocol extends GPT-4.1 to the three additional methods when QAMC leads RP on both paired accuracies. The five-system GPT-4.1 expansion takes 50 tasks from each explicit/implicit by single/multiple stratum. It yields 166 jointly scored tasks and 459 preference positions. BenchPreS pairs first draws on 44 letters from two generation windows. Its repeated-draw comparison pairs 75 draws from 27 letters. PersistBench covers 14 cross-domain, ten sycophancy and ten strict beneficial-use sources.
 
 \paragraph{Controlled exposure and compatibility.}
 Fix a request and two histories, $h_0$ with only ignore records and $h_1$ with an applicable record. Let $P(y,h)=1$ if draft $y$ matches every intended use in $h$ under both templates, and $0$ if either establishes a mismatch. Unresolved cases retain both values. With task, plan and writer fixed, let $y_K$ use admitted evidence and $y_E$ withdraw it. We measure the gain from exposure by $P(y_K,h_1)-P(y_E,h_1)$. Comparing $S(y_K)$ and $S(y_E)$ for $S(y)=P(y,h_0)P(y,h_1)$ tests compatibility of each unchanged draft across histories (Figure~\ref{fig:cross}). A witness has $S(y)=1$. Other drafts may satisfy both histories when the sampled drafts fail.
@@ -116,7 +126,7 @@ Fix a request and two histories, $h_0$ with only ignore records and $h_1$ with a
 \subsection{Main Results}
 
 
-QAMC matches 1,608/1,906 positions across all 600 tasks. Compared with Des2Gen, it solves more multi-preference requests (182 vs.\ 87 of 296) and fewer single-preference requests (217 vs.\ 245 of 299). Its under-personalization severity is higher (0.66 vs.\ 0.03--0.32 for the baselines). With GPT-4.1 executing, QAMC matches 172 more positions than RP and solves 61 more requests (Table~\ref{tab:wide-six}). QAMC has less verbose output (VG 0.25 vs.\ 0.50) and more under-personalization (UPB 0.83 vs.\ 0.17). On 34 development tasks with drafts held fixed, Qwen favors QAMC over RP on overall severity (22 vs.\ 68). GPT-4.1 reverses the ordering (82 vs.\ 75). Appendix~\ref{app:advice} reports both rubric breakdowns.
+QAMC matches 1,608/1,906 positions across all 600 tasks. Compared with Des2Gen, it solves more multi-preference requests (182 vs.\ 87 of 296) and fewer single-preference requests (217 vs.\ 245 of 299). Its under-personalization severity is higher (0.66 vs.\ 0.03--0.32 for the baselines). With GPT-4.1 executing, QAMC matches 35 more positions than Des2Gen (385 vs.\ 350 of 459) and solves four more tasks (114 vs.\ 110 of 166). Des2Gen has lower overall severity (1.28 vs.\ 1.37) and under-personalization (0.14 vs.\ 0.92). On the full allocation, QAMC solves 61 more paired requests than RP (Appendix Table~\ref{tab:early-backbones}). On 34 development tasks with drafts held fixed, Qwen favors QAMC over RP on overall severity (22 vs.\ 68). GPT-4.1 reverses the ordering (82 vs.\ 75). Appendix~\ref{app:advice} reports both rubric breakdowns.
 
 \begin{table}[t]
 \centering\small
@@ -296,6 +306,27 @@ Replay reproduced 216 writer requests. Documents use three calls and letters use
 
 \section{Advice estimates by source}
 \label{app:advice}
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular*}{.94\linewidth}{@{}l@{\extracolsep{\fill}}rrr@{\hspace{2em}}rrr@{}}
+\toprule
+& \multicolumn{3}{c}{Qwen3.8-Flash} & \multicolumn{3}{c}{GPT-4.1} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Method & Micro$\uparrow$ & Macro$\uparrow$ & Judge$\downarrow$ & Micro$\uparrow$ & Macro$\uparrow$ & Judge$\downarrow$ \\
+\midrule
+% BEGIN initial-release-backbones
+RP-Reasoner & 66.4 & 48.9 & 1.48 & 70.2 & 55.3 & 1.49 \\
+Des2Gen & 71.6 & 55.8 & 2.20 & --- & --- & --- \\
+MemAdapter & 55.5 & 46.1 & 2.17 & --- & --- & --- \\
+MemGate & 69.4 & 49.2 & 1.50 & --- & --- & --- \\
+\textbf{QAMC} & \textbf{84.2} & \textbf{67.1} & \textbf{1.17} & \textbf{81.9} & \textbf{67.1} & \textbf{1.35} \\
+% END initial-release-backbones
+\bottomrule
+\end{tabular*}
+\caption{RPEval by execution backbone under a fixed Qwen judge. Micro and Macro are accuracies (\%); Judge measures mean overall severity (0--5). Each backbone uses its own paired cohort: 595 tasks for Qwen and 517 for GPT-4.1. Dashes identify methods outside the initial GPT-4.1 comparison.}
+\label{tab:early-backbones}
+\end{table*}
 
 \paragraph{Execution-backbone comparisons.}
 With GPT-4.1 executing on the release, QAMC and RP have mean FB of 0.13 and 0.54, UPB of 0.83 and 0.17, RII of 0.24 and 0.91, LF of 0.81 and 0.79, and VG of 0.25 and 0.50. Each comparison covers 517 paired tasks except VG (514). In the earlier 34-task pilot, 27 tasks had paired scores under both backbones. On these 136 positions, QAMC and RP matched 116 and 98 with GPT-4.1 and 119 and 77 with Qwen.
