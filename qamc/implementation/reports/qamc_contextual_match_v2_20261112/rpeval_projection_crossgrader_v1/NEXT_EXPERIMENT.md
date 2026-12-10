@@ -1,0 +1,19 @@
+# Publication experiment priorities, 10 December
+
+## Judges and evidence scope
+
+Use Qwen as primary, with GPT-4.1 and GLM-5.2 for matched Figure 14 comparisons. On 16 exposed tasks and 80 positions the Micro advantage over reconstructed RP is 13, 7 and 18 matches respectively. These graders were selected after observing the development scores. GPT-4o-mini reverses that comparison by six matches. A compact paper table can emphasize the three selected graders, with the reversal in the interpretation and the full results available for inspection. Model aliases without usable scores provide availability records only. [Half-panel evidence](../rpeval_glm52_half_panel_v1/READOUT.md)
+
+## First experiment
+
+Score the two archived writer outputs for each of the 25 deployment-matched advice tasks with GPT-4.1 using the frozen Figure 14 requests. This requires at most 50 scoring calls, no generation. The 25 sources cover 159 positions and are a separate cohort from the 16-task grader comparison. Qwen scored the intact and projected packets at 112 and 132 matches. Its summed underuse rose from 1 to 4. Retain the existing all-assigned missingness bounds and all eight metrics. A strictly positive lower bound on the change in Micro supports a cross-grader accuracy gain for this intervention. To add an overall quality claim, require the upper bound on the change in Overall Judge to be negative and the corresponding UPB bound to be at most zero. Report the effect of changing which source text reaches the writer. Prior-only selection with the same retained count exactly reproduces all 25 deployed requests, so these pairs cannot isolate a dual-reader advantage. Status at this decision: preflight only. [Protocol](PROTOCOL.md) · [Receipt inventory](PREFLIGHT.json)
+
+## Presentation using existing evidence
+
+Extend the existing fixed-writer table with one grader column for the paired projection effect. Keep whole-system ranks in the main results table. On BenchPreS, the existing exposure comparison gives 22/29 joint passes for selection, 20/29 for the three-family rule and 6/29 for full exposure. A separate rendering comparison takes QAMC from 24/44 to 27/44. These contrasts have different denominators and cannot be added. The format-enhanced Des2Gen comparison ties at 27/44. The archive also separates the cost of preparation and generated prose from formatting alone. [First-draw comparison](../benchpres_first_draw_reconciliation_v1/READOUT.md) · [Formatting and cost](../benchpres_format_dependency_v1/READOUT.md)
+
+## Conditional second experiment
+
+In the QAMC-v4.0 design discussion, we agreed to test writer dependence using the same 25 task/plan pairs. Reuse both Qwen writer arms. Change only the writer alias to GLM-5.2 for each original intact/projected pair and grade the resulting drafts with Qwen Figure 14. This adds at most 50 writer requests and 50 initial scores. Eligibility depends on compatibility with the original writer contract and authorization. Freeze that choice before reading the GPT-4.1 regrade. Under a fixed Qwen judge, report the paired packet effect for each writer with actual denominators, missingness bounds and source sensitivity. A win across the two writers would apply specifically to these writers and this judge. Keep the two existing figures and add the writer/judge rows to the existing mechanism table.
+
+BenchPreS needs new calls only if an archive audit shows that an exposure-by-rendering interaction matters and matched cells are missing. For that comparison, cross full/selected exposure with the same renderer off/on, preserving the base prose within each exposure arm. Check all four cells on the same letters. The observed 29-letter exposure experiment and 44-letter rendering comparison alone cannot estimate that interaction. Skip regenerating the 25 byte-identical count-matched prior-only requests.
