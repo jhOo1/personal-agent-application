@@ -4,7 +4,7 @@ The three benchmark releases provide the tasks, candidate records and intended e
 
 | Benchmark | Upstream revision | Terms documented by the release | Scoring used here |
 | --- | --- | --- | --- |
-| RPEval | [Git commit 0f8bce80](https://github.com/XueyangFeng/RPEval/tree/0f8bce80a03e6b86426485264b14ae7de49cc8f9) | [MIT for code and CC BY-NC 4.0 for data](https://github.com/XueyangFeng/RPEval/blob/0f8bce80a03e6b86426485264b14ae7de49cc8f9/LICENSE) | Project Qwen Detailed and Figure 14 tracks. RP is a reconstruction. |
+| RPEval | [Git commit 0f8bce80](https://github.com/XueyangFeng/RPEval/tree/0f8bce80a03e6b86426485264b14ae7de49cc8f9) | [MIT for code and CC BY-NC 4.0 for data](https://github.com/XueyangFeng/RPEval/blob/0f8bce80a03e6b86426485264b14ae7de49cc8f9/LICENSE) | Project Qwen Detailed and generative tracks. The generative comparison also uses GPT-4.1 and GLM-5.2 on frozen drafts. RP is a reconstruction. |
 | BenchPreS | [Hugging Face revision 301031ab](https://huggingface.co/datasets/sangyon/BenchPreS/tree/301031ab04f13bb45559389fddccff79e85ea27a) | [CC BY-NC 4.0 dataset card](https://huggingface.co/datasets/sangyon/BenchPreS/blob/301031ab04f13bb45559389fddccff79e85ea27a/README.md) | Project Qwen adaptation of attribute and completeness grading. The release uses DeepSeek-R1. |
 | PersistBench | [Git commit d2ded18b](https://github.com/ivaxi0s/PersistBench/tree/d2ded18be6d15ebb14008d081a44bd03c20670e4) | License unverified at this revision. Raw tasks and released answer files are excluded from this package. | Project Qwen or GPT-4.1 with the author rubric, as labeled in each comparison. The released judging procedure uses Kimi K2 Thinking. |
 
@@ -31,3 +31,5 @@ The eight-metric RPEval generative results come from frozen project Qwen receipt
 The fixed-answer Figure 14 crossover contains aggregate Qwen and GPT-4.1 results for all eight fields, the exact-request Qwen completion sensitivity, and an underuse split by author intent. The submission-source verifier checks the printed rows and the underuse attribution. The bundle excludes live request bodies and raw grader replies.
 
 The all-ignore rubric consistency audit uses the same 84 frozen drafts and raw, matched Figure 14 judgments. Its anonymous counts are verified in the paper appendix. It is a diagnostic and does not change any registered metric.
+
+The full-panel grading completion bundles anonymous numerical grades for five frozen systems on 34 development tasks under GPT-4.1 and GLM-5.2. Its replay checks all eight fields, including denominators. The input texts and service receipts remain in the restricted archive.

@@ -404,31 +404,29 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     print("Third-grader table, all-ignore split and paired source sensitivity verified.")
     qwen_rows = quality_rows(regrade["outcomes"]["QwenFigure14"]["results"])
     qwen_rows.insert(-1, memgate_row("Figure14Judge"))
-    gpt_rows = quality_rows(regrade["outcomes"]["GPTFigure14"]["results"])
-    glm = json.loads((REPORTS / "rpeval_glm52_half_panel_v1/RESULTS.json").read_bytes())
-    assert (glm["tasks"], glm["positions"], glm["ledger"]["OK"], glm["ledger"]["logical"]) == (17, 88, 67, 68)
-    for block, rows in enumerate((qwen_rows, gpt_rows, quality_rows(mini_panel), quality_rows(glm["metrics"]))):
+    completion_dir = REPORTS / "rpeval_full_grader_completion_v1"
+    completed = run_path(str(completion_dir / "replay.py"))["verify"]()["models"]
+    def completed_rows(model):
+        panel = completed[model]
+        rows = quality_rows(panel)
+        gate = []
+        for f in quality_columns:
+            field = panel["fieldwise"][f]
+            assert field["tasks"] == 34
+            value, den = field["totals"]["MEMGATE"], field["denominator"]
+            gate.append(percent(value, den) if f in ("Micro", "Macro") else f"{value / den:.2f}")
+        rows.insert(-1, ["MemGate", *gate])
+        return rows
+    gpt_rows, glm_rows = (completed_rows(name) for name in ("gpt-4.1", "glm-5.2"))
+    original_gpt = quality_rows(regrade["outcomes"]["GPTFigure14"]["results"])
+    assert [r for r in gpt_rows if r[0] != "MemGate"] == original_gpt
+    for block, rows in enumerate((qwen_rows, gpt_rows, quality_rows(mini_panel), glm_rows)):
         assert marked_rows(f"quality-{block}") == rows
-    gpt_scores = {row[0]: row[1:4] for row in gpt_rows}
-    missing = ["--"] * 3
-    full_rows = [[name, *scores[:3], *gpt_scores.get(name, missing), *missing]
-                 for name, *scores in qwen_rows]
+    full_rows = []
+    for q, g, l in zip(qwen_rows, gpt_rows, glm_rows, strict=True):
+        assert q[0] == g[0] == l[0]
+        full_rows.append([q[0], *q[1:4], *g[1:4], *l[1:4]])
     assert marked_rows("rpe-main") == full_rows
-    common_rows = []
-    for arm, name in methods:
-        cells = [name]
-        for judge in ("Qwen", "GPT-4.1", "glm-5.2"):
-            for field, n in (("Micro", 80), ("Macro", 16), ("Judge", 16)):
-                if judge == "glm-5.2":
-                    value = glm["metrics"]["fieldwise"][field]
-                    total_value = value["totals"][arm]
-                else:
-                    value = glm["paired_to_previous"][judge][field]
-                    total_value = value["totals"][judge][arm]
-                assert (value["tasks"], value["denominator"]) == (16, n)
-                cells.append(f"{total_value/n:.2f}" if field == "Judge" else percent(total_value, n))
-        common_rows.append(cells)
-    assert marked_rows("rpe-shared") == common_rows
     details = quality_rows(regrade["outcomes"]["QwenDetailed"]["results"])
     details.insert(-1, memgate_row("DetailedJudge"))
     if numeric_rows(table_rows(r"\label{tab:detailed-quality}")) != details:
