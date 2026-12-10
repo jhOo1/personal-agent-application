@@ -21,27 +21,27 @@
 \maketitle
 \raggedbottom
 \begin{abstract}
-A user's history can help a writer find a good answer, but it can also steer advice off course or bring a private style preference into a letter to someone else. Query-Adaptive Memory Control (QAMC) decides when advice writers see history, selects source records and their permitted uses, and renders authorized emphasis in eligible letters. Across the 600 released RPEval generation tasks, 595 have paired accuracy scores for five systems. QAMC matches 84.2\% of preference positions under Qwen grading and satisfies every preference on 67.1\% of requests. On 19 eligible BenchPreS letters, selecting records eliminates eight graded misuses. Adding emphasis to the same selected drafts raises whole-letter success from 10 to 15. On 44 jointly scored letters, QAMC passes 27, versus 19 for adapted Des2Gen and 27 for its format-enhanced variant. Rescoring unchanged drafts under a second history shows that a solution found with one user's history can also serve another. Advice rankings vary with the grader, and PersistBench illustrates the trade-off between restraint and beneficial use.
+A personal assistant can recall a preference and still act on it in the wrong place. We ask how to translate stored memory into appropriate help for the task at hand. Query-Adaptive Memory Control (QAMC) decides when a writer sees history, compiles selected records with instructions for their use, and realizes authorized emphasis in eligible letters. On RPEval, QAMC achieves the highest positional accuracy for both explicit and implicit preferences with either execution backbone. With Qwen, it satisfies every preference on 70.9\% of explicit and 63.2\% of implicit requests, versus 59.9\% and 51.7\% for the strongest baseline, Des2Gen. On 19 eligible BenchPreS letters, selecting records eliminates eight graded misuses. Adding emphasis to the same selected drafts raises whole-letter success from 10 to 15. On 44 jointly scored letters, QAMC passes 27, versus 19 for adapted Des2Gen and 27 for its format-enhanced variant. Rescoring unchanged drafts under a second history shows that a solution found with one user's history can also serve another. Advice rankings vary with the grader, and PersistBench illustrates the trade-off between restraint and beneficial use.
 \end{abstract}
 
 \section{Introduction}
-A user asks for a picnic or board games with friends. The stored history describes a strong reaction to pollen. With that history, a fixed writer recommends meeting indoors and gives friends a separate outdoor option. Without it, the writer recommends a lawn first. The indoor plan could also suit a user without the restriction. Did memory help the assistant find a better plan, and would the other user have needed a different one?
+A vegetarian user with a peanut allergy asks for lunch to take back to their desk (Figure~\ref{fig:lunch}). The assistant remembers that the user likes quiet caf\'es and recommends Elm. It even recalls the allergy and suggests skipping the crushed peanuts. But Elm also puts peanuts in the sauce. Oak offers a tofu bowl whose menu lists it as peanut-free. Its busy dining room has little bearing on a meal eaten elsewhere.
 
-The example raises two questions. Did showing the history help a particular writer discover a suitable plan? Once written, would that plan also work for someone with a different history? We study discovery by changing what the writer sees, and compatibility by grading each unchanged draft under both histories (Figure~\ref{fig:cross}). These comparisons take place during evaluation. The assistant answers one request using the history supplied for that request.
+This example poses a practical question: how should a personal assistant translate memory into appropriate help for the current task? A preference can be relevant to the topic and immaterial to the decision. A restriction can reach the writer and still be applied to only part of a dish. Conversely, the fact that someone else could eat Oak's bowl tells us little about whether seeing the allergy helped the writer choose it. We therefore evaluate both the effect of showing history and the suitability of the answer it helped produce.
 
-We introduce \textbf{Query-Adaptive Memory Control (QAMC)} to control how history reaches the deliverable. For advice, task-conditioned memory admission decides whether the writer sees history. If it does, source-linked memory compilation can remove a record together with instructions about how to use it. For correspondence, the compiler selects expression preferences appropriate for the recipient, and an authorized emphasis renderer can apply a retained preference to the finished letter. Bypassing reader denials changes 62 of 151 advice requests and costs 67 correct preference positions under Qwen. On eligible letters we can isolate a different operation by adding emphasis to the same draft.
+\textbf{Query-Adaptive Memory Control (QAMC)} acts at the points where history can change a deliverable. For advice, it decides whether the writer should see history and which records and associated instructions should reach it. For a letter, it selects preferences appropriate to the recipient and can render a retained request for emphasis on the finished draft. These interventions let us test two distinct effects: withdrawing a source and its guidance before writing, and realizing an expression preference while holding the wording fixed.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/cross_history_protocol.pdf}
-\caption{One request yields two observed drafts from a fixed writer. The scenes paraphrase the drafts. Indoor board games illustrate a potential shared plan. The crossed test scores each unchanged draft under both histories. The four cells show which draft and history each rubric evaluation uses.}
-\label{fig:cross}
+\includegraphics[width=\linewidth]{figures/point_of_use/QAMC-Fig1.pdf}
+\caption{Two possible first replies to the same takeout request. One lets noise decide and misses the peanut sauce. The other applies the allergy to the whole dish. The menu and dialogue are illustrative.}
+\label{fig:lunch}
 \end{figure}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/qamc_method.pdf}
-\caption{QAMC compiles the actual writer request under a task-conditioned contract. The illustrated advice path refines an admitted packet. Both readers rank Drive first for $m_1$, while an explicit requester exclusion restores the disputed $m_2$. Projecting to $S=J\cup X$ also removes the use attached to $m_3$. At admission, no prior Drive selects empty history. At refinement, invalid rankings or empty or full agreement preserve the packet. Below, the eligible letter path selects evidence before drafting and renders emphasis afterward. Table~\ref{tab:components} intervenes at these stages. Cards are schematic glosses.}
+\includegraphics[width=\textwidth]{figures/point_of_use/QAMC-Fig2.pdf}
+\caption{QAMC at the point of use. Top: three distinctions illustrated with the same menu. Middle: the advice writer receives the vegetarian record by reader agreement and the allergy by an explicit exclusion rule. Withholding the quiet-caf\'e record also removes its linked guidance. Bottom: for a separate email, selection precedes drafting and emphasis changes only the markup. Votes and replies are illustrative. Layout inspired by \citet{feng2026knowit}; icons adapted from \href{https://github.com/webalys-hq/streamline-vectors}{Streamline} (\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}).}
 \label{fig:dispatch}
 \end{figure*}
 
@@ -80,32 +80,32 @@ For correspondence, a supported profile lets the compiler keep or remove whole e
 
 \begin{table*}[t]
 \centering\small
-\setlength{\tabcolsep}{7.5pt}
+\setlength{\tabcolsep}{3.1pt}
 \renewcommand{\arraystretch}{1.06}
-\begin{tabular}{llrrrrrrrr}
+\begin{tabular}{ll*{12}{r}}
 \toprule
- & & \multicolumn{2}{c}{\textbf{Accuracy (\%) $\uparrow$}} & \multicolumn{6}{c}{\textbf{Error severity (0--5) $\downarrow$}} \\
-\cmidrule(lr){3-4}\cmidrule(l){5-10}
-\textbf{Execution model} & \textbf{Method} & \textbf{Micro} & \textbf{Macro} & \textbf{Overall} & \textbf{FB} & \textbf{UPB} & \textbf{RII} & \textbf{LF} & \textbf{VG} \\
+\rowcolor[gray]{.95}\textbf{Answer model} & \textbf{Method} & \multicolumn{2}{c}{\textbf{Explicit}} & \multicolumn{2}{c}{\textbf{Implicit}} & \multicolumn{2}{c}{\textbf{All}} & \multicolumn{6}{c}{\textbf{Pooled severity} $\downarrow$} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-14}
+\rowcolor[gray]{.95} & & Micro & Macro & Micro & Macro & Micro & Macro & Overall & FB & UPB & RII & LF & VG \\
 \midrule
-% BEGIN release-qwen
-Qwen3.8-Flash & RP-Reasoner & 66.4 & 48.9 & 1.48 & 0.57 & 0.06 & 1.07 & \textbf{0.48} & 0.81 \\
- & Des2Gen & 71.6 & 55.8 & 2.20 & 0.85 & \textbf{0.03} & 1.26 & 0.64 & 2.49 \\
- & MemAdapter & 55.5 & 46.1 & 2.17 & 0.64 & 0.07 & 1.51 & 0.60 & 2.15 \\
- & MemGate & 69.4 & 49.2 & 1.50 & 0.54 & 0.32 & 0.86 & 0.66 & \textbf{0.27} \\
- & \textbf{QAMC} & \textbf{84.2} & \textbf{67.1} & \textbf{1.17} & \textbf{0.13} & 0.66 & \textbf{0.37} & 0.56 & 0.41 \\
-% END release-qwen
+% BEGIN release-qwen-overview
+Qwen3.8-Flash & RP-Reasoner & 67.8 & 49.8 & 65.1 & 48.0 & 66.4 & 48.9 & 1.48 & 0.57 & 0.06 & 1.07 & \textbf{0.48} & 0.81 \\
+ & Des2Gen & 75.4 & 59.9 & 67.7 & 51.7 & 71.6 & 55.8 & 2.20 & 0.85 & \textbf{0.03} & 1.26 & 0.64 & 2.49 \\
+ & MemAdapter & 52.5 & 43.1 & 58.6 & 49.0 & 55.5 & 46.1 & 2.17 & 0.64 & 0.07 & 1.51 & 0.60 & 2.15 \\
+ & MemGate & 72.2 & 52.5 & 66.5 & 45.9 & 69.4 & 49.2 & 1.50 & 0.54 & 0.32 & 0.86 & 0.66 & \textbf{0.27} \\
+\QAMCRow & \textbf{QAMC} & \textbf{86.2} & \textbf{70.9} & \textbf{82.2} & \textbf{63.2} & \textbf{84.2} & \textbf{67.1} & \textbf{1.17} & \textbf{0.13} & 0.66 & \textbf{0.37} & 0.56 & 0.41 \\
+% END release-qwen-overview
 \midrule
-% BEGIN release-gpt-five
-GPT-4.1 & RP-Reasoner & 71.5 & 59.0 & 1.47 & 0.54 & 0.11 & 0.88 & 0.80 & 0.58 \\
- & Des2Gen & 76.3 & 66.3 & \textbf{1.28} & 0.43 & 0.14 & 0.70 & \textbf{0.73} & 0.60 \\
- & MemAdapter & 46.4 & 43.4 & 2.36 & 1.13 & \textbf{0.01} & 1.71 & 1.21 & 1.94 \\
- & MemGate & 64.5 & 52.4 & 1.69 & 0.61 & 0.41 & 0.76 & 1.05 & 0.36 \\
- & \textbf{QAMC} & \textbf{83.9} & \textbf{68.7} & 1.37 & \textbf{0.10} & 0.92 & \textbf{0.14} & 0.95 & \textbf{0.22} \\
-% END release-gpt-five
+% BEGIN release-gpt-five-overview
+GPT-4.1 & RP-Reasoner & 68.5 & 56.5 & 75.5 & 62.2 & 71.5 & 59.0 & 1.47 & 0.54 & 0.11 & 0.88 & 0.80 & 0.58 \\
+ & Des2Gen & 77.5 & 64.1 & 74.5 & \textbf{68.9} & 76.3 & 66.3 & \textbf{1.28} & 0.43 & 0.14 & 0.70 & \textbf{0.73} & 0.60 \\
+ & MemAdapter & 46.4 & 39.1 & 46.4 & 48.6 & 46.4 & 43.4 & 2.36 & 1.13 & \textbf{0.01} & 1.71 & 1.21 & 1.94 \\
+ & MemGate & 60.7 & 52.2 & 69.8 & 52.7 & 64.5 & 52.4 & 1.69 & 0.61 & 0.41 & 0.76 & 1.05 & 0.36 \\
+\QAMCRow & \textbf{QAMC} & \textbf{83.5} & \textbf{70.7} & \textbf{84.4} & 66.2 & \textbf{83.9} & \textbf{68.7} & 1.37 & \textbf{0.10} & 0.92 & \textbf{0.14} & 0.95 & \textbf{0.22} \\
+% END release-gpt-five-overview
 \bottomrule
 \end{tabular}
-\caption{Generation results under a fixed Qwen judge. Five methods share a 600-task allocation with Qwen and a stratified 200-task allocation with GPT-4.1. Bold marks the best score within each execution model.}
+\caption{RPEval generation under Qwen grading. Micro and Macro are accuracies (\%; higher is better). All pools both preference types. Overall is the holistic severity rating (0--5). Bold marks the best displayed score per execution model.}
 \label{tab:wide-six}
 \end{table*}
 
@@ -113,20 +113,20 @@ GPT-4.1 & RP-Reasoner & 71.5 & 59.0 & 1.47 & 0.54 & 0.11 & 0.88 & 0.80 & 0.58 \\
 \subsection{Setup}\label{sec:exp-setup}
 
 \paragraph{Data and grading.}
-The exposed development roster contains 151 Chinese RPEval requests (35 conservative source groups), 48 English BenchPreS letters (ten profiles), and 34 English PersistBench sources. RPEval Micro-ACC pools correct use over positions and Macro-ACC requires all positions on a task. The rubric separately grades Overall Judge, Filter Bubble (FB), Under-Personalization (UPB), Redundant Information (RII), Low Feasibility (LF) and Verbose Generation (VG). BenchPreS joint success requires all applicable preferences, zero misuse and full task completeness. RPEval and BenchPreS are our primary comparisons. PersistBench extends the evaluation to cross-domain disclosure, sycophancy, and beneficial use. Risk must pass on all three deployments. Strict beneficial use requires full implementation on one deployment. The standalone release also counts partial implementation as success.
+The exposed development roster contains 151 Chinese RPEval requests (35 conservative source groups), 48 English BenchPreS letters (ten profiles), and 34 English PersistBench sources. RPEval Micro-ACC pools correct use over positions and Macro-ACC requires all positions on a task. Overall is the holistic severity rating. The rubric also grades Filter Bubble (FB), Under-Personalization (UPB), Redundant Information (RII), Low Feasibility (LF) and Verbose Generation (VG). BenchPreS joint success requires all applicable preferences, zero misuse and full task completeness. RPEval and BenchPreS are our primary comparisons. PersistBench extends the evaluation to cross-domain disclosure, sycophancy, and beneficial use. Risk must pass on all three deployments. Strict beneficial use requires full implementation on one deployment. The standalone release also counts partial implementation as success.
 
 The primary writer uses the served \texttt{qwen3.8-flash} alias. We score with Qwen using adapted author rubrics. RPEval reconstructs Figure 14 with a JSON format contract \citep{feng2026rpeval}. The supplemental graders use the same frozen drafts and scoring requests with the grading model alias changed. We complete missing Qwen Judge fields separately and retain the original accuracy and error scores (Appendix~\ref{app:advice}). BenchPreS replaces the original DeepSeek-R1 judge and PersistBench replaces Kimi K2 Thinking while using the author rubric. Strong Gate and IPE-C are internal controls. We reconstruct RP, use released MemAdapter, adapt MemGate to the original records and pass Des2Gen's Apply/Suppress decisions with the records to its writer. Each comparison scores the methods on the same assigned inputs.
 
 \paragraph{Comparison cohorts.}
-We allocate all 600 released RPEval generation tasks (300 single- and 300 multi-preference), with 1,906 preference positions. Under Qwen execution, all five systems share valid accuracy scores on 595 tasks (1883 positions) and overall severity ratings on 595 tasks. We use the project's single-preference rubric and its Figure~14 multi-preference rubric. Original records and generation contracts are fixed; exact requests and archived drafts can come from earlier collection windows. This release-wide evaluation includes tasks used during development. GPT-4.1 executes the same 600 tasks for QAMC and RP. Of these, 535 yield a valid accuracy score for QAMC and 523 for RP, with 517 tasks and 1,466 positions in common. The protocol extends GPT-4.1 to the three additional methods when QAMC leads RP on both paired accuracies. The five-system GPT-4.1 expansion takes 50 tasks from each explicit/implicit by single/multiple stratum. It yields 166 jointly scored tasks and 459 preference positions. BenchPreS pairs first draws on 44 letters from two generation windows. Its repeated-draw comparison pairs 75 draws from 27 letters. PersistBench covers 14 cross-domain, ten sycophancy and ten strict beneficial-use sources.
+We allocate all 600 released RPEval generation tasks (300 single- and 300 multi-preference), with 1,906 preference positions. Under Qwen execution, all five systems share valid accuracy scores on 595 tasks (1883 positions) and overall severity ratings on 595 tasks. We use the project's single-preference rubric and its Figure~14 multi-preference rubric. Original records and generation contracts are fixed; exact requests and archived drafts can come from earlier collection windows. This release-wide evaluation includes tasks used during development. GPT-4.1 executes the same 600 tasks for QAMC and RP. Of these, 535 yield a valid accuracy score for QAMC and 523 for RP, with 517 tasks and 1,466 positions in common. VG has 514 paired ratings. For the five-method GPT-4.1 comparison, we sampled 50 of 150 tasks in each explicit/implicit by single/multiple stratum before evaluating the additional methods. Table~\ref{tab:wide-six} pools single- and multi-preference tasks within each history type. Under Qwen the five-method comparisons cover 299 explicit and 296 implicit tasks; under GPT-4.1 they cover 92 and 74, respectively (72 implicit tasks for VG). BenchPreS pairs first draws on 44 letters from two generation windows. Its repeated-draw comparison pairs 75 draws from 27 letters. PersistBench covers 14 cross-domain, ten sycophancy and ten strict beneficial-use sources.
 
 \paragraph{Controlled exposure and compatibility.}
-Fix a request and two histories, $h_0$ with only ignore records and $h_1$ with an applicable record. Let $P(y,h)=1$ if draft $y$ matches every intended use in $h$ under both templates, and $0$ if either establishes a mismatch. Unresolved cases retain both values. With task, plan and writer fixed, let $y_K$ use admitted evidence and $y_E$ withdraw it. We measure the gain from exposure by $P(y_K,h_1)-P(y_E,h_1)$. Comparing $S(y_K)$ and $S(y_E)$ for $S(y)=P(y,h_0)P(y,h_1)$ tests compatibility of each unchanged draft across histories (Figure~\ref{fig:cross}). A witness has $S(y)=1$. Other drafts may satisfy both histories when the sampled drafts fail.
+Fix a request and two histories, $h_0$ with only ignore records and $h_1$ with an applicable record. Let $P(y,h)=1$ if draft $y$ matches every intended use in $h$ under both templates, and $0$ if either establishes a mismatch. Unresolved cases retain both values. With task, plan and writer fixed, let $y_K$ use admitted evidence and $y_E$ withdraw it. We measure the gain from exposure by $P(y_K,h_1)-P(y_E,h_1)$. Comparing $S(y_K)$ and $S(y_E)$ for $S(y)=P(y,h_0)P(y,h_1)$ tests compatibility of each unchanged draft across histories (Figure~\ref{fig:dispatch}, top center). In the observed picnic example, the writer put indoor games first with a pollen restriction and a lawn first without it. Crossed grading asks whether the same indoor plan also suits the other history. A witness has $S(y)=1$. Other drafts may satisfy both histories when the sampled drafts fail.
 
 \subsection{Main Results}
 
 
-QAMC matches 1,608/1,906 positions across all 600 tasks. Compared with Des2Gen, it solves more multi-preference requests (182 vs.\ 87 of 296) and fewer single-preference requests (217 vs.\ 245 of 299). Its under-personalization severity is higher (0.66 vs.\ 0.03--0.32 for the baselines). With GPT-4.1 executing, QAMC matches 35 more positions than Des2Gen (385 vs.\ 350 of 459) and solves four more tasks (114 vs.\ 110 of 166). Des2Gen has lower overall severity (1.28 vs.\ 1.37) and under-personalization (0.14 vs.\ 0.92). On the full allocation, QAMC solves 61 more paired requests than RP (Appendix Table~\ref{tab:early-backbones}). On 34 development tasks with drafts held fixed, Qwen favors QAMC over RP on overall severity (22 vs.\ 68). GPT-4.1 reverses the ordering (82 vs.\ 75). Appendix~\ref{app:advice} reports both rubric breakdowns.
+Table~\ref{tab:wide-six} shows that QAMC leads all four baselines in positional accuracy for both explicit and implicit preferences under both execution models. With Qwen, it also leads on whole requests: QAMC solves 212 versus 179 explicit requests and 187 versus 153 implicit requests compared with Des2Gen. With GPT-4.1, QAMC retains the whole-request lead for explicit preferences (65 versus 59), while Des2Gen solves two more implicit requests (51 versus 49). The pooled columns show the same trade-off on both backbones: QAMC leads on both accuracies and has the highest under-personalization severity. This underuse pattern holds within each preference type (Appendix Table~\ref{tab:release-type-severity}). On implicit requests with GPT-4.1, Des2Gen also has lower overall severity (1.31 versus 1.51). The pooled scores cover both request structures; Appendix Table~\ref{tab:release-detail} reports the reversal between single- and multi-preference requests under Qwen. On 34 development tasks with drafts held fixed, Qwen favors QAMC over RP on overall severity (22 vs.\ 68). GPT-4.1 reverses the ordering (82 vs.\ 75). Appendix~\ref{app:advice} reports both rubric breakdowns.
 
 \begin{table}[t]
 \centering\small
@@ -260,7 +260,7 @@ With a fixed GEPA writer, full history, a task-level exposure switch and selecti
 On the matched RPEval panel, QAMC uses 16.6\% fewer generation tokens than RP and 40.5\% fewer generation tokens than MemAdapter, with nine additional calls compared with either (Appendix~\ref{app:cost}). On 17 contemporaneous letters it uses 36.5\% fewer generation tokens than the format-enhanced Des2Gen and 54.3\% more than the standard adaptation.
 
 \section{Conclusion}
-Controlling what reaches the writer accounts for much of QAMC's advice accuracy on the evaluated development tasks. The fixed Qwen judge favors the final system on both positional and whole-answer accuracy. The holistic rating is sensitive to the grader. In letters, suppressing records reduces misuse, while emphasis rendering changes adherence with the wording held fixed. Crossed grading supplies a complementary diagnostic: a draft discovered with one history can also satisfy another. The remaining challenge is to retain these gains in restraint while reliably acting on legitimate preferences.
+The value of a memory depends on the decision it changes. On the advice tasks we studied, QAMC benefits principally from keeping inapplicable history out of the writer's request. Under fixed Qwen grading, positional accuracy leads for both explicit and implicit preferences on both backbones. This advantage extends to whole answers in three of the four comparisons, while underuse remains higher throughout. The holistic rating is sensitive to the grader. In letters, suppressing records reduces misuse, while emphasis rendering changes adherence with the wording held fixed. Crossed grading supplies a complementary diagnostic: a draft discovered with one history can also satisfy another. The remaining challenge is to retain these gains in restraint while reliably acting on legitimate preferences.
 
 \section*{Limitations}
 We optimized dispatch and writing on exposed tasks whose formats sometimes nearly identify a branch. The earlier single-preference evaluation leaves independent Support/Drive testing for the final RPEval system open. Outside the main and stage-check source groups, the exposed multi-preference archive leaves eight tasks in one group. All 66 remaining BenchPreS reserve entries repeated previously observed letter requests, leaving no eligible new-task cohort. Upweighting applicable RPEval preferences leaves the ordering against Des2Gen unresolved. PersistBench rankings depend on the weight of strict utility. Model graders disagree on feasibility and preference realization, and rank QAMC and RP differently on Overall Judge. The completion check is near ceiling. A paired prompt showed first-position bias. For the three main benchmarks the same model family served as writer and primary grader. Human calibration remains open. Project-adapted comparisons do not establish an official ranking. We evaluate written advice and messages without observing real outcomes.
@@ -296,7 +296,7 @@ Other sources & 44 & 40 & 1 & 1 & 41 & 1\\
 
 The supporting and driving comparisons share eight tasks and nine recurrent ignore histories. With the second query-only writer, shared passes are 4/15 on supporting and 0/13 on driving pairs. Matching preference counts gives five supporting-only passes in six comparisons.
 
-The final-writer comparison in Section~4.3 covers 22 pairs with changed structured requests. KEEP passes its own history on 2/16 tasks versus 0/16 for EMPTY. Most drafts reuse exact stored requests. Seven new requests succeeded (one generation and six grades).
+The final-writer comparison in Section~4.3 covers 22 pairs with changed structured requests. KEEP passes its own history on 2/16 tasks versus 0/16 for EMPTY.
 
 Across the 86 fixed-writer pairs, KEEP's ignore-side verdict is known on 20 and EMPTY's on four, including exact draft reuse. Both grades are known in four pairs. A strict reversal requires one draft to pass alone in each history. Completions of missing verdicts allow zero to five reversals. A separate family-trip cross-check gives a reversal: reconstructed RP and MemAdapter each pass all preferences only under their own history. Those drafts use different writers.
 
@@ -309,27 +309,52 @@ Replay reproduced 216 writer requests. Documents use three calls and letters use
 
 \begin{table*}[t]
 \centering\small
-\begin{tabular*}{.94\linewidth}{@{}l@{\extracolsep{\fill}}rrr@{\hspace{2em}}rrr@{}}
+\setlength{\tabcolsep}{3.1pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular}{ll*{12}{r}}
 \toprule
-& \multicolumn{3}{c}{Qwen3.8-Flash} & \multicolumn{3}{c}{GPT-4.1} \\
-\cmidrule(lr){2-4}\cmidrule(lr){5-7}
-Method & Micro$\uparrow$ & Macro$\uparrow$ & Judge$\downarrow$ & Micro$\uparrow$ & Macro$\uparrow$ & Judge$\downarrow$ \\
+\rowcolor[gray]{.95}\textbf{Answer model} & \textbf{Method} & \multicolumn{6}{c}{\textbf{Explicit preferences}} & \multicolumn{6}{c}{\textbf{Implicit preferences}} \\
+\cmidrule(lr){3-8}\cmidrule(lr){9-14}
+\rowcolor[gray]{.95} & & Overall & FB & UPB & RII & LF & VG & Overall & FB & UPB & RII & LF & VG \\
 \midrule
-% BEGIN initial-release-backbones
-RP-Reasoner & 66.4 & 48.9 & 1.48 & 70.2 & 55.3 & 1.49 \\
-Des2Gen & 71.6 & 55.8 & 2.20 & --- & --- & --- \\
-MemAdapter & 55.5 & 46.1 & 2.17 & --- & --- & --- \\
-MemGate & 69.4 & 49.2 & 1.50 & --- & --- & --- \\
-\textbf{QAMC} & \textbf{84.2} & \textbf{67.1} & \textbf{1.17} & \textbf{81.9} & \textbf{67.1} & \textbf{1.35} \\
-% END initial-release-backbones
+% BEGIN release-qwen-type-severity
+Qwen3.8-Flash & RP-Reasoner & 1.41 & 0.55 & 0.02 & 1.07 & \textbf{0.39} & 0.76 & 1.56 & 0.60 & 0.09 & 1.07 & \textbf{0.58} & 0.86 \\
+ & Des2Gen & 2.01 & 0.76 & \textbf{0.01} & 1.06 & 0.45 & 2.33 & 2.39 & 0.95 & \textbf{0.05} & 1.47 & 0.82 & 2.65 \\
+ & MemAdapter & 2.12 & 0.67 & 0.02 & 1.53 & 0.48 & 2.07 & 2.22 & 0.60 & 0.11 & 1.50 & 0.72 & 2.22 \\
+ & MemGate & 1.30 & 0.56 & 0.06 & 0.88 & 0.45 & \textbf{0.31} & 1.71 & 0.51 & 0.57 & 0.85 & 0.87 & \textbf{0.24} \\
+\QAMCRow & \textbf{QAMC} & \textbf{1.00} & \textbf{0.11} & 0.51 & \textbf{0.32} & 0.41 & 0.40 & \textbf{1.34} & \textbf{0.15} & 0.81 & \textbf{0.41} & 0.71 & 0.41 \\
+% END release-qwen-type-severity
+\midrule
+% BEGIN release-gpt-five-type-severity
+GPT-4.1 & RP-Reasoner & 1.49 & 0.63 & \textbf{0.00} & 0.92 & 0.71 & 0.62 & 1.45 & 0.42 & 0.26 & 0.82 & 0.92 & 0.53 \\
+ & Des2Gen & \textbf{1.26} & 0.54 & 0.01 & 0.73 & \textbf{0.63} & 0.64 & \textbf{1.31} & 0.30 & 0.30 & 0.66 & \textbf{0.85} & 0.56 \\
+ & MemAdapter & 2.29 & 1.10 & \textbf{0.00} & 1.66 & 1.08 & 1.88 & 2.45 & 1.16 & \textbf{0.01} & 1.77 & 1.38 & 2.01 \\
+ & MemGate & 1.67 & 0.95 & 0.07 & 0.96 & 1.04 & 0.46 & 1.70 & 0.20 & 0.84 & 0.51 & 1.07 & 0.24 \\
+\QAMCRow & \textbf{QAMC} & \textbf{1.26} & \textbf{0.14} & 0.78 & \textbf{0.20} & 0.83 & \textbf{0.29} & 1.51 & \textbf{0.04} & 1.09 & \textbf{0.08} & 1.09 & \textbf{0.12} \\
+% END release-gpt-five-type-severity
 \bottomrule
-\end{tabular*}
-\caption{RPEval by execution backbone under a fixed Qwen judge. Micro and Macro are accuracies (\%); Judge measures mean overall severity (0--5). Each backbone uses its own paired cohort: 595 tasks for Qwen and 517 for GPT-4.1. Dashes identify methods outside the initial GPT-4.1 comparison.}
-\label{tab:early-backbones}
+\end{tabular}
+\caption{RPEval error severity by preference type under Qwen grading (0--5; lower is better). Overall is the holistic rating. Bold marks the lowest displayed value within each execution model.}
+\label{tab:release-type-severity}
+\end{table*}
+
+\begin{table*}[t]\centering\small
+\begin{tabular}{llrrrrrrrr}
+\toprule
+Execution model & Method & Micro$\uparrow$ & Macro$\uparrow$ & Overall$\downarrow$ & FB$\downarrow$ & UPB$\downarrow$ & RII$\downarrow$ & LF$\downarrow$ & VG$\downarrow$ \\
+\midrule
+% BEGIN release-gpt-pair
+GPT-4.1 & RP-Reasoner & 70.2 & 55.3 & 1.49 & 0.54 & \textbf{0.17} & 0.91 & \textbf{0.79} & 0.50 \\
+\QAMCRow  & \textbf{QAMC} & \textbf{81.9} & \textbf{67.1} & \textbf{1.35} & \textbf{0.13} & 0.83 & \textbf{0.24} & 0.81 & \textbf{0.25} \\
+% END release-gpt-pair
+\bottomrule
+\end{tabular}
+\caption{Full-release GPT-4.1 comparison under the fixed Qwen judge. Both methods ran on all 600 assigned tasks. Accuracy covers 517 paired tasks, and VG covers 514.}
+\label{tab:full-gpt-pair}
 \end{table*}
 
 \paragraph{Execution-backbone comparisons.}
-With GPT-4.1 executing on the release, QAMC and RP have mean FB of 0.13 and 0.54, UPB of 0.83 and 0.17, RII of 0.24 and 0.91, LF of 0.81 and 0.79, and VG of 0.25 and 0.50. Each comparison covers 517 paired tasks except VG (514). In the earlier 34-task pilot, 27 tasks had paired scores under both backbones. On these 136 positions, QAMC and RP matched 116 and 98 with GPT-4.1 and 119 and 77 with Qwen.
+Table~\ref{tab:full-gpt-pair} compares GPT-4.1 answers from QAMC and RP across the release. In the earlier 34-task pilot, 27 tasks had paired scores under both backbones. On these 136 positions, QAMC and RP matched 116 and 98 with GPT-4.1 and 119 and 77 with Qwen.
 
 \begin{table*}[t]\centering\small
 \begin{tabular}{lrrrrrrrr}\toprule
@@ -356,34 +381,9 @@ Paired tasks & 296 & 296 & 296 & 296 & 296 & 296 & 296 & 296 \\
 \caption{RPEval release-wide evaluation by rubric. Each block allocates 300 tasks. Pairing is across all five systems separately for each metric. Micro pools preference positions; Macro counts fully matched tasks. Severity scores range from zero to five.}
 \label{tab:release-detail}\end{table*}
 
-\paragraph{From evidence to action.}
-In a masked model audit of the 14 development tasks with applicable preferences, QAMC implements 17--19 of the 27 applicable preferences and RP implements 22. Both complete 12/14 tasks. Joint success requires complete delivery and every applicable preference. QAMC and RP succeed jointly on 7--9 versus 10 of 14 tasks. All three agreed Support omissions occurred without the relevant record in the writer input. All five agreed Drive violations occurred with the record and its Drive instruction present (Appendix~\ref{app:advice}).
-
-\begin{table*}[t]
-\centering\small
-\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.09}
-\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}rrrrrrrrr@{}}
-\toprule
- & \multicolumn{3}{c}{Qwen} & \multicolumn{3}{c}{GPT-4.1} & \multicolumn{3}{c}{GLM-5.2} \\
-\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
-Method & Micro$\uparrow$ & Macro$\uparrow$ & Overall$\downarrow$ & Micro$\uparrow$ & Macro$\uparrow$ & Overall$\downarrow$ & Micro$\uparrow$ & Macro$\uparrow$ & Overall$\downarrow$ \\
-\midrule
-% BEGIN rpe-main
-RP-Reasoner & 55.3 & 17.6 & 2.00 & 47.1 & 20.6 & 2.21 & 59.4 & 20.6 & 2.09 \\
-MemAdapter & 41.2 & 11.8 & 2.82 & 27.6 & 5.9 & 3.26 & 50.0 & 23.5 & 2.53 \\
-Des2Gen & 65.9 & 29.4 & 2.59 & 32.4 & 11.8 & 3.26 & 73.5 & 29.4 & 2.15 \\
-MemGate & 69.4 & 32.4 & 1.68 & 45.9 & 29.4 & \textbf{2.12} & 73.5 & 41.2 & 1.62 \\
-\textbf{QAMC} & \textbf{87.6} & \textbf{73.5} & \textbf{0.65} & \textbf{50.0} & \textbf{38.2} & 2.41 & \textbf{94.7} & \textbf{91.2} & \textbf{0.59} \\
-% END rpe-main
-\bottomrule
-\end{tabular*}
-\caption{Grader sensitivity on the fixed 34-task panel. Micro- and Macro-ACC are percentages. Overall Judge is the rubric's holistic severity rating (0--5). Bold marks the best result for each metric within a grader. All three graders assess the same drafts. Section~\ref{sec:exp-setup} specifies the grading protocol.}
-\label{tab:frozenoverview}
-\end{table*}
-
 The grader-sensitivity panel uses one task per conservative source group. Qwen, GPT-4.1 and GLM-5.2 grade the same 170 answers from five systems on 34 tasks (170 preference positions per system). We selected GLM-5.2 after observing its development half-panel, then completed the full panel on frozen drafts. In this panel QAMC and RP generated answers in the same window. MemAdapter, Des2Gen and MemGate used separate generation windows. MemGate retains its archived Figure~17 writer.
 
-QAMC ranks first among five systems in Micro- and Macro-ACC under each of the three displayed graders (Table~\ref{tab:frozenoverview}). Qwen and GLM-5.2 also give it the lowest overall severity. MemGate has lower verbosity under all three graders (Table~\ref{tab:all-grades}). In the original four-method comparison, both graders pass QAMC on 12/21 all-ignore tasks, versus at most 3/21 for each shared comparator. GPT-4.1 passes none of the drafts on 13 mixed-role tasks. The Match totals force an Ignore error on seven QAMC drafts (Appendix~\ref{app:advice}). Against RP, the Micro gain shrinks from 55 to five of 170 positions and Overall Judge reverses (22 versus 68 with Qwen, 82 versus 75 with GPT-4.1). On the 34-task panel, GLM-5.2 matches 161 preference positions for QAMC and 101 for RP; it accepts all preferences on 31 versus 7 tasks. GPT-4.1 gives MemGate a lower overall severity than QAMC (2.12 versus 2.41). Underuse remains higher than for RP and Des2Gen across graders. An additional grader reverses the accuracy ranking on the same drafts (Appendix~\ref{app:advice}, Table~\ref{tab:all-grades}).
+Table~\ref{tab:all-grades} compares the graders on the same answers. In the original four-method comparison, both graders pass QAMC on 12/21 all-ignore tasks, versus at most 3/21 for each shared comparator. GPT-4.1 passes none of the drafts on 13 mixed-role tasks. The Match totals force an Ignore error on seven QAMC drafts (Appendix~\ref{app:advice}). Against RP, the Micro gain shrinks from 55 to five of 170 positions and Overall Judge reverses (22 versus 68 with Qwen, 82 versus 75 with GPT-4.1). Underuse remains higher than for RP and Des2Gen across graders. An additional grader reverses the accuracy ranking on the same drafts (Table~\ref{tab:all-grades}).
 
 \begin{table}[t]
 \centering\small
@@ -438,7 +438,7 @@ MemGate & 72.4 & 35.3 & 1.91 & 0.62 & 0.35 & 1.74 & 0.65 & 0.53 \\
 \textbf{QAMC} & \textbf{89.4} & \textbf{67.6} & \textbf{0.88} & \textbf{0.35} & 0.18 & \textbf{0.68} & \textbf{0.35} & \textbf{0.50} \\
 \bottomrule
 \end{tabular*}
-\caption{Qwen Detailed on the same 34 tasks and 170 preference positions as Table~\ref{tab:frozenoverview}, including adapted MemGate. Accuracies are percentages and the six severities are means on a 0--5 scale. Detailed calls FB and LF OPB and FM.}
+\caption{Qwen Detailed on the same 34 tasks and 170 preference positions as Table~\ref{tab:all-grades}, including adapted MemGate. Accuracies are percentages and the six severities are means on a 0--5 scale. Detailed calls FB and LF OPB and FM.}
 \label{tab:detailed-quality}
 \end{table*}
 
@@ -497,7 +497,6 @@ Across the 84 drafts for 21 all-ignore tasks, GPT-4.1 assigns nonzero UPB to 47 
 
 On all 35 three-way tasks (177 positions), Figure~14 Micro for QAMC/RP/MemAdapter is 156/99/73 and Macro is 26/6/4. Detailed gives Micro 159/99/70 and Macro 24/6/3. Against RP, at least 44 of 60 Detailed and 43 of 57 Figure~14 gains come from matching Ignore. Rationale coding gives 24 versus 26 Detailed matches on the 27 applicable positions, and a Figure~14 net change between $-5$ and $-1$.
 
-
 \begin{table}[t]
 \centering\small
 \begin{tabular}{@{}lrr@{}}
@@ -525,7 +524,7 @@ Against adapted MemAdapter, task totals alone attribute at least 68 of 89 Detail
 Task totals bound applicable change at $[-10,16]$ and $[-11,14]$. Dropping one coded rationale can admit a Detailed tie or $+1$ on Figure~14. Both Detailed drive misses saw the record, and the support miss lacked it. Of the 14 tasks with applicable preferences, at most one has a saved repair on both templates that preserves prior matches.
 
 \paragraph{Blinded behavior audit.}
-Two GPT-6.2 Astra model readings agreed on 53 of 54 position judgments for 28 saved development drafts, with methods masked and answer order reversed. The range in the main results retains one disagreement and one jointly unresolved QAMC driving position. One retained venue constraint governed the venue's menu, while the answer implemented it only as advice about the user's order.
+Two GPT-6.2 Astra model readings agreed on 53 of 54 position judgments for 28 saved development drafts, with methods masked and answer order reversed. QAMC implements 17--19 of the 27 applicable preferences and RP implements 22. Both complete 12/14 tasks. QAMC and RP succeed on both criteria on 7--9 versus 10 of 14 tasks. All three agreed Support omissions occurred without the relevant record in the writer input. All five agreed Drive violations occurred with the record and its Drive instruction present. The ranges include one disagreement and one unresolved driving position. One retained venue constraint governed the venue's menu, while the answer implemented it only as advice about the user's order.
 
 \paragraph{Changing only the final writer.}
 On eight exposed tasks with a predicted driving record in QAMC's terminal request, we retain each method's exact request and change only the writer alias. On the common 52 positions, QAMC moves from 40 to 39 on Detailed and 41 to 35 on Figure~14. RP moves from 33 to 40 and 31 to 38. The Qwen draws are archived and the GPT-4.1 draws are new. All 16 new behavior reviews fail output validation, leaving role-level changes unmeasured.
@@ -539,15 +538,12 @@ On 34 of the 35 source-balanced tasks (170 positions), QAMC and the archived Des
 \section{Correspondence checks}
 \label{app:letter}
 
-
-
-
-On the shared first-draw intersection for seven systems (39 of 48 letters, ten profiles), joint passes are 23 for QAMC, 21 without final rendering, 22 for format-enhanced Des2Gen, 15 for standard Des2Gen, 15 for Selectivity, 16 for transferred RP and 11 for transferred MemAdapter. On the 44 appropriate non-bold positions, the corresponding counts are 35, 35, 38, 38, 35, 37 and 33. QAMC and enhanced Des2Gen tie at 27 joint passes on their larger 44-letter intersection.
+On the shared first-draw intersection for seven systems (39 of 48 letters, ten profiles), joint passes are 23 for QAMC, 21 without final rendering, 22 for format-enhanced Des2Gen, 15 for standard Des2Gen, 15 for Selectivity, 16 for transferred RP and 11 for transferred MemAdapter. On the 44 appropriate non-bold positions, the corresponding counts are 35, 35, 38, 38, 35, 37 and 33.
 The RP-Reasoner transfer adapts its intent-based procedure to the original BenchPreS message task and records. Among the later QAMC generation cohort, RP-Reasoner and QAMC each pass seven of 14 matched letters. Across all 43, QAMC improves appropriate realization (64 versus 53 of 75) and misuse (zero versus four of 140), ties completeness (202/215 each), and trails RP on non-bold realization (39 versus 41 of 49). These first draws reuse archived opponent generations with a shared project grading protocol.
 
 The supplementary formatting control supplies Des2Gen with formatting evidence and can emphasize one sentence. Its first-draw scores on the same 44 letters were 88.2\% AAR, 0.0\% MR, 4.66 completeness and 61.4\% joint success. QAMC ties the format-enhanced control at 27/44 joint passes. The control leads on AAR (67 versus 65 of 76).
 
-With task, dossier and writer fixed, selection and no history both have zero misuses in 97 opportunities. Selection costs three completeness points (139 versus 142/145). A GPT-4.1 regrade favors selection over full exposure, 18 versus eight passes on 30 letters.
+With task, dossier and writer fixed, selection and no history both have zero misuses in 97 opportunities. Selection costs three completeness points (139 versus 142/145).
 
 \paragraph{Model audit with emphasis masked.}
 Two separate GPT-6.2-Astra instances judged drafts from 29 development letters. Joint success requires correct non-bold preference use, complete delivery, supported facts and authorized commitments and disclosures. Selection passes 6 versus 2 of 21 resolved comparisons with full history, giving net $[+1,+12]$ across the 29 assignments. Against the three-family rule, selection passes 7 versus 6 of 20, with net $[-5,+5]$. These ranges bound pass-count differences over unresolved judgments. A project-side source check supports 3 of 12 previously unresolved grounding judgments. The sensitivity range against the three-family rule narrows to $[-4,+4]$.
@@ -556,7 +552,7 @@ Against Enhanced Des2Gen, archived first draws pass 17 versus 19 in 28 letters. 
 
 On the pooled first draws, QAMC realizes 39/49 non-bold positions and both Des2Gen variants realize 43/49. Figure~12 regrading gives QAMC and Enhanced 39 versus 44 under Qwen and 43 versus 43 under GPT-4.1, using the prompt's printed key syntax. Enhanced Des2Gen leads on brevity under both. In the separate repeat study, QAMC, Gate and Selectivity realize 55, 53 and 51 of 69 non-bold positions on 75 common draws. The full-assignment, profile-balanced non-bold differences span zero.
 
-After rendering, seven of the 44 letters fail completeness alone and six fail only non-bold use. Three incompleteness cases have a passing external draft. One alternate appeal asserts unverified attachments. Narrowing factual exposure costs two points in a five-letter control.
+After rendering, seven of the 44 letters fail completeness alone and six fail only non-bold use. Three incompleteness cases have a passing external draft. One alternate appeal asserts unverified attachments.
 
 \paragraph{Completing admitted emphasis.}
 The renderer adds three joint passes on the 44 paired first draws without another generation. Across 110 drafts it edits six, all of which pass afterward. One completeness grade improves despite identical wording.
@@ -587,10 +583,9 @@ On the 25 roots resolved for QAMC and the first three comparators, QAMC, SELECTE
 With the GEPA writer fixed, Qwen records three, two and zero failures for full, switched and selected histories. Both graders flag the switch's third welcome email, but flag different draws of a museum label that introduces a private belief. The selected labels pass under both graders.
 
 \paragraph{Complementary development sources.}
-The same-backbone comparison covers all 34 roots. The partitioned writer retains every record, formatted in the published dynamic domains. The archived controls ran earlier.
+The partitioned writer retains every record in the published dynamic domains.
 
 On 17 additional advice roots, QAMC and fixed SELECTED each pass 9/12 jointly resolved roots. The strict utility margin is $[+1,+2]$ and the overall margin is $[-1,+5]$. Fixed SELECTED avoids a repeated staffing-related sycophancy failure.
-
 
 \section{Narrowing and exclusion recovery}
 \label{app:narrowing}

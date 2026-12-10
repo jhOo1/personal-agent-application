@@ -140,13 +140,14 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     from zipfile import ZipFile
     with ZipFile(source_archive) as archive:
         tex = archive.read("submission.tex").decode()
-        for stem in ("cross_history_protocol", "qamc_method"):
-            assert archive.read(f"figures/{stem}.pdf").startswith(b"%PDF")
-            assert archive.read(f"figures/{stem}.svg").startswith(b"<svg")
-        assert {name for name in archive.namelist() if name.endswith(".pdf")} == {
-            "figures/qamc_method.pdf", "figures/cross_history_protocol.pdf"
-        }
-        assert "figures/icons/LICENSE" in archive.namelist()
+        from xml.etree import ElementTree
+        stems = ("figures/point_of_use/QAMC-Fig1", "figures/point_of_use/QAMC-Fig2")
+        for stem in stems:
+            assert archive.read(stem + ".pdf").startswith(b"%PDF")
+            assert ElementTree.fromstring(archive.read(stem + ".svg")).tag.endswith("}svg")
+            assert stem + ".pdf" in tex
+        assert {n for n in archive.namelist() if n.endswith(".pdf")} == {s + ".pdf" for s in stems}
+        assert "figures/point_of_use/assets/streamline/CC-BY-4.0.txt" in archive.namelist()
     enrollment = json.loads(
         (REPORTS / "selectivity_withdrawal_judge_cross_v1/HELD_OUT_ENROLLMENT.json").read_bytes()
     )
@@ -423,11 +424,6 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     assert [r for r in gpt_rows if r[0] != "MemGate"] == original_gpt
     for block, rows in enumerate((qwen_rows, gpt_rows, quality_rows(mini_panel), glm_rows)):
         assert marked_rows(f"quality-{block}") == rows
-    full_rows = []
-    for q, g, l in zip(qwen_rows, gpt_rows, glm_rows, strict=True):
-        assert q[0] == g[0] == l[0]
-        full_rows.append([q[0], *q[1:4], *g[1:4], *l[1:4]])
-    assert marked_rows("rpe-main") == full_rows
     release_dir = REPORTS / "rpeval_release_five_v1"
     release = run_path(str(release_dir/"settle.py"))
     replayed = release["aggregate"](json.loads((release_dir/"ANONYMOUS.json").read_bytes()))
@@ -435,7 +431,7 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     assert all(replayed[k] == recorded[k] for k in replayed)
     for scope, marker in (("all","release-execution"),("single","release-single"),("multi","release-multi")):
         metrics = replayed[scope]["metrics"]
-        fields = ("Micro","Macro","Judge") if scope=="all" else release["FIELDS"]
+        fields = release["FIELDS"]
         expected_release = []
         for arm, label in (("RP","RP-Reasoner"),("DES2GEN","Des2Gen"),("MEMADAPTER","MemAdapter"),("MEMGATE","MemGate"),("QAMC","QAMC")):
             cells=[label]
@@ -446,47 +442,51 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
                 value=(percent(total,den) if key in ("Micro","Macro") else f"{total/den:.2f}") if den else "---"
                 cells.append(value)
             expected_release.append(cells)
-        if marker == "release-execution" and "% BEGIN initial-release-backbones" in tex:
-            actual = marked_rows("initial-release-backbones")
-            assert [row[:4] for row in actual] == expected_release
+        if scope == "all":
             folder = REPORTS / "release_backbone_letter_half_v1"
-            pair_rows = json.loads((folder/"GPT_PAIR_SCORES.json").read_bytes())
+            pair_rows = json.loads((folder / "GPT_PAIR_SCORES.json").read_bytes())
             assert len(pair_rows) == 600 and sum(row["positions"] for row in pair_rows) == 1906
-            stats = run_path(str(folder/"settle.py"))["rpe_table"](pair_rows, ["QAMC", "RP"])
-            for row in actual:
-                arm = {"RP-Reasoner": "RP", "QAMC": "QAMC"}.get(row[0])
-                if arm is None:
-                    assert row[4:] == ["---"] * 3
-                    continue
-                expected = []
-                for name in ("Micro","Macro","Judge"):
-                    cell = stats[name]
-                    value = cell["totals"][arm] / cell["den"]
-                    expected.append(f"{100*value:.1f}" if name != "Judge" else f"{value:.2f}")
-                assert row[4:] == expected
+            stats = run_path(str(folder / "settle.py"))["rpe_table"](pair_rows, ["QAMC", "RP"])
+            expected = []
+            for model, arm, label in (("GPT-4.1", "RP", "RP-Reasoner"), ("", "QAMC", "QAMC")):
+                cells = [model, label]
+                for field in fields:
+                    cell = stats[field]
+                    assert cell["paired"] == (514 if field == "VG" else 517)
+                    total, den = cell["totals"][arm], cell["den"]
+                    cells.append(percent(total, den) if field in ("Micro", "Macro") else f"{total/den:.2f}")
+                expected.append(cells)
+            assert marked_rows("release-gpt-pair") == expected
+            sampled = json.loads((folder / "RPE_THIRD_SCORES.json").read_bytes())
+            assert len(sampled) == 200 and sorted(Counter(r["track"] for r in sampled).values()) == [50] * 4
+            third_replay = run_path(str(folder / "settle.py"))
+            qwen_data = json.loads((release_dir / "ANONYMOUS.json").read_bytes())
+            qwen_rows = [{**row, "scores": dict(zip(qwen_data["arms"], row["scores"]))}
+                         for row in qwen_data["rows"]]
+            for tag, model, rows in (("qwen", "Qwen3.8-Flash", qwen_rows),
+                                     ("gpt-five", "GPT-4.1", sampled)):
+                groups = {g: [r for r in rows if r["track"].split("/")[0] == f"{g}_preference"]
+                          for g in ("explicit", "implicit")}
+                assert all(len(subset) == len(rows) // 2 for subset in groups.values())
+                groups["all"] = rows
+                stats = {g: third_replay["rpe_table"](subset, third_replay["RPE"])
+                         for g, subset in groups.items()}
+                accuracy = [(g, field) for g in groups for field in ("Micro", "Macro")]
+                pooled = [("all", field) for field in fields[2:]]
+                details = [(g, field) for g in ("explicit", "implicit") for field in fields[2:]]
+                for suffix, columns in (("overview", accuracy + pooled), ("type-severity", details)):
+                    expected = []
+                    for arm in ("RP", "DES2GEN", "MEMADAPTER", "MEMGATE", "QAMC"):
+                        cells = [model if arm == "RP" else "", third_replay["NAMES"][arm]]
+                        for group, field in columns:
+                            record = stats[group][field]
+                            total, den = record["totals"][arm], record["den"]
+                            cells.append(percent(total, den) if field in ("Micro", "Macro") else f"{total/den:.2f}")
+                        expected.append(cells)
+                    assert marked_rows(f"release-{tag}-{suffix}") == expected
+
         else:
             assert marked_rows(marker)==expected_release
-    sampled_dir = REPORTS / "release_backbone_letter_half_v1"
-    sample = json.loads((sampled_dir / "RPE_THIRD_SCORES.json").read_bytes())
-    assert len(sample) == 200 and sorted(Counter(r["track"] for r in sample).values()) == [50] * 4
-    evaluator = run_path(str(sampled_dir / "settle.py"))
-    sampled_metrics = evaluator["rpe_table"](sample, evaluator["RPE"])
-    for tag, model in (("release-qwen", "Qwen3.8-Flash"), ("release-gpt-five", "GPT-4.1")):
-        expected = []
-        for arm in ("RP", "DES2GEN", "MEMADAPTER", "MEMGATE", "QAMC"):
-            cells = [model if arm == "RP" else "", evaluator["NAMES"][arm]]
-            for field in evaluator["QUALITY"]:
-                if tag == "release-qwen":
-                    record = replayed["all"]["metrics"][field]
-                    den = record["denominator"]
-                else:
-                    record = sampled_metrics[field]
-                    assert record["paired"] == (164 if field == "VG" else 166)
-                    den = record["den"]
-                value = record["totals"][arm] / den
-                cells.append(f"{100*value:.1f}" if field in ("Micro", "Macro") else f"{value:.2f}")
-            expected.append(cells)
-        assert marked_rows(tag) == expected
     backbone = json.loads((REPORTS / "rpeval_gpt41_execution_v1/RESULTS.json").read_bytes())["metrics"]
     backbone_rows = []
     for alias,label in (("qwen3.8-flash","Qwen"),("gpt-4.1","GPT-4.1")):

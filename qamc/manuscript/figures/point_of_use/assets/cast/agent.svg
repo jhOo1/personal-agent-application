@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 580" width="460" height="580">
+<title>QAMC assistant</title>
+<desc>White hovering robot with a dark navy visor and a cyan smile. Vector adaptation of the supplied robot reference.</desc>
+<defs>
+ <radialGradient id="robotEye">
+   <stop offset="0" stop-color="#12d7f9"/><stop offset=".34" stop-color="#008abb"/>
+   <stop offset=".52" stop-color="#00537e"/><stop offset=".78" stop-color="#04295a"/>
+   <stop offset="1" stop-color="#06163f"/>
+ </radialGradient>
+ <radialGradient id="robotSmile">
+   <stop offset="0" stop-color="#05bdda"/><stop offset=".33" stop-color="#007aa3"/>
+   <stop offset=".67" stop-color="#033563" stop-opacity=".84"/><stop offset="1" stop-color="#032753" stop-opacity="0"/>
+ </radialGradient>
+</defs>
+<g transform="translate(-140 -99)" stroke="#08173e" stroke-linejoin="round" stroke-linecap="round" stroke-width="11">
+ <ellipse cx="369.6" cy="657" rx="104" ry="13.5" fill="#82a1d0" fill-opacity=".56" stroke="none"/>
+ <g id="thruster">
+  <path fill="#06163f" stroke="none" d="M286 539C280 586 336 604 370 604S460 586 453 539Z"/>
+ </g>
+ <g id="left-arm">
+  <path fill="#fff" d="M288 398C265 399 241 434 225 458C206 476 183 509 198 534C213 560 249 549 260 523L290 451Z"/>
+  <path fill="#b7b6d9" stroke="none" d="M251 436L272 416L261 497Q251 550 216 541Q246 535 252 513Q265 454 251 436Z"/>
+  <path fill="none" d="M226 458Q247 475 266 480M230 523Q230 536 242 541"/>
+ </g>
+ <g id="right-arm">
+  <path fill="#fff" d="M452 398C475 399 499 434 515 458C534 476 557 509 542 534C527 560 491 549 480 523L450 451Z"/>
+  <path fill="#b7b6d9" stroke="none" d="M489 436L468 416L479 497Q489 550 524 541Q494 535 488 513Q475 454 489 436Z"/>
+  <path fill="none" d="M514 458Q493 475 474 480M510 523Q510 536 498 541"/>
+ </g>
+ <g id="chassis">
+  <path fill="#fff" d="M290 402C275 407 273 430 269 455L260 512Q257 538 281 547Q370 584 459 547Q482 538 480 512L471 455C467 430 465 407 450 402Z"/>
+  <path fill="#b9b6d9" stroke="none" d="M283 409Q370 426 457 409L459 420Q370 434 281 420Z"/>
+  <path fill="#b9b6d9" stroke="none" d="M276 454L265 513Q263 535 285 544Q371 577 455 544Q476 535 475 513L464 454Q474 521 442 535Q370 564 298 535Q266 521 276 454Z"/>
+  <path fill="none" stroke-width="5.3" d="M275 435Q370 452 465 435M305 440L297 521M435 440L443 521M262 511Q370 552 478 511"/>
+  <path fill="#0083a7" stroke-width="5.1" d="M339 472Q339 465 345 466Q370 467 395 466Q401 465 401 472V500Q401 506 395 506Q370 508 345 506Q339 506 339 501Z"/>
+  <path stroke="none" fill="#51fbfb" d="M344 470Q370 471 396 470V496Q396 501 392 501Q368 502 348 501Q344 501 344 496Z"/>
+ </g>
+ <g id="earpieces">
+  <path fill="#fff" d="M194 214C158 214 156 241 156 270C156 318 161 327 199 334ZM546 214C582 214 584 241 584 270C584 318 579 327 541 334Z"/>
+  <path fill="#b6b4d6" stroke="none" d="M163 283Q171 303 191 302L196 327Q164 326 163 283ZM577 283Q569 303 549 302L544 327Q576 326 577 283Z"/>
+ </g>
+ <g id="shell">
+  <path fill="#fff" d="M370 113C467 113 524 132 545 189C555 215 555 241 555 272C555 344 542 381 492 398C431 419 309 419 248 398C198 381 185 344 185 272C185 241 185 215 195 189C216 132 273 113 370 113Z"/>
+  <path fill="#b3b1d5" stroke="none" d="M191 294Q211 372 265 386C314 401 426 401 475 386Q529 372 549 294C545 353 525 381 490 393C430 413 310 413 250 393C215 381 195 353 191 294Z"/>
+  <path fill="none" stroke-width="5" d="M239 156C202 184 201 220 201 271C201 315 199 352 236 391M501 156C538 184 539 220 539 271C539 315 541 352 504 391M230 145Q245 169 263 187M510 145Q495 169 477 187"/>
+ </g>
+ <g id="visor">
+  <path fill="#06163f" d="M370 177C262 177 219 185 219 274C219 359 250 380 370 380C490 380 521 359 521 274C521 185 478 177 370 177Z"/>
+  <path fill="#7c78ac" stroke="none" d="M227 257C228 193 266 183 370 183C474 183 512 193 513 257C506 201 470 194 370 194C270 194 234 201 227 257Z"/>
+  <g stroke="none">
+   <ellipse cx="290" cy="279" rx="64" ry="76" fill="url(#robotEye)"/>
+   <ellipse cx="450" cy="279" rx="64" ry="76" fill="url(#robotEye)"/>
+   <ellipse cx="370" cy="333" rx="54" ry="43" fill="url(#robotSmile)"/>
+   <ellipse cx="290" cy="279.5" rx="26.5" ry="35.6" fill="#56ffff"/>
+   <ellipse cx="450" cy="279.5" rx="26.5" ry="35.6" fill="#56ffff"/>
+  </g>
+  <path d="M338 318C345 341 395 341 402 318" fill="none" stroke="#59ffff" stroke-width="12"/>
+ </g>
+</g>
+</svg>
