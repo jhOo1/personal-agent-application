@@ -72,6 +72,19 @@ Macro pass means all preference positions in a draft match. The four columns cou
 
 The joint-pass advantage is nine tasks over RP and is concentrated entirely on all-ignore tasks. GPT-4.1 scores none of the 52 applicable-task drafts as a full match. A full-task failure may still contain a correctly implemented preference. This diagnostic supplements the registered scores and uses the same development cohort, without replacing either grader.
 
+## What the mixed-role Macro failures localize
+
+The 13 tasks with an applicable preference contain 57 Ignore and 26 applicable positions. The recorded Figure 14 Micro count is a task total. For a task with n positions, k positions of one role and m total matches, the matches for that role can range from max(0, m − (n − k)) to min(m, k). A mismatch of the specified role is necessary only when that upper bound is below k.
+
+| Project Figure 14 grader | QAMC | Reconstructed RP | Des2Gen | MemAdapter |
+| --- | ---: | ---: | ---: | ---: |
+| Qwen tasks necessarily missing an Ignore match | 4 | 4 | 5 | 7 |
+| Qwen tasks necessarily missing an applicable match | 2 | 1 | 1 | 1 |
+| GPT-4.1 tasks necessarily missing an Ignore match | 7 | 7 | 7 | 8 |
+| GPT-4.1 tasks necessarily missing an applicable match | 0 | 0 | 0 | 0 |
+
+In the GPT-4.1 totals, every method's aggregate applicable match count can range from 2 to 26 of 26. All 52 drafts fail Macro, but their Micro totals alone permit an allocation in which every applicable position matches. This does not rule out applicable-use failures. Both graders give QAMC higher underuse than RP, and the [separate masked action review](../integrated_fresh_rpeval_v1/BEHAVIOR_REVIEW.md) finds real omissions and contradictions under its own behavior criteria. The bounds exclude rationale interpretation and preserve all original grades. They have no new model calls or independent tasks.
+
 ## Missingness and settlement
 
 Qwen Figure 14 originally had 14 absent Judge fields over the four methods. Ten were recovered using the same request and four with the preregistered format clarification. Qwen Detailed had 20 absent fields, 15 recovered on the identical request and five with the clarification. Other Qwen scores are byte-for-byte preserved in the source receipts and unchanged in the reaggregation. Before format clarification, Figure 14 and Detailed have 30 and 29 four-method complete cases. The exact-wire and completed tables both appear in the aggregate. GPT-4.1 returned all eight fields on all 136 initial requests without clarification. Its request differs from the archived Qwen Figure 14 request only in the requested model alias. The gateway returned the requested aliases.

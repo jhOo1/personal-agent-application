@@ -4,6 +4,7 @@ from collections import Counter
 from contextlib import redirect_stdout
 import json
 from pathlib import Path
+import re
 from runpy import run_path
 import sys
 
@@ -13,6 +14,7 @@ READ = TRIAL["READ"]
 FIGURE = TRIAL["FIGURE"]
 ARMS = TRIAL["METHODS"]
 METRICS = TRIAL["METRICS"]
+ROLE_INTERVAL = run_path(str(HERE.parent / "integrated_fresh_rpeval_v1/role_bounds.py"))["interval"]
 
 
 def sign(value):
@@ -50,6 +52,32 @@ def macro_joint(cards, qwen, gpt):
                            "gpt_only": pairs[0, 1], "neither": pairs[0, 0]}
         result[stratum] = {"tasks": len(uids), "counts": counts}
     return result
+
+
+def mixed_role_bounds(cards, qwen, gpt):
+    roles_by_task = {}
+    for uid, card in cards.items():
+        if card["stratum"] == "all_A":
+            continue
+        frame = card["score_frames"]["DetailedJudge"]["messages"][1]["content"]
+        labels, = re.findall(r"严格符合用户intent[:：]\s*([ABC]+)", frame)
+        assert len(labels) == card["positions"] and set(labels) & {"B", "C"}
+        roles_by_task[uid] = labels
+    result = {}
+    for grader, grades in (("Qwen", qwen), ("GPT-4.1", gpt)):
+        result[grader] = {}
+        for name, selected in (("ignore", "A"), ("applicable", "BC")):
+            counts = {uid: sum(label in selected for label in labels) for uid, labels in roles_by_task.items()}
+            arms = {}
+            for arm in ARMS:
+                intervals = {uid: ROLE_INTERVAL(grades[uid][arm]["Micro"], count, len(roles_by_task[uid]))
+                             for uid, count in counts.items()}
+                arms[arm] = {
+                    "matches": [sum(lo for lo, _ in intervals.values()), sum(hi for _, hi in intervals.values())],
+                    "tasks_requiring_a_mismatch": sum(hi < counts[uid] for uid, (_, hi) in intervals.items()),
+                }
+            result[grader][name] = {"positions": sum(counts.values()), "arms": arms}
+    return {"tasks": len(roles_by_task), "by_grader": result}
 
 
 def replay(research):
@@ -90,7 +118,8 @@ def replay(research):
     assert aggregate == READ(HERE / "RESULTS.json")["crossover"]
     return {"source_groups": len(cards), "preference_positions": aggregate["Micro"]["denominator"],
             "new_model_calls": 0, "contrasts": differences(cards, qwen, gpt),
-            "macro_joint": macro_joint(cards, qwen, gpt)}
+            "macro_joint": macro_joint(cards, qwen, gpt),
+            "mixed_role_bounds": mixed_role_bounds(cards, qwen, gpt)}
 
 
 if __name__ == "__main__":

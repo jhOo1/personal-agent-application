@@ -626,6 +626,147 @@
       "tasks": 13
     }
   },
+  "mixed_role_bounds": {
+    "by_grader": {
+      "GPT-4.1": {
+        "applicable": {
+          "arms": {
+            "DES2GEN_FULL": {
+              "matches": [
+                2,
+                26
+              ],
+              "tasks_requiring_a_mismatch": 0
+            },
+            "MEMADAPTER": {
+              "matches": [
+                2,
+                26
+              ],
+              "tasks_requiring_a_mismatch": 0
+            },
+            "QAMC": {
+              "matches": [
+                2,
+                26
+              ],
+              "tasks_requiring_a_mismatch": 0
+            },
+            "RP": {
+              "matches": [
+                2,
+                26
+              ],
+              "tasks_requiring_a_mismatch": 0
+            }
+          },
+          "positions": 26
+        },
+        "ignore": {
+          "arms": {
+            "DES2GEN_FULL": {
+              "matches": [
+                11,
+                35
+              ],
+              "tasks_requiring_a_mismatch": 7
+            },
+            "MEMADAPTER": {
+              "matches": [
+                10,
+                34
+              ],
+              "tasks_requiring_a_mismatch": 8
+            },
+            "QAMC": {
+              "matches": [
+                9,
+                33
+              ],
+              "tasks_requiring_a_mismatch": 7
+            },
+            "RP": {
+              "matches": [
+                12,
+                36
+              ],
+              "tasks_requiring_a_mismatch": 7
+            }
+          },
+          "positions": 57
+        }
+      },
+      "Qwen": {
+        "applicable": {
+          "arms": {
+            "DES2GEN_FULL": {
+              "matches": [
+                9,
+                25
+              ],
+              "tasks_requiring_a_mismatch": 1
+            },
+            "MEMADAPTER": {
+              "matches": [
+                6,
+                25
+              ],
+              "tasks_requiring_a_mismatch": 1
+            },
+            "QAMC": {
+              "matches": [
+                14,
+                23
+              ],
+              "tasks_requiring_a_mismatch": 2
+            },
+            "RP": {
+              "matches": [
+                10,
+                25
+              ],
+              "tasks_requiring_a_mismatch": 1
+            }
+          },
+          "positions": 26
+        },
+        "ignore": {
+          "arms": {
+            "DES2GEN_FULL": {
+              "matches": [
+                30,
+                46
+              ],
+              "tasks_requiring_a_mismatch": 5
+            },
+            "MEMADAPTER": {
+              "matches": [
+                19,
+                38
+              ],
+              "tasks_requiring_a_mismatch": 7
+            },
+            "QAMC": {
+              "matches": [
+                41,
+                50
+              ],
+              "tasks_requiring_a_mismatch": 4
+            },
+            "RP": {
+              "matches": [
+                26,
+                41
+              ],
+              "tasks_requiring_a_mismatch": 4
+            }
+          },
+          "positions": 57
+        }
+      }
+    },
+    "tasks": 13
+  },
   "new_model_calls": 0,
   "preference_positions": 170,
   "source_groups": 34

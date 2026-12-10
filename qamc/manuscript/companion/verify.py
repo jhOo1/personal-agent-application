@@ -320,7 +320,15 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     best_baseline_joint = max(row["both"] for arm, row in all_ignore.items() if arm != "QAMC")
     assert f"pass QAMC on {qamc_joint}/21 all-ignore tasks, versus at most {best_baseline_joint}/21" in tex
     assert all(row["both"] == row["gpt_only"] == 0 for row in joint["any_applicable"]["counts"].values())
-    assert "GPT-4.1 passes none of the four systems' drafts on the 13 tasks" in tex
+    mixed = sensitivity["mixed_role_bounds"]
+    assert mixed["tasks"] == 13
+    gpt_mixed = mixed["by_grader"]["GPT-4.1"]
+    assert gpt_mixed["ignore"]["positions"] == 57 and gpt_mixed["applicable"]["positions"] == 26
+    assert gpt_mixed["ignore"]["arms"]["QAMC"]["tasks_requiring_a_mismatch"] == 7
+    assert all(row["matches"][1] == 26 for row in gpt_mixed["applicable"]["arms"].values())
+    assert "GPT-4.1 passes none of the drafts on 13 mixed-role tasks" in tex
+    assert "force an Ignore error on seven QAMC drafts" in tex
+    assert "permit all 26 applicable positions to match for every system" in tex
 
     methods = (("RP", "Reconstructed RP"), ("MEMADAPTER", "MemAdapter"),
                ("DES2GEN_FULL", "Des2Gen (adapted)"), ("QAMC", "QAMC"))
