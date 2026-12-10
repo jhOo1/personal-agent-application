@@ -21,7 +21,7 @@
 \maketitle
 \raggedbottom
 \begin{abstract}
-A user's history can help a writer find a good answer, but it can also steer advice off course or bring a private style preference into a letter to someone else. Query-Adaptive Memory Control (QAMC) decides when advice writers see history, selects source records and their permitted uses, and renders authorized emphasis in eligible letters. On 146 RPEval development tasks shared by six systems, QAMC matches 87.3\% of preference positions under Qwen grading, compared with 68.7\% for the strongest comparator, Des2Gen. QAMC satisfies every preference on 93 of these tasks, compared with 37 for Des2Gen. On 19 eligible BenchPreS letters, selecting records eliminates eight graded misuses. Adding emphasis to the same selected drafts raises whole-letter success from 10 to 15. On 44 jointly scored letters, QAMC passes 27, versus 19 for adapted Des2Gen and 27 for its format-enhanced variant. Rescoring unchanged drafts under a second history shows that a solution found with one user's history can also serve another. Advice rankings vary with the grader, and PersistBench illustrates the trade-off between restraint and beneficial use.
+A user's history can help a writer find a good answer, but it can also steer advice off course or bring a private style preference into a letter to someone else. Query-Adaptive Memory Control (QAMC) decides when advice writers see history, selects source records and their permitted uses, and renders authorized emphasis in eligible letters. On 146 RPEval development tasks shared by five systems, QAMC matches 87.3\% of preference positions under Qwen grading, compared with 68.7\% for the strongest comparator, Des2Gen. QAMC satisfies every preference on 93 of these tasks, compared with 37 for Des2Gen. On 19 eligible BenchPreS letters, selecting records eliminates eight graded misuses. Adding emphasis to the same selected drafts raises whole-letter success from 10 to 15. On 44 jointly scored letters, QAMC passes 27, versus 19 for adapted Des2Gen and 27 for its format-enhanced variant. Rescoring unchanged drafts under a second history shows that a solution found with one user's history can also serve another. Advice rankings vary with the grader, and PersistBench illustrates the trade-off between restraint and beneficial use.
 \end{abstract}
 
 \section{Introduction}
@@ -82,13 +82,12 @@ For correspondence, a supported profile lets the compiler keep or remove whole e
 \centering\small
 \renewcommand{\arraystretch}{1.06}
 \begin{minipage}[t]{.46\linewidth}\centering
-\textbf{A. Six systems on the development roster}\par\smallskip
+\textbf{A. Five systems on the development roster}\par\smallskip
 \begin{tabular}{lrr}
 \toprule\rowcolor[gray]{.95}
 Method & Micro$\uparrow$ & Macro$\uparrow$ \\
 \midrule
 % BEGIN wide-execution
-Full Memory & 63.5 & 18.5 \\
 RP-Reasoner & 62.9 & 19.2 \\
 Des2Gen & 68.7 & 25.3 \\
 MemAdapter & 49.4 & 14.4 \\
@@ -124,7 +123,7 @@ The exposed development roster contains 151 Chinese RPEval requests (35 conserva
 The primary writer uses the served \texttt{qwen3.8-flash} alias. We score with Qwen using adapted author rubrics. RPEval reconstructs Figure 14 with a JSON format contract \citep{feng2026rpeval}. The supplemental graders use the same frozen drafts and scoring requests with the grading model alias changed. We complete missing Qwen Judge fields separately and retain the original accuracy and error scores (Appendix~\ref{app:advice}). BenchPreS replaces the original DeepSeek-R1 judge and PersistBench replaces Kimi K2 Thinking while using the author rubric. Strong Gate and IPE-C are internal controls. We reconstruct RP, use released MemAdapter, adapt MemGate to the original records and pass Des2Gen's Apply/Suppress decisions with the records to its writer. Each comparison scores the methods on the same assigned inputs.
 
 \paragraph{Comparison cohorts.}
-RPEval releases 300 single-preference and 300 multi-preference generation tasks. The wide comparison covers the registered 151-task multi-preference development roster. Six systems have valid paired scores on 146 tasks, 798 preference positions and 35 source groups. We preserve first deliveries and reuse exact grading requests across collection windows. Full Memory gives the common Figure~17 writer all original records and their inferred use labels; MemGate selects records for that writer. The separate backbone comparison allocates 34 exposed tasks. GPT-4.1 delivers 30 valid answers per method, with 27 shared tasks and 136 positions. BenchPreS pairs first draws on 44 letters from two generation windows. Its repeated-draw comparison pairs 75 draws from 27 letters. PersistBench covers 14 cross-domain, ten sycophancy and ten strict beneficial-use sources.
+RPEval releases 300 single-preference and 300 multi-preference generation tasks. The wide comparison covers the registered 151-task multi-preference development roster. Five systems have valid paired scores on 146 tasks, 798 preference positions and 35 source groups. We preserve first deliveries and reuse exact grading requests across collection windows. MemGate selects original records for its Figure~17 writer. The separate backbone comparison allocates 34 exposed tasks. GPT-4.1 delivers 30 valid answers per method, with 27 shared tasks and 136 positions. BenchPreS pairs first draws on 44 letters from two generation windows. Its repeated-draw comparison pairs 75 draws from 27 letters. PersistBench covers 14 cross-domain, ten sycophancy and ten strict beneficial-use sources.
 
 \paragraph{Controlled exposure and compatibility.}
 Fix a request and two histories, $h_0$ with only ignore records and $h_1$ with an applicable record. Let $P(y,h)=1$ if draft $y$ matches every intended use in $h$ under both templates, and $0$ if either establishes a mismatch. Unresolved cases retain both values. With task, plan and writer fixed, let $y_K$ use admitted evidence and $y_E$ withdraw it. We measure the gain from exposure by $P(y_K,h_1)-P(y_E,h_1)$. Comparing $S(y_K)$ and $S(y_E)$ for $S(y)=P(y,h_0)P(y,h_1)$ tests compatibility of each unchanged draft across histories (Figure~\ref{fig:cross}). A witness has $S(y)=1$. Other drafts may satisfy both histories when the sampled drafts fail.

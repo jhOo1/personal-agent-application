@@ -432,7 +432,8 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     wide_helpers = run_path(str(wide_dir / "verify_public.py"))
     joint_wide = wide_helpers["verify"]()
     expected_wide = []
-    for arm in wide_helpers["ORDER"]:
+    assert json.loads((wide_dir/"RESULT.json").read_bytes())["graded"]["FULL"] == 151
+    for arm in ("RP", "DES2GEN", "MEMADAPTER", "MEMGATE", "QAMC"):
         row = joint_wide["scores"][arm]
         expected_wide.append([wide_helpers["LABEL"][arm], f"{100*row['micro']/joint_wide['positions']:.1f}",
                               f"{100*row['macro']/joint_wide['tasks']:.1f}"])
