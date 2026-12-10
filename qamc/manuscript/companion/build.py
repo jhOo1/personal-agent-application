@@ -56,7 +56,7 @@ FILES = {
     "rpeval_generative_quality_regrade_v1": ("RESULTS.json", "UPB_BY_ROLE.json", "RUBRIC_CONSISTENCY.json",
                                               "PAIRED_GRADER_SENSITIVITY.json"),
     "rpeval_full_grader_completion_v1": ("RESULTS.json", "ANONYMOUS_GRADES.json", "replay.py"),
-    "release_backbone_letter_half_v1": ("GPT_PAIR_SCORES.json", "RPE_THIRD_SCORES.json", "RPE_THIRD_ROSTER.json", "RPE_THIRD_SCOPE.md", "settle.py"),
+    "release_backbone_letter_half_v1": ("RPE_FULL_TRIO_SCORES.json", "full_trio.py", "RPE_FULL_TRIO.md", "RPE_FULL_TRIO_SCOPE.md", "RESULT.json", "ANONYMOUS.json", "BENCHPRES_SCOPE.md", "PROTOCOL.md", "GPT_PAIR_SCORES.json", "RPE_THIRD_SCORES.json", "RPE_THIRD_ROSTER.json", "RPE_THIRD_SCOPE.md", "settle.py"),
     "rpeval_release_five_v1": ("RESULT.json", "ANONYMOUS.json", "settle.py"),
     "rpeval_six_system_wide_v1": ("RESULT.json", "ANONYMOUS.json", "verify_public.py", "MICRO_BOUNDS.json"),
     "rpeval_gpt41_execution_v1": ("RESULTS.json", "COVERAGE.json"),

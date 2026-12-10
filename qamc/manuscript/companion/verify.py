@@ -424,6 +424,38 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     assert [r for r in gpt_rows if r[0] != "MemGate"] == original_gpt
     for block, rows in enumerate((qwen_rows, gpt_rows, quality_rows(mini_panel), glm_rows)):
         assert marked_rows(f"quality-{block}") == rows
+    import subprocess as release_subprocess
+    import sys as release_sys
+    all_dir = REPORTS / "release_backbone_letter_half_v1"
+    release_subprocess.run([release_sys.executable, "-B", str(all_dir / "full_trio.py")], check=True)
+    scoring = run_path(str(all_dir / "settle.py"))
+    rows = json.loads((all_dir / "RPE_FULL_TRIO_SCORES.json").read_bytes())
+    arms = ["RP", "DES2GEN", "QAMC"]
+    groups = [[r for r in rows if r["track"].startswith(t)] for t in ("explicit","implicit")] + [rows]
+    sets = [scoring["rpe_table"](g, arms) for g in groups]
+    trio_rows = []
+    for arm in arms:
+        cells = ["GPT-4.1 (full)" if arm == "RP" else "", scoring["NAMES"][arm]]
+        for sums, cols in zip(sets, [scoring["QUALITY"][:2],scoring["QUALITY"][:2],scoring["QUALITY"]]):
+            for f in cols:
+                n = sums[f]["totals"][arm]
+                den = sums[f]["den"]
+                cells.append(percent(n,den) if f in ("Micro","Macro") else f"{n/den:.2f}")
+        trio_rows.append(cells)
+    assert marked_rows("release-gpt-trio-overview") == trio_rows
+    records = json.loads((all_dir / "ANONYMOUS.json").read_bytes())
+    metrics = scoring["aggregate"](records)
+    result = json.loads((all_dir / "RESULT.json").read_bytes())
+    assert all(result[k] == metrics[k] for k in metrics)
+    for marker in ("first", "three"):
+        letter = result["bench"][marker]
+        n = letter["paired"]
+        half_rows = []
+        for arm in ("DES2GEN", "SELECTIVITY", "QAMC"):
+            t = letter["methods"][arm]["totals"]
+            half_rows.append([scoring["NAMES"][arm], percent(t["AAR"], t["applicable"]), percent(t["nonbold"], t["nonbold_slots"]),
+                              percent(t["MR"], t["inapplicable"]), f"{t['complete']/n:.2f}", percent(t["joint"], n)])
+        assert marked_rows("half-" + marker) == half_rows
     release_dir = REPORTS / "rpeval_release_five_v1"
     release = run_path(str(release_dir/"settle.py"))
     replayed = release["aggregate"](json.loads((release_dir/"ANONYMOUS.json").read_bytes()))
