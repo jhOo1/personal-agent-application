@@ -12,7 +12,7 @@ def render(result):
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,booktabs,array}
 \usepackage[table]{xcolor}
-\usepackage[paperwidth=185mm,paperheight=74mm,margin=6mm]{geometry}
+\usepackage[paperwidth=185mm,paperheight=80mm,margin=6mm]{geometry}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \definecolor{Head}{HTML}{F2F2F2}
@@ -25,7 +25,7 @@ Severity is the mean score per task (0--5). Bold marks the better value within e
 \par\vspace{4pt}
 \renewcommand{\arraystretch}{1.06}
 \setlength{\tabcolsep}{3.2pt}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrrr@{}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{.17\linewidth}>{\raggedright\arraybackslash}p{.14\linewidth}*{8}{>{\raggedleft\arraybackslash}p{\dimexpr(.69\linewidth-20\tabcolsep)/8\relax}}}
 \toprule
 \rowcolor{Head}\textbf{Execution backbone} & \textbf{Method} & \multicolumn{2}{c}{\textbf{Accuracy $\uparrow$}} & \multicolumn{6}{c}{\textbf{Severity $\downarrow$}} \\
 \cmidrule(lr){3-4}\cmidrule(lr){5-10}
@@ -47,10 +47,23 @@ Severity is the mean score per task (0--5). Bold marks the better value within e
                 best = (max if metric in ACC else min)(totals.values())
                 cells.append(r"\textbf{" + text + "}" if totals[arm] == best else text)
             lines.append(" & ".join(cells) + r" \\")
-    lines += [r"\bottomrule\end{tabular*}\par\vspace{4pt}\footnotesize",
-              "Development panel: 34 sources, 170 allocated preference positions. Paired support by metric: " +
-              ", ".join(f"{m} {result['metrics'][m]['denominator']}" for m in METRICS) + ".",
-              "RP-Reasoner is the local reconstruction. The Qwen execution block reuses archived first draws.",
+    metrics = result["metrics"]
+    support = {row["paired_tasks"] for row in metrics.values()}
+    if len(support) == 1:
+        note = (f"All four cells share {metrics['Macro']['paired_tasks']} tasks "
+                f"and {metrics['Micro']['denominator']} preference positions.")
+    else:
+        common = metrics["Micro"]["paired_tasks"]
+        exceptions = ", ".join(f"{m}: {metrics[m]['paired_tasks']} tasks" for m in METRICS
+                               if metrics[m]["paired_tasks"] != common)
+        note = (f"Paired support: {common} tasks and {metrics['Micro']['denominator']} preference positions "
+                f"({exceptions}).")
+    delivered = result["generation"]
+    lines += [r"\bottomrule\end{tabular}\par\vspace{4pt}\footnotesize",
+              "Development allocation: 34 sources, 170 preference positions. " + note,
+              f"GPT-4.1 delivered {delivered['QAMC'].get('OK',0)}/34 valid QAMC answers and "
+              f"{delivered['RP'].get('OK',0)}/34 valid RP answers.",
+              "RP-Reasoner is the local reconstruction. The Qwen block reuses archived first draws.",
               r"\end{document}"]
     return "\n".join(lines) + "\n"
 

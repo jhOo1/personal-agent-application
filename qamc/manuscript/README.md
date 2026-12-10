@@ -194,3 +194,15 @@ The [RPEval stratum figure](figures/rpe_strata.pdf) can be rebuilt with `python3
 The [packet-state policy comparison](../implementation/reports/qamc_contextual_match_v2_20261112/b2_packet_state_policy_v1/READOUT.md) gives the common opponent set, the independent-reader branch, both empty-history writer contracts and denominators for overall error severity.
 
 The appendix “What survives a second draw?” reports the nine-task dietary evidence repeat and the 48-assignment letter comparison. Both use exposed development tasks.
+
+### Experiment figure and table style
+
+Use RAM-Mem's final experiment pages as the visual reference. Its Table 1 groups
+methods by execution backbone, with a two-level header, thin horizontal rules,
+right-aligned numbers, a light gray header (F2F2F2) and a pale blue method row
+(F1F6FD). Bold the best value within each comparable block, including ties.
+State the fixed judge in the caption. Separate higher-is-better accuracy from
+lower-is-better severity, and put paired support and failures in the table note.
+For sensitivity curves, distinguish series with marker shapes as well as color.
+For paired comparisons, use aligned horizontal bars and label the measured
+values directly. Retain the ACL page dimensions for the final layout.

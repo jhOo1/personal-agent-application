@@ -1,0 +1,33 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,array}
+\usepackage[table]{xcolor}
+\usepackage[paperwidth=185mm,paperheight=80mm,margin=6mm]{geometry}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\definecolor{Head}{HTML}{F2F2F2}
+\definecolor{Ours}{HTML}{F1F6FD}
+\begin{document}
+\small
+\textbf{RPEval performance across execution backbones.}
+The judge is fixed to Qwen3.8-Flash. Micro and Macro are accuracies (\%).
+Severity is the mean score per task (0--5). Bold marks the better value within each backbone, including ties.
+\par\vspace{4pt}
+\renewcommand{\arraystretch}{1.06}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{.17\linewidth}>{\raggedright\arraybackslash}p{.14\linewidth}*{8}{>{\raggedleft\arraybackslash}p{\dimexpr(.69\linewidth-20\tabcolsep)/8\relax}}}
+\toprule
+\rowcolor{Head}\textbf{Execution backbone} & \textbf{Method} & \multicolumn{2}{c}{\textbf{Accuracy $\uparrow$}} & \multicolumn{6}{c}{\textbf{Severity $\downarrow$}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-10}
+\rowcolor{Head} & & Micro & Macro & Overall & FB & UPB & RII & LF & VG \\
+\midrule
+Qwen3.8-Flash & RP-Reasoner & 56.6 & 18.5 & 1.96 & 0.96 & \textbf{0.00} & 1.67 & 0.41 & 0.88 \\
+\rowcolor{Ours} & \textbf{QAMC} & \textbf{87.5} & \textbf{74.1} & \textbf{0.67} & \textbf{0.26} & 0.11 & \textbf{0.37} & \textbf{0.15} & \textbf{0.38} \\
+\midrule
+GPT-4.1 & RP-Reasoner & 72.1 & 29.6 & 1.85 & 0.96 & \textbf{0.00} & 1.59 & 0.56 & 0.50 \\
+\rowcolor{Ours} & \textbf{QAMC} & \textbf{85.3} & \textbf{70.4} & \textbf{0.78} & \textbf{0.30} & 0.22 & \textbf{0.33} & \textbf{0.33} & \textbf{0.23} \\
+\bottomrule\end{tabular}\par\vspace{4pt}\footnotesize
+Development allocation: 34 sources, 170 preference positions. Paired support: 27 tasks and 136 preference positions (VG: 26 tasks).
+GPT-4.1 delivered 30/34 valid QAMC answers and 30/34 valid RP answers.
+RP-Reasoner is the local reconstruction. The Qwen block reuses archived first draws.
+\end{document}

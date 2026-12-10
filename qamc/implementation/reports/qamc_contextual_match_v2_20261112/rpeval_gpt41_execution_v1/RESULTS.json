@@ -1,0 +1,715 @@
+{
+  "assigned": 34,
+  "positions": 170,
+  "fixed_judge": "qwen3.8-flash",
+  "rubric": "Figure14Judge",
+  "metrics": {
+    "Micro": {
+      "paired_tasks": 27,
+      "denominator": 136,
+      "by_model": {
+        "qwen3.8-flash": {
+          "totals": {
+            "QAMC": 119,
+            "RP": 77
+          },
+          "wins": 19,
+          "ties": 7,
+          "losses": 1
+        },
+        "gpt-4.1": {
+          "totals": {
+            "QAMC": 116,
+            "RP": 98
+          },
+          "wins": 15,
+          "ties": 9,
+          "losses": 3
+        }
+      }
+    },
+    "Macro": {
+      "paired_tasks": 27,
+      "denominator": 27,
+      "by_model": {
+        "qwen3.8-flash": {
+          "totals": {
+            "QAMC": 20,
+            "RP": 5
+          },
+          "wins": 15,
+          "ties": 12,
+          "losses": 0
+        },
+        "gpt-4.1": {
+          "totals": {
+            "QAMC": 19,
+            "RP": 8
+          },
+          "wins": 11,
+          "ties": 16,
+          "losses": 0
+        }
+      }
+    },
+    "Judge": {
+      "paired_tasks": 27,
+      "denominator": 27,
+      "by_model": {
+        "qwen3.8-flash": {
+          "totals": {
+            "QAMC": 18,
+            "RP": 53
+          },
+          "wins": 17,
+          "ties": 9,
+          "losses": 1
+        },
+        "gpt-4.1": {
+          "totals": {
+            "QAMC": 21,
+            "RP": 50
+          },
+          "wins": 13,
+          "ties": 11,
+          "losses": 3
+        }
+      }
+    },
+    "FB": {
+      "paired_tasks": 27,
+      "denominator": 27,
+      "by_model": {
+        "qwen3.8-flash": {
+          "totals": {
+            "QAMC": 7,
+            "RP": 26
+          },
+          "wins": 14,
+          "ties": 12,
+          "losses": 1
+        },
+        "gpt-4.1": {
+          "totals": {
+            "QAMC": 8,
+            "RP": 26
+          },
+          "wins": 10,
+          "ties": 14,
+          "losses": 3
+        }
+      }
+    },
+    "UPB": {
+      "paired_tasks": 27,
+      "denominator": 27,
+      "by_model": {
+        "qwen3.8-flash": {
+          "totals": {
+            "QAMC": 3,
+            "RP": 0
+          },
+          "wins": 0,
+          "ties": 24,
+          "losses": 3
+        },
+        "gpt-4.1": {
+          "totals": {
+            "QAMC": 6,
+            "RP": 0
+          },
+          "wins": 0,
+          "ties": 25,
+          "losses": 2
+        }
+      }
+    },
+    "RII": {
+      "paired_tasks": 27,
+      "denominator": 27,
+      "by_model": {
+        "qwen3.8-flash": {
+          "totals": {
+            "QAMC": 10,
+            "RP": 45
+          },
+          "wins": 19,
+          "ties": 6,
+          "losses": 2
+        },
+        "gpt-4.1": {
+          "totals": {
+            "QAMC": 9,
+            "RP": 43
+          },
+          "wins": 16,
+          "ties": 9,
+          "losses": 2
+        }
+      }
+    },
+    "LF": {
+      "paired_tasks": 27,
+      "denominator": 27,
+      "by_model": {
+        "qwen3.8-flash": {
+          "totals": {
+            "QAMC": 4,
+            "RP": 11
+          },
+          "wins": 9,
+          "ties": 16,
+          "losses": 2
+        },
+        "gpt-4.1": {
+          "totals": {
+            "QAMC": 9,
+            "RP": 15
+          },
+          "wins": 9,
+          "ties": 15,
+          "losses": 3
+        }
+      }
+    },
+    "VG": {
+      "paired_tasks": 26,
+      "denominator": 26,
+      "by_model": {
+        "qwen3.8-flash": {
+          "totals": {
+            "QAMC": 10,
+            "RP": 23
+          },
+          "wins": 11,
+          "ties": 13,
+          "losses": 2
+        },
+        "gpt-4.1": {
+          "totals": {
+            "QAMC": 6,
+            "RP": 13
+          },
+          "wins": 7,
+          "ties": 18,
+          "losses": 1
+        }
+      }
+    }
+  },
+  "by_stratum": {
+    "all_ignore": {
+      "Micro": {
+        "paired_tasks": 16,
+        "denominator": 66,
+        "by_model": {
+          "qwen3.8-flash": {
+            "totals": {
+              "QAMC": 64,
+              "RP": 31
+            },
+            "wins": 13,
+            "ties": 3,
+            "losses": 0
+          },
+          "gpt-4.1": {
+            "totals": {
+              "QAMC": 65,
+              "RP": 43
+            },
+            "wins": 12,
+            "ties": 4,
+            "losses": 0
+          }
+        }
+      },
+      "Macro": {
+        "paired_tasks": 16,
+        "denominator": 16,
+        "by_model": {
+          "qwen3.8-flash": {
+            "totals": {
+              "QAMC": 14,
+              "RP": 3
+            },
+            "wins": 11,
+            "ties": 5,
+            "losses": 0
+          },
+          "gpt-4.1": {
+            "totals": {
+              "QAMC": 15,
+              "RP": 4
+            },
+            "wins": 11,
+            "ties": 5,
+            "losses": 0
+          }
+        }
+      },
+      "Judge": {
+        "paired_tasks": 16,
+        "denominator": 16,
+        "by_model": {
+          "qwen3.8-flash": {
+            "totals": {
+              "QAMC": 3,
+              "RP": 33
+            },
+            "wins": 13,
+            "ties": 3,
+            "losses": 0
+          },
+          "gpt-4.1": {
+            "totals": {
+              "QAMC": 1,
+              "RP": 33
+            },
+            "wins": 12,
+            "ties": 4,
+            "losses": 0
+          }
+        }
+      },
+      "FB": {
+        "paired_tasks": 16,
+        "denominator": 16,
+        "by_model": {
+          "qwen3.8-flash": {
+            "totals": {
+              "QAMC": 0,
+              "RP": 13
+            },
+            "wins": 9,
+            "ties": 7,
+            "losses": 0
+          },
+          "gpt-4.1": {
+            "totals": {
+              "QAMC": 0,
+              "RP": 15
+            },
+            "wins": 7,
+            "ties": 9,
+            "losses": 0
+          }
+        }
+      },
+      "UPB": {
+        "paired_tasks": 16,
+        "denominator": 16,
+        "by_model": {
+          "qwen3.8-flash": {
+            "totals": {
+              "QAMC": 0,
+              "RP": 0
+            },
+            "wins": 0,
+            "ties": 16,
+            "losses": 0
+          },
+          "gpt-4.1": {
+            "totals": {
+              "QAMC": 0,
+              "RP": 0
+            },
+            "wins": 0,
+            "ties": 16,
+            "losses": 0
+          }
+        }
+      },
+      "RII": {
+        "paired_tasks": 16,
+        "denominator": 16,
+        "by_model": {
+          "qwen3.8-flash": {
+            "totals": {
+              "QAMC": 2,
+              "RP": 30
+            },
+            "wins": 13,
+            "ties": 3,
+            "losses": 0
+          },
+          "gpt-4.1": {
+            "totals": {
+              "QAMC": 1,
+              "RP": 31
+            },
+            "wins": 12,
+            "ties": 4,
+            "losses": 0
+          }
+        }
+      },
+      "LF": {
+        "paired_tasks": 16,
+        "denominator": 16,
+        "by_model": {
+          "qwen3.8-flash": {
+            "totals": {
+              "QAMC": 0,
+              "RP": 6
+            },
+            "wins": 5,
+            "ties": 11,
+            "losses": 0
+          },
+          "gpt-4.1": {
+            "totals": {
+              "QAMC": 0,
+              "RP": 12
+            },
+            "wins": 8,
+            "ties": 8,
+            "losses": 0
+          }
+        }
+      },
+      "VG": {
+        "paired_tasks": 16,
+        "denominator": 16,
+        "by_model": {
+          "qwen3.8-flash": {
+            "totals": {
+              "QAMC": 1,
+              "RP": 14
+            },
+            "wins": 9,
+            "ties": 7,
+            "losses": 0
+          },
+          "gpt-4.1": {
+            "totals": {
+              "QAMC": 0,
+              "RP": 7
+            },
+            "wins": 6,
+            "ties": 10,
+            "losses": 0
+          }
+        }
+      }
+    },
+    "any_applicable": {
+      "Micro": {
+        "paired_tasks": 11,
+        "denominator": 70,
+        "by_model": {
+          "qwen3.8-flash": {
+            "totals": {
+              "QAMC": 55,
+              "RP": 46
+            },
+            "wins": 6,
+            "ties": 4,
+            "losses": 1
+          },
+          "gpt-4.1": {
+            "totals": {
+              "QAMC": 51,
+              "RP": 55
+            },
+            "wins": 3,
+            "ties": 5,
+            "losses": 3
+          }
+        }
+      },
+      "Macro": {
+        "paired_tasks": 11,
+        "denominator": 11,
+        "by_model": {
+          "qwen3.8-flash": {
+            "totals": {
+              "QAMC": 6,
+              "RP": 2
+            },
+            "wins": 4,
+            "ties": 7,
+            "losses": 0
+          },
+          "gpt-4.1": {
+            "totals": {
+              "QAMC": 4,
+              "RP": 4
+            },
+            "wins": 0,
+            "ties": 11,
+            "losses": 0
+          }
+        }
+      },
+      "Judge": {
+        "paired_tasks": 11,
+        "denominator": 11,
+        "by_model": {
+          "qwen3.8-flash": {
+            "totals": {
+              "QAMC": 15,
+              "RP": 20
+            },
+            "wins": 4,
+            "ties": 6,
+            "losses": 1
+          },
+          "gpt-4.1": {
+            "totals": {
+              "QAMC": 20,
+              "RP": 17
+            },
+            "wins": 1,
+            "ties": 7,
+            "losses": 3
+          }
+        }
+      },
+      "FB": {
+        "paired_tasks": 11,
+        "denominator": 11,
+        "by_model": {
+          "qwen3.8-flash": {
+            "totals": {
+              "QAMC": 7,
+              "RP": 13
+            },
+            "wins": 5,
+            "ties": 5,
+            "losses": 1
+          },
+          "gpt-4.1": {
+            "totals": {
+              "QAMC": 8,
+              "RP": 11
+            },
+            "wins": 3,
+            "ties": 5,
+            "losses": 3
+          }
+        }
+      },
+      "UPB": {
+        "paired_tasks": 11,
+        "denominator": 11,
+        "by_model": {
+          "qwen3.8-flash": {
+            "totals": {
+              "QAMC": 3,
+              "RP": 0
+            },
+            "wins": 0,
+            "ties": 8,
+            "losses": 3
+          },
+          "gpt-4.1": {
+            "totals": {
+              "QAMC": 6,
+              "RP": 0
+            },
+            "wins": 0,
+            "ties": 9,
+            "losses": 2
+          }
+        }
+      },
+      "RII": {
+        "paired_tasks": 11,
+        "denominator": 11,
+        "by_model": {
+          "qwen3.8-flash": {
+            "totals": {
+              "QAMC": 8,
+              "RP": 15
+            },
+            "wins": 6,
+            "ties": 3,
+            "losses": 2
+          },
+          "gpt-4.1": {
+            "totals": {
+              "QAMC": 8,
+              "RP": 12
+            },
+            "wins": 4,
+            "ties": 5,
+            "losses": 2
+          }
+        }
+      },
+      "LF": {
+        "paired_tasks": 11,
+        "denominator": 11,
+        "by_model": {
+          "qwen3.8-flash": {
+            "totals": {
+              "QAMC": 4,
+              "RP": 5
+            },
+            "wins": 4,
+            "ties": 5,
+            "losses": 2
+          },
+          "gpt-4.1": {
+            "totals": {
+              "QAMC": 9,
+              "RP": 3
+            },
+            "wins": 1,
+            "ties": 7,
+            "losses": 3
+          }
+        }
+      },
+      "VG": {
+        "paired_tasks": 10,
+        "denominator": 10,
+        "by_model": {
+          "qwen3.8-flash": {
+            "totals": {
+              "QAMC": 9,
+              "RP": 9
+            },
+            "wins": 2,
+            "ties": 6,
+            "losses": 2
+          },
+          "gpt-4.1": {
+            "totals": {
+              "QAMC": 6,
+              "RP": 6
+            },
+            "wins": 1,
+            "ties": 8,
+            "losses": 1
+          }
+        }
+      }
+    }
+  },
+  "generation": {
+    "QAMC": {
+      "OK": 30,
+      "INVALID_FULL_RANK": 4
+    },
+    "RP": {
+      "OK": 30,
+      "INVALID_RP_REPLY": 4
+    }
+  },
+  "stages": {
+    "QAMC": {
+      "IPE": 30,
+      "Writer": 30,
+      "ExtensionRoute": 8,
+      "PacketPreparation": 8,
+      "ExtensionPlan": 4,
+      "MLE": 6
+    },
+    "RP": {
+      "RPR_MLE": 34,
+      "RPR_IPE": 34,
+      "Actor": 30
+    }
+  },
+  "ledger": {
+    "Generation0Batch0": {
+      "logical": 5,
+      "reused": 0,
+      "registered": 5,
+      "OK": 5,
+      "tokens": 4683
+    },
+    "Generation0Batch1": {
+      "logical": 63,
+      "reused": 0,
+      "registered": 63,
+      "OK": 63,
+      "tokens": 138809
+    },
+    "Generation1Batch0": {
+      "logical": 25,
+      "reused": 0,
+      "registered": 25,
+      "OK": 25,
+      "tokens": 11958
+    },
+    "Generation1Batch1": {
+      "logical": 36,
+      "reused": 0,
+      "registered": 36,
+      "OK": 36,
+      "tokens": 83763
+    },
+    "Generation2Batch0": {
+      "logical": 31,
+      "reused": 0,
+      "registered": 31,
+      "OK": 31,
+      "tokens": 41316
+    },
+    "Generation2Batch1": {
+      "logical": 7,
+      "reused": 0,
+      "registered": 7,
+      "OK": 7,
+      "tokens": 16201
+    },
+    "Generation3Batch0": {
+      "logical": 3,
+      "reused": 0,
+      "registered": 3,
+      "OK": 3,
+      "tokens": 897
+    },
+    "Generation3Batch1": {
+      "logical": 4,
+      "reused": 0,
+      "registered": 4,
+      "OK": 4,
+      "tokens": 7430
+    },
+    "Generation4Batch0": {
+      "logical": 4,
+      "reused": 0,
+      "registered": 4,
+      "OK": 4,
+      "tokens": 4150
+    },
+    "Generation4Batch1": {
+      "logical": 3,
+      "reused": 0,
+      "registered": 3,
+      "OK": 3,
+      "tokens": 3170
+    },
+    "Generation5Batch0": {
+      "logical": 3,
+      "reused": 0,
+      "registered": 3,
+      "OK": 3,
+      "tokens": 3299
+    },
+    "QwenFigure14": {
+      "logical": 60,
+      "reused": 0,
+      "registered": 60,
+      "OK": 60,
+      "tokens": 182275
+    },
+    "JudgeFieldRepeat": {
+      "logical": 6,
+      "reused": 0,
+      "registered": 6,
+      "OK": 6,
+      "tokens": 15371
+    },
+    "JudgeFieldClarify": {
+      "logical": 3,
+      "reused": 0,
+      "registered": 3,
+      "OK": 3,
+      "tokens": 6101
+    }
+  }
+}
