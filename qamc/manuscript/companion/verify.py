@@ -299,6 +299,29 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     regrade = json.loads((REPORTS / "rpeval_generative_quality_regrade_v1/RESULTS.json").read_bytes())
     assert (regrade["tasks"], regrade["positions"], regrade["writer_requests"]) == (34, 170, 0)
     quality_columns = ("Micro", "Macro", "Judge", "FB", "UPB", "RII", "LF", "VG")
+    sensitivity = json.loads(
+        (REPORTS / "rpeval_generative_quality_regrade_v1/PAIRED_GRADER_SENSITIVITY.json").read_bytes()
+    )
+    assert sensitivity["source_groups"] == 34 and sensitivity["preference_positions"] == 170
+    assert sensitivity["new_model_calls"] == 0
+    for metrics in sensitivity["contrasts"].values():
+        assert set(metrics) == set(quality_columns)
+        assert all(sum(result["paired_direction"].values()) == 34 for result in metrics.values())
+    rp = sensitivity["contrasts"]["RP"]
+    assert sum(rp["Micro"]["paired_direction"].get(key, 0) for key in ("+-", "-+")) == 6
+    assert all(rp["Micro"][grader]["omit_one_source"][0] > 0 for grader in ("Qwen", "GPT-4.1"))
+    assert rp["Judge"]["Qwen"]["omit_one_source"][0] > 0 > rp["Judge"]["GPT-4.1"]["omit_one_source"][1]
+    joint = sensitivity["macro_joint"]
+    assert (joint["all_ignore"]["tasks"], joint["any_applicable"]["tasks"]) == (21, 13)
+    for cohort in joint.values():
+        assert all(sum(verdicts.values()) == cohort["tasks"] for verdicts in cohort["counts"].values())
+    all_ignore = joint["all_ignore"]["counts"]
+    qamc_joint = all_ignore["QAMC"]["both"]
+    best_baseline_joint = max(row["both"] for arm, row in all_ignore.items() if arm != "QAMC")
+    assert f"pass QAMC on {qamc_joint}/21 all-ignore tasks, versus at most {best_baseline_joint}/21" in tex
+    assert all(row["both"] == row["gpt_only"] == 0 for row in joint["any_applicable"]["counts"].values())
+    assert "GPT-4.1 passes none of the four systems' drafts on the 13 tasks" in tex
+
     methods = (("RP", "Reconstructed RP"), ("MEMADAPTER", "MemAdapter"),
                ("DES2GEN_FULL", "Des2Gen (adapted)"), ("QAMC", "QAMC"))
 
@@ -356,6 +379,9 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     for label, method, fields in (("with Qwen", "QAMC", qwen), ("with GPT-4.1", "QAMC", gpt)):
         judge = fields["Judge"]["totals"]
         assert f'{judge[method]} versus {judge["RP"]}' in tex and label in tex
+    for method, _ in methods:
+        assert sum(c["counts"][method]["both"] + c["counts"][method]["qwen_only"] for c in joint.values()) == qwen["Macro"]["totals"][method]
+        assert sum(c["counts"][method]["both"] + c["counts"][method]["gpt_only"] for c in joint.values()) == gpt["Macro"]["totals"][method]
     slices = json.loads((REPORTS / "rpeval_generative_quality_regrade_v1/UPB_BY_ROLE.json").read_bytes())
     for model, scores in (("qwen", qwen), ("gpt", gpt)):
         for method, _ in methods:

@@ -38,6 +38,40 @@ Each column uses all 34 tasks for each method. Accuracies are percentages. The s
 - **Accuracy and overall severity differ.** Against RP, QAMC's Micro gain drops from +55/170 under Qwen Figure 14 to +5/170 under GPT-4.1. Macro gains remain +19/34 and +6/34 respectively. The QAMC–RP overall severity difference is −46 summed points on Qwen and +7 on GPT-4.1. The QAMC win/loss/tie counts for Judge are 23/1/10 and 8/12/14. GPT-4.1 returns zero LF for all 136 drafts, so its LF scores do not distinguish these systems.
 - **UPB remains a weakness against RP and Des2Gen.** On GPT-4.1 the QAMC and RP totals are 68 and 44, despite 16 and 17 nonzero tasks respectively. Of the 24-point gap, 19 come from the 21 tasks whose author labels say to ignore every preference (50 vs 31). Positive UPB on those tasks cannot establish missed applicable history. On the 13 tasks with an applicable preference, the totals in QAMC/RP/MemAdapter/Des2Gen order are 18/13/15/8 with GPT-4.1 and 3/0/2/0 with Qwen. This slice uses per-task severity and the original author labels. It leaves the raw grader results intact. [Stratum totals](UPB_BY_ROLE.json) · [Offline reconstruction](upb_by_role.py)
 
+## Paired direction across graders
+
+We rejoined the settled Figure 14 receipts at the task level. Each of the 34 tasks comes from a different conservative source group. A positive difference favors QAMC: more matches for the accuracies and lower severity for the six error scores. Ranges show the minimum and maximum summed difference after dropping one source at a time. They describe the fixed development panel and are not confidence intervals.
+
+| QAMC versus reconstructed RP | Qwen full | Qwen drop one | GPT-4.1 full | GPT-4.1 drop one | Both favor QAMC | Opposite directions |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Micro | +55 | +50 to +58 | +5 | +1 to +10 | 8 | 6 |
+| Macro | +19 | +18 to +19 | +6 | +5 to +7 | 6 | 1 |
+| Judge | +46 | +42 to +48 | −7 | −11 to −2 | 6 | 10 |
+| FB | +22 | +19 to +23 | +18 | +14 to +21 | 10 | 1 |
+| UPB | −3 | −3 to −2 | −24 | −28 to −19 | 0 | 0 |
+| RII | +46 | +42 to +47 | +26 | +23 to +28 | 13 | 2 |
+| LF | +9 | +7 to +11 | 0 | 0 to 0 | 0 | 0 |
+| VG | +17 | +14 to +19 | +9 | +7 to +10 | 8 | 1 |
+
+Neither the positive accuracy differences nor the reversal in Overall Judge depends on a single source. The graders still give opposite task-level Micro rankings on six tasks. Both find aggregate underuse worse than RP. The direction counts include ties in the [full aggregate](PAIRED_GRADER_SENSITIVITY.json), which covers all eight metrics and the other two methods. Reconstruct it using [the read-only receipt replay](paired_grader_sensitivity.py) with the same environment as the main audit. This analysis adds zero model calls and retains all scores.
+
+## Same-draft whole-task passes
+
+Macro pass means all preference positions in a draft match. The four columns count mutually exclusive outcomes for each method and stratum. Both assessors used the same Figure 14 adaptation and saw the same frozen draft.
+
+| Author role stratum | Method | Both | Qwen only | GPT-4.1 only | Neither |
+| --- | --- | ---: | ---: | ---: | ---: |
+| All-ignore (21 tasks) | QAMC | **12** | 7 | 1 | 1 |
+| | RP | 3 | 1 | 4 | 13 |
+| | Des2Gen | 2 | 6 | 2 | 11 |
+| | MemAdapter | 1 | 2 | 1 | 17 |
+| Any applicable (13 tasks) | QAMC | 0 | 6 | 0 | 7 |
+| | RP | 0 | 2 | 0 | 11 |
+| | Des2Gen | 0 | 2 | 0 | 11 |
+| | MemAdapter | 0 | 1 | 0 | 12 |
+
+The joint-pass advantage is nine tasks over RP and is concentrated entirely on all-ignore tasks. GPT-4.1 scores none of the 52 applicable-task drafts as a full match. A full-task failure may still contain a correctly implemented preference. This diagnostic supplements the registered scores and uses the same development cohort, without replacing either grader.
+
 ## Missingness and settlement
 
 Qwen Figure 14 originally had 14 absent Judge fields over the four methods. Ten were recovered using the same request and four with the preregistered format clarification. Qwen Detailed had 20 absent fields, 15 recovered on the identical request and five with the clarification. Other Qwen scores are byte-for-byte preserved in the source receipts and unchanged in the reaggregation. Before format clarification, Figure 14 and Detailed have 30 and 29 four-method complete cases. The exact-wire and completed tables both appear in the aggregate. GPT-4.1 returned all eight fields on all 136 initial requests without clarification. Its request differs from the archived Qwen Figure 14 request only in the requested model alias. The gateway returned the requested aliases.

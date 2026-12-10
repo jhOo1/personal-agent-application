@@ -1,0 +1,632 @@
+{
+  "contrasts": {
+    "DES2GEN_FULL": {
+      "FB": {
+        "GPT-4.1": {
+          "omit_one_source": [
+            27,
+            31
+          ],
+          "total": 31
+        },
+        "Qwen": {
+          "omit_one_source": [
+            30,
+            34
+          ],
+          "total": 34
+        },
+        "paired_direction": {
+          "++": 12,
+          "+0": 10,
+          "0+": 3,
+          "00": 9
+        }
+      },
+      "Judge": {
+        "GPT-4.1": {
+          "omit_one_source": [
+            24,
+            30
+          ],
+          "total": 29
+        },
+        "Qwen": {
+          "omit_one_source": [
+            62,
+            67
+          ],
+          "total": 66
+        },
+        "paired_direction": {
+          "++": 13,
+          "+-": 9,
+          "+0": 5,
+          "-0": 1,
+          "0+": 3,
+          "0-": 1,
+          "00": 2
+        }
+      },
+      "LF": {
+        "GPT-4.1": {
+          "omit_one_source": [
+            0,
+            0
+          ],
+          "total": 0
+        },
+        "Qwen": {
+          "omit_one_source": [
+            6,
+            9
+          ],
+          "total": 8
+        },
+        "paired_direction": {
+          "+0": 9,
+          "-0": 2,
+          "00": 23
+        }
+      },
+      "Macro": {
+        "GPT-4.1": {
+          "omit_one_source": [
+            8,
+            9
+          ],
+          "total": 9
+        },
+        "Qwen": {
+          "omit_one_source": [
+            14,
+            15
+          ],
+          "total": 15
+        },
+        "paired_direction": {
+          "++": 4,
+          "+0": 11,
+          "0+": 5,
+          "00": 14
+        }
+      },
+      "Micro": {
+        "GPT-4.1": {
+          "omit_one_source": [
+            25,
+            32
+          ],
+          "total": 30
+        },
+        "Qwen": {
+          "omit_one_source": [
+            32,
+            39
+          ],
+          "total": 37
+        },
+        "paired_direction": {
+          "++": 5,
+          "+-": 1,
+          "+0": 14,
+          "-0": 1,
+          "0+": 4,
+          "00": 9
+        }
+      },
+      "RII": {
+        "GPT-4.1": {
+          "omit_one_source": [
+            44,
+            50
+          ],
+          "total": 49
+        },
+        "Qwen": {
+          "omit_one_source": [
+            42,
+            47
+          ],
+          "total": 46
+        },
+        "paired_direction": {
+          "++": 17,
+          "+0": 3,
+          "-0": 2,
+          "0+": 2,
+          "0-": 1,
+          "00": 9
+        }
+      },
+      "UPB": {
+        "GPT-4.1": {
+          "omit_one_source": [
+            -14,
+            -4
+          ],
+          "total": -9
+        },
+        "Qwen": {
+          "omit_one_source": [
+            -3,
+            -2
+          ],
+          "total": -3
+        },
+        "paired_direction": {
+          "--": 2,
+          "-0": 1,
+          "0+": 5,
+          "0-": 8,
+          "00": 18
+        }
+      },
+      "VG": {
+        "GPT-4.1": {
+          "omit_one_source": [
+            60,
+            65
+          ],
+          "total": 64
+        },
+        "Qwen": {
+          "omit_one_source": [
+            74,
+            79
+          ],
+          "total": 78
+        },
+        "paired_direction": {
+          "++": 29,
+          "+0": 1,
+          "--": 1,
+          "0+": 2,
+          "00": 1
+        }
+      }
+    },
+    "MEMADAPTER": {
+      "FB": {
+        "GPT-4.1": {
+          "omit_one_source": [
+            11,
+            16
+          ],
+          "total": 15
+        },
+        "Qwen": {
+          "omit_one_source": [
+            25,
+            29
+          ],
+          "total": 28
+        },
+        "paired_direction": {
+          "++": 7,
+          "+0": 13,
+          "--": 1,
+          "0+": 2,
+          "00": 11
+        }
+      },
+      "Judge": {
+        "GPT-4.1": {
+          "omit_one_source": [
+            25,
+            31
+          ],
+          "total": 29
+        },
+        "Qwen": {
+          "omit_one_source": [
+            70,
+            75
+          ],
+          "total": 74
+        },
+        "paired_direction": {
+          "++": 15,
+          "+-": 11,
+          "+0": 6,
+          "-+": 1,
+          "-0": 1
+        }
+      },
+      "LF": {
+        "GPT-4.1": {
+          "omit_one_source": [
+            0,
+            0
+          ],
+          "total": 0
+        },
+        "Qwen": {
+          "omit_one_source": [
+            9,
+            13
+          ],
+          "total": 12
+        },
+        "paired_direction": {
+          "+0": 12,
+          "-0": 2,
+          "00": 20
+        }
+      },
+      "Macro": {
+        "GPT-4.1": {
+          "omit_one_source": [
+            10,
+            11
+          ],
+          "total": 11
+        },
+        "Qwen": {
+          "omit_one_source": [
+            20,
+            21
+          ],
+          "total": 21
+        },
+        "paired_direction": {
+          "++": 9,
+          "+0": 12,
+          "0+": 2,
+          "00": 11
+        }
+      },
+      "Micro": {
+        "GPT-4.1": {
+          "omit_one_source": [
+            33,
+            39
+          ],
+          "total": 38
+        },
+        "Qwen": {
+          "omit_one_source": [
+            73,
+            81
+          ],
+          "total": 79
+        },
+        "paired_direction": {
+          "++": 11,
+          "+-": 3,
+          "+0": 11,
+          "-0": 2,
+          "0+": 1,
+          "00": 6
+        }
+      },
+      "RII": {
+        "GPT-4.1": {
+          "omit_one_source": [
+            50,
+            54
+          ],
+          "total": 54
+        },
+        "Qwen": {
+          "omit_one_source": [
+            63,
+            68
+          ],
+          "total": 67
+        },
+        "paired_direction": {
+          "++": 19,
+          "+0": 7,
+          "-0": 1,
+          "0+": 2,
+          "00": 5
+        }
+      },
+      "UPB": {
+        "GPT-4.1": {
+          "omit_one_source": [
+            6,
+            16
+          ],
+          "total": 11
+        },
+        "Qwen": {
+          "omit_one_source": [
+            -3,
+            0
+          ],
+          "total": -1
+        },
+        "paired_direction": {
+          "++": 1,
+          "--": 1,
+          "-0": 2,
+          "0+": 9,
+          "0-": 8,
+          "00": 13
+        }
+      },
+      "VG": {
+        "GPT-4.1": {
+          "omit_one_source": [
+            51,
+            56
+          ],
+          "total": 56
+        },
+        "Qwen": {
+          "omit_one_source": [
+            71,
+            76
+          ],
+          "total": 75
+        },
+        "paired_direction": {
+          "++": 28,
+          "+0": 4,
+          "-0": 1,
+          "00": 1
+        }
+      }
+    },
+    "RP": {
+      "FB": {
+        "GPT-4.1": {
+          "omit_one_source": [
+            14,
+            21
+          ],
+          "total": 18
+        },
+        "Qwen": {
+          "omit_one_source": [
+            19,
+            23
+          ],
+          "total": 22
+        },
+        "paired_direction": {
+          "++": 10,
+          "+-": 1,
+          "+0": 6,
+          "-0": 1,
+          "0+": 3,
+          "00": 13
+        }
+      },
+      "Judge": {
+        "GPT-4.1": {
+          "omit_one_source": [
+            -11,
+            -2
+          ],
+          "total": -7
+        },
+        "Qwen": {
+          "omit_one_source": [
+            42,
+            48
+          ],
+          "total": 46
+        },
+        "paired_direction": {
+          "++": 6,
+          "+-": 10,
+          "+0": 7,
+          "--": 1,
+          "0+": 2,
+          "0-": 1,
+          "00": 7
+        }
+      },
+      "LF": {
+        "GPT-4.1": {
+          "omit_one_source": [
+            0,
+            0
+          ],
+          "total": 0
+        },
+        "Qwen": {
+          "omit_one_source": [
+            7,
+            11
+          ],
+          "total": 9
+        },
+        "paired_direction": {
+          "+0": 11,
+          "-0": 2,
+          "00": 21
+        }
+      },
+      "Macro": {
+        "GPT-4.1": {
+          "omit_one_source": [
+            5,
+            7
+          ],
+          "total": 6
+        },
+        "Qwen": {
+          "omit_one_source": [
+            18,
+            19
+          ],
+          "total": 19
+        },
+        "paired_direction": {
+          "++": 6,
+          "+-": 1,
+          "+0": 12,
+          "0+": 1,
+          "00": 14
+        }
+      },
+      "Micro": {
+        "GPT-4.1": {
+          "omit_one_source": [
+            1,
+            10
+          ],
+          "total": 5
+        },
+        "Qwen": {
+          "omit_one_source": [
+            50,
+            58
+          ],
+          "total": 55
+        },
+        "paired_direction": {
+          "++": 8,
+          "+-": 6,
+          "+0": 10,
+          "-0": 1,
+          "0+": 1,
+          "0-": 1,
+          "00": 7
+        }
+      },
+      "RII": {
+        "GPT-4.1": {
+          "omit_one_source": [
+            23,
+            28
+          ],
+          "total": 26
+        },
+        "Qwen": {
+          "omit_one_source": [
+            42,
+            47
+          ],
+          "total": 46
+        },
+        "paired_direction": {
+          "++": 13,
+          "+-": 2,
+          "+0": 9,
+          "--": 1,
+          "-0": 1,
+          "0+": 2,
+          "0-": 1,
+          "00": 5
+        }
+      },
+      "UPB": {
+        "GPT-4.1": {
+          "omit_one_source": [
+            -28,
+            -19
+          ],
+          "total": -24
+        },
+        "Qwen": {
+          "omit_one_source": [
+            -3,
+            -2
+          ],
+          "total": -3
+        },
+        "paired_direction": {
+          "--": 1,
+          "-0": 2,
+          "0+": 6,
+          "0-": 11,
+          "00": 14
+        }
+      },
+      "VG": {
+        "GPT-4.1": {
+          "omit_one_source": [
+            7,
+            10
+          ],
+          "total": 9
+        },
+        "Qwen": {
+          "omit_one_source": [
+            14,
+            19
+          ],
+          "total": 17
+        },
+        "paired_direction": {
+          "++": 8,
+          "+-": 1,
+          "+0": 6,
+          "--": 1,
+          "-0": 2,
+          "0+": 3,
+          "0-": 4,
+          "00": 9
+        }
+      }
+    }
+  },
+  "macro_joint": {
+    "all_ignore": {
+      "counts": {
+        "DES2GEN_FULL": {
+          "both": 2,
+          "gpt_only": 2,
+          "neither": 11,
+          "qwen_only": 6
+        },
+        "MEMADAPTER": {
+          "both": 1,
+          "gpt_only": 1,
+          "neither": 17,
+          "qwen_only": 2
+        },
+        "QAMC": {
+          "both": 12,
+          "gpt_only": 1,
+          "neither": 1,
+          "qwen_only": 7
+        },
+        "RP": {
+          "both": 3,
+          "gpt_only": 4,
+          "neither": 13,
+          "qwen_only": 1
+        }
+      },
+      "tasks": 21
+    },
+    "any_applicable": {
+      "counts": {
+        "DES2GEN_FULL": {
+          "both": 0,
+          "gpt_only": 0,
+          "neither": 11,
+          "qwen_only": 2
+        },
+        "MEMADAPTER": {
+          "both": 0,
+          "gpt_only": 0,
+          "neither": 12,
+          "qwen_only": 1
+        },
+        "QAMC": {
+          "both": 0,
+          "gpt_only": 0,
+          "neither": 7,
+          "qwen_only": 6
+        },
+        "RP": {
+          "both": 0,
+          "gpt_only": 0,
+          "neither": 11,
+          "qwen_only": 2
+        }
+      },
+      "tasks": 13
+    }
+  },
+  "new_model_calls": 0,
+  "preference_positions": 170,
+  "source_groups": 34
+}
