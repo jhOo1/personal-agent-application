@@ -216,6 +216,11 @@ def execute():
     assert len(selected) == 200 and set(Counter(c["track"] for c in selected).values()) == {50}
     pin(PRIVATE/"rpe_expansion.json", {"uids": [c["uid"] for c in selected],
                                       "roster_sha256": sha((HERE/"RPE_THIRD_ROSTER.json").read_bytes())})
+    sampled_uids = {c["uid"] for c in selected}
+    remaining_rpe = [c for c in rpe if c["uid"] not in sampled_uids]
+    assert len(remaining_rpe) == 400 and sorted(Counter(c["track"] for c in remaining_rpe).values()) == [100] * 4
+    pin(PRIVATE/"full_trio_scope.json", {"uids": [c["uid"] for c in remaining_rpe],
+                                        "protocol": sha((HERE/"RPE_FULL_TRIO_SCOPE.md").read_bytes())})
     if sys.argv[2] == "prepare":
         print("Registered 600 RPEval tasks and 195 BenchPreS letters.", flush=True)
         return
@@ -240,14 +245,19 @@ def execute():
     if expand:
         from qamc.contextual_match.memadapter_bridge import MemAdapterBridge
         release.adapter=MemAdapterBridge(REPO/"literature/qamc_contextual_match_20261111/MemAdapter")
-        # Share the existing queue. Send all three comparators for each sampled task.
-        letter_iter = iter(letters_jobs)
+        run([(c, arm, 0) for c in selected for arm in RPE_OTHER])
+        # Interleave the extension with outstanding letters on the same worker pool.
+        pending_letters = iter(job for job in letters_jobs if not
+                               (PRIVATE/"scores"/(sha([job[0]["uid"], job[1], job[2]])+".json")).is_file())
         mixed = []
-        for c in selected:
-            mixed.extend((c, a, 0) for a in RPE_OTHER)
-            mixed.append(next(letter_iter))
+        for c in remaining_rpe:
+            mixed.append((c, "DES2GEN", 0))
+            for _ in range(3):
+                job = next(pending_letters, None)
+                if job is not None:
+                    mixed.append(job)
         run(mixed)
-        run(list(letter_iter))
+        run(list(pending_letters))
     else:
         run(letters_jobs)
     pin(PRIVATE/"finished.json",{"expand":expand})

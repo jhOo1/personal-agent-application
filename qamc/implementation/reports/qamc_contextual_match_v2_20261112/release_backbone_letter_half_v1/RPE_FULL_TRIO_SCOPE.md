@@ -1,0 +1,7 @@
+# Three GPT-4.1 methods across the published RPEval release
+
+This extension was chosen after observing the stratified 200-task five-method results. Assign standard Des2Gen to the remaining 400 public tasks (100 from each explicit/implicit by single/multiple stratum). Retain the 200 existing terminal answers and scoring records. All remaining tasks are included irrespective of performance. This completion is descriptive and includes earlier development exposures.
+
+QAMC and reconstructed RP-Reasoner already have 600 terminal assignments each. Standard Des2Gen uses its existing selector and writer with GPT-4.1 execution. Qwen3.8-Flash grades the frozen outputs with the same single- and multiple-preference contracts. The existing dispatch journal reuses identical successful model requests when model, request, slot and service match. Terminal generation or scoring failures follow the existing missing-data rules.
+
+Report all eight metrics for the three methods on metric-specific common support, along with each method's valid coverage. Recompute the three-way comparison separately on the original 200 and the complementary 400 to evaluate whether the earlier ordering carries over. The five-method GPT-4.1 panel remains at 200 assignments. MemAdapter and MemGate remain in that panel. All tasks use the same published release shown in the original [registration](PROTOCOL.md); the [200-task roster](RPE_THIRD_ROSTER.json) identifies its complement.
