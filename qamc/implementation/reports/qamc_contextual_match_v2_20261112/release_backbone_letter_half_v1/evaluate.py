@@ -23,7 +23,6 @@ spec.loader.exec_module(release)
 from net import request as dispatch_request
 from full_opponents import bench_assets, bench_request
 from full_grading import grading_jobs, score_field
-from entry import generate_bounded
 from proposals.qamc_des2gen import core as des2gen
 from qamc.common import parse_object
 from qamc.transport_helpers import atomic_json
@@ -32,7 +31,7 @@ read, pin, sha = release.read, release.pin, release.sha
 QWEN, GPT = "qwen3.8-flash", "gpt-4.1"
 RPE_MAIN = ("QAMC", "RP")
 RPE_OTHER = ("DES2GEN", "MEMADAPTER", "MEMGATE")
-LETTER = ("QAMC", "DES2GEN", "GATE", "SELECTIVITY")
+LETTER = ("QAMC", "DES2GEN", "SELECTIVITY")
 MISSING = (ValueError, TypeError, KeyError, AttributeError)
 
 
@@ -117,12 +116,8 @@ def letter_generate(c, arm, slot, journal, profile, prompts):
         decisions = des2gen.parse_decisions(task, selection["answer"])
         writer = des2gen.generator_request(task, prompts, decisions)["request"]
         return ask("LetterWriter", dict(writer, temperature=1.0))["answer"]
-    if arm == "GATE":
-        def gate(stage, wire):
-            return ask(stage, dict(wire, temperature=1.0) if stage == "Actor" else wire)
-        result = generate_bounded(c["task"], c["sources"], gate)
-    else:
-        result = release.generate_qamc(c["task"], c["sources"], ask, profile)
+    assert arm == "QAMC"
+    result = release.generate_qamc(c["task"], c["sources"], ask, profile)
     if result["status"] != "OK":
         raise release.Ended(result["status"])
     return result["answer"]
@@ -181,7 +176,8 @@ def release_unsent_reservations():
     with sqlite3.connect(database) as connection:
         connection.execute("BEGIN IMMEDIATE")
         claims = connection.execute(
-            "SELECT unit_key, request_sha FROM samples WHERE status = 'STARTED_DELIVERY_UNKNOWN'"
+            "SELECT unit_key, request_sha FROM samples WHERE status='STARTED_DELIVERY_UNKNOWN' "
+            "OR (status='FAILED_DELIVERY_UNKNOWN' AND error_type='SamplingTransportError')"
         ).fetchall()
         unsent = []
         for key, digest in claims:
@@ -196,7 +192,7 @@ def release_unsent_reservations():
         if unsent:
             connection.execute("CREATE TABLE IF NOT EXISTS interrupted_before_dispatch AS SELECT * FROM samples WHERE 0")
             connection.executemany("INSERT INTO interrupted_before_dispatch SELECT * FROM samples WHERE unit_key=?", unsent)
-            connection.executemany("DELETE FROM samples WHERE unit_key=? AND status='STARTED_DELIVERY_UNKNOWN'", unsent)
+            connection.executemany("DELETE FROM samples WHERE unit_key=?", unsent)
             print("Recovered before HTTP dispatch:", len(unsent), flush=True)
 
 
@@ -213,6 +209,8 @@ def execute():
     reg = {"rpe":[c["uid"] for c in rpe], "letters":[c["uid"] for c in letters],
            "service":service,"contract":sha((HERE/"PROTOCOL.md").read_bytes())}
     pin(PRIVATE/"registration.json",reg)
+    pin(PRIVATE/"letter_scope.json", {"methods": list(LETTER), "letters": len(letters), "draws": 3,
+                                      "amendment": sha((HERE/"BENCHPRES_SCOPE.md").read_bytes())})
     if sys.argv[2] == "prepare":
         print("Registered 600 RPEval tasks and 195 BenchPreS letters.", flush=True)
         return

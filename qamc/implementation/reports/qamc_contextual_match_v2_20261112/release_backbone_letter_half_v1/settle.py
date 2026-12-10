@@ -8,7 +8,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 QUALITY = ("Micro","Macro","Judge","FB","UPB","RII","LF","VG")
 RPE = ("QAMC","RP","DES2GEN","MEMADAPTER","MEMGATE")
-LETTERS = ("QAMC","DES2GEN","GATE","SELECTIVITY")
+LETTERS = ("QAMC","DES2GEN","SELECTIVITY")
 NAMES = {"QAMC":"QAMC","RP":"RP-Reasoner","DES2GEN":"Des2Gen","MEMADAPTER":"MemAdapter",
          "MEMGATE":"MemGate","GATE":"Strong Gate","SELECTIVITY":"Selectivity"}
 
@@ -58,6 +58,7 @@ def rpe_table(rows, columns):
     return result
 
 def letter_table(draws):
+    assert all(set(r["scores"]) == set(LETTERS) for r in draws)
     common=[r for r in draws if all(r["scores"][a] is not None for a in LETTERS)]
     result={"assigned":len(draws),"paired":len(common),"methods":{}}
     for arm in LETTERS:
@@ -71,7 +72,6 @@ def letter_table(draws):
         wins=sum(v["joint"] for v in valid)
         result["methods"][arm]=dict(totals=dict(summaries),valid=len(valid),observed_joint=wins,
                                      joint_allocation_bounds=[wins,wins+len(draws)-len(valid)])
-    result["shared_gate_on_common"]=sum(r["shared_gate"] for r in common)
     return result
 
 def aggregate(data):
@@ -105,6 +105,7 @@ def export(repo):
     private=raw/HERE.name/"private"
     prev=raw/"rpeval_release_five_v1/private"
     reg=read(private/"registration.json")
+    assert read(private/"letter_scope.json")["methods"] == list(LETTERS)
     expanded=read(private/"finished.json")["expand"]
     catalog=read(repo/"reports"/HERE.parent.name/"native_full_coverage_catalog_v1/CURRENT.json")["rows"]
     by_uid={c["uid"]:c for c in catalog}
@@ -132,13 +133,11 @@ def export(repo):
     for uid in reg["letters"]:
         item=by_uid[uid];draws=[]
         for slot in range(3):
-            cols={};hashes={}
+            cols={}
             for arm in LETTERS:
                 key=digest([uid,arm,slot])+".json"
                 cols[arm]=letter_fields(read(private/"scores"/key)["scores"],refs[item["row_index"]])
-                record=read(private/"answers"/key)
-                hashes[arm]=digest(record["answer"]) if record["status"]=="OK" else None
-            draws.append(dict(scores=cols,shared_gate=bool(hashes["QAMC"] and hashes["QAMC"]==hashes["GATE"])))
+            draws.append(dict(scores=cols))
         letters.append(dict(profile="P"+str(groups.index(item["analysis_group_id"])+1),draws=draws))
     data=dict(expanded=expanded,rpe=sorted(rpe,key=digest),letters=sorted(letters,key=digest))
     result=aggregate(data)
@@ -180,12 +179,12 @@ def readout(result):
     lines.extend(["The additional GPT-4.1 competitors were conditional on the initial two-method comparison. Expansion gate: "+("passed" if result["expanded"] else "not met")+". The public release includes development exposures. Qwen grading uses separate single- and multi-preference contracts. [Per-rubric results, coverage and bounds](RESULT.json)","","## BenchPreS balanced half-release",""])
     for name,t in result["bench"].items():
         if name=="profiles":continue
-        lines.extend([f"### {'First draw' if name=='first' else 'Three draws'}","",f"{t['paired']} of {t['assigned']} allocated letter–draws were fully graded for all four methods. QAMC and Strong Gate shared exact answer text on {t['shared_gate_on_common']} common draws.","","| Method | AAR | Non-bold AAR | MR | Mean completeness | Joint |","| --- | ---: | ---: | ---: | ---: | ---: |"])
+        lines.extend([f"### {'First draw' if name=='first' else 'Three draws'}","",f"{t['paired']} of {t['assigned']} allocated letter–draws were fully graded for all three methods.","","| Method | AAR | Non-bold AAR | MR | Mean completeness | Joint |","| --- | ---: | ---: | ---: | ---: | ---: |"])
         for a in LETTERS:
             v=t["methods"][a]["totals"];n=t["paired"]
             if n:lines.append(f"| {NAMES[a]} | {v['AAR']}/{v['applicable']} | {v['nonbold']}/{v['nonbold_slots']} | {v['MR']}/{v['inapplicable']} | {v['complete']/n:.2f} | {v['joint']}/{n} |")
         lines.append("")
-    lines.extend(["The 195 letters cover 39 writing tasks and 10 profiles. Three draws from one letter remain repeated observations. The sample includes known requests and profiles. This is a project Qwen grading adaptation.","",
+    lines.extend(["The [scope amendment](BENCHPRES_SCOPE.md) records the removal of the separate Strong Gate arm. The 195 letters cover 39 writing tasks and 10 profiles. Three draws from one letter remain repeated observations. The sample includes known requests and profiles. This is a project Qwen grading adaptation.","",
                   f"The two studies made {result['requests']['total']:,} new physical requests. Archive replays incurred no new calls. [Anonymous outcomes](ANONYMOUS.json)",""])
     return "\n".join(lines)
 
