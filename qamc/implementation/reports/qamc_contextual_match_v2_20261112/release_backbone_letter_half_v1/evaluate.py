@@ -172,6 +172,34 @@ def endpoint(c, arm, slot, journal, profiles, prompts, gate):
     pin(scored, result)
 
 
+def release_unsent_reservations():
+    """Under the exclusive runner lock, recover claims interrupted before HTTP dispatch."""
+    transport = PRIVATE / "transport"
+    database = transport / "samples.sqlite"
+    if not database.exists():
+        return
+    with sqlite3.connect(database) as connection:
+        connection.execute("BEGIN IMMEDIATE")
+        claims = connection.execute(
+            "SELECT unit_key, request_sha FROM samples WHERE status = 'STARTED_DELIVERY_UNKNOWN'"
+        ).fetchall()
+        unsent = []
+        for key, digest in claims:
+            directory = transport / "visible" / key
+            # NativeSampler persists record.json before it opens the HTTP request.
+            if (directory / "record.json").exists() or (directory / "response.json").exists():
+                continue
+            wire = directory / "request.json"
+            if wire.exists() and sha(read(wire)) != digest:
+                raise ValueError("Interrupted reservation does not match its frozen request")
+            unsent.append((key,))
+        if unsent:
+            connection.execute("CREATE TABLE IF NOT EXISTS interrupted_before_dispatch AS SELECT * FROM samples WHERE 0")
+            connection.executemany("INSERT INTO interrupted_before_dispatch SELECT * FROM samples WHERE unit_key=?", unsent)
+            connection.executemany("DELETE FROM samples WHERE unit_key=? AND status='STARTED_DELIVERY_UNKNOWN'", unsent)
+            print("Recovered before HTTP dispatch:", len(unsent), flush=True)
+
+
 def execute():
     rpe, letters = release.load_inventory(), sample_letters()
     _, service = release.old.prior.enrollment()
@@ -188,6 +216,7 @@ def execute():
     if sys.argv[2] == "prepare":
         print("Registered 600 RPEval tasks and 195 BenchPreS letters.", flush=True)
         return
+    release_unsent_reservations()
     journal = Journal(service,archive(service))
     def run(jobs):
         def work(args):
