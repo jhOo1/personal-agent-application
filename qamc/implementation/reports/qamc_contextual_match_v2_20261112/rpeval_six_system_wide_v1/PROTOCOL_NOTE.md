@@ -1,0 +1,5 @@
+# Scheduling amendment
+
+The author requested individual retries instead of a global five-minute cooldown after transient stream failures. The original worker was drained behind its STOP before the recovery queue started. Its 153 physical requests contained 151 successful receipts and two terminal transport failures. Original receipts and the partial result are retained; the partial result is not the reported experiment.
+
+The recovery program uses the same allocation, generators, scoring contract and model. It permits 32 root workers under the common launch spacing. Explicit HTTP Retry-After on 429/503 remains effective. Quota and authentication stops persist. For an ended transient transport failure in this study, permit up to two additional attempts for that exact wire, journaled individually. A successful result, model contract failure, length termination or pending physical delivery is not retried. An earlier in-study transient counts toward the three-attempt total. No method or score outcomes determine recovery.
