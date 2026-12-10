@@ -100,7 +100,7 @@ def measure(pool, rows):
                                                        or "known_profile" for u in pool).items()))}
 
 
-def main(*, capture_rpe=None, persist_groups=None):
+def main(*, capture_rpe=None, persist_groups=None, capture_bench=None):
     meta = read(REPORTS / CATALOG)
     require(meta["task_text_or_reference_answers_exported"] is False and
             digest(meta) == "b78c5b07668019efdd6cfcd3efd0928815ab629b73f1df687d34eed2cc81dd9f", "Release catalog changed")
@@ -221,6 +221,13 @@ def main(*, capture_rpe=None, persist_groups=None):
             summary[name][bench]["known_overlap"] = dict(earlier_row_evidence=len(start & earlier),
                     native_or_legacy_journal_match=len(start & journal_rows), phase44=len(start & phase),
                     typical34=len(start & set(panel["uids"])))
+            if capture_bench is not None and name == "known_profile_combinations" and bench == "benchpres":
+                capture_bench.update(
+                    reserved={u: rows[u] for u in sorted(start)},
+                    unassigned=unused,
+                    directly_observed={u: rows[u] for u in sorted(seen) if rows[u]["benchmark"] == "benchpres"},
+                    requests_seen=start & set(history["question_seen"]),
+                )
     return {"catalog_digest": digest(meta), "exposure_index_digest":digest(history),
             "reservation_digest":digest(res), "retained_digest":split["retained_identity_sha256"],
             "journal_inventory":inventory, "matched_release_rows_in_journals":len(journal_rows),

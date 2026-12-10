@@ -147,6 +147,17 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
             "figures/qamc_method.pdf", "figures/cross_history_protocol.pdf"
         }
         assert "figures/icons/LICENSE" in archive.namelist()
+    enrollment = json.loads(
+        (REPORTS / "selectivity_withdrawal_judge_cross_v1/HELD_OUT_ENROLLMENT.json").read_bytes()
+    )
+    screened = enrollment["candidate_rows_screened"]
+    assert enrollment["historical_reserve"] == (
+        enrollment["prior_inventory_exclusions"] + enrollment["additional_declared_assignments"] + screened
+    )
+    assert screened == enrollment["candidate_rows_with_exact_request_in_a_distinct_known_row"]
+    assert screened == enrollment["candidate_rows_with_request_found_in_saved_bodies"]
+    assert enrollment["remaining_after_exact_screen"] == enrollment["eligible_tasks"] == enrollment["new_model_calls"] == 0
+    assert f"All {screened} remaining BenchPreS reserve entries repeated previously observed letter requests" in tex
     diagnostics = run_path(str(ROOT / "submission_diagnostics.py"))
     diagnostics["verify_diagnostics"](tex, REPORTS, REPORTS.parent.parent / "experiments")
     print("Verified the submission's masked advice audit and archived matched letter controls.")

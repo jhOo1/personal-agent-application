@@ -69,7 +69,7 @@ FILES = {
     "correspondence_selector_shortcut_v1": ("correspondence_compiler.py", "RESULTS.json"),
     "single_evidence_writer_cross_v1": ("ANONYMOUS_FAMILIES.json", "AUTHOR_MATCH.json", "RESULTS.json", "verify_family_cross.py"),
     "selectivity_name_only_control_v1": ("RESULTS.json", "ANONYMOUS_SCORES.json", "verify_public.py"),
-    "selectivity_withdrawal_judge_cross_v1": ("RESULTS.json", "confirmation_stats.py"),
+    "selectivity_withdrawal_judge_cross_v1": ("RESULTS.json", "confirmation_stats.py", "HELD_OUT_ENROLLMENT.json"),
     "applicable_pair_crossover_v1": ("READOUT.md", "RESULTS.json", "family_coverage.py",
                                       "FRAME_IDENTITY.json", "frame_identity.py", "GPT41_SCORE_CACHE.json"),
     "crossed_action_second_judge_v1": ("PROTOCOL.md", "READOUT.md", "RESULTS.json", "verify_public.py"),

@@ -1,6 +1,6 @@
 # BenchPreS new-task evaluation on known profiles
 
-**Status.** Proposed preregistration and tested offline analysis. The last published inventory supplies an upper bound. No task roster is certified, no new task was opened, and no call is authorized by this document. This is a performance comparison of the complete frozen system on new combinations of known profiles and letter requests. The earlier [withdrawal protocol](CONFIRMATION.md) tests a different, fixed-writer mechanism.
+**Status.** Authorized enrollment ended with zero eligible tasks. All 66 candidates repeated an exact previously observed writing request. No generation or grading was dispatched. See the [enrollment readout](HELD_OUT_ENROLLMENT.md) for the aggregate, two cross-checks and exposure scope. This is a performance comparison of the complete frozen system on new combinations of known profiles and letter requests. The earlier [withdrawal protocol](CONFIRMATION.md) tests a different, fixed-writer mechanism.
 
 ## Inventory and evaluation order
 
@@ -45,7 +45,7 @@ For 66 correspondence inputs the nominal ceiling is 594 writer positions, 66 uni
 | QAMC beats Selectivity with a failed Gate protection or loses legitimate non-bold use | Report the specific advantage and the accompanying trade-off. |
 | Negative, uncertain, or insufficient eligible cohort | Preserve the result and keep the paper's aggregate evidence at development scope. Do not tune the frozen method or reuse these tasks for a fresh confirmation. |
 
-The [analysis script](confirmation_stats.py) reads already scored anonymous rows and has no access to the gateway. Its development smoke check reuses [31 exposed letters across eight profiles](../benchpres_final_three_draw_v1/ANONYMOUS_DRAWS.json). It reproduces 48, 45 and 21 joint passes on 75 common draws for QAMC, Gate and Selectivity, with 93 allocated slots per arm. The all-assigned, profile-balanced joint bounds are +2.99 to +9.79 points relative to Gate and +32.71 to +48.96 points relative to Selectivity, with exact shared Gate draws coupled. These are prior development scores. The new cohort and its outcomes remain unknown.
+The [analysis script](confirmation_stats.py) reads already scored anonymous rows and has no access to the gateway. Its development smoke check reuses [31 exposed letters across eight profiles](../benchpres_final_three_draw_v1/ANONYMOUS_DRAWS.json). It reproduces 48, 45 and 21 joint passes on 75 common draws for QAMC, Gate and Selectivity, with 93 allocated slots per arm. The all-assigned, profile-balanced joint bounds are +2.99 to +9.79 points relative to Gate and +32.71 to +48.96 points relative to Selectivity, with exact shared Gate draws coupled. These are prior development scores. The enrollment screen yielded no cohort or outcomes.
 
 The [development receipt replay](../benchpres_final_three_draw_v1/READOUT.md#why-shared-failures-do-not-create-a-difference-against-gate) verifies 54 coupled slots individually, including seven slots unresolved for absolute performance. These development receipts provide a test of the evidence requirements. They cannot establish sharing for any future held-out sample.
 

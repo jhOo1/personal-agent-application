@@ -37,6 +37,8 @@ The blinded behavior audit covers all 27 applicable positions within the 14 elig
 
 The correspondence appendix also reports non-bold preference uptake on the existing 75 common repeated draws. QAMC has 55 of 69, Gate 53 and Selectivity 51. All-assigned, profile-balanced missing-outcome bounds cross zero against both comparators. The supplementary evaluator also reconstructs strict all-three success and retains delivery failures. [Repeat-draw evidence](../implementation/reports/qamc_contextual_match_v2_20261112/benchpres_final_three_draw_v1/READOUT.md#non-bold-uptake-and-three-draw-stability)
 
+The authorized BenchPreS reserve produced no eligible new-task cohort. All 66 candidate rows after the row-level inventory repeated previously observed letter requests. No new drafts or grades were requested. The paper retains the development scope and reports the enrollment limit. [Enrollment decision](../implementation/reports/qamc_contextual_match_v2_20261112/selectivity_withdrawal_judge_cross_v1/HELD_OUT_ENROLLMENT.md)
+
 The correspondence appendix separately reports a two-instance model audit of 29 archived letters with emphasis masked. The joint advantage over full history survives worst-case treatment of unresolved judgments. The comparison with the three-family expression rule remains indeterminate, including after the project-side source check. [Model and source audits](../implementation/experiments/benchpres_human_behavior_audit_v1/MODEL_READOUT.md)
 
 ## Evidence behind the manuscript

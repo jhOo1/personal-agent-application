@@ -270,7 +270,7 @@ Among the retained historical reservations, metadata permit at most 88 RPEval si
 
 The authorized RPEval single-preference first assessment has since consumed all 88 of those assignments. The registered group-equal difference remained unresolved. [Frozen independent results and underlying counts](../implementation/reports/qamc_contextual_match_v2_20261112/formal_inventory_metadata_v1/FIRST_READ_RESULTS.md)
 
-The [prospective BenchPreS task-holdout protocol](../implementation/reports/qamc_contextual_match_v2_20261112/selectivity_withdrawal_judge_cross_v1/HELD_OUT_TASK_PROTOCOL.md) freezes the proposed endpoint, scope, missingness and interpretation for a new-task evaluation on known profiles. Its analysis reproduces the existing anonymous repeat-draw totals, including shared QAMC–Gate calls. Neither the historical reserve roster nor execution has been approved for this comparison.
+The [prospective BenchPreS task-holdout protocol](../implementation/reports/qamc_contextual_match_v2_20261112/selectivity_withdrawal_judge_cross_v1/HELD_OUT_TASK_PROTOCOL.md) freezes the proposed endpoint, scope, missingness and interpretation for a new-task evaluation on known profiles. Its analysis reproduces the existing anonymous repeat-draw totals, including shared QAMC–Gate calls. Authorized screening found that all 66 candidate rows repeated previously observed letter requests. The protocol enrolled zero tasks, so no generations or grades were requested. [Enrollment evidence](../implementation/reports/qamc_contextual_match_v2_20261112/selectivity_withdrawal_judge_cross_v1/HELD_OUT_ENROLLMENT.md)
 
 ## Development refinements after the strong query-only comparison
 
