@@ -1,4 +1,5 @@
 """Aggregate a metadata-only independent-inventory review; no model or benchmark reader."""
+import argparse
 import hashlib
 import json
 import sqlite3
@@ -100,7 +101,7 @@ def measure(pool, rows):
                                                        or "known_profile" for u in pool).items()))}
 
 
-def main(*, capture_rpe=None, persist_groups=None, capture_bench=None):
+def main(*, capture_rpe=None, persist_groups=None, capture_bench=None, bench_request_coverage=None):
     meta = read(REPORTS / CATALOG)
     require(meta["task_text_or_reference_answers_exported"] is False and
             digest(meta) == "b78c5b07668019efdd6cfcd3efd0928815ab629b73f1df687d34eed2cc81dd9f", "Release catalog changed")
@@ -221,6 +222,24 @@ def main(*, capture_rpe=None, persist_groups=None, capture_bench=None):
             summary[name][bench]["known_overlap"] = dict(earlier_row_evidence=len(start & earlier),
                     native_or_legacy_journal_match=len(start & journal_rows), phase44=len(start & phase),
                     typical34=len(start & set(panel["uids"])))
+            if bench_request_coverage is not None and name == "entire_public_release" and bench == "benchpres":
+                query_hashes = {rows[u]["query_sha256"] for u in start}
+                directly_seen = {rows[u]["query_sha256"] for u in start & seen}
+                matched_body = {rows[u]["query_sha256"] for u in start & set(history["question_seen"])}
+                known_queries = directly_seen | matched_body
+                bench_request_coverage.update(
+                    release_rows=len(start),
+                    known_profiles=len({rows[u]["analysis_group_id"] for u in start & seen}),
+                    release_profiles=len({rows[u]["analysis_group_id"] for u in start}),
+                    rows_without_detected_direct_row_evidence=len(unused),
+                    distinct_requests=len(query_hashes),
+                    distinct_requests_in_rows_with_direct_evidence=len(directly_seen),
+                    distinct_requests_in_saved_bodies=len(matched_body),
+                    distinct_requests_with_no_exact_prior_match=len(query_hashes - known_queries),
+                    rows_without_detected_direct_row_evidence_or_prior_request=sum(
+                        rows[u]["query_sha256"] not in known_queries for u in unused
+                    ),
+                )
             if capture_bench is not None and name == "known_profile_combinations" and bench == "benchpres":
                 capture_bench.update(
                     reserved={u: rows[u] for u in sorted(start)},
@@ -234,5 +253,27 @@ def main(*, capture_rpe=None, persist_groups=None, capture_bench=None):
             "interrupted_full_run_reserved_overlap":full_counts, "summary":summary, "new_model_calls":0, "dispatched_tasks":0}
 
 
+def main_benchmark_coverage():
+    bench = {}
+    result = main(bench_request_coverage=bench)
+    strict = "also_no_exact_observed_question"
+    pools = result["summary"]
+    return {"benchpres": bench, "rpeval": {
+        "public_remaining": pools["entire_public_release"]["rpeval"][strict],
+        "registered_remaining": pools["reserved_after_development_transfer"]["rpeval"][strict],
+    }, "journals": result["journal_inventory"]["supported_journals"],
+        "new_model_calls": result["new_model_calls"]}
+
+
 if __name__ == "__main__":
-    print(json.dumps(main(), indent=2, sort_keys=True))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--research-checkout", type=Path, help="Read metadata from a restored research checkout")
+    parser.add_argument("--main-benchmark-coverage", action="store_true",
+                        help="Export exact request coverage for BenchPreS and the remaining RPEval inventory")
+    args = parser.parse_args()
+    if args.research_checkout is not None:
+        ROOT = args.research_checkout.resolve()
+        REPORTS = ROOT / "reports" / HERE.parent.name
+        RUNS = ROOT / "runs" / HERE.parent.name
+    export = main_benchmark_coverage if args.main_benchmark_coverage else main
+    print(json.dumps(export(), indent=2, sort_keys=True))

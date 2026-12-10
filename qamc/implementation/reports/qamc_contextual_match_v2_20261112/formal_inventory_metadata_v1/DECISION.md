@@ -29,3 +29,7 @@ Rerunning the same catalog and unchanged source screen against 3,292 journals (p
 ### Authorized BenchPreS enrollment closed
 
 The frozen three-arm protocol required new writing requests on known profiles. The later [content-level enrollment audit](../selectivity_withdrawal_judge_cross_v1/HELD_OUT_ENROLLMENT.md) found exact earlier writing requests for all 66 candidates. The comparison enrolled zero tasks, with zero generation or grading calls. The wider published catalog was outside the authorization.
+
+### Wider release check
+
+A metadata-only replay finds saved-request evidence for all 39 distinct BenchPreS letter requests across the 390-row release. The 99 combinations without direct row evidence add no new request. RPEval still has zero multi-preference rows after the source and exact-query filters. [Main-benchmark coverage](MAIN_BENCHMARK_COVERAGE.md)
