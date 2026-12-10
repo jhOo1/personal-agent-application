@@ -487,26 +487,6 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
 
         else:
             assert marked_rows(marker)==expected_release
-    backbone = json.loads((REPORTS / "rpeval_gpt41_execution_v1/RESULTS.json").read_bytes())["metrics"]
-    backbone_rows = []
-    for alias,label in (("qwen3.8-flash","Qwen"),("gpt-4.1","GPT-4.1")):
-        for arm,method in (("RP","RP-Reasoner"),("QAMC","QAMC")):
-            cells = [f"{100*backbone[f]['by_model'][alias]['totals'][arm]/backbone[f]['denominator']:.1f}"
-                     for f in ("Micro","Macro")]
-            backbone_rows.append([label, method, *cells])
-    if "% BEGIN backbone-execution" in tex:
-        assert marked_rows("backbone-execution") == backbone_rows
-    else:
-        assert "On these 136 positions, QAMC and RP matched 116 and 98 with GPT-4.1 and 119 and 77 with Qwen" in tex
-    half = json.loads((REPORTS / "rpeval_glm52_half_panel_v1/RESULTS.json").read_bytes())["paired_to_previous"]
-    half_rows = []
-    for model in ("Qwen","GPT-4.1","glm-5.2","GPT-4o-mini"):
-        source = half["Qwen" if model=="glm-5.2" else model]
-        assert source["Micro"]["denominator"]==80 and source["Macro"]["denominator"]==16
-        half_rows.append(["GLM-5.2" if model=="glm-5.2" else model] +
-                         [str(source[m]["totals"][model][a]) for m in ("Micro","Macro") for a in ("QAMC","RP")])
-    assert marked_rows("half-sensitivity") == half_rows
-
     details = quality_rows(regrade["outcomes"]["QwenDetailed"]["results"])
     details.insert(-1, memgate_row("DetailedJudge"))
     if numeric_rows(table_rows(r"\label{tab:detailed-quality}")) != details:
@@ -819,8 +799,8 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     broad = audit["archived_contrast"]
     routes = audit["routes"]
     paragraph = tex.split(r"\section{Narrowing and exclusion recovery}", 1)[1]
-    assert f'{routes["narrow_requests"]} of those {sum(routes.values())}' in paragraph
-    assert f'{audit["verified_assignments"]} development assignments' in paragraph
+    assert f'Of {sum(routes.values())} audited tasks' in paragraph
+    assert f'Replay reproduced {audit["verified_assignments"]} writer requests' in tex
     assert f'from {broad["detailed_broad"]} to {broad["detailed_narrow"]}' in paragraph
     assert f'from {broad["figure14_broad"]} to {broad["figure14_narrow"]}' in paragraph
     expected_refinement = []
