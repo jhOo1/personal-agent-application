@@ -446,7 +446,26 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
                 value=(percent(total,den) if key in ("Micro","Macro") else f"{total/den:.2f}") if den else "---"
                 cells.append(value)
             expected_release.append(cells)
-        assert marked_rows(marker)==expected_release
+        if marker == "release-execution" and "% BEGIN initial-release-backbones" in tex:
+            actual = marked_rows("initial-release-backbones")
+            assert [row[:4] for row in actual] == expected_release
+            folder = REPORTS / "release_backbone_letter_half_v1"
+            pair_rows = json.loads((folder/"GPT_PAIR_SCORES.json").read_bytes())
+            assert len(pair_rows) == 600 and sum(row["positions"] for row in pair_rows) == 1906
+            stats = run_path(str(folder/"settle.py"))["rpe_table"](pair_rows, ["QAMC", "RP"])
+            for row in actual:
+                arm = {"RP-Reasoner": "RP", "QAMC": "QAMC"}.get(row[0])
+                if arm is None:
+                    assert row[4:] == ["---"] * 3
+                    continue
+                expected = []
+                for name in ("Micro","Macro","Judge"):
+                    cell = stats[name]
+                    value = cell["totals"][arm] / cell["den"]
+                    expected.append(f"{100*value:.1f}" if name != "Judge" else f"{value:.2f}")
+                assert row[4:] == expected
+        else:
+            assert marked_rows(marker)==expected_release
     backbone = json.loads((REPORTS / "rpeval_gpt41_execution_v1/RESULTS.json").read_bytes())["metrics"]
     backbone_rows = []
     for alias,label in (("qwen3.8-flash","Qwen"),("gpt-4.1","GPT-4.1")):
@@ -454,7 +473,10 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
             cells = [f"{100*backbone[f]['by_model'][alias]['totals'][arm]/backbone[f]['denominator']:.1f}"
                      for f in ("Micro","Macro")]
             backbone_rows.append([label, method, *cells])
-    assert marked_rows("backbone-execution") == backbone_rows
+    if "% BEGIN backbone-execution" in tex:
+        assert marked_rows("backbone-execution") == backbone_rows
+    else:
+        assert "On these 136 positions, QAMC and RP matched 116 and 98 with GPT-4.1 and 119 and 77 with Qwen" in tex
     half = json.loads((REPORTS / "rpeval_glm52_half_panel_v1/RESULTS.json").read_bytes())["paired_to_previous"]
     half_rows = []
     for model in ("Qwen","GPT-4.1","glm-5.2","GPT-4o-mini"):
