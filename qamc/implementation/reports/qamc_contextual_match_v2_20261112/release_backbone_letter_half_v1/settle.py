@@ -146,11 +146,14 @@ def export(repo):
     pair=result["rpe"]["all"]["gpt_pair"]
     assert recorded["expand"]==expanded
     assert all(recorded["differences"].get(f,0)==pair[f]["totals"]["GPT/QAMC"]-pair[f]["totals"]["GPT/RP"] for f in ("Micro","Macro"))
-    rs=[read(f) for f in (private/"transport/visible").glob("*/record.json")]
-    assert all(r["status"]!="PENDING_DELIVERY_UNKNOWN" for r in rs)
+    records = {f.parent.name: read(f) for f in (private/"transport/visible").glob("*/record.json")}
+    interrupted = {key: r["request_sha256"] for key, r in records.items() if r["status"] == "PENDING_DELIVERY_UNKNOWN"}
+    journal = private / "interruptions.json"
+    assert interrupted == (read(journal) if journal.exists() else {})
+    rs = list(records.values())
     cost=Counter();tokens=Counter()
     for r in rs:
-        label=(r["returned_models"] or ["unreported"])[0]
+        label=(r.get("returned_models") or ["unreported"])[0]
         cost[label,r["status"]]+=1
         tokens[label]+=(r.get("usage") or {}).get("total_tokens") or 0
     result["requests"]=dict(total=len(rs),by_outcome={b+"/"+s:n for (b,s),n in cost.items()},reported_tokens=dict(tokens))
