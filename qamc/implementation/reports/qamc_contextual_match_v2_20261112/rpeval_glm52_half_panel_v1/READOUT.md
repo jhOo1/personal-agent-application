@@ -29,3 +29,7 @@ Micro counts matched preference positions and Macro counts fully matched tasks. 
 | MiniMax-M2.5 | 44 | 39 / 31 | 36 / 30 |
 
 [Aggregate](RESULTS.json) · [Replay entry point](trial.py) · [Original half-panel](../rpeval_sol_half_panel_v1/READOUT.md)
+
+## Graders selected for subsequent reporting
+
+After reviewing this development-panel comparison, the authors selected Qwen (the existing primary grader), GPT-4.1 and GLM-5.2 for the RPEval Figure 14 presentation. Report each grader separately. Direct three-grader comparisons currently cover 16 common tasks and 80 positions. The original 34-task Qwen and GPT-4.1 results have their own denominators. This selection was made after observing the scores. The full sensitivity record includes the GPT-4o-mini reversal and the less complete MiniMax comparison above.
