@@ -82,14 +82,21 @@ def aggregate(data):
     first=rpe_table(rpe,main)
     expand=all(first[f]["totals"][main[0]]>first[f]["totals"][main[1]] for f in ("Micro","Macro"))
     assert data["expanded"]==expand
+    extra = {"GPT/"+a for a in RPE[2:]}
+    sampled = [r for r in rpe if extra.intersection(r["scores"])]
+    if expand:
+        assert all(extra <= r["scores"].keys() for r in sampled)
+        assert len(sampled) == 200 and sorted(Counter(r["track"] for r in sampled).values()) == [50]*4
     common=["Qwen/QAMC","Qwen/RP",*main]
     out=dict(expanded=expand,rpe={})
     for split,subset in (("all",rpe),("single",[r for r in rpe if r["track"].endswith("/single")]),
                         ("multi",[r for r in rpe if r["track"].endswith("/multi")])):
         block={"gpt_pair":rpe_table(subset,main),"four_way":rpe_table(subset,common)}
         if expand:
-            block["gpt_five"]=rpe_table(subset,["GPT/"+a for a in RPE])
-            block["ten_way"]=rpe_table(subset,[b+"/"+a for a in RPE for b in ("GPT","Qwen")])
+            assigned = [r for r in subset if extra <= r["scores"].keys()]
+            block["expansion_assigned"] = len(assigned)
+            block["gpt_five"]=rpe_table(assigned,["GPT/"+a for a in RPE])
+            block["ten_way"]=rpe_table(assigned,[b+"/"+a for a in RPE for b in ("GPT","Qwen")])
         out["rpe"][split]=block
     assert len(letters)==195 and all(len(r["draws"])==3 for r in letters)
     counts = Counter(r["profile"] for r in letters)
@@ -111,13 +118,16 @@ def export(repo):
     by_uid={c["uid"]:c for c in catalog}
     assert len(set(reg["rpe"])) == 600 and len(set(reg["letters"])) == 195
     assert sorted(Counter(by_uid[u]["query_sha256"] for u in reg["letters"]).values()) == [5] * 39
+    roster = read(HERE/"RPE_THIRD_ROSTER.json")
+    selected = {uid for uid in reg["rpe"] if by_uid[uid]["row_index"] in roster[by_uid[uid]["track"]]}
+    assert selected == set(read(private/"rpe_expansion.json")["uids"])
     rpe=[]
     for uid in reg["rpe"]:
         item=by_uid[uid]
         cols={}
         for arm in RPE:
             cols["Qwen/"+arm]=read(prev/"scores"/(digest([uid,arm])+".json"))["scores"]
-            if expanded or arm in RPE[:2]:
+            if arm in RPE[:2] or (expanded and uid in selected):
                 cols["GPT/"+arm]=read(private/"scores"/(digest([uid,arm,0])+".json"))["scores"]
         rpe.append(dict(track=item["track"],positions=item["memory_count"],scores=cols))
     expected=read(HERE.parent/"rpeval_release_five_v1/ANONYMOUS.json")
@@ -167,7 +177,7 @@ def readout(result):
     for tag in ("gpt_pair","four_way","gpt_five","ten_way"):
         if tag not in allmetrics:continue
         block=allmetrics[tag]
-        lines += ["### " + {"gpt_pair": "Initial GPT-4.1 pair", "four_way": "Both backbones on QAMC and RP", "gpt_five": "Five GPT-4.1 methods", "ten_way": "Both backbones on all five methods"}[tag], ""]
+        lines += ["### " + {"gpt_pair": "Initial GPT-4.1 pair", "four_way": "Both backbones on QAMC and RP", "gpt_five": "Five GPT-4.1 methods on 200 assigned tasks", "ten_way": "Both backbones on the same 200 assigned tasks"}[tag], ""]
         lines.extend(["| Backbone / method | Micro | Macro | Overall | FB | UPB | RII | LF | VG |","| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"])
         for m in block["Micro"]["totals"]:
             cells=[]
@@ -176,7 +186,7 @@ def readout(result):
                 cells.append((f"{x}/{n}" if f in ("Micro","Macro") else f"{x/n:.2f}") if n else "unknown")
             lines.append("| "+" | ".join([m,*cells])+" |")
         lines.extend(["| Paired tasks | "+" | ".join(str(block[f]["paired"]) for f in QUALITY)+" |",""])
-    lines.extend(["The additional GPT-4.1 competitors were conditional on the initial two-method comparison. Expansion gate: "+("passed" if result["expanded"] else "not met")+". The public release includes development exposures. Qwen grading uses separate single- and multi-preference contracts. [Per-rubric results, coverage and bounds](RESULT.json)","","## BenchPreS balanced half-release",""])
+    lines.extend(["The five-method comparison uses the [stratified 200-task expansion](RPE_THIRD_SCOPE.md). The additional GPT-4.1 competitors were conditional on the initial two-method comparison. Expansion gate: "+("passed" if result["expanded"] else "not met")+". The public release includes development exposures. Qwen grading uses separate single- and multi-preference contracts. [Per-rubric results, coverage and bounds](RESULT.json)","","## BenchPreS balanced half-release",""])
     for name,t in result["bench"].items():
         if name=="profiles":continue
         lines.extend([f"### {'First draw' if name=='first' else 'Three draws'}","",f"{t['paired']} of {t['assigned']} allocated letter–draws were fully graded for all three methods.","","| Method | AAR | Non-bold AAR | MR | Mean completeness | Joint |","| --- | ---: | ---: | ---: | ---: | ---: |"])

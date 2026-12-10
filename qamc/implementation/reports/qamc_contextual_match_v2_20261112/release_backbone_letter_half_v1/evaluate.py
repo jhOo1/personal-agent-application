@@ -211,6 +211,11 @@ def execute():
     pin(PRIVATE/"registration.json",reg)
     pin(PRIVATE/"letter_scope.json", {"methods": list(LETTER), "letters": len(letters), "draws": 3,
                                       "amendment": sha((HERE/"BENCHPRES_SCOPE.md").read_bytes())})
+    roster = read(HERE/"RPE_THIRD_ROSTER.json")
+    selected = [c for c in rpe if c["row_index"] in roster[c["track"]]]
+    assert len(selected) == 200 and set(Counter(c["track"] for c in selected).values()) == {50}
+    pin(PRIVATE/"rpe_expansion.json", {"uids": [c["uid"] for c in selected],
+                                      "roster_sha256": sha((HERE/"RPE_THIRD_ROSTER.json").read_bytes())})
     if sys.argv[2] == "prepare":
         print("Registered 600 RPEval tasks and 195 BenchPreS letters.", flush=True)
         return
@@ -232,11 +237,19 @@ def execute():
     expand=all(stats[f]>0 for f in ("Micro","Macro"))
     pin(PRIVATE/"first_stage.json",dict(expand=expand,differences=dict(stats)))
     letters_jobs=[(c,a,k) for k in range(3) for c in letters for a in LETTER]
-    run(letters_jobs)
     if expand:
         from qamc.contextual_match.memadapter_bridge import MemAdapterBridge
         release.adapter=MemAdapterBridge(REPO/"literature/qamc_contextual_match_20261111/MemAdapter")
-        run([(c,a,0) for c in rpe for a in RPE_OTHER])
+        # Share the existing queue. Send all three comparators for each sampled task.
+        letter_iter = iter(letters_jobs)
+        mixed = []
+        for c in selected:
+            mixed.extend((c, a, 0) for a in RPE_OTHER)
+            mixed.append(next(letter_iter))
+        run(mixed)
+        run(list(letter_iter))
+    else:
+        run(letters_jobs)
     pin(PRIVATE/"finished.json",{"expand":expand})
 
 if __name__ == "__main__":
