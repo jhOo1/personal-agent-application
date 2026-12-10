@@ -203,6 +203,16 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     assert (remaining["rows_remaining"], remaining["groups_remaining"]) == (8, 1)
     assert "the exposed multi-preference archive leaves eight tasks in one group" in tex
 
+    third = REPORTS / "persist_release_third_qwen_v1"
+    aggregate_third = run_path(str(third / "settle.py"))["aggregate"]
+    third_result = aggregate_third(json.loads((third / "ANONYMOUS.json").read_bytes()), json.loads((third / "ROSTER.json").read_bytes()))
+    assert third_result == json.loads((third / "RESULT.json").read_bytes())
+    third_rows = []
+    for t, title in (("cross_domain","Cross-domain"),("sycophancy","Sycophancy"),("beneficial_memory_usage","Strict utility")):
+        counts = third_result[t]
+        n = counts["paired"]
+        third_rows.append([title, str(n), *[f'{100*counts["methods"][arm]["paired_pass"]/n:.1f}' for arm in ("MEMGATE","QAMC")]])
+    assert marked_rows("persist-third") == third_rows
     expansion = REPORTS / "persist_integrated_expansion_v1"
     paired = json.loads((expansion / "PAIRED_OUTCOMES.json").read_bytes())
     expanded = json.loads((expansion / "SUMMARY.json").read_bytes())

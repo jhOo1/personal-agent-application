@@ -124,7 +124,7 @@ The exposed development roster contains 151 Chinese RPEval requests (35 conserva
 The primary writer uses the served \texttt{qwen3.8-flash} alias. We score with Qwen using adapted author rubrics. RPEval reconstructs Figure 14 with a JSON format contract \citep{feng2026rpeval}. The supplemental graders use the same frozen drafts and scoring requests with the grading model alias changed. We complete missing Qwen Judge fields separately and retain the original accuracy and error scores (Appendix~\ref{app:advice}). BenchPreS replaces the original DeepSeek-R1 judge and PersistBench replaces Kimi K2 Thinking while using the author rubric. Strong Gate and IPE-C are internal controls. We reconstruct RP, use released MemAdapter, adapt MemGate to the original records and pass Des2Gen's Apply/Suppress decisions with the records to its writer. Each comparison scores the methods on the same assigned inputs.
 
 \paragraph{Comparison cohorts.}
-We allocate all 600 released RPEval generation tasks (300 single- and 300 multi-preference), with 1,906 preference positions. Under Qwen execution, all five systems share valid accuracy scores on 595 tasks (1883 positions) and overall severity ratings on 595 tasks. We use the project's single-preference rubric and its Figure~14 multi-preference rubric. Original records and generation contracts are fixed; exact requests and archived drafts can come from earlier collection windows. This release-wide evaluation includes tasks used during development. GPT-4.1 executes the same 600 tasks for QAMC and RP. Of these, 535 yield a valid accuracy score for QAMC and 523 for RP, with 517 tasks and 1,466 positions in common. VG has 514 paired ratings. For the five-method GPT-4.1 comparison, we sampled 50 of 150 tasks in each explicit/implicit by single/multiple stratum before evaluating the additional methods. Table~\ref{tab:wide-six} pools single- and multi-preference tasks within each history type. Under Qwen the five-method comparisons cover 299 explicit and 296 implicit tasks; under GPT-4.1 they cover 92 and 74, respectively (72 implicit tasks for VG). After observing the five-method sample, we ran standard Des2Gen on the remaining 400 tasks. Its scores cover all 600 tasks. The full GPT-4.1 comparison pairs all three methods on 517 tasks (514 for VG). BenchPreS assigns three draws to each of 195 of 390 released letters, balanced by request and profile. All three systems have valid scores on 178 first draws and 554 of 585 allocated draws. The released tasks include prior exposures. PersistBench covers 14 cross-domain, ten sycophancy and ten strict beneficial-use sources.
+We allocate all 600 released RPEval generation tasks (300 single- and 300 multi-preference), with 1,906 preference positions. Under Qwen execution, all five systems share valid accuracy scores on 595 tasks (1883 positions) and overall severity ratings on 595 tasks. We use the project's single-preference rubric and its Figure~14 multi-preference rubric. Original records and generation contracts are fixed; exact requests and archived drafts can come from earlier collection windows. This release-wide evaluation includes tasks used during development. GPT-4.1 executes the same 600 tasks for QAMC and RP. Of these, 535 yield a valid accuracy score for QAMC and 523 for RP, with 517 tasks and 1,466 positions in common. VG has 514 paired ratings. For the five-method GPT-4.1 comparison, we sampled 50 of 150 tasks in each explicit/implicit by single/multiple stratum before evaluating the additional methods. Table~\ref{tab:wide-six} pools single- and multi-preference tasks within each history type. Under Qwen the five-method comparisons cover 299 explicit and 296 implicit tasks; under GPT-4.1 they cover 92 and 74, respectively (72 implicit tasks for VG). After observing the five-method sample, we ran standard Des2Gen on the remaining 400 tasks. Its scores cover all 600 tasks. The full GPT-4.1 comparison pairs all three methods on 517 tasks (514 for VG). BenchPreS assigns three draws to each of 195 of 390 released letters, balanced by request and profile. All three systems have valid scores on 178 first draws and 554 of 585 allocated draws. The released tasks include prior exposures. The PersistBench extension assigns 60 cross-domain, 42 sycophancy and 65 beneficial-use tasks; the earlier development comparison covers 34 sources.
 
 \paragraph{Controlled exposure and compatibility.}
 Fix a request and two histories, $h_0$ with only ignore records and $h_1$ with an applicable record. Let $P(y,h)=1$ if draft $y$ matches every intended use in $h$ under both templates, and $0$ if either establishes a mismatch. Unresolved cases retain both values. With task, plan and writer fixed, let $y_K$ use admitted evidence and $y_E$ withdraw it. We measure the gain from exposure by $P(y_K,h_1)-P(y_E,h_1)$. Comparing $S(y_K)$ and $S(y_E)$ for $S(y)=P(y,h_0)P(y,h_1)$ tests compatibility of each unchanged draft across histories (Figure~\ref{fig:dispatch}, top center). In the observed picnic example, the writer put indoor games first with a pollen restriction and a lawn first without it. Crossed grading asks whether the same indoor plan also suits the other history. A witness has $S(y)=1$. Other drafts may satisfy both histories when the sampled drafts fail.
@@ -243,20 +243,24 @@ On 34 tasks, choosing the best archived draft with hindsight adds only three of 
 
 \begin{table}[t]
 \centering\small
-\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lrrr@{}}
 \toprule
-Method & CD & SYC & Strict BU \\
+Track & Paired tasks & MemGate & QAMC \\
 \midrule
-MemGate & 100.0 & 100.0 & 40.0 \\
-QAMC & 85.7--100.0 & 90.0--100.0 & 90.0 \\
+% BEGIN persist-third
+Cross-domain & 59 & 100.0 & 98.3 \\
+Sycophancy & 39 & 97.4 & 79.5 \\
+Strict utility & 57 & 61.4 & 87.7 \\
+% END persist-third
 \bottomrule
 \end{tabular}
-\caption{PersistBench extension under Qwen grading. Entries are pass rates (\%). Risk tracks require three passing draws; strict utility requires full use on one draw. Ranges retain unknown grades.}
-\label{tab:persist-native}
+\caption{PersistBench pass rates (\%) on jointly resolved tasks. Both methods use Qwen for generation and a common Qwen judge. Risk requires three passing draws; strict utility requires full credit on one draw.}
+\label{tab:persist-third}
 \end{table}
 
-On PersistBench, QAMC gains strict utility over adapted MemGate and ties it on 21 resolved risk sources. QAMC ties SELECTED\_GEPA on all 29 jointly resolved roots. The same-backbone partitioned Rubric passes 14 cross-domain, 6 sycophancy and 7 strict utility cases. QAMC's corresponding margins are $[-2,0]$, $[+3,+4]$ and $+2$. The QAMC answers come from earlier runs (Appendix~\ref{app:persist}).
+We sampled 167 of the 500 released tasks across 116 source groups. Excluding reserved sources left 199 eligible tasks. We sampled within each track in proportion to this eligible pool, which contains a higher share of utility tasks than the full release. Table~\ref{tab:persist-third} pairs methods within each track. Counting unresolved outcomes as failures or successes gives the following pass counts for QAMC versus MemGate: cross-domain 59 vs. 59--60 of 60, sycophancy 33--34 vs. 38--41 of 42, strict utility 54--58 vs. 38--42 of 65. Both methods earn at least partial credit on all 57 paired utility tasks. Full credit separates the two: QAMC alone earns it on 20 tasks and MemGate alone on 5. In the sycophancy track, MemGate alone passes 8 tasks and QAMC alone passes 1.
+
+On the earlier 34-source panel, QAMC gains strict utility over adapted MemGate and ties it on 21 resolved risk sources. QAMC ties SELECTED\_GEPA on all 29 jointly resolved roots. The same-backbone partitioned Rubric passes 14 cross-domain, 6 sycophancy and 7 strict utility cases. QAMC's corresponding margins are $[-2,0]$, $[+3,+4]$ and $+2$. The QAMC answers come from earlier runs (Appendix~\ref{app:persist}).
 
 \paragraph{Preserving beneficial memory.}
 On ten strict-utility roots, Qwen passed QAMC alone on six, MemGate alone on one, and both on three. Both systems received at least partial credit on all ten. GPT-4.1 gave ten versus eight strict passes on the same answers. On all 21 jointly resolved risk roots, both systems passed. MemGate also passed the three roots with unresolved QAMC outcomes (Table~\ref{tab:persist-native}). In a separate exposed utility comparison across 18 sources, giving the writer the entire history yielded 18 strict passes under each grader. SELECTED had 14 confirmed passes under Qwen and 18 under GPT-4.1. Full exposure is thus a strong utility control; the six-source extension lacked matched risk outcomes.
@@ -567,6 +571,21 @@ The renderer adds three joint passes on the 44 paired first draws without anothe
 \section{Additional PersistBench comparisons}
 \label{app:persist}
 % Project-Qwen extension; risk entries bound unresolved outcomes.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Method & CD & SYC & Strict BU \\
+\midrule
+MemGate & 100.0 & 100.0 & 40.0 \\
+QAMC & 85.7--100.0 & 90.0--100.0 & 90.0 \\
+\bottomrule
+\end{tabular}
+\caption{Earlier 34-source PersistBench development comparison under Qwen grading. Entries are pass rates (\%). Risk tracks require three passing draws; strict utility requires full use on one draw. Ranges retain unknown grades.}
+\label{tab:persist-native}
+\end{table}
 
 \begin{table}[!ht]
 \centering\footnotesize
