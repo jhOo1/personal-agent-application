@@ -45,7 +45,7 @@ def compare(rows, groups, references, scores):
     return output
 
 
-def replay(research):
+def matched_inputs(research):
     trial = run_path(str(REPORTS / "benchpres_first_draw_reconciliation_v1/trial.py"))
     fresh = run_path(str(REPORTS / "benchpres_fresh_external_extension_v1/trial.py"))
     trial["reconcile"].__globals__["fresh"] = fresh
@@ -71,7 +71,12 @@ def replay(research):
     exact = reference["bench_coverage"](set(rows))
     scores = {(r["uid"], r["method"]): fresh["native"](r["score"])
               for r in primary_scores if r["score"] is not None}
-    return dict(assigned=len(rows), source_case_overlap=len(rows.keys() & cases.keys()),
+    return rows, groups, exact, scores
+
+
+def replay(research):
+    rows, groups, exact, scores = matched_inputs(research)
+    return dict(assigned=len(rows), source_case_overlap=len(rows),
                 models=compare(rows, groups, exact, scores), issued=0)
 
 

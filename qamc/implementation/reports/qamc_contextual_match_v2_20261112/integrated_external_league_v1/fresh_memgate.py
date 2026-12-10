@@ -11,7 +11,7 @@ REPORTS = Path(__file__).resolve().parent.parent
 ARMS = ("QAMC", "RP", "MEMADAPTER", "DES2GEN_FULL")
 
 
-def matched_panel(research):
+def matched_panel(research, archive_arm="MEMGATE"):
     replay = run_path(str(REPORTS / "rpeval_generative_quality_audit_v1/replay.py"))
     read = replay["read"]
     cards, grades, answers = replay["fresh_grades"](research)
@@ -26,7 +26,7 @@ def matched_panel(research):
 
     requests = {}
     for uid, track, arm, answer_hash, old_hash, wire in pin["wires"]:
-        if uid not in cards or arm != "MEMGATE":
+        if uid not in cards or arm != archive_arm:
             continue
         frame = cards[uid]["score_frames"][track]
         assert wide[uid]["frames"][track] == frame
