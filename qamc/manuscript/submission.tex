@@ -131,7 +131,7 @@ Fix a request and two histories, $h_0$ with only ignore records and $h_1$ with a
 \subsection{Main Results}
 
 
-On the published generation tasks (Table~\ref{tab:wide-six}A), QAMC matches 1586 of 1883 jointly scored positions and solves 399 of 595 requests exactly. Appendix~\ref{app:advice} gives both rubric-specific breakdowns and metric coverage. With GPT-4.1 executing both methods and Qwen still grading, QAMC matches 116 versus 98 of 136 positions and solves 19 versus eight of 27 tasks (panel B). On a separate 34-task panel of fixed drafts, Qwen assigns QAMC lower overall severity than RP (22 versus 68 in total); GPT-4.1 reverses that ordering (82 versus 75). Appendix~\ref{app:advice} reports the sensitivity of these development findings to grading and task composition.
+QAMC matches 1,608/1,906 positions across all 600 tasks. Compared with Des2Gen, it solves more multi-preference requests (182 vs.\ 87 of 296) and fewer single-preference requests (217 vs.\ 245 of 299). Its under-personalization severity is higher (0.66 vs.\ 0.03--0.32 for the baselines). With GPT-4.1 executing and Qwen grading, QAMC and RP match 116 and 98 of 136 positions (Table~\ref{tab:wide-six}B). On 34 development tasks with drafts held fixed, Qwen favors QAMC over RP on overall severity (22 vs.\ 68). GPT-4.1 reverses the ordering (82 vs.\ 75). Appendix~\ref{app:advice} reports both rubric breakdowns.
 
 \begin{table}[t]
 \centering\small
