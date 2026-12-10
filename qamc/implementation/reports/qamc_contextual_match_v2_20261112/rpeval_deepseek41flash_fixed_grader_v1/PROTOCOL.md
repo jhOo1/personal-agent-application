@@ -1,0 +1,7 @@
+# DeepSeek V4.1 Flash fixed-answer scoring on RPEval
+
+Use the same 34 exposed development tasks, 170 positions and 136 answers as the Qwen, GPT-4.1 and GPT-4o-mini Figure 14 comparisons. Use QAMC, reconstructed RP, adapted MemAdapter and adapted Des2Gen. Change only the requested model field to the project service's `deepseek-v4.1-flash` alias. Require the response to identify that alias. Preserve the writing method, source history, rubric and service, including temperature zero and the existing output cap. The synthetic preflight has no benchmark input or score.
+
+Freeze all 136 scoring slots and verify the original wire before dispatch. Check the local sampling journal indexes for an exact successful same-service scoring receipt. Use the existing shared pacer and no automatic resends. Retain missing deliveries or fields. On a successful but incomplete score, permit the same predeclared format-only clarification used in prior runs and preserve every successfully parsed primary field.
+
+Publish all eight metrics with available denominators, the exact-wire and completed views, paired results against all three baselines, and the same-draft comparisons with the earlier judges. Separate the all-Ignore and mixed-role tasks and check for nonzero UPB on histories with no applicable preference. No writer calls, sealed inputs, new benchmarks, averaged judge scores, or official leaderboard claims.
