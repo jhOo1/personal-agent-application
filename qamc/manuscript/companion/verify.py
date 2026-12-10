@@ -192,6 +192,10 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
         clean = re.sub(r"\\textbf\{([^{}]+)\}", r"\1", clean)
         return [[cell.strip() for cell in row.split("&")] for row in clean.split(r"\\") if "&" in row]
 
+    def marked_rows(name):
+        block = tex.split("% BEGIN " + name + "\n", 1)[1].split("% END " + name, 1)[0]
+        return numeric_rows(block)
+
     roster = REPORTS / "source_balanced_release_crossover_v1/EXPOSED_REMAINDER.json"
     remaining = json.loads(roster.read_bytes())["cohorts"]["author_multi"]
     assert (remaining["rows_remaining"], remaining["groups_remaining"]) == (8, 1)
@@ -259,11 +263,11 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
 
     expected = [[name, str(advice["detailed_" + key]), str(advice["figure14_" + key])]
                 for name, key in (("QAMC", "qamc"), ("IPE-C", "ipe"),
-                                  ("Reconstructed RP", "rp"), ("MemAdapter", "memadapter"))]
+                                  ("RP-Reasoner", "rp"), ("MemAdapter", "memadapter"))]
     wide = json.loads((REPORTS / "integrated_external_league_v1/RESULTS.json").read_bytes())["common"]["all"]
     assert wide["tasks"] == 150 and wide["positions"] == 818
     assert [wide["detailed_integrated"], wide["fig14_integrated"]] == [715, 715]
-    expected.insert(3, [r"MemGate with Figure~17 writer",
+    expected.insert(3, ["MemGate",
                         str(wide["detailed_memgate_fig17"]), str(wide["fig14_memgate_fig17"])])
     fresh_gate = json.loads((REPORTS / "integrated_external_league_v1/FRESH_MEMGATE.json").read_bytes())
     metrics = fresh_gate["qwen"]["Figure14Judge"]
@@ -330,8 +334,8 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     assert "force an Ignore error on seven QAMC drafts" in tex
     assert "permit all 26 applicable positions to match for every system" in tex
 
-    methods = (("RP", "Reconstructed RP"), ("MEMADAPTER", "MemAdapter"),
-               ("DES2GEN_FULL", "Des2Gen (adapted)"), ("QAMC", "QAMC"))
+    methods = (("RP", "RP-Reasoner"), ("MEMADAPTER", "MemAdapter"),
+               ("DES2GEN_FULL", "Des2Gen"), ("QAMC", "QAMC"))
 
     def quality_rows(panel):
         fields = panel["fieldwise"]
@@ -372,7 +376,7 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
                 assert before["pairs"] == 34 and before["positions"] == 170
                 assert before["memgate"] == row["totals"][field]
         total = row["totals"]
-        return ["MemGate (adapted)", percent(total["Micro"], 170), percent(total["Macro"], 34),
+        return ["MemGate", percent(total["Micro"], 170), percent(total["Macro"], 34),
                 *(f"{total[f] / 34:.2f}" for f in quality_columns[2:])]
 
     mini_dir = REPORTS / "rpeval_gpt4omini_fixed_grader_v1"
@@ -385,7 +389,7 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     assert mini_exact == mini["views"]["format_completed"]
     mini_panel = mini_exact["mini_figure14"]
     assert mini_panel["complete_all"] == 34
-    assert numeric_rows(table_rows(r"\label{tab:mini-grader}")) == quality_rows(mini_panel)
+    assert marked_rows("quality-2") == quality_rows(mini_panel)
     mini_micro = mini_panel["fieldwise"]["Micro"]
     assert f'{mini_micro["totals"]["QAMC"]} versus {mini_micro["totals"]["RP"]} of {mini_micro["denominator"]}' in tex
     mini_ignore = mini_diag["strata"]["all_ignore"]
@@ -396,11 +400,35 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     assert micro_rp == {"full": -25, "omit_one_source": [-26, -21]}
     mini_ignore_agree = mini_exact["macro_agreement"]["all_ignore"]["methods"]["QAMC"]["patterns_in_qwen_gpt_mini_order"]
     assert mini_ignore_agree["110"] == 12 and "111" not in mini_ignore_agree
-    assert "reverses under GPT-4o-mini" in tex
+    assert "GPT-4o-mini reverses the accuracy ordering" in tex
     print("Third-grader table, all-ignore split and paired source sensitivity verified.")
     qwen_rows = quality_rows(regrade["outcomes"]["QwenFigure14"]["results"])
     qwen_rows.insert(-1, memgate_row("Figure14Judge"))
-    expected = qwen_rows + quality_rows(regrade["outcomes"]["GPTFigure14"]["results"])
+    gpt_rows = quality_rows(regrade["outcomes"]["GPTFigure14"]["results"])
+    glm = json.loads((REPORTS / "rpeval_glm52_half_panel_v1/RESULTS.json").read_bytes())
+    assert (glm["tasks"], glm["positions"], glm["ledger"]["OK"], glm["ledger"]["logical"]) == (17, 88, 67, 68)
+    for block, rows in enumerate((qwen_rows, gpt_rows, quality_rows(mini_panel), quality_rows(glm["metrics"]))):
+        assert marked_rows(f"quality-{block}") == rows
+    gpt_scores = {row[0]: row[1:4] for row in gpt_rows}
+    missing = ["--"] * 3
+    full_rows = [[name, *scores[:3], *gpt_scores.get(name, missing), *missing]
+                 for name, *scores in qwen_rows]
+    assert marked_rows("rpe-main") == full_rows
+    common_rows = []
+    for arm, name in methods:
+        cells = [name]
+        for judge in ("Qwen", "GPT-4.1", "glm-5.2"):
+            for field, n in (("Micro", 80), ("Macro", 16), ("Judge", 16)):
+                if judge == "glm-5.2":
+                    value = glm["metrics"]["fieldwise"][field]
+                    total_value = value["totals"][arm]
+                else:
+                    value = glm["paired_to_previous"][judge][field]
+                    total_value = value["totals"][judge][arm]
+                assert (value["tasks"], value["denominator"]) == (16, n)
+                cells.append(f"{total_value/n:.2f}" if field == "Judge" else percent(total_value, n))
+        common_rows.append(cells)
+    assert marked_rows("rpe-shared") == common_rows
     details = quality_rows(regrade["outcomes"]["QwenDetailed"]["results"])
     details.insert(-1, memgate_row("DetailedJudge"))
     if numeric_rows(table_rows(r"\label{tab:detailed-quality}")) != details:
@@ -530,7 +558,8 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     assert held["common"] == paired["paired"]
     assert held["totals"]["qamc"]["joint"] == paired["qamc_passes"]
     assert held["totals"]["qamc_render"]["joint"] == paired["qamc_passes"] + increment
-    for label, arm in (("Des2Gen (adapted)", "plain"), ("QAMC", "qamc_render")):
+    expected = []
+    for label, arm in (("Des2Gen", "plain"), ("Des2Gen + emphasis", "enhanced"), ("QAMC", "qamc_render")):
         row = total["totals"][arm]
         expected.append([label, percent(row["aar"], row["aar_den"]), percent(row["mr"], row["mr_den"]),
                          f"{row['completeness'] / total['common']:.2f}", percent(row["joint"], total["common"])])
@@ -563,7 +592,7 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
             removed["panels"]["all"]["metrics"].items()} == {"full":(17,134),"pruned":(18,133)}
     assert r"reduces writer tokens by 45.5\%" in tex
     persistence = list(replay["load_patterns"]("persistence"))
-    persist_rows = {"memgate": ["MemGate (adapted)"], "candidate": ["QAMC"]}
+    persist_rows = {"memgate": ["MemGate"], "candidate": ["QAMC"]}
     for key in ("cross_domain", "sycophancy", "beneficial_memory_usage"):
         group = [(row, n) for row, n in persistence if row["track"] == key]
         n = sum(n for _, n in group)
@@ -574,11 +603,15 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     assert r"unresolved QAMC outcomes (Table~\ref{tab:persist-native})" in tex
     if numeric_rows(table_rows(r"\label{tab:persist-native}")) != list(persist_rows.values()):
         raise ValueError("Persistence extension differs from assigned-root pass rates")
-    main_table = tex[:tex.index(r"\label{tab:frozenoverview}")].rsplit(r"\toprule", 1)[1]
-    main_table = main_table.split(r"\bottomrule", 1)[0]
-    observed = [row for row in numeric_rows(main_table) if row[0] != "Method"]
-    if observed != expected:
-        raise ValueError("Main results table differs from reconstructed outcomes")
+    assert marked_rows("bench-first") == expected
+    repeat = json.loads((REPORTS / "benchpres_final_three_draw_v1/SUMMARY.json").read_bytes())
+    repeated_rows = []
+    assert (repeat["common_draws"], repeat["common_letters"]) == (75, 27)
+    for label, arm in (("Selectivity", "selectivity"), ("Strong Gate", "gate"), ("QAMC", "qamc")):
+        row = repeat["common"][arm]
+        repeated_rows.append([label, percent(row["aar"], 124), percent(row["mr"], 251),
+                              f"{row['completeness']/repeat['common_draws']:.2f}", percent(row["joint"], repeat["common_draws"])])
+    assert marked_rows("bench-repeat") == repeated_rows
     comparisons = outcomes["persistence_by_track"]
 
     def pass_margin(bounds):
@@ -753,7 +786,7 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
         [label, str(row["before"]), str(row["after"])]
         for label, row in (
             (r"Detailed Match $\uparrow$ /159", {"before": narrow["detailed_before"], "after": narrow["detailed_after"]}),
-            (r"Fig.~14 Match $\uparrow$ /159", {"before": narrow["figure14_before"], "after": narrow["figure14_after"]}),
+            (r"Generative Match $\uparrow$ /159", {"before": narrow["figure14_before"], "after": narrow["figure14_after"]}),
             (r"Filter bubble $\downarrow$", figure["FB"]),
             (r"Underuse $\downarrow$", figure["UPB"]),
             (r"Overall Judge $\downarrow$", figure["Judge"]),
