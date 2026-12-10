@@ -8,6 +8,7 @@ case "$mode" in
   run) ;;
   *) echo 'Use prepare for offline registration or run for execution.' >&2; exit 2 ;;
 esac
+export QAMC_PERSISTBENCH_REPO="${QAMC_PERSISTBENCH_REPO:-$research/literature/qamc_pa_v1/PersistBench}"
 foundation="$research/reports/qamc_contextual_match_v2_20261112/figure17_memgate_wide_v1/run.sh"
 bash -c '
   eval "$(sed "\$d" "$0")"
