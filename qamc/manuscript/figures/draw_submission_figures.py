@@ -219,7 +219,7 @@ def motivation():
 
 
 def framework():
-    f = Figure("qamc_method", 1200, 502,
+    f = Figure("qamc_method", 1200, 584,
                "A contract-conditioned writer request, with an illustrated advice packet, two ranked views, source projection and fallback.")
     f.label(18, 27, "TASK & MEMORY", 17, BLUE, True)
     f.label(305, 27, "CONTRACT-CONDITIONED COMPILATION", 17, "#5B517E", True)
@@ -245,7 +245,7 @@ def framework():
     f.rect(312, 143, 554, 260, "#F7F6FB", "#E3DCEC", 20)
     f.path("M439 115v28", "#8F79B3", 1.8, "3 5")
     f.tip(439, 144, 90, "#6D568E")
-    f.label(332, 173, "Advice trace · source-linked projection", 23, INK, True)
+    f.label(332, 173, "Advice · refine admitted evidence", 23, INK, True)
     f.label(332, 195, "Valid rankings and 0 < |J| < |B|", 17, MUTED)
 
     sources = (
@@ -333,7 +333,20 @@ def framework():
     f.path("M273 398v56q0 15 15 15h603q15 0 15 -15v-75", "#8795AC", 1.7, "6 5")
     f.tip(906, 379, -90, "#8795AC")
     f.rect(308, 448, 504, 34, WHITE)
-    f.label(560, 472, "Bypass: preserve (B, U) if projection is ineligible", 17, MUTED, True, "middle")
+    f.label(560, 472, "Ineligible for refinement: keep the admitted packet", 17, MUTED, True, "middle")
+    # The letter path has two separately intervenable stages.
+    f.rect(18, 495, 1164, 78, "#F0F6FA", "#CADCE4", 14)
+    f.label(35, 526, "Letter contract", 20, INK, True)
+    f.label(35, 551, "Eligible compiled path", 16, MUTED)
+    f.path("M251 508v51", "#C1D1DA", 1.5)
+    f.label(272, 526, "Select source records", 18, BLUE, True)
+    f.label(272, 551, "Recipient and expression scope", 16, MUTED)
+    f.arrow(532, 534, 575, BLUE)
+    f.label(597, 526, "Write the letter", 18, INK, True)
+    f.label(597, 551, "Facts and wording", 16, MUTED)
+    f.arrow(778, 534, 821, BLUE)
+    f.label(845, 526, "Render authorized emphasis", 18, TEAL, True)
+    f.label(845, 551, "Same prose, bold delimiters added", 16, MUTED)
     return f
 
 
