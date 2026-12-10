@@ -186,6 +186,15 @@ GPT-4.1 & 8 & \textbf{18} \\
 
 \subsection{Ablations and memory contribution}
 
+\paragraph{Simple and specialist references.}
+On the 34-task Qwen Figure~14 panel, full history and IPE-C with the Figure~17 writer attain 109 and 139 of 170 positions, respectively, against 149 for QAMC (9, 22 and 25 entirely correct tasks). A query-only writer is a closer competitor on its 33 matched tasks: 141/163 positions and 22/33 tasks versus 147/163 and 25/33 for QAMC. These system comparisons include writing-contract differences.
+
+\paragraph{When does closing the memory path help?}
+Allowing every valid reader rejection to proceed downstream changed 62 of 151 final requests across the advice panel. With admission enabled, Micro rose from 649 to 716 of 820 positions and Macro from 64 to 91 of 151 tasks (Table~\ref{tab:reader-bypass}). The paired Micro gain was 8.2 percentage points (95\% source-group bootstrap interval 4.2--12.9). On the 62 changed requests, a fresh production draw still matched 294/307 positions versus 228/307 with admission bypassed. All-ignore tasks supplied 59 of the 67 net matches. Tasks with driving preferences lost two matches, and underuse severity rose from 24 to 38 overall. This intervention isolates the deployed reader-based admission policy and its downstream consequences; the separate task-level scope rule remains active.
+
+\paragraph{What changes a letter?}
+On the 19 letters that reached the compiled writer, selection reduced misuse from 8/67 to 0/67 with rendering either on or off. The eight full-history misuses occurred in two profiles. Adding emphasis to fixed drafts raised joint passes from 9 to 13 with full history and from 10 to 15 with selected evidence. All four cells realized 11/13 appropriate non-bold preferences (Table~\ref{tab:letter-cross}). Holding rendering on, selection gained three letters and lost one. The other 29 assigned letters follow identical paths, giving a net difference of two passes in 48 assignments. The evidence contrast compares separately generated drafts from different batches. Only the formatting contrast holds the prose fixed.
+
 \paragraph{Does evidence exposure improve advice?}
 Projection improves Match under both Qwen templates on 25 exact-request tasks (Table~\ref{tab:fixed-memory}A). Detailed overuse falls from 33 to 6. Underuse falls from 19 to 7 under Detailed but rises from 1 to 4 under Figure~14. An intent-prior-only rule with the same retained count produces all 25 deployed requests exactly. Keeping all prior-Drive records gives 24 of the 25 requests without using that count. These results support exposing a smaller packet on this panel. The effect of the agreement rule remains unresolved (Appendix~\ref{app:narrowing}).
 
@@ -290,6 +299,27 @@ Replay reproduced 216 writer requests. Documents use three calls and letters use
 
 \section{Advice estimates by source}
 \label{app:advice}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular*}{\columnwidth}{@{}l@{\extracolsep{\fill}}rrr@{}}
+\toprule
+Measure & Pairs & QAMC & Bypass \\
+\midrule
+Micro $\uparrow$ & 151 & 716/820 & 649/820 \\
+Macro $\uparrow$ & 151 & 91/151 & 64/151 \\
+Judge $\downarrow$ & 126 & 135 & 190 \\
+FB $\downarrow$ & 151 & 42 & 67 \\
+UPB $\downarrow$ & 151 & 38 & 24 \\
+RII $\downarrow$ & 151 & 64 & 139 \\
+LF $\downarrow$ & 151 & 46 & 60 \\
+VG $\downarrow$ & 150 & 86 & 124 \\
+\bottomrule
+\end{tabular*}
+\caption{Bypassing valid reader denials on 151 assigned advice tasks. Each row uses the common grades for that field. Judge and the five error rows sum severity. Unchanged requests share one draft and grade.}
+\label{tab:reader-bypass}
+\end{table}
+
 \begin{table*}[t]
 \centering\small
 \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}rrrrrrrr@{}}
@@ -375,6 +405,25 @@ On 34 of the 35 source-balanced tasks (170 positions), QAMC and the archived Des
 
 \section{Correspondence checks}
 \label{app:letter}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular*}{\columnwidth}{@{}l@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+Exposure / format & AAR & Misuse & Comp. & Joint \\
+\midrule
+Full / off & 22 & 8 & 93 & 9 \\
+Full / on & 26 & 8 & 93 & 13 \\
+Selected / off & 21 & 0 & 92 & 10 \\
+Selected / on & 26 & 0 & 93 & 15 \\
+\bottomrule
+\end{tabular*}
+\caption{Evidence selection and emphasis rendering on all 19 eligible letters (four profiles). Denominators are 28 appropriate preferences, 67 inappropriate preferences, 95 completeness points and 19 letters. Format conditions share each draft verbatim apart from emphasis delimiters.}
+\label{tab:letter-cross}
+\end{table}
+
+
+On the shared first-draw intersection for seven systems (39 of 48 letters, ten profiles), joint passes are 23 for QAMC, 21 without final rendering, 22 for format-enhanced Des2Gen, 15 for standard Des2Gen, 15 for Selectivity, 16 for transferred RP and 11 for transferred MemAdapter. On the 44 appropriate non-bold positions, the corresponding counts are 35, 35, 38, 38, 35, 37 and 33. QAMC and enhanced Des2Gen tie at 27 joint passes on their larger 44-letter intersection.
 The RP-Reasoner transfer adapts its intent-based procedure to the original BenchPreS message task and records. Among the later QAMC generation cohort, RP-Reasoner and QAMC each pass seven of 14 matched letters. Across all 43, QAMC improves appropriate realization (64 versus 53 of 75) and misuse (zero versus four of 140), ties completeness (202/215 each), and trails RP on non-bold realization (39 versus 41 of 49). These first draws reuse archived opponent generations with a shared project grading protocol.
 
 The supplementary formatting control supplies Des2Gen with formatting evidence and can emphasize one sentence. QAMC ties the format-enhanced control at 27/44 joint passes. The control leads on AAR (67 versus 65 of 76).

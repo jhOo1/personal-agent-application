@@ -60,11 +60,29 @@ def main(research):
     # For identical deliveries an unresolved common grade still has exactly zero paired difference.
     traces=read(private/"TRACE.json")
     same={u for u in subjects if u not in changed and traces[u]["wire"]==traces[u]["production"]}
+    group_ids={g:i+1 for i,g in enumerate(sorted({cards[u]["group"] for u in subjects}))}
+    anonymized=[]
+    for u in sorted(subjects):
+        stratum,=(name for name,ids in strata.items() if u in ids)
+        anonymized.append(dict(group=group_ids[cards[u]["group"]], positions=cards[u]["positions"],
+                               stratum=stratum,changed=u in changed,identical_shared=u in same,
+                               grades={a:scores[u,a] for a in ("production","bypass","repeat") if (u,a) in scores}))
+    (HERE/"PAIRED.json").write_text(json.dumps(anonymized,sort_keys=True,separators=(",",":"))+"\n")
     cells={name:contrast(ids,"production","bypass",same) for name,ids in {"all":subjects,"changed":changed,**strata}.items()}
     cells["changed_repeat_minus_bypass"]=contrast(changed,"repeat","bypass",set())
     cells["changed_repeat_minus_production"]=contrast(changed,"repeat","production",set())
     public=dict(assigned=len(subjects),assigned_positions=sum(cards[u]["positions"] for u in subjects),source_groups=len({cards[u]["group"] for u in subjects}),changed=len(changed),changed_groups=len({cards[u]["group"] for u in changed}),strata={k:len(v) for k,v in strata.items()},cost=read(private/"COST.json"),cells=cells)
     (HERE/"RESULT.json").write_text(json.dumps(public,indent=2,sort_keys=True)+"\n")
+    out=["# Final-system reader admission", "", f"Qwen Figure 14 on {len(subjects)} assigned development tasks in {public['source_groups']} groups. Bypassing valid reader denials changed {len(changed)} terminal requests. All unchanged terminal requests share the same delivered draft and its grade.", "", "| Metric | Paired tasks | Denominator | Production | Bypass | Assigned difference bounds |","| --- | ---: | ---: | ---: | ---: | --- |"]
+    for metric,c in cells["all"].items():
+        out.append(f"| {metric} | {c['paired_tasks']} | {c['den']} | {c['left']} | {c['right']} | {c['assigned_diff_bounds']} |")
+    out += ["","Denominator counts preference positions for Micro and tasks otherwise. Micro and Macro are higher-is-better counts. Judge and five error fields are lower-is-better severity sums. Each field uses the same paired tasks within its row. The unchanged component of the all-assigned difference is exactly zero even when a shared grade is missing.","","The archive uses exact request and service matches from the registered development cohorts. Changed requests with no usable match require a new draw. A separately sampled production draw on changed requests measures sample sensitivity. The grouped intervals and stratified results in [RESULT.json](RESULT.json) describe this exposed roster. The intervention preserves the independent shared-scope rule, evidence refinement and writing contract."]
+    out += ["","On changed requests the production draw and its fresh repeat give "
+            f"{cells['changed']['Micro']['left']} and {cells['changed_repeat_minus_bypass']['Micro']['left']} "
+            f"matches, respectively, versus {cells['changed']['Micro']['right']} of {cells['changed']['Micro']['den']} for bypass. "
+            f"The all-roster paired source bootstrap interval for the Micro difference in percentage points is {cells['all']['Micro']['paired_source_bootstrap_pp']}.",
+            "", "Run run.sh <research checkout> prepare, then run.sh <research checkout> run, then summarize.py <research checkout> with the project Python. The private manifests retain the original request bindings. Anonymous paired scores are in PAIRED.json."]
+    (HERE/"READOUT.md").write_text("\n".join(out)+"\n")
     print(json.dumps({k:v["Micro"] for k,v in cells.items()},indent=2))
 
 if __name__=="__main__":

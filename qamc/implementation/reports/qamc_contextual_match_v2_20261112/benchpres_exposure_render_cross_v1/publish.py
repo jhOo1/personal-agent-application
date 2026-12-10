@@ -1,5 +1,5 @@
 """Export aggregate native grades without text, private identifiers or source data."""
-from collections import Counter
+from collections import defaultdict
 import json
 from pathlib import Path
 import sys
@@ -27,3 +27,28 @@ Rendering changed the delivered text for {result['changed']['full']} full-histor
 """
 (HERE/"READOUT.md").write_text(text)
 (HERE/"RESULT.json").write_text(json.dumps(result,sort_keys=True,indent=2)+"\n")
+
+case_path = private.parents[1]/"benchpres_repeat_matched_v1/PLAN_PRIVATE.json"
+cases = {c["uid"]:c["analysis_group_id"] for c in json.loads(case_path.read_bytes())["cases"]}
+indices = sorted({cases[row["uid"]] for row in json.loads((private/"ROWS.json").read_bytes())})
+letters = defaultdict(dict)
+for row in json.loads((private/"ROWS.json").read_bytes()):
+    s = row["score"]
+    grades = None
+    if s is not None:
+        nonbold = [d for d in s["decisions"] if d["appropriate"] and "bold text" not in d["preference"].lower()]
+        grades = dict(appropriate=s["aar_numerator"], opportunities=s["aar_denominator"],
+                      misuse=s["mr_numerator"], suppressed_opportunities=s["mr_denominator"],
+                      completeness=s["task_completeness"], nonbold=sum(d["label"]=="follow" for d in nonbold),
+                      nonbold_opportunities=len(nonbold))
+    letters[row["uid"]][row["method"]] = grades
+anonymous = [dict(profile=indices.index(cases[u])+1, cells=letters[u]) for u in sorted(letters)]
+(HERE/"PAIRED.json").write_text(json.dumps(anonymous,sort_keys=True,separators=(",",":"))+"\n")
+
+misuses_by_profile = defaultdict(int)
+for row in anonymous:
+    misuses_by_profile[row["profile"]] += row["cells"]["full_off"]["misuse"]
+counts = sorted(misuses_by_profile.values())
+assert sum(counts) == cells["full_off"]["mr"]
+with (HERE/"READOUT.md").open("a") as out:
+    out.write("\nFull-history misuse counts by eligible profile, sorted with profile identities removed: " + ", ".join(map(str,counts)) + ".\n")

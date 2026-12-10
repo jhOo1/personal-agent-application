@@ -16,6 +16,8 @@ EXECUTABLE_JSON = frozenset(
     )
 )
 FILES = {
+    "final_admission_ablation_v1": ("RESULT.json", "PAIRED.json"),
+    "benchpres_exposure_render_cross_v1": ("RESULT.json", "PAIRED.json"),
     "selectivity_three_expression_v1": ("three_expression.py", "three_results.py", "RESULTS.json", "PROTOCOL.md"),
     "selectivity_typography_control_v1": ("PROTOCOL.md", "RESULTS.json", "format_exposure.py", "format_results.py"),
     "selectivity_empty_control_v1": ("ATTRIBUTE_MIX.json", "RESULTS.json", "PROTOCOL.md", "verify_public.py"),

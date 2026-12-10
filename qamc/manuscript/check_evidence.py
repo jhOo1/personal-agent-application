@@ -10,8 +10,42 @@ HERE = Path(__file__).resolve().parent
 REPORTS = HERE.parent / "implementation/reports/qamc_contextual_match_v2_20261112"
 
 
+def check_admission_and_rendering(paper):
+    def read(study, name):
+        return json.loads((REPORTS / study / name).read_bytes())
+
+    advice = "final_admission_ablation_v1"
+    letters = "benchpres_exposure_render_cross_v1"
+    rows = read(advice, "PAIRED.json")
+    summary = read(advice, "RESULT.json")
+    assert len(rows) == summary["assigned"] == 151
+    assert sum(r["changed"] for r in rows) == summary["changed"]
+    for metric, result in summary["cells"]["all"].items():
+        paired = [(r["grades"]["production"][metric], r["grades"]["bypass"][metric]) for r in rows]
+        paired = [(l, r) for l, r in paired if l is not None and r is not None]
+        assert (len(paired), sum(l for l, _ in paired), sum(r for _, r in paired)) == (
+            result["paired_tasks"], result["left"], result["right"])
+
+    rows = read(letters, "PAIRED.json")
+    result = read(letters, "RESULT.json")
+    common = [r for r in rows if all(r["cells"].values())]
+    assert len(rows) == result["eligible"] and len(common) == result["common"]
+    for arm, counts in result["cells"].items():
+        values = [r["cells"][arm] for r in common]
+        assert sum(v["appropriate"] for v in values) == counts["aar"]
+        assert sum(v["nonbold"] for v in values) == counts["nonbold"]
+        joint = sum(v["appropriate"] == v["opportunities"] and v["misuse"] == 0
+                    and v["completeness"] == 5 for v in values)
+        mr = sum(v["misuse"] for v in values)
+        comp = sum(v["completeness"] for v in values)
+        label = arm.replace("_", " / ").capitalize()
+        assert f'{label} & {counts["aar"]} & {mr} & {comp} & {joint}' in paper
+    return 12
+
+
 def check_submission_behavior():
-    return verify_diagnostics((HERE / "submission.tex").read_text(), REPORTS,
+    paper = (HERE / "submission.tex").read_text()
+    return check_admission_and_rendering(paper) + verify_diagnostics(paper, REPORTS,
                               REPORTS.parent.parent / "experiments")
 
 
