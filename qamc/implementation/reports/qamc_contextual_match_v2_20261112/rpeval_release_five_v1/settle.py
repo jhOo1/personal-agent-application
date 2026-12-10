@@ -4,7 +4,6 @@ import hashlib
 import json
 from pathlib import Path
 import sys
-from statistics import median
 
 HERE=Path(__file__).resolve().parent
 ARMS=("QAMC","RP","DES2GEN","MEMADAPTER","MEMGATE")
@@ -38,10 +37,63 @@ def aggregate(data):
             common=[r for r in subset if all(v.get(f) is not None for v in r["scores"])]
             sums={arm:sum(r["scores"][i][f] for r in common) for i,arm in enumerate(ARMS)}
             available={arm:sum(r["scores"][i].get(f) is not None for r in subset) for i,arm in enumerate(ARMS)}
+            observed_by_method = {}
+            for i, arm in enumerate(ARMS):
+                observed = [r for r in subset if r["scores"][i].get(f) is not None]
+                total = sum(r["scores"][i][f] for r in observed)
+                n = sum(denominator(r) for r in observed)
+                assigned = sum(denominator(r) for r in subset)
+                max_per_unit = 1 if f in ("Micro", "Macro") else 5
+                observed_by_method[arm] = {
+                    "tasks": len(observed), "total": total, "denominator": n,
+                    "assigned_total_bounds": [total, total + (assigned - n) * max_per_unit],
+                }
             summary["metrics"][f]=dict(tasks=len(common),denominator=sum(denominator(r) for r in common),
-                                        totals=sums,available=available)
+                                        totals=sums,available=available,observed_by_method=observed_by_method)
         out[name]=summary
     return out
+
+def readout(result):
+    names = {"QAMC": "QAMC", "RP": "RP-Reasoner", "DES2GEN": "Des2Gen",
+             "MEMADAPTER": "MemAdapter", "MEMGATE": "MemGate"}
+    lines = ["# RPEval published generation tasks", "",
+             "The frozen evaluation allocates 150 questions in each of the four explicit/implicit and single/multi splits to five systems. "
+             "The 600 questions contain 1,906 preference positions and include development questions. Generation and grading use Qwen3.8-Flash. "
+             "The project uses an adaptation of the single-preference author rubric and a separate Figure 14 rubric for multiple preferences. "
+             "See [protocol and reuse rules](PROTOCOL.md).", ""]
+    for scope, title in (("all", "Entire release"), ("single", "Single preference"), ("multi", "Multiple preferences")):
+        metrics = result[scope]["metrics"]
+        lines.extend(["## " + title, "",
+                      "Every column compares the five methods on their common valid tasks for that measure. "
+                      "Micro pools matched positions and Macro counts entirely correct answers. Higher accuracy and lower mean severity are better.", "",
+                      "| Method | Micro | Macro | Judge | FB | UPB | RII | LF | VG |",
+                      "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"])
+        for arm in ARMS:
+            row = [names[arm]]
+            for field in FIELDS:
+                entry = metrics[field]
+                total, n = entry["totals"][arm], entry["denominator"]
+                if not n:
+                    row.append("unknown")
+                elif field in ("Micro", "Macro"):
+                    row.append(f"{total}/{n}")
+                else:
+                    row.append(f"{total/n:.2f}")
+            lines.append("| " + " | ".join(row) + " |")
+        lines.extend(["| Paired tasks | " + " | ".join(str(metrics[f]["tasks"]) for f in FIELDS) + " |", ""])
+    lines.extend(["## Method coverage across all assignments", "",
+                  "| Method | Valid Micro tasks / 600 | Matched / scored positions | Matched positions allowing for all missing outcomes / 1,906 |",
+                  "| --- | ---: | ---: | ---: |"])
+    for arm in ARMS:
+        entry = result["all"]["metrics"]["Micro"]["observed_by_method"][arm]
+        low, high = entry["assigned_total_bounds"]
+        lines.append(f"| {names[arm]} | {entry['tasks']}/600 | {entry['total']}/{entry['denominator']} | {low}–{high} |")
+    physical = result["physical"]
+    lines.extend(["", f"The release run recorded {physical['total']:,} new physical requests and {physical['tokens']:,} reported tokens. "
+                  "Physical counts include generation, grading and retries. Exact archive reuse incurs no additional request. "
+                  "Each field retains its own missing outcomes. [Outcome counts and request ledger summary](RESULT.json)",
+                  "", "Run `python3 settle.py` here to recompute the tables from the anonymous task-level scores.", ""])
+    return "\n".join(lines)
 
 def from_private(repo):
     root=repo/"runs"/HERE.parent.name/HERE.name/"private"
@@ -67,6 +119,7 @@ def from_private(repo):
     assert not any(r["status"]=="PENDING_DELIVERY_UNKNOWN" for r in receipts)
     for name,obj in (("ANONYMOUS.json",data),("RESULT.json",stats)):
         (HERE/name).write_text(json.dumps(obj,indent=2,sort_keys=True)+"\n")
+    (HERE/"READOUT.md").write_text(readout(stats))
 
 if __name__=="__main__":
     if len(sys.argv)==2:

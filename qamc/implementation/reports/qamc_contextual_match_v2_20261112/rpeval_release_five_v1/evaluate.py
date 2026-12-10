@@ -305,7 +305,7 @@ def main(mode):
         def job(pair):
             c,a=pair
             return a,work(c,a,dispatch,anchors,original,keep)
-        with ThreadPoolExecutor(max_workers=32) as pool:
+        with ThreadPoolExecutor(max_workers=48) as pool:
             for i,(a,s) in enumerate(pool.map(job,jobs),1):
                 status[a,s]+=1
                 if i%100==0:print("live" if live else "reuse",i,len(jobs),flush=True)

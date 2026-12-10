@@ -9,16 +9,31 @@ from qamc.contextual_match.usage_observability import UsageObservableSampler
 from proposals.qamc_protocol_alignment.sampling import sampling_key
 from proposals.qamc_protocol_alignment.transport import DispatchControl
 import json
+import math
 
 REGISTERED_SPACING = 3.1
-DISPATCH_SPACING = 2.8
+DISPATCH_SPACING = 2.5
 
 class Control(DispatchControl):
-    def __init__(self, path):
+    def __init__(self, path, cadence_file):
         # Initialize the original shared queue, retaining hard stops, reservations
         # and Retry-After. Only subsequent reservations use the new cadence.
         super().__init__(path, REGISTERED_SPACING)
-        self.spacing = DISPATCH_SPACING
+        self.cadence_file = cadence_file
+
+    def wait(self, stopped=lambda: False):
+        def poll():
+            if stopped():
+                return True
+            try:
+                spacing = float(self.cadence_file.read_text())
+            except FileNotFoundError:
+                spacing = DISPATCH_SPACING
+            if not math.isfinite(spacing) or spacing <= 0:
+                raise ValueError("Expected a positive finite dispatch interval")
+            self.spacing = spacing
+            return False
+        return super().wait(poll)
 
     def cooldown(self):
         # The operator chose per-wire retries for stream failures.
@@ -58,7 +73,8 @@ def request(private, service, stage, wire, digest):
             try:
                 assert sampler.reference_sha==service
                 sampler.control.close()
-                sampler.control=Control(private.parents[1]/"b2_candidate_persist_fr3_v1/private/transport/dispatch.sqlite")
+                sampler.control=Control(private.parents[1]/"b2_candidate_persist_fr3_v1/private/transport/dispatch.sqlite",
+                                        root/"DISPATCH_SECONDS")
                 sampler.opener=Headers(sampler.opener,sampler.control)
                 try:
                     sampler.perform(unit,wire)

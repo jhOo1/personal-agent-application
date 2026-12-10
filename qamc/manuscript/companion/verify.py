@@ -428,16 +428,25 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
         assert q[0] == g[0] == l[0]
         full_rows.append([q[0], *q[1:4], *g[1:4], *l[1:4]])
     assert marked_rows("rpe-main") == full_rows
-    wide_dir = REPORTS / "rpeval_six_system_wide_v1"
-    wide_helpers = run_path(str(wide_dir / "verify_public.py"))
-    joint_wide = wide_helpers["verify"]()
-    expected_wide = []
-    assert json.loads((wide_dir/"RESULT.json").read_bytes())["graded"]["FULL"] == 151
-    for arm in ("RP", "DES2GEN", "MEMADAPTER", "MEMGATE", "QAMC"):
-        row = joint_wide["scores"][arm]
-        expected_wide.append([wide_helpers["LABEL"][arm], f"{100*row['micro']/joint_wide['positions']:.1f}",
-                              f"{100*row['macro']/joint_wide['tasks']:.1f}"])
-    assert marked_rows("wide-execution") == expected_wide
+    release_dir = REPORTS / "rpeval_release_five_v1"
+    release = run_path(str(release_dir/"settle.py"))
+    replayed = release["aggregate"](json.loads((release_dir/"ANONYMOUS.json").read_bytes()))
+    recorded = json.loads((release_dir/"RESULT.json").read_bytes())
+    assert all(replayed[k] == recorded[k] for k in replayed)
+    for scope, marker in (("all","release-execution"),("single","release-single"),("multi","release-multi")):
+        metrics = replayed[scope]["metrics"]
+        fields = ("Micro","Macro","Judge") if scope=="all" else release["FIELDS"]
+        expected_release = []
+        for arm, label in (("RP","RP-Reasoner"),("DES2GEN","Des2Gen"),("MEMADAPTER","MemAdapter"),("MEMGATE","MemGate"),("QAMC","QAMC")):
+            cells=[label]
+            for key in fields:
+                field=metrics[key]
+                total=field["totals"][arm]
+                den=field["denominator"]
+                value=(percent(total,den) if key in ("Micro","Macro") else f"{total/den:.2f}") if den else "---"
+                cells.append(value)
+            expected_release.append(cells)
+        assert marked_rows(marker)==expected_release
     backbone = json.loads((REPORTS / "rpeval_gpt41_execution_v1/RESULTS.json").read_bytes())["metrics"]
     backbone_rows = []
     for alias,label in (("qwen3.8-flash","Qwen"),("gpt-4.1","GPT-4.1")):
