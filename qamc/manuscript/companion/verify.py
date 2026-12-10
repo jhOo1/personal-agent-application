@@ -188,6 +188,7 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
         return table.split(r"\midrule", 1)[1].split(r"\bottomrule", 1)[0].strip()
 
     def numeric_rows(table):
+        table = table.replace(r"\QAMCRow", "").strip()
         clean = re.sub(r"\\midrule|\\addlinespace\[\d+pt\]", "", table)
         clean = re.sub(r"\\textbf\{([^{}]+)\}", r"\1", clean)
         return [[cell.strip() for cell in row.split("&")] for row in clean.split(r"\\") if "&" in row]
@@ -427,6 +428,32 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
         assert q[0] == g[0] == l[0]
         full_rows.append([q[0], *q[1:4], *g[1:4], *l[1:4]])
     assert marked_rows("rpe-main") == full_rows
+    wide_dir = REPORTS / "rpeval_six_system_wide_v1"
+    wide_helpers = run_path(str(wide_dir / "verify_public.py"))
+    joint_wide = wide_helpers["verify"]()
+    expected_wide = []
+    for arm in wide_helpers["ORDER"]:
+        row = joint_wide["scores"][arm]
+        expected_wide.append([wide_helpers["LABEL"][arm], f"{100*row['micro']/joint_wide['positions']:.1f}",
+                              f"{100*row['macro']/joint_wide['tasks']:.1f}"])
+    assert marked_rows("wide-execution") == expected_wide
+    backbone = json.loads((REPORTS / "rpeval_gpt41_execution_v1/RESULTS.json").read_bytes())["metrics"]
+    backbone_rows = []
+    for alias,label in (("qwen3.8-flash","Qwen"),("gpt-4.1","GPT-4.1")):
+        for arm,method in (("RP","RP-Reasoner"),("QAMC","QAMC")):
+            cells = [f"{100*backbone[f]['by_model'][alias]['totals'][arm]/backbone[f]['denominator']:.1f}"
+                     for f in ("Micro","Macro")]
+            backbone_rows.append([label, method, *cells])
+    assert marked_rows("backbone-execution") == backbone_rows
+    half = json.loads((REPORTS / "rpeval_glm52_half_panel_v1/RESULTS.json").read_bytes())["paired_to_previous"]
+    half_rows = []
+    for model in ("Qwen","GPT-4.1","glm-5.2","GPT-4o-mini"):
+        source = half["Qwen" if model=="glm-5.2" else model]
+        assert source["Micro"]["denominator"]==80 and source["Macro"]["denominator"]==16
+        half_rows.append(["GLM-5.2" if model=="glm-5.2" else model] +
+                         [str(source[m]["totals"][model][a]) for m in ("Micro","Macro") for a in ("QAMC","RP")])
+    assert marked_rows("half-sensitivity") == half_rows
+
     details = quality_rows(regrade["outcomes"]["QwenDetailed"]["results"])
     details.insert(-1, memgate_row("DetailedJudge"))
     if numeric_rows(table_rows(r"\label{tab:detailed-quality}")) != details:
@@ -601,7 +628,9 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     assert r"unresolved QAMC outcomes (Table~\ref{tab:persist-native})" in tex
     if numeric_rows(table_rows(r"\label{tab:persist-native}")) != list(persist_rows.values()):
         raise ValueError("Persistence extension differs from assigned-root pass rates")
-    assert marked_rows("bench-first") == expected
+    assert marked_rows("bench-first") == [expected[0], expected[2]]
+    _, aar, mr, completeness, joint = expected[1]
+    assert (rf"{aar}\% AAR, {mr}\% MR, {completeness} completeness and {joint}\% joint success" in tex)
     repeat = json.loads((REPORTS / "benchpres_final_three_draw_v1/SUMMARY.json").read_bytes())
     repeated_rows = []
     assert (repeat["common_draws"], repeat["common_letters"]) == (75, 27)

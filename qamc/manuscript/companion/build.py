@@ -56,6 +56,8 @@ FILES = {
     "rpeval_generative_quality_regrade_v1": ("RESULTS.json", "UPB_BY_ROLE.json", "RUBRIC_CONSISTENCY.json",
                                               "PAIRED_GRADER_SENSITIVITY.json"),
     "rpeval_full_grader_completion_v1": ("RESULTS.json", "ANONYMOUS_GRADES.json", "replay.py"),
+    "rpeval_six_system_wide_v1": ("RESULT.json", "ANONYMOUS.json", "verify_public.py", "MICRO_BOUNDS.json"),
+    "rpeval_gpt41_execution_v1": ("RESULTS.json", "COVERAGE.json"),
     "rpeval_glm52_half_panel_v1": ("RESULTS.json",),
     "rpeval_gpt4omini_fixed_grader_v1": ("RESULTS.json", "DIAGNOSTICS.json"),
     "main_case_mix_v1": ("case_mix.py", "RESULT.json"),

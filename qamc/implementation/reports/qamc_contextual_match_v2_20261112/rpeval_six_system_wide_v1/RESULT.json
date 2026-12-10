@@ -1,0 +1,345 @@
+{
+  "all": {
+    "groups": 35,
+    "positions": 798,
+    "scores": {
+      "DES2GEN": {
+        "macro": 37,
+        "micro": 548
+      },
+      "FULL": {
+        "macro": 27,
+        "micro": 507
+      },
+      "MEMADAPTER": {
+        "macro": 21,
+        "micro": 394
+      },
+      "MEMGATE": {
+        "macro": 34,
+        "micro": 537
+      },
+      "QAMC": {
+        "macro": 93,
+        "micro": 697
+      },
+      "RP": {
+        "macro": 28,
+        "micro": 502
+      }
+    },
+    "tasks": 146
+  },
+  "allocated": 151,
+  "delivery": {
+    "DES2GEN": {
+      "FAILED": 2,
+      "INVALID_CONTRACT": 1,
+      "OK": 148
+    },
+    "FULL": {
+      "OK": 151
+    },
+    "MEMADAPTER": {
+      "INVALID_STAGE2_CONTRACT": 1,
+      "OK": 150
+    },
+    "MEMGATE": {
+      "OK": 151
+    },
+    "QAMC": {
+      "FAILED_DELIVERY_UNKNOWN": 1,
+      "OK": 150
+    },
+    "RP": {
+      "OK": 151
+    }
+  },
+  "graded": {
+    "DES2GEN": 148,
+    "FULL": 151,
+    "MEMADAPTER": 150,
+    "MEMGATE": 151,
+    "QAMC": 150,
+    "RP": 151
+  },
+  "physical": {
+    "bindings": 995,
+    "median_start_spacing_seconds": 3.1012537479400635,
+    "minimum_reported_limits": {},
+    "peak_in_flight_observed": 21,
+    "physical": 329,
+    "pilot_physical": 14,
+    "pilot_statuses": {
+      "OK": 14
+    },
+    "settled_assignments": 232,
+    "stage_cost": {
+      "Actor": {
+        "requests": 31,
+        "retries": 0,
+        "tokens": 95494,
+        "unknown_usage": 0
+      },
+      "ExtensionRoute": {
+        "requests": 1,
+        "retries": 0,
+        "tokens": 2012,
+        "unknown_usage": false
+      },
+      "Figure14Judge": {
+        "requests": 261,
+        "retries": 0,
+        "tokens": 1298325,
+        "unknown_usage": 0
+      },
+      "IPE": {
+        "requests": 17,
+        "retries": 0,
+        "tokens": 155069,
+        "unknown_usage": 0
+      },
+      "RPR_IPE": {
+        "requests": 2,
+        "retries": 0,
+        "tokens": 22164,
+        "unknown_usage": 0
+      },
+      "RPR_MLE": {
+        "requests": 15,
+        "retries": 0,
+        "tokens": 171750,
+        "unknown_usage": 0
+      },
+      "Writer": {
+        "requests": 2,
+        "retries": 0,
+        "tokens": 3723,
+        "unknown_usage": 0
+      }
+    },
+    "statuses": {
+      "OK": 329
+    }
+  },
+  "positions": 820,
+  "prior_physical": {
+    "bindings": 902,
+    "median_start_spacing_seconds": 3.1028759479522705,
+    "minimum_reported_limits": {},
+    "peak_in_flight_observed": 18,
+    "physical": 153,
+    "pilot_physical": 14,
+    "pilot_statuses": {
+      "OK": 14
+    },
+    "settled_assignments": 232,
+    "stage_cost": {
+      "Actor": {
+        "requests": 47,
+        "retries": 0,
+        "tokens": 96527,
+        "unknown_usage": 1
+      },
+      "ExtensionRoute": {
+        "requests": 1,
+        "retries": 0,
+        "tokens": 3213,
+        "unknown_usage": false
+      },
+      "IPE": {
+        "requests": 40,
+        "retries": 0,
+        "tokens": 242750,
+        "unknown_usage": 1
+      },
+      "RPR_IPE": {
+        "requests": 8,
+        "retries": 0,
+        "tokens": 22916,
+        "unknown_usage": 0
+      },
+      "RPR_MLE": {
+        "requests": 47,
+        "retries": 0,
+        "tokens": 443762,
+        "unknown_usage": 0
+      },
+      "Writer": {
+        "requests": 10,
+        "retries": 0,
+        "tokens": 28966,
+        "unknown_usage": 0
+      }
+    },
+    "statuses": {
+      "FAILED_DELIVERY_UNKNOWN": 2,
+      "OK": 151
+    }
+  },
+  "recovery_attempts": {
+    "0": 327,
+    "1": 2
+  },
+  "requests": {
+    "Actor": {
+      "archive": 85,
+      "new": 30,
+      "retry": 1,
+      "status/OK": 116
+    },
+    "ExtensionPlan": {
+      "archive": 27,
+      "shared/archive": 23,
+      "status/OK": 50
+    },
+    "ExtensionRoute": {
+      "archive": 52,
+      "new": 1,
+      "status/OK": 53
+    },
+    "Figure14Judge": {
+      "archive": 172,
+      "new": 261,
+      "shared/archive": 13,
+      "shared/new": 3,
+      "status/OK": 449
+    },
+    "IPE": {
+      "archive": 56,
+      "new": 16,
+      "retry": 1,
+      "shared/archive": 24,
+      "status/OK": 97
+    },
+    "MLE": {
+      "archive": 2,
+      "shared/archive": 36,
+      "shared/new": 6,
+      "status/OK": 44
+    },
+    "PacketPreparation": {
+      "archive": 53,
+      "status/FAILED_DELIVERY_UNKNOWN": 2,
+      "status/OK": 51
+    },
+    "RPR_IPE": {
+      "archive": 41,
+      "new": 2,
+      "shared/archive": 56,
+      "shared/new": 16,
+      "shared/retry": 1,
+      "status/OK": 116
+    },
+    "RPR_MLE": {
+      "archive": 99,
+      "new": 15,
+      "shared/archive": 2,
+      "status/OK": 116
+    },
+    "Writer": {
+      "archive": 79,
+      "new": 2,
+      "shared/archive": 35,
+      "status/FAILED_DELIVERY_UNKNOWN": 1,
+      "status/OK": 115
+    }
+  },
+  "strata": {
+    "B_only": {
+      "groups": 14,
+      "positions": 131,
+      "scores": {
+        "DES2GEN": {
+          "macro": 6,
+          "micro": 103
+        },
+        "FULL": {
+          "macro": 5,
+          "micro": 98
+        },
+        "MEMADAPTER": {
+          "macro": 5,
+          "micro": 91
+        },
+        "MEMGATE": {
+          "macro": 9,
+          "micro": 109
+        },
+        "QAMC": {
+          "macro": 16,
+          "micro": 117
+        },
+        "RP": {
+          "macro": 7,
+          "micro": 98
+        }
+      },
+      "tasks": 22
+    },
+    "all_A": {
+      "groups": 33,
+      "positions": 260,
+      "scores": {
+        "DES2GEN": {
+          "macro": 15,
+          "micro": 143
+        },
+        "FULL": {
+          "macro": 12,
+          "micro": 137
+        },
+        "MEMADAPTER": {
+          "macro": 9,
+          "micro": 72
+        },
+        "MEMGATE": {
+          "macro": 12,
+          "micro": 141
+        },
+        "QAMC": {
+          "macro": 48,
+          "micro": 244
+        },
+        "RP": {
+          "macro": 9,
+          "micro": 122
+        }
+      },
+      "tasks": 58
+    },
+    "contains_C": {
+      "groups": 27,
+      "positions": 407,
+      "scores": {
+        "DES2GEN": {
+          "macro": 16,
+          "micro": 302
+        },
+        "FULL": {
+          "macro": 10,
+          "micro": 272
+        },
+        "MEMADAPTER": {
+          "macro": 7,
+          "micro": 231
+        },
+        "MEMGATE": {
+          "macro": 13,
+          "micro": 287
+        },
+        "QAMC": {
+          "macro": 29,
+          "micro": 336
+        },
+        "RP": {
+          "macro": 12,
+          "micro": 282
+        }
+      },
+      "tasks": 66
+    }
+  },
+  "total_physical": 482,
+  "total_reported_tokens": 2586671
+}
