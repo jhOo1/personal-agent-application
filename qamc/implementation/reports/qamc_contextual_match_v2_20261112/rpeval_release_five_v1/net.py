@@ -10,7 +10,16 @@ from proposals.qamc_protocol_alignment.sampling import sampling_key
 from proposals.qamc_protocol_alignment.transport import DispatchControl
 import json
 
+REGISTERED_SPACING = 3.1
+DISPATCH_SPACING = 2.8
+
 class Control(DispatchControl):
+    def __init__(self, path):
+        # Initialize the original shared queue, retaining hard stops, reservations
+        # and Retry-After. Only subsequent reservations use the new cadence.
+        super().__init__(path, REGISTERED_SPACING)
+        self.spacing = DISPATCH_SPACING
+
     def cooldown(self):
         # The operator chose per-wire retries for stream failures.
         pass
@@ -39,7 +48,7 @@ class Headers:
 def request(private, service, stage, wire, digest):
     root=private/"transport"
     protocol=dict(study=private.parent.name,model=wire["model"],request=digest,
-                  concurrency=1,spacing_seconds=3.1,automatic_retries=0,
+                  concurrency=1,spacing_seconds=REGISTERED_SPACING,automatic_retries=0,
                   stages={stage:{k:wire[k] for k in ("temperature","max_tokens")}})
     for attempt in range(3):
         unit=dict(protocol_sha256=sha(protocol),method="shared",stage=stage,root_id=digest,replicate=attempt)
@@ -49,7 +58,7 @@ def request(private, service, stage, wire, digest):
             try:
                 assert sampler.reference_sha==service
                 sampler.control.close()
-                sampler.control=Control(private.parents[1]/"b2_candidate_persist_fr3_v1/private/transport/dispatch.sqlite",3.1)
+                sampler.control=Control(private.parents[1]/"b2_candidate_persist_fr3_v1/private/transport/dispatch.sqlite")
                 sampler.opener=Headers(sampler.opener,sampler.control)
                 try:
                     sampler.perform(unit,wire)
