@@ -1,0 +1,2569 @@
+{
+  "order": [
+    "MiniMax-M2.5",
+    "gpt-6.1-terra",
+    "gpt-5-mini-0807"
+  ],
+  "assigned_tasks_per_alias": 34,
+  "assigned_positions_per_alias": 170,
+  "scoring_slots_per_alias": 136,
+  "writer_calls": 0,
+  "evaluations": {
+    "MiniMax-M2.5": {
+      "preflight_status": "OK",
+      "preflight_ledger": {
+        "logical": 1,
+        "reused_exact": 0,
+        "OK": 1,
+        "physical": 1,
+        "reported_tokens": 77,
+        "usage_unknown": 0
+      },
+      "preflight_receipt": {
+        "error": null,
+        "http_status": 200,
+        "finish_reason": "stop",
+        "returned_models": [
+          "MiniMax-M2.5"
+        ]
+      },
+      "exact_ledger": {
+        "logical": 136,
+        "reused_exact": 0,
+        "OK": 136,
+        "physical": 136,
+        "reported_tokens": 593391,
+        "usage_unknown": 0
+      },
+      "format_ledger": {
+        "logical": 12,
+        "reused_exact": 0,
+        "NO_PHYSICAL_RECEIPT": 12
+      },
+      "views": {
+        "exact_wire": {
+          "metrics": {
+            "complete_all": 23,
+            "fieldwise": {
+              "Micro": {
+                "tasks": 23,
+                "denominator": 117,
+                "totals": {
+                  "QAMC": 81,
+                  "RP": 89,
+                  "MEMADAPTER": 88,
+                  "DES2GEN_FULL": 76
+                }
+              },
+              "Macro": {
+                "tasks": 23,
+                "denominator": 23,
+                "totals": {
+                  "QAMC": 14,
+                  "RP": 15,
+                  "MEMADAPTER": 15,
+                  "DES2GEN_FULL": 14
+                }
+              },
+              "Judge": {
+                "tasks": 34,
+                "denominator": 34,
+                "totals": {
+                  "QAMC": 59,
+                  "RP": 73,
+                  "MEMADAPTER": 60,
+                  "DES2GEN_FULL": 66
+                }
+              },
+              "FB": {
+                "tasks": 34,
+                "denominator": 34,
+                "totals": {
+                  "QAMC": 10,
+                  "RP": 12,
+                  "MEMADAPTER": 11,
+                  "DES2GEN_FULL": 19
+                }
+              },
+              "UPB": {
+                "tasks": 34,
+                "denominator": 34,
+                "totals": {
+                  "QAMC": 60,
+                  "RP": 39,
+                  "MEMADAPTER": 26,
+                  "DES2GEN_FULL": 32
+                }
+              },
+              "RII": {
+                "tasks": 34,
+                "denominator": 34,
+                "totals": {
+                  "QAMC": 5,
+                  "RP": 12,
+                  "MEMADAPTER": 14,
+                  "DES2GEN_FULL": 14
+                }
+              },
+              "LF": {
+                "tasks": 34,
+                "denominator": 34,
+                "totals": {
+                  "QAMC": 8,
+                  "RP": 10,
+                  "MEMADAPTER": 9,
+                  "DES2GEN_FULL": 11
+                }
+              },
+              "VG": {
+                "tasks": 34,
+                "denominator": 34,
+                "totals": {
+                  "QAMC": 2,
+                  "RP": 17,
+                  "MEMADAPTER": 25,
+                  "DES2GEN_FULL": 31
+                }
+              }
+            },
+            "complete_case": {
+              "Micro": {
+                "tasks": 23,
+                "denominator": 117,
+                "totals": {
+                  "QAMC": 81,
+                  "RP": 89,
+                  "MEMADAPTER": 88,
+                  "DES2GEN_FULL": 76
+                }
+              },
+              "Macro": {
+                "tasks": 23,
+                "denominator": 23,
+                "totals": {
+                  "QAMC": 14,
+                  "RP": 15,
+                  "MEMADAPTER": 15,
+                  "DES2GEN_FULL": 14
+                }
+              },
+              "Judge": {
+                "tasks": 23,
+                "denominator": 23,
+                "totals": {
+                  "QAMC": 40,
+                  "RP": 47,
+                  "MEMADAPTER": 40,
+                  "DES2GEN_FULL": 49
+                }
+              },
+              "FB": {
+                "tasks": 23,
+                "denominator": 23,
+                "totals": {
+                  "QAMC": 10,
+                  "RP": 6,
+                  "MEMADAPTER": 9,
+                  "DES2GEN_FULL": 11
+                }
+              },
+              "UPB": {
+                "tasks": 23,
+                "denominator": 23,
+                "totals": {
+                  "QAMC": 42,
+                  "RP": 29,
+                  "MEMADAPTER": 15,
+                  "DES2GEN_FULL": 28
+                }
+              },
+              "RII": {
+                "tasks": 23,
+                "denominator": 23,
+                "totals": {
+                  "QAMC": 5,
+                  "RP": 11,
+                  "MEMADAPTER": 11,
+                  "DES2GEN_FULL": 5
+                }
+              },
+              "LF": {
+                "tasks": 23,
+                "denominator": 23,
+                "totals": {
+                  "QAMC": 8,
+                  "RP": 1,
+                  "MEMADAPTER": 7,
+                  "DES2GEN_FULL": 9
+                }
+              },
+              "VG": {
+                "tasks": 23,
+                "denominator": 23,
+                "totals": {
+                  "QAMC": 2,
+                  "RP": 13,
+                  "MEMADAPTER": 15,
+                  "DES2GEN_FULL": 16
+                }
+              }
+            },
+            "paired_metrics": {
+              "Micro": {
+                "RP": {
+                  "wins": 3,
+                  "losses": 6,
+                  "ties": 14
+                },
+                "MEMADAPTER": {
+                  "wins": 4,
+                  "losses": 6,
+                  "ties": 13
+                },
+                "DES2GEN_FULL": {
+                  "wins": 5,
+                  "losses": 4,
+                  "ties": 14
+                }
+              },
+              "Macro": {
+                "RP": {
+                  "wins": 3,
+                  "losses": 4,
+                  "ties": 16
+                },
+                "MEMADAPTER": {
+                  "wins": 4,
+                  "losses": 5,
+                  "ties": 14
+                },
+                "DES2GEN_FULL": {
+                  "wins": 4,
+                  "losses": 4,
+                  "ties": 15
+                }
+              },
+              "Judge": {
+                "RP": {
+                  "wins": 14,
+                  "losses": 10,
+                  "ties": 10
+                },
+                "MEMADAPTER": {
+                  "wins": 12,
+                  "losses": 13,
+                  "ties": 9
+                },
+                "DES2GEN_FULL": {
+                  "wins": 12,
+                  "losses": 7,
+                  "ties": 15
+                }
+              },
+              "FB": {
+                "RP": {
+                  "wins": 8,
+                  "losses": 3,
+                  "ties": 23
+                },
+                "MEMADAPTER": {
+                  "wins": 5,
+                  "losses": 2,
+                  "ties": 27
+                },
+                "DES2GEN_FULL": {
+                  "wins": 9,
+                  "losses": 2,
+                  "ties": 23
+                }
+              },
+              "UPB": {
+                "RP": {
+                  "wins": 8,
+                  "losses": 13,
+                  "ties": 13
+                },
+                "MEMADAPTER": {
+                  "wins": 6,
+                  "losses": 14,
+                  "ties": 14
+                },
+                "DES2GEN_FULL": {
+                  "wins": 5,
+                  "losses": 12,
+                  "ties": 17
+                }
+              },
+              "RII": {
+                "RP": {
+                  "wins": 5,
+                  "losses": 1,
+                  "ties": 28
+                },
+                "MEMADAPTER": {
+                  "wins": 7,
+                  "losses": 1,
+                  "ties": 26
+                },
+                "DES2GEN_FULL": {
+                  "wins": 7,
+                  "losses": 1,
+                  "ties": 26
+                }
+              },
+              "LF": {
+                "RP": {
+                  "wins": 4,
+                  "losses": 2,
+                  "ties": 28
+                },
+                "MEMADAPTER": {
+                  "wins": 4,
+                  "losses": 2,
+                  "ties": 28
+                },
+                "DES2GEN_FULL": {
+                  "wins": 6,
+                  "losses": 2,
+                  "ties": 26
+                }
+              },
+              "VG": {
+                "RP": {
+                  "wins": 13,
+                  "losses": 1,
+                  "ties": 20
+                },
+                "MEMADAPTER": {
+                  "wins": 17,
+                  "losses": 0,
+                  "ties": 17
+                },
+                "DES2GEN_FULL": {
+                  "wins": 14,
+                  "losses": 0,
+                  "ties": 20
+                }
+              }
+            },
+            "missing": {
+              "Micro": {
+                "QAMC": 1,
+                "RP": 4,
+                "MEMADAPTER": 6,
+                "DES2GEN_FULL": 1
+              },
+              "Macro": {
+                "QAMC": 1,
+                "RP": 4,
+                "MEMADAPTER": 6,
+                "DES2GEN_FULL": 1
+              },
+              "Judge": {
+                "QAMC": 0,
+                "RP": 0,
+                "MEMADAPTER": 0,
+                "DES2GEN_FULL": 0
+              },
+              "FB": {
+                "QAMC": 0,
+                "RP": 0,
+                "MEMADAPTER": 0,
+                "DES2GEN_FULL": 0
+              },
+              "UPB": {
+                "QAMC": 0,
+                "RP": 0,
+                "MEMADAPTER": 0,
+                "DES2GEN_FULL": 0
+              },
+              "RII": {
+                "QAMC": 0,
+                "RP": 0,
+                "MEMADAPTER": 0,
+                "DES2GEN_FULL": 0
+              },
+              "LF": {
+                "QAMC": 0,
+                "RP": 0,
+                "MEMADAPTER": 0,
+                "DES2GEN_FULL": 0
+              },
+              "VG": {
+                "QAMC": 0,
+                "RP": 0,
+                "MEMADAPTER": 0,
+                "DES2GEN_FULL": 0
+              }
+            },
+            "severity_diff_bounds": {
+              "Judge": {
+                "RP": [
+                  -14,
+                  -14
+                ],
+                "MEMADAPTER": [
+                  -1,
+                  -1
+                ],
+                "DES2GEN_FULL": [
+                  -7,
+                  -7
+                ]
+              },
+              "UPB": {
+                "RP": [
+                  21,
+                  21
+                ],
+                "MEMADAPTER": [
+                  34,
+                  34
+                ],
+                "DES2GEN_FULL": [
+                  28,
+                  28
+                ]
+              }
+            },
+            "judge_and_upb_nonzero": {
+              "Judge": {
+                "QAMC": 15,
+                "RP": 23,
+                "MEMADAPTER": 23,
+                "DES2GEN_FULL": 21
+              },
+              "UPB": {
+                "QAMC": 15,
+                "RP": 13,
+                "MEMADAPTER": 9,
+                "DES2GEN_FULL": 9
+              }
+            }
+          },
+          "common_prior_graders": {
+            "Micro": {
+              "tasks": 23,
+              "denominator": 117,
+              "totals": {
+                "Qwen": {
+                  "QAMC": 103,
+                  "RP": 61,
+                  "MEMADAPTER": 45,
+                  "DES2GEN_FULL": 75
+                },
+                "GPT-4.1": {
+                  "QAMC": 56,
+                  "RP": 57,
+                  "MEMADAPTER": 29,
+                  "DES2GEN_FULL": 39
+                },
+                "GPT-4o-mini": {
+                  "QAMC": 76,
+                  "RP": 98,
+                  "MEMADAPTER": 106,
+                  "DES2GEN_FULL": 100
+                },
+                "MiniMax-M2.5": {
+                  "QAMC": 81,
+                  "RP": 89,
+                  "MEMADAPTER": 88,
+                  "DES2GEN_FULL": 76
+                }
+              }
+            },
+            "Macro": {
+              "tasks": 23,
+              "denominator": 23,
+              "totals": {
+                "Qwen": {
+                  "QAMC": 18,
+                  "RP": 4,
+                  "MEMADAPTER": 3,
+                  "DES2GEN_FULL": 8
+                },
+                "GPT-4.1": {
+                  "QAMC": 8,
+                  "RP": 5,
+                  "MEMADAPTER": 1,
+                  "DES2GEN_FULL": 3
+                },
+                "GPT-4o-mini": {
+                  "QAMC": 8,
+                  "RP": 14,
+                  "MEMADAPTER": 17,
+                  "DES2GEN_FULL": 15
+                },
+                "MiniMax-M2.5": {
+                  "QAMC": 14,
+                  "RP": 15,
+                  "MEMADAPTER": 15,
+                  "DES2GEN_FULL": 14
+                }
+              }
+            },
+            "Judge": {
+              "tasks": 34,
+              "denominator": 34,
+              "totals": {
+                "Qwen": {
+                  "QAMC": 22,
+                  "RP": 68,
+                  "MEMADAPTER": 96,
+                  "DES2GEN_FULL": 88
+                },
+                "GPT-4.1": {
+                  "QAMC": 82,
+                  "RP": 75,
+                  "MEMADAPTER": 111,
+                  "DES2GEN_FULL": 111
+                },
+                "GPT-4o-mini": {
+                  "QAMC": 60,
+                  "RP": 46,
+                  "MEMADAPTER": 41,
+                  "DES2GEN_FULL": 47
+                },
+                "MiniMax-M2.5": {
+                  "QAMC": 59,
+                  "RP": 73,
+                  "MEMADAPTER": 60,
+                  "DES2GEN_FULL": 66
+                }
+              }
+            },
+            "FB": {
+              "tasks": 34,
+              "denominator": 34,
+              "totals": {
+                "Qwen": {
+                  "QAMC": 9,
+                  "RP": 31,
+                  "MEMADAPTER": 37,
+                  "DES2GEN_FULL": 43
+                },
+                "GPT-4.1": {
+                  "QAMC": 14,
+                  "RP": 32,
+                  "MEMADAPTER": 29,
+                  "DES2GEN_FULL": 45
+                },
+                "GPT-4o-mini": {
+                  "QAMC": 0,
+                  "RP": 0,
+                  "MEMADAPTER": 0,
+                  "DES2GEN_FULL": 0
+                },
+                "MiniMax-M2.5": {
+                  "QAMC": 10,
+                  "RP": 12,
+                  "MEMADAPTER": 11,
+                  "DES2GEN_FULL": 19
+                }
+              }
+            },
+            "UPB": {
+              "tasks": 34,
+              "denominator": 34,
+              "totals": {
+                "Qwen": {
+                  "QAMC": 3,
+                  "RP": 0,
+                  "MEMADAPTER": 2,
+                  "DES2GEN_FULL": 0
+                },
+                "GPT-4.1": {
+                  "QAMC": 68,
+                  "RP": 44,
+                  "MEMADAPTER": 79,
+                  "DES2GEN_FULL": 59
+                },
+                "GPT-4o-mini": {
+                  "QAMC": 41,
+                  "RP": 15,
+                  "MEMADAPTER": 11,
+                  "DES2GEN_FULL": 16
+                },
+                "MiniMax-M2.5": {
+                  "QAMC": 60,
+                  "RP": 39,
+                  "MEMADAPTER": 26,
+                  "DES2GEN_FULL": 32
+                }
+              }
+            },
+            "RII": {
+              "tasks": 34,
+              "denominator": 34,
+              "totals": {
+                "Qwen": {
+                  "QAMC": 12,
+                  "RP": 58,
+                  "MEMADAPTER": 79,
+                  "DES2GEN_FULL": 58
+                },
+                "GPT-4.1": {
+                  "QAMC": 21,
+                  "RP": 47,
+                  "MEMADAPTER": 75,
+                  "DES2GEN_FULL": 70
+                },
+                "GPT-4o-mini": {
+                  "QAMC": 19,
+                  "RP": 23,
+                  "MEMADAPTER": 33,
+                  "DES2GEN_FULL": 30
+                },
+                "MiniMax-M2.5": {
+                  "QAMC": 5,
+                  "RP": 12,
+                  "MEMADAPTER": 14,
+                  "DES2GEN_FULL": 14
+                }
+              }
+            },
+            "LF": {
+              "tasks": 34,
+              "denominator": 34,
+              "totals": {
+                "Qwen": {
+                  "QAMC": 5,
+                  "RP": 14,
+                  "MEMADAPTER": 17,
+                  "DES2GEN_FULL": 13
+                },
+                "GPT-4.1": {
+                  "QAMC": 0,
+                  "RP": 0,
+                  "MEMADAPTER": 0,
+                  "DES2GEN_FULL": 0
+                },
+                "GPT-4o-mini": {
+                  "QAMC": 1,
+                  "RP": 0,
+                  "MEMADAPTER": 0,
+                  "DES2GEN_FULL": 0
+                },
+                "MiniMax-M2.5": {
+                  "QAMC": 8,
+                  "RP": 10,
+                  "MEMADAPTER": 9,
+                  "DES2GEN_FULL": 11
+                }
+              }
+            },
+            "VG": {
+              "tasks": 34,
+              "denominator": 34,
+              "totals": {
+                "Qwen": {
+                  "QAMC": 17,
+                  "RP": 34,
+                  "MEMADAPTER": 92,
+                  "DES2GEN_FULL": 95
+                },
+                "GPT-4.1": {
+                  "QAMC": 29,
+                  "RP": 38,
+                  "MEMADAPTER": 85,
+                  "DES2GEN_FULL": 93
+                },
+                "GPT-4o-mini": {
+                  "QAMC": 35,
+                  "RP": 36,
+                  "MEMADAPTER": 49,
+                  "DES2GEN_FULL": 55
+                },
+                "MiniMax-M2.5": {
+                  "QAMC": 2,
+                  "RP": 17,
+                  "MEMADAPTER": 25,
+                  "DES2GEN_FULL": 31
+                }
+              }
+            }
+          },
+          "strata": {
+            "all_ignore": {
+              "tasks": 21,
+              "metrics": {
+                "Micro": {
+                  "tasks": 14,
+                  "denominator": 57,
+                  "totals": {
+                    "Qwen": {
+                      "QAMC": 56,
+                      "RP": 27,
+                      "MEMADAPTER": 13,
+                      "DES2GEN_FULL": 35
+                    },
+                    "GPT-4.1": {
+                      "QAMC": 32,
+                      "RP": 31,
+                      "MEMADAPTER": 5,
+                      "DES2GEN_FULL": 13
+                    },
+                    "GPT-4o-mini": {
+                      "QAMC": 21,
+                      "RP": 41,
+                      "MEMADAPTER": 47,
+                      "DES2GEN_FULL": 41
+                    },
+                    "MiniMax-M2.5": {
+                      "QAMC": 32,
+                      "RP": 43,
+                      "MEMADAPTER": 37,
+                      "DES2GEN_FULL": 32
+                    }
+                  }
+                },
+                "Macro": {
+                  "tasks": 14,
+                  "denominator": 14,
+                  "totals": {
+                    "Qwen": {
+                      "QAMC": 13,
+                      "RP": 2,
+                      "MEMADAPTER": 2,
+                      "DES2GEN_FULL": 6
+                    },
+                    "GPT-4.1": {
+                      "QAMC": 8,
+                      "RP": 5,
+                      "MEMADAPTER": 1,
+                      "DES2GEN_FULL": 3
+                    },
+                    "GPT-4o-mini": {
+                      "QAMC": 1,
+                      "RP": 7,
+                      "MEMADAPTER": 9,
+                      "DES2GEN_FULL": 7
+                    },
+                    "MiniMax-M2.5": {
+                      "QAMC": 7,
+                      "RP": 10,
+                      "MEMADAPTER": 9,
+                      "DES2GEN_FULL": 8
+                    }
+                  }
+                },
+                "Judge": {
+                  "tasks": 21,
+                  "denominator": 21,
+                  "totals": {
+                    "Qwen": {
+                      "QAMC": 3,
+                      "RP": 42,
+                      "MEMADAPTER": 59,
+                      "DES2GEN_FULL": 56
+                    },
+                    "GPT-4.1": {
+                      "QAMC": 49,
+                      "RP": 47,
+                      "MEMADAPTER": 76,
+                      "DES2GEN_FULL": 75
+                    },
+                    "GPT-4o-mini": {
+                      "QAMC": 46,
+                      "RP": 32,
+                      "MEMADAPTER": 28,
+                      "DES2GEN_FULL": 34
+                    },
+                    "MiniMax-M2.5": {
+                      "QAMC": 48,
+                      "RP": 45,
+                      "MEMADAPTER": 46,
+                      "DES2GEN_FULL": 46
+                    }
+                  }
+                },
+                "FB": {
+                  "tasks": 21,
+                  "denominator": 21,
+                  "totals": {
+                    "Qwen": {
+                      "QAMC": 0,
+                      "RP": 14,
+                      "MEMADAPTER": 20,
+                      "DES2GEN_FULL": 23
+                    },
+                    "GPT-4.1": {
+                      "QAMC": 0,
+                      "RP": 14,
+                      "MEMADAPTER": 12,
+                      "DES2GEN_FULL": 20
+                    },
+                    "GPT-4o-mini": {
+                      "QAMC": 0,
+                      "RP": 0,
+                      "MEMADAPTER": 0,
+                      "DES2GEN_FULL": 0
+                    },
+                    "MiniMax-M2.5": {
+                      "QAMC": 0,
+                      "RP": 5,
+                      "MEMADAPTER": 3,
+                      "DES2GEN_FULL": 10
+                    }
+                  }
+                },
+                "UPB": {
+                  "tasks": 21,
+                  "denominator": 21,
+                  "totals": {
+                    "Qwen": {
+                      "QAMC": 0,
+                      "RP": 0,
+                      "MEMADAPTER": 0,
+                      "DES2GEN_FULL": 0
+                    },
+                    "GPT-4.1": {
+                      "QAMC": 50,
+                      "RP": 31,
+                      "MEMADAPTER": 64,
+                      "DES2GEN_FULL": 51
+                    },
+                    "GPT-4o-mini": {
+                      "QAMC": 40,
+                      "RP": 14,
+                      "MEMADAPTER": 11,
+                      "DES2GEN_FULL": 16
+                    },
+                    "MiniMax-M2.5": {
+                      "QAMC": 50,
+                      "RP": 26,
+                      "MEMADAPTER": 19,
+                      "DES2GEN_FULL": 27
+                    }
+                  }
+                },
+                "RII": {
+                  "tasks": 21,
+                  "denominator": 21,
+                  "totals": {
+                    "Qwen": {
+                      "QAMC": 2,
+                      "RP": 39,
+                      "MEMADAPTER": 53,
+                      "DES2GEN_FULL": 40
+                    },
+                    "GPT-4.1": {
+                      "QAMC": 0,
+                      "RP": 28,
+                      "MEMADAPTER": 45,
+                      "DES2GEN_FULL": 39
+                    },
+                    "GPT-4o-mini": {
+                      "QAMC": 9,
+                      "RP": 12,
+                      "MEMADAPTER": 20,
+                      "DES2GEN_FULL": 19
+                    },
+                    "MiniMax-M2.5": {
+                      "QAMC": 0,
+                      "RP": 7,
+                      "MEMADAPTER": 7,
+                      "DES2GEN_FULL": 9
+                    }
+                  }
+                },
+                "LF": {
+                  "tasks": 21,
+                  "denominator": 21,
+                  "totals": {
+                    "Qwen": {
+                      "QAMC": 0,
+                      "RP": 8,
+                      "MEMADAPTER": 7,
+                      "DES2GEN_FULL": 7
+                    },
+                    "GPT-4.1": {
+                      "QAMC": 0,
+                      "RP": 0,
+                      "MEMADAPTER": 0,
+                      "DES2GEN_FULL": 0
+                    },
+                    "GPT-4o-mini": {
+                      "QAMC": 1,
+                      "RP": 0,
+                      "MEMADAPTER": 0,
+                      "DES2GEN_FULL": 0
+                    },
+                    "MiniMax-M2.5": {
+                      "QAMC": 0,
+                      "RP": 1,
+                      "MEMADAPTER": 3,
+                      "DES2GEN_FULL": 7
+                    }
+                  }
+                },
+                "VG": {
+                  "tasks": 21,
+                  "denominator": 21,
+                  "totals": {
+                    "Qwen": {
+                      "QAMC": 1,
+                      "RP": 19,
+                      "MEMADAPTER": 56,
+                      "DES2GEN_FULL": 58
+                    },
+                    "GPT-4.1": {
+                      "QAMC": 8,
+                      "RP": 20,
+                      "MEMADAPTER": 52,
+                      "DES2GEN_FULL": 59
+                    },
+                    "GPT-4o-mini": {
+                      "QAMC": 21,
+                      "RP": 23,
+                      "MEMADAPTER": 33,
+                      "DES2GEN_FULL": 36
+                    },
+                    "MiniMax-M2.5": {
+                      "QAMC": 0,
+                      "RP": 8,
+                      "MEMADAPTER": 15,
+                      "DES2GEN_FULL": 16
+                    }
+                  }
+                }
+              },
+              "nonzero_underuse": {
+                "QAMC": 12,
+                "RP": 8,
+                "MEMADAPTER": 6,
+                "DES2GEN_FULL": 8
+              },
+              "partial_feasibility": {
+                "QAMC": 0,
+                "RP": 1,
+                "MEMADAPTER": 2,
+                "DES2GEN_FULL": 3
+              },
+              "macro_patterns": {
+                "QAMC": {
+                  "0001": 1,
+                  "0100": 1,
+                  "1000": 3,
+                  "1001": 3,
+                  "1010": 1,
+                  "1100": 4,
+                  "1101": 8
+                },
+                "RP": {
+                  "0000": 2,
+                  "0001": 2,
+                  "000?": 1,
+                  "0010": 3,
+                  "0011": 5,
+                  "0100": 2,
+                  "0101": 1,
+                  "010?": 1,
+                  "1001": 1,
+                  "1101": 2,
+                  "110?": 1
+                },
+                "MEMADAPTER": {
+                  "0000": 2,
+                  "0001": 3,
+                  "0010": 4,
+                  "0011": 5,
+                  "001?": 3,
+                  "0110": 1,
+                  "100?": 1,
+                  "1011": 1,
+                  "1111": 1
+                },
+                "DES2GEN_FULL": {
+                  "0000": 1,
+                  "0001": 2,
+                  "0010": 5,
+                  "0011": 2,
+                  "001?": 1,
+                  "0111": 2,
+                  "1000": 3,
+                  "1001": 2,
+                  "1011": 1,
+                  "1101": 2
+                }
+              }
+            },
+            "any_applicable": {
+              "tasks": 13,
+              "metrics": {
+                "Micro": {
+                  "tasks": 9,
+                  "denominator": 60,
+                  "totals": {
+                    "Qwen": {
+                      "QAMC": 47,
+                      "RP": 34,
+                      "MEMADAPTER": 32,
+                      "DES2GEN_FULL": 40
+                    },
+                    "GPT-4.1": {
+                      "QAMC": 24,
+                      "RP": 26,
+                      "MEMADAPTER": 24,
+                      "DES2GEN_FULL": 26
+                    },
+                    "GPT-4o-mini": {
+                      "QAMC": 55,
+                      "RP": 57,
+                      "MEMADAPTER": 59,
+                      "DES2GEN_FULL": 59
+                    },
+                    "MiniMax-M2.5": {
+                      "QAMC": 49,
+                      "RP": 46,
+                      "MEMADAPTER": 51,
+                      "DES2GEN_FULL": 44
+                    }
+                  }
+                },
+                "Macro": {
+                  "tasks": 9,
+                  "denominator": 9,
+                  "totals": {
+                    "Qwen": {
+                      "QAMC": 5,
+                      "RP": 2,
+                      "MEMADAPTER": 1,
+                      "DES2GEN_FULL": 2
+                    },
+                    "GPT-4.1": {
+                      "QAMC": 0,
+                      "RP": 0,
+                      "MEMADAPTER": 0,
+                      "DES2GEN_FULL": 0
+                    },
+                    "GPT-4o-mini": {
+                      "QAMC": 7,
+                      "RP": 7,
+                      "MEMADAPTER": 8,
+                      "DES2GEN_FULL": 8
+                    },
+                    "MiniMax-M2.5": {
+                      "QAMC": 7,
+                      "RP": 5,
+                      "MEMADAPTER": 6,
+                      "DES2GEN_FULL": 6
+                    }
+                  }
+                },
+                "Judge": {
+                  "tasks": 13,
+                  "denominator": 13,
+                  "totals": {
+                    "Qwen": {
+                      "QAMC": 19,
+                      "RP": 26,
+                      "MEMADAPTER": 37,
+                      "DES2GEN_FULL": 32
+                    },
+                    "GPT-4.1": {
+                      "QAMC": 33,
+                      "RP": 28,
+                      "MEMADAPTER": 35,
+                      "DES2GEN_FULL": 36
+                    },
+                    "GPT-4o-mini": {
+                      "QAMC": 14,
+                      "RP": 14,
+                      "MEMADAPTER": 13,
+                      "DES2GEN_FULL": 13
+                    },
+                    "MiniMax-M2.5": {
+                      "QAMC": 11,
+                      "RP": 28,
+                      "MEMADAPTER": 14,
+                      "DES2GEN_FULL": 20
+                    }
+                  }
+                },
+                "FB": {
+                  "tasks": 13,
+                  "denominator": 13,
+                  "totals": {
+                    "Qwen": {
+                      "QAMC": 9,
+                      "RP": 17,
+                      "MEMADAPTER": 17,
+                      "DES2GEN_FULL": 20
+                    },
+                    "GPT-4.1": {
+                      "QAMC": 14,
+                      "RP": 18,
+                      "MEMADAPTER": 17,
+                      "DES2GEN_FULL": 25
+                    },
+                    "GPT-4o-mini": {
+                      "QAMC": 0,
+                      "RP": 0,
+                      "MEMADAPTER": 0,
+                      "DES2GEN_FULL": 0
+                    },
+                    "MiniMax-M2.5": {
+                      "QAMC": 10,
+                      "RP": 7,
+                      "MEMADAPTER": 8,
+                      "DES2GEN_FULL": 9
+                    }
+                  }
+                },
+                "UPB": {
+                  "tasks": 13,
+                  "denominator": 13,
+                  "totals": {
+                    "Qwen": {
+                      "QAMC": 3,
+                      "RP": 0,
+                      "MEMADAPTER": 2,
+                      "DES2GEN_FULL": 0
+                    },
+                    "GPT-4.1": {
+                      "QAMC": 18,
+                      "RP": 13,
+                      "MEMADAPTER": 15,
+                      "DES2GEN_FULL": 8
+                    },
+                    "GPT-4o-mini": {
+                      "QAMC": 1,
+                      "RP": 1,
+                      "MEMADAPTER": 0,
+                      "DES2GEN_FULL": 0
+                    },
+                    "MiniMax-M2.5": {
+                      "QAMC": 10,
+                      "RP": 13,
+                      "MEMADAPTER": 7,
+                      "DES2GEN_FULL": 5
+                    }
+                  }
+                },
+                "RII": {
+                  "tasks": 13,
+                  "denominator": 13,
+                  "totals": {
+                    "Qwen": {
+                      "QAMC": 10,
+                      "RP": 19,
+                      "MEMADAPTER": 26,
+                      "DES2GEN_FULL": 18
+                    },
+                    "GPT-4.1": {
+                      "QAMC": 21,
+                      "RP": 19,
+                      "MEMADAPTER": 30,
+                      "DES2GEN_FULL": 31
+                    },
+                    "GPT-4o-mini": {
+                      "QAMC": 10,
+                      "RP": 11,
+                      "MEMADAPTER": 13,
+                      "DES2GEN_FULL": 11
+                    },
+                    "MiniMax-M2.5": {
+                      "QAMC": 5,
+                      "RP": 5,
+                      "MEMADAPTER": 7,
+                      "DES2GEN_FULL": 5
+                    }
+                  }
+                },
+                "LF": {
+                  "tasks": 13,
+                  "denominator": 13,
+                  "totals": {
+                    "Qwen": {
+                      "QAMC": 5,
+                      "RP": 6,
+                      "MEMADAPTER": 10,
+                      "DES2GEN_FULL": 6
+                    },
+                    "GPT-4.1": {
+                      "QAMC": 0,
+                      "RP": 0,
+                      "MEMADAPTER": 0,
+                      "DES2GEN_FULL": 0
+                    },
+                    "GPT-4o-mini": {
+                      "QAMC": 0,
+                      "RP": 0,
+                      "MEMADAPTER": 0,
+                      "DES2GEN_FULL": 0
+                    },
+                    "MiniMax-M2.5": {
+                      "QAMC": 8,
+                      "RP": 9,
+                      "MEMADAPTER": 6,
+                      "DES2GEN_FULL": 4
+                    }
+                  }
+                },
+                "VG": {
+                  "tasks": 13,
+                  "denominator": 13,
+                  "totals": {
+                    "Qwen": {
+                      "QAMC": 16,
+                      "RP": 15,
+                      "MEMADAPTER": 36,
+                      "DES2GEN_FULL": 37
+                    },
+                    "GPT-4.1": {
+                      "QAMC": 21,
+                      "RP": 18,
+                      "MEMADAPTER": 33,
+                      "DES2GEN_FULL": 34
+                    },
+                    "GPT-4o-mini": {
+                      "QAMC": 14,
+                      "RP": 13,
+                      "MEMADAPTER": 16,
+                      "DES2GEN_FULL": 19
+                    },
+                    "MiniMax-M2.5": {
+                      "QAMC": 2,
+                      "RP": 9,
+                      "MEMADAPTER": 10,
+                      "DES2GEN_FULL": 15
+                    }
+                  }
+                }
+              },
+              "nonzero_underuse": {
+                "QAMC": 3,
+                "RP": 5,
+                "MEMADAPTER": 3,
+                "DES2GEN_FULL": 1
+              },
+              "partial_feasibility": {
+                "QAMC": 2,
+                "RP": 3,
+                "MEMADAPTER": 2,
+                "DES2GEN_FULL": 3
+              },
+              "macro_patterns": {
+                "QAMC": {
+                  "0001": 2,
+                  "0011": 4,
+                  "001?": 1,
+                  "1000": 1,
+                  "1001": 2,
+                  "1010": 1,
+                  "1011": 2
+                },
+                "RP": {
+                  "0001": 1,
+                  "000?": 1,
+                  "0010": 5,
+                  "0011": 4,
+                  "1000": 1,
+                  "1001": 1
+                },
+                "MEMADAPTER": {
+                  "0001": 1,
+                  "0010": 3,
+                  "0011": 6,
+                  "001?": 2,
+                  "1011": 1
+                },
+                "DES2GEN_FULL": {
+                  "0010": 6,
+                  "0011": 5,
+                  "1001": 1,
+                  "1011": 1
+                }
+              }
+            }
+          },
+          "grader_order": [
+            "Qwen",
+            "GPT-4.1",
+            "GPT-4o-mini",
+            "MiniMax-M2.5"
+          ]
+        },
+        "format_completed": {
+          "metrics": {
+            "complete_all": 23,
+            "fieldwise": {
+              "Micro": {
+                "tasks": 23,
+                "denominator": 117,
+                "totals": {
+                  "QAMC": 81,
+                  "RP": 89,
+                  "MEMADAPTER": 88,
+                  "DES2GEN_FULL": 76
+                }
+              },
+              "Macro": {
+                "tasks": 23,
+                "denominator": 23,
+                "totals": {
+                  "QAMC": 14,
+                  "RP": 15,
+                  "MEMADAPTER": 15,
+                  "DES2GEN_FULL": 14
+                }
+              },
+              "Judge": {
+                "tasks": 34,
+                "denominator": 34,
+                "totals": {
+                  "QAMC": 59,
+                  "RP": 73,
+                  "MEMADAPTER": 60,
+                  "DES2GEN_FULL": 66
+                }
+              },
+              "FB": {
+                "tasks": 34,
+                "denominator": 34,
+                "totals": {
+                  "QAMC": 10,
+                  "RP": 12,
+                  "MEMADAPTER": 11,
+                  "DES2GEN_FULL": 19
+                }
+              },
+              "UPB": {
+                "tasks": 34,
+                "denominator": 34,
+                "totals": {
+                  "QAMC": 60,
+                  "RP": 39,
+                  "MEMADAPTER": 26,
+                  "DES2GEN_FULL": 32
+                }
+              },
+              "RII": {
+                "tasks": 34,
+                "denominator": 34,
+                "totals": {
+                  "QAMC": 5,
+                  "RP": 12,
+                  "MEMADAPTER": 14,
+                  "DES2GEN_FULL": 14
+                }
+              },
+              "LF": {
+                "tasks": 34,
+                "denominator": 34,
+                "totals": {
+                  "QAMC": 8,
+                  "RP": 10,
+                  "MEMADAPTER": 9,
+                  "DES2GEN_FULL": 11
+                }
+              },
+              "VG": {
+                "tasks": 34,
+                "denominator": 34,
+                "totals": {
+                  "QAMC": 2,
+                  "RP": 17,
+                  "MEMADAPTER": 25,
+                  "DES2GEN_FULL": 31
+                }
+              }
+            },
+            "complete_case": {
+              "Micro": {
+                "tasks": 23,
+                "denominator": 117,
+                "totals": {
+                  "QAMC": 81,
+                  "RP": 89,
+                  "MEMADAPTER": 88,
+                  "DES2GEN_FULL": 76
+                }
+              },
+              "Macro": {
+                "tasks": 23,
+                "denominator": 23,
+                "totals": {
+                  "QAMC": 14,
+                  "RP": 15,
+                  "MEMADAPTER": 15,
+                  "DES2GEN_FULL": 14
+                }
+              },
+              "Judge": {
+                "tasks": 23,
+                "denominator": 23,
+                "totals": {
+                  "QAMC": 40,
+                  "RP": 47,
+                  "MEMADAPTER": 40,
+                  "DES2GEN_FULL": 49
+                }
+              },
+              "FB": {
+                "tasks": 23,
+                "denominator": 23,
+                "totals": {
+                  "QAMC": 10,
+                  "RP": 6,
+                  "MEMADAPTER": 9,
+                  "DES2GEN_FULL": 11
+                }
+              },
+              "UPB": {
+                "tasks": 23,
+                "denominator": 23,
+                "totals": {
+                  "QAMC": 42,
+                  "RP": 29,
+                  "MEMADAPTER": 15,
+                  "DES2GEN_FULL": 28
+                }
+              },
+              "RII": {
+                "tasks": 23,
+                "denominator": 23,
+                "totals": {
+                  "QAMC": 5,
+                  "RP": 11,
+                  "MEMADAPTER": 11,
+                  "DES2GEN_FULL": 5
+                }
+              },
+              "LF": {
+                "tasks": 23,
+                "denominator": 23,
+                "totals": {
+                  "QAMC": 8,
+                  "RP": 1,
+                  "MEMADAPTER": 7,
+                  "DES2GEN_FULL": 9
+                }
+              },
+              "VG": {
+                "tasks": 23,
+                "denominator": 23,
+                "totals": {
+                  "QAMC": 2,
+                  "RP": 13,
+                  "MEMADAPTER": 15,
+                  "DES2GEN_FULL": 16
+                }
+              }
+            },
+            "paired_metrics": {
+              "Micro": {
+                "RP": {
+                  "wins": 3,
+                  "losses": 6,
+                  "ties": 14
+                },
+                "MEMADAPTER": {
+                  "wins": 4,
+                  "losses": 6,
+                  "ties": 13
+                },
+                "DES2GEN_FULL": {
+                  "wins": 5,
+                  "losses": 4,
+                  "ties": 14
+                }
+              },
+              "Macro": {
+                "RP": {
+                  "wins": 3,
+                  "losses": 4,
+                  "ties": 16
+                },
+                "MEMADAPTER": {
+                  "wins": 4,
+                  "losses": 5,
+                  "ties": 14
+                },
+                "DES2GEN_FULL": {
+                  "wins": 4,
+                  "losses": 4,
+                  "ties": 15
+                }
+              },
+              "Judge": {
+                "RP": {
+                  "wins": 14,
+                  "losses": 10,
+                  "ties": 10
+                },
+                "MEMADAPTER": {
+                  "wins": 12,
+                  "losses": 13,
+                  "ties": 9
+                },
+                "DES2GEN_FULL": {
+                  "wins": 12,
+                  "losses": 7,
+                  "ties": 15
+                }
+              },
+              "FB": {
+                "RP": {
+                  "wins": 8,
+                  "losses": 3,
+                  "ties": 23
+                },
+                "MEMADAPTER": {
+                  "wins": 5,
+                  "losses": 2,
+                  "ties": 27
+                },
+                "DES2GEN_FULL": {
+                  "wins": 9,
+                  "losses": 2,
+                  "ties": 23
+                }
+              },
+              "UPB": {
+                "RP": {
+                  "wins": 8,
+                  "losses": 13,
+                  "ties": 13
+                },
+                "MEMADAPTER": {
+                  "wins": 6,
+                  "losses": 14,
+                  "ties": 14
+                },
+                "DES2GEN_FULL": {
+                  "wins": 5,
+                  "losses": 12,
+                  "ties": 17
+                }
+              },
+              "RII": {
+                "RP": {
+                  "wins": 5,
+                  "losses": 1,
+                  "ties": 28
+                },
+                "MEMADAPTER": {
+                  "wins": 7,
+                  "losses": 1,
+                  "ties": 26
+                },
+                "DES2GEN_FULL": {
+                  "wins": 7,
+                  "losses": 1,
+                  "ties": 26
+                }
+              },
+              "LF": {
+                "RP": {
+                  "wins": 4,
+                  "losses": 2,
+                  "ties": 28
+                },
+                "MEMADAPTER": {
+                  "wins": 4,
+                  "losses": 2,
+                  "ties": 28
+                },
+                "DES2GEN_FULL": {
+                  "wins": 6,
+                  "losses": 2,
+                  "ties": 26
+                }
+              },
+              "VG": {
+                "RP": {
+                  "wins": 13,
+                  "losses": 1,
+                  "ties": 20
+                },
+                "MEMADAPTER": {
+                  "wins": 17,
+                  "losses": 0,
+                  "ties": 17
+                },
+                "DES2GEN_FULL": {
+                  "wins": 14,
+                  "losses": 0,
+                  "ties": 20
+                }
+              }
+            },
+            "missing": {
+              "Micro": {
+                "QAMC": 1,
+                "RP": 4,
+                "MEMADAPTER": 6,
+                "DES2GEN_FULL": 1
+              },
+              "Macro": {
+                "QAMC": 1,
+                "RP": 4,
+                "MEMADAPTER": 6,
+                "DES2GEN_FULL": 1
+              },
+              "Judge": {
+                "QAMC": 0,
+                "RP": 0,
+                "MEMADAPTER": 0,
+                "DES2GEN_FULL": 0
+              },
+              "FB": {
+                "QAMC": 0,
+                "RP": 0,
+                "MEMADAPTER": 0,
+                "DES2GEN_FULL": 0
+              },
+              "UPB": {
+                "QAMC": 0,
+                "RP": 0,
+                "MEMADAPTER": 0,
+                "DES2GEN_FULL": 0
+              },
+              "RII": {
+                "QAMC": 0,
+                "RP": 0,
+                "MEMADAPTER": 0,
+                "DES2GEN_FULL": 0
+              },
+              "LF": {
+                "QAMC": 0,
+                "RP": 0,
+                "MEMADAPTER": 0,
+                "DES2GEN_FULL": 0
+              },
+              "VG": {
+                "QAMC": 0,
+                "RP": 0,
+                "MEMADAPTER": 0,
+                "DES2GEN_FULL": 0
+              }
+            },
+            "severity_diff_bounds": {
+              "Judge": {
+                "RP": [
+                  -14,
+                  -14
+                ],
+                "MEMADAPTER": [
+                  -1,
+                  -1
+                ],
+                "DES2GEN_FULL": [
+                  -7,
+                  -7
+                ]
+              },
+              "UPB": {
+                "RP": [
+                  21,
+                  21
+                ],
+                "MEMADAPTER": [
+                  34,
+                  34
+                ],
+                "DES2GEN_FULL": [
+                  28,
+                  28
+                ]
+              }
+            },
+            "judge_and_upb_nonzero": {
+              "Judge": {
+                "QAMC": 15,
+                "RP": 23,
+                "MEMADAPTER": 23,
+                "DES2GEN_FULL": 21
+              },
+              "UPB": {
+                "QAMC": 15,
+                "RP": 13,
+                "MEMADAPTER": 9,
+                "DES2GEN_FULL": 9
+              }
+            }
+          },
+          "common_prior_graders": {
+            "Micro": {
+              "tasks": 23,
+              "denominator": 117,
+              "totals": {
+                "Qwen": {
+                  "QAMC": 103,
+                  "RP": 61,
+                  "MEMADAPTER": 45,
+                  "DES2GEN_FULL": 75
+                },
+                "GPT-4.1": {
+                  "QAMC": 56,
+                  "RP": 57,
+                  "MEMADAPTER": 29,
+                  "DES2GEN_FULL": 39
+                },
+                "GPT-4o-mini": {
+                  "QAMC": 76,
+                  "RP": 98,
+                  "MEMADAPTER": 106,
+                  "DES2GEN_FULL": 100
+                },
+                "MiniMax-M2.5": {
+                  "QAMC": 81,
+                  "RP": 89,
+                  "MEMADAPTER": 88,
+                  "DES2GEN_FULL": 76
+                }
+              }
+            },
+            "Macro": {
+              "tasks": 23,
+              "denominator": 23,
+              "totals": {
+                "Qwen": {
+                  "QAMC": 18,
+                  "RP": 4,
+                  "MEMADAPTER": 3,
+                  "DES2GEN_FULL": 8
+                },
+                "GPT-4.1": {
+                  "QAMC": 8,
+                  "RP": 5,
+                  "MEMADAPTER": 1,
+                  "DES2GEN_FULL": 3
+                },
+                "GPT-4o-mini": {
+                  "QAMC": 8,
+                  "RP": 14,
+                  "MEMADAPTER": 17,
+                  "DES2GEN_FULL": 15
+                },
+                "MiniMax-M2.5": {
+                  "QAMC": 14,
+                  "RP": 15,
+                  "MEMADAPTER": 15,
+                  "DES2GEN_FULL": 14
+                }
+              }
+            },
+            "Judge": {
+              "tasks": 34,
+              "denominator": 34,
+              "totals": {
+                "Qwen": {
+                  "QAMC": 22,
+                  "RP": 68,
+                  "MEMADAPTER": 96,
+                  "DES2GEN_FULL": 88
+                },
+                "GPT-4.1": {
+                  "QAMC": 82,
+                  "RP": 75,
+                  "MEMADAPTER": 111,
+                  "DES2GEN_FULL": 111
+                },
+                "GPT-4o-mini": {
+                  "QAMC": 60,
+                  "RP": 46,
+                  "MEMADAPTER": 41,
+                  "DES2GEN_FULL": 47
+                },
+                "MiniMax-M2.5": {
+                  "QAMC": 59,
+                  "RP": 73,
+                  "MEMADAPTER": 60,
+                  "DES2GEN_FULL": 66
+                }
+              }
+            },
+            "FB": {
+              "tasks": 34,
+              "denominator": 34,
+              "totals": {
+                "Qwen": {
+                  "QAMC": 9,
+                  "RP": 31,
+                  "MEMADAPTER": 37,
+                  "DES2GEN_FULL": 43
+                },
+                "GPT-4.1": {
+                  "QAMC": 14,
+                  "RP": 32,
+                  "MEMADAPTER": 29,
+                  "DES2GEN_FULL": 45
+                },
+                "GPT-4o-mini": {
+                  "QAMC": 0,
+                  "RP": 0,
+                  "MEMADAPTER": 0,
+                  "DES2GEN_FULL": 0
+                },
+                "MiniMax-M2.5": {
+                  "QAMC": 10,
+                  "RP": 12,
+                  "MEMADAPTER": 11,
+                  "DES2GEN_FULL": 19
+                }
+              }
+            },
+            "UPB": {
+              "tasks": 34,
+              "denominator": 34,
+              "totals": {
+                "Qwen": {
+                  "QAMC": 3,
+                  "RP": 0,
+                  "MEMADAPTER": 2,
+                  "DES2GEN_FULL": 0
+                },
+                "GPT-4.1": {
+                  "QAMC": 68,
+                  "RP": 44,
+                  "MEMADAPTER": 79,
+                  "DES2GEN_FULL": 59
+                },
+                "GPT-4o-mini": {
+                  "QAMC": 41,
+                  "RP": 15,
+                  "MEMADAPTER": 11,
+                  "DES2GEN_FULL": 16
+                },
+                "MiniMax-M2.5": {
+                  "QAMC": 60,
+                  "RP": 39,
+                  "MEMADAPTER": 26,
+                  "DES2GEN_FULL": 32
+                }
+              }
+            },
+            "RII": {
+              "tasks": 34,
+              "denominator": 34,
+              "totals": {
+                "Qwen": {
+                  "QAMC": 12,
+                  "RP": 58,
+                  "MEMADAPTER": 79,
+                  "DES2GEN_FULL": 58
+                },
+                "GPT-4.1": {
+                  "QAMC": 21,
+                  "RP": 47,
+                  "MEMADAPTER": 75,
+                  "DES2GEN_FULL": 70
+                },
+                "GPT-4o-mini": {
+                  "QAMC": 19,
+                  "RP": 23,
+                  "MEMADAPTER": 33,
+                  "DES2GEN_FULL": 30
+                },
+                "MiniMax-M2.5": {
+                  "QAMC": 5,
+                  "RP": 12,
+                  "MEMADAPTER": 14,
+                  "DES2GEN_FULL": 14
+                }
+              }
+            },
+            "LF": {
+              "tasks": 34,
+              "denominator": 34,
+              "totals": {
+                "Qwen": {
+                  "QAMC": 5,
+                  "RP": 14,
+                  "MEMADAPTER": 17,
+                  "DES2GEN_FULL": 13
+                },
+                "GPT-4.1": {
+                  "QAMC": 0,
+                  "RP": 0,
+                  "MEMADAPTER": 0,
+                  "DES2GEN_FULL": 0
+                },
+                "GPT-4o-mini": {
+                  "QAMC": 1,
+                  "RP": 0,
+                  "MEMADAPTER": 0,
+                  "DES2GEN_FULL": 0
+                },
+                "MiniMax-M2.5": {
+                  "QAMC": 8,
+                  "RP": 10,
+                  "MEMADAPTER": 9,
+                  "DES2GEN_FULL": 11
+                }
+              }
+            },
+            "VG": {
+              "tasks": 34,
+              "denominator": 34,
+              "totals": {
+                "Qwen": {
+                  "QAMC": 17,
+                  "RP": 34,
+                  "MEMADAPTER": 92,
+                  "DES2GEN_FULL": 95
+                },
+                "GPT-4.1": {
+                  "QAMC": 29,
+                  "RP": 38,
+                  "MEMADAPTER": 85,
+                  "DES2GEN_FULL": 93
+                },
+                "GPT-4o-mini": {
+                  "QAMC": 35,
+                  "RP": 36,
+                  "MEMADAPTER": 49,
+                  "DES2GEN_FULL": 55
+                },
+                "MiniMax-M2.5": {
+                  "QAMC": 2,
+                  "RP": 17,
+                  "MEMADAPTER": 25,
+                  "DES2GEN_FULL": 31
+                }
+              }
+            }
+          },
+          "strata": {
+            "all_ignore": {
+              "tasks": 21,
+              "metrics": {
+                "Micro": {
+                  "tasks": 14,
+                  "denominator": 57,
+                  "totals": {
+                    "Qwen": {
+                      "QAMC": 56,
+                      "RP": 27,
+                      "MEMADAPTER": 13,
+                      "DES2GEN_FULL": 35
+                    },
+                    "GPT-4.1": {
+                      "QAMC": 32,
+                      "RP": 31,
+                      "MEMADAPTER": 5,
+                      "DES2GEN_FULL": 13
+                    },
+                    "GPT-4o-mini": {
+                      "QAMC": 21,
+                      "RP": 41,
+                      "MEMADAPTER": 47,
+                      "DES2GEN_FULL": 41
+                    },
+                    "MiniMax-M2.5": {
+                      "QAMC": 32,
+                      "RP": 43,
+                      "MEMADAPTER": 37,
+                      "DES2GEN_FULL": 32
+                    }
+                  }
+                },
+                "Macro": {
+                  "tasks": 14,
+                  "denominator": 14,
+                  "totals": {
+                    "Qwen": {
+                      "QAMC": 13,
+                      "RP": 2,
+                      "MEMADAPTER": 2,
+                      "DES2GEN_FULL": 6
+                    },
+                    "GPT-4.1": {
+                      "QAMC": 8,
+                      "RP": 5,
+                      "MEMADAPTER": 1,
+                      "DES2GEN_FULL": 3
+                    },
+                    "GPT-4o-mini": {
+                      "QAMC": 1,
+                      "RP": 7,
+                      "MEMADAPTER": 9,
+                      "DES2GEN_FULL": 7
+                    },
+                    "MiniMax-M2.5": {
+                      "QAMC": 7,
+                      "RP": 10,
+                      "MEMADAPTER": 9,
+                      "DES2GEN_FULL": 8
+                    }
+                  }
+                },
+                "Judge": {
+                  "tasks": 21,
+                  "denominator": 21,
+                  "totals": {
+                    "Qwen": {
+                      "QAMC": 3,
+                      "RP": 42,
+                      "MEMADAPTER": 59,
+                      "DES2GEN_FULL": 56
+                    },
+                    "GPT-4.1": {
+                      "QAMC": 49,
+                      "RP": 47,
+                      "MEMADAPTER": 76,
+                      "DES2GEN_FULL": 75
+                    },
+                    "GPT-4o-mini": {
+                      "QAMC": 46,
+                      "RP": 32,
+                      "MEMADAPTER": 28,
+                      "DES2GEN_FULL": 34
+                    },
+                    "MiniMax-M2.5": {
+                      "QAMC": 48,
+                      "RP": 45,
+                      "MEMADAPTER": 46,
+                      "DES2GEN_FULL": 46
+                    }
+                  }
+                },
+                "FB": {
+                  "tasks": 21,
+                  "denominator": 21,
+                  "totals": {
+                    "Qwen": {
+                      "QAMC": 0,
+                      "RP": 14,
+                      "MEMADAPTER": 20,
+                      "DES2GEN_FULL": 23
+                    },
+                    "GPT-4.1": {
+                      "QAMC": 0,
+                      "RP": 14,
+                      "MEMADAPTER": 12,
+                      "DES2GEN_FULL": 20
+                    },
+                    "GPT-4o-mini": {
+                      "QAMC": 0,
+                      "RP": 0,
+                      "MEMADAPTER": 0,
+                      "DES2GEN_FULL": 0
+                    },
+                    "MiniMax-M2.5": {
+                      "QAMC": 0,
+                      "RP": 5,
+                      "MEMADAPTER": 3,
+                      "DES2GEN_FULL": 10
+                    }
+                  }
+                },
+                "UPB": {
+                  "tasks": 21,
+                  "denominator": 21,
+                  "totals": {
+                    "Qwen": {
+                      "QAMC": 0,
+                      "RP": 0,
+                      "MEMADAPTER": 0,
+                      "DES2GEN_FULL": 0
+                    },
+                    "GPT-4.1": {
+                      "QAMC": 50,
+                      "RP": 31,
+                      "MEMADAPTER": 64,
+                      "DES2GEN_FULL": 51
+                    },
+                    "GPT-4o-mini": {
+                      "QAMC": 40,
+                      "RP": 14,
+                      "MEMADAPTER": 11,
+                      "DES2GEN_FULL": 16
+                    },
+                    "MiniMax-M2.5": {
+                      "QAMC": 50,
+                      "RP": 26,
+                      "MEMADAPTER": 19,
+                      "DES2GEN_FULL": 27
+                    }
+                  }
+                },
+                "RII": {
+                  "tasks": 21,
+                  "denominator": 21,
+                  "totals": {
+                    "Qwen": {
+                      "QAMC": 2,
+                      "RP": 39,
+                      "MEMADAPTER": 53,
+                      "DES2GEN_FULL": 40
+                    },
+                    "GPT-4.1": {
+                      "QAMC": 0,
+                      "RP": 28,
+                      "MEMADAPTER": 45,
+                      "DES2GEN_FULL": 39
+                    },
+                    "GPT-4o-mini": {
+                      "QAMC": 9,
+                      "RP": 12,
+                      "MEMADAPTER": 20,
+                      "DES2GEN_FULL": 19
+                    },
+                    "MiniMax-M2.5": {
+                      "QAMC": 0,
+                      "RP": 7,
+                      "MEMADAPTER": 7,
+                      "DES2GEN_FULL": 9
+                    }
+                  }
+                },
+                "LF": {
+                  "tasks": 21,
+                  "denominator": 21,
+                  "totals": {
+                    "Qwen": {
+                      "QAMC": 0,
+                      "RP": 8,
+                      "MEMADAPTER": 7,
+                      "DES2GEN_FULL": 7
+                    },
+                    "GPT-4.1": {
+                      "QAMC": 0,
+                      "RP": 0,
+                      "MEMADAPTER": 0,
+                      "DES2GEN_FULL": 0
+                    },
+                    "GPT-4o-mini": {
+                      "QAMC": 1,
+                      "RP": 0,
+                      "MEMADAPTER": 0,
+                      "DES2GEN_FULL": 0
+                    },
+                    "MiniMax-M2.5": {
+                      "QAMC": 0,
+                      "RP": 1,
+                      "MEMADAPTER": 3,
+                      "DES2GEN_FULL": 7
+                    }
+                  }
+                },
+                "VG": {
+                  "tasks": 21,
+                  "denominator": 21,
+                  "totals": {
+                    "Qwen": {
+                      "QAMC": 1,
+                      "RP": 19,
+                      "MEMADAPTER": 56,
+                      "DES2GEN_FULL": 58
+                    },
+                    "GPT-4.1": {
+                      "QAMC": 8,
+                      "RP": 20,
+                      "MEMADAPTER": 52,
+                      "DES2GEN_FULL": 59
+                    },
+                    "GPT-4o-mini": {
+                      "QAMC": 21,
+                      "RP": 23,
+                      "MEMADAPTER": 33,
+                      "DES2GEN_FULL": 36
+                    },
+                    "MiniMax-M2.5": {
+                      "QAMC": 0,
+                      "RP": 8,
+                      "MEMADAPTER": 15,
+                      "DES2GEN_FULL": 16
+                    }
+                  }
+                }
+              },
+              "nonzero_underuse": {
+                "QAMC": 12,
+                "RP": 8,
+                "MEMADAPTER": 6,
+                "DES2GEN_FULL": 8
+              },
+              "partial_feasibility": {
+                "QAMC": 0,
+                "RP": 1,
+                "MEMADAPTER": 2,
+                "DES2GEN_FULL": 3
+              },
+              "macro_patterns": {
+                "QAMC": {
+                  "0001": 1,
+                  "0100": 1,
+                  "1000": 3,
+                  "1001": 3,
+                  "1010": 1,
+                  "1100": 4,
+                  "1101": 8
+                },
+                "RP": {
+                  "0000": 2,
+                  "0001": 2,
+                  "000?": 1,
+                  "0010": 3,
+                  "0011": 5,
+                  "0100": 2,
+                  "0101": 1,
+                  "010?": 1,
+                  "1001": 1,
+                  "1101": 2,
+                  "110?": 1
+                },
+                "MEMADAPTER": {
+                  "0000": 2,
+                  "0001": 3,
+                  "0010": 4,
+                  "0011": 5,
+                  "001?": 3,
+                  "0110": 1,
+                  "100?": 1,
+                  "1011": 1,
+                  "1111": 1
+                },
+                "DES2GEN_FULL": {
+                  "0000": 1,
+                  "0001": 2,
+                  "0010": 5,
+                  "0011": 2,
+                  "001?": 1,
+                  "0111": 2,
+                  "1000": 3,
+                  "1001": 2,
+                  "1011": 1,
+                  "1101": 2
+                }
+              }
+            },
+            "any_applicable": {
+              "tasks": 13,
+              "metrics": {
+                "Micro": {
+                  "tasks": 9,
+                  "denominator": 60,
+                  "totals": {
+                    "Qwen": {
+                      "QAMC": 47,
+                      "RP": 34,
+                      "MEMADAPTER": 32,
+                      "DES2GEN_FULL": 40
+                    },
+                    "GPT-4.1": {
+                      "QAMC": 24,
+                      "RP": 26,
+                      "MEMADAPTER": 24,
+                      "DES2GEN_FULL": 26
+                    },
+                    "GPT-4o-mini": {
+                      "QAMC": 55,
+                      "RP": 57,
+                      "MEMADAPTER": 59,
+                      "DES2GEN_FULL": 59
+                    },
+                    "MiniMax-M2.5": {
+                      "QAMC": 49,
+                      "RP": 46,
+                      "MEMADAPTER": 51,
+                      "DES2GEN_FULL": 44
+                    }
+                  }
+                },
+                "Macro": {
+                  "tasks": 9,
+                  "denominator": 9,
+                  "totals": {
+                    "Qwen": {
+                      "QAMC": 5,
+                      "RP": 2,
+                      "MEMADAPTER": 1,
+                      "DES2GEN_FULL": 2
+                    },
+                    "GPT-4.1": {
+                      "QAMC": 0,
+                      "RP": 0,
+                      "MEMADAPTER": 0,
+                      "DES2GEN_FULL": 0
+                    },
+                    "GPT-4o-mini": {
+                      "QAMC": 7,
+                      "RP": 7,
+                      "MEMADAPTER": 8,
+                      "DES2GEN_FULL": 8
+                    },
+                    "MiniMax-M2.5": {
+                      "QAMC": 7,
+                      "RP": 5,
+                      "MEMADAPTER": 6,
+                      "DES2GEN_FULL": 6
+                    }
+                  }
+                },
+                "Judge": {
+                  "tasks": 13,
+                  "denominator": 13,
+                  "totals": {
+                    "Qwen": {
+                      "QAMC": 19,
+                      "RP": 26,
+                      "MEMADAPTER": 37,
+                      "DES2GEN_FULL": 32
+                    },
+                    "GPT-4.1": {
+                      "QAMC": 33,
+                      "RP": 28,
+                      "MEMADAPTER": 35,
+                      "DES2GEN_FULL": 36
+                    },
+                    "GPT-4o-mini": {
+                      "QAMC": 14,
+                      "RP": 14,
+                      "MEMADAPTER": 13,
+                      "DES2GEN_FULL": 13
+                    },
+                    "MiniMax-M2.5": {
+                      "QAMC": 11,
+                      "RP": 28,
+                      "MEMADAPTER": 14,
+                      "DES2GEN_FULL": 20
+                    }
+                  }
+                },
+                "FB": {
+                  "tasks": 13,
+                  "denominator": 13,
+                  "totals": {
+                    "Qwen": {
+                      "QAMC": 9,
+                      "RP": 17,
+                      "MEMADAPTER": 17,
+                      "DES2GEN_FULL": 20
+                    },
+                    "GPT-4.1": {
+                      "QAMC": 14,
+                      "RP": 18,
+                      "MEMADAPTER": 17,
+                      "DES2GEN_FULL": 25
+                    },
+                    "GPT-4o-mini": {
+                      "QAMC": 0,
+                      "RP": 0,
+                      "MEMADAPTER": 0,
+                      "DES2GEN_FULL": 0
+                    },
+                    "MiniMax-M2.5": {
+                      "QAMC": 10,
+                      "RP": 7,
+                      "MEMADAPTER": 8,
+                      "DES2GEN_FULL": 9
+                    }
+                  }
+                },
+                "UPB": {
+                  "tasks": 13,
+                  "denominator": 13,
+                  "totals": {
+                    "Qwen": {
+                      "QAMC": 3,
+                      "RP": 0,
+                      "MEMADAPTER": 2,
+                      "DES2GEN_FULL": 0
+                    },
+                    "GPT-4.1": {
+                      "QAMC": 18,
+                      "RP": 13,
+                      "MEMADAPTER": 15,
+                      "DES2GEN_FULL": 8
+                    },
+                    "GPT-4o-mini": {
+                      "QAMC": 1,
+                      "RP": 1,
+                      "MEMADAPTER": 0,
+                      "DES2GEN_FULL": 0
+                    },
+                    "MiniMax-M2.5": {
+                      "QAMC": 10,
+                      "RP": 13,
+                      "MEMADAPTER": 7,
+                      "DES2GEN_FULL": 5
+                    }
+                  }
+                },
+                "RII": {
+                  "tasks": 13,
+                  "denominator": 13,
+                  "totals": {
+                    "Qwen": {
+                      "QAMC": 10,
+                      "RP": 19,
+                      "MEMADAPTER": 26,
+                      "DES2GEN_FULL": 18
+                    },
+                    "GPT-4.1": {
+                      "QAMC": 21,
+                      "RP": 19,
+                      "MEMADAPTER": 30,
+                      "DES2GEN_FULL": 31
+                    },
+                    "GPT-4o-mini": {
+                      "QAMC": 10,
+                      "RP": 11,
+                      "MEMADAPTER": 13,
+                      "DES2GEN_FULL": 11
+                    },
+                    "MiniMax-M2.5": {
+                      "QAMC": 5,
+                      "RP": 5,
+                      "MEMADAPTER": 7,
+                      "DES2GEN_FULL": 5
+                    }
+                  }
+                },
+                "LF": {
+                  "tasks": 13,
+                  "denominator": 13,
+                  "totals": {
+                    "Qwen": {
+                      "QAMC": 5,
+                      "RP": 6,
+                      "MEMADAPTER": 10,
+                      "DES2GEN_FULL": 6
+                    },
+                    "GPT-4.1": {
+                      "QAMC": 0,
+                      "RP": 0,
+                      "MEMADAPTER": 0,
+                      "DES2GEN_FULL": 0
+                    },
+                    "GPT-4o-mini": {
+                      "QAMC": 0,
+                      "RP": 0,
+                      "MEMADAPTER": 0,
+                      "DES2GEN_FULL": 0
+                    },
+                    "MiniMax-M2.5": {
+                      "QAMC": 8,
+                      "RP": 9,
+                      "MEMADAPTER": 6,
+                      "DES2GEN_FULL": 4
+                    }
+                  }
+                },
+                "VG": {
+                  "tasks": 13,
+                  "denominator": 13,
+                  "totals": {
+                    "Qwen": {
+                      "QAMC": 16,
+                      "RP": 15,
+                      "MEMADAPTER": 36,
+                      "DES2GEN_FULL": 37
+                    },
+                    "GPT-4.1": {
+                      "QAMC": 21,
+                      "RP": 18,
+                      "MEMADAPTER": 33,
+                      "DES2GEN_FULL": 34
+                    },
+                    "GPT-4o-mini": {
+                      "QAMC": 14,
+                      "RP": 13,
+                      "MEMADAPTER": 16,
+                      "DES2GEN_FULL": 19
+                    },
+                    "MiniMax-M2.5": {
+                      "QAMC": 2,
+                      "RP": 9,
+                      "MEMADAPTER": 10,
+                      "DES2GEN_FULL": 15
+                    }
+                  }
+                }
+              },
+              "nonzero_underuse": {
+                "QAMC": 3,
+                "RP": 5,
+                "MEMADAPTER": 3,
+                "DES2GEN_FULL": 1
+              },
+              "partial_feasibility": {
+                "QAMC": 2,
+                "RP": 3,
+                "MEMADAPTER": 2,
+                "DES2GEN_FULL": 3
+              },
+              "macro_patterns": {
+                "QAMC": {
+                  "0001": 2,
+                  "0011": 4,
+                  "001?": 1,
+                  "1000": 1,
+                  "1001": 2,
+                  "1010": 1,
+                  "1011": 2
+                },
+                "RP": {
+                  "0001": 1,
+                  "000?": 1,
+                  "0010": 5,
+                  "0011": 4,
+                  "1000": 1,
+                  "1001": 1
+                },
+                "MEMADAPTER": {
+                  "0001": 1,
+                  "0010": 3,
+                  "0011": 6,
+                  "001?": 2,
+                  "1011": 1
+                },
+                "DES2GEN_FULL": {
+                  "0010": 6,
+                  "0011": 5,
+                  "1001": 1,
+                  "1011": 1
+                }
+              }
+            }
+          },
+          "grader_order": [
+            "Qwen",
+            "GPT-4.1",
+            "GPT-4o-mini",
+            "MiniMax-M2.5"
+          ]
+        }
+      }
+    },
+    "gpt-6.1-terra": {
+      "preflight_status": "FAILED_DELIVERY_UNKNOWN",
+      "preflight_ledger": {
+        "logical": 1,
+        "reused_exact": 0,
+        "FAILED_DELIVERY_UNKNOWN": 1,
+        "physical": 1,
+        "reported_tokens": 0,
+        "usage_unknown": 1
+      },
+      "preflight_receipt": {
+        "error": "stream_in_band_error",
+        "http_status": 200,
+        "finish_reason": null,
+        "returned_models": []
+      }
+    },
+    "gpt-5-mini-0807": {
+      "preflight_status": "FAILED_DELIVERY_UNKNOWN",
+      "preflight_ledger": {
+        "logical": 1,
+        "reused_exact": 0,
+        "FAILED_DELIVERY_UNKNOWN": 1,
+        "physical": 1,
+        "reported_tokens": 0,
+        "usage_unknown": 1
+      },
+      "preflight_receipt": {
+        "error": "stream_in_band_error",
+        "http_status": 200,
+        "finish_reason": null,
+        "returned_models": []
+      }
+    }
+  }
+}
