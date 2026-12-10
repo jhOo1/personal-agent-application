@@ -36,7 +36,8 @@ def verify_diagnostics(tex, reports, experiments):
         assert (comparison["qamc"]["joint"] - comparison["other"]["joint"]
                 == transitions.get("1", 0) - transitions.get("-1", 0))
 
-    claims = [
+    advice_section = tex.split(r"\label{app:advice}", 1)[1].split(r"\section{", 1)[0]
+    advice_claims = [
         f"QAMC implements {advice_pass}--{advice_pass + applicable['unknown']['QAMC']} "
         f"of the {applicable['assigned']} applicable preferences and RP implements {applicable['passes']['RP']}.",
         f"Both complete {delivery['passes']['QAMC']}/{delivery['assigned']} tasks",
@@ -44,17 +45,20 @@ def verify_diagnostics(tex, reports, experiments):
         f"{joint['passes']['RP']} of {joint['assigned']} tasks",
         "All three agreed Support omissions occurred without the relevant record in the writer input.",
         "All five agreed Drive violations occurred with the record and its Drive instruction present",
+    ]
+    letter_claims = [
         f"Against transferred RP-Reasoner, QAMC passes {rp['qamc']['joint']} versus {rp['other']['joint']} "
         f"of {rp['common']} matched first draws.",
         f"Against the BenchPreS authors' Selectivity prompt, it passes {selectivity['qamc']['joint']} "
         f"versus {selectivity['other']['joint']} of {selectivity['common']}",
     ]
-    for claim in claims:
-        if result.count(claim) != 1:
-            raise ValueError("Submission diagnostic does not match the bundled evidence: " + claim)
+    for section, claims in ((advice_section, advice_claims), (result, letter_claims)):
+        for claim in claims:
+            if section.count(claim) != 1:
+                raise ValueError("Submission diagnostic does not match the bundled evidence: " + claim)
     if tex.count(f"agreed on {same} of {assigned} position judgments") != 1:
         raise ValueError("Submission assessor agreement differs from the bundled audit")
-    return len(claims) + 1 + verify_correspondence_audit(tex, experiments)
+    return len(advice_claims) + len(letter_claims) + 1 + verify_correspondence_audit(tex, experiments)
 
 
 def verify_correspondence_audit(tex, experiments):
