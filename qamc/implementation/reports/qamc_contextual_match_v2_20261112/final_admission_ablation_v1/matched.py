@@ -90,6 +90,9 @@ class Matched:
                 sampler.control.close()
                 sampler.control = new_control
                 def send(row):
+                    existing = sampler.root/"visible"/sampling_key(row["unit"])/"record.json"
+                    if existing.is_file():
+                        return
                     try:
                         sampler.perform(row["unit"],row["request"])
                     except (RetainedSamplingAttempt, RuntimeError):
@@ -106,7 +109,7 @@ class Matched:
             if rec:
                 assert rec["reference_config_sha256"] == self.service and read(path.with_name("request.json")) == logical[key][2]
             answer = read(path.with_name("response.json"))["answer"] if status == "OK" else None
-            receipts[key] = dict(status=status,answer=answer)
+            receipts[key] = dict(status=status,answer=answer,request_sha256=key[1])
             if sha(key) not in matches:
                 stats[status] += 1
                 stats["tokens"] += (rec.get("usage") or {}).get("total_tokens") or 0
