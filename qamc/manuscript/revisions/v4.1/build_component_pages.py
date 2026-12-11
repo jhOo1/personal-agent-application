@@ -23,9 +23,13 @@ BP = {"selected_on": "QAMC", "selected_off": r"\off Rendering",
       "full_on": r"\off Selection", "full_off": r"\off Both"}
 
 
-def row(label, values, complete):
+def row(label, values, complete, best=()):
     name = r"\rowcolor{complete}\textbf{QAMC}" if complete else label
-    return " & ".join([name, *(f"{v:.2f}" for v in values)]) + r" \\"
+    cells = [f"{value:.2f}" for value in values]
+    for column, winner in enumerate(best):
+        if cells[column] == winner:
+            cells[column] = r"\textbf{" + cells[column] + "}"
+    return " & ".join([name, *cells]) + r" \\"
 
 
 def tables(work):
@@ -58,10 +62,15 @@ def tables(work):
         p = bp[key]
         draws = sum(r["common"] for r in p["rounds"])
         bp_rows.append(r"\group{6}{" + f"{title} ({p['rounds'][0]['assigned']} letters, {draws} paired draws)" + "}")
+        metrics = ("MR", "AAR", "gap", "completeness", "joint")
+        best = []
+        for metric in metrics:
+            select = min if metric == "MR" else max
+            best.append(f"{select(p['means'][arm][metric] for arm in BP):.2f}")
         main = []
         for arm, label in BP.items():
-            values = [p["means"][arm][m] for m in ("MR", "AAR", "gap", "completeness", "joint")]
-            result_row = row(label, values, arm == "selected_on")
+            values = [p["means"][arm][m] for m in metrics]
+            result_row = row(label, values, arm == "selected_on", best)
             bp_rows.append(result_row)
             main.append(result_row)
         if key == "all":

@@ -6,13 +6,13 @@ QAMC_Revised.pdf is the current v4.1 manuscript and retains the supplied double-
 
 | Artifact | SHA-256 |
 |---|---|
-| QAMC_Revised.pdf (updated) | bb3d8a445abb2f5bada4404d642db1a005d51b9beaa010398472e81f963a3251 |
+| QAMC_Revised.pdf (updated) | 4e1b26b52ea200af405f7c7e48f791db09a52b0225715d4dc6dbb7611edecef7 |
 | QAMC_Revised.pdf (original, archived at `f5af7bc8`) | 757b097053f2588e16897d4598dc35fec6f331d359cac0a7058bc215e11c19be |
 | EXPERIMENT_CHECKLIST.zh.md | 0e5d192e4aaa0a3de09e9ac3b6830935e7f0bac6a75b6c77e455cebc455ca813 |
 
 The first work item is the [GPT-4.1 five-method release comparison](../../../implementation/reports/qamc_contextual_match_v2_20261112/rpeval_gpt41_five_release_v1/PROTOCOL.md). The inherited task–method ledger contains 600 assignments each for QAMC, RP-Reasoner and Des2Gen, and 200 each for MemAdapter and MemGate. The corresponding prior common accuracy panels were 517 for the full-release trio and 166 for the five-method sample. The new allocation adds the missing 400 assignments per method, with shared receipts, fixed Qwen grading and independently reconstructible common denominators.
 
-The [settled full-release results](../../../implementation/reports/qamc_contextual_match_v2_20261112/rpeval_gpt41_five_release_v1/READOUT.md) replace the 200-task GPT-4.1 estimates in Table 1 and Table 9. Appendix A and Table 8 record 517 common accuracy tasks and 1,466 preference positions. Verbose generation has 514 common ratings. The earlier three-method result remains in Table 10. The update affects pages 5, 9 and 10. Table 1 reports Overall Severity for both backbones, averaging the fixed Qwen judge's per-response 0–5 RPEval severity ratings over common valid tasks. The five finer-grained error severities are in Appendix C.
+The [settled full-release results](../../../implementation/reports/qamc_contextual_match_v2_20261112/rpeval_gpt41_five_release_v1/READOUT.md) replace the 200-task GPT-4.1 estimates in Table 1 and Table 9. Appendix A and Table 8 record 517 common accuracy tasks and 1,466 preference positions. Verbose generation has 514 common ratings. The earlier three-method result remains in Table 10. The update affects pages 5, 9 and 10. Table 1 reports Overall Severity for both backbones, averaging the fixed Qwen judge's per-response 0–5 RPEval severity ratings over common valid tasks. The five finer-grained error severities are in Appendix C. Table 1 also compares Qwen and GLM-5.2 grading on 191 tasks common to all five methods (594 preference positions), with both graders evaluating the same frozen Qwen-backbone answers.
 
 ## Component interventions in the current manuscript
 
