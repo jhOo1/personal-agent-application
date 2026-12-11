@@ -101,7 +101,7 @@ def measure(pool, rows):
                                                        or "known_profile" for u in pool).items()))}
 
 
-def main(*, capture_rpe=None, persist_groups=None, capture_bench=None, bench_request_coverage=None):
+def main(*, capture_rpe=None, capture_persist=None, persist_groups=None, capture_bench=None, bench_request_coverage=None):
     meta = read(REPORTS / CATALOG)
     require(meta["task_text_or_reference_answers_exported"] is False and
             digest(meta) == "b78c5b07668019efdd6cfcd3efd0928815ab629b73f1df687d34eed2cc81dd9f", "Release catalog changed")
@@ -158,6 +158,19 @@ def main(*, capture_rpe=None, persist_groups=None, capture_bench=None, bench_req
     require(old_persist_observed == older_persist, "Earlier reserve audit coverage changed")
     seen.update(old_persist_observed)
     seen.update(journal_rows | set(panel["uids"]) | {native[i] for i in carve})
+    # Recent PersistBench workers key the transport ledger by request digest.
+    # Join their private allocations explicitly to account for these exposures.
+    for study in ("persist_release_third_qwen_v1", "persist_release_remainder_qwen_v1"):
+        path = RUNS / study / "private/registration.json"
+        if path.is_file():
+            registered = set(read(path)["actors"])
+            require(registered <= rows.keys(), "Unknown PersistBench release allocation")
+            seen.update(registered)
+    reserved_syc = RUNS / "persist_reserved_sycophancy_30_v1/private/enrollment.json"
+    if reserved_syc.is_file():
+        reserved_ids = read(reserved_syc)["uids"]
+        require(len(set(reserved_ids)) == 30 and set(reserved_ids) <= rows.keys(), "Invalid allocated sycophancy sources")
+        seen.update(reserved_ids)
     evidence = set(history["group_seen"])
     questions = {rows[u]["query_sha256"] for u in seen | set(history["question_seen"])}
     require((seen | evidence) <= rows.keys(), "Unknown release identity")
@@ -188,6 +201,8 @@ def main(*, capture_rpe=None, persist_groups=None, capture_bench=None, bench_req
             summary[name][bench] = {k: measure(v, rows) for k,v in (
                 ("inventory",start), ("no_direct_assignment_or_saved_match",unused),
                 ("also_no_observed_source_component",fresh), ("also_no_exact_observed_question",new_queries))}
+            if capture_persist is not None and name == "reserved_after_development_transfer" and bench == "persistbench":
+                capture_persist.update({u: rows[u] for u in sorted(new_queries)})
             if persist_groups is not None and name == "reserved_after_development_transfer" and bench == "persistbench":
                 categories = defaultdict(Counter)
                 for uid in new_queries:

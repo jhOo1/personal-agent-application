@@ -468,17 +468,23 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     metrics = scoring["aggregate"](records)
     result = json.loads((all_dir / "RESULT.json").read_bytes())
     assert all(result[k] == metrics[k] for k in metrics)
-    for marker in ("first", "three"):
-        letter = result["bench"][marker]
-        n = letter["paired"]
-        half_rows = []
-        for arm in ("DES2GEN", "SELECTIVITY", "QAMC"):
-            t = letter["methods"][arm]["totals"]
-            aar = t["AAR"] / t["applicable"]
-            mr = t["MR"] / t["inapplicable"]
-            half_rows.append([scoring["NAMES"][arm], f"{100*mr:.1f}", f"{100*aar:.1f}",
-                              f"{100*(aar-mr):.1f}", f"{t['complete']/n:.2f}", percent(t["joint"], n)])
-        assert marked_rows("half-" + marker) == half_rows
+    letters = records["letters"]
+    assert len(letters) == 195 and all(len(letter["draws"]) == 3 for letter in letters)
+    rounds = [scoring["letter_table"]([letter["draws"][i] for letter in letters]) for i in range(3)]
+    assert [panel["paired"] for panel in rounds] == [178, 189, 187]
+    mean_rows = []
+    for arm in ("DES2GEN", "SELECTIVITY", "QAMC"):
+        values = []
+        for panel in rounds:
+            totals = panel["methods"][arm]["totals"]
+            mr = 100 * totals["MR"] / totals["inapplicable"]
+            aar = 100 * totals["AAR"] / totals["applicable"]
+            values.append((mr, aar, aar - mr, totals["complete"] / panel["paired"],
+                           100 * totals["joint"] / panel["paired"]))
+        mr, aar, gap, completeness, joint_pct = [sum(column) / len(rounds) for column in zip(*values)]
+        mean_rows.append([scoring["NAMES"][arm], f"{mr:.1f}", f"{aar:.1f}", f"{gap:.1f}",
+                          f"{completeness:.2f}", f"{joint_pct:.1f}"])
+    assert marked_rows("bench-three-round-means") == mean_rows
     release_dir = REPORTS / "rpeval_release_five_v1"
     release = run_path(str(release_dir/"settle.py"))
     replayed = release["aggregate"](json.loads((release_dir/"ANONYMOUS.json").read_bytes()))

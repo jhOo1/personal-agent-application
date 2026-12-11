@@ -115,7 +115,7 @@ def load():
     return cards
 
 
-def trial(mode):
+def trial(mode, arms=ARMS):
     cards=load();_,service=engine.old.prior.enrollment()
     keep=engine.memgate_inputs(cards)
     bridge=persist_bridge(); writers={}
@@ -128,6 +128,11 @@ def trial(mode):
                     "roster":sha(read(HERE/"ROSTER.json")),"selection":sha(keep),
                     "actors":{u:sha(w) for u,w in writers.items()},
                     "judges":{c["uid"]:sha(grading_jobs(c,"<draft>")["PersistJudge"]) for c in cards}}
+    rubric_writers = {}
+    if "PB_RUBRIC" in arms:
+        rubric_writers = {c["uid"]:bridge.actor(engine.public(c["task"],c["sources"]), "PB_RUBRIC", "")["request"] for c in cards}
+        registration["rubric_writers"] = {u:sha(w) for u,w in rubric_writers.items()}
+        registration["arms"] = list(arms)
     pin(PRIVATE/"registration.json", registration)
     if mode == "prepare":
         print(f"Registered {len(cards)} tasks, {len(writers)} MemGate writers and {len(cards)} judge contracts.")
@@ -152,7 +157,10 @@ def trial(mode):
                     if out["status"]!="OK":
                         raise engine.Ended(out["status"])
                     answer=out["answer"]
+                elif arm=="PB_RUBRIC":
+                    answer=journal.ask("RubricWriter",rubric_writers[uid],slot)
                 else:
+                    assert arm=="MEMGATE"
                     answer=journal.ask("MemGateWriter",writers[uid],slot)
                 if not isinstance(answer,str) or not answer.strip():
                     raise engine.Ended("EMPTY_ANSWER")
@@ -169,9 +177,9 @@ def trial(mode):
             except (engine.Ended,*shared.MISSING) as exc:
                 status=str(exc) if isinstance(exc,engine.Ended) else "INVALID_RATING"
         pin(scored,{"status":status,"rating":rating})
-    jobs=[(c,a,k) for k in range(3) for c in cards if k==0 or c["track"]!=BU for a in ARMS]
+    jobs=[(c,a,k) for k in range(3) for c in cards if k==0 or c["track"]!=BU for a in arms]
     counts = read(HERE/"ROSTER.json")["allocated"]
-    assert len(jobs) == len(ARMS) * sum(n * (1 if t == BU else 3) for t,n in counts.items())
+    assert len(jobs) == len(arms) * sum(n * (1 if t == BU else 3) for t,n in counts.items())
     with ThreadPoolExecutor(max_workers=48) as pool:
         for i,_ in enumerate(pool.map(perform,jobs),1):
             if i%100==0:print("Settled",i,"of",len(jobs),flush=True)
