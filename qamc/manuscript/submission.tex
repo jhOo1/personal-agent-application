@@ -96,16 +96,19 @@ Qwen3.8-Flash & RP-Reasoner & 67.8 & 49.8 & 65.1 & 48.0 & 66.4 & 48.9 & 1.48 & 0
 \QAMCRow & \textbf{QAMC} & \textbf{86.2} & \textbf{70.9} & \textbf{82.2} & \textbf{63.2} & \textbf{84.2} & \textbf{67.1} & \textbf{1.17} & \textbf{0.13} & 0.66 & \textbf{0.37} & 0.56 & 0.41 \\
 % END release-qwen-overview
 \midrule
-% BEGIN release-gpt-five-overview
-GPT-4.1 & RP-Reasoner & 68.5 & 56.5 & 75.5 & 62.2 & 71.5 & 59.0 & 1.47 & 0.54 & 0.11 & 0.88 & 0.80 & 0.58 \\
- & Des2Gen & 77.5 & 64.1 & 74.5 & \textbf{68.9} & 76.3 & 66.3 & \textbf{1.28} & 0.43 & 0.14 & 0.70 & \textbf{0.73} & 0.60 \\
- & MemAdapter & 46.4 & 39.1 & 46.4 & 48.6 & 46.4 & 43.4 & 2.36 & 1.13 & \textbf{0.01} & 1.71 & 1.21 & 1.94 \\
- & MemGate & 60.7 & 52.2 & 69.8 & 52.7 & 64.5 & 52.4 & 1.69 & 0.61 & 0.41 & 0.76 & 1.05 & 0.36 \\
-\QAMCRow & \textbf{QAMC} & \textbf{83.5} & \textbf{70.7} & \textbf{84.4} & 66.2 & \textbf{83.9} & \textbf{68.7} & 1.37 & \textbf{0.10} & 0.92 & \textbf{0.14} & 0.95 & \textbf{0.22} \\
-% END release-gpt-five-overview
+% BEGIN release-gpt-trio-overview
+GPT-4.1 & RP-Reasoner & 66.3 & 51.3 & 75.4 & 60.1 & 70.2 & 55.3 & 1.49 & 0.54 & \textbf{0.17} & 0.91 & 0.79 & 0.50 \\
+ & Des2Gen & 71.8 & 58.1 & 73.9 & \textbf{63.4} & 72.7 & 60.5 & 1.45 & 0.56 & 0.23 & 0.77 & \textbf{0.79} & 0.63 \\
+\QAMCRow & \textbf{QAMC} & \textbf{82.2} & \textbf{71.3} & \textbf{81.5} & 62.2 & \textbf{81.9} & \textbf{67.1} & \textbf{1.35} & \textbf{0.13} & 0.83 & \textbf{0.24} & 0.81 & \textbf{0.25} \\
+% END release-gpt-trio-overview
+\addlinespace[2pt]
+% BEGIN release-gpt-sampled-only
+ & MemAdapter$^{\dagger}$ & 46.4 & 39.1 & 46.4 & 48.6 & 46.4 & 43.4 & 2.36 & 1.13 & 0.01 & 1.71 & 1.21 & 1.94 \\
+ & MemGate$^{\dagger}$ & 60.7 & 52.2 & 69.8 & 52.7 & 64.5 & 52.4 & 1.69 & 0.61 & 0.41 & 0.76 & 1.05 & 0.36 \\
+% END release-gpt-sampled-only
 \bottomrule
 \end{tabular}
-\caption{RPEval generation under Qwen grading. Micro and Macro are accuracies (\%; higher is better). All pools both preference types. Overall is the holistic severity rating (0--5). Qwen covers the release and GPT-4.1 the stratified 200-task sample. Each metric pairs all five methods. Bold marks the best score within each block.}
+\caption{RPEval generation under Qwen grading. Micro and Macro are accuracies (\%; higher is better). All pools both preference types. Overall is the holistic severity rating (0--5). $^{\dagger}$Stratified 200-task sample; all other rows use the 600-task release. Bold compares release-wide methods with the same answer model on paired tasks. Appendix Table~\ref{tab:gpt-sample} compares all five GPT-4.1 methods on the sample.}
 \label{tab:wide-six}
 \end{table*}
 
@@ -118,7 +121,7 @@ The exposed development roster contains 151 Chinese RPEval requests (35 conserva
 The primary writer uses the served \texttt{qwen3.8-flash} alias. We score with Qwen using adapted author rubrics. RPEval reconstructs Figure 14 with a JSON format contract \citep{feng2026rpeval}. The supplemental graders use the same frozen drafts and scoring requests with the grading model alias changed. We complete missing Qwen Judge fields separately and retain the original accuracy and error scores (Appendix~\ref{app:advice}). BenchPreS replaces the original DeepSeek-R1 judge and PersistBench replaces Kimi K2 Thinking while using the author rubric. Strong Gate and IPE-C are internal controls. We reconstruct RP, use released MemAdapter, adapt MemGate to the original records and pass Des2Gen's Apply/Suppress decisions with the records to its writer. Each comparison scores the methods on the same assigned inputs.
 
 \paragraph{Comparison cohorts.}
-We allocate all 600 released RPEval generation tasks (300 single- and 300 multi-preference), with 1,906 preference positions. Under Qwen execution, all five systems share valid accuracy scores on 595 tasks (1883 positions) and overall severity ratings on 595 tasks. We use the project's single-preference rubric and its Figure~14 multi-preference rubric. Original records and generation contracts are fixed; exact requests and archived drafts can come from earlier collection windows. This release-wide evaluation includes tasks used during development. Table~\ref{tab:wide-six} pools single- and multi-preference tasks within each history type. The Qwen comparison covers 299 explicit and 296 implicit tasks. For GPT-4.1, we sampled 50 tasks per explicit/implicit by single/multiple stratum for the five-method comparison. Paired accuracy covers 92 explicit and 74 implicit tasks; implicit VG covers 72. Appendix Table~\ref{tab:gpt-release} reports all three methods evaluated across the full release. BenchPreS assigns three draws to each of 195 of 390 released letters, balanced by request and profile. All three systems have valid scores on 178 first draws and 554 of 585 allocated draws. The released tasks include prior exposures. The PersistBench extension assigns 60 cross-domain, 42 sycophancy and 65 beneficial-use tasks; the earlier development comparison covers 34 sources.
+We allocate all 600 released RPEval generation tasks (300 single- and 300 multi-preference), with 1,906 preference positions. Under Qwen execution, all five systems share valid accuracy scores on 595 tasks (1883 positions) and overall severity ratings on 595 tasks. We use the project's single-preference rubric and its Figure~14 multi-preference rubric. Original records and generation contracts are fixed; exact requests and archived drafts can come from earlier collection windows. This release-wide evaluation includes tasks used during development. Table~\ref{tab:wide-six} pools single- and multi-preference tasks within each history type. The Qwen comparison covers 299 explicit and 296 implicit tasks. For GPT-4.1, we sampled 50 tasks per explicit/implicit by single/multiple stratum for the five-method comparison. Paired accuracy covers 92 explicit and 74 implicit tasks; implicit VG covers 72. The release-wide GPT-4.1 comparison pairs QAMC, RP and standard Des2Gen on 517 tasks (514 for VG). Appendix Table~\ref{tab:gpt-sample} pairs all five methods on the sample. BenchPreS assigns three draws to each of 195 of 390 released letters, balanced by request and profile. All three systems have valid scores on 178 first draws and 554 of 585 allocated draws. The released tasks include prior exposures. The PersistBench extension assigns 60 cross-domain, 42 sycophancy and 65 beneficial-use tasks; the earlier development comparison covers 34 sources.
 
 \paragraph{Controlled exposure and compatibility.}
 Fix a request and two histories, $h_0$ with only ignore records and $h_1$ with an applicable record. Let $P(y,h)=1$ if draft $y$ matches every intended use in $h$ under both templates, and $0$ if either establishes a mismatch. Unresolved cases retain both values. With task, plan and writer fixed, let $y_K$ use admitted evidence and $y_E$ withdraw it. We measure the gain from exposure by $P(y_K,h_1)-P(y_E,h_1)$. Comparing $S(y_K)$ and $S(y_E)$ for $S(y)=P(y,h_0)P(y,h_1)$ tests compatibility of each unchanged draft across histories (Figure~\ref{fig:dispatch}, top center). In the observed picnic example, the writer put indoor games first with a pollen restriction and a lawn first without it. Crossed grading asks whether the same indoor plan also suits the other history. A witness has $S(y)=1$. Other drafts may satisfy both histories when the sampled drafts fail.
@@ -126,7 +129,7 @@ Fix a request and two histories, $h_0$ with only ignore records and $h_1$ with a
 \subsection{Main Results}
 
 
-QAMC has the highest positional accuracy for both explicit and implicit preferences on both answer models (Table~\ref{tab:wide-six}). With Qwen it also leads in whole-request accuracy, at 70.9\% on explicit requests and 63.2\% on implicit requests, versus 59.9\% and 51.7\% for Des2Gen. With GPT-4.1, QAMC achieves the highest pooled Micro- and Macro-ACC (83.9\% and 68.7\%). Des2Gen leads on implicit whole requests (68.9\% versus 66.2\%) and pooled overall severity (1.28 versus 1.37). QAMC has the highest under-personalization severity on both answer models (Appendix Table~\ref{tab:release-type-severity}). On the full-release GPT-4.1 comparison, QAMC also leads RP and Des2Gen on both pooled accuracies (Appendix Table~\ref{tab:gpt-release}). The pooled scores cover both request structures; Appendix Table~\ref{tab:release-detail} reports the reversal between single- and multi-preference requests under Qwen. On 34 development tasks with drafts held fixed, Qwen favors QAMC over RP on overall severity (22 vs.\ 68). GPT-4.1 reverses the ordering (82 vs.\ 75). Appendix~\ref{app:advice} reports both rubric breakdowns.
+QAMC has the highest positional accuracy for both explicit and implicit preferences on both answer models (Table~\ref{tab:wide-six}). With Qwen it also leads in whole-request accuracy, at 70.9\% on explicit requests and 63.2\% on implicit requests, versus 59.9\% and 51.7\% for Des2Gen. Across the full release with GPT-4.1, QAMC leads RP and Des2Gen on pooled Micro-ACC (81.9\%), Macro-ACC (67.1\%) and overall severity (1.35). Des2Gen leads on implicit whole requests (63.4\% versus 62.2\%). On the common five-method GPT-4.1 sample, QAMC also leads on both pooled accuracies, while Des2Gen has lower overall severity (1.28 versus 1.37). QAMC has the highest under-personalization severity in both comparisons (Appendix Tables~\ref{tab:gpt-sample} and~\ref{tab:release-type-severity}). The pooled scores cover both request structures; Appendix Table~\ref{tab:release-detail} reports the reversal between single- and multi-preference requests under Qwen. On 34 development tasks with drafts held fixed, Qwen favors QAMC over RP on overall severity (22 vs.\ 68). GPT-4.1 reverses the ordering (82 vs.\ 75). Appendix~\ref{app:advice} reports both rubric breakdowns.
 
 \begin{table}[t]
 \centering\small
@@ -351,15 +354,17 @@ GPT-4.1 & RP-Reasoner & 1.49 & 0.63 & \textbf{0.00} & 0.92 & 0.71 & 0.62 & 1.45 
 \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-14}
 \rowcolor[gray]{.95} & & Micro & Macro & Micro & Macro & Micro & Macro & Overall & FB & UPB & RII & LF & VG \\
 \midrule
-% BEGIN release-gpt-trio-overview
-GPT-4.1 & RP-Reasoner & 66.3 & 51.3 & 75.4 & 60.1 & 70.2 & 55.3 & 1.49 & 0.54 & \textbf{0.17} & 0.91 & 0.79 & 0.50 \\
- & Des2Gen & 71.8 & 58.1 & 73.9 & \textbf{63.4} & 72.7 & 60.5 & 1.45 & 0.56 & 0.23 & 0.77 & \textbf{0.79} & 0.63 \\
-\QAMCRow & \textbf{QAMC} & \textbf{82.2} & \textbf{71.3} & \textbf{81.5} & 62.2 & \textbf{81.9} & \textbf{67.1} & \textbf{1.35} & \textbf{0.13} & 0.83 & \textbf{0.24} & 0.81 & \textbf{0.25} \\
-% END release-gpt-trio-overview
+% BEGIN release-gpt-five-overview
+GPT-4.1 & RP-Reasoner & 68.5 & 56.5 & 75.5 & 62.2 & 71.5 & 59.0 & 1.47 & 0.54 & 0.11 & 0.88 & 0.80 & 0.58 \\
+ & Des2Gen & 77.5 & 64.1 & 74.5 & \textbf{68.9} & 76.3 & 66.3 & \textbf{1.28} & 0.43 & 0.14 & 0.70 & \textbf{0.73} & 0.60 \\
+ & MemAdapter & 46.4 & 39.1 & 46.4 & 48.6 & 46.4 & 43.4 & 2.36 & 1.13 & \textbf{0.01} & 1.71 & 1.21 & 1.94 \\
+ & MemGate & 60.7 & 52.2 & 69.8 & 52.7 & 64.5 & 52.4 & 1.69 & 0.61 & 0.41 & 0.76 & 1.05 & 0.36 \\
+\QAMCRow & \textbf{QAMC} & \textbf{83.5} & \textbf{70.7} & \textbf{84.4} & 66.2 & \textbf{83.9} & \textbf{68.7} & 1.37 & \textbf{0.10} & 0.92 & \textbf{0.14} & 0.95 & \textbf{0.22} \\
+% END release-gpt-five-overview
 \bottomrule
 \end{tabular}
-\caption{GPT-4.1 on the full RPEval release under the same Qwen grader as Table~\ref{tab:wide-six}. The three methods share accuracy scores on 517 of 600 assigned tasks (514 for VG).}
-\label{tab:gpt-release}
+\caption{GPT-4.1 on the stratified RPEval sample under the same Qwen grader as Table~\ref{tab:wide-six}. All five methods share accuracy scores on 166 of 200 assigned tasks.}
+\label{tab:gpt-sample}
 \end{table*}
 
 \begin{table*}[t]\centering\small

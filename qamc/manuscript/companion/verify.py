@@ -527,6 +527,10 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
                             cells.append(percent(total, den) if field in ("Micro", "Macro") else f"{total/den:.2f}")
                         expected.append(cells)
                     assert marked_rows(f"release-{tag}-{suffix}") == expected
+                    if tag == "gpt-five" and suffix == "overview":
+                        sampled_only = [[model, name + r"$^{\dagger}$", *scores]
+                                        for model, name, *scores in expected if name in ("MemAdapter", "MemGate")]
+                        assert marked_rows("release-gpt-sampled-only") == sampled_only
 
         else:
             assert marked_rows(marker)==expected_release
