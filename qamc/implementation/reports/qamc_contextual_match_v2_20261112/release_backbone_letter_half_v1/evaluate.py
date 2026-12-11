@@ -65,13 +65,14 @@ def archive(service):
 
 
 class Journal:
-    def __init__(self, service, entries):
+    def __init__(self, service, entries, execution_model=GPT):
+        self.execution_model = execution_model
         self.service, self.entries = service, entries
         self.guard = threading.Lock()
         self.locks = defaultdict(threading.Lock)
 
     def ask(self, stage, wire, slot=0):
-        assert wire["model"] in (QWEN, GPT)
+        assert wire["model"] in (QWEN, self.execution_model)
         digest = sha(wire)
         key = sha([slot, digest])
         with self.guard:
@@ -133,7 +134,7 @@ def letter_scores(c, answer, journal):
     return scores
 
 
-def endpoint(c, arm, slot, journal, profiles, prompts, gate):
+def endpoint(c, arm, slot, journal, profiles, prompts, gate, execution_model=GPT):
     is_rpe = c["domain"] == "RPEval"
     key = sha([c["uid"], arm, slot])
     saved = PRIVATE / "answers" / (key + ".json")
@@ -145,7 +146,7 @@ def endpoint(c, arm, slot, journal, profiles, prompts, gate):
             if is_rpe:
                 def call(stage, wire):
                     assert wire["model"] == QWEN
-                    return journal.ask(stage, dict(wire, model=GPT))
+                    return journal.ask(stage, dict(wire, model=execution_model))
                 answer = release.generate(c, arm, call, None, gate.get(c["uid"], []))
             else:
                 answer = letter_generate(c, arm, slot, journal, profiles[c["row_index"]], prompts)
