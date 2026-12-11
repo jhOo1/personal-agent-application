@@ -6,13 +6,13 @@ QAMC_Revised.pdf is the current v4.1 manuscript and retains the supplied double-
 
 | Artifact | SHA-256 |
 |---|---|
-| QAMC_Revised.pdf (updated) | 374e022194f88cfa0ba380d56ef0cba82f8a1dae430b4586000dedab9e2965c8 |
+| QAMC_Revised.pdf (updated) | b77eba8b6958d816b7bf15b61feec9a5c88346a33aa07cac232a86e784e5a400 |
 | QAMC_Revised.pdf (original, archived at `f5af7bc8`) | 757b097053f2588e16897d4598dc35fec6f331d359cac0a7058bc215e11c19be |
 | EXPERIMENT_CHECKLIST.zh.md | 0e5d192e4aaa0a3de09e9ac3b6830935e7f0bac6a75b6c77e455cebc455ca813 |
 
 The first work item is the [GPT-4.1 five-method release comparison](../../../implementation/reports/qamc_contextual_match_v2_20261112/rpeval_gpt41_five_release_v1/PROTOCOL.md). The inherited task–method ledger contains 600 assignments each for QAMC, RP-Reasoner and Des2Gen, and 200 each for MemAdapter and MemGate. The corresponding prior common accuracy panels were 517 for the full-release trio and 166 for the five-method sample. The new allocation adds the missing 400 assignments per method, with shared receipts, fixed Qwen grading and independently reconstructible common denominators.
 
-The [settled full-release results](../../../implementation/reports/qamc_contextual_match_v2_20261112/rpeval_gpt41_five_release_v1/READOUT.md) replace the 200-task GPT-4.1 estimates in Table 1 and Table 9. Appendix A and Table 8 record 517 common accuracy tasks and 1,466 preference positions. Verbose generation has 514 common ratings. The earlier three-method result remains in Table 10. The update affects pages 5, 9 and 10.
+The [settled full-release results](../../../implementation/reports/qamc_contextual_match_v2_20261112/rpeval_gpt41_five_release_v1/READOUT.md) replace the 200-task GPT-4.1 estimates in Table 1 and Table 9. Appendix A and Table 8 record 517 common accuracy tasks and 1,466 preference positions. Verbose generation has 514 common ratings. The earlier three-method result remains in Table 10. The update affects pages 5, 9 and 10. Table 1 includes Overall Judge for both backbones. The five finer-grained error severities are in Appendix C.
 
 Subsequent core experiments cover RPEval admission and source projection, BenchPreS source selection and emphasis rendering, and the source–use and selection-by-rendering controls. Each comparison needs a matched full-system row for its actual evaluation panel. Earlier [admission](../../../implementation/reports/qamc_contextual_match_v2_20261112/final_admission_ablation_v1/READOUT.md) and [selection-by-rendering](../../../implementation/reports/qamc_contextual_match_v2_20261112/benchpres_exposure_render_cross_v1/READOUT.md) results provide reusable receipts. Their published scores retain their original denominators.
 
