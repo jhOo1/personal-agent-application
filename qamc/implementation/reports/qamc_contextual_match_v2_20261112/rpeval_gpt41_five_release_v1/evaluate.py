@@ -50,7 +50,7 @@ def run(mode):
     transport=base.PRIVATE/"transport"
     transport.mkdir(mode=0o700, exist_ok=True)
     cadence=transport/"DISPATCH_SECONDS"
-    if not cadence.exists():cadence.write_text("1.0\n")
+    if not cadence.exists():cadence.write_text("0.8\n")
     base.release_unsent_reservations()
     journal=Journal(service,base.archive(service))
     gate=read(base.RAW/"rpeval_release_five_v1/private/gate.json")
@@ -61,7 +61,8 @@ def run(mode):
             if (old/name/key).exists():
                 pin(base.PRIVATE/name/key,read(old/name/key))
         base.endpoint(c,arm,0,journal,None,None,gate)
-    with ThreadPoolExecutor(max_workers=32) as pool:
+    print(f"Dispatching with 48 workers; current shared dispatch interval {cadence.read_text().strip()}s",flush=True)
+    with ThreadPoolExecutor(max_workers=48) as pool:
         for i,_ in enumerate(pool.map(work,((c,a) for c in extra for a in ARMS)),1):
             if i%100==0:print("Settled",i,"/ 800 additional assignments",flush=True)
     pin(base.PRIVATE/"finished.json",{"additional_assignments":800})
