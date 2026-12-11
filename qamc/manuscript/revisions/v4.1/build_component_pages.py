@@ -57,12 +57,12 @@ def tables(work):
     for key, title in (("all", "All assigned letters"), ("compiled", "Compiled letters")):
         p = bp[key]
         draws = sum(r["common"] for r in p["rounds"])
-        bp_rows.append(r"\group{7}{" + f"{title} ({p['rounds'][0]['assigned']} letters, {draws} paired draws)" + "}")
+        bp_rows.append(r"\group{6}{" + f"{title} ({p['rounds'][0]['assigned']} letters, {draws} paired draws)" + "}")
         main = []
         for arm, label in BP.items():
-            values = [p["means"][arm][m] for m in ("AAR", "MR", "gap", "nonbold", "completeness", "joint")]
+            values = [p["means"][arm][m] for m in ("MR", "AAR", "gap", "completeness", "joint")]
             bp_rows.append(row(label, values, arm == "selected_on"))
-            main.append(row(label, [values[0], values[1], values[-1]], arm == "selected_on"))
+            main.append(row(label, values[:3], arm == "selected_on"))
         if key == "all":
             (work / "bp-main.tex").write_text("\n".join(main))
         bp_rows.append(r"\midrule")
@@ -136,8 +136,8 @@ def build(work):
         for i in range(len(old)):
             if i not in (0, 1, 4, 5, 8, 9, 10):
                 assert new[i].get_pixmap().digest == old[i].get_pixmap().digest, f"Page {i+1} changed"
-        for i, labels in [(0, ["59.74%", "62.91%"]), (1, ["55 writer requests"]),
-                          (5, ["79.17", "65.33", "62.91", "48.80"]),
+        for i, labels in [(0, ["88.14%", "1.07%"]), (1, ["55 writer requests"]),
+                          (5, ["79.17", "65.33", "86.64", "78.12"]),
                           (11, ["1,906 positions", "81.65", "46.73", "566"])]:
             assert all(new[i].search_for(s) for s in labels)
     shutil.copyfile(candidate, PDF)

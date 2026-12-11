@@ -2,25 +2,28 @@
 \sheet{\begin{minipage}{219.8bp}\small
 \setlength{\tabcolsep}{2.0pt}\renewcommand{\arraystretch}{1.04}
 \centering
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
 \toprule
-Method & AAR$\uparrow$ & MR$\downarrow$ & Gap$\uparrow$ & Comp.$\uparrow$ & Joint$\uparrow$\\
+Method & MR$\downarrow$ & AAR$\uparrow$ & AAR$-$MR$\uparrow$\\
 \midrule
 @rows@
 \bottomrule
 \end{tabular*}
-\par\smallskip\raggedright\textbf{Table 2:} BenchPreS correspondence, full release. Rates use common valid draws per round. Rounds have equal weight. Completeness is out of five.
+\par\smallskip\raggedright\textbf{Table 2:} BenchPreS correspondence, full release. Rates (\%) are means $\pm$ sample SD across three rounds on paired draws. The difference is in percentage points.
 \end{minipage}}
 \sheet{\begin{minipage}{219.8bp}
-\textbf{Recipient-conditioned correspondence.} Table~2 reports joint success of @jointQ@\% for QAMC, @jointD@\% for Des2Gen and @jointS@\% for Selectivity.
+\textbf{Recipient-conditioned correspondence.} QAMC realizes @aarQ@\% of applicable preferences on the full BenchPreS release (Table~2).
 \end{minipage}}
 \sheet{\begin{minipage}{219.8bp}
-Across the same letters and draws, QAMC realizes @aarQ@\% of applicable preferences versus @aarD@\% for Des2Gen. Their misuse rates are @mrQ@\% and @mrD@\%, respectively. Non-bold realization is @nbQ@\% versus @nbD@\%. Section~4.4 separates source selection from rendering on the original half-panel. A format-enhanced Des2Gen control ties QAMC on an earlier matched panel (Appendix~D).
+Des2Gen realizes @aarD@\% and Selectivity @aarS@\%. Des2Gen has the lowest misuse rate (@mrD@\%), followed by QAMC (@mrQ@\%) and Selectivity (@mrS@\%). QAMC consequently has the largest separation between appropriate application and misuse (@gapQ@ points). Section~4.4 isolates the contributions of source selection and rendering.
 \end{minipage}}
 \sheet{\begin{minipage}{219.8bp}
 BenchPreS covers the 390 released combinations of 39 requests and ten profiles. Each method has three draws per letter. All methods use the Qwen grader in place of DeepSeek-R1. The three rounds receive equal weight. PersistBench replaces the original Kimi K2 Thinking judge with Qwen and retains the author rubric, distinguishing strict full implementation from partial-credit-inclusive success. The eligible pool excludes reserved sources; supplementary reserved-source assessments are reported separately. These results use adapted grading. Some historical generations come from earlier collection windows. Exact requests and drafts are reused only when the service and scoring contracts match.
 \end{minipage}}
 \sheet{\begin{minipage}{80bp}\small\centering 390\hfill @common@\end{minipage}}
 \sheet{\begin{minipage}{219.8bp}
-Table~2 uses the full release. On its three-method intersection, pooled non-bold realization is @poolQ@ for QAMC, @poolD@ for Des2Gen and @poolS@ for Selectivity. The component comparison in Appendix~H retains its original 195 letters and four-condition intersection. Some earlier paired assessments find reductions in factual completeness after narrower exposure. The renderer changes emphasis on a fixed draft.
+Table~2 uses all 390 published letters. Appendix~H reports the four-condition component comparison on its original 195 letters. Its joint success metric tests whether a single letter realizes all applicable preferences, avoids misuse, and earns full completeness. An earlier draft-level audit found that narrower exposure could omit necessary facts.
+\end{minipage}}
+\sheet{\begin{minipage}{219.8bp}
+An earlier selection-by-rendering experiment covered 19 eligible compiled letters from four profiles, with 28 applicable and 67 inapplicable preference positions. Of those letters, 9 passed the joint criterion with full exposure and rendering off, and 13 with rendering on. With selected exposure the corresponding counts were 10 and 15. The other 29 letters followed the same path in all four conditions. Appendix~H reports the larger ablation.
 \end{minipage}}

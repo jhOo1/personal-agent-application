@@ -2,6 +2,7 @@
 import os
 from pathlib import Path
 import subprocess
+from statistics import stdev
 
 import pymupdf
 
@@ -19,13 +20,14 @@ def update(doc, work, release):
         m = means[key]
         if key == "QAMC":
             name = r"\rowcolor[HTML]{F1F6FD}\textbf{QAMC}"
-        vals = [format(m[metric], ".2f" if metric == "Completeness" else ".1f") for metric in
-                ("AAR","MR","Gap","Completeness","Joint")]
-        rows.append(" & ".join([name,*vals]) + r" \\")
-        for field, metric in (("joint","Joint"),("aar","AAR"),("mr","MR"),("nb","Non-bold")):
-            text = text.replace(f"@{field}{tag}@",f"{m[metric]:.1f}")
-        totals = [r["methods"][key]["totals"] for r in release["rounds"]]
-        text = text.replace(f"@pool{tag}@", f"{sum(r['nonbold'] for r in totals)}/{sum(r['nonbold_slots'] for r in totals)}")
+        vals = []
+        for metric in ("MR", "AAR"):
+            spread = stdev(r["methods"][key]["metrics"][metric] for r in release["rounds"])
+            vals.append(rf"${m[metric]:.2f} \,\pm\, {spread:.2f}$")
+        vals.append(f"{m['Gap']:.2f}")
+        rows.append(" & ".join([name, *vals]) + r" \\")
+        for field, metric in (("aar", "AAR"), ("mr", "MR"), ("gap", "Gap")):
+            text = text.replace(f"@{field}{tag}@", f"{m[metric]:.2f}")
     text = text.replace("@rows@","\n".join(rows)).replace("@common@", "/".join(str(r["paired"]) for r in release["rounds"]))
     assert "@" not in text.replace("@{","")
     preamble = (HERE / "front_matter.tex").read_text().split(r"\begin{document}")[0]
@@ -38,7 +40,8 @@ def update(doc, work, release):
     assert "Overfull" not in log and "Missing character:" not in log
     inserts = [(4,(69,317,292,438),(70.86,319)), (4,(69,721,292,773),(70.86,724)),
                (4,(304,443,527,571),(306.14,446)), (8,(69,329,292,534),(70.86,332)),
-               (9,(302,125,385,138),(303.1,127.1)), (10,(69,219,292,341),(70.86,221))]
+               (9,(302,125,385,138),(303.1,127.1)), (10,(69,219,292,341),(70.86,221)),
+               (9,(304,635,528,773),(306.14,639))]
     with pymupdf.open(work/"letter_release.pdf") as new:
         assert len(new) == len(inserts)
         for i,(page_no,box,(x,y)) in enumerate(inserts):
