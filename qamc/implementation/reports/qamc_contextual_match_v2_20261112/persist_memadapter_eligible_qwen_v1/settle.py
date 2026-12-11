@@ -81,6 +81,9 @@ def analyze(rows):
         result[track] = dict(assigned=len(cases), common=len(paired),
             passes={a:sum(v[j] for v in paired) for j,a in enumerate(ARMS)},
             bounds={a:[sum(v[j] is True for v in values), sum(v[j] is not False for v in values)] for j,a in enumerate(ARMS)},
+            qamc_minus_memadapter_all_assigned=[
+                sum(int(v[0] is True) - int(v[2] is not False) for v in values),
+                sum(int(v[0] is not False) - int(v[2] is True) for v in values)],
             qamc_only_vs_memadapter=sum(v[0] and not v[2] for v in paired),
             memadapter_only_vs_qamc=sum(v[2] and not v[0] for v in paired))
     return result
@@ -107,7 +110,9 @@ def main():
         lines.append("| " + " | ".join(map(str,values)) + " |")
     lines.extend(["", f"MemAdapter scored {counts['GRADED']} of 441 assigned deployments. "
                   f"The service returned {sum(cost['reported_tokens_by_stage'].values()):,} reported tokens. "
-                  f"{cost['reused_archive_bindings']} distinct stage/draw request bindings used exact historical receipts.", "",
+                  f"{cost['reused_archive_bindings']} distinct stage/draw request bindings used exact historical receipts. "
+                  f"{cost['json_retry_deployments']} deployments were revisited to complete the original JSON attempt budget "
+                  "after an intermediate length stop. Each retained attempt and first-pass terminal record remains independently identifiable.", "",
                   "The two original methods retain their frozen scores. The earlier two-way comparison used 69, 45 and 69 resolved cases respectively. "
                   "Risk requires three passing draws. A single observed fail resolves a risk case even with another draw missing. "
                   "Strict utility requires full credit on one draw.", "",
