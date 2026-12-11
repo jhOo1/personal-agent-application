@@ -1,6 +1,6 @@
 # QAMC manuscript
 
-[Current expanded-evaluation PDF](revisions/v4.1/QAMC_Revised.pdf) · [Editable LaTeX source](revisions/v4.1/QAMC_Expanded_Evaluation_LaTeX.zip)
+[Current manuscript](revisions/v4.1/QAMC_Revised.pdf) · [Supplement S1](revisions/v4.1/QAMC_Supplement_S1.pdf) · [Editable LaTeX source](revisions/v4.1/QAMC_Revision_LaTeX.zip) · [Table consistency notes](revisions/v4.1/QAMC_Consistency.md)
 
 ## Earlier anonymous draft
 
