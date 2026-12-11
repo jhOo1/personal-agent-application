@@ -19,7 +19,7 @@ def update(doc, work, release):
         m = means[key]
         if key == "QAMC":
             name = r"\rowcolor[HTML]{F1F6FD}\textbf{QAMC}"
-        vals = [f"{m[metric]:.2f}" for metric in ("MR", "AAR", "Gap", "Completeness")]
+        vals = [f"{m[metric]:.2f}" for metric in ("MR", "AAR", "Gap", "Completeness", "Joint")]
         rows.append(" & ".join([name, *vals]) + r" \\")
         for field, metric in (("aar", "AAR"), ("mr", "MR"), ("gap", "Gap")):
             text = text.replace(f"@{field}{tag}@", f"{m[metric]:.2f}")

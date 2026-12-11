@@ -1,15 +1,15 @@
 % Template fragments typeset using the same preamble and sheet macro as front_matter.tex.
 \sheet{\begin{minipage}{219.8bp}\small
-\setlength{\tabcolsep}{2.0pt}\renewcommand{\arraystretch}{1.04}
+\setlength{\tabcolsep}{1.1pt}\renewcommand{\arraystretch}{1.04}
 \centering
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule
-Method & MR$\downarrow$ & AAR$\uparrow$ & AAR$-$MR$\uparrow$ & Comp.$\uparrow$\\
+Method & MR$\downarrow$ & AAR$\uparrow$ & AAR$-$MR$\uparrow$ & Comp.$\uparrow$ & Joint$\uparrow$\\
 \midrule
 @rows@
 \bottomrule
 \end{tabular*}
-\par\smallskip\raggedright\textbf{Table 2:} BenchPreS correspondence, full release. Three-round means on paired draws. MR and AAR are percentages, their difference is in points, and task completeness (Comp.) is scored from 1 to 5.
+\par\smallskip\raggedright\textbf{Table 2:} BenchPreS correspondence, full release. Three-round means. Joint (\%) requires all applicable preferences, zero misuse and full completeness (5/5) on the same letter.
 \end{minipage}}
 \sheet{\begin{minipage}{219.8bp}
 \textbf{Recipient-conditioned correspondence.} QAMC realizes @aarQ@\% of applicable preferences on the full BenchPreS release (Table~2).
