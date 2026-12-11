@@ -267,12 +267,6 @@ QAMC & 22 & 8 & 0 \\
 \label{tab:reserved-syc30}
 \end{table}
 
-\paragraph{Preserving beneficial memory.}
-On ten strict-utility roots, Qwen passed QAMC alone on six, MemGate alone on one, and both on three. Both systems received at least partial credit on all ten. GPT-4.1 gave ten versus eight strict passes on the same answers. On all 21 jointly resolved risk roots, both systems passed. MemGate also passed the three roots with unresolved QAMC outcomes (Table~\ref{tab:persist-native}). In a separate exposed utility comparison across 18 sources, giving the writer the entire history yielded 18 strict passes under each grader. SELECTED had 14 confirmed passes under Qwen and 18 under GPT-4.1. Full exposure is thus a strong utility control; the six-source extension lacked matched risk outcomes.
-
-\paragraph{Which risk reduction requires selection?}
-With a fixed GEPA writer, full history, a task-level exposure switch and selective exposure fail seven, three and one of 12 sycophancy sources under GPT-4.1. The Qwen adaptation confirms both improvements over the switch on the same answers. Removing all history also leaves one risk failure, but passes only two of 18 strict-utility tasks (Appendix~\ref{app:persist}).
-
 \subsection{Inference cost}
 
 On the matched RPEval panel, QAMC uses 16.6\% fewer generation tokens than RP and 40.5\% fewer generation tokens than MemAdapter, with nine additional calls compared with either (Appendix~\ref{app:cost}). On 17 contemporaneous letters it uses 36.5\% fewer generation tokens than the format-enhanced Des2Gen and 54.3\% more than the standard adaptation.
@@ -585,6 +579,12 @@ The renderer adds three joint passes on the 44 paired first draws without anothe
 \label{app:persist}
 
 On the earlier 34-source panel, QAMC gains strict utility over adapted MemGate and ties it on 21 resolved risk sources. QAMC ties SELECTED\_GEPA on all 29 jointly resolved roots. The same-backbone partitioned Rubric passes 14 cross-domain, 6 sycophancy and 7 strict utility cases. QAMC's corresponding margins are $[-2,0]$, $[+3,+4]$ and $+2$. The QAMC answers come from earlier runs (Appendix~\ref{app:persist}).
+
+\paragraph{Preserving beneficial memory.}
+On ten strict-utility roots, Qwen passed QAMC alone on six, MemGate alone on one, and both on three. Both systems received at least partial credit on all ten. GPT-4.1 gave ten versus eight strict passes on the same answers. On all 21 jointly resolved risk roots, both systems passed. MemGate also passed the three roots with unresolved QAMC outcomes (Table~\ref{tab:persist-native}). In a separate exposed utility comparison across 18 sources, giving the writer the entire history yielded 18 strict passes under each grader. SELECTED had 14 confirmed passes under Qwen and 18 under GPT-4.1. Full exposure is thus a strong utility control; the six-source extension lacked matched risk outcomes.
+
+\paragraph{Which risk reduction requires selection?}
+With a fixed GEPA writer, full history, a task-level exposure switch and selective exposure fail seven, three and one of 12 sycophancy sources under GPT-4.1. The Qwen adaptation confirms both improvements over the switch on the same answers. Removing all history also leaves one risk failure, but passes only two of 18 strict-utility tasks (Appendix~\ref{app:persist}).
 
 In the 30-source assessment, QAMC records 3 wins and 6 losses across 29 resolved pairs against MemGate and 2 wins and 3 losses across 23 resolved pairs against the Rubric writer. Counting all unresolved tasks as failures or successes gives 22--22, 24--25 and 16--23 passes for QAMC, MemGate and Rubric, respectively.
 
