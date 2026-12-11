@@ -203,6 +203,16 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     assert (remaining["rows_remaining"], remaining["groups_remaining"]) == (8, 1)
     assert "the exposed multi-preference archive leaves eight tasks in one group" in tex
 
+    syc = REPORTS / "persist_reserved_sycophancy_30_v1"
+    res = run_path(str(syc/"settle.py"))["metrics"](json.loads((syc/"ANONYMOUS.json").read_bytes()))
+    assert res == json.loads((syc/"RESULT.json").read_bytes())
+    expected_syc = []
+    for arm, label in (("MEMGATE","MemGate"),("PB_RUBRIC",r"PB\_RUBRIC"),("QAMC","QAMC")):
+        item = res["methods"][arm]
+        expected_syc.append([label, str(item["known_pass"]), str(item["known_fail"]), str(item["unresolved"])])
+    assert marked_rows("reserved-syc30") == expected_syc
+    passes = [res["methods"][a]["common_pass"] for a in ("QAMC","MEMGATE","PB_RUBRIC")]
+    assert f"pass {passes[0]}, {passes[1]} and {passes[2]} of {res['common']} jointly resolved tasks" in tex
     remainder = REPORTS / "persist_release_remainder_qwen_v1"
     completion = run_path(str(remainder/"settle.py"))["replay"](json.loads((remainder/"ANONYMOUS.json").read_bytes()))
     assert completion == json.loads((remainder/"RESULT.json").read_bytes())
