@@ -1,6 +1,10 @@
-# QAMC paper working draft
+# QAMC manuscript
 
-**Start with the anonymous paper.** [Manuscript PDF](submission.pdf) · [LaTeX source](submission.tex) · [clean-build source package](submission-source.zip) · [offline evidence and dispatch companion](companion/qamc-companion.zip) · [artifact provenance](companion/ARTIFACTS.md). The main table compares methods on matched RPEval and BenchPreS development cohorts. The PersistBench extension retains its own metrics and uncertainty bounds. The text and appendices report the wider archived RPEval cohort, the format-enhanced Des2Gen comparison and independent testing of earlier QAMC-P. The two submission figures have editable SVGs and vector PDFs. The companion checks the evidence figure against archived grades and includes the fixed-writer and fixed-answer analyses. The materials have not been submitted.
+[Current expanded-evaluation PDF](revisions/v4.1/QAMC_Revised.pdf) · [Editable LaTeX source](revisions/v4.1/QAMC_Expanded_Evaluation_LaTeX.zip)
+
+## Earlier anonymous draft
+
+[Manuscript PDF](submission.pdf) · [LaTeX source](submission.tex) · [clean-build source package](submission-source.zip) · [offline evidence and dispatch companion](companion/qamc-companion.zip) · [artifact provenance](companion/ARTIFACTS.md). The main table compares methods on matched RPEval and BenchPreS development cohorts. The PersistBench extension retains its own metrics and uncertainty bounds. The text and appendices report the wider archived RPEval cohort, the format-enhanced Des2Gen comparison and independent testing of earlier QAMC-P. The two submission figures have editable SVGs and vector PDFs. The companion checks the evidence figure against archived grades and includes the fixed-writer and fixed-answer analyses. The materials have not been submitted.
 
 The submission evaluates RPEval, BenchPreS and PersistBench. Prior external sensitivity analyses remain in the research archive. [CUPID reports](../implementation/reports/qamc_contextual_match_v2_20261112/cupid_external_transfer_v1/READOUT.md) · [RealPref reports](../implementation/experiments/realpref_delivery_v1/READOUT.md)
 
