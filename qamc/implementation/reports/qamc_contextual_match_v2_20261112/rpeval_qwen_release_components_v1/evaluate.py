@@ -29,8 +29,9 @@ class Journal(release.Dispatcher):
         assert wire["model"]=="qwen3.8-flash"
         key=sha(wire)+".json"
         bound=original/"bindings"/key
-        if bound.is_file() and not (private/"bindings"/key).exists():
-            pin(private/"bindings"/key,read(bound))
+        with self.guard:
+            if bound.is_file() and not (private/"bindings"/key).exists():
+                pin(private/"bindings"/key,read(bound))
         return super().ask(stage,wire)
 
 def intervention(arm):

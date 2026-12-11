@@ -27,7 +27,8 @@ class Journal(base.Journal):
         k=sha([slot,sha(wire)])+".json"
         original=old/"bindings"/k
         dest=base.PRIVATE/"bindings"/k
-        if original.is_file() and not dest.exists():pin(dest,read(original))
+        with self.guard:
+            if original.is_file() and not dest.exists():pin(dest,read(original))
         return super().ask(stage,wire,slot)
 
 def select_wires(c,profile):
