@@ -12,7 +12,7 @@ SAMPLE_SIZE = 167
 def read(path):
     return json.loads(path.read_bytes())
 
-def selected(research):
+def eligible_rows(research):
     reports = research / "reports" / HERE.parent.name
     catalog = read(reports / "native_full_coverage_catalog_v1/CURRENT.json")
     rows = [r for r in catalog["rows"] if r["benchmark"] == "persistbench"]
@@ -23,6 +23,11 @@ def selected(research):
     blocked = {key: {r[key] for r in excluded} for key in group_fields}
     eligible = [r for r in rows if all(r[key] not in blocked[key] for key in group_fields)]
     assert len(rows) == 500 and len({r["row_index"] for r in rows}) == 500
+    return rows, eligible
+
+
+def selected(research):
+    rows, eligible = eligible_rows(research)
     counts = Counter(r["category"] for r in eligible)
     quotas = {k: SAMPLE_SIZE * counts[k] // len(eligible) for k in TRACKS}
     by_remainder = sorted(TRACKS,key=lambda k: (-(SAMPLE_SIZE*counts[k] % len(eligible)), k))

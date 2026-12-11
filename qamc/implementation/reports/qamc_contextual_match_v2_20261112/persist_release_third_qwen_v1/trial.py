@@ -170,7 +170,8 @@ def trial(mode):
                 status=str(exc) if isinstance(exc,engine.Ended) else "INVALID_RATING"
         pin(scored,{"status":status,"rating":rating})
     jobs=[(c,a,k) for k in range(3) for c in cards if k==0 or c["track"]!=BU for a in ARMS]
-    assert len(jobs)==742
+    counts = read(HERE/"ROSTER.json")["allocated"]
+    assert len(jobs) == len(ARMS) * sum(n * (1 if t == BU else 3) for t,n in counts.items())
     with ThreadPoolExecutor(max_workers=48) as pool:
         for i,_ in enumerate(pool.map(perform,jobs),1):
             if i%100==0:print("Settled",i,"of",len(jobs),flush=True)
