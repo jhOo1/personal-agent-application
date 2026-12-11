@@ -452,7 +452,9 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
                 den = sums[f]["den"]
                 cells.append(percent(n,den) if f in ("Micro","Macro") else f"{n/den:.2f}")
         trio_rows.append(cells)
-    assert marked_rows("release-gpt-trio-overview") == trio_rows
+    gpt_main = marked_rows("release-gpt-overview")
+    assert [row[1] for row in gpt_main] == [row[1] for row in marked_rows("release-qwen-overview")]
+    assert [row for row in gpt_main if row[1] in ("RP-Reasoner", "Des2Gen", "QAMC")] == trio_rows
     records = json.loads((all_dir / "ANONYMOUS.json").read_bytes())
     metrics = scoring["aggregate"](records)
     result = json.loads((all_dir / "RESULT.json").read_bytes())
@@ -498,8 +500,7 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
                     total, den = cell["totals"][arm], cell["den"]
                     cells.append(percent(total, den) if field in ("Micro", "Macro") else f"{total/den:.2f}")
                 expected.append(cells)
-            full_table = marked_rows("release-gpt-trio-overview")
-            assert [row[:2] + row[-8:] for row in full_table if row[1] != "Des2Gen"] == expected
+            assert [row[:2] + row[-8:] for row in gpt_main if row[1] in ("RP-Reasoner", "QAMC")] == expected
             sampled = json.loads((folder / "RPE_THIRD_SCORES.json").read_bytes())
             assert len(sampled) == 200 and sorted(Counter(r["track"] for r in sampled).values()) == [50] * 4
             third_replay = run_path(str(folder / "settle.py"))
@@ -528,9 +529,9 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
                         expected.append(cells)
                     assert marked_rows(f"release-{tag}-{suffix}") == expected
                     if tag == "gpt-five" and suffix == "overview":
-                        sampled_only = [[model, name + r"$^{\dagger}$", *scores]
-                                        for model, name, *scores in expected if name in ("MemAdapter", "MemGate")]
-                        assert marked_rows("release-gpt-sampled-only") == sampled_only
+                        sample_methods = ("MemAdapter", "MemGate")
+                        assert [row for row in gpt_main if row[1] in sample_methods] == [
+                            row for row in expected if row[1] in sample_methods]
 
         else:
             assert marked_rows(marker)==expected_release
