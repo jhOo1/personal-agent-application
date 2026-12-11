@@ -14,12 +14,19 @@ def update(doc, work, release):
     means = release["means"]
     tags = {"SELECTIVITY": ("S", "Selectivity"), "DES2GEN": ("D", "Des2Gen"), "QAMC": ("Q", "QAMC")}
     text = (HERE / "letter_release.tex").read_text()
+    metrics = {"MR": min, "AAR": max, "Gap": max, "Completeness": max, "Joint": max}
+    best = {metric: select(means[key][metric] for key in tags) for metric, select in metrics.items()}
     rows = []
     for key, (tag, name) in tags.items():
         m = means[key]
         if key == "QAMC":
             name = r"\rowcolor[HTML]{F1F6FD}\textbf{QAMC}"
-        vals = [f"{m[metric]:.2f}" for metric in ("MR", "AAR", "Gap", "Completeness", "Joint")]
+        vals = []
+        for metric in metrics:
+            cell = f"{m[metric]:.2f}"
+            if m[metric] == best[metric]:
+                cell = r"\textbf{" + cell + "}"
+            vals.append(cell)
         rows.append(" & ".join([name, *vals]) + r" \\")
         for field, metric in (("aar", "AAR"), ("mr", "MR"), ("gap", "Gap")):
             text = text.replace(f"@{field}{tag}@", f"{m[metric]:.2f}")
