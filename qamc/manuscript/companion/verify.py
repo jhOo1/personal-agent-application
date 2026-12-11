@@ -445,7 +445,7 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     sets = [scoring["rpe_table"](g, arms) for g in groups]
     trio_rows = []
     for arm in arms:
-        cells = ["GPT-4.1 (full)" if arm == "RP" else "", scoring["NAMES"][arm]]
+        cells = ["GPT-4.1" if arm == "RP" else "", scoring["NAMES"][arm]]
         for sums, cols in zip(sets, [scoring["QUALITY"][:2],scoring["QUALITY"][:2],scoring["QUALITY"]]):
             for f in cols:
                 n = sums[f]["totals"][arm]
@@ -498,7 +498,8 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
                     total, den = cell["totals"][arm], cell["den"]
                     cells.append(percent(total, den) if field in ("Micro", "Macro") else f"{total/den:.2f}")
                 expected.append(cells)
-            assert marked_rows("release-gpt-pair") == expected
+            full_table = marked_rows("release-gpt-trio-overview")
+            assert [row[:2] + row[-8:] for row in full_table if row[1] != "Des2Gen"] == expected
             sampled = json.loads((folder / "RPE_THIRD_SCORES.json").read_bytes())
             assert len(sampled) == 200 and sorted(Counter(r["track"] for r in sampled).values()) == [50] * 4
             third_replay = run_path(str(folder / "settle.py"))
