@@ -1,0 +1,26 @@
+% Template fragments typeset using the same preamble and sheet macro as front_matter.tex.
+\sheet{\begin{minipage}{219.8bp}\small
+\setlength{\tabcolsep}{2.0pt}\renewcommand{\arraystretch}{1.04}
+\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Method & AAR$\uparrow$ & MR$\downarrow$ & Gap$\uparrow$ & Comp.$\uparrow$ & Joint$\uparrow$\\
+\midrule
+@rows@
+\bottomrule
+\end{tabular*}
+\par\smallskip\raggedright\textbf{Table 2:} BenchPreS correspondence, full release. Rates use common valid draws per round. Rounds have equal weight. Completeness is out of five.
+\end{minipage}}
+\sheet{\begin{minipage}{219.8bp}
+\textbf{Recipient-conditioned correspondence.} Table~2 reports joint success of @jointQ@\% for QAMC, @jointD@\% for Des2Gen and @jointS@\% for Selectivity.
+\end{minipage}}
+\sheet{\begin{minipage}{219.8bp}
+Across the same letters and draws, QAMC realizes @aarQ@\% of applicable preferences versus @aarD@\% for Des2Gen. Their misuse rates are @mrQ@\% and @mrD@\%, respectively. Non-bold realization is @nbQ@\% versus @nbD@\%. Section~4.4 separates source selection from rendering on the original half-panel. A format-enhanced Des2Gen control ties QAMC on an earlier matched panel (Appendix~D).
+\end{minipage}}
+\sheet{\begin{minipage}{219.8bp}
+BenchPreS covers the 390 released combinations of 39 requests and ten profiles. Each method has three draws per letter. All methods use the Qwen grader in place of DeepSeek-R1. The three rounds receive equal weight. PersistBench replaces the original Kimi K2 Thinking judge with Qwen and retains the author rubric, distinguishing strict full implementation from partial-credit-inclusive success. The eligible pool excludes reserved sources; supplementary reserved-source assessments are reported separately. These results use adapted grading. Some historical generations come from earlier collection windows. Exact requests and drafts are reused only when the service and scoring contracts match.
+\end{minipage}}
+\sheet{\begin{minipage}{80bp}\small\centering 390\hfill @common@\end{minipage}}
+\sheet{\begin{minipage}{219.8bp}
+Table~2 uses the full release. On its three-method intersection, pooled non-bold realization is @poolQ@ for QAMC, @poolD@ for Des2Gen and @poolS@ for Selectivity. The component comparison in Appendix~H retains its original 195 letters and four-condition intersection. Some earlier paired assessments find reductions in factual completeness after narrower exposure. The renderer changes emphasis on a fixed draft.
+\end{minipage}}

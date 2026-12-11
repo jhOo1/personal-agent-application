@@ -6,7 +6,7 @@ QAMC_Revised.pdf is the current v4.1 manuscript and retains the supplied double-
 
 | Artifact | SHA-256 |
 |---|---|
-| QAMC_Revised.pdf (updated) | 30d15c83f438884ee1daf1c5e9e66357f5309cde008f9bd80207bc99cc354703 |
+| QAMC_Revised.pdf (updated) | 2a0688d3681f70adb1883e31beb36f54fe5ce1da10596a8b957cf5252ce6b11e |
 | QAMC_Revised.pdf (original, archived at `f5af7bc8`) | 757b097053f2588e16897d4598dc35fec6f331d359cac0a7058bc215e11c19be |
 | EXPERIMENT_CHECKLIST.zh.md | 0e5d192e4aaa0a3de09e9ac3b6830935e7f0bac6a75b6c77e455cebc455ca813 |
 
@@ -30,3 +30,7 @@ Earlier [admission](../../../implementation/reports/qamc_contextual_match_v2_202
 4. Reuse existing Full Memory and Task-only results for exposure analysis, retaining their original panels. Their standalone full-release reruns are removed from the active queue. An eventual 0% exposure setting still uses the fixed writer for that experiment.
 
 The supplied checklist above is preserved verbatim; this execution order records the subsequent author decision.
+
+## BenchPreS full release
+
+Table 2 covers all 390 published task–profile combinations, with three draws per method. QAMC, standard Des2Gen and author Selectivity use the same Qwen execution and grading protocol. The common valid draws per round are 357, 374, 375. The component ablation retains its original 195 letters. The [results and coverage](../../../implementation/reports/qamc_contextual_match_v2_20261112/benchpres_release_complement_v1/READOUT.md) distinguish both halves and the full release. The [table and text source](letter_release.tex) and [layout code](letter_release.py) update pages 5, 9, 10 and 11 using the same builder.

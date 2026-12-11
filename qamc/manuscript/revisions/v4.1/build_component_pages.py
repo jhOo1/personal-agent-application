@@ -9,6 +9,8 @@ import tempfile
 
 import pymupdf
 
+from letter_release import update as update_letters, STUDY as LETTER_STUDY
+
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[3]
 REPORTS = HERE.parents[2] / "implementation/reports/qamc_contextual_match_v2_20261112"
@@ -125,12 +127,14 @@ def build(work):
                 body.insert_link({"kind": pymupdf.LINK_GOTO, "from": rect, "page": page_number,
                                   "to": pymupdf.Point(70, 62)})
         update_front_matter(doc, work)
+        release = json.loads((LETTER_STUDY / 'RESULTS.json').read_text())['Full release']
+        update_letters(doc, work, release)
         candidate = work / PDF.name
         doc.save(candidate, garbage=4, deflate=True, no_new_id=True)
     with pymupdf.open(stream=original, filetype="pdf") as old, pymupdf.open(candidate) as new:
         assert len(new) == 12
         for i in range(len(old)):
-            if i not in (0, 1, 5):
+            if i not in (0, 1, 4, 5, 8, 9, 10):
                 assert new[i].get_pixmap().digest == old[i].get_pixmap().digest, f"Page {i+1} changed"
         for i, labels in [(0, ["59.74%", "62.91%"]), (1, ["55 writer requests"]),
                           (5, ["79.17", "65.33", "62.91", "48.80"]),
