@@ -1,6 +1,5 @@
 """Reproduce the five-method and three-backbone results from score-only rows."""
 from collections import Counter
-from hashlib import sha256
 from pathlib import Path
 from runpy import run_path
 import argparse
@@ -24,8 +23,8 @@ def extract(research):
     catalog=read(research/"reports"/HERE.parent.name/"native_full_coverage_catalog_v1/CURRENT.json")
     by_uid={r["uid"]:r for r in catalog["rows"]}
     prior_gpt=read(OLD/"RPE_THIRD_SCORES.json")
-    rows=[]
-    for idx,u in enumerate(reg["uids"]):
+    rows=[]; gpt_replay=[]
+    for u in reg["uids"]:
         c=by_uid[u]
         scores={}; status={}
         for a in ARMS:
@@ -33,10 +32,11 @@ def extract(research):
             m=read(private/"scores"/key)
             g=read(previous/"scores"/key)["scores"]
             q=read(five/"scores"/(digest([u,a])+".json"))["scores"]
-            assert g==prior_gpt[idx]["scores"][a] and c["track"]==prior_gpt[idx]["track"] and c["memory_count"]==prior_gpt[idx]["positions"]
             scores.update({f"MiniMax/{a}":m["scores"],f"GPT/{a}":g,f"Qwen/{a}":q})
             status[a]=m["status"]
+        gpt_replay.append({"track":c["track"],"positions":c["memory_count"],"scores":{a:scores["GPT/"+a] for a in ARMS}})
         rows.append({"row_index":c["row_index"],"track":c["track"],"positions":c["memory_count"],"scores":scores,"status":status})
+    assert sorted(gpt_replay,key=digest)==prior_gpt
     return rows
 
 def aggregate(rows):
@@ -52,6 +52,7 @@ def aggregate(rows):
                 assert v is None or isinstance(v,int) and 0<=v<=upper
     return {"assigned":200, "per_method_status":{a:dict(Counter(r["status"][a] for r in rows)) for a in ARMS},
             "minimax":table(rows,["MiniMax/"+a for a in ARMS]),
+            "minimax_pairwise":{a:table(rows,["MiniMax/QAMC","MiniMax/"+a]) for a in ARMS if a!="QAMC"},
             "cross_backbone_common":table(rows,allcols)}
 
 def native_value(field, numerator, den):
@@ -75,6 +76,27 @@ def report(result):
     lines += ["## MiniMax coverage", "", "| Method | "+" | ".join(FIELDS)+" |","|---|"+"---:|"*len(FIELDS)]
     for a in ARMS:
         lines.append("| "+NAMES[a]+" | "+" | ".join(str(result["minimax"][f]["coverage"]["MiniMax/"+a]["tasks"])+"/200" for f in FIELDS)+" |")
+    statuses = sorted({k for counts in result["per_method_status"].values() for k in counts})
+    lines += ["", "## Where assignments ended", "",
+              "Every assignment contributes once. A generation that ends before producing an answer has no answer-quality score. A graded answer can still have a missing individual judge field.", "",
+              "| Terminal status | " + " | ".join(NAMES[a] for a in ARMS) + " |",
+              "|---|" + "---:|" * len(ARMS)]
+    for status in statuses:
+        counts = [str(result["per_method_status"][a].get(status, 0)) for a in ARMS]
+        lines.append("| `" + status + "` | " + " | ".join(counts) + " |")
+    common = result["minimax"]["Micro"]["paired"]
+    lines += ["", f"All five methods returned a usable Micro score on {common} of the 200 assigned tasks. "
+              "The five-way accuracy estimates describe only those shared tasks. "
+              "RESULT.json also gives full-allocation bounds that allow every missing score to vary over its legal range."]
+    lines += ["", "## QAMC versus each comparator on their shared MiniMax scores", "",
+              "The pairing for each comparator can cover different tasks. Counts are descriptive. See the five-way comparison for a single common panel.", "",
+              "| Comparator | Tasks (Micro / Macro) | Micro QAMC / comparator | Macro QAMC / comparator |", "|---|---:|---:|---:|"]
+    for a,item in result["minimax_pairwise"].items():
+        cells = []
+        for f in ("Micro","Macro"):
+            rec=item[f]
+            cells.append(" / ".join(native_value(f,rec["totals"]["MiniMax/"+arm],rec["den"]) for arm in ("QAMC",a)))
+        lines.append(f"| {NAMES[a]} | {item['Micro']['paired']} / {item['Macro']['paired']} | {cells[0]} | {cells[1]} |")
     lines+=["","[Protocol](PROTOCOL.md) · [Anonymous score rows](ANONYMOUS.json) · [Counts, missingness bounds, and terminal statuses](RESULT.json)",""]
     return "\n".join(lines)
 
