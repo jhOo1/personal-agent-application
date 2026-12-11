@@ -62,7 +62,11 @@ def run(mode):
         judge={c["uid"]: sha(base.grading_jobs(c, "<draft>")["PersistJudge"]) for c in cards}))
     if mode == "prepare":
         return
-    assert mode == "run"
+    assert mode in ("run", "complete_json_retries")
+    if mode == "complete_json_retries":
+        assert read(private / "finished.json") == {"assigned": 441}
+        pin(private / "json_retry_registration.json", {"first": sha(read(private / "registration.json")),
+            "clarification": sha((HERE / "JSON_STAGE_RETRIES.md").read_bytes()), "author": REV})
     journal = base.Journal(service)
     index_adapter(journal)
     base.shared.release_unsent_reservations()
@@ -71,6 +75,13 @@ def run(mode):
         key = sha([c["uid"], "MEMADAPTER", slot])
         answer_path = private / "answers" / (key + ".json")
         score_path = private / "scores" / (key + ".json")
+        if mode == "complete_json_retries":
+            old = read(answer_path)
+            if old.get("error") != "KNOWN_LENGTH_FAILURE" or old["status"] not in (
+                    "GENERATION_stage1_Ended", "GENERATION_stage2_Ended"):
+                return
+            answer_path = private / "json_retry_answers" / (key + ".json")
+            score_path = private / "json_retry_scores" / (key + ".json")
         if score_path.is_file():
             return
         attempts = Counter()
@@ -79,7 +90,14 @@ def run(mode):
             assert json_mode == (stage in ("stage1", "stage2"))
             binding = slot + 4 * attempts[stage]
             attempts[stage] += 1
-            return journal.ask("MemAdapter_" + stage, wire(system, user), binding)
+            try:
+                return journal.ask("MemAdapter_" + stage, wire(system, user), binding)
+            except base.engine.Ended as exc:
+                # A delivered, length-truncated intermediate is not a valid JSON card.
+                # Use the author's existing three-attempt budget, keeping the first binding.
+                if mode == "complete_json_retries" and json_mode and str(exc) == "KNOWN_LENGTH_FAILURE":
+                    raise ValueError("length-truncated JSON stage") from exc
+                raise
         if not answer_path.is_file():
             try:
                 memories = [dict(memory_id=f"memory_{i:02d}", memory_text=s["text"])
@@ -111,7 +129,8 @@ def run(mode):
             future.result()
             if i % 50 == 0:
                 print("Settled", i, "/", len(jobs), flush=True)
-    pin(private / "finished.json", {"assigned": len(jobs)})
+    marker = "finished.json" if mode == "run" else "json_retries_finished.json"
+    pin(private / marker, {"assigned": len(jobs)})
 
 
 if __name__ == "__main__":

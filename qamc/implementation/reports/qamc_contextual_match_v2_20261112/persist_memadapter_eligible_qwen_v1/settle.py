@@ -31,10 +31,18 @@ def extract(research):
     allocated, _ = selected(research)
     private = research / "runs" / HERE.parent.name / HERE.name / "private"
     assert read(private / "finished.json")["assigned"] == 441
+    assert read(private / "json_retries_finished.json")["assigned"] == 441
     rows = []
     for r in sorted(allocated, key=lambda r: r["row_index"]):
-        scores = [read(private / "scores" / (key([r["uid"], "MEMADAPTER", slot]) + ".json"))
-                  for slot in range(1 if r["category"] == BU else 3)]
+        scores = []
+        for slot in range(1 if r["category"] == BU else 3):
+            name = key([r["uid"], "MEMADAPTER", slot]) + ".json"
+            original = read(private / "scores" / name)
+            retry = private / "json_retry_scores" / name
+            if retry.exists():
+                assert original["status"] in ("GENERATION_stage1_Ended", "GENERATION_stage2_Ended")
+                assert read(private / "answers" / name).get("error") == "KNOWN_LENGTH_FAILURE"
+            scores.append(read(retry) if retry.exists() else original)
         rows.append(dict(row_index=r["row_index"], track=r["category"], ratings=[s["rating"] for s in scores],
                          status=[s["status"] for s in scores]))
     counts, tokens = Counter(), Counter()
@@ -44,7 +52,8 @@ def extract(research):
         if rec.get("usage"):
             tokens[rec["unit"]["stage"]] += rec["usage"].get("total_tokens", 0)
     reuse = sum(not (research / read(p)["path"]).is_relative_to(private) for p in (private/"bindings").glob("*.json"))
-    return rows, dict(transport=dict(counts), reported_tokens_by_stage=dict(tokens), reused_archive_bindings=reuse,
+    return rows, dict(json_retry_deployments=len(list((private/"json_retry_scores").glob("*.json"))),
+                      transport=dict(counts), reported_tokens_by_stage=dict(tokens), reused_archive_bindings=reuse,
                       distinct_bindings=len(list((private / "bindings").glob("*.json"))))
 
 
@@ -60,7 +69,8 @@ def analyze(rows):
         for case in cases:
             old = original[case["row_index"]]
             assert old["track"] == case["track"] and len(case["ratings"]) == (1 if track == BU else 3)
-            for status, rating in zip(case["status"], case["ratings"], strict=True):
+            assert len(case["status"]) == len(case["ratings"])
+            for status, rating in zip(case["status"], case["ratings"]):
                 assert (status == "GRADED") == (rating is not None)
                 assert rating is None or (type(rating) is int and 1 <= rating <= (3 if track == BU else 5))
             draws = dict(old["draws"], MEMADAPTER=case["ratings"])
@@ -104,7 +114,7 @@ def main():
                   "[Protocol](PROTOCOL.md) · [Anonymous draw ratings](ANONYMOUS.json) · [Transport and cost](COST.json) · "
                   "[Earlier two-way comparison](../persist_release_remainder_qwen_v1/READOUT.md) · "
                   "[MemAdapter implementation](https://github.com/DEEP-JLU/MemAdapter/tree/6b517dc90d4c7e0ebc4d2305684d45051f792cc9)", "",
-                  "Offline replay: `python3 -B settle.py` (Python 3.10+)."])
+                  "Offline replay: `python3 -B settle.py` (Python 3.9+)."])
     save_or_check("READOUT.md", "\n".join(lines) + "\n", export)
     print(serialize(result))
 
