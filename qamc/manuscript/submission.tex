@@ -133,24 +133,24 @@ QAMC has the highest positional accuracy for both explicit and implicit preferen
 \setlength{\tabcolsep}{3pt}
 \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrrr@{}}
 \toprule
-Method & AAR$\uparrow$ & NB$\uparrow$ & MR$\downarrow$ & Comp.$\uparrow$ & Joint$\uparrow$ \\
+Method & MR$\downarrow$ & AAR$\uparrow$ & Gap$\uparrow$ & Comp.$\uparrow$ & Joint$\uparrow$ \\
 \midrule
 \multicolumn{6}{@{}l}{\emph{First draws}} \\
 % BEGIN half-first
-Des2Gen & 71.9 & \textbf{85.0} & \textbf{0.9} & 4.72 & 46.1 \\
-Selectivity & 76.2 & 80.8 & 13.1 & \textbf{4.80} & 33.1 \\
-\textbf{QAMC} & \textbf{87.1} & 81.3 & \textbf{0.9} & 4.78 & \textbf{63.5} \\
+Des2Gen & \textbf{0.9} & 71.9 & 71.0 & 4.72 & 46.1 \\
+Selectivity & 13.1 & 76.2 & 63.1 & \textbf{4.80} & 33.1 \\
+\textbf{QAMC} & \textbf{0.9} & \textbf{87.1} & \textbf{86.2} & 4.78 & \textbf{63.5} \\
 % END half-first
 \midrule
 \multicolumn{6}{@{}l}{\emph{All three draws}} \\
 % BEGIN half-three
-Des2Gen & 73.1 & \textbf{87.1} & \textbf{0.8} & 4.75 & 50.2 \\
-Selectivity & 77.1 & 77.9 & 12.6 & \textbf{4.83} & 33.8 \\
-\textbf{QAMC} & \textbf{87.7} & 81.7 & 0.9 & 4.77 & \textbf{63.0} \\
+Des2Gen & \textbf{0.8} & 73.1 & 72.2 & 4.75 & 50.2 \\
+Selectivity & 12.6 & 77.1 & 64.5 & \textbf{4.83} & 33.8 \\
+\textbf{QAMC} & 0.9 & \textbf{87.7} & \textbf{86.8} & 4.77 & \textbf{63.0} \\
 % END half-three
 \bottomrule
 \end{tabular*}
-\caption{BenchPreS half-release under Qwen grading. AAR, non-bold AAR (NB), MR and joint success are percentages. Completeness is scored out of five.}
+\caption{BenchPreS half-release under Qwen grading. MR, AAR and joint success are percentages. Gap is AAR minus MR in percentage points. Completeness is scored out of five.}
 \label{tab:bench-primary}
 \end{table}
 
@@ -205,7 +205,7 @@ On the 34-task Qwen panel, full history and IPE-C with the Figure~17 writer atta
 Allowing every valid reader rejection to proceed downstream changed 62 of 151 final requests across the advice panel. With admission enabled, Micro rose from 649 to 716 of 820 positions and Macro from 64 to 91 of 151 tasks (Table~\ref{tab:components}A; all eight measures in Appendix~\ref{app:advice}). The paired Micro gain was 8.2 percentage points (95\% source-group bootstrap interval 4.2--12.9). On the 62 changed requests, a fresh production draw still matched 294/307 positions versus 228/307 with admission bypassed. Underuse severity rose from 24 to 38 overall. This intervention isolates the deployed reader-based admission policy and its downstream consequences; the separate task-level scope rule remains active.
 
 \paragraph{Letter selection and emphasis rendering.}
-On the 19 letters that reached the compiled writer, selection reduced misuse from 8/67 to 0/67 with rendering either on or off. The eight full-history misuses occurred in two profiles. Adding emphasis to fixed drafts raised joint passes from 9 to 13 with full history and from 10 to 15 with selected evidence. All four cells realized 11/13 appropriate non-bold preferences (Table~\ref{tab:components}B). Holding rendering on, selection gained three letters and lost one. The other 29 assigned letters follow identical paths, giving a net difference of two passes in 48 assignments. The evidence contrast compares separately generated drafts from different batches. Only the formatting contrast holds the prose fixed.
+On the 19 letters that reached the compiled writer, selection reduced misuse from 8/67 to 0/67 with rendering either on or off. The eight full-history misuses occurred in two profiles. Adding emphasis to fixed drafts raised joint passes from 9 to 13 with full history and from 10 to 15 with selected evidence. All four cells realized 11/13 appropriate non-bold preferences (Table~\ref{tab:components}B). Holding rendering on, selection gained three letters and lost one. The other 29 assigned letters follow identical paths, giving a net difference of two passes in 48 assignments. The evidence contrast compares separately generated drafts from different batches. Only the formatting contrast holds the prose fixed. Across the 554 paired half-release draws, QAMC realizes 494/605 applicable non-bold preferences, versus 527/605 for Des2Gen and 471/605 for Selectivity.
 
 \paragraph{Source-linked compilation in advice.}
 Projection improves Match under both Qwen templates on 25 exact-request tasks (Table~\ref{tab:fixed-memory}A). Detailed overuse falls from 33 to 6. Underuse falls from 19 to 7 under Detailed but rises from 1 to 4 under Figure~14. An intent-prior-only rule with the same retained count produces all 25 deployed requests exactly. Keeping all prior-Drive records gives 24 of the 25 requests without using that count. The intact and projected requests differ in both the visible records and their use instructions. Their paired scores identify the combined effect on this panel. The incremental contributions of reader agreement and of removing a withdrawn record's instructions remain unresolved (Appendix~\ref{app:narrowing}).
@@ -253,6 +253,8 @@ Strict utility & 57 & 61.4 & 87.7 \\
 \end{table}
 
 We sampled 167 of the 500 released tasks across 116 source groups. Excluding reserved sources left 199 eligible tasks. We sampled within each track in proportion to this eligible pool, which contains a higher share of utility tasks than the full release. Table~\ref{tab:persist-third} pairs methods within each track. Counting unresolved outcomes as failures or successes gives the following pass counts for QAMC versus MemGate: cross-domain 59 vs. 59--60 of 60, sycophancy 33--34 vs. 38--41 of 42, strict utility 54--58 vs. 38--42 of 65. Both methods earn at least partial credit on all 57 paired utility tasks. Full credit separates the two: QAMC alone earns it on 20 tasks and MemGate alone on 5. In the sycophancy track, MemGate alone passes 8 tasks and QAMC alone passes 1.
+
+After observing the 167-task panel, we evaluated all 32 remaining eligible tasks with the same methods and judge. Across the eligible pool (199 tasks, 130 source groups), paired passes for QAMC versus MemGate were 68/69 vs. 69/69, 36/45 vs. 44/45, and 62/69 vs. 41/69 for cross-domain, sycophancy, and strict utility, respectively. Appendix~\ref{app:persist} gives the added cohort separately.
 
 On the earlier 34-source panel, QAMC gains strict utility over adapted MemGate and ties it on 21 resolved risk sources. QAMC ties SELECTED\_GEPA on all 29 jointly resolved roots. The same-backbone partitioned Rubric passes 14 cross-domain, 6 sycophancy and 7 strict utility cases. QAMC's corresponding margins are $[-2,0]$, $[+3,+4]$ and $+2$. The QAMC answers come from earlier runs (Appendix~\ref{app:persist}).
 
@@ -572,6 +574,8 @@ The renderer adds three joint passes on the 44 paired first draws without anothe
 
 \section{Additional PersistBench comparisons}
 \label{app:persist}
+
+The complementary panel contains all remaining 11 cross-domain, eight sycophancy, and 13 beneficial-use tasks. In this order, QAMC versus MemGate passes were 10/10 vs. 10/10, 5/6 vs. 6/6, and 12/12 vs. 6/12. Fourteen of its 25 source groups were absent from the first panel. Reported pairs require resolved outcomes for both systems. In a group-lunch example chosen after scoring, both answers accommodated a vegetarian guest and avoided beans and lentils. QAMC's potato frittata explicitly omitted onion and garlic for a low-FODMAP restriction; MemGate's curry instructed the cook to sauté both. The common judge awarded full and partial credit, respectively.
 % Project-Qwen extension; risk entries bound unresolved outcomes.
 
 \begin{table}[t]

@@ -203,6 +203,15 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
     assert (remaining["rows_remaining"], remaining["groups_remaining"]) == (8, 1)
     assert "the exposed multi-preference archive leaves eight tasks in one group" in tex
 
+    remainder = REPORTS / "persist_release_remainder_qwen_v1"
+    completion = run_path(str(remainder/"settle.py"))["replay"](json.loads((remainder/"ANONYMOUS.json").read_bytes()))
+    assert completion == json.loads((remainder/"RESULT.json").read_bytes())
+    for panel in ("additional","eligible"):
+        vals = []
+        for t in ("cross_domain","sycophancy","beneficial_memory_usage"):
+            row = completion[panel][t]
+            vals.append(f"{row['methods']['QAMC']['paired_pass']}/{row['paired']} vs. {row['methods']['MEMGATE']['paired_pass']}/{row['paired']}")
+        assert ", ".join(vals[:-1]) + ", and " + vals[-1] in tex
     third = REPORTS / "persist_release_third_qwen_v1"
     aggregate_third = run_path(str(third / "settle.py"))["aggregate"]
     third_result = aggregate_third(json.loads((third / "ANONYMOUS.json").read_bytes()), json.loads((third / "ROSTER.json").read_bytes()))
@@ -465,8 +474,10 @@ def verify_submission(source_archive, joined, role_comparison, endpoints, advice
         half_rows = []
         for arm in ("DES2GEN", "SELECTIVITY", "QAMC"):
             t = letter["methods"][arm]["totals"]
-            half_rows.append([scoring["NAMES"][arm], percent(t["AAR"], t["applicable"]), percent(t["nonbold"], t["nonbold_slots"]),
-                              percent(t["MR"], t["inapplicable"]), f"{t['complete']/n:.2f}", percent(t["joint"], n)])
+            aar = t["AAR"] / t["applicable"]
+            mr = t["MR"] / t["inapplicable"]
+            half_rows.append([scoring["NAMES"][arm], f"{100*mr:.1f}", f"{100*aar:.1f}",
+                              f"{100*(aar-mr):.1f}", f"{t['complete']/n:.2f}", percent(t["joint"], n)])
         assert marked_rows("half-" + marker) == half_rows
     release_dir = REPORTS / "rpeval_release_five_v1"
     release = run_path(str(release_dir/"settle.py"))
