@@ -60,14 +60,15 @@ On multi-preference requests QAMC leads Des2Gen by 16.8 points in Micro and 32.1
 \end{minipage}\hfill
 \begin{minipage}[t]{.48\textwidth}
 \vspace{0pt}
-\captext{6}{BenchPreS component ablations. Three rounds receive equal weight. Rates are percentages; the difference is in points.}
-{\tabsetup\noindent\widths{72pt}{8}{3}\begin{tabular}{LRRR}
+\captext{6}{BenchPreS ablations on 195 letters. Three paired rounds receive equal weight. Comp. is completeness (1--5). Joint requires all applicable preferences, zero misuse and full completeness.}
+{\tabsetup\footnotesize\setlength{\tabcolsep}{1.15pt}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule
-\hdr\textbf{Variant} & \textbf{MR}\dn & \textbf{AAR}\up & \textbf{Gap}\up\\
+\hdr\textbf{Variant} & \textbf{MR}\dn & \textbf{AAR}\up & \textbf{AAR}$-$\textbf{MR}\up & \textbf{Comp.}\up & \textbf{Joint}\up\\
 \midrule
 \input{bp-main.tex}
 \bottomrule
-\end{tabular}\par}
+\end{tabular*}\par}
 \lead{Source-linked projection.} Once a packet is admitted, QAMC can narrow the sources and their associated use instructions together. Passing the admitted packet through intact reduces Micro by 1.52 points and Macro by 1.33 points (Table~5). Only 55 requests reach the writer with different inputs. Within those 55, projection raises whole-request accuracy from 38.2\% to 52.7\%. This contrast measures the two edits together. Earlier development comparisons address a narrower question. On 25 requests, an equal-count prior-only rule reproduced every projected input (Appendix~C).
 \lead{Evidence selection in letters.} We cross the sources shown to the writer with the emphasis applied to its draft (Table~6). With rendering off, selection raises AAR from 82.46\% to 85.05\% and reduces MR from 4.34\% to 0.91\%. With rendering on, removing selection raises MR to 4.50\%. The writer thus benefits from a narrower dossier even when the letter receives no formatting edits.
 \lead{Authorized emphasis.} Adding authorized emphasis to the selected drafts raises AAR from 85.05\% to 87.55\% on the same drafts. MR stays at 0.91\%. This isolates the formatting operation. Of 195 letters, 77 take the compiled path on which either intervention can act. On that subset, removing selection lowers joint success from 81.65\% to 60.27\% with rendering enabled. Appendix~H gives the full metric profiles, eligible subset and paired coverage.
@@ -90,11 +91,11 @@ On multi-preference requests QAMC leads Des2Gen by 16.8 points in Micro and 32.1
 \medskip
 \noindent FB measures filter bubble, UPB under-personalization, RII redundant information, LF low feasibility and VG verbose generation. All 600 tasks have valid outcomes for all eight metrics. The changed-request panels overlap the release panel and describe where each component acts.
 \medskip
-\captext{12}{BenchPreS. Four conditions share tasks and draw slots within each round. Gap is AAR minus misuse rate (percentage points). Joint is the project diagnostic defined in Appendix D. Completeness ranges from 1 to 5. Other entries are percentages.}
+\captext{12}{BenchPreS. Four conditions share tasks and draw slots within each round. AAR minus MR is in percentage points. Joint is the project diagnostic defined in Appendix D. Completeness ranges from 1 to 5. Other entries are percentages.}
 {\tabsetup\noindent
 \widths{106pt}{12}{5}\begin{tabular}{LRRRRR}
 \toprule
-\hdr\textbf{Variant} & \textbf{MR}\dn & \textbf{AAR}\up & \textbf{Gap}\up & \textbf{Complete.}\up & \textbf{Joint}\up\\
+\hdr\textbf{Variant} & \textbf{MR}\dn & \textbf{AAR}\up & \textbf{AAR}$-$\textbf{MR}\up & \textbf{Comp.}\up & \textbf{Joint}\up\\
 \midrule
 \input{bp-detail.tex}
 \bottomrule

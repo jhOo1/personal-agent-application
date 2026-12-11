@@ -6,7 +6,7 @@ QAMC_Revised.pdf is the current v4.1 manuscript and retains the supplied double-
 
 | Artifact | SHA-256 |
 |---|---|
-| QAMC_Revised.pdf (updated) | 0b1f81ca4f45a8a2a0657c04589337bb65118461b2470b580050fdff93a32210 |
+| QAMC_Revised.pdf (updated) | 204a54478bb1e2de53486ac5db583c191024b4e31c44e4c6f5ed029da4107589 |
 | QAMC_Revised.pdf (original, archived at `f5af7bc8`) | 757b097053f2588e16897d4598dc35fec6f331d359cac0a7058bc215e11c19be |
 | EXPERIMENT_CHECKLIST.zh.md | 0e5d192e4aaa0a3de09e9ac3b6830935e7f0bac6a75b6c77e455cebc455ca813 |
 

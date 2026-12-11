@@ -61,8 +61,9 @@ def tables(work):
         main = []
         for arm, label in BP.items():
             values = [p["means"][arm][m] for m in ("MR", "AAR", "gap", "completeness", "joint")]
-            bp_rows.append(row(label, values, arm == "selected_on"))
-            main.append(row(label, values[:3], arm == "selected_on"))
+            result_row = row(label, values, arm == "selected_on")
+            bp_rows.append(result_row)
+            main.append(result_row)
         if key == "all":
             (work / "bp-main.tex").write_text("\n".join(main))
         bp_rows.append(r"\midrule")
