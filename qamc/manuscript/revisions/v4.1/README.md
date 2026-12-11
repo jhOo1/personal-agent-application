@@ -6,7 +6,7 @@ QAMC_Revised.pdf is the current v4.1 manuscript and retains the supplied double-
 
 | Artifact | SHA-256 |
 |---|---|
-| QAMC_Revised.pdf (updated) | 63be5fc9202dc661900cadace0b1e6e1fb2311eb11532d95ea0bb163ee3122e5 |
+| QAMC_Revised.pdf (updated) | 30d15c83f438884ee1daf1c5e9e66357f5309cde008f9bd80207bc99cc354703 |
 | QAMC_Revised.pdf (original, archived at `f5af7bc8`) | 757b097053f2588e16897d4598dc35fec6f331d359cac0a7058bc215e11c19be |
 | EXPERIMENT_CHECKLIST.zh.md | 0e5d192e4aaa0a3de09e9ac3b6830935e7f0bac6a75b6c77e455cebc455ca813 |
 
@@ -18,7 +18,7 @@ The [settled full-release results](../../../implementation/reports/qamc_contextu
 
 Section 4.4 and Tables 5–6 (page 6) use the [RPEval release ablations](../../../implementation/reports/qamc_contextual_match_v2_20261112/rpeval_qwen_release_components_v1/READOUT.md) and [BenchPreS three-round ablations](../../../implementation/reports/qamc_contextual_match_v2_20261112/benchpres_qwen_release_components_v1/READOUT.md). Appendix H (page 12) reports the all-task and triggered comparisons with full metric profiles. The main external comparisons have their own common panels.
 
-The original v4.1 LaTeX archive is unavailable. [Editable pages](component_pages.tex) and the [build script](build_component_pages.py) reconstruct this update from the vector PDF at `2f4f4454` and the two public result files. From this directory, run `python build_component_pages.py` with PyMuPDF, pdfLaTeX and the newtx fonts installed in a checkout containing that commit. The builder checks the base digest, compiles the two pages, verifies all ten carried-over pages against the base at pixel level and writes the review PDF.
+The original v4.1 LaTeX archive is unavailable. The [abstract and contributions](front_matter.tex), [component analysis](component_pages.tex) and [build script](build_component_pages.py) reconstruct this update from the vector PDF at `2f4f4454` and the two public result files. From this directory, run `python build_component_pages.py` with PyMuPDF, pdfLaTeX and the newtx fonts installed in a checkout containing that commit. The builder checks the base digest, compiles the revised text and analysis, checks the carried-over pages against the pinned base and writes the review PDF. Both figures and captions use the canonical v4.1 artwork. The text-only revision was checked against `deda4491`: pages 3–12 match at pixel level, as does the Figure 1 panel and caption on page 1.
 
 Earlier [admission](../../../implementation/reports/qamc_contextual_match_v2_20261112/final_admission_ablation_v1/READOUT.md) and [selection-by-rendering](../../../implementation/reports/qamc_contextual_match_v2_20261112/benchpres_exposure_render_cross_v1/READOUT.md) results provide reusable receipts. Their published scores retain their original denominators.
 

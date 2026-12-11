@@ -1,4 +1,4 @@
-"""Compile the component analysis and integrate it into the canonical vector manuscript."""
+"""Build the abstract, contributions and paired ablations in the canonical PDF."""
 import hashlib
 import json
 import os
@@ -68,6 +68,31 @@ def tables(work):
     (work / "bp-detail.tex").write_text("\n".join(bp_rows[:-1]))
 
 
+def update_front_matter(doc, work):
+    # Exact typeset regions in the pinned base. Leave the other column, headings,
+    # figure 1, citations and page destinations in place.
+    inserts = [
+        (0, (69, 209, 292, 536), (70.86, 212)),
+        (1, (69, 381, 292, 631), (70.86, 384)),
+    ]
+    env = dict(os.environ, SOURCE_DATE_EPOCH="1796961600", TEXINPUTS=str(HERE) + os.pathsep)
+    subprocess.run(["pdflatex", "-interaction=batchmode", "-halt-on-error", str(HERE / "front_matter.tex")],
+                   cwd=work, env=env, check=True)
+    log = (work / "front_matter.log").read_text()
+    assert "Overfull" not in log and "Missing character:" not in log
+    with pymupdf.open(work / "front_matter.pdf") as blocks:
+        assert len(blocks) == len(inserts)
+        for index, (page_index, bounds, (x, y)) in enumerate(inserts):
+            page = doc[page_index]
+            bounds = pymupdf.Rect(bounds)
+            page.add_redact_annot(bounds, fill=False, cross_out=False)
+            page.apply_redactions(images=pymupdf.PDF_REDACT_IMAGE_REMOVE, graphics=0)
+            size = blocks[index].rect
+            target = pymupdf.Rect(x, y, x + size.width, y + size.height)
+            assert bounds.contains(target), (index, bounds, target)
+            page.show_pdf_page(target, blocks, index)
+
+
 def build(work):
     original = subprocess.check_output(["git", "show", f"{BASE}:{PDF.relative_to(REPO)}"], cwd=REPO)
     assert hashlib.sha256(original).hexdigest() == BASE_SHA256
@@ -99,14 +124,16 @@ def build(work):
             for rect in body.search_for(label):
                 body.insert_link({"kind": pymupdf.LINK_GOTO, "from": rect, "page": page_number,
                                   "to": pymupdf.Point(70, 62)})
+        update_front_matter(doc, work)
         candidate = work / PDF.name
         doc.save(candidate, garbage=4, deflate=True, no_new_id=True)
     with pymupdf.open(stream=original, filetype="pdf") as old, pymupdf.open(candidate) as new:
         assert len(new) == 12
         for i in range(len(old)):
-            if i != 5:
+            if i not in (0, 1, 5):
                 assert new[i].get_pixmap().digest == old[i].get_pixmap().digest, f"Page {i+1} changed"
-        for i, labels in [(5, ["79.17", "65.33", "62.91", "48.80"]),
+        for i, labels in [(0, ["59.74%", "62.91%"]), (1, ["55 writer requests"]),
+                          (5, ["79.17", "65.33", "62.91", "48.80"]),
                           (11, ["1,906 positions", "81.65", "46.73", "566"])]:
             assert all(new[i].search_for(s) for s in labels)
     shutil.copyfile(candidate, PDF)
