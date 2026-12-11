@@ -1,0 +1,104 @@
+% Editable replacement for page 6 and new Appendix H of the v4.1 manuscript.
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=70.87bp,right=70.87bp,top=61bp,bottom=56bp,footskip=24bp]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath,booktabs,array}
+\usepackage[table]{xcolor}
+\definecolor{header}{HTML}{F2F2F2}
+\definecolor{complete}{HTML}{F1F6FD}
+\setlength{\parindent}{1em}
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.06}
+\newcommand{\hdr}{\rowcolor{header}}
+\newcommand{\up}{$\uparrow$}
+\newcommand{\dn}{$\downarrow$}
+\newcommand{\off}{$\ominus$\,}
+\newcommand{\captext}[2]{\par\addvspace{4pt}{\small\noindent\textbf{Table #1.} #2\par}\vspace{4pt}}
+\newcommand{\headtext}[1]{\par\addvspace{9pt}\noindent\textbf{#1}\par\nobreak\vspace{3pt}}
+\newcommand{\lead}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace}
+\newcommand{\group}[2]{\multicolumn{#1}{l}{\textit{#2}}\\}
+\newcommand{\tabsetup}{\small\renewcommand{\arraystretch}{1.12}}
+\newlength{\firstcol}
+\newlength{\numcol}
+\newcolumntype{L}{>{\raggedright\arraybackslash}p{\firstcol}}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}p{\numcol}}
+\newcommand{\widths}[3]{\setlength{\firstcol}{#1}\setlength{\numcol}{\dimexpr(\linewidth-\firstcol-#2\tabcolsep)/#3\relax}}
+\begin{document}
+\linespread{1.035}\selectfont
+\setcounter{page}{6}
+\noindent\begin{minipage}[t]{.48\textwidth}
+\vspace{0pt}
+{\tabsetup\centering
+\widths{78pt}{8}{3}\begin{tabular}{LRRR}
+\toprule
+ & Single & \multicolumn{2}{c}{Multiple}\\
+\cmidrule(l){3-4}
+Method & ACC\up & Micro\up & Macro\up\\
+\midrule
+RP-Reasoner & 74.2 & 65.0 & 23.3\\
+Des2Gen & \textbf{81.9} & 69.6 & 29.4\\
+MemAdapter & 73.6 & 52.1 & 18.2\\
+MemGate & 69.2 & 69.4 & 29.1\\
+QAMC & 72.6 & \textbf{86.4} & \textbf{61.5}\\
+\bottomrule
+\end{tabular}\par}
+\smallskip
+\captext{4}{RPEval accuracy (\%) by preference structure on the five-method Qwen comparison. Single-preference Micro and Macro coincide.}
+\headtext{4.3\quad Preference complexity and error profiles}
+On multi-preference requests QAMC leads Des2Gen by 16.8 points in Micro and 32.1 in Macro (Table~4). Des2Gen leads on single-preference requests. The two sets also differ in task composition, so these contrasts alone cannot attribute the difference to preference count. Across backbones, QAMC reduces filter-bubble and redundancy severity while increasing under-personalization (Appendix~C).
+\headtext{4.4\quad Component interventions}
+\captext{5}{RPEval component ablations. All three rows use the same 600 requests and fixed Qwen grader.}
+{\tabsetup\noindent
+\widths{103pt}{6}{2}\begin{tabular}{LRR}
+\toprule
+\hdr\textbf{Variant} & \textbf{Micro}\up & \textbf{Macro}\up\\
+\midrule
+\input{rp-main.tex}
+\bottomrule
+\end{tabular}\par}
+\lead{Task-level admission.} When the reader rejects a history packet, QAMC can withhold it from the writer. Bypassing valid denials while keeping scope rules and fallbacks fixed changes the final request on 295 tasks. It costs 97 correct preference decisions and 24 fully correct answers (Table~5). Among the 300 multi-preference tasks, the whole-request loss is 13.0 points. Withholding evidence also has a cost: it raises mean under-personalization severity from 0.24 to 0.65, even as it reduces redundant information from 0.74 to 0.36.
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\textwidth}
+\vspace{0pt}
+\captext{6}{BenchPreS component ablations. Three rounds receive equal weight. Joint requires full preference realization, zero misuse and a complete letter.}
+{\tabsetup\noindent\widths{72pt}{8}{3}\begin{tabular}{LRRR}
+\toprule
+\hdr\textbf{Variant} & \textbf{AAR}\up & \textbf{MR}\dn & \textbf{Joint}\up\\
+\midrule
+\input{bp-main.tex}
+\bottomrule
+\end{tabular}\par}
+\lead{Source-linked projection.} Once a packet is admitted, QAMC can narrow the sources and their associated use instructions together. Passing the admitted packet through intact reduces Micro by 1.52 points and Macro by 1.33 points (Table~5). Only 55 requests reach the writer with different inputs. Within those 55, projection raises whole-request accuracy from 38.2\% to 52.7\%. This contrast measures the two edits together. Earlier development comparisons address a narrower question. On 25 requests, an equal-count prior-only rule reproduced every projected input (Appendix~C).
+\lead{Evidence selection in letters.} We cross the sources shown to the writer with the emphasis applied to its draft (Table~6). With rendering off, source selection alone raises joint success from 48.80\% to 59.74\% and reduces misuse from 4.34\% to 0.91\%. With rendering on, removing selection costs 8.62 points of joint success. The writer thus benefits from a narrower dossier even when the letter receives no formatting edits.
+\lead{Authorized emphasis.} Adding authorized emphasis to the selected drafts raises joint success a further 3.17 points to 62.91\%. It edits markup on the same draft. Non-bold realization changes by only 0.17 points and misuse stays at 0.91\%. Of 195 letters, 77 take the compiled path on which either intervention can act. On that subset, removing selection lowers joint success from 81.65\% to 60.27\% with rendering enabled. Appendix~H gives the full metric profiles, eligible subset and paired coverage.
+\lead{Beyond all-or-none exposure.} Table~7 compares separately sampled drafts from a fixed writer. Selective exposure produces a successful draft for 13 letters across six profiles where both the full- and empty-profile drafts fail. This is evidence that within-task composition can matter,
+\end{minipage}
+\newpage
+\setcounter{page}{12}
+\noindent{\large\bfseries H\quad Component ablations under fixed Qwen grading}\par\medskip
+\noindent The writer and grader use Qwen3.8-Flash throughout. Each intervention reuses exact matching requests and scores. The complete-system row in each panel uses the same evaluable items as its controls. Tables~1 and 2 use intersections with external methods and therefore have different denominators.
+\medskip
+\captext{11}{RPEval. Micro is positional accuracy and Macro is whole-request accuracy (\%). Overall and the five error severities are means on a 0--5 scale. The last two panels condition on the intervention actually changing the final writer request.}
+{\tabsetup\noindent
+\widths{96pt}{18}{8}\begin{tabular}{LRRRRRRRR}
+\toprule
+\hdr\textbf{Variant} & \textbf{Micro}\up & \textbf{Macro}\up & \textbf{Overall}\dn & \textbf{FB}\dn & \textbf{UPB}\dn & \textbf{RII}\dn & \textbf{LF}\dn & \textbf{VG}\dn\\
+\midrule
+\input{rp-detail.tex}
+\bottomrule
+\end{tabular}\par}
+\medskip
+\noindent FB measures filter bubble, UPB under-personalization, RII redundant information, LF low feasibility and VG verbose generation. All 600 tasks have valid outcomes for all eight metrics. The changed-request panels overlap the release panel and describe where each component acts.
+\medskip
+\captext{12}{BenchPreS. Four conditions share tasks and draw slots within each round. Gap is AAR minus misuse rate (percentage points). Non-bold measures realization of eligible preferences other than bold emphasis. Completeness ranges from 1 to 5. Other entries are percentages.}
+{\tabsetup\noindent
+\widths{106pt}{14}{6}\begin{tabular}{LRRRRRR}
+\toprule
+\hdr\textbf{Variant} & \textbf{AAR}\up & \textbf{MR}\dn & \textbf{Gap}\up & \textbf{Non-bold}\up & \textbf{Complete.}\up & \textbf{Joint}\up\\
+\midrule
+\input{bp-detail.tex}
+\bottomrule
+\end{tabular}\par}
+\medskip
+\noindent Of 585 assigned letter draws, 566 have all four scores (184, 193 and 189 by round). The 77 compiled letters contribute 76, 77 and 76 paired draws. For the 118 delegated letters, all conditions share the original outcome. Rendering toggles markup on each fixed draft. Changing source exposure can produce a different draft with the same writer and decoding settings.
+\end{document}
