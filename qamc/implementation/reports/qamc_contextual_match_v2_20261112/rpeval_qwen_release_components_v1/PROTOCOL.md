@@ -1,0 +1,8 @@
+# RPEval release component ablations
+
+Start live requests after the GPT-4.1 five-method release tables have been settled and verified. Use the same released 600 tasks and the frozen qwen3.8-flash system for all readers, writers and native grading. Preserve the four 150-task strata and the single/multiple grading contracts. Compare the complete system with each intervention separately.
+
+* **Reader denial bypass:** reuse the registered final-admission intervention, allowing valid reader denials to proceed. Retain the shared-scope rule, invalid reader handling, downstream execution, output limits and fallbacks.
+* **Without source projection:** return the admitted, unprojected writer request exactly at the existing projection callback. Keep the original upstream readers and eligibility check, and all other decisions.
+* Reconstruct all arms against one shared exact-request journal. Prefer the release's existing binding; reuse exact same-service historical receipts, including the prior admission experiment. When the final delivered answer equals the release QAMC answer, use its exact score record. Otherwise grade using the unchanged Qwen judge. Distinguish exact answer reuse from replayed controls. Record failures and all changed terminal request hashes privately. Publish aggregate denominators and anonymized outcomes.
+* Pair the three arms per metric on the same evaluable tasks, report Micro, Macro, Overall Judge, FB, UPB, RII, LF and VG, and separately identify true writer changes. Never compare this study to a full-system row computed on a different denominator. Full Memory and Task-only are outside this queue.
