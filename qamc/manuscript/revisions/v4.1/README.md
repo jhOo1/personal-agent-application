@@ -6,7 +6,7 @@ QAMC_Revised.pdf is the current v4.1 manuscript and retains the supplied double-
 
 | Artifact | SHA-256 |
 |---|---|
-| QAMC_Revised.pdf (updated) | f7210c665ca711fc4cd74d1c8e1feb04db6800639910b3f9fa57ee3ef0d0c2f6 |
+| QAMC_Revised.pdf (updated) | 0b1f81ca4f45a8a2a0657c04589337bb65118461b2470b580050fdff93a32210 |
 | QAMC_Revised.pdf (original, archived at `f5af7bc8`) | 757b097053f2588e16897d4598dc35fec6f331d359cac0a7058bc215e11c19be |
 | EXPERIMENT_CHECKLIST.zh.md | 0e5d192e4aaa0a3de09e9ac3b6830935e7f0bac6a75b6c77e455cebc455ca813 |
 
@@ -35,4 +35,4 @@ The supplied checklist above is preserved verbatim; this execution order records
 
 Table 2 covers all 390 published task–profile combinations, with three draws per method. QAMC, standard Des2Gen and author Selectivity use the same Qwen execution and grading protocol. The common valid draws per round are 357, 374, 375. The component ablation retains its original 195 letters. The [results and coverage](../../../implementation/reports/qamc_contextual_match_v2_20261112/benchpres_release_complement_v1/READOUT.md) distinguish both halves and the full release. The [table and text source](letter_release.tex) and [layout code](letter_release.py) update pages 5, 9, 10 and 11 using the same builder.
 
-Table 2 follows [BenchPreS Table 1](https://aclanthology.org/2026.emnlp-main.1040.pdf#page=5) in reporting MR, AAR and their difference. The first two columns include the sample standard deviation across the three paired-draw rounds. QAMC uses a fixed Qwen grader. Joint success is a separate project-defined measure in the component analysis. The frozen report retains the complete diagnostic breakdown.
+Table 2 follows [BenchPreS Table 1](https://aclanthology.org/2026.emnlp-main.1040.pdf#page=5) in reporting MR, AAR and their difference. It also reports task completeness (1–5). Each cell is the equally weighted mean across the three paired-draw rounds. QAMC uses a fixed Qwen grader. Joint success is a separate project-defined measure in the component analysis. The frozen report retains the complete diagnostic breakdown.

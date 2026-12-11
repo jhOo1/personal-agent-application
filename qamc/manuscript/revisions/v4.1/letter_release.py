@@ -2,7 +2,6 @@
 import os
 from pathlib import Path
 import subprocess
-from statistics import stdev
 
 import pymupdf
 
@@ -20,11 +19,7 @@ def update(doc, work, release):
         m = means[key]
         if key == "QAMC":
             name = r"\rowcolor[HTML]{F1F6FD}\textbf{QAMC}"
-        vals = []
-        for metric in ("MR", "AAR"):
-            spread = stdev(r["methods"][key]["metrics"][metric] for r in release["rounds"])
-            vals.append(rf"${m[metric]:.2f} \,\pm\, {spread:.2f}$")
-        vals.append(f"{m['Gap']:.2f}")
+        vals = [f"{m[metric]:.2f}" for metric in ("MR", "AAR", "Gap", "Completeness")]
         rows.append(" & ".join([name, *vals]) + r" \\")
         for field, metric in (("aar", "AAR"), ("mr", "MR"), ("gap", "Gap")):
             text = text.replace(f"@{field}{tag}@", f"{m[metric]:.2f}")
