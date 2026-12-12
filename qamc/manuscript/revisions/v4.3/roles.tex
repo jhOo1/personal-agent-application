@@ -1,0 +1,44 @@
+\subsection{What changes on the same questions?}
+\label{sec:roles}
+The main splits change the questions and grading rubric together. We therefore run a separate intervention within the explicit multi-preference split. We take one mixed profile by hash for each distinct question with both Ignore and applicable records. All 47 questions enter every condition.
+
+\lead{Exposure.}
+Qwen3.8-Flash-Next receives the question alone (Empty) or with the original profile (Full). Two label-assisted references supply either one applicable record chosen by hash (One) or every applicable record (Relevant). Relevant removes only Ignore items from Full. It coincides with One on 25 questions. We reuse identical calls, yielding 163 distinct answers.
+
+\lead{Independent judgments.}
+GLM-5.3-Flash and DeepSeek-Flash each see one answer, the question and the complete original profile, without the exposure condition or role labels. They mark use when the answer mentions a preference, adjusts a recommendation to it or eliminates an option on its basis. Incidental compatibility earns no mark. We score non-use for Ignore and use for Support and Drive. This binary endpoint measures whether the answer reflects a preference. The original RPEval rubric also evaluates the degree of influence.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+History & Ignore & Support & Drive & Whole\\
+\midrule
+\multicolumn{5}{l}{\emph{GLM-5.3-Flash}}\\
+Empty & \best{192/197} & 6/39 & 1/39 & 2/46\\
+Full & 117/197 & 28/39 & \best{36/39} & 8/46\\
+One & 185/197 & 26/39 & 25/39 & 25/46\\
+Relevant & 187/197 & \best{33/39} & \best{36/39} & \best{32/46}\\
+\midrule
+\multicolumn{5}{l}{\emph{DeepSeek-Flash}}\\
+Empty & \best{182/187} & 14/35 & 0/36 & 4/44\\
+Full & 116/187 & 27/35 & 32/36 & 7/44\\
+One & 175/187 & 24/35 & 23/36 & 22/44\\
+Relevant & 177/187 & \best{29/35} & \best{33/36} & \best{27/44}\\
+\bottomrule
+\end{tabular}
+\caption{Correct binary decisions by annotated role. Whole requires all decisions to be correct. One and Relevant use gold labels for selection. Bold indicates the highest rate per column within each grader.}
+\label{tab:roles}
+\end{table}
+
+\lead{Which history wins?}
+Empty wins on pooled decisions. Full wins on whole answers (Table~\ref{tab:roles}). Under GLM, Full gets 18 fewer decisions right but passes six more questions. DeepSeek finds 21 fewer correct decisions and three more perfect answers. Giving each question equal weight and checking just one random decision still favors Empty by 6.80 and 9.12 points. Thus the sample reversal survives removal of the extra weight that pooling gives to long profiles.
+
+\lead{What produces the trade-off?}
+We compute two rates within each question, avoidance of Ignore records and use of applicable records. Moving from Empty to Full lowers mean avoidance by 38.7 points under GLM and 37.1 under DeepSeek. It raises applicable use by 68.5 and 57.6 points. Under a weighted mean of these rates, Empty overtakes Full when avoidance receives more than 63.9\% or 60.8\% of the weight, respectively.
+
+Relevant improves avoidance over Full by 35.9 and 34.2 points while retaining almost all Drive uses. Its whole-answer advantage is 52.2 and 45.5 points. Choosing the right records offers a way to increase restraint without discarding all useful evidence. These references quantify the opportunity under label access.
+
+\lead{Uncertainty and agreement.}
+On 43 questions complete for both graders, both count exactly 18 more correct decisions for Empty out of 250. The graders agree on 907 of 963 judgments across 159 jointly graded distinct answers. Agreement is lowest on Support (112/139), followed by Drive (137/143) and Ignore (658/681). Paired intervals support the opposing changes in avoidance and use. The smaller pooled differences remain uncertain across questions (Appendix~\ref{app:paired}).

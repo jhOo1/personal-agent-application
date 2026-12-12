@@ -1,0 +1,118 @@
+"""Verify the displayed tables using the data shipped with this revision."""
+from pathlib import Path
+import re,csv
+from decimal import Decimal as D
+root=Path(__file__).resolve().parent
+def read_tables(directory):
+ text=(directory/'overview.tex').read_text(encoding='utf8')+'\n'+'\n'.join(x.read_text(encoding="utf-8") for x in sorted((directory/'sections').glob('*.tex')))
+ ts=re.findall(r'\\begin\{(?:widetable|tabularx)\}(.*?)\\end\{(?:widetable|tabularx)\}',text,flags=re.S)
+ assert len(ts)==11
+ out={};bold={}
+ for i,t in enumerate(ts,1):
+  out[i]=[];bold[i]=[]
+  for l in t.splitlines():
+   if '&' not in l:continue
+   vals=[];emph=[]
+   for c in l.split('&')[1:]:
+    x=re.sub(r'\\best\{([^}]+)\}',r'\1',c).replace('$','').replace('\\\\','').strip()
+    if re.fullmatch(r'[+-]?\d+\.\d+',x):
+     vals.append(x);emph.append('\\best' in c)
+   if vals:out[i].append(vals);bold[i].append(emph)
+ return out,bold
+t,bold=read_tables(root)
+def verify():
+ data=list(csv.DictReader((root/'table_values.csv').open(encoding='utf-8-sig')))
+ for r in data:
+  i,j,k=[int(r[f]) for f in ('table','row','metric_index')]
+  i -= int(i>5)
+  assert t[i][j-1][k-1]==r['value'],(r,t[i][j-1][k-1])
+ assert sum(len(row) for rows in t.values() for row in rows)==len(data)
+ assert [r[-1] for r in t[1] if len(r)==7 and not r[0].startswith('+')]==[r[0] for r in t[7]]
+ assert [r[:2] for r in t[5]]==[r[:2] for r in t[10][:3]]
+ assert [r[3] for r in t[5]]==[r[1] for r in t[10][3:6]]
+ assert t[6]==t[11][:4] and bold[6]==bold[11][:4]
+ # PersistBench means use exact pass counts on each track's matched tasks.
+ for row, passes in zip(t[3], [(44,28,32), (42,16,52), (44,23,49)]):
+  rates = [D(100)*n/d for n,d in zip(passes, (44,29,55))]
+  assert row == [f'{v:.1f}' for v in [*rates, sum(rates)/3]]
+ # Table 9 compares a separate fixed-response panel.
+ assert t[9][4][:2]==['83.7','69.1'] and t[9][9][:2]==['89.4','74.9']
+ assert t[9][14][:2]==['81.8','67.1'] and t[9][19][:2]==['85.4','70.2']
+ for block in [0,6]:
+  first=t[1][block:block+6]
+  for k in range(7):
+   baseline=(max if k!=6 else min)(D(row[k]) for row in first[:4])
+   assert D(first[4][k])-baseline==D(first[5][k]),(k,first)
+ for start,stop in [(0,3),(3,6),(6,8),(8,10)]:
+  for k in range(8):
+   values = [D(row[k]) for row in t[10][start:stop]]
+   leader = (max if k < 2 else min)(values)
+   assert [row[k] for row in bold[10][start:stop]] == [v == leader for v in values]
+ for i,block,up in [(1,6,[1]*6+[0]),(2,3,[1,0,1,1,1]),(3,3,[1]*4),(4,5,[1]*3),(5,3,[1]*4),(6,2,[1,0,1,1,1]),(7,5,[0]*6),(8,2,[0]*6),(9,5,[1,1]+[0]*6),(11,2,[1,0,1,1,1])]:
+  for start in range(0,len(t[i]),block):
+   size=block-1 if i==1 else block
+   for k,a in enumerate(up):
+    values=[D(r[k]) for r in t[i][start:start+size]]
+    best=(max if a else min)(values)
+    for j,v in enumerate(values):
+     assert (v==best)==bold[i][start+j][k],(i,start,j,k,v,best)
+ print(f'{len(data)} numeric entries in 11 tables verified. Repeated values agree across Tables 1/8, 6/11 and 7/12. Column leaders and Table 1 differences verified.')
+
+def verify_probe():
+ labels = ['Both','Record only','Action only','Neither']
+ visible = ['11','10','01','00']
+ expected = [['10/19','30/31','9/24','31/33'], ['7/19','30/31','7/24','31/33'],
+             ['3/19','28/31','3/24','30/33'], ['4/19','27/31','2/24','31/33']]
+ probe=(root/'probe.tex').read_text(encoding='utf8')
+ for name, row in zip(labels,expected):
+  line=next(l for l in probe.splitlines() if l.startswith(name+' &'))
+  assert [v+'/'+n for v,n in re.findall(r'\{(\d+)\}\{(\d+)\}',line)] == row[::2]
+ for idx in (1,3):
+  assert ', '.join(v[idx] for v in expected[:3])+' and '+expected[-1][idx] in probe
+ outcomes = root.parents[2]/'implementation/experiments/linked_withdrawal_v1/outcomes.json'
+ if outcomes.is_file():
+  import json
+  rows=json.loads(outcomes.read_bytes())
+  for idx,judge in enumerate(['glm-5.3-flash','deepseek-flash']):
+   full=[r for r in rows if all(r['arms'][k][judge] for k in visible)]
+   for k,exp in zip(visible,expected):
+    target=[int(r['arms'][k][judge][r['target']]) for r in full]
+    other=[int(b) for r in full for b,t in zip(r['arms'][k][judge],r['roles']) if t in 'BC']
+    assert [f'{sum(x)}/{len(x)}' for x in (target,other)]==exp[2*idx:2*idx+2]
+  print('Figure 4 verified against per-question grades.')
+ else:
+  print('Figure 4 verified against the bundled counts.')
+
+def verify_roles():
+ text=(root/'roles.tex').read_text(encoding="utf8")
+ nums=re.findall(r"(\d+)/(\d+)",text.split(r"\end{tabular}")[0])
+ expected=['192/197 6/39 1/39 2/46','117/197 28/39 36/39 8/46','185/197 26/39 25/39 25/46','187/197 33/39 36/39 32/46',
+           '182/187 14/35 0/36 4/44','116/187 27/35 32/36 7/44','175/187 24/35 23/36 22/44','177/187 29/35 33/36 27/44']
+ assert ' '.join('/'.join(pair) for pair in nums)==' '.join(expected)
+ rows=[l for l in text.splitlines() if l.startswith(('Empty &','Full &','One &','Relevant &'))]
+ assert len(rows)==8
+ for i,line in enumerate(rows):
+  for j,c in enumerate(line.split('&')[1:]):
+   best=max(int(nums[16*(i//4)+j+4*k][0]) for k in range(4))
+   assert (r'\best' in c)==(int(nums[4*i+j][0])==best)
+ p=root.parents[2]/'implementation/experiments/role_composition_v1/outcomes.json'
+ if p.exists():
+  import json
+  data=json.loads(p.read_bytes())
+  cells=[]
+  for judge in ('glm-5.3-flash','deepseek-flash'):
+   complete=[r for r in data if all(c[judge] for c in r['arms'].values())]
+   for arm in ('empty','full','one','applicable'):
+    for role in ('A','B','C','whole'):
+     values=[]
+     for r in complete:
+      b=[(v=='1')==(y!='A') for v,y in zip(r['arms'][arm][judge],r['roles']) if role=='whole' or y==role]
+      values.extend([all(b)] if role=='whole' else b)
+     cells.append((str(sum(values)),str(len(values))))
+  assert cells==nums
+ print('All 32 role fractions and leaders in Table 5 verified.')
+
+if __name__=='__main__':
+ verify()
+ verify_probe()
+ verify_roles()

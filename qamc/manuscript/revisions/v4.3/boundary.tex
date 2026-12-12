@@ -1,0 +1,22 @@
+\begin{figure}[t]
+\centering\small
+\definecolor{first}{RGB}{169,79,39}
+\definecolor{second}{RGB}{10,104,120}
+\textbf{Share of multi-preference requests}\\[5pt]
+\newcommand{\boundaryline}[3]{\hbox to \linewidth{\makebox[20mm][l]{#1}\textcolor{first}{\rule{#2mm}{6pt}}\textcolor{second}{\rule{#3mm}{6pt}}\hss}}
+\begin{minipage}{.94\linewidth}
+\footnotesize
+\hspace*{20mm}\makebox[50mm][s]{\makebox[0pt]{20\%}\hfill\makebox[0pt]{25\%}\hfill\makebox[0pt]{30\%}\hfill\makebox[0pt]{35\%}\hfill\makebox[0pt]{40\%}}\\[3pt]
+\textbf{Qwen}\par
+\boundaryline{One check}{33.70}{16.30}
+\boundaryline{All checks}{6.48}{43.52}
+\smallskip
+\textbf{GPT-4.1}\par
+\boundaryline{One check}{39.45}{10.55}
+\boundaryline{All checks}{13.33}{36.67}
+\end{minipage}\\[3pt]
+\textcolor{first}{\rule{7pt}{7pt}} Des2Gen leads\quad
+\textcolor{second}{\rule{7pt}{7pt}} QAMC leads
+\caption{Two ways to score the same answers. At a 30\% share, checking one uniformly sampled decision per answer favors Des2Gen. Checking every decision favors QAMC. The horizontal axis zooms in on the interval containing all four ties.}
+\label{fig:boundary}
+\end{figure}

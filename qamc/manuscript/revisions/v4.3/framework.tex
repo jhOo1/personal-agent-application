@@ -1,0 +1,42 @@
+\section{What does a correct answer require?}
+\input{overview}
+\input{figures/method}
+\label{sec:design}
+\lead{Counting decisions.}
+An answer is evaluated against $n_i$ preferences, of which the grader finds $c_i$ handled correctly. For example, an assistant might use one relevant record and correctly ignore two of three irrelevant records. It passes three of four checks, but fails as a whole.
+
+Consider an evaluator who samples $k$ positions uniformly without replacement and passes the answer if all sampled decisions are correct. Of the $\binom{n_i}{k}$ possible samples, $\binom{c_i}{k}$ pass. Thus its expected score is
+\begin{equation}
+s_i(k)=\binom{c_i}{k}\Big/\binom{n_i}{k},
+\quad 1\le k\le n_i,
+\label{eq:check}
+\end{equation}
+where the numerator is zero for $c_i<k$. In the example, one check gives $3/4$, two give $1/2$ and four give zero. Errors can cluster within answers. Equation~\ref{eq:check} uses the observed counts directly.
+
+We average over requests, giving each equal weight. One check gives the mean of $c_i/n_i$ across answers. Pooled preference accuracy instead weights each answer by $n_i$. Checking every position gives the fraction of entirely correct answers. In each comparison we freeze the answers and the grader's decisions.
+
+\lead{Where a ranking changes.}
+Let $d_s$ be the difference between two systems on single-preference requests, and $d_m(k)$ their mean difference for multiple preferences under a chosen check rule. With $p$ the weight given to multi-preference requests, the overall margin is
+\begin{equation}
+D(p,k)=(1-p)d_s+p\,d_m(k).
+\end{equation}
+When the group margins have opposite signs, the systems tie at
+\begin{equation}
+p^*(k)={-d_s}/({d_m(k)-d_s}).
+\label{eq:tie}
+\end{equation}
+Two rules with distinct internal ties and a shared nonzero $d_s$ must disagree throughout the open interval between the ties. This gives the full sensitivity range for fixed within-group performance. The check rule changes the evaluation of a multi-preference answer. A single-preference request still asks the writer a different question.
+
+
+\lead{Which system loses more partial credit?}
+For system $a$ on multi-preference requests define
+\begin{equation}
+L_a=\mathbb E_i\!\left[\frac{c_{ia}}{n_i}
+\,\mathbb{I}\{c_{ia}<n_i\}\right].
+\end{equation}
+Only imperfect answers contribute. The change in the margin of $a$ over $b$ from one check to all checks is exactly $L_b-L_a$. A stricter check therefore favors the system whose score depends less on partially correct answers. In particular, the winner under a single check need not gain from stricter scoring.
+
+\lead{Changing what the writer sees.}
+We use \Q{} to intervene at two stages. For advice, the intent-prior reader of RP-Reasoner ranks each record as Ignore, Support or Drive. A valid ranking with no Drive vote withholds the profile. On admitted advice, the compiler can select records using agreement with a second reader. Each explicit instruction carries its source ID. Selecting a subset retains the corresponding instructions in their original order (Appendix~\ref{sec:method}). We switch the veto and the joint selection off separately.
+
+For letters the compiler selects expression preferences for the recipient. On an explicit request for bold emphasis, a deterministic edit may add Markdown delimiters to the draft. We vary source selection before writing and score the same draft before and after the edit. Figure~\ref{fig:method} illustrates both paths.

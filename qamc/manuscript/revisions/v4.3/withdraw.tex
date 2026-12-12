@@ -1,0 +1,40 @@
+\section{Separating records from instructions}
+\label{sec:factor}
+If a recommendation survives the removal of a preference, the writer might simply have made the same choice without that preference. We use the answer with both the record and the instruction absent as a reference for this possibility.
+
+\lead{Paired intervention.}
+We draw on the explicit multi-preference portion of RPEval. Ninety profiles combine at least one Ignore item with at least one Support or Drive item. We retain one profile per distinct question and one Ignore item per profile by deterministic hash, yielding 47 questions. Labels select the intervention and define evaluation groups. The models never see them.
+
+Qwen3.8-Flash-Next converts each record to an optional action without seeing the question, then answers in four independent calls. We set temperature to zero for generation and grading. We vary the presence of the target record $b$ and its action $u$ independently. Each of the four calls receives the same question, writer prompt and ordered non-target content. We omit identifiers from both lists so that gaps in numbering cannot signal a deletion. This design tests precomputed instructions, where a preference can be translated into an action before its relevance is known.
+
+\lead{Measurement.}
+GLM-5.3-Flash and DeepSeek-Flash independently see one answer at a time with its question and original profile. They mark each preference reflected in the response, excluding coincidental compatibility and actions explained by the question alone. Each grader is blind to the target and condition. Our primary contrast compares target use with and without the action when the record is absent. We track the other applicable preferences as a check on useful personalization.
+
+\input{probe}
+
+\section{Ranking sensitivity across systems}
+\label{app:ties}
+We apply Equation~\ref{eq:tie} to all ten pairs on the same five-way matched sets as Table~\ref{tab:main}. Below are the tie points for every pair that differs in ordering over a positive share interval. RP denotes RP-Reasoner, MA MemAdapter, MG MemGate and D2G Des2Gen. Entries give the percentage of multi-preference requests. The dash indicates that Des2Gen leads MemGate throughout under all checks.
+
+\begin{center}\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Writer & Pair & One & All\\
+\midrule
+Qwen & \Q{} / D2G & 33.48 & 22.59\\
+ & \Q{} / RP & 6.65 & 4.20\\
+ & \Q{} / MA & 2.61 & 2.27\\
+ & RP / MG & 49.54 & 46.62\\
+ & D2G / MG & 98.23 & \NA\\
+ & MA / MG & 18.52 & 28.68\\
+\midrule
+GPT-4.1 & \Q{} / D2G & 35.78 & 25.33\\
+ & \Q{} / RP & 11.64 & 7.46\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At an even mix of single and multi requests, all pairs retain their order. The nearest boundary is 49.54\% for RP versus MemGate with Qwen.
+
+\lead{Reconstruction.}
+For Qwen, the single-preference margin of \Q{} over Des2Gen is $-28/299$. The multi-preference margin is $95/296$ under all checks and 0.18609 under one check. For GPT-4.1 the corresponding inputs are $-26/290$, $60/227$ and 0.16090. Equation~\ref{eq:tie} gives the reported thresholds.

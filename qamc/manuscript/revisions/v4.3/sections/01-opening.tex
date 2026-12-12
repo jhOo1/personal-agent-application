@@ -1,0 +1,22 @@
+\begin{abstract}
+An assistant that sees no user history can outperform one with the full profile on individual preferences and lose on whole answers. Two graders find this reversal in a controlled study of 47 questions. Full history improves the use of applicable preferences but also draws irrelevant details into more answers. We derive the range of request mixtures where changing the number of checks reverses a ranking without changing any answers. In two five-system RPEval comparisons, Des2Gen beats Query-Adaptive Memory Control when one decision per response is checked and 26--33\% of requests have multiple preferences. Checking all decisions reverses both rankings. We show how missing responses can reverse a ranking again and how scoring a draft separately from its delivered version distinguishes selection from formatting.
+\end{abstract}
+\section{Introduction}
+Imagine evaluating two assistants that recommend a takeout lunch. One respects a dietary restriction but lets a preference for quiet dining sway its choice of restaurant. The other ignores both memories. Checking the dietary restriction favors the first assistant. Checking whether the assistant disregards irrelevant information favors the second. Requiring both decisions to be right gives neither credit.
+
+\input{boundary}
+
+Real evaluations combine these decisions across requests that vary in length and in how often a memory should matter. Benchmarks distinguish several roles for a preference \citep{feng2026rpeval} and test whether personal information belongs in a message to a particular recipient \citep{yoon2026benchpres}. A single score also reflects how many decisions must be correct together, whether a missing answer counts and which version of the answer is graded.
+
+\textbf{How robust is the ordering of assistants to these choices?} We start with a reversal on RPEval. With either of two writers, Des2Gen leads on requests with one preference and Query-Adaptive Memory Control (\Q) leads on those with several. We introduce \Q{} as a system whose decisions to withhold an entire profile, select individual records and edit a letter can be varied separately.
+
+We first hold the answers and grading decisions fixed. Sampling one decision from each multi-preference answer preserves the ordering within that group, but narrows the gap enough to change the winner on a mixture of requests (Figure~\ref{fig:boundary}). We derive the entire range of mixtures where this happens from counts of correct decisions per answer. This calculation needs neither a new model call nor an assumption that errors occur independently.
+
+We then change what the writer sees. On the same questions with the same grading instructions, we compare withholding history with exposing a whole profile or selected records. This separates correct restraint from successful use of relevant information. Finally, we follow the answer through delivery. Across RPEval, PersistBench and BenchPreS we quantify the effects of missing answers, track weighting and edits made after drafting.
+
+\section{Related Work}
+\lead{Preference use in context.}
+RPEval distinguishes preferences that should be ignored, support a decision, or drive it. RP-Reasoner predicts these roles \citep{feng2026rpeval}. Des2Gen separates applicability decisions from generation \citep{jang2026apply}. BenchPreS and profile-query arbitration study how a recipient or a rewriting task constrains the use of a profile \citep{yoon2026benchpres,ji2026arbitration}. Counterfactual histories and utility estimates provide ways to measure the value of personalization \citep{jin2025context,lu2026pairpref,fradkin2026value}.
+
+\lead{From evidence to generation.}
+MemGate learns when to admit memory \citep{zhang2026memgate}. TRACE-Memory estimates evidence utility \citep{wang2026trace}, and \citet{liu2026admit} study admission and presentation. MemAdapter, structured memory partitions, and PersistBench address unwanted influence from persistent records \citep{ning2026memadapter,hannoon2026structured,pulipaka2026persist}. Studies of memory use trace evidence through generation and document gaps between access and behavior \citep{wang2026stages,xu2026delivered,sumida2026memuse}. We study the evaluation step that turns these decisions into a ranking. We vary the checks applied to fixed responses separately from the evidence supplied to the writer.

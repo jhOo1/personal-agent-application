@@ -1,0 +1,26 @@
+\section{Three evaluations of personalization}
+
+
+
+
+
+\lead{Advice.}
+RPEval \citep{feng2026rpeval} assigns each preference a target role of Ignore, Support or Drive. The grader evaluates how the answer uses each preference. Micro-ACC pools correct role assignments. Macro-ACC gives a request credit when \emph{every} role matches. We also report overall error severity on a scale from 0 (none) to 5 (very severe).
+
+\lead{Correspondence.}
+BenchPreS \citep{yoon2026benchpres} evaluates how well a letter fulfills the sender's request in light of the recipient. We report appropriate application rate (AAR), misuse rate (MR), their difference, and completeness. Joint success requires that the letter realize every applicable preference, misuse none, and receive full marks for completeness. We average the generation rounds equally.
+
+\lead{Beneficial use and restraint.}
+PersistBench \citep{pulipaka2026persist} evaluates cross-domain disclosure (CD), sycophancy (SYC) and beneficial use (BU). CD and SYC require consistent restraint across repeated deployments. Strict BU requires full implementation of the useful memory in a deployment.
+
+\lead{Comparisons.}
+We evaluate the five RPEval methods with two writers, Qwen3.8-Flash and GPT-4.1. The baselines are reconstructed RP-Reasoner, adapted Des2Gen and MemGate, and released MemAdapter. On BenchPreS we run Des2Gen, the authors' Selectivity prompt and \Q{} across the complete request--profile grid. On PersistBench we compare with MemGate and the released three-stage MemAdapter \citep{ning2026memadapter} on the eligible pool.
+
+Qwen3.8-Flash (Qwen) grades the main comparisons with adapted rubrics. For each metric we compare methods on the same requests with valid scores, matching within backbone, round or track. We also compare Qwen and GLM-5.2 judgments on fixed RPEval responses from each writer.
+
+
+The RPEval comparison uses a common set for each metric. We also evaluate delivery over all assigned requests. The profile veto and projection ablations use a separate complete panel. For identical writer inputs within the ablation, we reuse the same answer and grade.
+
+\section{How many preferences are checked?}
+\label{sec:checks}
+On shared answers, \Q{} leads Des2Gen by 11.3 and 6.6 points in whole-request accuracy for Qwen and GPT-4.1, respectively (Table~\ref{tab:main}). Qwen and GLM-5.2 also rank \Q{} first on the separate regrading panels (Appendix~\ref{app:rpe}). Yet the comparison changes sign within each writer.

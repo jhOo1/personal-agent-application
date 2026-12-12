@@ -1,0 +1,19 @@
+\begin{figure}[t]
+\centering\small
+\definecolor{gl}{RGB}{18,106,117}
+\definecolor{ds}{RGB}{85,86,136}
+\newcommand{\usebar}[4]{\makebox[25mm][l]{\textcolor{#1}{\rule{#2mm}{5pt}}\hspace{2pt}{\footnotesize #3/#4}}}
+\begin{tabular}{@{}l@{\quad}ll@{}}
+ & GLM & DeepSeek\\
+Both & \usebar{gl}{15.79}{10}{19}&\usebar{ds}{11.25}{9}{24}\\
+Record only & \usebar{gl}{11.05}{7}{19}&\usebar{ds}{8.75}{7}{24}\\
+Action only & \usebar{gl}{4.74}{3}{19}&\usebar{ds}{3.75}{3}{24}\\
+Neither & \usebar{gl}{6.32}{4}{19}&\usebar{ds}{2.50}{2}{24}\\
+\end{tabular}
+\caption{Fraction of responses reflecting the target preference. Both graders use a common bar scale. In row order, use of applicable preferences was 30/31, 30/31, 28/31 and 27/31 for GLM, and 31/33, 31/33, 30/33 and 31/33 for DeepSeek.}
+\label{fig:withdraw}
+\end{figure}
+\lead{What changes after the record is gone?}
+We obtained 33 valid action lists and 131 of 132 answers. GLM and DeepSeek returned 113 and 120 valid judgments and agreed on the target in 104 of the 107 answers both scored. Figure~\ref{fig:withdraw} uses the 19 and 24 questions with all four judgments for each respective grader.
+
+Removing the remaining action changed just one target judgment per grader, in opposite directions (two-sided exact McNemar, Holm-adjusted $p=1$ for each). In contrast, removing the record while leaving the action visible reduced target use in seven of 19 questions under GLM and six of 24 under DeepSeek, with no increases. The source carried the clearer behavioral signal here. Linking an action to its source makes withdrawal verifiable at the input, even when the action alone has little observable effect.

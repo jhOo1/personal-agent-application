@@ -1,0 +1,18 @@
+\section{Discussion}
+The same system can win on a fixed benchmark and lose under an alternative weighting of the very same answers. A useful comparison reports the range of request mixtures over which the ordering holds. The observed margins determine this range exactly. Mapping it to a particular population requires a separate estimate of that population's request mix.
+
+The three comparisons suggest a reporting practice. First, keep the request weights fixed when changing how many decisions must pass. Second, report performance both on shared answers and across assignments. Finally, measure an edit against its own draft. Otherwise a change in coverage or rendering can be mistaken for a change in what the assistant understood.
+
+\section{Conclusion}
+A ranking depends on what the evaluator checks and what the assistant delivers. On RPEval, checking more decisions widens a lead that already exists on multi-preference answers. That amplification can change the winner in a mixed workload. Counting missing answers can reverse the ranking again. Both effects are measurable from per-request counts.
+
+\section*{Limitations}
+The single- and multi-preference groups differ in both task composition and scoring rubric. Their contrast describes two evaluation settings. The main comparisons retain counts per answer, so we can vary the number of checks but cannot recover role-specific decisions or cluster by question. The separate exposure study measures binary use on explicit mixed profiles. Its estimates do not identify the role-specific behavior of the five systems.
+
+Routing rules reflect a subset of RPEval requests and all BenchPreS request texts. The reported comparisons characterize these benchmarks. Independent requests and new profile layouts would test how far the rules transfer. Automatic grades capture rubric compliance. Direct user judgments would help distinguish a useful accommodation from an unnecessary mention of a preference.
+
+\section*{Ethical Considerations}
+A writer can act on a private constraint without naming it. In a message to a third party, the distinction between using and disclosing a record matters. We report judgments and answer digests without distributing personal messages.
+
+\section*{Use of AI}
+We used generative AI for literature discovery, research design, implementation, analysis, drafting and editing. We describe model evaluations in Sections~4--7.
