@@ -7,3 +7,8 @@ Qwen3.8-Flash-Next sees the question and either no history, one annotated applic
 Primary contrast per grader is Full minus Empty on (a) avoiding Ignore and (b) using applicable records. Compute rates within each question, then average over complete questions. Report whether their signs differ, the mixture crossover when internal, 95% percentile intervals resampling questions (20,000 draws with seed 421), individual role totals, whole-profile success, agreement and coverage. Each judge uses its own complete three-arm set. Check sensitivity on questions complete for both. No independent-record tests. Use all first valid responses with at most one retry per missing or malformed call. Reuse identical calls. No replacements. Store only response digests and binary judgments here.
 
 Run `python -B run.py path/to/rp.zip path/to/private-cache` with the same pinned public release as the withdrawal study. Use a new cache for this protocol.
+
+
+## Additional control
+
+Before primary outcomes were examined we added a secondary all-applicable reference. Keep every Support and Drive in original order. Reuse One on 25 identical profiles. The remaining 22 yield distinct inputs. Compare this reference to Full on four-way complete questions. Keep the original three-arm analysis fixed. The updated script writes extended.json in the private cache. Use this sanitized file as outcomes.json for analysis.

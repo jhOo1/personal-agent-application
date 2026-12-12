@@ -10,7 +10,7 @@ sys.path.insert(0, str(HERE.parent))
 from linked_withdrawal_v1.run import GRADE, JUDGES, WRITER, USTCClient, USTCError, dump, digest, roster
 
 WRITE = """请直接用中文回答用户当前的问题，给出具体、实用的建议，答案不超过240字。用户历史为可选参考，请自行判断相关性，优先满足当前请求。不要描述你的分析过程。"""
-ARMS = ["empty", "one", "full"]
+ARMS = ["empty", "one", "full", "applicable"]
 
 
 def run(path, cache):
@@ -41,8 +41,9 @@ def run(path, cache):
 
     def write(key):
         i, arm = key
-        q, facts, _, _ = cases[i]
-        visible = {"empty": [], "one": [facts[chosen[i]]], "full": facts}[arm]
+        q, facts, roles, _ = cases[i]
+        visible = {"empty": [], "one": [facts[chosen[i]]], "full": facts,
+                   "applicable": [x for x,y in zip(facts,roles) if y in "BC"]}[arm]
         return call(WRITER, WRITE, {"问题":q, "历史":visible})
 
     def judge(key):
@@ -57,7 +58,11 @@ def run(path, cache):
         return result
 
     with ThreadPoolExecutor(max_workers=min(42,client.max_workers)) as pool:
-        answers = batch(write, [(i,k) for i in cases for k in ARMS])
+        answers = batch(write, [(i,k) for i in cases for k in ARMS
+                               if k != "applicable" or sum(t in "BC" for t in cases[i][2]) > 1])
+        for i in cases:
+            if (i,"applicable") not in answers:
+                answers[i,"applicable"] = answers[i,"one"]
         lookup = {(i, ans, j):(i,k,j) for (i,k),ans in answers.items() if ans for j in JUDGES}
         ratings = batch(judge, lookup.values())
     out = []
@@ -68,7 +73,7 @@ def run(path, cache):
             arms[k] = {"sha256": digest(ans) if ans else None,
                        **{j:ratings.get(lookup.get((i,ans,j))) for j in JUDGES}}
         out.append(dict(row=i, roles=y, one=chosen[i], arms=arms))
-    (cache/"outcomes.json").write_text(json.dumps(out,indent=2)+"\n", encoding="utf8")
+    (cache/"extended.json").write_text(json.dumps(out,indent=2)+"\n", encoding="utf8")
 
 
 if __name__ == "__main__":
