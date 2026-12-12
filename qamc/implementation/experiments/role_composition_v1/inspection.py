@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+from itertools import combinations
 
 base=Path(__file__).resolve().parents[2]/Path("reports/qamc_contextual_match_v2_20261112")
 read=lambda x:json.loads((base/x).read_bytes())
@@ -69,4 +70,22 @@ for label,sub in [("Five-way",[r for r in g if all(s.get('Micro') is not None fo
 pending=[r for r in g if r["status"]["QAMC"]=="PENDING_DELIVERY_UNKNOWN"]
 out += ["", f"Assigned lower bound gives zero to all missing deliveries. At most {len(pending)} unknowns "
         f"can add {sum(r['positions'] for r in pending)} positions. Invalid rankings stay failures."]
+
+out += ["", "## All ten pairs per writer", "",
+        "Entries are the share of multi-preference requests at the first tie as we move from single to multiple. "
+        "A dash indicates no interior tie. A tie on single requests is checked directly.",
+        "", "| Writer | Pair | One | All | Positive-width disagreement |", "|---|---|---:|---:|---:|"]
+for writer, panel in (("Qwen",q),("GPT-4.1",g)):
+    t=[r for r in panel if all(s.get("Micro") is not None for s in r["scores"].values())]
+    for m,n in combinations(t[0]["scores"],2):
+        def margin(sub,k):
+            return mean((r["scores"][m][k]-r["scores"][n][k])/(r["positions"] if k=="Micro" else 1)
+                        for r in t if sub in r["track"])
+        single=margin("single","Macro")
+        x,y=(margin("multi",k) for k in ("Micro","Macro"))
+        bounds=[single/(single-u) if u*single<0 else 1 for u in (x,y)]
+        if not single:
+            assert x*y>0
+        b1,b2=[f"{100*u:.2f}" if u<1 else "-" for u in bounds]
+        out.append(f"| {writer} | {m} vs {n} | {b1} | {b2} | {100*abs(bounds[0]-bounds[1]):.2f} pp |")
 Path(__file__).with_name("INSPECTION.md").write_text("\n".join(out)+"\n", encoding="utf8", newline="\n")

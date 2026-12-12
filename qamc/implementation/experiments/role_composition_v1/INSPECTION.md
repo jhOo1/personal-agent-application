@@ -97,3 +97,30 @@ Share of multi-preference requests at a tie for One, Two and All
 | Assigned | DES2GEN | 1425/1906 | 352/600 |
 
 Assigned lower bound gives zero to all missing deliveries. At most 7 unknowns can add 32 positions. Invalid rankings stay failures.
+
+## All ten pairs per writer
+
+Entries are the share of multi-preference requests at the first tie as we move from single to multiple. A dash indicates no interior tie. A tie on single requests is checked directly.
+
+| Writer | Pair | One | All | Positive-width disagreement |
+|---|---|---:|---:|---:|
+| Qwen | QAMC vs RP | 6.65 | 4.20 | 2.45 pp |
+| Qwen | QAMC vs DES2GEN | 33.48 | 22.59 | 10.89 pp |
+| Qwen | QAMC vs MEMADAPTER | 2.61 | 2.27 | 0.34 pp |
+| Qwen | QAMC vs MEMGATE | - | - | 0.00 pp |
+| Qwen | RP vs DES2GEN | - | - | 0.00 pp |
+| Qwen | RP vs MEMADAPTER | - | - | 0.00 pp |
+| Qwen | RP vs MEMGATE | 49.54 | 46.62 | 2.91 pp |
+| Qwen | DES2GEN vs MEMADAPTER | - | - | 0.00 pp |
+| Qwen | DES2GEN vs MEMGATE | 98.23 | - | 1.77 pp |
+| Qwen | MEMADAPTER vs MEMGATE | 18.52 | 28.68 | 10.17 pp |
+| GPT-4.1 | DES2GEN vs MEMADAPTER | - | - | 0.00 pp |
+| GPT-4.1 | DES2GEN vs MEMGATE | - | - | 0.00 pp |
+| GPT-4.1 | DES2GEN vs QAMC | 35.78 | 25.33 | 10.45 pp |
+| GPT-4.1 | DES2GEN vs RP | - | - | 0.00 pp |
+| GPT-4.1 | MEMADAPTER vs MEMGATE | - | - | 0.00 pp |
+| GPT-4.1 | MEMADAPTER vs QAMC | - | - | 0.00 pp |
+| GPT-4.1 | MEMADAPTER vs RP | - | - | 0.00 pp |
+| GPT-4.1 | MEMGATE vs QAMC | - | - | 0.00 pp |
+| GPT-4.1 | MEMGATE vs RP | - | - | 0.00 pp |
+| GPT-4.1 | QAMC vs RP | 11.64 | 7.46 | 4.19 pp |
