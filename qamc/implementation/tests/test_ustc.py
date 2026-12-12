@@ -1,0 +1,253 @@
+"""Offline contract checks for the USTC client and its burst verifier."""
+
+import json
+import sys
+import threading
+import unittest
+from pathlib import Path
+from unittest.mock import Mock, patch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
+
+from qamc.ustc import USTCClient, USTCError, _limit_delay, final_text
+from ustc import benchmark, burst
+
+
+def reply(content="OK", finish="stop"):
+    return {"choices": [{"message": {"content": content, "reasoning_content": "hidden"},
+                         "finish_reason": finish}], "usage": {"total_tokens": 7}}
+
+
+def response(status, data, retry_after=None):
+    res = Mock(status=status)
+    res.read.return_value = json.dumps(data, ensure_ascii=False).encode()
+    res.getheader.return_value = retry_after
+    return res
+
+
+class USTCTests(unittest.TestCase):
+    def setUp(self):
+        self.client = USTCClient(api_key="test-only")
+
+    def test_missing_key(self):
+        with self.assertRaises(USTCError):
+            USTCClient(api_key="")
+
+    @patch("qamc.ustc.HTTPSConnection")
+    def test_model_list(self, connect):
+        conn = connect.return_value
+        response = conn.getresponse.return_value
+        response.status = 200
+        response.read.return_value = b'{"data":[{"id":"glm-5.3-flash"}]}'
+        self.assertEqual(self.client.models(), ["glm-5.3-flash"])
+        self.assertEqual(conn.request.call_args.args[:3], ("GET", "/v1/models", None))
+        response.read.return_value = b'{}'
+        with self.assertRaises(USTCError):
+            self.client.models()
+
+    def test_multiturn_and_model_selection(self):
+        messages = [{"role": "user", "content": "hello"}, {"role": "assistant", "content": "hi"},
+                    {"role": "user", "content": "repeat"}]
+        with patch.object(self.client, "_request", return_value=reply()) as request:
+            result = self.client.complete(messages, model="qwen3.8-flash-next", max_tokens=256)
+            self.assertEqual(result["usage"]["total_tokens"], 7)
+            request.assert_called_once_with("/v1/chat/completions", {
+                "messages": messages, "model": "qwen3.8-flash-next", "stream": False,
+                "max_tokens": 256,
+            })
+
+    @patch("qamc.ustc.HTTPSConnection")
+    def test_chat_contract(self, connect):
+        conn = connect.return_value
+        response = conn.getresponse.return_value
+        response.status = 200
+        response.read.return_value = json.dumps(reply()).encode()
+        self.assertEqual(self.client.chat("你好", system="short", temperature=0), "OK")
+        self.assertEqual(connect.call_args.args[0], "api.llm.ustc.edu.cn")
+        method, path, body, headers = conn.request.call_args.args
+        self.assertEqual((method, path), ("POST", "/v1/chat/completions"))
+        self.assertEqual(headers["Authorization"], "Bearer test-only")
+        self.assertEqual(json.loads(body), {
+            "messages": [{"role": "system", "content": "short"}, {"role": "user", "content": "你好"}],
+            "model": "deepseek-flash", "stream": False, "max_tokens": 1024, "temperature": 0,
+        })
+        conn.close.assert_called_once()
+
+    @patch("qamc.ustc.HTTPSConnection")
+    def test_no_redirect_or_automatic_replay(self, connect):
+        conn = connect.return_value
+        for status in (302, 401, 402, 403, 503):
+            conn.reset_mock()
+            conn.getresponse.return_value = response(status, {"error": "denied"})
+            with self.assertRaises(USTCError) as error:
+                self.client.chat("private")
+            self.assertEqual(str(error.exception), f"HTTP {status}")
+            conn.request.assert_called_once()
+            conn.close.assert_called_once()
+
+    def test_budget_windows(self):
+        for text, hours in (("超出预算 ¥30/3h", 3), ("12 hours budget exceeded", 12),
+                            ("额度已满 100元/24小时", 24), ("预算不足 ￥70", 12)):
+            with self.subTest(text=text):
+                self.assertEqual(_limit_delay(response(429, {"error": text}), 0), hours * 3600)
+        self.assertEqual(_limit_delay(response(403, "24h budget exceeded"), 0), 86400)
+        self.assertEqual(_limit_delay(response(429, {"max_budget": 70.0}), 0), 43200)
+        self.assertEqual(_limit_delay(response(429, "限额 100元"), 0), 86400)
+        self.assertEqual(_limit_delay(response(429, "budget exceeded"), 0), 10800)
+        self.assertEqual(_limit_delay(response(429, "RPM exceeded"), 0), 61)
+        self.assertEqual(_limit_delay(response(429, "RPM exceeded"), 1), 122)
+
+    @patch("qamc.ustc.time.time", return_value=1000)
+    def test_retry_after_priority(self, clock):
+        for value in ("90", "Thu, 01 Jan 1970 00:18:10 GMT"):
+            self.assertEqual(_limit_delay(response(429, "24h budget exceeded", value), 0), 90)
+        data = {"error": {"retry_after_seconds": 120, "message": "12h budget exceeded"}}
+        self.assertEqual(_limit_delay(response(429, data, "invalid"), 0), 120)
+
+    @patch("qamc.ustc.HTTPSConnection")
+    def test_wait_then_resume(self, connect):
+        conn = connect.return_value
+        conn.getresponse.side_effect = [
+            response(429, "12h budget exceeded"),
+            response(429, "RPM exceeded", "70"),
+            response(200, reply()),
+        ]
+        with patch("qamc.ustc.time.monotonic", side_effect=[0, 1, 1, 43201, 43202, 43202, 43272]), \
+                patch.object(self.client._turn, "wait") as sleep, self.assertLogs("qamc.ustc") as log:
+            self.assertEqual(self.client.chat("private"), "OK")
+        self.assertEqual([call.args[0] for call in sleep.call_args_list], [43200, 70])
+        self.assertEqual(conn.request.call_args_list, [conn.request.call_args] * 3)
+        self.assertEqual(conn.close.call_count, 3)
+        self.assertNotIn("private", str(log.output))
+        self.assertNotIn("test-only", str(log.output))
+
+    @patch("qamc.ustc.HTTPSConnection")
+    def test_benchmark_can_disable_wait(self, connect):
+        conn = connect.return_value
+        conn.getresponse.return_value = response(429, "3h budget exceeded")
+        client = USTCClient(api_key="test-only", wait_on_limit=False)
+        with self.assertRaisesRegex(USTCError, "HTTP 429"):
+            client.chat("test")
+        conn.request.assert_called_once()
+
+    @patch("qamc.ustc.time.monotonic", side_effect=[5, 101, 102])
+    def test_cooldown_is_local_to_shared_client(self, clock):
+        self.client._keys[0].paused_until = 101
+        with patch.object(self.client._turn, "wait") as sleep:
+            self.client._wait_turn()
+        USTCClient(api_key="another-test-only")._wait_turn()
+        sleep.assert_called_once_with(96)
+
+    def test_incomplete_answers(self):
+        for data in (reply(""), reply(None), reply("partial", "length"), {"choices": []}):
+            with self.assertRaises(USTCError):
+                final_text(data)
+
+    @patch("qamc.ustc.time.monotonic", side_effect=[0, 1, 5, 61])
+    def test_rolling_limit(self, clock):
+        client = USTCClient(api_key="test-only", rpm=2)
+        with patch.object(client._turn, "wait") as sleep:
+            for _ in range(3):
+                client._wait_turn()
+        sleep.assert_called_once_with(56)
+
+    def test_key_selection(self):
+        for second, third, expected in [("", "", 20), ("first", "first", 20),
+                                         ("", "third", 40), ("second", "second", 40),
+                                         ("second", "third", 60)]:
+            with patch("qamc.ustc._user_key", side_effect=["first", second, third]):
+                self.assertEqual(USTCClient().max_workers, expected)
+        with patch("qamc.ustc._user_key", side_effect=AssertionError):
+            self.assertEqual(USTCClient(api_key="explicit").max_workers, 20)
+            self.assertEqual(USTCClient(api_key="a", second_api_key="b").max_workers, 40)
+
+    @patch("qamc.ustc._user_key", side_effect=["first", "second", ""])
+    def test_parallel_order_and_capacity(self, keys):
+        client = USTCClient(concurrency=1)
+        barrier = threading.Barrier(2, timeout=3)
+        active = set()
+        lock = threading.Lock()
+
+        def send(path, body, headers, attempt):
+            key = headers["Authorization"]
+            with lock:
+                self.assertNotIn(key, active)
+                active.add(key)
+            barrier.wait()
+            with lock:
+                active.remove(key)
+            return reply(json.loads(body)["messages"][-1]["content"]), None
+
+        prompts = [str(i) for i in range(8)]
+        with patch.object(client, "_send", side_effect=send):
+            self.assertEqual(client.chat_many(prompts), prompts)
+        self.assertEqual(client.request_counts, (4, 4))
+
+    @patch("qamc.ustc._user_key", side_effect=["first", "second", ""])
+    def test_one_paused_and_other_at_rpm(self, keys):
+        client = USTCClient(rpm=1)
+        client._keys[0].paused_until = 500
+        with patch("qamc.ustc.time.monotonic", side_effect=[1, 2, 62]), \
+                patch.object(client._turn, "wait") as wait, \
+                patch.object(client, "_send", return_value=(reply(), None)):
+            client.chat("one")
+            client.chat("two")
+        wait.assert_called_once_with(60)
+        self.assertEqual(client.request_counts, (0, 2))
+
+    def test_three_key_burst(self):
+        client = USTCClient(api_key="a", second_api_key="b", third_api_key="c")
+
+        def echo(path, body, headers, attempt):
+            content = json.loads(body)["messages"][0]["content"]
+            return reply(content.split()[3]), None
+
+        with patch.object(client, "_send", side_effect=echo):
+            row = burst(client, "stub", 60)
+        self.assertEqual(row["requests_per_key"], [20, 20, 20])
+        self.assertEqual(row["correct_per_key"], [20, 20, 20])
+
+    def test_two_available_keys_keep_working(self):
+        client = USTCClient(api_key="a", second_api_key="b", third_api_key="c")
+        client._keys[1].paused_until = float("inf")
+        with patch.object(client, "_send", return_value=(reply(), None)):
+            self.assertEqual(client.chat_many(["one", "two", "three", "four"]), ["OK"] * 4)
+        self.assertEqual(client.request_counts, (2, 0, 2))
+
+    @patch("qamc.ustc._user_key", side_effect=["first", "second", ""])
+    def test_retry_stays_on_original_key(self, keys):
+        client = USTCClient()
+        with patch.object(client, "_send", side_effect=[(None, 5), (reply(), None)]), \
+                patch("qamc.ustc.time.monotonic", side_effect=[0, 0, 5]), self.assertLogs("qamc.ustc"):
+            self.assertEqual(client.chat("test"), "OK")
+        self.assertEqual(client.request_counts, (2, 0))
+
+    def test_no_replay_after_unknown_delivery(self):
+        with patch.object(self.client, "_send", side_effect=USTCError("timeout")):
+            with self.assertRaises(USTCError):
+                self.client.chat("test")
+        self.assertEqual(self.client.request_counts, (1,))
+        self.assertEqual(self.client._keys[0].active, 0)
+
+    def test_burst_validates_each_answer(self):
+        def echo(messages, **kwargs):
+            return reply(messages[0]["content"].split()[3])
+
+        self.client.complete = echo
+        row = burst(self.client, "stub", 5)
+        self.assertEqual(row["results"], {"ok": 5})
+        self.assertEqual(row["reported_tokens"], 35)
+        self.client.complete = Mock(return_value=reply("wrong"))
+        self.assertEqual(burst(self.client, "stub", 2)["results"], {"wrong answer": 2})
+
+    @patch("builtins.print")
+    def test_benchmark_stops_after_rate_limit(self, output):
+        self.client.complete = Mock(side_effect=USTCError("HTTP 429"))
+        self.assertEqual(benchmark(self.client, ["stub", "unused"], [1, 20]), 1)
+        self.client.complete.assert_called_once()
+        self.assertIn("HTTP 429", output.call_args.args[0])
+
+
+if __name__ == "__main__":
+    unittest.main()
