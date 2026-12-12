@@ -1,0 +1,22 @@
+\begin{figure}[t]
+\centering\small
+\begin{widetable}{lrrrr}{10}
+\toprule
+&\multicolumn{2}{c}{GLM-5.3-Flash}&\multicolumn{2}{c}{DeepSeek-Flash}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Visible & Target & Other & Target & Other\\
+\midrule
+Both & 10/19 & 30/31 & 9/24 & 31/33\\
+Record only & 7/19 & 30/31 & 7/24 & 31/33\\
+Action only & 3/19 & 28/31 & 3/24 & 30/33\\
+Neither & 4/19 & 27/31 & 2/24 & 31/33\\
+\bottomrule
+\end{widetable}
+\caption{Which preferences appear in the answer? Each question has one target to ignore and one or more applicable preferences (Other). Each grader's columns use the same questions across all four conditions.}
+\label{fig:withdraw}
+\end{figure}
+
+\lead{What changes after the record is gone?}
+We obtained 33 valid action lists and 131 of 132 answers. GLM and DeepSeek returned 113 and 120 valid judgments and agreed on the target in 104 of the 107 answers both scored. Figure~\ref{fig:withdraw} uses the 19 and 24 questions with all four judgments for each respective grader.
+
+Removing the remaining action changed just one target judgment per grader, in opposite directions (two-sided exact McNemar, Holm-adjusted $p=1$ for each). In contrast, removing the record while leaving the action visible reduced target use in seven of 19 questions under GLM and six of 24 under DeepSeek, with no increases. The source carried the clearer behavioral signal here. Linking an action to its source makes withdrawal verifiable at the input, even when the action alone has little observable effect.

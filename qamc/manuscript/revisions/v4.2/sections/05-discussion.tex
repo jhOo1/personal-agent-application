@@ -1,0 +1,47 @@
+\section{Separating records from instructions}
+\label{sec:factor}
+If a recommendation survives the removal of a preference, the writer might simply have made the same choice without that preference. We use the answer with both the record and the instruction absent as a reference for this possibility.
+
+\lead{Paired intervention.}
+We draw on the explicit multi-preference portion of RPEval. Ninety profiles combine at least one Ignore item with at least one Support or Drive item. We retain one profile per distinct question and one Ignore item per profile by deterministic hash, yielding 47 questions. Labels select the intervention and define evaluation groups. The models never see them.
+
+Qwen3.8-Flash-Next converts each record to an optional action without seeing the question, then answers in four independent calls. We set temperature to zero for generation and grading. We vary the presence of the target record $b$ and its action $u$ independently. Each of the four calls receives the same question, writer prompt and ordered non-target content. We omit identifiers from both lists so that gaps in numbering cannot signal a deletion. This design tests precomputed instructions, where a preference can be translated into an action before its relevance is known.
+
+\lead{Measurement.}
+GLM-5.3-Flash and DeepSeek-Flash independently see one answer at a time with its question and original profile. They mark each preference reflected in the response, excluding coincidental compatibility and actions explained by the question alone. Each grader is blind to the target and condition. Our primary contrast compares target use with and without the action when the record is absent. We track the other applicable preferences as a check on useful personalization.
+
+\input{probe}
+
+\section{Discussion}
+\subsection{Frequency and effect of interventions}
+The reader veto yields a larger average gain than projection (Table~\ref{tab:adviceabl}). We separate the frequency of changes to the writer input from the accuracy gain on affected requests.
+
+For an operation $a$, let $Z_a$ indicate that enabling it changes the final writer request. Let $d_a$ be the change in whole-request correctness, with values in $\{-1,0,1\}$. Our paired evaluation reuses an identical draft and score whenever the input is unchanged. Hence $d_a=0$ when $Z_a=0$. Averaging over requests gives
+\begin{equation}
+\overline{d}_a
+=\Pr(Z_a=1)\,\mathbb{E}[d_a\mid Z_a=1].
+\label{eq:reach}
+\end{equation}
+
+\noindent The veto changes 49.17\% of writer inputs. Among those requests, it raises whole-request accuracy by 8.14 points, yielding a 4.00-point gain overall. Projection changes only 9.17\% of inputs. Its 14.55-point gain on those requests translates to 1.33 points overall. The veto reaches more than five times as many requests. Each conditional gain describes the inputs changed by that operation (Appendix~\ref{app:ablations}).
+
+
+\lead{Which errors change?}
+For multi-preference advice, each unnecessary detail creates another way to miss a perfect answer. Removing the whole profile can fix several such errors at once. For a single preference the same decision can leave the writer with no personal evidence. The aggregate margin therefore depends on the mix of requests. At fixed group rates, the whole-answer margin over Des2Gen crosses zero when multi-preference requests make up 22.6\% of the Qwen mix or 25.3\% of the GPT-4.1 mix.
+
+\lead{Paired evidence.}
+On the 600 Qwen ablation requests, two-sided exact McNemar tests give $p=0.060$ for the veto overall and $p=0.077$ for projection. The veto yields $p<0.001$ for multiple preferences and $p=0.115$ for single preferences. These exploratory tests treat requests as units and do not adjust for repeated sources or multiple comparisons.
+
+\section{Conclusion}
+A user preference can reach the writer twice, once as evidence and once as an instruction. \Q{} keeps the two linked so that the system can withdraw them together. The paired experiments show where the scope of that decision matters. Withholding a profile removes distractions but can lose a useful constraint. Selecting records for a recipient improves the draft even before an edit. The common design question is which decision the user wanted the memory to change.
+
+\section*{Limitations}
+The single- and multi-preference groups differ in both task composition and scoring rubric. Their contrast describes two evaluation settings. Isolating the effect of count would require varying history size under one rubric. The factorial study fixes the target using annotations and measures what happens after selection. Its small complete-case samples leave the effect of an isolated instruction uncertain.
+
+Routing rules reflect a subset of RPEval requests and all BenchPreS request texts. The reported comparisons characterize these benchmarks. Independent requests and new profile layouts would test how far the rules transfer. Automatic grades capture rubric compliance. Direct user judgments would help distinguish a useful accommodation from an unnecessary mention of a preference.
+
+\section*{Ethical Considerations}
+A writer can act on a private constraint without naming it. In a message to a third party, the distinction between using and disclosing a record matters. We report judgments and answer digests without distributing personal messages.
+
+\section*{Use of AI}
+We used generative AI for literature discovery, research design, implementation, analysis, drafting and editing. Sections~4 and~5 describe the model evaluations.

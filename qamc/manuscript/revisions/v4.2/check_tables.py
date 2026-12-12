@@ -1,0 +1,84 @@
+"""Verify the displayed tables using the data shipped with this revision."""
+from pathlib import Path
+import re,csv
+from decimal import Decimal as D
+root=Path(__file__).resolve().parent
+def read_tables(directory):
+ text='\n'.join(x.read_text(encoding="utf-8") for x in sorted((directory/'sections').glob('*.tex')))
+ ts=re.findall(r'\\begin\{(?:widetable|tabularx)\}(.*?)\\end\{(?:widetable|tabularx)\}',text,flags=re.S)
+ assert len(ts)==11
+ out={};bold={}
+ for i,t in enumerate(ts,1):
+  out[i]=[];bold[i]=[]
+  for l in t.splitlines():
+   if '&' not in l:continue
+   vals=[];emph=[]
+   for c in l.split('&')[1:]:
+    x=re.sub(r'\\best\{([^}]+)\}',r'\1',c).replace('$','').replace('\\\\','').strip()
+    if re.fullmatch(r'[+-]?\d+\.\d+',x):
+     vals.append(x);emph.append('\\best' in c)
+   if vals:out[i].append(vals);bold[i].append(emph)
+ return out,bold
+t,bold=read_tables(root)
+def verify():
+ data=list(csv.DictReader((root/'table_values.csv').open(encoding='utf-8-sig')))
+ for r in data:
+  i,j,k=[int(r[f]) for f in ('table','row','metric_index')]
+  assert t[i][j-1][k-1]==r['value'],(r,t[i][j-1][k-1])
+ assert sum(len(row) for rows in t.values() for row in rows)==len(data)
+ assert [r[-1] for r in t[1] if len(r)==7 and not r[0].startswith('+')]==[r[0] for r in t[7]]
+ assert [r[:2] for r in t[5]]==[r[:2] for r in t[10][:3]]
+ assert [r[3] for r in t[5]]==[r[1] for r in t[10][3:6]]
+ assert t[6]==t[11][:4] and bold[6]==bold[11][:4]
+ # PersistBench means use exact pass counts on each track's matched tasks.
+ for row, passes in zip(t[3], [(44,28,32), (42,16,52), (44,23,49)]):
+  rates = [D(100)*n/d for n,d in zip(passes, (44,29,55))]
+  assert row == [f'{v:.1f}' for v in [*rates, sum(rates)/3]]
+ # Table 9 compares a separate fixed-response panel.
+ assert t[9][4][:2]==['83.7','69.1'] and t[9][9][:2]==['89.4','74.9']
+ assert t[9][14][:2]==['81.76','67.06'] and t[9][19][:2]==['85.42','70.18']
+ for block in [0,6]:
+  first=t[1][block:block+6]
+  for k in range(7):
+   baseline=(max if k!=6 else min)(D(row[k]) for row in first[:4])
+   assert D(first[4][k])-baseline==D(first[5][k]),(k,first)
+ for start,stop in [(0,3),(3,6),(6,8),(8,10)]:
+  for k in range(8):
+   values = [D(row[k]) for row in t[10][start:stop]]
+   leader = (max if k < 2 else min)(values)
+   assert [row[k] for row in bold[10][start:stop]] == [v == leader for v in values]
+ for i,block,up in [(1,6,[1]*6+[0]),(2,3,[1,0,1,1,1]),(3,3,[1]*4),(4,5,[1]*3),(5,3,[1]*4),(6,2,[1,0,1,1,1]),(7,5,[0]*6),(8,2,[0]*6),(9,5,[1,1]+[0]*6),(11,2,[1,0,1,1,1])]:
+  for start in range(0,len(t[i]),block):
+   size=block-1 if i==1 else block
+   for k,a in enumerate(up):
+    values=[D(r[k]) for r in t[i][start:start+size]]
+    best=(max if a else min)(values)
+    for j,v in enumerate(values):
+     assert (v==best)==bold[i][start+j][k],(i,start,j,k,v,best)
+ print(f'{len(data)} numeric entries in 11 tables verified. Repeated values agree across Tables 1/7, 5/10 and 6/11. Column leaders and Table 1 differences verified.')
+
+def verify_probe():
+ labels = ['Both','Record only','Action only','Neither']
+ visible = ['11','10','01','00']
+ expected = [['10/19','30/31','9/24','31/33'], ['7/19','30/31','7/24','31/33'],
+             ['3/19','28/31','3/24','30/33'], ['4/19','27/31','2/24','31/33']]
+ probe=(root/'probe.tex').read_text(encoding='utf8')
+ for name, row in zip(labels,expected):
+  assert name+' & '+' & '.join(row)+r'\\' in probe
+ outcomes = root.parents[2]/'implementation/experiments/linked_withdrawal_v1/outcomes.json'
+ if outcomes.is_file():
+  import json
+  rows=json.loads(outcomes.read_bytes())
+  for idx,judge in enumerate(['glm-5.3-flash','deepseek-flash']):
+   full=[r for r in rows if all(r['arms'][k][judge] for k in visible)]
+   for k,exp in zip(visible,expected):
+    target=[int(r['arms'][k][judge][r['target']]) for r in full]
+    other=[int(b) for r in full for b,t in zip(r['arms'][k][judge],r['roles']) if t in 'BC']
+    assert [f'{sum(x)}/{len(x)}' for x in (target,other)]==exp[2*idx:2*idx+2]
+  print('Figure 4 verified against per-question grades.')
+ else:
+  print('Figure 4 verified against the bundled counts.')
+
+if __name__=='__main__':
+ verify()
+ verify_probe()
