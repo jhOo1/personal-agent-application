@@ -1,0 +1,20 @@
+\begin{abstract}
+How many preferences must an assistant handle correctly for its answer to pass? We bound the difference between two systems over all rules that choose how many preferences to check based on profile length and sample them uniformly. The bounds require only the length, the number correct and delivery status for each answer. Across two writers on RPEval, 19 of 20 comparisons on matched answers retain their ordering at an even mix of single- and multi-preference requests. The remaining pair changes order even though checking one preference and checking all agree. Once failed deliveries count as errors with GPT-4.1, caps of one or two favor Des2Gen and caps of four or more favor Query-Adaptive Memory Control for every possible resolution of missing grades. A controlled study with two graders shows why the scoring choice matters. Full history increases use of applicable records by 58--68 points but reduces restraint by 37--39 points.
+\end{abstract}
+\section{Introduction}
+Imagine comparing two assistants that recommend a takeout lunch. One respects a peanut allergy but lets a preference for quiet dining sway its choice of restaurant. The other ignores both memories. Checking the allergy favors the first. Checking restraint about dining-room noise favors the second. Requiring both decisions to be right gives neither credit.
+
+\input{boundary}
+
+An evaluation can average decisions across a profile or require every decision to be correct. When two systems agree in rank under both rules, can we trust their order under other checks? In one RPEval comparison, MemGate beats RP-Reasoner both when we check one decision per answer and when we check them all. Checking one for profiles of up to five preferences and all for longer profiles reverses their order.
+
+We give an exact test of stability. We hold each answer fixed and allow the number of checks to depend on profile length. We compute the largest and smallest possible margins, the rules attaining them and the request mixtures where their signs differ. These calculations also accommodate failures and unresolved scores. The most informative result is often a guarantee that no rule in the family changes the ranking.
+
+We apply the test to five systems with two writers, including Query-Adaptive Memory Control (\Q), whose history selection and output edits we can vary separately. Figure~\ref{fig:boundary} shows why request mix matters. We also change the information available to a writer on the same questions. This separates correct restraint from appropriate use. Finally, we test whether gains in personalized letters survive both a change in scoring stage and the loss of unmatched drafts.
+
+\section{Related Work}
+\lead{Preference use in context.}
+RPEval distinguishes preferences that should be ignored, support a decision, or drive it. RP-Reasoner predicts these roles \citep{feng2026rpeval}. Des2Gen separates applicability decisions from generation \citep{jang2026apply}. BenchPreS and profile-query arbitration study how a recipient or a rewriting task constrains the use of a profile \citep{yoon2026benchpres,ji2026arbitration}. Counterfactual histories and utility estimates provide ways to measure the value of personalization \citep{jin2025context,lu2026pairpref,fradkin2026value}.
+
+\lead{From evidence to generation.}
+MemGate learns when to admit memory \citep{zhang2026memgate}. TRACE-Memory estimates evidence utility \citep{wang2026trace}, and \citet{liu2026admit} study admission and presentation. MemAdapter, structured memory partitions, and PersistBench address unwanted influence from persistent records \citep{ning2026memadapter,hannoon2026structured,pulipaka2026persist}. Studies of memory use trace evidence through generation and document gaps between access and behavior \citep{wang2026stages,xu2026delivered,sumida2026memuse}. We study the evaluation step that turns these decisions into a ranking. We vary the checks applied to fixed responses separately from the evidence supplied to the writer.

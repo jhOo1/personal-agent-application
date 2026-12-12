@@ -1,0 +1,121 @@
+\subsection{A reversal within each writer}
+\par\smallskip
+\noindent\begin{minipage}{\linewidth}
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{widetable}{lrrr}{8}
+\toprule
+& Single & \multicolumn{2}{c}{Multiple preferences}\\
+\cmidrule(l){3-4}
+Method & ACC$\uparrow$ & Micro$\uparrow$ & Macro$\uparrow$\\
+\midrule
+RP-Reasoner & 74.2 & 65.0 & 23.3\\
+Des2Gen & \best{81.9} & 69.6 & 29.4\\
+MemAdapter & 73.6 & 52.1 & 18.2\\
+MemGate & 69.2 & 69.4 & 29.1\\
+\rowcolor{ours}\Q{} & 72.6 & \best{86.4} & \best{61.5}\\
+\bottomrule
+\end{widetable}
+\captionof{table}{RPEval accuracy (\%) on the five-method Qwen comparison in Table~\ref{tab:main}. Micro and Macro coincide for single-preference requests.}
+\label{tab:complexity}
+\end{minipage}\par\smallskip
+\noindent A request can contain both a preference that should guide the answer and one that should stay out of it. Macro-ACC captures whether the writer makes both decisions correctly in the same reply.
+
+Table~\ref{tab:complexity} separates requests by preference structure. With multiple preferences, \Q{} improves on Des2Gen by 16.8 points per preference and 32.1 points per request. On single-preference requests, Des2Gen leads by 9.3 points. The same ordering holds with GPT-4.1 (71.38 vs.\ 80.34\% on single preferences and 61.67 vs.\ 35.24\% on multiple preferences). Within each writer, it holds separately for explicit and implicit preferences.
+
+
+
+\lead{Is this just the all-correct rule?}
+We apply Equation~\ref{eq:check} to all 296 Qwen and 227 GPT-4.1 multi-preference answers per method. Consider the margin of \Q{} over Des2Gen as we increase the number of checks.
+
+For one, two and all checks, the Qwen margins are $+18.61$, $+25.97$ and $+32.09$ points. With GPT-4.1 they are $+16.09$, $+22.12$ and $+26.43$.
+Even one check favors \Q{} on multi-preference answers. Requiring all decisions to pass amplifies the margin by 13.49 and 10.34 points, respectively. For Qwen, partially correct answers contribute 38.66 points to Des2Gen's one-check score versus 25.17 to \Q{}. For GPT-4.1 these contributions are 34.75 and 24.41. Their differences account for the amplification.
+
+\lead{When does the overall winner change?}
+On single preferences the margins are $-9.36$ and $-8.97$ points. Equation~\ref{eq:tie} gives a range of 22.59--33.48\% for Qwen and 25.33--35.78\% for GPT-4.1. Inside each range the one-check and all-check rankings disagree. At 30\%, the Qwen margin moves from $-0.97$ to $+3.07$ points and the GPT-4.1 margin from $-1.45$ to $+1.65$.
+
+\lead{A counterexample to amplification.}
+We repeat the calculation separately for explicit and implicit histories. For Qwen, switching to all checks widens the multi-preference margin by 16.59 and 10.30 points, respectively. With GPT-4.1 the explicit margin grows by 18.72 points, while the implicit margin \emph{shrinks} from 16.03 to 14.74. In that last setting the tie moves in the opposite direction, from 42.58 to 44.65\%. Here \Q{} loses 30.69 points of partial credit and Des2Gen loses 29.40.
+
+\lead{All pairs.}
+Of ten method pairs, six under Qwen and two under GPT-4.1 have a nonempty interval of disagreement. \Q{} versus Des2Gen has the widest interval for each writer. The effect also occurs between baselines. MemAdapter and MemGate exchange places between 18.52\% and 28.68\% under Qwen (Appendix~\ref{app:ties}).
+
+\lead{What differs between the groups?}
+The explicit single-preference split has 50 Ignore, 50 Support and 50 Drive records. The multi-preference split has 641 Ignore, 79 Support and 83 Drive records, with 60 of 150 profiles containing only Ignore. The implicit split has the same counts. A hypothetical policy predicting Ignore everywhere would match 79.8\% of multi-preference positions but just 40\% of whole requests. Its single-preference accuracy would be 33.3\%. This calculation uses labels alone. A writer with no history can still happen to satisfy a preference.
+\input{roles}
+\section{Which interventions change the ranking?}
+\subsection{Controlling the scope of memory}
+\label{sec:mechanisms}
+\noindent\begin{minipage}{\linewidth}
+\centering\small\setlength{\tabcolsep}{2.3pt}
+\begin{widetable}{lrrrr}{10}
+\toprule
+&\multicolumn{2}{c}{Overall}&\multicolumn{2}{c}{Macro by group}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Variant & Micro$\uparrow$ & Macro$\uparrow$ & Single & Multi\\
+\midrule
+\rowcolor{ours}\Q{} & \best{84.26} & \best{66.67} & 72.67 & \best{60.67}\\
+\without{Reader veto} & 79.17 & 62.67 & \best{77.67} & 47.67\\
+\without{Projection} & 82.74 & 65.33 & 72.67 & 58.00\\
+\bottomrule
+\end{widetable}
+\captionof{table}{RPEval accuracy (\%, 600 requests) under reader and projection ablations. Single and Multi report Macro accuracy. $\ominus$ removes the indicated operation.}
+\label{tab:adviceabl}
+\end{minipage}\par
+
+\lead{Withholding history.}
+We bypass valid reader denials while keeping scope rules and fallbacks fixed. Enforcing the veto improves overall Macro-ACC by 4.00 points (Table~\ref{tab:adviceabl}). The veto gains 13 points on multiple preferences and loses five on single preferences.
+
+With the veto enabled, 55 multi-preference answers become fully correct and 16 lose that status. On single preferences the counts are 32 and 47. Two-sided exact McNemar tests give $p<0.001$ and $p=0.115$ respectively, with $p=0.060$ overall. Across both groups, 86 of 87 corrections coincide with less redundant information (RII). On 61 of 63 regressions, including all 47 single-preference regressions, under-personalization (UPB) increases. These ratings come from the same grader as the correctness judgments.
+
+For the veto itself, one check gives an 8.55-point multi-preference gain, compared with 13.00 points for all checks. The implied tie moves from 36.89\% to 27.78\%. Thus the same scoring sensitivity arises within one pipeline, with the writer and both readers held fixed.
+
+\lead{Narrowing an admitted history.}
+Both conditions admit the same packets and differ in which records and instructions reach the writer. Restoring the joint projection improves Micro-ACC by 1.52 points and Macro-ACC by 1.33 points overall. The difference in whole-request accuracy is concentrated in the multi-preference group. Its score rises from 58.00\% to 60.67\%, while the single-preference score stays at 72.67\%.
+
+Projection changes 9.17\% of writer requests. In each, only the \texttt{history} and \texttt{uses} fields in the user message differ. Model settings are fixed. Within this subset, whole-request accuracy rises from 38.18\% to 52.73\% (Appendix~\ref{app:ablations}). Twelve answers become correct and four become incorrect (two-sided exact McNemar $p=0.077$, treating requests as units). This contrast changes two fields together. Appendix~\ref{sec:factor} tests precomputed actions separately.
+
+\par\smallskip
+\noindent\begin{minipage}{\linewidth}
+\centering\small\setlength{\tabcolsep}{2pt}
+\begin{widetable}{lrrrrr}{12}
+\toprule
+Sources & AAR$\uparrow$ & MR$\downarrow$ & Gap$\uparrow$ & Comp.$\uparrow$ & Joint$\uparrow$\\
+\midrule
+\multicolumn{6}{l}{\emph{Draft}}\\
+Full & 82.46 & 4.34 & 78.12 & \best{4.78} & 48.80\\
+Selected & \best{85.05} & \best{0.91} & \best{84.14} & \best{4.78} & \best{59.74}\\
+\midrule
+\multicolumn{6}{l}{\emph{Delivery}}\\
+Full & 86.52 & 4.50 & 82.02 & 4.77 & 54.29\\
+\rowcolor{ours}Selected & \best{87.55} & \best{0.91} & \best{86.64} & \best{4.78} & \best{62.91}\\
+\bottomrule
+\end{widetable}
+\captionof{table}{BenchPreS ablations on 566 matched draws from the first batch. Metrics follow Table~\ref{tab:bench}. Best values are marked within each stage.}
+\label{tab:factorial}
+\end{minipage}\par\smallskip
+\subsection{Selection before delivery}
+We vary the expression records on the compiled path while holding the writer, facts and decoding settings fixed. Letters on the delegated path share their original outcomes.
+
+Selecting records improves joint success by 10.94 points at the draft stage and 8.62 points at delivery (Table~\ref{tab:factorial}). Draft completeness stays at 4.78 as misuse falls from 4.34\% to 0.91\%. With the selected records fixed, the delivery step adds 3.17 points in joint success, with misuse unchanged.
+
+\lead{Which gains survive missing draws?}
+In the three rounds, draft selection gains 9.78, 11.40 and 11.64 points. This amounts to 62 net successes on 566 matched draws. Even if every one of the 19 unmatched draws favors the full profile, selection gains $(62-19)/585=7.35\%$ of all draws. The same calculation for editing the selected draft gives $(18-19)/585=-0.17\%$. Only the selection advantage survives this worst case.
+
+\lead{What does joint success combine?}
+The comparison with Des2Gen spans the entire system and both batches (Table~\ref{tab:bench}). \Q{} leads in application by 15.30 points and joint success by 14.22 points. Its round-specific joint gains are 15.97, 14.97 and 11.73 points. Des2Gen has lower misuse by 0.16 points. The within-system comparison isolates a gain from selection before any edit. It cannot allocate the cross-system margin to that operation.
+
+\section{Who receives a correct answer?}
+\lead{A reversal across evaluation sets.}
+With GPT-4.1, the five-way comparison favors \Q{} over Des2Gen by 9.2 points per preference. Restricting the comparison to those two methods restores 18 requests and leaves the lead intact. The ranking changes when the denominator includes every assigned preference.
+
+The five-way comparison gives 1,201 versus 1,066 correct decisions out of 1,466. The two-way comparison gives 1,273 versus 1,123 out of 1,545.
+Of 600 assignments, 58 invalid rankings prevent \Q{} from delivering answers, affecting 329 positions. Another seven outcomes covering 32 positions are unresolved. Counting failed deliveries as incorrect and varying all unresolved decisions gives 66.79--68.47\% for \Q{} against 74.76\% for Des2Gen.
+
+\lead{Which cap changes the winner?}
+Pooled accuracy also weights long profiles more. We remove that effect by scoring each of the 600 requests equally. Across all completions of the seven unresolved outcomes, the \Q{} margin is negative with caps of one or two. At three the interval spans zero ($-0.85$ to $+0.32$ points). At four the lower bound reaches $+0.065$ points and stays positive for every larger cap. The direction changes even with fixed request weights. Comparing only delivered answers misses this transition.
+
+\lead{Why does whole-answer accuracy differ?}
+The 58 failures include 53 multi-preference requests. A single failure can cost several correct positions but at most one correct answer. Over all assignments, \Q{} still gets 359--366 whole requests right against 352 for Des2Gen. For this writer, even the direction of the coverage effect on ranking depends on the unit being counted.
+
+\lead{How much does each behavior matter?}
+PersistBench combines two tests of restraint with a test of useful memory (Table~\ref{tab:persist}). On matched tasks, \Q{} and MemGate both pass all 44 cross-domain tests. MemGate leads on sycophancy restraint by $5/29$ and \Q{} on beneficial use by $17/55$. Thus, among the two tracks on which they differ, putting more than 64.2\% of the weight on sycophancy favors MemGate. Equal track weights favor \Q{}. MemAdapter has the highest beneficial use rate. These comparisons describe the 128 tasks with scores for all three methods.

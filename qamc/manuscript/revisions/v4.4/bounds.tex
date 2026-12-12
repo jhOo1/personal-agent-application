@@ -1,0 +1,51 @@
+\clearpage
+\section{Stability of all pairwise comparisons}
+\label{app:bounds}
+\noindent Each comparison uses the sign of the first system minus the second. The matched set includes only answers graded for all five systems. For the assigned set, we count known failures as incorrect and allow unresolved grades to take either extreme. The intervals describe the evaluation choices compatible with these scores. We keep half the weight on each request group. The radius gives the distance in percentage points from that mix to the nearest possible tie as the group weights vary, capped at 50. A zero indicates that there is no strict guarantee at the original mix.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.16}
+\begin{widetable}{lrrrrr}{12}
+\toprule
+&\multicolumn{3}{c}{Matched answers}&\multicolumn{2}{c}{All assignments}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Pair & Common cap & By length & Radius & By length & Radius\\
+\midrule
+\multicolumn{6}{l}{\emph{Qwen}}\\
+QAMC -- Des2Gen & $[4.62, 11.39]$ & $[4.62, 11.51]$ & 16.52 & $[4.62, 11.81]$ & 16.57\\
+QAMC -- RP & $[10.91, 18.33]$ & $[10.91, 18.54]$ & 43.35 & $[10.75, 18.27]$ & 43.29\\
+QAMC -- MemGate & $[10.86, 17.89]$ & $[10.86, 17.94]$ & 50.00 & $[10.75, 17.72]$ & 50.00\\
+QAMC -- MemAdapter & $[18.25, 22.19]$ & $[18.12, 22.27]$ & 47.38 & $[18.19, 22.63]$ & 48.23\\
+Des2Gen -- RP & $[6.29, 7.02]$ & $[5.10, 8.23]$ & 50.00 & $[4.57, 8.11]$ & 50.00\\
+Des2Gen -- MemGate & $[6.24, 6.52]$ & $[5.42, 7.34]$ & 37.23 & $[4.82, 7.31]$ & 32.08\\
+Des2Gen -- MemAdapter & $[9.76, 13.63]$ & $[9.76, 13.72]$ & 50.00 & $[9.50, 14.18]$ & 50.00\\
+\rowcolor{ours}RP -- MemGate & $[-0.58, -0.05]$ & $[-1.41, 0.92]$ & 0.00 & $[-1.33, 0.93]$ & 0.00\\
+RP -- MemAdapter & $[2.87, 7.34]$ & $[2.87, 7.34]$ & 50.00 & $[3.17, 7.96]$ & 50.00\\
+MemGate -- MemAdapter & $[3.23, 7.39]$ & $[3.23, 7.50]$ & 21.32 & $[3.50, 8.07]$ & 23.33\\
+\midrule
+\multicolumn{6}{l}{\emph{GPT-4.1}}\\
+\rowcolor{ours}QAMC -- Des2Gen & $[3.56, 8.80]$ & $[3.29, 9.47]$ & 13.42 & $[-6.86, 2.65]$ & 0.00\\
+QAMC -- RP & $[7.95, 13.79]$ & $[7.75, 14.23]$ & 38.12 & $[6.43, 13.69]$ & 38.14\\
+QAMC -- MemGate & $[14.23, 18.63]$ & $[14.03, 19.64]$ & 50.00 & $[12.06, 18.15]$ & 50.00\\
+QAMC -- MemAdapter & $[25.54, 29.60]$ & $[24.93, 29.78]$ & 50.00 & $[16.19, 23.67]$ & 50.00\\
+Des2Gen -- RP & $[4.39, 5.04]$ & $[3.69, 5.68]$ & 50.00 & $[9.45, 15.03]$ & 50.00\\
+Des2Gen -- MemGate & $[9.68, 11.17]$ & $[8.00, 12.63]$ & 50.00 & $[14.02, 19.89]$ & 50.00\\
+Des2Gen -- MemAdapter & $[18.76, 22.76]$ & $[18.42, 22.93]$ & 50.00 & $[19.81, 24.34]$ & 50.00\\
+RP -- MemGate & $[4.69, 6.34]$ & $[3.64, 7.65]$ & 50.00 & $[2.62, 6.98]$ & 43.01\\
+RP -- MemAdapter & $[13.72, 17.94]$ & $[13.72, 18.51]$ & 50.00 & $[7.40, 12.58]$ & 50.00\\
+MemGate -- MemAdapter & $[9.03, 11.60]$ & $[8.70, 12.01]$ & 50.00 & $[2.97, 6.94]$ & 37.39\\
+
+\bottomrule
+\end{widetable}
+\captionof{table}{Attainable percentage-point margins and stability radii. Common cap checks up to $K$ records on every answer. By length allows a separate check count for each profile length. Shading marks pairs whose order can change at the original mix over all assignments. RP denotes RP-Reasoner.}
+\label{tab:bounds}
+\end{center}
+
+\lead{Checking the bounds.}
+For RP-Reasoner versus MemGate on matched Qwen answers, one minimizing depth vector for lengths one through ten is $(1,1,2,3,5,1,3,1,9,1)$. A maximizing vector is $(1,1,1,1,1,6,7,5,4,1)$. Both rules are fixed across systems. The simpler threshold rule in Section~5 also reverses the order. A common cap never does on these matched answers.
+
+\lead{Reading a radius.}
+For matched GPT-4.1 answers the margin of QAMC over Des2Gen is at least 3.29 points at the even mix. The first possible tie occurs as the multi-preference share falls to 36.58\%. For two external baselines, RP-Reasoner and MemAdapter, no tie is possible over the entire range of mixtures on either writer. A radius of 50 is also reported when a tie is possible only at an endpoint.
+
+\lead{Checking the effect of failures.}
+For the GPT-4.1 comparison of QAMC with Des2Gen across all assignments, the worst margins for common caps one through ten, in percentage points, are $-6.706$, $-2.984$, $-0.850$, $0.065$, $0.493$, $0.731$, $1.034$, $1.200$, $1.183$ and $1.167$. The upper bounds for the first three caps are $-5.540$, $-1.817$ and $0.317$. The small decrease after cap eight illustrates why checking only the two extreme caps can miss the largest margin.
