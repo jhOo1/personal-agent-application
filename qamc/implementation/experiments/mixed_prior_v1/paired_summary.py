@@ -79,6 +79,103 @@ def results(source):
     rows=json.loads(source.read_bytes())
     if len(rows)==47: assert summarize(rows[:12])['coverage']['complete']>=10
     return summarize(rows)
+
+def align(rows,k,empty=False):
+    # Per response: regardless of the error locations, no more than
+    # n - hits of the omitted supports can have been counted as errors.
+    out=Counter()
+    for r in rows:
+        a=r['arms'][k]
+        assert a['seen'] is not None
+        if empty and a['seen']: continue
+        n=sum(y=='B' and t not in a['seen'] for t,y in enumerate(r['labels']))
+        if not n: continue
+        out['questions']+=1
+        out['positions']+=n
+        errors=[]
+        for g in GRADERS:
+            grade=a['grade'][g]
+            assert grade is not None
+            errors.append(len(r['labels'])-grade[0])
+            out[g]+=max(0,n-errors[-1])
+        out['shared']+=max(0,n-sum(errors))
+        if sum(errors)==0:
+            out['both_whole']+=1
+            out['whole_positions']+=n
+    return dict(out)
+
+def choices(path,orig):
+    import menus
+    items=menus.verify()
+    rows=json.loads(path.read_bytes())
+    base=json.loads(orig.read_bytes())['rows']
+    assert len(rows)==len(base)==len(items)==16
+    n=0
+    hits=[]
+    for (task,gold),r,b in zip(items,rows,base):
+        assert r['public']==b['public']==menus.digest(task)
+        assert len(r['prior'])==3 and set(r['prior'])<=set('ABC')
+        assert r['visible']==['M'+str(i) for i,k in enumerate(r['prior']) if k in 'BC']
+        assert b['arms']['prior']['visible']==['M'+str(i) for i,k in enumerate(r['prior']) if k=='C']
+        assert sorted(gold['roles'][int(i[1:])] for i in r['visible'])==['required','secondary']
+        matches=[k for k,a in b['arms'].items() if a['request']==r['request']]
+        assert matches==r['shared']
+        for k in matches:
+            assert b['arms'][k]['choice']==r['choice'] and b['arms'][k]['answer']==r['answer']
+        n+=not matches
+        hits.append(int(r['choice']==gold['winner']))
+    assert n==11 and all(a['request']!=b['request'] for a,b in zip(rows[::2],rows[1::2]))
+    pairs=sum(a*b for a,b in zip(hits[::2],hits[1::2]))
+    return sum(hits),pairs
+
+def mixed_table(d):
+    names=['Full','Prior Drive','Prior Drive + Support',r'\rowcolor{ours}Compiled']
+    data=[]
+    for k in ARMS:
+        a,b=[d[j]['counts'][k] for j in GRADERS]
+        data.append([*d['seen'][k], *a[:3], *b[:3]])
+    rows=[]
+    for name,row in zip(names,data):
+        cells=[str(x) for x in row]
+        for q in (4,5,7,8):
+            if row[q]==max(v[q] for v in data):
+                cells[q]=r'\best{'+cells[q]+'}'
+        rows.append(' & '.join([name]+cells)+r'\\')
+    return '\n'.join(rows)
+
+def check_extra(folder):
+    import bounds
+    b=bounds.results(folder/'strata.json')
+    assert b['equal_question']['systems']==[22.25,481/12]
+    assert b['equal_question']['joint']==[5.5,325/12]
+    assert b['all']['systems']==[95.,97.] and b['all']['joint']==[47.,47.]
+    assert b['skip_shared']==dict(weight=265,systems=[62,101])
+    assert b['mixed_skip_shared']==dict(weight=171,systems=[3,79])
+    cells=choices(folder/'tie_both.json',folder/'tie_full.json')
+    assert cells==(16,8)
+    path=folder/'mixed47.json'
+    d=results(path)
+    rows=json.loads(path.read_bytes())
+    assert d['coverage']==dict(complete=46,plan=46,rank=47) and d['distinct']==159
+    assert d['eligible']=={'AB':17,'AC':16,'ABC':14}
+    assert d['same']['drive']==17 and d['d']==283
+    assert [d[j]['versus']['drive']['complete'] for j in GRADERS]==[[47,0,7],[47,0,12]]
+    assert [d[j]['versus']['both']['complete'] for j in GRADERS]==[[47,10,6],[46,8,4]]
+    assert [d[j]['versus']['drive']['ci'] for j in GRADERS]==[[-25.53,-6.38],[-38.3,-12.77]]
+    assert [d[j]['versus']['drive']['p'] for j in GRADERS]==[0.01562,0.00049]
+    for key,values in [('drive',(37,30,34,29,16,23,19)),('compiled',(35,25,26,22,18,25,19))]:
+        a=align(rows,key)
+        e=align(rows,key,True)
+        assert (a['positions'],a[GRADERS[0]],a[GRADERS[1]],a['shared'],e['questions'],e['positions'],e['shared'])==values
+    assert mixed_table(d) in (folder/'mixed.tex').read_text(encoding='utf8')
+    import re
+    lines=(folder/'channels.tex').read_text(encoding='utf8')
+    values=[list(map(int,x)) for x in re.findall(r'\\pairscore\{(\d+)\}\{(\d+)\}',lines)]
+    counts=[int(x) for x in re.findall(r'\\issue\{(\d+)\}',lines)]
+    assert values==[[30,34],[30,36],[3,17],[5,23],[44,45],[45,51],[31,32],[33,40]]
+    assert counts==[10,11,8,8,1,1,1,1,0,1]
+    print('All bounds, record exposures, matched input controls, role grades and additional choices verified.')
+
 if __name__=='__main__':
     import sys
     print(json.dumps(results(Path(sys.argv[1])),ensure_ascii=False))
