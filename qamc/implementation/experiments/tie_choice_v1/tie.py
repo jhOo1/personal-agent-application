@@ -165,11 +165,16 @@ def enough(rows):
 
 
 def execute(data, cache, offline, runtime):
-    api = runtime.Transport(cache, offline)
+    api = runtime.Transport(cache, True)
+    workers = min(12, len(data))
+    if not offline:
+        from pace import MeasuredClient
+        api.client = MeasuredClient(cache)
+        workers = api.client.load_stage('menu_'+str(len(data)), workers)
     keys = sorted(range(len(data)), key=lambda i: digest(['tie-run', i]))
     observer = observe(runtime.exclusion_policy.exclusion_writer)
     with patch.object(runtime.exclusion_policy, 'exclusion_writer', observer):
-        with ThreadPoolExecutor(max_workers=8) as pool:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
             results = dict(zip(keys, pool.map(lambda i: run_one(data[i][0], api, runtime), keys)))
     rows = [attach(results[i], gold) for i, (_, gold) in enumerate(data)]
     if not offline:
