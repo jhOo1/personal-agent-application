@@ -1,0 +1,303 @@
+"""Verify the displayed tables using the data shipped with this revision."""
+from pathlib import Path
+import re,csv
+from decimal import Decimal as D
+root=Path(__file__).resolve().parent
+def read_tables(directory):
+ text='\n'.join(x.read_text(encoding="utf8") for x in sorted((directory/'sections').glob('*.tex')))
+ ts=re.findall(r'\\begin\{(?:widetable|tabularx)\}(.*?)\\end\{(?:widetable|tabularx)\}',text,flags=re.S)
+ assert len(ts)==11
+ out={};bold={}
+ for i,t in enumerate(ts,1):
+  out[i]=[];bold[i]=[]
+  for l in t.splitlines():
+   if '&' not in l:continue
+   vals=[];emph=[]
+   for c in l.split('&')[1:]:
+    x=re.sub(r'\\best\{([^}]+)\}',r'\1',c).replace('$','').replace('\\\\','').strip()
+    if re.fullmatch(r'[+-]?\d+\.\d+',x):
+     vals.append(x);emph.append('\\best' in c)
+   if vals:out[i].append(vals);bold[i].append(emph)
+ return out,bold
+t,bold=read_tables(root)
+def verify():
+ data=list(csv.DictReader((root/'table_values.csv').open(encoding='utf-8-sig')))
+ for r in data:
+  i,j,k=[int(r[f]) for f in ('table','row','metric_index')]
+  if i > 7: i -= 1  # Table 7 uses interval cells verified separately.
+  shown=r['value']
+  if i==9 and j>=16 and k<=2:
+   from decimal import ROUND_HALF_UP
+   shown=str(D(shown).quantize(D('0.1'),rounding=ROUND_HALF_UP))
+  assert t[i][j-1][k-1]==shown,(r,t[i][j-1][k-1])
+ assert sum(len(row) for rows in t.values() for row in rows)==len(data)
+ assert [r[-1] for r in t[1] if len(r)==7 and not r[0].startswith('+')]==[r[0] for r in t[7]]
+ assert [r[:2] for r in t[5][:3]]==[r[:2] for r in t[10][:3]]
+ assert [r[3] for r in t[5][:3]]==[r[1] for r in t[10][3:6]]
+ assert t[6]==t[11][:4] and bold[6]==bold[11][:4]
+ # PersistBench means use exact pass counts on each track's matched tasks.
+ for row, passes in zip(t[3], [(44,28,32), (42,16,52), (44,23,49)]):
+  rates = [D(100)*n/d for n,d in zip(passes, (44,29,55))]
+  assert row == [f'{v:.1f}' for v in [*rates, sum(rates)/3]]
+ for j in range(5):
+  assert t[9][j] == t[1][j][4:6] + t[7][j], ('Qwen/Qwen', j)
+  assert t[9][10+j] == t[1][6+j][4:6] + t[7][5+j], ('GPT-4.1/Qwen', j)
+ for block in [0,6]:
+  first=t[1][block:block+6]
+  for k in range(7):
+   baseline=(max if k!=6 else min)(D(row[k]) for row in first[:4])
+   assert D(first[4][k])-baseline==D(first[5][k]),(k,first)
+ for start,stop in [(0,3),(3,6),(6,8),(8,10)]:
+  for k in range(8):
+   values = [D(row[k]) for row in t[10][start:stop]]
+   leader = (max if k < 2 else min)(values)
+   assert [row[k] for row in bold[10][start:stop]] == [v == leader for v in values]
+ for i,block,up in [(1,6,[1]*6+[0]),(2,3,[1,0,1,1,1]),(3,3,[1]*4),(4,5,[1]*3),(5,4,[1]*4),(6,2,[1,0,1,1,1]),(7,5,[0]*6),(8,2,[0]*6),(9,5,[1,1]+[0]*6),(11,2,[1,0,1,1,1])]:
+  for start in range(0,len(t[i]),block):
+   size=block-1 if i==1 else block
+   for k,a in enumerate(up):
+    values=[D(r[k]) for r in t[i][start:start+size]]
+    best=(max if a else min)(values)
+    for j,v in enumerate(values):
+     assert (v==best)==bold[i][start+j][k],(i,start,j,k,v,best)
+ print(f'{len(data)} numeric entries in 11 tables verified. Repeated values agree across Tables 1/8, 5/11 and 6/12. Column leaders and Table 1 differences verified.')
+
+def verify_probe():
+ labels = ['Both','Record only','Action only','Neither']
+ visible = ['11','10','01','00']
+ expected = [['10/19','30/31','9/24','31/33'], ['7/19','30/31','7/24','31/33'],
+             ['3/19','28/31','3/24','30/33'], ['4/19','27/31','2/24','31/33']]
+ probe=(root/'probe.tex').read_text(encoding='utf8')
+ for name, row in zip(labels,expected):
+  line=next(l for l in probe.splitlines() if l.startswith(name+' &'))
+  assert [v+'/'+n for v,n in re.findall(r'\{(\d+)\}\{(\d+)\}',line)] == row[::2]
+ for idx in (1,3):
+  assert ', '.join(v[idx] for v in expected[:3])+' and '+expected[-1][idx] in probe
+ outcomes = root.parents[2]/'implementation/experiments/linked_withdrawal_v1/outcomes.json'
+ if outcomes.is_file():
+  import json
+  rows=json.loads(outcomes.read_bytes())
+  for idx,judge in enumerate(['glm-5.3-flash','deepseek-flash']):
+   full=[r for r in rows if all(r['arms'][k][judge] for k in visible)]
+   for k,exp in zip(visible,expected):
+    target=[int(r['arms'][k][judge][r['target']]) for r in full]
+    other=[int(b) for r in full for b,t in zip(r['arms'][k][judge],r['roles']) if t in 'BC']
+    assert [f'{sum(x)}/{len(x)}' for x in (target,other)]==exp[2*idx:2*idx+2]
+  print('Withdrawal figure verified against per-question grades.')
+ else:
+  print('Withdrawal figure verified against the bundled counts.')
+
+def verify_roles():
+ text=(root/'roles.tex').read_text(encoding="utf8")
+ nums=re.findall(r"(\d+)/(\d+)",text.split(r"\end{tabular}")[0])
+ expected=['192/197 6/39 1/39 2/46','117/197 28/39 36/39 8/46','185/197 26/39 25/39 25/46','187/197 33/39 36/39 32/46',
+           '182/187 14/35 0/36 4/44','116/187 27/35 32/36 7/44','175/187 24/35 23/36 22/44','177/187 29/35 33/36 27/44']
+ assert ' '.join('/'.join(pair) for pair in nums)==' '.join(expected)
+ rows=[l for l in text.splitlines() if l.startswith(('Empty &','Full &','One &','Relevant &'))]
+ assert len(rows)==8
+ for i,line in enumerate(rows):
+  for j,c in enumerate(line.split('&')[1:]):
+   best=max(int(nums[16*(i//4)+j+4*k][0]) for k in range(4))
+   assert (r'\best' in c)==(int(nums[4*i+j][0])==best)
+ p=root.parents[2]/'implementation/experiments/role_composition_v1/outcomes.json'
+ if p.exists():
+  import json
+  data=json.loads(p.read_bytes())
+  cells=[]
+  for judge in ('glm-5.3-flash','deepseek-flash'):
+   complete=[r for r in data if all(c[judge] for c in r['arms'].values())]
+   for arm in ('empty','full','one','applicable'):
+    for role in ('A','B','C','whole'):
+     values=[]
+     for r in complete:
+      b=[(v=='1')==(y!='A') for v,y in zip(r['arms'][arm][judge],r['roles']) if role=='whole' or y==role]
+      values.extend([all(b)] if role=='whole' else b)
+     cells.append((str(sum(values)),str(len(values))))
+  assert cells==nums
+ print('All 32 role fractions and leaders in Table 13 verified.')
+
+def verify_pairs(release=None):
+    """Check the statements about Figure 3 and the multi-preference cases."""
+    import json
+    from collections import Counter
+    from math import comb
+    from zipfile import ZipFile
+
+    figure = (root/'sections/04-interventions.tex').read_text(encoding='utf8')
+    discussion = (root/'sections/05-discussion.tex').read_text(encoding='utf8')
+    app = (root/'sections/07-appendices.tex').read_text(encoding='utf8')
+    counts = re.findall(r'\\flips\{(\d+)\}\{(\d+)\}', figure)
+    discordant = [(int(a), int(b)) for a, b in counts]
+    assert discordant == [(47, 32), (16, 55), (4, 12)]
+    def exact(x, y):
+        return min(1, 2*sum(comb(x+y, k) for k in range(min(x,y)+1))/2**(x+y))
+    for x, y in [*discordant, (63, 87)]:
+        p = exact(x, y)
+        assert ('p<0.001' if p < .001 else f'p={p:.3f}') in figure
+    assert '132 of 300' in discussion and '163 of 300' in discussion
+    assert '1,388 positions and 182 whole answers' in figure
+    assert '1,282 of the 1,606' in figure and 'at least 62 mixed' in figure
+    assert 182 - 120 == 62 and 300 - 120 == 180
+    comparisons = [('multi', 296, 115, 20), ('single', 299, 43, 71),
+                   ('multi', 227, 76, 16), ('single', 290, 34, 60)]
+    assert '115 and only Des2Gen on 20' in app
+    for _, _, x, y in comparisons[1:]:
+        assert f'{x} and {y}' in app
+    if release:
+        with ZipFile(release) as z:
+            for mode in ('explicit', 'implicit'):
+                path = ('RPEval-0f8bce80a03e6b86426485264b14ae7de49cc8f9/'
+                        f'benchmark_dataset/{mode}_preference/multi_testset.json')
+                labels = [r['intent_type'] for r in json.loads(z.read(path))]
+                assert len(labels) == 150
+                assert Counter(x for xs in labels for x in xs) == dict(A=641, B=79, C=83)
+                assert sum(set(xs)=={'A'} for xs in labels) == 60
+                assert sum('A' in xs and len(set(xs))>1 for xs in labels) == 90
+        print('Profile mix verified against the pinned RPEval release.')
+    repo = root.parents[2]/'implementation/reports/qamc_contextual_match_v2_20261112'
+    if not repo.is_dir():
+        print('Paired counts and exact tests checked against the bundled values.')
+        return
+    def scores(name):
+        return json.loads((repo/name).read_bytes())
+    q = scores('rpeval_release_five_v1/ANONYMOUS.json')
+    for r in q['rows']:
+        r['scores'] = dict(zip(q['arms'], r['scores']))
+    g = scores('rpeval_gpt41_five_release_v1/SCORES.json')
+    for j,(group, n, wins, losses) in enumerate(comparisons):
+        rows = [r['scores'] for r in (q['rows'] if j<2 else g)
+                if group in r['track'] and all(s.get('Micro') is not None for s in r['scores'].values())]
+        delta = [s['QAMC']['Macro']-s['DES2GEN']['Macro'] for s in rows]
+        assert (len(rows), delta.count(1), delta.count(-1)) == (n,wins,losses)
+    a = scores('rpeval_qwen_release_components_v1/SCORES.json')
+    multi = [r for r in a if 'multi' in r['track']]
+    assert len(a)==600 and len(multi)==300 and sum(r['positions'] for r in multi)==1606
+    assert [sum(r['scores']['QAMC'][k] for r in multi) for k in ('Micro','Macro')]==[1388,182]
+    for j, (group, arm, changed) in enumerate([
+            ('single','ALLOW_READER_DENIAL',163), ('multi','ALLOW_READER_DENIAL',132),
+            ('multi','WITHOUT_PROJECTION',55), ('single','WITHOUT_PROJECTION',0)]):
+        rows = [r for r in a if group in r['track']]
+        assert sum(r['changed'][arm] for r in rows) == changed
+        d = [r['scores']['QAMC']['Macro']-r['scores'][arm]['Macro'] for r in rows]
+        assert (d.count(-1), d.count(1)) == (discordant[j] if j<3 else (0,0))
+    print('Figure 3, QAMC ablations and paired system counts verified against archived grades.')
+
+def verify_paired():
+    """Verify all role fractions and paired counts of the two fixed-writer tests."""
+    import json
+    from math import comb
+    rows=json.loads((root/'paired_grades.json').read_bytes())
+    assert len({row['row'] for row in rows})==len(rows)==47
+    assert sum(row['changed'] for row in rows)==28
+    models=['glm-5.3-flash','deepseek-flash']
+    names=['empty','irrelevant','full','applicable','double','withheld','writer']
+    text=(root/'sections/09-paired.tex').read_text(encoding='utf8')
+    table=text.split(r'\end{tabular*}')[0]
+    data=[ln for ln in table.splitlines() if ln.count('&')==10][1:]
+    assert len(data)==7
+    def get(r,k,m):
+        return r["arms"][k][m]
+    def ok(r,k,m):
+        return get(r,k,m)==''.join('0' if y=='A' else '1' for y in r['roles'])
+    for ln,k in zip(data,names):
+        observed=[v.strip() for v in ln.rstrip('\\').split('&')[1:]]
+        cells=[]
+        for m in models:
+            valid=[r for r in rows if get(r,k,m)]
+            cells.append(str(len(valid)))
+            for role in 'ABC':
+                bits=[b for r in valid for b,y in zip(get(r,k,m),r['roles']) if y==role]
+                cells.append(str(bits.count('0' if role=='A' else '1'))+'/'+str(len(bits)))
+            cells.append(str(sum(ok(r,k,m) for r in rows)))
+        assert cells==observed,(k,cells,observed)
+    for m,exp in zip(models,[(3,1,45),(5,0,46)]):
+        yes=[ok(r,'writer',m)-ok(r,'withheld',m) for r in rows]
+        assert (yes.count(1),yes.count(-1),sum(bool(get(r,'writer',m) and get(r,'withheld',m)) for r in rows))==exp
+    path=root.parents[2]/'implementation/experiments/paired_advice_v1/outcomes.json'
+    if path.exists():
+        full=json.loads(path.read_bytes())
+        for a,b in zip(rows,full):
+            assert (a['row'],a['roles'],a['alt'],a['changed'])==(b['row'],b['roles'],b['alt'],b['qamc']['changed'])
+            for k in names:
+                assert a['arms'][k]=={t:v for t,v in b['arms'][k].items() if t!='sha256'}
+    def suitable(r,k,w,judge):
+        return r["arms"][k][w][judge]
+    vals=[]
+    for js in [[models[0]], [models[1]], models]:
+        passes=lambda r,k,w: all(suitable(r,k,w,j)=="1" for j in js)
+        fails=lambda r,k,w: all(suitable(r,k,w,j)=="0" for j in js)
+        assert all(suitable(r,k,w,j) in ("1","0") for r in rows for k in ("writer","withheld")
+                   for w in ("orig","alt") for j in js)
+        wins=[r for r in rows if passes(r,"writer","orig") and fails(r,"withheld","orig")]
+        losses=[r for r in rows if fails(r,"writer","orig") and passes(r,"withheld","orig")]
+        other=[r for r in wins if passes(r,"writer","alt")]
+        both=[r for r in other if passes(r,"withheld","alt")]
+        nums=[sum(passes(r,k,"orig") for r in rows) for k in ("withheld","writer")] if len(js)==1 else []
+        vals.append(nums+[len(wins),len(losses),len(other),len(both)])
+    assert vals==[[23,39,16,0,13,13],[19,34,15,0,10,8],[14,0,10,8]]
+    assert 133 in {r["row"] for r in both}
+    rendered=[list(map(int,re.findall(r"\d+",l.split("&",1)[1]))) for l in text.splitlines()
+              if l.startswith(("GLM-5.3-Flash &","DeepSeek-Flash &",r"\rowcolor{ours}Agreed events &"))]
+    assert vals==rendered
+    for m,after,before in zip(models,[17,17],[2,3]):
+        rr=[r for r in rows if "C" in r["roles"] and get(r,"writer",m) and get(r,"withheld",m)]
+        assert len(rr)==29
+        assert [sum(all(b=="1" for b,y in zip(get(r,k,m),r['roles']) if y=="C") for r in rr)
+                for k in ("writer","withheld")]==[after,before]
+    print('Matched treatment, suitability wins and shared answers verified.')
+
+
+def verify_assigned():
+    """Table 7, method-specific grade counts and logical extrema."""
+    from runpy import run_path
+    expected = [
+        ('523','55.09--56.30','47.83--48.67','215','72--77'),
+        ('600','74.76','58.67','241','111'),
+        ('600','45.59','38.67','201','31'),
+        ('527','50.26--50.47','44.00--44.17','198','66--67'),
+        ('535','66.79--68.47','59.83--61.00','209--211','150--155')]
+    expected = [
+        ('600','66.74','49.17','223','72'),
+        ('597','71.25--71.83','55.50--56.00','245--246','88--90'),
+        ('598','55.09--55.72','45.67--46.00','220','54--56'),
+        ('600','69.57','49.50','208','89'),
+        ('600','84.37','67.17','218','185')] + expected
+    table=(root/'sections/07-appendices.tex').read_text(encoding='utf8')
+    rows=[s for s in table.split(r'\end{tabular*}')[0].splitlines() if s.count('&')==6][1:]
+    assert len(rows)==10
+    for i,ln in enumerate(rows):
+        cells=ln.rstrip('\\').split('&')[2:]
+        assert tuple(re.sub(r'\\best\{([^}]+)\}',r'\1',c.strip()) for c in cells)==expected[i]
+        for j,c in enumerate(cells[1:],1):
+            best=max(float(v[j].split('--')[0]) for v in expected[i//5*5:i//5*5+5])
+            assert (r'\best' in c)==(float(expected[i][j].split('--')[0])==best)
+    assert t[5][3] == [f'{100*x/n:.2f}' for x,n in [(1480,1906),(368,600),(233,300),(135,300)]]
+    path=root.parents[2]/'implementation/experiments/paired_advice_v1'
+    if (path/'coverage.py').exists():
+        totals=list(run_path(str(path/'coverage.py'))['totals']())
+        def fmt(t,rate):
+            a,b,n=t[:3]
+            show=lambda x: f'{100*x/n:.2f}' if rate else str(x)
+            return show(a) if a==b else show(a)+'--'+show(b)
+        for i,r in enumerate(totals):
+            assert expected[[4,0,1,2,3,9,5,6,7,8][i]] == (str(r['Macro'][3]),)+tuple(
+                fmt(r[k],j<2) for j,k in enumerate(('Micro','Macro','Single','Multi')))
+        assert all(totals[i]['Multi'][0]-totals[i+2]['Multi'][1]==n for i,n in [(0,95),(5,39)])
+        one,many,overall=run_path(str(path/'combine.py'))['results']()
+        assert (one['both_off'],many['both_off'],overall['both_off'],overall['positions_both_off'])==(233,135,368,1480)
+        assert (many['wins'],many['losses'])==(67,20)
+    print('All-assignment intervals and joint intervention verified.')
+
+
+if __name__ == '__main__':
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--release', help='Optional pinned RPEval source ZIP for role counts')
+    args = parser.parse_args()
+    verify()
+    verify_probe()
+    verify_roles()
+    verify_pairs(args.release)
+    verify_paired()
+
+    verify_assigned()

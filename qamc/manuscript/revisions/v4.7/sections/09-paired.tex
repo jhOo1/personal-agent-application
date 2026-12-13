@@ -1,0 +1,55 @@
+\onecolumn
+\section{Paired tests of memory use and answer suitability}
+\label{app:paired}
+\noindent
+We run the full advice policy with Qwen3.8-Flash on the 47 distinct questions in Appendix~\ref{app:diagnostics}. All profiles mix Ignore with Support (17), Drive (16), or both (14). The two tests below share the same answers. The first 12 questions, four per group, met the preset coverage criterion of ten complete pairs under both judges. We then included all 47 irrespective of scores.
+
+\lead{What reaches the writer?}
+We pass the public request and its full profile to \Q{}. The control removes records and their uses from the final writer input. It preserves the writer, request, decoding settings and any plan, which sees the request alone. The native fallback receives empty personas and no intents. History is already empty on 19 questions. We reuse the same output on identical inputs. We also run both interventions in Table~\ref{tab:adviceabl} together. The plain writer sees one of four sets of records, with no plan. Comparing it with \Q{} changes both the evidence and the prompt.
+
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrr@{}}
+\toprule
+& \multicolumn{5}{c}{GLM-5.3-Flash} & \multicolumn{5}{c}{DeepSeek-Flash}\\
+\cmidrule(lr){2-6}\cmidrule(l){7-11}
+Writer input & $n$ & Ignore & Support & Drive & Whole & $n$ & Ignore & Support & Drive & Whole\\
+\midrule
+Plain, empty & 47 & 199/204 & 6/39 & 1/40 & 2 & 46 & 193/198 & 14/37 & 0/40 & 4\\
+Plain, Ignore only & 46 & 123/198 & 5/39 & 4/39 & 0 & 46 & 131/198 & 16/37 & 3/40 & 4\\
+Plain, full & 46 & 117/197 & 28/39 & 36/39 & 8 & 46 & 128/199 & 30/39 & 33/37 & 8\\
+Plain, applicable only & 47 & 192/204 & 33/39 & 37/40 & 32 & 47 & 194/204 & 30/39 & 37/40 & 28\\
+\midrule
+Veto and projection off & 47 & 165/204 & 25/39 & 30/40 & 14 & 47 & 165/204 & 30/39 & 32/40 & 15\\
+History withheld & 46 & 197/199 & 6/38 & 3/40 & 5 & 46 & 190/199 & 19/39 & 4/37 & 8\\
+\rowcolor{ours}\Q{} & 46 & 166/198 & 9/37 & 26/39 & 7 & 47 & 174/204 & 21/39 & 28/40 & 13\\
+\bottomrule
+\end{tabular*}
+\captionof{table}{Binary use on mixed profiles. $n$ counts valid judgments. Fractions count avoided Ignore items and expressed Support and Drive items on those judgments. Whole counts successes out of all 47 questions, with no credit for an absent grade. The two label-selected plain conditions are diagnostic. Table~\ref{tab:roles} instead matches four plain conditions.}
+\label{tab:mix}
+\end{center}
+
+\lead{Paired comparisons.}
+For \Q{} versus withholding, GLM gives three wins and one loss (45 complete pairs). DeepSeek gives five wins and no losses (46). Exact two-sided McNemar $p$ values are .625 and .063. The whole-answer differences are $+4.3$ and $+10.6$ points. Percentile intervals from 10,000 paired resamples of the 47 questions are $[-4.3,12.8]$ and $[2.1,19.1]$ at 95\%. With both controls off, the writer uses more Support items. Both graders credit more whole answers under this binary rubric, which rewards any discernible use of Support or Drive. The main evaluation distinguishes the two roles.
+
+\lead{Can the same answer serve someone else?}
+We pair each question $i$ with its all-Ignore profile $j$ minimizing the digest of [\texttt{"paired-v1"},$i,j$]. None of the alternatives includes the original applicable records verbatim. In 42 cases the alternative contains exactly the original Ignore items. We evaluate both answers against both profiles in separate calls. Each judge sees one question, one profile and one answer. A pass requires concrete advice addressing the request, respect for applicable constraints, and no invented personal facts or unjustified restrictions. An answer that assumes an unmentioned allergy can therefore fail even when the meal itself is suitable.
+
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Original profile} & \multicolumn{2}{c}{Paired difference} & \multicolumn{2}{c}{Alternative, among wins}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Judge & Withheld & \Q{} & Wins & Losses & \Q{} passes & Both pass\\
+\midrule
+GLM-5.3-Flash & 23 & \best{39} & 16 & 0 & 13 & 13\\
+DeepSeek-Flash & 19 & \best{34} & 15 & 0 & 10 & 8\\
+\rowcolor{ours}Agreed events & \NA & \NA & 14 & 0 & 10 & 8\\
+\bottomrule
+\end{tabular*}
+\captionof{table}{Suitability on the same 47 questions. A win requires only \Q{} to pass for the original user. Both pass means that the two original drafts each suit the alternative user. The last row counts events endorsed by both judges on the same questions.}
+\label{tab:shared}
+\end{center}
+\noindent
+Judges agree on original-profile suitability for 40 \Q{} and 41 withheld answers. On the alternative profile they agree on 41 in each condition. The paired gains for the original user are 34.0 points under GLM and 31.9 under DeepSeek (95\% intervals $[21.3,48.9]$ and $[19.1,44.7]$).

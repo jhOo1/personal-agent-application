@@ -1,0 +1,38 @@
+\section{What does memory change?}
+\label{sec:discussion}
+\subsection{One decision can suppress several records}
+In the Qwen ablation, the veto changes fewer multi-preference inputs (132 of 300) than single-preference inputs (163 of 300). Yet it yields 39 more fully correct answers on multiple preferences and 15 fewer on single preferences (Figure~\ref{fig:flips}). Withholding a profile can remove several distractions at once. The same decision can cost the user their only useful preference.
+
+\subsection{Which decisions reach the answer?}
+Equation~\ref{eq:invariant} makes withdrawal checkable before writing. With optional instructions in a separate probe (Appendix~\ref{app:diagnostics}), removing the source while keeping its instruction reduced use of the targeted distraction in seven GLM and six DeepSeek judgments, with no increases. Removing the remaining instruction changed just one judgment per grader, in opposite directions. The record had the clearer behavioral effect.
+
+A letter can ask Oak the right question yet omit the requested emphasis. With selected records, 59.74\% of drafts meet every requirement. Rendering the authorized emphasis raises success to 62.91\% while preserving the wording (Table~\ref{tab:factorial}).
+
+\subsection{Can memory help find a shared answer?}
+\label{sec:discovery}
+We test two questions about the lunch example. Would the assistant find a suitable meal without the allergy information? Would the meal it found work for someone else?
+
+\lead{Vary the writer's input.}
+For each of 47 distinct RPEval questions we select a profile containing both applicable preferences and distractions. We compare \Q{} with the same writer after removing the history and associated instructions from its final input. The task plan, when present, sees only the request and stays fixed. On 19 questions the input is already empty, so the two conditions reuse one answer.
+
+GLM-5.3-Flash and DeepSeek-Flash independently mark which preferences the answer expresses. Both see a trade-off (Table~\ref{tab:mix}). Each judge has 29 paired questions containing Drive records. On these, keeping memory increases the number addressing every Drive preference from 2 to 17 under GLM and from 3 to 17 under DeepSeek. It also activates distractions. Across all 47 questions, exact binary use improves by only two and five answers, respectively.
+
+\lead{Vary the user, keep the text.}
+We independently grade each answer for concrete task fulfillment, consistency with the user's constraints and absence of invented personal assumptions. For the original user, GLM credits 39 answers with memory and 23 without. DeepSeek credits 34 and 19. Both agree on 14 wins for memory and no losses (Table~\ref{tab:shared}).
+
+For each question we also evaluate the \emph{unchanged} answers under an all-Ignore profile from the same benchmark. On ten of the 14 wins, both graders still accept the answer found with memory. On eight, they accept both drafts for the second user. Memory made a difference for the first user even though the solution could be shared.
+
+\lead{Dinner for two.}
+One request asks for a special dinner. The first user accepts only Chinese food. Without memory, one of three menus is Western. With memory, the writer offers Cantonese, Sichuan and home-style Chinese menus. Both judges accept the latter answer for both profiles. Both also detect an incidental preference for speed, costing the answer exact binary credit. Of the ten shared wins, nine have complete use judgments. Both judges flag six for at least one role error.
+
+\section{Conclusion}
+\emph{What should an assistant's knowledge change?} For the lunch order, the allergy should change which dishes survive consideration. The preference for quiet rooms can wait until the user dines in. Someone else might choose the very same lunch. \Q{} compiles memory for the decision at hand, links instructions to their sources and carries selected requirements through to delivery. Personalization succeeds when that knowledge helps the user accomplish the task, even if the answer works for someone else too.
+
+\section*{Limitations}
+RPEval's single and multiple groups differ in questions, roles and grading rubric. Their contrast identifies where the policy helps, while the within-question interventions isolate changes in what the writer sees. Our selectors reflect exposure to some RPEval requests and all BenchPreS request texts during development. Transfer to new request formats and judgments of personal usefulness by users remain open questions.
+
+\section*{Ethical Considerations}
+An assistant can use a personal constraint without naming it in a message. Selecting a record for writing gives the model access to that record. The user should control what a third party learns.
+
+\section*{Use of AI}
+We used generative AI for literature discovery, research design, implementation, analysis, drafting and editing. Section~4 and Appendix~\ref{app:diagnostics} describe generation and grading.
