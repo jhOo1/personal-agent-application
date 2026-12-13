@@ -1,6 +1,6 @@
 """Build an anonymous inference companion from an explicit runtime allowlist."""
 from pathlib import Path
-import argparse, hashlib, json, re, subprocess, sys, tempfile
+import argparse, ast, hashlib, json, re, subprocess, sys, tempfile
 from zipfile import ZipFile, ZIP_DEFLATED, ZipInfo
 
 HERE=Path(__file__).resolve().parent
@@ -23,8 +23,12 @@ def pack(output):
         mapping[name]=s
     for name in ['policy.py','check_policy.py','README.md']:
         mapping[name]=(HERE/name).read_text(encoding='utf8')
+    # Read the exact literal without importing a network client or the run queue.
+    survey=ast.parse((HERE.parent/'paired_switch_v1'/'collect.py').read_text(encoding='utf8'))
+    [rubric]=[ast.literal_eval(a.value) for a in survey.body if isinstance(a,ast.Assign)
+              and any(isinstance(t,ast.Name) and t.id=='RUBRIC' for t in a.targets)]
     mapping['controlled_prompts.json']=json.dumps(
-        dict(use=GRADE,suitability=SUIT,check=CHECK,plain=WRITE,
+        dict(use=GRADE,suitability=SUIT,paired_suitability=rubric,check=CHECK,plain=WRITE,
              withdrawal_instruction=COMPILE,withdrawal_writer=factorial),ensure_ascii=False,indent=2)+'\n'
     assert len(mapping)==55
     for path,text in mapping.items():
