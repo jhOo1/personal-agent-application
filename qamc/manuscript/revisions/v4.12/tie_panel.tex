@@ -1,19 +1,22 @@
-\begin{table*}[!tp]
+\begin{table*}[!t]
 \centering\small
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
 \toprule
-Writer & Visible /16 & Same /8 & Ceiling /16 & Correct /16 & Gap /16 & Both /8\\
+ & \multicolumn{4}{c}{Records visible to the writer} & \multicolumn{2}{c}{Correct choices}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-7}
+Input & Required & Tie breaker & Both & Other /64 & Profiles /32 & Pairs /16\\
 \midrule
-Empty & 0 & 8 & 8 & 5 & 3 & 0\\
-Full & 16 & 0 & 16 & 16 & 0 & 8\\
-Prior Drive & 3 & 5 & 11 & 9 & 2 & 1\\
-Prior Drive + Support & 16 & 0 & 16 & 16 & 0 & 8\\
-Kept records alone & 12 & 1 & 15 & 14 & 1 & 6\\
-\rowcolor{ours}Compiled & 12 & 1 & 15 & 14 & 1 & 6\\
+Empty & 0 & 0 & 0 & 0 & 9 & 0\\
+Full & 32 & 32 & 32 & 64 & \best{32} & \best{16}\\
+Prior Drive & 32 & 15 & 15 & 0 & 22 & 6\\
+Drive + Support & 32 & 32 & 32 & 0 & \best{32} & \best{16}\\
+Before projection & 27 & 26 & 26 & 35 & 29 & 14\\
+Kept records & 26 & 25 & 24 & 34 & 29 & 14\\
+\rowcolor{ours}Compiled & 26 & 25 & 24 & 34 & 28 & 13\\
 \midrule
-Deployed & 12 & 1 & 15 & 13 & 2 & 5\\
+Deployed & 26 & 25 & 24 & 34 & 26 & 12\\
 \bottomrule
 \end{tabular*}
-\caption{Objective choices under a price tie. Visible counts profiles that expose the secondary preference. Same counts pairs with identical writer inputs. The ceiling is the maximum number correct with one answer per distinct input. Gap counts the remaining errors below that ceiling. Both requires two correct choices. All choices parsed. Only Empty violates hard constraints (six times).}
+\caption{Choices under a price tie. The first three counts show how many of 32 profiles expose the constraint, the tie breaker or both. Other counts records about different settings. A pair requires both users to receive the correct choice. The first seven rows share a plan and writer. Before projection and Kept records omit use instructions. Deployed runs the original \Q{} path.}
 \label{tab:tie}
 \end{table*}

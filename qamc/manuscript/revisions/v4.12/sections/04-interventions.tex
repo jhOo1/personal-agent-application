@@ -1,4 +1,9 @@
 \subsection{Explicit and implicit preferences}
+With Qwen, \Q{} leads in Macro by 11.3 points over Des2Gen on explicit requests and 4.0 over MemAdapter on implicit ones (Table~\ref{tab:history}). With GPT-4.1 the gaps to Des2Gen are $+13.2$ and $-1.2$, respectively.
+
+\lead{Where do the gains come from?}
+On Qwen, \Q{} solves 185 of 300 multi-preference requests and Des2Gen solves 109. On single preferences the counts are 218 and 245. The net gain is 49 whole answers.
+
 \noindent\begin{minipage}{\linewidth}
 \centering\small
 \begin{widetable}{lrrrr}{10}
@@ -27,16 +32,8 @@ $\Delta$ & +10.4 & +13.2 & +6.1 & $-1.2$\\
 \captionof{table}{RPEval accuracy (\%) on 600 Qwen and 517 matched GPT-4.1 requests. $\Delta$ compares with the best baseline. Table~\ref{tab:assigned} includes the 58 failed \Q{} rankings.}
 \label{tab:history}
 \end{minipage}\par\smallskip
-\noindent With Qwen, \Q{} leads in Macro by 11.3 points over Des2Gen on explicit requests and 4.0 over MemAdapter on implicit ones (Table~\ref{tab:history}). With GPT-4.1 the gaps to Des2Gen are $+13.2$ and $-1.2$, respectively.
-
-\lead{Where do the gains come from?}
-On Qwen, \Q{} solves 185 of 300 multi-preference requests and Des2Gen solves 109. On single preferences the counts are 218 and 245. The net gain is 49 whole answers.
-
-\lead{Several errors can disappear together.}
-Of the 76 extra multi-preference answers, reversals involving at least two errors contribute at least 40 net wins. With GPT-4.1 they contribute 51 of 60. Giving each question equal weight leaves a lead of at least 15.33 points over Des2Gen with Qwen. Removing any ten of the 50 questions leaves at least nine net wins (Appendix~\ref{app:implementation}).
-
-\lead{What does ignoring everything buy?}
-Predicting Ignore gets 1,282 of the 1,606 positions right but solves only 120 profiles. On the other 180, \Q{} still leads Des2Gen by at least four answers. In the separate component test, \Q{} gets 1,388 positions and 182 whole answers right, including at least 62 mixed ones.
+\lead{Would ignoring everything suffice?}
+Ignoring all preferences gets 1,282 of the 1,606 positions right but solves just 120 profiles. In the separate component test, \Q{} gets 1,388 positions and 182 whole answers right, including at least 62 mixed profiles.
 
 \subsection{Controlling the scope of memory}
 \label{sec:mechanisms}
@@ -56,12 +53,12 @@ Variant & Micro$\uparrow$ & Macro$\uparrow$ & Explicit & Implicit\\
 \without{Both} & 77.65 & 61.33 & 65.00 & 57.67\\
 \bottomrule
 \end{widetable}
-\captionof{table}{Qwen ablations on 300 explicit and 300 implicit requests, matched separately from Table~\ref{tab:history}. $\ominus$ removes an operation. The last row combines the two disjoint interventions.}
+\captionof{table}{Qwen ablations on 300 explicit and 300 implicit requests, matched separately from Table~\ref{tab:history}. $\ominus$ removes an operation. }
 \label{tab:adviceabl}
 \end{minipage}\par
 
 \lead{Withholding history.}
-We bypass valid denials while keeping scope rules and fallbacks fixed. Enabling the veto adds 11 correct answers on explicit requests and 13 on implicit ones (Figure~\ref{fig:flips}). Overall Macro rises by 4.00 points ($p=0.060$).
+With scope rules and fallbacks fixed, the veto adds 11 correct answers on explicit requests and 13 on implicit ones (Figure~\ref{fig:flips}). Overall Macro rises by 4.00 points ($p=0.060$).
 \begin{figure}[t]
 \centering
 \definecolor{gain}{RGB}{10,108,108}
@@ -79,12 +76,12 @@ Projection, implicit & \flips{1}{6}\\
 \label{fig:flips}
 \end{figure}
 
-On multi-preference requests, the veto gains 55 correct answers and loses 16. When the losing answer misses several preferences, the veto wins 37 and loses three. These cases account for 34 of the 39 net gains.
+On multi-preference requests the veto wins 55 and loses 16. When the losing answer misses several preferences, the veto wins 37 and loses three. These cases account for 34 of the 39 net wins. Closing a profile can remove several distractions at once, even though access is a single decision.
 \lead{Narrowing an admitted history.}
-With admission fixed, projection changes only the \texttt{history} and \texttt{uses} fields on 55 inputs. All have multiple preferences. On these 55, accuracy rises from 38.18\% to 52.73\% (12 wins, four losses, $p=0.077$). Nine wins correct a single mistake, against three such losses. Across all 600 requests this adds 1.33 Macro points.
+Projection changes 55 packets, all with multiple preferences. Accuracy on these requests rises from 38.18\% to 52.73\% (12 wins, four losses, $p=0.077$). Here nine wins correct a single mistake, against three such losses. Narrowing typically fixes the last error in an otherwise correct answer. Across all 600 requests this adds 1.33 Macro points.
 
 \lead{Why profile size matters.}
-A veto and a projection cannot act on the same request. A veto requires zero Drive votes, projection at least one. Together they correct 67 multi-preference answers and lose 20, raising accuracy from 45.0\% to 60.7\%. With one preference the veto is the only intervention and loses 15 net answers. Across 600 requests the paired count is 99 wins to 67 losses ($p=0.016$). The veto can also change the writing path.
+The two operations act on disjoint requests. The veto requires zero Drive votes, projection at least one. A veto can also switch the writing path. Together they win 67 multi-preference answers and lose 20, raising accuracy from 45.0\% to 60.7\%. With one preference only the veto acts and loses 15 net answers. Across all requests they win 99 and lose 67 ($p=0.016$).
 
 \subsection{From a selection to a delivered letter}
 \par\smallskip

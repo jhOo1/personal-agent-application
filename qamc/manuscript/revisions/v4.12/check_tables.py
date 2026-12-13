@@ -442,7 +442,7 @@ def verify_further(release=None):
             assert (root/name).read_text(encoding='utf8')==(source/name).read_text(encoding='utf8')
     assert current['stats']['manynet']==[40,79] and current['stats']['net']==[76,76]
     assert current['stats']['mixednet']==[4,66] and current['indexed']['net']==22
-    assert 'at least 40 net wins' in src and '51 of 60' in src
+    assert '1,282 of the 1,606' in src and '1,388 positions and 182' in src
     assert stats['GPT-4.1']==[227,19,10,57,6,60]
     assert stats['veto']==[300,18,13,37,3,39] and stats['projection']==[300,9,3,3,1,8]
     ex,im=[breadth.counts(data,k)['veto'] for k in ('explicit','implicit')]
@@ -605,9 +605,9 @@ if __name__ == '__main__':
     paired_summary.check_extra(root)
     import fresh_weights
     assert fresh_weights.evaluate(root, args.release) == [15.33333333, 30.5]
-    assert '15.33 to 30.50' in appendix
+    assert '3^{17}' in appendix and '53 and 49 suitable answers with 17 openings' in appendix
     intervention=(root/'sections/04-interventions.tex').read_text(encoding='utf8')
-    assert '15.33 points over Des2Gen' in intervention
+    assert 'at least 62' in intervention
     assert '185 of 300' in intervention and 'solves 109' in intervention
     assert '218 and 245' in intervention and (185-109)+(218-245)==49
     import trace47

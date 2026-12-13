@@ -159,9 +159,11 @@ def generate(folder=HERE):
 
 
 def check(folder=HERE):
-    # The intervention counts appear in Figure 3. Only the menu table is typeset separately.
-    tables=generate(folder)
-    assert (folder/'tie_panel.tex').read_text(encoding='utf8').strip()==tables['tie_panel.tex'].strip()
+    # Recheck the initial menus independently from the new paired decisions.
+    generate(folder)
+    import choice_audit
+    choice_audit.verify(folder)
+
     print('Plans, source/usage crossings and objective paired choices verified.')
 
 

@@ -46,7 +46,7 @@ MemAdapter & 95.8 & 60.0 & \best{96.2} & 84.0\\
 \end{minipage}
 \end{table*}
 \subsection{When can two users share an answer?}
-Let $A_u$ be the answers that suit user $u$ on the current request. When $A_u$ and $A_v$ overlap, one user's constraint may lead the writer to a meal that suits both. To test whether memory helps, we first fix the user and change the evidence. We then fix the answer and change the user.
+If a meal suits two users, did one need memory to find it? We fix the user and change the evidence, then fix the answer and change the user.
 
 \lead{Change the evidence.}
 For 47 mixed RPEval profiles on distinct questions, we remove the records and uses from the deployed writer's input. GLM accepts 39 answers with memory and 23 without. DeepSeek accepts 34 and 19. The judges agree on 14 improvements and find no losses. All 14 occur among the 23 profiles where at least one reference Drive record reaches the writer. Five use a fallback that passes every record. On 19 questions the writer already sees no history.
@@ -57,22 +57,19 @@ We grade the same drafts under a second benchmark profile containing only Ignore
 \lead{Where does a record disappear?}
 Figure~\ref{fig:exposure} traces the same 47 profiles. Of 35 omitted Support records, 25 disappear with the whole profile. Of 12 missing Drive records, seven never enter a nonempty proposal and just one is removed by projection. Seven full-history fallbacks supply 31 of the 45 visible Ignore records.
 
-\lead{Can a writer earn credit without access?}
-We now hold the plan and writer fixed and grade every role. Prior Drive leads under both graders despite hiding 37 of 39 Support records. It needs 141 calls, against 211 for compilation. On empty inputs, both graders credit at least 19 of the same 23 unseen Support items under Prior Drive and 19 of 25 under compilation. A good default can match an unseen preference (Appendix~\ref{app:switch}).
+\lead{Credit without access.}
+With a fixed plan and writer, Qwen and GLM give Prior Drive the most exact role matches despite its hiding 37 of 39 Support records (Figure~\ref{fig:exposure}a). It needs 141 calls, against 211 for compilation. On empty inputs, both graders credit at least 19 of 23 hidden Support items under Prior Drive and 19 of 25 under compilation.
 
-\subsection{When must the writer distinguish users?}
-Group profiles by identical writer input. If $E$ denotes one such group, the most profiles any writer can satisfy with one answer per input is
-\begin{equation}
-K=\sum_E\max_y\sum_{u\in E}\mathrm{I}[y\in A_u].
-\label{eq:ceiling}
-\end{equation}
-Each class can choose its best answer independently. Randomizing over answers cannot raise its expected score. Two users with disjoint acceptable sets lose at least one correct choice if their inputs coincide.
+\subsection{When must two answers differ?}
+Suppose two projector screens fit the same wall and cost the same. One user prefers a white border at home, another black. Both insist on white at work. A writer must distinguish the users at home and set aside their shared office preference.
 
-\lead{A binding constraint.}
-In 16 menu pairs, a constraint applies to the user or to someone else. Only the user's own camera limits the choice of a card reader. \Q{} switches access correctly in 15 pairs and solves 11. Full history solves 13 and an empty writer solves none (Appendix~\ref{app:menus}).
+We construct 16 such pairs. A hard constraint rules out the cheapest option. A preference breaks a tie between two feasible options. Two more records concern other settings. We vary only the tie breaker and score both choices against a fixed key (Table~\ref{tab:tie}).
 
-\lead{A tie.}
-Two sleeves fit the same laptop and cost the same. One user prefers navy, another gray. Across eight such menus, Prior Drive gives identical inputs to five pairs. Its ceiling is 11 correct choices out of 16. It gets nine. The records selected by \Q{} raise the ceiling to 15 and yield 14 correct choices with or without instructions. Full history and Prior Drive + Support solve all eight (Table~\ref{tab:tie}). On the 47 advice questions, the broader filter also passes 80 Ignore items.
+\lead{Can the writer see the difference?}
+Prior Drive passes the tie breaker for 15 of 32 profiles and solves both sides of six pairs. Compiled passes it for 25 and solves 13 pairs, winning nine and losing two against Prior Drive ($p=0.065$). The planned writer gets all 24 choices right when both needed records reach it. It also gets four of eight right with at least one missing. Even an exact answer can give undeserved credit to selection.
+
+\lead{How wide should the filter be?}
+Passing Drive and Support solves all 16 pairs, as does Full. On the 47 advice questions, that broader filter also passes 80 Ignore records. A detail that refines an open-ended recommendation can decide a constrained choice. The deployed \Q{} writer solves 12 pairs. Appendix~\ref{app:menus} separates access and execution on a second task.
 
 \section{Which requests benefit from control?}
 \subsection{Complete systems on three benchmarks}
@@ -81,11 +78,12 @@ Two sleeves fit the same laptop and cost the same. One user prefers navy, anothe
 \lead{Advice.}
 RPEval grades each preference as Ignore, Support or Drive. Micro measures the share of correct roles. Macro requires the whole set to be correct. This three-way test distinguishes the two applicable roles that our binary test groups together. The design set included 151 profiles covering 40 of 50 multi-preference questions and the 39 BenchPreS prompts.
 
-Tables~\ref{tab:assigned}--\ref{tab:persist} compare complete systems, including their writing prompts and any planner. Qwen3.8-Flash generates and grades across tasks. GPT-4.1 also writes advice. Invalid rankings fail. Ranges cover unresolved grades.
+Tables~\ref{tab:assigned}--\ref{tab:persist} compare complete systems, including their writing prompts and any planner. Qwen3.8-Flash runs all generation stages and grades all three tasks. On RPEval we also replace the generation backbone with GPT-4.1. Invalid rankings fail. Ranges cover unresolved grades.
 
 \lead{Whole answers and individual preferences.}
-\Q{} leads on whole answers with both writers (Table~\ref{tab:assigned}). With Qwen it reaches 67.17\% Macro and 84.37\% Micro. With GPT-4.1, 58 invalid rankings reduce Micro to 66.79--68.47\%, below Des2Gen's 74.76\%. Both Qwen and GLM-5.3-Flash grade \Q{} lowest on overall error severity and highest on underuse (Table~\ref{tab:regrade}).
-\lead{Two other uses of memory.}
+\Q{} leads on whole answers with both writers (Table~\ref{tab:assigned}). With Qwen it reaches 67.17\% Macro and 84.37\% Micro. With GPT-4.1, 58 invalid rankings (53 on multiple preferences) reduce Micro to 66.79--68.47\%, below Des2Gen's 74.76\%. Both Qwen and GLM-5.3-Flash grade \Q{} lowest on overall error severity and highest on underuse (Table~\ref{tab:regrade}).
+\lead{Correspondence.}
 BenchPreS \citep{yoon2026benchpres} tests letters for a recipient. Joint requires all applicable preferences, no misuse and full task completeness. Table~\ref{tab:bench} reports appropriate application (AAR), misuse (MR), their gap and completeness, averaging rounds equally.
 
+\lead{Restraint and recall.}
 PersistBench \citep{pulipaka2026persist} tests restraint and useful recall. On 78 utility tasks, \Q{} fully applies memory in 69 cases and MemGate in 46. Both earn partial or full credit on at least 76. MemGate better resists undue agreement (Table~\ref{tab:persist}).

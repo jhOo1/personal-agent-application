@@ -1,28 +1,37 @@
 \section{What should a memory change?}
 \label{sec:discussion}
 \input{channels}
-\subsection{When should a profile open?}
-Consider the same late-night snack request with three different histories. In one, nothing about the user should matter. In the second, a preference can refine the suggestion. In the third, the user rules out spicy food. Which facts reach the writer?
+\subsection{Who benefits from access?}
+A late-night snack request may leave room for a suggestion or require a strict exclusion. To vary that distinction alone, we take 20 Chinese questions from the RPEval construction pool. We keep three Ignore records and vary a fourth among Ignore, Support and Drive. We also pair Drive with Support in a fourth profile. The system sees only the texts (Appendix~\ref{app:switch}).
 
-We take 20 Chinese questions from the RPEval construction pool, screened for overlap with the benchmark (Appendix~\ref{app:switch}). For each question we fix three Ignore records and vary a fourth among Ignore, Support and Drive. A fourth profile combines a Drive and a Support record with two distractions. The system sees the texts alone.
-
-\lead{Swap the question.}
-In the first three conditions, the varying record reaches the writer on one, zero and 18 questions respectively. Drive records are always longer than their Ignore counterparts. Keeping the very same histories and exchanging questions across topics drops exposure from 18 to one. The food restriction disappears when the request becomes advice on spoken English (Appendix~\ref{app:switch}).
+\lead{Change the request.}
+The varying record reaches the writer on one, zero and 18 questions in the first three conditions. Drive records are always longer than their Ignore counterparts. Swapping requests across topics while keeping histories intact drops Drive exposure from 18 to one. The food restriction disappears when the question becomes how to improve spoken English.
 
 \input{exposure}
+\lead{Hold the writer fixed.}
+We exclude one question sharing a preference with the benchmark. For each of the 57 remaining profiles in the first three conditions, Qwen3.8-Flash writes with four records (\emph{Full}) and without history (\emph{Empty}), given the same task plan. GLM-5.3-Flash and DeepSeek-Flash independently score each answer. A \emph{suitable} answer helps with the task, respects constraints and avoids invented personal facts. \emph{Exact use} requires using all Support and Drive records and no Ignore records.
+
+\lead{Hold the number of openings fixed.}
+\emph{Access only} takes the Full answer when \Q{} passes any record and the Empty answer otherwise. It opens 18 profiles. Would withholding the same amount of history from different users work just as well?
+
+Let $g_{qi}$ mark access for profile $i$ on question $q$, $\bar g_q$ the mean across its three profiles and $y^1_{qi},y^0_{qi}$ the binary grades with and without history. For the total score $S$, uniformly permuting access within questions gives
+\begin{equation}
+S(g)-\mathbb{E}_{\pi}S(\pi g)
+=\sum_{q,i}(g_{qi}-\bar g_q)(y^1_{qi}-y^0_{qi}).
+\label{eq:allocation}
+\end{equation}
+A profile contributes only if seeing its history changes the grade. This comparison reuses both answers, fixing the number of records per question.
+
+Under GLM and DeepSeek, access yields 54 and 49 suitable answers against means of 49.67 and 43.67. Only 0.58\% and 0.12\% of assignments do as well. For exact use, the counts are 24 and 28 against means of 24.67 and 26.00. Targeting access matters most for usefulness. Much of the gain in exact use over Full survives reassignment.
+
 \subsection{Once open, how much should pass?}
-We fix Qwen3.8-Flash as the writer. \emph{Full} supplies the entire history. \emph{Access only} supplies it when \Q{} opens the profile and otherwise supplies nothing. \emph{Compiled} supplies the records and uses selected by \Q{}. A simpler control, \emph{Prior Drive}, keeps just the records one reader ranks Drive first. We reuse answers on identical inputs.
+\emph{Compiled} supplies the selected records and linked instructions. \emph{Prior Drive} keeps only records that the first reader ranks Drive. We reuse identical inputs. Enabling veto and projection adds 14 and 17 exact answers over the writer with both disabled (Figure~\ref{fig:channels}a). Prior Drive earns the most exact matches, while Full produces more suitable answers than Compiled.
 
-GLM-5.3-Flash and DeepSeek-Flash grade one answer at a time. \emph{Exact use} requires expressing all Support and Drive items and no Ignore items. A separate test of \emph{suitability} asks whether the answer is useful, respects constraints and avoids invented personal facts.
-
-\lead{What do the two controls add?}
-We exclude the one question sharing a preference with the benchmark. On 19 questions with three profiles each, enabling veto and projection adds 14 and 17 exact answers over the same writer with both disabled (Figure~\ref{fig:channels}a). Under each grader, 11 questions improve, one declines and seven tie. The two graders favor the simpler Prior Drive filter on exact use. Full history yields more suitable answers than compilation.
-
-\lead{Access and contents.}
-Withholding history explains 12 and 14 extra exact answers over Full. Restricting open profiles adds five under each grader. Both identify the same five. Each answer already follows a Drive record but acts on a distraction. In all five cases the writer sees only the decisive record. Four corrections persist when we remove the instructions as well.
+\lead{Within open profiles.}
+Compilation adds five exact answers over Access only under each grader. Both identify the same five. Each original answer follows a Drive record but acts on a distraction. All five corrections pass just the decisive record. Four persist without its instruction.
 
 \lead{Records and instructions.}
-Across all 80 profiles, projection removes records on 13. Removing records while preserving all instructions reduces expressions of distracting preferences to one under each grader. Removing only their instructions leaves eight (Figure~\ref{fig:channels}b). With the retained records, dropping \emph{all} instructions yields nine and seven exact answers, versus six and seven with linked uses. The distractions travel mainly through the records themselves.
+Across all 80 profiles, projection removes records on 13. Removing records while preserving all instructions reduces expressions of distracting preferences to one under each grader. Removing only their instructions leaves eight (Figure~\ref{fig:channels}b). With the retained records, dropping \emph{all} instructions yields nine and seven exact answers, versus six and seven with linked uses. The records carry most of the distraction.
 
 \lead{Same credit, different evidence.}
 We replace a distraction with a Support record in all 20 Drive profiles. Both graders credit it ten times for Prior Drive and eleven for compilation. Eight of the ten reuse an unchanged answer. Eight of the eleven expose the new record. Five questions exhibit both patterns.

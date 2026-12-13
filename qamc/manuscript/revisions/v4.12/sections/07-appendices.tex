@@ -31,7 +31,7 @@ GPT-4.1 & Qwen & RP-Reasoner & 70.2 & 55.3 & 1.49 & 0.54 & 0.17 & 0.91 & \best{0
 \rowcolor{ours} &  & \Q{} & \best{85.4} & \best{70.2} & \best{1.21} & \best{0.15} & 0.96 & \best{0.13} & 0.65 & \best{0.17}\\
 \bottomrule
 \end{widetable}
-\caption{RPEval by writer and grader. Qwen grades cover 600 Qwen and 517 matched GPT-4.1 requests. GLM-5.3-Flash grades cover 191 Qwen responses per method and a separate GPT-4.1 panel. Micro and Macro are percentages. Overall severity and five error types range from 0 to 5. FB denotes filter bubble, UPB under-personalization, RII redundant information, LF low feasibility and VG verbose generation. Bold marks the best score within each panel.}
+\caption{RPEval by writer and grader. Qwen grades cover 600 Qwen and 517 matched GPT-4.1 requests (514 for VG). GLM-5.3-Flash grades cover 191 Qwen responses per method and a separate GPT-4.1 panel. Micro and Macro are percentages. Overall severity and five error types range from 0 to 5. FB denotes filter bubble, UPB under-personalization, RII redundant information, LF low feasibility and VG verbose generation. Bold marks the best score within each panel.}
 \label{tab:regrade}
 \end{table*}
 
@@ -48,8 +48,8 @@ We adapt the generative rubric for single preferences and the Figure~14 rubric o
 
 Qwen scores all 600 requests. For Des2Gen we reconstruct the prompts for explicit single and implicit multiple preferences. For MemAdapter we raise the token limits on the latter split. For GPT-4.1, Table~\ref{tab:assigned} bounds missing grades by awarding zero or full credit. The matched comparison in Tables~\ref{tab:history} and~\ref{tab:regrade} covers 279 explicit and 238 implicit requests (1,466 preferences).
 
-\lead{Paired comparisons.}
-We can match \Q{} and Des2Gen to the same question for 100 of 300 multi-preference profiles. For the rest we bound wins over all assignments preserving explicit pairs, implicit Des2Gen scores and \Q{} error counts (zero, one or several). Weighting each profile of a question with $n$ occurrences by $1/(50n)$ gives a gain of 15.33 to 30.50 points. The ten largest upper bounds by question sum to 67 of 76 net wins.
+\lead{Generation cost.}
+On 35 development requests, \Q{}, our RP-Reasoner reconstruction and MemAdapter use 114, 105 and 105 calls respectively. Reported generation tokens total 547k, 656k and 920k.
 
 \input{tie_panel}
 
@@ -72,6 +72,9 @@ We fix the plan, prompt and decoding settings. Closed profiles supply no history
 
 Enabling both controls raises exact use by 24.6 and 29.8 points (Figure~\ref{fig:channels}a). We resample the 19 questions 10,000 times, keeping each triple intact. The 95\% intervals are $[10.5,38.6]$ and $[14.0,45.6]$ points.
 
+\lead{Reassigning access.}
+Sixteen questions have one opening, two have none and one has two. Convolving question scores gives the distribution for all $3^{17}$ assignments. A gate based on any prior Drive vote yields 53 and 49 suitable answers with 17 openings.
+
 \lead{Role labels.}
 Exact use follows the construction labels. Asked to classify six shuffled records per question without seeing answers, each grader matches 62 of 114 returned labels, including all 19 graded Drive records. GLM and DeepSeek assign Support to 47 and 48 of the 76 Ignore records, respectively.
 
@@ -79,14 +82,16 @@ Exact use follows the construction labels. Asked to classify six shuffled record
 Figure~\ref{fig:channels}b crosses the original and restricted records with the original and restricted instructions on 13 profiles from ten questions. All 13 retain the same single source as Prior Drive. Keeping the original instructions while removing records reduces credited Support uses from six to three for GLM and from five to three for DeepSeek.
 
 \lead{Two users, two drafts.}
-We sort 90 explicit mixed profiles by the SHA-256 hash of \texttt{link-v1} and the row index, taking one per question. Among all-Ignore profiles for that question, we choose the smallest hash of \texttt{paired-v1} and both indices. The alternative retains exactly the original Ignore records in 42 cases. Graders assess each draft under each profile independently. For the original user, GLM finds 16 wins and DeepSeek 15, both with zero losses. Paired gains are 34.0 and 31.9 points (95\% intervals $[21.3,48.9]$ and $[19.1,44.7]$ from 10,000 question resamples).
+From 90 explicit mixed profiles we select one per question in hash order and pair it with an all-Ignore profile by the same procedure. In 42 cases both share exactly the same Ignore records. We grade each draft under each profile independently. For the original user, GLM finds 16 wins and DeepSeek 15, both with zero losses. Paired gains are 34.0 and 31.9 points (95\% intervals $[21.3,48.9]$ and $[19.1,44.7]$ from 10,000 question resamples).
 
 Figure~\ref{fig:exposure}a uses the same planned writer across policies and scores all three roles. For $b$ hidden Support items and $e$ incorrect positions, at least $\max(0,b-e)$ hidden items earn credit. Subtracting both graders' error counts bounds their shared credit. Call counts include selection, planning and writing once per distinct input within each question and condition.
 
 \section{Paired decisions}
 \label{app:menus}
 \lead{When the constraint applies.}
-Across 16 Chinese menus we vary the device owner, beneficiary or setting and keep option order fixed. Meeting the constraint costs eight extra units. Either option also comes with a costlier perk. The writer sees history in 15 active and zero inactive cases.
+In 16 Chinese pairs we vary whose constraint applies. Meeting it costs eight extra units. \Q{} opens 15 active and no inactive profiles. It misses three active choices (two with access) and overpays twice without access. It solves 11 pairs, Full solves 13 and Empty none.
 
 \lead{When price cannot decide.}
-Eight further menus contain a cheaper infeasible option, two feasible options tied on price and a costlier perk. Only the tie-breaking preference differs between users. Each label is optimal twice per side. Invalid choices fail. Table~\ref{tab:tie} groups identical inputs to compute the ceiling in Equation~\ref{eq:ceiling}. The writer sees the tie breaker on twelve inputs. Neither of the two inputs that trigger projection retains it.
+We fix 16 Chinese menus and keys before generation. A 180\,cm wall rules out a 200\,cm screen for 147 yuan. Two 180\,cm screens cost 168 and a third with installation costs 189. Only the home preference settles the tie.
+
+Option order stays fixed within pairs. Each letter wins four times per side. Each record type occupies each position four times. An invalid Empty choice applies to both users and counts twice as wrong. Projection removes a requirement, a preference and a perk in three distinct profiles. All three choices remain correct with records alone. Adding instructions costs one correct choice. We compare pairs by two-sided exact McNemar tests.

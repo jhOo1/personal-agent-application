@@ -76,22 +76,12 @@ X=\{i\in D_I\triangle D_M:L(i)\}.
 These are predicted roles. A record labeled Support by an evaluator can still receive a Drive vote. Among disagreements, $L$ recognizes explicit exclusions with fixed phrases (Appendix~\ref{app:implementation}). With two valid rankings and $0<|J|<|B|$, the compiler retains $S=J\cup X$. In all other cases it preserves the admitted packet. In the example, agreement retains the vegetarian preference and the exclusion rule restores the allergy.
 
 \lead{Projecting the packet.}
-We apply the same restriction to the ordered records and to each list of instructions, preserving the original text and order.
+Restricting both lists by source ID preserves their order, wording and links to the task.
 \begin{equation}
-\boxed{\Pi_S(B,U)=(\restrict{B}{S},(\restrict{U^c}{S})_{c\in\mathcal C}).}
+\Pi_S(B,U)=(\restrict{B}{S},(\restrict{U^c}{S})_{c\in\mathcal C}).
 \label{eq:projection}
 \end{equation}
-Thus withdrawing the quiet-caf\'e preference $m_3$ also removes the instruction $u_3$ to favor that venue.
-
-\begin{samepage}
-\textbf{Which instructions must go?} Every instruction must point to a visible source.
-\begin{equation}
-\bigcup_{c\in\mathcal C}\operatorname{ids}(\restrict{U^c}{S})
-\subseteq\operatorname{ids}(\restrict{B}{S}).
-\label{eq:invariant}
-\end{equation}
-\end{samepage}
-Among deletion-only edits retaining $S$, projection preserves every compatible instruction. A second restriction $T$ gives $\Pi_{S\cap T}$. Deleting a record alone can leave its instruction intact. Section~\ref{sec:discussion} separates the effects of removing records and instructions.
+Withdrawing the quiet-caf\'e record $m_3$ also withdraws the instruction $u_3$ to favor that venue. The link gives us a direct test of how a distraction reaches the answer. We can restore the instruction alone, the record alone or both, without regenerating the plan (Section~\ref{sec:discussion}).
 
 \subsection{Writing for a recipient}
 \label{sec:aer}

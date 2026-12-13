@@ -3,17 +3,19 @@
 \definecolor{ccink}{RGB}{24,71,106}
 \definecolor{ccuse}{RGB}{0,115,104}
 \definecolor{ccbase}{RGB}{214,225,232}
-\newcommand{\pairscore}[2]{\textcolor{ccink}{#1}\,/\,\textcolor{ccuse}{#2}}
+\newcommand{\pairscore}[2]{\textcolor{ccink}{#1} & \textcolor{ccuse}{#2}}
 \newcommand{\issue}[1]{\makebox[39pt][l]{\textcolor{ccink}{\rule{\dimexpr2pt*#1\relax}{5pt}}\textcolor{ccbase}{\rule{\dimexpr22pt-2pt*#1\relax}{5pt}}\hfill #1}}
 \renewcommand{\arraystretch}{1.06}
 \setlength{\tabcolsep}{1pt}
 \begin{minipage}[t]{.485\textwidth}
 \centering
 \textbf{(a) Which evidence reaches the writer?}\\[2pt]
-\textcolor{ccink}{Exact use} / \textcolor{ccuse}{Suitable}, out of 57\\[2pt]
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcc@{}}
+
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule
-Input & GLM & DeepSeek\\
+& \multicolumn{2}{c}{GLM} & \multicolumn{2}{c}{DeepSeek}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Input & \textcolor{ccink}{Exact} & \textcolor{ccuse}{Suitable} & \textcolor{ccink}{Exact} & \textcolor{ccuse}{Suitable}\\
 \midrule
 Empty & \pairscore{30}{46} & \pairscore{31}{40}\\
 Full & \pairscore{12}{56} & \pairscore{14}{52}\\
@@ -41,6 +43,6 @@ Kept & None & \issue{0} & \issue{1}\\
 \bottomrule
 \end{tabular*}
 \end{minipage}
-\caption{With the plan and writer fixed, (a) compares three profiles each for 19 questions without repeated benchmark preferences. Both off bypasses veto and projection. (b) On all 13 triggered profiles from the broader 80-profile study, bars count expressions of the 16 removed Ignore records. Kept restricts a field to surviving sources.}
+\caption{With the plan and writer fixed, (a) counts exact preference use and suitable answers out of 57 (19 questions, three profiles each). Both off bypasses veto and projection. (b) On all 13 triggered profiles from the broader 80-profile study, bars count expressions of the 16 removed Ignore records. Kept restricts a field to surviving sources.}
 \label{fig:channels}
 \end{figure*}
