@@ -114,6 +114,16 @@ def analyze(path):
               "violations",sum(x in (0,1) for x in a),"perk",sum(x in (1,3) for x in a+b),
               "invalid",(a+b).count(None),"pairs",dict(Counter(zip(a,b))))
     print("routes",Counter(r["qamc"]["stages"][0] for r in records))
+    for arm in ("qamc","double"):
+        opened=lambda r:r[arm]["action"] in ("NATIVE_OPEN","SPECIALIST_COMPACT")
+        hits, both=0,0
+        for item in range(16):
+            rs=[r for r in records if r["item"]==item]
+            assert [r["active"] for r in rs]==[True,False]
+            checks=[opened(r)==r["active"] for r in rs]
+            hits+=sum(checks)
+            both+=all(checks)
+        print(arm,"access agrees",hits,"paired",both,"cold calls",sum(len(r[arm]["stages"]) for r in records))
 
 
 if __name__=="__main__":
