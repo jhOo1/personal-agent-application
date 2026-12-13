@@ -47,13 +47,13 @@ def cells(result):
 def table(result):
     return r"""\par\smallskip\noindent\begin{minipage}{\linewidth}
 \centering\small\setlength{\tabcolsep}{1pt}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\begin{widetable}{lrrrr}{10}
 \toprule
 Input & Keep$\uparrow$ & Other$\downarrow$ & Set$\uparrow$ & Action$\uparrow$\\
 \midrule
 """+"\n".join(cells(result))+r"""
 \bottomrule
-\end{tabular*}
+\end{widetable}
 \captionof{table}{Standing instructions on 200 NLSI dialogues. Keep and Other give the percentages of applicable and irrelevant instructions shown to the writer. Set and Action count exact matches to the applicable set and the requested calls.}
 \label{tab:standing}
 \end{minipage}\par\smallskip
