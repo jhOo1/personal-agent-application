@@ -26,3 +26,9 @@ The method, model policies and first two illustrations retain the v4.1 design. T
 Install NumPy and SciPy. Extract the archive and run `python -B check_tables.py` followed by `tectonic main.tex`. The package includes the [ACL review style](https://github.com/acl-org/acl-style-files). The PDF has anonymous metadata and line numbers.
 
 The checker verifies the 511 scalar entries in the point-estimate tables, the fixed-assignment intervals, paired counts, role counts and figures. The role substitutions and question exchanges use full.json, full_labels.json, query_swap.json and prior_full.json. Run contrast.py to regenerate Figure 3 from the per-profile flags. The checker also verifies the two worked examples and selectors that retain the same source. The compact `paired_grades.json` contains no prompts or answer text. The repository check additionally reconstructs all explicit, implicit, single-preference and multi-preference results from archived per-question outcomes. Optionally supply the pinned RPEval source ZIP with `python -B check_tables.py --release path/to/rp.zip`.
+
+
+The mixed-profile figure joins the original input traces to suitability judgments on the same 47 questions. Run python -B trace47.py for the breakdown by reference role and point of exclusion. packet47.json contains source indices and instruction links before projection. mixed47.json contains the retained indices and ratings from the separate four-arm planned writer. paired_grades.json contains the deployed comparison with evidence withheld. The supplied records suffice for offline verification.
+
+
+For Table 1, run python -B fresh_weights.py to combine the exact Des2Gen implicit rerun with the indexed subset and anonymous margins. The [width, question frequency] entries of weights150.json follow the same public row order as des2gen_split.json. The release check verifies them against the 300 questions. bounds.py retains the original-panel comparisons and component test.

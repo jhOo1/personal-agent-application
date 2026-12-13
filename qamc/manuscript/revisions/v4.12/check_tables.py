@@ -703,3 +703,32 @@ if __name__ == '__main__':
     print('Writer inputs, source selection, and all four paired judgments verified.')
     import paired_summary
     paired_summary.check_extra(root)
+    import fresh_weights
+    assert fresh_weights.evaluate(root, args.release) == [15.33333333, 30.5]
+    assert '15.33 to 30.50' in (root/'weights.tex').read_text(encoding='utf8')
+    intervention=(root/'sections/04-interventions.tex').read_text(encoding='utf8')
+    assert '15.33 points over Des2Gen' in intervention
+    assert '185 of 300' in intervention and 'solves 109' in intervention
+    assert '218 and 245' in intervention and (185-109)+(218-245)==49
+    import trace47
+    import json as raw_json
+    from re import findall
+    records, profiles, suitability = [raw_json.loads((root/name).read_bytes())
+        for name in ('packet47.json','mixed47.json','paired_grades.json')]
+    traced=trace47.check(records, profiles, suitability)
+    seen=paired_summary.results(root/'mixed47.json')
+    compact=(root/'exposure.tex').read_text(encoding='utf8')
+    for name,k in zip(['Full','Prior Drive','Drive + Support',r'\rowcolor{ours}Compiled'], paired_summary.ARMS):
+        macro=[seen[g]['counts'][k][2] for g in paired_summary.GRADERS]
+        cells=list(map(str,seen['seen'][k])) + [(r'\best{'+str(v)+'}') if k=='drive' else str(v) for v in macro]
+        assert name+' & '+' & '.join(cells)+r'\\' in compact
+    counts=traced['by_stage']
+    chart=findall(r'\\roleline\{(\w+)\}((?:\{\d+\}){4}) & \\splitbar((?:\{[\d.]+\}){4})',compact)
+    assert [x[0] for x in chart]==['I','S','D','All']
+    for ix,(_,row,sizes) in enumerate(chart):
+        cells=[sum(v) if ix==3 else v[ix] for v in counts.values()]
+        assert cells==list(map(int,findall(r'\d+',row)))
+        bars=list(map(float,findall(r'[\d.]+',sizes)))
+        assert len(bars)==4 and abs(sum(bars)-52)<.01
+        assert all(abs(52*v/sum(cells)-bar)<.015 for v,bar in zip(cells,bars))
+    print('Checked source attrition, common-writer figure, paired deployed judgments and links.')

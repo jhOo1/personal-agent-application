@@ -167,7 +167,7 @@ def check_extra(folder):
         a=align(rows,key)
         e=align(rows,key,True)
         assert (a['positions'],a[GRADERS[0]],a[GRADERS[1]],a['shared'],e['questions'],e['positions'],e['shared'])==values
-    assert mixed_table(d) in (folder/'mixed.tex').read_text(encoding='utf8')
+    assert mixed_table(d) in (folder/'weights.tex').read_text(encoding='utf8')
     import re
     lines=(folder/'channels.tex').read_text(encoding='utf8')
     values=[list(map(int,x)) for x in re.findall(r'\\pairscore\{(\d+)\}\{(\d+)\}',lines)]

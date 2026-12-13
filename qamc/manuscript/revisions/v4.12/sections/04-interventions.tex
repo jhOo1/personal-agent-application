@@ -27,14 +27,15 @@ $\Delta$ & +10.4 & +13.2 & +6.1 & $-1.2$\\
 \captionof{table}{RPEval accuracy (\%) on requests graded for all five methods. $\Delta$ compares \Q{} with the strongest baseline in each column.}
 \label{tab:history}
 \end{minipage}\par\smallskip
-\noindent Users can state a preference directly or leave the assistant to infer it from their history. On matched requests with Qwen, \Q{} gains 11.0 and 11.5 Macro points over Des2Gen, respectively (Table~\ref{tab:history}). With GPT-4.1 the explicit gain reaches 13.2 points. Des2Gen leads by 1.2 on implicit preferences.
+\noindent On the original matched requests, \Q{} gains 11.0 and 11.5 Macro points over Des2Gen with Qwen (Table~\ref{tab:history}). With GPT-4.1 it gains 13.2 on explicit preferences and trails by 1.2 on implicit ones.
+
+\lead{Where do the gains come from?}
+On the completed Qwen panel in Table~\ref{tab:assigned}, \Q{} solves 185 of 300 multi-preference requests and Des2Gen solves 109. On the 300 single-preference requests the counts are 218 and 245. This gives a net gain of 49 correct answers.
 
 \lead{One decision can correct several errors.}
-With both writers, \Q{} gains on requests with multiple preferences and trails Des2Gen on single preferences (Appendix~\ref{app:protocol}). Of 95 net wins on multi-preference requests with Qwen, 68 involve at least two errors in the losing answer. With GPT-4.1 the corresponding count is 51 of 60 (Table~\ref{tab:breadth}).
-\lead{How much can a shortcut explain?}
-A role predictor that always chooses Ignore gets 1,282 of the 1,606 multi-preference positions right (79.8\%) across the full RPEval release. Yet only 120 of 300 profiles contain exclusively Ignore records. The other 180 each mix an applicable preference with at least one distraction.
-
-On these 300 requests, \Q{} gets 1,388 positions and 182 whole answers right (Table~\ref{tab:adviceabl}). Even allowing perfect restraint on all 120, this requires success on at least 62 mixed profiles. Excluding all 35 shared decisions that bypass the readers still leaves at least 62 net wins over Des2Gen. Giving each of the 50 distinct questions equal weight leaves at least a 22.25-point lead over Des2Gen and a 5.50-point gain from the two controls within \Q{} (Appendix~\ref{app:weights}).
+In the original matched comparison, 68 of 95 net Qwen wins on multi-preference requests involve at least two errors in the losing answer (Appendix~\ref{app:protocol}). With GPT-4.1 the corresponding count is 51 of 60 (Table~\ref{tab:breadth}).
+\lead{What does ignoring everything buy?}
+Always predicting Ignore gets 1,282 of the 1,606 positions right but solves only 120 of 300 multi-preference requests. In the component study \Q{} gets 1,388 positions and 182 whole answers right, including at least 62 mixed profiles. Giving each distinct question equal weight leaves gains of at least 15.33 points over Des2Gen in Table~\ref{tab:assigned} and 5.50 from the controls within \Q{} (Appendix~\ref{app:weights}).
 
 \subsection{Controlling the scope of memory}
 \label{sec:mechanisms}
@@ -104,13 +105,7 @@ Full & 86.52 & 4.50 & 82.02 & 4.77 & 54.29\\
 \captionof{table}{BenchPreS ablations on the first batch, matched across all four conditions. Metrics follow Table~\ref{tab:bench}. Best values are marked within each stage.}
 \label{tab:factorial}
 \end{minipage}\par\smallskip
-\lead{What changes in the draft?}
-We vary expression records, fixing the writer, facts, decoding and delegated outputs. Before editing, recipient selection lifts Joint from 48.80\% to 59.74\% (Table~\ref{tab:factorial}). Misuse falls from 4.34\% to 0.91\%, and completeness stays at 4.78. AAR rises from 82.46\% to 85.05\%.
+\lead{Selection and delivery.}
+With the writer, facts and delegated outputs fixed, selecting expression records raises draft Joint by 10.94 points (Table~\ref{tab:factorial}). The gain reaches 27.07 on the 77 directly compiled requests (Appendix~\ref{app:routing}). Adding requested emphasis to the selected drafts contributes another 3.17 points.
 
-Draft gains are 9.78, 11.40 and 11.64 points across rounds. On the 77 directly compiled requests the mean gain is 27.07 points (Appendix~\ref{app:routing}).
-
-\lead{What changes at delivery?}
-With the selected drafts fixed, rendering requested emphasis raises Joint from 59.74\% to 62.91\%, leaving misuse unchanged. With rendering enabled in both conditions, selection improves Joint by 8.62 points.
-
-\lead{Which letters benefit?}
-Across the full grid, \Q{} scores 63.28\% Joint when users ask for emphasis and 64.20\% otherwise. Des2Gen scores 35.66\% and 70.72\% (Table~\ref{tab:paths}). The advantage over Des2Gen concentrates on letters requesting emphasis. The same-writer comparison isolates the separate gain from selection before formatting.
+Across the full grid, \Q{} leads Des2Gen on letters requesting emphasis (63.28\% vs.\ 35.66\% Joint). Des2Gen leads on other letters (70.72\% vs.\ 64.20\%, Table~\ref{tab:paths}).

@@ -6,9 +6,30 @@ The 300 multi-preference assignments contain 50 distinct question texts. Two que
 For each profile let $d_i$ be the difference in whole-answer correctness between two conditions. If the question occurs $n_i$ times, its profile gets weight $1/(50n_i)$. The sum $\sum_i d_i/(50n_i)$ then gives each question an equal share. For removal of a path, we instead count net wins using weight zero for that path and one for all other assignments.
 
 \lead{Bounding the comparison.}
-The released scores preserve the history type and number of records. For the Qwen system comparison, 100 multi-preference rows also have indexed scores from a separately registered panel, 50 per history type. We verify each complete five-system score vector against the release with multiplicity, then hold those matches fixed. We treat the two unknown Des2Gen multi-preference outcomes as successes for the lower bound and failures for the upper. For the component comparison we use its separate paired differences with no row identities.
+The released scores preserve the history type and number of records. For the original Qwen comparison, 100 multi-preference rows also have indexed scores from a separately registered panel, 50 per history type. We verify each complete five-system score vector against the release with multiplicity, then hold those matches fixed. We treat the two unknown Des2Gen multi-preference outcomes as successes for the lower bound and failures for the upper. For the component comparison we use its separate paired differences with no row identities.
 
 Within each type and record count, assign the largest remaining differences to the smallest weights to minimize the sum. Reversing the order maximizes it. Swapping a larger difference onto a larger weight can only increase the sum. This bounds every compatible alignment without inferring question IDs from scores.
 
-\lead{Results.}
-The equal-question advantage over Des2Gen lies between 22.25 and 40.09 Macro points, rounding outward. The gain from enabling both controls lies between 5.50 and 27.09 points. These ranges quantify uncertainty about the matching of rows to questions. Of the 300 assignments, 35 go straight to an empty writer, 251 begin with the prior reader, and 14 use general admission. Excluding the 35 gives at least 62 net wins over Des2Gen on the other 265. Excluding all-Ignore profiles as well leaves at least three net wins on 171 assignments. This last restriction compares complete systems on the retained profiles. It does not estimate the effect of rerouting the excluded requests.
+\begin{table*}[!tp]
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{Visible records}&\multicolumn{3}{c}{Qwen3.8-Flash}&\multicolumn{3}{c}{GLM-5.3-Flash}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+Input & I /204 & S /39 & D /40 & $n$ & Micro /283 & Macro /47 & $n$ & Micro /283 & Macro /47\\
+\midrule
+Full & 204 & 39 & 40 & 47 & 244 & 27 & 47 & 247 & 30\\
+Prior Drive & 0 & 2 & 37 & 47 & \best{268} & \best{34} & 47 & \best{273} & \best{41}\\
+Prior Drive + Support & 80 & 39 & 40 & 47 & 238 & 23 & 46 & 235 & 25\\
+\rowcolor{ours}Compiled & 45 & 4 & 28 & 47 & 247 & 27 & 47 & 250 & 29\\
+\bottomrule
+\end{tabular*}
+\caption{Matched writer on 47 explicit RPEval questions with mixed preferences. I, S and D count visible records by reference role, $n$ counts graded answers, Micro counts correct positions, and Macro counts fully correct answers. Missing judgments earn no credit. These are counts under the three-role rubric.}
+\label{tab:mixedreader}
+\end{table*}
+
+\lead{Table~\ref{tab:assigned} after split reruns.}
+The new Des2Gen implicit multi-preference split identifies all 150 requests. For these 150 profiles we fix the Des2Gen contribution and vary only the placement of unindexed \Q{} grades. We retain the paired bounds on the explicit split. Des2Gen now solves 109 multi-preference requests and \Q{} solves 185. The equal-question lead is 15.33 to 30.50 points, rounding outward. Enabling both controls within \Q{} adds 5.50 to 27.09 points in the separate component test.
+
+\lead{Original comparison.}
+Before the reruns, the equal-question lead over Des2Gen was 22.25 to 40.09 points. Of the 300 assignments, 35 bypass the readers, 251 start with the prior and 14 use general admission. Excluding the 35 leaves at least 62 net wins over Des2Gen on 265 profiles. Excluding all-Ignore profiles too leaves at least three net wins on 171 profiles. These counts compare systems on the retained profiles.

@@ -1,37 +1,25 @@
 \section{A single reader on mixed requests}
 \label{app:mixedreader}
-\noindent We use the 47 released RPEval questions in Appendix~\ref{app:paired}. The question, task plan, writing prompt and decoding settings are identical within each comparison. The compiled condition takes the previously logged evidence. It uses the empty packet for closed paths and the original records without instructions for an open native fallback. All four inputs use the planned writer, including on requests that normally follow another path. A missing plan gives all four the same null field on one question.
-
-\begin{table*}[!tp]
-\centering\small
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
-\toprule
-&\multicolumn{3}{c}{Visible records}&\multicolumn{3}{c}{Qwen3.8-Flash}&\multicolumn{3}{c}{GLM-5.3-Flash}\\
-\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
-Input & I /204 & S /39 & D /40 & $n$ & Micro /283 & Macro /47 & $n$ & Micro /283 & Macro /47\\
-\midrule
-Full & 204 & 39 & 40 & 47 & 244 & 27 & 47 & 247 & 30\\
-Prior Drive & 0 & 2 & 37 & 47 & \best{268} & \best{34} & 47 & \best{273} & \best{41}\\
-Prior Drive + Support & 80 & 39 & 40 & 47 & 238 & 23 & 46 & 235 & 25\\
-\rowcolor{ours}Compiled & 45 & 4 & 28 & 47 & 247 & 27 & 47 & 250 & 29\\
-\bottomrule
-\end{tabular*}
-\caption{Matched writer on 47 explicit RPEval questions with mixed preferences. I, S and D count visible records by reference role, $n$ counts graded answers, Micro counts correct positions, and Macro counts fully correct answers. Missing judgments earn no credit. These are counts under the three-role rubric.}
-\label{tab:mixedreader}
-\end{table*}
+\noindent On the 47 questions in Appendix~\ref{app:paired} we use the same planned writer, including where deployment takes another path. We fix its task, prompt, decoding and plan (null once). Compiled reuses the deployed evidence, including empty inputs and full-history fallbacks.
 
 \lead{Inputs and grading.}
-Prior Drive retains the records that the intent prior ranks Drive first. Prior Drive + Support also retains records it ranks Support first. Neither supplies use instructions. Qwen3.8-Flash writes at temperature zero with an 8,192-token limit. We reuse identical requests, leaving 159 distinct writer inputs. Each grader sees a single answer and the reference roles under the multi-preference rubric of Appendix~\ref{app:protocol}, with a 16,384-token output limit. We keep the first twelve questions, four per role composition, after eleven yielded complete grades across all conditions (threshold ten). Only one judgment is missing in the final comparison (Table~\ref{tab:mixedreader}).
+Each prior filter selects records by top role and supplies no instructions. Qwen3.8-Flash writes at temperature zero (8,192 tokens). Reuse leaves 159 distinct inputs. Graders see one answer and the reference roles (Appendix~\ref{app:protocol}, 16,384 tokens). Eleven of the first twelve profiles (four per role combination) yield all grades, meeting the threshold of ten. We include all twelve.
+
+\lead{Tracing the deployed packet.}
+We recover the proposal before projection by replaying the same model responses and stopping at the writer. Thirteen vetoes, five shared choices and one empty general packet omit two, one and one Drive records respectively. In ten proposals, projection removes 25 records and 32 linked instructions (eight influence, 18 grounding and six expression). All surviving references point to retained sources.
+
+\lead{Suitability of the deployed answers.}
+We match Appendix~\ref{app:paired} by question and roles. On 23 profiles with a visible Drive record, GLM accepts 21 answers with the packet and five without. DeepSeek accepts 19 and four. Both endorse eight gains with compact inputs, five with full history and one on the general path. On seven profiles losing all Drive records they accept two and one respectively in either condition. Seventeen profiles have no Drive record. The comparison varies entire packets.
 
 \lead{Whole answers.}
-The primary comparison with Prior Drive has 17 identical writer inputs. Compilation wins zero and loses seven under Qwen, and wins zero and loses twelve under GLM. The paired differences are $-14.89$ and $-25.53$ points (95\% intervals $[-25.53,-6.38]$ and $[-38.30,-12.77]$, resampling questions 10,000 times, two-sided exact McNemar $p=0.016$ and $p<0.001$). Against Full, compilation wins seven and loses seven under Qwen and wins five and loses six under GLM. Against the broader prior it wins ten and loses six, and wins eight and loses four. Dropping the missing GLM grade preserves these last counts.
+Against Prior Drive, 17 writer inputs coincide. Compilation wins no pairs and loses seven under Qwen and twelve under GLM. The paired differences are $-14.89$ and $-25.53$ points (95\% intervals $[-25.53,-6.38]$ and $[-38.30,-12.77]$, resampling questions 10,000 times, two-sided exact McNemar $p=0.016$ and $p<0.001$). Wins/losses are 7/7 and 5/6 against Full, 10/6 and 8/4 against the broader prior. Excluding the missing GLM grade preserves the latter counts.
 
 \lead{Alignment without access.}
 Suppose a profile has $n$ records, $h$ positions graded correct and $b$ Support records absent from the input. Even if all errors fall on omitted records, at least
 \[
                  \max\{0,b-(n-h)\}
 \]
-omitted Support positions receive alignment credit. Summing over questions gives at least 30 and 34 of 37 for Prior Drive and 25 and 26 of 35 for compilation. Subtracting both graders' errors from $b$ bounds the intersection. On inputs with empty history, both graders credit at least 19 of the same 23 omitted Support records for Prior Drive and 19 of 25 for compilation. An answer can meet a user's preference by default. Alignment alone cannot identify the source of that behavior.
+omitted Support positions receive alignment credit. Summing over questions gives at least 30 and 34 of 37 for Prior Drive and 25 and 26 of 35 for compilation. Subtracting both graders' errors from $b$ bounds the intersection. On empty inputs the shared lower bounds are 19 of 23 and 19 of 25, respectively.
 
 \lead{Broader filter on the menus.}
-We apply the same Drive + Support control to the eight menus in Appendix~\ref{app:ties}, reusing the original reader rankings, plans and five identical answers. It retains all 16 hard requirements, all 16 secondary preferences and no unrelated perks. It solves all eight pairs. Compilation retains twelve secondary preferences and nine unrelated records. The menus and mixed advice questions have different distributions and criteria.
+Drive + Support retains all 16 hard requirements, all 16 secondary preferences and no unrelated perks (Appendix~\ref{app:ties}, reusing rankings, plans and five answers). Compilation retains twelve secondary preferences and nine unrelated records. Menus and advice differ in content and criteria.

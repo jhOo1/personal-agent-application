@@ -46,16 +46,19 @@ MemAdapter & 95.8 & 60.0 & \best{96.2} & 84.0\\
 \end{minipage}
 \end{table*}
 \subsection{When can two users share an answer?}
-Let $A_u$ be the answers that suit user $u$ on the current request. If $A_u$ and $A_v$ overlap, an answer in the overlap can be a genuine discovery for one user. To test this we change the writer input first and the evaluation profile second.
+Let $A_u$ be the answers that suit user $u$ on the current request. When $A_u$ and $A_v$ overlap, one user's constraint may lead the writer to a meal that suits both. To test whether memory helps, we first fix the user and change the evidence. We then fix the answer and change the user.
 
-\lead{Change the input.}
-For 47 distinct RPEval questions with both applicable and irrelevant preferences, we compare the deployed \Q{} draft with the same writer's answer after withholding history and its uses. Nineteen inputs are already empty. GLM accepts 39 drafts with memory and 23 without. DeepSeek accepts 34 and 19. They agree on 14 improvements and find no losses. The separate plain writer with full history scores 47 and 40 (Tables~\ref{tab:shared} and~\ref{tab:controls}).
+\lead{Change the evidence.}
+For 47 mixed RPEval profiles on distinct questions, we remove the records and uses from the deployed writer's input. GLM accepts 39 answers with memory and 23 without. DeepSeek accepts 34 and 19. The judges agree on 14 improvements and find no losses. All 14 occur among the 23 profiles where at least one reference Drive record reaches the writer. Five use a fallback that passes every record. On 19 questions the writer already sees no history (Appendix~\ref{app:mixedreader}).
 
 \lead{Change the user.}
 We grade the same drafts under a second benchmark profile containing only Ignore records. On eight questions both graders find that memory changes a poor answer to a suitable one for the original user while \emph{both} drafts suit the other user. For instance, a user eats only Chinese food. Memory replaces a Western dinner with a Chinese one. Either suits the other user. On four further questions the first user could use either draft, yet only the draft without memory suits the second.
 
-\lead{Do higher scores imply better access?}
-On the same 47 questions we compare four input policies for one planned writer using the RPEval role rubric (Table~\ref{tab:mixedreader}). Prior Drive leads with 34 and 41 fully correct answers under Qwen and GLM, versus 27 and 29 for compilation. Yet it withholds 37 of 39 Support records. Even if every error falls on these records, at least 30 and 34 of them receive alignment credit. On empty inputs alone, at least 19 of 23 unseen Support items receive credit from both graders.
+\lead{Where does a record disappear?}
+Figure~\ref{fig:exposure} traces the same 47 profiles. Of 35 omitted Support records, 25 disappear with the whole profile. Of 12 missing Drive records, seven never enter a nonempty proposal and just one is removed by projection. Seven full-history fallbacks supply 31 of the 45 visible Ignore records.
+
+\lead{Can a writer earn credit without access?}
+We now hold the plan and writer fixed and grade every role. Prior Drive leads under both graders despite hiding 37 of 39 Support records. On empty inputs, both graders credit at least 19 of the same 23 unseen Support items under Prior Drive and 19 of 25 under compilation. A good default can match an unseen preference (Table~\ref{tab:mixedreader}).
 
 \subsection{When must the writer distinguish users?}
 If $A_u\cap A_v=\varnothing$, the writer needs enough information to distinguish $u$ from $v$. Let $w_u$ and $w_v$ be its complete inputs. With identical requests sharing one response, paired success obeys
@@ -69,7 +72,7 @@ This separates two ways to lose a choice. Selection can erase a necessary distin
 In 16 pairs of menus, changing who owns a device or constraint changes the cheapest feasible option. A card reader must fit the user's camera, for instance, while a friend's camera imposes no restriction. \Q{} switches access correctly in 15 pairs and solves 11. Full history solves 13 and an empty writer solves none (Table~\ref{tab:choices}).
 
 \lead{A tie.}
-Two laptop sleeves fit and cost the same. One user prefers navy, another gray. Across eight such menus we switch only the secondary preference. Prior Drive collapses five pairs to identical inputs. It can solve at most three pairs and solves one. Compilation preserves seven distinctions and solves six pairs. Removing the instructions still solves six. Deployment solves five pairs (Table~\ref{tab:tie}). Full history and Prior Drive + Support both solve eight. On the 47 advice questions this broader filter exposes 80 irrelevant records, compared with 45 for compilation and zero for Prior Drive. Its 23 and 25 fully correct answers place it last there.
+Two laptop sleeves fit and cost the same. One user prefers navy, another gray. Across eight such menus Prior Drive collapses five pairs to identical inputs, so it can solve at most three. It solves one. Compilation preserves seven distinctions and solves six pairs, with or without use instructions. Deployment solves five. Full history and Prior Drive + Support solve eight (Table~\ref{tab:tie}). The broader filter also passes 80 distractions on the advice questions and finishes last there.
 
 \section{Which requests benefit from control?}
 \subsection{Benchmark comparisons}

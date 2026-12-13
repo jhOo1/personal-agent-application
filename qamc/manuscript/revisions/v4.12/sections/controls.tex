@@ -9,6 +9,7 @@ We take 20 Chinese questions from the RPEval construction pool, screened for ove
 \lead{Swap the question.}
 In the first three conditions, the varying record reaches the writer on one, zero and 18 questions respectively. Drive records are always longer than their Ignore counterparts. Keeping the very same histories and exchanging questions across topics drops exposure from 18 to one. The food restriction disappears when the request becomes advice on spoken English (Appendix~\ref{app:exchange}).
 
+\input{exposure}
 \subsection{Once open, how much should pass?}
 We fix Qwen3.8-Flash as the writer. \emph{Full} supplies the entire history. \emph{Access only} supplies it when \Q{} opens the profile and otherwise supplies nothing. \emph{Compiled} supplies the records and uses selected by \Q{}. A simpler control, \emph{Prior Drive}, keeps just the records one reader ranks Drive first. We reuse answers on identical inputs.
 
@@ -21,7 +22,7 @@ On the 60 profiles with at most one applicable record, access alone adds 12 and 
 A planner that sees only the question can already help a writer ignore distractions. On all 80 profiles we cross the plan with the writer input (Figure~\ref{fig:channels}a). Without a plan, compilation adds 28 exact answers over Full under each grader. With a plan it adds 15 and 17. Full still yields more suitable answers, and Prior Drive leads on exact use in both settings.
 
 \lead{Records and instructions.}
-In 13 profiles, projection removes at least one record. Removing records while preserving all instructions reduces expressions of distracting preferences to one under each grader. Removing only their instructions leaves eight (Figure~\ref{fig:channels}b). With the retained records, dropping \emph{all} instructions yields nine and seven exact answers, versus six and seven with linked uses. The links let us isolate the source of the error. The records carry most of the observed effect.
+In 13 profiles, projection removes at least one record. Removing records while preserving all instructions reduces expressions of distracting preferences to one under each grader. Removing only their instructions leaves eight (Figure~\ref{fig:channels}b). With the retained records, dropping \emph{all} instructions yields nine and seven exact answers, versus six and seven with linked uses. The distractions travel mainly through the records themselves.
 
 \lead{A score can outlive the evidence.}
 On the 20 mixed profiles, both graders credit Prior Drive with using ten of the same Support records it never shows the writer. In eight cases the writer receives the same input and gives the same answer before and after the substitution. Only the graders see the change (Table~\ref{tab:prior}).
