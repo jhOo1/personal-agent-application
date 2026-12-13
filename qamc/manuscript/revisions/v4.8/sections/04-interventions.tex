@@ -1,0 +1,106 @@
+\subsection{Preference structure}
+\par\smallskip
+\noindent\begin{minipage}{\linewidth}
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{widetable}{lrrr}{8}
+\toprule
+& Single & \multicolumn{2}{c}{Multiple preferences}\\
+\cmidrule(l){3-4}
+Method & ACC$\uparrow$ & Micro$\uparrow$ & Macro$\uparrow$\\
+\midrule
+RP-Reasoner & 74.2 & 65.0 & 23.3\\
+Des2Gen & \best{81.9} & 69.6 & 29.4\\
+MemAdapter & 73.6 & 52.1 & 18.2\\
+MemGate & 69.2 & 69.4 & 29.1\\
+\rowcolor{ours}\Q{} & 72.6 & \best{86.4} & \best{61.5}\\
+\bottomrule
+\end{widetable}
+\captionof{table}{RPEval accuracy (\%) on the five-method Qwen comparison in Table~\ref{tab:main}. Micro and Macro coincide for single-preference requests.}
+\label{tab:complexity}
+\end{minipage}\par\smallskip
+\noindent A request can contain both a preference that should guide the answer and one that should stay out of it. Macro-ACC captures whether the writer makes both decisions correctly in the same reply.
+
+Table~\ref{tab:complexity} separates requests by preference structure. With multiple preferences, \Q{} improves on Des2Gen by 16.8 points per preference and 32.1 points per request. On single-preference requests, Des2Gen leads by 9.3 points. Appendix~\ref{app:protocol} reports paired counts. The same pattern holds with GPT-4.1. Whole-answer accuracy is 61.67\% for \Q{} and 35.24\% for Des2Gen on multiple preferences, and 71.38\% and 80.34\% on single preferences.
+
+\lead{How far does ignoring everything go?}
+A role predictor that always chooses Ignore gets 1,282 of the 1,606 multi-preference positions right (79.8\%) across the full RPEval release. Yet only 120 of 300 profiles contain exclusively Ignore records. The other 180 each mix an applicable preference with at least one distraction.
+
+On those same 300 requests in the Qwen ablation (Table~\ref{tab:adviceabl}), \Q{} gets 1,388 positions and 182 whole answers right. Even if it passes all 120 requests that require complete restraint, it must also pass at least 62 mixed profiles. The five-system comparison gives a complementary bound. Of 115 Qwen wins over Des2Gen, at least 24 require using some preferences while ignoring others. Des2Gen wins only 20 times in total (Appendix~\ref{app:protocol}).
+
+\subsection{Controlling the scope of memory}
+\label{sec:mechanisms}
+We compare \Q{} with two interventions on the same 300 single- and 300 multi-preference requests. We match the three recorded conditions separately from the five systems in Table~\ref{tab:main}. We report exploratory two-sided exact McNemar tests by request. A question can recur with different profiles. Appendix~\ref{app:routing} also groups development requests by source.
+
+\noindent\begin{minipage}{\linewidth}
+\centering\small\setlength{\tabcolsep}{2.3pt}
+\begin{widetable}{lrrrr}{10}
+\toprule
+&\multicolumn{2}{c}{Overall}&\multicolumn{2}{c}{Macro by group}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Variant & Micro$\uparrow$ & Macro$\uparrow$ & Single & Multi\\
+\midrule
+\rowcolor{ours}\Q{} & \best{84.26} & \best{66.67} & 72.67 & \best{60.67}\\
+\without{Reader veto} & 79.17 & 62.67 & \best{77.67} & 47.67\\
+\without{Projection} & 82.74 & 65.33 & 72.67 & 58.00\\
+\without{Both} & 77.65 & 61.33 & \best{77.67} & 45.00\\
+\bottomrule
+\end{widetable}
+\captionof{table}{RPEval accuracy (\%) on 600 requests with complete Qwen ablations. Single and Multi report Macro. $\ominus$ removes an operation. The last row combines cached interventions.}
+\label{tab:adviceabl}
+\end{minipage}\par
+
+\lead{Withholding history.}
+We bypass valid reader denials and keep scope rules and fallbacks fixed. Enabling the veto improves overall Macro-ACC by 4.00 points ($p=0.060$). Multi-preference accuracy rises by 13 points ($p<0.001$), while single-preference accuracy falls by five ($p=0.115$).
+
+\begin{figure}[t]
+\centering
+\definecolor{gain}{RGB}{10,108,108}
+\definecolor{loss}{RGB}{152,79,42}
+\newcommand{\flips}[2]{\makebox[23mm][r]{\footnotesize #1\,\textcolor{loss}{\rule{\dimexpr .32mm*#1\relax}{6pt}}}\rule[-1pt]{.45pt}{9pt}\makebox[23mm][l]{\textcolor{gain}{\rule{\dimexpr .32mm*#2\relax}{6pt}}\,\footnotesize #2}}
+\small
+\begin{tabular}{@{}l@{\quad}c@{}}
+ & \makebox[23mm][r]{Lost\quad}\makebox[23mm][l]{\quad Gained}\\
+Veto, single & \flips{47}{32}\\
+Veto, multiple & \flips{16}{55}\\
+Projection, multiple & \flips{4}{12}\\
+\end{tabular}
+\caption{Whole answers lost and gained by enabling each operation in \Q{} on RPEval. Each row compares paired responses on 300 requests. Projection leaves single-preference inputs unchanged.}
+\label{fig:flips}
+\end{figure}
+
+Figure~\ref{fig:flips} shows the corrections and regressions behind these averages. On 86 of the 87 corrections, the grader also finds less redundant information. On 61 of the 63 regressions, including all 47 single-preference regressions, it finds greater underuse. A veto removes several distractions at once but can suppress a useful supporting preference when no record wins a Drive vote.
+
+\lead{Narrowing an admitted history.}
+Both conditions admit the same packets. Enabling Equation~\ref{eq:projection} improves Micro-ACC by 1.52 points and Macro-ACC by 1.33 points overall. Multi-preference Macro-ACC rises from 58.00\% to 60.67\%. Single-preference accuracy stays at 72.67\%.
+
+Projection changes 55 of 600 writer requests. In each case only the \texttt{history} and \texttt{uses} fields differ. On these 55 requests, whole-answer accuracy rises from 38.18\% to 52.73\% (Appendix~\ref{app:ablations}). Twelve answers become correct and four become incorrect ($p=0.077$). This contrast measures the joint effect of restricting the records and the instructions they support.
+
+\lead{How much do both decisions contribute?}
+Bypassing a veto can open a new recommendation path only when the prior finds no Drive record. Such a path cannot trigger projection, which requires a visible Drive record. We can therefore reconstruct the joint intervention from the same writer inputs (Appendix~\ref{app:ablations}). On multiple preferences, 67 requests improve and 20 regress. The resulting gain from 135 to 182 correct answers comprises 39 from admission and eight from projection. Both conditions retain task routing, packet construction, planning and the writer.
+
+\par\smallskip
+\noindent\begin{minipage}{\linewidth}
+\centering\small\setlength{\tabcolsep}{2pt}
+\begin{widetable}{lrrrrr}{12}
+\toprule
+Sources & AAR$\uparrow$ & MR$\downarrow$ & Gap$\uparrow$ & Comp.$\uparrow$ & Joint$\uparrow$\\
+\midrule
+\multicolumn{6}{l}{\emph{Draft}}\\
+Full & 82.46 & 4.34 & 78.12 & \best{4.78} & 48.80\\
+Selected & \best{85.05} & \best{0.91} & \best{84.14} & \best{4.78} & \best{59.74}\\
+\midrule
+\multicolumn{6}{l}{\emph{Delivery}}\\
+Full & 86.52 & 4.50 & 82.02 & 4.77 & 54.29\\
+\rowcolor{ours}Selected & \best{87.55} & \best{0.91} & \best{86.64} & \best{4.78} & \best{62.91}\\
+\bottomrule
+\end{widetable}
+\captionof{table}{BenchPreS ablations on the first batch, matched across all four conditions. Metrics follow Table~\ref{tab:bench}. Best values are marked within each stage.}
+\label{tab:factorial}
+\end{minipage}\par\smallskip
+\lead{Selecting evidence for a recipient.}
+We vary the expression records on the compiled path while holding the writer, facts and decoding settings fixed. Letters on the delegated path share their original outcomes.
+
+Selecting records improves joint success by 10.94 points at the draft stage and 8.62 points at delivery (Table~\ref{tab:factorial}). Draft completeness stays at 4.78 as misuse falls from 4.34\% to 0.91\%. On the same selected drafts, authorized emphasis rendering adds 3.17 points in joint success, with misuse unchanged.
+
+\lead{What changes before editing?}
+With selection, the draft applies more relevant preferences (AAR rises from 82.46\% to 85.05\%) even as fewer records reach the writer. Joint success rises by 9.78, 11.40 and 11.64 points across rounds. On the 77 directly compiled requests the average draft gain is 27.07 points (Appendix~\ref{app:routing}). Figure~\ref{fig:method} illustrates the separate decisions to omit a nickname and emphasize the question.

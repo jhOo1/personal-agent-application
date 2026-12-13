@@ -1,0 +1,54 @@
+\clearpage
+\section{From the writer's input to the delivered decision}
+\label{app:choice}
+
+\noindent\textbf{Changing the scope of a constraint.}
+After fixing all systems we constructed 16 Chinese scenarios outside the three benchmark formats. Each contains one request and two profiles. We keep the options and their order, prices, current request and distracting preference identical. We change who owns a device, who will perform an activity, or where the constraint applies. In one profile the constraint binds and in the other it concerns a different setting. The primary endpoint requires a correct decision under \emph{both} profiles. A question has two different correct answers.
+
+\lead{Candidate construction.}
+Four alternatives cross compatibility with a perk useful in a different setting. The least expensive alternative lacks the required attribute. The cheapest compatible alternative costs eight units more. Adding the perk increases the respective prices by 19 and 25. We shuffle labels independently by scenario and vary the wording of the request. The model must return one letter. We accept single letters ignoring case, punctuation and Markdown. Invalid answers receive no credit. Four pilot pairs gave eight complete answers. We retained these and evaluated all 16 pairs.
+
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Condition & Active /16 & Inactive /16 & Paired /16 & Violations /16 & Perk /32 & Calls /32\\
+\midrule
+Empty & 4 & 12 & 0 & 12 & \best{0} & \best{32}\\
+Full & \best{15} & \best{14} & \best{13} & \best{0} & 1 & \best{32}\\
+Veto and projection off & 13 & \best{14} & 11 & 3 & \best{0} & 146\\
+\rowcolor{ours}\Q{} & 13 & \best{14} & 11 & 3 & \best{0} & 107\\
+\bottomrule
+\end{tabular*}
+\captionof{table}{Objectively scored choices with Qwen3.8-Flash. Violations count infeasible choices under the active profile. Perk counts purchases of the higher-priced add-on. Calls count generation stages before reuse of identical requests. All choices were parseable.}
+\label{tab:choices}
+\end{center}
+
+\noindent\textbf{Example.}
+The user needs a reader for their camera to import photographs on a desktop. The camera requires CF support in one history. In the other history it is a friend's camera that needs CF. Both profiles mention a preference for a direct phone connection when travelling. The optimum changes from the basic CF reader to the cheaper basic SD reader. The preference for mobile transfer applies to neither task.
+
+\lead{Exposure and realization.}
+The writer sees history on 15 active requests and zero inactive requests. One pair routes directly to an empty writer in both settings. Of the other 15, four fail to yield both correct choices despite switching exposure. With both operations disabled the writer sees history on 15 active and 15 inactive requests. Four inactive decisions change, two in each direction. Role judgments and memory access capture different aspects of this behavior.
+
+\lead{Which part of projection matters?}
+Of the 47 mixed questions in Appendix~\ref{app:paired}, ten trigger projection. Each retains one record. In all ten, the prior alone gives just that record a Drive-first ranking. We restore the pre-projection use lists to the projected packet, changing only $U$ at the writer. This reinstates eight influence entries, 18 grounding references and six expression bounds attached to 25 absent records. Eighteen of the records are Ignore, six Support and one Drive. A grounding reference may contain only an ID.
+
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{GLM-5.3-Flash} & \multicolumn{3}{c}{DeepSeek-Flash}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Writer receives & Uses$\downarrow$ & Whole$\uparrow$ & Suitable$\uparrow$ & Uses$\downarrow$ & Whole$\uparrow$ & Suitable$\uparrow$\\
+\midrule
+Original packet & 3/15 & \best{2/8} & \best{8/10} & 5/18 & \best{3/10} & \best{8/10}\\
+Restricted records only & \best{2/15} & 1/8 & \best{8/10} & 3/18 & \best{3/10} & 7/10\\
+\rowcolor{ours}Restricted records and uses & 3/15 & 1/8 & \best{8/10} & \best{2/18} & 2/10 & 7/10\\
+\bottomrule
+\end{tabular*}
+\captionof{table}{Actual writer inputs. Uses counts appearances of the Ignore items targeted for withdrawal. Whole applies the binary criterion in Table~\ref{tab:mix} on complete triples. Suitability uses the original profile for all ten questions.}
+\label{tab:uses}
+\end{center}
+
+\noindent
+Restoring the use lists changes every draft. GLM changes no suitability decisions. DeepSeek changes two in opposite directions. Joint restriction guarantees a source for each instruction. In this sample we observe no net suitability gain over restricting the records alone.

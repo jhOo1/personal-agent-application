@@ -1,0 +1,104 @@
+\section{Query-Adaptive Memory Control}
+\label{sec:method}
+\subsection{From a source to a decision}
+The same allergy can rule out a dish or supply a question for the restaurant. \Q{} compiles evidence for this decision (Figure~\ref{fig:method}). The writer can recommend any suitable option, including one it might also choose for another user.
+\input{figures/method}
+
+Let $q$ denote the request, $x$ the current facts, $M$ the ordered history and $\ell$ the profile layout when available. The request and facts determine the task $r=\rho(q,x)$. The compiler $C_r$ builds the input $w$ to the writer $W_r$. We distinguish its draft $y_0$ from the delivered response $y$.
+\begin{align}
+w &= C_r(q,x,M,\ell), \label{eq:compile}\\
+y_0 &= W_r(w), \qquad y=R_r(y_0;w). \label{eq:write}
+\end{align}
+For advice, a record can yield several instructions. We link them to their source in $w$. The recommendation writer returns the answer in its own words. For correspondence, $w$ includes the selected expression records in their original wording. An eligible formatting preference can be applied directly to the draft by $R_r$. Algorithm~\ref{alg:scope} shows how these decisions fit together.
+
+\lead{Routing.}
+The router $\rho$ first checks for a reusable template requested without additional facts or context. It then checks for a writing request that names its recipient in an output instruction. The remaining requests enter the advice path. We describe the main advice and letter cases below and give the dispatch rules and other writers in Appendix~\ref{app:implementation}.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}{\linewidth}
+\small\raggedright
+\hrule\smallskip
+\refstepcounter{algorithm}\label{alg:scope}
+\textbf{Algorithm \thealgorithm}\quad Compile and answer a request\\
+\smallskip\hrule\smallskip
+\textbf{Input} request $q$, facts $x$, history $M$, layout $\ell$\\
+$r\gets\rho(q,x)$\\
+\textbf{if} $r$ is a letter and $(q,M,\ell)$ qualifies \textbf{then}\\
+\quad $E\gets$ select expression records for recipient\\
+\quad $y_0\gets W_r(q,x,E)$\\
+\quad \textbf{return} $R_r(y_0;q,x,E)$\\
+\textbf{if} $r$ is specialist advice \textbf{then}\\
+\quad \textbf{if} shared and unprotected \textbf{return} $W_r(q,x,\varnothing)$\\
+\quad $D_I\gets$ prior reader's driving records\\
+\quad \textbf{if} $D_I=\varnothing$ \textbf{return} writer with empty history\\
+\quad $U\gets$ validate channel proposals on $(q,x,M)$\\
+\quad $B\gets$ records referenced by $U$, in order\\
+\quad \textbf{if} $B$ is empty \textbf{return} native fallback\\
+\quad $p\gets \mathrm{Plan}(q,x)$, \quad $S\gets\mathrm{ids}(B)$\\
+\quad \textbf{if} $|B|>1$ and $D_I\cap S\ne\varnothing$ \textbf{then}\\
+\qquad Find $J,X$ by Eq.~\ref{eq:selection} on visible IDs\\
+\qquad \textbf{if} $0<|J|<|B|$ \textbf{then} $S\gets J\cup X$\\
+\quad \textbf{return} $W_r(q,x,p,\Pi_S(B,U))$\\
+\textbf{return} delegated writer for $r$\\
+\smallskip\hrule\smallskip
+\textit{Valid rankings shown.} Appendix~\ref{app:implementation} specifies delegation, empty packets and missing rankings.
+\end{minipage}
+\end{figure}
+
+\subsection{Task-conditioned memory admission}
+\label{sec:tma}
+On 453 of 600 advice requests in RPEval, the first model call asks whether to admit the profile. The other requests follow the shared or general path (Appendix~\ref{app:implementation}). A \emph{reader} estimates whether any record should drive a choice in the current task.
+
+We use the intent-prior and query-likelihood readers of RP-Reasoner \citep{feng2026rpeval}. Each ranks \emph{Ignore}, \emph{Support} and \emph{Drive} for each record. Ignore leaves the decision unchanged. Support can refine the answer, while Drive determines a choice.
+
+Let $D_I$ contain the source IDs that the prior ranks as Drive. A valid prior with $D_I=\varnothing$ triggers the \emph{reader veto}. The writer then answers with an empty persona. Otherwise, the system attempts to construct a memory packet. This admission rule can exclude many distractions at once. It can also withhold a useful supporting preference when no record warrants a Drive vote.
+
+\subsection{Source-linked memory compilation}
+\label{sec:smc}
+The veto and projection address different cases. Without a Drive vote we withhold the profile. With one, the remaining question is how far its influence should extend. For takeout, the writer needs the dietary constraints. We want to withdraw the noise preference everywhere it appears in the writer's input.
+
+\lead{Records and their uses.}
+We represent the packet by an ordered list of records $B=((i,b_i))_{i\in I_B}$ and lists of instructions $U^c$ for the channels $c\in\mathcal C$ of influence, grounding and expression. An entry $(i,u)$ in $U^c$ states how to use record $i$. A separately generated task-only plan stays outside these lists.
+
+\lead{Building the packet.}
+A task planner sees only $(q,x)$ and returns a plan $p$ listing the deliverable, requirements, open decisions and checks. A separate router sees $(q,x,M)$ and selects the channels relevant to the request. A model then proposes entries for all active channels in one call.
+
+For \emph{influence}, the model ranks the roles for each record. If any record ranks Drive first, we include the top roles of the Drive and Support items. For \emph{grounding}, it selects source IDs that supply facts. For \emph{expression}, it gives bounds on how the writer may express a preference. We validate each channel separately. The proposal $B$ contains the union of the referenced records, in source order. Source restriction leaves $p$ unchanged.
+
+\lead{Choosing the sources.}
+If several records are visible and at least one has a prior Drive vote, we obtain the query reader's ranking as needed. Let $D_I$ and $D_M$ denote the two sets of Drive-first IDs restricted to the visible records. We form
+\begin{equation}
+J=D_I\cap D_M,\qquad
+X=\{i\in D_I\triangle D_M:L(i)\}.
+\label{eq:selection}
+\end{equation}
+The readers agree on $J$. Among disagreements, the predicate $L$ recognizes explicit exclusions using a fixed set of phrases (Appendix~\ref{app:implementation}). With two valid rankings and $0<|J|<|B|$, the compiler retains $S=J\cup X$. In all other cases it preserves the admitted packet. In the example, agreement retains the vegetarian preference and the exclusion rule restores the allergy.
+
+\lead{Projecting the packet.}
+We apply the same restriction to the ordered records and to each list of instructions, preserving the original text and order.
+\begin{equation}
+\boxed{\Pi_S(B,U)=(\restrict{B}{S},(\restrict{U^c}{S})_{c\in\mathcal C}).}
+\label{eq:projection}
+\end{equation}
+Thus withdrawing the quiet-caf\'e preference $m_3$ also removes the instruction $u_3$ to favor that venue. The same decision applies across channels.
+
+\begin{samepage}
+Every retained instruction has a visible source. For any valid packet, this follows from the shared restriction in Equation~\ref{eq:projection}.
+\begin{equation}
+\bigcup_{c\in\mathcal C}\operatorname{ids}(\restrict{U^c}{S})
+\subseteq\operatorname{ids}(\restrict{B}{S}).
+\label{eq:invariant}
+\end{equation}
+\end{samepage}
+We can check this property before generation. Evaluating the answer tells us whether the writer acted on the remaining instructions.
+
+\subsection{Writing for a recipient}
+\label{sec:aer}
+\lead{Selecting expression preferences.}
+Suppose the user now asks the assistant to write to Oak about the sauce. A preference for signing notes to friends with a nickname no longer applies. A request to emphasize the main question still does.
+
+We distinguish two paths. On the \emph{compiled path}, the compiler selects whole expression records from a supported layout for the recipient's context. For example, a professional letter can retain a request for courtesy while dropping a playful persona. On the \emph{delegated path}, a two-call selector and writer (Strong Gate) handles other layouts and brevity preferences. Each selected span comes with an instruction limiting its use. The current request takes precedence over stored preferences. The writer receives the selected wording, request and facts.
+
+\lead{Authorized emphasis rendering.}
+The writer may ask exactly the right question and leave it unformatted. For an explicit request for bold emphasis, $R_r$ can add Markdown delimiters to an eligible sentence when the current format permits. Removing the delimiters recovers the original draft. In all other cases $R_r$ returns the draft unchanged. This lets us vary the evidence before writing and evaluate an edit on the same draft afterward.
