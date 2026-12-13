@@ -50,10 +50,13 @@ The pool includes one Empty draft and two drafts per policy, one per user. Full 
 We obtain 156 distinct drafts. We read each grader's score on the first line (Appendix~\ref{app:controls}). We first give each policy three slots per question, one for Empty and one for each recipient. Across the four policies, actual deliveries beat the best shared choice within those slots by 4.5--8 points under GLM and 3.5--6.5 under DeepSeek. For Compiled the gains are 4.5 and 3.5 out of 48 (95\% paired intervals $[1,8]$ and $[0.5,7]$).
 
 \lead{What if we expand the choice?}
-We now let every policy contribute to the pool (Figure~\ref{fig:paired}). Compiled scores 40 and 32.5 against a best shared choice of 39.5 and 33.5. Full delivers the highest totals under both graders. In this larger pool, choosing separately can add 6.5 and 7.5 points over sharing. When one grader selects and the other scores, the advantage averages 7.50 points across directions ($[4.97,10.09]$).
+Pooling all policies (Figure~\ref{fig:paired}) raises the best shared score to 39.5 and 33.5, against 40 and 32.5 for Compiled. Full has the highest delivery scores. Choosing separately adds 6.5 and 7.5 points over sharing. If one grader chooses and the other scores, the gain averages 7.50 across directions ($[4.97,10.09]$).
 
 \lead{A gift for a teacher.}
-One user dislikes flowers. Another avoids personalized inscriptions. The first compiled reply suggests an engraved bookmark. Both users get full credit on their own replies, yet neither reply earns full credit for both. A records-only draft suggesting a good pen without engraving scores in full for both. This single additional option closes the gap.
+One user dislikes flowers. Another avoids inscriptions. The first gets an engraved bookmark. Each Compiled suggestion earns full credit for its recipient alone. A records-only draft offers a pen without engraving. It earns full credit for both.
 
 \lead{Where is the remaining gain?}
-Let $P_c$ be the best separate assignment using only Empty and the two Compiled drafts. Reassigning them can recover one point under each grader ($P_c-A$). Within the recorded pools, additional drafts account for 5 of 6 remaining points under GLM and 7.5 of 8.5 under DeepSeek ($P-P_c$).
+Reassigning Empty and the two Compiled drafts optimally ($P_c$) recovers one point per grader over actual delivery. Other drafts account for 5 of 6 remaining points under GLM and 7.5 of 8.5 under DeepSeek ($P-P_c$).
+
+\lead{Could we just write again?}
+We add two calls per pair with the plan fixed (Table~\ref{tab:expansion}). Repeating Compiled raises $P$ by 1.5 and 4.5 points. Using Full instead yields 3 and 3.5 more than repeating. Both intervals span zero. A second attempt alone can uncover a better choice.

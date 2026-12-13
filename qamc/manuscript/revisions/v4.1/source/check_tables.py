@@ -166,6 +166,17 @@ def check_choice():
 def verify():
  import paired_panel
  paired_panel.verify()
+ import budget_panel
+ budget=budget_panel.check()
+ assert budget_panel.table(budget)==(root/'figures/expansion.tex').read_text(encoding='utf8')
+ assert budget['coverage']['missing']==[1,0]
+ for j,d,e,lo,hi in [('GLM',1.5,3.,-.5,7.5),('DeepSeek',4.5,3.5,-.5,8.5)]:
+  section=budget['compiled'][j]
+  assert section['repeat_minus_base']['P']==d
+  assert section['mix_minus_repeat']['P']==e
+  assert list(section['mix_minus_repeat']['intervals']['P'])==[lo,hi]
+  assert budget['full'][j]['mix_minus_repeat']['P']==1
+ assert round(budget['compiled']['mean']['mix_minus_repeat']['P'],2)==2.48
  assert check_choice()==34
  check_mechanisms()
  check_studies()
@@ -237,5 +248,5 @@ def verify():
    _,name,*fields=[x.strip() for x in line.strip('|').split('|')]
    glms[name]=[str(D(v).quantize(D('0.1'),rounding=ROUND_HALF_UP)) for v in fields[:2]]+fields[2:]
  assert [glms[n] for n in ('RP-Reasoner','Des2Gen','MemAdapter','MemGate','QAMC')]==t[9][-5:]
- print(f'{len(data)} entries in 7 paper tables and 5 separate tabulations, plus 48 paired, price and benefit values verified. Repeated entries, leaders, coverage, withdrawal, disagreement, price and access checks passed.')
+ print(f'{len(data)} entries plus 24 expansion entries in 8 paper tables and 5 separate tabulations, plus 48 paired, price and benefit values verified. Repeated entries, leaders, coverage, withdrawal, disagreement, price and access checks passed.')
 if __name__=='__main__':verify()

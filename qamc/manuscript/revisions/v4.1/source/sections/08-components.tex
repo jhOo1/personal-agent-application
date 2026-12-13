@@ -19,15 +19,15 @@ Each grader rates 312 text--profile pairs. The specified parser accepts a single
 We resample 24 whole questions 10,000 times. Under first-line scoring, the 95\% intervals for $P-S$ are $[3.5,9.5]$ and $[5,10.5]$. Requiring full credit gives gaps of 11 and eight. For cross-grader transfer, we average over tied optima, evaluate with the other grader and average directions within each question. For Compiled minus Full the intervals are $[-9,1]$ and $[-8.5,2]$.
 
 \lead{Can a shared answer replace both deliveries?}
-Let $d_i$ denote the draft delivered to person $i$. Replacing both drafts by $y$ leaves a person already receiving $y$ unaffected. The smallest loss is
+For delivered drafts $d_i$, replacing both with $y$ changes only scores for $d_i\ne y$. Thus
 \[
  A-S=\min_{y\in Y}\sum_{i:d_i\ne y}
  \bigl(u_i(d_i)-u_i(y)\bigr).
 \]
-Let $\ell_i(y),h_i(y)$ be the two scores in ascending order. Allow either grade per cell, using it consistently wherever the cell recurs. A tight lower bound replaces each difference by $\ell_i(d_i)-h_i(y)$. Assign the lower score to each person's actual draft and the higher score to every alternative. This assignment minimizes all comparisons at once. The bound is positive for Compiled on three questions.
+Let $\ell_i(y),h_i(y)$ be the two grades in ascending order. Use one grade per cell throughout. Assigning $\ell_i(d_i)$ to each delivery and $h_i(y)$ to each alternative minimizes every difference simultaneously. This tight lower bound remains positive for Compiled on three questions.
 
 \lead{Menu comparisons.}
-For each price we group recorded requests by the exact menu, plan and ordered evidence, with no attached instructions. We compare the required record alone with that record plus the tie breaker. Twelve menus have both inputs for both users at both prices. On the remaining four, one unique-price choice and three shared tied-price choices lack a matched input. Even allowing every missing choice either outcome, adding the secondary record changes the total by $-1$ to 0 under unique prices and by 16 to 19 under ties.
+We match menu, plan and record order with no attached instructions. Twelve menus have both inputs for both users at both prices. Four lack one unique-price choice and three shared tied-price choices in total. Allowing either outcome for each, adding the secondary record changes the total by $-1$ to 0 at unique prices and 16 to 19 at ties.
 
 \lead{Varying one role.}
 From 756 construction questions we exclude published requests, three examples and near duplicates, then require distinct candidate records. We take 20 of 102 eligible questions in hash order and balance the varying position. We resample whole triples by exact convolution. With a fourth profile and no plan, Compiled exceeds Full in exact use by 28 under both graders. With the plan the differences are 15 and 17.
@@ -42,3 +42,12 @@ The veto wins 87 and loses 63. Projection wins 12 and loses four (two-sided exac
 
 \lead{Letters.}
 The first batch has two ungraded direct drafts and five missing Des2Gen outcomes on this path. The draft advantage ranges from 11.69 to 14.72 points over all 231 draws. On the 354 draws using model selection the range is 3.67--9.60 points. The 44-letter comparison has six wins in each direction.
+
+\section{Two more drafts per question}
+\label{app:expansion}
+\input{figures/expansion}
+At temperature zero we interleave both additions for the same 24 plans. Expansions from Compiled and Full contain 114 and 120 distinct drafts respectively. Of 392 ratings per grader, one GLM rating is missing and scores zero.
+
+For Compiled, switching versus repeating changes $P$ by $3$ $[-0.5,7.5]$ and $3.5$ $[-0.5,8.5]$ (10,000 paired question resamples). Cross-grader selection gives $2.48$ $[-1.48,7.31]$ averaged over directions. Starting from Full, both graders give switching one extra point.
+
+Under DeepSeek, adding Full to Compiled opens a gap ($P>S$) on seven questions and closes one. Repeating Compiled opens four and closes four.

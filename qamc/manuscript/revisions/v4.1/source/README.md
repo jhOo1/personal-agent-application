@@ -36,3 +36,7 @@ For Figure 4 run python -B paired_panel.py. It regenerates the 14 plotted values
 ## Table mapping
 
 The CSV preserves its original panel IDs. IDs 1 to 6 and 9 are Tables 1 to 7 of the paper. IDs 7, 8, 10, 11 and 12 correspond to Tables D1 to D5 of tabulations.tex. Those panels report severity, the explicit and implicit split, advice ablations, letter ablations and writer-plan controls respectively.
+
+## Equal-budget expansion
+
+For Table 8 run python -B paired_advice/budget_panel.py. It checks that the first-batch answers retain their original scores after local reindexing and verifies both original policy pools before analyzing the expansions. The file paired_advice/EQ.md documents the transition counts, total scores and paired bootstrap. The original study design and the repeat protocol are in separate files. The command python -B paired_advice/equal_budget.py --input paired_advice/ledger.json prints the full result, including the reverse comparison. All checks run offline. The 24 new table entries come from the separate ledger and are verified against the generated LaTeX, independently of the original CSV panel IDs.
