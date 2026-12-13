@@ -1,28 +1,28 @@
 \begin{abstract}
-An assistant can use more of a user's history and make a worse recommendation. It can also use that history well and recommend an option that suits someone else. We study which decisions a memory should change. Query-Adaptive Memory Control (\Q) compiles a user's history at two scales. It decides when to open a profile, then links records to the decisions they can inform. In paired tests on advice with multiple preferences, 34 of the 39 net gains from withholding a profile correct several errors at once. Six of the eight gains from narrowing a profile correct one. Across 600 RPEval requests, \Q{} gets every preference role right on 67.2\% with Qwen and at least 59.8\% with GPT-4.1, versus 59.0\% and 58.7\% for Des2Gen. On BenchPreS, selecting preferences for a letter improves joint success by 10.94 points before any delivery edit. Paired histories reveal gains for one user that a comparison across users would miss.
+A personal assistant recommends the same lunch to two users. Did either benefit from memory? Query-Adaptive Memory Control (\Q) links each use of a memory to its source. We change what reaches the writer while keeping its task plan fixed, then test who can use each answer. Across 47 paired questions, two graders agree that memory helps the original user in 14 cases. Ten of those answers suit both users. Across 57 profiles we fix how often the writer consults history per question. Every allocation maximizing exact preference use for both graders falls at least three suitable answers short of each grader's optimum. On 60 controlled profiles, combining task-level admission with source selection raises exact preference use from 15 to 29 answers under one grader and from 16 to 34 under the other. These comparisons distinguish what a memory changes from whom it helps.
 \end{abstract}
 
 \section{Introduction}
 \input{figures/motivation}
 \say{Pick a lunch I can take back to my desk.} The assistant in Figure~\ref{fig:motivation} knows I eat vegetarian food, prefer quiet caf\'es and am allergic to peanuts. It picks Elm for its quiet dining room and suggests skipping the crushed peanuts. The sauce still contains peanuts.
 
-The assistant remembered everything. It let the noise level decide where I ate and let the allergy decide only the garnish. \emph{Which decision should each memory change?}
+It recalled every preference. It let the noise level decide where I ate and let the allergy decide only the garnish. \emph{Which decision should each memory change?}
 
-Closing the profile solves one problem and creates another. It removes the distraction along with the constraint that matters most. Keeping every record gives the writer the information it needs, but lets a dining preference steer a takeout order. Even a safe order tells us little about how the assistant found it.
+Now suppose the assistant recommends Oak's peanut-free tofu bowl. A colleague who eats meat and has no allergy might order it too. What could we learn by comparing our lunches? Very little about whether remembering my allergy helped me avoid Elm.
 
-We propose \emph{Query-Adaptive Memory Control} (\Q). It decides whether the task warrants consulting history and which decisions each admitted record can influence. It compiles those decisions into the input to the model that writes the answer. Figure~\ref{fig:method} illustrates three distinctions that guide both the compiler and our experiments.
+We propose \emph{Query-Adaptive Memory Control} (\Q). It gives the assistant two decisions to make. Should it consult the profile at all? If so, what should each record change? The compiler links records to their uses, so we can withdraw a source and the instructions it generated together, leaving the rest of the task intact. Three distinctions guide this design (Figure~\ref{fig:method}).
 
 \lead{Relevance $\neq$ applicability.}
 A quiet dining room would matter if I wanted to work over lunch. For takeout the allergy alone warrants opening the profile. \Q{} can admit the profile while withdrawing the noise preference and its associated instruction together.
 
 \lead{Discovery $\neq$ differentiation.}
-The allergy may lead the assistant to Oak's peanut-free tofu bowl. Someone without the allergy could happily order it too. Comparing two people's orders would miss the value of the constraint. We instead vary the history available to the writer, then ask who can use each answer.
+My allergy can help the assistant find a lunch either of us could eat. We hold the user fixed and change the writer's access to history. We then hold each answer fixed and ask which users could eat that lunch.
 
 \lead{Admission $\neq$ realization.}
 When writing to the restaurant, the allergy can supply a question about the sauce. A preference for emphasizing the main question concerns how it appears in the letter. We evaluate the draft and the delivered letter separately to see where the preference takes effect.
 
 \lead{Contributions.}
-We introduce a compiler that can withdraw an entire history or a single record together with its uses. These operations correct different errors. On requests with several preferences, closing the profile mainly resolves groups of mistakes. Narrowing it mainly resolves individual mistakes. We then show how to test whether using a preference helped the person asking, even when their answer suits someone else.
+We turn the distinction between a whole profile and an individual source into two interventions on the writer input. We cross these interventions with changes in who could use the resulting answer. This reveals two ways to misread a successful recommendation. An assistant can match a preference it never saw. A memory can help even when the answer is equally acceptable to someone else. We test these effects in controlled comparisons and trace them through advice, letter writing and persistent memory.
 
 \section{Related Work}
 \lead{Preference use in context.}

@@ -1,32 +1,32 @@
-\subsection{Explicit and implicit preferences}
-The largest whole-request gains come from explicit preferences (Table~\ref{tab:expression}). Here \Q{} also has the lowest severity with both writers. It retains both leads on implicit requests with Qwen. With GPT-4.1, \Q{} matches the most individual roles, Des2Gen solves the most requests and RP-Reasoner has the lowest severity.
+\subsection{Holding the writer fixed}
+\label{sec:fixed}
+We return to all 20 questions and their three profiles. Each row of Table~\ref{tab:fixed} uses the same writer and plan. We vary the evidence and its instructions. Gate controls access to the full history. Prior Drive passes only records the prior ranks decisive, without instructions.
 \par\smallskip
 \noindent\begin{minipage}{\linewidth}
-\centering\small\setlength{\tabcolsep}{3pt}
-\begin{widetable}{lrrrr}{10}
+\centering\small
+\begin{widetable}{lrrrrrr}{14}
 \toprule
-& \multicolumn{2}{c}{Explicit} & \multicolumn{2}{c}{Implicit}\\
-\cmidrule(lr){2-3}\cmidrule(l){4-5}
-Method & Macro$\uparrow$ & Sev.$\downarrow$ & Macro$\uparrow$ & Sev.$\downarrow$\\
+&\multicolumn{3}{c}{GLM}&\multicolumn{3}{c}{DeepSeek}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Input & Suit & Exact & Both & Suit & Exact & Both\\
 \midrule
-\multicolumn{5}{l}{\emph{Qwen3.8-Flash}}\\
-RP-Reasoner & 50.0 & 1.41 & 48.3 & 1.55\\
-Des2Gen & 59.7 & 1.66 & 58.3 & 2.11\\
-MemAdapter & 43.0 & 2.12 & 59.3 & 1.79\\
-MemGate & 52.7 & 1.29 & 46.3 & 1.69\\
-\rowcolor{ours}\Q{} & \best{71.0} & \best{1.00} & \best{63.3} & \best{1.34}\\
-\midrule
-\multicolumn{5}{l}{\emph{GPT-4.1}}\\
-RP-Reasoner & 51.3 & 1.57 & 60.1 & \best{1.41}\\
-Des2Gen & 58.1 & 1.43 & \best{63.4} & 1.48\\
-MemAdapter & 39.1 & 2.38 & 46.6 & 2.41\\
-MemGate & 48.4 & 1.76 & 52.9 & 1.78\\
-\rowcolor{ours}\Q{} & \best{71.3} & \best{1.18} & 62.2 & 1.55\\
+Empty & 48 & 30 & 26 & 43 & 32 & 26\\
+Full & 59 & 12 & 12 & \best{55} & 14 & 13\\
+Gate & 57 & 24 & 23 & 52 & 29 & 26\\
+Prior Drive & 57 & \best{37} & \best{36} & 52 & \best{42} & \best{36}\\
+Both off & \best{60} & 15 & 15 & 54 & 16 & 15\\
+\rowcolor{ours}Compiled & 58 & 29 & 28 & 53 & 34 & 30\\
 \bottomrule
 \end{widetable}
-\captionof{table}{RPEval whole-request accuracy (Macro, \%) and overall severity (Sev., 0--5) within each preference type. Qwen grades both writers as in Table~\ref{tab:main}.}
-\label{tab:expression}
+\captionof{table}{One writer and one task plan per question. Counts on 60 profiles for suitability, exact use and their intersection. Both off disables the veto and projection.}
+\label{tab:fixed}
 \end{minipage}\par\smallskip
+\noindent Relative to disabling both controls, the veto changes 29 inputs and contributes ten and 14 additional exact answers. Projection changes seven others and adds four under each grader. The combined gains are 23.3 and 30.0 points (95\% question bootstrap intervals $[10.0,36.7]$ and $[15.0,45.0]$).
+
+\lead{A simpler choice.}
+Prior Drive leads on exact use and joint success. Compiled yields one more suitable answer per grader.
+
+The distinction is clearest on profiles where a preference offers support without determining a choice. On all 20 such profiles, the compiled input is empty. The answers still match the supporting preference eight times under GLM and ten under DeepSeek. A match alone cannot establish that the writer used a memory.
 
 \subsection{Controlling the scope of memory}
 \label{sec:mechanisms}
@@ -48,12 +48,12 @@ Variant & Micro$\uparrow$ & Macro$\uparrow$ & Sev.$\downarrow$ & Expl. & Impl.\\
 \end{minipage}\par
 
 \lead{Withholding history.}
-We bypass valid reader denials while keeping scope rules and fallbacks fixed. Enforcing the veto adds 11 correct answers on explicit requests and 13 on implicit requests, raising Macro-ACC by 4.00 points overall (Table~\ref{tab:adviceabl}). Withholding the whole packet reduces redundancy from 0.74 to 0.36 but raises underuse from 0.24 to 0.65 (Table~\ref{tab:rpecomponents}).
+We bypass valid reader denials while keeping scope rules and fallbacks fixed. Enforcing the veto adds 11 correct answers on explicit requests and 13 on implicit requests (Table~\ref{tab:adviceabl}). Redundancy falls from 0.74 to 0.36. Underuse rises from 0.24 to 0.65.
 
 \lead{Narrowing an admitted history.}
-Both conditions admit the same packets and differ in which records and instructions reach the writer. Restoring the joint projection in Equation~\ref{eq:projection} improves Micro-ACC by 1.52 points and Macro-ACC by 1.33 points overall. It adds three correct answers on explicit requests and five on implicit requests. On implicit requests, overall severity also falls from 1.37 to 1.33.
+With admission fixed, projection changes 55 inputs. Exact matches among them rise from 21 to 29. Three additional successes come from explicit requests and five from implicit requests.
 
-Of 600 inputs, 55 change under projection. Only the records and their uses vary. On these requests, exact matches rise from 21 to 29 (Appendix~\ref{app:ablations}). Section~\ref{sec:channels} varies the two fields separately.
+
 
 \par\smallskip
 \noindent\begin{minipage}{\linewidth}

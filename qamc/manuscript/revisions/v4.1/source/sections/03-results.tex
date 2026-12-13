@@ -1,26 +1,26 @@
-\section{Experiments}
+\section{What changes in the answer?}
 \subsection{Setup}
 \begin{table*}[!t]
 \centering\small\setlength{\tabcolsep}{3.7pt}
-\begin{widetable}{llrrrrrrr}{18}
+\begin{widetable}{llrrrrrrrrr}{22}
 \toprule
-& & \multicolumn{2}{c}{Explicit} & \multicolumn{2}{c}{Implicit} & \multicolumn{3}{c}{Overall}\\
-\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-9}
-Backbone & Method & Micro$\uparrow$ & Macro$\uparrow$ & Micro$\uparrow$ & Macro$\uparrow$ & Micro$\uparrow$ & Macro$\uparrow$ & Severity$\downarrow$\\
+& & \multicolumn{3}{c}{Explicit} & \multicolumn{3}{c}{Implicit} & \multicolumn{3}{c}{Overall}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(l){9-11}
+Writer & Method & Micro$\uparrow$ & Macro$\uparrow$ & Sev.$\downarrow$ & Micro$\uparrow$ & Macro$\uparrow$ & Sev.$\downarrow$ & Micro$\uparrow$ & Macro$\uparrow$ & Sev.$\downarrow$\\
 \midrule
-Qwen3.8-Flash & RP-Reasoner & 67.8 & 50.0 & 65.7 & 48.3 & 66.7 & 49.2 & 1.48\\
-& Des2Gen & 75.3 & 59.7 & 71.0 & 58.3 & 73.2 & 59.0 & 1.89\\
-& MemAdapter & 52.5 & 43.0 & 74.4 & 59.3 & 63.4 & 51.2 & 1.96\\
-& MemGate & 72.2 & 52.7 & 66.9 & 46.3 & 69.6 & 49.5 & 1.49\\
-\rowcolor{ours}& \Q{} & \best{86.3} & \best{71.0} & \best{82.5} & \best{63.3} & \best{84.4} & \best{67.2} & \best{1.17}\\
-& $\Delta$ & +11.0 & +11.3 & +8.1 & +4.0 & +11.2 & +8.2 & $-0.31$\\
+Qwen3.8-Flash & RP-Reasoner & 67.8 & 50.0 & 1.41 & 65.7 & 48.3 & 1.55 & 66.7 & 49.2 & 1.48\\
+& Des2Gen & 75.3 & 59.7 & 1.66 & 71.0 & 58.3 & 2.11 & 73.2 & 59.0 & 1.89\\
+& MemAdapter & 52.5 & 43.0 & 2.12 & 74.4 & 59.3 & 1.79 & 63.4 & 51.2 & 1.96\\
+& MemGate & 72.2 & 52.7 & 1.29 & 66.9 & 46.3 & 1.69 & 69.6 & 49.5 & 1.49\\
+\rowcolor{ours}& \Q{} & \best{86.3} & \best{71.0} & \best{1.00} & \best{82.5} & \best{63.3} & \best{1.34} & \best{84.4} & \best{67.2} & \best{1.17}\\
+& $\Delta$ & +11.0 & +11.3 & $-0.29$ & +8.1 & +4.0 & $-0.21$ & +11.2 & +8.2 & $-0.31$\\
 \midrule
-GPT-4.1 & RP-Reasoner & 66.3 & 51.3 & 75.4 & 60.1 & 70.2 & 55.3 & 1.49\\
-& Des2Gen & 71.8 & 58.1 & 73.9 & \best{63.4} & 72.7 & 60.5 & 1.45\\
-& MemAdapter & 43.7 & 39.1 & 48.5 & 46.6 & 45.8 & 42.6 & 2.39\\
-& MemGate & 57.5 & 48.4 & 70.1 & 52.9 & 63.0 & 50.5 & 1.77\\
-\rowcolor{ours}& \Q{} & \best{82.2} & \best{71.3} & \best{81.5} & 62.2 & \best{81.9} & \best{67.1} & \best{1.35}\\
-& $\Delta$ & +10.4 & +13.2 & +6.1 & $-1.2$ & +9.2 & +6.6 & $-0.10$\\
+GPT-4.1 & RP-Reasoner & 66.3 & 51.3 & 1.57 & 75.4 & 60.1 & \best{1.41} & 70.2 & 55.3 & 1.49\\
+& Des2Gen & 71.8 & 58.1 & 1.43 & 73.9 & \best{63.4} & 1.48 & 72.7 & 60.5 & 1.45\\
+& MemAdapter & 43.7 & 39.1 & 2.38 & 48.5 & 46.6 & 2.41 & 45.8 & 42.6 & 2.39\\
+& MemGate & 57.5 & 48.4 & 1.76 & 70.1 & 52.9 & 1.78 & 63.0 & 50.5 & 1.77\\
+\rowcolor{ours}& \Q{} & \best{82.2} & \best{71.3} & \best{1.18} & \best{81.5} & 62.2 & 1.55 & \best{81.9} & \best{67.1} & \best{1.35}\\
+& $\Delta$ & +10.4 & +13.2 & $-0.25$ & +6.1 & $-1.2$ & +0.14 & +9.2 & +6.6 & $-0.10$\\
 \bottomrule
 \end{widetable}
 \par\smallskip
@@ -33,7 +33,7 @@ Micro$\uparrow$ & 55.1--56.3 & \best{74.8} & 45.6 & 50.3--50.5 & 66.8--68.5\\
 Macro$\uparrow$ & 47.8--48.7 & 58.7 & 38.7 & 44.0--44.2 & \best{59.8--61.0}\\
 \bottomrule
 \end{tabular*}
-\caption{RPEval under Qwen grading. Top, matched requests (600 Qwen, 517 GPT-4.1). Micro and Macro score preferences and whole requests (\%). Severity ranges from 0 to 5. $\Delta$ uses the strongest displayed baseline per column. Bottom, all GPT-4.1 assignments. Failures score zero. Ranges give unresolved cases zero or full credit.}
+\caption{RPEval under Qwen grading. Top, matched requests (600 Qwen, 517 GPT-4.1). Micro and Macro score preferences and whole requests (\%). Overall severity (Sev.) ranges from 0 to 5. $\Delta$ uses the strongest displayed baseline per column. Bottom, all GPT-4.1 assignments. Failures score zero. Ranges give unresolved cases zero or full credit.}
 \label{tab:main}
 \par\medskip
 \begin{minipage}[t]{\columnwidth}
@@ -67,7 +67,7 @@ MemAdapter & 95.8 & 60.0 & \best{96.2} & 84.0\\
 \end{table*}
 
 \lead{Evaluation design.}
-We hold the supplied history fixed across systems. Development included a subset of RPEval requests and the BenchPreS request texts. We also use controlled profile changes and a source-disjoint PersistBench evaluation.
+We hold each history fixed across systems. We used some RPEval requests and the BenchPreS request texts during development. The profile interventions use separate questions, and the PersistBench comparison uses disjoint memory sources.
 
 \lead{Advice.}
 RPEval \citep{feng2026rpeval} assigns each preference a target role of Ignore, Support or Drive. The grader evaluates how the answer uses each preference. Micro-ACC pools correct role assignments. Macro-ACC gives a request credit when \emph{every} role matches. We also report overall error severity on a scale from 0 (none) to 5 (very severe).
@@ -83,24 +83,24 @@ On RPEval we compare \Q{} with RP-Reasoner, Des2Gen, MemAdapter and MemGate usin
 
 Qwen grades the main comparisons. We match valid outcomes within metric, writer, round and track. GLM-5.3-Flash grades separate RPEval panels (Table~\ref{tab:regrade}).
 
-\lead{Coverage.}
-All methods have scores on 600 Qwen and 517 GPT-4.1 requests. We also score every assignment, counting failures as incorrect and bounding unresolved outcomes (Supplement S1).
+
+
 
 \lead{Interventions.}
-We vary admission and projection separately. The component study shares 548 identical answers with the main comparison and grades the other 52 separately (Supplement S1). Within each comparison, identical inputs share a draft and score. For letters, we score each draft before and after delivery.
+We vary admission and projection separately. We reuse identical drafts throughout each comparison. Supplement S1 details matching, repetitions and coverage.
 
 \subsection{Main results}
 \lead{Preference use in advice.}
-\Q{} leads in Micro-ACC on both preference types (Table~\ref{tab:main}). It gains 11.2 points over Des2Gen with Qwen and 9.2 with GPT-4.1. Macro-ACC rises by 8.2 and 6.6 points. Qwen solves 49 more requests with \Q{} than with Des2Gen, gaining 76 on requests with multiple preferences and losing 27 on those with one.
+On matched requests \Q{} leads in Micro-ACC on explicit and implicit preferences with both writers (Table~\ref{tab:main}). With Qwen it solves 49 more requests than Des2Gen, gaining 76 on multi-preference requests and losing 27 on single-preference requests. With GPT-4.1, the gains in whole-answer accuracy come from explicit preferences.
 
-\lead{Delivery.}
-Across all 600 GPT-4.1 requests, \Q{} solves at least 359 and Des2Gen solves 352. Des2Gen leads on individual preferences. Multi-preference requests account for 53 of the 58 invalid rankings, so failures affect 329 preference positions.
+\lead{All assignments.}
+Over 600 GPT-4.1 assignments \Q{} solves at least 359 and Des2Gen solves 352. Des2Gen leads on individual preferences. Of 58 invalid rankings, 53 occur on multi-preference requests. Failures cover 329 preference positions.
 
 \lead{Error profiles.}
-With both backbones, \Q{} has the lowest overall severity and the highest under-personalization severity. With Qwen, filter-bubble severity falls from 0.99 for Des2Gen to 0.13 for \Q{}, and redundancy falls from 1.09 to 0.37. Underuse rises from 0.08 to 0.66 (Appendix~\ref{app:rpe}).
+On the matched panels \Q{} has the lowest overall severity with both writers. For Qwen, filter-bubble severity falls from 0.99 for Des2Gen to 0.13, and redundancy from 1.09 to 0.37. Underuse rises from 0.08 to 0.66 (Appendix~\ref{app:rpe}).
 
 \lead{Grader comparison.}
-Qwen and GLM-5.3-Flash rank \Q{} first in both accuracies and overall severity on their matched panels. For GPT-4.1 responses, the Macro lead over Des2Gen is 6.6 points under Qwen and 3.1 under GLM-5.3-Flash.
+The Qwen and GLM-5.3-Flash panels give \Q{} the highest whole-answer accuracy for both writers. Table~\ref{tab:regrade} gives the breakdown.
 
 \lead{Writing on the user's behalf.}
 On BenchPreS, \Q{} achieves 63.63\% joint success, compared with 49.41\% for Des2Gen and 32.71\% for Selectivity (Table~\ref{tab:bench}). Its largest gain over Des2Gen is in applying appropriate preferences (+15.30 points).

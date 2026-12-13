@@ -1,58 +1,33 @@
-\section{Which decisions benefit from memory?}
+\section{What should each record change?}
 \label{sec:discussion}
-\subsection{Which errors does each operation correct?}
-Bypassing the veto leaves the prior ranks intact. A newly admitted specialist packet still lacks the prior Drive vote required for projection. The general path never projects. With upstream decisions fixed, disabling both controls therefore selects an observed writer input on every request. We reuse that input's draft and score.
+\subsection{One error or several?}
+The veto changes 295 writer inputs. Projection changes 55 others. A packet newly admitted by bypassing the veto lacks the Drive vote that would trigger projection. Thus we can recover the condition with both controls off by using the corresponding observed draft on each changed input. Together the controls raise exact matches from 368 to 400 of 600 (99 wins, 67 losses, nominal request-level McNemar $p=.016$). On the 548 answers shared with the main run, the counts rise from 345 to 366.
 
-For operation $a$, let $Z_a$ indicate a change to the writer input and let $d_a$ be the change in whole-answer correctness. Since $d_a=0$ on unchanged inputs, the average gain is
-\begin{equation}
-\overline{d}_a=\Pr(Z_a=1)\,\mathbb{E}[d_a\mid Z_a=1].
-\label{eq:reach}
-\end{equation}
-The veto changes 295 inputs and improves accuracy there by 8.14 points. Projection changes 55 others and gains 14.55 points on them. Together they raise accuracy from 368 to 400 of 600 requests (99 wins, 67 losses, nominal request-level exact McNemar $p=.016$).
+On requests with several preferences, we count the role errors in the failing answer whenever exactly one answer passes. The veto wins 37 and loses three cases with multiple errors. It wins 18 and loses 13 with one error. Thus 34 of its 39 net gains correct several errors at once. Projection wins nine and loses three with one error, and wins three and loses one with several. Six of its eight net gains correct one error.
 
-\lead{One error or several?}
-We compare the operations on requests with multiple preferences. In each discordant pair we count the incorrect roles in the failing answer. With at least two errors the veto wins 37 times and loses three. With one it wins 18 and loses 13. Thus 34 of its 39 net gains come from correcting several roles at once. Projection wins nine and loses three for one error, and wins three and loses one for several. Six of its eight net gains come from correcting one role.
+\subsection{When a supporting preference decides}
+\label{sec:choices}
+Consider buying a projector screen. The wall fits a 180\,cm screen. The cheapest model is too wide. Two models fit and cost the same. Knowing the wall width eliminates one mistake. Knowing the user's preferred border color settles the choice.
 
-\subsection{A suitable answer with the wrong roles?}
-We hold a Qwen writer fixed across 20 questions with four profiles each. Each question appears with an irrelevant, supporting or decisive preference, then with both supporting and decisive preferences. GLM-5.3-Flash and DeepSeek-Flash separately judge whether the answer suits the user and whether it uses all and only the applicable records (Appendix~\ref{app:controls}).
+We fix 16 such menus before generation. Each has two profiles differing in a secondary preference. The key selects a feasible option, minimizes price, then breaks ties by preference. We score a pair only if the writer chooses correctly for both users. No grader model is involved.
 
-\lead{Who gets access?}
-For the first three profiles on 19 questions we compare two drafts per user with the same task plan, one with full history and one with none. A binary gate chooses the former whenever \Q{} admits any record. It opens 18 of 57 profiles. We enumerate all reassignments of these openings within each question.
-
-GLM and DeepSeek accept 54 and 49 answers with the observed assignment, against means of 49.67 and 43.67. Only 0.58\% and 0.12\% of assignments do at least as well. Full access gives 56 and 52 suitable answers but halves exact use, from 24 to 12 and 28 to 14.
-
-\lead{What enters after admission?}
-Replacing the binary gate with the compiled input raises exact use to 29 and 33. Both graders identify the same five additional successes, all on profiles with a decisive preference. Suitability reaches 55 and 50. Relative to full access, compilation improves exact use on 13 and 12 of the 19 questions, with ties on the rest. The advantage in exact use over full access persists without a task plan (Table~\ref{tab:controlled}).
+With the same task plan and writer, Prior Drive gets six pairs right and the compiled input gets 13. Full and Drive plus Support solve all 16. Prior Drive exposes the requirement on every trial but the tie breaker on only 15 of 32. A secondary preference can matter precisely because another record has narrowed the choice.
 
 \subsection{What travels with a record?}
 \label{sec:channels}
 \input{figures/withdrawal}
-Across all 80 profiles, projection narrows 13 packets from ten questions. It removes 22 records and 28 references to them. Five packets change in more than one channel. We cross the original and restricted records with the original and restricted instructions while holding the plan and writer fixed.
+We add a fourth profile with both a decisive and a supporting preference to each of the 20 questions in Section~\ref{sec:who}. Across 80 profiles, projection narrows 13 packets, removing 22 records and 28 instructions. We cross original and restricted records with original and restricted instructions, holding the plan and writer fixed.
 
-The two fields have asymmetric effects (Figure~\ref{fig:withdrawal}). Restricting instructions alone leaves eight distracting preferences in use. Restricting records alone leaves one but breaks 28 references. Joint projection removes all 28 with the same aggregate distraction count. Each grader finds one improvement and one regression between the last two rows.
-
-On all ten projected inputs in the RPEval study below, withdrawing 25 records alone leaves 32 references. Joint withdrawal removes them. Suitability totals remain eight under GLM and seven under DeepSeek. DeepSeek changes its verdict once in each direction.
-
-\lead{How selective should the compiler be?}
-Giving the writer only the prior's decisive records and no instructions (Prior Drive in Table~\ref{tab:controlled}) improves exact use with a task plan from 32 to 45 under GLM and 40 to 51 under DeepSeek. Suitability stays at 77 under GLM and falls from 71 to 67 under DeepSeek.
-
-We then keep the instructions linked and replace only the selector in Equation~\ref{eq:selection}. Two of 47 RPEval inputs change, with no net change in exact use. Seven of 80 constructed inputs change. DeepSeek credits three new exact matches but judges two of those same answers unsuitable after the switch. In both cases the compiled answer had suited the user.
-
-\subsection{Can both users accept a better answer?}
-In Figure~\ref{fig:method}, the same lunch suits both users. To measure the value of knowing the first user's history, we vary the input to the writer. To measure compatibility, we keep the resulting answers fixed and vary the history shown to the grader.
-
-We pair each of 47 distinct RPEval questions with two histories. One mixes relevant and irrelevant preferences. The other contains only records to ignore. For the first user, we compare the deployed Qwen answer with a draft from the same task plan without records or linked instructions. GLM accepts 39 answers with memory and 23 without, DeepSeek 34 and 19. Suitability rises by 34.0 and 31.9 points (95\% paired question bootstrap intervals $[21.3,48.9]$ and $[19.1,44.7]$).
-
-Both graders agree on 14 improvements and neither finds a loss. All 14 occur among the 23 requests where a reference Drive record reaches the writer. On eight of these questions both graders accept both drafts for the second user. Observing only that the two people could use the same answer would miss the gain for the first.
+Restricting the instructions alone leaves eight distractions in use under either grader (Figure~\ref{fig:withdrawal}). Restricting the records alone leaves one. Joint withdrawal keeps that count at one and removes all 28 broken references. The records account for most of the behavioral change. The links allow us to distinguish these two effects.
 
 \section{Conclusion}
-A quiet room matters when choosing a place to work. It need not decide where to get takeout. The same distinction applies inside a memory system. Whether to consult history, which choices it should affect and how those choices appear in a message are separate decisions. \Q{} makes them explicit. The paired histories show why we measure what changes for the person asking, even when someone else would choose the same lunch.
+The allergy rules out a dish. A second preference can settle a tie between the dishes that remain. \Q{} links these decisions to the records that inform them. Varying who gets access, what reaches the writer and who can use the answer reveals benefits that a comparison of two people's lunches would miss.
 
 \section*{Limitations}
-Our experiments concern supplied profiles and automated judgments. The controlled comparisons hold the task plan fixed and vary the history available at writing time. Human readers could directly assess whether a preference helped them decide, particularly when two answers are both acceptable.
+Our paired tests concern supplied profiles, fixed candidate answers and automatic judgments. The two-history test measures acceptance of the same answer under two profiles. A study with users making their own choices could measure how often such recommendations change a decision.
 
 \section*{Ethical Considerations}
-An allergy can guide a restaurant choice without appearing in a message to the restaurant. Senders should be able to review what the recipient will learn before dispatch.
+A dietary constraint can guide a recommendation without appearing in a message. Senders should control which personal information a recipient sees.
 
 \section*{Acknowledgments}
 Generative AI assisted with literature search, study design, implementation, analysis, drafting and editing.

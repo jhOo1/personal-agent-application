@@ -15,7 +15,7 @@ def read_tables(directory):
    vals=[];emph=[]
    for c in l.split('&')[1:]:
     x=re.sub(r'\\best\{([^}]+)\}',r'\1',c).replace('$','').replace('\\\\','').strip()
-    if re.fullmatch(r'[+-]?\d+\.\d+',x):
+    if re.fullmatch(r'[+-]?\d+\.\d+',x) or (i==4 and x.isnumeric()):
      vals.append(x);emph.append('\\best' in c)
    if vals:out[i].append(vals);bold[i].append(emph)
  return out,bold
@@ -84,55 +84,102 @@ def check_studies():
    gains.append((old['suitable'],new['suitable']))
  assert len(gains)==3 and gains.count(('1','0'))==2
 
+def check_questions():
+ import json,controls,shared,frontier,reuse,panels,analyze_grid
+ assert reuse.check(root)['shared']['both_off']==[1271,345,84,63]
+ assert reuse.check(root)['multiple']['both_off']==[1038,112,52,16]
+ a=controls.report(root)
+ for j,counts,ci in [('glm-5.3-flash',[15,29,60,58,10,4],[10.,36.67]),('deepseek-flash',[16,34,54,53,14,4],[15.,45.])]:
+  assert [a[j][k] for k in ('off','on','suitable_off','suitable_on','veto_net','projection_net')]==counts
+  assert a[j]['ci_pp']==ci
+ rows=[r for r in panels.profiles(root) if r['tag']!='D']
+ assert len(rows)==60
+ def outcomes(arm):
+  return [str(sum(panels.value(r,arm,j)[k] for r in rows)) for j in range(2) for k in range(3)]
+ off=[0]*6
+ for q in json.loads((root/'controls.json').read_bytes()):
+  for i,(_,before,after) in enumerate(q['profiles']):
+   gold=''.join(str(int(i!=0 and n==q['slot'])) for n in range(4))
+   for j,bits in enumerate(before):
+    v=int(bits[4]);e=int(gold==bits[:4])
+    for k,v0 in enumerate((v,e,v*e)):
+     off[j*3+k]+=v0
+ assert [outcomes(arm) for arm in panels.ARMS[:4]]+[list(map(str,off)),outcomes('Compiled')]==t[4]
+ r=shared.report(root)
+ g=r['both_judges']
+ assert [g[k] for k in ('gains','gains_compatible','gains_both_drafts_compatible',
+                         'gains_exclusive','gains_alternate_disputed','exclusive','exclusive_off_passes_both')]==[14,10,8,2,2,6,4]
+ assert r['glm-5.3-flash']['gain_exclusive']['cells']==[[3,13],[6,25]]
+ assert r['deepseek-flash']['gain_exclusive']['cells']==[[5,10],[4,28]]
+ f=frontier.report(root)
+ base=f['recovered_57']
+ assert base['assignments']==3**17
+ assert base['both_exact']['assignments']==864 and base['both_suitable']['assignments']==729
+ assert base['both_exact']['secondary_ceiling']==[53,47] and base['both_suitable']['primary_max']==[56,50]
+ assert len(base['witnesses']['conflicts'])==4 and base['strictly_beat_gate_on_all_four']==2007
+ assert f['complete_51']['both_exact']['secondary_loss']==[3,2]
+ assert f['recovered_76']['both_exact']['secondary_loss']==[2,3]
+ a=analyze_grid.compare(root/'decisions.json')['arms']
+ assert [a[k]['both'] for k in ('empty','prior','compiled','deployed','broad','full')]==[0,6,13,12,16,16]
+ assert a['prior']['fact']==32 and a['prior']['visible']==15
+ assert '864' in (root/'sections/02-pairs.tex').read_text(encoding='utf8')
+
 def verify():
  check_mechanisms()
  check_studies()
+ check_questions()
  data=list(csv.DictReader((root/'table_values.csv').open(encoding='utf-8-sig')))
  for r in data:
   i,j,k=[int(r[f]) for f in ('table','row','metric_index')]
   assert t[i][j-1][k-1]==r['value'],(r,t[i][j-1][k-1])
  assert sum(len(row) for rows in t.values() for row in rows)==len(data)
- assert [r[-1] for r in t[1] if len(r)==7 and not r[0].startswith('+')]==[r[0] for r in t[7]]
+ assert [r[-1] for r in t[1] if len(r)==9 and not r[0].startswith('+')]==[r[0] for r in t[7]]
  for j in range(10):
   main=t[1][j+j//5]
-  assert t[4][j][::2]==[main[1],main[3]]
+  assert len(main)==9
  for i in range(2):
   for k in range(2):
    for l,m in enumerate((1,4)):
-    assert t[4][5*i+m][2*k+1]==t[8][4*i+2*k+l][0]
+    assert t[1][6*i+m][3*k+2]==t[8][4*i+2*k+l][0]
  assert [r[:3] for r in t[5]]==[r[:3] for r in t[10][:3]]
  for j in range(3):
   assert t[5][j][3:]==[t[10][3+j][1],t[10][6+j][1]]
  assert t[6]==t[11][:4] and bold[6]==bold[11][:4]
  from evidence import refreshed
- for table,rows in refreshed().items():
+ old=refreshed()
+ for j,group in enumerate(old.pop(4)):
+  main=t[1][j+j//5]
+  assert [main[k] for k in (1,2,4,5)]==group
+ for table,rows in old.items():
   assert len(rows)==len(t[table])
   for idx,row in enumerate(rows):
    if row is not None:
-    assert row==t[table][idx],(table,idx+1,row,t[table][idx])
+    current=t[table][idx]
+    if table==1:current=[current[k] for k in (0,1,3,4,6,7,8)]
+    assert row==current,(table,idx+1,row,current)
  assert [r[0] for r in t[1][5::6]]==['+11.0','+10.4']
- assert t[1][5][4:6]==['+11.2','+8.2'] and t[1][11][4:6]==['+9.2','+6.6']
- report=(root/'sections/05-discussion.tex').read_text(encoding='utf8')
- assert '99 wins, 67 losses' in report and '14 improvements' in report and 'eight of these questions' in report
+ assert t[1][5][6:8]==['+11.2','+8.2'] and t[1][11][6:8]==['+9.2','+6.6']
+ report=' '.join(p.read_text(encoding='utf8') for p in (root/'sections').glob('*.tex'))
+ assert '99 wins, 67 losses' in report and '14 improvements' in report and 'eight have both drafts' in report
  assert '32 references' in report and '21.3,48.9' in report and '19.1,44.7' in report
  app=(root/'sections/07-appendices.tex').read_text(encoding='utf8')
  assert app.count(' & GLM-5.3-Flash & ')==2
  assert all('GLM-5.2' not in x.read_text(encoding='utf8') for x in (root/'sections').glob('*.tex'))
 
  for j in range(5):
-  assert t[9][j] == t[1][j][4:6] + t[7][j], ('Qwen/Qwen', j)
-  assert t[9][10+j] == t[1][6+j][4:6] + t[7][5+j], ('GPT-4.1/Qwen', j)
+  assert t[9][j] == t[1][j][6:8] + t[7][j], ('Qwen/Qwen', j)
+  assert t[9][10+j] == t[1][6+j][6:8] + t[7][5+j], ('GPT-4.1/Qwen', j)
  for block in [0,6]:
   first=t[1][block:block+6]
-  for k in range(7):
-   baseline=(max if k!=6 else min)(D(row[k]) for row in first[:4])
+  for k in range(9):
+   baseline=(max if k%3!=2 else min)(D(row[k]) for row in first[:4])
    assert D(first[4][k])-baseline==D(first[5][k]),(k,first)
  for start,stop in [(0,3),(3,6),(6,9),(9,11),(11,13)]:
   for k in range(8):
    values = [D(row[k]) for row in t[10][start:stop]]
    leader = (max if k < 2 else min)(values)
    assert [row[k] for row in bold[10][start:stop]] == [v == leader for v in values]
- for i,block,up in [(1,6,[1]*6+[0]),(2,3,[1,0,1,1,1]),(3,3,[1]*4),(4,5,[1,0,1,0]),(5,3,[1,1,0,1,1]),(6,2,[1,0,1,1,1]),(7,5,[0]*6),(8,2,[0]*6),(9,5,[1,1]+[0]*6),(11,2,[1,0,1,1,1])]:
+ for i,block,up in [(1,6,[1,1,0]*3),(2,3,[1,0,1,1,1]),(3,3,[1]*4),(4,6,[1]*6),(5,3,[1,1,0,1,1]),(6,2,[1,0,1,1,1]),(7,5,[0]*6),(8,2,[0]*6),(9,5,[1,1]+[0]*6),(11,2,[1,0,1,1,1])]:
   for start in range(0,len(t[i]),block):
    size=block-1 if i==1 else block
    for k,a in enumerate(up):
@@ -148,5 +195,5 @@ def verify():
    _,name,*fields=[x.strip() for x in line.strip('|').split('|')]
    glms[name]=[str(D(v).quantize(D('0.1'),rounding=ROUND_HALF_UP)) for v in fields[:2]]+fields[2:]
  assert [glms[n] for n in ('RP-Reasoner','Des2Gen','MemAdapter','MemGate','QAMC')]==t[9][-5:]
- print(f'{len(data)} numeric entries in 12 tables verified. Repeated values agree across Tables 1/4/7/8/9, 5/10 and 6/11. Leaders, GPT coverage, route bounds and selector comparisons verified.')
+ print(f'{len(data)} numeric entries in 12 tables verified. Repeated values agree across Tables 1/7/8/9, 5/10 and 6/11. Leaders, GPT coverage, route bounds and selector comparisons verified.')
 if __name__=='__main__':verify()

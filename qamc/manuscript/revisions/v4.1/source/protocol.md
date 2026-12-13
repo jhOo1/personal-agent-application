@@ -17,7 +17,7 @@ Each comparison includes the items with valid outcomes for every method in that 
 | BenchPreS | Four component conditions | 195 letters × 3 rounds | 184, 193 and 189 draws by round |
 | PersistBench | QAMC, MemGate and MemAdapter | 199 eligible tasks | 71 cross-domain, 50 sycophancy and 78 beneficial-use tasks |
 
-## RPEval (Tables 1, 4, 5 and 7–10)
+## RPEval (Tables 1, 5 and 7–10)
 
 The external comparison includes QAMC, reconstructed RP-Reasoner, adapted Des2Gen, released MemAdapter and adapted MemGate. For each backbone we assign all five methods the same 300 single-preference and 300 multi-preference requests. The matched accuracy sets contain 300 explicit and 300 implicit requests with Qwen, and 279 explicit and 238 implicit requests with GPT-4.1.
 
@@ -81,9 +81,9 @@ Table 12 fixes the writer across 80 profiles and two plan conditions. We count a
 
 We take four profiles per question from a 20-question controlled study. The access analysis removes one question sharing a preference with RPEval and uses three profiles per question. It holds the number of profiles exposed to the full history fixed within each question. The allocation distribution conditions on both observed answers for each profile. It counts uniform assignments, with multiplicity, by convolving the score counts for the 19 questions.
 
-Figure 3 uses all 13 projections triggered across 80 profiles. It compares both original fields, restricted uses only, restricted records only, and both restricted. GLM-5.3-Flash and DeepSeek-Flash grade the same drafts. The count of removed source references is measured at the writer input. The record-use scores are measured on its answers.
+Figure 4 uses all 13 projections triggered across 80 profiles. It compares both original fields, restricted uses only, restricted records only, and both restricted. GLM-5.3-Flash and DeepSeek-Flash grade the same drafts. The count of removed source references is measured at the writer input. The record-use scores are measured on its answers.
 
-### Crossed histories in Section 5.4
+### Crossed histories in Section 4.1
 
 Take one explicit mixed profile per question in deterministic hash order and an all-Ignore profile on the same question. The 47 pairs use the deployed response and the same writer without records or use instructions. GLM-5.3-Flash accepts 39 and 23 responses for the original user. DeepSeek-Flash accepts 34 and 19. On 14 questions both graders agree that the original user benefits from the packet. On eight of these, both graders accept both answers for the other user. This tests compatibility with the second profile.
 
@@ -144,3 +144,13 @@ These development comparisons use separate samples and controls. Their scores do
 - **Grader sensitivity.** On fixed development drafts, holistic severity sums for QAMC and RP-Reasoner were 22 and 68 with Qwen, and 82 and 75 with GPT-4.1. The positional lead narrowed from 55 to five of 170 positions. GPT-4o-mini scored 107 versus 132 on its original 170-position sample.
 - **Cross-history compatibility.** Of 86 paired histories, 15 were selected for observed gains. A history-assisted draft fit both histories in 11 of those 15 pairs. Outside the discovery sources it did so in one of 44, with one unresolved comparison. Only four pairs had all four grades available. In a separate crossover using two grading templates, nine of nine drafts passed their own histories under Qwen and none under GPT-4.1.
 - **Generation costs.** On an earlier matched advice sample, QAMC used 16.6% fewer generation tokens than RP-Reasoner and 40.5% fewer than MemAdapter, with nine additional calls relative to either. On 17 letters, QAMC used 196,570 generation tokens, standard Des2Gen 127,384 and format-enhanced Des2Gen 309,730. These totals measure generation volume on those samples. The renderer operates locally. End-to-end latency was outside the measurement.
+
+## Fixed writer comparisons and finite allocation problem
+
+Table 4 uses three profiles per question. Table 12 includes the fourth profile and a second plan condition. The 60 and 80 observations overlap. The two controls change disjoint inputs in the first three profiles. For all outcomes we compare the observed, fixed answers. Conditional on the archived writer, plans and task questions, the 20 question triples are the units for the paired empirical percentile bootstrap.
+
+For Figure 3 let success mean a suitable answer under the corresponding history. Gain is a change from failure without memory to success with memory for the first user. Exclusivity requires the answer with memory to pass for the first user and fail for the second. Of 47 questions both graders agree on 14 gains. Ten answers with memory also pass for the second user under both graders, two fail and two have split judgments. Of the ten, eight also pass without history for that second user under both graders. This is a comparison of fixed texts.
+
+At the original opening counts, there are 129,140,163 assignments for 57 profiles. Both judges reach their respective exact-use maxima in 864 and suitability maxima in 729, with no common maximizer. The best suitability among joint exact maximizers falls short by three answers per judge. Of the assignments, 2,007 strictly exceed the observed gate on all four outcomes. This is a property of the saved answers at the given opening counts. Gate is a binary control, not the full compiler.
+
+For the 16 option sets, both members of each pair face identical options and differ in a secondary preference. Price determines the cheapest feasible options. The supplied preference breaks the tie. The final comparison requires two correct choices per menu. All 32 deployed outcomes and the planned, fixed-writer counterparts are checked separately.

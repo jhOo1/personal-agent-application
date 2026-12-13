@@ -1,7 +1,7 @@
 \section{Component comparisons}
 \label{app:ablations}
 \noindent
-Over 600 requests the veto wins 87 and loses 63. Projection wins 12 and loses four (two-sided exact McNemar $p=.060$ and $.077$ per request). Questions can recur. All 55 projection changes involve multiple preferences.
+The veto wins 87 and loses 63. Projection wins 12 and loses four (two-sided exact McNemar $p=.060$ and $.077$ per request). All 55 projection changes occur on multi-preference requests. Of the 300 multi-preference requests, 248 share a draft across studies. Their exact matches rise from 112 to 148 with both controls.
 
 \lead{Letter comparisons.}
 In the first batch the four-way intervention changes only the 77 directly compiled letters. The 118 delegated letters share outcomes across conditions.
@@ -41,7 +41,7 @@ Prior Drive & 76 & \best{44} & 74 & \best{45}\\
 \label{tab:controlled}
 \end{minipage}\par\medskip
 \lead{Profiles and grading.}
-Each of 20 Chinese questions from the RPEval construction pool has four profiles. Three share three Ignore records and vary a fourth between Ignore, Support and Drive. The last replaces another Ignore item with Support alongside Drive. We balance positions. Suitability requires concrete advice respecting constraints without invented personal facts.
+Of 756 construction questions, we exclude published requests, three examples and near duplicates, and require distinct candidate records. We take 20 of 102 eligible questions in hash order, balancing the varying position. The fourth profile combines Drive and Support. Table~\ref{tab:fixed} resamples 20 triples with replacement by exact convolution. Exchanging requests in ten cross-topic pairs while preserving the Drive profiles drops target exposure from 18 to one.
 
 \lead{The same writer across conditions.}
 Gate uses Full when Compiled passes any record and Empty otherwise. Prior Drive supplies only records the prior calls decisive, with no instructions. Compiled supplies the selected records and uses. We keep the request, writer and decoding fixed. Replacing the plan with a null field increases the exact-match advantage over Full from 15 and 17 to 28 under both graders.
@@ -50,13 +50,13 @@ Gate uses Full when Compiled passes any record and Empty otherwise. Prior Drive 
 We also change only Eq.~\ref{eq:selection}, keeping all three channels. Twelve of 47 RPEval profiles and 20 of 80 constructed profiles qualify for a second ranking. All 23 packets narrowed by \Q{} match the prior-only variant. On RPEval, correct roles rise from 247 to 249 of 283 (Qwen) and 250 to 252 (GLM) under the substitution. Exact counts stay at 27 and 29. On constructed profiles it gives 35 and 42 exact and 77 and 68 suitable answers.
 
 \lead{Access.}
-We exclude one question sharing a preference with the benchmark and use the first three profiles. Sixteen questions have one opening, two have none and one has two. We convolve within-question counts over $3^{17}$ assignments. All 20 Support-only profiles yield an empty compiled input, yet the answers align with the preference eight and ten times.
+The allocation study includes two recovered GLM ratings. Each question contributes a vector of suitable and exact counts per grader for every feasible subset of openings. Sixteen questions have one opening, two have none and one has two. We convolve these distributions. Gate gives 17 of 18 openings to profiles with a Drive record. Joint exact maximizers give them four to 11. Removing both questions with recovered grades leaves a minimum cost of three and two suitable answers (51 profiles). Including fourth profiles gives costs of two and three (76).
 
 \lead{Records and instructions.}
-The 13 projections remove 16 Ignore and six Support records. In Figure~\ref{fig:withdrawal} row order, credited Support counts are 6, 5, 3, 3 under GLM and 5, 5, 3, 2 under DeepSeek. Restricting only records and restricting both fields tie on Ignore counts. For each grader, one profile improves and another worsens.
+The 13 projections remove 16 Ignore and six Support records. In Figure~\ref{fig:withdrawal} order, Support counts are 6, 5, 3, 3 under GLM and 5, 5, 3, 2 under DeepSeek. On ten projected RPEval profiles removing 25 records alone leaves 32 references. Joint restriction removes them. Both yield eight suitable answers under GLM and seven under DeepSeek.
 
 \lead{Implementation check.}
 For three sources, crossing both readers' eight possible Drive sets with eight exclusion masks gives 512 synthetic cases. The prior closes 64. All 448 open cases preserve exactly the expected records, references, order and task plan under Eq.~\ref{eq:projection}, including after repeated restriction.
 
 \lead{Two histories.}
-We choose an explicit mixed and an all-Ignore profile per question in hash order. Withholding history changes 28 inputs. We resample the 47 question pairs 10,000 times for percentile intervals. On the 14 agreed gains, both drafts suit the second user in eight cases, only the draft without history in two, and the graders disagree on four.
+We choose profile pairs in hash order and resample the 47 questions 10,000 times for percentile intervals. Of the ten agreed gains that also suit the second user, eight have both drafts accepted by both graders for that user. All 14 agreed gains occur among 23 requests where a reference Drive record reaches the writer.

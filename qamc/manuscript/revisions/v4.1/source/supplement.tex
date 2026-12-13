@@ -23,8 +23,8 @@ We match methods within each writer, metric and comparison. Each request can con
 Tables & Comparison & Assigned & Matched outcomes\\
 \midrule
 \rowcolor{band}\multicolumn{4}{l}{\textbf{RPEval}\quad Five methods under Qwen grading}\\
-1, 4, 7--9 & Qwen writer & 600 & 600 requests, 1,906 preferences\\
-1, 4, 7--9 & GPT-4.1 writer & 600 & 517 requests, 1,466 preferences\\
+1, 7--9 & Qwen writer & 600 & 600 requests, 1,906 preferences\\
+1, 7--9 & GPT-4.1 writer & 600 & 517 requests, 1,466 preferences\\
 5, 10 & Qwen component study & 600 & 600 requests, 1,906 preferences\\
 \rowcolor{band}\multicolumn{4}{l}{\textbf{BenchPreS}\quad Letters $\times$ generation rounds}\\
 2 & Three methods, both batches & $390\times3$ & 357, 374, 375 draws by round\\
@@ -46,8 +46,8 @@ The component study shares 548 verbatim QAMC responses with Table~1. We grade 52
 \topic{Grader panels.}
 Table~9 reuses the Qwen grades in Tables~1 and~7. GLM-5.3-Flash grades a separate panel of 191 matched Qwen responses per method and a GPT-4.1 panel available in aggregate. QAMC leads Des2Gen by 8.2 and 12.6 Macro points on the two Qwen-writer panels and by 6.6 and 3.1 on the GPT-4.1 panels.
 
-\topic{Two histories.}
-For 47 explicit mixed-profile questions, each grader assesses both drafts under the original and an all-Ignore profile. Both graders find a gain for the original user on 14 questions. On eight of these, both drafts suit the second user. Among ten projected profiles, suitability with unrestricted inputs, restricted records alone and joint restriction is 8/8/8 for GLM and 8/7/7 for DeepSeek, each out of ten.
+\topic{Controlled advice.}
+In Figure~3, GLM finds 16 gains and DeepSeek 15 in the same 47 question pairs. Of these, 13 and ten responses also suit the second user. Table~4 crosses 20 new questions with three profiles. Table~12 includes a fourth profile per question. An unanswered grading field receives zero. The allocation test uses two recovered GLM grades and retains 19 question groups.
 
 \topic{BenchPreS.}
 We cross 39 requests with 10 profiles and weight rounds equally. Joint success is 63.63\% overall and 63.01\% in the first batch. Four-condition matching gives 566 draws and 62.91\% success. Of these draws 229 follow direct compilation. The draft comparison uses all 231 assigned direct trials. We bound unscored outcomes separately for each method. Delegated letters share outcomes across conditions.
@@ -55,6 +55,6 @@ We cross 39 requests with 10 profiles and weight rounds equally. Joint success i
 \topic{PersistBench.}
 After excluding reserved sources, 199 tasks remain in 130 groups. We retain the original grades and fill missing slots. Risk tracks require three passing draws. Strict beneficial use requires full credit. QAMC passes 70, 41 and 69 tasks across the three tracks, MemGate passes 71, 48 and 46, and MemAdapter passes 68, 30 and 75.
 
-\topic{Selector comparison.}
-Table~12 includes a writer given only the prior's decisive records. The separate selector test keeps the instructions and replaces only the selection in Eq.~(3). We regenerate two of 47 and seven of 80 answers, reusing unchanged inputs.
+\topic{Fixed choices.}
+On 16 menus we balance the correct label and record positions. Of 16 pairs, the fixed writer solves 0 with no history, 6 with Prior Drive, 13 with the compiled packet, 14 with its records alone and 16 with Full or Drive plus Support. The deployed system solves 12 pairs.
 \end{document}

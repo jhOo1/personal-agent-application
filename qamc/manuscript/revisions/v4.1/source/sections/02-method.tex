@@ -1,7 +1,7 @@
 \section{Query-Adaptive Memory Control}
 \label{sec:method}
 \subsection{From a source to a decision}
-The same allergy can rule out a dish, motivate a question about the sauce, or remain private in a letter. The unit of control is a record paired with a decision it can inform.
+The same allergy can rule out a dish, motivate a question about the sauce, or remain private in a letter. We represent a memory by its source and the decision it informs.
 \input{figures/method}
 
 For request $q$ and current facts $x$, let $r=\rho(q,x)$ be the task. Given an ordered history $M$ and its layout $\ell$, compiler $C_r$ assigns two outputs. The writer $W_r$ receives evidence and instructions $w$. The delivery rule $R_r$ receives the permitted edit $a$.
@@ -9,7 +9,7 @@ For request $q$ and current facts $x$, let $r=\rho(q,x)$ be the task. Given an o
 (w,a) &= C_r(q,x,M,\ell), \label{eq:compile}\\
 y_0 &= W_r(w), \qquad y=R_r(y_0;a). \label{eq:write}
 \end{align}
-Advice uses a structured packet of evidence and returns the draft $y_0$ unchanged. Correspondence selects expression records and can authorize a reversible edit. In either case the task constrains the uses of each source. Appendix~\ref{app:implementation} specifies routing and the general path.
+In advice, $w$ can include a record and a direction to use it when choosing a dish. In a letter, $w$ can include a question to ask the recipient and $a$ can authorize emphasis. Advice returns the draft unchanged. Appendix~\ref{app:implementation} gives the task routing and defaults.
 
 \subsection{Admitting history for advice}
 \label{sec:tma}
@@ -44,7 +44,7 @@ We apply the same restriction to the ordered records and to each list of instruc
 Thus withdrawing the quiet-caf\'e preference $m_3$ also removes the instruction $u_3$ to favor that venue. The same decision applies across channels.
 
 \begin{samepage}
-Every retained instruction has a visible source. For any valid packet, this follows from the shared restriction in Equation~\ref{eq:projection}.
+Since both fields use the same source set, every retained instruction has a visible source.
 \begin{equation}
 \bigcup_{c\in\mathcal C}\operatorname{ids}(\restrict{U^c}{S})
 \subseteq\operatorname{ids}(\restrict{B}{S}).
@@ -52,9 +52,9 @@ Every retained instruction has a visible source. For any valid packet, this foll
 \end{equation}
 \end{samepage}
 \lead{What survives a withdrawal?}
-Fix $S$ and allow only deletions, preserving text and order. Equation~\ref{eq:projection} gives the unique largest packet with sources in $S$ and no dangling references. Every legal output must drop records outside $S$ and all entries that cite them. The projection keeps every other entry, so any legal output is a subsequence of it in each field. Two restrictions therefore compose as $\Pi_T\Pi_S=\Pi_{S\cap T}$ on the same packet. This property concerns explicit references. A writer can still infer a preference from other text.
+For fixed $S$, projection keeps the largest valid packet obtainable by deletion. Every valid result must drop records outside $S$ and references to them. The compiler preserves all other entries and their order. Repeated restrictions compose as $\Pi_T\Pi_S=\Pi_{S\cap T}$.
 
-In a recorded example, three sources supply three influence entries, two grounding references and two expression instructions. Both readers select the same one source. Its three entries survive, one per channel. Section~\ref{sec:channels} separates the effects of changing the records and the instructions.
+One observed packet contains three records and seven uses. Both readers select one record. Its influence, grounding and expression entries all survive. We can now vary records and instructions independently and check whether each change reaches the answer (Section~\ref{sec:channels}).
 
 \subsection{Writing for a recipient}
 \label{sec:aer}

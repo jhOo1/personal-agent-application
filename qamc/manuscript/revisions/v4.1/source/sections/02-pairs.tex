@@ -1,0 +1,36 @@
+\section{Who benefits from a memory?}
+\label{sec:paired}
+\input{figures/benefit}
+\subsection{Two comparisons for the same lunch}
+Suppose I could eat the tofu bowl and so could my colleague. The missing comparison is with the lunch I would have received had the assistant known less about me.
+
+For a question and a user history $h$, we give the writer the compiled input or the same plan with records and uses removed, yielding $y_1$ and $y_0$. Let $u(y,h)$ indicate that an answer suits $h$. We compare $y_1$ with $y_0$ for $h$, then evaluate $y_1$ for a second history $h'$.
+\begin{align}
+G &= u(y_1,h)-u(y_0,h), \label{eq:gain}\\
+X &= u(y_1,h)-u(y_1,h'). \label{eq:exclusive}
+\end{align}
+A gain ($G=1$) means access helps the original user. Exclusivity ($X=1$) means only that user in the pair can use the resulting answer. The first comparison changes the writer input. The second changes the user for whom we judge the same answer.
+
+\lead{Paired histories.}
+For each of 47 distinct RPEval questions we pair an explicit history containing both applicable and irrelevant records with a second history containing only irrelevant records. Withholding changes 28 writer inputs. GLM-5.3-Flash and DeepSeek-Flash grade each Qwen3.8-Flash answer separately under each history. They require concrete advice that respects the user's constraints without inventing personal facts.
+
+\lead{What a comparison across users misses.}
+GLM accepts 39 answers with history and 23 without. DeepSeek accepts 34 and 19. Suitability rises by 34.0 and 31.9 points (paired 95\% intervals $[21.3,48.9]$ and $[19.1,44.7]$). Neither grader finds a loss.
+
+Both graders agree on 14 improvements. In ten the answer also suits the second user, in two it suits only the first, and in two the graders disagree about the second. Conversely, both identify six answers suitable only for the original user. In four of the six, that user could also use the answer written without history (Figure~\ref{fig:benefit}).
+
+\subsection{Which user gets access?}
+\label{sec:who}
+If memory helps some users more than others, a policy with a fixed number of openings should benefit from assigning them to the right requests. We test this prediction with two possible answers for every profile, one written with full history and one with none. This holds the writer and the task plan fixed.
+
+We draw 20 questions from the RPEval construction pool after removing published questions and near matches. For each, we vary one of four preferences. It is irrelevant (\emph{Ignore}), helpful (\emph{Support}) or decisive (\emph{Drive}). The other three are irrelevant. We exclude one question sharing a record with the benchmark from the allocation test. For the 57 remaining profiles, Gate selects the full answer if \Q{} admits any record and the empty answer otherwise.
+
+\lead{Equal access budgets.}
+Gate opens 18 profiles. We keep the number of openings per question fixed and enumerate all $3^{17}$ assignments. Gate yields 54 and 49 suitable answers, against means of 49.67 and 43.67. Only 0.58\% and 0.12\% of assignments do as well or better under the respective graders.
+
+\lead{Can perfect selection serve both goals?}
+We also count \emph{exact use}, where the answer reflects all applicable records and no irrelevant ones. For each question we score each possible allocation on both outcomes under both graders. Adding the resulting count vectors across questions gives the attainable totals (Appendix~\ref{app:controls}).
+
+There are 864 assignments maximizing exact use under both graders (31 and 33). At best they yield 53 and 47 suitable answers. Another 729 reach both suitability maxima of 56 and 50. Even the best choice among the exact maximizers costs three suitable answers per grader.
+
+The conflict occurs on four questions. In one, both graders credit the answer written without history for matching a decisive preference, yet find it unsuitable. Opening the profile makes the answer suitable. GLM now detects a distractor too, so maximizing exact use gives the only opening to a user with no applicable preferences.

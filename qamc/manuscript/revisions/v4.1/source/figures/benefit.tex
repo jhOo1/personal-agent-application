@@ -1,0 +1,19 @@
+\begin{figure}[t]
+\centering\small
+\definecolor{depend}{RGB}{213,232,243}
+\definecolor{contrast}{RGB}{249,228,205}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{Gain}} & \multicolumn{2}{c}{\textbf{No gain}}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Grader & Only $h$ & Both & Only $h$ & Other\\
+\midrule
+GLM & 3 & \cellcolor{depend}\textbf{13} & \cellcolor{contrast}6 & 25\\
+DeepSeek & 5 & \cellcolor{depend}\textbf{10} & \cellcolor{contrast}4 & 28\\
+\bottomrule
+\end{tabular*}
+\caption{Who benefits and who can use the answer? Each row covers 47 questions. Blue counts gains for $h$ where the answer also suits $h'$. Orange counts answers suitable only for $h$ where withholding memory works just as well for $h$.}
+\label{fig:benefit}
+\end{figure}
