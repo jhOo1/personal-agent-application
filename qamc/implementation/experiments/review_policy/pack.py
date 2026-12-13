@@ -34,9 +34,10 @@ def pack(output):
         mapping[name]=(HERE/name).read_text(encoding='utf8')
     rubric=literal('paired_switch_v1/collect.py', 'RUBRIC')
     comparison=literal('paired_preference_v1/prefer.py', 'SYSTEM')
+    action=literal('standing_v1/sample_run.py', 'SUFFIX')
     mapping['controlled_prompts.json']=json.dumps(
         dict(use=GRADE,suitability=SUIT,paired_suitability=rubric,direct_preference=comparison,
-             check=CHECK,plain=WRITE,
+             check=CHECK,plain=WRITE,standing_suffix=action,
              withdrawal_instruction=COMPILE,withdrawal_writer=factorial),ensure_ascii=False,indent=2)+'\n'
     assert len(mapping)==55
     for path,text in mapping.items():
