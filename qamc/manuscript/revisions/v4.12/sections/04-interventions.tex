@@ -31,14 +31,14 @@ $\Delta$ & +10.4 & +13.2 & +6.1 & $-1.2$\\
 
 \lead{One decision can correct several errors.}
 With both writers, \Q{} gains on requests with multiple preferences and trails Des2Gen on single preferences (Appendix~\ref{app:protocol}). Of 95 net wins on multi-preference requests with Qwen, 68 involve at least two errors in the losing answer. With GPT-4.1 the corresponding count is 51 of 60 (Table~\ref{tab:breadth}).
-\lead{How far does ignoring everything go?}
+\lead{How much can a shortcut explain?}
 A role predictor that always chooses Ignore gets 1,282 of the 1,606 multi-preference positions right (79.8\%) across the full RPEval release. Yet only 120 of 300 profiles contain exclusively Ignore records. The other 180 each mix an applicable preference with at least one distraction.
 
-On these 300 requests, \Q{} gets 1,388 positions and 182 whole answers right (Table~\ref{tab:adviceabl}). Even allowing perfect restraint on all 120, this requires success on at least 62 mixed profiles. Appendix~\ref{app:protocol} gives a separate bound for the comparison with Des2Gen.
+On these 300 requests, \Q{} gets 1,388 positions and 182 whole answers right (Table~\ref{tab:adviceabl}). Even allowing perfect restraint on all 120, this requires success on at least 62 mixed profiles. Excluding all 35 shared decisions that bypass the readers still leaves at least 62 net wins over Des2Gen. Giving each of the 50 distinct questions equal weight leaves at least a 22.25-point lead over Des2Gen and a 5.50-point gain from the two controls within \Q{} (Appendix~\ref{app:weights}).
 
 \subsection{Controlling the scope of memory}
 \label{sec:mechanisms}
-We compare operations within \Q{} on 600 requests. Identical inputs reuse answers and Qwen grades. Some questions repeat, so we treat exact McNemar tests as exploratory.
+We vary two operations on 600 requests, reusing 548 grades and rescoring 52. Tests are exploratory because questions recur.
 
 \noindent\begin{minipage}{\linewidth}
 \centering\small
@@ -81,11 +81,8 @@ On multi-preference requests, the veto gains 55 correct answers and loses 16. Wh
 \lead{Narrowing an admitted history.}
 With admission fixed, projection changes only the \texttt{history} and \texttt{uses} fields on 55 inputs. All have multiple preferences. On these 55, accuracy rises from 38.18\% to 52.73\% (12 wins, four losses, $p=0.077$). Nine wins correct a single mistake, against three such losses (Table~\ref{tab:breadth}). Across all 600 requests this adds 1.33 Macro points.
 
-\lead{What carries a distraction?}
-The links let us vary the two channels separately. Across 13 profiles, the graders detect 10 and 11 of 16 distractions in the original drafts. Removing the records alone cuts both counts to one. Removing only the linked instructions leaves eight under each grader (Table~\ref{tab:cross}). Joint removal keeps the count at one and clears the links from the input.
-
-\lead{Putting both decisions together.}
-The veto requires zero Drive votes and projection requires at least one. The disjoint interventions give 135 multi-preference successes with both controls off and 182 with both on (Appendix~\ref{app:ablations}). The veto can also change the writing path.
+\lead{Why profile size matters.}
+A veto and a projection cannot act on the same request. A veto requires zero Drive votes, projection at least one. Together they correct 67 multi-preference answers and lose 20, raising accuracy from 45.0\% to 60.7\%. With one preference the veto is the only intervention and loses 15 net answers. Across 600 requests the paired count is 99 wins to 67 losses ($p=0.016$). The veto can also change the writing path.
 
 \subsection{From a selection to a delivered letter}
 \par\smallskip
@@ -108,7 +105,7 @@ Full & 86.52 & 4.50 & 82.02 & 4.77 & 54.29\\
 \label{tab:factorial}
 \end{minipage}\par\smallskip
 \lead{What changes in the draft?}
-We vary which expression records reach the writer, fixing the writer, facts and decoding settings. The delegated path keeps its original outputs. Before editing, recipient selection lifts Joint from 48.80\% to 59.74\% (Table~\ref{tab:factorial}). Misuse falls from 4.34\% to 0.91\%, and completeness stays at 4.78. AAR rises from 82.46\% to 85.05\%.
+We vary expression records, fixing the writer, facts, decoding and delegated outputs. Before editing, recipient selection lifts Joint from 48.80\% to 59.74\% (Table~\ref{tab:factorial}). Misuse falls from 4.34\% to 0.91\%, and completeness stays at 4.78. AAR rises from 82.46\% to 85.05\%.
 
 Draft gains are 9.78, 11.40 and 11.64 points across rounds. On the 77 directly compiled requests the mean gain is 27.07 points (Appendix~\ref{app:routing}).
 

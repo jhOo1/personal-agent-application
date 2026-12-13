@@ -19,6 +19,8 @@ The method, model policies and first two illustrations retain the v4.1 design. T
 * Tables 3 and 22 use all 199 eligible tasks. The anonymous expanded_draws.json separates archived ratings from the first valid supplements. Run check_persist.py for paired pass counts and intervals with shared-memory groups as the sampling unit.
 * Tables 26–28 use the plan intervention, the crossed record and instruction comparison, and eight paired choices. Run mechanism_panels.py to regenerate these tables. The menu scorer is in menus.py.
 
+* Appendices P and Q cover question-level weighting, a matched comparison on 47 explicit mixed profiles, and the broad single-reader menu control. The checks use strata.json, mixed47.json and tie_both.json. The sensitivity bounds address score alignment and repeated requests. They are distinct from bootstrap intervals. The same-input contrast uses the previously selected profiles.
+
 ## Build and verify
 
 Install NumPy and SciPy. Extract the archive and run `python -B check_tables.py` followed by `tectonic main.tex`. The package includes the [ACL review style](https://github.com/acl-org/acl-style-files). The PDF has anonymous metadata and line numbers.

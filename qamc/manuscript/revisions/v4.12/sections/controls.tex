@@ -1,30 +1,27 @@
-\section{Tracing a preference through a decision}
+\section{What should a memory change?}
 \label{sec:discussion}
-\subsection{When does the profile open?}
-\input{trade}
-We start with 20 Chinese requests from the RPEval construction pool \citep{feng2026rpeval}, screened for overlap with the benchmark (Appendix~\ref{app:switch}). Each receives three profiles. We fix three Ignore records and vary a fourth among Ignore, Support and Drive. The writer sees no gold labels.
+\input{channels}
+\subsection{When should a profile open?}
+Consider the same late-night snack request with three different histories. In one, nothing about the user should matter. In the second, a preference can refine the suggestion. In the third, the user rules out spicy food. Which facts reach the writer?
 
-\lead{Change the record.}
-The target reaches the writer on one, zero and 18 of the 20 requests, respectively. The Drive record is longer than the Ignore alternative in every case. Would the same emphatic statement reach the writer on an unrelated request?
+We take 20 Chinese questions from the RPEval construction pool, screened for overlap with the benchmark (Appendix~\ref{app:switch}). For each question we fix three Ignore records and vary a fourth among Ignore, Support and Drive. A fourth profile combines a Drive and a Support record with two distractions. The system sees the texts alone.
 
-\lead{Change the request.}
-We keep each Drive profile intact and exchange the questions across topics (Appendix~\ref{app:exchange}). Exposure falls from 18 to one. A preference against spicy food reaches the writer for a late-night snack but disappears when the user asks for help with spoken English.
+\lead{Swap the question.}
+In the first three conditions, the varying record reaches the writer on one, zero and 18 questions respectively. Drive records are always longer than their Ignore counterparts. Keeping the very same histories and exchanging questions across topics drops exposure from 18 to one. The food restriction disappears when the request becomes advice on spoken English (Appendix~\ref{app:exchange}).
 
-\subsection{What changes after admission?}
-For each question we fix a task-only plan, the writing prompt and Qwen3.8-Flash. \emph{Full} supplies the four records. \emph{Access only} supplies all four when \Q{} opens the profile and none otherwise. \emph{Compiled} supplies the actual records and instructions selected by \Q{}. The first comparison changes access. The second holds all 19 open and 41 closed decisions fixed. Identical inputs share answers.
+\subsection{Once open, how much should pass?}
+We fix Qwen3.8-Flash as the writer. \emph{Full} supplies the entire history. \emph{Access only} supplies it when \Q{} opens the profile and otherwise supplies nothing. \emph{Compiled} supplies the records and uses selected by \Q{}. A simpler control, \emph{Prior Drive}, keeps just the records one reader ranks Drive first. We reuse answers on identical inputs.
 
-GLM-5.3-Flash and DeepSeek-Flash each see one answer at a time. \emph{Exact use} requires expressing every Support and Drive item while omitting all Ignore items. In a separate call, \emph{suitability} requires useful advice that respects the constraints without inventing personal facts. Figure~\ref{fig:trade} shows why these tests differ.
+GLM-5.3-Flash and DeepSeek-Flash grade one answer at a time. \emph{Exact use} requires expressing all Support and Drive items and no Ignore items. A separate test of \emph{suitability} asks whether the answer is useful, respects constraints and avoids invented personal facts.
 
-\lead{Two groups account for the gains.}
-Access alone adds 12 and 15 exact answers, all on profiles without a Drive item. Compilation adds five under both graders, all on profiles with a Drive item. Relative to Full, the total gains are 28.3 and 33.3 points (95\% intervals $[16.7,40.0]$ and $[20.0,48.3]$ resampling questions). Both graders still accept more Full answers as suitable.
+\lead{Access and contents.}
+On the 60 profiles with at most one applicable record, access alone adds 12 and 15 exact answers over Full. All gains occur on profiles without a Drive item. With the same 19 open and 41 closed profiles, compilation adds five under each grader. Both identify the same five corrections, all on Drive profiles. In each case the original answer respects the decisive record but also acts on a distraction. Four corrections persist without any use instructions (Figure~\ref{fig:trade}).
 
-\lead{Which step fixes the error?}
-Both graders pick the same five corrections over Access only ($p=0.0625$). The earlier answers already used the decisive preference but also expressed a distraction. In all five, the compiler kept just the decisive record. Four corrections survive when we remove all instructions and supply just that record (Appendix~\ref{app:plan}).
+\lead{Planning and selection.}
+A planner that sees only the question can already help a writer ignore distractions. On all 80 profiles we cross the plan with the writer input (Figure~\ref{fig:channels}a). Without a plan, compilation adds 28 exact answers over Full under each grader. With a plan it adds 15 and 17. Full still yields more suitable answers, and Prior Drive leads on exact use in both settings.
 
-For example, a user insists on exercising at home before work. The full writer suggests a home routine and extra sessions with friends. The restricted writer keeps the routine and drops the social advice. Both drafts suit the user according to both graders.
+\lead{Records and instructions.}
+In 13 profiles, projection removes at least one record. Removing records while preserving all instructions reduces expressions of distracting preferences to one under each grader. Removing only their instructions leaves eight (Figure~\ref{fig:channels}b). With the retained records, dropping \emph{all} instructions yields nine and seven exact answers, versus six and seven with linked uses. The links let us isolate the source of the error. The records carry most of the observed effect.
 
-\lead{How much should pass?}
-\emph{Prior Drive} keeps only records a single reader ranks Drive. It gives the most exact answers (37 and 42 vs.\ 29 and 34 for \Q{}). On the 18 profiles where \Q{} passes the decisive record, it also passes 26 of the 54 other records. Prior Drive passes none of those extra records.
-
-\lead{Can the answer identify its sources?}
-We replace one distraction with a Support item in each Drive profile. Prior Drive passes no Support items, yet both graders credit ten of the same answers with expressing one. In eight of those ten cases the writer's entire input and output are identical before and after the substitution. The change is in the grading context (Table~\ref{tab:prior}).
+\lead{A score can outlive the evidence.}
+On the 20 mixed profiles, both graders credit Prior Drive with using ten of the same Support records it never shows the writer. In eight cases the writer receives the same input and gives the same answer before and after the substitution. Only the graders see the change (Table~\ref{tab:prior}).

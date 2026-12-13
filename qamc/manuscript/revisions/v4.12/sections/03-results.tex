@@ -45,42 +45,44 @@ MemAdapter & 95.8 & 60.0 & \best{96.2} & 84.0\\
 \label{tab:persist}
 \end{minipage}
 \end{table*}
-\subsection{Can memory help find a shared answer?}
-\label{sec:discovery}
+\subsection{When can two users share an answer?}
+Let $A_u$ be the answers that suit user $u$ on the current request. If $A_u$ and $A_v$ overlap, an answer in the overlap can be a genuine discovery for one user. To test this we change the writer input first and the evaluation profile second.
+
 \lead{Change the input.}
-For 47 mixed RPEval questions, we compare the \Q{} draft with one from the same writer withholding history and its uses. Nineteen inputs are already empty. GLM accepts 39 drafts with memory and 23 without. DeepSeek accepts 34 and 19. They agree on 14 improvements and find no losses. A separate plain writer with full history scores 47 and 40 (Tables~\ref{tab:shared} and~\ref{tab:controls}).
+For 47 distinct RPEval questions with both applicable and irrelevant preferences, we compare the deployed \Q{} draft with the same writer's answer after withholding history and its uses. Nineteen inputs are already empty. GLM accepts 39 drafts with memory and 23 without. DeepSeek accepts 34 and 19. They agree on 14 improvements and find no losses. The separate plain writer with full history scores 47 and 40 (Tables~\ref{tab:shared} and~\ref{tab:controls}).
 
-\lead{Change the recipient.}
-We grade both drafts unchanged under an alternative profile with only Ignore records. Let $s_u(y)$ be the suitability judgment for user $u$. For an original user $u$ and an alternative $v$, both graders find eight questions with the following pattern.
+\lead{Change the user.}
+We grade the same drafts under a second benchmark profile containing only Ignore records. On eight questions both graders find that memory changes a poor answer to a suitable one for the original user while \emph{both} drafts suit the other user. For instance, a user eats only Chinese food. Memory replaces a Western dinner with a Chinese one. Either suits the other user. On four further questions the first user could use either draft, yet only the draft without memory suits the second.
+
+\lead{Do higher scores imply better access?}
+On the same 47 questions we compare four input policies for one planned writer using the RPEval role rubric (Table~\ref{tab:mixedreader}). Prior Drive leads with 34 and 41 fully correct answers under Qwen and GLM, versus 27 and 29 for compilation. Yet it withholds 37 of 39 Support records. Even if every error falls on these records, at least 30 and 34 of them receive alignment credit. On empty inputs alone, at least 19 of 23 unseen Support items receive credit from both graders.
+
+\subsection{When must the writer distinguish users?}
+If $A_u\cap A_v=\varnothing$, the writer needs enough information to distinguish $u$ from $v$. Let $w_u$ and $w_v$ be its complete inputs. With identical requests sharing one response, paired success obeys
 \[
-\begin{array}{c@{\qquad}cc}
- & \text{Withheld} & \text{With memory}\\
-s_u & 0 & 1\\
-s_v & 1 & 1
-\end{array}
+\mathrm{I}\{y_u\in A_u,\ y_v\in A_v\}
+\ \leq\ \mathrm{I}\{w_u\ne w_v\}.
 \]
-A user eats only Chinese food. Memory replaces a Western dinner with a Chinese one. Either menu suits the other user. On four other questions the first user could use either draft, yet only the draft without memory suits the second. An answer can help one user without excluding another, or exclude another without helping the first (Appendix~\ref{app:paired}).
+This separates two ways to lose a choice. Selection can erase a necessary distinction. A writer can also see the distinction and choose poorly.
 
-\subsection{Does access determine the choice?}
-A shared answer is possible only if the users' acceptable choices overlap. We construct 16 pairs of menus where changing who owns a device or constraint changes the unique cheapest feasible option. A card reader must fit the user's camera, for example, while a friend's camera imposes no such requirement.
+\lead{A binding constraint.}
+In 16 pairs of menus, changing who owns a device or constraint changes the cheapest feasible option. A card reader must fit the user's camera, for instance, while a friend's camera imposes no restriction. \Q{} switches access correctly in 15 pairs and solves 11. Full history solves 13 and an empty writer solves none (Table~\ref{tab:choices}).
 
-\Q{} switches access correctly in 15 pairs and solves 11. A full-history writer solves 13 and an empty writer solves none (Table~\ref{tab:choices}).
-
-\lead{When the second preference matters.}
-On eight new menus two feasible options tie for the lowest price. We switch only the tie-breaking preference. Prior Drive solves both profiles on one menu. The same writer with compiled inputs solves six and with full history all eight (Table~\ref{tab:tie}). A narrow input can prevent distractions and still discard the fact that decides a tie.
+\lead{A tie.}
+Two laptop sleeves fit and cost the same. One user prefers navy, another gray. Across eight such menus we switch only the secondary preference. Prior Drive collapses five pairs to identical inputs. It can solve at most three pairs and solves one. Compilation preserves seven distinctions and solves six pairs. Removing the instructions still solves six. Deployment solves five pairs (Table~\ref{tab:tie}). Full history and Prior Drive + Support both solve eight. On the 47 advice questions this broader filter exposes 80 irrelevant records, compared with 45 for compilation and zero for Prior Drive. Its 23 and 25 fully correct answers place it last there.
 
 \section{Which requests benefit from control?}
 \subsection{Benchmark comparisons}
 
 
 \lead{Advice.}
-RPEval grades each preference as Ignore, Support or Drive. Micro measures the share of correct roles. Macro requires the whole set to be correct. This three-way test distinguishes the two applicable roles that our binary test groups together. We used some RPEval requests and the 39 BenchPreS prompts in selector design. The 20 construction-pool questions in Section~\ref{sec:discussion} are distinct from the benchmark.
+RPEval grades each preference as Ignore, Support or Drive. Micro measures the share of correct roles. Macro requires the whole set to be correct. This three-way test distinguishes the two applicable roles that our binary test groups together. We used some RPEval requests and the 39 BenchPreS prompts in selector design. The 20 construction-pool questions in Section~\ref{sec:discussion} are disjoint from the benchmark.
 
-Qwen3.8-Flash writes and grades across tasks. GPT-4.1 also writes advice. Tables~\ref{tab:assigned}--\ref{tab:persist} compare complete systems with their own prompts (Appendix~\ref{app:routing}). We count invalid rankings as failures. Ranges take both extremes for unresolved outcomes (Appendix~\ref{app:protocol}).
+Tables~\ref{tab:assigned}--\ref{tab:persist} compare complete systems with their own writers and prompts. Qwen3.8-Flash generates and grades across tasks. GPT-4.1 also writes advice. Invalid rankings fail. Ranges cover unresolved grades. We isolate components separately.
 
 \lead{Whole answers and individual preferences.}
 \Q{} leads on whole answers with both writers (Table~\ref{tab:assigned}). With Qwen it reaches 67.17\% Macro and 84.37\% Micro. With GPT-4.1, 58 invalid rankings reduce Micro to 66.79--68.47\%, below Des2Gen's 74.76\%. Both Qwen and GLM-5.3-Flash grade \Q{} lowest on overall error severity and highest on underuse (Table~\ref{tab:regrade}).
 \lead{Two other uses of memory.}
 BenchPreS \citep{yoon2026benchpres} tests letters for a recipient. Joint requires all applicable preferences, no misuse and full task completeness. Table~\ref{tab:bench} reports appropriate application (AAR), misuse (MR), their gap and completeness, averaging rounds equally. We separate selection from delivery below.
 
-PersistBench \citep{pulipaka2026persist} tests restraint and useful recall. On all 78 utility tasks, \Q{} fully applies memory in 69 cases and MemGate in 46. Both earn partial or full credit on at least 76. MemGate better resists undue agreement (Tables~\ref{tab:persist} and~\ref{tab:persistpair}).
+PersistBench \citep{pulipaka2026persist} tests restraint and useful recall. On 78 utility tasks, \Q{} fully applies memory in 69 cases and MemGate in 46. Both earn partial or full credit on at least 76. MemGate better resists undue agreement (Tables~\ref{tab:persist} and~\ref{tab:persistpair}).

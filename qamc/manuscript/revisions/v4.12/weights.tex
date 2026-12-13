@@ -1,0 +1,14 @@
+\section{Accounting for repeated requests}
+\label{app:weights}
+The 300 multi-preference assignments contain 50 distinct question texts. Two questions occur twice, 14 occur four times, 16 occur six times and 18 occur eight times. We ask whether the improvement can come entirely from frequently repeated questions or from shared requests that bypass the readers.
+
+\lead{Question weights.}
+For each profile let $d_i$ be the difference in whole-answer correctness between two conditions. If the question occurs $n_i$ times, its profile gets weight $1/(50n_i)$. The sum $\sum_i d_i/(50n_i)$ then gives each question an equal share. For removal of a path, we instead count net wins using weight zero for that path and one for all other assignments.
+
+\lead{Bounding the comparison.}
+The released scores preserve the history type and number of records. For the Qwen system comparison, 100 multi-preference rows also have indexed scores from a separately registered panel, 50 per history type. We verify each complete five-system score vector against the release with multiplicity, then hold those matches fixed. We treat the two unknown Des2Gen multi-preference outcomes as successes for the lower bound and failures for the upper. For the component comparison we use its separate paired differences with no row identities.
+
+Within each type and record count, assign the largest remaining differences to the smallest weights to minimize the sum. Reversing the order maximizes it. Swapping a larger difference onto a larger weight can only increase the sum. This bounds every compatible alignment without inferring question IDs from scores.
+
+\lead{Results.}
+The equal-question advantage over Des2Gen lies between 22.25 and 40.09 Macro points, rounding outward. The gain from enabling both controls lies between 5.50 and 27.09 points. These ranges quantify uncertainty about the matching of rows to questions. Of the 300 assignments, 35 go straight to an empty writer, 251 begin with the prior reader, and 14 use general admission. Excluding the 35 gives at least 62 net wins over Des2Gen on the other 265. Excluding all-Ignore profiles as well leaves at least three net wins on 171 assignments. This last restriction compares complete systems on the retained profiles. It does not estimate the effect of rerouting the excluded requests.

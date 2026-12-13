@@ -139,7 +139,7 @@ def verify_pairs(release=None):
     details=(root/'sections/08-components.tex').read_text(encoding='utf8')
     def exact(x, y):
         return min(1, 2*sum(comb(x+y, k) for k in range(min(x,y)+1))/2**(x+y))
-    for x, y in [*by_size, (63, 87)]:
+    for x, y in [*by_size, (63, 87), (67, 99)]:
         p = exact(x, y)
         assert ('p<0.001' if p < .001 else f'p={p:.3f}') in figure+details
     assert '132 of 300' in details and '163 of 300' in details
@@ -609,7 +609,7 @@ def verify_switch(release=None):
             [(10,19),(20,20),(19,20)],[(7,20),(16,20),(17,20)]][i]
         assert [analyze.metrics(data,arm,j)['suitable'] for arm in ['empty','compiled','raw']]==[
             [48,58,59],[43,53,55]][i]
-    print('Figure 3, Tables 23-24, assignment contrasts and question exchanges verified.')
+    print('Profile controls, Tables 23-24, assignment contrasts and question exchanges verified.')
 
 
 
@@ -688,3 +688,5 @@ if __name__ == '__main__':
     import verify_scope
     verify_scope.check(root)
     print('Writer inputs, source selection, and all four paired judgments verified.')
+    import paired_summary
+    paired_summary.check_extra(root)
