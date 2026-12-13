@@ -33,8 +33,8 @@ $\Delta$ & +12.6 & +11.3 & $-0.31$ & +9.2 & +6.6 & $-0.10$\\
 \lead{Matched and assigned requests.}
 Tables~\ref{tab:history} and~\ref{tab:main} match 299 explicit and 296 implicit requests for Qwen (299 single, 296 multiple, 1,883 positions) and 279 explicit and 238 implicit requests for GPT-4.1 (290 single, 227 multiple, 1,466 positions). GPT-4.1 lacks five RP-Reasoner, one MemGate and seven \Q{} grades.
 
-\lead{MemAdapter replication.}
-One Qwen grade for MemAdapter remains missing after recovering a ten-role answer. We reran its implicit multi-preference split with higher limits (24,576 and 16,384 tokens). MemAdapter got 599 of 803 preferences and 68 of 150 whole answers right, up from 450--452 and 36--37. Keeping 450 original answers gives 63.43\% Micro and 51.17\% Macro across 600 requests.
+\lead{Qwen reruns.}
+Table~\ref{tab:assigned} uses full reruns of two Des2Gen splits (150 explicit single and 150 implicit multiple requests). We reconstructed the prompts of \citet{jang2026apply} to predict Apply or Suppress per record before passing labels and records to the writer. We reran MemAdapter on the latter split with higher token limits (24,576 and 16,384). Paired analyses keep the original matches.
 \lead{Paired answers.}\label{app:pairedcounts}
 Counting wins and losses against Des2Gen on matched whole answers, \Q{} has 115 wins and 20 losses with Qwen on multiple preferences, and 76 and 16 with GPT-4.1. On single preferences the counts are 43 and 71 with Qwen, 34 and 60 with GPT-4.1.
 

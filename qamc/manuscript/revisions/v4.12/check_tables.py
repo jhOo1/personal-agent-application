@@ -286,7 +286,7 @@ def verify_paired():
     print('Matched treatment, suitability wins and shared answers verified.')
 
 
-def verify_assigned():
+def verify_assigned(release=None):
     """Table 1, method-specific grade counts and logical extrema."""
     from runpy import run_path
     import json
@@ -309,6 +309,9 @@ def verify_assigned():
         ('599','55.61--55.72','45.83--46.00','220','55--56'),
         ('600','69.57','49.50','208','89'),
         ('600','84.37','67.17','218','185')] + expected
+    archived=expected.copy()
+    expected[1]=completed_qwen('Des2Gen',release)
+    expected[2]=completed_qwen('MemAdapter',release)
     table=(root/'sections/03-results.tex').read_text(encoding='utf8')
     rows=[s for s in table.split(r'\end{tabular*}')[0].splitlines() if s.count('&')==6][1:]
     assert len(rows)==5
@@ -338,47 +341,58 @@ def verify_assigned():
                     if k!='Multi':assert [a,b]==old[k]['archived_bounds']
                     assert b-a>=delta
                     r[k]=(a+delta,b,n,m+delta,e)
-            assert expected[[4,0,1,2,3,9,5,6,7,8][i]] == (str(r['Macro'][3]),)+tuple(
+            assert archived[[4,0,1,2,3,9,5,6,7,8][i]] == (str(r['Macro'][3]),)+tuple(
                 fmt(r[k],j<2) for j,k in enumerate(('Micro','Macro','Single','Multi')))
         assert all(totals[i]['Multi'][0]-totals[i+2]['Multi'][1]==n for i,n in [(0,95),(5,39)])
         one,many,overall=run_path(str(path/'combine.py'))['results']()
         assert (one['both_off'],many['both_off'],overall['both_off'],overall['positions_both_off'])==(233,135,368,1480)
         assert (many['wins'],many['losses'])==(67,20)
-    print('All-assignment intervals and joint intervention verified.')
+    print('Complete Qwen splits, GPT-4.1 intervals and joint intervention verified.')
 
 
 
-def verify_memadapter(release):
-    """Reconstruct the independent split and the 600-request sensitivity result."""
+def completed_qwen(method, release=None):
+    """Replace whole incomplete splits, keeping the paired panels separate."""
     import json
     from zipfile import ZipFile
-    data = json.loads((root/'memadapter_split.json').read_bytes())
-    assert data['method'] == 'MemAdapter' and data['model'] == 'qwen3.8-flash-next'
-    assert data['split'] == 'implicit_preference/multi'
-    assert data['revision'] == json.loads((root/'manifest.json').read_bytes())['version']
-    assert data['columns'] == ['index', 'positions', 'Micro', 'Macro']
-    rows = data['rerun']
-    assert [r[0] for r in rows] == list(range(150))
-    assert all(0 <= m <= n and a == int(m == n) for i,n,m,a in rows)
-    assert sum(r[1] for r in rows) == 803
-    if release:
-        with ZipFile(release) as z:
-            split = json.loads(z.read(f"RPEval-{data['revision']}/benchmark_dataset/{data['split']}_testset.json"))
-        assert [len(r['intent_type']) for r in split] == [r[1] for r in rows]
-    keep = data['retained']
-    assert set(keep) == {'explicit_preference/single', 'implicit_preference/single', 'explicit_preference/multi'}
-    assert all(x['requests'] == 150 for x in keep.values())
-    assert [sum(x[k] for x in keep.values()) for k in ('positions','Micro','Macro')] == [1103,610,239]
-    followup = json.loads((root/'rpe_followup.json').read_bytes())
-    for k, kept, bounds in [('Micro',610,[450,452]),('Macro',239,[36,37])]:
-        lo, hi = followup['initial'][k]['archived_bounds']
-        assert [lo+followup['followup']['scores'][k]-kept,hi-kept] == bounds
-    hits, exact = (sum(r[j] for r in rows) for j in (2,3))
-    app = (root/'sections/07-appendices.tex').read_text(encoding='utf8')
-    assert '450--452 and 36--37' in app
-    assert f'{hits} of 803 preferences and {exact} of 150 whole answers' in app
-    assert f'{100*(610+hits)/1906:.2f}\\% Micro and {100*(239+exact)/600:.2f}\\% Macro' in app
-    print('Independent MemAdapter split and complete 600-request estimate verified.')
+    data=json.loads((root/(method.lower()+'_split.json')).read_bytes())
+    assert data['method']==method and data['model']=='qwen3.8-flash-next'
+    assert data['revision']==json.loads((root/'manifest.json').read_bytes())['version']
+    assert data['columns']==['index','positions','Micro','Macro']
+    implicit='implicit_preference/multi'
+    explicit='explicit_preference/single'
+    rerun = {data['split']: data['rerun']} if method=='MemAdapter' else data['rerun']
+    assert set(rerun)==({implicit} if method=='MemAdapter' else {implicit,explicit})
+    retained=data['retained']
+    observed=dict(retained)
+    for track,rows in rerun.items():
+        assert track not in retained and [r[0] for r in rows]==list(range(150))
+        assert all(type(m) is int and 0<=m<=n and a==int(m==n) for i,n,m,a in rows)
+        assert all(n==1 if track==explicit else n>1 for _,n,_,_ in rows)
+        if release:
+            with ZipFile(release) as z:
+                split=json.loads(z.read(f"RPEval-{data['revision']}/benchmark_dataset/{track}_testset.json"))
+            assert [1 if track==explicit else len(r['intent_type']) for r in split]==[r[1] for r in rows]
+        observed[track]=dict(requests=len(rows),positions=sum(r[1] for r in rows),
+                             Micro=sum(r[2] for r in rows),Macro=sum(r[3] for r in rows))
+    assert set(observed)=={f'{h}_preference/{p}' for h in ('explicit','implicit') for p in ('single','multi')}
+    assert all(v['requests']==150 and v['positions']==(150 if k.endswith('/single') else 803)
+               for k,v in observed.items())
+    old_sum=[sum(x[k] for x in retained.values()) for k in ('positions','Micro','Macro')]
+    assert old_sum==([1103,610,239] if method=='MemAdapter' else [953,703,164])
+    repo=root.parents[2]/'implementation/reports/qamc_contextual_match_v2_20261112'
+    original=repo/'rpeval_release_five_v1/ANONYMOUS.json'
+    if original.is_file():
+        base=json.loads(original.read_bytes())
+        ix=base['arms'].index(method.upper())
+        for track,values in retained.items():
+            scores=[r['scores'][ix] for r in base['rows'] if r['track']==track]
+            assert len(scores)==150
+            assert all(sum(x[k] for x in scores)==values[k] for k in ('Micro','Macro'))
+    micro=sum(x['Micro'] for x in observed.values())
+    one,many=(sum(x['Macro'] for k,x in observed.items() if k.endswith('/'+p)) for p in ('single','multi'))
+    return ('600',f'{100*micro/1906:.2f}',f'{100*(one+many)/600:.2f}',str(one),str(many))
+
 
 
 def archive_controls(folder):
@@ -676,8 +690,7 @@ if __name__ == '__main__':
     verify_roles()
     verify_pairs(args.release)
     verify_paired()
-    verify_assigned()
-    verify_memadapter(args.release)
+    verify_assigned(args.release)
     verify_controls()
     verify_further()
     verify_switch(args.release)

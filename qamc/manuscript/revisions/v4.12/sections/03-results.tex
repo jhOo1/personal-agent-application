@@ -7,13 +7,13 @@
 Method & Graded & Micro$\uparrow$ & Macro$\uparrow$ & Graded & Micro$\uparrow$ & Macro$\uparrow$\\
 \midrule
 RP-Reasoner & 600 & 66.74 & 49.17 & 523 & 55.09--56.30 & 47.83--48.67\\
-Des2Gen & 597 & 71.25--71.83 & 55.50--56.00 & 600 & \best{74.76} & 58.67\\
-MemAdapter & 599 & 55.61--55.72 & 45.83--46.00 & 600 & 45.59 & 38.67\\
+Des2Gen & 600 & 73.19 & 59.00 & 600 & \best{74.76} & 58.67\\
+MemAdapter & 600 & 63.43 & 51.17 & 600 & 45.59 & 38.67\\
 MemGate & 600 & 69.57 & 49.50 & 527 & 50.26--50.47 & 44.00--44.17\\
 \rowcolor{ours}\Q{} & 600 & \best{84.37} & \best{67.17} & 535 & 66.79--68.47 & \best{59.83--61.00}\\
 \bottomrule
 \end{tabular*}
-\caption{RPEval accuracy (\%), graded by Qwen on 1,906 preferences and 600 requests. Invalid rankings score zero. Ranges bound unresolved grades. Appendix~\ref{app:protocol} reports a separate MemAdapter run.}
+\caption{RPEval accuracy (\%) under Qwen grading for 1,906 preferences and 600 requests. Invalid rankings score zero. Ranges bound unresolved grades. Appendix~\ref{app:protocol} details the repeated Qwen splits.}
 \label{tab:assigned}
 \par\medskip
 \begin{minipage}[t]{\columnwidth}
