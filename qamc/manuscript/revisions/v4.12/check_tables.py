@@ -22,6 +22,12 @@ def read_tables(directory):
 t,bold=read_tables(root)
 def verify():
  data=list(csv.DictReader((root/'table_values.csv').open(encoding='utf-8-sig')))
+ grader='GLM-5.3-Flash'
+ rows=[r for r in data if r['table']=='10' and 6<=(int(r['row'])-1)%10+1<=10]
+ assert len(rows)==80 and all(grader+' grader' in r['comparison'] for r in rows)
+ panels=(root/'sections/07-appendices.tex').read_text(encoding='utf8')
+ assert panels.count(' & '+grader+' & ')==2 and grader+' grades cover' in panels
+ assert grader in (root/'sections/03-results.tex').read_text(encoding='utf8')
  for r in data:
   i,j,k=[int(r[f]) for f in ('table','row','metric_index')]
   shown=r['value']

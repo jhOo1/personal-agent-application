@@ -70,7 +70,7 @@ RPEval grades each preference as Ignore, Support or Drive. Micro measures the sh
 Qwen3.8-Flash writes and grades across tasks. GPT-4.1 also writes advice. We use each system's own prompts (Appendix~\ref{app:routing}). For end-to-end accuracy we count invalid outputs as failures and bound missing grades by scoring them first as failures and then as successes.
 
 \lead{Whole answers and individual preferences.}
-\Q{} leads on whole answers with both writers (Table~\ref{tab:assigned}). With Qwen it reaches 67.17\% Macro and 84.37\% Micro. With GPT-4.1, 58 invalid rankings reduce Micro to 66.79--68.47\%, below Des2Gen's 74.76\%. Both Qwen and GLM-5.2 grade \Q{} lowest on overall error severity and highest on underuse (Table~\ref{tab:regrade}).
+\Q{} leads on whole answers with both writers (Table~\ref{tab:assigned}). With Qwen it reaches 67.17\% Macro and 84.37\% Micro. With GPT-4.1, 58 invalid rankings reduce Micro to 66.79--68.47\%, below Des2Gen's 74.76\%. Both Qwen and GLM-5.3-Flash grade \Q{} lowest on overall error severity and highest on underuse (Table~\ref{tab:regrade}).
 \lead{Two other uses of memory.}
 BenchPreS \citep{yoon2026benchpres} tests letters for a recipient. Joint requires all applicable preferences, no misuse and full task completeness. Table~\ref{tab:bench} reports appropriate application (AAR), misuse (MR), their gap and completeness, averaging rounds equally. We separate selection from delivery below.
 
