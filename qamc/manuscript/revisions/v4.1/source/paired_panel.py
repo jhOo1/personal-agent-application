@@ -53,26 +53,87 @@ def compute():
     return report, robust, exchange
 
 
-def figure(tables):
+def no_history():
+    import empty_effect
+    scored = json.loads((PAIR/'empty.json').read_bytes())
+    result = empty_effect.report(scored)
+    assert len(result['events']['pareto_B']) == 12
+    assert len(result['events']['pareto_B_and_pair_M']) == 5
+    assert len(result['events']['pair_M']) == 8
+    events=result['events']
+    assert len(events['pair_E'])==0 and len(events['shared'])==11
+    assert events['shared_and_pair_M']==[2,3,7,17,20]
+    cols=result['contrasts']
+    assert [round(v,2) for v in [cols['S_M-S_E']['Cross']['delta'],
+            *cols['S_M-S_E']['Cross']['ci']]]==[10.08,7.44,12.81]
+    assert result['coverage']['E']['distinct']==156
+    assert result['coverage']['E']['missing']==[0,0]
+    source=pools.read()[1]
+    for j,g in enumerate(('GLM','DeepSeek')):
+        item=cols['S_M-S_E'][g]
+        assert item['delta']==2*cols['S_E-B'][g]['delta']
+        assert item['wtl']==[[16,7,1],[20,4,0]][j]
+        assert cols['P_M-P_E'][g]['right']-item['right']==1
+        assert cols['S_C-S_F'][g]['delta']==0
+        assert cols['S_C-S_Ek'][g]['delta']==[9,10.5][j]
+        assert cols['strict S_M-S_E'][g]['delta']==[13,18][j]
+        for i,k,score in [(17,7,1),(22,9,1.5)]:
+            base=scored[i]
+            assert len(base['draws'])==k
+            assert max(sum(t[j])/2 for t in base['scores'])==score
+        trip=source[17]
+        first,second=(q['delivery'] for q in trip['profiles'])
+        full=trip['scores'][first['full']][j]
+        compiled=trip['scores'][second['compiled']][j]
+        assert compiled==[1,2] and full==[2,0]
+        assert max(sum(t[j]) for t in trip['scores'])==3
+        assert (full[0]+compiled[1])/2==2
+    return result
+
+
+def control_table(data):
+    panels=data['contrasts']
+    lines=[r'\par\medskip\noindent\begin{minipage}{\linewidth}',
+           r'\centering\small\setlength{\tabcolsep}{1pt}',
+           r'\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}',
+           r'\toprule',
+           r'Shared score & GLM & DeepSeek\\',
+           r'\midrule']
+    for key,label in [('S_M-S_E','Pooled'),('S_C-S_E3','Compiled'),('S_F-S_E3','Full')]:
+        cells=[label]
+        for g in ('GLM','DeepSeek'):
+            entry=panels[key][g]
+            d=entry['delta']
+            a,b=entry['ci']
+            cells.append(f'{d:+g} $[{a:g}, {b:g}]$')
+        lines.append(' & '.join(cells)+r'\\')
+    lines.extend([r'\bottomrule',r'\end{tabular*}',
+        r'\captionof{table}{Difference from repeated Empty in best shared score, out of 48. Pooled matches writer requests per question. Compiled and Full each use three slots including Empty. Brackets give paired 95\% intervals.}',
+        r'\label{tab:nohistory}',r'\end{minipage}\par\smallskip'])
+    return '\n'.join(lines)+'\n'
+
+
+def figure(tables,control):
     panel = tables['graded']
     rows = []
     for name, label in [('empty','Empty'), ('full','Full'), ('prior','Prior Drive'),
                         ('records','Records'), ('compiled',r'\textbf{Compiled}'),
-                        ('S',r'Best shared $S$'), ('P',r'Separate $P$')]:
+                        ('E',r'Repeat $S_0$'), ('S',r'Shared $S$'), ('P',r'Separate $P$')]:
         line = [label]
         for grader in ('GLM','DeepSeek'):
             item = panel[grader]
-            a = (item['common']['B' if name=='empty' else name] if name in ('empty','S','P')
+            a = control['contrasts']['S_M-S_E'][grader]['right'] if name=='E' else (item['common']['B' if name=='empty' else name] if name in ('empty','S','P')
                  else item['arms'][name]['A'])
             line.append(r'\award{%s}{%s}{%g}' % (
-                'sharedColor' if name in ('S','P') else 'actualColor', int(2*a), a))
-        if name=='S':
+                'neutralColor' if name=='E' else 'sharedColor' if name in ('S','P') else 'actualColor', int(2*a), a))
+        if name=='E':
             rows.append(r'\midrule')
         rows.append(' & '.join(line) + r'\\')
     return r"""\begin{figure}[t]
 \centering\small
 \definecolor{actualColor}{RGB}{39,96,138}
 \definecolor{sharedColor}{RGB}{175,78,29}
+\definecolor{neutralColor}{RGB}{90,105,113}
 \definecolor{endbar}{RGB}{230,237,242}
 \newcommand{\award}[3]{\makebox[52pt][l]{\rlap{\textcolor{endbar}{\rule{52pt}{5pt}}}\textcolor{#1}{\rule{\dimexpr 52pt*#2/96\relax}{5pt}}}\,\makebox[18pt][r]{#3}}
 \setlength{\tabcolsep}{1pt}
@@ -84,7 +145,7 @@ Writer input & GLM & DeepSeek\\
 """ + '\n'.join(rows) + r"""
 \bottomrule
 \end{tabular*}
-\caption{Two active profiles per question. Blue shows the score of the drafts actually delivered, out of 48. Orange shows the best shared and separate choices in the same pool. Partial credit counts as one half.}
+\caption{Scores for 24 pairs, out of 48. Blue gives actual deliveries. Gray shows the best shared draft from repeated Empty calls. Orange shows the best shared and separate choices from the four policies plus Empty at the same writer budget.}
 \label{fig:paired}
 \end{figure}
 """
@@ -93,14 +154,18 @@ Writer input & GLM & DeepSeek\\
 def verify(save=False):
     t, robust, exchange = compute()
     graphic = ROOT/'figures/paired.tex'
+    control=no_history()
+    ref=ROOT/'figures/repeat.tex'
     if save:
-        graphic.write_bytes(figure(t).encode())
-    assert graphic.read_text(encoding='utf8') == figure(t)
+        graphic.write_bytes(figure(t,control).encode())
+        ref.write_bytes(control_table(control).encode())
+    assert graphic.read_text(encoding='utf8') == figure(t,control)
+    assert ref.read_text(encoding='utf8') == control_table(control)
     return t, robust, exchange
 
 
 if __name__ == '__main__':
     t, robust, exchange = verify('--write' in sys.argv)
-    print('Confirmed 14 labels, 14 bar widths, paired scores and intervals.')
+    print('Confirmed 16 labels, 16 bar widths, 6 no-history contrasts, paired scores and intervals.')
     print(json.dumps(robust, indent=1))
     print(json.dumps(exchange['graded']['mean'], indent=1))

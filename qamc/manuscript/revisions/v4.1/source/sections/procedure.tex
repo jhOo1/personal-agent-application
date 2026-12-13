@@ -5,22 +5,23 @@
 {\LARGE\bfseries Reproducing the memory interventions}\par\medskip
 Call \textit{generate} in \textit{QAMC\_Policy.zip} with the request, facts, current context, records with unique IDs, profile layout and writer callback. Run \textit{check\_policy.py} to verify the interventions. The archive includes the prompts and exact predicates.
 
-\topic{Dispatch order.}
-A template without facts or context uses a style or grounding prompt. A letter requires a writing verb near a message type in the same sentence. A single recipient field in the supported format triggers direct compilation. Other letters use model selection.
+\topic{Routing.}
+For letters, a writing verb and a nearby message type identify a commission. Direct compilation requires a single recipient field in the supported layout. Other letters use model selection. The exact predicates and overrides are in the policy archive.
 
 \topic{Advice.}
-The advice route matches Chinese requests without additional facts or context. Shared requests require shared scope or a binding constraint. For dietary adjustments, count habitual preferences marked Support and drop that many Support records in hash order by query and source ID.
+Shared advice requires shared scope or a binding constraint. For dietary adjustments the policy counts habitual preferences marked Support and drops that many Support records in hash order by query and source ID.
 
 \topic{Ranking the alternatives.}
 In \textit{runtime\_prompts.json}, \textit{IPE} estimates what the user would accept, considering strength, flexibility and chronology. \textit{MLE} compares the request with hypothetical wording that would express each intent more clearly. Each returns one permutation per source. For example, \textit{CAB} ranks Drive above Ignore above Support.
 
 \topic{Restoring exclusions.}
-A fixed matcher checks the user's words for prohibitions, refusals, allergies, avoidance and exclusivity.
-
-For a nonempty, proper intersection of Drive votes, restore disputed Drive records matching this test. In Figure~2 both readers choose vegetarian food. The allergy cue restores the allergy. Neither reader selects quiet caf\'es, so the record and its instruction disappear.
+The matcher checks user turns for explicit prohibitions, refusals, allergies, avoidance and exclusivity. In Figure~2 both readers choose vegetarian food. The allergy cue restores the disputed record. Neither reader selects quiet caf\'es, so the record and its instruction disappear.
 
 \topic{Writing and grading.}
 The controlled writer reuses the question-only plan. The proposal in \textit{runtime\_core.py} requires source spans and a task anchor for expression, with at most 80 words and 700 characters per instruction. Append \textit{compact\_suffix.txt} to the writer prompt. Apply \textit{paired\_suitability} in \textit{controlled\_prompts.json} to each draft and history at temperature zero.
+
+\topic{Repeated Empty.}
+We hold the question, plan, prompt and temperature fixed. For question $q$, let $k_q$ count distinct writer requests including the original Empty. We reuse that answer and draw $k_q-1$ further answers without history. We keep repeated texts and score each distinct text once per recipient and grader. For the three-slot comparison we take the original answer and the first two indexed draws. The budget counts writer requests.
 
 \topic{A reunion in Chengdu.}
 The plan asks for timed stops and transport. For the first organizer, Prior Drive and Records pass the same step-free requirement. For the second, these policies and Compiled retain the same objection to crowds. Compiled adds a linked instruction to avoid busy places such as Jinli and the panda base. Each column scores the candidate as advice to the first (A) or second (B) organizer.

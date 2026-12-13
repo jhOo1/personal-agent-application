@@ -1,5 +1,5 @@
 \begin{abstract}
-Two colleagues order the same lunch. One has a food allergy. Did a personal assistant need memory to recommend it? A constraint can help the assistant discover an answer that works for both people. We introduce Query-Adaptive Memory Control (\Q), which links each record to its uses in the writer's input. On RPEval, \Q{} improves whole-request accuracy over Des2Gen by 8.2 percentage points with Qwen. Holding the plan fixed lets us test when a record changes a decision. Across 12 matched travel menus, adding a seat preference doubles correct choices when fares tie and leaves them unchanged at a unique minimum. For open-ended advice, we score drafts from four memory policies for two recipients. On 12 of 24 questions a shared draft improves on the no-memory answer for one person without hurting the other. On five of these, both graders give the same pair of separate drafts higher total utility than every shared option. Memory can help people find a better answer even when they can use the same one.
+Two colleagues order the same lunch. One has a food allergy. Did knowing about the allergy help the assistant find a meal they could share? We introduce Query-Adaptive Memory Control (\Q), which links each record to its uses in a writer's input. This lets us change what the writer knows about a user while holding the task plan fixed. On RPEval, \Q{} improves whole-request accuracy over Des2Gen by 8.2 percentage points with Qwen. We then ask how much memory helps even when two users must receive the same answer. On 24 advice questions, we compare drafts from four memory policies with as many attempts without history. Under each grader, matching the number of attempts preserves two thirds of the aggregate gain in the best shared answer over a single attempt. On 11 questions, both graders prefer a common draft to every attempt without history. On five of these, choosing separately improves the combined score further. Memory can help find an answer even when both people benefit from the same one.
 \end{abstract}
 
 \section{Introduction}
@@ -8,11 +8,11 @@ Two colleagues order the same lunch. One has a food allergy. Did a personal assi
 
 The assistant recalled every preference. It let the noise level decide where I ate and let the allergy decide only the garnish. \emph{Which decision should each memory change?}
 
-Suppose the assistant now recommends Oak's peanut-free tofu bowl. My colleague, who has no allergy, might happily order it too. The bowl's appeal to both of us tells us little about how the assistant found it. To find out, we need the answer it would have given me without my history.
+Suppose it recommends Oak's peanut-free tofu bowl instead. A colleague with no allergy might order it too. Our identical orders leave two questions open. Did knowing about my allergy help the assistant find Oak? Having found Oak, does it still need to know who is ordering?
 
-Withholding history sounds simple. But the writer might still see an instruction to favor quiet venues after the record about caf\'es disappears. Regenerating the entire plan could also change which restaurants the assistant considers. We need a way to change what the writer learns about me while keeping the task fixed.
+Answering the first question requires a clean intervention. Withdrawing one record can leave behind instructions derived from it. Replanning the whole task can change the search for lunch. And even without memory, a second attempt might turn up Oak. We need to vary the writer's access to memory while holding its task and number of attempts fixed.
 
-We introduce \emph{Query-Adaptive Memory Control} (\Q). Each instruction carries its source identifier. We keep the task plan fixed and intervene on records, their instructions or both. Three distinctions guide the design (Figure~\ref{fig:method}).
+We introduce \emph{Query-Adaptive Memory Control} (\Q). Its compiler links each use of a record to its source, so we can change what the writer sees under one task plan. Three distinctions guide the design (Figure~\ref{fig:method}).
 
 \lead{Relevance $\neq$ applicability.}
 A quiet room matters for a working lunch. For takeout, a dining preference can be topical yet irrelevant to the choice of meal. We decide whether to consult memory and which records to use.
@@ -24,7 +24,7 @@ A dietary constraint can help find a meal that works for both of us. We vary the
 A writer can see my request to emphasize the question about the sauce and still omit the emphasis. We compare the draft and the delivered letter on identical wording.
 
 \lead{Contributions.}
-We develop a source-linked compiler for personal assistants. Its controls let us measure how records, instructions and rendering affect three personalization tasks. We then separate the utility of discovering a better shared answer from the additional value of choosing for each recipient. A price intervention tests when a secondary preference changes the correct decision.
+We introduce a compiler for controlling the records and instructions a writer receives. We evaluate it on three personalization benchmarks. Two interventions then isolate a decision and its consequences. Varying one fare changes whether a preference decides a purchase. Matching writer calls lets us test whether memory helps discover advice and whether the recipients need different drafts.
 
 \section{Related Work}
 \lead{Deciding what to use.}

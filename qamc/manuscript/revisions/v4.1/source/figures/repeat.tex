@@ -1,0 +1,14 @@
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\centering\small\setlength{\tabcolsep}{1pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Shared score & GLM & DeepSeek\\
+\midrule
+Pooled & +10 $[6, 14]$ & +12 $[9, 14.5]$\\
+Compiled & +8.5 $[4, 13]$ & +10 $[5.5, 14.5]$\\
+Full & +8.5 $[4, 13.5]$ & +10 $[6.5, 13]$\\
+\bottomrule
+\end{tabular*}
+\captionof{table}{Difference from repeated Empty in best shared score, out of 48. Pooled matches writer requests per question. Compiled and Full each use three slots including Empty. Brackets give paired 95\% intervals.}
+\label{tab:nohistory}
+\end{minipage}\par\smallskip

@@ -15,9 +15,9 @@ Across all 16 menus, we require both travelers to receive the correct choice at 
 
 \subsection{Separating discovery from assignment}
 \label{sec:shared}
-On the bus, a price comparison tells us whether the travelers need different seats. For open-ended advice, several answers can be good. A draft written for one person might work just as well for another.
+The fare tells us whether the travelers need different seats. In open-ended advice we have no price rule. We can still test whether an answer works for both people by holding its wording fixed and changing who receives it.
 
-We run the writer with different inputs for the same question. For each distinct draft $y$, we then change the history used to \emph{evaluate} it. This gives a matrix with one row per draft and two columns, one for each recipient. Entry $u_i(y)$ measures suitability for person $i$ on a scale from zero to one.
+We vary which records the writer sees. We score each distinct draft $y$ twice, once for each person. This gives a matrix with one row per answer and two columns. Entry $u_i(y)$ measures suitability for recipient $i$ from zero to one.
 
 Let $y_0$ be the draft with memory withheld and $Y$ the pool of observed drafts including $y_0$. Compare three ways to use this pool.
 \begin{align}
@@ -32,7 +32,7 @@ A-B=\underbrace{S-B}_{\text{shared gain}}+
 \underbrace{(P-A)}_{\text{delivery gap}}.
 \label{eq:gain}
 \end{equation}
-Within each question we compute both maxima over the same specified pool, then sum over questions. We compare a policy with the best shared choice among its own drafts and Empty, then with the best shared choice in a common expanded pool. $S$ and $P$ use hindsight. $A$ uses the writer's actual assignments.
+We compute both maxima on the same pool within each question, then sum across questions. $S$ and $P$ measure what we can achieve in hindsight. $A$ scores the actual assignments.
 
 \lead{When does knowing the recipient help?}
 A shared answer attains $P$ exactly when the two sets of best drafts intersect. To see this, subtract each user's score on the best shared draft from their own maximum. Both differences are nonnegative and sum to $P-S$. They vanish together precisely when the shared draft is optimal for both. The test for actual deliveries is stricter. $A>S$ means that every shared draft would reduce total utility.
@@ -41,34 +41,44 @@ On the 16 menus, the pool contains Empty and the two Compiled choices. At a uniq
 
 \subsection{When a shared answer helps}
 \label{sec:symmetric}
-On 47 RPEval questions, both graders identify 14 improvements for the user with applicable preferences. Ten of these drafts also serve a second user with only irrelevant history (Appendix~\ref{app:controls}). What happens when both users have an active constraint?
+On 47 RPEval questions, both graders identify 14 improvements over Empty for a user with applicable preferences. Ten drafts also serve a second user with only irrelevant history (Appendix~\ref{app:controls}). What if both users have a constraint?
 
 \lead{Two active profiles.}
 We draw 24 questions from the RPEval construction pool after excluding overlap with earlier studies. The profiles share a supporting preference and two irrelevant records. Only the decisive record changes. We fix the pairs before generation and use one question-only plan per pair.
 
-We collect one Empty draft and two drafts per policy, one per person. Full and Prior Drive follow Table~\ref{tab:fixed}. Records supplies the selected records alone. Compiled adds their linked instructions. The 156 distinct drafts each receive four scores, one per grader and recipient. GLM and DeepSeek see one draft and one history at a time. They give zero for unusable advice, half credit for advice requiring substantive revision and one for a ready answer.
+Each question has one Empty slot and two slots per policy, one per person. Full and Prior Drive follow Table~\ref{tab:fixed}. Records supplies the selected records alone. Compiled adds their linked instructions. GLM and DeepSeek each rate all 156 distinct drafts once for each recipient, seeing one draft and one history at a time. They give zero for unusable advice, half credit for a draft requiring substantial revision and one for ready advice.
 \input{figures/paired}
 
 \lead{A gift for a teacher.}
-One user dislikes flowers. Another avoids inscriptions. The first Compiled draft suggests an engraved bookmark. Each Compiled draft earns full credit only for its intended recipient. A records-only draft suggests a pen without engraving and earns full credit for both.
+One user dislikes flowers. Another avoids inscriptions. The first Compiled draft suggests an engraved bookmark. Each Compiled draft earns full credit only for its intended recipient. A records-only draft suggests a pen without engraving. Both graders give it full credit for both users.
+
+\lead{Would another attempt suffice?}
+We give the writer the same number of attempts without history. Identical inputs originally shared one call. Matching those calls gives four to nine attempts per question, 156 per pool. Both pools include the original Empty answer. For the gift, even the best of nine Empty attempts earns only 1.5 out of 2 under either grader.
+
+Let $S_0$ be the best shared score from repeated Empty calls. The original shared gain separates into
+\[
+ S-B=\underbrace{S_0-B}_{\text{more attempts}}+
+       \underbrace{S-S_0}_{\text{changing the input}}.
+\]
+Under GLM, repeated attempts raise the best shared score from 24.5 to 29.5 out of 48. The four policies together reach 39.5. Under DeepSeek the corresponding scores are 15.5, 21.5 and 33.5 (Figure~\ref{fig:paired}). Matching attempts leaves \emph{two thirds} of the original gain under each grader, 10 of 15 points and 12 of 18. When one grader selects a shared draft in each pool and the other scores it, the difference averages 10.08 points across directions (95\% paired interval $[7.44,12.81]$).
 
 \lead{Actual deliveries.}
-Within the three slots of Empty and the two Compiled drafts, the writer's assigned answers beat the best shared choice by 4.5 and 3.5 points out of 48 (95\% paired intervals $[1,8]$ and $[0.5,7]$). Pooling all four policies gives the best shared choice 39.5 and 33.5, close to Compiled's 40 and 32.5 (Figure~\ref{fig:paired}). Full delivers the highest totals. An intervention can change our estimate of whether two answers help simply by uncovering a better common option.
+With three slots per question, Compiled and Full reach the same shared totals, 35.5 and 29. Both exceed three Empty attempts by 8.5 and 10 points (Table~\ref{tab:nohistory}). Compiled actually delivers 40 and 32.5, beating its own best shared option by 4.5 and 3.5 points. Full delivers 43.5 and 35.5.
 
 \subsection{When a second decision still matters}
 \label{sec:witness}
 \lead{A test for two graders.}
-To count a shared improvement, we require a single draft that helps one person without hurting the other relative to Empty, even using the lower grade for that draft and the higher grade for Empty. Twelve questions pass.
+Each grader $g$ has a best shared score $S_{0g}$ without history and $S_g$ in the original pool. We ask whether one draft beats $S_{0g}$ in total score under \emph{both} graders. Eleven questions pass.
 
-For separate choices we ask whether the \emph{same pair} beats every shared draft under each grader's complete set of ratings. Let $S_g$ be the best shared score under grader $g$ in the given pool. A pair $d$ passes if
+We then ask whether the same pair $d$ of drafts beats every shared option in its own pool under both graders. For the original pool this means
 \begin{equation}
  \min_g\left[u_{1g}(d_1)+u_{2g}(d_2)-S_g\right]>0.
  \label{eq:margin}
 \end{equation}
-Eight questions pass. Five of these also admit a shared improvement. For those five, a common answer helps at least one person at no cost to the other, and choosing separately helps further. The original Compiled deliveries pass on three questions and Full on six.
+Eight questions pass in the original pool and none in the repeated Empty pool. Five of the eight also admit a shared improvement. On these questions, memory helps find one answer for both people, yet the best use of the available drafts still depends on the recipient. Compiled's original deliveries pass on three questions and Full's on six.
 
-\lead{The same budget for each comparison.}
-We add two writer calls to a pool of Empty and one draft per person. For each recipient we repeat the input or switch between Compiled and Full, holding the plan fixed. Each test uses the best shared draft in its own five slots. After Compiled, four questions pass with a repeat and eight with a switch. After Full, the counts are seven and six (Table~\ref{tab:expansion}). Repeating Compiled reveals two new cases for separate answers. On three others it uncovers a shared draft good enough to erase the advantage under at least one grader. Switching from Compiled to Full instead of repeating raises $P$ by 3 and 3.5 points out of 48. Both paired intervals include zero.
+\lead{How stable is the need to split?}
+Starting with Empty and one draft per person, we request another draft for each person. We repeat the inputs or switch between Compiled and Full. Each test uses its own five slots. Starting with Compiled, four questions pass after a repeat and eight after a switch. Starting with Full gives seven and six (Table~\ref{tab:expansion}). Repeating Compiled creates two new cases for separate answers and reveals a better shared alternative in three others.
 
-\lead{A reunion in Chengdu.}
-One organizer needs step-free travel. Another avoids crowds. Among seven distinct original drafts, Compiled beats the best shared itinerary under GLM and ties it under DeepSeek. Prior Drive does the reverse. Pairing its accessible route with Compiled's quieter teahouse itinerary beats the shared option by half a point under each grader (Supplement S1).
+\lead{A weekend near Guangzhou.}
+One traveler avoids crowds. The other wants as little walking as possible. Among seven attempts without history, the best shared itinerary earns 1 out of 2 from each grader. A Compiled draft suggesting a hot spring hotel with parking at the door earns 1.5. Giving this itinerary to the second traveler and a quiet village walk from Full to the first earns 2.

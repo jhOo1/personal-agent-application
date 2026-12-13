@@ -2,33 +2,33 @@
 \label{app:controls}
 \input{figures/benefit}
 \lead{Paired advice.}
-For 47 RPEval questions, one profile contains relevant and irrelevant preferences. A second contains only irrelevant ones. On 42 questions these are exactly the irrelevant records in the first profile. We compare a Qwen3.8-Flash draft for the first profile with its counterpart after withdrawing records and instructions from the writer. This changes 28 inputs. GLM-5.3-Flash and DeepSeek-Flash independently judge each draft under each history. A pass requires concrete, consistent advice without invented personal facts.
+Each of 47 RPEval questions has a mixed profile and an irrelevant one. On 42, the latter contains exactly the distractors of the former. Removing all records and uses changes 28 Qwen writer inputs. GLM and DeepSeek judge each draft under each profile. A pass requires concrete, consistent advice without invented personal facts.
 
 \lead{Same answer, different benefit.}
 For a first date in Shanghai, a preference for avoiding crowds shifts the starting point from Wukang Mansion to a stretch of Yuyuan Road. The second user could take either route. Here $(B,S,P)=(1,2,2)$. For a student learning music in a dorm, the writer replaces a shopping suggestion with a rhythm exercise using cups and chopsticks. Each draft serves a different profile, giving $(1,1,2)$.
 
-We pair histories in hash order and resample 47 questions 10,000 times. For the first user GLM finds 16 gains and DeepSeek 15, with no losses. Suitability rises by 34.0 and 31.9 points (95\% intervals $[21.3,48.9]$ and $[19.1,44.7]$). Of ten shared improvements, eight have both drafts accepted for the second user by both graders.
+We pair profiles in hash order. GLM finds 16 gains for the first user, DeepSeek 15. Neither finds a loss. The gains are 34.0 and 31.9 points (95\% intervals $[21.3,48.9]$ and $[19.1,44.7]$, 10,000 question resamples).
 
 Across 94 question--profile assignments the two-draft pool gives $(B,S,P)=(67,80,83)$ under GLM and $(57,70,74)$ under DeepSeek (Figure~\ref{fig:benefit}). Requiring both graders to accept each answer gives $(56,69,73)$. One shared choice recovers 13 of 17 gains. Across all $2^{19}$ resolutions of the disputed ratings among 150 distinct text--profile cells, the minimum share is $10/17$.
 
-Pairing Empty with Both off instead gives $(56,69,76)$. Pairing it with a full-history writer using its own prompt gives $(56,82,86)$. Pooling all four drafts gives $(56,87,89)$. Three of four previously split questions, including the dorm example, now admit a common solution.
+Pooling Empty and Compiled with Both off and a full-history writer using its own prompt gives $(56,87,89)$. Three of four split questions, including the dorm example, now admit a shared solution.
 
 \lead{Two active profiles.}
 Each grader rates 312 text--profile pairs. In 34 GLM replies the requested digit occupies the first line and an explanation follows. We use the first line throughout. Requiring the entire reply to be a digit and scoring failures as zero gives GLM totals $(B,S,P,A_{\rm Compiled})=(21.5,38,45,38)$ and leaves DeepSeek unchanged. Prior Drive has one missing delivery, scored zero.
 
-We resample 24 whole questions 10,000 times. Under first-line scoring, the 95\% intervals for $P-S$ are $[3.5,9.5]$ and $[5,10.5]$. Requiring full credit gives gaps of 11 and eight. For cross-grader transfer, we average over tied optima, evaluate with the other grader and average directions within each question. For Compiled minus Full the intervals are $[-9,1]$ and $[-8.5,2]$.
+On 10,000 resamples of 24 whole questions, 95\% intervals for $P-S$ are $[3.5,9.5]$ and $[5,10.5]$. For Compiled minus Full the intervals are $[-9,1]$ and $[-8.5,2]$. For cross-grader selection we average tied optima and both directions within each question.
 
 \lead{One grading panel at a time.}
-In the pooled study, $P>S$ on 11 questions for GLM and 14 for DeepSeek. On eight the same pair wins under both graders (Eq.~\ref{eq:margin}). On six, Full's two original deliveries already do so. In each test every shared draft stays available, including drafts from other policies. If we let one grader select and the other score, the mean gain from separate choices is 7.50 points out of 48 across directions ($[4.97,10.09]$).
+$P>S$ on 11 questions for GLM and 14 for DeepSeek. On eight, the same pair wins under both graders. On six, Full's original deliveries suffice. Selecting with one grader and scoring with the other gives $P-S=7.50$ out of 48 ($[4.97,10.09]$).
 
 \lead{Varying individual grades.}
 Let $\ell_i(y),h_i(y)$ denote the lower and higher scores for person $i$ and answer $y$. For a pair $d$ and a shared answer $y$ the smallest margin is
 \[
  r(d,y)=\sum_{i:d_i\ne y}\bigl(\ell_i(d_i)-h_i(y)\bigr).
 \]
-A repeated cell cancels. Taking the high scores on $y$ and low scores elsewhere attains all these minima for that $y$. For permitted pairs $D$, choosing first gives $\max_{d\in D}\min_y r(d,y)$. Resolving grades first gives $\min_y\max_{d\in D}r(d,y)$. We test all pairs and, separately, $D=\bigcup_k\{y_0,y_1^k,y_2^k\}^2$, which permits swapping or falling back to Empty within any one policy $k$.
+A repeated assignment cancels. A fixed pair wins if its minimum margin over shared drafts is positive. We check all pairs, then pairs drawn from one policy and Empty, allowing swaps. The shared alternatives stay fixed.
 
-Eight questions pass with all pairs and four with pairs from one policy. These counts hold for both orders and both parsing conventions. Counting only full credit gives five versus three. Allowing all 34 formatting exceptions to range from zero to full credit gives four versus one when resolving grades first. Adding all repeat drafts gives six versus two for fixed pairs, allowing either draw of each input. These counts depend on the available alternatives.
+Eight questions pass with all pairs and four within one policy under either parser. Allowing the 34 formatting exceptions any score leaves four and one when the pair can depend on the scores. Adding the repeat drafts yields six and two for fixed pairs.
 
 \lead{Menu comparisons.}
 We match menu, plan and record order with no attached instructions. Twelve menus have both inputs for both users at both prices. Four lack one unique-price choice and three shared tied-price choices in total. Allowing either outcome for each, adding the secondary record changes the total by $-1$ to 0 at unique prices and 16 to 19 at ties.
@@ -51,9 +51,15 @@ The veto wins 87 and loses 63. Projection wins 12 and loses four (two-sided exac
 \lead{Letters.}
 The first batch has two ungraded direct drafts and five missing Des2Gen outcomes on this path. The draft advantage ranges from 11.69 to 14.72 points over all 231 draws. On the 354 draws using model selection the range is 3.67--9.60 points. The 44-letter comparison has six wins in each direction.
 
-\section{Two more drafts per question}
+\section{Matching writer calls}
 \label{app:expansion}
 \input{figures/expansion}
 We interleave both additions at temperature zero. Within the first batch, identical calls share a draft. We make a fresh call per added slot. All 96 return different text from their original, across 80 distinct inputs. The expansions from Compiled and Full contain 114 and 120 distinct drafts respectively. One GLM rating of 392 is missing and scores zero.
 
 For Compiled, switching versus repeating changes $P$ by $3$ $[-0.5,7.5]$ and $3.5$ $[-0.5,8.5]$ (10,000 paired question resamples). Cross-grader selection gives $2.48$ $[-1.48,7.31]$ averaged over directions. Starting from Full, both graders give switching one extra point.
+
+\input{figures/repeat}
+\lead{Repeated Empty.}
+The 132 new texts receive 528 grades. On shared score, GLM gives the original pool 16 wins, seven ties and one loss against repeated Empty. DeepSeek gives 20, four and zero. Full-credit scoring gives margins of 13 and 18. Matching the 66 distinct Compiled requests gives 9 and 10.5 on the graded scale.
+
+Separate choices from repeated Empty score 30.5 and 22.5, one point over sharing per grader. Each finds a gain on two questions. The sets are disjoint.

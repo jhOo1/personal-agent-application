@@ -2,16 +2,16 @@
 \label{sec:method}
 \input{figures/method}
 \subsection{What the writer sees}
-An allergy can rule out a dish in a recommendation or motivate a question in a note to the restaurant. We first identify which decision is open. For advice, a planner reads the request $q$ and current facts $x$ without history. It lists requirements, open decisions and completion checks. For takeout, the meal must travel well. Which dish to order remains open.
+An allergy can rule out a dish in a recommendation or motivate a question in a note to the restaurant. We first identify the decision that remains open. For advice, a planner reads the request $q$ and current facts $x$ without history. It lists requirements, open decisions and checks. For takeout, the dish must travel well. Which dish to order remains open.
 
 Let $t$ denote this plan. The compiler supplies the writer $W$ with an ordered list $B$ of records $(i,b_i)$ and a list $U$ of their uses $(i,u)$. A use can assign influence, cite evidence or specify wording. Each use carries its source identifier $i$ from $B$.
 
-The writer can receive the original record through several paths. The assistant might use the allergy to constrain a choice, ground a statement and request confirmation from a restaurant. A single operation changes the visibility of a source across these paths. For retained identifiers $S$, we keep the original order and text of both fields and write
+One record can govern several decisions. The allergy might constrain a choice, justify a statement and prompt a request to check ingredients. Given a set $S$ of allowed identifiers, the compiler preserves the wording and order of surviving records and uses.
 \begin{align}
 \Pi_S(B,U)&=(\restrict{B}{S},\restrict{U}{S}), \label{eq:projection}\\
 y_S&=W(q,x,t,\Pi_S(B,U)). \label{eq:write}
 \end{align}
-Here restriction reads the identifier of each entry, across all three kinds of use. Thus withdrawing the quiet-caf\'e record $m_3$ also removes the direction $u_3$ to prefer a quiet venue. The instruction to check the sauce survives.
+Each restriction tests the source ID. Removing the quiet-caf\'e record $m_3$ also removes instruction $u_3$ to favor a quiet venue. The direction to check the sauce survives.
 
 \lead{What can we change independently?}
 For a fixed plan and writer we can withhold both fields, retain the records without instructions, or change either field alone. Crossing the two restrictions reveals which field carries a preference into an answer. Joint restriction preserves every allowed entry and guarantees

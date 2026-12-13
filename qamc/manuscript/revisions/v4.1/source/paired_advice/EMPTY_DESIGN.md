@@ -1,0 +1,17 @@
+# Equal writer budgets for discovering a shared answer
+
+This is a follow-up to the 24 original paired questions, after observing the results of the first study and its Compiled and Full repeats. We fix the design before collecting additional answers. Keep the writer, prompt, task plan, source assignment, question order, two recipients and grading rule fixed. No benchmark rows change.
+
+## Budgets
+
+For each question count the distinct submitted writer requests in the original four-policy pool including its original Empty. The resulting 24 budgets in study order are 6, 7, 8, 5, 8, 7, 6, 5, 5, 8, 5, 6, 7, 4, 5, 9, 6, 7, 8, 4, 7, 7, 9, 7. These are generation opportunities after identical inputs share a call. A failed upstream selection did not send a writer request. The initial 216 nominal slots produced 156 distinct requests. The original single Empty is common to both pools. Add 132 Empty draws, each with its own cache key. Never redraw a duplicate or choose a new budget after observing the result. Retain unavailable slots. This comparison matches terminal requests and does not equate planning, selection or total cost.
+
+Reuse the exact Empty request including the original question-only plan, temperature zero and Qwen3.8-Flash serving alias. The new requests are later calls to the service. Grade each new text under each recipient independently with GLM-5.3-Flash and DeepSeek-Flash using the existing rubric. Reuse identical judgments for the same task, profile and text. Accept a single digit on the first nonblank line. Count missing grades or unavailable generations as zero and report their numbers. The transport uses the existing two-attempt rule for failed or empty replies. A first block of four questions must produce all requested texts and at least 90% valid new ratings under each grader before expansion. Keep these questions in the analysis.
+
+## Comparisons
+
+The primary outcome is S_M minus S_E for each grader, the difference in the best shared score on the mixed and repeated Empty pools. Also report S_E minus B, where B is the original Empty, and P_M minus P_E for separate choices. Each maximum is within its own pool. Report paired 95% percentile intervals from 10,000 whole-question bootstrap resamples, seed 47024, and question-level wins, ties and losses. Select the best shared response with one grader and evaluate with the other. Average ties over distinct texts, then average the two directions within each question. Check full credit only as a sensitivity analysis.
+
+The three-slot comparisons use only original Empty plus the two original Compiled deliveries or two Full deliveries versus original Empty plus the first two indexed repeats. Also compare Compiled directly with Full. Some Compiled packets coincide with Empty. Match its actual count using the first one to three Empty slots in a separate check. Count questions with a single shared draft beating the best repeated Empty under each grader and compare with cases where one pair beats all shared mixed drafts under both graders. These are retrospective choices on observed drafts. No one receives a generated message.
+
+The mixed pool comprises several policies. Its score cannot be assigned to the Compiled policy alone. If repeated Empty also raises the score, credit that increment to the new reference before discussing any difference across memory conditions. Report both directions even when the effect changes sign.

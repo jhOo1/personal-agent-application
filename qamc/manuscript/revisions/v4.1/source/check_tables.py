@@ -239,7 +239,9 @@ def verify():
  assert [r[0] for r in t[1][5::6]]==['+11.0','+10.4']
  assert t[1][5][6:8]==['+11.2','+8.2'] and t[1][11][6:8]==['+9.2','+6.6']
  report=' '.join(p.read_text(encoding='utf8') for p in (root/'sections').glob('*.tex'))
- assert '99 wins, 67 losses' in report and '14 improvements' in report and 'eight have both drafts' in report
+ assert '99 wins, 67 losses' in report and '14 improvements' in report and 'Ten drafts also serve' in report
+ assert '10 of 15 points and 12 of 18' in report and '7.44,12.81' in report
+ assert '132 new texts receive 528 grades' in report and 'Eleven questions pass' in report
  assert '32 references' in report and '21.3,48.9' in report and '19.1,44.7' in report
  app=(root/'sections/07-appendices.tex').read_text(encoding='utf8')
  assert app.count(' & GLM-5.3-Flash & ')==2
@@ -274,5 +276,5 @@ def verify():
    _,name,*fields=[x.strip() for x in line.strip('|').split('|')]
    glms[name]=[str(D(v).quantize(D('0.1'),rounding=ROUND_HALF_UP)) for v in fields[:2]]+fields[2:]
  assert [glms[n] for n in ('RP-Reasoner','Des2Gen','MemAdapter','MemGate','QAMC')]==t[9][-5:]
- print(f'{len(data)} entries plus 30 expansion entries in 8 paper tables and 5 separate tabulations, plus 48 paired, price and benefit values, 35 example scores and margins, and 48 rule comparisons verified. Repeated entries, leaders, coverage, withdrawal, fixed pairs, input identities, disagreement, price and access checks passed.')
+ print(f'{len(data)} entries plus 30 expansion entries and six matched contrasts in 9 paper tables and 5 separate tabulations, plus 48 paired, price and benefit values, 35 example scores and margins, and 48 rule comparisons verified. Repeated entries, leaders, coverage, withdrawal, fixed pairs, input identities, disagreement, price and access checks passed.')
 if __name__=='__main__':verify()

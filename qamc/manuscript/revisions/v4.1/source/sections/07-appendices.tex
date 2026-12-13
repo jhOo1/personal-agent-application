@@ -1,6 +1,6 @@
 \section{Evaluation protocol}
 \label{app:protocol}
-We used some RPEval requests and the BenchPreS request texts in development. The controlled advice studies draw additional questions from the RPEval construction pool.
+Development included some RPEval requests and all 39 BenchPreS requests. For the controlled advice experiments we also draw questions from the RPEval construction pool.
 
 \lead{RPEval.}
 We adapt the single-preference rubric and reconstruct Figure~14 of \citet{feng2026rpeval} for multiple preferences. Micro divides correct roles by the number of preferences. Macro averages the all-correct indicator over requests. We compute differences before rounding.
@@ -57,16 +57,16 @@ GPT-4.1 & Qwen & RP-Reasoner & 70.2 & 55.3 & 1.49 & 0.54 & 0.17 & 0.91 & \best{0
 Reusable templates without further context use a GEPA writer \citep{agrawal2026gepa}. A writing commission with a recipient marker invokes correspondence. The advice specialist requires history, no additional facts or context and a Chinese advice or planning cue. For shared requests it checks for shared scope or a binding constraint. Other tasks use the general path.
 
 \lead{Building a packet.}
-A router activates a subset of influence, grounding and expression. A single call proposes all active fields. Influence retains Support and Drive assignments when some source ranks Drive first. Grounding returns unique source IDs. Expression requires a source span, an anchor in the request or context and a use instruction. The writer sees the union of the referenced whole records in source order, indexed uses and a separate task plan.
+One call proposes the active fields. Influence retains Support and Drive assignments if a source ranks Drive first. Grounding lists source IDs. Expression pairs a source span with an anchor in the request or context and a writing instruction. We pass each referenced record once, in source order.
 
 \lead{Advice.}
-With no prior Drive the writer receives an empty profile. When an admitted profile yields no packet it receives the history and aggregate rankings. A required ranking must supply a full permutation of roles per source. Incomplete rankings preclude writing. At temperature zero the token limits are 4,096 for planning and native writing and 8,192 for ranking and packet writing.
+When admission succeeds but the proposal is empty, the writer sees the history and aggregate rankings. Each required ranking must give a full permutation per record before writing begins. At temperature zero, planning and native writing allow 4,096 tokens, ranking and packet writing 8,192.
 
 \lead{General admission.}
-A proposal with influence active requires a driving item. We consult the prior first and the query reader after a negative decision. Either Drive vote permits retention. Task rules cover shared requests, optional habits and rehearsal. For writing, an expression instruction supported by its source or an unopposed preference with expression active can authorize emphasis.
+For influence, a Drive vote from either reader permits retention. For expression, a supported writing instruction or an unopposed preference can authorize emphasis.
 
 \lead{Projection.}
-A missing refinement or an empty or unanimous intersection preserves the packet. On disputed sources, $L$ tests the user's wording for a fixed set of explicit exclusions. The anonymous policy archive includes the matcher, prompts and executable tests.
+Missing refinement votes and empty or unanimous intersections preserve the packet. For disputed records $L$ tests the user's words against fixed exclusions (Supplement S1).
 
 \lead{Correspondence.}
 For a single recipient with ordered facts and distinct preferences, the policy admits professional, courteous, factual and emphasis preferences. Explicit style, nickname and brevity overrides trigger model selection. Emphasis targets the first eligible paragraph-initial sentence of at least 28 characters.
