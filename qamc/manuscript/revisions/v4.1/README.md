@@ -9,9 +9,9 @@ Edit [the LaTeX files](source/) in place. From that directory, run the [build an
 | File | SHA-256 |
 |---|---|
 | QAMC_Policy.zip | eaf9318f454ff86d3584afb000e17f12c9df735faa74cca61a7e2b00c359f6d5 |
-| QAMC_Revised.pdf | 7f52a49618f73d437dd08e508c95b5f3bd96d0e1d25dc715ad78f83e7a597bca |
-| QAMC_Supplement_S1.pdf | 14c57531bc854f145ee6ae9a1dd24436082713f15466a6a9430a82a274dd902b |
-| QAMC_Revision_LaTeX.zip | a148a738b6df88db6482a0511fd1a51c773f02a63ffa52f05581bcfd37d23d41 |
+| QAMC_Revised.pdf | 3f5bb245ae2e89891f57a84133127cb72a94bc8a44716f467b0c4d556dd4c643 |
+| QAMC_Supplement_S1.pdf | 11c0fe84077407d0b38f598b57e07fb516a4962fcdb8550fcb014a45d40a4227 |
+| QAMC_Revision_LaTeX.zip | 9adc81df979236107cf26a87e844be77f07399ebc3af79d23ba62373b9a8747f |
 | QAMC_Consistency.md | 8872601b896eefbba102c9bad5fb928047bbdfb12ffa23f205166811380e1b2d |
 
 Files for the earlier expanded-evaluation workflow remain separate from the current source directory.

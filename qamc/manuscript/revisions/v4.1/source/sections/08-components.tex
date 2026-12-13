@@ -14,12 +14,12 @@ Across 94 question--profile assignments the two-draft pool gives $(B,S,P)=(67,80
 Pairing Empty with Both off instead gives $(56,69,76)$. Pairing it with a full-history writer using its own prompt gives $(56,82,86)$. Pooling all four drafts gives $(56,87,89)$. Three of four previously split questions, including the dorm example, now admit a common solution.
 
 \lead{Two active profiles.}
-Each grader rates 312 text--profile pairs. In 34 GLM replies the requested digit occupies the first line and an explanation follows. We use the first line throughout. Requiring the entire reply to be a digit and scoring failures as zero gives GLM totals $(B,S,P,A_{\rm Compiled})=(21.5,38,45,38)$ and leaves DeepSeek unchanged. Both parsers yield the same eight and four questions in the individual-grade analysis below. Prior Drive has one missing delivery, scored zero.
+Each grader rates 312 text--profile pairs. In 34 GLM replies the requested digit occupies the first line and an explanation follows. We use the first line throughout. Requiring the entire reply to be a digit and scoring failures as zero gives GLM totals $(B,S,P,A_{\rm Compiled})=(21.5,38,45,38)$ and leaves DeepSeek unchanged. Prior Drive has one missing delivery, scored zero.
 
 We resample 24 whole questions 10,000 times. Under first-line scoring, the 95\% intervals for $P-S$ are $[3.5,9.5]$ and $[5,10.5]$. Requiring full credit gives gaps of 11 and eight. For cross-grader transfer, we average over tied optima, evaluate with the other grader and average directions within each question. For Compiled minus Full the intervals are $[-9,1]$ and $[-8.5,2]$.
 
 \lead{One grading panel at a time.}
-In the pooled study, $P>S$ on 11 questions for GLM and 14 for DeepSeek. On eight the same pair wins under both graders (Eq.~\ref{eq:margin}). On six of these, a single policy's two deliveries suffice. In each test every shared draft stays available, including drafts from other policies. If we let one grader select and the other score, the mean gain from separate choices is 7.50 points out of 48 across directions ($[4.97,10.09]$).
+In the pooled study, $P>S$ on 11 questions for GLM and 14 for DeepSeek. On eight the same pair wins under both graders (Eq.~\ref{eq:margin}). On six, Full's two original deliveries already do so. In each test every shared draft stays available, including drafts from other policies. If we let one grader select and the other score, the mean gain from separate choices is 7.50 points out of 48 across directions ($[4.97,10.09]$).
 
 \lead{Varying individual grades.}
 Let $\ell_i(y),h_i(y)$ denote the lower and higher scores for person $i$ and answer $y$. For a pair $d$ and a shared answer $y$ the smallest margin is
@@ -28,7 +28,7 @@ Let $\ell_i(y),h_i(y)$ denote the lower and higher scores for person $i$ and ans
 \]
 A repeated cell cancels. Taking the high scores on $y$ and low scores elsewhere attains all these minima for that $y$. For permitted pairs $D$, choosing first gives $\max_{d\in D}\min_y r(d,y)$. Resolving grades first gives $\min_y\max_{d\in D}r(d,y)$. We test all pairs and, separately, $D=\bigcup_k\{y_0,y_1^k,y_2^k\}^2$, which permits swapping or falling back to Empty within any one policy $k$.
 
-Both orders give eight versus four questions with a positive margin. Counting only full credit gives five versus three. Allowing all 34 formatting exceptions to range from zero to full credit gives four versus one when resolving grades first. Adding all repeat drafts gives six versus two for fixed pairs, allowing either draw of each input. These counts depend on the available alternatives.
+Eight questions pass with all pairs and four with pairs from one policy. These counts hold for both orders and both parsing conventions. Counting only full credit gives five versus three. Allowing all 34 formatting exceptions to range from zero to full credit gives four versus one when resolving grades first. Adding all repeat drafts gives six versus two for fixed pairs, allowing either draw of each input. These counts depend on the available alternatives.
 
 \lead{Menu comparisons.}
 We match menu, plan and record order with no attached instructions. Twelve menus have both inputs for both users at both prices. Four lack one unique-price choice and three shared tied-price choices in total. Allowing either outcome for each, adding the secondary record changes the total by $-1$ to 0 at unique prices and 16 to 19 at ties.

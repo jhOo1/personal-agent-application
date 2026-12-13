@@ -17,7 +17,7 @@ In \textit{runtime\_prompts.json}, \textit{IPE} estimates what the user would ac
 \topic{Restoring exclusions.}
 A fixed matcher checks the user's words for prohibitions, refusals, allergies, avoidance and exclusivity.
 
-For a nonempty, proper intersection of Drive votes, restore disputed Drive records matching this test. In Figure~2 both readers choose vegetarian food. The allergy cue restores the allergy. The disputed quiet venue and its instruction disappear.
+For a nonempty, proper intersection of Drive votes, restore disputed Drive records matching this test. In Figure~2 both readers choose vegetarian food. The allergy cue restores the allergy. Neither reader selects quiet caf\'es, so the record and its instruction disappear.
 
 \topic{Writing and grading.}
 The controlled writer reuses the question-only plan. The proposal in \textit{runtime\_core.py} requires source spans and a task anchor for expression, with at most 80 words and 700 characters per instruction. Append \textit{compact\_suffix.txt} to the writer prompt. Apply \textit{paired\_suitability} in \textit{controlled\_prompts.json} to each draft and history at temperature zero.

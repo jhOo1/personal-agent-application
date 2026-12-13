@@ -106,6 +106,7 @@ def check():
     assert counts(common)==[(11,11),(14,13),(8,6),(8,4)]
     assert {i for i,r in enumerate(common) if r['both'] and not r['one']}=={5,20}
     assert [sum(r['own'][k] for r in common) for k in POLICIES]==[6,3,4,3]
+    assert all(v['own']['full']==v['one'] for v in common)
     left,right=common[20]['panels']
     assert [v['shared'] for v in (left,right)]==[1.5,1]
     assert [v['margins']['compiled'] for v in (left,right)]==[.5,0]
