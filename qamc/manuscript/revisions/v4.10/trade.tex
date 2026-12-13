@@ -1,0 +1,20 @@
+\begin{figure}[t]
+\centering\small\setlength{\tabcolsep}{2pt}
+\definecolor{drive}{RGB}{10,105,105}
+\definecolor{extra}{RGB}{145,68,34}
+\newcommand{\meter}[3]{\makebox[4mm][r]{#2}\hspace{.7mm}\makebox[9mm][l]{\rlap{\textcolor{black!9}{\rule{9mm}{5pt}}}\textcolor{#1}{\rule{\dimexpr9mm*#2/#3\relax}{5pt}}}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+& \multicolumn{2}{c}{GLM} & \multicolumn{2}{c}{DeepSeek}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Evidence & \textcolor{drive}{Drive} & \textcolor{extra}{Extra} & \textcolor{drive}{Drive} & \textcolor{extra}{Extra}\\
+\midrule
+Empty & \meter{drive}{11}{20} & \meter{extra}{3}{60} & \meter{drive}{9}{20} & \meter{extra}{3}{60}\\
+Full & \meter{drive}{18}{20} & \meter{extra}{25}{60} & \meter{drive}{18}{20} & \meter{extra}{22}{60}\\
+Both off & \meter{drive}{19}{20} & \meter{extra}{25}{60} & \meter{drive}{19}{20} & \meter{extra}{19}{60}\\
+\rowcolor{ours}Compiled & \meter{drive}{19}{20} & \meter{extra}{18}{60} & \meter{drive}{19}{20} & \meter{extra}{13}{60}\\
+\bottomrule
+\end{tabular*}
+\caption{Preferences expressed by one fixed writer. Each request has one Drive item (20 total) and three Ignore items (60 total). Extra counts expressed Ignore items. Both off disables veto and projection.}
+\label{fig:trade}
+\end{figure}

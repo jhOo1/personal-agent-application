@@ -1,0 +1,59 @@
+\section{What does memory change?}
+\label{sec:discussion}
+\subsection{One decision can correct several errors}
+The veto changes fewer inputs with multiple preferences (132 of 300) than with a single preference (163 of 300). It adds 39 correct answers in the first group and costs 15 in the second.
+
+On multi-preference requests, 55 answers become fully correct and 16 lose that status. When the losing answer misses one preference, the veto wins 18 times and loses 13. When it misses several, the veto wins 37 times and loses three. The latter account for 34 of 39 net gains. The same pattern holds against Des2Gen (Appendix~\ref{app:breadth}).
+
+\input{trade}
+\lead{What opens a profile?}
+On 20 new questions we hold three Ignore records fixed and vary a fourth among Ignore, Support and Drive. It reaches the writer on one, zero and 18 questions respectively. Exchanging requests across topics while keeping the Drive histories intact reduces exposure from 18 to one (Appendix~\ref{app:exchange}).
+
+\lead{What changes after it opens?}
+We fix the plan and writer on these 60 profiles. Exact use requires expressing all applicable items and omitting all Ignore items under the pool labels. GLM-5.3-Flash and DeepSeek-Flash credit full history with 12 and 14 exact answers. Passing full history only when \Q{} opens the profile raises those counts to 24 and 29. Compilation raises them to 29 and 34. Both graders identify the same five further corrections. All five answers already used the decisive record. Narrowing the input removed the distractions.
+
+\lead{Why open the profile at all?}
+Empty history scores 30 and 32 exact answers but expresses only 11 and nine of 20 Drive items. Compilation expresses 19 under both graders (Figure~\ref{fig:trade}). Suitable answers rise from 48/59 and 43/60 without history to 58/60 and 53/60 with compilation. Full history yields 59/60 and 55/60 (Appendix~\ref{app:switch}).
+
+\lead{Can one reader suffice?}
+Passing only the prior reader's Drive records gives 37 and 42 exact answers. We add a Support record to each of the 20 Drive profiles (Table~\ref{tab:prior}). The compiler passes ten Support records to the writer. The simpler filter passes none. Yet each grader sees Support in eleven of its answers, ten in common. Apparent use can occur without access.
+
+\subsection{Which decisions reach the answer?}
+\lead{Access and choice.}
+We ask for the cheapest feasible product in 16 four-option menus. Only the owner of a constraint changes. A card reader must fit the user's camera. A friend's camera imposes no constraint.
+
+\Q{} switches access to history correctly in 15 of 16 pairs and solves both choices in 11. A full-history writer solves 13 and an empty-history writer solves none (Appendix~\ref{app:choice}).
+
+\lead{What does the source link guarantee?}
+Equation~\ref{eq:invariant} makes withdrawal checkable before writing. Removing a source while keeping its instruction reduced use of the distraction in seven GLM and six DeepSeek judgments, with no increases (Appendix~\ref{app:diagnostics}). Removing the remaining instruction changed one decision per grader in opposite directions. Restoring instructions on ten actual packets leaves suitability totals unchanged (Table~\ref{tab:uses}).
+
+For letters, rendering enforces authorized emphasis on the draft (Table~\ref{tab:factorial}).
+
+\subsection{Can memory help find a shared answer?}
+\label{sec:discovery}
+
+
+\lead{Vary the writer's input.}
+On 47 RPEval questions with mixed profiles we remove records and uses, preserve the plan and reuse 19 empty-input drafts.
+
+Each grader scores 29 pairs with Drive (Table~\ref{tab:mix}). Memory raises the number addressing all Drive items from 2 to 17 and 3 to 17 respectively. It also activates distractions. Exact use rises by two and five answers, respectively.
+
+\lead{Vary the user, keep the text.}
+Suitability requires meeting task constraints without inventing facts. GLM accepts 39 answers with memory and 23 without. DeepSeek accepts 34 and 19. They agree on 14 wins and no losses for memory (Table~\ref{tab:shared}). All 14 profiles contain Drive. A plain full-history writer scores 47 and 40. Disabling both controls gives 41 and 36 (Table~\ref{tab:controls}).
+
+We next score the \emph{unchanged} drafts for an all-Ignore profile with the same request. On ten of the 14 wins, both graders accept the answer found with memory. On eight, they accept both drafts for the second user. On these eight questions only the first user needed the change.
+
+\lead{One menu, two users.}
+One user wants a special dinner and eats only Chinese food. With memory, the writer replaces a Western option with a Chinese menu. Both judges accept the revised menu for both profiles. They also flag an unnecessary preference for speed. Of the ten shared wins, nine have complete use judgments. Both judges flag six for at least one role error.
+
+\section{Conclusion}
+For the lunch order, the allergy should change which dishes survive consideration. A quiet room can wait until the user dines in. \Q{} separates permission to consult the profile from the scope of each record. The writer's input shows what it could use. Withholding history shows what changed. A good recommendation can still work for someone else.
+
+\section*{Limitations}
+RPEval's groups differ in questions, role mix and grading rubric. The two graders frequently classify Ignore records as Support in the construction pool. Models grade suitability. Users may value different aspects of the same advice.
+
+\section*{Ethical Considerations}
+Users should control what a recipient learns. A writer can follow a dietary constraint without citing the private reason for it.
+
+\section*{Use of AI}
+We used generative AI for literature discovery, research design, implementation, analysis, drafting and editing.
