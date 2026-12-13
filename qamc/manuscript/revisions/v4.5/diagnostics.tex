@@ -1,0 +1,28 @@
+\twocolumn
+\section{What reaches the answer?}
+\label{app:diagnostics}
+We use two controlled studies to separate access to a record from observed use. Both take 47 distinct questions from the 90 explicit multi-preference profiles with both Ignore and applicable items. We sort the 150 original rows by the SHA-256 digest of [\texttt{"link-v1"},$i$] and keep the first eligible profile for each question. Indices start at zero and arrays use compact UTF-8 JSON.
+
+\lead{Common protocol.}
+Qwen3.8-Flash-Next answers in Chinese in up to 240 characters. GLM-5.3-Flash and DeepSeek-Flash independently see a question, the original profile and one answer, without condition or labels. A grader counts an item as used if the answer mentions it, adjusts advice to it or eliminates an option on that basis. Incidental compatibility earns no credit. These probes measure binary use under controlled prompts. The main RPEval evaluation also distinguishes how strongly a preference influences the answer.
+
+\subsection{Showing different records}
+The writer sees no history (Empty), the full profile (Full), one applicable item (One) or every applicable item (Relevant). The last two use annotated roles to define reference inputs. One minimizes the digest of [\texttt{"one"},$i,j$] over applicable positions $j$. One and Relevant coincide on 25 questions. We reuse identical calls, yielding 163 distinct answers.
+
+\input{roles}
+
+\lead{Use and restraint.}
+A correct decision uses a Support or Drive record and avoids an Ignore record. On the 46 questions complete under GLM, showing the full profile instead of an empty one raises mean within-question use of applicable preferences by 68.5 points and lowers avoidance of irrelevant records by 38.7. The corresponding changes across DeepSeek's 44 complete questions are $+57.6$ and $-37.1$ points.
+
+Removing only the Ignore records from Full keeps almost all Drive uses and raises whole-answer accuracy by 52.2 points under GLM and 45.5 under DeepSeek. Paired 95\% bootstrap intervals are $[37.0,67.4]$ and $[31.8,59.1]$ points (20,000 resamples of complete questions, seed 421). These comparisons use known labels to illustrate the value of selecting the right records. Table~\ref{tab:adviceabl} evaluates the actual selector in \Q{}.
+
+\subsection{Separating records and actions}
+\label{sec:factor}
+We choose one Ignore record per profile by minimizing the digest of $[i,j]$ over eligible positions. The writer first converts each preference into an optional action of at most 40 Chinese characters. We hold this list fixed and independently vary whether the writer sees the target record and its action. The prompt contains no target marker.
+
+We obtain 33 valid action lists and 131 of 132 answers. The graders return 113 and 120 valid judgments and agree on the target for 104 of 107 jointly graded answers. Figure~\ref{fig:withdraw} includes the 19 and 24 questions with all four conditions scored by the respective grader.
+
+\input{probe}
+
+\lead{Which removal changes the answer?}
+Removing the record while retaining its action reduces target use in seven GLM judgments and six DeepSeek judgments, with no increases. Comparing Action only with Neither changes just one judgment per grader, in opposite directions (two-sided exact McNemar, Holm-adjusted $p=1$ for each). The small complete sets leave considerable uncertainty about the effect of an isolated action.

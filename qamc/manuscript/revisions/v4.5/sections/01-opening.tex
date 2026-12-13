@@ -1,0 +1,31 @@
+\begin{abstract}
+A single dietary restriction can make an assistant's memory essential for ordering lunch. It gives the assistant little reason to prefer a quiet dining room for a takeout order. How can an assistant consult a profile while limiting which decisions each record can influence? We introduce Query-Adaptive Memory Control (\Q), which compiles a writer's input for the current task. For advice, \Q{} decides whether to consult history, then restricts records and the instructions derived from them together. For letters, it selects preferences for the intended recipient. On matched RPEval requests with multiple preferences, \Q{} improves whole-answer accuracy over Des2Gen by 32.1 percentage points with Qwen and 26.4 with GPT-4.1 under Qwen grading. In a paired Qwen ablation, enabling the history veto gains 13 points on multi-preference requests and costs five on single-preference requests. On BenchPreS, selecting records for the recipient improves joint success by 10.94 points before any formatting edit.
+\end{abstract}
+
+\section{Introduction}
+\input{figures/motivation}
+\say{Pick a lunch I can take back to my desk.} The assistant in Figure~\ref{fig:motivation} remembers that the user likes quiet caf\'es, eats vegetarian food and is allergic to peanuts. It recommends the quieter caf\'e and suggests leaving off the crushed peanuts. The sauce still contains peanuts.
+
+The assistant recalled every fact correctly. It gave one preference too much influence and another too little. Dining-room noise determined the choice of caf\'e even though the user was leaving. The allergy changed the garnish when it should have ruled out the dish.
+
+\emph{Which decision should a memory change?} The answer depends on the request. If the user asks for a message to the restaurant, the same allergy can motivate a question about the sauce. The assistant can ask that question without disclosing the user's medical history. A preference for signing notes to friends with a nickname has little place in this message.
+
+Prior work predicts preference roles, selects applicable records and decides when an assistant should consult its history \citep{feng2026rpeval,jang2026apply,zhang2026memgate}. These decisions operate at different levels. \emph{One record can justify opening a profile. Each record still needs a reason to influence the answer.} A second complication arises when a planning step turns the preference \say{I like quiet caf\'es} into the instruction \say{favor the quieter venue}. Deleting the preference from the writer's context leaves the instruction free to decide where the user eats.
+
+We introduce Query-Adaptive Memory Control (\Q). We call the construction of the answering model's input \emph{memory compilation}. For advice, \Q{} decides whether history can guide the choice and then narrows an admitted profile. It links each explicit instruction to a source record, so a single selection can withdraw both. For correspondence, the decision concerns what a recipient should read. The compiler selects expression preferences before the model drafts a letter and handles eligible formatting requirements at delivery.
+
+\lead{When should the writer see history?}
+With both writers on RPEval, \Q{} leads Des2Gen on multi-preference requests and trails on single preferences. Paired changes to the admission rule reveal the trade-off. One veto can remove several distractions or suppress the only useful preference.
+
+\lead{What should survive selection?}
+We give a source-linked projection that keeps the writer's instructions traceable to its visible records. We measure how often this operation changes the writer's input and inspect the resulting answers. A separate study varies each independently.
+
+\lead{Whose preferences belong in a message?}
+BenchPreS lets us separate the effect of selecting evidence for a recipient from the effect of editing a draft. Selecting records reduces misuse while increasing the use of applicable preferences in the draft. PersistBench tests the complementary demand that an assistant use helpful history while resisting inappropriate disclosure and agreement.
+
+\section{Related Work}
+\lead{Preference use in context.}
+RPEval distinguishes preferences that should be ignored, support a decision, or drive it. RP-Reasoner predicts these roles \citep{feng2026rpeval}. Des2Gen separates applicability decisions from generation \citep{jang2026apply}. BenchPreS and profile-query arbitration study how a recipient or a rewriting task constrains the use of a profile \citep{yoon2026benchpres,ji2026arbitration}. Counterfactual histories and utility estimates provide ways to measure the value of personalization \citep{jin2025context,lu2026pairpref,fradkin2026value}.
+
+\lead{From evidence to generation.}
+MemGate learns when to admit memory \citep{zhang2026memgate}. TRACE-Memory estimates evidence utility \citep{wang2026trace}, and \citet{liu2026admit} study admission and presentation. MemAdapter, structured memory partitions, and PersistBench address unwanted influence from persistent records \citep{ning2026memadapter,hannoon2026structured,pulipaka2026persist}. Studies of memory use trace evidence through generation and document gaps between access and behavior \citep{wang2026stages,xu2026delivered,sumida2026memuse}. Our work follows an individual record into the instructions derived from it. This link lets us change both in a single intervention and inspect the resulting writer request.
