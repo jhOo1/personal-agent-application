@@ -159,11 +159,11 @@ def generate(folder=HERE):
 
 
 def check(folder=HERE):
-    for name,value in generate(folder).items():
-        assert (folder/name).read_text(encoding='utf8').strip()==value.strip(),name
+    # The intervention counts appear in Figure 3. Only the menu table is typeset separately.
+    tables=generate(folder)
+    assert (folder/'tie_panel.tex').read_text(encoding='utf8').strip()==tables['tie_panel.tex'].strip()
     print('Plans, source/usage crossings and objective paired choices verified.')
 
 
 if __name__=='__main__':
-    for name,value in generate().items():
-        (HERE/name).write_text(value+'\n',encoding='utf8',newline='\n')
+    check()

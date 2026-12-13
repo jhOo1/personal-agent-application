@@ -57,10 +57,7 @@ def report(root):
 
     primary=[pool(m) for m in METHODS]
     history=[pool(m,'explicit')[:2]+pool(m,'implicit')[:2] for m in METHODS]
-    overall=[s[:3] for s in primary]
-    profiles=[pool(m,k)[2:] for k in ('single','multi') for m in ('DES2GEN','QAMC')]
-    tables={4:history+[delta(history,[1]*4)],7:overall+[delta(overall,[1,1,0])],
-            8:[s[2:] for s in primary],9:profiles,10:primary}
+    tables={4:history+[delta(history,[1]*4)],7:primary}
     return tables,[pool(m,'single')[1:2]+pool(m,'multi')[:2] for m in METHODS],[
         pool(m,digits=2)[:2] for m in METHODS]
 
@@ -79,4 +76,4 @@ def verify(root,t):
         assert [s.strip() for s in cells[1:4]]==['600',*row]
     body=(root/'sections/04-interventions.tex').read_text(encoding='utf8')
     assert '11.3' in body and '4.0' in body and 'MemAdapter' in body
-    print('Complete 600-request Qwen results verified for Tables 1, 4 and 7-10.')
+    print('Complete 600-request Qwen results verified for Tables 1, 4 and 7.')

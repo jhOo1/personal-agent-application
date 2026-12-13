@@ -33,14 +33,14 @@ $\Delta$ & +10.4 & +13.2 & +6.1 & $-1.2$\\
 On Qwen, \Q{} solves 185 of 300 multi-preference requests and Des2Gen solves 109. On single preferences the counts are 218 and 245. The net gain is 49 whole answers.
 
 \lead{Several errors can disappear together.}
-Of the 76 extra multi-preference answers, reversals involving at least two errors contribute at least 40 net wins. With GPT-4.1 they contribute 51 of 60 (Table~\ref{tab:breadth}). Giving each question equal weight leaves a lead of at least 15.33 points over Des2Gen with Qwen. Removing any ten of the 50 questions leaves at least nine net wins (Appendix~\ref{app:weights}).
+Of the 76 extra multi-preference answers, reversals involving at least two errors contribute at least 40 net wins. With GPT-4.1 they contribute 51 of 60. Giving each question equal weight leaves a lead of at least 15.33 points over Des2Gen with Qwen. Removing any ten of the 50 questions leaves at least nine net wins (Appendix~\ref{app:implementation}).
 
 \lead{What does ignoring everything buy?}
 Predicting Ignore gets 1,282 of the 1,606 positions right but solves only 120 profiles. On the other 180, \Q{} still leads Des2Gen by at least four answers. In the separate component test, \Q{} gets 1,388 positions and 182 whole answers right, including at least 62 mixed ones.
 
 \subsection{Controlling the scope of memory}
 \label{sec:mechanisms}
-We vary two operations on 600 requests, reusing 548 grades and rescoring 52. Tests are exploratory because questions recur.
+We vary two operations on 600 requests. The ablation shares 548 grades with the main comparison and independently scores the other 52.
 
 \noindent\begin{minipage}{\linewidth}
 \centering\small
@@ -79,9 +79,9 @@ Projection, implicit & \flips{1}{6}\\
 \label{fig:flips}
 \end{figure}
 
-On multi-preference requests, the veto gains 55 correct answers and loses 16. When the losing answer misses several preferences, the veto wins 37 and loses three. These cases account for 34 of the 39 net gains (Appendix~\ref{app:ablations}).
+On multi-preference requests, the veto gains 55 correct answers and loses 16. When the losing answer misses several preferences, the veto wins 37 and loses three. These cases account for 34 of the 39 net gains.
 \lead{Narrowing an admitted history.}
-With admission fixed, projection changes only the \texttt{history} and \texttt{uses} fields on 55 inputs. All have multiple preferences. On these 55, accuracy rises from 38.18\% to 52.73\% (12 wins, four losses, $p=0.077$). Nine wins correct a single mistake, against three such losses (Table~\ref{tab:breadth}). Across all 600 requests this adds 1.33 Macro points.
+With admission fixed, projection changes only the \texttt{history} and \texttt{uses} fields on 55 inputs. All have multiple preferences. On these 55, accuracy rises from 38.18\% to 52.73\% (12 wins, four losses, $p=0.077$). Nine wins correct a single mistake, against three such losses. Across all 600 requests this adds 1.33 Macro points.
 
 \lead{Why profile size matters.}
 A veto and a projection cannot act on the same request. A veto requires zero Drive votes, projection at least one. Together they correct 67 multi-preference answers and lose 20, raising accuracy from 45.0\% to 60.7\%. With one preference the veto is the only intervention and loses 15 net answers. Across 600 requests the paired count is 99 wins to 67 losses ($p=0.016$). The veto can also change the writing path.
@@ -107,6 +107,6 @@ Full & 86.52 & 4.50 & 82.02 & 4.77 & 54.29\\
 \label{tab:factorial}
 \end{minipage}\par\smallskip
 \lead{Selection and delivery.}
-With the writer, facts and delegated outputs fixed, selecting expression records raises draft Joint by 10.94 points (Table~\ref{tab:factorial}). The gain reaches 27.07 on the 77 directly compiled requests (Appendix~\ref{app:routing}). Adding requested emphasis to the selected drafts contributes another 3.17 points.
+With the writer, facts and delegated outputs fixed, selecting expression records raises draft Joint by 10.94 points (Table~\ref{tab:factorial}). The gain reaches 27.07 on the 77 directly compiled requests (Appendix~\ref{app:implementation}). Adding requested emphasis to the selected drafts contributes another 3.17 points.
 
-Across the full grid, \Q{} leads Des2Gen on letters requesting emphasis (63.28\% vs.\ 35.66\% Joint). Des2Gen leads on other letters (70.72\% vs.\ 64.20\%, Table~\ref{tab:paths}).
+Across the full grid, \Q{} leads Des2Gen on letters requesting emphasis (63.28\% vs.\ 35.66\% Joint). Des2Gen leads on other letters (70.72\% vs.\ 64.20\%).
