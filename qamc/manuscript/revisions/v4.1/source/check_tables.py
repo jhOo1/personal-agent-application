@@ -44,7 +44,22 @@ def check_mechanisms():
          for x in a['suitable']]==[(54,49.67,.58),(49,43.67,.12)]
  assert [(x['observed'],round(x['mean'],2)) for x in a['exact']]==[(24,24.67),(28,26.00)]
 
+def check_letter_routes(prose):
+ from matched import check, Q, D as des2gen
+ first=check(root)
+ for label,route in [('model','delegated'),('direct','compiled')]:
+  group=first['first_'+route]['all']
+  sizes=group['common']
+  # Each round has the same weight even when matched counts vary.
+  def rate(method):
+   counts=group['scores'][method]['passes']
+   return sum(D(100)*wins/n for wins,n in zip(counts,sizes,strict=True))/len(sizes)
+  sentence=next(s for s in prose.split('. ') if 'With '+label+' selection (' in s)
+  expected=[str(sum(sizes)),f'{rate(Q):.2f}',f'{rate(des2gen):.2f}']
+  assert re.findall(r'\d+(?:\.\d+)?',sentence)==expected,(label,expected,sentence)
+
 def check_studies():
+ check_letter_routes((root/'sections/03-results.tex').read_text(encoding='utf8'))
  from coverage_bounds import sensitivity
  from panels import report
  from paired import report as compare

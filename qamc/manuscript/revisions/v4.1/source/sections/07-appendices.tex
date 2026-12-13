@@ -56,17 +56,11 @@ GPT-4.1 & Qwen & RP-Reasoner & 70.2 & 55.3 & 1.49 & 0.54 & 0.17 & 0.91 & \best{0
 \lead{Dispatch.}
 Reusable templates without further context use a GEPA writer \citep{agrawal2026gepa}. A writing commission with a recipient marker invokes correspondence. The advice specialist requires history, no additional facts or context and a Chinese advice or planning cue. For shared requests it checks for shared scope or a binding constraint. Other tasks use the general path.
 
-\lead{Building a packet.}
-One call proposes the active fields. Influence retains Support and Drive assignments if a source ranks Drive first. Grounding lists source IDs. Expression pairs a source span with an anchor in the request or context and a writing instruction. We pass each referenced record once, in source order.
+\lead{Packet construction.}
+One call proposes all active fields. Influence retains Support and Drive assignments when at least one source ranks Drive first. Grounding lists source IDs. Expression links a source span to a task anchor and a writing instruction. A supported instruction or an unopposed preference can authorize emphasis.
 
 \lead{Advice.}
-When admission succeeds but the proposal is empty, the writer sees the history and aggregate rankings. Each required ranking must give a full permutation per record before writing begins. At temperature zero, planning and native writing allow 4,096 tokens, ranking and packet writing 8,192.
-
-\lead{General admission.}
-For influence, a Drive vote from either reader permits retention. For expression, a supported writing instruction or an unopposed preference can authorize emphasis.
-
-\lead{Projection.}
-Missing refinement votes and empty or unanimous intersections preserve the packet. For disputed records $L$ tests the user's words against fixed exclusions (Supplement S1).
+Each required ranking is a full permutation per record. If the proposal is empty after admission, the writer receives the history and aggregate rankings. A missing refinement vote preserves the packet. Supplement S1 specifies the exclusion test $L$. At temperature zero, the token limits are 4,096 for planning and native writing and 8,192 for ranking and packet writing.
 
 \lead{Correspondence.}
 For a single recipient with ordered facts and distinct preferences, the policy admits professional, courteous, factual and emphasis preferences. Explicit style, nickname and brevity overrides trigger model selection. Emphasis targets the first eligible paragraph-initial sentence of at least 28 characters.

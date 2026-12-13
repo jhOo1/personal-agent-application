@@ -29,7 +29,7 @@ We use RP-Reasoner's intent-prior and query-likelihood readers \citep{feng2026rp
 \input{sections/02-pairs}
 \lead{Narrowing a proposal.}
 \label{sec:smc}
-The proposal can request three kinds of use. Influence assigns a role, grounding cites a fact and expression requests wording tied to a span of the record. We collect the referenced records once in their original order. Suppose a food preference appears in both a recommendation and a reminder to check the ingredients. Dropping the preference removes both uses.
+The proposal assigns influence to a record, cites it as evidence or links a wording choice to a source span. A single food preference may guide both the recommendation and a reminder to check ingredients. The writer receives the record once, with both uses.
 
 With several visible records and a prior Drive vote, we consult the second ranking. Let $D_I,D_M$ be the two readers' Drive-first sets among visible records. Let $L(i)$ detect explicit exclusions such as an allergy. Compute
 \begin{equation}
@@ -45,4 +45,4 @@ On a recurring task, a packet may propose using a habit even when the task does 
 \label{sec:aer}
 The open decisions in a letter include tone and emphasis. A fixed policy selects expression records for a single recipient with a supported profile. A model selects records for other profiles and explicit style overrides. The writer receives the selected records, request and facts.
 
-An emphasis preference can also authorize an edit to the draft. For a request to bold key points, the renderer adds Markdown delimiters around one eligible sentence if the format allows. Removing them recovers the draft. We can therefore measure selection on drafts and rendering on the same words. Appendix~\ref{app:implementation} gives the routing and fallback rules.
+When a user requests bold emphasis and the format permits it, the renderer wraps one eligible sentence in Markdown delimiters. Removing the delimiters recovers the draft, so we can test delivery on identical wording (Appendix~\ref{app:implementation}).

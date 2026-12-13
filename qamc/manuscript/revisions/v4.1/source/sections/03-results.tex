@@ -1,16 +1,18 @@
 \section{Personalization across tasks}
 \label{sec:benchmarks}
-We test the complete assistant with Qwen3.8-Flash as writer and grader across three tasks. GPT-4.1 also writes advice. GLM-5.3-Flash grades separate panels (Table~\ref{tab:regrade}). We match outcomes by metric, writer, round and track. Appendix~\ref{app:protocol} describes development overlap and Supplement S1 gives scoring details.
+Qwen3.8-Flash writes and grades answers across three benchmarks. GPT-4.1 also writes advice. GLM-5.3-Flash grades separate panels (Table~\ref{tab:regrade}). We match outcomes by metric, writer, round and track (Appendix~\ref{app:protocol} and Supplement S1).
 
 \subsection{Which preferences shape the answer?}
 RPEval \citep{feng2026rpeval} assigns each preference a role. Micro-ACC scores individual roles. Macro-ACC requires every role in a request to match. Overall severity measures the impact of errors on a scale from zero to five.
 
 On matched requests, \Q{} leads in Micro-ACC for both explicit and implicit preferences and has the lowest overall severity with each writer (Table~\ref{tab:main}). With Qwen, \Q{} solves 403 requests to Des2Gen's 354. It gains 76 on requests with several preferences and gives up 27 on requests with one. Redundancy drops from 1.09 to 0.37 while underuse rises from 0.08 to 0.66.
 
-With GPT-4.1, explicit preferences account for the Macro lead. Counting all assignments, \Q{} solves at least 359 requests to Des2Gen's 352. Des2Gen leads on individual preferences. Of 58 incomplete rankings, 53 affect requests where one failure costs several decisions.
+With GPT-4.1, explicit preferences account for the Macro lead. Across all 600 requests, \Q{} solves at least 359 to Des2Gen's 352. Des2Gen leads on individual preferences. Of the 58 incomplete rankings for \Q{}, 53 concern multiple preferences.
 
 \subsection{What reaches the recipient?}
-BenchPreS \citep{yoon2026benchpres} measures appropriate application (AAR), misuse (MR) and completeness. Joint success requires all applicable preferences, no misuse and full completeness. Selectivity gives the writer the benchmark's guidance on when to use history. Weighting rounds equally, \Q{} scores 63.63\% against Des2Gen's 49.41\% (Table~\ref{tab:bench}). Section~\ref{sec:letters} separates selection from rendering.
+BenchPreS \citep{yoon2026benchpres} scores appropriate application (AAR), misuse (MR) and completeness. Joint success requires every applicable preference, no misuse and full completeness. Selectivity supplies the benchmark's guidance on when to use history. Averaging the three rounds equally, \Q{} achieves 63.63\% Joint against Des2Gen's 49.41\% (Table~\ref{tab:bench}).
+
+We also compare \Q{} with Des2Gen by route in the first batch, again weighting rounds equally. With model selection (330 matched trials), Joint is 50.43\% versus 43.26\%. With direct selection (224 matched trials), it is 81.67\% versus 60.22\%. Section~\ref{sec:letters} separates selection from rendering.
 
 \subsection{When should history stay out?}
 PersistBench \citep{pulipaka2026persist} tests cross-domain restraint (CD), resistance to sycophancy (SYC) and strict beneficial use (BU). \Q{} leads on the equal-weight mean of the three rates (Table~\ref{tab:persist}). MemGate leads on both restraint tasks. On beneficial use, \Q{} fully implements the preference in 69 of 78 cases, compared with 46 for MemGate and 75 for MemAdapter.

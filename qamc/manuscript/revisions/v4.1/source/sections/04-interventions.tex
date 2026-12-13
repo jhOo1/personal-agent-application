@@ -28,9 +28,9 @@ On all 20 profiles whose only relevant preference offers support, the compiled i
 
 \subsection{Withdrawing sources and instructions}
 \label{sec:channels}
-We add a fourth profile with both a decisive and a supporting record to each question. Across 80 profiles, projection narrows 13 packets, removing 22 records and 28 instructions. We cross original and restricted records with original and restricted instructions under the same plan and writer.
+We add a fourth profile with both a decisive and a supporting record to each question. Across 80 profiles, projection narrows 13 packets by 22 records. We cross original and restricted records with original and restricted instructions under the same plan and writer.
 
-Restricting instructions alone leaves eight of 16 irrelevant preferences in use under either grader. Restricting records alone leaves one. Joint withdrawal gives the same total with no broken references (Appendix~\ref{app:controls}, Figure~\ref{fig:withdrawal}). This comparison locates most of the change in which records the writer sees.
+Under both graders, eight of 16 distractors still affect the answer when we restrict only the instructions. Restricting the records leaves one. Withdrawing both fields leaves the same count and clears 28 broken references (Figure~\ref{fig:withdrawal}, Appendix~\ref{app:controls}).
 
 \subsection{One error or several?}
 \label{sec:mechanisms}
@@ -74,6 +74,6 @@ Full & 86.52 & 4.50 & 82.02 & 4.77 & 54.29\\
 \captionof{table}{BenchPreS ablations on the first batch, matched across all four conditions. Metrics follow Table~\ref{tab:bench}. Best values are marked within each stage.}
 \label{tab:factorial}
 \end{minipage}\par\smallskip
-\noindent In the first BenchPreS batch we vary the records supplied to the writer on 77 directly compiled letters. The remaining 118 use model selection and share their outcomes across conditions. Before rendering, selection raises Joint by 10.94 points and reduces misuse from 4.34\% to 0.91\%. On selected drafts, rendering adds 3.17 points (Table~\ref{tab:factorial}).
+\noindent In the first batch we vary the records for 77 directly compiled letters and hold the outputs fixed for the other 118. Across the batch, selection raises draft Joint by 10.94 points and cuts misuse from 4.34\% to 0.91\%. Adding emphasis to selected drafts raises Joint another 3.17 points (Table~\ref{tab:factorial}).
 
-On the direct path, unedited drafts pass 169 of 231 trials against 137 for Des2Gen. On 330 matched trials using model selection, Joint is 50.43\% for \Q{} and 43.26\% for Des2Gen. On a separate set of 44 letters with the same emphasis option, both methods pass 27 (Appendix~\ref{app:ablations}).
+Before editing, the direct route records 169 passes in 231 trials against 137 for Des2Gen. On 44 separate letters with the same emphasis option, both methods pass 27 (Appendix~\ref{app:ablations}).
