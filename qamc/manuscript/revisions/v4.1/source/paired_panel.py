@@ -76,6 +76,8 @@ def no_history():
         assert cols['P_M-P_E'][g]['right']-item['right']==1
         assert cols['S_C-S_F'][g]['delta']==0
         assert cols['S_C-S_Ek'][g]['delta']==[9,10.5][j]
+        assert cols['S_C-S_Ek'][g]['ci']==[[5,13.5],[6.5,14.5]][j]
+        assert result['k']=={1:2,2:2,3:20} and result['coverage']['Ek']['slots']==66
         assert cols['strict S_M-S_E'][g]['delta']==[13,18][j]
         for i,k,score in [(17,7,1),(22,9,1.5)]:
             base=scored[i]
