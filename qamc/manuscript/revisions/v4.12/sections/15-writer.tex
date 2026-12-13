@@ -12,13 +12,8 @@ With instructions restored, exact use goes from 11 to nine answers for GLM and s
 In Section~\ref{sec:discussion} both graders find five profiles on which restricting an open history corrects an answer. In all five, the retained source matches Prior Drive. Four answers are also correct without instructions. In four of the five profiles, the compiler applies Equation~\ref{eq:projection}. The fifth profile already has one selected source before that step. These are different sets of four.
 
 \input{cross_panel}
-\lead{What does a task plan contribute?}
-The planner sees only the question. We replace its output with a null field, keeping the rest of each writer request fixed. All 16 profiles in the first four question groups have complete grades, above the threshold of 14. We include those groups in the 80 profiles in Table~\ref{tab:plans}.
-
-Without a plan, restricting the input from Full to Compiled adds 28 exact answers under each grader. With the plan, the gains are 15 and 17. The plan mainly helps the writer that sees every record. Its effect on the Compiled advantage is $-16.25$ points under GLM (95\% interval $[-27.50,-6.25]$) and $-13.75$ under DeepSeek ($[-28.75,1.25]$). We resample the 20 questions with their four profiles together. Missing grades earn no credit in these contrasts. Regrading the two missing GLM judgments in the planned conditions leaves Full at 17 exact answers and raises Empty from 60 to 61 suitable answers.
-
-Prior Drive gives the most exact matches in all four comparisons. Full leads on suitability even when it expresses preferences that the use rubric marks as irrelevant. The two measures answer different questions about the same draft.
-
+\lead{Task planning.}
+We replace the question-only plan with a null field. All 16 pilot profiles had complete grades (threshold 14). Without planning, compilation adds 28 exact answers over Full under each grader. With planning the gains are 15 and 17. Resampling 20 questions with all four profiles, the interactions are $-16.25$ points for GLM (95\% interval $[-27.50,-6.25]$) and $-13.75$ for DeepSeek ($[-28.75,1.25]$). Missing grades earn no credit here. Two supplemental GLM grades leave planned Full at 17 exact answers and raise planned Empty to 61 suitable.
 
 \input{tie_panel}
 \lead{Which part of the input changes the answer?}

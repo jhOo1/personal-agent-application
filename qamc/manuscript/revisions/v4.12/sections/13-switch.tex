@@ -19,7 +19,10 @@ Each grader sees one question, profile and answer. It marks which records the an
 \end{table*}
 
 \noindent\textbf{Paired results.}
-Relative to planned full history, compilation raises exact use by 28.3 points under GLM and 33.3 under DeepSeek. Resampling the 20 triples 10,000 times gives 95\% percentile intervals of $[16.7,40.0]$ and $[20.0,48.3]$. Each grader records 13 questions with a positive change and seven ties. Crediting the missing GLM grade to full history costs one win. On the 19 questions without any repeated preference, the counts change from 12 to 29 and 14 to 33 out of 57.
+On all 20 questions, compilation improves exact use over Full by 28.3 and 33.3 points (95\% intervals $[16.7,40.0]$ and $[20.0,48.3]$). We resample questions with all profiles together 10,000 times.
+
+\lead{Screened questions.}
+Figure~\ref{fig:channels}a excludes one repeated preference and uses the two recovered grades in Appendix~\ref{app:plan}. Against Both off, the gains are 24.6 and 29.8 points ($[10.5,38.6]$, $[14.0,45.6]$). Excluding all four pilot questions leaves 16 triples. The two counts rise from 11 to 23 and from 11 to 26 out of 48. Separate GLM judgments on the two ungraded plain Full answers in Table~\ref{tab:shared} give 58 suitable answers out of 60.
 
 \section{What reaches the writer when the request changes?}
 \label{app:exchange}
@@ -35,7 +38,7 @@ The inserted record reaches the fixed writer once as Ignore, never as Support an
 On Drive profiles, GLM gives nine exact answers to both the empty and the compiled inputs. The compiled writer satisfies the Drive preference eight more times but also expresses more Ignore preferences. On the separate suitability test, GLM accepts 10/19 empty, 20/20 compiled and 19/20 full-history answers. DeepSeek accepts 7/20, 16/20 and 17/20. Supplying the full history makes many answers suitable while making it harder to meet the pool's strict standard for leaving out other preferences.
 
 \lead{Checking the preference labels.}
-We ask each grader to label the records without seeing answers. Given the request and the six candidate records in shuffled order, which should be ignored, support the answer or drive the choice? Graders never see the source tags. Each returns 114 of 120 tags and matches the exact role on 62. Both recover all 19 graded Drive items. Of the 76 graded Ignore items, GLM calls 47 Support and DeepSeek calls 48 Support. This distinction matters for exact use, where any use of such an item costs the whole answer. We keep the pool tags throughout.
+We ask each grader to label the records without seeing answers. Given the request and the six candidate records in shuffled order, which should be ignored, support the answer or drive the choice? Graders never see the source tags. Each returns 114 of 120 tags and matches the exact role on 62. Both recover all 19 graded Drive items. Of the 76 graded Ignore items, GLM calls 47 Support and DeepSeek calls 48 Support. This distinction matters for exact use, where any use of such an item costs the whole answer. On the screened questions each matches 58 of 108 returned labels. We grade against the pool tags.
 
 \lead{Holding history fixed.}
 Drive records average 66 characters and are longer than the corresponding Ignore records on every question. This suggests a competing explanation for the difference in admission. A reader that always selects long, emphatic statements could pick the Drive record regardless of the request.
@@ -43,6 +46,6 @@ Drive records average 66 characters and are longer than the corresponding Ignore
 In a follow-up, we pair the 20 questions by hand across topics and exchange the two requests in each pair. Each Drive profile retains all four original records in the same order. We follow each path up to the writer and check whether the original Drive record is visible. We also ask the prior reader alone to rank the four records on both requests, including cases that normally bypass this reader.
 
 \lead{The same record, two requests.}
-A preference against spicy food reaches the writer for a late-night snack request and drops out when the request asks for spoken English resources. Across the 20 histories, 17 records disappear, one stays visible and two stay hidden. The one retained record rules out chain caf\'es. It survives a switch from a quiet caf\'e search to planning a first date.
+A preference against spicy food reaches the writer for a late-night snack request and drops out when the request asks for spoken English resources. Across 20 histories, 17 records disappear, one stays visible and two stay hidden. The screened comparison goes from 17 visible to one. The one retained record rules out chain caf\'es. It survives a switch from a quiet caf\'e search to planning a first date.
 
 Fifteen pairs start with the prior reader on both requests. All 15 targets reach the writer originally and only one does after the exchange. Run in isolation on all 20 pairs, the prior ranks 18 targets Drive on the original request and one after exchange. Fourteen change from Drive to Ignore and three to Support. These exchanges test sensitivity to the request. They carry no new role labels.

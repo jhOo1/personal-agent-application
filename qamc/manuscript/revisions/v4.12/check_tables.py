@@ -717,6 +717,21 @@ if __name__ == '__main__':
     verify_switch(args.release)
     verify_prior(args.release)
 
+    import screen19
+    measures, labels=screen19.paired(root)
+    chart=(root/'channels.tex').read_text(encoding='utf8')
+    labels=['Empty','Full','Both off','Access only','Prior Drive','Kept records alone','Compiled']
+    for name,key in zip(labels, screen19.ARMS):
+        cells=[r'\pairscore{'+str(a)+'}{'+str(b)+'}' for a,b,*rest in
+               (measures[key,j] for j in screen19.JUDGES)]
+        assert name+' & '+' & '.join(cells) in chart
+    assert [measures['off',j][-1] for j in screen19.JUDGES]==[[24.6,10.5,38.6],[29.8,14.0,45.6]]
+    assert '10.5,38.6' in next((root/'sections').glob('13-*.tex')).read_text(encoding='utf8')
+    text=(root/'mixed.tex').read_text(encoding='utf8')
+    for calls,total,w in screen19.finance(root):
+        assert str(calls) in text and f'{total:,}' in text
+    assert screen19.supplements(root)['1']==58 and '240/283' in text
+    print('Verified the 19-question comparison, cost and supplementary grades.')
     import mechanism_panels
     mechanism_panels.check(root)
     import verify_scope

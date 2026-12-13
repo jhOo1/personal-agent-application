@@ -2,9 +2,7 @@
 \label{app:prior}
 
 \noindent\textbf{Two controls.}
-We reconstruct \emph{Access only} from the planned writer in Appendix~\ref{app:switch}. If the compiled input contains any records, we take the answer written with the full history. Otherwise we take the empty answer. This keeps the access decision fixed and changes what crosses the gate. The original 60 profiles give 19 open and 41 closed inputs. On every closed input the empty and compiled packets are identical.
-
-\emph{Prior Drive} invokes the prior reader on each profile, including requests that ordinarily bypass it. We keep only the original records it ranks Drive, in order, with no use instructions. This tests whether a single reader can select the relevant subset on its own. All five conditions use the same plan, packet prompt and writer. Prior Drive and the compiler make different access decisions on four of 80 profiles.
+Access only uses Full whenever the compiled packet contains any records, Empty otherwise. Of the 60 original profiles, 19 open and 41 close. Prior Drive keeps the records that the first reader ranks Drive, in order and without instructions. We run it even on profiles that bypass the reader. All five conditions use the same plan and writer. Prior Drive and compilation differ in admission on four of 80 profiles.
 
 \lead{Mixing two roles.}
 We construct a fourth profile D for each question. Starting from C, we replace the next record in cyclic order with the Support record from B. The writer now has one Drive, one Support and two Ignore records to consider. We fix this substitution and the comparison with Prior Drive before running the new profiles. Both graders scored all D inputs, including the four pilot questions.

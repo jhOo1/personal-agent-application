@@ -3,23 +3,25 @@
 \definecolor{ccink}{RGB}{24,71,106}
 \definecolor{ccuse}{RGB}{0,115,104}
 \definecolor{ccbase}{RGB}{214,225,232}
-\newcommand{\pairscore}[2]{\textcolor{ccink}{#1}\,$\to$\,\textbf{\textcolor{ccuse}{#2}}}
+\newcommand{\pairscore}[2]{\textcolor{ccink}{#1}\,/\,\textcolor{ccuse}{#2}}
 \newcommand{\issue}[1]{\makebox[39pt][l]{\textcolor{ccink}{\rule{\dimexpr2pt*#1\relax}{5pt}}\textcolor{ccbase}{\rule{\dimexpr22pt-2pt*#1\relax}{5pt}}\hfill #1}}
 \renewcommand{\arraystretch}{1.06}
 \setlength{\tabcolsep}{1pt}
 \begin{minipage}[t]{.485\textwidth}
 \centering
-\textbf{(a) What does the task plan add?}\\[2pt]
-Exact answers out of 80 profiles\\[1pt]
-\textcolor{ccink}{No plan} $\to$ \textbf{\textcolor{ccuse}{With plan}}\\[2pt]
+\textbf{(a) Which evidence reaches the writer?}\\[2pt]
+\textcolor{ccink}{Exact use} / \textcolor{ccuse}{Suitable}, out of 57\\[2pt]
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcc@{}}
 \toprule
 Input & GLM & DeepSeek\\
 \midrule
-Empty & \pairscore{30}{34} & \pairscore{30}{36}\\
-Full & \pairscore{3}{17} & \pairscore{5}{23}\\
-Prior Drive & \pairscore{44}{45} & \pairscore{45}{51}\\
-\rowcolor{ours}Compiled & \pairscore{31}{32} & \pairscore{33}{40}\\
+Empty & \pairscore{30}{46} & \pairscore{31}{40}\\
+Full & \pairscore{12}{56} & \pairscore{14}{52}\\
+Both off & \pairscore{15}{57} & \pairscore{16}{51}\\
+Access only & \pairscore{24}{54} & \pairscore{28}{49}\\
+Prior Drive & \pairscore{36}{54} & \pairscore{41}{49}\\
+Kept records alone & \pairscore{28}{54} & \pairscore{32}{50}\\
+\rowcolor{ours}Compiled & \pairscore{29}{55} & \pairscore{33}{50}\\
 \bottomrule
 \end{tabular*}
 \end{minipage}\hfill
@@ -39,6 +41,6 @@ Kept & None & \issue{0} & \issue{1}\\
 \bottomrule
 \end{tabular*}
 \end{minipage}
-\caption{Interventions with a fixed writer. (a) A plan helps most when the writer sees the entire profile. (b) On the 13 profiles where projection removes sources, we vary records and use instructions independently. Kept retains only entries linked to surviving sources. Bars count expressions of the removed Ignore records.}
+\caption{With the plan and writer fixed, (a) compares three profiles each for 19 questions without repeated benchmark preferences. Both off bypasses veto and projection. (b) On all 13 triggered profiles from the broader 80-profile study, bars count expressions of the 16 removed Ignore records. Kept restricts a field to surviving sources.}
 \label{fig:channels}
 \end{figure*}

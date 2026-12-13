@@ -15,14 +15,14 @@ We fix Qwen3.8-Flash as the writer. \emph{Full} supplies the entire history. \em
 
 GLM-5.3-Flash and DeepSeek-Flash grade one answer at a time. \emph{Exact use} requires expressing all Support and Drive items and no Ignore items. A separate test of \emph{suitability} asks whether the answer is useful, respects constraints and avoids invented personal facts.
 
-\lead{Access and contents.}
-On the 60 profiles with at most one applicable record, access alone adds 12 and 15 exact answers over Full. All gains occur on profiles without a Drive item. With the same 19 open and 41 closed profiles, compilation adds five under each grader. Both identify the same five corrections, all on Drive profiles. In each case the original answer respects the decisive record but also acts on a distraction. Four corrections persist without any use instructions (Figure~\ref{fig:trade}).
+\lead{What do the two controls add?}
+We exclude the one question sharing a preference with the benchmark. On 19 questions with three profiles each, enabling veto and projection adds 14 and 17 exact answers over the same writer with both disabled (Figure~\ref{fig:channels}a). Under each grader, 11 questions improve, one declines and seven tie. The two graders favor the simpler Prior Drive filter on exact use. Full history yields more suitable answers than compilation.
 
-\lead{Planning and selection.}
-A planner that sees only the question can already help a writer ignore distractions. On all 80 profiles we cross the plan with the writer input (Figure~\ref{fig:channels}a). Without a plan, compilation adds 28 exact answers over Full under each grader. With a plan it adds 15 and 17. Full still yields more suitable answers, and Prior Drive leads on exact use in both settings.
+\lead{Access and contents.}
+Withholding history explains 12 and 14 extra exact answers over Full. Restricting open profiles adds five under each grader. Both identify the same five. Each answer already follows a Drive record but acts on a distraction. Four corrections persist with records alone (Figure~\ref{fig:trade}). The full 20-question panel and plan controls appear in Tables~\ref{tab:prior} and~\ref{tab:plans}.
 
 \lead{Records and instructions.}
-In 13 profiles, projection removes at least one record. Removing records while preserving all instructions reduces expressions of distracting preferences to one under each grader. Removing only their instructions leaves eight (Figure~\ref{fig:channels}b). With the retained records, dropping \emph{all} instructions yields nine and seven exact answers, versus six and seven with linked uses. The distractions travel mainly through the records themselves.
+Across all 80 profiles, projection removes records on 13. Removing records while preserving all instructions reduces expressions of distracting preferences to one under each grader. Removing only their instructions leaves eight (Figure~\ref{fig:channels}b). With the retained records, dropping \emph{all} instructions yields nine and seven exact answers, versus six and seven with linked uses. The distractions travel mainly through the records themselves.
 
 \lead{Same credit, different evidence.}
-In each Drive profile, replace a distraction with a Support record. Both graders credit the new preference on ten questions for Prior Drive and eleven for compilation. In eight of the ten, Prior Drive gives the writer the same input and the answer stays identical. In eight of the eleven, the compiled input includes the new record. Five questions exhibit both patterns (Table~\ref{tab:prior}).
+We replace a distraction with a Support record in all 20 Drive profiles. Both graders credit it ten times for Prior Drive and eleven for compilation. Eight of the ten reuse an unchanged answer. Eight of the eleven expose the new record. Five questions exhibit both patterns (Table~\ref{tab:prior}).

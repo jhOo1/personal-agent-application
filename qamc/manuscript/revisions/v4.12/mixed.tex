@@ -2,14 +2,14 @@
 \label{app:mixedreader}
 \noindent On 47 questions (Appendix~\ref{app:paired}), we fix the writer, task, prompt, decoding and plan (null once). Compiled reuses deployed evidence, including empty inputs and full histories.
 
-\lead{Inputs and grading.}
-Each prior filter selects records by top role and supplies no instructions. Qwen3.8-Flash writes at temperature zero (8,192 tokens). Reuse leaves 159 distinct inputs. Graders see one answer and the reference roles (Appendix~\ref{app:protocol}, 16,384 tokens). Eleven of the first twelve profiles (four per role combination) yield all grades, meeting the threshold of ten. We include all twelve.
+\lead{Cost and scoring.}
+Counting each successful call once per question and arm gives Full 94 calls (123,012 tokens), Prior Drive 141 (202,912), the broader prior 141 (211,804) and Compiled 211 (356,382). Prior Drive and Compiled use 81,930 and 82,915 writer tokens. Qwen writes at temperature zero (8,192 tokens). Graders see one answer and reference roles (16,384 tokens). Eleven of twelve pilot questions passed the coverage check (threshold ten). A separate GLM grade for the broader prior raises Micro to 240/283 and leaves Macro at 25/47.
 
 \lead{Tracing the deployed packet.}
 We recover the proposal before projection by replaying the same model responses and stopping at the writer. Thirteen vetoes, five shared choices and one empty general packet omit two, one and one Drive records respectively. In ten proposals, projection removes 25 records and 32 linked instructions (eight influence, 18 grounding and six expression). All surviving references point to retained sources.
 
-\lead{Suitability of the deployed answers.}
-On 23 profiles with a visible Drive record, GLM accepts 21 answers with the packet and five without. DeepSeek accepts 19 and four. Both endorse eight gains with compact inputs, five with full history and one on the general path. On seven profiles losing all Drive records they accept two and one respectively in either condition. The remaining 17 profiles have no Drive record.
+\lead{Suitability.}
+On 23 profiles exposing Drive, GLM accepts 21 answers with the packet and five without. DeepSeek accepts 19 and four. Eight shared gains use compact packets, five full histories and one general admission. On seven profiles losing all Drive records the counts are two and one in either condition.
 
 \lead{Whole answers.}
 Against Prior Drive, 17 writer inputs coincide. Compilation wins no pairs and loses seven under Qwen and twelve under GLM. The paired differences are $-14.89$ and $-25.53$ points (95\% intervals $[-25.53,-6.38]$ and $[-38.30,-12.77]$, resampling questions 10,000 times, two-sided exact McNemar $p=0.016$ and $p<0.001$). Wins/losses are 7/7 and 5/6 against Full, 10/6 and 8/4 against the broader prior. Excluding the missing GLM grade preserves the latter counts.

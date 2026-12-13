@@ -9,7 +9,7 @@ Let $q$ denote the request, $x$ the current facts, $M$ the ordered history and $
 w &= C_r(q,x,M,\ell), \label{eq:compile}\\
 y_0 &= W_r(w), \qquad y=R_r(y_0;w). \label{eq:write}
 \end{align}
-Algorithm~\ref{alg:scope} assigns different decisions to each task. Specialist advice uses profile admission and source restriction, and delivers the draft unchanged. General advice uses admission alone. Letters use recipient selection and, on eligible drafts, a reversible edit.
+The task sets the available operations (Algorithm~\ref{alg:scope}). For advice we can close the profile. For specialist advice we can also narrow an open profile. For letters we select recipient-appropriate preferences and can edit emphasis after writing. The common object of control is the evidence available to the writer.
 
 \lead{Routing.}
 The router $\rho$ first checks for a reusable template requested without additional facts or context. It then checks for a writing request that names its recipient in an output instruction. The remaining requests enter the advice path. Only specialist advice uses the two-reader projection. General admission handles 188 of 199 PersistBench tasks. Recipient selection handles 77 of 195 letters in the first batch (Appendix~\ref{app:routing}).
@@ -91,7 +91,7 @@ Thus withdrawing the quiet-caf\'e preference $m_3$ also removes the instruction 
 \label{eq:invariant}
 \end{equation}
 \end{samepage}
-Among deletion-only edits retaining $S$, projection preserves every compatible instruction. A second restriction $T$ gives $\Pi_{S\cap T}$. This guarantees that the writer receives no instruction whose source has been withdrawn. We test the effect on its answer in Section~\ref{sec:discussion}.
+Among deletion-only edits retaining $S$, projection preserves every compatible instruction. A second restriction $T$ gives $\Pi_{S\cap T}$. Deleting a record alone can leave its instruction intact. The link gives us two distinct interventions on the same proposal. Section~\ref{sec:discussion} compares their effects.
 
 \subsection{Writing for a recipient}
 \label{sec:aer}

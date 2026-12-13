@@ -172,7 +172,9 @@ def check_extra(folder):
     lines=(folder/'channels.tex').read_text(encoding='utf8')
     values=[list(map(int,x)) for x in re.findall(r'\\pairscore\{(\d+)\}\{(\d+)\}',lines)]
     counts=[int(x) for x in re.findall(r'\\issue\{(\d+)\}',lines)]
-    assert values==[[30,34],[30,36],[3,17],[5,23],[44,45],[45,51],[31,32],[33,40]]
+    import screen19
+    panel, _ = screen19.paired(folder)
+    assert values == [list(panel[k,j][:2]) for k in screen19.ARMS for j in screen19.JUDGES]
     assert counts==[10,11,8,8,1,1,1,1,0,1]
     print('All bounds, record exposures, matched input controls, role grades and additional choices verified.')
 

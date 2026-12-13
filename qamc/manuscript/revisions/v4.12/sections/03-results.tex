@@ -58,7 +58,7 @@ We grade the same drafts under a second benchmark profile containing only Ignore
 Figure~\ref{fig:exposure} traces the same 47 profiles. Of 35 omitted Support records, 25 disappear with the whole profile. Of 12 missing Drive records, seven never enter a nonempty proposal and just one is removed by projection. Seven full-history fallbacks supply 31 of the 45 visible Ignore records.
 
 \lead{Can a writer earn credit without access?}
-We now hold the plan and writer fixed and grade every role. Prior Drive leads under both graders despite hiding 37 of 39 Support records. On empty inputs, both graders credit at least 19 of the same 23 unseen Support items under Prior Drive and 19 of 25 under compilation. A good default can match an unseen preference (Table~\ref{tab:mixedreader}).
+We now hold the plan and writer fixed and grade every role. Prior Drive leads under both graders despite hiding 37 of 39 Support records. It needs 141 calls, against 211 for compilation. On empty inputs, both graders credit at least 19 of the same 23 unseen Support items under Prior Drive and 19 of 25 under compilation. A good default can match an unseen preference (Table~\ref{tab:mixedreader}).
 
 \subsection{When must the writer distinguish users?}
 Group profiles by identical writer input. If $E$ denotes one such group, the most profiles any writer can satisfy with one answer per input is
@@ -75,13 +75,13 @@ In 16 menu pairs, a constraint applies to the user or to someone else. Only the 
 Two sleeves fit the same laptop and cost the same. One user prefers navy, another gray. Across eight such menus, Prior Drive gives identical inputs to five pairs. Its ceiling is 11 correct choices out of 16. It gets nine. Compilation raises the ceiling to 15 and gets 14, solving both sides on six menus. Full history and Prior Drive + Support solve all eight (Table~\ref{tab:tie}). The broader filter also passes 80 distractions on the advice questions.
 
 \section{Which requests benefit from control?}
-\subsection{Benchmark comparisons}
+\subsection{Complete systems on three benchmarks}
 
 
 \lead{Advice.}
-RPEval grades each preference as Ignore, Support or Drive. Micro measures the share of correct roles. Macro requires the whole set to be correct. This three-way test distinguishes the two applicable roles that our binary test groups together. We used some RPEval requests and the 39 BenchPreS prompts in selector design. The 20 construction-pool questions in Section~\ref{sec:discussion} are disjoint from the benchmark.
+RPEval grades each preference as Ignore, Support or Drive. Micro measures the share of correct roles. Macro requires the whole set to be correct. This three-way test distinguishes the two applicable roles that our binary test groups together. We used some RPEval requests and the 39 BenchPreS prompts in selector design. We screened the construction questions in Section~\ref{sec:discussion} separately.
 
-Tables~\ref{tab:assigned}--\ref{tab:persist} compare complete systems with their own writers and prompts. Qwen3.8-Flash generates and grades across tasks. GPT-4.1 also writes advice. Invalid rankings fail. Ranges cover unresolved grades. We isolate components separately.
+Tables~\ref{tab:assigned}--\ref{tab:persist} compare complete systems, including their writing prompts and any planner. Qwen3.8-Flash generates and grades across tasks. GPT-4.1 also writes advice. Invalid rankings fail. Ranges cover unresolved grades. We isolate components separately.
 
 \lead{Whole answers and individual preferences.}
 \Q{} leads on whole answers with both writers (Table~\ref{tab:assigned}). With Qwen it reaches 67.17\% Macro and 84.37\% Micro. With GPT-4.1, 58 invalid rankings reduce Micro to 66.79--68.47\%, below Des2Gen's 74.76\%. Both Qwen and GLM-5.3-Flash grade \Q{} lowest on overall error severity and highest on underuse (Table~\ref{tab:regrade}).
