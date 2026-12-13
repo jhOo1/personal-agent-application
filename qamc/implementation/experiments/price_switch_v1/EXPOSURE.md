@@ -1,0 +1,11 @@
+# Does the same secondary record have different value at the two prices?
+
+Analyzing the outputs of a selector mixes two effects. A price change can alter its predicted roles. It also changes whether the writer needs a secondary preference. This follow-up separates the two using already recorded writer requests.
+
+For each user, take the requirement alone and then exactly the same requirement with the tie breaker. Neither condition supplies derived instructions. Form the expected record list from the design roles only for this offline comparison. The writer saw the original unannotated text. Match the request, task plan and exact evidence digest among the four controlled records-only arms. Two users can share the same requirement-only request. Repeated requests must have identical answer and choice digests. These are input interventions, separate from the scores of deployed selection.
+
+Run python -B exposure.py without credentials. It identifies 12 of 16 menus with both inputs available at both prices for both profiles. With a unique minimum, both inputs give 24 correct choices out of 24. With a tie, adding the secondary record moves the count from 12 to 24. The task plan is fixed within a price condition. A price change can change the task plan.
+
+Across all 16 menus only four distinct requests lack an exact match. Three are tied-price requirement-only controls. Their two users have the same input and opposing keys, so each shared answer can contribute at most one more correct choice. The observed 13 successes on 26 assignments imply 13 to 16 on all 32. Passing both records has 32 successes. The remaining missing request has a unique cheapest option with both records. The observed 31 of 31 implies 31 to 32 of 32, versus 32 with only the requirement. Thus even the least favorable completions give at least 16 extra passes at tied prices and no gain at unique prices. These deterministic bounds do not require treating a missing response as a success or failure.
+
+The change in optimal choices is part of the test design. The quality and coverage of the generated choices are empirical. Using reference roles to specify inputs is an offline diagnostic. The comparison does not give the deployed system access to the roles.
