@@ -186,11 +186,15 @@ class USTCClient:
             logger.warning("USTC rate or budget limit. Waiting %s seconds before retry.", delay)
             attempt += 1
 
+    def _observe_headers(self, response):
+        """Optional hook before handling status codes. The default records nothing."""
+
     def _send(self, path, body, headers, attempt):
         conn = HTTPSConnection(HOST, timeout=self.timeout, context=self._context)
         try:
             conn.request("GET" if body is None else "POST", path, body, headers)
             response = conn.getresponse()
+            self._observe_headers(response)
             if response.status != 200:
                 if self.wait_on_limit and response.status in (402, 403, 429):
                     delay = _limit_delay(response, attempt)
