@@ -35,3 +35,8 @@ python -B estimate.py actions.json --check results.json
 ```
 
 The last command needs only the standard library. Each action row includes the public example ID, original instruction positions, per-arm output validity, source indices, action exactness, counts of missing and extra field triples, and secondary scorer results. Equal integer request labels within one row denote a shared writer response. They have no meaning across rows. The source scores use the observable record set, even when the downstream writer has a syntax failure. Costs per method count the common plan, the corresponding policy calls, and the final draft when available. The union counts reused calls once. Only the overall service timing accounts for transport-level retries.
+## Reporting checks
+
+Run `python -B action_table.py` in the same directory as the complete released ledger to render the manuscript table on stdout. No service access is needed. It recomputes all summary fields and enforces a common denominator. Keep and Other use the pooled counts of applicable and irrelevant instructions, respectively. Set counts whole instruction subsets. Action counts exact matches to the full collection of calls.
+
+For the additional offline sensitivity checks, run `python -B sensitivity.py ROOT` after test collection. This compares candidate-level versus group-level deduplication, verifies writer request digests, tests symmetric whitespace handling on references, and runs the author slot scorers without the primary syntax gate. It leaves the original sample and primary scores intact.
