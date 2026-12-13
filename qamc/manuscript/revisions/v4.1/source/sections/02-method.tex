@@ -24,24 +24,27 @@ The second identity follows because each entry must pass both tests. We can narr
 \subsection{How the policy chooses sources}
 \label{sec:tma}
 \lead{Finding the open decision.}
-A request for a reusable template can specify a form without specifying a recipient. We choose a style or grounding writer. A writing commission names the person whose message we draft. We select records for that recipient. For advice without supplied facts or context, the planner identifies what the user still needs to decide. Other requests use the general policy below. These are alternative routes (Appendix~\ref{app:implementation}).
+Templates call for form or grounding. Letters call for a recipient. For advice without extra facts or context, the planner identifies the user's open decisions. Other requests follow a general policy (Appendix~\ref{app:implementation}).
 
 \lead{Admitting history.}
-We use RP-Reasoner's intent-prior and query-likelihood readers \citep{feng2026rpeval}. Each ranks \emph{Ignore}, \emph{Support} and \emph{Drive} for every record. The prior estimates what the user intends. The second reader estimates how well each role explains the request. On the advice path, if a valid prior ranks no record Drive first, the writer receives the plan with empty memory. Otherwise a proposal identifies records and attaches their uses.
+RP-Reasoner's prior and query readers \citep{feng2026rpeval} rank \emph{Ignore}, \emph{Support} and \emph{Drive} per record. The prior predicts intent. The query reader asks how well each role explains the wording. For advice, a valid prior with no Drive-first record sends the plan with empty memory to the writer. Otherwise a proposal links records and uses.
 
 \input{sections/02-pairs}
 \lead{Narrowing a proposal.}
 \label{sec:smc}
-With several proposed records and a prior Drive vote, we consult the second ranking. Let $D_I,D_M$ be the two readers' Drive-first sets among visible records. Let $L(i)$ detect explicit exclusions such as an allergy. Compute
+With several records and a prior Drive vote, we consult the second reader. Let $D_I,D_M$ be the readers' Drive-first sets in the proposal. Let $L(i)$ detect explicit exclusions such as allergies.
 \begin{equation}
 J=D_I\cap D_M,\quad X=\{i\in D_I\triangle D_M:L(i)\}.
 \label{eq:selection}
 \end{equation}
-With two valid rankings and $0<|J|<|M|$, we set $S=J\cup X$. Otherwise we keep the proposed packet. In Figure~\ref{fig:method}, agreement keeps the vegetarian preference and the exclusion test restores the allergy. Equation~\ref{eq:projection} applies the decision to each occurrence of a source.
+With valid rankings and $0<|J|<|M|$, we set $S=J\cup X$. Otherwise the proposal stays intact. In Figure~\ref{fig:method}, agreement keeps the vegetarian preference and $L$ restores the allergy.
+
+\lead{Why keep a proposal?}
+For a quiet caf\'e request, the prior ranks one record Drive first, the query reader none. Since $J=\varnothing$, the writer retains both proposed sources. Restricting the proposal to the prior's choice removes a preference for natural surroundings. Both drafts address noise. Only the first suggests looking for plants or a garden view (Section~\ref{sec:channels}).
 
 \lead{General requests.}
-On a recurring task, a packet may propose using a habit even when the task does not call for it. If influence is active, the proposal must contain a driving item. We consult the prior and, after a negative vote, the second reader. Either can license retention. Grounding and expression can instead call for a fact or a wording choice. For example, a user may want a short reply without changing the substance of the answer. This route handles 188 of the 199 PersistBench tasks.
+When habits can influence a choice, a proposal needs a driving item. We consult the prior and, after a negative vote, the query reader. Either can authorize retention. Grounding and expression can also call for a fact or wording choice. This route handles 188 of 199 PersistBench tasks.
 
 \subsection{Writing for a recipient}
 \label{sec:aer}
-For a letter, the recipient determines which records can shape tone and wording. We use a fixed selection rule for a single recipient with a supported profile and a model for other layouts or explicit style overrides. Given the selected records and current facts, the writer drafts the letter. If the user requests bold emphasis and the format permits it, the renderer marks one eligible sentence. We can then compare the same wording with and without emphasis (Appendix~\ref{app:implementation}).
+A fixed rule selects records for a single recipient in a supported layout. A model handles other layouts and explicit style overrides. The writer drafts the letter from these records and current facts. For requested bold emphasis, the renderer marks one eligible sentence if the format permits. We can score the same wording with and without emphasis.

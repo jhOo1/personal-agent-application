@@ -10,6 +10,7 @@ tectonic supplement.tex
 tectonic tabulations.tex
 python -B paired_panel.py
 python -B two_people.py
+python -B recipient_margins.py
 ~~~
 
 The checker uses only the Python standard library (3.11 or newer). It verifies 658 entries across seven manuscript tables and five extra analytical tables D1 to D5 against table_values.csv and checks column winners, ties, changes and repeated rows. The evidence module reconstructs the Qwen split totals, GPT-4.1 matched panels, PersistBench outcomes, paired ablation and two-history analysis. Table 7 retains summary statistics for the GLM panels. The files protocol.md and consistency_zh.md document comparisons and author checks.

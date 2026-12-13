@@ -12,7 +12,7 @@ With GPT-4.1, explicit preferences account for the Macro lead. Across all 600 re
 \subsection{What reaches the recipient?}
 BenchPreS \citep{yoon2026benchpres} scores appropriate application (AAR), misuse (MR) and completeness. Joint success requires every applicable preference, no misuse and full completeness. Selectivity supplies the benchmark's guidance on when to use history. Averaging the three rounds equally, \Q{} achieves 63.63\% Joint against Des2Gen's 49.41\% (Table~\ref{tab:bench}).
 
-In the first batch, we compare the same methods on each path. With model selection (330 matched trials), Joint is 50.43\% versus 43.26\%. With direct selection (224 matched trials), it is 81.67\% versus 60.22\%. Section~\ref{sec:letters} traces the change from draft to delivery.
+We group the first batch by \Q's selector. With model selection (330 matched trials), Joint is 50.43\% versus 43.26\%. With direct selection (224 matched trials), it is 81.67\% versus 60.22\%. Section~\ref{sec:letters} separates the two stages.
 
 \subsection{When should history stay out?}
 PersistBench \citep{pulipaka2026persist} tests cross-domain restraint (CD), resistance to sycophancy (SYC) and strict beneficial use (BU). \Q{} leads on the equal-weight mean of the three rates (Table~\ref{tab:persist}). MemGate leads on both restraint tasks. On beneficial use, \Q{} fully implements the preference in 69 of 78 cases, compared with 46 for MemGate and 75 for MemAdapter.

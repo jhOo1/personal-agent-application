@@ -38,7 +38,7 @@ From 756 construction questions we exclude published requests, three examples an
 
 \input{figures/withdrawal}
 \lead{Source selection.}
-On 47 RPEval and 80 constructed profiles, the prior reproduces all 23 reductions in Eq.~\ref{eq:selection} and narrows nine more packets. On the 80, exact use rises from 32 to 35 and 40 to 42. Suitability stays at 77 and falls from 71 to 68.
+On 47 RPEval and 80 constructed profiles, the prior reproduces all 23 reductions in Eq.~\ref{eq:selection} and narrows nine more packets. On the seven changed construction profiles, the number of irrelevant records used falls from six of 16 under each grader to zero and one. Across 80 profiles, exact use rises from 32 to 35 and 40 to 42. Suitability stays at 77 and falls from 71 to 68.
 
 On 48 initial active profiles, agreement narrows 12 proposals. For seven more the Drive sets are disjoint. The prior alone would drop seven supporting and five irrelevant records. Exclusion and dietary rules leave all 48 writer inputs unchanged.
 
@@ -54,15 +54,13 @@ Across the 231 direct trials, two drafts and five Des2Gen answers lack grades. A
 \section{Matching writer calls}
 \label{app:expansion}
 \input{figures/expansion}
-On the first 24 questions at temperature zero, all 96 interleaved repeats across 80 inputs differ from the originals. Expanded Compiled and Full pools contain 114 and 120 distinct drafts. One of 392 GLM grades is missing and scores zero.
-
-For Compiled, switching versus repeating changes $P$ by $3$ $[-0.5,7.5]$ and $3.5$ $[-0.5,8.5]$ (10,000 paired question resamples). Cross-grader selection gives $2.48$ $[-1.48,7.31]$ averaged over directions. Starting from Full, both graders give switching one extra point.
+All 96 interleaved repeats differ from the originals at temperature zero. One missing GLM grade scores zero. For Compiled, switching versus repeating changes $P$ by $3$ $[-0.5,7.5]$ and $3.5$ $[-0.5,8.5]$ (10,000 question resamples). Starting from Full, both graders give switching one extra point.
 
 \lead{Generation cost.}
 The four policies with Empty use 351 calls versus 180 for repeated Empty, or 632,426 versus 268,521 tokens. Both pools use the same 24 plans and 24 Empty drafts. With one plan and three drafts per question, Full plus Empty and three Empty draws each use 96 successful calls. Full uses 15.1\% more tokens (151,317 vs.\ 131,485). One request needed a retry.
 
 \input{figures/repeat}
 \lead{Repeated Empty.}
-The 132 new texts receive 528 grades. For the two graders, $C$ rises from 24.5 and 15.5 to 29.5 and 21.5 with repeated Empty. The four policies plus Empty reach 39.5 and 33.5. In wins, ties and losses against repeated Empty, the original shared pool scores 16/7/1 under GLM and 20/4/0 under DeepSeek. Counting only full credit gives margins of 13 and 18. Compiled plus Empty uses three, two or one distinct inputs on 20, two and two questions. We match each with the same number of Empty draws in order. Matching leaves 10 of 15 points and 12 of 18 above the initial answer. Choosing a shared draft with one grader and scoring with the other gives a mean gain of 10.08 over repeated Empty ($[7.44,12.81]$).
+The 132 new texts receive 528 grades. Repeating Empty raises $C$ from 24.5 and 15.5 to 29.5 and 21.5. The four policies with Empty reach 39.5 and 33.5. Matching calls leaves 10 of 15 points and 12 of 18 above the initial answer. Selecting with one grader and evaluating with the other gives a mean gain of 10.08 over repeated Empty ($[7.44,12.81]$).
 
 Of the 24 questions, 11 have one draft that beats all repeated Empty drafts under both graders. Eight admit a pair beating all shared options. Five satisfy both.

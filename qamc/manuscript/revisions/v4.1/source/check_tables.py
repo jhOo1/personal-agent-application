@@ -58,7 +58,25 @@ def check_letter_routes(prose):
   expected=[str(sum(sizes)),f'{rate(Q):.2f}',f'{rate(des2gen):.2f}']
   assert re.findall(r'\d+(?:\.\d+)?',sentence)==expected,(label,expected,sentence)
 
+def check_selector_use():
+ import json
+ rows=json.loads((root/'results.json').read_bytes())
+ cafe=rows[22]
+ assert cafe['panel']=='constructed80' and not cafe['same'] and cafe['labels']=='BAAC'
+ changed=[r for r in rows if r['panel']=='constructed80' and not r['same']]
+ assert len(changed)==7
+ assert tuple(''.join(r['labels'] for r in changed).count(c) for c in 'ABC')==(16,5,7)
+ for grader,expected in [('glm-5.3-flash',((6,3,7),(0,2,7))),
+                         ('deepseek-flash',((6,4,7),(1,2,7)))]:
+  for arm,mask,counts in zip(('base','prior'),('1001','0001'),expected,strict=True):
+   assert cafe[arm][grader]==dict(use=mask,suitable='1')
+   labels=[(c,int(u)) for r in changed
+           for c,u in zip(r['labels'],r[arm][grader]['use'],strict=True)]
+   assert tuple(sum(v for c,v in labels if c==role) for role in 'ABC')==counts
+
+
 def check_studies():
+ check_selector_use()
  check_letter_routes((root/'sections/03-results.tex').read_text(encoding='utf8'))
  from coverage_bounds import sensitivity
  from panels import report
@@ -201,6 +219,15 @@ def verify_input_rules():
 def check_delivery():
  import json
  import assignment, cost_replay, two_people
+ import recipient_margins
+ studies=recipient_margins.audit()
+ from collections import Counter
+ opening=(root/'sections/01-opening.tex').read_text(encoding='utf8').split(r'\end{abstract}')[0]
+ for block,swap,share in zip(studies,(16,14),(5,3),strict=True):
+  n=Counter(block['compiled'])
+  assert sum(n.values())==24
+  assert n['beats_shared']==share and 24-n['missing_pair']-n['no_swap_win']==swap
+ assert '16 and 14 questions' in opening and 'only five and three' in opening
  replication = two_people.verify()
  claim=replication['primary']
  assert (claim['compiled'],claim['repeat'],claim['table'])==(6,2,[[0,6],[2,16]])

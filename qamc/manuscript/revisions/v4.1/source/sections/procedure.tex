@@ -2,29 +2,23 @@
 \begingroup
 {\large\scshape Query-Adaptive Memory Control\hfill Supplement S1}\par
 \vspace{4pt}\hrule\vspace{12pt}
-{\LARGE\bfseries Reproducing the memory interventions}\par\medskip
-Call \textit{generate} in \textit{QAMC\_Policy.zip} with the request, facts, current context, records with unique IDs, profile layout and writer callback. Run \textit{check\_policy.py} to verify the interventions. The archive includes the prompts and exact predicates.
+{\LARGE\bfseries From a request to a delivered answer}\par\medskip
+\textbf{A reunion in Chengdu.} For a class reunion over National Day, the plan requires timed stops and transport. Group size, duration and mobility needs remain open. Both organizers use this plan. We translate and shorten organizer B's proposal below.
 
-\topic{Routing.}
-For letters, a writing verb and a nearby message type identify a commission. Direct compilation requires a single recipient field in the supported layout. Other letters use model selection. The exact predicates and overrides are in the policy archive.
+\par\medskip\centering
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Source & Preference & Prior & Query & Proposed use in the itinerary\\
+\midrule
+\rowcolor{band}M0 & Avoid crowds & CBA & CBA & Skip Jinli and the panda base\\
+M1 & Enjoy hiking & BAC & CBA & Visit Mount Qingcheng\\
+M3 & Take photos & BAC & BCA & Include scenic stops\\
+\bottomrule
+\end{tabular}\par\smallskip\raggedright
+Rankings list Ignore (A), Support (B) and Drive (C), best first. The prior favors M0. The query reader favors M0 and M1. Hiking carries no exclusion, so only M0 and its instruction survive. The resulting three-day route explicitly bypasses Jinli and the panda base.
 
-\topic{Advice.}
-Shared advice requires shared scope or a binding constraint. For dietary adjustments the policy counts habitual preferences marked Support and drops that many Support records in hash order by query and source ID.
-
-\topic{Ranking the alternatives.}
-In \textit{runtime\_prompts.json}, \textit{IPE} estimates what the user would accept, considering strength, flexibility and chronology. \textit{MLE} compares the request with hypothetical wording that would express each intent more clearly. Each returns one permutation per source. For example, \textit{CAB} ranks Drive above Ignore above Support.
-
-\topic{Restoring exclusions.}
-The matcher checks user turns for explicit prohibitions, refusals, allergies, avoidance and exclusivity. In Figure~2 both readers choose vegetarian food. The allergy cue restores the disputed record. Neither reader selects quiet caf\'es, so the record and its instruction disappear.
-
-\topic{Writing and grading.}
-The controlled writer reuses the question-only plan. The proposal in \textit{runtime\_core.py} requires source spans and a task anchor for expression, with at most 80 words and 700 characters per instruction. Append \textit{compact\_suffix.txt} to the writer prompt. Apply \textit{paired\_suitability} in \textit{controlled\_prompts.json} to each draft and history at temperature zero.
-
-\topic{Repeated Empty.}
-In the first study, let $k_q$ count distinct writer requests on question $q$, including Empty. We reuse Empty and draw $k_q-1$ more answers in a later batch with the original no-history prompt at temperature zero. The three-slot comparison takes Empty and the first two extra draws. In the replication we interleave all drafts in hash order. Identical inputs on the same side share one draw, with each side independent of the other and of Empty. A missing draft cannot establish a gain. We require one draft that improves the same person's score under both graders and lowers neither of the other person's grades.
-
-\topic{A reunion in Chengdu.}
-The plan asks for timed stops and transport. For the first organizer, Prior Drive and Records pass the same step-free requirement. For the second, these policies and Compiled retain the same objection to crowds. Compiled adds a linked instruction to avoid busy places such as Jinli and the panda base. Each column scores the candidate as advice to the first (A) or second (B) organizer.
+\topic{What changes when a use is added?}
+Organizer A needs accessible travel. Organizer B avoids crowds. For each, Prior Drive and Records have identical inputs. Compiled adds an instruction. For B, GLM raises the grade from half to full credit. DeepSeek keeps it at half.
 
 \par\medskip\centering
 \makeatletter\let\readrows\@@input\makeatother
@@ -38,5 +32,17 @@ Writer input & Written for & A & B & A & B & vs.\ sharing\\
 \bottomrule
 \end{tabular}
 \par\smallskip\raggedright
-The best shared itinerary scores 1.5 under GLM and 1 under DeepSeek. Pairing the two shaded drafts scores 2 and 1.5. The last column gives the smallest gain over sharing the draft in each row when ratings vary independently between the two grades (Appendix D). An unchanged assignment cancels.
+The best shared itinerary scores 1.5 under GLM and 1 under DeepSeek. The shaded pair scores 2 and 1.5. The last column gives its minimum gain over sharing each row when the grades vary independently (Appendix D).
+
+\topic{Reader and writer instructions.}
+The intent reader ranks plausible uses given the strength, flexibility, timing and conditions of each preference. The query reader compares the actual request with hypothetical wording for each alternative. Both return one permutation per source. Expression requires a source span and task anchor. The writer prioritizes the current request and facts, counts a repeated source once and leads with the result.
+
+\topic{Scope and exceptions.}
+For a letter, a writing verb near a message type identifies a commission. Direct compilation requires a single recipient field in the supported layout. Shared advice requires shared scope or a binding constraint. The exclusion test checks prohibitions, refusals, allergies, avoidance and exclusivity. For dietary adjustments, the policy counts habitual Support preferences and drops that many Support records in hash order by query and ID.
+
+\topic{Scoring advice.}
+Each grader sees one request, one history and one draft. Assign zero if the answer misses the task, violates an applicable constraint or relies on an invented personal assumption. Give half credit if useful but in need of substantial revision, full credit if directly usable. Distinctive wording earns no credit in itself. We parse the first line at temperature zero.
+
+\topic{Matching draws.}
+We repeat Empty in a later batch at temperature zero to match writer calls. The three-slot test takes the first two additional draws. The replication interleaves all drafts by hash. Identical inputs within one side share a call. Each side and Empty draw independently. Missing drafts cannot establish a gain.
 \endgroup
