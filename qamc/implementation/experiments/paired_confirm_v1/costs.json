@@ -1,0 +1,441 @@
+{
+ "baseline": {
+  "attempts": 48,
+  "cached_tokens": 14336,
+  "calls": 48,
+  "completion_tokens": 31160,
+  "errors": 0,
+  "exhausted": 0,
+  "prompt_tokens": 23408,
+  "reasoning_tokens": 12524,
+  "requests": 48,
+  "retries": 0,
+  "stages": {
+   "Plan": 24,
+   "Writer": 24
+  },
+  "total_tokens": 54568
+ },
+ "full_repeat_union": {
+  "attempts": 144,
+  "cached_tokens": 66048,
+  "calls": 144,
+  "completion_tokens": 122476,
+  "errors": 0,
+  "exhausted": 0,
+  "prompt_tokens": 108188,
+  "reasoning_tokens": 52107,
+  "requests": 144,
+  "retries": 0,
+  "stages": {
+   "Plan": 24,
+   "Writer": 120
+  },
+  "total_tokens": 230664
+ },
+ "invalid_prior_usage": {
+  "attempts": 1,
+  "cached_tokens": 0,
+  "calls": 1,
+  "completion_tokens": 1668,
+  "errors": 0,
+  "exhausted": 0,
+  "prompt_tokens": 562,
+  "reasoning_tokens": 1620,
+  "requests": 1,
+  "retries": 0,
+  "stages": {
+   "IPE": 1
+  },
+  "total_tokens": 2230
+ },
+ "missing_sources": {
+  "invalid_full_rank": 1,
+  "invalid_prior_read": 1,
+  "no_compiled_or_records_writer": 1,
+  "same_invalid_read_as_prior": 1
+ },
+ "phases": {
+  "admission": {
+   "attempts": 154,
+   "cached_tokens": 896,
+   "calls": 154,
+   "completion_tokens": 175253,
+   "errors": 0,
+   "exhausted": 0,
+   "http_attempts": 154,
+   "http_errors": 0,
+   "internal_retries": 0,
+   "prompt_tokens": 95658,
+   "reasoning_tokens": 164363,
+   "requests": 154,
+   "retries": 0,
+   "stages": {
+    "ExtensionRoute": 39,
+    "IPE": 48,
+    "MLE": 28,
+    "PacketPreparation": 39
+   },
+   "total_tokens": 270911
+  },
+  "plan": {
+   "attempts": 24,
+   "cached_tokens": 2944,
+   "calls": 24,
+   "completion_tokens": 10895,
+   "errors": 0,
+   "exhausted": 0,
+   "http_attempts": 24,
+   "http_errors": 0,
+   "internal_retries": 0,
+   "prompt_tokens": 4166,
+   "reasoning_tokens": 5584,
+   "requests": 24,
+   "retries": 0,
+   "stages": {
+    "Plan": 24
+   },
+   "total_tokens": 15061
+  },
+  "write": {
+   "attempts": 203,
+   "cached_tokens": 110400,
+   "calls": 203,
+   "completion_tokens": 195540,
+   "errors": 0,
+   "exhausted": 0,
+   "http_attempts": 203,
+   "http_errors": 0,
+   "internal_retries": 0,
+   "prompt_tokens": 177965,
+   "reasoning_tokens": 87263,
+   "requests": 203,
+   "retries": 0,
+   "stages": {
+    "Writer": 203
+   },
+   "total_tokens": 373505
+  }
+ },
+ "physical": {
+  "attempts": 381,
+  "cached_tokens": 114240,
+  "calls": 381,
+  "completion_tokens": 381688,
+  "errors": 0,
+  "exhausted": 0,
+  "http_attempts": 381,
+  "http_errors": 0,
+  "internal_retries": 0,
+  "prompt_tokens": 277789,
+  "reasoning_tokens": 257210,
+  "requests": 381,
+  "retries": 0,
+  "stages": {
+   "ExtensionRoute": 39,
+   "IPE": 48,
+   "MLE": 28,
+   "PacketPreparation": 39,
+   "Plan": 24,
+   "Writer": 203
+  },
+  "total_tokens": 659477
+ },
+ "stage_detail": {
+  "ExtensionRoute": {
+   "attempts": 39,
+   "cached_tokens": 896,
+   "calls": 39,
+   "completion_tokens": 21200,
+   "errors": 0,
+   "exhausted": 0,
+   "prompt_tokens": 19799,
+   "reasoning_tokens": 20741,
+   "requests": 39,
+   "retries": 0,
+   "stages": {
+    "ExtensionRoute": 39
+   },
+   "total_tokens": 40999
+  },
+  "IPE": {
+   "attempts": 48,
+   "cached_tokens": 0,
+   "calls": 48,
+   "completion_tokens": 52845,
+   "errors": 0,
+   "exhausted": 0,
+   "prompt_tokens": 26020,
+   "reasoning_tokens": 50402,
+   "requests": 48,
+   "retries": 0,
+   "stages": {
+    "IPE": 48
+   },
+   "total_tokens": 78865
+  },
+  "MLE": {
+   "attempts": 28,
+   "cached_tokens": 0,
+   "calls": 28,
+   "completion_tokens": 35917,
+   "errors": 0,
+   "exhausted": 0,
+   "prompt_tokens": 15016,
+   "reasoning_tokens": 34494,
+   "requests": 28,
+   "retries": 0,
+   "stages": {
+    "MLE": 28
+   },
+   "total_tokens": 50933
+  },
+  "PacketPreparation": {
+   "attempts": 39,
+   "cached_tokens": 0,
+   "calls": 39,
+   "completion_tokens": 65291,
+   "errors": 0,
+   "exhausted": 0,
+   "prompt_tokens": 34823,
+   "reasoning_tokens": 58726,
+   "requests": 39,
+   "retries": 0,
+   "stages": {
+    "PacketPreparation": 39
+   },
+   "total_tokens": 100114
+  },
+  "Plan": {
+   "attempts": 24,
+   "cached_tokens": 2944,
+   "calls": 24,
+   "completion_tokens": 10895,
+   "errors": 0,
+   "exhausted": 0,
+   "prompt_tokens": 4166,
+   "reasoning_tokens": 5584,
+   "requests": 24,
+   "retries": 0,
+   "stages": {
+    "Plan": 24
+   },
+   "total_tokens": 15061
+  },
+  "Writer": {
+   "attempts": 203,
+   "cached_tokens": 110400,
+   "calls": 203,
+   "completion_tokens": 195540,
+   "errors": 0,
+   "exhausted": 0,
+   "prompt_tokens": 177965,
+   "reasoning_tokens": 87263,
+   "requests": 203,
+   "retries": 0,
+   "stages": {
+    "Writer": 203
+   },
+   "total_tokens": 373505
+  }
+ },
+ "unavailable_writer_slots": {
+  "compiled": 1,
+  "prior": 1,
+  "records": 1
+ },
+ "valid_plans": 24,
+ "with_empty": {
+  "compiled": {
+   "attempts": 240,
+   "cached_tokens": 43520,
+   "calls": 240,
+   "completion_tokens": 240802,
+   "errors": 0,
+   "exhausted": 0,
+   "prompt_tokens": 157768,
+   "reasoning_tokens": 187426,
+   "requests": 240,
+   "retries": 0,
+   "stages": {
+    "ExtensionRoute": 39,
+    "IPE": 39,
+    "MLE": 28,
+    "PacketPreparation": 39,
+    "Plan": 24,
+    "Writer": 71
+   },
+   "total_tokens": 398570
+  },
+  "full": {
+   "attempts": 96,
+   "cached_tokens": 39680,
+   "calls": 96,
+   "completion_tokens": 81165,
+   "errors": 0,
+   "exhausted": 0,
+   "prompt_tokens": 69704,
+   "reasoning_tokens": 37741,
+   "requests": 96,
+   "retries": 0,
+   "stages": {
+    "Plan": 24,
+    "Writer": 72
+   },
+   "total_tokens": 150869
+  },
+  "prior": {
+   "attempts": 143,
+   "cached_tokens": 40704,
+   "calls": 143,
+   "completion_tokens": 128447,
+   "errors": 0,
+   "exhausted": 0,
+   "prompt_tokens": 89188,
+   "reasoning_tokens": 81925,
+   "requests": 143,
+   "retries": 0,
+   "stages": {
+    "IPE": 48,
+    "Plan": 24,
+    "Writer": 71
+   },
+   "total_tokens": 217635
+  },
+  "records": {
+   "attempts": 240,
+   "cached_tokens": 42304,
+   "calls": 240,
+   "completion_tokens": 243054,
+   "errors": 0,
+   "exhausted": 0,
+   "prompt_tokens": 156093,
+   "reasoning_tokens": 189147,
+   "requests": 240,
+   "retries": 0,
+   "stages": {
+    "ExtensionRoute": 39,
+    "IPE": 39,
+    "MLE": 28,
+    "PacketPreparation": 39,
+    "Plan": 24,
+    "Writer": 71
+   },
+   "total_tokens": 399147
+  },
+  "repeat": {
+   "attempts": 96,
+   "cached_tokens": 40704,
+   "calls": 96,
+   "completion_tokens": 72471,
+   "errors": 0,
+   "exhausted": 0,
+   "prompt_tokens": 61892,
+   "reasoning_tokens": 26890,
+   "requests": 96,
+   "retries": 0,
+   "stages": {
+    "Plan": 24,
+    "Writer": 72
+   },
+   "total_tokens": 134363
+  }
+ },
+ "without_empty": {
+  "compiled": {
+   "attempts": 216,
+   "cached_tokens": 32128,
+   "calls": 216,
+   "completion_tokens": 220537,
+   "errors": 0,
+   "exhausted": 0,
+   "prompt_tokens": 138526,
+   "reasoning_tokens": 180486,
+   "requests": 216,
+   "retries": 0,
+   "stages": {
+    "ExtensionRoute": 39,
+    "IPE": 39,
+    "MLE": 28,
+    "PacketPreparation": 39,
+    "Plan": 24,
+    "Writer": 47
+   },
+   "total_tokens": 359063
+  },
+  "full": {
+   "attempts": 72,
+   "cached_tokens": 28288,
+   "calls": 72,
+   "completion_tokens": 60900,
+   "errors": 0,
+   "exhausted": 0,
+   "prompt_tokens": 50462,
+   "reasoning_tokens": 30801,
+   "requests": 72,
+   "retries": 0,
+   "stages": {
+    "Plan": 24,
+    "Writer": 48
+   },
+   "total_tokens": 111362
+  },
+  "prior": {
+   "attempts": 119,
+   "cached_tokens": 29312,
+   "calls": 119,
+   "completion_tokens": 108182,
+   "errors": 0,
+   "exhausted": 0,
+   "prompt_tokens": 69946,
+   "reasoning_tokens": 74985,
+   "requests": 119,
+   "retries": 0,
+   "stages": {
+    "IPE": 48,
+    "Plan": 24,
+    "Writer": 47
+   },
+   "total_tokens": 178128
+  },
+  "records": {
+   "attempts": 216,
+   "cached_tokens": 30912,
+   "calls": 216,
+   "completion_tokens": 222789,
+   "errors": 0,
+   "exhausted": 0,
+   "prompt_tokens": 136851,
+   "reasoning_tokens": 182207,
+   "requests": 216,
+   "retries": 0,
+   "stages": {
+    "ExtensionRoute": 39,
+    "IPE": 39,
+    "MLE": 28,
+    "PacketPreparation": 39,
+    "Plan": 24,
+    "Writer": 47
+   },
+   "total_tokens": 359640
+  },
+  "repeat": {
+   "attempts": 72,
+   "cached_tokens": 29312,
+   "calls": 72,
+   "completion_tokens": 52206,
+   "errors": 0,
+   "exhausted": 0,
+   "prompt_tokens": 42650,
+   "reasoning_tokens": 19950,
+   "requests": 72,
+   "retries": 0,
+   "stages": {
+    "Plan": 24,
+    "Writer": 48
+   },
+   "total_tokens": 94856
+  }
+ },
+ "writer_alias_references": 58
+}
