@@ -1,0 +1,44 @@
+\begin{figure*}[!t]
+\centering\small
+\definecolor{none}{RGB}{45,78,112}
+\definecolor{some}{RGB}{4,118,106}
+\newcommand{\stripe}[2]{\colorbox{#1}{\makebox[\dimexpr 1.35pt*#2\relax][c]{\color{white}\scriptsize\bfseries\strut #2}}}
+\newcommand{\parts}[3]{\makebox[69pt][l]{\stripe{none}{#1}\stripe{some}{#2}\,\textbf{#3}}}
+\setlength{\fboxsep}{0pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{minipage}[t]{.49\textwidth}
+\centering
+\textbf{(a) Exact use on 60 profiles}\\[2pt]
+\textcolor{none}{\rule{6pt}{6pt} No Drive (40)}\quad\textcolor{some}{\rule{6pt}{6pt} One Drive (20)}\\[3pt]
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcc@{}}
+\toprule
+Input & GLM & DeepSeek\\
+\midrule
+Full & \parts{8}{4}{12} & \parts{9}{5}{14}\\
+Access only & \parts{20}{4}{24} & \parts{24}{5}{29}\\
+\rowcolor{ours}Compiled & \parts{20}{9}{29} & \parts{24}{10}{34}\\
+\midrule Empty & \parts{21}{9}{30} & \parts{25}{7}{32}\\
+Prior Drive & \parts{21}{16}{37} & \parts{25}{17}{42}\\
+\bottomrule
+\end{tabular*}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\textwidth}
+\centering
+\textbf{(b) Which requirements were met?}\\[2pt]
+\setlength{\tabcolsep}{1pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+& \multicolumn{3}{c}{GLM} & \multicolumn{3}{c}{DeepSeek}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Input & Drive & Extra & Suit. & Drive & Extra & Suit.\\
+\midrule
+Full & 18 & 25 & 59/60 & 18 & 22 & 55/60\\
+Access only & 18 & 25 & 57/60 & 18 & 20 & 52/60\\
+\rowcolor{ours}Compiled & 19 & 18 & 58/60 & 19 & 13 & 53/60\\
+\midrule Empty & 11 & 3 & 48/59 & 9 & 3 & 43/60\\
+Prior Drive & 17 & 3 & 57/60 & 19 & 2 & 52/60\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\caption{One plan and writer per question. (a) The two segments count exact answers on profiles without and with a decisive preference. (b) On the latter profiles, Drive counts decisive items expressed (of 20) and Extra counts distractions expressed (of 60). Suitability uses all profiles with a valid suitability grade.}
+\label{fig:trade}
+\end{figure*}

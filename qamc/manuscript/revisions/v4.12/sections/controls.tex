@@ -1,0 +1,29 @@
+\section{Tracing a preference through a decision}
+\label{sec:discussion}
+\subsection{When does the profile open?}
+\input{trade}
+We start with 20 Chinese requests from the RPEval construction pool \citep{feng2026rpeval}, screened for overlap with the benchmark (Appendix~\ref{app:switch}). Each receives three profiles. We fix three Ignore records and vary a fourth among Ignore, Support and Drive. The writer sees the selected text without the pool labels.
+
+\lead{Change the record.}
+The target reaches the writer on one, zero and 18 of the 20 requests, respectively. The Drive record is longer than the Ignore alternative in every case. Would the same emphatic statement reach the writer on an unrelated request?
+
+\lead{Change the request.}
+We keep each Drive profile intact and exchange the questions across topics (Appendix~\ref{app:exchange}). Exposure falls from 18 to one. A preference against spicy food reaches the writer for a late-night snack but disappears when the user asks for help with spoken English.
+
+\subsection{What changes after admission?}
+For each question we fix a task-only plan, the writing prompt and Qwen3.8-Flash. \emph{Full} supplies the four records. \emph{Access only} supplies all four when \Q{} opens the profile and none otherwise. \emph{Compiled} supplies the actual records and instructions selected by \Q{}. The first comparison changes access. The second holds all 19 open and 41 closed decisions fixed. Identical inputs share answers.
+
+GLM-5.3-Flash and DeepSeek-Flash each see one answer at a time. \emph{Exact use} requires expressing every Support and Drive item while omitting all Ignore items. In a separate call, \emph{suitability} requires useful advice that respects the constraints without inventing personal facts. Figure~\ref{fig:trade} shows why these tests differ.
+
+\lead{Two groups account for the gains.}
+Access alone adds 12 and 15 exact answers, all on profiles without a Drive item. Compilation adds five under both graders, all on profiles with a Drive item. Relative to Full, the total gains are 28.3 and 33.3 points (95\% intervals $[16.7,40.0]$ and $[20.0,48.3]$ resampling questions). Both graders still accept more Full answers as suitable.
+
+\lead{The five corrections.}
+Both graders pick out the same five questions ($p=0.0625$ for the paired comparison with Access only). Every original answer already expressed the decisive preference. Each also expressed at least one distraction. The compiled packet kept just the decisive record.
+
+One user wants to exercise before work and insists on staying home in the morning. With all four records, the writer proposes a 15--20 minute home routine and suggests exercising with friends over video or on weekends. The compiled version keeps the home routine and drops the social advice. Both graders accept both routines as suitable. Even without history, the writer proposes a home workout.
+
+\lead{How much should pass?}
+\emph{Prior Drive} keeps only the records a single prior reader ranks Drive. This simpler filter gives the most exact answers (37 and 42 vs.\ 29 and 34). On profiles with one Drive item, \Q{} exposes it 18 times but also passes 26 of the 54 accompanying records on those requests. Prior Drive passes none of those extra records.
+
+In a fourth profile per question, we replace one distraction with a Support record. Prior Drive still wins on exact use (8 vs.\ 3 and 9 vs.\ 6 out of 20, Table~\ref{tab:prior}). It passes no Support records, yet each grader credits eleven answers with expressing the preference, ten in common. The compiler passes ten. Both graders credit eight of these ten and three of the ten withheld. An answer can reflect a preference without the writer seeing its source.

@@ -1,0 +1,26 @@
+\section{What should pass through an open gate?}
+\label{app:prior}
+
+\noindent\textbf{Two controls.}
+We reconstruct \emph{Access only} from the planned writer in Appendix~\ref{app:switch}. If the compiled input contains any records, we take the answer written with the full history. Otherwise we take the empty answer. This keeps the access decision fixed and changes what crosses the gate. The original 60 profiles give 19 open and 41 closed inputs. On every closed input the empty and compiled packets are identical.
+
+\emph{Prior Drive} invokes the prior reader on each profile, including requests that ordinarily bypass it. We keep only the original records it ranks Drive, in order, with no use instructions. This tests whether a single reader can select the relevant subset on its own. All five conditions use the same plan, packet prompt and writer. Prior Drive and the compiler make different access decisions on four of 80 profiles.
+
+\lead{Mixing two roles.}
+We construct a fourth profile D for each question. Starting from C, we replace the next record in cyclic order with the Support record from B. The writer now has one Drive, one Support and two Ignore records to consider. We fix this substitution and the comparison with Prior Drive before running the new profiles. Both graders scored all D inputs, including the four pilot questions.
+
+\begin{table*}[!tp]
+\input{prior_panel}
+\end{table*}
+
+\noindent\textbf{Where the corrections occur.}
+On A--C, access alone improves exact use only in A and B. After the gate opens, both identify the same five additional corrections on C. In each, the full writer already uses the decisive record but also expresses an Ignore item. The compiled input contains only the decisive record, which the answer still expresses. No exact answer is lost under the missing-grade convention (two-sided question sign test, $p=0.0625$). Giving full credit to the missing GLM use grade would add one loss.
+
+\lead{Which records remain?}
+Among the 18 C profiles that expose the Drive record, 26 of 54 other records also reach the writer. GLM credits 17 Drive uses and seven exact answers, DeepSeek 18 and nine. Under full history on these same 18 profiles, they credit 16 and 17 Drive uses but only two and four exact answers.
+
+\lead{The single-reader test.}
+Prior Drive selects only the target Drive record on 18 profiles in C and 19 in D and returns no records otherwise. On D, compilation wins three and loses eight exact answers against Prior Drive under GLM, and wins four and loses seven under DeepSeek. The paired differences are $-25$ and $-15$ points (95\% percentile intervals $[-55,5]$ and $[-45,20]$ from 10,000 question resamples, exact two-sided $p=0.227$ and $0.549$). The two graders each credit Prior Drive with eleven instances of Support, ten in common. The writer sees none of those Support records. Compilation exposes ten of the 20. Both graders credit eight of these ten and three of the ten withheld.
+
+\lead{Excluding the repeated preference.}
+On the remaining 57 profiles A--C, GLM scores full, access only, Prior Drive and compiled inputs at 12, 24, 36 and 29 exact answers. DeepSeek scores them at 14, 28, 41 and 33. On the 19 D profiles, Prior Drive scores eight under both graders and compilation scores three and five.

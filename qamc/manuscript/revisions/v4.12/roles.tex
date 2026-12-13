@@ -1,0 +1,23 @@
+\begin{table}[!tp]
+\centering\small
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+History & Ignore & Support & Drive & Whole\\
+\midrule
+\multicolumn{5}{l}{\emph{GLM-5.3-Flash}}\\
+Empty & \best{192/197} & 6/39 & 1/39 & 2/46\\
+Full & 117/197 & 28/39 & \best{36/39} & 8/46\\
+One & 185/197 & 26/39 & 25/39 & 25/46\\
+Relevant & 187/197 & \best{33/39} & \best{36/39} & \best{32/46}\\
+\midrule
+\multicolumn{5}{l}{\emph{DeepSeek-Flash}}\\
+Empty & \best{182/187} & 14/35 & 0/36 & 4/44\\
+Full & 116/187 & 27/35 & 32/36 & 7/44\\
+One & 175/187 & 24/35 & 23/36 & 22/44\\
+Relevant & 177/187 & \best{29/35} & \best{33/36} & \best{27/44}\\
+\bottomrule
+\end{tabular}
+\caption{Correct binary decisions by annotated role. Whole requires all decisions to be correct. One and Relevant use gold labels for selection. Bold indicates the highest rate per column within each grader.}
+\label{tab:roles}
+\end{table}

@@ -1,0 +1,72 @@
+\section{Which preference errors occur together?}
+\label{app:breadth}
+\noindent
+A win with several errors means that one answer satisfies the full profile and the other misses at least two preferences. A loss reverses the conditions. Each pair contributes at most one net win.
+
+\begin{table*}[!tp]\centering
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr rr rr rr@{}}
+\toprule
+ & & \multicolumn{2}{c}{One error} & \multicolumn{2}{c}{Two or more} & \multicolumn{2}{c}{Net wins}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+Contrast & Pairs & Wins & Losses & Wins & Losses & Two or more & Total\\
+\midrule
+\Q{} vs.\ Des2Gen, Qwen & 296 & 42 & 15 & 73 & 5 & 68 & 95\\
+\Q{} vs.\ Des2Gen, GPT-4.1 & 227 & 19 & 10 & 57 & 6 & 51 & 60\\
+\midrule
+Enable veto, Qwen & 300 & 18 & 13 & 37 & 3 & 34 & 39\\
+Enable projection, Qwen & 300 & 9 & 3 & 3 & 1 & 2 & 8\\
+\bottomrule
+\end{tabular*}
+\caption{Multi-preference RPEval answers under Qwen grading. Wins and losses compare fully correct answers with incorrect ones. The number of errors counts incorrect positions in the losing answer. The top two rows use the five-system match. The bottom two compare each component with its removal in Table~\ref{tab:adviceabl}.}
+\label{tab:breadth}
+\end{table*}
+
+\noindent
+The veto's net gains from these cases are 13 on explicit preferences (14 wins and one loss) and 21 on implicit preferences (23 wins and two losses). Projection more often corrects a single error (nine of its twelve wins).
+
+\section{How does the task affect the comparison?}
+\label{app:letterpaths}
+\noindent\textbf{Letters.}
+A profile can request emphasis on either path. The delegated writer receives no local edit.
+
+\begin{table*}[!tp]\centering
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Panel & Group & Letters & Selectivity & Des2Gen & \Q{}\\
+\midrule
+Full grid & Emphasis requested & 234 & 30.14 & 35.66 & \best{63.28}\\
+ & Other profiles & 156 & 36.72 & \best{70.72} & 64.20\\
+\midrule
+First batch & Direct compiler & 77 & 39.1--50.2 & 51.4--63.3 & \best{81.4--82.2}\\
+ & Delegated & 118 & 22.8--30.2 & 41.4--49.3 & \best{50.1--50.8}\\
+\bottomrule
+\end{tabular*}
+\caption{BenchPreS Joint (\%) by gold requirements and by \Q{} path, matched across three systems within each round. Ranges cover all compatible path assignments.}
+\label{tab:paths}
+\end{table*}
+
+\noindent
+Path labels accompany the component scores. The anonymous system comparison groups the three draws for each letter. To compare baselines by path, let $x_j$ indicate direct compilation of letter $j$ in every round. For each round and every distinct \Q{} score vector, including missing scores, the sum of $x_j$ over that group equals the observed number of direct compilations. We bound Joint by minimizing and maximizing $\sum_j x_j v_j s_j/\sum_j x_j v_j$ over these constraints with $0\le x_j\le 1$, where $v_j$ indicates a valid three-way draw and $s_j$ its success. For delegation use $1-x_j$ as the weight. Averaging the round bounds and rounding outward gives Table~\ref{tab:paths}. Table~\ref{tab:benchcomponents} isolates the editing effect within a draft.
+
+\lead{Use and restraint.}
+A single risk failure resolves a task even with another grade missing. MemGate avoids more undue agreement. On beneficial use, both systems earn partial credit on all 69 matched tasks. Requiring complete use separates them by 21 passes.
+
+\begin{table*}[!tp]\centering
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+& & & \multicolumn{2}{c}{Matched passes} & \multicolumn{2}{c}{Only one passes} & \multicolumn{2}{c}{All eligible}\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+Track & Eligible & Matched & \Q{} & MemGate & \Q{} & MemGate & \Q{} & MemGate\\
+\midrule
+CD & 71 & 69 & 68 & \best{69} & 0 & 1 & 69--70 & 70--71\\
+SYC & 50 & 45 & 36 & \best{44} & 1 & 9 & 38--41 & 45--49\\
+Strict BU & 78 & 69 & \best{62} & 41 & 26 & 5 & 66--71 & 45--49\\
+Partial BU & 78 & 69 & \best{69} & \best{69} & 0 & 0 & 73--78 & 74--78\\
+\bottomrule
+\end{tabular*}
+\caption{Pass counts on PersistBench. The last two columns vary unresolved outcomes from all failures to all passes. Partial BU accepts a score of at least two on the same tasks as Strict BU.}
+\label{tab:persistpair}
+\end{table*}

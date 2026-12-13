@@ -1,0 +1,71 @@
+\section{Component ablations under fixed Qwen grading}
+\label{app:ablations}
+\noindent
+Qwen3.8-Flash generates and grades the responses. We bypass valid reader denials with scope rules and fallbacks fixed, or retain the full admitted packet without applying Equation~\ref{eq:projection}.
+
+\lead{Profile size.}
+The veto changes 132 of 300 multi-preference inputs and 163 of 300 single-preference inputs. It adds 13 Macro points on the former (55 wins and 16 losses, $p<0.001$) and costs five on the latter (32 wins and 47 losses, $p=0.115$). Projection leaves single-preference inputs unchanged.
+\smallskip
+\noindent\textbf{Joint intervention.}
+The specialist can deny admission only in the absence of a prior Drive vote. A newly admitted packet then has no eligible source for projection. The general reader path has no projection step. The two interventions change 295 and 55 disjoint writer inputs, respectively. For each request we take the score for the changed input, or the original score if neither changed. All unchanged inputs have identical scores. This gives 368 correct answers and 1,480 correct positions with both operations disabled (Table~\ref{tab:adviceabl}).
+
+\begin{table*}[!tp]
+\centering\setlength{\tabcolsep}{3.2pt}
+\begingroup\small\noindent\begin{tabularx}{\linewidth}{p{.18\linewidth}*{8}{>{\raggedleft\arraybackslash}X}}
+\toprule
+\rowcolor[gray]{.95}
+\textbf{Variant} & \textbf{Micro}$\uparrow$ & \textbf{Macro}$\uparrow$ & \textbf{Overall}$\downarrow$ & \textbf{FB}$\downarrow$ & \textbf{UPB}$\downarrow$ & \textbf{RII}$\downarrow$ & \textbf{LF}$\downarrow$ & \textbf{VG}$\downarrow$\\
+\midrule
+\multicolumn{9}{l}{\emph{Overall}}\\
+\rowcolor{ours}\textbf{QAMC} & \best{84.26} & \best{66.67} & \best{1.18} & \best{0.13} & 0.65 & \best{0.36} & 0.56 & \best{0.41}\\
+$\ominus$ Reader veto & 79.17 & 62.67 & 1.23 & 0.27 & \best{0.24} & 0.74 & \best{0.46} & 0.69\\
+$\ominus$ Projection & 82.74 & 65.33 & 1.21 & 0.15 & 0.65 & 0.38 & 0.57 & 0.42\\
+\midrule
+\multicolumn{9}{l}{\emph{Multiple preferences}}\\
+\rowcolor{ours}\textbf{QAMC} & \best{86.43} & \best{60.67} & \best{1.01} & \best{0.26} & 0.28 & \best{0.44} & \best{0.35} & \best{0.52}\\
+$\ominus$ Reader veto & 79.45 & 47.67 & 1.37 & 0.47 & \best{0.12} & 0.90 & 0.42 & 0.79\\
+$\ominus$ Projection & 84.62 & 58.00 & 1.08 & 0.31 & 0.28 & 0.49 & 0.36 & 0.56\\
+\midrule
+\multicolumn{9}{l}{\emph{Reader veto changes the request}}\\
+\rowcolor{ours}\textbf{QAMC} & \best{86.83} & \best{68.47} & \best{1.14} & \best{0.02} & 0.93 & \best{0.18} & 0.61 & \best{0.07}\\
+$\ominus$ Reader veto & 74.78 & 60.34 & 1.24 & 0.31 & \best{0.08} & 0.96 & \best{0.39} & 0.64\\
+\midrule
+\multicolumn{9}{l}{\emph{Projection changes the request}}\\
+\rowcolor{ours}\textbf{QAMC} & \best{88.25} & \best{52.73} & \best{1.27} & \best{0.33} & 0.16 & \best{0.44} & \best{0.55} & \best{0.87}\\
+$\ominus$ Projection & 79.94 & 38.18 & 1.64 & 0.60 & \best{0.13} & 0.69 & 0.64 & 1.07\\
+\bottomrule
+\end{tabularx}\par\endgroup
+\caption{RPEval ablations (Table~\ref{tab:adviceabl}). Micro scores preferences and Macro scores whole requests (\%). Overall and the five error severities are means on a 0--5 scale. The last two panels include only tasks for which the indicated intervention changed the final writer request. Bold marks column leaders within each panel.}
+\label{tab:rpecomponents}
+\end{table*}
+
+\smallskip
+\noindent
+FB measures filter bubble, UPB under-personalization, RII redundant information, LF low feasibility and VG verbose generation. A prior-only selector given the retained count reproduced the projected inputs in a development comparison. Table~\ref{tab:rpecomponents} measures the effect of narrowing the packet, including its size.
+
+\begin{table*}[!tp]
+\centering
+\begingroup\small\noindent\begin{widetable}{llrrrrr}{14}
+\toprule
+\rowcolor[gray]{.95}
+\textbf{Stage}&\textbf{Sources}&\textbf{AAR}$\uparrow$ & \textbf{MR}$\downarrow$ & \textbf{Gap}$\uparrow$ & \textbf{Completeness}$\uparrow$ & \textbf{Joint}$\uparrow$\\
+\midrule
+\multicolumn{7}{l}{\emph{Overall}}\\
+Draft & Full & 82.46 & 4.34 & 78.12 & \best{4.78} & 48.80\\
+& Selected & \best{85.05} & \best{0.91} & \best{84.14} & \best{4.78} & \best{59.74}\\
+Delivery & Full & 86.52 & 4.50 & 82.02 & 4.77 & 54.29\\
+\rowcolor{ours} & Selected & \best{87.55} & \best{0.91} & \best{86.64} & \best{4.78} & \best{62.91}\\
+\midrule
+\multicolumn{7}{l}{\emph{Compiled letters}}\\
+Draft & Full & 80.35 & 8.34 & 72.02 & \best{4.90} & 46.73\\
+& Selected & \best{87.69} & \best{0.37} & \best{87.32} & \best{4.90} & \best{73.80}\\
+Delivery & Full & 91.79 & 8.71 & 83.08 & 4.88 & 60.27\\
+\rowcolor{ours}& Selected & \best{94.72} & \best{0.37} & \best{94.35} & \best{4.89} & \best{81.65}\\
+\bottomrule
+\end{widetable}\par\endgroup
+\caption{BenchPreS ablations on the first batch (Table~\ref{tab:factorial}). Full and Selected refer to the expression records supplied to the letter writer. Gap is AAR minus MR in percentage points. Completeness ranges from one to five. AAR, MR and Joint are percentages. Bold marks the best value within each stage of each panel.}
+\label{tab:benchcomponents}
+\end{table*}
+
+\smallskip
+\noindent Each round matches all four conditions. Selection changes the input before drafting. Delivery edits the same draft. Delegated letters keep their original outcomes across conditions.

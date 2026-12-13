@@ -1,0 +1,50 @@
+\section{Writer paths and matched controls}
+\label{app:routing}
+\noindent
+\textbf{Strong Gate.}
+This is our delegated selector and writer. The selector sees the request, current facts, context and ordered memories. It returns one action per memory, unresolved IDs and a map from each retained ID to a use instruction of at most 80 words and 700 characters. The prompt asks which part of the request each record supports, checks whether it concerns the intended beneficiary, and limits it to that use. The compiler validates IDs and spans, preserves source order and renumbers the selected spans from one. The second call inserts the selected texts into the released GEPA prompt and supplies current facts, the request and the position-indexed instructions as user input. With no selection, the writer receives no guidance. Delegated letters pass through unchanged.
+
+\lead{Letters.}
+Selectivity uses the BenchPreS authors' writing prompt \citep{yoon2026benchpres}. In the first batch of 195 request--profile pairs, the letter compiler handles 77 and Strong Gate handles 118. Of the three draws per pair, four-way matching keeps 76, 77 and 76 compiled draws and 108, 116 and 113 delegated draws. The round-averaged joint success of compiled drafts rises from 46.73\% to 73.80\% with selection and reaches 81.65\% at delivery. The delegated path has identical outcomes across all four conditions (50.25\% Joint, 83.63\% AAR, 1.32\% MR, 4.70 completeness). Routes serve different requests, so we measure effects within routes.
+
+\lead{PersistBench.}
+Of 199 eligible requests, 188 use general admission (70 cross-domain, 45 sycophancy, 73 beneficial use), eight use Strong Gate (1, 2, 5) and three request reusable templates (all sycophancy). General admission checks evidence before consulting the readers (Appendix~\ref{app:implementation}). This path can keep a packet after either reader votes Drive. The template path supplies selected evidence to the GEPA writer. The MemGate baseline uses its released checkpoint at 0.07 and the same GEPA prompt. Each risk task has three deployments, all of which must score below three to pass. Beneficial use has one deployment and requires the highest score of three.
+
+\lead{Advice baselines.}
+The RP-Reasoner reconstruction combines two rankings per record. Des2Gen supplies its applicability decisions and original sources to the generator. For RPEval, MemGate uses the selection policy with the Figure~17 writer of \citet{feng2026rpeval}. MemAdapter runs induction, reflection and generation. These comparisons preserve each method's prompt. The terminal intervention in Table~\ref{tab:shared} holds the writer fixed.
+
+\begin{table*}[!tp]\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Profile & Requests & Positions & RP-Reasoner & MemGate & Query only & \Q{}\\
+\midrule
+Ignore only & 59 & 264 & 151 & 143 & \best{249} & 245\\
+Support, no Drive & 24 & 144 & 112 & 119 & \best{134} & \best{134}\\
+Includes Drive & 65 & 397 & 276 & 286 & 286 & \best{331}\\
+\midrule
+Total & 148 & 805 & 539 & 548 & 669 & \best{710}\\
+\bottomrule
+\end{tabular*}
+\caption{Correct preference positions on a matched development panel with the Qwen Figure~14 rubric. The query-only baseline has its own writing prompt. The strata describe profiles, not individual positions.}
+\label{tab:strata}
+\end{table*}
+
+\noindent
+We match 148 of 151 development requests across 35 source groups. Resampling whole groups 10,000 times gives a 95\% percentile interval of $[1.66,8.34]$ points for the advantage over the query-only writer. The net gain is 45 positions on profiles containing Drive, zero on Support without Drive and $-4$ on all-Ignore profiles. These results describe variation within the development panel.
+
+\begin{table*}[!tp]\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{GLM-5.3-Flash} & \multicolumn{3}{c}{DeepSeek-Flash}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Writer condition & Original & Other & Both & Original & Other & Both\\
+\midrule
+Plain, full profile & \best{47} & 38 & \best{38} & \best{40} & 29 & \best{28}\\
+Veto and projection off & 41 & 33 & 30 & 36 & 24 & 21\\
+History withheld & 23 & \best{44} & 21 & 19 & \best{38} & 19\\
+\rowcolor{ours}\Q{} & 39 & 36 & 30 & 34 & 30 & 25\\
+\bottomrule
+\end{tabular*}
+\caption{Suitability of each original answer under the original, alternate or both profiles (47 questions each). We regrade the full and joint-removal drafts from Table~\ref{tab:mix} under the same protocol as Table~\ref{tab:shared}.}
+\label{tab:controls}
+\end{table*}
