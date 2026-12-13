@@ -1,6 +1,8 @@
 # QAMC manuscript
 
-[Current QAMC method paper (v4.5)](revisions/v4.5/QAMC_Revised.pdf) · [Editable LaTeX source](revisions/v4.5/QAMC_Revision_LaTeX.zip) · [Build and data checks](revisions/v4.5/README.md)
+[Current QAMC method paper (v4.6)](revisions/v4.6/QAMC_Revised.pdf) · [Editable LaTeX source](revisions/v4.6/QAMC_Revision_LaTeX.zip) · [Build and data checks](revisions/v4.6/README.md)
+
+[Previous method draft (v4.5)](revisions/v4.5/QAMC_Revised.pdf)
 
 ## Original method paper (v4.1)
 

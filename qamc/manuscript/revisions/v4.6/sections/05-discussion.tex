@@ -1,0 +1,35 @@
+\section{Discussion}
+\label{sec:discussion}
+\subsection{Which records should shape a decision?}
+A decision to withhold a profile has broader reach than the choice of individual records. Because identical inputs reuse a draft and score, we can separate how often each operation acts from its effect when it acts. The reader veto changes 49.17\% of inputs and gains 8.14 points on them, or 4.00 overall. Projection changes 9.17\% and gains 14.55 points on them, or 1.33 overall (Appendix~\ref{app:ablations}).
+
+The veto changes fewer multi-preference inputs (132 of 300) than single-preference inputs (163 of 300). Yet it yields 39 more fully correct answers on multiple preferences and 15 fewer on single preferences (Figure~\ref{fig:flips}). Withholding a profile can remove several distractions at once. The same decision can cost the user their only useful preference.
+
+\subsection{Can memory help find a shared answer?}
+\label{sec:discovery}
+Would the assistant have found a suitable meal without knowing about the allergy? Would the meal it found also suit another customer? We separate these questions in a case study of 86 RPEval development pairs. Each pair contains two histories for the same request. The first has a driving preference. The second has only Ignore records.
+
+\lead{Vary the input.}
+We hold the writer, request and task plan fixed. We compare drafts generated with and without the admitted records and their instructions. Unchanged inputs reuse the same draft. A pass requires all roles to match under two Qwen grading templates. In 16 pairs, only the draft generated with memory passes under the first history.
+
+\lead{Hold the answer fixed.}
+We score the successful draft unchanged against the second history. It passes in 12 pairs across eight source groups and fails in four pairs. Eleven of the 12 shared successes come from pairs selected for an observed gain. One further case comes from a separate source group. These examples show why a shared answer alone tells us little about the value of memory in finding it.
+
+\subsection{Which decisions reach the answer?}
+Equation~\ref{eq:invariant} lets us verify that a record and its instructions leave the writer's input together. With optional instructions in a separate probe (Appendix~\ref{app:diagnostics}), deleting the instruction after its source changed only one judgment per grader, in opposite directions. The record itself had the clearer behavioral effect.
+
+A letter can ask Oak the right question yet omit the requested emphasis. With selected records, 59.74\% of drafts meet every requirement. Rendering the authorized emphasis raises success to 62.91\% while preserving the wording (Table~\ref{tab:factorial}).
+
+\section{Conclusion}
+\emph{What should an assistant's knowledge change?} For the lunch order, the allergy should change which dishes survive consideration. The preference for quiet rooms can wait until the user dines in. Someone else might choose the very same lunch. \Q{} compiles memory for the decision at hand, links instructions to their sources and carries selected requirements through to delivery. Personalization succeeds when that knowledge helps the user accomplish the task, even if the answer works for someone else too.
+
+\section*{Limitations}
+The RPEval groups differ in role mix, questions and grading rubric. A matched comparison with the same questions and rubric would isolate the effect of preference count. The main grades retain correct counts per answer, so they cannot identify every role-specific error. We evaluate compliance with automatic rubrics. Human judgments would help distinguish useful accommodations from unnecessary mentions.
+
+We developed routing rules with a subset of RPEval requests and all BenchPreS request texts. The comparisons measure performance on these benchmarks. New requests and profile layouts would test how well the selectors transfer. The letter comparison includes a formatting edit. The draft intervention isolates selection within \Q{}.
+
+\section*{Ethical Considerations}
+An assistant can use a personal constraint without naming it in a message. Selecting a record for writing gives the model access to that record. The user should control what a third party learns.
+
+\section*{Use of AI}
+We used generative AI for literature discovery, research design, implementation, analysis, drafting and editing. Section~4 and Appendix~\ref{app:diagnostics} describe generation and grading.
