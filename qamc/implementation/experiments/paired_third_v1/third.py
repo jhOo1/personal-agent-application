@@ -55,7 +55,7 @@ def report(rows):
     out=[]
     assert len(rows)==len(expected)
     for b in (0,1):
-        pairs=[]; collected=[]; certified=[]; admissible=[]; old=[]; counts=[]
+        pairs=[]; collected=[]; certified=[]; admissible=[]; old=[]; counts=[]; groups=[]
         for i in range(b*24,b*24+24):
             item=expected[i]
             row=rows[i]
@@ -72,13 +72,16 @@ def report(rows):
             else:
                 assert row['votes'] is None
                 win=canwin=item['status']=='reuse'
-            if item['strict'] and win: certified.append(q)
+            if item['strict'] and win:
+                certified.append(q)
+                groups.append(item['earlier'])
             if item['possible'] and canwin: admissible.append(q)
         assert len(collected)==96 and set(certified)<=set(admissible)
         assert len(old)==[5,3][b]
         out.append(dict(n=24,first=len(pairs),ordinal=len(certified),upper=len(admissible),
                         additive=len(old),both=len(set(certified)&set(old)),
                         judgments=len(collected),parsed=sum(x is not None for x in collected),
+                        by_original_test={k:groups.count(k) for k in sorted(set(groups))},
                         cells=duels.count(counts,duels.ITEMS)))
     return out
 
