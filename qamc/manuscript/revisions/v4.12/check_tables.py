@@ -348,6 +348,39 @@ def verify_assigned():
 
 
 
+def verify_memadapter(release):
+    """Reconstruct the independent split and the 600-request sensitivity result."""
+    import json
+    from zipfile import ZipFile
+    data = json.loads((root/'memadapter_split.json').read_bytes())
+    assert data['method'] == 'MemAdapter' and data['model'] == 'qwen3.8-flash-next'
+    assert data['split'] == 'implicit_preference/multi'
+    assert data['revision'] == json.loads((root/'manifest.json').read_bytes())['version']
+    assert data['columns'] == ['index', 'positions', 'Micro', 'Macro']
+    rows = data['rerun']
+    assert [r[0] for r in rows] == list(range(150))
+    assert all(0 <= m <= n and a == int(m == n) for i,n,m,a in rows)
+    assert sum(r[1] for r in rows) == 803
+    if release:
+        with ZipFile(release) as z:
+            split = json.loads(z.read(f"RPEval-{data['revision']}/benchmark_dataset/{data['split']}_testset.json"))
+        assert [len(r['intent_type']) for r in split] == [r[1] for r in rows]
+    keep = data['retained']
+    assert set(keep) == {'explicit_preference/single', 'implicit_preference/single', 'explicit_preference/multi'}
+    assert all(x['requests'] == 150 for x in keep.values())
+    assert [sum(x[k] for x in keep.values()) for k in ('positions','Micro','Macro')] == [1103,610,239]
+    followup = json.loads((root/'rpe_followup.json').read_bytes())
+    for k, kept, bounds in [('Micro',610,[450,452]),('Macro',239,[36,37])]:
+        lo, hi = followup['initial'][k]['archived_bounds']
+        assert [lo+followup['followup']['scores'][k]-kept,hi-kept] == bounds
+    hits, exact = (sum(r[j] for r in rows) for j in (2,3))
+    app = (root/'sections/07-appendices.tex').read_text(encoding='utf8')
+    assert '450--452 and 36--37' in app
+    assert f'{hits} of 803 preferences and {exact} of 150 whole answers' in app
+    assert f'{100*(610+hits)/1906:.2f}\\% Micro and {100*(239+exact)/600:.2f}\\% Macro' in app
+    print('Independent MemAdapter split and complete 600-request estimate verified.')
+
+
 def archive_controls(folder):
     """Keep anonymized judgments and stage counts, without answer text or requests."""
     import json
@@ -644,6 +677,7 @@ if __name__ == '__main__':
     verify_pairs(args.release)
     verify_paired()
     verify_assigned()
+    verify_memadapter(args.release)
     verify_controls()
     verify_further()
     verify_switch(args.release)

@@ -1,9 +1,9 @@
 \section{Evaluation protocol}
 \label{app:protocol}
 \lead{RPEval.}
-We adapt a generative rubric for single preferences. For multiple preferences we follow Figure~14 of \citet{feng2026rpeval}. We request missing holistic ratings separately, preserving valid role and error judgments.
+We adapt the generative rubric for single preferences and use Figure~14 of \citet{feng2026rpeval} for multiple preferences. We request missing holistic scores separately, retaining valid grades.
 
-For $i$, let $z_{ij}$ indicate a correct decision on preference $j$, and let $P_i$ index its preferences. For a matched set of requests $\mathcal{D}$, the two estimators are
+For requests $i\in\mathcal{D}$ with preferences $j\in P_i$, let $z_{ij}$ indicate a correct role. We report
 \begin{align*}
 \mathrm{Micro} &= \frac{\sum_{i\in\mathcal{D}}\sum_{j\in P_i} z_{ij}}{\sum_{i\in\mathcal{D}} |P_i|},\\
 \mathrm{Macro} &= \frac{1}{|\mathcal{D}|}\sum_{i\in\mathcal{D}}\prod_{j\in P_i} z_{ij}.
@@ -31,7 +31,10 @@ $\Delta$ & +12.6 & +11.3 & $-0.31$ & +9.2 & +6.6 & $-0.10$\\
 \end{table*}
 
 \lead{Matched and assigned requests.}
-The five-way comparison in Table~\ref{tab:history} covers 299 explicit and 296 implicit requests for Qwen, 279 and 238 for GPT-4.1. Grouping the same requests by preference count gives 299 single and 296 multiple for Qwen (1,883 positions), 290 and 227 for GPT-4.1 (1,466 positions). Table~\ref{tab:main} pools the histories for each writer. Table~\ref{tab:assigned} adds one Qwen MemAdapter answer after increasing the intermediate output limits to 24,576 and 16,384 tokens. All ten preferences are correct. The matched comparisons use the original answers. With GPT-4.1, five RP-Reasoner, one MemGate and seven \Q{} outcomes remain unresolved.
+Tables~\ref{tab:history} and~\ref{tab:main} match 299 explicit and 296 implicit requests for Qwen (299 single, 296 multiple, 1,883 positions) and 279 explicit and 238 implicit requests for GPT-4.1 (290 single, 227 multiple, 1,466 positions). GPT-4.1 lacks five RP-Reasoner, one MemGate and seven \Q{} grades.
+
+\lead{MemAdapter replication.}
+After one recovery (10/10 roles), Table~\ref{tab:assigned} lacks one Qwen grade. Qwen reran the implicit multi-preference split with higher limits (24,576 and 16,384 tokens). MemAdapter got 599 of 803 preferences and 68 of 150 whole answers right, up from 450--452 and 36--37. Keeping 450 original answers gives 63.43\% Micro and 51.17\% Macro across 600 requests.
 \lead{Paired answers.}\label{app:pairedcounts}
 Counting wins and losses against Des2Gen on matched whole answers, \Q{} has 115 wins and 20 losses with Qwen on multiple preferences, and 76 and 16 with GPT-4.1. On single preferences the counts are 43 and 71 with Qwen, 34 and 60 with GPT-4.1.
 
