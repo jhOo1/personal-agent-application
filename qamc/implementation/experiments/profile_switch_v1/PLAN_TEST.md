@@ -1,0 +1,17 @@
+# Holding the writer fixed when changing plans and use lists
+
+Prospective follow-up to the archived 80 profiles in prior_full.json. This reuses an exploratory cohort with known original results. It does not extend the 600-question benchmark. No model or selection rules change. Run from this directory with the original public RPEval ZIP and the existing private profile49 cache.
+
+## Inputs
+
+Preserve the question, order, held-out construction histories, planner result, actual compiled sources, source IDs and use lists. Replay every upstream request from the archived cache. Check each writer input and answer against prior_full.json before use. The original study's no-credit convention and allocation remain unchanged. Reuse identical requests. Store new requests separately. Use qwen3.8-flash-next as the writer and glm-5.3-flash and deepseek-flash as separate judges. Use the original binary use and suitability instructions in separate calls, with the original sampling parameters. Do not send method names, labels or the other answer. Permit up to two attempts for transport, completion or parse failure. Never retry a valid judgment. Preserve both missing historical grades and obtain a separate recovery check on the original answer for each distinct gap. Report the effect of filling these in a sensitivity analysis only.
+
+## First contrast
+
+For each of the 80 profiles, leave the plan and source texts unchanged and remove all use instructions from the compiled input. There are 26 packets with instructions. Seventeen have an existing identical control input. The other nine require new writing. Start with the first three missing controls in cohort order and continue to nine when at least two have both use and both suitability grades. Report all 26 affected profiles and the 54 identical pairs. Compare compiled minus selected sources alone for exact use and suitability. This estimates the effect of supplying the retained use lists. Dangling directives after deleting sources are a different intervention. No claims about unseen tasks.
+
+## Second contrast
+
+Cross the existing plan with a null task_expert field in the identical writer prompt and decoding settings. Compare empty, full, prior-only and compiled histories in all four profile groups. Change only task_expert between paired writer calls. Do not condition on the new results. Use all four profiles of the first four question stems in the original order as a pilot. Continue to the remaining 16 stems if at least 14 of 16 profiles have both use judgments and both suitability judgments on all four new conditions. Count the pilot in the final analysis. No other sample expansion. Stop on service exhaustion or systematic transport errors. Request counts use the three configured keys with the existing client limiter.
+
+Report each grader separately. The main comparison is compiled minus full on exact use with and without the plan and the difference of these paired effects. Also compare prior-only with compiled, and report suitability, length in Unicode characters and Drive-only suitability. Missing ratings get zero credit on all assignments, with coverage and complete-pair sensitivity. Use 10,000 paired percentile bootstrap draws over question stems, seed 5201. Role substitutions within a question are clustered. All comparisons are exploratory. Estimates may reflect service drift between the archived and new answers. Exclude all variants of the previously flagged question 147 as a sensitivity analysis. Raw answers and API details remain in the private cache.
