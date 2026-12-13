@@ -254,7 +254,8 @@ def check_delivery():
   n=Counter(block['compiled'])
   assert sum(n.values())==24
   assert n['beats_shared']==share and 24-n['missing_pair']-n['no_swap_win']==swap
- assert '16 and 14 questions' in opening and 'only five and three' in opening
+ assert 'preferences in both directions' in opening and 'two studies of 24 questions' in opening
+ assert 'from 16 to five and from 14 to three' in (root/'sections/04-choice.tex').read_text(encoding='utf8')
  replication = two_people.verify()
  claim=replication['primary']
  assert (claim['compiled'],claim['repeat'],claim['table'])==(6,2,[[0,6],[2,16]])
