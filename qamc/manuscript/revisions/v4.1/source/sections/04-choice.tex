@@ -15,29 +15,30 @@ Across all 16 menus, we require both travelers to receive the correct choice at 
 
 \subsection{Separating discovery from assignment}
 \label{sec:shared}
-The fare tells us whether the travelers need different seats. In open-ended advice we have no price rule. We can still test whether an answer works for both people by holding its wording fixed and changing who receives it.
-
-We vary which records the writer sees. We score each distinct draft $y$ twice, once for each person. This gives a matrix with one row per answer and two columns. Entry $u_i(y)$ measures suitability for recipient $i$ from zero to one.
-
-Let $y_0$ be the draft with memory withheld and $Y$ the pool of observed drafts including $y_0$. Compare three ways to use this pool.
+If two travelers swap tickets, does either end up in the wrong seat? For advice, we can ask the same question by scoring each draft $y$ for both recipients. Let $u_i(y)$ be its suitability for person $i$, from zero to one. Let $B$ be the sum for the answer written without memory. For the two actual drafts $d_1,d_2$, score the intended and swapped assignments.
 \begin{align}
-B&= u_1(y_0)+u_2(y_0), \nonumber\\
-S&=\max_{y\in Y}\{u_1(y)+u_2(y)\}, \label{eq:shared}\\
-P&=\max_{y\in Y}u_1(y)+\max_{y\in Y}u_2(y).\nonumber
+A &= u_1(d_1)+u_2(d_2),\nonumber\\
+X &= u_1(d_2)+u_2(d_1).\label{eq:swap}
 \end{align}
-$B$ gives both people the original answer. $S$ picks the best shared answer. $P$ picks the best answer for each person. If a method actually delivers $y_1$ and $y_2$, its score is $A=u_1(y_1)+u_2(y_2)$. Its gain satisfies
+
+\lead{One draft or two?}
+Consider the two observed drafts. We could flip a coin to pick one to share, or randomly shuffle both between the two recipients. Under either rule each person sees either draft with probability one half. The expected total is $R=(A+X)/2$. This gives
 \begin{equation}
-A-B=\underbrace{S-B}_{\text{shared gain}}+
-\underbrace{P-S}_{\text{separate choice}}-
-\underbrace{(P-A)}_{\text{delivery gap}}.
+ A-B=\underbrace{(R-B)}_{\text{random sharing}}+
+      \underbrace{(A-R)}_{\text{recipient matching}}.
 \label{eq:gain}
 \end{equation}
-We compute both maxima on the same pool within each question, then sum across questions. $S$ and $P$ measure what we can achieve in hindsight. $A$ scores the actual assignments.
+The first contrast compares one shared draft with and without memory. The second holds the drafts fixed and measures the gain over a random assignment. Neither uses scores to choose a draft.
 
-\lead{When does knowing the recipient help?}
-A shared answer attains $P$ exactly when the two sets of best drafts intersect. To see this, subtract each user's score on the best shared draft from their own maximum. Both differences are nonnegative and sum to $P-S$. They vanish together precisely when the shared draft is optimal for both. The test for actual deliveries is stricter. $A>S$ means that every shared draft would reduce total utility.
+For Compiled on 16 menus, a unique minimum makes swapping harmless. The total rises from $B=18$ to $R=A=31$. At a tie, $B=9$, $R=14.5$ and $A=28$.
 
-On the 16 menus, the pool contains Empty and the two Compiled choices. At a unique minimum $(B,S,P)=(18,32,32)$ and $A=31$. At a tie $(B,S,P)=(9,15,28)$ and $A=28$. The writer realizes all 13 additional passes available by choosing seats separately.
+\lead{Could a better shared answer close the gap?}
+For the observed drafts $Y$ including Empty, compute
+\begin{align}
+ S&=\max_{y\in Y}\{u_1(y)+u_2(y)\}, \label{eq:shared}\\
+ P&=\max_{y\in Y}u_1(y)+\max_{y\in Y}u_2(y).\nonumber
+\end{align}
+$S$ and $P$ give the best shared and separate scores in hindsight. We maximize within questions, then sum. To outperform \emph{every} shared draft on a question requires $A>S$, a stronger test than $A>R$. Pooling Empty and the two Compiled choices gives $(S,P)=(32,32)$ at a unique minimum and $(15,28)$ at a tie. At a tie, matching adds $A-R=13.5$ correct choices over shuffling. The best separate choices add $P-S=13$ over the best shared choice. Raising one fare removes both gains.
 
 \subsection{When a shared answer helps}
 \label{sec:symmetric}
@@ -48,6 +49,9 @@ We draw 24 questions from the RPEval construction pool after excluding overlap w
 
 Each question has one Empty slot and two slots per policy, one per person. Full and Prior Drive follow Table~\ref{tab:fixed}. Records supplies the selected records alone. Compiled adds their linked instructions. GLM and DeepSeek each rate all 156 distinct drafts once for each recipient, seeing one draft and one history at a time. They give zero for unusable advice, half credit for a draft requiring substantial revision and one for ready advice.
 \input{figures/paired}
+
+\lead{Sharing before selection.}
+For Compiled, GLM scores $(B,R,A)=(24.5,30,40)$. DeepSeek gives $(15.5,24,32.5)$ out of 48 (Figure~\ref{fig:paired}). Relative to shuffling the same drafts, matching adds 10 and 8.5 points. Swapping alone scores 20 and 15.5. The graders agree on 23 of 48 drafts that improve on Empty for the intended recipient. They agree on none for the other recipient. Sharing can raise the total by helping just one person.
 
 \lead{A gift for a teacher.}
 One user dislikes flowers. Another avoids inscriptions. The first Compiled draft suggests an engraved bookmark. Each Compiled draft earns full credit only for its intended recipient. A records-only draft suggests a pen without engraving. Both graders give it full credit for both users.
@@ -63,7 +67,10 @@ Let $S_0$ be the best shared score from repeated Empty calls. The original share
 Under GLM, repeated attempts raise the best shared score from 24.5 to 29.5 out of 48. The four policies together reach 39.5. Under DeepSeek the corresponding scores are 15.5, 21.5 and 33.5 (Figure~\ref{fig:paired}). Matching attempts leaves \emph{two thirds} of the original gain under each grader, 10 of 15 points and 12 of 18. When one grader selects a shared draft in each pool and the other scores it, the difference averages 10.08 points across directions (95\% paired interval $[7.44,12.81]$).
 
 \lead{What does the compiler contribute?}
-Restricting the pool to Compiled and the common Empty answers leaves 66 distinct writer requests. Against the same number of Empty draws per question, the best shared score rises by 9 points under GLM ($[5,13.5]$) and 10.5 under DeepSeek ($[6.5,14.5]$). With three slots per question, Compiled and Full attain identical shared totals of 35.5 and 29 (Table~\ref{tab:nohistory}). Their actual deliveries score 40 and 32.5 for Compiled and 43.5 and 35.5 for Full.
+Restricting the pool to Compiled and the common Empty answers leaves 66 distinct writer requests. Against the same number of Empty draws per question, the best shared score rises by 9 points under GLM ($[5,13.5]$) and 10.5 under DeepSeek ($[6.5,14.5]$). With three slots including Empty, Compiled and Full tie at 35.5 and 29. Full leads on actual delivery (Figure~\ref{fig:paired}).
+
+\lead{What if we count planning too?}
+Full needs no selector. With one plan and three drafts per question, Full plus Empty and three Empty draws each use 96 successful calls. Full improves the best shared score by 8.5 and 10 (Table~\ref{tab:nohistory}) with 15.1\% more tokens. Including planning and selection, the four policies plus Empty use 351 calls versus 180 for repeated Empty (Appendix~\ref{app:expansion}).
 
 \subsection{When a second decision still matters}
 \label{sec:witness}

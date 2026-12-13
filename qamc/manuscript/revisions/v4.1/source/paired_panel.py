@@ -116,38 +116,55 @@ def control_table(data):
 
 
 def figure(tables,control):
+    import assignment
     panel = tables['graded']
+    fixed = assignment.check()['advice']
     rows = []
-    for name, label in [('empty','Empty'), ('full','Full'), ('prior','Prior Drive'),
-                        ('records','Records'), ('compiled',r'\textbf{Compiled}'),
-                        ('E',r'Repeat $S_0$'), ('S',r'Shared $S$'), ('P',r'Separate $P$')]:
+    for arm, label in [('empty',r'Empty $B$'), ('full','Full'), ('prior','Prior Drive'),
+                       ('records','Records'), ('compiled',r'\textbf{Compiled}')]:
         line = [label]
         for grader in ('GLM','DeepSeek'):
-            item = panel[grader]
-            a = control['contrasts']['S_M-S_E'][grader]['right'] if name=='E' else (item['common']['B' if name=='empty' else name] if name in ('empty','S','P')
-                 else item['arms'][name]['A'])
-            line.append(r'\award{%s}{%s}{%g}' % (
-                'neutralColor' if name=='E' else 'sharedColor' if name in ('S','P') else 'actualColor', int(2*a), a))
-        if name=='E':
-            rows.append(r'\midrule')
+            t = panel[grader]
+            if arm == 'empty':
+                a = share = t['common']['B']
+            else:
+                a = t['arms'][arm]['A']
+                swap = t['arms'][arm]['swapped']
+                share = (a + swap)/2
+                assert [share, a, swap] == [fixed[grader][arm][k] for k in ('R','A','X')]
+            assert 0 <= share <= a <= 48
+            line.extend([f'{share:g}', r'\stages{%d}{%d}' % (round(4*share),round(4*(a-share))),f'{a:g}'])
+        rows.append(' & '.join(line) + r'\\')
+    rows.append(r'\midrule')
+    for arm, label in [('E',r'Repeat $S_0$'), ('S',r'Shared $S$'), ('P',r'Separate $P$')]:
+        line = [label]
+        for grader in ('GLM','DeepSeek'):
+            v = (control['contrasts']['S_M-S_E'][grader]['right']
+                 if arm=='E' else panel[grader]['common'][arm])
+            line.extend(['', r'\ceilingbar{%s}{%d}' % ('graybar' if arm=='E' else 'orangebar',4*v), f'{v:g}'])
         rows.append(' & '.join(line) + r'\\')
     return r"""\begin{figure}[t]
 \centering\small
-\definecolor{actualColor}{RGB}{39,96,138}
-\definecolor{sharedColor}{RGB}{175,78,29}
-\definecolor{neutralColor}{RGB}{90,105,113}
-\definecolor{endbar}{RGB}{230,237,242}
-\newcommand{\award}[3]{\makebox[52pt][l]{\rlap{\textcolor{endbar}{\rule{52pt}{5pt}}}\textcolor{#1}{\rule{\dimexpr 52pt*#2/96\relax}{5pt}}}\,\makebox[18pt][r]{#3}}
+\definecolor{permuted}{RGB}{104,169,193}
+\definecolor{assigned}{RGB}{23,66,110}
+\definecolor{orangebar}{RGB}{173,78,30}
+\definecolor{graybar}{RGB}{95,108,119}
+\definecolor{track}{RGB}{235,240,244}
+\newcommand{\trackbar}{\rlap{\textcolor{track}{\rule{34pt}{5.5pt}}}}
+\newcommand{\stages}[2]{\makebox[34pt][l]{\trackbar\textcolor{permuted}{\rule{\dimexpr 34pt*#1/192\relax}{5.5pt}}\textcolor{assigned}{\rule{\dimexpr 34pt*#2/192\relax}{5.5pt}}}}
+\newcommand{\ceilingbar}[2]{\makebox[34pt][l]{\trackbar\textcolor{#1}{\rule{\dimexpr 34pt*#2/192\relax}{5.5pt}}}}
 \setlength{\tabcolsep}{1pt}
-\renewcommand{\arraystretch}{1.14}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{\hspace{7pt}}rrr@{}}
 \toprule
-Writer input & GLM & DeepSeek\\
+ & \multicolumn{3}{c}{GLM} & \multicolumn{3}{c}{DeepSeek}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Input & $R$ & & $A$ & $R$ & & $A$\\
 \midrule
 """ + '\n'.join(rows) + r"""
 \bottomrule
 \end{tabular*}
-\caption{Scores for 24 pairs, out of 48. Blue gives actual deliveries. Gray shows the best shared draft from repeated Empty calls. Orange shows the best shared and separate choices from the four policies plus Empty at the same writer budget.}
+\caption{Suitability over 24 pairs, out of 48. Top, light blue gives the expectation under random sharing ($R$). Dark blue adds the gain from matching drafts to recipients, reaching actual delivery ($A$). Bottom, best scores in hindsight at matched writer budgets for repeated Empty (gray) and the four policies plus Empty (orange).}
 \label{fig:paired}
 \end{figure}
 """
@@ -168,6 +185,6 @@ def verify(save=False):
 
 if __name__ == '__main__':
     t, robust, exchange = verify('--write' in sys.argv)
-    print('Confirmed 16 labels, 16 bar widths, 6 no-history contrasts, paired scores and intervals.')
+    print('Confirmed 26 score labels, fixed assignments, 6 no-history contrasts, paired scores and intervals.')
     print(json.dumps(robust, indent=1))
     print(json.dumps(exchange['graded']['mean'], indent=1))

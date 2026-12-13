@@ -1,5 +1,5 @@
 \begin{abstract}
-Two colleagues order the same lunch. One has a food allergy. Did knowing about the allergy help the assistant find a meal they could share? We introduce Query-Adaptive Memory Control (\Q), which links each record to its uses in a writer's input. This lets us change what the writer knows about a user while holding the task plan fixed. On RPEval, \Q{} improves whole-request accuracy over Des2Gen by 8.2 percentage points with Qwen. We then ask how much memory helps even when two users must receive the same answer. On 24 advice questions, we compare drafts from four memory policies with as many attempts without history. Under each grader, matching the number of attempts preserves two thirds of the aggregate gain in the best shared answer over a single attempt. On 11 questions, both graders give one shared draft a higher combined score than every attempt without history. On five of these, choosing separately improves the combined score further. Memory can improve advice even when both recipients receive the same words.
+Two colleagues order the same lunch. One has a food allergy. Did knowing about the allergy help the assistant find a meal they could share? We introduce Query-Adaptive Memory Control (\Q), which links each instruction about a user to the memory that supports it. This lets us vary the writer's evidence while keeping the task plan fixed. On RPEval, \Q{} improves whole-request accuracy over Des2Gen by 8.2 percentage points with Qwen. We then separate the value of finding an answer from the value of knowing who should receive it. On 24 advice questions, randomly sharing one of two drafts written with \Q{} improves expected total suitability over writing without memory. Matching these same drafts to their intended recipients beats random assignment by 10 and 8.5 points out of 48 under two graders. On 16 travel menus, raising one fare by a single yuan eliminates this matching gain without changing either traveler's preferences.
 \end{abstract}
 
 \section{Introduction}
@@ -18,13 +18,13 @@ We introduce \emph{Query-Adaptive Memory Control} (\Q). Its compiler links each 
 A quiet room matters for a working lunch. For takeout, a dining preference can be topical yet irrelevant to the choice of meal. We decide whether to consult memory and which records to use.
 
 \lead{Discovery $\neq$ differentiation.}
-A dietary constraint can help find a meal that works for both of us. We vary the history shown to the writer, then hold each answer fixed and vary the person who receives it.
+A dietary constraint can help find a meal that works for both of us. We change the history shown to the writer, then swap the recipients of the two drafts.
 
 \lead{Admission $\neq$ realization.}
 A writer can see my request to emphasize the question about the sauce and still omit the emphasis. We compare the draft and the delivered letter on identical wording.
 
 \lead{Contributions.}
-We introduce a compiler for controlling the records and instructions a writer receives. We evaluate it on three personalization benchmarks. Two interventions then isolate a decision and its consequences. Varying one fare changes whether a preference decides a purchase. Matching writer calls lets us test whether memory helps discover advice and whether the recipients need different drafts.
+We introduce a compiler for controlling the records and instructions a writer receives. We evaluate it on three personalization benchmarks. Two interventions then isolate a decision and its consequences. Varying one fare changes whether a preference decides a purchase. By swapping recipients and varying the writer's inputs, we measure what memory adds to a shared answer and what depends on who receives it.
 
 \section{Related Work}
 \lead{Deciding what to use.}

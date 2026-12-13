@@ -5,7 +5,7 @@
 Each of 47 RPEval questions has a mixed profile and an irrelevant one. On 42, the latter contains exactly the distractors of the former. Removing all records and uses changes 28 Qwen writer inputs. GLM and DeepSeek judge each draft under each profile. A pass requires concrete, consistent advice without invented personal facts.
 
 \lead{Same answer, different benefit.}
-For a first date in Shanghai, a preference for avoiding crowds shifts the starting point from Wukang Mansion to a stretch of Yuyuan Road. The second user could take either route. Here $(B,S,P)=(1,2,2)$. For a student learning music in a dorm, the writer replaces a shopping suggestion with a rhythm exercise using cups and chopsticks. Each draft serves a different profile, giving $(1,1,2)$.
+Avoiding crowds shifts a first date in Shanghai from Wukang Mansion to Yuyuan Road. Both routes suit the second person, giving $(B,S,P)=(1,2,2)$. For a student learning music in a dorm, an exercise with cups and chopsticks replaces a shopping suggestion. Each draft serves one profile, giving $(1,1,2)$.
 
 We pair profiles in hash order. GLM finds 16 gains for the first user, DeepSeek 15. Neither finds a loss. The gains are 34.0 and 31.9 points (95\% intervals $[21.3,48.9]$ and $[19.1,44.7]$, 10,000 question resamples).
 
@@ -14,12 +14,14 @@ Across 94 question--profile assignments the two-draft pool gives $(B,S,P)=(67,80
 Pooling Empty and Compiled with Both off and a full-history writer using its own prompt gives $(56,87,89)$. Three of four split questions, including the dorm example, now admit a shared solution.
 
 \lead{Two active profiles.}
-Each grader rates 312 text--profile pairs. In 34 GLM replies the requested digit occupies the first line and an explanation follows. We use the first line throughout. Requiring the entire reply to be a digit and scoring failures as zero gives GLM totals $(B,S,P,A_{\rm Compiled})=(21.5,38,45,38)$ and leaves DeepSeek unchanged. Prior Drive has one missing delivery, scored zero.
+We score 312 text--profile pairs per grader by the first line. GLM adds explanations in 34 cases. Requiring a digit alone and scoring exceptions as zero gives GLM $(B,S,P,A_{\rm Compiled})=(21.5,38,45,38)$ and leaves DeepSeek unchanged. Prior Drive's one missing delivery scores zero.
 
 On 10,000 resamples of 24 whole questions, 95\% intervals for $P-S$ are $[3.5,9.5]$ and $[5,10.5]$. For Compiled minus Full the intervals are $[-9,1]$ and $[-8.5,2]$. For cross-grader selection we average tied optima and both directions within each question.
 
-\lead{One grading panel at a time.}
-$P>S$ on 11 questions for GLM and 14 for DeepSeek. On eight, the same pair wins under both graders. On six, Full's original deliveries suffice. Selecting with one grader and scoring with the other gives $P-S=7.50$ out of 48 ($[4.97,10.09]$).
+\lead{Fixed assignments.}
+For Compiled, the 95\% intervals for $R-B$ are $[1.75,9]$ and $[5.25,12]$. For $A-R$ they are $[7,13]$ and $[6.25,10.75]$. GLM favors the intended pairing on 18 questions and DeepSeek on 19. The rest tie. Full and Prior Drive also gain at both steps (Figure~\ref{fig:paired}). With a fresh Compiled draft per profile, $R-B$ is 7 and 9.75, and $A-R$ is 8 and 9.25.
+
+$P>S$ on 11 questions under GLM and 14 under DeepSeek. Selecting with one grader and evaluating with the other gives $P-S=7.50$ out of 48 ($[4.97,10.09]$).
 
 \lead{Varying individual grades.}
 Let $\ell_i(y),h_i(y)$ denote the lower and higher scores for person $i$ and answer $y$. For a pair $d$ and a shared answer $y$ the smallest margin is
@@ -38,7 +40,7 @@ From 756 construction questions we exclude published requests, three examples an
 
 \input{figures/withdrawal}
 \lead{Source selection.}
-Across the 47 RPEval and 80 constructed profiles the prior alone reproduces all 23 reductions in Eq.~\ref{eq:selection} and narrows nine additional proposals. On 80 profiles these extra reductions change exact use from 32 to 35 and 40 to 42, and suitability from 77 to 77 and 71 to 68. The two readers differ in when to preserve a broader proposal.
+On 47 RPEval and 80 constructed profiles, the prior reproduces all 23 reductions in Eq.~\ref{eq:selection} and narrows nine more packets. On the 80, exact use rises from 32 to 35 and 40 to 42. Suitability stays at 77 and falls from 71 to 68.
 
 On the 48 active profiles, agreement narrows 12 proposals. On seven more, the Drive sets are disjoint. Using only the prior would also remove seven supporting and five irrelevant records. Disabling the exclusion and dietary rules leaves all 48 writer inputs unchanged.
 
@@ -54,12 +56,13 @@ Across the 231 direct trials, two drafts and five Des2Gen answers lack grades. A
 \section{Matching writer calls}
 \label{app:expansion}
 \input{figures/expansion}
-We interleave both additions at temperature zero. Within the first batch, identical calls share a draft. We make a fresh call per added slot. All 96 return different text from their original, across 80 distinct inputs. The expansions from Compiled and Full contain 114 and 120 distinct drafts respectively. One GLM rating of 392 is missing and scores zero.
+At temperature zero, all 96 interleaved repeats across 80 inputs differ from the originals. Expanded Compiled and Full pools contain 114 and 120 distinct drafts. One of 392 GLM grades is missing and scores zero.
 
 For Compiled, switching versus repeating changes $P$ by $3$ $[-0.5,7.5]$ and $3.5$ $[-0.5,8.5]$ (10,000 paired question resamples). Cross-grader selection gives $2.48$ $[-1.48,7.31]$ averaged over directions. Starting from Full, both graders give switching one extra point.
 
+\lead{Generation cost.}
+Including input and output, the four policies plus Empty use 632,426 tokens versus 268,521 for repeated Empty. Both pools include the same 24 plans and 24 initial drafts. At three drafts per question, Full plus Empty uses 151,317 tokens versus 131,485 for Empty alone. One Full request needed a retry.
+
 \input{figures/repeat}
 \lead{Repeated Empty.}
-The 132 new texts receive 528 grades. On shared score, GLM gives the original pool 16 wins, seven ties and one loss against repeated Empty. DeepSeek gives 20, four and zero. Full-credit scoring gives margins of 13 and 18. For Compiled plus Empty, there are three distinct inputs on 20 questions, two on two and one on two. We use the corresponding prefix of Empty draws.
-
-Separate choices from repeated Empty score 30.5 and 22.5, one point over sharing per grader. Each finds a gain on two questions. The sets are disjoint.
+The 132 new texts receive 528 grades. In wins, ties and losses against repeated Empty, the original shared pool scores 16/7/1 under GLM and 20/4/0 under DeepSeek. Counting only full credit gives margins of 13 and 18. Compiled plus Empty uses three, two or one distinct inputs on 20, two and two questions. We match each with the same number of Empty draws in order.

@@ -198,7 +198,39 @@ def verify_input_rules():
  assert all(v['request']['compiled']==v['request']['unrestricted'] and not v['projection']['joint_drive'] for v in extra)
  assert [sum(v['projection']['prior_only']['removed'][i] for v in extra) for i in range(3)]==[5,7,0]
 
+def check_delivery():
+ import json
+ import assignment, cost_replay
+ evidence=assignment.check()
+ ledger=json.loads((root/'paired_advice/costs.json').read_bytes())
+ cost_replay.verify(ledger)
+ costs=cost_replay.budgets(ledger)
+ writers=cost_replay.budgets(ledger,'Writer')
+ plans=cost_replay.budgets(ledger,'Plan')
+ for key,n,tot,tokens in [('Full+Empty',72,96,151317),('E3',72,96,131485),
+                           ('Mixed',156,351,632426),('Empty-matched',156,180,268521),
+                           ('Compiled+Empty',66,252,442984)]:
+  assert plans[key]['calls']==24 and writers[key]['calls']==n
+  assert (costs[key]['calls'],costs[key]['total'])==(tot,tokens)
+ assert round(100*(costs['Full+Empty']['total']/costs['E3']['total']-1),1)==15.1
+ assert costs['Full+Empty']['unmetered']==1 and costs['E3']['unmetered']==0
+ for arm,n,tok in [('full',2,2654),('prior',2.98,4158),('compiled',5.38,8909)]:
+  obs=cost_replay.estimate(ledger,'paired',arm,'profile')
+  assert round(obs['calls']/48,2)==n and round(obs['total']/48)==tok
+ text=(root/'sections/04-choice.tex').read_text(encoding='utf8')
+ sup=(root/'sections/08-components.tex').read_text(encoding='utf8')
+ for g in assignment.GRADERS:
+  t=evidence['advice'][g]['compiled']
+  for ci in ('R-B','A-R'):
+   lo,hi=t['ci'][ci]
+   assert f'[{lo:g},{hi:g}]' in sup
+ for k in ('Mixed','Empty-matched','Full+Empty','E3'):
+  assert format(costs[k]['total'],',') in sup
+ assert '23 of 48' in text and '15.1' in text and '96 successful' in text
+ assert f"{costs['Mixed']['calls']} calls versus {costs['Empty-matched']['calls']}" in text
+
 def verify():
+ check_delivery()
  verify_input_rules()
  import paired_panel
  paired_panel.verify()

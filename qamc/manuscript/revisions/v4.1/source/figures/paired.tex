@@ -1,27 +1,32 @@
 \begin{figure}[t]
 \centering\small
-\definecolor{actualColor}{RGB}{39,96,138}
-\definecolor{sharedColor}{RGB}{175,78,29}
-\definecolor{neutralColor}{RGB}{90,105,113}
-\definecolor{endbar}{RGB}{230,237,242}
-\newcommand{\award}[3]{\makebox[52pt][l]{\rlap{\textcolor{endbar}{\rule{52pt}{5pt}}}\textcolor{#1}{\rule{\dimexpr 52pt*#2/96\relax}{5pt}}}\,\makebox[18pt][r]{#3}}
+\definecolor{permuted}{RGB}{104,169,193}
+\definecolor{assigned}{RGB}{23,66,110}
+\definecolor{orangebar}{RGB}{173,78,30}
+\definecolor{graybar}{RGB}{95,108,119}
+\definecolor{track}{RGB}{235,240,244}
+\newcommand{\trackbar}{\rlap{\textcolor{track}{\rule{34pt}{5.5pt}}}}
+\newcommand{\stages}[2]{\makebox[34pt][l]{\trackbar\textcolor{permuted}{\rule{\dimexpr 34pt*#1/192\relax}{5.5pt}}\textcolor{assigned}{\rule{\dimexpr 34pt*#2/192\relax}{5.5pt}}}}
+\newcommand{\ceilingbar}[2]{\makebox[34pt][l]{\trackbar\textcolor{#1}{\rule{\dimexpr 34pt*#2/192\relax}{5.5pt}}}}
 \setlength{\tabcolsep}{1pt}
-\renewcommand{\arraystretch}{1.14}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{\hspace{7pt}}rrr@{}}
 \toprule
-Writer input & GLM & DeepSeek\\
+ & \multicolumn{3}{c}{GLM} & \multicolumn{3}{c}{DeepSeek}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Input & $R$ & & $A$ & $R$ & & $A$\\
 \midrule
-Empty & \award{actualColor}{49}{24.5} & \award{actualColor}{31}{15.5}\\
-Full & \award{actualColor}{87}{43.5} & \award{actualColor}{71}{35.5}\\
-Prior Drive & \award{actualColor}{86}{43} & \award{actualColor}{66}{33}\\
-Records & \award{actualColor}{78}{39} & \award{actualColor}{64}{32}\\
-\textbf{Compiled} & \award{actualColor}{80}{40} & \award{actualColor}{65}{32.5}\\
+Empty $B$ & 24.5 & \stages{98}{0} & 24.5 & 15.5 & \stages{62}{0} & 15.5\\
+Full & 32 & \stages{128}{46} & 43.5 & 25.5 & \stages{102}{40} & 35.5\\
+Prior Drive & 31.25 & \stages{125}{47} & 43 & 23.25 & \stages{93}{39} & 33\\
+Records & 29.75 & \stages{119}{37} & 39 & 24 & \stages{96}{32} & 32\\
+\textbf{Compiled} & 30 & \stages{120}{40} & 40 & 24 & \stages{96}{34} & 32.5\\
 \midrule
-Repeat $S_0$ & \award{neutralColor}{59}{29.5} & \award{neutralColor}{43}{21.5}\\
-Shared $S$ & \award{sharedColor}{79}{39.5} & \award{sharedColor}{67}{33.5}\\
-Separate $P$ & \award{sharedColor}{92}{46} & \award{sharedColor}{82}{41}\\
+Repeat $S_0$ &  & \ceilingbar{graybar}{118} & 29.5 &  & \ceilingbar{graybar}{86} & 21.5\\
+Shared $S$ &  & \ceilingbar{orangebar}{158} & 39.5 &  & \ceilingbar{orangebar}{134} & 33.5\\
+Separate $P$ &  & \ceilingbar{orangebar}{184} & 46 &  & \ceilingbar{orangebar}{164} & 41\\
 \bottomrule
 \end{tabular*}
-\caption{Scores for 24 pairs, out of 48. Blue gives actual deliveries. Gray shows the best shared draft from repeated Empty calls. Orange shows the best shared and separate choices from the four policies plus Empty at the same writer budget.}
+\caption{Suitability over 24 pairs, out of 48. Top, light blue gives the expectation under random sharing ($R$). Dark blue adds the gain from matching drafts to recipients, reaching actual delivery ($A$). Bottom, best scores in hindsight at matched writer budgets for repeated Empty (gray) and the four policies plus Empty (orange).}
 \label{fig:paired}
 \end{figure}
