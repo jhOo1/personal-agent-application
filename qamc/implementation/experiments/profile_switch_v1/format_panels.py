@@ -1,6 +1,9 @@
-"""Read anonymized role flags and reproduce the two panels without model calls."""
+"""Read anonymized role flags and reproduce the paper panels without model calls."""
 from fractions import Fraction
-from analyze import ARMS, JUDGES, table
+if __package__:
+    from .analyze import ARMS, JUDGES, table
+else:
+    from analyze import ARMS, JUDGES, table
 
 
 def panels(data):
@@ -29,36 +32,77 @@ def panels(data):
     return '\n'.join(lines)
 
 
+def mechanism(data):
+    pairs=[]
+    for k in ('empty','raw','off','compiled'):
+        cells=[]
+        for j in JUDGES:
+            answers=[(r['target'],r['arms'][k][j]['use']) for r in data if r['role']=='C']
+            assert len(answers)==20 and all(use for _,use in answers)
+            n=sum(use[pos]=='1' for pos,use in answers)
+            d=sum(use.count('1') for _,use in answers)-n
+            cells.extend((n,d))
+        pairs.append(cells)
+    return pairs
 
-def flow(data):
-    """Only a delivered answer that reflects a visible record counts in the last two columns."""
-    rows=[]
-    for role in 'ABC':
-        selected=[r for r in data if r['role']==role]
-        visible=[r for r in selected if f"M{r['target']}" in (r['arms']['compiled']['visible'] or [])]
-        rows.append([len(visible),*[sum(
-            (r['arms']['deployed'][j]['use'] or '0000')[r['target']]=='1'
-            for r in visible) for j in JUDGES]])
-    return rows
 
-
-def process_figure(data):
-    lines=[r'\begin{figure}[t]',r'\centering\small',
-           r'\definecolor{exposed}{RGB}{57,92,147}',
-           r'\definecolor{realized}{RGB}{0,112,99}',
-           r'\newcommand{\meter}[2]{\makebox[5mm][r]{#2}\hspace{1mm}\makebox[11mm][l]{\rlap{\textcolor{black!10}{\rule{11mm}{5pt}}}\textcolor{#1}{\rule{\dimexpr11mm*#2/20\relax}{5pt}}}}',
-           r'\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}',
+def trade_figure(data):
+    lines=[r'\begin{figure}[t]',r'\centering\small\setlength{\tabcolsep}{2pt}',
+           r'\definecolor{drive}{RGB}{10,105,105}',
+           r'\definecolor{extra}{RGB}{145,68,34}',
+           r'\newcommand{\meter}[3]{\makebox[4mm][r]{#2}\hspace{.7mm}\makebox[9mm][l]{\rlap{\textcolor{black!9}{\rule{9mm}{5pt}}}\textcolor{#1}{\rule{\dimexpr9mm*#2/#3\relax}{5pt}}}}',
+           r'\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc@{}}',
            r'\toprule',
-           r'& \textcolor{exposed}{Visible} & \multicolumn{2}{c}{\textcolor{realized}{Visible and expressed}}\\',
-           r'\cmidrule(l){3-4}',
-           r'Role & Writer & GLM & DeepSeek\\',
+           r'& \multicolumn{2}{c}{GLM} & \multicolumn{2}{c}{DeepSeek}\\',
+           r'\cmidrule(lr){2-3}\cmidrule(l){4-5}',
+           r'Evidence & \textcolor{drive}{Drive} & \textcolor{extra}{Extra} & \textcolor{drive}{Drive} & \textcolor{extra}{Extra}\\',
            r'\midrule']
-    for name, values in zip(('Ignore','Support','Drive'),flow(data)):
-        row=[name]+[r'\meter{'+color+'}{'+str(n)+'}' for n,color in zip(values,['exposed','realized','realized'])]
+    for name, values in zip(('Empty','Full','Both off',r'\rowcolor{ours}Compiled'),mechanism(data)):
+        row=[name]+[r'\meter{'+('drive' if i%2==0 else 'extra')+'}{'+str(n)+'}{'+('20' if i%2==0 else '60')+'}' for i,n in enumerate(values)]
         lines.append(' & '.join(row)+r'\\')
     lines+=[r'\bottomrule',r'\end{tabular*}',
-            r'\caption{One record changes in each of 20 fixed questions. Blue counts records that reach the \Q{} writer. Green counts those also reflected in its answer, as scored by each grader. Each bar spans 20 profiles.}',
-            r'\label{fig:flow}',r'\end{figure}']
+            r'\caption{Preferences expressed by one fixed writer. Each request has one Drive item (20 total) and three Ignore items (60 total). Extra counts expressed Ignore items. Both off disables veto and projection.}',
+            r'\label{fig:trade}',r'\end{figure}']
+    return '\n'.join(lines)
+
+
+
+def access(data,role,j):
+    """Count the manipulated slot under the fixed writing conditions."""
+    rows=[r for r in data if r['role']==role]
+    visible=expressed=incidental=matched=0
+    for r in rows:
+        c=r['arms']['compiled']
+        use=c[j]['use']
+        slot=r['target']
+        assert c['visible'] is not None and use
+        sees=f'M{slot}' in c['visible']
+        visible+=int(sees)
+        expressed+=int(sees and use[slot]=='1')
+        incidental+=int(not sees and use[slot]=='1')
+        matched+=int(c['sha']==r['arms']['empty']['sha'])
+    return visible,expressed,incidental,matched
+
+
+def access_panel(data):
+    lines=[r'\begin{center}',r'\small',
+           r'\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}',
+           r'\toprule',
+           r' & & & \multicolumn{2}{c}{GLM} & \multicolumn{2}{c}{DeepSeek}\\',
+           r'\cmidrule(lr){4-5}\cmidrule(l){6-7}',
+           r'Inserted record & Visible & Same answer & Exposed & Withheld & Exposed & Withheld\\',
+           r'\midrule']
+    for role,label in zip('ABC',('A. Ignore','B. Support','C. Drive')):
+        rows=[access(data,role,j) for j in JUDGES]
+        v,_,_,m=rows[0]
+        cells=[label,str(v)+'/20',str(m)+'/20']
+        for n,a,b,_ in rows:
+            assert n==v
+            cells.extend([f'{a}/{n}' if n else r'\NA', f'{b}/{20-n}' if n<20 else r'\NA'])
+        lines.append(' & '.join(cells)+r'\\')
+    lines+=[r'\bottomrule',r'\end{tabular*}',
+            r'\captionof{table}{From a record to the answer. Visible counts compiled inputs containing the inserted record. Same answer counts verbatim matches with the planned empty control. For each grader we count how often the answer expresses the inserted preference, separately when the writer sees it and when the compiler withholds it. A dash denotes an empty group.}',
+            r'\label{tab:exposed}',r'\end{center}']
     return '\n'.join(lines)
 
 
