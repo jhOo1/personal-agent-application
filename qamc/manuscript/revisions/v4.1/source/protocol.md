@@ -77,6 +77,8 @@ For a whole-answer flip, the error count equals the number of positions minus co
 
 ### Controlled profiles and crossed fields
 
+Table 12 fixes the writer across 80 profiles and two plan conditions. We count a missing judgment as zero. The Prior Drive line sends the writer the prior's decisive records without instructions. In the distinct selector intervention we change only the set of IDs in Equation 3, retaining linked instructions for the selected sources. We regenerate all changed packets (2 of 47 and 7 of 80), reuse byte-identical inputs and grade each changed answer in its original panel. The 47-profile comparison scores role accuracy. The 80-profile comparison scores suitability and exact use.
+
 We take four profiles per question from a 20-question controlled study. The access analysis removes one question sharing a preference with RPEval and uses three profiles per question. It holds the number of profiles exposed to the full history fixed within each question. The allocation distribution conditions on both observed answers for each profile. It counts uniform assignments, with multiplicity, by convolving the score counts for the 19 questions.
 
 Figure 3 uses all 13 projections triggered across 80 profiles. It compares both original fields, restricted uses only, restricted records only, and both restricted. GLM-5.3-Flash and DeepSeek-Flash grade the same drafts. The count of removed source references is measured at the writer input. The record-use scores are measured on its answers.
@@ -117,6 +119,8 @@ The component comparison covers 566 of 585 assigned draws. Of 195 letters, 77 fo
 | Selected | On | 87.55 | 0.91 | 86.64 | 4.78 | 62.91 |
 
 On the 229 matched draws from compiled letters alone, joint success in the same row order is 46.73%, 60.27%, 73.80% and 81.65%. For the same rows, the corresponding gaps are 72.02, 83.08, 87.32 and 94.35 points.
+
+For three-way matching on the first batch, 224 draws follow direct selection and 330 use delegation. The primary comparison weights rounds equally, including within each path. For the all-assignment analysis we count successes before the delivery edit over 231 direct trials, and compare them with all Des2Gen answers on the same letters and rounds. There are 169 versus 137 passes with two versus five missing. The observed lower and upper differences are (169−142)/231 and (171−137)/231. This comparison uses counts on the same assigned set and requires no guessed pairing of anonymous missing responses.
 
 ## PersistBench (Table 3)
 

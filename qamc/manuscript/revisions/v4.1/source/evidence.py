@@ -60,6 +60,26 @@ def qwen():
 def gpt():
     g = load('gpt_panel.json')
     assert len(g)==600
+    status=load('gpt_status.json')
+    assert len(status)==len(g)
+    for row,st in zip(g,status):
+        assert len(st)==5 and set(st)<=set('GIP') and row[2][0]==st[4]
+        assert [v=='G' for v in st]==[s[1] is not None for s in row[3]]
+    failed=[r for r in g if r[2]=='INVALID_FULL_RANK']
+    assert (len(failed),sum(r[1] for r in failed),sum(r[1]>1 for r in failed))==(58,329,53)
+    assert all(st[0]==st[3]=='I' for st in status if st[4]=='I')
+    panel=(ROOT/'sections/03-results.tex').read_text(encoding='utf8').split('GPT-4.1, all 600 &')[1].split('\\bottomrule')[0]
+    def cells(label):
+        line=next(l for l in panel.splitlines() if l.startswith(label))
+        return [s.replace('\\best{','').replace('}','').strip() for s in line.rstrip('\\').split('&')[1:]]
+    assert cells('Graded')==['/'.join(str(col.count(v)) for v in 'GIP') for col in zip(*status)]
+    for j,n,metric in [(0,1906,'Micro'),(1,600,'Macro')]:
+        bounds=[]
+        for m in range(5):
+            earned=sum(r[3][m][j] or 0 for r in g)
+            uncertain=sum((r[1] if j==0 else 1) for r,st in zip(g,status) if st[m]=='P')
+            bounds.append('--'.join(fmt(v*100,n) for v in sorted({earned,earned+uncertain})))
+        assert bounds==cells(metric)
     def matched(j):
         return [r for r in g if all(s[j] is not None for s in r[3])]
     assert [len(matched(j)) for j in range(8)]==[517]*7+[514]
@@ -196,6 +216,13 @@ def pairs():
     assert sum(all(pair(r,a,'alt')==(1,1) for a in ['writer','withheld']) for r in wins)==8
     assert sum(pair(r,'writer','alt')==(0,0) and pair(r,'withheld','alt')==(1,1) for r in wins)==2
     assert sum(r['changed'] for r in cases)==28
+    def drive(r):
+        return ('C' in r['roles'])+int(any(r['roles'][i]=='C' for i in r['visible']))
+    assert Counter(map(drive,cases))=={2:23,1:7,0:17}
+    assert all(drive(r)==2 for r in wins)
+    for group,expected in enumerate([[[16,14],[16,14]],[[2,1],[2,1]],[[21,19],[5,4]]]):
+        assert [list(map(sum,zip(*(pair(r,a,'orig') for r in cases if drive(r)==group))))
+                for a in ['writer','withheld']]==expected
     for j,expected in enumerate([(34.0,21.3,48.9),(31.9,19.1,44.7)]):
         diff=[pair(r,'writer','orig')[j]-pair(r,'withheld','orig')[j] for r in cases]
         rng=Random(4701)

@@ -40,8 +40,53 @@ def check_mechanisms():
          for x in a['suitable']]==[(54,49.67,.58),(49,43.67,.12)]
  assert [(x['observed'],round(x['mean'],2)) for x in a['exact']]==[(24,24.67),(28,26.00)]
 
+def check_studies():
+ from coverage_bounds import sensitivity
+ from panels import report
+ from paired import report as compare
+ bounds=sensitivity(root)
+ for name,lo,hi in [('compiled_draft_vs_Des2Gen',11.69,14.72), ('delegated_vs_Des2Gen',3.67,9.60)]:
+  assert [round(x,2) for x in bounds[name]['arbitrary_missing_pp']]==[lo,hi]
+ groups=report(root)
+ app=(root/'sections/08-components.tex').read_text(encoding='utf8')
+ rows=[l.removeprefix(r'\rowcolor{ours}') for l in app.splitlines()
+       if re.match(r'^(?:\\rowcolor\{ours\})?(?:Empty|Full|Gate|Prior Drive|Compiled) &',l)]
+ assert len(rows)==10
+ t[12]=[]
+ for block,key in enumerate(('planned','no_plan')):
+  truth=groups[key]
+  for line,values in zip(rows[block*5:block*5+5],truth):
+   name,*columns=line.split('&')
+   scores=list(map(int,re.findall(r'\d+',line)))
+   assert [name.strip(),*scores]==values
+   assert [r'\best' in c for c in columns]==[v==max(row[k] for row in truth) for k,v in enumerate(scores,1)]
+   t[12].append(list(map(str,scores)))
+ assert groups['screened57']==[['Empty',46,30,40,31],['Full',56,12,52,14],['Gate',54,24,49,28],
+                               ['Prior Drive',54,36,49,41],['Compiled',55,29,50,33]]
+ for judge,n,net in [('GLM',13,17),('DeepSeek',12,19)]:
+  assert groups['paired57']['Full'][judge]['exact']['questions']==dict(wins=n,ties=19-n,losses=0,net=net)
+ paired=compare(root)
+ for judge,a,m in [('qwen3.8-flash-next',247,27),('glm-5.3-flash',250,29)]:
+  pair=paired['mixed47'][judge]
+  assert pair['micro']['compiled']==a and pair['micro']['prior_only']==a+2
+  assert pair['macro']['compiled']==pair['macro']['prior_only']==m
+ for judge,counts in [('glm-5.3-flash',[77,77,32,35]),('deepseek-flash',[71,68,40,42])]:
+  pair=paired['constructed80'][judge]
+  assert [pair[k][v] for k in ('suitable','exact') for v in ('compiled','prior_only')]==counts
+ import json
+ gains=[]
+ for item in json.loads((root/'results.json').read_bytes()):
+  if item['panel']!='constructed80' or item['same']:
+   continue
+  old,new=(item[k]['deepseek-flash'] for k in ('base','prior'))
+  target=''.join('0' if c=='A' else '1' for c in item['labels'])
+  if old['use']!=target and new['use']==target:
+   gains.append((old['suitable'],new['suitable']))
+ assert len(gains)==3 and gains.count(('1','0'))==2
+
 def verify():
  check_mechanisms()
+ check_studies()
  data=list(csv.DictReader((root/'table_values.csv').open(encoding='utf-8-sig')))
  for r in data:
   i,j,k=[int(r[f]) for f in ('table','row','metric_index')]
@@ -103,5 +148,5 @@ def verify():
    _,name,*fields=[x.strip() for x in line.strip('|').split('|')]
    glms[name]=[str(D(v).quantize(D('0.1'),rounding=ROUND_HALF_UP)) for v in fields[:2]]+fields[2:]
  assert [glms[n] for n in ('RP-Reasoner','Des2Gen','MemAdapter','MemGate','QAMC')]==t[9][-5:]
- print(f'{len(data)} numeric entries in 11 tables verified. Repeated values agree across Tables 1/4/7/8/9, 5/10 and 6/11. Column leaders and Table 1 differences verified.')
+ print(f'{len(data)} numeric entries in 12 tables verified. Repeated values agree across Tables 1/4/7/8/9, 5/10 and 6/11. Leaders, GPT coverage, route bounds and selector comparisons verified.')
 if __name__=='__main__':verify()

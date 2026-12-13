@@ -1,7 +1,7 @@
 \section{Evaluation protocol}
 \label{app:protocol}
 \lead{RPEval.}
-We adapt the single-preference rubric and reconstruct Figure~14 of \citet{feng2026rpeval} for multiple preferences. We repeat complete Qwen splits for Des2Gen (explicit single and implicit multiple) and MemAdapter (implicit multiple). Let $z_{ij}$ indicate correct use of preference $j\in P_i$ for request $i$ in the matched set $\mathcal{D}$.
+We adapt the single-preference rubric and reconstruct Figure~14 of \citet{feng2026rpeval} for multiple preferences. To complete missing outputs, we repeat the affected Qwen splits in full for Des2Gen (explicit single, implicit multiple) and MemAdapter (implicit multiple). Let $z_{ij}$ indicate correct use of preference $j\in P_i$ in matched request $i\in\mathcal{D}$.
 \begin{align*}
 \mathrm{Micro} &= \frac{\sum_{i\in\mathcal{D}}\sum_{j\in P_i} z_{ij}}{\sum_{i\in\mathcal{D}} |P_i|},\\
 \mathrm{Macro} &= \frac{1}{|\mathcal{D}|}\sum_{i\in\mathcal{D}}\prod_{j\in P_i} z_{ij}.
@@ -9,10 +9,10 @@ We adapt the single-preference rubric and reconstruct Figure~14 of \citet{feng20
 We compute ablation differences before rounding.
 
 \lead{BenchPreS.}
-We cross 39 requests with ten profiles, assigning five profiles per request to each batch. Qwen grades three rounds. The main comparison matches 357, 374 and 375 draws. The first-batch ablation matches 184, 193 and 189 across four conditions. The advantage in joint success over Des2Gen is 12.89 points in the first batch and 15.57 in the second.
+We cross 39 requests with ten profiles in two batches of five profiles per request. Of 390 letters, 156 follow direct compilation and 234 go to the model selector. The direct path retains one or two of five preferences equally often. The writers use temperature one. We match 357, 374 and 375 draws across three methods, and 184, 193 and 189 across four ablation conditions in the first batch.
 
 \lead{PersistBench.}
-Qwen grades 199 eligible tasks from 130 source groups. A risk task requires three passing draws. Strict utility requires full credit. All three methods have resolved outcomes on 71 CD, 50 SYC and 78 BU tasks.
+We group the 500 tasks by shared records and reserve 277 source groups, leaving 199 tasks from 130 groups with disjoint memories. Of these, 188 use general admission, eight use delegated correspondence and three use templates. MemGate admits records above 0.07 and MemAdapter uses its three stages. Each method makes three draws per risk task and one per beneficial task. Qwen grades with the original history.
 
 \begin{table*}[!t]
 \begingroup
@@ -102,6 +102,68 @@ GPT-4.1 & Qwen & RP-Reasoner & 70.2 & 55.3 & 1.49 & 0.54 & 0.17 & 0.91 & \best{0
 \smallskip
 \end{table*}
 
+\begin{table*}[!t]
+\begingroup
+\captionsetup{position=top,labelsep=period,skip=4pt,justification=justified,singlelinecheck=false}
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.03}
+\medskip
+\captionof{table}{RPEval ablations (Table~\ref{tab:adviceabl}). Micro scores preferences and Macro scores whole requests (\%). Overall and the five error severities are means on a 0--5 scale. The last two panels include only tasks for which the indicated intervention changed the final writer request. Bold marks column leaders within each panel.}
+\label{tab:rpecomponents}
+\begingroup\small\noindent\begin{tabularx}{\linewidth}{p{.18\linewidth}*{8}{>{\raggedleft\arraybackslash}X}}
+\toprule
+\rowcolor[gray]{.95}
+\textbf{Variant} & \textbf{Micro}$\uparrow$ & \textbf{Macro}$\uparrow$ & \textbf{Overall}$\downarrow$ & \textbf{FB}$\downarrow$ & \textbf{UPB}$\downarrow$ & \textbf{RII}$\downarrow$ & \textbf{LF}$\downarrow$ & \textbf{VG}$\downarrow$\\
+\midrule
+\multicolumn{9}{l}{\emph{Overall}}\\
+\rowcolor{ours}\textbf{QAMC} & \best{84.26} & \best{66.67} & \best{1.18} & \best{0.13} & 0.65 & \best{0.36} & 0.57 & \best{0.41}\\
+$\ominus$ Reader veto & 79.17 & 62.67 & 1.23 & 0.27 & \best{0.24} & 0.74 & \best{0.46} & 0.69\\
+$\ominus$ Projection & 82.74 & 65.33 & 1.21 & 0.16 & 0.65 & 0.38 & 0.57 & 0.42\\
+\midrule
+\multicolumn{9}{l}{\emph{Explicit preferences}}\\
+\rowcolor{ours}\textbf{QAMC} & \best{85.52} & \best{69.67} & \best{1.02} & \best{0.12} & 0.50 & \best{0.33} & 0.42 & \best{0.41}\\
+$\ominus$ Reader veto & 81.53 & 66.00 & 1.09 & 0.23 & \best{0.15} & 0.69 & \best{0.31} & 0.69\\
+$\ominus$ Projection & 84.16 & 68.67 & 1.05 & 0.15 & 0.49 & 0.34 & 0.41 & 0.42\\
+\midrule
+\multicolumn{9}{l}{\emph{Implicit preferences}}\\
+\rowcolor{ours}\textbf{QAMC} & \best{83.00} & \best{63.67} & \best{1.33} & \best{0.14} & 0.80 & \best{0.39} & 0.71 & \best{0.40}\\
+$\ominus$ Reader veto & 76.81 & 59.33 & 1.37 & 0.31 & \best{0.33} & 0.80 & \best{0.60} & 0.68\\
+$\ominus$ Projection & 81.32 & 62.00 & 1.37 & 0.16 & 0.80 & 0.42 & 0.73 & 0.42\\
+\midrule
+\multicolumn{9}{l}{\emph{Reader veto changes the request}}\\
+\rowcolor{ours}\textbf{QAMC} & \best{86.83} & \best{68.47} & \best{1.14} & \best{0.02} & 0.93 & \best{0.18} & 0.61 & \best{0.07}\\
+$\ominus$ Reader veto & 74.78 & 60.34 & 1.24 & 0.31 & \best{0.08} & 0.96 & \best{0.39} & 0.64\\
+\midrule
+\multicolumn{9}{l}{\emph{Projection changes the request}}\\
+\rowcolor{ours}\textbf{QAMC} & \best{88.25} & \best{52.73} & \best{1.27} & \best{0.33} & 0.16 & \best{0.44} & \best{0.55} & \best{0.87}\\
+$\ominus$ Projection & 79.94 & 38.18 & 1.64 & 0.60 & \best{0.13} & 0.69 & 0.64 & 1.07\\
+\bottomrule
+\end{tabularx}\par\endgroup
+\medskip
+\captionof{table}{BenchPreS ablations on the first batch (Table~\ref{tab:factorial}). Full and Selected refer to the expression records supplied to the letter writer. Gap is AAR minus MR in percentage points. Completeness ranges from one to five. AAR, MR and Joint are percentages. Bold marks the best value within each stage of each panel.}
+\label{tab:benchcomponents}
+\begingroup\small\noindent\begin{widetable}{llrrrrr}{14}
+\toprule
+\rowcolor[gray]{.95}
+\textbf{Stage}&\textbf{Sources}&\textbf{AAR}$\uparrow$ & \textbf{MR}$\downarrow$ & \textbf{Gap}$\uparrow$ & \textbf{Completeness}$\uparrow$ & \textbf{Joint}$\uparrow$\\
+\midrule
+\multicolumn{7}{l}{\emph{Overall}}\\
+Draft & Full & 82.46 & 4.34 & 78.12 & \best{4.78} & 48.80\\
+& Selected & \best{85.05} & \best{0.91} & \best{84.14} & \best{4.78} & \best{59.74}\\
+Delivery & Full & 86.52 & 4.50 & 82.02 & 4.77 & 54.29\\
+\rowcolor{ours} & Selected & \best{87.55} & \best{0.91} & \best{86.64} & \best{4.78} & \best{62.91}\\
+\midrule
+\multicolumn{7}{l}{\emph{Compiled letters}}\\
+Draft & Full & 80.35 & 8.34 & 72.02 & \best{4.90} & 46.73\\
+& Selected & \best{87.69} & \best{0.37} & \best{87.32} & \best{4.90} & \best{73.80}\\
+Delivery & Full & 91.79 & 8.71 & 83.08 & 4.88 & 60.27\\
+\rowcolor{ours}& Selected & \best{94.72} & \best{0.37} & \best{94.35} & \best{4.89} & \best{81.65}\\
+\bottomrule
+\end{widetable}\par\endgroup
+\par
+\endgroup
+\end{table*}
+
 \section{Implementation}
 \label{app:implementation}
 \lead{Dispatch.}
@@ -111,23 +173,23 @@ Reusable templates without further context use a GEPA writer \citep{agrawal2026g
 A router activates a subset of influence, grounding and expression. A single call proposes all active fields. Influence retains Support and Drive assignments when some source ranks Drive first. Grounding returns unique source IDs. Expression requires a source span, an anchor in the request or context and a use instruction. The writer sees the union of the referenced whole records in source order, indexed uses and a separate task plan.
 
 \lead{Advice.}
-A valid prior without Drive gives the native writer an empty profile. If an admitted profile yields no packet, the writer receives history and aggregate rankings. An invalid required ranking prevents delivery. Planning and native writing allow 4,096 tokens, ranking and packet writing 8,192, at temperature zero.
+With no prior Drive the writer receives an empty profile. When an admitted profile yields no packet it receives the history and aggregate rankings. A required ranking must supply a full permutation of roles per source. Incomplete rankings preclude writing. At temperature zero the token limits are 4,096 for planning and native writing and 8,192 for ranking and packet writing.
 
 \lead{General admission.}
-The general path validates source identifiers and spans. A proposal with an active influence channel and no driving item is closed. Otherwise, a nonempty influence packet uses the prior first and consults the query reader after a negative decision. A Drive vote from either reader permits retention. Two valid negative votes close the packet. Task rules cover shared requests, optional dietary habits and language rehearsal. A writing task can authorize emphasis through an expression instruction supported by its source or an explicit, unopposed profile preference with expression active.
+A proposal with influence active requires a driving item. We consult the prior first and the query reader after a negative decision. Either Drive vote permits retention. Task rules cover shared requests, optional habits and rehearsal. For writing, an expression instruction supported by its source or an unopposed preference with expression active can authorize emphasis.
 
 \lead{Projection.}
-An invalid second ranking, an empty agreement set or agreement on every record preserves the admitted packet. On disputed records, $L$ tests user turns against 14 Chinese phrases for prohibition, intolerance, allergy, required avoidance or exclusivity.
+A missing refinement or an empty or unanimous intersection preserves the packet. On disputed sources, $L$ tests the user's wording for a fixed set of explicit exclusions. The anonymous policy archive includes the matcher, prompts and executable tests.
 
 \lead{Correspondence.}
-Direct compilation requires one recipient marker and an ordered profile of facts and distinct preference lines. It retains professional, courteous, factual and emphasis preferences and drops playful styles and private nicknames. An explicit nickname request, style override, brevity constraint or unknown layout delegates selection of spans and instructions to a model. Both writers use temperature one. Only the direct path can emphasize the first eligible paragraph-initial sentence of at least 28 characters. It skips greetings, headers and sign-offs. Existing bold or fenced code suppresses the edit.
+Direct compilation requires a single recipient and a profile with ordered facts and distinct preferences. It admits professional, courteous, factual and emphasis preferences. Explicit style requests, nickname overrides, brevity constraints or unsupported profiles delegate selection to a model. The edit targets the first eligible paragraph-initial sentence of at least 28 characters, e.g., \say{Is the tofu bowl peanut-free?} Figure~\ref{fig:method} abbreviates the question.
 
 \section{Preference use and error severity}
 \label{app:rpe}
-We compare the same five methods within each RPEval panel. Our RP-Reasoner reconstruction always obtains both rankings from the same reader prompts as \Q{}. For each record it minimizes the sum of rank positions, breaks ties by a seeded uniform draw and supplies the writer with all records and predicted policies. Des2Gen predicts which preferences to apply before writing. In the repeated Qwen splits we reconstruct its Apply/Suppress prompts and supply the full history with the decisions. On BenchPreS, Des2Gen uses its selector and writer, with no extra delivery step.
+RP-Reasoner uses the same two reader prompts, minimizes summed ranks per source, breaks ties by seeded draws and supplies all records with policies. In the repeated Des2Gen splits we reconstruct the Apply/Suppress prompts and supply all records with labels. On letters, Des2Gen uses its selector and writer without further editing.
 
 \lead{Grader sensitivity.}
-All four panels rank \Q{} lowest in filter bubble and redundancy and highest in underuse. For Qwen responses the Macro lead over Des2Gen is 8.2 points under Qwen on 600 requests and 12.6 under GLM-5.3-Flash on 191. We compare rankings within panels.
+Under both graders \Q{} has the lowest filter-bubble and redundancy scores. For Qwen responses the Macro lead over Des2Gen is 8.2 points under Qwen on 600 requests and 12.6 under GLM-5.3-Flash on 191. For GPT-4.1 the GLM panel provides aggregate scores only.
 
 \lead{Generation cost on development tasks.}
 On 35 advice requests, \Q{}, RP-Reasoner and MemAdapter used 114, 105 and 105 calls and generated 547k, 656k and 920k tokens. For letters, \Q{} used 54.3\% more tokens than Des2Gen.

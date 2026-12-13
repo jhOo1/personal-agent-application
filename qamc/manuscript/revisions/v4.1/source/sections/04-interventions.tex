@@ -1,4 +1,5 @@
 \subsection{Explicit and implicit preferences}
+The largest whole-request gains come from explicit preferences (Table~\ref{tab:expression}). Here \Q{} also has the lowest severity with both writers. It retains both leads on implicit requests with Qwen. With GPT-4.1, \Q{} matches the most individual roles, Des2Gen solves the most requests and RP-Reasoner has the lowest severity.
 \par\smallskip
 \noindent\begin{minipage}{\linewidth}
 \centering\small\setlength{\tabcolsep}{3pt}
@@ -26,7 +27,6 @@ MemGate & 48.4 & 1.76 & 52.9 & 1.78\\
 \captionof{table}{RPEval whole-request accuracy (Macro, \%) and overall severity (Sev., 0--5) within each preference type. Qwen grades both writers as in Table~\ref{tab:main}.}
 \label{tab:expression}
 \end{minipage}\par\smallskip
-\noindent When users state their preferences explicitly, \Q{} achieves the highest Macro-ACC and lowest severity with both writers (Table~\ref{tab:expression}). For implicit preferences, it retains both leads with Qwen. With GPT-4.1, \Q{} matches the most individual roles, Des2Gen solves the most requests and RP-Reasoner has the lowest severity.
 
 \subsection{Controlling the scope of memory}
 \label{sec:mechanisms}
@@ -53,7 +53,7 @@ We bypass valid reader denials while keeping scope rules and fallbacks fixed. En
 \lead{Narrowing an admitted history.}
 Both conditions admit the same packets and differ in which records and instructions reach the writer. Restoring the joint projection in Equation~\ref{eq:projection} improves Micro-ACC by 1.52 points and Macro-ACC by 1.33 points overall. It adds three correct answers on explicit requests and five on implicit requests. On implicit requests, overall severity also falls from 1.37 to 1.33.
 
-Projection changes 9.17\% of writer requests. In each, only the \texttt{history} and \texttt{uses} fields in the user message differ. Model settings are fixed. Within this subset, whole-request accuracy rises from 38.18\% to 52.73\% (Appendix~\ref{app:ablations}). The gain measures the joint effect of changing records and their linked instructions.
+Of 600 inputs, 55 change under projection. Only the records and their uses vary. On these requests, exact matches rise from 21 to 29 (Appendix~\ref{app:ablations}). Section~\ref{sec:channels} varies the two fields separately.
 
 \par\smallskip
 \noindent\begin{minipage}{\linewidth}
@@ -79,5 +79,5 @@ We vary the expression records on the compiled path while holding the writer, fa
 
 Selecting records improves joint success by 10.94 points at the draft stage and 8.62 points at delivery (Table~\ref{tab:factorial}). Draft completeness stays at 4.78 as misuse falls from 4.34\% to 0.91\%. With the selected records fixed, the delivery step adds 3.17 points in joint success, with misuse unchanged.
 
-\lead{Fewer records, higher application rates.}
-AAR rises from 82.46\% to 85.05\% in the draft and from 86.52\% to 87.55\% at delivery. In Figure~\ref{fig:method}, the writer retains the preference for emphasizing the request and omits a nickname used among friends.
+\lead{The draft advantage.}
+Before any edit, \Q{} passes 169 of 231 trials on the 77 directly compiled letters. Des2Gen passes 137. Even crediting all five unscored Des2Gen trials leaves a margin of 27 successes (Appendix~\ref{app:ablations}).

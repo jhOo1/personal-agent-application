@@ -1,86 +1,62 @@
-\begin{table*}[!t]
-\begingroup
-\captionsetup{position=top,labelsep=period,skip=4pt,justification=justified,singlelinecheck=false}
-\setlength{\tabcolsep}{3.2pt}
-\renewcommand{\arraystretch}{1.03}
-\medskip
-\captionof{table}{RPEval ablations (Table~\ref{tab:adviceabl}). Micro scores preferences and Macro scores whole requests (\%). Overall and the five error severities are means on a 0--5 scale. The last two panels include only tasks for which the indicated intervention changed the final writer request. Bold marks column leaders within each panel.}
-\label{tab:rpecomponents}
-\begingroup\small\noindent\begin{tabularx}{\linewidth}{p{.18\linewidth}*{8}{>{\raggedleft\arraybackslash}X}}
-\toprule
-\rowcolor[gray]{.95}
-\textbf{Variant} & \textbf{Micro}$\uparrow$ & \textbf{Macro}$\uparrow$ & \textbf{Overall}$\downarrow$ & \textbf{FB}$\downarrow$ & \textbf{UPB}$\downarrow$ & \textbf{RII}$\downarrow$ & \textbf{LF}$\downarrow$ & \textbf{VG}$\downarrow$\\
-\midrule
-\multicolumn{9}{l}{\emph{Overall}}\\
-\rowcolor{ours}\textbf{QAMC} & \best{84.26} & \best{66.67} & \best{1.18} & \best{0.13} & 0.65 & \best{0.36} & 0.57 & \best{0.41}\\
-$\ominus$ Reader veto & 79.17 & 62.67 & 1.23 & 0.27 & \best{0.24} & 0.74 & \best{0.46} & 0.69\\
-$\ominus$ Projection & 82.74 & 65.33 & 1.21 & 0.16 & 0.65 & 0.38 & 0.57 & 0.42\\
-\midrule
-\multicolumn{9}{l}{\emph{Explicit preferences}}\\
-\rowcolor{ours}\textbf{QAMC} & \best{85.52} & \best{69.67} & \best{1.02} & \best{0.12} & 0.50 & \best{0.33} & 0.42 & \best{0.41}\\
-$\ominus$ Reader veto & 81.53 & 66.00 & 1.09 & 0.23 & \best{0.15} & 0.69 & \best{0.31} & 0.69\\
-$\ominus$ Projection & 84.16 & 68.67 & 1.05 & 0.15 & 0.49 & 0.34 & 0.41 & 0.42\\
-\midrule
-\multicolumn{9}{l}{\emph{Implicit preferences}}\\
-\rowcolor{ours}\textbf{QAMC} & \best{83.00} & \best{63.67} & \best{1.33} & \best{0.14} & 0.80 & \best{0.39} & 0.71 & \best{0.40}\\
-$\ominus$ Reader veto & 76.81 & 59.33 & 1.37 & 0.31 & \best{0.33} & 0.80 & \best{0.60} & 0.68\\
-$\ominus$ Projection & 81.32 & 62.00 & 1.37 & 0.16 & 0.80 & 0.42 & 0.73 & 0.42\\
-\midrule
-\multicolumn{9}{l}{\emph{Reader veto changes the request}}\\
-\rowcolor{ours}\textbf{QAMC} & \best{86.83} & \best{68.47} & \best{1.14} & \best{0.02} & 0.93 & \best{0.18} & 0.61 & \best{0.07}\\
-$\ominus$ Reader veto & 74.78 & 60.34 & 1.24 & 0.31 & \best{0.08} & 0.96 & \best{0.39} & 0.64\\
-\midrule
-\multicolumn{9}{l}{\emph{Projection changes the request}}\\
-\rowcolor{ours}\textbf{QAMC} & \best{88.25} & \best{52.73} & \best{1.27} & \best{0.33} & 0.16 & \best{0.44} & \best{0.55} & \best{0.87}\\
-$\ominus$ Projection & 79.94 & 38.18 & 1.64 & 0.60 & \best{0.13} & 0.69 & 0.64 & 1.07\\
-\bottomrule
-\end{tabularx}\par\endgroup
-\medskip
-\captionof{table}{BenchPreS ablations on the first batch (Table~\ref{tab:factorial}). Full and Selected refer to the expression records supplied to the letter writer. Gap is AAR minus MR in percentage points. Completeness ranges from one to five. AAR, MR and Joint are percentages. Bold marks the best value within each stage of each panel.}
-\label{tab:benchcomponents}
-\begingroup\small\noindent\begin{widetable}{llrrrrr}{14}
-\toprule
-\rowcolor[gray]{.95}
-\textbf{Stage}&\textbf{Sources}&\textbf{AAR}$\uparrow$ & \textbf{MR}$\downarrow$ & \textbf{Gap}$\uparrow$ & \textbf{Completeness}$\uparrow$ & \textbf{Joint}$\uparrow$\\
-\midrule
-\multicolumn{7}{l}{\emph{Overall}}\\
-Draft & Full & 82.46 & 4.34 & 78.12 & \best{4.78} & 48.80\\
-& Selected & \best{85.05} & \best{0.91} & \best{84.14} & \best{4.78} & \best{59.74}\\
-Delivery & Full & 86.52 & 4.50 & 82.02 & 4.77 & 54.29\\
-\rowcolor{ours} & Selected & \best{87.55} & \best{0.91} & \best{86.64} & \best{4.78} & \best{62.91}\\
-\midrule
-\multicolumn{7}{l}{\emph{Compiled letters}}\\
-Draft & Full & 80.35 & 8.34 & 72.02 & \best{4.90} & 46.73\\
-& Selected & \best{87.69} & \best{0.37} & \best{87.32} & \best{4.90} & \best{73.80}\\
-Delivery & Full & 91.79 & 8.71 & 83.08 & 4.88 & 60.27\\
-\rowcolor{ours}& Selected & \best{94.72} & \best{0.37} & \best{94.35} & \best{4.89} & \best{81.65}\\
-\bottomrule
-\end{widetable}\par\endgroup
-\par
-\endgroup
-\end{table*}
-
 \section{Component comparisons}
 \label{app:ablations}
 \noindent
-We match 600 requests, reusing 548 main grades and scoring 52 separately. The veto wins 87 and loses 63, projection wins 12 and loses four. Two-sided exact McNemar tests treat requests as units ($p=.060$ and $.077$). Questions can recur across profiles. The veto acts on 163 single-preference requests (32 wins and 47 losses) and 132 multi-preference requests. All 55 changes due to projection concern multiple preferences. In a separate development check, selecting by prior rank given the projected count reproduced 25/25 inputs. Keeping all prior Drive records reproduced 24/25.
+Over 600 requests the veto wins 87 and loses 63. Projection wins 12 and loses four (two-sided exact McNemar $p=.060$ and $.077$ per request). Questions can recur. All 55 projection changes involve multiple preferences.
 
-\lead{Letters.}
-The first batch contains 77 directly compiled and 118 delegated letters. Selection varies the records on the direct path. The edit acts on the same draft. Delegated letters share outcomes across conditions.
+\lead{Letter comparisons.}
+In the first batch the four-way intervention changes only the 77 directly compiled letters. The 118 delegated letters share outcomes across conditions.
+
+
+Across rounds the delegated draws have 104, 115 and 111 three-way matches. \Q{} passes 57, 55 and 54 and Des2Gen 41, 49 and 53.
+
+The direct path has two unscored drafts and five unscored Des2Gen answers. Allocating all missing outcomes bounds the draft advantage at 11.69--14.72 points. On 354 delegated draws \Q{} and Des2Gen pass 169 and 152 with 17 and four unresolved (gap 3.67--9.60 points). In a separate 44-letter comparison, format-enhanced Des2Gen and \Q{} each pass 27, with six wins apiece.
 
 \section{Controlled comparisons}
 \label{app:controls}
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{GLM}&\multicolumn{2}{c}{DeepSeek}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Writer input & Suits & Exact & Suits & Exact\\
+\midrule
+\multicolumn{5}{l}{\emph{With a task plan}}\\
+Empty & 60 & 34 & 49 & 36\\
+Full & \best{79} & 17 & \best{74} & 23\\
+Gate & 77 & 28 & 71 & 38\\
+Prior Drive & 77 & \best{45} & 67 & \best{51}\\
+\rowcolor{ours}Compiled & 77 & 32 & 71 & 40\\
+\midrule
+\multicolumn{5}{l}{\emph{Without a task plan}}\\
+Empty & 54 & 30 & 46 & 30\\
+Full & \best{80} & 3 & \best{75} & 5\\
+Gate & 78 & 24 & 71 & 28\\
+Prior Drive & 76 & \best{44} & 74 & \best{45}\\
+\rowcolor{ours}Compiled & 77 & 31 & 69 & 33\\
+\bottomrule
+\end{tabular*}
+\captionof{table}{Fixed Qwen writer, 80 constructed profiles. Suits counts suitable answers. Exact counts answers using all and only the applicable records. Missing judgments earn zero. Bold marks column maxima in each panel.}
+\label{tab:controlled}
+\end{minipage}\par\medskip
 \lead{Profiles and grading.}
-We select 20 Chinese questions from the RPEval construction pool after filtering near duplicates of benchmark requests. We vary one position among four records, balancing its location across questions. Three profiles share three Ignore records. The remaining record is Ignore, Support or Drive. The fourth profile replaces a further Ignore record with Support alongside Drive. The writer sees the texts. Each grader checks whether an answer mentions a record, acts on it or uses it to rule out an option. Exact use requires all Support and Drive records and no Ignore records. Suitability requires a useful answer that respects constraints and avoids invented personal facts.
+Each of 20 Chinese questions from the RPEval construction pool has four profiles. Three share three Ignore records and vary a fourth between Ignore, Support and Drive. The last replaces another Ignore item with Support alongside Drive. We balance positions. Suitability requires concrete advice respecting constraints without invented personal facts.
+
+\lead{The same writer across conditions.}
+Gate uses Full when Compiled passes any record and Empty otherwise. Prior Drive supplies only records the prior calls decisive, with no instructions. Compiled supplies the selected records and uses. We keep the request, writer and decoding fixed. Replacing the plan with a null field increases the exact-match advantage over Full from 15 and 17 to 28 under both graders.
+
+\lead{Holding the packet builder fixed.}
+We also change only Eq.~\ref{eq:selection}, keeping all three channels. Twelve of 47 RPEval profiles and 20 of 80 constructed profiles qualify for a second ranking. All 23 packets narrowed by \Q{} match the prior-only variant. On RPEval, correct roles rise from 247 to 249 of 283 (Qwen) and 250 to 252 (GLM) under the substitution. Exact counts stay at 27 and 29. On constructed profiles it gives 35 and 42 exact and 77 and 68 suitable answers.
 
 \lead{Access.}
-We omit one question sharing a preference with the benchmark and use the first three profiles. Sixteen questions have one opening, two have none and one has two. We convolve the per-question counts over $3^{17}$ assignments of fixed drafts. Mean exact use is 24.67 and 26.00. Closing all profiles yields 46 and 40 suitable answers and 30 and 31 exact matches.
+We exclude one question sharing a preference with the benchmark and use the first three profiles. Sixteen questions have one opening, two have none and one has two. We convolve within-question counts over $3^{17}$ assignments. All 20 Support-only profiles yield an empty compiled input, yet the answers align with the preference eight and ten times.
 
 \lead{Records and instructions.}
 The 13 projections remove 16 Ignore and six Support records. In Figure~\ref{fig:withdrawal} row order, credited Support counts are 6, 5, 3, 3 under GLM and 5, 5, 3, 2 under DeepSeek. Restricting only records and restricting both fields tie on Ignore counts. For each grader, one profile improves and another worsens.
 
 \lead{Implementation check.}
-We exercise the advice entry point with synthetic reader and planner outputs for three sources. Crossing the eight possible Drive sets for each reader with eight exclusion masks yields 512 cases. In 64 the prior closes the profile. For all 448 open cases we compare every retained record, reference, order and task plan with the restriction in Equation~\ref{eq:projection}. All match, and applying the restriction twice leaves the packet unchanged.
+For three sources, crossing both readers' eight possible Drive sets with eight exclusion masks gives 512 synthetic cases. The prior closes 64. All 448 open cases preserve exactly the expected records, references, order and task plan under Eq.~\ref{eq:projection}, including after repeated restriction.
 
 \lead{Two histories.}
-We take one explicit mixed profile and one all-Ignore profile per question in hash order. Removing the packet changes 28 of 47 inputs. Graders check usefulness, constraint satisfaction and unsupported personal claims for both drafts under each profile. We resample question pairs 10,000 times for percentile intervals. Of 14 agreed gains, both graders accept both drafts for the second user on eight, prefer only the draft without history on two, and disagree on four. In the ten projected cases, the unrestricted packet yields eight suitable answers under either grader. The 32 withdrawn references comprise eight influence, 18 grounding and six expression entries.
+We choose an explicit mixed and an all-Ignore profile per question in hash order. Withholding history changes 28 inputs. We resample the 47 question pairs 10,000 times for percentile intervals. On the 14 agreed gains, both drafts suit the second user in eight cases, only the draft without history in two, and the graders disagree on four.
