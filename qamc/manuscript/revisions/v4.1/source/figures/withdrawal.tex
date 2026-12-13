@@ -1,0 +1,20 @@
+\begin{figure}[t]
+\centering\small\renewcommand{\arraystretch}{1.2}
+\definecolor{inkg}{RGB}{43,102,146}
+\definecolor{inkd}{RGB}{174,83,32}
+\newcommand{\usesbar}[2]{\makebox[36pt][l]{\textcolor{#1}{\rule{\dimexpr 36pt*#2/16\relax}{5pt}}}\,\makebox[10pt][r]{#2}}
+\newcommand{\usesrow}[5]{#1 & #2 & #3 & \usesbar{inkg}{#4} & \usesbar{inkd}{#5}\\}
+\setlength{\tabcolsep}{1pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Records & Uses & Broken & \textcolor{inkg}{GLM} & \textcolor{inkd}{DeepSeek}\\
+\midrule
+\usesrow{All}{All}{0}{10}{11}
+\usesrow{All}{Kept}{0}{8}{8}
+\usesrow{Kept}{All}{28}{1}{1}
+\usesrow{\textbf{Kept}}{\textbf{Kept}}{0}{1}{1}
+\bottomrule
+\end{tabular*}
+\caption{What survives a withdrawal? \emph{Kept} restricts records or instructions to selected sources. \emph{Broken} counts instructions missing their source. Bars count how many of 16 distractions affect the answer.}
+\label{fig:withdrawal}
+\end{figure}

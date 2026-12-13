@@ -1,37 +1,50 @@
-\newpage
-\section{Discussion}
+\section{What changes when a memory is used?}
 \label{sec:discussion}
-\subsection{Frequency and effect of interventions}
-The reader veto yields a larger average gain than projection (Table~\ref{tab:adviceabl}). We separate the frequency of changes to the writer input from the accuracy gain on affected requests.
+\subsection{Which errors does each operation correct?}
+Bypassing the veto leaves the prior ranks intact. A newly admitted specialist packet still lacks the prior Drive vote required for projection. The general path never projects. With upstream decisions fixed, disabling both controls therefore selects an observed writer input on every request. We reuse that input's draft and score.
 
-For an operation $a$, let $Z_a$ indicate that enabling it changes the final writer request. Let $d_a$ be the change in whole-request correctness, with values in $\{-1,0,1\}$. Our paired evaluation reuses an identical draft and score whenever the input is unchanged. Hence $d_a=0$ when $Z_a=0$. Averaging over requests gives
+For operation $a$, let $Z_a$ indicate a change to the writer input and let $d_a$ be the change in whole-answer correctness. Since $d_a=0$ on unchanged inputs, the average gain is
 \begin{equation}
-\overline{d}_a
-=\Pr(Z_a=1)\,\mathbb{E}[d_a\mid Z_a=1].
+\overline{d}_a=\Pr(Z_a=1)\,\mathbb{E}[d_a\mid Z_a=1].
 \label{eq:reach}
 \end{equation}
+The veto changes 295 inputs and improves accuracy there by 8.14 points. Projection changes 55 others and gains 14.55 points on them. Together they raise accuracy from 368 to 400 of 600 requests (99 wins, 67 losses, nominal request-level exact McNemar $p=.016$).
 
-\noindent The veto changes 49.17\% of writer inputs. Among those requests, it raises whole-request accuracy by 8.14 points, yielding a 4.00-point gain overall. Projection changes only 9.17\% of inputs. Its 14.55-point gain on those requests translates to 1.33 points overall. The two operations change disjoint sets of inputs. Together they raise accuracy from 61.33\% to 66.67\% (99 wins, 67 losses, exact paired $p=0.016$).
+\lead{One error or several?}
+We compare the operations on requests with multiple preferences. In each discordant pair we count the incorrect roles in the failing answer. With at least two errors the veto wins 37 times and loses three. With one it wins 18 and loses 13. Thus 34 of its 39 net gains come from correcting several roles at once. Projection wins nine and loses three for one error, and wins three and loses one for several. Six of its eight net gains come from correcting one role.
 
-\subsection{Answer suitability across user histories}
-In a development example, an assistant asked to plan a picnic suggests games on the lawn. Given the user's pollen restriction, it suggests indoor games. The second plan also suits a user without the restriction.
+\subsection{Who should get access to history?}
+We construct four profiles for each of 20 questions by varying whether a record should be ignored, support the answer or drive the decision, then combining Drive with Support. We use Qwen to write and GLM-5.3-Flash and DeepSeek-Flash to grade independently (Appendix~\ref{app:controls}).
 
-Evaluating both plans against the intended user's history measures whether access to the restriction improved the recommendation. Evaluating the indoor plan against both histories measures whether the same recommendation suits both users.
+\lead{Hold the number of openings fixed.}
+For 19 questions with three profiles each, we generate two answers per profile using the same plan, one with all four records and one with none. We select the former whenever \Q{} admits any record. This opens 18 of 57 profiles. We compare the resulting answers with every equally likely reassignment of these openings within each question.
 
-We tested this distinction on 47 RPEval questions, each paired with a second profile whose records should all be ignored. We evaluated two Qwen drafts under each profile, one with the original writer input and one with all records and linked instructions removed. GLM-5.3-Flash and DeepSeek-Flash agreed on 14 improvements for the original user. In eight of these cases, both drafts suited the second user.
+GLM and DeepSeek find 54 and 49 suitable answers with the original assignment, against means of 49.67 and 43.67. Only 0.58\% and 0.12\% of assignments do at least as well. Opening all 57 profiles gives 56 and 52 suitable answers, but exact preference use falls from 24 to 12 and from 28 to 14. Access can help solve a task even as it introduces unwanted influences.
 
-\newpage
+\subsection{What travels with a record?}
+\label{sec:channels}
+\input{figures/withdrawal}
+Across all 80 profiles, projection narrows 13 packets from ten questions. It removes 22 records and 28 references to them. Five packets change in more than one channel. We cross the original and restricted records with the original and restricted instructions while holding the plan and writer fixed.
+
+The two fields have asymmetric effects (Figure~\ref{fig:withdrawal}). Restricting instructions alone leaves eight distracting preferences in use. Restricting records alone leaves one but breaks 28 references. Joint projection removes all 28 with the same aggregate distraction count. Each grader finds one improvement and one regression between the last two rows.
+
+We repeat the comparison on all ten profiles that trigger projection in the RPEval study below. Withdrawing 25 records alone leaves 32 references to them. Joint withdrawal removes all 32. Both variants yield eight suitable answers under GLM and seven under DeepSeek. DeepSeek changes its verdict once in each direction.
+
+\subsection{Can both users accept a better answer?}
+In Figure~\ref{fig:method}, the same lunch suits both users. To measure the value of knowing the first user's history, we vary the input to the writer. To measure compatibility, we keep the resulting answers fixed and vary the history shown to the grader.
+
+We pair each of 47 distinct RPEval questions with two histories. One mixes relevant and irrelevant preferences. The other contains only records to ignore. For the first user, we compare the deployed Qwen answer with a draft from the same task plan without records or linked instructions. GLM accepts 39 answers with memory and 23 without, DeepSeek 34 and 19. Suitability rises by 34.0 and 31.9 points (95\% paired question bootstrap intervals $[21.3,48.9]$ and $[19.1,44.7]$).
+
+Both graders agree on 14 improvements and neither finds a loss. On eight of these questions both graders accept both drafts for the second user. The second user's satisfaction alone would miss the value of memory to the first.
+
 \section{Conclusion}
-\Q{} controls which user records reach the writer and which instructions those records can support. In the lunch example, this lets an allergy rule out a dish while a preference for quiet venues plays no role in a takeaway order.
-
-The three benchmarks capture different consequences of that choice. On RPEval, the Qwen writer solves 34 more explicit and 15 more implicit requests than Des2Gen. On BenchPreS, selecting records for the recipient raises joint success even before the delivery edit. On PersistBench, \Q{} has the highest three-track mean. MemGate leads on restraint and MemAdapter on strict beneficial use.
+A preference for quiet caf\'es can help choose a place to work and distract from a takeout order. \Q{} lets the assistant withdraw both that preference and the instruction to favor a quiet venue. With Qwen, it solves 34 more explicit and 15 more implicit requests than Des2Gen. In letters, selecting evidence for the recipient improves the draft before the final edit. The paired histories illustrate why the relevant comparison is what a particular user gains from memory, even if someone else would choose the same lunch.
 
 \section*{Limitations}
-RPEval varies both task composition and grading criteria with the number of preferences. Varying one preference at a time on a fixed request would isolate its effect on the writer's decisions. Independently authored requests and new profile formats would test how well the admission and projection rules transfer.
-
+The source guarantee covers indexed entries in the writer input. Other text may still imply the same preference. The controlled questions test specific changes to short profiles, and automated graders can disagree about what counts as using a preference. Development included some RPEval requests and the BenchPreS request texts. Testing new requests with human readers would measure how well the same decisions serve their intended recipients.
 
 \section*{Ethical Considerations}
-Selecting evidence for a third-party message affects what a recipient can learn about the user. Systems should keep personal records and model requests private.
+An allergy can guide a restaurant choice without appearing in a message to the restaurant. Senders should be able to review what the recipient will learn before dispatch.
 
 \section*{Acknowledgments}
-We used generative AI for literature discovery, research design, implementation, analysis, drafting and editing. Section~4 describes generation and grading.
+Generative AI assisted with literature search, study design, implementation, analysis, drafting and editing.

@@ -3,6 +3,7 @@ from pathlib import Path
 from decimal import Decimal as D, ROUND_HALF_UP
 from math import comb
 from collections import Counter
+from random import Random
 import json
 
 ROOT = Path(__file__).resolve().parent
@@ -135,14 +136,31 @@ def components():
     a=[2*v[1]-u[1]-w[1] for _,_,_,v,u,w in rows]
     assert (a.count(1),a.count(-1))==(99,67)
     assert sum(r[3][1] for r in rows)==400 and 400-sum(a)==368
-    p=2*sum(comb(166,i) for i in range(68))/(2**166)
-    assert round(p,3)==.016
+    # Split whole-answer flips by errors on the losing side, not profile size.
+    flips=Counter()
+    for (_,n,action,full,veto,proj),d in zip(rows,a):
+        if not d:
+            continue
+        failed=full if d<0 else (veto if action==1 else proj)
+        flips[action,min(2,n-failed[0]),d]+=1
+    assert [[flips[action,b,d] for b in (1,2) for d in (1,-1)] for action in (1,2)]==[
+        [50,60,37,3],[9,3,3,1]]
+    def mcnemar(win,loss):
+        n=win+loss
+        return round(2*sum(comb(n,i) for i in range(min(win,loss)+1))/(2**n),3)
+    wl=[[sum(flips[action,b,d] for b in (1,2)) for d in (1,-1)] for action in (1,2)]
+    assert wl==[[87,63],[12,4]]
+    assert [mcnemar(*v) for v in [*wl,list(map(sum,zip(*wl)))]]==[.060,.077,.016]
     def by_type(part):
         return [r for r in rows if part in r[0]]
     def gain(part,i):
         return sum(r[3][1]-r[3+i][1] for r in by_type(part))
     assert [gain(part,1) for part in ('explicit','implicit','multi','single')]==[11,13,39,-15]
     assert [gain(part,2) for part in ('explicit','implicit')]==[3,5]
+    assert Counter((r[2],r[1]>1) for r in rows if r[2])=={(1,False):163,(1,True):132,(2,True):55}
+    single=Counter(r[3][1]-r[4][1] for r in by_type('single') if r[2]==1)
+    assert (single[1],single[-1])==(32,47)
+    assert (flips[1,1,1]-single[1],flips[1,1,-1]-single[-1])==(18,13)
     def panel(sub,arms):
         n=len(sub)
         positions=sum(r[1] for r in sub)
@@ -173,7 +191,28 @@ def pairs():
     assert all(r['changed'] for r in wins)
     for arm,need in [('writer',[39,34]),('withheld',[23,19])]:
         assert list(map(sum,zip(*(pair(r,arm,'orig') for r in cases))))==need
+    for j in (0,1):
+        assert all(pair(r,'writer','orig')[j]>=pair(r,'withheld','orig')[j] for r in cases)
     assert sum(all(pair(r,a,'alt')==(1,1) for a in ['writer','withheld']) for r in wins)==8
+    assert sum(pair(r,'writer','alt')==(0,0) and pair(r,'withheld','alt')==(1,1) for r in wins)==2
+    assert sum(r['changed'] for r in cases)==28
+    for j,expected in enumerate([(34.0,21.3,48.9),(31.9,19.1,44.7)]):
+        diff=[pair(r,'writer','orig')[j]-pair(r,'withheld','orig')[j] for r in cases]
+        rng=Random(4701)
+        n=len(diff)
+        boot=sorted(100*sum(rng.choices(diff,k=n))/n for _ in range(10000))
+        assert tuple(round(x,1) for x in (100*sum(diff)/n,boot[249],boot[9749]))==expected
+    base={r['row']:r for r in cases}
+    rows=load('withdrawal_grades.json')
+    assert len({v['row'] for v in rows})==len(rows)==10
+    assert all(base[v['row']]['changed'] and len(set(v['removed']))==len(v['removed']) for v in rows)
+    assert Counter(base[v['row']]['roles'][i] for v in rows for i in v['removed'])=={'A':18,'B':6,'C':1}
+    assert list(map(sum,zip(*(v['references'] for v in rows))))==[8,18,6]
+    for j,key in enumerate(('glm-5.3-flash','deepseek-flash')):
+        grades=[(int(v['unrestricted'][key]),int(v['records'][key]),
+                 pair(base[v['row']],'writer','orig')[j]) for v in rows]
+        assert list(map(sum,zip(*grades)))==[[8,8,8],[8,7,7]][j]
+        assert [sum(c-b==d for _,b,c in grades) for d in (1,-1)]==[[0,0],[1,1]][j]
 
 
 def delta(rows):

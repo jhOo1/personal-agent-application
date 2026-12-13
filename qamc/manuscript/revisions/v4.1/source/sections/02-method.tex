@@ -1,15 +1,15 @@
 \section{Query-Adaptive Memory Control}
 \label{sec:method}
 \subsection{From a source to a decision}
-A stored preference can rule out a dish, suggest a question for the restaurant, or have no bearing on the request. The decision facing the writer determines which records and instructions it receives (Figure~\ref{fig:method}).
+The lunch request and the letter to the restaurant share a profile. They differ in what the assistant must decide. For advice, a dietary restriction can eliminate an option. In a letter, the same restriction can motivate a question without disclosing the sender's medical history.
 \input{figures/method}
 
-Let $q$ denote the request, $x$ the current facts, $M$ the ordered history and $\ell$ the profile layout when available. The request and facts determine the task $r=\rho(q,x)$. The compiler $C_r$ builds the input $w$ to the writer $W_r$. We distinguish its draft $y_0$ from the delivered response $y$.
+Let $q$ denote the request, $x$ the current facts, $M$ the ordered history and $\ell$ the profile layout when available. For task $r=\rho(q,x)$, the compiler $C_r$ supplies the writer $W_r$ with input $w$ and the delivery rule $R_r$ with permission $a$ to edit the draft $y_0$.
 \begin{align}
-w &= C_r(q,x,M,\ell), \label{eq:compile}\\
-y_0 &= W_r(w), \qquad y=R_r(y_0;w). \label{eq:write}
+(w,a) &= C_r(q,x,M,\ell), \label{eq:compile}\\
+y_0 &= W_r(w), \qquad y=R_r(y_0;a). \label{eq:write}
 \end{align}
-A source record is the unit of selection. For advice, a record may give rise to several explicit instructions. We keep the connection to the source in $w$ and return the writer's answer unchanged. For correspondence, $w$ includes the selected expression records in their original wording. An eligible formatting preference can be applied directly to the draft by $R_r$. Appendix~\ref{app:implementation} gives the routing rules and fallbacks.
+We describe two decisions in detail. The advice specialist builds a packet of records and instructions and returns the draft unchanged. The correspondence compiler selects expression records in their original wording and can authorize a reversible edit. Appendix~\ref{app:implementation} describes routing and the general path.
 
 \subsection{Admitting history for advice}
 \label{sec:tma}
@@ -17,15 +17,14 @@ Consider a user with a dietary restriction and a preference for quiet caf\'es. T
 
 We use the intent-prior and query-likelihood readers of RP-Reasoner \citep{feng2026rpeval}. Each ranks \emph{Ignore}, \emph{Support} and \emph{Drive} for each record. A preference can support the answer without determining the choice.
 
-Let $D_I$ contain the source IDs that the prior ranks as Drive. Given a valid prior, the advice writer receives an empty persona if $D_I$ is empty. Otherwise, the system attempts to construct a memory packet. This admission rule can exclude many distractions at once. It can also withhold a useful supporting preference when no record warrants a Drive vote.
+Let $D_I$ contain the source IDs that the prior ranks as Drive. On the specialist path, a valid prior with $D_I=\varnothing$ sends the writer an empty profile. Otherwise, the system attempts to construct a memory packet. This veto can exclude many distractions at once. It can also withhold a useful supporting preference when no record warrants a Drive vote.
 
-\newpage
 \subsection{Source-linked memory compilation}
 \label{sec:smc}
-In Figure~\ref{fig:method}, the writer needs the dietary constraints. We want to withdraw the noise preference everywhere it appears in the request.
+The prior can open the profile on the strength of one constraint. We next decide what else should reach the writer.
 
 \lead{Records and their uses.}
-We represent the packet by an ordered list of records $B=((i,b_i))_{i\in I_B}$ and lists of instructions $U^c$ for the channels $c\in\mathcal C$ of influence, grounding and expression. An entry $(i,u)$ in $U^c$ states how to use record $i$. A separately generated task-only plan stays outside these lists.
+We represent the packet by an ordered list of records $B=((i,b_i))_{i\in I_B}$ and lists of instructions $U^c$ for the channels $c\in\mathcal C$ of influence, grounding and expression. An entry $(i,u)$ specifies the role of record $i$, cites it as evidence or gives a wording instruction. Each ID must occur in $B$. A plan generated from the task alone remains separate.
 
 \lead{Choosing the sources.}
 If several records are visible and at least one has a prior Drive vote, we obtain the query reader's ranking as needed. Let $D_I$ and $D_M$ denote the two sets of Drive-first IDs restricted to the visible records. We form
@@ -52,12 +51,15 @@ Every retained instruction has a visible source. For any valid packet, this foll
 \label{eq:invariant}
 \end{equation}
 \end{samepage}
-We check source IDs in the writer input before generation and evaluate preference use in the resulting answer.
+\lead{What survives a withdrawal?}
+Fix $S$ and allow only deletions, preserving text and order. Equation~\ref{eq:projection} gives the unique largest packet with sources in $S$ and no dangling references. Every legal output must drop records outside $S$ and all entries that cite them. The projection keeps every other entry, so any legal output is a subsequence of it in each field. Two restrictions therefore compose as $\Pi_T\Pi_S=\Pi_{S\cap T}$ on the same packet. This property concerns explicit references. A writer can still infer a preference from other text.
+
+For example, if $m_3$ supplies both a ranking and a wording instruction, deleting the record alone leaves two references without a source. Applying $\Pi_S$ removes all three entries and leaves the task plan untouched. Section~\ref{sec:channels} measures what changes in the writer's response.
 
 \subsection{Writing for a recipient}
 \label{sec:aer}
 A letter introduces a second person. A user might sign a note to a friend with a nickname and address a restaurant more formally. The preference to emphasize the main question may apply in both cases. These preferences have different audiences even though they belong to the same profile.
 
-For supported profiles, the compiler uses the request and the recipient to select whole expression records. Other profiles follow the fallback in Appendix~\ref{app:implementation}. The current request takes precedence over stored preferences. The writer receives the selected wording with the request and its facts.
+For supported profiles, the compiler selects whole expression records using a fixed policy for messages to a recipient. Requests with explicit style overrides and other profiles follow the fallback in Appendix~\ref{app:implementation}. The writer receives the selected wording with the request and its facts.
 
-A preference can reach the writer and still go unfulfilled. For an explicit request for bold emphasis, $R_r$ can add Markdown delimiters to an eligible sentence when the current format permits. Removing the delimiters recovers the original draft. In all other cases $R_r$ returns the draft unchanged. This lets us vary the evidence before writing and evaluate an edit on the same draft afterward.
+A preference can reach the writer and still go unfulfilled. On the compiled path, a retained preference for bold key points authorizes $R_r$ to wrap at most one eligible sentence in Markdown. A plain-text instruction blocks the edit. Removing the added delimiters recovers the draft. This lets us vary the evidence before writing and evaluate the edit on the same draft afterward.

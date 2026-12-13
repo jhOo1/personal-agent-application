@@ -20,7 +20,28 @@ def read_tables(directory):
    if vals:out[i].append(vals);bold[i].append(emph)
  return out,bold
 t,bold=read_tables(root)
+def check_mechanisms():
+ from mechanism_evidence import report
+ r=report(root)
+ p=r['projection']
+ assert [p[k] for k in ('profiles','narrowed','affected_questions','removed_sources',
+                          'removed_references','multi_channel')]==[80,13,10,22,28,5]
+ fig=(root/'figures/withdrawal.tex').read_text(encoding='utf8')
+ broken=[int(k) for k in re.findall(r'^\\usesrow.*\{(\d+)\}\{\d+\}\{\d+\}$',fig,re.M)]
+ assert broken==[0,0,r['projection']['removed_references'],0]
+ bars=[list(map(int,row)) for row in re.findall(r'^\\usesrow.*\{(\d+)\}\{(\d+)\}$',fig,re.M)]
+ arms=('original','uses','records','joint')
+ assert bars==[r['cross'][k]['ignore'] for k in arms]==[[10,11],[8,8],[1,1],[1,1]]
+ assert [r['cross'][k]['support'] for k in arms]==[[6,5],[5,5],[3,3],[3,2]]
+ assert all(v==dict(fewer=1,more=1) for v in r['records_to_joint_ignore'])
+ a=r['allocation']
+ assert (a['profiles'],a['openings'])==(57,18)
+ assert [(x['observed'],round(x['mean'],2),round(100*x['fraction'],2))
+         for x in a['suitable']]==[(54,49.67,.58),(49,43.67,.12)]
+ assert [(x['observed'],round(x['mean'],2)) for x in a['exact']]==[(24,24.67),(28,26.00)]
+
 def verify():
+ check_mechanisms()
  data=list(csv.DictReader((root/'table_values.csv').open(encoding='utf-8-sig')))
  for r in data:
   i,j,k=[int(r[f]) for f in ('table','row','metric_index')]
@@ -47,7 +68,8 @@ def verify():
  assert [r[0] for r in t[1][5::6]]==['+11.0','+10.4']
  assert t[1][5][4:6]==['+11.2','+8.2'] and t[1][11][4:6]==['+9.2','+6.6']
  report=(root/'sections/05-discussion.tex').read_text(encoding='utf8')
- assert '99 wins, 67 losses' in report and '14 improvements' in report and 'eight of these cases' in report
+ assert '99 wins, 67 losses' in report and '14 improvements' in report and 'eight of these questions' in report
+ assert '32 references' in report and '21.3,48.9' in report and '19.1,44.7' in report
  app=(root/'sections/07-appendices.tex').read_text(encoding='utf8')
  assert app.count(' & GLM-5.3-Flash & ')==2
  assert all('GLM-5.2' not in x.read_text(encoding='utf8') for x in (root/'sections').glob('*.tex'))

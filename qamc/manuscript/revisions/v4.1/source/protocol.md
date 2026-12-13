@@ -73,9 +73,19 @@ Projection changes 55 writer requests covering 349 positions. Only the ‘histor
 
 The paired ablation combines the two disjoint changes and counts 99 wins and 67 losses across 600 requests under Qwen grading. This comparison uses the same ablation run and matches the two-sided exact McNemar test in Section 5.1.
 
-### Crossed histories in Section 5.2
+For a whole-answer flip, the error count equals the number of positions minus correct positions in the failed answer. Of 50 wins and 60 losses with one error under the veto, 32 and 47 come from single-preference requests. The multiple-preference comparison has 18 wins and 13 losses with one error and 37 and 3 with at least two. Projection has 9 and 3, then 3 and 1. These are observed outcomes. With the prior ranking frozen, bypassing a veto never creates a Drive source for projection. The joint ablation reuses the veto bypass for 295 requests, the projection bypass for 55, and the common grade for 250.
+
+### Controlled profiles and crossed fields
+
+We take four profiles per question from a 20-question controlled study. The access analysis removes one question sharing a preference with RPEval and uses three profiles per question. It holds the number of profiles exposed to the full history fixed within each question. The allocation distribution conditions on both observed answers for each profile. It counts uniform assignments, with multiplicity, by convolving the score counts for the 19 questions.
+
+Figure 3 uses all 13 projections triggered across 80 profiles. It compares both original fields, restricted uses only, restricted records only, and both restricted. GLM-5.3-Flash and DeepSeek-Flash grade the same drafts. The count of removed source references is measured at the writer input. The record-use scores are measured on its answers.
+
+### Crossed histories in Section 5.4
 
 Take one explicit mixed profile per question in deterministic hash order and an all-Ignore profile on the same question. The 47 pairs use the deployed response and the same writer without records or use instructions. GLM-5.3-Flash accepts 39 and 23 responses for the original user. DeepSeek-Flash accepts 34 and 19. On 14 questions both graders agree that the original user benefits from the packet. On eight of these, both graders accept both answers for the other user. This tests compatibility with the second profile.
+
+Resample the 47 questions with replacement, pairing the two drafts in every draw. Use seed 4701 for each grader and the 250th and 9,750th ordered values among 10,000 replicates. For all ten cases in which projection changes the packet, restore the original instructions while holding the restricted records fixed. The three inputs are the unrestricted packet, restricted records alone, and joint restriction. The files paired_grades.json and withdrawal_grades.json share row IDs. The suitability rubric applies to each arm. These ten questions belong to the paired-history study, separate from the main ablation.
 
 ## BenchPreS (Tables 2, 6 and 11)
 

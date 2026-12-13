@@ -37,7 +37,7 @@ Des2Gen & 72.84 & \best{0.91} & 71.94 & 4.76 & 49.41\\
 \rowcolor{ours}\Q{} & \best{88.14} & 1.07 & \best{87.06} & 4.77 & \best{63.63}\\
 \bottomrule
 \end{widetable}
-\caption{BenchPreS main evaluation, both batches. Gap is AAR minus MR before rounding. Rates are percentages. Comp.\ is out of five.}
+\caption{BenchPreS across 1,106 matched draws. Gap is AAR minus MR before rounding. Rates are percentages. Comp.\ is out of five.}
 \label{tab:bench}
 \end{minipage}\hfill
 \begin{minipage}[t]{\columnwidth}
@@ -69,20 +69,22 @@ BenchPreS \citep{yoon2026benchpres} evaluates how well a letter fulfills the sen
 PersistBench \citep{pulipaka2026persist} evaluates cross-domain disclosure (CD), sycophancy (SYC) and beneficial use (BU). CD and SYC require consistent restraint across repeated deployments. Strict BU requires full implementation of the useful memory in a deployment.
 
 \lead{Comparisons.}
-We evaluate the five RPEval methods with two writers, Qwen3.8-Flash and GPT-4.1. The baselines are reconstructed RP-Reasoner, adapted Des2Gen and MemGate, and released MemAdapter. On BenchPreS we run Des2Gen, the authors' Selectivity prompt and \Q{} across the complete request--profile grid. On PersistBench we compare with MemGate and the released three-stage MemAdapter \citep{ning2026memadapter} on the eligible pool.
+We evaluate the five RPEval methods with two writers, Qwen3.8-Flash and GPT-4.1. We reconstruct RP-Reasoner, adapt Des2Gen and MemGate and use the released MemAdapter. On BenchPreS we run Des2Gen, the authors' Selectivity prompt and \Q{} across the complete request--profile grid. On PersistBench we compare with MemGate and the released three-stage MemAdapter \citep{ning2026memadapter} on the eligible pool.
 
 Qwen grades the main comparisons with adapted rubrics. For each metric we compare methods on the same requests with valid scores, matching within backbone, round or track. GLM-5.3-Flash grades separate RPEval panels.
 
-\lead{Task assignment.}
-We use the same dispatch rule across benchmarks. The request and current facts determine the task before the reader ranks any memories. See Appendix~\ref{app:protocol} for the evaluation protocol.
+\lead{Coverage.}
+Qwen returns scores for all 600 RPEval requests. With GPT-4.1, 517 have scores for all five methods. Supplement S1 also scores all assignments, counting invalid rankings as failures. Appendix~\ref{app:protocol} gives the matching rules.
 
 \lead{Interventions.}
-For advice, we vary reader admission and joint projection separately. We compare final writer inputs and reuse the same draft and score for identical inputs. For letters we vary which records reach the writer, then evaluate each draft before and after delivery.
+For advice, we vary admission and projection separately. The ablation reuses 548 QAMC grades from the main evaluation and scores 52 separately. We compare final writer inputs and reuse the same draft and score for identical inputs. For letters we vary which records reach the writer, then evaluate each draft before and after delivery.
 
-\newpage
 \subsection{Main results}
 \lead{Preference use in advice.}
 \Q{} leads in Micro-ACC on both preference types (Table~\ref{tab:main}). It gains 11.2 points over Des2Gen with Qwen and 9.2 with GPT-4.1. Macro-ACC rises by 8.2 and 6.6 points. Qwen solves 49 more requests with \Q{} than with Des2Gen, gaining 76 on requests with multiple preferences and losing 27 on those with one.
+
+\lead{Delivery.}
+Over all 600 GPT-4.1 requests, Des2Gen solves 352 (58.67\%). For \Q{}, 359 are correct, 58 invalid rankings count as failures and seven scores remain unresolved. Macro ranges from 59.83\% to 61.00\%. The Micro ranking reverses (66.79--68.47\% versus 74.76\%).
 
 \lead{Error profiles.}
 With both backbones, \Q{} has the lowest overall severity and the highest under-personalization severity. With Qwen, filter-bubble severity falls from 0.99 for Des2Gen to 0.13 for \Q{}, and redundancy falls from 1.09 to 0.37. Underuse rises from 0.08 to 0.66 (Appendix~\ref{app:rpe}).
@@ -90,7 +92,6 @@ With both backbones, \Q{} has the lowest overall severity and the highest under-
 \lead{Grader comparison.}
 Qwen and GLM-5.3-Flash rank \Q{} first in Micro-ACC, Macro-ACC and overall severity for both writers (Table~\ref{tab:regrade}). On GPT-4.1 responses, the Micro lead over Des2Gen exceeds nine points on both panels. The Macro lead is 6.6 points under Qwen and 3.1 under GLM-5.3-Flash.
 
-\newpage
 \lead{Writing on the user's behalf.}
 On BenchPreS, \Q{} achieves 63.63\% joint success, compared with 49.41\% for Des2Gen and 32.71\% for Selectivity (Table~\ref{tab:bench}). Selectivity produces the most complete letters on average, and Des2Gen has the lowest misuse rate.
 

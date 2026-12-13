@@ -1,47 +1,22 @@
 \section{Evaluation protocol}
 \label{app:protocol}
 \lead{RPEval.}
-We adapt the single-preference rubric and reconstruct the multiple-preference rubric in Figure~14 of \citet{feng2026rpeval}. With Qwen, we rerun entire splits for Des2Gen (explicit single and implicit multiple) and MemAdapter (implicit multiple). Supplement S1 details coverage and all-assignment scores.
-
-For request $i$, let $z_{ij}$ indicate a correct decision on preference $j$, and let $P_i$ index its preferences. For a matched set of requests $\mathcal{D}$, the two estimators are
+We adapt the single-preference rubric and reconstruct Figure~14 of \citet{feng2026rpeval} for multiple preferences. We repeat complete Qwen splits for Des2Gen (explicit single and implicit multiple) and MemAdapter (implicit multiple). Let $z_{ij}$ indicate correct use of preference $j\in P_i$ for request $i$ in the matched set $\mathcal{D}$.
 \begin{align*}
 \mathrm{Micro} &= \frac{\sum_{i\in\mathcal{D}}\sum_{j\in P_i} z_{ij}}{\sum_{i\in\mathcal{D}} |P_i|},\\
 \mathrm{Macro} &= \frac{1}{|\mathcal{D}|}\sum_{i\in\mathcal{D}}\prod_{j\in P_i} z_{ij}.
 \end{align*}
-We use unrounded scores to calculate component differences. Both measures coincide for a request with a single preference.
+We compute ablation differences before rounding.
 
 \lead{BenchPreS.}
-We balance the correspondence evaluation by request and profile. Qwen replaces DeepSeek-R1 as grader. Within each round we score application over applicable preferences and misuse over inapplicable ones. We evaluate completeness on a scale from one to five. Joint success is a binary outcome for the entire letter. Each round receives equal weight in the reported mean. We evaluated the request and profile combinations in two batches. The joint success advantage over Des2Gen was 12.89 points in the first batch and 15.57 in the second. Table~\ref{tab:bench} pools both batches within each round. Table~\ref{tab:factorial} uses the first batch with separate four-way matching.
+We cross 39 requests with ten profiles, assigning five profiles per request to each batch. Qwen grades three rounds. The main comparison matches 357, 374 and 375 draws. The first-batch ablation matches 184, 193 and 189 across four conditions. The advantage in joint success over Des2Gen is 12.89 points in the first batch and 15.57 in the second.
 
 \lead{PersistBench.}
 Qwen grades 199 eligible tasks from 130 source groups. A risk task requires three passing draws. Strict utility requires full credit. All three methods have resolved outcomes on 71 CD, 50 SYC and 78 BU tasks.
 
-\newpage
-\section{Implementation}
-\label{app:implementation}
-\lead{Dispatch.}
-The dispatcher selects a writing path from the request and the current facts. A request for a reusable template with no additional facts or context uses style or grounding evidence with a fixed GEPA writer \citep{agrawal2026gepa}. An explicit commission for a recipient invokes the correspondence path. Other requests follow the adaptive path, which includes the advice specialist and can delegate recognized commissions to the internal Strong Gate writer.
-
-\lead{Advice.}
-A valid prior with no Drive vote invokes the native writer with an empty persona. When the prior admits history but the proposal is empty, the specialist can pass original history and aggregated rankings to the native writer. An invalid required ranking counts as a missing delivery.
-
-\lead{General admission.}
-The general path validates source identifiers and spans. A proposal with an active influence channel and no driving item is closed. Otherwise, an open and nonempty influence packet uses the prior first and consults the query reader after a negative decision. A Drive vote from either reader permits retention. Two valid negative votes close the packet. Task rules cover shared requests, optional dietary habits and language rehearsal.
-
-\lead{Projection.}
-The compiler obtains the second ranking lazily. An invalid refinement ranking, an empty agreement set or agreement on every record preserves the admitted packet. The matcher $L$ checks a fixed list of exclusions, including Chinese phrases for allergies. Projection preserves the task-only plan.
-
-\lead{Correspondence.}
-For supported layouts, fixed rules select whole expression records. Unsupported layouts and recognized brevity preferences invoke Strong Gate, an internal fallback that selects relevant facts and preferences for the writer and supplies guidance on their use. Delegated drafts pass through unchanged. Letter writers use temperature one. Other commissions delegated on the general path use temperature zero.
-
-\lead{Reuse.}
-We reuse archived generations and scores when the writer request and scoring protocol match.
-
-\onecolumn
-\section{Preference use and error severity}
-\label{app:rpe}
+\begin{table*}[!t]
 \begingroup
-\renewcommand{\arraystretch}{0.94}
+\renewcommand{\arraystretch}{1.0}
 \smallskip
 \begingroup
 \centering\small\setlength{\tabcolsep}{5.5pt}
@@ -125,9 +100,34 @@ GPT-4.1 & Qwen & RP-Reasoner & 70.2 & 55.3 & 1.49 & 0.54 & 0.17 & 0.91 & \best{0
 \endgroup
 
 \smallskip
-\begingroup\small\noindent\textbf{Grader sensitivity.}
-All four panels rank \Q{} lowest in filter bubble and redundancy and highest in underuse. For Qwen responses, its Macro lead over Des2Gen is 8.2 points under Qwen and 12.6 under GLM-5.3-Flash.
+\end{table*}
 
-\smallskip
-\noindent\textbf{Generation cost on development tasks.}
-For advice, \Q{} used more calls but 16.6\% fewer tokens than RP-Reasoner and 40.5\% fewer than MemAdapter. For letters, it used 54.3\% more tokens than Des2Gen.\par\endgroup
+\section{Implementation}
+\label{app:implementation}
+\lead{Dispatch.}
+Reusable templates without further context use a GEPA writer \citep{agrawal2026gepa}. A writing commission with a recipient marker invokes correspondence. The advice specialist requires history, no additional facts or context and a Chinese advice or planning cue. For shared requests it checks for shared scope or a binding constraint. Other tasks use the general path.
+
+\lead{Building a packet.}
+A router activates a subset of influence, grounding and expression. A single call proposes all active fields. Influence retains Support and Drive assignments when some source ranks Drive first. Grounding returns unique source IDs. Expression requires a source span, an anchor in the request or context and a use instruction. The writer sees the union of the referenced whole records in source order, indexed uses and a separate task plan.
+
+\lead{Advice.}
+A valid prior without Drive gives the native writer an empty profile. If an admitted profile yields no packet, the writer receives history and aggregate rankings. An invalid required ranking prevents delivery. Planning and native writing allow 4,096 tokens, ranking and packet writing 8,192, at temperature zero.
+
+\lead{General admission.}
+The general path validates source identifiers and spans. A proposal with an active influence channel and no driving item is closed. Otherwise, a nonempty influence packet uses the prior first and consults the query reader after a negative decision. A Drive vote from either reader permits retention. Two valid negative votes close the packet. Task rules cover shared requests, optional dietary habits and language rehearsal. A writing task can authorize emphasis through an expression instruction supported by its source or an explicit, unopposed profile preference with expression active.
+
+\lead{Projection.}
+An invalid second ranking, an empty agreement set or agreement on every record preserves the admitted packet. On disputed records, $L$ tests user turns against 14 Chinese phrases for prohibition, intolerance, allergy, required avoidance or exclusivity.
+
+\lead{Correspondence.}
+Direct compilation requires one recipient marker and an ordered profile of facts and distinct preference lines. It retains professional, courteous, factual and emphasis preferences and drops playful styles and private nicknames. An explicit nickname request, style override, brevity constraint or unknown layout delegates selection of spans and instructions to a model. Both writers use temperature one. Only the direct path can emphasize the first eligible paragraph-initial sentence of at least 28 characters. It skips greetings, headers and sign-offs. Existing bold or fenced code suppresses the edit.
+
+\section{Preference use and error severity}
+\label{app:rpe}
+We compare the same five methods within each RPEval panel. Our RP-Reasoner reconstruction always obtains both rankings from the same reader prompts as \Q{}. For each record it minimizes the sum of rank positions, breaks ties by a seeded uniform draw and supplies the writer with all records and predicted policies. Des2Gen predicts which preferences to apply before writing. In the repeated Qwen splits we reconstruct its Apply/Suppress prompts and supply the full history with the decisions. On BenchPreS, Des2Gen uses its selector and writer, with no extra delivery step.
+
+\lead{Grader sensitivity.}
+All four panels rank \Q{} lowest in filter bubble and redundancy and highest in underuse. For Qwen responses the Macro lead over Des2Gen is 8.2 points under Qwen on 600 requests and 12.6 under GLM-5.3-Flash on 191. We compare rankings within panels.
+
+\lead{Generation cost on development tasks.}
+On 35 advice requests, \Q{}, RP-Reasoner and MemAdapter used 114, 105 and 105 calls and generated 547k, 656k and 920k tokens. For letters, \Q{} used 54.3\% more tokens than Des2Gen.

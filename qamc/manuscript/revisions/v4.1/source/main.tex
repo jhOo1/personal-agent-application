@@ -1,28 +1,15 @@
-\documentclass[11pt,a4paper,twocolumn]{article}
-\usepackage[a4paper,left=25mm,right=25mm,top=24mm,bottom=25mm]{geometry}
-\usepackage{mathptmx,amssymb,courier}
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{microtype,amsmath,graphicx,booktabs,array,multirow,tabularx}
+\documentclass[11pt]{article}
 \usepackage[table]{xcolor}
-\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
-\usepackage[authoryear,round]{natbib}
-\usepackage[colorlinks=true,citecolor=blue!55!black,linkcolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
-\usepackage{enumitem}
-\usepackage{titlesec}
-\usepackage{ragged2e}
-\hypersetup{hidelinks,pdftitle={Know Me, Don't Become Me: Compiling Memory for Personalized Assistants},pdfauthor={Anonymous ACL submission}}
-\setlength{\emergencystretch}{1em}
-\renewcommand{\arraystretch}{1.07}
+\usepackage[review]{acl}
+\usepackage{times,latexsym}
+\usepackage[T1]{fontenc}
+\usepackage{microtype,amsmath,amssymb,graphicx,booktabs,array,multirow,tabularx,ragged2e}
+\hypersetup{pdftitle={Know Me, Don't Become Me: Compiling Memory for Personalized Assistants},pdfauthor={Anonymous ACL submission}}
+\setlength{\emergencystretch}{1.2em}
+\captionsetup{hypcap=false}
 \newcommand{\lead}[1]{\par\medskip\noindent\textbf{#1}\enspace\ignorespaces}
-\newcommand{\contrib}[2]{\par\smallskip\noindent\textbf{#1.\enspace #2}\enspace\ignorespaces}
 \newcommand{\without}[1]{$\ominus$ #1}
 \newcommand{\say}[1]{\textquotedblleft{}#1\textquotedblright{}}
-\setlength{\bibsep}{3pt}
-\setlength{\bibhang}{1em}
-\captionsetup{labelsep=period,hypcap=false}
-\setlength{\belowcaptionskip}{1pt}
-
 % Space adjacent cells evenly without breaks in highlighted rows.
 \newsavebox{\sizingbox}
 \NewDocumentEnvironment{widetable}{m m +b}{%
@@ -33,36 +20,22 @@
   \begin{tabular}{#1}#3\end{tabular}%
   \endgroup
 }{}
-\setlength{\columnsep}{6mm}
-\setlength{\parindent}{1em}
-\setlength{\parskip}{0pt}
-\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
-\setlength{\floatsep}{8pt plus 2pt minus 2pt}
-\setlength{\dbltextfloatsep}{9pt plus 2pt minus 2pt}
-\setlength{\intextsep}{8pt plus 2pt minus 2pt}
-\titlespacing*{\section}{0pt}{1.0ex plus .3ex}{.6ex}
-\titlespacing*{\subsection}{0pt}{.9ex plus .3ex}{.4ex}
-\titleformat{\section}{\large\bfseries}{\thesection}{.65em}{}
-\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.65em}{}
 \definecolor{ours}{RGB}{234,241,247}
 \newcommand{\best}[1]{\textbf{#1}}
 \newcommand{\Q}{QAMC}
 \newcommand{\restrict}[2]{#1\!\mid_{#2}}
 \newcommand{\NA}{\textemdash}
-\setlist[itemize]{leftmargin=*,itemsep=1pt,topsep=3pt,parsep=0pt}
-\raggedbottom
-\begin{document}
-\lefthyphenmin=3\relax\righthyphenmin=3\relax
-\twocolumn[{\centering\vspace*{2mm}{\LARGE\bfseries Know Me, Don't Become Me:\par Compiling Memory for Personalized Assistants\par}\vspace{12mm}{\large\bfseries Anonymous ACL submission\par}\vspace{9mm}}]
 
+\title{Know Me, Don't Become Me:\\Compiling Memory for Personalized Assistants}
+\author{Anonymous ACL submission}
+\begin{document}
+\maketitle
 \input{sections/01-opening}
 \input{sections/02-method}
 \input{sections/03-results}
 \input{sections/04-interventions}
 \input{sections/05-discussion}
-\clearpage
 \input{sections/06-references}
-\clearpage
 \appendix
 \input{sections/07-appendices}
 \input{sections/08-components}
