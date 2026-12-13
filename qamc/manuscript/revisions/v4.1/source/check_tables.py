@@ -124,7 +124,40 @@ def check_questions():
  assert a['prior']['fact']==32 and a['prior']['visible']==15
  assert '864' in (root/'sections/02-pairs.tex').read_text(encoding='utf8')
 
+def check_choice():
+ import joint_choice,disagreement,openings,score
+ pools=joint_choice.report(root)['bsp']
+ assert pools['EQ']['GLM']==[67,80,83,13,3]
+ assert pools['EQ']['DeepSeek']==[57,70,74,13,4]
+ assert [pools[k]['intersection'][:3] for k in ('EQ','EB','EF','EQBF')]==[
+  [56,69,73],[56,69,76],[56,82,86],[56,87,89]]
+ bounds=disagreement.report(root)[0]
+ assert bounds['pool']=='EQ' and bounds['questions']==47
+ assert bounds['resolutions']==2**19 and bounds['shared_fraction'][0]=='10/17'
+ assert bounds['worst_pair']==(10,7)
+ costs=openings.report(root)['recovered_57']
+ assert costs['suitability_cost']==[[2,3],[1,1],[3,3]]
+ assert costs['nearest_repair']==2 and costs['compulsory']==[0,0]
+ menu=score.report()
+ vals=menu['compiled']
+ assert [vals[s]['correct'] for s in ('unique','tied')]==[31,28]
+ assert [[vals[s]['all'+k] for k in 'BSP'] for s in ('unique','tied')]==[[18,32,32],[9,15,28]]
+ assert vals['both_valid']==13 and vals['valid_menus']==15
+ fig=(root/'figures/price.tex').read_text(encoding='utf8').replace(r'\textbf{16}','16')
+ bars=re.findall(r'^\\pairrow.*\{(\d+)\}\{(\d+)\}\{(\d+)\}$',fig,re.M)
+ assert [[int(x) for x in bar] for bar in bars]==[
+  [r['unique']['paired'],r['tied']['paired'],r['both_prices']] for r in menu.values()]
+ bar3=(root/'figures/benefit.tex').read_text(encoding='utf8')
+ rows=re.findall(r'^\\parts.*\{(\d+)\}\{(\d+)\}$',bar3,re.M)
+ chart=[pools['EQ'][j][-2:] for j in ('GLM','DeepSeek','intersection')]
+ for s in ('unique','tied'):
+  r=vals[s]
+  chart.append([r['allS']-r['allB'],r['allP']-r['allS']])
+ assert [[int(x) for x in bar] for bar in rows]==chart
+ return len(bars)*3+len(rows)*2
+
 def verify():
+ assert check_choice()==34
  check_mechanisms()
  check_studies()
  check_questions()
@@ -195,5 +228,5 @@ def verify():
    _,name,*fields=[x.strip() for x in line.strip('|').split('|')]
    glms[name]=[str(D(v).quantize(D('0.1'),rounding=ROUND_HALF_UP)) for v in fields[:2]]+fields[2:]
  assert [glms[n] for n in ('RP-Reasoner','Des2Gen','MemAdapter','MemGate','QAMC')]==t[9][-5:]
- print(f'{len(data)} numeric entries in 12 tables verified. Repeated values agree across Tables 1/7/8/9, 5/10 and 6/11. Leaders, GPT coverage, route bounds and selector comparisons verified.')
+ print(f'{len(data)} numeric entries in 12 tables and 34 values in Figures 3 and 4 verified. Repeated values agree across Tables 1/7/8/9, 5/10 and 6/11. Leaders, coverage, withdrawal, disagreement, price and access checks passed.')
 if __name__=='__main__':verify()

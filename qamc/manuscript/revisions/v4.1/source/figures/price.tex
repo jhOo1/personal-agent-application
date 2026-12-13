@@ -1,0 +1,26 @@
+\begin{figure}[t]
+\centering\small
+\definecolor{costA}{RGB}{39,96,138}
+\definecolor{costB}{RGB}{175,78,29}
+\newcommand{\pairsbar}[2]{\makebox[35pt][l]{\textcolor{#1}{\rule{\dimexpr 2.12pt*#2\relax}{5.2pt}}}\,\makebox[11pt][r]{#2}}
+\newcommand{\pairrow}[4]{#1 & \pairsbar{costA}{#2} & \pairsbar{costB}{#3} & #4\\}
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Writer input & \textcolor{costA}{Unique} & \textcolor{costB}{Tie} & Both\\
+\midrule
+\pairrow{Empty}{9}{0}{0}
+\pairrow{Full}{15}{16}{15}
+\pairrow{Prior Drive}{16}{6}{6}
+\pairrow{Drive $+$ Support}{16}{16}{\textbf{16}}
+\pairrow{Proposed records}{15}{14}{14}
+\pairrow{Retained records}{15}{14}{14}
+\pairrow{\textbf{Compiled}}{15}{13}{13}
+\midrule
+\pairrow{\Q{} end to end}{14}{12}{12}
+\bottomrule
+\end{tabular*}
+\caption{The same 16 purchases at two prices. Bars count menus where both users receive their optimal choice. Both requires four correct decisions. The first seven inputs share a writer and plan per menu and price. The two records-only conditions omit instructions.}
+\label{fig:price}
+\end{figure}

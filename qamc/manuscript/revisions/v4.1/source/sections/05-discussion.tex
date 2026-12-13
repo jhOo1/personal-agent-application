@@ -5,13 +5,16 @@ The veto changes 295 writer inputs. Projection changes 55 others. A packet newly
 
 On requests with several preferences, we count the role errors in the failing answer whenever exactly one answer passes. The veto wins 37 and loses three cases with multiple errors. It wins 18 and loses 13 with one error. Thus 34 of its 39 net gains correct several errors at once. Projection wins nine and loses three with one error, and wins three and loses one with several. Six of its eight net gains correct one error.
 
-\subsection{When a supporting preference decides}
+\subsection{When one yuan changes the decision}
 \label{sec:choices}
-Consider buying a projector screen. The wall fits a 180\,cm screen. The cheapest model is too wide. Two models fit and cost the same. Knowing the wall width eliminates one mistake. Knowing the user's preferred border color settles the choice.
+\input{figures/price}
+A commuter needs the airport express from Hudong Station. One user prefers the front row, another the back. The cheapest bus leaves from the wrong station. When both suitable trips cost 36 yuan, the writer picks different seats. Raising the back-row price to 37 yuan leads it to pick the front for both.
 
-We fix 16 such menus before generation. Each has two profiles differing in a secondary preference. The key selects a feasible option, minimizes price, then breaks ties by preference. We score a pair only if the writer chooses correctly for both users. No grader model is involved.
+We make the same intervention on 16 menus. Each pair of profiles shares a requirement and two irrelevant preferences. Only the tie breaker differs. We reuse the original tied-price decisions and collect the second set after raising one feasible price by one yuan. A deterministic key checks feasibility, price and then preference. Each option label wins equally often.
 
-With the same task plan and writer, Prior Drive gets six pairs right and the compiled input gets 13. Full and Drive plus Support solve all 16. Prior Drive exposes the requirement on every trial but the tie breaker on only 15 of 32. A secondary preference can matter precisely because another record has narrowed the choice.
+For each menu we pool the empty choice and the two choices generated from compiled inputs. With a unique minimum, $(B,S,P)=(18,32,32)$ in aggregate. The right option appears on every menu and 31 of 32 users receive it. With ties, the counts become $(9,15,28)$. Separate selection now adds 13 passes.
+
+Prices determine when the choices should differ. Figure~\ref{fig:price} asks whether the writer follows that switch. On four-choice success, Prior Drive solves six menus, Compiled solves 13 and Drive plus Support solves all 16. A supporting preference becomes decisive once the primary constraint leaves equally good alternatives.
 
 \subsection{What travels with a record?}
 \label{sec:channels}
@@ -21,13 +24,13 @@ We add a fourth profile with both a decisive and a supporting preference to each
 Restricting the instructions alone leaves eight distractions in use under either grader (Figure~\ref{fig:withdrawal}). Restricting the records alone leaves one. Joint withdrawal keeps that count at one and removes all 28 broken references. The records account for most of the behavioral change. The links allow us to distinguish these two effects.
 
 \section{Conclusion}
-The allergy rules out a dish. A second preference can settle a tie between the dishes that remain. \Q{} links these decisions to the records that inform them. Varying who gets access, what reaches the writer and who can use the answer reveals benefits that a comparison of two people's lunches would miss.
+The same two travelers should sometimes take the same bus and sometimes sit in different rows. The difference can come from a one-yuan change in price. \Q{} connects a record to the decision it can affect. With that connection in place, we can ask what would change without the record and who could still use the resulting answer.
 
 \section*{Limitations}
-Our paired tests concern supplied profiles, fixed candidate answers and automatic judgments. The two-history test measures acceptance of the same answer under two profiles. A study with users making their own choices could measure how often such recommendations change a decision.
+The advice study generates drafts for one history and evaluates both histories on those drafts. Its bounds depend on the available answers. The price study generates for both histories and uses a deterministic key. Neither measures a user's eventual choice.
 
 \section*{Ethical Considerations}
-A dietary constraint can guide a recommendation without appearing in a message. Senders should control which personal information a recipient sees.
+A personal constraint can guide a private recommendation without belonging in a message to a third party. Sharing in our analysis means evaluating the same draft for two profiles. No drafts are sent to recipients.
 
 \section*{Acknowledgments}
 Generative AI assisted with literature search, study design, implementation, analysis, drafting and editing.

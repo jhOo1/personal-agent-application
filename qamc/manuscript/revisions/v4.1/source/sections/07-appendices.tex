@@ -1,7 +1,9 @@
 \section{Evaluation protocol}
 \label{app:protocol}
+Development included some RPEval requests and the BenchPreS request texts. Constructed profiles use separate questions. PersistBench excludes reserved memory sources.
+
 \lead{RPEval.}
-We adapt the single-preference rubric and reconstruct Figure~14 of \citet{feng2026rpeval} for multiple preferences. To complete missing outputs, we repeat the affected Qwen splits in full for Des2Gen (explicit single, implicit multiple) and MemAdapter (implicit multiple). Let $z_{ij}$ indicate correct use of preference $j\in P_i$ in matched request $i\in\mathcal{D}$.
+We adapt the single-preference rubric and reconstruct Figure~14 of \citet{feng2026rpeval} for multiple preferences. For matched requests $i$ and their preferences $j\in P_i$, let $z_{ij}$ indicate a correct role.
 \begin{align*}
 \mathrm{Micro} &= \frac{\sum_{i\in\mathcal{D}}\sum_{j\in P_i} z_{ij}}{\sum_{i\in\mathcal{D}} |P_i|},\\
 \mathrm{Macro} &= \frac{1}{|\mathcal{D}|}\sum_{i\in\mathcal{D}}\prod_{j\in P_i} z_{ij}.
@@ -9,10 +11,10 @@ We adapt the single-preference rubric and reconstruct Figure~14 of \citet{feng20
 We compute ablation differences before rounding.
 
 \lead{BenchPreS.}
-We cross 39 requests with ten profiles in two batches of five profiles per request. Of 390 letters, 156 follow direct compilation and 234 go to the model selector. The direct path retains one or two of five preferences equally often. The writers use temperature one. We match 357, 374 and 375 draws across three methods, and 184, 193 and 189 across four ablation conditions in the first batch.
+We cross 39 requests with two batches of five profiles. Of 390 letters, 156 take the direct path and 234 use the model selector. Writers use temperature one. The three-way match covers 357, 374 and 375 draws. Four-way ablations cover 184, 193 and 189.
 
 \lead{PersistBench.}
-We group the 500 tasks by shared records and reserve 277 source groups, leaving 199 tasks from 130 groups with disjoint memories. Of these, 188 use general admission, eight use delegated correspondence and three use templates. MemGate admits records above 0.07 and MemAdapter uses its three stages. Each method makes three draws per risk task and one per beneficial task. Qwen grades with the original history.
+Holding out 277 source groups leaves 199 of 500 tasks across 130 groups. Of these, 188 use general admission, eight delegated correspondence and three templates. MemGate uses threshold 0.07. MemAdapter uses all three stages. We score three draws per risk task and one per beneficial task.
 
 \begin{table*}[!t]
 \begingroup
@@ -182,14 +184,14 @@ A proposal with influence active requires a driving item. We consult the prior f
 A missing refinement or an empty or unanimous intersection preserves the packet. On disputed sources, $L$ tests the user's wording for a fixed set of explicit exclusions. The anonymous policy archive includes the matcher, prompts and executable tests.
 
 \lead{Correspondence.}
-Direct compilation requires a single recipient and a profile with ordered facts and distinct preferences. It admits professional, courteous, factual and emphasis preferences. Explicit style requests, nickname overrides, brevity constraints or unsupported profiles delegate selection to a model. The edit targets the first eligible paragraph-initial sentence of at least 28 characters, e.g., \say{Is the tofu bowl peanut-free?} Figure~\ref{fig:method} abbreviates the question.
+For a single recipient with ordered facts and distinct preferences, the policy admits professional, courteous, factual and emphasis preferences. Explicit style, nickname and brevity overrides trigger model selection. Emphasis targets the first eligible paragraph-initial sentence of at least 28 characters.
 
 \section{Preference use and error severity}
 \label{app:rpe}
 RP-Reasoner uses the same two reader prompts, minimizes summed ranks per source, breaks ties by seeded draws and supplies all records with policies. In the repeated Des2Gen splits we reconstruct the Apply/Suppress prompts and supply all records with labels. On letters, Des2Gen uses its selector and writer without further editing.
 
 \lead{Grader sensitivity.}
-Under both graders \Q{} has the lowest filter-bubble and redundancy scores. For Qwen responses the Macro lead over Des2Gen is 8.2 points under Qwen on 600 requests and 12.6 under GLM-5.3-Flash on 191. For GPT-4.1 the GLM panel provides aggregate scores only.
+The Macro lead over Des2Gen on Qwen answers is 8.2 points under Qwen and 12.6 under GLM. Table~\ref{tab:regrade} compares methods within each panel.
 
 \lead{Generation cost on development tasks.}
 On 35 advice requests, \Q{}, RP-Reasoner and MemAdapter used 114, 105 and 105 calls and generated 547k, 656k and 920k tokens. For letters, \Q{} used 54.3\% more tokens than Des2Gen.

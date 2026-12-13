@@ -1,19 +1,24 @@
 \begin{figure}[t]
 \centering\small
-\definecolor{depend}{RGB}{213,232,243}
-\definecolor{contrast}{RGB}{249,228,205}
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.12}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\definecolor{conly}{RGB}{39,96,138}
+\definecolor{ponly}{RGB}{175,78,29}
+\newcommand{\parts}[3]{#1 & \makebox[105pt][l]{\textcolor{conly}{\rule{\dimexpr 5.2pt*#2\relax}{7pt}}\textcolor{ponly}{\rule{\dimexpr 5.2pt*#3\relax}{7pt}}} & #2 & #3\\}
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
 \toprule
-& \multicolumn{2}{c}{\textbf{Gain}} & \multicolumn{2}{c}{\textbf{No gain}}\\
-\cmidrule(lr){2-3}\cmidrule(l){4-5}
-Grader & Only $h$ & Both & Only $h$ & Other\\
+& Additional passes & \textcolor{conly}{$S{-}B$} & \textcolor{ponly}{$P{-}S$}\\
 \midrule
-GLM & 3 & \cellcolor{depend}\textbf{13} & \cellcolor{contrast}6 & 25\\
-DeepSeek & 5 & \cellcolor{depend}\textbf{10} & \cellcolor{contrast}4 & 28\\
+\multicolumn{4}{@{}l}{\emph{Advice $\cdot$ 47 profile pairs}}\\
+\parts{GLM}{13}{3}
+\parts{DeepSeek}{13}{4}
+\parts{Agreement}{13}{4}
+\midrule
+\multicolumn{4}{@{}l}{\emph{Purchases $\cdot$ 16 profile pairs}}\\
+\parts{Unique price}{14}{0}
+\parts{Price tie}{6}{13}
 \bottomrule
 \end{tabular*}
-\caption{Who benefits and who can use the answer? Each row covers 47 questions. Blue counts gains for $h$ where the answer also suits $h'$. Orange counts answers suitable only for $h$ where withholding memory works just as well for $h$.}
+\caption{When is one answer enough? Blue counts additional users a shared choice can serve. Orange requires separate choices. Each row uses its own fixed candidate pool. Agreement requires both graders to accept the same answer for a user.}
 \label{fig:benefit}
 \end{figure}

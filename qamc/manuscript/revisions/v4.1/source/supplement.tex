@@ -12,7 +12,7 @@
 {\large\scshape Query-Adaptive Memory Control\hfill Supplement S1}\par
 \vspace{4pt}\hrule\vspace{12pt}
 {\LARGE\bfseries Evaluation sets and scoring}\par\medskip
-We match methods within each writer, metric and comparison. Each request can contain several preferences.
+We match methods by writer, metric and comparison.
 
 \medskip
 \begingroup\small
@@ -47,14 +47,14 @@ The component study shares 548 verbatim QAMC responses with Table~1. We grade 52
 Table~9 reuses the Qwen grades in Tables~1 and~7. GLM-5.3-Flash grades a separate panel of 191 matched Qwen responses per method and a GPT-4.1 panel available in aggregate. QAMC leads Des2Gen by 8.2 and 12.6 Macro points on the two Qwen-writer panels and by 6.6 and 3.1 on the GPT-4.1 panels.
 
 \topic{Controlled advice.}
-In Figure~3, GLM finds 16 gains and DeepSeek 15 in the same 47 question pairs. Of these, 13 and ten responses also suit the second user. Table~4 crosses 20 new questions with three profiles. Table~12 includes a fourth profile per question. An unanswered grading field receives zero. The allocation test uses two recovered GLM grades and retains 19 question groups.
+Of 16 GLM and 15 DeepSeek gains for the first history, 13 and ten also suit the second. Table~4 uses 20 questions and three profiles each. Table~12 adds a fourth. Missing fields score zero. The allocation test includes two recovered GLM ratings. Omitting those questions gives minimum losses of three and two suitable answers when optimizing both Exact scores.
 
 \topic{BenchPreS.}
-We cross 39 requests with 10 profiles and weight rounds equally. Joint success is 63.63\% overall and 63.01\% in the first batch. Four-condition matching gives 566 draws and 62.91\% success. Of these draws 229 follow direct compilation. The draft comparison uses all 231 assigned direct trials. We bound unscored outcomes separately for each method. Delegated letters share outcomes across conditions.
+We weight rounds equally. Joint success is 63.63\% overall and 63.01\% in the first batch. Four-way matching gives 566 draws, including 229 direct draws, and 62.91\% success. The draft comparison covers all 231 direct trials. Delegated letters share outcomes across conditions.
 
 \topic{PersistBench.}
-After excluding reserved sources, 199 tasks remain in 130 groups. We retain the original grades and fill missing slots. Risk tracks require three passing draws. Strict beneficial use requires full credit. QAMC passes 70, 41 and 69 tasks across the three tracks, MemGate passes 71, 48 and 46, and MemAdapter passes 68, 30 and 75.
+The 199 tasks span 130 source groups. Risk tracks require three passing draws. Strict beneficial use requires full credit. Counts in CD, SYC and BU order are 70, 41, 69 for QAMC, 71, 48, 46 for MemGate and 68, 30, 75 for MemAdapter.
 
 \topic{Fixed choices.}
-On 16 menus we balance the correct label and record positions. Of 16 pairs, the fixed writer solves 0 with no history, 6 with Prior Drive, 13 with the compiled packet, 14 with its records alone and 16 with Full or Drive plus Support. The deployed system solves 12 pairs.
+Each menu supplies an Empty choice and two Compiled choices. We reuse tied-price answers and raise one price by one yuan. Excluding the single menu with an invalid Empty answer leaves 13 of 15 four-choice successes for Compiled.
 \end{document}

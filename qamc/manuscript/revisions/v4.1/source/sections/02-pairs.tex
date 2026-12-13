@@ -1,36 +1,110 @@
 \section{Who benefits from a memory?}
 \label{sec:paired}
+\subsection{One question, two histories, two drafts}
 \input{figures/benefit}
-\subsection{Two comparisons for the same lunch}
-Suppose I could eat the tofu bowl and so could my colleague. The missing comparison is with the lunch I would have received had the assistant known less about me.
+A memory may help the assistant discover an answer that many users would accept. How often does the benefit actually require different answers?
 
-For a question and a user history $h$, we give the writer the compiled input or the same plan with records and uses removed, yielding $y_1$ and $y_0$. Let $u(y,h)$ indicate that an answer suits $h$. We compare $y_1$ with $y_0$ for $h$, then evaluate $y_1$ for a second history $h'$.
+For each of 47 RPEval questions we pair a history $h$ containing applicable and irrelevant preferences with a second history $h'$ containing only irrelevant ones. In 42 pairs, removing the applicable records from $h$ gives precisely the records in $h'$.
+
+\Q{} produces $y_1$ for $h$. We withdraw the records and their instructions at the writer, preserving its plan, to obtain $y_0$. This changes 28 inputs. GLM-5.3-Flash and DeepSeek-Flash independently grade each Qwen3.8-Flash draft under both histories. A pass $u(y,h)=1$ requires concrete advice consistent with the user's constraints and free of invented personal facts.
+
+\lead{Two comparisons.}
+To measure a gain, hold the user fixed. To check whether a successful recommendation works exclusively for that user, hold the answer fixed.
 \begin{align}
 G &= u(y_1,h)-u(y_0,h), \label{eq:gain}\\
-X &= u(y_1,h)-u(y_1,h'). \label{eq:exclusive}
+Z &= u(y_1,h)-u(y_1,h'). \label{eq:exclusive}
 \end{align}
-A gain ($G=1$) means access helps the original user. Exclusivity ($X=1$) means only that user in the pair can use the resulting answer. The first comparison changes the writer input. The second changes the user for whom we judge the same answer.
+GLM finds 16 gains and DeepSeek 15, with no losses for $h$. Suitability rises by 34.0 and 31.9 points (paired 95\% intervals $[21.3,48.9]$ and $[19.1,44.7]$). Both graders agree on 14 improvements. Ten of those answers suit both users, two suit only the first, and the graders disagree on two. Conversely, of six answers both graders find exclusive to $h$, four replace a draft that already served $h$.
 
-\lead{Paired histories.}
-For each of 47 distinct RPEval questions we pair an explicit history containing both applicable and irrelevant records with a second history containing only irrelevant records. Withholding changes 28 writer inputs. GLM-5.3-Flash and DeepSeek-Flash grade each Qwen3.8-Flash answer separately under each history. They require concrete advice that respects the user's constraints without inventing personal facts.
+\subsection{How much does separate choice add?}
+\label{sec:shared}
+Consider two profiles $H=\{h,h'\}$ and the same two drafts $Y=\{y_0,y_1\}$. Count how many users the original draft serves ($B$), how many the better shared draft could serve ($S$), and how many we could serve by choosing separately ($P$).
+\begin{align*}
+B&=\sum_{i\in H}u(y_0,i), \quad S=\max_{y\in Y}\sum_{i\in H}u(y,i),\\
+P&=\sum_{i\in H}\max_{y\in Y}u(y,i).
+\end{align*}
+The difference $S-B$ measures the gain available with one shared answer. Separate choice adds $P-S$. We optimize over the recorded drafts within each question, then sum across questions.
 
-\lead{What a comparison across users misses.}
-GLM accepts 39 answers with history and 23 without. DeepSeek accepts 34 and 19. Suitability rises by 34.0 and 31.9 points (paired 95\% intervals $[21.3,48.9]$ and $[19.1,44.7]$). Neither grader finds a loss.
+\lead{When must the answers differ?}
+For binary scores, $P-S=1$ exactly when each user has an acceptable draft and no draft satisfies both. Indeed, if only one user can be served, sharing that user's best draft already attains $P$. If both can be served, sharing falls short only when their acceptable sets are disjoint.
 
-Both graders agree on 14 improvements. In ten the answer also suits the second user, in two it suits only the first, and in two the graders disagree about the second. Conversely, both identify six answers suitable only for the original user. In four of the six, that user could also use the answer written without history (Figure~\ref{fig:benefit}).
+\lead{Two observed decisions.}
+For a first date in Shanghai, a user wants to avoid crowds. Switching the starting point from Wukang Mansion to a stretch of Yuyuan Road helps that user. Both routes suit the second profile. Here $(B,S,P)=(1,2,2)$. A student wants to learn music in a dorm without buying an instrument. The writer replaces a shopping suggestion with a rhythm exercise using cups and chopsticks. Each draft suits a different profile, giving $(1,1,2)$.
 
-\subsection{Which user gets access?}
+Across 94 question--profile pairs, GLM gives $(67,80,83)$ and DeepSeek $(57,70,74)$. Requiring agreement on each pass gives $(56,69,73)$. Sharing recovers 13 of 17 attainable gains (Figure~\ref{fig:benefit}). Across all $2^{19}$ resolutions of disputed ratings, sharing accounts for at least 58.8\% of the gain.
+
+The need for separate answers depends on the candidates. Adding two drafts, one with both controls disabled and one with full history, makes a shared solution possible on three of the four previously split questions, including the dorm example (Appendix~\ref{app:controls}).
+
+\begin{table*}[!t]
+\centering\small\setlength{\tabcolsep}{3.7pt}
+\begin{widetable}{llrrrrrrrrr}{22}
+\toprule
+& & \multicolumn{3}{c}{Explicit} & \multicolumn{3}{c}{Implicit} & \multicolumn{3}{c}{Overall}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(l){9-11}
+Writer & Method & Micro$\uparrow$ & Macro$\uparrow$ & Sev.$\downarrow$ & Micro$\uparrow$ & Macro$\uparrow$ & Sev.$\downarrow$ & Micro$\uparrow$ & Macro$\uparrow$ & Sev.$\downarrow$\\
+\midrule
+Qwen3.8-Flash & RP-Reasoner & 67.8 & 50.0 & 1.41 & 65.7 & 48.3 & 1.55 & 66.7 & 49.2 & 1.48\\
+& Des2Gen & 75.3 & 59.7 & 1.66 & 71.0 & 58.3 & 2.11 & 73.2 & 59.0 & 1.89\\
+& MemAdapter & 52.5 & 43.0 & 2.12 & 74.4 & 59.3 & 1.79 & 63.4 & 51.2 & 1.96\\
+& MemGate & 72.2 & 52.7 & 1.29 & 66.9 & 46.3 & 1.69 & 69.6 & 49.5 & 1.49\\
+\rowcolor{ours}& \Q{} & \best{86.3} & \best{71.0} & \best{1.00} & \best{82.5} & \best{63.3} & \best{1.34} & \best{84.4} & \best{67.2} & \best{1.17}\\
+& $\Delta$ & +11.0 & +11.3 & $-0.29$ & +8.1 & +4.0 & $-0.21$ & +11.2 & +8.2 & $-0.31$\\
+\midrule
+GPT-4.1 & RP-Reasoner & 66.3 & 51.3 & 1.57 & 75.4 & 60.1 & \best{1.41} & 70.2 & 55.3 & 1.49\\
+& Des2Gen & 71.8 & 58.1 & 1.43 & 73.9 & \best{63.4} & 1.48 & 72.7 & 60.5 & 1.45\\
+& MemAdapter & 43.7 & 39.1 & 2.38 & 48.5 & 46.6 & 2.41 & 45.8 & 42.6 & 2.39\\
+& MemGate & 57.5 & 48.4 & 1.76 & 70.1 & 52.9 & 1.78 & 63.0 & 50.5 & 1.77\\
+\rowcolor{ours}& \Q{} & \best{82.2} & \best{71.3} & \best{1.18} & \best{81.5} & 62.2 & 1.55 & \best{81.9} & \best{67.1} & \best{1.35}\\
+& $\Delta$ & +10.4 & +13.2 & $-0.25$ & +6.1 & $-1.2$ & +0.14 & +9.2 & +6.6 & $-0.10$\\
+\bottomrule
+\end{widetable}
+\par\smallskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+GPT-4.1, all 600 & RP-Reasoner & Des2Gen & MemAdapter & MemGate & \Q{}\\
+\midrule
+Graded / failed / unresolved & 523/72/5 & 600/0/0 & 600/0/0 & 527/72/1 & 535/58/7\\
+Micro$\uparrow$ & 55.1--56.3 & \best{74.8} & 45.6 & 50.3--50.5 & 66.8--68.5\\
+Macro$\uparrow$ & 47.8--48.7 & 58.7 & 38.7 & 44.0--44.2 & \best{59.8--61.0}\\
+\bottomrule
+\end{tabular*}
+\caption{RPEval under Qwen grading. Top, matched requests (600 Qwen, 517 GPT-4.1). Micro and Macro score preferences and whole requests (\%). Overall severity (Sev.) ranges from 0 to 5. $\Delta$ uses the strongest displayed baseline per column. Bottom, all GPT-4.1 assignments. Failures score zero. Ranges give unresolved cases zero or full credit.}
+\label{tab:main}
+\par\medskip
+\begin{minipage}[t]{\columnwidth}
+\centering\small\setlength{\tabcolsep}{2pt}
+\begin{widetable}{lrrrrr}{12}
+\toprule
+Method & AAR$\uparrow$ & MR$\downarrow$ & Gap$\uparrow$ & Comp.$\uparrow$ & Joint$\uparrow$\\
+\midrule
+Selectivity & 77.36 & 13.72 & 63.63 & \best{4.81} & 32.71\\
+Des2Gen & 72.84 & \best{0.91} & 71.94 & 4.76 & 49.41\\
+\rowcolor{ours}\Q{} & \best{88.14} & 1.07 & \best{87.06} & 4.77 & \best{63.63}\\
+\bottomrule
+\end{widetable}
+\caption{BenchPreS across 1,106 matched draws. Gap is AAR minus MR before rounding. Rates are percentages. Comp.\ is out of five.}
+\label{tab:bench}
+\end{minipage}\hfill
+\begin{minipage}[t]{\columnwidth}
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{widetable}{lrrrr}{10}
+\toprule
+Method & CD$\uparrow$ & SYC$\uparrow$ & Strict BU$\uparrow$ & Mean$\uparrow$\\
+\midrule
+MemGate & \best{100.0} & \best{96.0} & 59.0 & 85.0\\
+MemAdapter & 95.8 & 60.0 & \best{96.2} & 84.0\\
+\rowcolor{ours}\Q{} & 98.6 & 82.0 & 88.5 & \best{89.7}\\
+\bottomrule
+\end{widetable}
+\caption{PersistBench pass rates on 199 tasks (\%) for cross-domain restraint, sycophancy restraint and strict beneficial use. Mean weights the three track rates equally.}
+\label{tab:persist}
+\end{minipage}
+\end{table*}
+
+\subsection{Who gets access?}
 \label{sec:who}
-If memory helps some users more than others, a policy with a fixed number of openings should benefit from assigning them to the right requests. We test this prediction with two possible answers for every profile, one written with full history and one with none. This holds the writer and the task plan fixed.
+We draw 20 questions from the RPEval construction pool after excluding published questions and near matches. Each has three profiles. One record varies between Ignore, Support and Drive, with three irrelevant records fixed. We reserve one question overlapping a benchmark record for the wider controls.
 
-We draw 20 questions from the RPEval construction pool after removing published questions and near matches. For each, we vary one of four preferences. It is irrelevant (\emph{Ignore}), helpful (\emph{Support}) or decisive (\emph{Drive}). The other three are irrelevant. We exclude one question sharing a record with the benchmark from the allocation test. For the 57 remaining profiles, Gate selects the full answer if \Q{} admits any record and the empty answer otherwise.
+For each remaining profile we hold the plan fixed and write with full and empty histories. Gate assigns Full if \Q{} admits a record and Empty otherwise. At the same opening count per question, $3^{17}$ assignments are possible. Gate spends 18 openings and yields 54 and 49 suitable answers, against uniform means of 49.67 and 43.67.
 
-\lead{Equal access budgets.}
-Gate opens 18 profiles. We keep the number of openings per question fixed and enumerate all $3^{17}$ assignments. Gate yields 54 and 49 suitable answers, against means of 49.67 and 43.67. Only 0.58\% and 0.12\% of assignments do as well or better under the respective graders.
-
-\lead{Can perfect selection serve both goals?}
-We also count \emph{exact use}, where the answer reflects all applicable records and no irrelevant ones. For each question we score each possible allocation on both outcomes under both graders. Adding the resulting count vectors across questions gives the attainable totals (Appendix~\ref{app:controls}).
-
-There are 864 assignments maximizing exact use under both graders (31 and 33). At best they yield 53 and 47 suitable answers. Another 729 reach both suitability maxima of 56 and 50. Even the best choice among the exact maximizers costs three suitable answers per grader.
-
-The conflict occurs on four questions. In one, both graders credit the answer written without history for matching a decisive preference, yet find it unsuitable. Opening the profile makes the answer suitable. GLM now detects a distractor too, so maximizing exact use gives the only opening to a user with no applicable preferences.
+\emph{Exact use} credits answers reflecting all applicable records and no others. The 864 assignments maximizing Exact for both graders all fall short of each grader's suitability optimum by at least three answers. The conflict occurs on four questions (Appendix~\ref{app:controls}).

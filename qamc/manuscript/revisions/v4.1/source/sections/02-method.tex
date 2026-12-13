@@ -4,24 +4,24 @@
 The same allergy can rule out a dish, motivate a question about the sauce, or remain private in a letter. We represent a memory by its source and the decision it informs.
 \input{figures/method}
 
-For request $q$ and current facts $x$, let $r=\rho(q,x)$ be the task. Given an ordered history $M$ and its layout $\ell$, compiler $C_r$ assigns two outputs. The writer $W_r$ receives evidence and instructions $w$. The delivery rule $R_r$ receives the permitted edit $a$.
+For request $q$ and current facts $x$, let $r=\rho(q,x)$ denote the task. Given ordered history $M$ and profile layout $\ell$, the compiler sends evidence and instructions $w$ to the writer and an authorized edit $a$ to the renderer.
 \begin{align}
 (w,a) &= C_r(q,x,M,\ell), \label{eq:compile}\\
-y_0 &= W_r(w), \qquad y=R_r(y_0;a). \label{eq:write}
+d &= W_r(w), \qquad y=R_r(d;a). \label{eq:write}
 \end{align}
-In advice, $w$ can include a record and a direction to use it when choosing a dish. In a letter, $w$ can include a question to ask the recipient and $a$ can authorize emphasis. Advice returns the draft unchanged. Appendix~\ref{app:implementation} gives the task routing and defaults.
+For advice, the edit is empty. In a letter, a record can inform what the writer asks and authorize emphasis on that question. Appendix~\ref{app:implementation} gives the task rules.
 
 \subsection{Admitting history for advice}
 \label{sec:tma}
-For the lunch order, a \emph{reader} can admit the profile on the strength of a single dietary constraint.
+The writer's task plan uses only the request and current facts. It lists the deliverable, fixed requirements, open decisions and checks for completion. For takeout, the meal must travel well. Which dish to order remains open.
 
-We use the intent-prior and query-likelihood readers of RP-Reasoner \citep{feng2026rpeval}. Each ranks \emph{Ignore}, \emph{Support} and \emph{Drive} for each record. A preference can support the answer without determining the choice.
+We use the intent-prior and query-likelihood readers of RP-Reasoner \citep{feng2026rpeval}. The first ranks what the user would intend. The second ranks how well each role explains the current request. Both return a permutation of \emph{Ignore}, \emph{Support} and \emph{Drive} for each record.
 
-Let $D_I$ contain the source IDs that the prior ranks as Drive. On the specialist path, a valid prior with $D_I=\varnothing$ sends the writer an empty profile. Otherwise, the system attempts to construct a memory packet. This veto can exclude many distractions at once. It can also withhold a useful supporting preference when no record warrants a Drive vote.
+Write $D_I$ for records the prior ranks Drive first. A valid empty $D_I$ closes the profile on the advice path. A Support vote alone cannot open it. Otherwise, the system builds a packet whose individual sources the compiler can still withdraw.
 
 \subsection{Source-linked memory compilation}
 \label{sec:smc}
-Opening the profile answers a question about the whole task. We now determine which parts of it should affect the answer.
+Once the profile is open, the compiler decides which parts reach the writer.
 
 \lead{Records and their uses.}
 We represent the packet by an ordered list of records $B=((i,b_i))_{i\in I_B}$ and lists of instructions $U^c$ for the channels $c\in\mathcal C$ of influence, grounding and expression. An entry $(i,u)$ specifies the role of record $i$, cites it as evidence or gives a wording instruction. Each ID must occur in $B$. A plan generated from the task alone remains separate.
@@ -33,7 +33,7 @@ J=D_I\cap D_M,\qquad
 X=\{i\in D_I\triangle D_M:L(i)\}.
 \label{eq:selection}
 \end{equation}
-The readers agree on $J$. Among disagreements, the fixed predicate $L$ recognizes explicit exclusions from a small set of phrases (Appendix~\ref{app:implementation}). With two valid rankings and $0<|J|<|B|$, the compiler retains $S=J\cup X$. In all other cases it preserves the admitted packet. In the example, agreement retains the vegetarian preference and the exclusion rule restores the allergy.
+$J$ contains agreed choices and $X$ restores explicit exclusions among disputed choices. With two valid rankings and $0<|J|<|B|$, we keep $S=J\cup X$. Otherwise the packet stands, including any supporting sources. In Figure~\ref{fig:method}, $J$ keeps the vegetarian preference and $X$ restores the allergy.
 
 \lead{Projecting the packet.}
 We apply the same restriction to the ordered records and to each list of instructions, preserving the original text and order.
@@ -54,12 +54,12 @@ Since both fields use the same source set, every retained instruction has a visi
 \lead{What survives a withdrawal?}
 For fixed $S$, projection keeps the largest valid packet obtainable by deletion. Every valid result must drop records outside $S$ and references to them. The compiler preserves all other entries and their order. Repeated restrictions compose as $\Pi_T\Pi_S=\Pi_{S\cap T}$.
 
-One observed packet contains three records and seven uses. Both readers select one record. Its influence, grounding and expression entries all survive. We can now vary records and instructions independently and check whether each change reaches the answer (Section~\ref{sec:channels}).
+In an observed three-record packet, selection leaves one source and three of seven instructions. We can now test records and instructions separately (Section~\ref{sec:channels}).
 
 \subsection{Writing for a recipient}
 \label{sec:aer}
-A letter introduces a second person. A user might sign a note to a friend with a nickname and address a restaurant more formally. The preference to emphasize the main question may apply in both cases. These preferences have different audiences even though they belong to the same profile.
+A sender might sign a note to a friend with a nickname but address a restaurant more formally. A request to emphasize the main question may apply to both.
 
-For supported profiles, the compiler selects whole expression records using a fixed policy for messages to a recipient. Requests with explicit style overrides and other profiles follow the fallback in Appendix~\ref{app:implementation}. The writer receives the selected wording with the request and its facts.
+For letters with a single recipient and a supported profile, a fixed policy selects expression records to pass to the writer with the request and facts. A model handles other profiles and style overrides (Appendix~\ref{app:implementation}).
 
-A retained preference for bold key points authorizes the compiler to mark one eligible sentence in Markdown. A plain-text instruction blocks the edit. Since removing the added delimiters recovers the draft, we can measure the edit's contribution on the same text.
+If the sender asks for bold key points and the format permits it, the renderer adds Markdown delimiters to one eligible sentence. Removing them recovers the original draft. This lets us compare the two versions on identical wording.

@@ -68,7 +68,7 @@ def gpt():
     failed=[r for r in g if r[2]=='INVALID_FULL_RANK']
     assert (len(failed),sum(r[1] for r in failed),sum(r[1]>1 for r in failed))==(58,329,53)
     assert all(st[0]==st[3]=='I' for st in status if st[4]=='I')
-    panel=(ROOT/'sections/03-results.tex').read_text(encoding='utf8').split('GPT-4.1, all 600 &')[1].split('\\bottomrule')[0]
+    panel=(ROOT/'sections/02-pairs.tex').read_text(encoding='utf8').split('GPT-4.1, all 600 &')[1].split('\\bottomrule')[0]
     def cells(label):
         line=next(l for l in panel.splitlines() if l.startswith(label))
         return [s.replace('\\best{','').replace('}','').strip() for s in line.rstrip('\\').split('&')[1:]]
