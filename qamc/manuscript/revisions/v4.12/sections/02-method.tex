@@ -9,7 +9,7 @@ Let $q$ denote the request, $x$ the current facts, $M$ the ordered history and $
 w &= C_r(q,x,M,\ell), \label{eq:compile}\\
 y_0 &= W_r(w), \qquad y=R_r(y_0;w). \label{eq:write}
 \end{align}
-Algorithm~\ref{alg:scope} assigns different decisions to each task. Specialist advice uses profile admission and source restriction, and delivers the draft unchanged. General advice uses admission alone. Letters use recipient selection and, on eligible drafts, a reversible edit. The task determines which of these operations applies.
+Algorithm~\ref{alg:scope} assigns different decisions to each task. Specialist advice uses profile admission and source restriction, and delivers the draft unchanged. General advice uses admission alone. Letters use recipient selection and, on eligible drafts, a reversible edit.
 
 \lead{Routing.}
 The router $\rho$ first checks for a reusable template requested without additional facts or context. It then checks for a writing request that names its recipient in an output instruction. The remaining requests enter the advice path. Most RPEval requests enter a specialist for advice. PersistBench primarily uses general admission. Letters use a recipient filter or a separate selector (Appendix~\ref{app:routing}).
@@ -84,14 +84,14 @@ We apply the same restriction to the ordered records and to each list of instruc
 Thus withdrawing the quiet-caf\'e preference $m_3$ also removes the instruction $u_3$ to favor that venue. The same decision applies across channels.
 
 \begin{samepage}
-Every retained instruction has a visible source. For any valid packet, this follows from the shared restriction in Equation~\ref{eq:projection}.
+\textbf{Which instructions must go?} Every instruction must point to a visible source.
 \begin{equation}
 \bigcup_{c\in\mathcal C}\operatorname{ids}(\restrict{U^c}{S})
 \subseteq\operatorname{ids}(\restrict{B}{S}).
 \label{eq:invariant}
 \end{equation}
 \end{samepage}
-For a fixed packet, restricting twice to $S$ then $T$ gives exactly $\Pi_{S\cap T}$. Each step deletes the entries with an excluded ID, preserving order and leaving the task plan intact. This gives a direct check on the writer's input. The writer can still infer a preference from the request or another source.
+Among edits that only delete entries and retain exactly the records in $S$, projection keeps the most instructions compatible with Equation~\ref{eq:invariant}. Every entry outside $S$ must go, and every entry inside $S$ can stay. Applying a second restriction $T$ therefore gives $\Pi_{S\cap T}$. A writer can still infer an excluded preference from other clues.
 
 \subsection{Writing for a recipient}
 \label{sec:aer}

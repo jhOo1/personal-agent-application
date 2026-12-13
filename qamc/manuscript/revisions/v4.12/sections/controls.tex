@@ -2,7 +2,7 @@
 \label{sec:discussion}
 \subsection{When does the profile open?}
 \input{trade}
-We start with 20 Chinese requests from the RPEval construction pool \citep{feng2026rpeval}, screened for overlap with the benchmark (Appendix~\ref{app:switch}). Each receives three profiles. We fix three Ignore records and vary a fourth among Ignore, Support and Drive. The writer sees the selected text without the pool labels.
+We start with 20 Chinese requests from the RPEval construction pool \citep{feng2026rpeval}, screened for overlap with the benchmark (Appendix~\ref{app:switch}). Each receives three profiles. We fix three Ignore records and vary a fourth among Ignore, Support and Drive. The writer sees no gold labels.
 
 \lead{Change the record.}
 The target reaches the writer on one, zero and 18 of the 20 requests, respectively. The Drive record is longer than the Ignore alternative in every case. Would the same emphatic statement reach the writer on an unrelated request?
@@ -18,12 +18,13 @@ GLM-5.3-Flash and DeepSeek-Flash each see one answer at a time. \emph{Exact use}
 \lead{Two groups account for the gains.}
 Access alone adds 12 and 15 exact answers, all on profiles without a Drive item. Compilation adds five under both graders, all on profiles with a Drive item. Relative to Full, the total gains are 28.3 and 33.3 points (95\% intervals $[16.7,40.0]$ and $[20.0,48.3]$ resampling questions). Both graders still accept more Full answers as suitable.
 
-\lead{The five corrections.}
-Both graders pick out the same five questions ($p=0.0625$ for the paired comparison with Access only). Every original answer already expressed the decisive preference. Each also expressed at least one distraction. The compiled packet kept just the decisive record.
+\lead{Which step fixes the error?}
+Both graders pick the same five corrections over Access only ($p=0.0625$). The earlier answers already used the decisive preference but also expressed a distraction. In all five, the compiler kept just the decisive record. Four corrections survive when we remove all instructions and supply just that record (Appendix~\ref{app:plan}).
 
-One user wants to exercise before work and insists on staying home in the morning. With all four records, the writer proposes a 15--20 minute home routine and suggests exercising with friends over video or on weekends. The compiled version keeps the home routine and drops the social advice. Both graders accept both routines as suitable. Even without history, the writer proposes a home workout.
+For example, a user insists on exercising at home before work. The full writer suggests a home routine and extra sessions with friends. The restricted writer keeps the routine and drops the social advice. Both drafts suit the user according to both graders.
 
 \lead{How much should pass?}
-\emph{Prior Drive} keeps only the records a single prior reader ranks Drive. This simpler filter gives the most exact answers (37 and 42 vs.\ 29 and 34). On profiles with one Drive item, \Q{} exposes it 18 times but also passes 26 of the 54 accompanying records on those requests. Prior Drive passes none of those extra records.
+\emph{Prior Drive} keeps only records a single reader ranks Drive. It gives the most exact answers (37 and 42 vs.\ 29 and 34 for \Q{}). On the 18 profiles where \Q{} passes the decisive record, it also passes 26 of the 54 other records. Prior Drive passes none of those extra records.
 
-In a fourth profile per question, we replace one distraction with a Support record. Prior Drive still wins on exact use (8 vs.\ 3 and 9 vs.\ 6 out of 20, Table~\ref{tab:prior}). It passes no Support records, yet each grader credits eleven answers with expressing the preference, ten in common. The compiler passes ten. Both graders credit eight of these ten and three of the ten withheld. An answer can reflect a preference without the writer seeing its source.
+\lead{Can the answer identify its sources?}
+We replace one distraction with a Support item in each Drive profile. Prior Drive passes no Support items, yet both graders credit ten of the same answers with expressing one. In eight of those ten cases the writer's entire input and output are identical before and after the substitution. The change is in the grading context (Table~\ref{tab:prior}).

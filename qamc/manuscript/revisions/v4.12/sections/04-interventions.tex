@@ -38,7 +38,7 @@ On these 300 requests, \Q{} gets 1,388 positions and 182 whole answers right (Ta
 
 \subsection{Controlling the scope of memory}
 \label{sec:mechanisms}
-We compare 600 requests with Qwen, reusing answers and grades for identical inputs. Two-sided exact McNemar tests are exploratory because requests can share a question.
+We compare operations within \Q{} on 600 requests. Identical inputs reuse answers and Qwen grades. Some questions repeat, so we treat exact McNemar tests as exploratory.
 
 \noindent\begin{minipage}{\linewidth}
 \centering\small
@@ -77,15 +77,15 @@ Projection, implicit & \flips{1}{6}\\
 \label{fig:flips}
 \end{figure}
 
-On multi-preference requests, the veto gains 55 correct answers and loses 16. Where only one preference is wrong the count is 18 to 13. Where several are wrong it is 37 to three. These cases account for 34 of the 39 net gains (Appendix~\ref{app:ablations}).
+On multi-preference requests, the veto gains 55 correct answers and loses 16. When the losing answer misses several preferences, the veto wins 37 and loses three. These cases account for 34 of the 39 net gains (Appendix~\ref{app:ablations}).
 \lead{Narrowing an admitted history.}
-With admission fixed, projection changes only the \texttt{history} and \texttt{uses} fields on 55 inputs. All have multiple preferences. On these 55, accuracy rises from 38.18\% to 52.73\% (12 wins, four losses, $p=0.077$). Across all 600 requests this adds 1.33 Macro points.
+With admission fixed, projection changes only the \texttt{history} and \texttt{uses} fields on 55 inputs. All have multiple preferences. On these 55, accuracy rises from 38.18\% to 52.73\% (12 wins, four losses, $p=0.077$). Nine wins correct a single mistake, against three such losses (Table~\ref{tab:breadth}). Across all 600 requests this adds 1.33 Macro points.
 
-\lead{What does the source link add?}
-In ten actual projected packets, restoring just the instructions reintroduces 32 entries tied to absent records. All ten drafts change. Suitability totals stay fixed under both graders (Table~\ref{tab:uses}). The source check detects the missing links even when the grader accepts both answers.
+\lead{What carries a distraction?}
+The links let us vary the two channels separately. Across 13 profiles, the graders detect 10 and 11 of 16 distractions in the original drafts. Removing the records alone cuts both counts to one. Removing only the linked instructions leaves eight under each grader (Table~\ref{tab:cross}). Joint removal keeps the count at one and clears the links from the input.
 
 \lead{Putting both decisions together.}
-The specialist veto requires no Drive vote and projection requires one. This lets us combine the disjoint interventions (Appendix~\ref{app:ablations}). With planning, routing and writing held fixed, the two controls raise multi-preference successes from 135 to 182. Admission accounts for 39 of the 47 added successes and projection for eight.
+The veto requires zero Drive votes and projection requires at least one. The disjoint interventions give 135 multi-preference successes with both controls off and 182 with both on (Appendix~\ref{app:ablations}). The veto can also change the writing path.
 
 \subsection{From a selection to a delivered letter}
 \par\smallskip
@@ -108,7 +108,7 @@ Full & 86.52 & 4.50 & 82.02 & 4.77 & 54.29\\
 \label{tab:factorial}
 \end{minipage}\par\smallskip
 \lead{What changes in the draft?}
-We vary which expression records reach the writer, fixing the writer, facts and decoding settings. The delegated path keeps its original outputs. Before editing, recipient selection lifts Joint from 48.80\% to 59.74\% (Table~\ref{tab:factorial}). Misuse falls from 4.34\% to 0.91\%, and completeness stays at 4.78. The writer receives fewer records yet applies more of the relevant preferences (AAR rises from 82.46\% to 85.05\%).
+We vary which expression records reach the writer, fixing the writer, facts and decoding settings. The delegated path keeps its original outputs. Before editing, recipient selection lifts Joint from 48.80\% to 59.74\% (Table~\ref{tab:factorial}). Misuse falls from 4.34\% to 0.91\%, and completeness stays at 4.78. AAR rises from 82.46\% to 85.05\%.
 
 Draft gains are 9.78, 11.40 and 11.64 points across rounds. On the 77 directly compiled requests the mean gain is 27.07 points (Appendix~\ref{app:routing}).
 

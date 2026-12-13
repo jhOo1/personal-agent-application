@@ -14,6 +14,10 @@ The method, model policies and first two illustrations retain the v4.1 design. T
 * Appendix M compares the same planned writer with the access-only and prior-only controls and a fourth profile containing both a supporting and a decisive preference. Appendix K reports a sensitivity analysis dropping the question with one repeated single-record preference.
 * The separate [inference archive](QAMC_Policy.zip) supplies the policy code, system prompts and offline contract checks. The third-party PersistBench assets are a pinned dependency for delegated correspondence and reusable templates.
 
+* Table 1 includes a fresh score for one uniquely identified 10-position MemAdapter assignment. Paired profiles use the original common panel. Table 2 retains the three original rounds. The supplement gives sharp bounds over all 1,170 assignments from letter_bounds.json.
+* Tables 3 and 22 use all 199 eligible tasks. The anonymous expanded_draws.json separates archived ratings from the first valid supplements. Run check_persist.py for paired pass counts and intervals with shared-memory groups as the sampling unit.
+* Tables 26–28 use the plan intervention, the crossed record and instruction comparison, and eight paired choices. Run mechanism_panels.py to regenerate these tables. The menu scorer is in menus.py.
+
 ## Build and verify
 
 Install NumPy and SciPy. Extract the archive and run `python -B check_tables.py` followed by `tectonic main.tex`. The package includes the [ACL review style](https://github.com/acl-org/acl-style-files). The PDF has anonymous metadata and line numbers.

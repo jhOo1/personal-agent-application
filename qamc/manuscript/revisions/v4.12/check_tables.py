@@ -38,9 +38,11 @@ def verify():
  assert sum(len(row) for rows in t.values() for row in rows)==len(data)
  assert [r[:2] for r in t[5][:3]]==[r[:2] for r in t[11][:3]]
  assert t[6]==t[12][:4] and bold[6]==bold[12][:4]
- for row, passes in zip(t[3], [(44,28,32), (42,16,52), (44,23,49)]):
-  rates = [D(100)*n/d for n,d in zip(passes, (44,29,55))]
-  assert row == [f'{v:.1f}' for v in [*rates, sum(rates)/3]]
+ import check_persist
+ cells,pairs,ci,bu,counts,passes=check_persist.report(root)
+ assert cells==t[3] and bu==[16.25,42.0]
+ assert f'{sum(counts)} matched tasks' in (root/'sections/03-results.tex').read_text(encoding='utf8')
+ assert f'{ci[0]:.2f},{ci[1]:.2f}' in (root/'sections/12-comparisons.tex').read_text(encoding='utf8')
  for j in range(5):
   for w in (0,1):
    scores=t[7][j][3*w:3*w+3]
@@ -287,6 +289,14 @@ def verify_paired():
 def verify_assigned():
     """Table 1, method-specific grade counts and logical extrema."""
     from runpy import run_path
+    import json
+    import paper_letters
+    report=paper_letters.check(root)
+    assert report['advantage']['Des2Gen']['counts']==(134,186)
+    trial=json.loads((root/'rpe_followup.json').read_bytes())
+    old,new=trial['initial'],trial['followup']
+    assert (new['row_index'],new['method'],new['scores']['Micro'],new['scores']['Macro'])==(149,'MEMADAPTER',10,1)
+    assert old['Micro']['archived_bounds']==[1050,1062] and old['Macro']['archived_bounds']==[274,276]
     expected = [
         ('523','55.09--56.30','47.83--48.67','215','72--77'),
         ('600','74.76','58.67','241','111'),
@@ -296,7 +306,7 @@ def verify_assigned():
     expected = [
         ('600','66.74','49.17','223','72'),
         ('597','71.25--71.83','55.50--56.00','245--246','88--90'),
-        ('598','55.09--55.72','45.67--46.00','220','54--56'),
+        ('599','55.61--55.72','45.83--46.00','220','55--56'),
         ('600','69.57','49.50','208','89'),
         ('600','84.37','67.17','218','185')] + expected
     table=(root/'sections/03-results.tex').read_text(encoding='utf8')
@@ -322,6 +332,12 @@ def verify_assigned():
             show=lambda x: f'{100*x/n:.2f}' if rate else str(x)
             return show(a) if a==b else show(a)+'--'+show(b)
         for i,r in enumerate(totals):
+            if (r['writer'],r['method'])==('Qwen','MEMADAPTER'):
+                for k,delta in [('Micro',10),('Macro',1),('Multi',1)]:
+                    a,b,n,m,e=r[k]
+                    if k!='Multi':assert [a,b]==old[k]['archived_bounds']
+                    assert b-a>=delta
+                    r[k]=(a+delta,b,n,m+delta,e)
             assert expected[[4,0,1,2,3,9,5,6,7,8][i]] == (str(r['Macro'][3]),)+tuple(
                 fmt(r[k],j<2) for j,k in enumerate(('Micro','Macro','Single','Multi')))
         assert all(totals[i]['Multi'][0]-totals[i+2]['Multi'][1]==n for i,n in [(0,95),(5,39)])
@@ -495,9 +511,12 @@ def verify_further():
         fmt=lambda a,b: f'{floor(10*a)/10:.1f}--{ceil(10*b)/10:.1f}'
         assert cells[2:]==[str([77,118][i])]+[fmt(*block[j]) for j in (2,1,0)]
         assert marked[3:]==[False,False,True] and block[0,0]>max(block[1,1],block[2,1])
-    for (cells,marked),(track,c) in zip(d3,persist_two.table(load('persist.json'))):
-        assert cells==[track]+list(map(str,c[:6]))+[f'{c[i]}--{c[i+1]}' for i in (6,8)]
-        assert marked[3:5]==[c[i]==max(c[2:4]) for i in (2,3)]
+    import check_persist
+    _,pairs,_,_,_,passes=check_persist.report(root)
+    for (cells,marked),(track,c),ma in zip(d3,pairs,passes[1]+[78]):
+        vals=[c[2],c[3],ma]
+        assert cells==[track,str(c[0])]+list(map(str,vals+c[4:6]))
+        assert marked[2:5]==[v==max(vals) for v in vals]
     print('Tables 20-22, paired error counts, path intervals and eligible passes verified.')
 
 
@@ -629,3 +648,9 @@ if __name__ == '__main__':
     verify_further()
     verify_switch(args.release)
     verify_prior(args.release)
+
+    import mechanism_panels
+    mechanism_panels.check(root)
+    import verify_scope
+    verify_scope.check(root)
+    print('Writer inputs, source selection, and all four paired judgments verified.')

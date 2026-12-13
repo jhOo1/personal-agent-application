@@ -1,0 +1,18 @@
+\begin{table*}[!tp]
+\centering\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Writer & Sees preference /16 & Same input /8 & Invalid /16 & Violations /16 & Correct /16 & Both /8\\
+\midrule
+Empty & 0 & 8 & 0 & 6 & 5 & 0\\
+Full & 16 & 0 & 0 & 0 & 16 & 8\\
+Prior Drive & 3 & 5 & 0 & 0 & 9 & 1\\
+Kept records alone & 12 & 1 & 0 & 0 & 14 & 6\\
+\rowcolor{ours}Compiled & 12 & 1 & 0 & 0 & 14 & 6\\
+\midrule
+Deployed & 12 & 1 & 0 & 0 & 13 & 5\\
+\bottomrule
+\end{tabular*}
+\caption{Objective choices under a price tie. Sees preference counts histories where the secondary preference reaches the writer. Same input counts menu pairs with identical final writer requests. Violations count infeasible choices. Both requires two correct choices on one menu.}
+\label{tab:tie}
+\end{table*}

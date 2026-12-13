@@ -1,0 +1,19 @@
+\begin{table*}[!tp]
+\centering\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrrrrrr@{}}
+\toprule
+& & \multicolumn{5}{c}{GLM-5.3-Flash} & \multicolumn{5}{c}{DeepSeek-Flash}\\
+\cmidrule(lr){3-7}\cmidrule(l){8-12}
+Records & Uses & Extra & S & D & Exact & Suit. & Extra & S & D & Exact & Suit.\\
+\midrule
+All & All & 10/16 & 6/6 & 13/13 & 5/13 & 13/13 & 11/16 & 5/6 & 12/13 & 3/13 & 10/13\\
+All & Kept & 8/16 & 5/6 & 13/13 & 5/13 & 13/13 & 8/16 & 5/6 & 13/13 & 6/13 & 12/13\\
+Kept & All & 1/16 & 3/6 & 13/13 & 8/13 & 13/13 & 1/16 & 3/6 & 13/13 & 8/13 & 10/13\\
+\rowcolor{ours}Kept & Kept & 1/16 & 3/6 & 12/13 & 6/13 & 12/13 & 1/16 & 2/6 & 13/13 & 7/13 & 11/13\\
+\midrule
+Kept & None & 0/16 & 3/6 & 13/13 & 9/13 & 13/13 & 1/16 & 3/6 & 12/13 & 7/13 & 11/13\\
+\bottomrule
+\end{tabular*}
+\caption{All 13 profiles where projection removed a source. All refers to the original proposal and Kept to its restriction. Extra counts expressions of the Ignore records targeted for withdrawal. S and D count expressed Support and Drive items. Exact and Suit.\ count whole answers under each rubric. Denominators count graded items or answers.}
+\label{tab:cross}
+\end{table*}

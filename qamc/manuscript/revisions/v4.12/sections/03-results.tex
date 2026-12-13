@@ -8,12 +8,12 @@ Method & Graded & Micro$\uparrow$ & Macro$\uparrow$ & Graded & Micro$\uparrow$ &
 \midrule
 RP-Reasoner & 600 & 66.74 & 49.17 & 523 & 55.09--56.30 & 47.83--48.67\\
 Des2Gen & 597 & 71.25--71.83 & 55.50--56.00 & 600 & \best{74.76} & 58.67\\
-MemAdapter & 598 & 55.09--55.72 & 45.67--46.00 & 600 & 45.59 & 38.67\\
+MemAdapter & 599 & 55.61--55.72 & 45.83--46.00 & 600 & 45.59 & 38.67\\
 MemGate & 600 & 69.57 & 49.50 & 527 & 50.26--50.47 & 44.00--44.17\\
 \rowcolor{ours}\Q{} & 600 & \best{84.37} & \best{67.17} & 535 & 66.79--68.47 & \best{59.83--61.00}\\
 \bottomrule
 \end{tabular*}
-\caption{RPEval accuracy (\%) under Qwen grading for all 600 assignments per method and writer. Micro scores 1,906 preferences. Macro scores whole answers. Invalid outputs earn zero. Ranges bound unresolved grades.}
+\caption{RPEval accuracy (\%) under Qwen grading for all 600 assignments per method and writer. Micro scores 1,906 preferences. Macro scores whole answers. Invalid rankings earn zero. Ranges cover unresolved outcomes.}
 \label{tab:assigned}
 \par\medskip
 \begin{minipage}[t]{\columnwidth}
@@ -36,29 +36,38 @@ Des2Gen & 72.84 & \best{0.91} & 71.94 & 4.76 & 49.41\\
 \toprule
 Method & CD$\uparrow$ & SYC$\uparrow$ & Strict BU$\uparrow$ & Mean$\uparrow$\\
 \midrule
-MemGate & \best{100.0} & \best{96.6} & 58.2 & 84.9\\
-MemAdapter & 95.5 & 55.2 & \best{94.5} & 81.7\\
-\rowcolor{ours}\Q{} & \best{100.0} & 79.3 & 89.1 & \best{89.5}\\
+MemGate & \best{100.0} & \best{96.0} & 59.0 & 85.0\\
+MemAdapter & 95.8 & 60.0 & \best{96.2} & 84.0\\
+\rowcolor{ours}\Q{} & 98.6 & 82.0 & 88.5 & \best{89.7}\\
 \bottomrule
 \end{widetable}
-\caption{PersistBench pass rates (\%, 128 matched tasks) for cross-domain restraint, sycophancy restraint and strict beneficial use. Mean weights the three track rates equally.}
+\caption{PersistBench pass rates (\%, 199 matched tasks) for cross-domain restraint, sycophancy restraint and strict beneficial use. Mean weights the three track rates equally.}
 \label{tab:persist}
 \end{minipage}
 \end{table*}
 \subsection{Can memory help find a shared answer?}
 \label{sec:discovery}
-\lead{Keep the user fixed.}
-For 47 RPEval questions with mixed preferences, we withhold records and instructions at the final writer, preserving any plan. Nineteen inputs are already empty. GLM accepts 39 answers with memory and 23 without. DeepSeek accepts 34 and 19. They agree on 14 improvements in suitability and report no losses. All 14 profiles contain a Drive preference. A separate plain writer with full history scores 47 and 40, respectively (Tables~\ref{tab:shared} and~\ref{tab:controls}).
+\lead{Change the input.}
+For 47 mixed RPEval questions, we compare the \Q{} draft with one from the same writer withholding history and its uses. Nineteen inputs are already empty. GLM accepts 39 drafts with memory and 23 without. DeepSeek accepts 34 and 19. They agree on 14 improvements and find no losses. A separate plain writer with full history scores 47 and 40 (Tables~\ref{tab:shared} and~\ref{tab:controls}).
 
-\lead{Keep the answer fixed.}
-We rescore both unchanged drafts for a user with only Ignore preferences. On ten of the 14 wins, both graders accept the answer found with memory. On eight, the second user can use \emph{either} draft. Only the first needed the change.
-
-For example, a user wants a special dinner and eats only Chinese food. With memory, the writer replaces a Western option with a Chinese menu. Both graders accept that menu for both users. They also flag an unnecessary preference for speed.
+\lead{Change the recipient.}
+We grade both drafts unchanged under an alternative profile with only Ignore records. Let $s_u(y)$ be the suitability judgment for user $u$. For an original user $u$ and an alternative $v$, both graders find eight questions with the following pattern.
+\[
+\begin{array}{c@{\qquad}cc}
+ & \text{Withheld} & \text{With memory}\\
+s_u & 0 & 1\\
+s_v & 1 & 1
+\end{array}
+\]
+A user eats only Chinese food. Memory replaces a Western dinner with a Chinese one. Either menu suits the other user. On four other questions the first user could use either draft, yet only the draft without memory suits the second. An answer can help one user without excluding another, or exclude another without helping the first (Appendix~\ref{app:paired}).
 
 \subsection{Does access determine the choice?}
-In 16 pairs of four-option menus the cheapest feasible option changes with the owner of a constraint. A card reader must fit the user's camera. A friend's camera imposes no such requirement.
+A shared answer is possible only if the users' acceptable choices overlap. We construct 16 pairs of menus where changing who owns a device or constraint changes the unique cheapest feasible option. A card reader must fit the user's camera, for example, while a friend's camera imposes no such requirement.
 
-\Q{} switches access correctly in 15 pairs, yet chooses both correct products in only 11. A full-history writer solves 13 pairs and an empty writer solves none (Table~\ref{tab:choices}).
+\Q{} switches access correctly in 15 pairs and solves 11. A full-history writer solves 13 and an empty writer solves none (Table~\ref{tab:choices}).
+
+\lead{When the second preference matters.}
+On eight new menus two feasible options tie for the lowest price. We switch only the tie-breaking preference. Prior Drive solves both profiles on one menu. The same writer with compiled inputs solves six and with full history all eight (Table~\ref{tab:tie}). A narrow input can prevent distractions and still discard the fact that decides a tie.
 
 \section{Which requests benefit from control?}
 \subsection{Benchmark comparisons}
@@ -67,11 +76,11 @@ In 16 pairs of four-option menus the cheapest feasible option changes with the o
 \lead{Advice.}
 RPEval grades each preference as Ignore, Support or Drive. Micro measures the share of correct roles. Macro requires the whole set to be correct. This three-way test distinguishes the two applicable roles that our binary test groups together. We used some RPEval requests and the 39 BenchPreS prompts in selector design. The 20 construction-pool questions in Section~\ref{sec:discussion} are distinct from the benchmark.
 
-Qwen3.8-Flash writes and grades across tasks. GPT-4.1 also writes advice. We use each system's own prompts (Appendix~\ref{app:routing}). For end-to-end accuracy we count invalid outputs as failures and bound missing grades by scoring them first as failures and then as successes.
+Qwen3.8-Flash writes and grades across tasks. GPT-4.1 also writes advice. Tables~\ref{tab:assigned}--\ref{tab:persist} compare complete systems with their own prompts (Appendix~\ref{app:routing}). We count invalid rankings as failures. Ranges take both extremes for unresolved outcomes (Appendix~\ref{app:protocol}).
 
 \lead{Whole answers and individual preferences.}
 \Q{} leads on whole answers with both writers (Table~\ref{tab:assigned}). With Qwen it reaches 67.17\% Macro and 84.37\% Micro. With GPT-4.1, 58 invalid rankings reduce Micro to 66.79--68.47\%, below Des2Gen's 74.76\%. Both Qwen and GLM-5.3-Flash grade \Q{} lowest on overall error severity and highest on underuse (Table~\ref{tab:regrade}).
 \lead{Two other uses of memory.}
 BenchPreS \citep{yoon2026benchpres} tests letters for a recipient. Joint requires all applicable preferences, no misuse and full task completeness. Table~\ref{tab:bench} reports appropriate application (AAR), misuse (MR), their gap and completeness, averaging rounds equally. We separate selection from delivery below.
 
-PersistBench \citep{pulipaka2026persist} primarily exercises general admission. Both \Q{} and MemGate pass all 44 matched cross-domain tasks. MemGate avoids more undue agreement, while \Q{} fully implements useful memories in 49 of 55 tasks against 32 for MemGate (Table~\ref{tab:persist}). Table~\ref{tab:persistpair} compares both systems on the wider pool.
+PersistBench \citep{pulipaka2026persist} tests restraint and useful recall. On all 78 utility tasks, \Q{} fully applies memory in 69 cases and MemGate in 46. Both earn partial or full credit on at least 76. MemGate better resists undue agreement (Tables~\ref{tab:persist} and~\ref{tab:persistpair}).

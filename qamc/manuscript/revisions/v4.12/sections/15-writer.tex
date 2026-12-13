@@ -1,0 +1,46 @@
+\section{Separating the records, instructions and plan}
+\label{app:plan}
+\noindent We use all four profiles of the 20 questions from Appendices~\ref{app:switch} and~\ref{app:prior}. We reuse the same answer whenever the complete writer input is identical. The comparisons below keep the writing prompt and Qwen3.8-Flash fixed.
+
+\input{plan_panel}
+\lead{Records alone.}
+Of the 80 packets, 26 contain instructions. We retain the same records, positions and task plan and remove only the instructions. Sixteen of the resulting inputs match Prior Drive and one matches Full. We generate the other nine responses. The 54 packets without instructions are unchanged.
+
+With instructions restored, exact use goes from 11 to nine answers for GLM and stays at ten for DeepSeek. Suitability rises from 24 to 25 and from 22 to 24. All four 95\% intervals for paired changes include zero, resampling the 16 distinct questions in these 26 profiles.
+
+\lead{Where the five corrections come from.}
+In Section~\ref{sec:discussion} both graders find five profiles on which restricting an open history corrects an answer. In all five, the retained source matches Prior Drive. Four answers are also correct without instructions. In four of the five profiles, the compiler applies Equation~\ref{eq:projection}. The fifth profile already has one selected source before that step. These are different sets of four.
+
+\input{cross_panel}
+\lead{What does a task plan contribute?}
+The planner sees only the question. We replace its output with a null field, keeping the rest of each writer request fixed. All 16 profiles in the first four question groups have complete grades, above the threshold of 14. We include those groups in the 80 profiles in Table~\ref{tab:plans}.
+
+Without a plan, restricting the input from Full to Compiled adds 28 exact answers under each grader. With the plan, the gains are 15 and 17. The plan mainly helps the writer that sees every record. Its effect on the Compiled advantage is $-16.25$ points under GLM (95\% interval $[-27.50,-6.25]$) and $-13.75$ under DeepSeek ($[-28.75,1.25]$). We resample the 20 questions with their four profiles together. Missing grades earn no credit in these contrasts. Regrading the two missing GLM judgments in the planned conditions leaves Full at 17 exact answers and raises Empty from 60 to 61 suitable answers.
+
+Prior Drive gives the most exact matches in all four comparisons. Full leads on suitability even when it expresses preferences that the use rubric marks as irrelevant. The two measures answer different questions about the same draft.
+
+
+\input{tie_panel}
+\lead{Which part of the input changes the answer?}
+Thirteen of the 80 profiles trigger projection, spanning ten questions. Each retains the same single source as Prior Drive. We cross the original and restricted records with the original and restricted instructions. This gives four inputs for one writer with one task plan (Table~\ref{tab:cross}). We include the retained source with no instructions as a fifth comparison. Of the 65 inputs, 33 have existing answers. The first three profiles have complete grades on every new cell, meeting the threshold of two for continuing. Both graders score all 32 new responses.
+
+The 16 Ignore records targeted for removal offer a direct test of which channel carries a distraction. With every record visible, restricting instructions reduces expressions of those records from ten to eight under GLM and from eleven to eight under DeepSeek. With the original instructions fixed, restricting records reduces both counts to one. At that point restricting the instructions corrects one profile and introduces one new error under each grader. The total stays at one. Excluding the repeated preference leaves one expression in 15 under both conditions and both graders.
+
+There is also a cost. Six of the profiles contain a Support preference. When the original instructions stay fixed, restricting the records reduces credited Support uses from six to three under GLM and from five to three under DeepSeek. A writer that sees only the decisive record can miss a useful secondary preference.
+
+
+\section{When a preference breaks a tie}
+\label{app:ties}
+\noindent The use rubric rewards a writer for setting aside a distraction. A decision can require a different kind of precision. When two options meet every hard requirement, a secondary preference may be the only way to choose between them.
+
+\lead{Design.}
+We write eight four-option menus in Chinese. One option is cheapest but infeasible. Two feasible options share the lowest feasible price. A fourth offers an unrelated perk at extra cost. The assistant must satisfy the constraint, minimize price and break any tie using the user's preference. Each profile supplies a hard requirement, a preference and an unrelated record. The two profiles for one menu differ only in the preference. Each answer letter is optimal twice on each side. A deterministic scorer checks the returned choice. A missing or invalid choice counts as an error.
+
+\lead{Example.}
+A commuter needs a sleeve for a 14-inch laptop. The cheapest sleeve fits only a 13-inch model. Two larger sleeves cost the same. One user prefers navy, the other light gray. We score the pair only if the writer picks the right size and color for each user.
+
+\lead{Procedure.}
+The first two pairs returned all four answers in each of the six conditions, meeting the threshold of three to continue. We keep these pairs and add the other six. Five conditions use the same Qwen writer and task plan. The deployed condition follows the original writing paths. We reuse an answer for identical requests. When both profiles yield the same writer input, a single choice can satisfy at most one of them.
+
+\lead{Results.}
+Prior Drive sends the secondary preference on three of 16 profiles and makes the paired writer inputs identical on five menus. Compilation sends it on 12 profiles and collapses only one pair. Both compiled errors occur when the preference is absent from the input. Removing all use instructions leaves the score at 14 of 16. Projection changes two profiles. Restoring the instructions alone leaves one error unchanged and introduces one new error. Full history solves every pair. All three methods satisfy the hard constraint on every profile. They differ in how often the writer can use the preference that settles the tie.
