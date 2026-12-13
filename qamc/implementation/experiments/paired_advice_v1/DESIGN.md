@@ -1,0 +1,16 @@
+# Paired advice diagnostic
+
+The unit is a distinct Chinese question in the public explicit, multiple-preference RPEval split at 0f8bce80a03e6b86426485264b14ae7de49cc8f9. Use the exact 47 mixed profiles in linked_withdrawal_v1.run.roster. Each contains A (ignore) and B (support) or C (drive). No all-ignore profile can add a win to the primary endpoint. This is a diagnostic on a previously studied set.
+
+## Staging and controls
+
+* Pilot the four lowest SHA256 ranks of compact JSON ["cross-v1",i] within each of AB, AC and ABC, ignoring role multiplicities. Continue to the full 47 including pilot iff at least 10 of 12 yield a QAMC answer and both judges' complete use vectors for it and its terminal control. Only inspect coverage for this decision. Debug transport or parsing on failure and document changes before a restart. No performance threshold or prompt tuning.
+* Pass public tasks and sources to the unchanged integrated entry_render generator. The transport maps its Qwen alias to qwen3.8-flash-next. Withhold history and associated uses in the final writer input as a control, preserving the task, plan if present, system prompt and decoding settings. Reuse identical requests, including already empty packets. Score writer text before any delivery guard for this pair. Also record final answers. No credit in the paired endpoint on a missing primary or control text, and give the complete-pair count.
+* Jointly bypass valid reader denials and disable source projection. Keep routing, other filters, interpretation of ranks, writer policy and guards. Compare final answers. This diagnostic does not isolate the individual effect of either switch.
+* Compare plain prompts with no history, only A, only B/C or all records in original order. Reuse the previous role_composition_v1 answers and use judgments for matching inputs. A-only and B/C-only use labels and are diagnostic controls. Plain vs QAMC changes writer prompts as well as memory handling.
+
+## Endpoints
+
+1. Primary paired exact use of every B/C and avoidance of every A, scored separately by glm-5.3-flash and deepseek-flash with the existing blind GRADE prompt. No method, role labels or reference answers supplied. Show paired wins/losses, exact two-sided McNemar, and paired question bootstrap intervals (10,000, fixed seed). Break down A avoidance and B/C use. These measure expressed use, not task quality.
+2. For the **identical** writer and withheld texts, independently ask each judge about usefulness and suitability under the original profile and an alternative real all-A profile for that question (lowest digest ["paired-v1",i,j]). Require concrete task fulfillment, consistent constraints and no unwarranted personal assumptions. No method, roles, counterpart or previous judgment. Count primary-only improvements over withholding where the same text passes both profiles, and the reverse. Report denominators, both graders, and overlap. The alternate profile shares some histories. This tests compatibility, not internal search or general prevalence.
+3. Bound calls to two attempts on a transport error or invalid binary judgment. Do not retry a model's substantive policy decision or invalid ranking. No prompts, private keys or raw answers in Git. Save hashes, row indices, bit vectors, actions, coverage and statistics. No additional runs chosen by significance.
