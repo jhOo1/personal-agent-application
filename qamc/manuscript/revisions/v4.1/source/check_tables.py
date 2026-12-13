@@ -201,8 +201,13 @@ def check_choice():
    assert len({row['arms'][name]['request'] for name in ('compiled','full','stripped')})==1
  assert r'C\enspace Black & 25\,cm & \textbf{27} & 28' in fig
  assert r'D\enspace White & 25\,cm & 27 & \textbf{27}' in fig
- ablation=re.findall(r'^\\choicecount.*\{(\d+)/24\}\{(\d+)/24\}$',fig,re.M)
- assert [[int(x) for x in row] for row in ablation]==list(map(list,zip(*reversed(paired_inputs['complete_totals']))))
+ import contrast
+ run=contrast.report(json.loads((root/'price_extra.json').read_bytes()))
+ assert run['requests']==dict(original=92,added=4,added_assignments=7,invalid_added=0)
+ assert run['totals']==dict(unique=[32,32],tied=[16,32])
+ assert [run['adding_secondary'][k]['changed'] for k in ('tied','unique')]==[16,0]
+ ablation=re.findall(r'^\\choicecount.*\{(\d+)/32\}\{(\d+)/32\}$',fig,re.M)
+ assert [list(map(int,row)) for row in ablation]==list(map(list,zip(run['totals']['tied'],run['totals']['unique'])))
  bar3=(root/'figures/benefit.tex').read_text(encoding='utf8')
  rows=re.findall(r'^\\parts.*\{(\d+)\}\{(\d+)\}$',bar3,re.M)
  chart=[pools['EQ'][j][-2:] for j in ('GLM','DeepSeek','intersection')]
@@ -270,7 +275,8 @@ def check_delivery():
   n=Counter(block['compiled'])
   assert sum(n.values())==24
   assert n['beats_shared']==share and 24-n['missing_pair']-n['no_swap_win']==swap
- assert 'preferences in both directions' in opening and 'two studies of 24 questions' in opening
+ assert '16 of 32 choices' in opening and 'two studies of 24 questions' in opening
+ assert '11 and eight questions' in opening and '16 and 14 questions' in opening
  assert 'from 16 to five and from 14 to three' in (root/'sections/04-choice.tex').read_text(encoding='utf8')
  replication = two_people.verify()
  claim=replication['primary']
@@ -313,6 +319,31 @@ def check_delivery():
  assert '23 of 48' in text and '15.1' in sup and '96 successful' in sup
  assert f"{costs['Mixed']['calls']} calls versus {costs['Empty-matched']['calls']}" in sup
 
+def check_new_controls():
+ import third, json
+ from standing import action_table,diagnose
+ scores=third.report(json.loads((root/'third.json').read_bytes()))
+ assert [(r['n'],r['first'],r['ordinal'],r['upper'],r['additive'],r['both'],r['parsed']) for r in scores]==[
+   (24,13,11,11,5,5,95),(24,10,8,10,3,3,96)]
+ assert [r['by_original_test']['tie_gap'] for r in scores]==[6,3]
+ user=(root/'sections/04-choice.tex').read_text(encoding='utf8')
+ assert 'Eleven and eight' in user and 'nine of the 20 tie cases' in user
+ assert '191 of 192 votes' in (root/'sections/08-components.tex').read_text(encoding='utf8')
+ m=action_table.load()
+ assert action_table.table(m)==(root/'figures/standing.tex').read_text(encoding='utf8')
+ assert [m['methods'][k]['exact'] for k in action_table.ARMS]==[7,46,7,27,9,8]
+ main=m['contrasts']['prior']
+ assert (main['wins'],main['losses'],main['p_exact'],main['ci'])==(1,0,1,[0,1.5])
+ assert m['specialist']==0 and m['plans']==200 and m['unavailable_gold']==4
+ tr=diagnose.diagnose()
+ assert [tr[k] for k in ('needed','kept','empty','empty_needed','asked','full_rank')]==[352,32,144,95,130,2]
+ assert [tr['stage_'+str(i)+'_loss'] for i in [1,2,3]]==[27,189,104]
+ assert [tr[k] for k in ('singleton_profiles','singleton_visible','singleton_needed')]==[122,30,260]
+ assert tr['applicable_B']+tr['applicable_C']==212
+ assert diagnose.read('audit')['writer_replay']['distinct_writers']==656
+ assert '212 of 260' in (root/'sections/09-standing.tex').read_text(encoding='utf8')
+
+
 def verify():
  check_delivery()
  verify_input_rules()
@@ -335,6 +366,7 @@ def verify():
   assert budget['full'][j]['mix_minus_repeat']['P']==1
  assert round(budget['compiled']['mean']['mix_minus_repeat']['P'],2)==2.48
  assert check_choice()==34
+ check_new_controls()
  check_mechanisms()
  check_studies()
  check_questions()
@@ -407,5 +439,5 @@ def verify():
    _,name,*fields=[x.strip() for x in line.strip('|').split('|')]
    glms[name]=[str(D(v).quantize(D('0.1'),rounding=ROUND_HALF_UP)) for v in fields[:2]]+fields[2:]
  assert [glms[n] for n in ('RP-Reasoner','Des2Gen','MemAdapter','MemGate','QAMC')]==t[9][-5:]
- print(f'{len(data)} entries plus 30 expansion entries and six matched contrasts in 9 paper tables and 5 separate tabulations, plus 48 paired, price and benefit values, 35 example scores and margins, and 48 rule comparisons verified. Both 24-question blocks, 360 ordered judgments, recipient comparisons, repeated entries, leaders, coverage, withdrawal, fixed pairs, input identities, disagreement, price and access checks passed.')
+ print(f'{len(data)} entries plus 30 expansion entries and six matched contrasts in 9 paper tables and 5 separate tabulations, Table 10 rebuilt from 200 dialogues, plus 48 paired, price and benefit values, 35 example scores and margins, and 48 rule comparisons verified. Both 24-question blocks, 360 original and 192 additional ordered judgments, recipient comparisons, repeated entries, leaders, coverage, withdrawal, fixed pairs, input identities, disagreement, price and access checks passed.')
 if __name__=='__main__':verify()

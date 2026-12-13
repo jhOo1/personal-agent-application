@@ -1,5 +1,5 @@
 \begin{abstract}
-Which decision should a memory change? A shopper wants the cheapest pages that fit an album. A preference for black settles a tie. One extra yuan makes the same preference irrelevant to the purchase. We introduce Query-Adaptive Memory Control (\Q), which links instructions to the memories that justify them. This lets us change the evidence a writer sees while holding its task plan fixed. With Qwen, \Q{} satisfies all preference roles on 403 of 600 RPEval requests, compared with 354 for Des2Gen. In a records-only control, adding the buyer's preference raises correct choices from 12 to 24 out of 24 at equal prices. Both inputs yield 24 correct choices at a unique minimum. We then ask who needs a different answer. In two studies of 24 questions each, the intended assignment beats a swap on 16 and 14 questions but beats the best shared draft on only five and three. Direct comparisons reveal preferences in both directions among tied ratings.
+Which decision should a memory change? A shopper wants the cheapest pages that fit an album. A preference for black settles a tie. One extra yuan makes the same preference irrelevant to the purchase. We introduce Query-Adaptive Memory Control (\Q), which links instructions to the memories that justify them. This lets us change the evidence a writer sees while holding its task plan fixed. With Qwen, \Q{} satisfies all preference roles on 403 of 600 RPEval requests, compared with 354 for Des2Gen. In a records-only control, adding the buyer's preference changes 16 of 32 choices at equal prices, all for the better. At a unique minimum all 32 choices are correct either way. In two studies of 24 questions each, summed ratings favor assigning drafts to their intended recipients over swapping on 16 and 14 questions, and over sharing the best draft on five and three. In direct comparisons, both graders prefer each recipient's own draft to every distinct alternative on 11 and eight questions.
 \end{abstract}
 
 \section{Introduction}
@@ -15,7 +15,7 @@ How could we tell what the allergy contributed? Deleting the record \say{allergi
 These interventions motivate \emph{Query-Adaptive Memory Control} (\Q). Figure~\ref{fig:method} illustrates the three distinctions behind its design.
 
 \lead{Relevance $\neq$ applicability.}
-The quiet room matters for a working lunch. For takeout it has no bearing on which dish to order. The compiler decides whether the task calls for history and which records to pass on.
+A quiet room matters for a working lunch. For takeout the compiler can drop that preference and still pass on the allergy.
 
 \lead{Discovery $\neq$ differentiation.}
 The allergy can help us find Oak. For separate orders to improve on either common choice, each diner must prefer their own dish.

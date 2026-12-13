@@ -1,7 +1,7 @@
 \section{How memory changes an answer}
 \subsection{Admitting a profile}
 \label{sec:fixed}
-For each of 20 questions from the RPEval construction pool, we vary one record between Ignore, Support and Drive. Three irrelevant records stay fixed. GLM-5.3-Flash and DeepSeek-Flash independently score the resulting answers. All rows of Table~\ref{tab:fixed} use the same Qwen writer and question-only plan. Gate passes the full history when \Q{} admits a record. Prior Drive passes only the records the prior ranks decisive. Both off bypasses the veto and projection while retaining the packet builder.
+For each of 20 questions from the RPEval construction pool, we vary one record between Ignore, Support and Drive. Three irrelevant records stay fixed. GLM-5.3-Flash and DeepSeek-Flash independently score the resulting answers. All rows of Table~\ref{tab:fixed} use the same Qwen writer and question-only plan. Gate passes the full history when \Q{} admits a record. Prior Drive passes only the records the prior ranks decisive. Both off keeps the packet builder.
 
 \noindent\begin{minipage}{\linewidth}
 \centering\small
@@ -37,7 +37,7 @@ We add a fourth profile with both a decisive and a supporting record to each que
 Restricting only instructions leaves eight of 16 distractors visible in the answers under both graders. Restricting only records leaves one distraction in the answers and 28 unsupported references in the inputs. Joint withdrawal clears all 28 references. One distraction remains, on a different question (Figure~\ref{fig:withdrawal}).
 
 \lead{Which sources would a single reader lose?}
-We replace the agreement test by the prior's Drive votes, keeping linked uses. This differs from Prior Drive, which passes bare records. The change narrows seven more of the 80 profiles. Both graders credit all seven decisive preferences either way. With agreement they credit three and four of five supporting preferences, compared with two each using the prior alone. They also find more irrelevant use (Appendix~\ref{app:controls}). Both graders accept both caf\'e answers, yet only the one mentioning plants earns credit for the supporting preference.
+We replace the agreement test by the prior's Drive votes, keeping linked uses. This differs from Prior Drive, which passes bare records. The change narrows seven more of the 80 profiles. Both graders credit all seven decisive preferences either way. With agreement they credit three and four of five supporting preferences, compared with two each using the prior alone. They also find more irrelevant use (Appendix~\ref{app:controls}). For a quiet caf\'e request both answers address noise. Only the full proposal retains a preference for natural surroundings and prompts a suggestion to look for a garden view.
 
 \input{figures/price}
 \subsection{One error or several?}
@@ -85,3 +85,6 @@ Full & 86.52 & 4.50 & 82.02 & 4.77 & 54.29\\
 \noindent How much does selection change the draft itself? We vary the records on 77 letters and hold the 118 model-selected drafts fixed. Across this batch, selection raises Joint by 10.94 points and cuts misuse from 4.34\% to 0.91\%. Rendering the selected drafts adds 3.17 points (Table~\ref{tab:factorial}).
 
 On the direct path the drafts pass 169 of 231 trials against 137 for Des2Gen. When both systems can render emphasis on 44 separate letters, each passes 27 (Appendix~\ref{app:ablations}).
+
+\subsection{Standing instructions}
+On 200 NLSI dialogues \citep{moghe2024nlsi} we pair the frozen controller with a common Qwen writer that predicts API calls. Full matches 46 references. Compiled matches eight and Prior Drive seven (one win, no losses, $p=1$). In 122 dialogues the reader supplies one role per record where the compiler expects a ranking (Appendix~\ref{app:nlsi}).

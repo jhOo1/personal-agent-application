@@ -1,0 +1,17 @@
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\centering\small\setlength{\tabcolsep}{1pt}
+\begin{widetable}{lrrrr}{10}
+\toprule
+Input & Keep$\uparrow$ & Other$\downarrow$ & Set$\uparrow$ & Action$\uparrow$\\
+\midrule
+Empty & 0.0 & \best{0.0} & 50 & 7\\
+Full & \best{100.0} & 100.0 & 0 & \best{46}\\
+Prior Drive & 4.8 & \best{0.0} & 54 & 7\\
+Drive $+$ Support & 71.9 & 3.0 & \best{122} & 27\\
+Records & 9.1 & 4.5 & 54 & 9\\
+\rowcolor{ours}Compiled & 9.1 & 4.5 & 54 & 8\\
+\bottomrule
+\end{widetable}
+\captionof{table}{Standing instructions on 200 NLSI dialogues. Keep and Other give the percentages of applicable and irrelevant instructions shown to the writer. Set and Action count exact matches to the applicable set and the requested calls.}
+\label{tab:standing}
+\end{minipage}\par\smallskip

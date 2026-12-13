@@ -8,10 +8,10 @@ A buyer wants the cheapest pages that fit a family photo album. Size rules out A
 We construct 16 menus with four options each. Two buyers share a requirement and two irrelevant records. They prefer opposite versions of the product. We first filter by feasibility, then minimize price and finally break ties by preference. Each option label wins equally often.
 
 \lead{Which record made the difference?}
-On 12 complete menus we supply the requirement alone or with the designated tie breaker, fixing the plan within each price condition. Both buyers share the first answer. At a tie this limits it to 12 correct choices out of 24. Adding the preference raises the count to 24. With a unique minimum both inputs score 24.
+For every menu we supply the requirement alone or with the designated tie breaker, fixing the plan within each price condition. Both buyers share the first answer. At a tie it attains the ceiling of 16 correct choices out of 32. Adding the preference corrects the other 16. With a unique minimum all 32 choices are correct either way.
 
 \lead{What should the writer see?}
-Counting both buyers at both prices, Prior Drive solves six menus, Compiled 13 and Drive plus Support all 16. A reader can discard a tie breaker before the writer knows there is a tie.
+Prior Drive solves six complete menus, Compiled 13 and Drive plus Support all 16. A supporting record can settle a tie.
 
 \subsection{Two tests on the same drafts}
 \label{sec:shared}
@@ -43,7 +43,7 @@ A correct choice earns one point. At a unique minimum, one Compiled choice stric
 
 \subsection{Sharing advice}
 \label{sec:symmetric}
-On 47 RPEval questions, we pair a user who has applicable preferences with one who has only irrelevant records. Both graders identify 14 improvements over Empty for the first user. Ten drafts also serve the second user (Appendix~\ref{app:controls}). What happens when both have a say?
+On 47 RPEval questions, we pair a user who has applicable preferences with one who has only irrelevant records. Both graders identify 14 improvements over Empty for the first user. Ten drafts also serve the second user (Appendix~\ref{app:controls}). We next give both people a decisive preference.
 
 \lead{Two active profiles.}
 For each of 24 questions from the RPEval construction pool we fix a supporting preference and two irrelevant records. Only the decisive record changes between the two profiles. We keep the question-only plan and Qwen writer fixed. Full and Prior Drive follow Table~\ref{tab:fixed}. Records supplies the retained records alone. Compiled adds their linked instructions. Repeat gives the writer additional chances without memory.
@@ -53,15 +53,12 @@ GLM and DeepSeek score each draft for each user separately. Advice earns zero if
 \lead{One person gains.}
 For 23 of 48 Compiled drafts, both graders give the intended user a higher score than with Empty. No draft earns a higher score from both graders for the other user. Of the 23, both graders lower the other user's score in three cases and disagree about a loss in six. The remaining 14 yield shared gains on 11 questions (Figure~\ref{fig:personal}).
 
-\lead{A gathering and a wedding.}
-Moving a photo stop from the lawn to the atrium at Tianmuli offers shelter and suits both organizers. Two wedding guests need different gifts. Cookware and engraved cups each earn full marks from just one guest.
-
 \subsection{Would another attempt suffice?}
 \label{sec:witness}
-Including Empty, Compiled uses 66 distinct writer calls in the first study. We match these per question with later draws from the Empty prompt at temperature zero. Repeat yields a shared gain on one question against eleven with Compiled. Taking two extra draws on every question gives the same contrast.
+We match the writer calls per question in the first study (66 in total for Compiled plus Empty) with new draws from Empty at temperature zero. Repeat gives one shared gain against eleven with Compiled. Taking two extra draws per question gives the same contrast.
 
 \lead{A second study.}
-Before generation, we fix the next 24 questions in hash order and specify one primary comparison, Compiled versus Repeat on Eq.~\ref{eq:personal}. We draw a new Empty answer per question and interleave two further drafts per condition at temperature 0.7.
+Before generation, we fix the next 24 questions in hash order and specify one primary comparison, Compiled versus Repeat on Eq.~\ref{eq:personal}. We interleave a fresh Empty and two draws per condition at temperature 0.7.
 
 Compiled yields a shared improvement on six questions and Repeat on two, with six wins, two losses and 16 ties. The difference is four questions (95\% paired bootstrap interval $[-1,9]$, two-sided exact McNemar $p=.289$).
 
@@ -69,10 +66,13 @@ Compiled yields a shared improvement on six questions and Repeat on two, with si
 On the two blocks, requiring at least half credit for both people under both graders leaves seven and four shared gains with Compiled, six and eight with Full, and zero and two with Repeat.
 
 \lead{When does a swap overstate the gain?}
-Across all four policies, the intended pair beats a swap more often than it beats sharing (Figure~\ref{fig:personal}). For Compiled the counts fall from 16 to five and from 14 to three. In each study, 10 of the 11 differences involve a tie. If a grader scores both drafts equally for one person, sharing the other person's draft preserves the total.
+Across all four policies, the intended pair beats a swap more often than it beats sharing (Figure~\ref{fig:personal}). For Compiled the counts fall from 16 to five and from 14 to three. In each study, 10 of the 11 differences involve a tie. If one person gets the same score for both drafts, sharing the other person's draft preserves the total.
 
 \lead{What does a tie mean?}
-On these 20 questions, we ask each grader to compare the two anonymous drafts directly for each recipient in both orders. Of 50 judgments that originally favored the intended draft, 47 still favor it in both orders. The 30 ties tell a different story. Graders consistently choose the intended draft in 17 cases and the other draft in six. Five choices follow display order and two comparisons are incomplete. A tied score can hide a preference in either direction.
+On these 20 questions each grader compares both drafts for each user in both orders. Of 50 judgments favoring the intended draft, 47 still favor it in both orders. Among 30 ties, graders consistently prefer the intended draft in 17 cases and the other draft in six.
+
+\lead{Who prefers a separate answer?}
+We require both graders to prefer each recipient's draft to every distinct alternative in both orders, including comparisons with Empty. Sharing any draft then hurts someone. Eleven and eight questions pass this test, including all eight wins under summed ratings and nine of the 20 tie cases (Appendix~\ref{app:controls}).
 
 \lead{What does selection add?}
 Full yields ten shared gains per study. In the second, Full and Repeat use 96 calls each with planning. Compiled uses 240 with selection. Selection improves exact use over Full (Table~\ref{tab:fixed}), while Full can already find options worth sharing.

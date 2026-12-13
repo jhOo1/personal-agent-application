@@ -1,0 +1,6 @@
+\section{Standing instructions}
+\label{app:nlsi}
+We take one test example per dialogue in hash order, excluding training and validation overlaps by ID or normalized text. The six conditions share a task plan. Identical requests share a response, leaving 656 distinct writer calls. Records drops the use field from Compiled.
+
+\input{figures/standing}
+\noindent We compare multisets of calls and arguments, normalizing case, whitespace and empty argument positions. Unparseable outputs and four unparseable references count as errors. For Compiled minus Prior Drive the paired 95\% bootstrap interval is $[0,1.5]$ points (10,000 resamples). The general path sends no records on 144 dialogues, including 95 with applicable instructions. Of 352 applicable instructions, 27 are lost when the router requests no fields, 189 when no field yields records and 104 in partially retained profiles. Only two of 130 requests for rankings return full permutations. In 122 others the rejected single labels mark 212 of 260 applicable instructions as Support or Drive. The writer sees only 30 of those 260 instructions.

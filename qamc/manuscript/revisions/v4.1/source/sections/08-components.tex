@@ -26,19 +26,21 @@ Sharing a random personalized draft gives the same expected total $R$ as random 
 We compare each intended pair with each shared option. Identical assignments cancel. Elsewhere we take the lower grade for the pair and the higher one for sharing. Eight questions still admit a winning pair from the pooled drafts and four from a single policy with Empty (Supplement S1).
 
 \lead{Direct comparisons.}
-We obtain 351 of 360 judgments on 22 and 23 distinct Compiled pairs. On 13 and 10 questions both graders choose each recipient's draft in both orders, including all eight wins over sharing. Resolving missing votes in favor of intended drafts yields 13 and 12. All 15 order-sensitive judgments favor the first position. These comparisons exclude Empty.
+With 351 of 360 votes, both graders prefer both intended drafts to their counterparts in both orders on 13 and 10 questions. All 15 order reversals favor the first position.
+
+Only 25 questions can still pass with missing votes resolved favorably. Empty duplicates one draft on one question. The other 24 yield 191 of 192 votes. The upper bounds are 11 and ten wins.
 
 \lead{Menu comparisons.}
-On 12 menus, both users at both prices have matched plans and record order with no attached instructions. Allowing either outcome for the four incomplete menus, adding the secondary record changes the total by $-1$ to 0 at unique prices and 16 to 19 at ties.
+The 128 decisions in Figure~\ref{fig:price}b use 96 distinct writer inputs. Each pair of buyers shares one requirement-only answer.
 
 \lead{Varying one role.}
-Of 756 questions, 102 pass the filters for published requests, examples, near duplicates and distinct records. We take 20 in hash order and balance record position. Excluding one record overlap leaves 19 questions for access. Exact convolution covers $3^{17}$ assignments and includes two recovered GLM grades. Across all 80 profiles, Compiled gains 28 exact matches over Full under both graders without a plan and 15 and 17 with a plan.
+Of 756 questions, 102 pass the filters for published requests, examples, near duplicates and distinct records. We take 20 in hash order and balance record position. Excluding one record overlap leaves 19 questions for access. Exact convolution covers $3^{17}$ assignments and includes two recovered GLM grades. On 80 profiles Compiled gains 28 exact matches over Full per grader without a plan and 15 and 17 with one.
 
 \input{figures/withdrawal}
 \lead{Source selection.}
-On 47 RPEval and 80 constructed profiles the prior alone makes the same 23 reductions as Eq.~\ref{eq:selection} and nine more. On the seven changed construction profiles, irrelevant uses fall from six of 16 for each grader to zero and one. Of 80 answers, exact matches rise from 32 to 35 and 40 to 42. Suitable answers stay at 77 and fall from 71 to 68.
+On 47 RPEval and 80 constructed profiles the prior alone makes the same 23 reductions as Eq.~\ref{eq:selection} and nine more. For seven changed profiles, irrelevant uses fall from six of 16 per grader to zero and one. On all 80, exact matches rise from 32 to 35 and 40 to 42. Suitable answers stay at 77 and fall from 71 to 68.
 
-In the first 48 active profiles, agreement narrows 12 proposals. On seven others with disjoint Drive sets the prior alone would drop seven supporting and five irrelevant records. Exclusion and dietary rules change none of the 48 inputs.
+Of 48 active profiles, agreement narrows 12. In seven with disjoint Drive sets the prior alone drops seven supporting and five irrelevant records.
 
 On ten RPEval profiles, joint withdrawal clears 32 references left by removing records alone. Both yield eight suitable answers under GLM and seven under DeepSeek.
 
@@ -47,18 +49,18 @@ On ten RPEval profiles, joint withdrawal clears 32 references left by removing r
 The veto wins 87 and loses 63. Projection wins 12 and loses four (two-sided exact McNemar $p=.060$ and $.077$). On the 548 drafts shared with Table~\ref{tab:main}, the two controls raise exact matches from 345 to 366.
 
 \lead{Letters.}
-Counting missing grades as either successes or failures bounds the draft advantage at 11.69--14.72 points on 231 direct trials and the delivery advantage at 3.67--9.60 points on 354 model-selection trials. With equal access to emphasis on 44 other letters, each method wins six.
+Allowing either outcome for missing grades bounds the lead over Des2Gen at 11.69--14.72 points on 231 direct drafts and 3.67--9.60 on 354 model-selected deliveries. With equal rendering each wins six of 44 other letters.
 
 \section{Matching writer calls}
 \label{app:expansion}
 \input{figures/expansion}
-All 96 interleaved repeats differ from the originals at temperature zero. One missing GLM grade scores zero. For Compiled, switching versus repeating changes $P$ by $3$ $[-0.5,7.5]$ and $3.5$ $[-0.5,8.5]$ (10,000 question resamples). Starting from Full, both graders give switching one extra point.
+All 96 repeats differ at temperature zero. One missing GLM grade scores zero. Switching from Compiled instead of repeating changes $P$ by $3$ $[-0.5,7.5]$ and $3.5$ $[-0.5,8.5]$ (10,000 question resamples). Switching from Full adds one point per grader.
 
 \lead{Generation cost.}
-The four policies with Empty use 351 calls versus 180 for repeated Empty, or 632,426 versus 268,521 tokens. Both pools use the same 24 plans and 24 Empty drafts. With one plan and three drafts per question, Full plus Empty and three Empty draws each use 96 successful calls. Full uses 15.1\% more tokens (151,317 vs.\ 131,485).
+The pools share 24 plans and Empty drafts. Pooling four policies uses 351 calls versus 180 for repeated Empty (632,426 vs.\ 268,521 tokens). Full with Empty and three Empty draws each use 96 successful calls. Full costs 15.1\% more tokens (151,317 vs.\ 131,485).
 
 \input{figures/repeat}
 \lead{Repeated Empty.}
-The 132 new texts receive 528 grades. Repeating Empty raises $C$ from 24.5 and 15.5 to 29.5 and 21.5. The four policies with Empty reach 39.5 and 33.5. Matching calls leaves 10 of 15 points and 12 of 18 above the initial answer. Selecting with one grader and evaluating with the other gives a mean gain of 10.08 over repeated Empty ($[7.44,12.81]$).
+The 132 new texts receive 528 grades. Repeating Empty raises $C$ from 24.5 and 15.5 to 29.5 and 21.5. At equal cost in calls the four policies retain 10 of 15 points and 12 of 18 above the initial answer. Selecting with one grader and evaluating with the other gives a mean gain of 10.08 over repeated Empty ($[7.44,12.81]$).
 
 Of the 24 questions, 11 have one draft that beats all repeated Empty drafts under both graders. Eight admit a pair beating all shared options. Five satisfy both.

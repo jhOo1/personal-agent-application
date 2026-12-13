@@ -1,0 +1,292 @@
+{
+  "post_hoc": true,
+  "sampling": {
+    "assigned": 200,
+    "earlier_group_overlap": 0,
+    "earlier_text_overlap": 0,
+    "skipped_only_for_other_group_member": 0,
+    "candidate_only_n": 200,
+    "common_examples": 200,
+    "changed_positions": 0,
+    "same_ordered_sample": true
+  },
+  "writer_replay": {
+    "verified_slots": {
+      "empty": 200,
+      "full": 200,
+      "prior": 200,
+      "broad": 200,
+      "records": 200,
+      "compiled": 200
+    },
+    "distinct_writers": 656,
+    "distinct_attempt_files_read": 1415,
+    "binding": "reconstructed_request_digest"
+  },
+  "symmetric_parser": {
+    "n": 200,
+    "frozen_gold_valid": 196,
+    "symmetric_gold_valid": 196,
+    "gold_changed": 0,
+    "arms": {
+      "empty": {
+        "frozen": 7,
+        "symmetric": 7,
+        "gained": 0,
+        "lost": 0
+      },
+      "full": {
+        "frozen": 46,
+        "symmetric": 46,
+        "gained": 0,
+        "lost": 0
+      },
+      "prior": {
+        "frozen": 7,
+        "symmetric": 7,
+        "gained": 0,
+        "lost": 0
+      },
+      "broad": {
+        "frozen": 27,
+        "symmetric": 27,
+        "gained": 0,
+        "lost": 0
+      },
+      "records": {
+        "frozen": 9,
+        "symmetric": 9,
+        "gained": 0,
+        "lost": 0
+      },
+      "compiled": {
+        "frozen": 8,
+        "symmetric": 8,
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "frozen_primary": {
+      "wins": 1,
+      "ties": 199,
+      "losses": 0
+    },
+    "symmetric_primary": {
+      "wins": 1,
+      "ties": 199,
+      "losses": 0
+    }
+  },
+  "author_slots": {
+    "empty": {
+      "nonempty_suppressed": 2,
+      "nlsi": {
+        "gated": {
+          "n": 200,
+          "valid": 200,
+          "errors": {},
+          "exact": 7,
+          "f1_valid_pct": 25.4316
+        },
+        "ungated": {
+          "n": 200,
+          "valid": 200,
+          "errors": {},
+          "exact": 7,
+          "f1_valid_pct": 25.4316
+        }
+      },
+      "taps": {
+        "gated": {
+          "n": 200,
+          "valid": 200,
+          "errors": {},
+          "exact": 8,
+          "f1_valid_pct": 27.5872
+        },
+        "ungated": {
+          "n": 200,
+          "valid": 200,
+          "errors": {},
+          "exact": 8,
+          "f1_valid_pct": 27.5872
+        }
+      }
+    },
+    "full": {
+      "nonempty_suppressed": 0,
+      "nlsi": {
+        "gated": {
+          "n": 200,
+          "valid": 200,
+          "errors": {},
+          "exact": 48,
+          "f1_valid_pct": 55.5067
+        },
+        "ungated": {
+          "n": 200,
+          "valid": 200,
+          "errors": {},
+          "exact": 48,
+          "f1_valid_pct": 55.5067
+        }
+      },
+      "taps": {
+        "gated": {
+          "n": 200,
+          "valid": 200,
+          "errors": {},
+          "exact": 53,
+          "f1_valid_pct": 59.7573
+        },
+        "ungated": {
+          "n": 200,
+          "valid": 200,
+          "errors": {},
+          "exact": 53,
+          "f1_valid_pct": 59.7573
+        }
+      }
+    },
+    "prior": {
+      "nonempty_suppressed": 2,
+      "nlsi": {
+        "gated": {
+          "n": 200,
+          "valid": 200,
+          "errors": {},
+          "exact": 7,
+          "f1_valid_pct": 27.3024
+        },
+        "ungated": {
+          "n": 200,
+          "valid": 200,
+          "errors": {},
+          "exact": 7,
+          "f1_valid_pct": 27.3024
+        }
+      },
+      "taps": {
+        "gated": {
+          "n": 200,
+          "valid": 200,
+          "errors": {},
+          "exact": 8,
+          "f1_valid_pct": 29.5004
+        },
+        "ungated": {
+          "n": 200,
+          "valid": 200,
+          "errors": {},
+          "exact": 8,
+          "f1_valid_pct": 29.5004
+        }
+      }
+    },
+    "broad": {
+      "nonempty_suppressed": 2,
+      "nlsi": {
+        "gated": {
+          "n": 200,
+          "valid": 200,
+          "errors": {},
+          "exact": 28,
+          "f1_valid_pct": 46.8082
+        },
+        "ungated": {
+          "n": 200,
+          "valid": 200,
+          "errors": {},
+          "exact": 28,
+          "f1_valid_pct": 46.8082
+        }
+      },
+      "taps": {
+        "gated": {
+          "n": 200,
+          "valid": 200,
+          "errors": {},
+          "exact": 31,
+          "f1_valid_pct": 50.8731
+        },
+        "ungated": {
+          "n": 200,
+          "valid": 200,
+          "errors": {},
+          "exact": 31,
+          "f1_valid_pct": 50.8731
+        }
+      }
+    },
+    "records": {
+      "nonempty_suppressed": 1,
+      "nlsi": {
+        "gated": {
+          "n": 200,
+          "valid": 200,
+          "errors": {},
+          "exact": 9,
+          "f1_valid_pct": 28.4107
+        },
+        "ungated": {
+          "n": 200,
+          "valid": 200,
+          "errors": {},
+          "exact": 9,
+          "f1_valid_pct": 28.4107
+        }
+      },
+      "taps": {
+        "gated": {
+          "n": 200,
+          "valid": 200,
+          "errors": {},
+          "exact": 11,
+          "f1_valid_pct": 30.6291
+        },
+        "ungated": {
+          "n": 200,
+          "valid": 200,
+          "errors": {},
+          "exact": 11,
+          "f1_valid_pct": 30.6291
+        }
+      }
+    },
+    "compiled": {
+      "nonempty_suppressed": 1,
+      "nlsi": {
+        "gated": {
+          "n": 200,
+          "valid": 200,
+          "errors": {},
+          "exact": 8,
+          "f1_valid_pct": 26.9884
+        },
+        "ungated": {
+          "n": 200,
+          "valid": 200,
+          "errors": {},
+          "exact": 8,
+          "f1_valid_pct": 26.9884
+        }
+      },
+      "taps": {
+        "gated": {
+          "n": 200,
+          "valid": 200,
+          "errors": {},
+          "exact": 9,
+          "f1_valid_pct": 29.0137
+        },
+        "ungated": {
+          "n": 200,
+          "valid": 200,
+          "errors": {},
+          "exact": 9,
+          "f1_valid_pct": 29.0137
+        }
+      }
+    }
+  }
+}
