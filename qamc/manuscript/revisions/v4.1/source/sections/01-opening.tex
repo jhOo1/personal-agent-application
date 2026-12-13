@@ -1,5 +1,5 @@
 \begin{abstract}
-Should two colleagues order different lunches if one has a food allergy? The allergy can help an assistant find a meal both can eat. Query-Adaptive Memory Control (\Q) links instructions to their source records so we can vary what the writer sees under a fixed task plan. With Qwen, \Q{} improves whole-request accuracy over Des2Gen by 8.2 percentage points on RPEval. We then hold the drafts fixed and change who receives them. A swap can hurt just one person. We test whether sharing a draft would work as well as separate delivery. Across two studies of 24 questions each, this comparison often hinges on tied ratings. Comparing drafts directly reveals preferences in both directions. In the second study, compiled memory improves on memory-free advice for one person without lowering the other's score on six questions, versus two with repeated memory-free attempts ($p=.289$). In a travel task, one yuan can make the same ticket optimal for both travelers.
+Which decision should a memory change? A shopper wants the cheapest pages that fit an album. A preference for black settles a tie. One extra yuan makes the same preference irrelevant to the purchase. We introduce Query-Adaptive Memory Control (\Q), which links instructions to the memories that justify them. This lets us change the evidence a writer sees while holding its task plan fixed. With Qwen, \Q{} satisfies all preference roles on 403 of 600 RPEval requests, compared with 354 for Des2Gen. In a records-only control, adding the buyer's preference raises correct choices from 12 to 24 out of 24 at equal prices. Both inputs yield 24 correct choices at a unique minimum. We then ask who needs a different answer. In two studies of 24 questions each, the intended assignment beats a swap on 16 and 14 questions but beats the best shared draft on only five and three. Direct comparisons reveal preferences in both directions among tied ratings.
 \end{abstract}
 
 \section{Introduction}
@@ -10,7 +10,7 @@ The assistant recalled every preference. It let the noise level decide where I a
 
 Suppose the assistant recommends Oak's peanut-free tofu bowl instead. My colleague has no allergy and would happily order the same lunch. Identical orders tell us little about how the assistant found Oak. Different orders leave open whether one dish would have suited us both.
 
-To separate these possibilities, we intervene twice. First we change what the writer knows. Deleting a record can leave a derived instruction in the prompt, and replanning can change the task itself. We therefore link instructions to their sources and vary both under the same plan. Then we hold the resulting answers fixed and change who receives them.
+How could we tell what the allergy contributed? Deleting the record \say{allergic to peanuts} leaves the answer almost predetermined if the writer still sees \say{avoid peanut sauces}. Asking the assistant to plan again may change other decisions as well. We link each instruction to its source so we can withdraw both under the same plan. Then we hold the drafts fixed and vary who receives them.
 
 These interventions motivate \emph{Query-Adaptive Memory Control} (\Q). Figure~\ref{fig:method} illustrates the three distinctions behind its design.
 
@@ -18,13 +18,13 @@ These interventions motivate \emph{Query-Adaptive Memory Control} (\Q). Figure~\
 The quiet room matters for a working lunch. For takeout it has no bearing on which dish to order. The compiler decides whether the task calls for history and which records to pass on.
 
 \lead{Discovery $\neq$ differentiation.}
-The allergy can guide the search. Whether we need different meals depends on what we find.
+The allergy can help us find Oak. For separate orders to improve on either common choice, each diner must prefer their own dish.
 
 \lead{Admission $\neq$ realization.}
 If I ask the assistant to emphasize the question about the sauce in a note to the restaurant, the writer can see that instruction and still miss it. We compare the draft and the delivered note on identical wording.
 
 \lead{Contributions.}
-We introduce a compiler that controls the records and instructions a writer receives. We evaluate it across advice, correspondence and recurring tasks. We test the same drafts twice, once as options to share and once as answers to particular people. A one-yuan change in price lets us switch between the two outcomes while keeping the people and preferences fixed.
+We compile a history into records and instructions for a particular task. Across advice, correspondence and recurring tasks, we trace how these inputs affect the final answer. Two experiments isolate the decisions at stake. A one-yuan price change determines when a preference breaks a tie. Scoring each draft for both recipients reveals when one answer can match the benefit of two.
 
 \section{Related Work}
 \lead{Deciding what to use.}

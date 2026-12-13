@@ -187,6 +187,22 @@ def check_choice():
  bars=re.findall(r'^\\pairrow.*\{(\d+)\}\{(\d+)\}\{(\d+)\}$',fig,re.M)
  assert [[int(x) for x in bar] for bar in bars]==[
   [r['unique']['paired'],r['tied']['paired'],r['both_prices']] for r in menu.values()]
+ import json
+ choices=re.findall(r'^\\pairrow.*?\}\{([A-D])\}\{([A-D])\}\{\d+\}\{\d+\}\{\d+\}$',fig,re.M)
+ assert list(menu)==['empty','full','prior','broad','before','stripped','compiled','deployed']
+ for pos,(path,grid) in enumerate([(exposure.TIED,exposure.grid.verify()),(exposure.UNIQUE,exposure.unique_minimum())]):
+  row=json.loads(path.read_bytes())['rows'][21]
+  (task,history),g=grid[21]
+  assert (g['item'],g['side'],g['winner'])==(10,1,2+pos)
+  assert [x[2] for x in g['offers']]==[24,30,27+pos,27]
+  assert [c[pos] for c in choices]==['ABCD'[row['arms'][name]['choice']] for name in menu]
+  assert {'required','secondary'}<=set(row['arms']['compiled']['roles'])
+  if pos==0:
+   assert len({row['arms'][name]['request'] for name in ('compiled','full','stripped')})==1
+ assert r'C\enspace Black & 25\,cm & \textbf{27} & 28' in fig
+ assert r'D\enspace White & 25\,cm & 27 & \textbf{27}' in fig
+ ablation=re.findall(r'^\\choicecount.*\{(\d+)/24\}\{(\d+)/24\}$',fig,re.M)
+ assert [[int(x) for x in row] for row in ablation]==list(map(list,zip(*reversed(paired_inputs['complete_totals']))))
  bar3=(root/'figures/benefit.tex').read_text(encoding='utf8')
  rows=re.findall(r'^\\parts.*\{(\d+)\}\{(\d+)\}$',bar3,re.M)
  chart=[pools['EQ'][j][-2:] for j in ('GLM','DeepSeek','intersection')]

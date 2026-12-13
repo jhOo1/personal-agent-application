@@ -1,9 +1,9 @@
 \section{Evaluation protocol}
 \label{app:protocol}
-Development included some RPEval requests and all 39 BenchPreS requests. For the controlled advice experiments we also draw questions from the RPEval construction pool.
+We used some RPEval requests and the 39 BenchPreS requests during development. The advice controls draw on the RPEval construction pool.
 
 \lead{RPEval.}
-We adapt the single-preference rubric and reconstruct Figure~14 of \citet{feng2026rpeval} for multiple preferences. Micro divides correct roles by the number of preferences. Macro averages the all-correct indicator over requests. We compute differences before rounding.
+We adapt the single-preference rubric and reconstruct Figure~14 of \citet{feng2026rpeval} for multiple preferences. Differences use unrounded scores.
 
 \lead{Baselines.}
 RP-Reasoner combines the two reader rankings by minimum rank sum, breaks ties by seeded draws and supplies all records with policies. In the repeated Des2Gen splits we reconstruct the Apply/Suppress prompts and supply all records with labels. On letters Des2Gen uses its own selector and writer.
@@ -46,7 +46,7 @@ GPT-4.1 & Qwen & RP-Reasoner & 70.2 & 55.3 & 1.49 & 0.54 & 0.17 & 0.91 & \best{0
 \end{table*}
 
 \lead{BenchPreS.}
-We cross 39 requests with two batches of five profiles. Of 390 letters, 156 take the direct path and 234 use model selection. Writers use temperature one. We weight the three rounds equally.
+Each request has two batches of five profiles. Selection is direct for 156 letters and model-based for 234. Writers use temperature one in all three rounds.
 
 \lead{PersistBench.}
 We exclude reserved tasks and their matches by source group, query or public input. This leaves 199 of 500 tasks in 130 groups. Eight take the correspondence route and three use templates. MemGate uses threshold 0.07. MemAdapter uses all three stages. Each risk task has three draws and each beneficial task has one.
@@ -67,7 +67,7 @@ For a single recipient with ordered facts and distinct preferences, the policy a
 
 \section{Preference use and severity}
 \label{app:rpe}
-Table~\ref{tab:regrade} reports the main Qwen grades and separate GLM panels. FB denotes filter bubble, UPB under-personalization, RII redundant information, LF low feasibility and VG verbose generation. Whole-request accuracy favors \Q{} over Des2Gen in each panel.
+Table~\ref{tab:regrade} breaks errors down by filter bubble (FB), under-personalization (UPB), redundant information (RII), low feasibility (LF) and verbose generation (VG).
 
 \lead{Generation cost.}
 On 35 development advice requests, \Q{}, RP-Reasoner and MemAdapter used 114, 105 and 105 calls and generated 547k, 656k and 920k tokens. For letters, \Q{} used 54.3\% more tokens than Des2Gen. Charging each of the first 48 advice profiles in Figure~\ref{fig:personal} separately, Full, Prior Drive and Compiled average 2.00, 2.98 and 5.38 calls and 2,654, 4,158 and 8,909 tokens including planning.

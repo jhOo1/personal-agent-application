@@ -4,9 +4,9 @@
 \subsection{What the writer sees}
 An allergy can rule out a dish in a recommendation or motivate a question in a note to the restaurant. We first identify the decision that remains open. For advice, a planner reads the request $q$ and current facts $x$ without history. It lists requirements, open decisions and checks. For takeout, the dish must travel well. Which dish to order remains open.
 
-Let $t$ denote this plan. The compiler supplies the writer $W$ with an ordered list $M$ of records $(i,m_i)$ and a list $U$ of uses $(i,u)$, each indexed by its source in $M$. A use tells the writer how a record should affect a choice, factual claim or phrase.
+Let $t$ denote this plan. The compiler gives the writer $W$ an ordered list $M$ of records $(i,m_i)$ and a list $U$ of uses $(i,u)$. The index $i$ names the source. A use specifies how the source should influence a choice, ground a factual claim or shape a phrase.
 
-One record can have several uses. An allergy can rule out a dish and prompt a request to check ingredients. Given a set $S$ of allowed sources, the compiler retains the selected records and all their uses in order.
+One record can have several uses. The allergy rules out Elm and prompts a question about the sauce at Oak. Given a set $S$ of allowed sources, we keep their records and uses in order.
 \begin{align}
 \Pi_S(M,U)&=(\restrict{M}{S},\restrict{U}{S}), \label{eq:projection}\\
 y_S&=W(q,x,t,\Pi_S(M,U)). \label{eq:write}
@@ -24,7 +24,7 @@ The second identity follows because each entry must pass both tests. We can narr
 \subsection{How the policy chooses sources}
 \label{sec:tma}
 \lead{Finding the open decision.}
-Templates call for form or grounding. Letters call for a recipient. For advice without extra facts or context, the planner identifies the user's open decisions. Other requests follow a general policy (Appendix~\ref{app:implementation}).
+A template can draw on facts or style. A letter must also respect who will read it. For advice, the planner identifies choices left open by the request. Appendix~\ref{app:implementation} gives the routing rules.
 
 \lead{Admitting history.}
 RP-Reasoner's prior and query readers \citep{feng2026rpeval} rank \emph{Ignore}, \emph{Support} and \emph{Drive} per record. The prior predicts intent. The query reader asks how well each role explains the wording. For advice, a valid prior with no Drive-first record sends the plan with empty memory to the writer. Otherwise a proposal links records and uses.

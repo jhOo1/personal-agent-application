@@ -1,26 +1,55 @@
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering\small
-\definecolor{costA}{RGB}{39,96,138}
-\definecolor{costB}{RGB}{175,78,29}
-\newcommand{\pairsbar}[2]{\makebox[35pt][l]{\textcolor{#1}{\rule{\dimexpr 2.12pt*#2\relax}{5.2pt}}}\,\makebox[11pt][r]{#2}}
-\newcommand{\pairrow}[4]{#1 & \pairsbar{costA}{#2} & \pairsbar{costB}{#3} & #4\\}
-\setlength{\tabcolsep}{2pt}
-\renewcommand{\arraystretch}{1.12}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\definecolor{costA}{RGB}{35,95,138}
+\definecolor{costB}{RGB}{166,73,24}
+\definecolor{costBack}{RGB}{231,236,242}
+\newcommand{\pairsbar}[2]{\makebox[29pt][l]{\rlap{\textcolor{costBack}{\rule{29pt}{5pt}}}\textcolor{#1}{\rule{\dimexpr 29pt*#2/16\relax}{5pt}}}\,\makebox[10pt][r]{#2}}
+\newcommand{\pairrow}[6]{#1 & #2 & #3 & \pairsbar{costB}{#5} & \pairsbar{costA}{#4} & #6\\}
+\newcommand{\choicecount}[3]{#1 & \textcolor{costB}{#2} & \textcolor{costA}{#3}\\}
+\setlength{\tabcolsep}{1pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{minipage}[t]{.358\textwidth}
+\textbf{(a) Which pages should I buy?}\par\smallskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
 \toprule
-Writer input & \textcolor{costA}{Unique} & \textcolor{costB}{Tie} & Both\\
+Page & Side & \textcolor{costB}{Tie} & \textcolor{costA}{Unique}\\
 \midrule
-\pairrow{Empty}{9}{0}{0}
-\pairrow{Full}{15}{16}{15}
-\pairrow{Prior Drive}{16}{6}{6}
-\pairrow{Drive $+$ Support}{16}{16}{\textbf{16}}
-\pairrow{Proposed records}{15}{14}{14}
-\pairrow{Retained records}{15}{14}{14}
-\pairrow{\textbf{Compiled}}{15}{13}{13}
+A\enspace White & 20\,cm & 24 & 24\\
+B\enspace Black, labels & 25\,cm & 30 & 30\\
+C\enspace Black & 25\,cm & \textbf{27} & 28\\
+D\enspace White & 25\,cm & 27 & \textbf{27}\\
+\bottomrule
+\end{tabular*}\par\medskip
+\textbf{(b) Add one record}\par\smallskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Input & \textcolor{costB}{Tie} & \textcolor{costA}{Unique}\\
 \midrule
-\pairrow{\Q{} end to end}{14}{12}{12}
+\choicecount{Requirement}{12/24}{24/24}
+\choicecount{$+$ Preference}{24/24}{24/24}
 \bottomrule
 \end{tabular*}
-\caption{Sixteen purchases at two prices. Bars count menus on which both travelers receive their optimal choice. The last column requires four correct choices. The first seven inputs share a writer and plan within each menu and price. Proposed and Retained use records only, before and after projection.}
+\end{minipage}\hfill
+\begin{minipage}[t]{.61\textwidth}
+\textbf{(c) What each writer input achieves}\par\smallskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Album choice} & \multicolumn{3}{c}{Correct for both users}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-6}
+Writer input & \textcolor{costB}{Tie} & \textcolor{costA}{Unique} & \textcolor{costB}{Tie} & \textcolor{costA}{Unique} & Both\\
+\midrule
+\pairrow{Empty}{D}{A}{9}{0}{0}
+\pairrow{Full}{C}{C}{15}{16}{15}
+\pairrow{Prior Drive}{D}{D}{16}{6}{6}
+\pairrow{Drive $+$ Support}{C}{D}{16}{16}{\textbf{16}}
+\pairrow{Proposed records}{C}{D}{15}{14}{14}
+\pairrow{Retained records}{C}{D}{15}{14}{14}
+\pairrow{\textbf{Compiled}}{C}{D}{15}{13}{13}
+\midrule
+\pairrow{\Q{} end to end}{C}{D}{14}{12}{12}
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\caption{When does one preference change the choice? (a) A buyer needs 25\,cm pages and prefers black at equal prices. Prices are in yuan. Bold marks the optimal choice. (b) Correct choices for two buyers per menu on 12 matched menus. We add only the preference to the requirement. (c) Letters give the choice in (a). Bars count menus out of 16 solved for both buyers. The last column requires four correct choices. The first seven rows share a plan and writer within each price condition. Proposed and Retained show records alone before and after projection.}
 \label{fig:price}
-\end{figure}
+\end{figure*}

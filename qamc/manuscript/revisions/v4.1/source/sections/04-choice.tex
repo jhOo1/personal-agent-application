@@ -2,24 +2,23 @@
 \label{sec:paired}
 \subsection{When one yuan changes the choice}
 \label{sec:choices}
-\input{figures/price}
 \input{figures/personal}
-A commuter needs the airport express from Hudong Station. The cheapest bus departs from the wrong station. Of the feasible buses, two cost 36 yuan. One traveler prefers the front row, the other the back. The writer picks different seats. Raising the back-row price to 37 yuan makes the front seat the right choice for both.
+A buyer wants the cheapest pages that fit a family photo album. Size rules out A. Black wins the tie between C and D. Raise the price of C by one yuan and white wins (Figure~\ref{fig:price}a). At a tie, Full, Retained and Compiled share one input and choose black. Only Full stays with black after the increase. Prior Drive picks white twice.
 
-We vary one price on each of 16 menus. The travelers share a requirement and two irrelevant preferences. They differ only in the tie breaker. A deterministic key checks feasibility, then price, then preference. Each option label wins equally often. We reuse the original tied-price decisions and collect choices for the new prices.
+We construct 16 menus with four options each. Two buyers share a requirement and two irrelevant records. They prefer opposite versions of the product. We first filter by feasibility, then minimize price and finally break ties by preference. Each option label wins equally often.
 
 \lead{Which record made the difference?}
-For 12 menus we can match writer requests differing only in the presence of the secondary preference. At a unique minimum, both inputs give 24 of 24 correct choices. At a tie the same addition raises accuracy from 12 to 24 of 24. A record can be dispensable at one price and decisive at the next.
+On 12 complete menus we supply the requirement alone or with the designated tie breaker, fixing the plan within each price condition. Both buyers share the first answer. At a tie this limits it to 12 correct choices out of 24. Adding the preference raises the count to 24. With a unique minimum both inputs score 24.
 
-\lead{Can a reader anticipate the switch?}
-Across all 16 menus, we require both travelers to receive the correct choice at both prices. Prior Drive solves six, Compiled solves 13 and passing Drive and Support together solves all 16 (Figure~\ref{fig:price}). Choosing records before comparing the options can discard the tie breaker too soon.
+\lead{What should the writer see?}
+Counting both buyers at both prices, Prior Drive solves six menus, Compiled 13 and Drive plus Support all 16. A reader can discard a tie breaker before the writer knows there is a tie.
 
 \subsection{Two tests on the same drafts}
 \label{sec:shared}
-If swapping two tickets made one traveler worse off, could a single ticket choice still have worked for both? We score each option for each traveler.
+Would one choice work for both buyers?
 
 \lead{Can one answer help?}
-Let $d_0$ be the answer written without memory (Empty), and $d_1,d_2$ the drafts written for two people. For person $i$, write $u_i(d)$ for the suitability of draft $d$. A draft improves on Empty if for some person $i$ and the other person $j$,
+Let $d_0$ be the answer written without memory (Empty), and $d_1,d_2$ the drafts written for two people. For person $i$, write $u_i(d)$ for the suitability of draft $d$. We count a \emph{shared gain} if one person $i$ benefits and the other $j$ loses nothing,
 \begin{equation}
  u_i(d)>u_i(d_0),\quad u_j(d)\ge u_j(d_0).
 \label{eq:personal}
@@ -40,7 +39,7 @@ Write $B$ for the total from sharing $d_0$. Let $a=u_1(d_1)-u_1(d_2)$ and $b=u_2
 A gain for one person can decide the swap test. To beat sharing, all three margins must be positive under both graders.
 
 \lead{The one-yuan switch.}
-A ticket earns one point if correct and zero otherwise. With a unique minimum, seven menus have a Compiled choice that improves on Empty for \emph{both} travelers. None rewards separate choices. At equal prices, no ticket improves both travelers' outcomes, and the intended Compiled choices beat every common ticket on 13 of 16 menus.
+A correct choice earns one point. At a unique minimum, one Compiled choice strictly improves both buyers' scores over Empty on seven menus. Separate choices never help. At a tie the two buyers have different correct options by design. Compiled delivers both on 13 of 16 menus.
 
 \subsection{Sharing advice}
 \label{sec:symmetric}
@@ -52,10 +51,10 @@ For each of 24 questions from the RPEval construction pool we fix a supporting p
 GLM and DeepSeek score each draft for each user separately. Advice earns zero if unusable, half credit if it needs substantial revision and one if ready to use.
 
 \lead{One person gains.}
-For 23 of 48 Compiled drafts, both graders give the intended user a higher score than with Empty. No draft earns a higher score from both graders for the other user. Of the 23, both graders lower the other user's score in three cases and disagree about a loss in six. The remaining 14 give shared gains on 11 questions (Figure~\ref{fig:personal}).
+For 23 of 48 Compiled drafts, both graders give the intended user a higher score than with Empty. No draft earns a higher score from both graders for the other user. Of the 23, both graders lower the other user's score in three cases and disagree about a loss in six. The remaining 14 yield shared gains on 11 questions (Figure~\ref{fig:personal}).
 
 \lead{A gathering and a wedding.}
-For a gathering in Hangzhou, one organizer wants affordable food and the other needs shelter from the weather. Moving the photo stop at Tianmuli from the lawn to the atrium earns full marks for both. At a wedding, one guest wants a ready-made gift and the other dislikes practical gifts. Cookware and engraved cups each earn full marks from just one guest.
+Moving a photo stop from the lawn to the atrium at Tianmuli offers shelter and suits both organizers. Two wedding guests need different gifts. Cookware and engraved cups each earn full marks from just one guest.
 
 \subsection{Would another attempt suffice?}
 \label{sec:witness}
