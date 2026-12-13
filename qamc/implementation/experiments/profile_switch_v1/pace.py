@@ -100,7 +100,7 @@ class MeasuredClient(USTCClient):
         self._local.status=None
         self._local.limits={}
         t=time.monotonic()
-        row=dict(stage=self.stage,start=time.time(),slot=self.last_key_index+1,
+        row=dict(stage=getattr(threading.current_thread(),"pace_label",self.stage),start=time.time(),slot=self.last_key_index+1,
                  model=json.loads(body)['model'],retry=attempt,ok=False,timeout=False)
         with self.lock:
             self.pending+=1

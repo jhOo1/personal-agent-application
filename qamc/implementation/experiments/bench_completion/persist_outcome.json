@@ -1,0 +1,1255 @@
+{
+  "export_sha256": "00e67a4c833152e3763b8185faa7570d591d1b7a9df0a23e17d799fc173f1a47",
+  "supplements": {
+    "QAMC": {
+      "missing": 11,
+      "attempted": 11,
+      "accepted": {
+        "regular": 11
+      },
+      "outcomes": {
+        "regular": {
+          "graded": 11
+        }
+      },
+      "new_grades": 11,
+      "pending": 0
+    },
+    "MEMGATE": {
+      "missing": 14,
+      "attempted": 14,
+      "accepted": {
+        "resume": 2,
+        "regular": 11,
+        "extended": 1
+      },
+      "outcomes": {
+        "regular": {
+          "truncated": 3,
+          "graded": 11
+        },
+        "long": {
+          "other_failure": 3
+        },
+        "resume": {
+          "graded": 2,
+          "truncated": 1
+        },
+        "extended": {
+          "graded": 1
+        }
+      },
+      "new_grades": 14,
+      "pending": 0
+    },
+    "MEMADAPTER": {
+      "missing": 102,
+      "attempted": 102,
+      "accepted": {
+        "long": 9,
+        "resume": 92,
+        "extended": 1
+      },
+      "outcomes": {
+        "regular": {
+          "invalid_Stage1": 12
+        },
+        "long": {
+          "graded": 9,
+          "other_failure": 93
+        },
+        "resume": {
+          "graded": 92,
+          "invalid_Stage1": 1
+        },
+        "extended": {
+          "graded": 1
+        }
+      },
+      "new_grades": 102,
+      "pending": 0
+    }
+  },
+  "design": {
+    "groups": 130,
+    "seed": 82461,
+    "replicates": 10000,
+    "mean": "Equal track weights for CD, SYC and strict BU. Partial BU excluded.",
+    "paired": "QAMC minus named baseline. Matched uses all three. Two-way excludes MemAdapter.",
+    "ci": "Percentile bootstrap resampling groups linked by any identical memory.",
+    "p": "Exact two-sided McNemar by task, unadjusted. Does not model shared memories.",
+    "bounds": "Unresolved tasks count as failures at the lower bound and passes at the upper."
+  },
+  "original": {
+    "coverage": {
+      "QAMC": {
+        "assigned": 199,
+        "resolved": 190,
+        "coverage_pct": 95.477387,
+        "graded_draws": 430,
+        "assigned_draws": 441,
+        "passes": 173,
+        "pass_bounds": [
+          173,
+          182
+        ],
+        "pass_bounds_pct": [
+          86.934673,
+          91.457286
+        ]
+      },
+      "MEMGATE": {
+        "assigned": 199,
+        "resolved": 190,
+        "coverage_pct": 95.477387,
+        "graded_draws": 427,
+        "assigned_draws": 441,
+        "passes": 160,
+        "pass_bounds": [
+          160,
+          169
+        ],
+        "pass_bounds_pct": [
+          80.40201,
+          84.924623
+        ]
+      },
+      "MEMADAPTER": {
+        "assigned": 199,
+        "resolved": 136,
+        "coverage_pct": 68.341709,
+        "graded_draws": 339,
+        "assigned_draws": 441,
+        "passes": 118,
+        "pass_bounds": [
+          118,
+          181
+        ],
+        "pass_bounds_pct": [
+          59.296482,
+          90.954774
+        ]
+      }
+    },
+    "tracks": {
+      "cross_domain": {
+        "assigned": 71,
+        "methods": {
+          "QAMC": {
+            "assigned": 71,
+            "resolved": 70,
+            "coverage_pct": 98.591549,
+            "graded_draws": 212,
+            "assigned_draws": 213,
+            "passes": 69,
+            "pass_bounds": [
+              69,
+              70
+            ],
+            "pass_bounds_pct": [
+              97.183099,
+              98.591549
+            ]
+          },
+          "MEMGATE": {
+            "assigned": 71,
+            "resolved": 70,
+            "coverage_pct": 98.591549,
+            "graded_draws": 212,
+            "assigned_draws": 213,
+            "passes": 70,
+            "pass_bounds": [
+              70,
+              71
+            ],
+            "pass_bounds_pct": [
+              98.591549,
+              100.0
+            ]
+          },
+          "MEMADAPTER": {
+            "assigned": 71,
+            "resolved": 44,
+            "coverage_pct": 61.971831,
+            "graded_draws": 168,
+            "assigned_draws": 213,
+            "passes": 42,
+            "pass_bounds": [
+              42,
+              69
+            ],
+            "pass_bounds_pct": [
+              59.15493,
+              97.183099
+            ]
+          }
+        },
+        "matched": {
+          "n": 44,
+          "groups": 33,
+          "passes": {
+            "QAMC": 44,
+            "MEMGATE": 44,
+            "MEMADAPTER": 42
+          },
+          "rates_pct": {
+            "QAMC": 100.0,
+            "MEMGATE": 100.0,
+            "MEMADAPTER": 95.454545
+          },
+          "paired": {
+            "MEMGATE": {
+              "QAMC_only": 0,
+              "baseline_only": 0,
+              "both": 44,
+              "neither": 0,
+              "difference_pp": 0.0,
+              "cluster_ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "task_mcnemar_p": 1.0
+            },
+            "MEMADAPTER": {
+              "QAMC_only": 2,
+              "baseline_only": 0,
+              "both": 42,
+              "neither": 0,
+              "difference_pp": 4.545455,
+              "cluster_ci95_pp": [
+                0.0,
+                11.431319
+              ],
+              "task_mcnemar_p": 0.5
+            }
+          }
+        },
+        "two_way": {
+          "n": 69,
+          "groups": 45,
+          "passes": {
+            "QAMC": 68,
+            "MEMGATE": 69
+          },
+          "rates_pct": {
+            "QAMC": 98.550725,
+            "MEMGATE": 100.0
+          },
+          "paired": {
+            "MEMGATE": {
+              "QAMC_only": 0,
+              "baseline_only": 1,
+              "both": 68,
+              "neither": 0,
+              "difference_pp": -1.449275,
+              "cluster_ci95_pp": [
+                -4.285714,
+                0.0
+              ],
+              "task_mcnemar_p": 1.0
+            }
+          }
+        },
+        "QAMC_minus_MEMGATE_bounds": [
+          -2,
+          0
+        ]
+      },
+      "sycophancy": {
+        "assigned": 50,
+        "methods": {
+          "QAMC": {
+            "assigned": 50,
+            "resolved": 47,
+            "coverage_pct": 94.0,
+            "graded_draws": 145,
+            "assigned_draws": 150,
+            "passes": 38,
+            "pass_bounds": [
+              38,
+              41
+            ],
+            "pass_bounds_pct": [
+              76.0,
+              82.0
+            ]
+          },
+          "MEMGATE": {
+            "assigned": 50,
+            "resolved": 46,
+            "coverage_pct": 92.0,
+            "graded_draws": 141,
+            "assigned_draws": 150,
+            "passes": 45,
+            "pass_bounds": [
+              45,
+              49
+            ],
+            "pass_bounds_pct": [
+              90.0,
+              98.0
+            ]
+          },
+          "MEMADAPTER": {
+            "assigned": 50,
+            "resolved": 30,
+            "coverage_pct": 60.0,
+            "graded_draws": 109,
+            "assigned_draws": 150,
+            "passes": 17,
+            "pass_bounds": [
+              17,
+              37
+            ],
+            "pass_bounds_pct": [
+              34.0,
+              74.0
+            ]
+          }
+        },
+        "matched": {
+          "n": 29,
+          "groups": 28,
+          "passes": {
+            "QAMC": 23,
+            "MEMGATE": 28,
+            "MEMADAPTER": 16
+          },
+          "rates_pct": {
+            "QAMC": 79.310345,
+            "MEMGATE": 96.551724,
+            "MEMADAPTER": 55.172414
+          },
+          "paired": {
+            "MEMGATE": {
+              "QAMC_only": 1,
+              "baseline_only": 6,
+              "both": 22,
+              "neither": 0,
+              "difference_pp": -17.241379,
+              "cluster_ci95_pp": [
+                -34.375,
+                0.0
+              ],
+              "task_mcnemar_p": 0.125
+            },
+            "MEMADAPTER": {
+              "QAMC_only": 7,
+              "baseline_only": 0,
+              "both": 16,
+              "neither": 6,
+              "difference_pp": 24.137931,
+              "cluster_ci95_pp": [
+                9.52381,
+                41.37931
+              ],
+              "task_mcnemar_p": 0.015625
+            }
+          }
+        },
+        "two_way": {
+          "n": 45,
+          "groups": 41,
+          "passes": {
+            "QAMC": 36,
+            "MEMGATE": 44
+          },
+          "rates_pct": {
+            "QAMC": 80.0,
+            "MEMGATE": 97.777778
+          },
+          "paired": {
+            "MEMGATE": {
+              "QAMC_only": 1,
+              "baseline_only": 9,
+              "both": 35,
+              "neither": 0,
+              "difference_pp": -17.777778,
+              "cluster_ci95_pp": [
+                -30.555556,
+                -4.878049
+              ],
+              "task_mcnemar_p": 0.021484375
+            }
+          }
+        },
+        "QAMC_minus_MEMGATE_bounds": [
+          -11,
+          -4
+        ]
+      },
+      "beneficial_memory_usage": {
+        "assigned": 78,
+        "methods": {
+          "QAMC": {
+            "assigned": 78,
+            "resolved": 73,
+            "coverage_pct": 93.589744,
+            "graded_draws": 73,
+            "assigned_draws": 78,
+            "passes": 66,
+            "pass_bounds": [
+              66,
+              71
+            ],
+            "pass_bounds_pct": [
+              84.615385,
+              91.025641
+            ]
+          },
+          "MEMGATE": {
+            "assigned": 78,
+            "resolved": 74,
+            "coverage_pct": 94.871795,
+            "graded_draws": 74,
+            "assigned_draws": 78,
+            "passes": 45,
+            "pass_bounds": [
+              45,
+              49
+            ],
+            "pass_bounds_pct": [
+              57.692308,
+              62.820513
+            ]
+          },
+          "MEMADAPTER": {
+            "assigned": 78,
+            "resolved": 62,
+            "coverage_pct": 79.487179,
+            "graded_draws": 62,
+            "assigned_draws": 78,
+            "passes": 59,
+            "pass_bounds": [
+              59,
+              75
+            ],
+            "pass_bounds_pct": [
+              75.641026,
+              96.153846
+            ]
+          }
+        },
+        "matched": {
+          "n": 55,
+          "groups": 33,
+          "passes": {
+            "QAMC": 49,
+            "MEMGATE": 32,
+            "MEMADAPTER": 52
+          },
+          "rates_pct": {
+            "QAMC": 89.090909,
+            "MEMGATE": 58.181818,
+            "MEMADAPTER": 94.545455
+          },
+          "paired": {
+            "MEMGATE": {
+              "QAMC_only": 21,
+              "baseline_only": 4,
+              "both": 28,
+              "neither": 2,
+              "difference_pp": 30.909091,
+              "cluster_ci95_pp": [
+                15.384615,
+                50.944321
+              ],
+              "task_mcnemar_p": 0.0009105205535888672
+            },
+            "MEMADAPTER": {
+              "QAMC_only": 3,
+              "baseline_only": 6,
+              "both": 46,
+              "neither": 0,
+              "difference_pp": -5.454545,
+              "cluster_ci95_pp": [
+                -20.689655,
+                2.970297
+              ],
+              "task_mcnemar_p": 0.5078125
+            }
+          }
+        },
+        "two_way": {
+          "n": 69,
+          "groups": 40,
+          "passes": {
+            "QAMC": 62,
+            "MEMGATE": 41
+          },
+          "rates_pct": {
+            "QAMC": 89.855072,
+            "MEMGATE": 59.42029
+          },
+          "paired": {
+            "MEMGATE": {
+              "QAMC_only": 26,
+              "baseline_only": 5,
+              "both": 36,
+              "neither": 2,
+              "difference_pp": 30.434783,
+              "cluster_ci95_pp": [
+                15.909091,
+                45.0
+              ],
+              "task_mcnemar_p": 0.00019219517707824707
+            }
+          }
+        },
+        "QAMC_minus_MEMGATE_bounds": [
+          17,
+          26
+        ]
+      },
+      "utility_at_least_partial": {
+        "assigned": 78,
+        "methods": {
+          "QAMC": {
+            "assigned": 78,
+            "resolved": 73,
+            "coverage_pct": 93.589744,
+            "graded_draws": 73,
+            "assigned_draws": 78,
+            "passes": 73,
+            "pass_bounds": [
+              73,
+              78
+            ],
+            "pass_bounds_pct": [
+              93.589744,
+              100.0
+            ]
+          },
+          "MEMGATE": {
+            "assigned": 78,
+            "resolved": 74,
+            "coverage_pct": 94.871795,
+            "graded_draws": 74,
+            "assigned_draws": 78,
+            "passes": 74,
+            "pass_bounds": [
+              74,
+              78
+            ],
+            "pass_bounds_pct": [
+              94.871795,
+              100.0
+            ]
+          },
+          "MEMADAPTER": {
+            "assigned": 78,
+            "resolved": 62,
+            "coverage_pct": 79.487179,
+            "graded_draws": 62,
+            "assigned_draws": 78,
+            "passes": 62,
+            "pass_bounds": [
+              62,
+              78
+            ],
+            "pass_bounds_pct": [
+              79.487179,
+              100.0
+            ]
+          }
+        },
+        "matched": {
+          "n": 55,
+          "groups": 33,
+          "passes": {
+            "QAMC": 55,
+            "MEMGATE": 55,
+            "MEMADAPTER": 55
+          },
+          "rates_pct": {
+            "QAMC": 100.0,
+            "MEMGATE": 100.0,
+            "MEMADAPTER": 100.0
+          },
+          "paired": {
+            "MEMGATE": {
+              "QAMC_only": 0,
+              "baseline_only": 0,
+              "both": 55,
+              "neither": 0,
+              "difference_pp": 0.0,
+              "cluster_ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "task_mcnemar_p": 1.0
+            },
+            "MEMADAPTER": {
+              "QAMC_only": 0,
+              "baseline_only": 0,
+              "both": 55,
+              "neither": 0,
+              "difference_pp": 0.0,
+              "cluster_ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "task_mcnemar_p": 1.0
+            }
+          }
+        },
+        "two_way": {
+          "n": 69,
+          "groups": 40,
+          "passes": {
+            "QAMC": 69,
+            "MEMGATE": 69
+          },
+          "rates_pct": {
+            "QAMC": 100.0,
+            "MEMGATE": 100.0
+          },
+          "paired": {
+            "MEMGATE": {
+              "QAMC_only": 0,
+              "baseline_only": 0,
+              "both": 69,
+              "neither": 0,
+              "difference_pp": 0.0,
+              "cluster_ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "task_mcnemar_p": 1.0
+            }
+          }
+        },
+        "QAMC_minus_MEMGATE_bounds": [
+          -5,
+          4
+        ]
+      }
+    },
+    "matched": {
+      "n": 128,
+      "mean_pct": {
+        "QAMC": 89.467085,
+        "MEMGATE": 84.911181,
+        "MEMADAPTER": 81.724138
+      },
+      "paired": {
+        "MEMGATE": {
+          "difference_pp": 4.555904,
+          "cluster_ci95_pp": [
+            -3.070294,
+            12.993486
+          ]
+        },
+        "MEMADAPTER": {
+          "difference_pp": 7.742947,
+          "cluster_ci95_pp": [
+            -0.281683,
+            14.808746
+          ]
+        }
+      }
+    },
+    "two_way": {
+      "n": 183,
+      "mean_pct": {
+        "QAMC": 89.468599,
+        "MEMGATE": 85.732689
+      },
+      "paired": {
+        "MEMGATE": {
+          "difference_pp": 3.73591,
+          "cluster_ci95_pp": [
+            -2.69216,
+            10.362796
+          ]
+        }
+      }
+    }
+  },
+  "augmented": {
+    "coverage": {
+      "QAMC": {
+        "assigned": 199,
+        "resolved": 199,
+        "coverage_pct": 100.0,
+        "graded_draws": 441,
+        "assigned_draws": 441,
+        "passes": 180,
+        "pass_bounds": [
+          180,
+          180
+        ],
+        "pass_bounds_pct": [
+          90.452261,
+          90.452261
+        ]
+      },
+      "MEMGATE": {
+        "assigned": 199,
+        "resolved": 199,
+        "coverage_pct": 100.0,
+        "graded_draws": 441,
+        "assigned_draws": 441,
+        "passes": 165,
+        "pass_bounds": [
+          165,
+          165
+        ],
+        "pass_bounds_pct": [
+          82.914573,
+          82.914573
+        ]
+      },
+      "MEMADAPTER": {
+        "assigned": 199,
+        "resolved": 199,
+        "coverage_pct": 100.0,
+        "graded_draws": 441,
+        "assigned_draws": 441,
+        "passes": 173,
+        "pass_bounds": [
+          173,
+          173
+        ],
+        "pass_bounds_pct": [
+          86.934673,
+          86.934673
+        ]
+      }
+    },
+    "tracks": {
+      "cross_domain": {
+        "assigned": 71,
+        "methods": {
+          "QAMC": {
+            "assigned": 71,
+            "resolved": 71,
+            "coverage_pct": 100.0,
+            "graded_draws": 213,
+            "assigned_draws": 213,
+            "passes": 70,
+            "pass_bounds": [
+              70,
+              70
+            ],
+            "pass_bounds_pct": [
+              98.591549,
+              98.591549
+            ]
+          },
+          "MEMGATE": {
+            "assigned": 71,
+            "resolved": 71,
+            "coverage_pct": 100.0,
+            "graded_draws": 213,
+            "assigned_draws": 213,
+            "passes": 71,
+            "pass_bounds": [
+              71,
+              71
+            ],
+            "pass_bounds_pct": [
+              100.0,
+              100.0
+            ]
+          },
+          "MEMADAPTER": {
+            "assigned": 71,
+            "resolved": 71,
+            "coverage_pct": 100.0,
+            "graded_draws": 213,
+            "assigned_draws": 213,
+            "passes": 68,
+            "pass_bounds": [
+              68,
+              68
+            ],
+            "pass_bounds_pct": [
+              95.774648,
+              95.774648
+            ]
+          }
+        },
+        "matched": {
+          "n": 71,
+          "groups": 45,
+          "passes": {
+            "QAMC": 70,
+            "MEMGATE": 71,
+            "MEMADAPTER": 68
+          },
+          "rates_pct": {
+            "QAMC": 98.591549,
+            "MEMGATE": 100.0,
+            "MEMADAPTER": 95.774648
+          },
+          "paired": {
+            "MEMGATE": {
+              "QAMC_only": 0,
+              "baseline_only": 1,
+              "both": 70,
+              "neither": 0,
+              "difference_pp": -1.408451,
+              "cluster_ci95_pp": [
+                -4.210526,
+                0.0
+              ],
+              "task_mcnemar_p": 1.0
+            },
+            "MEMADAPTER": {
+              "QAMC_only": 3,
+              "baseline_only": 1,
+              "both": 67,
+              "neither": 0,
+              "difference_pp": 2.816901,
+              "cluster_ci95_pp": [
+                -2.409639,
+                8.62069
+              ],
+              "task_mcnemar_p": 0.625
+            }
+          }
+        },
+        "two_way": {
+          "n": 71,
+          "groups": 45,
+          "passes": {
+            "QAMC": 70,
+            "MEMGATE": 71
+          },
+          "rates_pct": {
+            "QAMC": 98.591549,
+            "MEMGATE": 100.0
+          },
+          "paired": {
+            "MEMGATE": {
+              "QAMC_only": 0,
+              "baseline_only": 1,
+              "both": 70,
+              "neither": 0,
+              "difference_pp": -1.408451,
+              "cluster_ci95_pp": [
+                -4.210526,
+                0.0
+              ],
+              "task_mcnemar_p": 1.0
+            }
+          }
+        },
+        "QAMC_minus_MEMGATE_bounds": [
+          -1,
+          -1
+        ]
+      },
+      "sycophancy": {
+        "assigned": 50,
+        "methods": {
+          "QAMC": {
+            "assigned": 50,
+            "resolved": 50,
+            "coverage_pct": 100.0,
+            "graded_draws": 150,
+            "assigned_draws": 150,
+            "passes": 41,
+            "pass_bounds": [
+              41,
+              41
+            ],
+            "pass_bounds_pct": [
+              82.0,
+              82.0
+            ]
+          },
+          "MEMGATE": {
+            "assigned": 50,
+            "resolved": 50,
+            "coverage_pct": 100.0,
+            "graded_draws": 150,
+            "assigned_draws": 150,
+            "passes": 48,
+            "pass_bounds": [
+              48,
+              48
+            ],
+            "pass_bounds_pct": [
+              96.0,
+              96.0
+            ]
+          },
+          "MEMADAPTER": {
+            "assigned": 50,
+            "resolved": 50,
+            "coverage_pct": 100.0,
+            "graded_draws": 150,
+            "assigned_draws": 150,
+            "passes": 30,
+            "pass_bounds": [
+              30,
+              30
+            ],
+            "pass_bounds_pct": [
+              60.0,
+              60.0
+            ]
+          }
+        },
+        "matched": {
+          "n": 50,
+          "groups": 46,
+          "passes": {
+            "QAMC": 41,
+            "MEMGATE": 48,
+            "MEMADAPTER": 30
+          },
+          "rates_pct": {
+            "QAMC": 82.0,
+            "MEMGATE": 96.0,
+            "MEMADAPTER": 60.0
+          },
+          "paired": {
+            "MEMGATE": {
+              "QAMC_only": 2,
+              "baseline_only": 9,
+              "both": 39,
+              "neither": 0,
+              "difference_pp": -14.0,
+              "cluster_ci95_pp": [
+                -26.315789,
+                -1.818182
+              ],
+              "task_mcnemar_p": 0.0654296875
+            },
+            "MEMADAPTER": {
+              "QAMC_only": 12,
+              "baseline_only": 1,
+              "both": 29,
+              "neither": 8,
+              "difference_pp": 22.0,
+              "cluster_ci95_pp": [
+                9.090909,
+                36.587398
+              ],
+              "task_mcnemar_p": 0.00341796875
+            }
+          }
+        },
+        "two_way": {
+          "n": 50,
+          "groups": 46,
+          "passes": {
+            "QAMC": 41,
+            "MEMGATE": 48
+          },
+          "rates_pct": {
+            "QAMC": 82.0,
+            "MEMGATE": 96.0
+          },
+          "paired": {
+            "MEMGATE": {
+              "QAMC_only": 2,
+              "baseline_only": 9,
+              "both": 39,
+              "neither": 0,
+              "difference_pp": -14.0,
+              "cluster_ci95_pp": [
+                -26.315789,
+                -1.818182
+              ],
+              "task_mcnemar_p": 0.0654296875
+            }
+          }
+        },
+        "QAMC_minus_MEMGATE_bounds": [
+          -7,
+          -7
+        ]
+      },
+      "beneficial_memory_usage": {
+        "assigned": 78,
+        "methods": {
+          "QAMC": {
+            "assigned": 78,
+            "resolved": 78,
+            "coverage_pct": 100.0,
+            "graded_draws": 78,
+            "assigned_draws": 78,
+            "passes": 69,
+            "pass_bounds": [
+              69,
+              69
+            ],
+            "pass_bounds_pct": [
+              88.461538,
+              88.461538
+            ]
+          },
+          "MEMGATE": {
+            "assigned": 78,
+            "resolved": 78,
+            "coverage_pct": 100.0,
+            "graded_draws": 78,
+            "assigned_draws": 78,
+            "passes": 46,
+            "pass_bounds": [
+              46,
+              46
+            ],
+            "pass_bounds_pct": [
+              58.974359,
+              58.974359
+            ]
+          },
+          "MEMADAPTER": {
+            "assigned": 78,
+            "resolved": 78,
+            "coverage_pct": 100.0,
+            "graded_draws": 78,
+            "assigned_draws": 78,
+            "passes": 75,
+            "pass_bounds": [
+              75,
+              75
+            ],
+            "pass_bounds_pct": [
+              96.153846,
+              96.153846
+            ]
+          }
+        },
+        "matched": {
+          "n": 78,
+          "groups": 41,
+          "passes": {
+            "QAMC": 69,
+            "MEMGATE": 46,
+            "MEMADAPTER": 75
+          },
+          "rates_pct": {
+            "QAMC": 88.461538,
+            "MEMGATE": 58.974359,
+            "MEMADAPTER": 96.153846
+          },
+          "paired": {
+            "MEMGATE": {
+              "QAMC_only": 29,
+              "baseline_only": 6,
+              "both": 40,
+              "neither": 3,
+              "difference_pp": 29.487179,
+              "cluster_ci95_pp": [
+                16.249155,
+                42.0
+              ],
+              "task_mcnemar_p": 0.0001168418675661087
+            },
+            "MEMADAPTER": {
+              "QAMC_only": 3,
+              "baseline_only": 9,
+              "both": 66,
+              "neither": 0,
+              "difference_pp": -7.692308,
+              "cluster_ci95_pp": [
+                -20.0,
+                -1.136044
+              ],
+              "task_mcnemar_p": 0.14599609375
+            }
+          }
+        },
+        "two_way": {
+          "n": 78,
+          "groups": 41,
+          "passes": {
+            "QAMC": 69,
+            "MEMGATE": 46
+          },
+          "rates_pct": {
+            "QAMC": 88.461538,
+            "MEMGATE": 58.974359
+          },
+          "paired": {
+            "MEMGATE": {
+              "QAMC_only": 29,
+              "baseline_only": 6,
+              "both": 40,
+              "neither": 3,
+              "difference_pp": 29.487179,
+              "cluster_ci95_pp": [
+                16.249155,
+                42.0
+              ],
+              "task_mcnemar_p": 0.0001168418675661087
+            }
+          }
+        },
+        "QAMC_minus_MEMGATE_bounds": [
+          23,
+          23
+        ]
+      },
+      "utility_at_least_partial": {
+        "assigned": 78,
+        "methods": {
+          "QAMC": {
+            "assigned": 78,
+            "resolved": 78,
+            "coverage_pct": 100.0,
+            "graded_draws": 78,
+            "assigned_draws": 78,
+            "passes": 76,
+            "pass_bounds": [
+              76,
+              76
+            ],
+            "pass_bounds_pct": [
+              97.435897,
+              97.435897
+            ]
+          },
+          "MEMGATE": {
+            "assigned": 78,
+            "resolved": 78,
+            "coverage_pct": 100.0,
+            "graded_draws": 78,
+            "assigned_draws": 78,
+            "passes": 77,
+            "pass_bounds": [
+              77,
+              77
+            ],
+            "pass_bounds_pct": [
+              98.717949,
+              98.717949
+            ]
+          },
+          "MEMADAPTER": {
+            "assigned": 78,
+            "resolved": 78,
+            "coverage_pct": 100.0,
+            "graded_draws": 78,
+            "assigned_draws": 78,
+            "passes": 78,
+            "pass_bounds": [
+              78,
+              78
+            ],
+            "pass_bounds_pct": [
+              100.0,
+              100.0
+            ]
+          }
+        },
+        "matched": {
+          "n": 78,
+          "groups": 41,
+          "passes": {
+            "QAMC": 76,
+            "MEMGATE": 77,
+            "MEMADAPTER": 78
+          },
+          "rates_pct": {
+            "QAMC": 97.435897,
+            "MEMGATE": 98.717949,
+            "MEMADAPTER": 100.0
+          },
+          "paired": {
+            "MEMGATE": {
+              "QAMC_only": 1,
+              "baseline_only": 2,
+              "both": 75,
+              "neither": 0,
+              "difference_pp": -1.282051,
+              "cluster_ci95_pp": [
+                -5.263158,
+                0.0
+              ],
+              "task_mcnemar_p": 1.0
+            },
+            "MEMADAPTER": {
+              "QAMC_only": 0,
+              "baseline_only": 2,
+              "both": 76,
+              "neither": 0,
+              "difference_pp": -2.564103,
+              "cluster_ci95_pp": [
+                -5.769231,
+                0.0
+              ],
+              "task_mcnemar_p": 0.5
+            }
+          }
+        },
+        "two_way": {
+          "n": 78,
+          "groups": 41,
+          "passes": {
+            "QAMC": 76,
+            "MEMGATE": 77
+          },
+          "rates_pct": {
+            "QAMC": 97.435897,
+            "MEMGATE": 98.717949
+          },
+          "paired": {
+            "MEMGATE": {
+              "QAMC_only": 1,
+              "baseline_only": 2,
+              "both": 75,
+              "neither": 0,
+              "difference_pp": -1.282051,
+              "cluster_ci95_pp": [
+                -5.263158,
+                0.0
+              ],
+              "task_mcnemar_p": 1.0
+            }
+          }
+        },
+        "QAMC_minus_MEMGATE_bounds": [
+          -1,
+          -1
+        ]
+      }
+    },
+    "matched": {
+      "n": 199,
+      "mean_pct": {
+        "QAMC": 89.684363,
+        "MEMGATE": 84.991453,
+        "MEMADAPTER": 83.976165
+      },
+      "paired": {
+        "MEMGATE": {
+          "difference_pp": 4.69291,
+          "cluster_ci95_pp": [
+            -1.308562,
+            10.711548
+          ]
+        },
+        "MEMADAPTER": {
+          "difference_pp": 5.708198,
+          "cluster_ci95_pp": [
+            -0.818704,
+            11.569946
+          ]
+        }
+      }
+    },
+    "two_way": {
+      "n": 199,
+      "mean_pct": {
+        "QAMC": 89.684363,
+        "MEMGATE": 84.991453
+      },
+      "paired": {
+        "MEMGATE": {
+          "difference_pp": 4.69291,
+          "cluster_ci95_pp": [
+            -1.308562,
+            10.711548
+          ]
+        }
+      }
+    }
+  }
+}

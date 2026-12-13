@@ -95,7 +95,7 @@ class Journal:
             args['max_tokens']=24576 if stage in ('Stage1','MemInduction') else 16384
         if self.extend_gate and stage=='MemGateWriter':args['max_tokens']=24576
         if self.cap_final and stage in ('Stage3','MemGeneration'):args['max_tokens']=24576
-        if self.last_stage==stage:
+        if self.last_stage==stage=='MemGateWriter':
             args['max_tokens']=32768
         key=sha([slot,args])
         with self.locks[int(key[:7],16)%len(self.locks)]:
@@ -164,7 +164,9 @@ def one(job,card,api,adapter,renderer,kept):
             dest=dest.with_suffix('.json').with_name(dest.name.split('.')[0]+'.resume.json')
     if api.last_stage:
         prior=json.loads(dest.read_bytes())
-        assert prior['rating'] is None and prior['status'].startswith('Truncated')
+        assert prior['rating'] is None
+        assert (prior['status'].startswith('Truncated') if api.last_stage=='MemGateWriter'
+                else prior['status']=='invalid_Stage1' and api.last_stage=='Stage1')
         assert prior['stages'][-1]==api.last_stage
         dest=dest.with_name(dest.name.split('.')[0]+'.extended.json')
     if dest.exists():
@@ -175,6 +177,9 @@ def one(job,card,api,adapter,renderer,kept):
     result.update(rating=None,stages=[])
     def ask(stage,wire,attempt=0):
         result['stages'].append(stage)
+        if stage==api.last_stage=='Stage1':
+            # One fresh three-attempt block only after exhaustion of every original schema attempt.
+            attempt+=3
         return api.ask(3 if stage=='PersistJudge' else slot+4*attempt,stage,wire)
     def submit(stage,wire):
         return dict(status='OK',answer=ask(stage,wire))

@@ -38,11 +38,11 @@ def build(archive,old):
     return jobs
 
 
-def run(jobs,directory,offline):
+def run(jobs,directory,offline,client=None):
     from pace import MeasuredClient, report
     api=Followup(directory,True)
     if not offline:
-        api.client=MeasuredClient(directory)
+        api.client=client if client is not None else MeasuredClient(directory)
         # Separate unrelated request locks during high-concurrency scoring.
         from threading import Lock
         api.locks=[Lock() for _ in range(4099)]
