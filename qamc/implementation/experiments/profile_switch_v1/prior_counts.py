@@ -111,6 +111,31 @@ def report(rows):
             print(len(sub),'compiled vs full ABC',paired(sub,j,b='raw',group='ABC'))
 
 
+
+def panel(rows):
+    from fractions import Fraction
+    lines=[r'\begin{center}', r'\small\setlength{\tabcolsep}{3pt}',
+           r'\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrr@{}}',
+           r'\toprule',
+           r'& \multicolumn{5}{c}{Original triples} & \multicolumn{5}{c}{Drive with Support}\\',
+           r'\cmidrule(lr){2-6}\cmidrule(l){7-11}',
+           r'Input & A & B & C & All & Suitable & D & Ignore & Support & Drive & Suitable\\']
+    for j,name in zip(JUDGES,('GLM-5.3-Flash','DeepSeek-Flash')):
+        values=[result(rows,j,k) for k in KEYS]
+        lines.extend([r'\midrule',r'\multicolumn{11}{l}{\textit{'+name+r'}}\\'])
+        for k,name,items in zip(KEYS,NAMES,values):
+            def cell(i):
+                v=str(items[i])
+                best=Fraction(v)==max(Fraction(row[i]) for row in values)
+                return r'\best{'+v+'}' if best else v
+            lines.append((r'\rowcolor{ours}' if k=='compiled' else '')+name+' & '+
+                         ' & '.join(cell(i) for i in range(10))+r'\\')
+    lines.extend([r'\bottomrule',r'\end{tabular*}',
+                  r'\captionof{table}{Control inputs for the same planned writer. A, B, C and D count exact use out of 20 each. All pools A through C. On D we give the fractions of correctly omitted Ignore and expressed Support and Drive items. Suitable answers are graded independently. Bold marks the highest observed rate or count within each panel.}',
+                  r'\label{tab:prior}',r'\end{center}'])
+    return '\n'.join(lines)
+
+
 if __name__=='__main__':
     import sys
     report(read(Path(sys.argv[1]) if len(sys.argv)>1 else HERE))
