@@ -1,0 +1,60 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=24mm,bottom=24mm]{geometry}
+\usepackage{mathptmx,booktabs,amsmath,microtype}
+\usepackage[T1]{fontenc}
+\usepackage[table]{xcolor}
+\usepackage[hidelinks,pdftitle={QAMC Supplement S1. Evaluation sets and scoring},pdfauthor={Anonymous ACL submission}]{hyperref}
+\definecolor{band}{RGB}{234,241,247}
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{#1}\enspace\ignorespaces}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1em}
+\begin{document}
+{\large\scshape Query-Adaptive Memory Control\hfill Supplement S1}\par
+\vspace{4pt}\hrule\vspace{12pt}
+{\LARGE\bfseries Evaluation sets and scoring}\par\medskip
+We match methods within each writer, metric and comparison. Each request can contain several preferences.
+
+\medskip
+\begingroup\small
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrl@{}}
+\toprule
+Tables & Comparison & Assigned & Matched outcomes\\
+\midrule
+\rowcolor{band}\multicolumn{4}{l}{\textbf{RPEval}\quad Five methods under Qwen grading}\\
+1, 4, 7--9 & Qwen writer & 600 & 600 requests, 1,906 preferences\\
+1, 7, 9 & GPT-4.1 writer & 600 & 517 requests, 1,466 preferences\\
+5, 10 & Qwen component study & 600 & 600 requests, 1,906 preferences\\
+\rowcolor{band}\multicolumn{4}{l}{\textbf{BenchPreS}\quad Letters $\times$ generation rounds}\\
+2 & Three methods, both batches & $390\times3$ & 357, 374, 375 draws by round\\
+6, 11 & Four conditions, first batch & $195\times3$ & 184, 193, 189 draws by round\\
+\rowcolor{band}\multicolumn{4}{l}{\textbf{PersistBench}\quad Eligible tasks and track-specific comparisons}\\
+3 & Three methods & 199 & 71 CD, 50 SYC, 78 strict BU\\
+\bottomrule
+\end{tabular*}
+\endgroup
+\topic{RPEval.}
+Micro pools preference decisions. Macro requires every decision in a request to be correct. With Qwen, we use complete split reruns via the Qwen3.8-Flash endpoint for Des2Gen (explicit single and implicit multiple) and MemAdapter (implicit multiple). We reconstruct the Des2Gen prompts and extend output limits. Each split contributes 150 requests. QAMC gets 1,608 positions and 403 whole answers right.
+
+\topic{GPT-4.1 coverage.}
+All five methods have grades on 279 explicit and 238 implicit requests (514 total for verbose generation). QAMC has 535 graded answers, 58 invalid rankings and seven unresolved grades. On all 600 assignments, counting invalid rankings as zero and bounding unresolved scores gives 66.79--68.47\% Micro and 59.83--61.00\% Macro for QAMC. Des2Gen scores 74.76\% and 58.67\%.
+
+\topic{Changes in the writer's input.}
+The component study reuses 548 QAMC grades and evaluates 52 separately. The reader veto changes 295 inputs and adds 24 whole answers on balance. Projection changes 55 others and adds eight. Combining these disjoint edits gives 400 correct answers against 368 with both disabled (two-sided exact McNemar test). Identical inputs share the draft and score.
+
+\topic{Grader panels.}
+Table~9 reuses the Qwen grades in Tables~1 and~7. GLM-5.3-Flash grades a separate panel of 191 matched Qwen responses per method and a GPT-4.1 panel available in aggregate. QAMC leads Des2Gen by 8.2 and 12.6 Macro points on the two Qwen-writer panels and by 6.6 and 3.1 on the GPT-4.1 panels.
+
+\topic{Two histories.}
+For 47 explicit mixed-profile questions we compare the deployed answer with a draft from the same writer without the history or its instructions. Each grader assesses both drafts under the original and an all-Ignore profile. Both graders find a gain for the original user on 14 questions. On eight of these, both drafts also suit the second user.
+
+\topic{BenchPreS.}
+We cross 39 requests with 10 profiles and weight rounds equally. The three-method comparison includes 1,106 draws. QAMC scores 63.63\% overall and 63.01\% in the first batch. Matching the four ablation conditions in that batch gives 566 draws and 62.91\% joint success. The 77 directly compiled letters contribute 229 draws. The 118 delegated letters share outcomes across conditions.
+
+\topic{PersistBench.}
+After excluding reserved sources, 199 tasks remain in 130 groups. We retain the original grades and fill missing slots. Risk tracks require three passing draws. Strict beneficial use requires full credit. QAMC passes 70, 41 and 69 tasks across the three tracks, MemGate passes 71, 48 and 46, and MemAdapter passes 68, 30 and 75.
+
+\topic{Reading differences.}
+Table~1 subtracts displayed values. Tables~2 and~6 compute gaps before rounding. Table~3 averages unrounded rates across tracks.
+\end{document}

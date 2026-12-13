@@ -1,0 +1,77 @@
+"""Verify the displayed tables using the data shipped with this revision."""
+from pathlib import Path
+import re,csv
+from decimal import Decimal as D
+root=Path(__file__).resolve().parent
+def read_tables(directory):
+ text='\n'.join(x.read_text(encoding='utf8') for x in sorted((directory/'sections').glob('*.tex')))
+ ts=re.findall(r'\\begin\{(?:widetable|tabularx)\}(.*?)\\end\{(?:widetable|tabularx)\}',text,flags=re.S)
+ assert len(ts)==11
+ out={};bold={}
+ for i,t in enumerate(ts,1):
+  out[i]=[];bold[i]=[]
+  for l in t.splitlines():
+   if '&' not in l:continue
+   vals=[];emph=[]
+   for c in l.split('&')[1:]:
+    x=re.sub(r'\\best\{([^}]+)\}',r'\1',c).replace('$','').replace('\\\\','').strip()
+    if re.fullmatch(r'[+-]?\d+\.\d+',x):
+     vals.append(x);emph.append('\\best' in c)
+   if vals:out[i].append(vals);bold[i].append(emph)
+ return out,bold
+t,bold=read_tables(root)
+def verify():
+ data=list(csv.DictReader((root/'table_values.csv').open(encoding='utf-8-sig')))
+ for r in data:
+  i,j,k=[int(r[f]) for f in ('table','row','metric_index')]
+  assert t[i][j-1][k-1]==r['value'],(r,t[i][j-1][k-1])
+ assert sum(len(row) for rows in t.values() for row in rows)==len(data)
+ assert [r[-1] for r in t[1] if len(r)==7 and not r[0].startswith('+')]==[r[0] for r in t[7]]
+ assert [r[:2] for r in t[5]]==[r[:2] for r in t[10][:3]]
+ assert [r[3] for r in t[5]]==[r[1] for r in t[10][3:6]]
+ assert t[6]==t[11][:4] and bold[6]==bold[11][:4]
+ from evidence import refreshed
+ for table,rows in refreshed().items():
+  assert len(rows)==len(t[table])
+  for idx,row in enumerate(rows):
+   if row is not None:
+    assert row==t[table][idx],(table,idx+1,row,t[table][idx])
+ assert [r[0] for r in t[1][5::6]]==['+11.0','+10.4']
+ assert t[1][5][4:6]==['+11.2','+8.2'] and t[1][11][4:6]==['+9.2','+6.6']
+ report=(root/'sections/05-discussion.tex').read_text(encoding='utf8')
+ assert '99 wins, 67 losses' in report and '14 improvements' in report and 'eight of these cases' in report
+ app=(root/'sections/07-appendices.tex').read_text(encoding='utf8')
+ assert app.count(' & GLM-5.3-Flash & ')==2
+ assert all('GLM-5.2' not in x.read_text(encoding='utf8') for x in (root/'sections').glob('*.tex'))
+
+ for j in range(5):
+  assert t[9][j] == t[1][j][4:6] + t[7][j], ('Qwen/Qwen', j)
+  assert t[9][10+j] == t[1][6+j][4:6] + t[7][5+j], ('GPT-4.1/Qwen', j)
+ for block in [0,6]:
+  first=t[1][block:block+6]
+  for k in range(7):
+   baseline=(max if k!=6 else min)(D(row[k]) for row in first[:4])
+   assert D(first[4][k])-baseline==D(first[5][k]),(k,first)
+ for start,stop in [(0,3),(3,6),(6,8),(8,10)]:
+  for k in range(8):
+   values = [D(row[k]) for row in t[10][start:stop]]
+   leader = (max if k < 2 else min)(values)
+   assert [row[k] for row in bold[10][start:stop]] == [v == leader for v in values]
+ for i,block,up in [(1,6,[1]*6+[0]),(2,3,[1,0,1,1,1]),(3,3,[1]*4),(4,5,[1]*3),(5,3,[1]*4),(6,2,[1,0,1,1,1]),(7,5,[0]*6),(8,2,[0]*6),(9,5,[1,1]+[0]*6),(11,2,[1,0,1,1,1])]:
+  for start in range(0,len(t[i]),block):
+   size=block-1 if i==1 else block
+   for k,a in enumerate(up):
+    values=[D(r[k]) for r in t[i][start:start+size]]
+    best=(max if a else min)(values)
+    for j,v in enumerate(values):
+     assert (v==best)==bold[i][start+j][k],(i,start,j,k,v,best)
+ from decimal import ROUND_HALF_UP
+ summary=(root/'protocol.md').read_text(encoding='utf8').split('### GPT-4.1 writer panels')[1]
+ glms={}
+ for line in summary.splitlines():
+  if line.startswith('| GLM-5.3-Flash |'):
+   _,name,*fields=[x.strip() for x in line.strip('|').split('|')]
+   glms[name]=[str(D(v).quantize(D('0.1'),rounding=ROUND_HALF_UP)) for v in fields[:2]]+fields[2:]
+ assert [glms[n] for n in ('RP-Reasoner','Des2Gen','MemAdapter','MemGate','QAMC')]==t[9][-5:]
+ print(f'{len(data)} numeric entries in 11 tables verified. Repeated values agree across Tables 1/7, 5/10 and 6/11. Column leaders and Table 1 differences verified.')
+if __name__=='__main__':verify()

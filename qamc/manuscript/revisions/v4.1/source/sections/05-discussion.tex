@@ -1,0 +1,37 @@
+\newpage
+\section{Discussion}
+\label{sec:discussion}
+\subsection{Frequency and effect of interventions}
+The reader veto yields a larger average gain than projection (Table~\ref{tab:adviceabl}). We separate the frequency of changes to the writer input from the accuracy gain on affected requests.
+
+For an operation $a$, let $Z_a$ indicate that enabling it changes the final writer request. Let $d_a$ be the change in whole-request correctness, with values in $\{-1,0,1\}$. Our paired evaluation reuses an identical draft and score whenever the input is unchanged. Hence $d_a=0$ when $Z_a=0$. Averaging over requests gives
+\begin{equation}
+\overline{d}_a
+=\Pr(Z_a=1)\,\mathbb{E}[d_a\mid Z_a=1].
+\label{eq:reach}
+\end{equation}
+
+\noindent The veto changes 49.17\% of writer inputs. Among those requests, it raises whole-request accuracy by 8.14 points, yielding a 4.00-point gain overall. Projection changes only 9.17\% of inputs. Its 14.55-point gain on those requests translates to 1.33 points overall. The two operations change disjoint sets of inputs. Together they raise accuracy from 61.33\% to 66.67\% (99 wins, 67 losses, exact paired $p=0.016$).
+
+\subsection{Answer suitability across user histories}
+In a development example, an assistant asked to plan a picnic suggests games on the lawn. Given the user's pollen restriction, it suggests indoor games. The second plan also suits a user without the restriction.
+
+Evaluating both plans against the intended user's history measures whether access to the restriction improved the recommendation. Evaluating the indoor plan against both histories measures whether the same recommendation suits both users.
+
+We tested this distinction on 47 RPEval questions, each paired with a second profile whose records should all be ignored. We evaluated two Qwen drafts under each profile, one with the original writer input and one with all records and linked instructions removed. GLM-5.3-Flash and DeepSeek-Flash agreed on 14 improvements for the original user. In eight of these cases, both drafts suited the second user.
+
+\newpage
+\section{Conclusion}
+\Q{} controls which user records reach the writer and which instructions those records can support. In the lunch example, this lets an allergy rule out a dish while a preference for quiet venues plays no role in a takeaway order.
+
+The three benchmarks capture different consequences of that choice. On RPEval, the Qwen writer solves 76 more multi-preference requests than Des2Gen. On BenchPreS, selecting records for the recipient raises joint success even before the delivery edit. On PersistBench, \Q{} has the highest three-track mean. MemGate leads on restraint and MemAdapter on strict beneficial use.
+
+\section*{Limitations}
+The single- and multi-preference groups differ in both task composition and scoring rubric. A matched comparison using the same rubric would help isolate the role of preference count in the reversal in Section~\ref{sec:mechanisms}. Independently authored requests and new profile formats would test how well the admission and projection rules transfer.
+
+
+\section*{Ethical Considerations}
+Selecting evidence for a third-party message affects what a recipient can learn about the user. Systems should keep personal records and model requests private.
+
+\section*{Acknowledgments}
+We used generative AI for literature discovery, research design, implementation, analysis, drafting and editing. Section~4 describes generation and grading.

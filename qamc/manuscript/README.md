@@ -1,14 +1,12 @@
 # QAMC manuscript
 
-[Current QAMC method paper (v4.12)](revisions/v4.12/QAMC_Revised.pdf) · [Editable LaTeX source](revisions/v4.12/QAMC_Revision_LaTeX.zip) · [Anonymous inference code](revisions/v4.12/QAMC_Policy.zip) · [Build and data checks](revisions/v4.12/README.md)
+[Current method paper (v4.1)](revisions/v4.1/QAMC_Revised.pdf) · [Supplement S1](revisions/v4.1/QAMC_Supplement_S1.pdf) · [LaTeX source](revisions/v4.1/QAMC_Revision_LaTeX.zip) · [Data checks](revisions/v4.1/QAMC_Consistency.md)
 
-The working manuscript stays in [revisions/v4.12](revisions/v4.12/). Edit the LaTeX files there and rebuild the PDF and source archive in place. Use local Git commits for revision history and identify each review by its manuscript commit.
+The working manuscript is [v4.1](revisions/v4.1/). Edit [main.tex](revisions/v4.1/source/main.tex) and [supplement.tex](revisions/v4.1/source/supplement.tex) in place. The manuscript retains its original algorithm and both figures. RPEval and PersistBench use the completed comparisons described in S1.
 
-[Archived method draft (v4.11)](revisions/v4.11/QAMC_Revised.pdf)
+## Other drafts
 
-## Original method paper (v4.1)
-
-[Manuscript PDF](revisions/v4.1/QAMC_Revised.pdf) · [Supplement S1](revisions/v4.1/QAMC_Supplement_S1.pdf) · [Editable LaTeX source](revisions/v4.1/QAMC_Revision_LaTeX.zip) · [Table consistency notes](revisions/v4.1/QAMC_Consistency.md)
+[Previous v4.12 draft](revisions/v4.12/QAMC_Revised.pdf) · [Anonymous inference code](revisions/v4.12/QAMC_Policy.zip) · [v4.11 draft](revisions/v4.11/QAMC_Revised.pdf)
 
 ## Earlier anonymous draft
 

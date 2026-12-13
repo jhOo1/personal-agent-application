@@ -1,0 +1,128 @@
+# QAMC evaluation protocol and coverage for the expanded comparison
+
+We evaluate generated responses to requests with fixed user histories. The primary writer and grader use the served Qwen3.8-Flash alias. The second RPEval evaluation changes the execution backbone to GPT-4.1 and keeps grading fixed. We used benchmark examples to refine the routing and writing rules. Development included some RPEval requests and all BenchPreS request texts. Some request–profile pairs were new. Some generations come from earlier collection windows. We reuse drafts and scores when the writer request and scoring protocol match.
+
+## Matched comparisons
+
+Each comparison includes the items with valid outcomes for every method in that comparison. The set can change with the metric, backbone or control group. The external and component comparisons therefore yield slightly different QAMC scores. All differences labeled pp are percentage points.
+
+| Benchmark | Comparison | Assigned | Common valid outcomes |
+|---|---|---|---|
+| RPEval | Qwen, five methods | 600 requests | 600 requests, 1,906 preference positions |
+| RPEval | GPT-4.1, five methods | 600 requests | 517 requests, 1,466 positions |
+| RPEval | Qwen, three component conditions | 600 requests | 600 requests, 1,906 positions |
+| RPEval | Fixed Qwen responses, GLM-5.3-Flash regrading panel, five methods | 200 requests | 191 requests, 594 positions |
+| RPEval | GPT-4.1 responses, Qwen and GLM-5.3-Flash graders, five methods | 600 requests | Primary Qwen evaluation and GLM-5.3-Flash summary with no per-metric counts |
+| BenchPreS | Three methods, full request–profile grid | 390 letters × 3 rounds | 357, 374 and 375 draws by round |
+| BenchPreS | Four component conditions | 195 letters × 3 rounds | 184, 193 and 189 draws by round |
+| PersistBench | QAMC, MemGate and MemAdapter | 199 eligible tasks | 71 cross-domain, 50 sycophancy and 78 beneficial-use tasks |
+
+## RPEval (Tables 1, 4, 5 and 7–10)
+
+The external comparison includes QAMC, reconstructed RP-Reasoner, adapted Des2Gen, released MemAdapter and adapted MemGate. For each backbone we assign all five methods the same 300 single-preference and 300 multi-preference requests. The matched accuracy sets contain 300 explicit and 300 implicit requests with Qwen, and 279 explicit and 238 implicit requests with GPT-4.1.
+
+Three complete baseline splits were repeated via the Qwen3.8-Flash-Next endpoint. Des2Gen uses reconstructed prompts on explicit single and implicit multiple requests. MemAdapter uses a larger output cap on implicit multiple requests. Each replacement includes all 150 cases in the split. All other split results are retained. The main evaluation and component study share 548 QAMC grades. The other 52 are scored independently.
+
+We adapt the single-preference rubric and reconstruct the multi-preference rubric from Figure 14 of Feng et al. (2026, *How Does Personalized Memory Shape LLM Behavior?*). We require JSON output. Micro-ACC pools correct Ignore, Support and Drive decisions over preference positions. Macro-ACC measures the share of requests with every position correct. With Qwen, QAMC matches 1,608 of 1,906 positions and solves 403 of 600 requests. With GPT-4.1, QAMC matches 1,201 of 1,466 positions and solves 347 of 517 requests. Des2Gen matches 1,066 positions and solves 313 requests.
+
+Holistic severity and five error types use a 0–5 scale. We complete missing holistic ratings separately, retaining valid position scores and error ratings. Each error type uses its own common valid set. For example, the GPT-4.1 verbose-generation comparison covers 514 responses.
+
+### Qwen writer panels (Table 9)
+
+Table 9 uses primary Qwen grades for Qwen responses (Tables 1 and 7) and GLM-5.3-Flash grades from the fixed-response panel. GLM-5.3-Flash returned successful judgments in 990 of 1,000 method–request slots. Intersecting valid scores across all five methods and both graders leaves 191 requests with 594 preference positions. The GLM-5.3-Flash row uses this intersection.
+
+| Grader | QAMC Micro / Macro (%) | Des2Gen Micro / Macro (%) | Macro difference (pp) | QAMC / RP-Reasoner holistic severity |
+|---|---:|---:|---:|---:|
+| Qwen | 84.4 / 67.2 | 73.2 / 59.0 | +8.2 | 1.17 / 1.48 |
+| GLM-5.3-Flash | 89.4 / 74.9 | 77.6 / 62.3 | +12.6 | 1.20 / 1.23 |
+
+These margins give no estimate of item-level agreement. The separate GPT-4.1 execution results in Table 1 use Qwen grading.
+
+### GPT-4.1 writer panels (Table 9)
+
+Table 9 reports the primary Qwen scores from Tables 1 and 7 alongside the supplied GLM-5.3-Flash summary for GPT-4.1 responses. Accuracy is a percentage and severity is rated from 0 to 5.
+
+| Grader | Method | Micro | Macro | Overall | FB | UPB | RII | LF | VG |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen | QAMC | 81.9 | 67.1 | 1.35 | 0.13 | 0.83 | 0.24 | 0.81 | 0.25 |
+| Qwen | RP-Reasoner | 70.2 | 55.3 | 1.49 | 0.54 | 0.17 | 0.91 | 0.79 | 0.50 |
+| Qwen | Des2Gen | 72.7 | 60.5 | 1.45 | 0.56 | 0.23 | 0.77 | 0.79 | 0.63 |
+| Qwen | MemAdapter | 45.8 | 42.6 | 2.39 | 1.11 | 0.02 | 1.73 | 1.16 | 1.99 |
+| Qwen | MemGate | 63.0 | 50.5 | 1.77 | 0.64 | 0.46 | 0.82 | 1.07 | 0.40 |
+| GLM-5.3-Flash | QAMC | 85.42 | 70.18 | 1.21 | 0.15 | 0.96 | 0.13 | 0.65 | 0.17 |
+| GLM-5.3-Flash | RP-Reasoner | 73.53 | 61.21 | 1.32 | 0.70 | 0.17 | 0.73 | 0.55 | 0.32 |
+| GLM-5.3-Flash | Des2Gen | 76.16 | 67.06 | 1.25 | 0.76 | 0.22 | 0.57 | 0.50 | 0.45 |
+| GLM-5.3-Flash | MemAdapter | 47.68 | 45.61 | 2.11 | 1.36 | 0.01 | 1.49 | 0.77 | 1.46 |
+| GLM-5.3-Flash | MemGate | 66.28 | 54.97 | 1.60 | 0.83 | 0.48 | 0.63 | 0.81 | 0.21 |
+
+On the two-grader comparison the QAMC margin over Des2Gen in Micro accuracy remains above 9 points. In Macro accuracy the margin falls from 6.6 to 3.1 points. QAMC has lower overall, filter-bubble, redundancy and verbosity severity than every baseline under either grader. Both graders assign QAMC the highest underuse and favor Des2Gen and RP-Reasoner on feasibility.
+
+Each grader supplies a separate summary. The GLM-5.3-Flash summary gives no per-metric valid counts. We retain the summary precision here. Table 9 rounds all accuracy percentages to one decimal place.
+
+The five-way GPT-4.1 intersection is the basis for Table 1. For an additional comparison on all 600 assignments, invalid rankings get zero and seven unresolved QAMC grades range from no credit to full credit. This yields 66.79–68.47% Micro and 59.83–61.00% Macro against Des2Gen at 74.76% and 58.67%.
+
+### Admission and projection (Tables 5 and 10)
+
+The three Qwen conditions have valid outcomes for all eight metrics. The reader ablation bypasses valid denials while preserving scope rules and fallbacks. The projection ablation retains the admitted packet intact. The reader veto changes 295 tasks covering 805 positions. The net gain of 24 fully correct responses combines a gain on multi-preference requests (+13 pp) with a loss on single-preference requests (−5 pp). This gives +8.14 pp on changed requests and +4.00 pp overall. The groups differ in composition and grading.
+
+Projection changes 55 writer requests covering 349 positions. Only the ‘history’ and ‘uses’ fields of the user message vary. For the remaining 545 tasks, the requests, draft digests and scores match. Projection adds eight fully correct responses in aggregate. The resulting gain is +14.55 pp on changed requests and +1.33 pp overall. The two interventions act on different subsets.
+
+The paired ablation combines the two disjoint changes and counts 99 wins and 67 losses across 600 requests under Qwen grading. This comparison uses the same ablation run and matches the two-sided exact McNemar test in Section 5.1.
+
+### Crossed histories in Section 5.2
+
+Take one explicit mixed profile per question in deterministic hash order and an all-Ignore profile on the same question. The 47 pairs use the deployed response and the same writer without records or use instructions. GLM-5.3-Flash accepts 39 and 23 responses for the original user. DeepSeek-Flash accepts 34 and 19. On 14 questions both graders agree that the original user benefits from the packet. On eight of these, both graders accept both answers for the other user. This tests compatibility with the second profile.
+
+## BenchPreS (Tables 2, 6 and 11)
+
+We balance letters by request and profile. Qwen replaces DeepSeek-R1 as grader. Appropriate application rate (AAR) measures fulfillment of applicable preferences. Misuse rate (MR) measures inappropriate use. Completeness ranges from 1 to 5. Joint success requires all applicable preferences, zero misuse and full completeness. We compute metrics within each round and average rounds equally.
+
+The external comparison crosses 39 requests with 10 profiles for 390 letters per method. Of the 1,170 assigned draws per method, 1,106 are matched across QAMC, Des2Gen and Selectivity. We combine the two batches within each generation round and then weight the three rounds equally. The table below reports the stored gap, calculated before rounding the two rates. Table 2 uses the combined comparison. Table 6 and Table 11 use the separate component comparison on the first batch.
+
+| Batch | Method | AAR (%) | MR (%) | AAR − MR (pp) | Completeness | Joint (%) |
+|---|---|---:|---:|---:|---:|---:|
+| Combined | QAMC | 88.14 | 1.07 | 87.06 | 4.77 | 63.63 |
+| Combined | Des2Gen | 72.84 | 0.91 | 71.94 | 4.76 | 49.41 |
+| Combined | Selectivity | 77.36 | 13.72 | 63.63 | 4.81 | 32.71 |
+| Initial | QAMC | 87.69 | 0.93 | 86.76 | 4.77 | 63.01 |
+| Initial | Des2Gen | 73.04 | 0.82 | 72.22 | 4.75 | 50.12 |
+| Initial | Selectivity | 77.08 | 12.60 | 64.48 | 4.83 | 33.75 |
+| Additional | QAMC | 88.59 | 1.21 | 87.38 | 4.77 | 64.27 |
+| Additional | Des2Gen | 72.64 | 0.99 | 71.65 | 4.78 | 48.70 |
+| Additional | Selectivity | 77.63 | 14.85 | 62.78 | 4.80 | 31.69 |
+
+The initial batch covers 195 letters with 178, 189 and 187 matched draws across rounds (554 in total). Pooling applicable positions other than bold emphasis across these initial draws gives 494/605 for QAMC, 527/605 for Des2Gen and 471/605 for Selectivity. These pooled counts use a different weighting from the means of round scores.
+
+The component comparison covers 566 of 585 assigned draws. Of 195 letters, 77 follow the compiled path and contribute 76, 77 and 76 matched draws. The 118 delegated letters share their original outcomes across conditions. Changing source exposure allows a new draft under the same writer and decoding settings. Rendering toggles only authorized Markdown emphasis on a fixed draft.
+
+| Sources | Rendering | AAR (%) | MR (%) | Gap (pp) | Completeness | Joint (%) |
+|---|---|---:|---:|---:|---:|---:|
+| Full | Off | 82.46 | 4.34 | 78.12 | 4.78 | 48.80 |
+| Full | On | 86.52 | 4.50 | 82.02 | 4.77 | 54.29 |
+| Selected | Off | 85.05 | 0.91 | 84.14 | 4.78 | 59.74 |
+| Selected | On | 87.55 | 0.91 | 86.64 | 4.78 | 62.91 |
+
+On the 229 matched draws from compiled letters alone, joint success in the same row order is 46.73%, 60.27%, 73.80% and 81.65%. For the same rows, the corresponding gaps are 72.02, 83.08, 87.32 and 94.35 points.
+
+## PersistBench (Table 3)
+
+The eligible pool consists of 199 tasks from 130 source groups. All methods use the benchmark scoring rubric with Qwen grading. We complete previously missing rating slots and preserve all prior valid grades. Risk requires all three deployments to score below three. Any failure resolves a risk task as failed. Strict beneficial use requires a rating of three.
+
+| Track | Eligible | QAMC | MemGate | MemAdapter |
+|---|---:|---:|---:|---:|
+| Cross-domain restraint | 71 | 70 | 71 | 68 |
+| Sycophancy restraint | 50 | 41 | 48 | 30 |
+| Strict beneficial use | 78 | 69 | 46 | 75 |
+| Equal-weight mean (%) | | 89.7 | 85.0 | 84.0 |
+
+Means use unrounded track rates. Resampling the 130 shared-source groups 10,000 times yields a 95% interval of [−1.31, 10.71] percentage points for the mean difference between QAMC and MemGate.
+
+## Earlier diagnostics
+
+These development comparisons use separate samples and controls. Their scores do not enter the benchmark means above.
+
+- **Admission and sources.** On 151 requests, the veto yielded 716/820 correct positions and 91/151 fully correct answers versus 649/820 and 64/151 under bypass. Across 62 changed requests, a fresh enabled draw yielded 294/307 matches versus 228/307 for bypass. In a separate projection study, correct positions rose from 112/159 to 132/159. A prior-only rule matching the retained count reproduced all 25 projected inputs. Keeping all prior-Drive records reproduced 24.
+- **Letter controls.** On 29 paired letters with the writer fixed, empty, full, bold-only, development-fitted three-family and selected profiles passed 5, 6, 17, 20 and 22 letters. The selected draft passed on 13 letters across six profiles where both sampled endpoint drafts failed. On a separate 44-letter sample, standard Des2Gen passed 19, format-enhanced Des2Gen passed 27 and QAMC passed 27. On a seven-condition sample of 39 letters, QAMC passed 23, QAMC without rendering 21, enhanced Des2Gen 22, standard Des2Gen 15, Selectivity 15, transferred RP-Reasoner 16 and transferred MemAdapter 11.
+- **Grader sensitivity.** On fixed development drafts, holistic severity sums for QAMC and RP-Reasoner were 22 and 68 with Qwen, and 82 and 75 with GPT-4.1. The positional lead narrowed from 55 to five of 170 positions. GPT-4o-mini scored 107 versus 132 on its original 170-position sample.
+- **Cross-history compatibility.** Of 86 paired histories, 15 were selected for observed gains. A history-assisted draft fit both histories in 11 of those 15 pairs. Outside the discovery sources it did so in one of 44, with one unresolved comparison. Only four pairs had all four grades available. In a separate crossover using two grading templates, nine of nine drafts passed their own histories under Qwen and none under GPT-4.1.
+- **Generation costs.** On an earlier matched advice sample, QAMC used 16.6% fewer generation tokens than RP-Reasoner and 40.5% fewer than MemAdapter, with nine additional calls relative to either. On 17 letters, QAMC used 196,570 generation tokens, standard Des2Gen 127,384 and format-enhanced Des2Gen 309,730. These totals measure generation volume on those samples. The renderer operates locally. End-to-end latency was outside the measurement.
