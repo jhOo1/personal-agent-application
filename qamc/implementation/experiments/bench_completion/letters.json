@@ -68,7 +68,14 @@
             "SELECTIVITY": 2
           }
         }
-      ]
+      ],
+      "binding": {
+        "missing_grades_by_group_size": {
+          "19": 15,
+          "20": 17
+        },
+        "singleton_grades": 0
+      }
     },
     "Complement": {
       "source": "benchpres_release_complement_v1/SCORES.json",
@@ -101,7 +108,17 @@
             "SELECTIVITY": 2
           }
         }
-      ]
+      ],
+      "binding": {
+        "missing_grades_by_group_size": {
+          "19": 6,
+          "20": 5,
+          "38": 12,
+          "39": 4,
+          "59": 6
+        },
+        "singleton_grades": 0
+      }
     }
   },
   "locator": "Zero-based index in each score-sorted export. Draw rounds are one-based. score_sha256 covers only the exported row. Neither locator is a task ID.",

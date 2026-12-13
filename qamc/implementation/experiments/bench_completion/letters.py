@@ -83,6 +83,24 @@ def scan(rows, batch, ref):
     return letters, summary
 
 
+def binding_check(rows, missing):
+    """Check for unambiguous jobs using only preserved input metadata.
+
+    A digest of model outputs identifies a score object, not a public letter.
+    Attribute counts are fixed by the reference. Profile aliases are available
+    for the first batch only. Count a missing grade once per method and draw.
+    """
+    tags = [(row.get('profile'), slots(row)) for row in rows]
+    multiplicities = Counter(tags)
+    counts = Counter()
+    for gap in missing:
+        i = gap['export_index']
+        assert digest(rows[i]) == gap['score_sha256']
+        counts[multiplicities[tags[i]]] += sum(len(d['missing']) for d in gap['gaps'])
+    return dict(missing_grades_by_group_size={str(k): counts[k] for k in sorted(counts)},
+                singleton_grades=counts[1])
+
+
 def bounds(rows, method):
     """Each round has the same 390 letters, so pooled full rates weight rounds equally."""
     counts = Counter()
@@ -121,7 +139,8 @@ def extract(root=ROOT):
                    for row in data)
         missing, rounds = scan(data,batch,ref[batch])
         gaps.extend(missing)
-        files[batch] = dict(source=path, letters_sha256=digest(data), rounds=rounds)
+        files[batch] = dict(source=path, letters_sha256=digest(data), rounds=rounds,
+                            binding=binding_check(data, missing))
     full = ref['Full release']
     rows = first + second
     _, rounds = scan(rows,'Full release',full)
@@ -132,6 +151,9 @@ def extract(root=ROOT):
             assert isclose(mean(values),average,abs_tol=1e-10)
     missing_draws = sum(len(row['gaps']) for row in gaps)
     missing_cells = sum(len(d['missing']) for row in gaps for d in row['gaps'])
+    checks = [entry['binding'] for entry in files.values()]
+    assert sum(sum(c['missing_grades_by_group_size'].values()) for c in checks) == missing_cells
+    assert all(c['singleton_grades'] == 0 for c in checks)
     assert (len(gaps),missing_draws,missing_cells) == (60,64,65)
     assert [sum(r['missing'][m] for r in rounds) for m in METHODS] == [34,18,13]
     return dict(
