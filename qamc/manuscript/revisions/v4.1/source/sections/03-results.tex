@@ -1,6 +1,6 @@
 \section{Personalization across tasks}
 \label{sec:benchmarks}
-We evaluate the complete assistant on three tasks. Qwen3.8-Flash writes and grades across all three. GPT-4.1 also writes advice. GLM-5.3-Flash grades separate advice panels (Table~\ref{tab:regrade}). We match outcomes by metric, writer, round and track. Appendix~\ref{app:protocol} and Supplement S1 give splits and evaluation details.
+We evaluate the complete assistant on three tasks. Qwen3.8-Flash writes and grades across all three. GPT-4.1 also writes advice. GLM-5.3-Flash grades separate panels (Table~\ref{tab:regrade}). We match outcomes by metric, writer, round and track. Appendix~\ref{app:protocol} specifies which tasks overlap with development. Supplement S1 details the scoring.
 
 \subsection{Which preferences shape the answer?}
 RPEval \citep{feng2026rpeval} assigns each preference a role. Micro-ACC scores individual roles. Macro-ACC requires every role in a request to match. Overall severity measures the impact of errors on a scale from zero to five.
