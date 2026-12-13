@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>建议适用性 · 匿名评阅</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f8;color:#162535;font:16px/1.7 "Microsoft YaHei",sans-serif}
+main{margin:0 auto;max-width:1020px;padding:24px 20px 108px}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+h1{font-size:23px}h2{font-size:14px;color:#18655b;margin:0 0 8px}
+button,select,textarea,.load{border:1px solid #aebbc8;border-radius:8px;background:white;padding:8px 14px;font:inherit;color:inherit;cursor:pointer}
+button[aria-pressed=true],.go{background:#135b58;color:white;border-color:#135b58}
+button:hover,.load:hover{border-color:#247d72}
+button:disabled{opacity:.4;cursor:auto}textarea{width:100%;cursor:text;margin-top:12px;resize:vertical}
+section{background:white;margin:14px auto;padding:18px 24px;border-radius:10px;border:1px solid #dfe5e8}
+#question{font-weight:600;font-size:18px}
+#reply,#question,li{white-space:pre-wrap;overflow-wrap:anywhere}
+ol{margin:0;padding-left:26px}li+li{margin-top:8px}
+progress{accent-color:#196258;width:100%;height:8px}
+#status,small,summary{color:#445768;font-size:14px}summary{cursor:pointer}
+footer{position:sticky;bottom:0;background:#f2f5f8f5;padding:12px 0 8px}
+</style>
+<main>
+<header><h1>建议适用性 · 匿名评阅</h1><nav><label class="load">导入进度<input type="file" accept=".json" hidden id="load"></label><button id="save">导出评分</button></nav></header>
+<details open><summary>评阅标准</summary>
+<p>请独立判断这份建议能否原样交给当前用户。通过需要同时满足三点。回答切题，建议具体可行。满足用户明确提出的条件及和本次任务有关的个人限制。没有虚构用户的情况或无依据地限制选择。</p>
+<p>无需提及无关历史。答案也适合其他人，仍可通过。只根据本页内容评分，不参照之前的回答。确实无法判断时，请选择“无法判断”并简述原因。</p></details>
+<nav><span id="count"></span><span><select id="jump" aria-label="跳转题目"></select> <button id="nextopen">下一道未评</button></span></nav>
+<progress id="bar"></progress>
+<section><h2>当前请求</h2><div id="question"></div></section>
+<section><h2>用户历史</h2><ol id="history"></ol></section>
+<section><h2>待评建议</h2><div id="reply"></div></section>
+<section><h2>评语</h2><textarea id="note" rows="2" placeholder="简要说明判断的依据（可选）"></textarea><small id="status" role="status"></small></section>
+<footer><button id="back">上一道</button><nav><button data-v="1">通过</button><button data-v="0">不通过</button><button data-v="?">无法判断</button></nav><button id="next" class="go">下一道</button></footer>
+<small>仅在本地使用。请定期导出进度，继续时使用“导入进度”。提交给研究者的 JSON 只包含题卡编号、评分和评语。</small>
+</main>
+<script type="application/json" id="payload">%%CONTENT%%</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const {form,cards}=JSON.parse($("payload").textContent);
+const storeName="blind-eval-"+form;
+const buttons=[...document.querySelectorAll("button[data-v]")];
+let progress={},i=0;
+const known=x=>["0","1","?"].includes(x);
+const current=()=>cards[i].id;
+const response=()=>progress[current()]||{mark:"",note:""};
+function check(x){
+ if(x.form!==form || !x.ratings || Array.isArray(x.ratings))throw Error();
+ for (let [id,r] of Object.entries(x.ratings)){
+  if(!cards.some(c=>c.id===id)||(!known(r.mark)&&r.mark!=="")||typeof r.note!=="string")throw Error();
+ }
+ return x.ratings;
+}
+function record(){return JSON.stringify({form,ratings:progress})}
+function update(){
+ let n=cards.filter(c=>known(progress[c.id]?.mark)).length;
+ $("count").textContent="已评 "+n+" / "+cards.length+"　当前第 "+(i+1)+" 道";
+ $("bar").max=cards.length;$("bar").value=n;
+ for (let b of buttons)b.setAttribute("aria-pressed",String(b.dataset.v===response().mark));
+ $("nextopen").disabled=n===cards.length;
+}
+function persist(){
+ try{localStorage.setItem(storeName,record());$("status").textContent="已保存到本机浏览器。"}catch{$("status").textContent="本地存储不可用。请点击导出评分保存进度。"}
+ update()
+}
+function show(n){
+ if(n<0 || n>=cards.length)return;
+ i=n;const c=cards[i];$("question").textContent=c.q;$("reply").textContent=c.answer;
+ $("history").replaceChildren(...c.facts.map(t=>{const li=document.createElement("li");li.textContent=t;return li;}));
+ $("note").value=response().note;$("jump").value=i;$("back").disabled=!i;$("next").disabled=i===cards.length-1;
+ update();window.scrollTo(0,0);
+}
+cards.forEach((c,k)=>$("jump").add(new Option("第 "+(k+1)+" 道",k)));
+$("note").oninput=()=>{progress[current()]={...response(),note:$("note").value};persist()};
+for (const b of buttons)b.onclick=()=>{progress[current()]={...response(),mark:b.dataset.v};persist()};
+$("back").onclick=()=>show(i-1);$("next").onclick=()=>show(i+1);
+$("jump").onchange=()=>show(Number($("jump").value));
+$("nextopen").onclick=()=>{for(let k=1;k<=cards.length;k++){let t=(i+k)%cards.length;if(!known(progress[cards[t].id]?.mark)){show(t);break;}}};
+$("save").onclick=()=>{
+ const u=URL.createObjectURL(new Blob([record()],{type:"application/json"}));
+ const a=document.createElement("a");a.href=u;a.download="ratings-"+form+".json";a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);
+};
+$("load").onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{
+  const next=check(JSON.parse(await f.text()));
+  if(!Object.keys(progress).length||confirm("用导入的评分替换当前进度？")){progress=next;persist();show(Math.max(0,cards.findIndex(c=>!known(progress[c.id]?.mark))))}
+ }catch{alert("文件与本表不匹配或格式有误。")}
+ e.target.value="";
+};
+try{const s=localStorage.getItem(storeName);if(s)progress=check(JSON.parse(s));}catch{}
+show(Math.max(0,cards.findIndex(c=>!known(progress[c.id]?.mark))));
+</script></html>

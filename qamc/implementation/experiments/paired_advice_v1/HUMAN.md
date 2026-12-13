@@ -1,0 +1,7 @@
+# Independent suitability ratings
+
+This optional human check is pending. It supplies no observations to the paper until two distinct readers actually complete it.
+
+Build two local forms from the frozen 47 questions with `python -B blind.py prepare rp.zip path/to/cache path/to/empty_directory`. The command is offline. It checks the saved answer fingerprints, creates separate masked HTML files and writes a private linkage file. The evaluation pairs an answer with a single profile. Identical question, history and answer triples occur once per reader. Method identifiers, labels, paired answers, automated ratings and sampling strata stay outside the forms. Each form has a different reproducible order. A reader can save and resume locally.
+
+For a future evaluation, give each Chinese-proficient reader only their own file and obtain independent ratings. Keep the key and exports private. Retain uncertain ratings. Run `python -B blind.py score key-private.json ratings-first.json ratings-second.json`. The first two result rows give separate readers and the last gives jointly endorsed events on the same question. Report raw agreement and Cohen's kappa over distinct cards with two definite ratings. Original-profile question pairs with an unknown judgment are unresolved. For agreed wins, report shared answers, both alternative answers passing and unresolved alternatives. This file contains no result or authorization to distribute materials.
