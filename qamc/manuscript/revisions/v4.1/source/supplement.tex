@@ -24,7 +24,7 @@ Tables & Comparison & Assigned & Matched outcomes\\
 \midrule
 \rowcolor{band}\multicolumn{4}{l}{\textbf{RPEval}\quad Five methods under Qwen grading}\\
 1, 4, 7--9 & Qwen writer & 600 & 600 requests, 1,906 preferences\\
-1, 7, 9 & GPT-4.1 writer & 600 & 517 requests, 1,466 preferences\\
+1, 4, 7--9 & GPT-4.1 writer & 600 & 517 requests, 1,466 preferences\\
 5, 10 & Qwen component study & 600 & 600 requests, 1,906 preferences\\
 \rowcolor{band}\multicolumn{4}{l}{\textbf{BenchPreS}\quad Letters $\times$ generation rounds}\\
 2 & Three methods, both batches & $390\times3$ & 357, 374, 375 draws by round\\
@@ -35,13 +35,13 @@ Tables & Comparison & Assigned & Matched outcomes\\
 \end{tabular*}
 \endgroup
 \topic{RPEval.}
-Micro pools preference decisions. Macro requires every decision in a request to be correct. With Qwen, we use complete split reruns via the Qwen3.8-Flash endpoint for Des2Gen (explicit single and implicit multiple) and MemAdapter (implicit multiple). We reconstruct the Des2Gen prompts and extend output limits. Each split contributes 150 requests. QAMC gets 1,608 positions and 403 whole answers right.
+Micro pools preference decisions. Macro requires every decision in a request to be correct. Qwen covers 300 explicit and 300 implicit requests. We rerun complete splits for Des2Gen (explicit single and implicit multiple) and MemAdapter (implicit multiple), reconstructing the Des2Gen prompts and extending output limits. QAMC gets 1,608 positions and 403 whole answers right.
 
 \topic{GPT-4.1 coverage.}
-All five methods have grades on 279 explicit and 238 implicit requests (514 total for verbose generation). QAMC has 535 graded answers, 58 invalid rankings and seven unresolved grades. On all 600 assignments, counting invalid rankings as zero and bounding unresolved scores gives 66.79--68.47\% Micro and 59.83--61.00\% Macro for QAMC. Des2Gen scores 74.76\% and 58.67\%.
+All five methods have grades on 279 explicit and 238 implicit requests (279 and 235 for verbose generation). QAMC has 535 graded answers, 58 invalid rankings and seven unresolved grades. On all 600 assignments, counting invalid rankings as zero and bounding unresolved scores gives 66.79--68.47\% Micro and 59.83--61.00\% Macro for QAMC. Des2Gen scores 74.76\% and 58.67\%.
 
 \topic{Changes in the writer's input.}
-The component study reuses 548 QAMC grades and evaluates 52 separately. The reader veto changes 295 inputs and adds 24 whole answers on balance. Projection changes 55 others and adds eight. Combining these disjoint edits gives 400 correct answers against 368 with both disabled (two-sided exact McNemar test). Identical inputs share the draft and score.
+The component study reuses 548 QAMC grades and evaluates 52 separately. The veto changes 295 inputs, adding 39 correct answers on requests with multiple preferences and losing 15 on those with one. Projection changes 55 others and adds eight. Together they give 400 correct answers against 368 with both disabled (two-sided exact McNemar test). Identical inputs share the draft and score.
 
 \topic{Grader panels.}
 Table~9 reuses the Qwen grades in Tables~1 and~7. GLM-5.3-Flash grades a separate panel of 191 matched Qwen responses per method and a GPT-4.1 panel available in aggregate. QAMC leads Des2Gen by 8.2 and 12.6 Macro points on the two Qwen-writer panels and by 6.6 and 3.1 on the GPT-4.1 panels.

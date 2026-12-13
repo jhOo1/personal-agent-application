@@ -24,10 +24,10 @@ We tested this distinction on 47 RPEval questions, each paired with a second pro
 \section{Conclusion}
 \Q{} controls which user records reach the writer and which instructions those records can support. In the lunch example, this lets an allergy rule out a dish while a preference for quiet venues plays no role in a takeaway order.
 
-The three benchmarks capture different consequences of that choice. On RPEval, the Qwen writer solves 76 more multi-preference requests than Des2Gen. On BenchPreS, selecting records for the recipient raises joint success even before the delivery edit. On PersistBench, \Q{} has the highest three-track mean. MemGate leads on restraint and MemAdapter on strict beneficial use.
+The three benchmarks capture different consequences of that choice. On RPEval, the Qwen writer solves 34 more explicit and 15 more implicit requests than Des2Gen. On BenchPreS, selecting records for the recipient raises joint success even before the delivery edit. On PersistBench, \Q{} has the highest three-track mean. MemGate leads on restraint and MemAdapter on strict beneficial use.
 
 \section*{Limitations}
-The single- and multi-preference groups differ in both task composition and scoring rubric. A matched comparison using the same rubric would help isolate the role of preference count in the reversal in Section~\ref{sec:mechanisms}. Independently authored requests and new profile formats would test how well the admission and projection rules transfer.
+RPEval varies both task composition and grading criteria with the number of preferences. Varying one preference at a time on a fixed request would isolate its effect on the writer's decisions. Independently authored requests and new profile formats would test how well the admission and projection rules transfer.
 
 
 \section*{Ethical Considerations}

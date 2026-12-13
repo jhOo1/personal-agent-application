@@ -27,6 +27,8 @@ We adapt the single-preference rubric and reconstruct the multi-preference rubri
 
 Holistic severity and five error types use a 0–5 scale. We complete missing holistic ratings separately, retaining valid position scores and error ratings. Each error type uses its own common valid set. For example, the GPT-4.1 verbose-generation comparison covers 514 responses.
 
+Table 4 pairs the Macro scores in Table 1 with mean holistic severity within each explicit or implicit split. Table 8 resolves the same groups for Des2Gen and QAMC by error type. GPT-4.1 has 279 explicit and 235 implicit common VG ratings. Qwen solves 34 more explicit and 15 more implicit requests with QAMC than with Des2Gen. Grouping the same difference by preference count yields 76 more on multiple and 27 fewer on single preferences.
+
 ### Qwen writer panels (Table 9)
 
 Table 9 uses primary Qwen grades for Qwen responses (Tables 1 and 7) and GLM-5.3-Flash grades from the fixed-response panel. GLM-5.3-Flash returned successful judgments in 990 of 1,000 method–request slots. Intersecting valid scores across all five methods and both graders leaves 191 requests with 594 preference positions. The GLM-5.3-Flash row uses this intersection.
@@ -62,6 +64,8 @@ Each grader supplies a separate summary. The GLM-5.3-Flash summary gives no per-
 The five-way GPT-4.1 intersection is the basis for Table 1. For an additional comparison on all 600 assignments, invalid rankings get zero and seven unresolved QAMC grades range from no credit to full credit. This yields 66.79–68.47% Micro and 59.83–61.00% Macro against Des2Gen at 74.76% and 58.67%.
 
 ### Admission and projection (Tables 5 and 10)
+
+Both tables use the same 600 component comparisons. Each preference type contains 300 requests and 953 preference positions. Of the 209 explicit and 191 implicit whole answers correct under QAMC, the net gains over bypassing the veto are 11 and 13. The corresponding net gains over omitting projection are three and five. We round the score totals divided by their denominators using decimal half-up rounding.
 
 The three Qwen conditions have valid outcomes for all eight metrics. The reader ablation bypasses valid denials while preserving scope rules and fallbacks. The projection ablation retains the admitted packet intact. The reader veto changes 295 tasks covering 805 positions. The net gain of 24 fully correct responses combines a gain on multi-preference requests (+13 pp) with a loss on single-preference requests (−5 pp). This gives +8.14 pp on changed requests and +4.00 pp overall. The groups differ in composition and grading.
 

@@ -45,8 +45,12 @@ def qwen():
         return [fmt(100*m,p),fmt(100*a,n),*[fmt(z,n,2) for z in s]]
     all_rows = [pool(m) for m in METHODS]
     main = [pool(m,'explicit')[:2]+pool(m,'implicit')[:2]+pool(m)[:3] for m in METHODS]
-    groups = [pool(m,'single')[1:2]+pool(m,'multi')[:2] for m in METHODS]
-    sev = [pool(m,k)[2:] for k in ('single','multi') for m in ('DES2GEN','QAMC')]
+    groups = [pool(m,'explicit')[1:3]+pool(m,'implicit')[1:3] for m in METHODS]
+    sev = [pool(m,k)[2:] for k in ('explicit','implicit') for m in ('DES2GEN','QAMC')]
+    def solved(m,part):
+        return sum(v[3] for k,v in data['totals'][m].items() if part in k)
+    assert [solved('QAMC',k)-solved('DES2GEN',k)
+            for k in ('explicit','implicit','multi','single')]==[34,15,76,-27]
     for m,counts in [('QAMC',[1608,403]), ('DES2GEN',[1395,354])]:
         assert [sum(v[j] for v in data['totals'][m].values()) for j in (2,3)]==counts
     return main,groups,all_rows,sev
@@ -64,8 +68,13 @@ def gpt():
         n=sum(r[1] for r in sub)
         assert (len(sub),n)=={'':(517,1466),'explicit':(279,833),'implicit':(238,633)}[part]
         return [fmt(100*sum(r[3][i][j] for r in sub),den) for j,den in enumerate((n,len(sub)))]
-    def sev(i):
-        return [fmt(sum(r[3][i][j] for r in matched(j)),len(matched(j)),2) for j in range(2,8)]
+    def sev(i,part=''):
+        scores=[]
+        for j in range(2,8):
+            sub=[r for r in matched(j) if r[0].startswith(part)]
+            assert len(sub)=={'':517,'explicit':279,'implicit':238}[part]-(3 if j==7 and part!='explicit' else 0)
+            scores.append(fmt(sum(r[3][i][j] for r in sub),len(sub),2))
+        return scores
     rows = [acc(i)+sev(i) for i in range(5)]
     main = [acc(i,'explicit')+acc(i,'implicit')+rows[i][:3] for i in range(5)]
     assert Counter(r[2] for r in g)=={'GRADED':535,'INVALID_FULL_RANK':58,'PENDING_DELIVERY_UNKNOWN':7}
@@ -75,7 +84,10 @@ def gpt():
         assert [fmt(100*(good+b),d,2) for b in [0,slack]]==want
     for j,den,want in [(0,1906,'74.76'),(1,600,'58.67')]:
         assert fmt(100*sum(r[3][1][j] for r in g),den,2)==want
-    return main,rows
+    groups=[acc(i,'explicit')[1:]+sev(i,'explicit')[:1]+
+            acc(i,'implicit')[1:]+sev(i,'implicit')[:1] for i in range(5)]
+    sub=[sev(i,k) for k in ('explicit','implicit') for i in (1,4)]
+    return main,groups,rows,sub
 
 
 def persist():
@@ -108,15 +120,49 @@ def persist():
     return out
 
 
-def pairs():
+def components():
     rows=load('ablation_pairs.json')
     assert len(rows)==600
     assert Counter(r[2] for r in rows)=={0:250,1:295,2:55}
-    a=[v-(u+w-v) for _,_,_,v,u,w in rows]
+    for _,n,changed,*arms in rows:
+        assert len(arms)==3
+        for i,arm in enumerate(arms):
+            assert len(arm)==len(METRICS)
+            assert 0<=arm[0]<=n and arm[1]==int(arm[0]==n)
+            assert all(0<=s<=5 for s in arm[2:])
+            if i!=changed:
+                assert arm==arms[0]
+    a=[2*v[1]-u[1]-w[1] for _,_,_,v,u,w in rows]
     assert (a.count(1),a.count(-1))==(99,67)
-    assert [sum(r[3] for r in rows),sum(r[4]+r[5]-r[3] for r in rows)]==[400,368]
+    assert sum(r[3][1] for r in rows)==400 and 400-sum(a)==368
     p=2*sum(comb(166,i) for i in range(68))/(2**166)
     assert round(p,3)==.016
+    def by_type(part):
+        return [r for r in rows if part in r[0]]
+    def gain(part,i):
+        return sum(r[3][1]-r[3+i][1] for r in by_type(part))
+    assert [gain(part,1) for part in ('explicit','implicit','multi','single')]==[11,13,39,-15]
+    assert [gain(part,2) for part in ('explicit','implicit')]==[3,5]
+    def panel(sub,arms):
+        n=len(sub)
+        positions=sum(r[1] for r in sub)
+        result=[]
+        for i in arms:
+            m,a,*s=map(sum,zip(*(r[3+i] for r in sub)))
+            result.append([fmt(100*m,positions,2),fmt(100*a,n,2),*[fmt(z,n,2) for z in s]])
+        return result
+    detail=[]
+    for k,n,pref in [('',600,1906),('explicit',300,953),('implicit',300,953)]:
+        sub=by_type(k)
+        assert (len(sub),sum(r[1] for r in sub))==(n,pref)
+        detail+=panel(sub,range(3))
+    for i in (1,2):
+        detail+=panel([r for r in rows if r[2]==i],(0,i))
+    summary=[detail[i][:3]+[detail[i+3][1],detail[i+6][1]] for i in range(3)]
+    return summary,detail
+
+
+def pairs():
     cases=load('paired_grades.json')
     assert len({r['row'] for r in cases})==len(cases)==47
     def pair(r,arm,user):
@@ -141,10 +187,12 @@ def delta(rows):
 
 def refreshed():
     main,groups,q,sub=qwen()
-    gmain,g=gpt()
+    gmain,ggroups,g,gsub=gpt()
+    ablation,detail=components()
     pairs()
-    return {1:main+[delta(main)]+gmain+[delta(gmain)],3:persist(),4:groups,
-            7:[v[2:] for v in q+g],8:sub,9:q+[None]*5+g+[None]*5}
+    return {1:main+[delta(main)]+gmain+[delta(gmain)],3:persist(),4:groups+ggroups,
+            5:ablation,7:[v[2:] for v in q+g],8:sub+gsub,9:q+[None]*5+g+[None]*5,
+            10:detail}
 
 
 if __name__=='__main__':

@@ -27,8 +27,16 @@ def verify():
   assert t[i][j-1][k-1]==r['value'],(r,t[i][j-1][k-1])
  assert sum(len(row) for rows in t.values() for row in rows)==len(data)
  assert [r[-1] for r in t[1] if len(r)==7 and not r[0].startswith('+')]==[r[0] for r in t[7]]
- assert [r[:2] for r in t[5]]==[r[:2] for r in t[10][:3]]
- assert [r[3] for r in t[5]]==[r[1] for r in t[10][3:6]]
+ for j in range(10):
+  main=t[1][j+j//5]
+  assert t[4][j][::2]==[main[1],main[3]]
+ for i in range(2):
+  for k in range(2):
+   for l,m in enumerate((1,4)):
+    assert t[4][5*i+m][2*k+1]==t[8][4*i+2*k+l][0]
+ assert [r[:3] for r in t[5]]==[r[:3] for r in t[10][:3]]
+ for j in range(3):
+  assert t[5][j][3:]==[t[10][3+j][1],t[10][6+j][1]]
  assert t[6]==t[11][:4] and bold[6]==bold[11][:4]
  from evidence import refreshed
  for table,rows in refreshed().items():
@@ -52,12 +60,12 @@ def verify():
   for k in range(7):
    baseline=(max if k!=6 else min)(D(row[k]) for row in first[:4])
    assert D(first[4][k])-baseline==D(first[5][k]),(k,first)
- for start,stop in [(0,3),(3,6),(6,8),(8,10)]:
+ for start,stop in [(0,3),(3,6),(6,9),(9,11),(11,13)]:
   for k in range(8):
    values = [D(row[k]) for row in t[10][start:stop]]
    leader = (max if k < 2 else min)(values)
    assert [row[k] for row in bold[10][start:stop]] == [v == leader for v in values]
- for i,block,up in [(1,6,[1]*6+[0]),(2,3,[1,0,1,1,1]),(3,3,[1]*4),(4,5,[1]*3),(5,3,[1]*4),(6,2,[1,0,1,1,1]),(7,5,[0]*6),(8,2,[0]*6),(9,5,[1,1]+[0]*6),(11,2,[1,0,1,1,1])]:
+ for i,block,up in [(1,6,[1]*6+[0]),(2,3,[1,0,1,1,1]),(3,3,[1]*4),(4,5,[1,0,1,0]),(5,3,[1,1,0,1,1]),(6,2,[1,0,1,1,1]),(7,5,[0]*6),(8,2,[0]*6),(9,5,[1,1]+[0]*6),(11,2,[1,0,1,1,1])]:
   for start in range(0,len(t[i]),block):
    size=block-1 if i==1 else block
    for k,a in enumerate(up):
@@ -73,5 +81,5 @@ def verify():
    _,name,*fields=[x.strip() for x in line.strip('|').split('|')]
    glms[name]=[str(D(v).quantize(D('0.1'),rounding=ROUND_HALF_UP)) for v in fields[:2]]+fields[2:]
  assert [glms[n] for n in ('RP-Reasoner','Des2Gen','MemAdapter','MemGate','QAMC')]==t[9][-5:]
- print(f'{len(data)} numeric entries in 11 tables verified. Repeated values agree across Tables 1/7, 5/10 and 6/11. Column leaders and Table 1 differences verified.')
+ print(f'{len(data)} numeric entries in 11 tables verified. Repeated values agree across Tables 1/4/7/8/9, 5/10 and 6/11. Column leaders and Table 1 differences verified.')
 if __name__=='__main__':verify()

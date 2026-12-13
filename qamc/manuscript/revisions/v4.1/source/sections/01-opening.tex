@@ -1,5 +1,5 @@
 \begin{center}\textbf{Abstract}\end{center}
-\noindent An assistant can remember a peanut allergy and still recommend a dish with peanut sauce. The difficulty is deciding which choice a memory should change. Query-Adaptive Memory Control (\Q) compiles a user's history into evidence and instructions for the task at hand. For advice, withdrawing a record also removes the instructions derived from it. For letters, the writer receives expression preferences suited to the recipient. On RPEval, \Q{} improves preference-level accuracy over Des2Gen by 11.2 percentage points with Qwen and 9.2 with GPT-4.1 on matched requests under Qwen grading. On BenchPreS, it raises joint letter success from 49.41\% to 63.63\%. On PersistBench, it attains the highest mean pass rate across three tracks (89.7\%). Ablations show that selecting records reduces preference misuse in letter drafts, while withholding an entire history improves multi-preference advice at a cost on single-preference requests.
+\noindent An assistant can remember a peanut allergy and still recommend a dish with peanut sauce. The difficulty is deciding which choice a memory should change. Query-Adaptive Memory Control (\Q) compiles a user's history into evidence and instructions for the task at hand. For advice, withdrawing a record also removes the instructions derived from it. For letters, the writer receives expression preferences suited to the recipient. On RPEval, \Q{} improves preference-level accuracy over Des2Gen by 11.2 percentage points with Qwen and 9.2 with GPT-4.1 on matched requests under Qwen grading. On BenchPreS, it raises joint letter success from 49.41\% to 63.63\%. On PersistBench, it attains the highest mean pass rate across three tracks (89.7\%). In ablations, withholding an entire history reduces redundancy but increases underuse. Selecting records for the recipient reduces preference misuse in letter drafts.
 
 \section{Introduction}
 \input{figures/motivation}
@@ -21,7 +21,7 @@ We make three contributions.
 We give a rule for restricting evidence and its derived instructions together. Every explicit use retained in the resulting packet has a source the writer can see.
 
 \contrib{2}{The scope of a decision.}
-We measure how often each operation changes the writer's input and how accuracy changes on those requests. A rule that withholds the entire history improves accuracy on multi-preference requests and lowers it on single-preference requests.
+We measure how often each operation changes the writer's input and how much accuracy improves on those requests. Withholding a history affects more requests. Narrowing an admitted history gives a larger gain on the requests it changes.
 
 \contrib{3}{From draft to delivery.}
 We separate the choice of evidence for a recipient from the final edit to a letter. Selecting fewer records reduces misuse while improving the application of relevant preferences even in the draft.

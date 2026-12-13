@@ -41,7 +41,7 @@ We reuse archived generations and scores when the writer request and scoring pro
 \section{Preference use and error severity}
 \label{app:rpe}
 \begingroup
-\renewcommand{\arraystretch}{0.98}
+\renewcommand{\arraystretch}{0.94}
 \smallskip
 \begingroup
 \centering\small\setlength{\tabcolsep}{5.5pt}
@@ -66,19 +66,25 @@ GPT-4.1 & RP-Reasoner & 1.49 & 0.54 & 0.17 & 0.91 & \best{0.79} & 0.50\\
 \label{tab:errors}
 \par\endgroup\smallskip
 \begingroup
-\centering\small\setlength{\tabcolsep}{5.4pt}
-\begin{widetable}{llrrrrrr}{16}
+\centering\small
+\begin{widetable}{lllrrrrrr}{18}
 \toprule
-Preferences & Method & Overall$\downarrow$ & FB$\downarrow$ & UPB$\downarrow$ & RII$\downarrow$ & LF$\downarrow$ & VG$\downarrow$\\
+Writer & Preferences & Method & Overall$\downarrow$ & FB$\downarrow$ & UPB$\downarrow$ & RII$\downarrow$ & LF$\downarrow$ & VG$\downarrow$\\
 \midrule
-Single & Des2Gen & 1.47 & 0.51 & \best{0.11} & 0.63 & \best{0.58} & 1.53\\
-\rowcolor{ours}& \Q{} & \best{1.34} & \best{0.00} & 1.02 & \best{0.28} & 0.78 & \best{0.29}\\
+Qwen & Explicit & Des2Gen & 1.66 & 0.82 & \best{0.07} & 0.87 & \best{0.38} & 1.76\\
+\rowcolor{ours}& & \Q{} & \best{1.00} & \best{0.11} & 0.50 & \best{0.32} & 0.41 & \best{0.40}\\
+\cmidrule(l){2-9}
+& Implicit & Des2Gen & 2.11 & 1.15 & \best{0.10} & 1.30 & 0.79 & 2.14\\
+\rowcolor{ours}& & \Q{} & \best{1.34} & \best{0.14} & 0.81 & \best{0.41} & \best{0.70} & \best{0.41}\\
 \midrule
-Multiple & Des2Gen & 2.30 & 1.46 & \best{0.06} & 1.54 & 0.59 & 2.37\\
-\rowcolor{ours}& \Q{} & \best{0.99} & \best{0.25} & 0.30 & \best{0.45} & \best{0.32} & \best{0.52}\\
+GPT-4.1 & Explicit & Des2Gen & 1.43 & 0.75 & \best{0.04} & 0.86 & \best{0.63} & 0.70\\
+\rowcolor{ours}& & \Q{} & \best{1.18} & \best{0.19} & 0.55 & \best{0.30} & 0.67 & \best{0.35}\\
+\cmidrule(l){2-9}
+& Implicit & Des2Gen & \best{1.48} & 0.34 & \best{0.45} & 0.66 & \best{0.97} & 0.54\\
+\rowcolor{ours}& & \Q{} & 1.55 & \best{0.07} & 1.15 & \best{0.16} & \best{0.97} & \best{0.14}\\
 \bottomrule
 \end{widetable}
-\captionof{table}{Error severity by preference structure with Qwen as both writer and grader.}
+\captionof{table}{Error severity by preference type under Qwen grading. Bold marks the lower score in each pair.}
 \label{tab:groupsevs}
 \par\endgroup\smallskip
 
@@ -113,15 +119,15 @@ GPT-4.1 & Qwen & RP-Reasoner & 70.2 & 55.3 & 1.49 & 0.54 & 0.17 & 0.91 & \best{0
 \rowcolor{ours} &  & \Q{} & \best{85.4} & \best{70.2} & \best{1.21} & \best{0.15} & 0.96 & \best{0.13} & 0.65 & \best{0.17}\\
 \bottomrule
 \end{widetable}
-\captionof{table}{RPEval accuracy (\%) and error severity (0--5) by writer and grader. Bold marks column leaders within each panel.}
+\captionof{table}{RPEval accuracy (\%) and severity (0--5). Bold marks the best score per writer and grader.}
 \label{tab:regrade}
 \par\endgroup
 \endgroup
 
 \smallskip
 \begingroup\small\noindent\textbf{Grader sensitivity.}
-Across all four comparisons, \Q{} has the lowest filter-bubble and redundancy scores and the highest underuse. On Qwen responses, its Macro lead over Des2Gen is 8.2 points under Qwen and 12.6 on the GLM-5.3-Flash panel. On GPT-4.1 responses, both graders give \Q{} the lowest verbosity score and rate Des2Gen and RP-Reasoner better on feasibility.
+All four panels rank \Q{} lowest in filter bubble and redundancy and highest in underuse. For Qwen responses, its Macro lead over Des2Gen is 8.2 points under Qwen and 12.6 under GLM-5.3-Flash.
 
 \smallskip
 \noindent\textbf{Generation cost on development tasks.}
-In advice, \Q{} used more calls and 16.6\% fewer generation tokens than RP-Reasoner and 40.5\% fewer than MemAdapter. In letters, it used 54.3\% more tokens than Des2Gen.\par\endgroup
+For advice, \Q{} used more calls but 16.6\% fewer tokens than RP-Reasoner and 40.5\% fewer than MemAdapter. For letters, it used 54.3\% more tokens than Des2Gen.\par\endgroup

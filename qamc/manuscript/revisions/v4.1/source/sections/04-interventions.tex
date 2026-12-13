@@ -1,55 +1,59 @@
 \newpage
-\subsection{Preference structure}
+\subsection{Explicit and implicit preferences}
 \par\smallskip
 \noindent\begin{minipage}{\linewidth}
 \centering\small\setlength{\tabcolsep}{3pt}
-\begin{widetable}{lrrr}{8}
+\begin{widetable}{lrrrr}{10}
 \toprule
-& Single & \multicolumn{2}{c}{Multiple preferences}\\
-\cmidrule(l){3-4}
-Method & ACC$\uparrow$ & Micro$\uparrow$ & Macro$\uparrow$\\
+& \multicolumn{2}{c}{Explicit} & \multicolumn{2}{c}{Implicit}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Method & Macro$\uparrow$ & Sev.$\downarrow$ & Macro$\uparrow$ & Sev.$\downarrow$\\
 \midrule
-RP-Reasoner & 74.3 & 65.3 & 24.0\\
-Des2Gen & \best{81.7} & 71.6 & 36.3\\
-MemAdapter & 73.3 & 61.6 & 29.0\\
-MemGate & 69.3 & 69.6 & 29.7\\
-\rowcolor{ours}\Q{} & 72.7 & \best{86.6} & \best{61.7}\\
+\multicolumn{5}{l}{\emph{Qwen3.8-Flash}}\\
+RP-Reasoner & 50.0 & 1.41 & 48.3 & 1.55\\
+Des2Gen & 59.7 & 1.66 & 58.3 & 2.11\\
+MemAdapter & 43.0 & 2.12 & 59.3 & 1.79\\
+MemGate & 52.7 & 1.29 & 46.3 & 1.69\\
+\rowcolor{ours}\Q{} & \best{71.0} & \best{1.00} & \best{63.3} & \best{1.34}\\
+\midrule
+\multicolumn{5}{l}{\emph{GPT-4.1}}\\
+RP-Reasoner & 51.3 & 1.57 & 60.1 & \best{1.41}\\
+Des2Gen & 58.1 & 1.43 & \best{63.4} & 1.48\\
+MemAdapter & 39.1 & 2.38 & 46.6 & 2.41\\
+MemGate & 48.4 & 1.76 & 52.9 & 1.78\\
+\rowcolor{ours}\Q{} & \best{71.3} & \best{1.18} & 62.2 & 1.55\\
 \bottomrule
 \end{widetable}
-\captionof{table}{RPEval accuracy (\%) on the five-method Qwen comparison in Table~\ref{tab:main}. Micro and Macro coincide for single-preference requests.}
-\label{tab:complexity}
+\captionof{table}{RPEval whole-request accuracy (Macro, \%) and overall severity (Sev., 0--5) within each preference type. Qwen grades both writers as in Table~\ref{tab:main}.}
+\label{tab:expression}
 \end{minipage}\par\smallskip
-\noindent A request can contain both a preference that should guide the answer and one that should stay out of it. Macro-ACC captures whether the writer makes both decisions correctly in the same reply.
-
-Table~\ref{tab:complexity} separates requests by preference structure. With multiple preferences, \Q{} solves 185 of 300 requests and Des2Gen solves 109. With one preference, the counts are 218 and 245. The net gain is 49 complete answers.
+\noindent When users state their preferences explicitly, \Q{} achieves the highest Macro-ACC and lowest severity with both writers (Table~\ref{tab:expression}). For implicit preferences, it retains both leads with Qwen. With GPT-4.1, \Q{} matches the most individual roles, Des2Gen solves the most requests and RP-Reasoner has the lowest severity.
 
 \subsection{Controlling the scope of memory}
 \label{sec:mechanisms}
 \noindent\begin{minipage}{\linewidth}
-\centering\small\setlength{\tabcolsep}{2.3pt}
-\begin{widetable}{lrrrr}{10}
+\centering\small
+\begin{widetable}{lrrrrr}{12}
 \toprule
-&\multicolumn{2}{c}{Overall}&\multicolumn{2}{c}{Macro by group}\\
-\cmidrule(lr){2-3}\cmidrule(l){4-5}
-Variant & Micro$\uparrow$ & Macro$\uparrow$ & Single & Multi\\
+&\multicolumn{3}{c}{Overall}&\multicolumn{2}{c}{Macro$\uparrow$}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+Variant & Micro$\uparrow$ & Macro$\uparrow$ & Sev.$\downarrow$ & Expl. & Impl.\\
 \midrule
-\rowcolor{ours}\Q{} & \best{84.26} & \best{66.67} & 72.67 & \best{60.67}\\
-\without{Reader veto} & 79.17 & 62.67 & \best{77.67} & 47.67\\
-\without{Projection} & 82.74 & 65.33 & 72.67 & 58.00\\
+\rowcolor{ours}\Q{} & \best{84.26} & \best{66.67} & \best{1.18} & \best{69.67} & \best{63.67}\\
+\without{Reader veto} & 79.17 & 62.67 & 1.23 & 66.00 & 59.33\\
+\without{Projection} & 82.74 & 65.33 & 1.21 & 68.67 & 62.00\\
 \bottomrule
 \end{widetable}
-\captionof{table}{RPEval accuracy (\%) under reader and projection ablations. Single and Multi report Macro accuracy. $\ominus$ removes the indicated operation.}
+\captionof{table}{Qwen ablations on RPEval. The last two columns split Macro-ACC (\%) by explicit and implicit preferences. $\ominus$ removes the indicated operation.}
 \label{tab:adviceabl}
 \end{minipage}\par
 
 \lead{Withholding history.}
-We bypass valid reader denials while keeping scope rules and fallbacks fixed. Enforcing the veto improves overall Macro-ACC by 4.00 points (Table~\ref{tab:adviceabl}). The average conceals a reversal. On multi-preference requests the veto raises accuracy by 13 points, from 47.67\% to 60.67\%. On single-preference requests it costs five points.
-
-The same intervention reduces the severity of redundant information from 0.74 to 0.36 and raises underuse from 0.24 to 0.65. A single decision at the level of the packet can prevent a distracting detail from reaching the writer. It can also exclude a preference that would have helped.
+We bypass valid reader denials while keeping scope rules and fallbacks fixed. Enforcing the veto adds 11 correct answers on explicit requests and 13 on implicit requests, raising Macro-ACC by 4.00 points overall (Table~\ref{tab:adviceabl}). Withholding the whole packet reduces redundancy from 0.74 to 0.36 but raises underuse from 0.24 to 0.65 (Table~\ref{tab:rpecomponents}).
 
 \newpage
 \lead{Narrowing an admitted history.}
-Both conditions admit the same packets and differ in which records and instructions reach the writer. Restoring the joint projection in Equation~\ref{eq:projection} improves Micro-ACC by 1.52 points and Macro-ACC by 1.33 points overall. The difference in whole-request accuracy is concentrated in the multi-preference group. Its score rises from 58.00\% to 60.67\%, while the single-preference score stays at 72.67\%.
+Both conditions admit the same packets and differ in which records and instructions reach the writer. Restoring the joint projection in Equation~\ref{eq:projection} improves Micro-ACC by 1.52 points and Macro-ACC by 1.33 points overall. It adds three correct answers on explicit requests and five on implicit requests. On implicit requests, overall severity also falls from 1.37 to 1.33.
 
 Projection changes 9.17\% of writer requests. In each, only the \texttt{history} and \texttt{uses} fields in the user message differ. Model settings are fixed. Within this subset, whole-request accuracy rises from 38.18\% to 52.73\% (Appendix~\ref{app:ablations}). The gain measures the joint effect of changing records and their linked instructions.
 

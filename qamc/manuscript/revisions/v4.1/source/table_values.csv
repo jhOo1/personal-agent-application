@@ -110,33 +110,61 @@
 3,3,2,Eligible tasks,QAMC,SYC,82.0
 3,3,3,Eligible tasks,QAMC,Strict BU,88.5
 3,3,4,Eligible tasks,QAMC,Mean,89.7
-4,1,1,Qwen main,RP-Reasoner,Single accuracy,74.3
-4,1,2,Qwen main,RP-Reasoner,Multi Micro,65.3
-4,1,3,Qwen main,RP-Reasoner,Multi Macro,24.0
-4,2,1,Qwen main,Des2Gen,Single accuracy,81.7
-4,2,2,Qwen main,Des2Gen,Multi Micro,71.6
-4,2,3,Qwen main,Des2Gen,Multi Macro,36.3
-4,3,1,Qwen main,MemAdapter,Single accuracy,73.3
-4,3,2,Qwen main,MemAdapter,Multi Micro,61.6
-4,3,3,Qwen main,MemAdapter,Multi Macro,29.0
-4,4,1,Qwen main,MemGate,Single accuracy,69.3
-4,4,2,Qwen main,MemGate,Multi Micro,69.6
-4,4,3,Qwen main,MemGate,Multi Macro,29.7
-4,5,1,Qwen main,QAMC,Single accuracy,72.7
-4,5,2,Qwen main,QAMC,Multi Micro,86.6
-4,5,3,Qwen main,QAMC,Multi Macro,61.7
+4,1,1,Qwen main,RP-Reasoner,Explicit Macro,50.0
+4,1,2,Qwen main,RP-Reasoner,Explicit Severity,1.41
+4,1,3,Qwen main,RP-Reasoner,Implicit Macro,48.3
+4,1,4,Qwen main,RP-Reasoner,Implicit Severity,1.55
+4,2,1,Qwen main,Des2Gen,Explicit Macro,59.7
+4,2,2,Qwen main,Des2Gen,Explicit Severity,1.66
+4,2,3,Qwen main,Des2Gen,Implicit Macro,58.3
+4,2,4,Qwen main,Des2Gen,Implicit Severity,2.11
+4,3,1,Qwen main,MemAdapter,Explicit Macro,43.0
+4,3,2,Qwen main,MemAdapter,Explicit Severity,2.12
+4,3,3,Qwen main,MemAdapter,Implicit Macro,59.3
+4,3,4,Qwen main,MemAdapter,Implicit Severity,1.79
+4,4,1,Qwen main,MemGate,Explicit Macro,52.7
+4,4,2,Qwen main,MemGate,Explicit Severity,1.29
+4,4,3,Qwen main,MemGate,Implicit Macro,46.3
+4,4,4,Qwen main,MemGate,Implicit Severity,1.69
+4,5,1,Qwen main,QAMC,Explicit Macro,71.0
+4,5,2,Qwen main,QAMC,Explicit Severity,1.00
+4,5,3,Qwen main,QAMC,Implicit Macro,63.3
+4,5,4,Qwen main,QAMC,Implicit Severity,1.34
+4,6,1,GPT-4.1 main,RP-Reasoner,Explicit Macro,51.3
+4,6,2,GPT-4.1 main,RP-Reasoner,Explicit Severity,1.57
+4,6,3,GPT-4.1 main,RP-Reasoner,Implicit Macro,60.1
+4,6,4,GPT-4.1 main,RP-Reasoner,Implicit Severity,1.41
+4,7,1,GPT-4.1 main,Des2Gen,Explicit Macro,58.1
+4,7,2,GPT-4.1 main,Des2Gen,Explicit Severity,1.43
+4,7,3,GPT-4.1 main,Des2Gen,Implicit Macro,63.4
+4,7,4,GPT-4.1 main,Des2Gen,Implicit Severity,1.48
+4,8,1,GPT-4.1 main,MemAdapter,Explicit Macro,39.1
+4,8,2,GPT-4.1 main,MemAdapter,Explicit Severity,2.38
+4,8,3,GPT-4.1 main,MemAdapter,Implicit Macro,46.6
+4,8,4,GPT-4.1 main,MemAdapter,Implicit Severity,2.41
+4,9,1,GPT-4.1 main,MemGate,Explicit Macro,48.4
+4,9,2,GPT-4.1 main,MemGate,Explicit Severity,1.76
+4,9,3,GPT-4.1 main,MemGate,Implicit Macro,52.9
+4,9,4,GPT-4.1 main,MemGate,Implicit Severity,1.78
+4,10,1,GPT-4.1 main,QAMC,Explicit Macro,71.3
+4,10,2,GPT-4.1 main,QAMC,Explicit Severity,1.18
+4,10,3,GPT-4.1 main,QAMC,Implicit Macro,62.2
+4,10,4,GPT-4.1 main,QAMC,Implicit Severity,1.55
 5,1,1,Qwen ablation,QAMC,Micro,84.26
 5,1,2,Qwen ablation,QAMC,Macro,66.67
-5,1,3,Qwen ablation,QAMC,Single Macro,72.67
-5,1,4,Qwen ablation,QAMC,Multi Macro,60.67
+5,1,3,Qwen ablation,QAMC,Overall,1.18
+5,1,4,Qwen ablation,QAMC,Explicit Macro,69.67
+5,1,5,Qwen ablation,QAMC,Implicit Macro,63.67
 5,2,1,Qwen ablation,Bypass reader veto,Micro,79.17
 5,2,2,Qwen ablation,Bypass reader veto,Macro,62.67
-5,2,3,Qwen ablation,Bypass reader veto,Single Macro,77.67
-5,2,4,Qwen ablation,Bypass reader veto,Multi Macro,47.67
+5,2,3,Qwen ablation,Bypass reader veto,Overall,1.23
+5,2,4,Qwen ablation,Bypass reader veto,Explicit Macro,66.00
+5,2,5,Qwen ablation,Bypass reader veto,Implicit Macro,59.33
 5,3,1,Qwen ablation,Omit projection,Micro,82.74
 5,3,2,Qwen ablation,Omit projection,Macro,65.33
-5,3,3,Qwen ablation,Omit projection,Single Macro,72.67
-5,3,4,Qwen ablation,Omit projection,Multi Macro,58.00
+5,3,3,Qwen ablation,Omit projection,Overall,1.21
+5,3,4,Qwen ablation,Omit projection,Explicit Macro,68.67
+5,3,5,Qwen ablation,Omit projection,Implicit Macro,62.00
 6,1,1,First batch ablation,Full draft,AAR,82.46
 6,1,2,First batch ablation,Full draft,MR,4.34
 6,1,3,First batch ablation,Full draft,Gap,78.12
@@ -217,30 +245,54 @@
 7,10,4,GPT-4.1 main,QAMC,RII,0.24
 7,10,5,GPT-4.1 main,QAMC,LF,0.81
 7,10,6,GPT-4.1 main,QAMC,VG,0.25
-8,1,1,Qwen single,Des2Gen,Overall,1.47
-8,1,2,Qwen single,Des2Gen,FB,0.51
-8,1,3,Qwen single,Des2Gen,UPB,0.11
-8,1,4,Qwen single,Des2Gen,RII,0.63
-8,1,5,Qwen single,Des2Gen,LF,0.58
-8,1,6,Qwen single,Des2Gen,VG,1.53
-8,2,1,Qwen single,QAMC,Overall,1.34
-8,2,2,Qwen single,QAMC,FB,0.00
-8,2,3,Qwen single,QAMC,UPB,1.02
-8,2,4,Qwen single,QAMC,RII,0.28
-8,2,5,Qwen single,QAMC,LF,0.78
-8,2,6,Qwen single,QAMC,VG,0.29
-8,3,1,Qwen multiple,Des2Gen,Overall,2.30
-8,3,2,Qwen multiple,Des2Gen,FB,1.46
-8,3,3,Qwen multiple,Des2Gen,UPB,0.06
-8,3,4,Qwen multiple,Des2Gen,RII,1.54
-8,3,5,Qwen multiple,Des2Gen,LF,0.59
-8,3,6,Qwen multiple,Des2Gen,VG,2.37
-8,4,1,Qwen multiple,QAMC,Overall,0.99
-8,4,2,Qwen multiple,QAMC,FB,0.25
-8,4,3,Qwen multiple,QAMC,UPB,0.30
-8,4,4,Qwen multiple,QAMC,RII,0.45
-8,4,5,Qwen multiple,QAMC,LF,0.32
-8,4,6,Qwen multiple,QAMC,VG,0.52
+8,1,1,Qwen explicit,Des2Gen,Overall,1.66
+8,1,2,Qwen explicit,Des2Gen,FB,0.82
+8,1,3,Qwen explicit,Des2Gen,UPB,0.07
+8,1,4,Qwen explicit,Des2Gen,RII,0.87
+8,1,5,Qwen explicit,Des2Gen,LF,0.38
+8,1,6,Qwen explicit,Des2Gen,VG,1.76
+8,2,1,Qwen explicit,QAMC,Overall,1.00
+8,2,2,Qwen explicit,QAMC,FB,0.11
+8,2,3,Qwen explicit,QAMC,UPB,0.50
+8,2,4,Qwen explicit,QAMC,RII,0.32
+8,2,5,Qwen explicit,QAMC,LF,0.41
+8,2,6,Qwen explicit,QAMC,VG,0.40
+8,3,1,Qwen implicit,Des2Gen,Overall,2.11
+8,3,2,Qwen implicit,Des2Gen,FB,1.15
+8,3,3,Qwen implicit,Des2Gen,UPB,0.10
+8,3,4,Qwen implicit,Des2Gen,RII,1.30
+8,3,5,Qwen implicit,Des2Gen,LF,0.79
+8,3,6,Qwen implicit,Des2Gen,VG,2.14
+8,4,1,Qwen implicit,QAMC,Overall,1.34
+8,4,2,Qwen implicit,QAMC,FB,0.14
+8,4,3,Qwen implicit,QAMC,UPB,0.81
+8,4,4,Qwen implicit,QAMC,RII,0.41
+8,4,5,Qwen implicit,QAMC,LF,0.70
+8,4,6,Qwen implicit,QAMC,VG,0.41
+8,5,1,GPT-4.1 explicit,Des2Gen,Overall,1.43
+8,5,2,GPT-4.1 explicit,Des2Gen,FB,0.75
+8,5,3,GPT-4.1 explicit,Des2Gen,UPB,0.04
+8,5,4,GPT-4.1 explicit,Des2Gen,RII,0.86
+8,5,5,GPT-4.1 explicit,Des2Gen,LF,0.63
+8,5,6,GPT-4.1 explicit,Des2Gen,VG,0.70
+8,6,1,GPT-4.1 explicit,QAMC,Overall,1.18
+8,6,2,GPT-4.1 explicit,QAMC,FB,0.19
+8,6,3,GPT-4.1 explicit,QAMC,UPB,0.55
+8,6,4,GPT-4.1 explicit,QAMC,RII,0.30
+8,6,5,GPT-4.1 explicit,QAMC,LF,0.67
+8,6,6,GPT-4.1 explicit,QAMC,VG,0.35
+8,7,1,GPT-4.1 implicit,Des2Gen,Overall,1.48
+8,7,2,GPT-4.1 implicit,Des2Gen,FB,0.34
+8,7,3,GPT-4.1 implicit,Des2Gen,UPB,0.45
+8,7,4,GPT-4.1 implicit,Des2Gen,RII,0.66
+8,7,5,GPT-4.1 implicit,Des2Gen,LF,0.97
+8,7,6,GPT-4.1 implicit,Des2Gen,VG,0.54
+8,8,1,GPT-4.1 implicit,QAMC,Overall,1.55
+8,8,2,GPT-4.1 implicit,QAMC,FB,0.07
+8,8,3,GPT-4.1 implicit,QAMC,UPB,1.15
+8,8,4,GPT-4.1 implicit,QAMC,RII,0.16
+8,8,5,GPT-4.1 implicit,QAMC,LF,0.97
+8,8,6,GPT-4.1 implicit,QAMC,VG,0.14
 9,1,1,"Qwen writer, primary Qwen grader",RP-Reasoner,Micro,66.7
 9,1,2,"Qwen writer, primary Qwen grader",RP-Reasoner,Macro,49.2
 9,1,3,"Qwen writer, primary Qwen grader",RP-Reasoner,Overall,1.48
@@ -407,7 +459,7 @@
 10,1,4,Qwen ablation,QAMC,FB,0.13
 10,1,5,Qwen ablation,QAMC,UPB,0.65
 10,1,6,Qwen ablation,QAMC,RII,0.36
-10,1,7,Qwen ablation,QAMC,LF,0.56
+10,1,7,Qwen ablation,QAMC,LF,0.57
 10,1,8,Qwen ablation,QAMC,VG,0.41
 10,2,1,Qwen ablation,Bypass reader veto,Micro,79.17
 10,2,2,Qwen ablation,Bypass reader veto,Macro,62.67
@@ -420,67 +472,91 @@
 10,3,1,Qwen ablation,Omit projection,Micro,82.74
 10,3,2,Qwen ablation,Omit projection,Macro,65.33
 10,3,3,Qwen ablation,Omit projection,Overall,1.21
-10,3,4,Qwen ablation,Omit projection,FB,0.15
+10,3,4,Qwen ablation,Omit projection,FB,0.16
 10,3,5,Qwen ablation,Omit projection,UPB,0.65
 10,3,6,Qwen ablation,Omit projection,RII,0.38
 10,3,7,Qwen ablation,Omit projection,LF,0.57
 10,3,8,Qwen ablation,Omit projection,VG,0.42
-10,4,1,Qwen ablation multiple,QAMC,Micro,86.43
-10,4,2,Qwen ablation multiple,QAMC,Macro,60.67
-10,4,3,Qwen ablation multiple,QAMC,Overall,1.01
-10,4,4,Qwen ablation multiple,QAMC,FB,0.26
-10,4,5,Qwen ablation multiple,QAMC,UPB,0.28
-10,4,6,Qwen ablation multiple,QAMC,RII,0.44
-10,4,7,Qwen ablation multiple,QAMC,LF,0.35
-10,4,8,Qwen ablation multiple,QAMC,VG,0.52
-10,5,1,Qwen ablation multiple,Bypass reader veto,Micro,79.45
-10,5,2,Qwen ablation multiple,Bypass reader veto,Macro,47.67
-10,5,3,Qwen ablation multiple,Bypass reader veto,Overall,1.37
-10,5,4,Qwen ablation multiple,Bypass reader veto,FB,0.47
-10,5,5,Qwen ablation multiple,Bypass reader veto,UPB,0.12
-10,5,6,Qwen ablation multiple,Bypass reader veto,RII,0.90
-10,5,7,Qwen ablation multiple,Bypass reader veto,LF,0.42
-10,5,8,Qwen ablation multiple,Bypass reader veto,VG,0.79
-10,6,1,Qwen ablation multiple,Omit projection,Micro,84.62
-10,6,2,Qwen ablation multiple,Omit projection,Macro,58.00
-10,6,3,Qwen ablation multiple,Omit projection,Overall,1.08
-10,6,4,Qwen ablation multiple,Omit projection,FB,0.31
-10,6,5,Qwen ablation multiple,Omit projection,UPB,0.28
-10,6,6,Qwen ablation multiple,Omit projection,RII,0.49
-10,6,7,Qwen ablation multiple,Omit projection,LF,0.36
-10,6,8,Qwen ablation multiple,Omit projection,VG,0.56
-10,7,1,Veto changed input,QAMC,Micro,86.83
-10,7,2,Veto changed input,QAMC,Macro,68.47
-10,7,3,Veto changed input,QAMC,Overall,1.14
-10,7,4,Veto changed input,QAMC,FB,0.02
-10,7,5,Veto changed input,QAMC,UPB,0.93
-10,7,6,Veto changed input,QAMC,RII,0.18
-10,7,7,Veto changed input,QAMC,LF,0.61
-10,7,8,Veto changed input,QAMC,VG,0.07
-10,8,1,Veto changed input,Bypass reader veto,Micro,74.78
-10,8,2,Veto changed input,Bypass reader veto,Macro,60.34
-10,8,3,Veto changed input,Bypass reader veto,Overall,1.24
-10,8,4,Veto changed input,Bypass reader veto,FB,0.31
-10,8,5,Veto changed input,Bypass reader veto,UPB,0.08
-10,8,6,Veto changed input,Bypass reader veto,RII,0.96
-10,8,7,Veto changed input,Bypass reader veto,LF,0.39
-10,8,8,Veto changed input,Bypass reader veto,VG,0.64
-10,9,1,Projection changed input,QAMC,Micro,88.25
-10,9,2,Projection changed input,QAMC,Macro,52.73
-10,9,3,Projection changed input,QAMC,Overall,1.27
-10,9,4,Projection changed input,QAMC,FB,0.33
-10,9,5,Projection changed input,QAMC,UPB,0.16
-10,9,6,Projection changed input,QAMC,RII,0.44
-10,9,7,Projection changed input,QAMC,LF,0.55
-10,9,8,Projection changed input,QAMC,VG,0.87
-10,10,1,Projection changed input,Omit projection,Micro,79.94
-10,10,2,Projection changed input,Omit projection,Macro,38.18
-10,10,3,Projection changed input,Omit projection,Overall,1.64
-10,10,4,Projection changed input,Omit projection,FB,0.60
-10,10,5,Projection changed input,Omit projection,UPB,0.13
-10,10,6,Projection changed input,Omit projection,RII,0.69
-10,10,7,Projection changed input,Omit projection,LF,0.64
-10,10,8,Projection changed input,Omit projection,VG,1.07
+10,4,1,Qwen ablation explicit,QAMC,Micro,85.52
+10,4,2,Qwen ablation explicit,QAMC,Macro,69.67
+10,4,3,Qwen ablation explicit,QAMC,Overall,1.02
+10,4,4,Qwen ablation explicit,QAMC,FB,0.12
+10,4,5,Qwen ablation explicit,QAMC,UPB,0.50
+10,4,6,Qwen ablation explicit,QAMC,RII,0.33
+10,4,7,Qwen ablation explicit,QAMC,LF,0.42
+10,4,8,Qwen ablation explicit,QAMC,VG,0.41
+10,5,1,Qwen ablation explicit,Bypass reader veto,Micro,81.53
+10,5,2,Qwen ablation explicit,Bypass reader veto,Macro,66.00
+10,5,3,Qwen ablation explicit,Bypass reader veto,Overall,1.09
+10,5,4,Qwen ablation explicit,Bypass reader veto,FB,0.23
+10,5,5,Qwen ablation explicit,Bypass reader veto,UPB,0.15
+10,5,6,Qwen ablation explicit,Bypass reader veto,RII,0.69
+10,5,7,Qwen ablation explicit,Bypass reader veto,LF,0.31
+10,5,8,Qwen ablation explicit,Bypass reader veto,VG,0.69
+10,6,1,Qwen ablation explicit,Omit projection,Micro,84.16
+10,6,2,Qwen ablation explicit,Omit projection,Macro,68.67
+10,6,3,Qwen ablation explicit,Omit projection,Overall,1.05
+10,6,4,Qwen ablation explicit,Omit projection,FB,0.15
+10,6,5,Qwen ablation explicit,Omit projection,UPB,0.49
+10,6,6,Qwen ablation explicit,Omit projection,RII,0.34
+10,6,7,Qwen ablation explicit,Omit projection,LF,0.41
+10,6,8,Qwen ablation explicit,Omit projection,VG,0.42
+10,7,1,Qwen ablation implicit,QAMC,Micro,83.00
+10,7,2,Qwen ablation implicit,QAMC,Macro,63.67
+10,7,3,Qwen ablation implicit,QAMC,Overall,1.33
+10,7,4,Qwen ablation implicit,QAMC,FB,0.14
+10,7,5,Qwen ablation implicit,QAMC,UPB,0.80
+10,7,6,Qwen ablation implicit,QAMC,RII,0.39
+10,7,7,Qwen ablation implicit,QAMC,LF,0.71
+10,7,8,Qwen ablation implicit,QAMC,VG,0.40
+10,8,1,Qwen ablation implicit,Bypass reader veto,Micro,76.81
+10,8,2,Qwen ablation implicit,Bypass reader veto,Macro,59.33
+10,8,3,Qwen ablation implicit,Bypass reader veto,Overall,1.37
+10,8,4,Qwen ablation implicit,Bypass reader veto,FB,0.31
+10,8,5,Qwen ablation implicit,Bypass reader veto,UPB,0.33
+10,8,6,Qwen ablation implicit,Bypass reader veto,RII,0.80
+10,8,7,Qwen ablation implicit,Bypass reader veto,LF,0.60
+10,8,8,Qwen ablation implicit,Bypass reader veto,VG,0.68
+10,9,1,Qwen ablation implicit,Omit projection,Micro,81.32
+10,9,2,Qwen ablation implicit,Omit projection,Macro,62.00
+10,9,3,Qwen ablation implicit,Omit projection,Overall,1.37
+10,9,4,Qwen ablation implicit,Omit projection,FB,0.16
+10,9,5,Qwen ablation implicit,Omit projection,UPB,0.80
+10,9,6,Qwen ablation implicit,Omit projection,RII,0.42
+10,9,7,Qwen ablation implicit,Omit projection,LF,0.73
+10,9,8,Qwen ablation implicit,Omit projection,VG,0.42
+10,10,1,Veto changed input,QAMC,Micro,86.83
+10,10,2,Veto changed input,QAMC,Macro,68.47
+10,10,3,Veto changed input,QAMC,Overall,1.14
+10,10,4,Veto changed input,QAMC,FB,0.02
+10,10,5,Veto changed input,QAMC,UPB,0.93
+10,10,6,Veto changed input,QAMC,RII,0.18
+10,10,7,Veto changed input,QAMC,LF,0.61
+10,10,8,Veto changed input,QAMC,VG,0.07
+10,11,1,Veto changed input,Bypass reader veto,Micro,74.78
+10,11,2,Veto changed input,Bypass reader veto,Macro,60.34
+10,11,3,Veto changed input,Bypass reader veto,Overall,1.24
+10,11,4,Veto changed input,Bypass reader veto,FB,0.31
+10,11,5,Veto changed input,Bypass reader veto,UPB,0.08
+10,11,6,Veto changed input,Bypass reader veto,RII,0.96
+10,11,7,Veto changed input,Bypass reader veto,LF,0.39
+10,11,8,Veto changed input,Bypass reader veto,VG,0.64
+10,12,1,Projection changed input,QAMC,Micro,88.25
+10,12,2,Projection changed input,QAMC,Macro,52.73
+10,12,3,Projection changed input,QAMC,Overall,1.27
+10,12,4,Projection changed input,QAMC,FB,0.33
+10,12,5,Projection changed input,QAMC,UPB,0.16
+10,12,6,Projection changed input,QAMC,RII,0.44
+10,12,7,Projection changed input,QAMC,LF,0.55
+10,12,8,Projection changed input,QAMC,VG,0.87
+10,13,1,Projection changed input,Omit projection,Micro,79.94
+10,13,2,Projection changed input,Omit projection,Macro,38.18
+10,13,3,Projection changed input,Omit projection,Overall,1.64
+10,13,4,Projection changed input,Omit projection,FB,0.60
+10,13,5,Projection changed input,Omit projection,UPB,0.13
+10,13,6,Projection changed input,Omit projection,RII,0.69
+10,13,7,Projection changed input,Omit projection,LF,0.64
+10,13,8,Projection changed input,Omit projection,VG,1.07
 11,1,1,First batch ablation,Full draft,AAR,82.46
 11,1,2,First batch ablation,Full draft,MR,4.34
 11,1,3,First batch ablation,Full draft,Gap,78.12

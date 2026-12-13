@@ -82,13 +82,13 @@ For advice, we vary reader admission and joint projection separately. We compare
 \newpage
 \subsection{Main results}
 \lead{Preference use in advice.}
-\Q{} leads in Micro-ACC on explicit and implicit requests with both backbones (Table~\ref{tab:main}). Its matched gains over Des2Gen are 11.2 points with Qwen and 9.2 with GPT-4.1. The corresponding Macro-ACC gains are 8.2 and 6.6 points. On implicit requests with GPT-4.1, Des2Gen leads in Macro-ACC by 1.2 points.
+\Q{} leads in Micro-ACC on both preference types (Table~\ref{tab:main}). It gains 11.2 points over Des2Gen with Qwen and 9.2 with GPT-4.1. Macro-ACC rises by 8.2 and 6.6 points. Qwen solves 49 more requests with \Q{} than with Des2Gen, gaining 76 on requests with multiple preferences and losing 27 on those with one.
 
 \lead{Error profiles.}
 With both backbones, \Q{} has the lowest overall severity and the highest under-personalization severity. With Qwen, filter-bubble severity falls from 0.99 for Des2Gen to 0.13 for \Q{}, and redundancy falls from 1.09 to 0.37. Underuse rises from 0.08 to 0.66 (Appendix~\ref{app:rpe}).
 
 \lead{Grader comparison.}
-For both writers, Qwen and GLM-5.3-Flash rank \Q{} first in Micro-ACC, Macro-ACC and overall severity (Table~\ref{tab:regrade}). Both see the same pattern of low redundancy and high underuse. On GPT-4.1 responses, the Micro lead over Des2Gen exceeds nine points under either grader. The Macro lead narrows from 6.6 points with Qwen to 3.1 with GLM-5.3-Flash.
+Qwen and GLM-5.3-Flash rank \Q{} first in Micro-ACC, Macro-ACC and overall severity for both writers (Table~\ref{tab:regrade}). On GPT-4.1 responses, the Micro lead over Des2Gen exceeds nine points on both panels. The Macro lead is 6.6 points under Qwen and 3.1 under GLM-5.3-Flash.
 
 \newpage
 \lead{Writing on the user's behalf.}
