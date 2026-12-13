@@ -71,6 +71,16 @@ Records & Uses & Extra & S & D & Exact & Suit. & Extra & S & D & Exact & Suit.\\
     return '\n'.join(lines)
 
 
+def ceiling(tasks, arms):
+    """Best total correct if every identical input must use one answer."""
+    from collections import Counter, defaultdict
+    groups = defaultdict(Counter)
+    for (_, gold), a in zip(tasks, arms):
+        assert a['request']
+        groups[a['request']][gold['winner']] += 1
+    return sum(max(counts.values()) for counts in groups.values())
+
+
 def tie_table(folder):
     from menus import verify,digest
     tasks=verify()
@@ -98,9 +108,16 @@ def tie_table(folder):
 \centering\small
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
 \toprule
-Writer & Sees preference /16 & Same input /8 & Invalid /16 & Violations /16 & Correct /16 & Both /8\\
+Writer & Visible /16 & Same /8 & Ceiling /16 & Correct /16 & Gap /16 & Both /8\\
 \midrule"""]
     for k,name in zip(controls,names):
+        if k == 'stripped':
+            from paired_summary import choices
+            wide = json.loads((folder/'tie_both.json').read_bytes())
+            hits, pairs = choices(folder/'tie_both.json', folder/'tie_full.json')
+            cap = ceiling(tasks, wide)
+            assert hits == cap == 16 and pairs == 8
+            lines.append(row(['Prior Drive + Support', 16, 0, cap, hits, cap-hits, pairs]))
         if k=='deployed':
             lines.append(r'\midrule')
         arms=[r['arms'][k] for r in rows]
@@ -123,10 +140,13 @@ Writer & Sees preference /16 & Same input /8 & Invalid /16 & Violations /16 & Co
                 sum(a['correct'] for a in arms),both]
         assert values==[counts[f] for f in ('secondary_visible','same_request','invalid','violations','correct','both')]
         assert same+both<=8
-        lines.append(row([name,*values],k=='compiled'))
+        cap = ceiling(tasks, arms)
+        assert cap == 16 - same and cap >= values[4]
+        assert values[2] == 0 and values[3] == (6 if k=='empty' else 0)
+        lines.append(row([name, values[0], same, cap, values[4], cap-values[4], both], k=='compiled'))
     lines.append(r"""\bottomrule
 \end{tabular*}
-\caption{Objective choices under a price tie. Sees preference counts histories where the secondary preference reaches the writer. Same input counts menu pairs with identical final writer requests. Violations count infeasible choices. Both requires two correct choices on one menu.}
+\caption{Objective choices under a price tie. Visible counts profiles that expose the secondary preference. Same counts pairs with identical writer inputs. The ceiling is the maximum number correct with one answer per distinct input. Gap counts the remaining errors below that ceiling. Both requires two correct choices. All choices parsed. Only Empty violates hard constraints (six times).}
 \label{tab:tie}
 \end{table*}""")
     return '\n'.join(lines)

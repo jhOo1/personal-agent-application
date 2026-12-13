@@ -24,18 +24,19 @@ MemGate & 57.5 & 48.4 & 70.1 & 52.9\\
 $\Delta$ & +10.4 & +13.2 & +6.1 & $-1.2$\\
 \bottomrule
 \end{widetable}
-\captionof{table}{RPEval accuracy (\%) by history. $\Delta$ compares \Q{} with the strongest baseline per column at displayed precision.}
+\captionof{table}{RPEval accuracy (\%) on 600 Qwen and 517 matched GPT-4.1 requests. $\Delta$ compares with the best baseline. Table~\ref{tab:assigned} includes the 58 failed \Q{} rankings.}
 \label{tab:history}
 \end{minipage}\par\smallskip
 \noindent With Qwen, \Q{} leads in Macro by 11.3 points over Des2Gen on explicit requests and 4.0 over MemAdapter on implicit ones (Table~\ref{tab:history}). With GPT-4.1 the gaps to Des2Gen are $+13.2$ and $-1.2$, respectively.
 
 \lead{Where do the gains come from?}
-On the completed Qwen panel in Table~\ref{tab:assigned}, \Q{} solves 185 of 300 multi-preference requests and Des2Gen solves 109. On the 300 single-preference requests the counts are 218 and 245. This gives a net gain of 49 correct answers.
+On Qwen, \Q{} solves 185 of 300 multi-preference requests and Des2Gen solves 109. On single preferences the counts are 218 and 245. The net gain is 49 whole answers.
 
-\lead{One decision can correct several errors.}
-On the 296 original multi-preference matches, 68 of 95 net Qwen wins involve at least two errors in the losing answer (Appendix~\ref{app:protocol}). With GPT-4.1 the corresponding count is 51 of 60 (Table~\ref{tab:breadth}).
+\lead{Several errors can disappear together.}
+Of the 76 extra multi-preference answers, reversals involving at least two errors contribute at least 40 net wins. With GPT-4.1 they contribute 51 of 60 (Table~\ref{tab:breadth}). Giving each question equal weight leaves a lead of at least 15.33 points over Des2Gen with Qwen. Removing any ten of the 50 questions leaves at least nine net wins (Appendix~\ref{app:weights}).
+
 \lead{What does ignoring everything buy?}
-Always predicting Ignore gets 1,282 of the 1,606 positions right but solves only 120 of 300 multi-preference requests. In the component study \Q{} gets 1,388 positions and 182 whole answers right, including at least 62 mixed profiles. Giving each distinct question equal weight leaves gains of at least 15.33 points over Des2Gen in Table~\ref{tab:assigned} and 5.50 from the controls within \Q{} (Appendix~\ref{app:weights}).
+Predicting Ignore gets 1,282 of the 1,606 positions right but solves only 120 profiles. On the other 180, \Q{} still leads Des2Gen by at least four answers. In the separate component test, \Q{} gets 1,388 positions and 182 whole answers right, including at least 62 mixed ones.
 
 \subsection{Controlling the scope of memory}
 \label{sec:mechanisms}

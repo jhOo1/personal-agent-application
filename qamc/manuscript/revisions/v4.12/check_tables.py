@@ -148,8 +148,9 @@ def verify_pairs(release=None):
     assert 182 - 120 == 62 and 300 - 120 == 180
     comparisons = [('multi', 296, 115, 20), ('single', 299, 43, 71),
                    ('multi', 227, 76, 16), ('single', 290, 34, 60)]
-    assert '115 wins and 20 losses' in app
-    for _, _, x, y in comparisons[1:]:
+    # The first two rows check the archived panel only. Qwen comparisons use paired300.
+    assert '91--120 wins and 15--44 losses' in app and '4 to 66' in app
+    for _, _, x, y in comparisons[2:]:
         assert f'{x} and {y}' in app
     if release:
         with ZipFile(release) as z:
@@ -516,7 +517,7 @@ def rows_from_block(block):
         yield cleaned, [r'\best' in c for c in cells]
 
 
-def verify_further():
+def verify_further(release=None):
     import json
     from fractions import Fraction
     import breadth
@@ -539,10 +540,24 @@ def verify_further():
     blocks=[s.split(r'\end{tabular*}')[0] for s in src.split(r'\begin{tabular*}')[1:]]
     assert len(blocks)==3
     d1,d2,d3=[list(rows_from_block(b)) for b in blocks]
-    assert len(d1)==len(d2)==len(d3)==4
+    assert len(d1)==5 and len(d2)==len(d3)==4
     data=load('breadth.json')
     stats=breadth.counts(data)
-    for (cells,bold), (n,w1,l1,w2,l2,total) in zip(d1,stats.values()):
+    import paired300
+    if release:
+        paired300.verify_release(root, release)
+    current=paired300.check(root)
+    source=root.parents[2]/'implementation/experiments/mixed_prior_v1'
+    if source.is_dir():
+        for name in ['paired300.py','refresh300.json']:
+            assert (root/name).read_text(encoding='utf8')==(source/name).read_text(encoding='utf8')
+    order=['onewins','oneloss','manywins','manyloss','manynet','net']
+    def interval(r):
+        return str(r[0]) if r[0]==r[1] else f'{r[0]}--{r[1]}'
+    assert d1[0][0][1:]==['300']+[interval(current['stats'][key]) for key in order]
+    assert d1[1][0][1:]==['100']+[str(current['indexed'][key]) for key in order]
+    assert list(stats.values())[0]==[296,42,15,73,5,95]
+    for (cells,bold), (n,w1,l1,w2,l2,total) in zip(d1[2:],list(stats.values())[1:]):
         assert cells[1:]==list(map(str,[n,w1,l1,w2,l2,w2-l2,total]))
     ex,im=[breadth.counts(data,k)['veto'] for k in ('explicit','implicit')]
     assert ex[3:5]==[14,1] and im[3:5]==[23,2]
@@ -643,6 +658,10 @@ def verify_prior(release):
     stages,ids=scope_steps.study(data)
     assert ids==[8,62,148,164,181]
     rows=pc.read()
+    import trace_support
+    support=(root/'sections/14-prior.tex').read_text(encoding='utf8')
+    assert '\n'.join(trace_support.check(root)) in support
+    assert 'Five questions exhibit both patterns' in (root/'sections/controls.tex').read_text(encoding='utf8')
     assert pc.panel(rows).strip()==(root/'prior_panel.tex').read_text(encoding='utf8').strip()
     independent=[r for r in rows if r['id']!=147]
     for i,j in enumerate(analyze.JUDGES):
@@ -694,7 +713,7 @@ if __name__ == '__main__':
     import qwen_full
     qwen_full.verify(root,t)
     verify_controls()
-    verify_further()
+    verify_further(args.release)
     verify_switch(args.release)
     verify_prior(args.release)
 

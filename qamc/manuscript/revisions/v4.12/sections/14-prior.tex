@@ -11,19 +11,37 @@ We construct a fourth profile D for each question. Starting from C, we replace t
 
 \begin{table*}[!tp]
 \input{prior_panel}
+\smallskip
+\centering\small
+\textbf{How often do both graders credit the new Support record?}\\[3pt]
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrr rrrr@{}}
+\toprule
+&\multicolumn{2}{c}{All 20}&\multicolumn{4}{c}{Credited / profiles within each input condition}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-7}
+Input & Changed & Credited & Visible & Other sources & Same sources & Unchanged\\
+\midrule
+Empty & 0 & 7 & \NA & \NA & \NA & 7/20\\
+Full & 20 & 17 & 17/20 & \NA & \NA & \NA\\
+Access only & 19 & 16 & 15/18 & 1/1 & \NA & 0/1\\
+Prior Drive & 3 & 10 & \NA & 2/3 & \NA & 8/17\\
+\rowcolor{ours}Compiled & 18 & 11 & 8/10 & 2/4 & 1/4 & 0/2\\
+\bottomrule
+\end{tabular*}
+\par\smallskip\raggedright\footnotesize
+From C to D, Changed counts different writer inputs. Credited counts D answers in which both graders mark Support use. The last four columns partition the 20 pairs. The new record reaches the writer (Visible), stays hidden while the visible source list changes (Other sources), stays hidden with the same sources but different packet contents (Same sources), or leaves the input identical (Unchanged). Dashes indicate empty groups.
 \end{table*}
 
 \noindent\textbf{Where the corrections occur.}
-On A--C, access alone improves exact use only in A and B. After the gate opens, both identify the same five additional corrections on C. In each, the full writer already uses the decisive record but also expresses an Ignore item. The compiled input contains only the decisive record, which the answer still expresses. No exact answer is lost under the missing-grade convention (two-sided question sign test, $p=0.0625$). Giving full credit to the missing GLM use grade would add one loss.
+Restricting an open profile corrects the same five C answers for both graders. All five retain only the Drive record. No exact answers are lost ($p=0.0625$, two-sided sign test). Giving full credit to the missing GLM grade adds one loss.
 
 \lead{Which records remain?}
 Among the 18 C profiles that expose the Drive record, 26 of 54 other records also reach the writer. GLM credits 17 Drive uses and seven exact answers, DeepSeek 18 and nine. Under full history on these same 18 profiles, they credit 16 and 17 Drive uses but only two and four exact answers.
 
 \lead{The single-reader test.}
-Prior Drive selects only the target Drive record on 18 profiles in C and 19 in D and returns no records otherwise. On D, compilation wins three and loses eight exact answers against Prior Drive under GLM, and wins four and loses seven under DeepSeek. The paired differences are $-25$ and $-15$ points (95\% percentile intervals $[-55,5]$ and $[-45,20]$ from 10,000 question resamples, exact two-sided $p=0.227$ and $0.549$). The two graders each credit Prior Drive with eleven instances of Support, ten in common. The writer sees none of those Support records. Compilation exposes ten of the 20. Each grader credits twelve instances of Support. They agree on eleven, eight among the ten visible and three among the ten withheld.
+Prior Drive selects only the target Drive record on 18 profiles in C and 19 in D and returns no records otherwise. On D, compilation wins three and loses eight exact answers against Prior Drive under GLM, and wins four and loses seven under DeepSeek. The paired differences are $-25$ and $-15$ points (95\% percentile intervals $[-55,5]$ and $[-45,20]$ from 10,000 question resamples, exact two-sided $p=0.227$ and $0.549$). Each grader credits eleven Support uses for Prior Drive and twelve for compilation.
 
 \lead{The same input with a new evaluation profile.}
-In 17 of the 20 changes from C to D, Prior Drive yields the same records, plan, writer input and answer. On these 17, each grader credits nine uses of the newly introduced Support preference. They agree on eight. Exact use falls from 14 to eight answers for GLM and from 16 to eight for DeepSeek. The criteria change even though the response does not.
+Each changed packet yields a different answer. When the input stays identical we reuse the answer and grade it under both profiles. On the 17 such pairs for Prior Drive, both graders credit eight new Support items. On five of these same questions both also credit compilation, which passes the new record to the writer. The five persist after excluding the repeated preference. Visibility establishes access. Credited use alone cannot tell us whether the answer depended on the record.
 
 \lead{Excluding the repeated preference.}
 On the remaining 57 profiles A--C, GLM scores full, access only, Prior Drive and compiled inputs at 12, 24, 36 and 29 exact answers. DeepSeek scores them at 14, 28, 41 and 33. On the 19 D profiles, Prior Drive scores eight under both graders and compilation scores three and five.

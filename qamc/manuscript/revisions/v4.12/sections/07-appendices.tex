@@ -34,12 +34,12 @@ $\Delta$ & +11.2 & +8.2 & $-0.31$ & +9.2 & +6.6 & $-0.10$\\
 Tables~\ref{tab:history} and~\ref{tab:main} cover all 600 Qwen requests (300 explicit, 300 implicit, 1,906 positions). GPT-4.1 has 279 explicit and 238 implicit matches (290 single, 227 multiple, 1,466 positions). Five RP-Reasoner, one MemGate and seven \Q{} grades remain unresolved for GPT-4.1.
 
 \lead{Qwen reruns.}
-With Qwen writing and grading, Tables~\ref{tab:assigned}, \ref{tab:history} and~\ref{tab:main}--\ref{tab:regrade} use two Des2Gen reruns (150 explicit single and 150 implicit multiple requests). Following \citet{jang2026apply}, we predict Apply or Suppress per record with reconstructed prompts, then pass both to the writer. We reran MemAdapter on the latter split with higher token limits (24,576 and 16,384). Paired wins use the original 299 single and 296 multiple matches.
+With Qwen writing and grading, Tables~\ref{tab:assigned}, \ref{tab:history} and~\ref{tab:main}--\ref{tab:regrade} use two Des2Gen reruns (150 explicit single and 150 implicit multiple requests). Following \citet{jang2026apply}, we predict Apply or Suppress per record with reconstructed prompts, then pass both to the writer. We reran MemAdapter on the latter split with higher token limits (24,576 and 16,384).
 \lead{Paired answers.}\label{app:pairedcounts}
-Counting wins and losses against Des2Gen on matched whole answers, \Q{} has 115 wins and 20 losses with Qwen on multiple preferences, and 76 and 16 with GPT-4.1. On single preferences the counts are 43 and 71 with Qwen, 34 and 60 with GPT-4.1.
+Against Des2Gen, \Q{} has 91--120 wins and 15--44 losses on Qwen's 300 multi-preference requests, always 76 net wins. In the 100 profiles with both scores indexed, we observe 30 wins and eight losses. With GPT-4.1 the counts are 76 and 16 on multiple preferences, 34 and 60 on single preferences.
 
-\lead{Mixed-profile wins.}
-Group the 115 Qwen wins by explicit or implicit history and number of records. In each group, subtract the number of all-Ignore profiles in the full release, flooring at zero. Summing these lower bounds gives 24 mixed wins, hence at least four net wins even if all 20 losses were mixed.
+\lead{Mixed profiles.}
+On the 180 Qwen profiles combining Ignore with other roles, the net advantage ranges from 4 to 66 answers (Appendix~\ref{app:weights}). Among the 62 indexed mixed profiles, \Q{} wins 14 and loses eight. Grouping those 62 by question, it leads on 12 questions, trails on five and ties on 18.
 
 \lead{Components.} Qwen ablations cover 600 requests and 1,906 positions. We reuse 548 exact \Q{} grades and grade the rest separately. In each of the explicit and implicit multi-preference splits, 641 positions are Ignore, 79 are Support and 83 are Drive. Of the 150 profiles per split, 60 contain only Ignore and 90 mix Ignore with applicable records. The single-preference splits contain 50 of each role.
 

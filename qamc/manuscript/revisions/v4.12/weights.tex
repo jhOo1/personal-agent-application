@@ -1,15 +1,3 @@
-\section{Accounting for repeated requests}
-\label{app:weights}
-The 300 multi-preference assignments contain 50 distinct question texts. Two questions occur twice, 14 occur four times, 16 occur six times and 18 occur eight times. We ask whether the improvement can come entirely from frequently repeated questions or from shared requests that bypass the readers.
-
-\lead{Question weights.}
-For each profile let $d_i$ be the difference in whole-answer correctness between two conditions. If the question occurs $n_i$ times, its profile gets weight $1/(50n_i)$. The sum $\sum_i d_i/(50n_i)$ then gives each question an equal share. For removal of a path, we instead count net wins using weight zero for that path and one for all other assignments.
-
-\lead{Bounding the comparison.}
-The released scores preserve the history type and number of records. For the original Qwen comparison, 100 multi-preference rows also have indexed scores from a separately registered panel, 50 per history type. We verify each complete five-system score vector against the release with multiplicity, then hold those matches fixed. We treat the two unknown Des2Gen multi-preference outcomes as successes for the lower bound and failures for the upper. For the component comparison we use its separate paired differences with no row identities.
-
-Within each type and record count, assign the largest remaining differences to the smallest weights to minimize the sum. Reversing the order maximizes it. Swapping a larger difference onto a larger weight can only increase the sum. This bounds every compatible alignment without inferring question IDs from scores.
-
 \begin{table*}[!tp]
 \centering\small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
@@ -28,8 +16,21 @@ Prior Drive + Support & 80 & 39 & 40 & 47 & 238 & 23 & 46 & 235 & 25\\
 \label{tab:mixedreader}
 \end{table*}
 
-\lead{Table~\ref{tab:assigned} after split reruns.}
-The new Des2Gen implicit multi-preference split identifies all 150 requests. For these 150 profiles we fix the Des2Gen contribution and vary only the placement of unindexed \Q{} grades. We retain the paired bounds on the explicit split. Des2Gen now solves 109 multi-preference requests and \Q{} solves 185. The equal-question lead is 15.33 to 30.50 points, rounding outward. Enabling both controls within \Q{} adds 5.50 to 27.09 points in the separate component test.
+\section{Accounting for repeated requests}
+\label{app:weights}
+Of 50 questions in 300 profiles, two occur twice, 14 four times, 16 six times and 18 eight times.
 
-\lead{Original comparison.}
-Before the reruns, the equal-question lead over Des2Gen was 22.25 to 40.09 points. Of the 300 assignments, 35 bypass the readers, 251 start with the prior and 14 use general admission. Excluding the 35 leaves at least 62 net wins over Des2Gen on 265 profiles. Excluding all-Ignore profiles too leaves at least three net wins on 171 profiles. These counts compare systems on the retained profiles.
+\lead{Which pairs do we know?}
+For 50 profiles per history type, an indexed panel preserves the original Qwen grades. We match the complete five-system score vectors with multiplicities. All 150 explicit pairs remain intact, including 100 without question IDs. For implicit histories the new Des2Gen scores have IDs throughout. We know which \Q{} scores go with 50 of them.
+
+\lead{Bounding Table~\ref{tab:breadth}.}
+Within each history type and profile size, we consider every assignment of the remaining grades. Explicit pairs move together. For implicit profiles, we assign \Q{} answers with zero, one or several errors to fixed Des2Gen answers. A dynamic program tracks the three counts still available. We minimize and maximize each statistic separately, including net wins on mixed profiles.
+
+\lead{Equal question weights.}
+Each profile on a question with $n$ occurrences gets weight $1/(50n)$. To minimize the weighted gain, pair the largest remaining differences with the smallest weights. For implicit profiles we weight the fixed Des2Gen outcomes directly and order only the \Q{} scores. Reversing the order gives the maximum. The lead is 15.33 to 30.50 points. In the separate component test we assign paired differences within each stratum. The gain from both controls is 5.50 to 27.09 points.
+
+\lead{Question sensitivity.}
+Let $d_q$ sum the differences in whole-answer correctness for question $q$. On the 100 indexed profiles, 20 questions favor \Q{}, five favor Des2Gen and 21 tie. On all 300 profiles, sum each profile's smallest and largest possible differences to bound $d_q$ by $[l_q,h_q]$. The ten largest $h_q$ sum to 67, less than the overall gain of 76.
+
+\lead{A grouped reference test.}
+Suppose the two systems are exchangeable independently by question. With independent fair signs $\epsilon_q$, the two-sided sign-flip tail for $|\sum_q\epsilon_q d_q|\ge76$ is at most 0.049 for every compatible pairing. To see this, set $c_q=\max(|l_q|,|h_q|)$ and bound the indicator by $g(x)=(|x|-65)_+/11$. Convexity makes the average of $g(x\pm c)$ nondecreasing in $c\ge0$. Replacing each $|d_q|$ by $c_q$ thus gives an upper bound. Summing the two equally likely shifts $\pm c_q$ at each question gives $\mathbb E g(\sum_q\epsilon_q c_q)=0.04838$ rounded up.

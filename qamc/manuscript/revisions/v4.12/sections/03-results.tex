@@ -61,18 +61,18 @@ Figure~\ref{fig:exposure} traces the same 47 profiles. Of 35 omitted Support rec
 We now hold the plan and writer fixed and grade every role. Prior Drive leads under both graders despite hiding 37 of 39 Support records. On empty inputs, both graders credit at least 19 of the same 23 unseen Support items under Prior Drive and 19 of 25 under compilation. A good default can match an unseen preference (Table~\ref{tab:mixedreader}).
 
 \subsection{When must the writer distinguish users?}
-If $A_u\cap A_v=\varnothing$, the writer needs enough information to distinguish $u$ from $v$. Let $w_u$ and $w_v$ be its complete inputs. With identical requests sharing one response, paired success obeys
-\[
-\mathrm{I}\{y_u\in A_u,\ y_v\in A_v\}
-\ \leq\ \mathrm{I}\{w_u\ne w_v\}.
-\]
-This separates two ways to lose a choice. Selection can erase a necessary distinction. A writer can also see the distinction and choose poorly.
+Group profiles by identical writer input. If $E$ denotes one such group, the most profiles any writer can satisfy with one answer per input is
+\begin{equation}
+K=\sum_E\max_y\sum_{u\in E}\mathrm{I}[y\in A_u].
+\label{eq:ceiling}
+\end{equation}
+Each class can choose its best answer independently. Randomizing over answers cannot raise its expected score. Two users with disjoint acceptable sets lose at least one correct choice if their inputs coincide.
 
 \lead{A binding constraint.}
-In 16 pairs of menus, changing who owns a device or constraint changes the cheapest feasible option. A card reader must fit the user's camera, for instance, while a friend's camera imposes no restriction. \Q{} switches access correctly in 15 pairs and solves 11. Full history solves 13 and an empty writer solves none (Table~\ref{tab:choices}).
+In 16 menu pairs, a constraint applies to the user or to someone else. Only the user's own camera limits the choice of a card reader. \Q{} switches access correctly in 15 pairs and solves 11. Full history solves 13 and an empty writer solves none (Table~\ref{tab:choices}).
 
 \lead{A tie.}
-Two laptop sleeves fit and cost the same. One user prefers navy, another gray. Across eight such menus Prior Drive collapses five pairs to identical inputs, so it can solve at most three. It solves one. Compilation preserves seven distinctions and solves six pairs, with or without use instructions. Both times projection fires, it removes the tie breaker. Deployment solves five. Full history and Prior Drive + Support solve eight (Table~\ref{tab:tie}). The broader filter also passes 80 distractions on the advice questions and finishes last there.
+Two sleeves fit the same laptop and cost the same. One user prefers navy, another gray. Across eight such menus, Prior Drive gives identical inputs to five pairs. Its ceiling is 11 correct choices out of 16. It gets nine. Compilation raises the ceiling to 15 and gets 14, solving both sides on six menus. Full history and Prior Drive + Support solve all eight (Table~\ref{tab:tie}). The broader filter also passes 80 distractions on the advice questions.
 
 \section{Which requests benefit from control?}
 \subsection{Benchmark comparisons}
