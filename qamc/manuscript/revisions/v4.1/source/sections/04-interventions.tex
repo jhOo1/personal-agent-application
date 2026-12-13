@@ -24,13 +24,17 @@ Both off & \best{60} & 15 & 15 & 54 & 16 & 15\\
 \end{minipage}\par\smallskip
 \noindent Exact use requires all applicable preferences and no others. Suitability asks whether the answer works for the user. Full and Both off each lead on suitability under one grader. Prior Drive leads on exact use and the intersection. Compiled adds one suitable answer over Prior Drive under each grader. Against Both off, Compiled raises exact use by 23.3 and 30.0 points (95\% question bootstrap intervals $[10.0,36.7]$ and $[15.0,45.0]$).
 
-On all 20 profiles whose only relevant preference offers support, the compiled input is empty. Yet GLM finds eight answers consistent with that preference and DeepSeek finds ten. Matching a preference in the answer alone is weak evidence of having consulted it.
+\lead{Does it matter who gets access?}
+For 19 questions with no record overlap with the benchmark, Gate admits history for 18 of 57 profiles. We keep that count fixed within each question and vary which profiles get their Full answer in place of Empty. Uniform reassignment averages 49.67 and 43.67 suitable answers under GLM and DeepSeek. Gate gets 54 and 49. Just 0.58\% and 0.12\% of assignments match or exceed these scores. The corresponding exact counts are 24 and 28 against averages of 24.67 and 26.
+
+\lead{Does a match imply use?}
+On all 20 profiles where the only applicable record offers support, the compiled input is empty. Yet GLM finds eight answers consistent with the preference and DeepSeek finds ten.
 
 \subsection{Withdrawing sources and instructions}
 \label{sec:channels}
-We add a fourth profile with both a decisive and a supporting record to each question. Across 80 profiles, projection narrows 13 packets by 22 records. We cross original and restricted records with original and restricted instructions under the same plan and writer.
+We add a fourth profile with both a decisive and a supporting record to each question. Across 80 profiles, projection removes 22 records from 13 packets. These records support 12 influence instructions, 13 factual references and three wording instructions. We vary the two fields independently under the same plan and writer.
 
-Under both graders, eight of 16 distractors still affect the answer when we restrict only the instructions. Restricting the records leaves one. Withdrawing both fields leaves the same count and clears 28 broken references (Figure~\ref{fig:withdrawal}, Appendix~\ref{app:controls}).
+Both graders find that eight of 16 distractors still affect the answer after restricting only instructions. Restricting records leaves one distraction and 28 instructions or references without a source. Joint withdrawal removes those references. One distraction disappears and one arises on a different question (Figure~\ref{fig:withdrawal}).
 
 \subsection{One error or several?}
 \label{sec:mechanisms}
@@ -74,6 +78,6 @@ Full & 86.52 & 4.50 & 82.02 & 4.77 & 54.29\\
 \captionof{table}{BenchPreS ablations on the first batch, matched across all four conditions. Metrics follow Table~\ref{tab:bench}. Best values are marked within each stage.}
 \label{tab:factorial}
 \end{minipage}\par\smallskip
-\noindent In the first batch we vary the records for 77 directly compiled letters and hold the outputs fixed for the other 118. Across the batch, selection raises draft Joint by 10.94 points and cuts misuse from 4.34\% to 0.91\%. Adding emphasis to selected drafts raises Joint another 3.17 points (Table~\ref{tab:factorial}).
+\noindent What does selection buy before formatting? On the first 195 letters we vary the records for the 77 direct cases and hold the 118 model-selected outputs fixed. Selection raises draft Joint by 10.94 points and cuts misuse from 4.34\% to 0.91\%. Rendering adds 3.17 points to the selected drafts (Table~\ref{tab:factorial}).
 
-Before editing, the direct route records 169 passes in 231 trials against 137 for Des2Gen. On 44 separate letters with the same emphasis option, both methods pass 27 (Appendix~\ref{app:ablations}).
+On the direct path the drafts pass 169 of 231 trials against 137 for Des2Gen. When both systems can render emphasis on 44 separate letters, each passes 27 (Appendix~\ref{app:ablations}).

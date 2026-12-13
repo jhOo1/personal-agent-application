@@ -200,7 +200,15 @@ def verify_input_rules():
 
 def check_delivery():
  import json
- import assignment, cost_replay
+ import assignment, cost_replay, two_people
+ replication = two_people.verify()
+ claim=replication['primary']
+ assert (claim['compiled'],claim['repeat'],claim['table'])==(6,2,[[0,6],[2,16]])
+ assert claim['ci95']==[-1,9] and claim['p']==.2890625
+ g=replication['grading']
+ assert (g['agree'],g['paired_ratings'],g['opposite_ends'])==(254,401,7)
+ assert replication['missing_grades']==[5,0]
+ assert [replication['arms'][a]['tokens'] for a in ('repeat','full','compiled')]==[134363,150869,398570]
  evidence=assignment.check()
  ledger=json.loads((root/'paired_advice/costs.json').read_bytes())
  cost_replay.verify(ledger)
@@ -226,8 +234,10 @@ def check_delivery():
    assert f'[{lo:g},{hi:g}]' in sup
  for k in ('Mixed','Empty-matched','Full+Empty','E3'):
   assert format(costs[k]['total'],',') in sup
- assert '23 of 48' in text and '15.1' in text and '96 successful' in text
- assert f"{costs['Mixed']['calls']} calls versus {costs['Empty-matched']['calls']}" in text
+ assert all(s in text for s in ('six wins, two losses and 16 ties', '[-1,9]', 'p=.289', '240 with selection'))
+ assert all(s in sup for s in ('254 of 401', '134,363', '150,869', '398,570'))
+ assert '23 of 48' in text and '15.1' in sup and '96 successful' in sup
+ assert f"{costs['Mixed']['calls']} calls versus {costs['Empty-matched']['calls']}" in sup
 
 def verify():
  check_delivery()
@@ -288,7 +298,7 @@ def verify():
  report=' '.join(p.read_text(encoding='utf8') for p in (root/'sections').glob('*.tex'))
  assert '99 wins, 67 losses' in report and '14 improvements' in report and 'Ten drafts also serve' in report
  assert '10 of 15 points and 12 of 18' in report and '7.44,12.81' in report
- assert '132 new texts receive 528 grades' in report and 'Eleven questions pass' in report
+ assert '132 new texts receive 528 grades' in report and '11 have one draft' in report
  assert '32 references' in report and '21.3,48.9' in report and '19.1,44.7' in report
  app=(root/'sections/07-appendices.tex').read_text(encoding='utf8')
  assert app.count(' & GLM-5.3-Flash & ')==2
@@ -323,5 +333,5 @@ def verify():
    _,name,*fields=[x.strip() for x in line.strip('|').split('|')]
    glms[name]=[str(D(v).quantize(D('0.1'),rounding=ROUND_HALF_UP)) for v in fields[:2]]+fields[2:]
  assert [glms[n] for n in ('RP-Reasoner','Des2Gen','MemAdapter','MemGate','QAMC')]==t[9][-5:]
- print(f'{len(data)} entries plus 30 expansion entries and six matched contrasts in 9 paper tables and 5 separate tabulations, plus 48 paired, price and benefit values, 35 example scores and margins, and 48 rule comparisons verified. Repeated entries, leaders, coverage, withdrawal, fixed pairs, input identities, disagreement, price and access checks passed.')
+ print(f'{len(data)} entries plus 30 expansion entries and six matched contrasts in 9 paper tables and 5 separate tabulations, plus 48 paired, price and benefit values, 35 example scores and margins, and 48 rule comparisons verified. Both 24-question blocks, recipient comparisons, repeated entries, leaders, coverage, withdrawal, fixed pairs, input identities, disagreement, price and access checks passed.')
 if __name__=='__main__':verify()

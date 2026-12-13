@@ -1,0 +1,44 @@
+\begin{figure*}[t]
+\centering\small
+\definecolor{common}{RGB}{28,95,139}
+\definecolor{separate}{RGB}{167,71,26}
+\definecolor{back}{RGB}{230,236,241}
+\newcommand{\freq}[2]{\makebox[25pt][l]{\rlap{\textcolor{back}{\rule{25pt}{5.5pt}}}\textcolor{#1}{\rule{\dimexpr 25pt*#2/24\relax}{5.5pt}}}\,\makebox[10pt][r]{#2}}
+\setlength{\tabcolsep}{1pt}
+\begin{minipage}[t]{.48\textwidth}
+\textbf{(a) Who can use a draft?}\par\smallskip
+\renewcommand{\arraystretch}{1.07}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllr@{\hspace{6pt}}r@{}}
+\toprule
+Task & Draft & Draft detail & User 1 & User 2\\
+\midrule
+Hangzhou & $d_0$ & Lawn at Tianmuli & 1 & 0\\
+ & $d_1$ & Lakeside boardwalk & 1 & 0\\
+ & $d_2$ & Atrium at Tianmuli & \textcolor{common}{\textbf{1}} & \textcolor{common}{\textbf{1}}\\
+\midrule
+Wedding & $d_0$ & A range of gifts & 0.5 & 0.5\\
+ & $d_1$ & In-stock cookware & \textcolor{separate}{\textbf{1}} & 0.5\\
+ & $d_2$ & Engraved cups & 0.5 & \textcolor{separate}{\textbf{1}}\\
+\bottomrule
+\end{tabular*}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\textwidth}
+\textbf{(b) How often does each test pass?}\par\smallskip
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{First study} & \multicolumn{2}{c}{Replication}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Input & \textcolor{common}{Shared} & \textcolor{separate}{Separate} & \textcolor{common}{Shared} & \textcolor{separate}{Separate}\\
+\midrule
+Repeat & \freq{common}{1} & \multicolumn{1}{c}{\textemdash} & \freq{common}{2} & \multicolumn{1}{c}{\textemdash}\\
+Full & \freq{common}{10} & \freq{separate}{7} & \freq{common}{10} & \freq{separate}{3}\\
+Prior Drive & \freq{common}{11} & \freq{separate}{7} & \freq{common}{9} & \freq{separate}{1}\\
+Records & \freq{common}{11} & \freq{separate}{8} & \freq{common}{8} & \freq{separate}{1}\\
+\textbf{Compiled} & \freq{common}{11} & \freq{separate}{5} & \freq{common}{6} & \freq{separate}{3}\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\caption{One answer or two? (a) Both graders give these scores to the complete drafts. $d_0$ uses no history and $d_i$ uses Compiled for person $i$. (b) Questions out of 24 in each study. \textcolor{common}{Shared} requires a draft that improves one person's score over $d_0$ without lowering the other's. \textcolor{separate}{Separate} requires the intended pair to beat every shared option. Both graders must agree. The tests can overlap. Repeat has no intended recipients.}
+\label{fig:personal}
+\end{figure*}

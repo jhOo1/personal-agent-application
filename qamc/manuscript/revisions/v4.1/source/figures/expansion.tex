@@ -4,7 +4,7 @@
 \toprule
 & & \multicolumn{2}{c}{GLM} & \multicolumn{2}{c}{DeepSeek} & \\
 \cmidrule(lr){3-4}\cmidrule(lr){5-6}
-Start & Add & $S$ & $P$ & $S$ & $P$ & Split\\
+Start & Add & $C$ & $P$ & $C$ & $P$ & Split\\
 \midrule
 Compiled & None & 35.5 & 41 & 29 & 33.5 & 5\\
  & Compiled & 39 & 42.5 & 34 & 38 & 4\\
@@ -15,6 +15,6 @@ Full & None & 35.5 & 43.5 & 29 & 35.5 & 7\\
  & Compiled & 40 & 45.5 & 34.5 & 42 & 6\\
 \bottomrule
 \end{tabular*}
-\captionof{table}{Each pool starts with Empty and one draft per person. Add gives each person a second draft. $S$ and $P$ score the same pool out of 48. Split counts questions out of 24 on which one pair beats all shared drafts under both graders (Eq.~\ref{eq:margin}).}
+\captionof{table}{Each pool starts with Empty and one draft per person. Add gives each person a second draft. $C$ and $P$ score the same pool out of 48. Split counts questions out of 24 on which some pair beats all shared drafts under both graders.}
 \label{tab:expansion}
 \end{minipage}\par\smallskip

@@ -3,6 +3,7 @@
 \subsection{When one yuan changes the choice}
 \label{sec:choices}
 \input{figures/price}
+\input{figures/personal}
 A commuter needs the airport express from Hudong Station. The cheapest bus departs from the wrong station. Of the feasible buses, two cost 36 yuan. One traveler prefers the front row, the other the back. The writer picks different seats. Raising the back-row price to 37 yuan makes the front seat the right choice for both.
 
 We vary one price on each of 16 menus. The travelers share a requirement and two irrelevant preferences. They differ only in the tie breaker. A deterministic key checks feasibility, then price, then preference. Each option label wins equally often. We reuse the original tied-price decisions and collect choices for the new prices.
@@ -13,79 +14,59 @@ For 12 menus we can match writer requests differing only in the presence of the 
 \lead{Can a reader anticipate the switch?}
 Across all 16 menus, we require both travelers to receive the correct choice at both prices. Prior Drive solves six, Compiled solves 13 and passing Drive and Support together solves all 16 (Figure~\ref{fig:price}). Choosing records before comparing the options can discard the tie breaker too soon.
 
-\subsection{Separating discovery from assignment}
+\subsection{Two tests on the same drafts}
 \label{sec:shared}
-If two travelers swap tickets, does either end up in the wrong seat? For advice, we can ask the same question by scoring each draft $y$ for both recipients. Let $u_i(y)$ be its suitability for person $i$, from zero to one. Let $B$ be the sum for the answer written without memory. For the two actual drafts $d_1,d_2$, score the intended and swapped assignments.
-\begin{align}
-A &= u_1(d_1)+u_2(d_2),\nonumber\\
-X &= u_1(d_2)+u_2(d_1).\label{eq:swap}
-\end{align}
+If swapping two tickets made one traveler worse off, could a single ticket choice still have worked for both? We score each option for each traveler.
 
-\lead{One draft or two?}
-Consider the two observed drafts. We could flip a coin to pick one to share, or randomly shuffle both between the two recipients. Under either rule each person sees either draft with probability one half. The expected total is $R=(A+X)/2$. This gives
+\lead{Can one answer help?}
+Let $d_0$ be the answer written without memory (Empty), and $d_1,d_2$ the drafts written for two people. For person $i$, write $u_i(d)$ for the suitability of draft $d$. A draft improves on Empty if for some person $i$ and the other person $j$,
 \begin{equation}
- A-B=\underbrace{(R-B)}_{\text{random sharing}}+
-      \underbrace{(A-R)}_{\text{recipient matching}}.
-\label{eq:gain}
+ u_i(d)>u_i(d_0),\quad u_j(d)\ge u_j(d_0).
+\label{eq:personal}
 \end{equation}
-The first contrast compares one shared draft with and without memory. The second holds the drafts fixed and measures the gain over a random assignment. Neither uses scores to choose a draft.
+We try both people as the beneficiary of each draft, including the extra drafts written without history. Both graders must agree on the draft and beneficiary. A question counts once if any draft passes.
 
-For Compiled on 16 menus, a unique minimum makes swapping harmless. The total rises from $B=18$ to $R=A=31$. At a tie, $B=9$, $R=14.5$ and $A=28$.
-
-\lead{Could a better shared answer close the gap?}
-For the observed drafts $Y$ including Empty, compute
+\lead{Are separate answers better?}
+We next evaluate the original assignment of drafts to recipients. For each grader compute the assigned total $A$ and the best common total $C$ over the same pool $Y=\{d_0,d_1,d_2\}$,
 \begin{align}
- S&=\max_{y\in Y}\{u_1(y)+u_2(y)\}, \label{eq:shared}\\
- P&=\max_{y\in Y}u_1(y)+\max_{y\in Y}u_2(y).\nonumber
+ A &= u_1(d_1)+u_2(d_2), \label{eq:swap}\\
+ C &= \max_{d\in Y}\{u_1(d)+u_2(d)\}. \label{eq:shared}
 \end{align}
-$S$ and $P$ give the best shared and separate scores in hindsight. We maximize within questions, then sum. To outperform \emph{every} shared draft on a question requires $A>S$, a stronger test than $A>R$. Pooling Empty and the two Compiled choices gives $(S,P)=(32,32)$ at a unique minimum and $(15,28)$ at a tie. At a tie, matching adds $A-R=13.5$ correct choices over shuffling. The best separate choices add $P-S=13$ over the best shared choice. Raising one fare removes both gains.
+Exchanging the two drafts can lower the total even if only one person cares who gets which. Beating \emph{every} shared answer is harder. The pair must beat Empty, and each person's own draft must score higher for them than the other's. These conditions are also sufficient. We require both graders to find
+\begin{equation}
+ A-C>0.
+\label{eq:margin}
+\end{equation}
 
-\subsection{When a shared answer helps}
+\lead{The one-yuan switch.}
+A ticket earns one point if correct and zero otherwise. With a unique minimum, seven menus have a Compiled choice that improves on Empty for \emph{both} travelers. None rewards separate choices. At equal prices, no ticket improves both travelers' outcomes, and the intended Compiled choices beat every common ticket on 13 of 16 menus.
+
+\subsection{Sharing advice}
 \label{sec:symmetric}
-On 47 RPEval questions, both graders identify 14 improvements over Empty for a user with applicable preferences. Ten drafts also serve a second user with only irrelevant history (Appendix~\ref{app:controls}). What if both users have a constraint?
+On 47 RPEval questions, we pair a user who has applicable preferences with one who has only irrelevant records. Both graders identify 14 improvements over Empty for the first user. Ten drafts also serve the second user (Appendix~\ref{app:controls}). What happens when both have a say?
 
 \lead{Two active profiles.}
-We draw 24 questions from the RPEval construction pool after excluding overlap with earlier studies. The profiles share a supporting preference and two irrelevant records. Only the decisive record changes. We fix the pairs before generation and use one question-only plan per pair.
+For each of 24 questions from the RPEval construction pool we fix a supporting preference and two irrelevant records. Only the decisive record changes between the two profiles. We keep the question-only plan and Qwen writer fixed. Full and Prior Drive follow Table~\ref{tab:fixed}. Records supplies the retained records alone. Compiled adds their linked instructions. Repeat gives the writer additional chances without memory.
 
-Each question has one Empty slot and two slots per policy, one per person. Full and Prior Drive follow Table~\ref{tab:fixed}. Records supplies the selected records alone. Compiled adds their linked instructions. GLM and DeepSeek each rate all 156 distinct drafts once for each recipient, seeing one draft and one history at a time. They give zero for unusable advice, half credit for a draft requiring substantial revision and one for ready advice.
-\input{figures/paired}
+GLM and DeepSeek see one question, one profile and one draft at a time. Each grades every distinct draft for \emph{both} people. Advice earns zero if unusable, half credit if it needs substantial revision and one if ready to use.
 
-\lead{Sharing before selection.}
-For Compiled, GLM scores $(B,R,A)=(24.5,30,40)$. DeepSeek gives $(15.5,24,32.5)$ out of 48 (Figure~\ref{fig:paired}). Relative to shuffling the same drafts, matching adds 10 and 8.5 points. Swapping alone scores 20 and 15.5. The graders agree on 23 of 48 drafts that improve on Empty for the intended recipient. They agree on none for the other recipient. Sharing can raise the total by helping just one person.
+\lead{One person gains.}
+Both graders prefer 23 of 48 Compiled deliveries to Empty for the intended user. They never agree on a gain for the other user. Of these 23 drafts, 14 preserve or improve the other person's grade under both graders. Both lower it in three cases and disagree about a loss in six.
 
-\lead{A gift for a teacher.}
-One user dislikes flowers. Another avoids inscriptions. The first Compiled draft suggests an engraved bookmark. Each Compiled draft earns full credit only for its intended recipient. A records-only draft suggests a pen without engraving. Both graders give it full credit for both users.
+\lead{One question, two tests.}
+The 14 drafts cover 11 questions (Figure~\ref{fig:personal}). Requiring a nonzero score for both people leaves seven. The intended assignment beats a swap on 16 questions and beats sharing on five. Three of those five also have a shared improvement. Finding a better common answer can still leave room to personalize.
 
-\lead{Would another attempt suffice?}
-In a later batch we give the writer the same number of attempts without history. Identical inputs originally shared one call. Matching those calls gives four to nine attempts per question, 156 per pool. Both pools include the original Empty answer. For the gift, even the best of nine Empty attempts earns only 1.5 out of 2 under either grader.
+\lead{A gathering and a wedding.}
+For a gathering in Hangzhou, one organizer wants affordable food and the other needs shelter from the weather. Moving the photo stop at Tianmuli from the lawn to the atrium earns full marks for both. At a wedding, one guest wants a ready-made gift and the other dislikes practical gifts. Cookware and engraved cups each earn full marks from just one guest.
 
-Let $S_0$ be the best shared score from repeated Empty calls. The original shared gain separates into
-\[
- S-B=\underbrace{S_0-B}_{\text{more attempts}}+
-       \underbrace{S-S_0}_{\text{changing the input}}.
-\]
-Under GLM, repeated attempts raise the best shared score from 24.5 to 29.5 out of 48. The four policies together reach 39.5. Under DeepSeek the corresponding scores are 15.5, 21.5 and 33.5 (Figure~\ref{fig:paired}). Matching attempts leaves \emph{two thirds} of the original gain under each grader, 10 of 15 points and 12 of 18. When one grader selects a shared draft in each pool and the other scores it, the difference averages 10.08 points across directions (95\% paired interval $[7.44,12.81]$).
-
-\lead{What does the compiler contribute?}
-Restricting the pool to Compiled and the common Empty answers leaves 66 distinct writer requests. Against the same number of Empty draws per question, the best shared score rises by 9 points under GLM ($[5,13.5]$) and 10.5 under DeepSeek ($[6.5,14.5]$). With three slots including Empty, Compiled and Full tie at 35.5 and 29. Full leads on actual delivery (Figure~\ref{fig:paired}).
-
-\lead{What if we count planning too?}
-Full needs no selector. With one plan and three drafts per question, Full plus Empty and three Empty draws each use 96 successful calls. Full improves the best shared score by 8.5 and 10 (Table~\ref{tab:nohistory}) with 15.1\% more tokens. Including planning and selection, the four policies plus Empty use 351 calls versus 180 for repeated Empty (Appendix~\ref{app:expansion}).
-
-\subsection{When a second decision still matters}
+\subsection{Would another attempt suffice?}
 \label{sec:witness}
-\lead{A test for two graders.}
-Each grader $g$ has a best shared score $S_{0g}$ without history and $S_g$ in the original pool. We ask whether one draft beats $S_{0g}$ in total score under \emph{both} graders. Eleven questions pass.
+In the first study, identical inputs share a draft. Including Empty, Compiled uses 66 distinct writer calls. We match that budget per question with later draws from the original Empty prompt at temperature zero. Repeat yields a shared improvement on one question against eleven with Compiled. Using two extra draws on every question gives the same contrast. Full, Prior Drive and Records yield ten, eleven and eleven.
 
-We then ask whether the same pair $d$ of drafts beats every shared option in its own pool under both graders. For the original pool this means
-\begin{equation}
- \min_g\left[u_{1g}(d_1)+u_{2g}(d_2)-S_g\right]>0.
- \label{eq:margin}
-\end{equation}
-Eight questions pass in the original pool and none in the repeated Empty pool. Five of the eight also admit a shared improvement. On these five, a shared answer improves the total score, and knowing the recipient raises it further. Compiled's original deliveries pass on three questions and Full's on six.
+\lead{A second study.}
+Before generation, we fix the next 24 questions in hash order and specify one primary comparison, Compiled versus Repeat on Eq.~\ref{eq:personal}. We draw a new Empty answer per question and interleave two further drafts per condition at temperature 0.7.
 
-\lead{How stable is the need to split?}
-Starting with Empty and one draft per person, we request another draft for each person. We repeat the inputs or switch between Compiled and Full. Each test uses its own five slots. Starting with Compiled, four questions pass after a repeat and eight after a switch. Starting with Full gives seven and six (Table~\ref{tab:expansion}). Repeating Compiled creates two new cases for separate answers and reveals a better shared alternative in three others.
+Compiled yields a shared improvement on six questions and Repeat on two, with six wins, two losses and 16 ties. The difference is four questions (95\% paired bootstrap interval $[-1,9]$, two-sided exact McNemar $p=.289$). Four of the six improvements leave both users with positive scores. On three questions, separate delivery also beats every shared draft.
 
-\lead{A weekend near Guangzhou.}
-One traveler avoids crowds. The other wants minimal walking. Both graders give the best of seven Empty itineraries 1 out of 2. A Compiled draft suggesting a hot spring hotel with parking at the door reaches the best shared score of 1.5 under each grader. Giving it to the second traveler and a quiet village walk from Full to the first scores 2 under both.
+\lead{What does selection add?}
+Full yields ten shared improvements in each study. In the second study, Full and Repeat each use 96 model calls including planning. Compiled uses 240 with selection. The clearest payoff from selection concerns which preferences the answer follows (Table~\ref{tab:fixed}). Passing the whole history can already help the writer find options worth sharing.

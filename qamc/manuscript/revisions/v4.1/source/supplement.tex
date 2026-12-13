@@ -48,7 +48,7 @@ The study shares 548 verbatim QAMC responses with Table~1. We grade 52 different
 Table~7 uses the Qwen grades from Table~1. GLM-5.3-Flash grades a separate panel of 191 matched Qwen responses per method and a GPT-4.1 panel available in aggregate. The Macro margins over Des2Gen are 8.2 and 12.6 points on Qwen answers, 6.6 and 3.1 on GPT-4.1 answers.
 
 \topic{Paired advice.}
-We sample 24 questions in hash order after screening for overlap with earlier questions and records. Each order of two Ignore, one Support and one Drive record occurs twice per side. Each judge sees one question, one profile and one draft. We read the first line and count missing scores as zero. We obtain 215 deliveries for 216 slots. The missing Prior Drive choice fails before writing. Identical inputs share a call, giving 156 distinct requests and 156 texts.
+We sample two successive blocks of 24 questions in hash order after screening for overlap. Each order of two Ignore, one Support and one Drive record occurs twice per side in each block. Graders see one profile at a time. We parse the first line. In the first block 215 of 216 slots yield 156 distinct drafts. A missing Prior Drive draft scores zero. In the replication one invalid ranking affects a slot each for Compiled, Records and Prior Drive. The 261 filled slots yield 203 drafts.
 
 \topic{BenchPreS.}
 We weight rounds equally. Joint success is 63.63\% overall and 63.01\% in the first batch. Four-way matching gives 566 draws, including 229 direct draws, and 62.91\% success. The draft comparison covers all 231 direct trials.

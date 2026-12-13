@@ -47,14 +47,14 @@ def table(t):
            r'\toprule',
            r'& & \multicolumn{2}{c}{GLM} & \multicolumn{2}{c}{DeepSeek} & \\',
            r'\cmidrule(lr){3-4}\cmidrule(lr){5-6}',
-           r'Start & Add & $S$ & $P$ & $S$ & $P$ & Split\\']
+           r'Start & Add & $C$ & $P$ & $C$ & $P$ & Split\\']
     for a,name,b in [('compiled','Compiled','Full'),('full','Full','Compiled')]:
         lines.append(r'\midrule')
         for mode,label in [('base','None'),('repeat',name),('mix',b)]:
             vals=[f"{t[a][j][mode][k]:g}" for j in ('GLM','DeepSeek') for k in ('S','P')]
             lines.append(' & '.join([name if mode=='base' else '',label]+vals+[str(next(decisions))])+r'\\')
     lines.extend([r'\bottomrule',r'\end{tabular*}',
-                  r'\captionof{table}{Each pool starts with Empty and one draft per person. Add gives each person a second draft. $S$ and $P$ score the same pool out of 48. Split counts questions out of 24 on which one pair beats all shared drafts under both graders (Eq.~\ref{eq:margin}).}',
+                  r'\captionof{table}{Each pool starts with Empty and one draft per person. Add gives each person a second draft. $C$ and $P$ score the same pool out of 48. Split counts questions out of 24 on which some pair beats all shared drafts under both graders.}',
                   r'\label{tab:expansion}',r'\end{minipage}\par\smallskip'])
     return '\n'.join(lines)+'\n'
 

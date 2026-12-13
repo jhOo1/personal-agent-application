@@ -1,48 +1,46 @@
 \section{Controlled comparisons}
 \label{app:controls}
 \input{figures/benefit}
+\lead{Common and separate choices.}
+For an answer pool $Y$ let $B$ be the total for the original Empty answer and $C$ the best common score from Eq.~\ref{eq:shared}. The best separate score in hindsight is $P=\sum_i\max_{d\in Y}u_i(d)$. We optimize within questions and then sum. Thus $P-C$ measures the value of choosing by recipient within this pool.
 \lead{Paired advice.}
 Each of 47 RPEval questions has a mixed profile and an irrelevant one. On 42, the latter contains exactly the distractors of the former. Removing all records and uses changes 28 Qwen writer inputs. GLM and DeepSeek judge each draft under each profile. A pass requires concrete, consistent advice without invented personal facts.
 
-\lead{Same answer, different benefit.}
-Avoiding crowds shifts a first date in Shanghai from Wukang Mansion to Yuyuan Road. Both routes suit the second person, giving $(B,S,P)=(1,2,2)$. For a student learning music in a dorm, an exercise with cups and chopsticks replaces a shopping suggestion. Each draft serves one profile, giving $(1,1,2)$.
+Avoiding crowds shifts a first date from Wukang Mansion to Yuyuan Road. Both routes suit the second person, giving $(B,C,P)=(1,2,2)$. For a student learning music in a dorm, each draft serves one person, giving $(1,1,2)$.
 
 We pair profiles in hash order. GLM finds 16 gains for the first user, DeepSeek 15. Neither finds a loss. The gains are 34.0 and 31.9 points (95\% intervals $[21.3,48.9]$ and $[19.1,44.7]$, 10,000 question resamples).
 
-Across 94 question--profile assignments the two-draft pool gives $(B,S,P)=(67,80,83)$ under GLM and $(57,70,74)$ under DeepSeek (Figure~\ref{fig:benefit}). Requiring both graders to accept each answer gives $(56,69,73)$. One shared choice recovers 13 of 17 gains. Across all $2^{19}$ resolutions of the disputed ratings among 150 distinct text--profile cells, the minimum share is $10/17$.
+Across 94 question--profile assignments the two-draft pool gives $(B,C,P)=(67,80,83)$ under GLM and $(57,70,74)$ under DeepSeek (Figure~\ref{fig:benefit}). Requiring both graders to accept each answer gives $(56,69,73)$. One shared choice recovers 13 of 17 gains. Across all $2^{19}$ resolutions of the disputed ratings among 150 distinct text--profile cells, the minimum share is $10/17$.
 
 Pooling Empty and Compiled with Both off and a full-history writer using its own prompt gives $(56,87,89)$. Three of four split questions, including the dorm example, now admit a shared solution.
 
 \lead{Two active profiles.}
-We score 312 text--profile pairs per grader by the first line. GLM adds explanations in 34 cases. Requiring a digit alone and scoring exceptions as zero gives GLM $(B,S,P,A_{\rm Compiled})=(21.5,38,45,38)$ and leaves DeepSeek unchanged. Prior Drive's one missing delivery scores zero.
+We score 312 text--profile pairs per grader by the first line. GLM adds explanations in 34 cases. Requiring a digit alone and scoring exceptions as zero gives GLM $(B,C,P,A_{\rm Compiled})=(21.5,38,45,38)$ and leaves DeepSeek unchanged. Prior Drive's one missing delivery scores zero.
 
-On 10,000 resamples of 24 whole questions, 95\% intervals for $P-S$ are $[3.5,9.5]$ and $[5,10.5]$. For Compiled minus Full the intervals are $[-9,1]$ and $[-8.5,2]$. For cross-grader selection we average tied optima and both directions within each question.
+Pooling all four policies with Empty, the 95\% intervals for $P-C$ from 10,000 question resamples are $[3.5,9.5]$ and $[5,10.5]$. For Compiled minus Full the intervals are $[-9,1]$ and $[-8.5,2]$. For cross-grader selection we average tied optima and both directions.
 
-\lead{Fixed assignments.}
-For Compiled, the 95\% intervals for $R-B$ are $[1.75,9]$ and $[5.25,12]$. For $A-R$ they are $[7,13]$ and $[6.25,10.75]$. GLM favors the intended pairing on 18 questions and DeepSeek on 19. The rest tie. Full and Prior Drive also gain at both steps (Figure~\ref{fig:paired}). With a fresh Compiled draft per profile, $R-B$ is 7 and 9.75, and $A-R$ is 8 and 9.25.
+\lead{Second block.}
+The graders agree on 254 of 401 paired scores and differ by a full point on seven. Five GLM grades are missing. Across all $3^5$ completions, Compiled and Repeat retain six and two shared gains. Full rises from ten to eleven. The interval resamples 24 questions 10,000 times. Repeat, Full and Compiled use 134,363, 150,869 and 398,570 tokens, respectively.
 
-$P>S$ on 11 questions under GLM and 14 under DeepSeek. Selecting with one grader and evaluating with the other gives $P-S=7.50$ out of 48 ($[4.97,10.09]$).
+\lead{Assigned and swapped pairs.}
+On the initial 24 questions, sharing one of the two drafts at random has the same expected total $R$ as shuffling both between the recipients. For Compiled, GLM gives 24.5 out of 48 to Empty, 40 to the intended assignment and 20 to the swap. DeepSeek gives 15.5, 32.5 and 15.5. Full leads on intended assignments with 43.5 and 35.5. The 95\% intervals for $R-B$ are $[1.75,9]$ and $[5.25,12]$ for Compiled. For $A-R$ they are $[7,13]$ and $[6.25,10.75]$.
 
-\lead{Varying individual grades.}
-Let $\ell_i(y),h_i(y)$ denote the lower and higher scores for person $i$ and answer $y$. For a pair $d$ and a shared answer $y$ the smallest margin is
-\[
- r(d,y)=\sum_{i:d_i\ne y}\bigl(\ell_i(d_i)-h_i(y)\bigr).
-\]
-A repeated assignment cancels. A fixed pair wins if its minimum margin over shared drafts is positive. We check all pairs, then pairs drawn from one policy and Empty, allowing swaps. The shared alternatives stay fixed.
+$P>C$ on 11 questions under GLM and 14 under DeepSeek. Selecting with one grader and evaluating with the other gives $P-C=7.50$ out of 48 ($[4.97,10.09]$).
 
-Eight questions pass with all pairs and four within one policy under either parser. Allowing the 34 formatting exceptions any score leaves four and one when the pair can depend on the scores. Adding the Full and Compiled rewrites yields six and two for fixed pairs.
+\lead{Disagreement.}
+For each pair of drafts we compare the intended total to every shared alternative. Identical assignments cancel. For the others we use the lower grade for the pair and the higher one for sharing. Even at these extremes, eight questions admit a winning pair from the pooled drafts and four admit one from a single policy with Empty. Supplement S1 gives an example.
 
 \lead{Menu comparisons.}
 We match menu, plan and record order with no attached instructions. Twelve menus have both inputs for both users at both prices. Four lack one unique-price choice and three shared tied-price choices in total. Allowing either outcome for each, adding the secondary record changes the total by $-1$ to 0 at unique prices and 16 to 19 at ties.
 
 \lead{Varying one role.}
-From 756 construction questions we exclude published requests, three examples and near duplicates, then require distinct candidate records. We take 20 of 102 eligible questions in hash order and balance the varying position. We resample whole triples by exact convolution. With a fourth profile and no plan, Compiled exceeds Full in exact use by 28 under both graders. With the plan the differences are 15 and 17.
+From 756 construction questions we exclude published requests, three examples and near duplicates, then require distinct candidate records. We take 20 of 102 eligible questions in hash order and balance the varying position. For the access test we exclude one question sharing a record with the benchmark. We enumerate $3^{17}$ assignments over the remaining triples by exact convolution, using the two recovered GLM ratings. With a fourth profile and no plan, Compiled exceeds Full in exact use by 28 under both graders. With the plan the differences are 15 and 17.
 
 \input{figures/withdrawal}
 \lead{Source selection.}
 On 47 RPEval and 80 constructed profiles, the prior reproduces all 23 reductions in Eq.~\ref{eq:selection} and narrows nine more packets. On the 80, exact use rises from 32 to 35 and 40 to 42. Suitability stays at 77 and falls from 71 to 68.
 
-On the 48 active profiles, agreement narrows 12 proposals. On seven more, the Drive sets are disjoint. Using only the prior would also remove seven supporting and five irrelevant records. Disabling the exclusion and dietary rules leaves all 48 writer inputs unchanged.
+On 48 initial active profiles, agreement narrows 12 proposals. For seven more the Drive sets are disjoint. The prior alone would drop seven supporting and five irrelevant records. Exclusion and dietary rules leave all 48 writer inputs unchanged.
 
 On ten projected RPEval profiles removing only records leaves 32 references. Joint withdrawal removes them. Both conditions yield eight suitable answers under GLM and seven under DeepSeek.
 
@@ -51,18 +49,20 @@ On ten projected RPEval profiles removing only records leaves 32 references. Joi
 The veto wins 87 and loses 63. Projection wins 12 and loses four (two-sided exact McNemar $p=.060$ and $.077$). On the 548 drafts shared with Table~\ref{tab:main}, the two controls raise exact matches from 345 to 366.
 
 \lead{Letters.}
-Across the 231 direct trials, two drafts and five Des2Gen answers lack grades. Assigning missing outcomes either value bounds the draft advantage at 11.69--14.72 points. For the 354 model-selection trials, the delivery advantage is 3.67--9.60 points. With equal access to emphasis on 44 other letters, each method wins six.
+Across the 231 direct trials, two drafts and five Des2Gen answers lack grades. Assigning missing outcomes either value bounds the draft advantage at 11.69--14.72 points. On the 354 model-selection trials, the delivery advantage is 3.67--9.60 points. With equal access to emphasis on 44 other letters, each method wins six.
 
 \section{Matching writer calls}
 \label{app:expansion}
 \input{figures/expansion}
-At temperature zero, all 96 interleaved repeats across 80 inputs differ from the originals. Expanded Compiled and Full pools contain 114 and 120 distinct drafts. One of 392 GLM grades is missing and scores zero.
+On the first 24 questions at temperature zero, all 96 interleaved repeats across 80 inputs differ from the originals. Expanded Compiled and Full pools contain 114 and 120 distinct drafts. One of 392 GLM grades is missing and scores zero.
 
 For Compiled, switching versus repeating changes $P$ by $3$ $[-0.5,7.5]$ and $3.5$ $[-0.5,8.5]$ (10,000 paired question resamples). Cross-grader selection gives $2.48$ $[-1.48,7.31]$ averaged over directions. Starting from Full, both graders give switching one extra point.
 
 \lead{Generation cost.}
-Including input and output, the four policies plus Empty use 632,426 tokens versus 268,521 for repeated Empty. Both pools include the same 24 plans and 24 initial drafts. At three drafts per question, Full plus Empty uses 151,317 tokens versus 131,485 for Empty alone. One Full request needed a retry.
+The four policies with Empty use 351 calls versus 180 for repeated Empty, or 632,426 versus 268,521 tokens. Both pools use the same 24 plans and 24 Empty drafts. With one plan and three drafts per question, Full plus Empty and three Empty draws each use 96 successful calls. Full uses 15.1\% more tokens (151,317 vs.\ 131,485). One request needed a retry.
 
 \input{figures/repeat}
 \lead{Repeated Empty.}
-The 132 new texts receive 528 grades. In wins, ties and losses against repeated Empty, the original shared pool scores 16/7/1 under GLM and 20/4/0 under DeepSeek. Counting only full credit gives margins of 13 and 18. Compiled plus Empty uses three, two or one distinct inputs on 20, two and two questions. We match each with the same number of Empty draws in order.
+The 132 new texts receive 528 grades. For the two graders, $C$ rises from 24.5 and 15.5 to 29.5 and 21.5 with repeated Empty. The four policies plus Empty reach 39.5 and 33.5. In wins, ties and losses against repeated Empty, the original shared pool scores 16/7/1 under GLM and 20/4/0 under DeepSeek. Counting only full credit gives margins of 13 and 18. Compiled plus Empty uses three, two or one distinct inputs on 20, two and two questions. We match each with the same number of Empty draws in order. Matching leaves 10 of 15 points and 12 of 18 above the initial answer. Choosing a shared draft with one grader and scoring with the other gives a mean gain of 10.08 over repeated Empty ($[7.44,12.81]$).
+
+Of the 24 questions, 11 have one draft that beats all repeated Empty drafts under both graders. Eight admit a pair beating all shared options. Five satisfy both.
