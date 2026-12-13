@@ -47,3 +47,16 @@ We joined the original paired suitability decisions by question index and checke
 Nineteen of the last 24 comparisons have identical empty histories in both conditions. Of 14 joint improvements, eight use compact packets, five use all records through the fallback, and one uses the general path. The comparison tests the contribution of access to the delivered packet and cannot isolate any single record.
 
 Run python -B trace47.py in this directory to verify these counts. With a receipt directory argument, it also reconstructs the pre-projection packets offline and verifies the retained texts, links and original answer hashes. No service is contacted.
+
+## Completed Qwen multi-preference comparison
+
+Run python -B extract300.py path/to/rp.zip to reproduce refresh300.json from the original score vectors and the replacement implicit Des2Gen split. Run python -B paired300.py for the offline checks. The extraction uses no new answers. For the 150 explicit profiles the complete system pair survives even when its question ID does not. Of the 150 implicit profiles, 50 have the original indexed QAMC grade and the repeated Des2Gen grade. The other 100 have a Des2Gen grade by release index and only a QAMC margin by profile width. The original 296-way intersection is retained only as an archive cross-check.
+
+| Profile set | QAMC only | Des2Gen only | Net | Net from at least two mistakes |
+|---|---:|---:|---:|---:|
+| All 300 | 91–120 | 15–44 | 76 | 40–79 |
+| Indexed 100 | 30 | 8 | 22 | 16 |
+
+Each bound optimizes its own statistic. In particular the contribution of multi-error reversals can exceed the total if one-error reversals favor Des2Gen. For the 180 mixed profiles, separate bounds give 28–83 wins, 8–34 losses and 4–66 net wins. On 62 indexed mixed profiles the counts are 14 wins and 8 losses. Grouping indexed profiles by question gives 20 positive, 5 negative, 21 tied groups overall and 12, 5, 18 on mixed profiles. Exploratory two-sided sign tails dropping ties are 0.0041 and 0.1435.
+
+Across all 50 questions, even deleting the ten largest positive upper bounds removes at most 67 net wins. The conditional sign-flip tail for the 76 observed net wins is bounded above by 0.048375 using a convex majorant. Independent sign changes by question define that reference distribution. This analysis addresses repeated wording within this panel, not unseen questions or between-run changes.
