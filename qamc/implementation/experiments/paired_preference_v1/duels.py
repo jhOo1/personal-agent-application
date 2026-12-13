@@ -1,5 +1,4 @@
 """Trace specific three-level ties through counterbalanced, blinded comparisons."""
-from collections import Counter
 from pathlib import Path
 import json
 
@@ -91,9 +90,15 @@ def count(data, labels):
     return {k: data.count(k) for k in labels}
 
 
+def possible_own(matrix):
+    """An own win needs a unique label in every position. A known mismatch rules it out."""
+    return all(x is None or x == ('A' if s==o else 'B')
+               for s,side in enumerate(matrix) for judge in side for o,x in enumerate(judge))
+
+
 def compute(panel, rows):
     assert len(rows)==24 and len(panel)==24
-    groups, ties, all_cells, all_people, observed = [], [], [], [], []
+    groups, ties, all_cells, all_people, observed, potential = [], [], [], [], [], []
     for i,(r,x) in enumerate(zip(panel,rows,strict=True)):
         assert x['q']==i
         a, b = r['slots']['compiled']
@@ -104,6 +109,7 @@ def compute(panel, rows):
         if expected!='compare':
             assert x['votes'] is None and not tied
             observed.append(expected)
+            potential.append(False)
             continue
         assert len(x['votes'])==2 and all(len(c)==2 for c in x['votes'])
         matrix = [[stable(pair, s) for pair in col] for s,col in enumerate(x['votes'])]
@@ -112,10 +118,14 @@ def compute(panel, rows):
         all_people.extend(outcomes)
         ties.extend(matrix[s][j] for s,j in tied)
         observed.append(question(outcomes))
+        potential.append(possible_own(x['votes']))
+        assert observed[-1]!='own_both' or potential[-1]
     assert len(observed)==24 and groups.count('tie_gap')==10
     def bygroup(k):
         return count([v for old,v in zip(groups,observed,strict=True) if old==k],QUESTIONS)
-    return dict(all=count(observed,QUESTIONS), tie_gap=bygroup('tie_gap'),
+    limits = {k:sum(v for old,v in zip(groups,potential,strict=True) if k=='all' or old==k)
+              for k in ('all','tie_gap','beats_shared')}
+    return dict(all=count(observed,QUESTIONS), tie_gap=bygroup('tie_gap'), own_upper=limits,
                 beats_shared=bygroup('beats_shared'), old_tied_cells=count(ties,ITEMS),
                 all_cells=count(all_cells,ITEMS), recipients=count(all_people,ITEMS+('disagree',)))
 

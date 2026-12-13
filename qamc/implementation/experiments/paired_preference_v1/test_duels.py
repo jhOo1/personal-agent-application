@@ -1,6 +1,6 @@
 import unittest
 from itertools import product
-from duels import stable, person, question, original, initial, read, compute, HERE
+from duels import stable, person, question, original, initial, read, compute, verify, possible_own, HERE
 
 
 class TestDuels(unittest.TestCase):
@@ -46,6 +46,21 @@ class TestDuels(unittest.TestCase):
             self.assertEqual(result['all']['own_both'],22+b)
             self.assertEqual(result['old_tied_cells']['own'],14+2*b)
             self.assertEqual(result['tie_gap']['own_both'],10)
+
+    def test_upper(self):
+        self.assertTrue(possible_own([[['A',None],'AB'],['BA','BA']]))
+        self.assertFalse(possible_own([[['A',None],'AB'],['BA','AB']]))
+        self.assertFalse(possible_own([[['A',None],'AB'],['BA','BU']]))
+
+    def test_report(self):
+        a,b=verify()
+        self.assertEqual([x['all']['own_both'] for x in (a,b)],[13,10])
+        self.assertEqual([x['own_upper']['all'] for x in (a,b)],[13,12])
+        self.assertEqual([x['beats_shared']['own_both'] for x in (a,b)],[5,3])
+        self.assertEqual([x['tie_gap']['own_both'] for x in (a,b)],[7,3])
+        self.assertEqual([x['own_upper']['tie_gap'] for x in (a,b)],[7,4])
+        self.assertEqual([list(x['old_tied_cells'].values()) for x in (a,b)],
+                         [[11,1,0,1,1],[6,5,0,4,1]])
 
 
 if __name__ == '__main__':
