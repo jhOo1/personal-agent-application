@@ -61,6 +61,14 @@ def verify(rows, path):
             assert row["arms"]["writer"] == row["arms"]["withheld"]
     print("Alternative profile equals the Ignore subset", n_subset)
     print("Joint suitability coverage",sum(joint_suit(r,GRADERS) for r in rows))
+    print("Descriptive breakdown by presence of a Drive item (questions, changed, agreed wins)")
+    for has_drive in [False, True]:
+        sub=[r for r in rows if ("C" in r["roles"])==has_drive]
+        print(has_drive, len(sub), sum(r["qamc"]["changed"] for r in sub),
+              sum(all(r["arms"]["writer"]["orig"][m]=="1" and
+                      r["arms"]["withheld"]["orig"][m]=="0" for m in GRADERS) for r in sub))
+    print("Double-ablation outputs different from QAMC",
+          sum(r["arms"]["double"]["sha256"]!=r["arms"]["writer"]["sha256"] for r in rows))
     for arm in ["qamc","double"]:
         print(arm,Counter(k for r in rows for k in r[arm]["statuses"].values()))
 
