@@ -90,6 +90,48 @@ def attainable(row, pool, judge):
     return t, c
 
 
+def bsp(row, pool, judge):
+    """Baseline, best shared draft and per-profile choices, in accepted profiles."""
+    if 'E' not in pool:
+        raise ValueError('The shared and separate candidate pools must include the baseline')
+    pairs = [row[k][judge] for k in pool]
+    baseline = sum(row['E'][judge])
+    shared = max(map(sum, pairs))
+    separate = sum(map(max, zip(*pairs)))
+    assert 0 <= baseline <= shared <= separate <= 2
+    # For two binary judgments, serving one profile has the same feasibility
+    # under either choice rule. Only the second profile can produce a gap.
+    some = int(any(any(pair) for pair in pairs))
+    t, c = attainable(row, pool, judge)
+    assert (shared, separate) == (some + c, some + t)
+    assert separate - shared == t - c
+    return baseline, shared, separate, shared - baseline, separate - shared
+
+
+def decomposition(rows, data, pool_keys):
+    """Compare all fixed pools containing E, then match distinct draft counts."""
+    def totals(sample, pool):
+        return {name: list(map(sum, zip(*(bsp(r, pool, j) for r in sample))))
+                for j, name in enumerate(READINGS)}
+
+    def count(record, pool):
+        return len({record[0][CODES.index(k)] for k in pool})
+
+    fixed, matched = {}, {}
+    for n in range(1, 5):
+        keys = [k for k in pool_keys if 'E' in k and len(k) == n]
+        for pool in keys:
+            histogram = Counter(count(record, pool) for record in data['rows'])
+            fixed[pool] = dict(distinct=dict(sorted(histogram.items())), **totals(rows, pool))
+        if n in (2, 3):
+            # Use the same questions for every pool of this size. Eligibility
+            # depends only on answer fingerprints, never on suitability.
+            sample = [r for r, record in zip(rows, data['rows'])
+                      if all(count(record, k) == n for k in keys)]
+            matched[str(n)] = dict(n=len(sample), pools={k: totals(sample, k) for k in keys})
+    return fixed, matched
+
+
 def pools(rows):
     out = {}
     for n in range(1, len(CODES) + 1):
@@ -144,6 +186,13 @@ def report(folder=HERE, sources=None):
     multiplicity = Counter(len(set(row[0])) for row in data['rows'])
     assert multiplicity == {2: 6, 3: 31, 4: 10}
     scores, gains, moves = pools(rows), gain_panel(rows), expansion(rows)
+    fixed, matched = decomposition(rows, data, scores)
+    assert [matched[n]['n'] for n in ('2', '3')] == [28, 10]
+    assert [fixed['EQ'][j] for j in READINGS] == [[67, 80, 83, 13, 3], [57, 70, 74, 13, 4],
+                                                  [56, 69, 73, 13, 4]]
+    assert [fixed[CODES][j] for j in READINGS] == [[67, 91, 94, 24, 3], [57, 88, 89, 31, 1],
+                                                     [56, 87, 89, 31, 2]]
+    assert all(fixed[k][j][-1] == scores[k][j][-1] for k in fixed for j in READINGS)
     assert scores['EQ']['intersection'] == [32, 28, 4]
     assert [scores[CODES][key] for key in READINGS] == [[47, 44, 3], [43, 42, 1], [43, 41, 2]]
     assert scores[CODES]['gap_both_judges'] == 1
@@ -152,6 +201,7 @@ def report(folder=HERE, sources=None):
                                         both_profiles_gain=0, alternate_accepts_both_drafts=8)
     return dict(n=len(rows), arms=dict(zip(CODES, ARMS)), distinct_drafts_per_question=dict(multiplicity),
                 axes=['T', 'C', 'T-C'], pools=scores, original_gains=gains,
+                bsp_axes=['B', 'S', 'P', 'S-B', 'P-S'], bsp=fixed, matched_distinct=matched,
                 transition_order=['infeasible', 'split_only', 'shared'], EQ_to_EQBF=moves)
 
 
@@ -164,6 +214,15 @@ def display(result):
     for pool, values in result['pools'].items():
         cells = ['/'.join(map(str, values[j])) for j in READINGS]
         print(f"{pool:5} {cells[0]:>10} {cells[1]:>12} {cells[2]:>14} {values['gap_both_judges']:>10}")
+    print('B/S/P/S-B/P-S in accepted profiles. Baseline B always uses E.')
+    print('Pool                GLM             DeepSeek          Intersection')
+    for k, sample in [('all', dict(n=result['n'], pools=result['bsp'])),
+                      *result['matched_distinct'].items()]:
+        group = 'All questions' if k == 'all' else f'Exactly {k} distinct drafts in every listed pool'
+        print(group, '-', sample['n'], 'questions,', 2*sample['n'], 'profiles')
+        for pool, values in sample['pools'].items():
+            cells = ['/'.join(map(str, values[j])) for j in READINGS]
+            print(f"{pool:5} {cells[0]:>18} {cells[1]:>20} {cells[2]:>21}")
     print('Original-profile gains for Q over E. Shared-answer counts use each indicated pool.')
     for judge, values in result['original_gains'].items():
         print(judge, json.dumps(values))

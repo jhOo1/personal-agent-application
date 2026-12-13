@@ -28,6 +28,29 @@ Of the four intersection cases requiring separate drafts with EQ, three acquire 
 
 On 14 questions both graders accept Q and reject E for the original profile. On this fixed subset, Q serves both profiles in ten cases, F in eight and at least one of the two in 13. Five have both options, five only Q and three only F. One has neither, even adding B. **Compatibility differs from simultaneous improvement.** In eight of the ten compatible Q gains, both graders already accept E for the alternate profile. In two they disagree about E. The graders agree on zero simultaneous gains for both profiles.
 
+## Counting accepted profiles
+
+Use only pools \(Y\) that contain E, the draft with history withheld. For each question, count how many profiles accept the baseline (\(B\)), the best shared draft (\(S\)), or their respective best drafts (\(P\)). The baseline always uses E. The letter B inside a pool code denotes the separate controls-off arm.
+
+\[
+B=\sum_i u(E,i),\qquad S=\max_{y\in Y}\sum_i u(y,i),\qquad
+P=\sum_i\max_{y\in Y}u(y,i).
+\]
+
+Let \(R\) indicate that some draft serves at least one profile. With two profiles and binary judgments, \(S=R+C\) and \(P=R+T\). The script checks \(P-S=T-C\) question by question. The 47 questions contribute 94 profile judgments per column. Entries give **B / S / P**.
+
+| Pool | GLM | DeepSeek | Intersection | Intersection S−B | Intersection P−S |
+|---|---|---|---|---:|---:|
+| EQ | 67 / 80 / 83 | 57 / 70 / 74 | 56 / 69 / 73 | 13 | 4 |
+| EB | 67 / 81 / 85 | 57 / 69 / 76 | 56 / 69 / 76 | 13 | 7 |
+| EF | 67 / 88 / 94 | 57 / 83 / 86 | 56 / 82 / 86 | 26 | 4 |
+| EQB | 67 / 82 / 85 | 57 / 72 / 76 | 56 / 72 / 76 | 16 | 4 |
+| EQF | 67 / 91 / 94 | 57 / 88 / 89 | 56 / 87 / 89 | 31 | 2 |
+| EBF | 67 / 90 / 94 | 57 / 86 / 89 | 56 / 85 / 89 | 29 | 4 |
+| EQBF | 67 / 91 / 94 | 57 / 88 / 89 | 56 / 87 / 89 | 31 | 2 |
+
+On 28 questions, every two-arm comparison has exactly two distinct drafts. Intersection scores on those 56 profiles are 28 / 41 / 45 for EQ, 28 / 39 / 46 for EB and 28 / 45 / 49 for EF. Ten questions have three distinct drafts in every three-arm comparison. These checks condition on realized draft identity. The alternate profile has no independently generated policy choice, so the archive cannot identify actual self-assignment accuracy.
+
 ## Offline checks
 
 ```sh
