@@ -188,24 +188,24 @@ def verify_pairs(release=None):
         assert sum(r['changed'][arm] for r in rows) == changed
         d = [r['scores']['QAMC']['Macro']-r['scores'][arm]['Macro'] for r in rows]
         assert (d.count(-1), d.count(1)) == (by_size[j] if j<3 else (0,0))
-    for offset,source in enumerate((q['rows'],g)):
-        matched=[r for r in source if all(v.get('Micro') is not None and v.get('Macro') is not None
-                                        for v in r['scores'].values())]
-        methods=['RP','DES2GEN','MEMADAPTER','MEMGATE','QAMC']
-        def rates(sub,method):
-            return [f'{100*sum(r["scores"][method][metric] for r in sub)/n:.1f}'
-                    for metric,n in [('Micro',sum(r['positions'] for r in sub)),('Macro',len(sub))]]
-        aux=list(csv.reader((root/'profile_size.csv').open(encoding='utf-8')))[1:]
-        for k,method in enumerate(methods):
-            slots=[]
-            for ix,kind in enumerate(('explicit','implicit')):
-                part=[r for r in matched if r['track'].startswith(kind)]
-                assert len(part)==[[299,296],[279,238]][offset][ix]
-                slots.extend(rates(part,method))
-            assert slots==t[4][offset*6+k]
-            assert rates(matched,method)==t[7][k][3*offset:3*offset+2]
-            groups=[rates([r for r in matched if r['track'].endswith(end)],method) for end in ('single','multi')]
-            assert aux[5*offset+k][2:5]==[groups[0][1]]+groups[1]
+    # Complete Qwen splits are verified by qwen_full. Retain the GPT-4.1 intersection.
+    matched=[r for r in g if all(v.get('Micro') is not None and v.get('Macro') is not None
+                                    for v in r['scores'].values())]
+    methods=['RP','DES2GEN','MEMADAPTER','MEMGATE','QAMC']
+    def rates(sub,method):
+        return [f'{100*sum(r["scores"][method][metric] for r in sub)/n:.1f}'
+                for metric,n in [('Micro',sum(r['positions'] for r in sub)),('Macro',len(sub))]]
+    aux=list(csv.reader((root/'profile_size.csv').open(encoding='utf-8')))[1:]
+    for k,method in enumerate(methods):
+        slots=[]
+        for ix,kind in enumerate(('explicit','implicit')):
+            part=[r for r in matched if r['track'].startswith(kind)]
+            assert len(part)==[279,238][ix]
+            slots.extend(rates(part,method))
+        assert slots==t[4][6+k]
+        assert rates(matched,method)==t[7][k][3:5]
+        groups=[rates([r for r in matched if r['track'].endswith(end)],method) for end in ('single','multi')]
+        assert aux[5+k][2:5]==[groups[0][1]]+groups[1]
     for ix,kind in enumerate(('explicit','implicit')):
         part=[r for r in a if r['track'].startswith(kind)]
         assert len(part)==300
@@ -691,6 +691,8 @@ if __name__ == '__main__':
     verify_pairs(args.release)
     verify_paired()
     verify_assigned(args.release)
+    import qwen_full
+    qwen_full.verify(root,t)
     verify_controls()
     verify_further()
     verify_switch(args.release)

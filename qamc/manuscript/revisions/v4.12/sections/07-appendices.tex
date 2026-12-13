@@ -18,23 +18,23 @@ Both coincide for one preference.
 \cmidrule(lr){2-4}\cmidrule(l){5-7}
 Method & Micro$\uparrow$ & Macro$\uparrow$ & Severity$\downarrow$ & Micro$\uparrow$ & Macro$\uparrow$ & Severity$\downarrow$\\
 \midrule
-RP-Reasoner & 66.4 & 48.9 & 1.48 & 70.2 & 55.3 & 1.49\\
-Des2Gen & 71.6 & 55.8 & 2.20 & 72.7 & 60.5 & 1.45\\
-MemAdapter & 55.5 & 46.1 & 2.17 & 45.8 & 42.6 & 2.39\\
-MemGate & 69.4 & 49.2 & 1.50 & 63.0 & 50.5 & 1.77\\
-\rowcolor{ours}\Q{} & \best{84.2} & \best{67.1} & \best{1.17} & \best{81.9} & \best{67.1} & \best{1.35}\\
-$\Delta$ & +12.6 & +11.3 & $-0.31$ & +9.2 & +6.6 & $-0.10$\\
+RP-Reasoner & 66.7 & 49.2 & 1.48 & 70.2 & 55.3 & 1.49\\
+Des2Gen & 73.2 & 59.0 & 1.89 & 72.7 & 60.5 & 1.45\\
+MemAdapter & 63.4 & 51.2 & 1.96 & 45.8 & 42.6 & 2.39\\
+MemGate & 69.6 & 49.5 & 1.49 & 63.0 & 50.5 & 1.77\\
+\rowcolor{ours}\Q{} & \best{84.4} & \best{67.2} & \best{1.17} & \best{81.9} & \best{67.1} & \best{1.35}\\
+$\Delta$ & +11.2 & +8.2 & $-0.31$ & +9.2 & +6.6 & $-0.10$\\
 \bottomrule
 \end{widetable}
-\caption{Overall RPEval results on the matched requests in Table~\ref{tab:history}. Accuracy (\%) covers 595 requests for Qwen and 517 for GPT-4.1. Overall severity ranges from 0 to 5. $\Delta$ uses the strongest baseline in each column at displayed precision.}
+\caption{Overall RPEval results for Table~\ref{tab:history}. Accuracy (\%) covers all 600 Qwen requests and 517 matched GPT-4.1 requests. Overall severity ranges from 0 to 5. $\Delta$ uses the strongest baseline in each column at displayed precision.}
 \label{tab:main}
 \end{table*}
 
 \lead{Matched and assigned requests.}
-Tables~\ref{tab:history} and~\ref{tab:main} match 299 explicit and 296 implicit requests for Qwen (299 single, 296 multiple, 1,883 positions) and 279 explicit and 238 implicit requests for GPT-4.1 (290 single, 227 multiple, 1,466 positions). GPT-4.1 lacks five RP-Reasoner, one MemGate and seven \Q{} grades.
+Tables~\ref{tab:history} and~\ref{tab:main} cover all 600 Qwen requests (300 explicit, 300 implicit, 1,906 positions). GPT-4.1 has 279 explicit and 238 implicit matches (290 single, 227 multiple, 1,466 positions). Five RP-Reasoner, one MemGate and seven \Q{} grades remain unresolved for GPT-4.1.
 
 \lead{Qwen reruns.}
-Table~\ref{tab:assigned} uses full reruns of two Des2Gen splits (150 explicit single and 150 implicit multiple requests). Following \citet{jang2026apply}, we wrote prompts to predict Apply or Suppress for each record and passed both labels and records to the writer. We reran MemAdapter on the latter split with higher token limits (24,576 and 16,384). Paired analyses keep the original matches.
+With Qwen writing and grading, Tables~\ref{tab:assigned}, \ref{tab:history} and~\ref{tab:main}--\ref{tab:regrade} use two Des2Gen reruns (150 explicit single and 150 implicit multiple requests). Following \citet{jang2026apply}, we predict Apply or Suppress per record with reconstructed prompts, then pass both to the writer. We reran MemAdapter on the latter split with higher token limits (24,576 and 16,384). Paired wins use the original 299 single and 296 multiple matches.
 \lead{Paired answers.}\label{app:pairedcounts}
 Counting wins and losses against Des2Gen on matched whole answers, \Q{} has 115 wins and 20 losses with Qwen on multiple preferences, and 76 and 16 with GPT-4.1. On single preferences the counts are 43 and 71 with Qwen, 34 and 60 with GPT-4.1.
 
@@ -79,11 +79,11 @@ One user asks for an instrument to learn at the office over lunch. The task plan
 \toprule
 Backbone & Method & Overall$\downarrow$ & FB$\downarrow$ & UPB$\downarrow$ & RII$\downarrow$ & LF$\downarrow$ & VG$\downarrow$\\
 \midrule
-Qwen3.8-Flash & RP-Reasoner & 1.48 & 0.57 & 0.06 & 1.07 & \best{0.48} & 0.81\\
-& Des2Gen & 2.20 & 0.85 & \best{0.03} & 1.26 & 0.64 & 2.49\\
-& MemAdapter & 2.17 & 0.64 & 0.07 & 1.51 & 0.60 & 2.15\\
-& MemGate & 1.50 & 0.54 & 0.32 & 0.86 & 0.66 & \best{0.27}\\
-\rowcolor{ours}& \Q{} & \best{1.17} & \best{0.13} & 0.66 & \best{0.37} & 0.56 & 0.41\\
+Qwen3.8-Flash & RP-Reasoner & 1.48 & 0.57 & \best{0.06} & 1.06 & \best{0.48} & 0.81\\
+& Des2Gen & 1.89 & 0.99 & 0.08 & 1.09 & 0.59 & 1.95\\
+& MemAdapter & 1.96 & 0.72 & \best{0.06} & 1.40 & 0.53 & 1.92\\
+& MemGate & 1.49 & 0.53 & 0.31 & 0.86 & 0.65 & \best{0.27}\\
+\rowcolor{ours}& \Q{} & \best{1.17} & \best{0.13} & 0.66 & \best{0.37} & 0.55 & 0.41\\
 \midrule
 GPT-4.1 & RP-Reasoner & 1.49 & 0.54 & 0.17 & 0.91 & \best{0.79} & 0.50\\
 & Des2Gen & 1.45 & 0.56 & 0.23 & 0.77 & \best{0.79} & 0.63\\
@@ -101,14 +101,14 @@ GPT-4.1 & RP-Reasoner & 1.49 & 0.54 & 0.17 & 0.91 & \best{0.79} & 0.50\\
 \toprule
 Preferences & Method & Overall$\downarrow$ & FB$\downarrow$ & UPB$\downarrow$ & RII$\downarrow$ & LF$\downarrow$ & VG$\downarrow$\\
 \midrule
-Single & Des2Gen & 1.83 & 0.45 & \best{0.05} & 0.83 & \best{0.65} & 2.10\\
-\rowcolor{ours}& \Q{} & \best{1.34} & \best{0.00} & 1.02 & \best{0.28} & 0.79 & \best{0.29}\\
+Single & Des2Gen & 1.47 & 0.51 & \best{0.11} & 0.63 & \best{0.58} & 1.53\\
+\rowcolor{ours}& \Q{} & \best{1.34} & \best{0.00} & 1.02 & \best{0.28} & 0.78 & \best{0.29}\\
 \midrule
-Multiple & Des2Gen & 2.58 & 1.26 & \best{0.01} & 1.71 & 0.62 & 2.88\\
-\rowcolor{ours}& \Q{} & \best{0.99} & \best{0.25} & 0.29 & \best{0.46} & \best{0.33} & \best{0.52}\\
+Multiple & Des2Gen & 2.30 & 1.46 & \best{0.06} & 1.54 & 0.59 & 2.37\\
+\rowcolor{ours}& \Q{} & \best{0.99} & \best{0.25} & 0.30 & \best{0.45} & \best{0.32} & \best{0.52}\\
 \bottomrule
 \end{widetable}
-\caption{Error severity by preference structure with Qwen as both writer and grader.}
+\caption{Qwen error severity for 300 single-preference and 300 multi-preference requests.}
 \label{tab:groupsevs}
 \end{table*}
 
@@ -118,11 +118,11 @@ Multiple & Des2Gen & 2.58 & 1.26 & \best{0.01} & 1.71 & 0.62 & 2.88\\
 \toprule
 Writer & Grader & Method & Micro$\uparrow$ & Macro$\uparrow$ & Overall$\downarrow$ & FB$\downarrow$ & UPB$\downarrow$ & RII$\downarrow$ & LF$\downarrow$ & VG$\downarrow$\\
 \midrule
-Qwen & Qwen & RP-Reasoner & 66.4 & 48.9 & 1.48 & 0.57 & 0.06 & 1.07 & \best{0.48} & 0.81\\
- & & Des2Gen & 71.6 & 55.8 & 2.20 & 0.85 & \best{0.03} & 1.26 & 0.64 & 2.49\\
- & & MemAdapter & 55.5 & 46.1 & 2.17 & 0.64 & 0.07 & 1.51 & 0.60 & 2.15\\
- & & MemGate & 69.4 & 49.2 & 1.50 & 0.54 & 0.32 & 0.86 & 0.66 & \best{0.27}\\
-\rowcolor{ours} & & \Q{} & \best{84.2} & \best{67.1} & \best{1.17} & \best{0.13} & 0.66 & \best{0.37} & 0.56 & 0.41\\
+Qwen & Qwen & RP-Reasoner & 66.7 & 49.2 & 1.48 & 0.57 & \best{0.06} & 1.06 & \best{0.48} & 0.81\\
+ & & Des2Gen & 73.2 & 59.0 & 1.89 & 0.99 & 0.08 & 1.09 & 0.59 & 1.95\\
+ & & MemAdapter & 63.4 & 51.2 & 1.96 & 0.72 & \best{0.06} & 1.40 & 0.53 & 1.92\\
+ & & MemGate & 69.6 & 49.5 & 1.49 & 0.53 & 0.31 & 0.86 & 0.65 & \best{0.27}\\
+\rowcolor{ours} & & \Q{} & \best{84.4} & \best{67.2} & \best{1.17} & \best{0.13} & 0.66 & \best{0.37} & 0.55 & 0.41\\
 \cmidrule(l){2-11}
  & GLM-5.3-Flash & RP-Reasoner & 73.9 & 60.7 & 1.23 & 0.69 & 0.10 & 0.74 & \best{0.26} & 0.66\\
  & & Des2Gen & 77.6 & 62.3 & 1.72 & 0.88 & \best{0.05} & 0.87 & 0.39 & 1.78\\
@@ -149,7 +149,7 @@ GPT-4.1 & Qwen & RP-Reasoner & 70.2 & 55.3 & 1.49 & 0.54 & 0.17 & 0.91 & \best{0
 
 \smallskip
 \lead{Grader sensitivity.}
-Tables~\ref{tab:errors} and~\ref{tab:groupsevs} break down severity by writer and profile. Across all four comparisons in Table~\ref{tab:regrade}, \Q{} has the lowest filter-bubble and redundancy scores and the highest underuse. The GPT-4.1 regrading results are available as aggregates, so we compare method order within graders. On GPT-4.1 responses, both graders give \Q{} the lowest verbosity score and rate Des2Gen and RP-Reasoner better on feasibility.
+Tables~\ref{tab:errors} and~\ref{tab:groupsevs} break down severity by writer and profile. Across all four panels in Table~\ref{tab:regrade}, \Q{} has the lowest filter-bubble and redundancy scores and the highest underuse. The GPT-4.1 regrading results are available as aggregates, so we compare method order within graders. On GPT-4.1 responses, both graders give \Q{} the lowest verbosity score and rate Des2Gen and RP-Reasoner better on feasibility.
 
 \smallskip
 \noindent\textbf{Generation cost on development tasks.}

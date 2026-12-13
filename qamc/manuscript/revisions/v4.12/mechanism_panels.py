@@ -79,6 +79,19 @@ def tie_table(folder):
     rows=result['rows']
     assert len(rows)==len(tasks)==16
     assert json.loads((folder/'tie_pilot.json').read_bytes())['rows']==rows[:4]
+    # Check both projection events with their original pre-selection hashes.
+    # The stored proposal contains only the two source IDs used for grounding.
+    changed=[]
+    for ((task,sources),gold),r in zip(tasks,rows):
+        if r['trigger']:
+            proposal=[m for m,role in zip(sources,gold['roles'])
+                      if role in ('secondary','required')]
+            ids=[m['memory_id'] for m in proposal]
+            assert len(proposal)==2 and r['pre']==digest((proposal,{'grounding':ids}))
+            assert r['arms']['compiled']['roles']==['required']
+            changed.append((r['item'],r['side'],r['arms']['compiled']['correct']))
+    assert changed==[(0,0,False),(3,0,True)]
+    assert sum('secondary' in r['arms']['compiled']['roles'] for r in rows if not r['trigger'])==12
     controls=('empty','full','prior','stripped','compiled','deployed')
     names=['Empty','Full','Prior Drive','Kept records alone','Compiled','Deployed']
     lines=[r"""\begin{table*}[!tp]
