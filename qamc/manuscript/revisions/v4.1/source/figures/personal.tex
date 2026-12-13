@@ -2,10 +2,11 @@
 \centering\small
 \definecolor{common}{RGB}{28,95,139}
 \definecolor{separate}{RGB}{167,71,26}
+\definecolor{swap}{RGB}{76,83,97}
 \definecolor{back}{RGB}{230,236,241}
-\newcommand{\freq}[2]{\makebox[25pt][l]{\rlap{\textcolor{back}{\rule{25pt}{5.5pt}}}\textcolor{#1}{\rule{\dimexpr 25pt*#2/24\relax}{5.5pt}}}\,\makebox[10pt][r]{#2}}
+\newcommand{\freq}[2]{\makebox[15pt][l]{\rlap{\textcolor{back}{\rule{15pt}{5.5pt}}}\textcolor{#1}{\rule{\dimexpr 15pt*#2/24\relax}{5.5pt}}}\,\makebox[10pt][r]{#2}}
 \setlength{\tabcolsep}{1pt}
-\begin{minipage}[t]{.48\textwidth}
+\begin{minipage}[t]{.46\textwidth}
 \textbf{(a) Who can use a draft?}\par\smallskip
 \renewcommand{\arraystretch}{1.07}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllr@{\hspace{6pt}}r@{}}
@@ -22,23 +23,23 @@ Wedding & $d_0$ & A range of gifts & 0.5 & 0.5\\
 \bottomrule
 \end{tabular*}
 \end{minipage}\hfill
-\begin{minipage}[t]{.49\textwidth}
+\begin{minipage}[t]{.52\textwidth}
 \textbf{(b) How often does each test pass?}\par\smallskip
 \renewcommand{\arraystretch}{1.19}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
 \toprule
- & \multicolumn{2}{c}{First study} & \multicolumn{2}{c}{Replication}\\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}
-Input & \textcolor{common}{Shared} & \textcolor{separate}{Separate} & \textcolor{common}{Shared} & \textcolor{separate}{Separate}\\
+ & \multicolumn{3}{c}{First study} & \multicolumn{3}{c}{Replication}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Input & \textcolor{common}{Gain} & \textcolor{swap}{Swap} & \textcolor{separate}{Split} & \textcolor{common}{Gain} & \textcolor{swap}{Swap} & \textcolor{separate}{Split}\\
 \midrule
-Repeat & \freq{common}{1} & \multicolumn{1}{c}{\textemdash} & \freq{common}{2} & \multicolumn{1}{c}{\textemdash}\\
-Full & \freq{common}{10} & \freq{separate}{7} & \freq{common}{10} & \freq{separate}{3}\\
-Prior Drive & \freq{common}{11} & \freq{separate}{7} & \freq{common}{9} & \freq{separate}{1}\\
-Records & \freq{common}{11} & \freq{separate}{8} & \freq{common}{8} & \freq{separate}{1}\\
-\textbf{Compiled} & \freq{common}{11} & \freq{separate}{5} & \freq{common}{6} & \freq{separate}{3}\\
+Repeat & \freq{common}{1} & \multicolumn{1}{c}{\textemdash} & \multicolumn{1}{c}{\textemdash} & \freq{common}{2} & \multicolumn{1}{c}{\textemdash} & \multicolumn{1}{c}{\textemdash}\\
+Full & \freq{common}{10} & \freq{swap}{16} & \freq{separate}{7} & \freq{common}{10} & \freq{swap}{11} & \freq{separate}{3}\\
+Prior Drive & \freq{common}{11} & \freq{swap}{19} & \freq{separate}{7} & \freq{common}{9} & \freq{swap}{10} & \freq{separate}{1}\\
+Records & \freq{common}{11} & \freq{swap}{16} & \freq{separate}{8} & \freq{common}{8} & \freq{swap}{10} & \freq{separate}{1}\\
+\textbf{Compiled} & \freq{common}{11} & \freq{swap}{16} & \freq{separate}{5} & \freq{common}{6} & \freq{swap}{14} & \freq{separate}{3}\\
 \bottomrule
 \end{tabular*}
 \end{minipage}
-\caption{One answer or two? (a) Both graders give these scores to the complete drafts. $d_0$ uses no history and $d_i$ uses Compiled for person $i$. (b) Questions out of 24 in each study. \textcolor{common}{Shared} requires a draft that improves one person's score over $d_0$ without lowering the other's. \textcolor{separate}{Separate} requires the intended pair to beat every shared option. Both graders must agree. The tests can overlap. Repeat has no intended recipients.}
+\caption{One answer or two? (a) Both graders give these scores to the complete drafts. $d_0$ uses no history and $d_i$ uses Compiled for person $i$. (b) Counts out of 24 questions per study. \textcolor{common}{Gain} credits a draft that helps one person without lowering the other's score relative to $d_0$. The intended pair must beat the exchanged drafts for \textcolor{swap}{Swap} and every shared choice for \textcolor{separate}{Split}. Both graders must agree. Repeat has no assigned recipients.}
 \label{fig:personal}
 \end{figure*}

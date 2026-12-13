@@ -221,7 +221,34 @@ def check_delivery():
  import assignment, cost_replay, two_people
  import recipient_margins
  studies=recipient_margins.audit()
+ import duels
+ direct=duels.verify()
+ for r,wins,limit,confirmed,transition in zip(direct,(13,10),(13,12),(5,3),
+                                             ((11,1,0,1,1),(6,5,0,4,1)),strict=True):
+  assert r['all']['own_both']==wins and r['own_upper']['all']==limit
+  assert r['beats_shared']['own_both']==confirmed
+  assert tuple(r['old_tied_cells'][k] for k in duels.ITEMS)==transition
+ votes=[v for r in duels.read(root/'duels.json') if r['votes']
+        for p in r['votes'] for g in p for v in g]
  from collections import Counter
+ comparisons=duels.read(root/'duels.json')
+ other=Counter()
+ for b,block in enumerate(duels.original()):
+  for r,pair in zip(block,comparisons[24*b:24*b+24],strict=True):
+   old, tied=duels.initial(r)
+   if not pair['votes']:
+    continue
+   for s,judges in enumerate(pair['votes']):
+    for j,sequence in enumerate(judges):
+     mapped=duels.stable(sequence,s)
+     if mapped=='order':
+      assert sequence==['A','A']
+     if old=='tie_gap' and (s,j) not in tied:
+      l,h=r['slots']['compiled']
+      assert r['scores'][(l,h)[s]][j][s]>r['scores'][(h,l)[s]][j][s]
+      other[mapped]+=1
+ assert other==Counter(own=47,order=2,unknown=1)
+ assert len(votes)==360 and votes.count(None)==9 and votes.count('A')==193 and votes.count('B')==158
  opening=(root/'sections/01-opening.tex').read_text(encoding='utf8').split(r'\end{abstract}')[0]
  for block,swap,share in zip(studies,(16,14),(5,3),strict=True):
   n=Counter(block['compiled'])
@@ -263,6 +290,9 @@ def check_delivery():
   assert format(costs[k]['total'],',') in sup
  assert all(s in text for s in ('six wins, two losses and 16 ties', '[-1,9]', 'p=.289', '240 with selection'))
  assert all(s in sup for s in ('254 of 401', '134,363', '150,869', '398,570'))
+ assert 'Of 50 judgments' in text and '47 still favor' in text
+ assert 'intended draft in 17 cases' in text and 'other draft in six' in text
+ assert '351 of 360' in sup and '13 and 10 questions' in sup
  assert '23 of 48' in text and '15.1' in sup and '96 successful' in sup
  assert f"{costs['Mixed']['calls']} calls versus {costs['Empty-matched']['calls']}" in sup
 
@@ -360,5 +390,5 @@ def verify():
    _,name,*fields=[x.strip() for x in line.strip('|').split('|')]
    glms[name]=[str(D(v).quantize(D('0.1'),rounding=ROUND_HALF_UP)) for v in fields[:2]]+fields[2:]
  assert [glms[n] for n in ('RP-Reasoner','Des2Gen','MemAdapter','MemGate','QAMC')]==t[9][-5:]
- print(f'{len(data)} entries plus 30 expansion entries and six matched contrasts in 9 paper tables and 5 separate tabulations, plus 48 paired, price and benefit values, 35 example scores and margins, and 48 rule comparisons verified. Both 24-question blocks, recipient comparisons, repeated entries, leaders, coverage, withdrawal, fixed pairs, input identities, disagreement, price and access checks passed.')
+ print(f'{len(data)} entries plus 30 expansion entries and six matched contrasts in 9 paper tables and 5 separate tabulations, plus 48 paired, price and benefit values, 35 example scores and margins, and 48 rule comparisons verified. Both 24-question blocks, 360 ordered judgments, recipient comparisons, repeated entries, leaders, coverage, withdrawal, fixed pairs, input identities, disagreement, price and access checks passed.')
 if __name__=='__main__':verify()
