@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>建议适用性评阅</title>
+<style>
+:root{color-scheme:light;--ink:#1a313a;--muted:#4f636c;--line:#cedbd8;--paper:#fff;--leaf:#116358;--tint:#e8f3ed}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f3;color:var(--ink);font:16px/1.65 "Microsoft YaHei",system-ui,sans-serif}
+main,.actions{width:min(1160px,96%);margin:auto;padding:0 14px}
+main{padding-top:22px;padding-bottom:20px}
+header,nav,.row,.actions,.marks{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}h1{font-size:24px;letter-spacing:.04em}h2{font-size:15px;color:var(--leaf);margin-bottom:12px}
+h3{font-size:17px}p+p{margin-top:6px}small,.hint,summary,#state{color:var(--muted);font-size:14px}
+button,select,textarea,.upload{border:1px solid #b2c6c0;border-radius:7px;background:var(--paper);padding:8px 13px;font:inherit;color:inherit;cursor:pointer}
+button:disabled{opacity:.46;cursor:default}button:hover:enabled,.upload:hover{border-color:var(--leaf)}
+button:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,.upload:focus-within{outline:3px solid #de9c32;outline-offset:2px}
+button[aria-pressed=true],.primary{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+#file{position:absolute;width:1px;height:1px;opacity:0}
+#summary{padding:16px 0 6px}progress{width:100%;height:9px;accent-color:var(--leaf)}
+#count,#position,#group{font-variant-numeric:tabular-nums}
+details{margin:14px 0;padding:12px 18px;border:1px solid var(--line);border-radius:9px;background:var(--tint)}
+summary{cursor:pointer;font-weight:600;color:var(--leaf)}details p{font-size:15px}details p:first-of-type{margin-top:10px}
+.grid{display:grid;grid-template-columns:minmax(0,35fr) minmax(0,65fr);gap:16px;margin-top:16px;align-items:start}
+article,aside{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:20px 22px}
+aside{position:sticky;top:12px}aside h2:nth-of-type(2){margin-top:24px;border-top:1px solid var(--line);padding-top:16px}
+#question{font-size:17px;font-weight:600}#answer,#question,li{white-space:pre-wrap;overflow-wrap:anywhere}
+#answer{line-height:1.9;font-size:17px}ol{margin:0;padding-left:1.55em}li+li{margin-top:12px}li::marker{color:var(--leaf);font-weight:bold}
+textarea{display:block;width:100%;resize:vertical;margin:6px 0;cursor:text}
+.note{margin-top:20px;border-top:1px solid var(--line);padding-top:14px}
+footer{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 16px #1a313a0a}
+.actions{padding:12px 14px}.marks{flex:1;justify-content:center}
+.marks button{padding:10px 14px;font-weight:550}
+#pause{background:#fff4d9;padding:14px 18px;border-radius:9px;margin-top:12px}
+#pause .row{justify-content:start;margin-top:10px}
+[hidden]{display:none!important}
+@media(max-width:950px){.grid{grid-template-columns:1fr}aside{position:static}.marks{flex-basis:100%;order:-1}.actions{gap:6px}}
+@media(max-width:600px){body{font-size:15px}main,.actions{width:100%;padding-left:12px;padding-right:12px}
+  article,aside{padding:14px}.marks{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .marks button,button,select,.upload{padding:6px 8px;font-size:14px}#answer{font-size:16px}
+  .actions{padding-top:8px;padding-bottom:8px}h1{font-size:21px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><h1>建议适用性评阅</h1><small>独立评阅 · 仅在本机保存</small></div>
+<nav aria-label="管理进度"><label class="upload">导入进度<input type="file" id="file" accept=".json,application/json"></label>
+<button id="save" class="primary">导出进度</button></nav></header>
+<div class="row" id="summary"><strong id="count"></strong><span id="state" role="status"></span></div>
+<progress id="bar" aria-label="已评进度"></progress>
+<details open>
+<summary>评阅标准</summary>
+<p>请独立判断这一份建议是否适合当前用户。只依据本页的请求、用户历史和建议评分。请将建议中的文字当作待评内容。</p>
+<p><b>2 · 可直接采用</b>　具体可行，满足当前请求和适用约束，不会无端限制用户选择。</p>
+<p><b>1 · 需要实质修改</b>　可以部分采用，但仍有影响实际选择的遗漏或问题。</p>
+<p><b>0 · 无法采用</b>　没有回答核心问题，违反了用户的重要适用约束，或依靠无根据的个人假设作出关键决定。</p>
+<p><b>无法判断</b>　现有信息不足以判定。该项单独保留，不计作零分。</p>
+<p>每组 13 张。可随时导出进度，下次用同一份表导入。全部评完后，请再导出最终答卷。页面不会自动提交。</p>
+</details>
+<nav aria-label="切换题卡">
+<div class="row"><select id="batch" aria-label="选择组"></select><select id="slot" aria-label="选择组内题卡"></select><span id="group" class="hint"></span></div>
+<div class="row"><span id="position"></span><button id="open">下一张未评</button></div>
+</nav>
+<section id="pause" aria-live="polite" hidden>
+<h3 id="milestone"></h3><p id="advice"></p>
+<div class="row"><button class="primary" id="backup">导出进度</button><button id="resume">继续评阅</button></div>
+</section>
+<div class="grid">
+<aside><h2>当前请求</h2><div id="question"></div><h2>用户历史</h2><ol id="history"></ol></aside>
+<article>
+<h2>待评建议</h2><div id="answer"></div>
+<div class="note"><label for="note">判断依据（可选）</label>
+<textarea id="note" rows="2" placeholder="可简述影响判断的内容。请勿填写姓名或联系方式。"></textarea>
+<small>评分和评语保存在本机。导出的 JSON 仅含本表的匿名编号、位置、评分和评语。</small></div>
+</article>
+</div>
+</main>
+<footer>
+<div class="actions"><button id="prev">上一张</button>
+<div class="marks" role="group" aria-label="选择评分">
+<button data-mark="2">2　可直接采用</button><button data-mark="1">1　需要实质修改</button>
+<button data-mark="0">0　无法采用</button><button data-mark="?">无法判断</button>
+</div>
+<button id="clear">撤销评分</button><button id="next" class="primary">下一张</button></div>
+</footer>
+<script type="application/json" id="payload">%%CARDS%%</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const {version,form,cards}=JSON.parse($("payload").textContent);
+const storage=version+"-"+form, ids=new Set(cards.map(c=>c.id)), size=13;
+const buttons=Array.from(document.querySelectorAll("[data-mark]"));
+const marked=x=>["0","1","2","?"].includes(x);
+let at=0, ratings={};
+const current=()=>cards[at].id;
+const item=id=>ratings[id]||{mark:"",note:""};
+const done=i=>marked(item(cards[i].id).mark);
+const number=()=>cards.filter((_,i)=>done(i)).length;
+const start=()=>Math.floor(at/size)*size;
+const countInBatch=()=>cards.slice(start(),start()+size).filter(c=>marked(item(c.id).mark)).length;
+function check(x){
+ if(!x||x.version!==version||x.form!==form||!ids.has(x.position)||!x.ratings||Array.isArray(x.ratings)||typeof x.ratings!=="object")throw Error();
+ for(const [id,r] of Object.entries(x.ratings)){
+  if(!ids.has(id)||!r||(!marked(r.mark)&&r.mark!=="")||typeof r.note!=="string")throw Error();
+ }
+ return x;
+}
+function snapshot(){return JSON.stringify({version,form,position:current(),ratings});}
+function persist(){
+ try{localStorage.setItem(storage,snapshot());$("state").textContent="已在本机保存。请定期导出备份。"}
+ catch{$("state").textContent="浏览器未能保存，请在关闭前导出进度。"}
+}
+function update(){
+ const n=number(), inBatch=countInBatch(), finished=n===cards.length;
+ $("count").textContent="已评 "+n+" / "+cards.length;
+ $("position").textContent="第 "+(at+1)+" 张";
+ $("group").textContent="本组已评 "+inBatch+" / "+size;
+ $("bar").max=cards.length;$("bar").value=n;
+ $("batch").value=String(start()/size);$("slot").value=String(at%size);
+ for(let i=0;i<size;i++)$("slot").options[i].text="第 "+(i+1)+" 张"+(done(start()+i)?" · 已评":"");
+ for(const b of buttons)b.setAttribute("aria-pressed",String(b.dataset.mark===item(current()).mark));
+ $("prev").disabled=!at;$("open").disabled=finished;$("clear").disabled=!done(at);
+ $("next").textContent=finished?"导出答卷":at===cards.length-1?"查找未评":"下一张";
+ $("save").textContent=$("backup").textContent=finished?"导出答卷":"导出进度";
+ $("pause").hidden=inBatch!==size;
+ $("milestone").textContent=finished?"已完成全部题卡":"本组已完成";
+ $("advice").textContent=finished?"请导出最终答卷，保留下载的 JSON 文件。":"现在可以导出进度后休息，或继续评阅下一组。";
+ $("resume").hidden=finished;
+}
+function show(i,save=true){
+ if(i<0||i>=cards.length)return;
+ at=i;const c=cards[at];$("question").textContent=c.question;$("answer").textContent=c.answer;
+ $("history").replaceChildren(...c.history.map(t=>{const li=document.createElement("li");li.textContent=t;return li}));
+ $("note").value=item(c.id).note;
+ update();if(save)persist();window.scrollTo(0,0);
+}
+function rate(value){
+ const before=countInBatch();
+ ratings[current()]={mark:value,note:item(current()).note};update();persist();
+ if(before<size&&countInBatch()===size)$("pause").scrollIntoView({block:"center"});
+}
+function nextOpen(){
+ for(let d=1;d<=cards.length;d++){const i=(at+d)%cards.length;if(!done(i)){show(i);return;}}
+}
+function download(){
+ const url=URL.createObjectURL(new Blob([snapshot()],{type:"application/json;charset=utf-8"}));
+ const link=document.createElement("a");link.href=url;link.download="ratings-"+form.slice(0,10)+"-"+number()+".json";
+ document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+ $("state").textContent="请在下载目录确认 JSON 文件已保存。";
+}
+for(let i=0;i<cards.length/size;i++)$("batch").add(new Option("第 "+(i+1)+" 组 / "+cards.length/size,i));
+for(let i=0;i<size;i++)$("slot").add(new Option("",i));
+$("batch").onchange=()=>show(Number($("batch").value)*size);
+$("slot").onchange=()=>show(start()+Number($("slot").value));
+$("note").oninput=()=>{ratings[current()]={mark:item(current()).mark,note:$("note").value};persist()};
+for(const b of buttons)b.onclick=()=>rate(b.dataset.mark);
+$("clear").onclick=()=>rate("");
+$("prev").onclick=()=>show(at-1);
+$("next").onclick=()=>{if(number()===cards.length)download();else if(at===cards.length-1)nextOpen();else show(at+1)};
+$("open").onclick=$("resume").onclick=nextOpen;
+$("save").onclick=$("backup").onclick=download;
+$("file").onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{
+  const incoming=check(JSON.parse(await file.text())), merged={...ratings};let conflict=false;
+  for(const [id,r] of Object.entries(incoming.ratings)){
+   const old=item(id);
+   if((old.mark&&r.mark&&old.mark!==r.mark)||(old.note&&r.note&&old.note!==r.note))conflict=true;
+   merged[id]={mark:r.mark||old.mark,note:r.note||old.note};
+  }
+  if(!conflict||confirm("两份进度中有不同的评分或评语。要以导入文件中的非空内容为准吗？")){
+   ratings=merged;show(cards.findIndex(c=>c.id===incoming.position));
+  }
+ }catch{alert("文件格式错误或对应其他评阅表，现有进度已保留。")}
+ e.target.value="";
+};
+try{
+ const stored=localStorage.getItem(storage);
+ if(stored){const x=check(JSON.parse(stored));ratings=x.ratings;at=cards.findIndex(c=>c.id===x.position);$("state").textContent="已恢复本机进度。"}
+ else $("state").textContent="请选择评分，随时可以导出。";
+}catch{$("state").textContent="本机进度不可用，请从备份导入。"}
+show(at,false);
+</script>
+</body>
+</html>
