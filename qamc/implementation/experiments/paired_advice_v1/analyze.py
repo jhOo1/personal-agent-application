@@ -65,6 +65,18 @@ def suit(rows, judges):
     return totals
 
 
+def role_pairs(rows, judge):
+    result = []
+    for role in "ABC":
+        sample = [r for r in rows if role in r["roles"] and
+                  all(complete(r,k,judge) for k in ("writer","withheld"))]
+        good = "0" if role == "A" else "1"
+        vectors = [[int(all(b == good for b,t in zip(r["arms"][k][judge],r["roles"]) if t == role))
+                    for r in sample] for k in ("writer","withheld")]
+        result.append([role, len(sample), *pairs(*vectors)])
+    return result
+
+
 def tables(rows):
     print("## Coverage")
     print("Unique questions", len(rows), "terminal changes", sum(bool(r["qamc"].get("changed")) for r in rows))
@@ -85,6 +97,9 @@ def tables(rows):
             vals = pairs(*[[exact(r, k, judge) for r in rows] for k in (a, b)])
             n = sum(complete(r,a,judge) and complete(r,b,judge) for r in rows)
             print("|", " | ".join(map(str, [f"{a} vs {b}", n, *vals])), "|")
+        print("\nExploratory complete-pair success on every record of a given role")
+        for stat in role_pairs(rows, judge):
+            print(" ".join(map(str, stat)))
         print("\nPaired results by composition (n, changes to input, passes, control passes)")
         for stratum in ("AB", "AC", "ABC"):
             group = [r for r in rows if set(r["roles"]) == set(stratum)]
@@ -95,6 +110,20 @@ def tables(rows):
     print("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
     for js in ([GRADERS[0]], [GRADERS[1]], GRADERS):
         print("|", " | ".join(map(str, [" & ".join(js), *suit(rows, js)])), "|")
+    print("\nPaired suitability on original profiles with all four judgments")
+    for m in GRADERS:
+        complete_rows = [r for r in rows if joint_suit(r,[m])]
+        print(m, pairs(*[[int(cell(r,k,m,"orig")) for r in complete_rows]
+                          for k in ("writer","withheld")]))
+    print("\n## Same text, two profiles")
+    for a, b in (("writer","withheld"),("withheld","writer")):
+        wins=[r for r in rows if all(cell(r,a,m,"orig")=="1" and cell(r,b,m,"orig")=="0" for m in GRADERS)]
+        shared=[r for r in wins if all(cell(r,a,m,"alt")=="1" for m in GRADERS)]
+        strict=[r for r in shared if all(cell(r,b,m,"alt")=="1" for m in GRADERS)]
+        print(a, "only",len(wins),"shared",len(shared),"both drafts pass alternative",len(strict))
+        common = [r for r in shared if all(complete(r,a,m) for m in GRADERS)]
+        print("Shared with both use grades",len(common),"both fail exact use",
+              sum(all(not exact(r,a,m) for m in GRADERS) for r in common))
     print("\n## Agreement")
     for k in ("writer","withheld"):
         common = [r for r in rows if all(complete(r,k,j) for j in GRADERS)]
