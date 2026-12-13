@@ -68,7 +68,7 @@ class Interrupted(Exception):
 
 
 class Journal:
-    def __init__(self,root,online,per_key=8):
+    def __init__(self,root,online,per_key=15):
         self.root=root
         self.cache=root/'calls'
         if online:
@@ -77,7 +77,7 @@ class Journal:
         self.api=MeasuredClient(root,per_key=per_key) if online else None
         self.seen_errors=0
         self.clock=threading.Lock()
-        self.next=0
+        self.last_stage=None
         self.resume=False
         self.long=False
         self.extend_gate=False
@@ -95,6 +95,8 @@ class Journal:
             args['max_tokens']=24576 if stage in ('Stage1','MemInduction') else 16384
         if self.extend_gate and stage=='MemGateWriter':args['max_tokens']=24576
         if self.cap_final and stage in ('Stage3','MemGeneration'):args['max_tokens']=24576
+        if self.last_stage==stage:
+            args['max_tokens']=32768
         key=sha([slot,args])
         with self.locks[int(key[:7],16)%len(self.locks)]:
             for retry in range(4 if self.resume else 2):
@@ -104,9 +106,6 @@ class Journal:
                     with self.clock:
                         if self.seen_errors>=4:
                             raise Interrupted('cooldown')
-                        due=max(time.monotonic(),self.next)
-                        self.next=due+1.04
-                    time.sleep(max(0,due-time.monotonic()))
                     if self.api.aborted or self.seen_errors>=4:
                         raise Interrupted('cooldown')
                     try:
@@ -163,6 +162,11 @@ def one(job,card,api,adapter,renderer,kept):
         last=json.loads(dest.read_bytes())
         if last['rating'] is None and last['status'].startswith(('HTTP','Timeout','Remote','Connection')):
             dest=dest.with_suffix('.json').with_name(dest.name.split('.')[0]+'.resume.json')
+    if api.last_stage:
+        prior=json.loads(dest.read_bytes())
+        assert prior['rating'] is None and prior['status'].startswith('Truncated')
+        assert prior['stages'][-1]==api.last_stage
+        dest=dest.with_name(dest.name.split('.')[0]+'.extended.json')
     if dest.exists():
         old=json.loads(dest.read_bytes())
         assert old['input_sha256']==job['input_sha256']
@@ -249,7 +253,7 @@ def main(root,phase,workers):
         except FileNotFoundError:pass
         print('Offline check:',len(todo),len(kept),flush=True)
         return
-    api=Journal(body,True,per_key=min(8,(workers+2)//3))
+    api=Journal(body,True,per_key=min(15,(workers+2)//3))
     todo.sort(key=lambda j:(not j['unresolved'],j['slot'],j['row_index']))
     first=[j for j in todo if j['method']=='QAMC']+[j for j in todo if j['method']=='MEMADAPTER'][:12]
     assert len(first)==23
@@ -270,6 +274,15 @@ def main(root,phase,workers):
         todo=[j for j in todo if j['method']=='MEMGATE']+[j for j in todo if j['method']=='MEMADAPTER']
         pilot=[json.loads(x.read_bytes()) for x in body.glob('*-MEMADAPTER-*.long.json')]
         assert len(pilot)>=9 and sum(t['rating'] is not None for t in pilot)>=6
+    elif phase=='last_gate':
+        # Extend the ceiling only where a terminal delivery was cut short.
+        api.resume=api.long=api.extend_gate=True
+        api.last_stage='MemGateWriter'
+        def cut(job):
+            f=body/'{row_index:03d}-{method}-{slot}.resume.json'.format(**job)
+            return (job['method']=='MEMGATE' and f.exists()
+                    and json.loads(f.read_bytes())['status'].startswith('Truncated'))
+        todo=[j for j in todo if cut(j)]
     elif phase=='gate':
         assert kept
         todo=[j for j in todo if j['method']=='MEMGATE']
@@ -282,7 +295,7 @@ def main(root,phase,workers):
         todo=[j for j in todo if j['method']=='MEMGATE' and j['row_index']==61]
     if phase=='sweep':
         todo=[j for j in todo if j['method']=='MEMGATE']+[j for j in todo if j['method']=='MEMADAPTER'][:15]
-    assert 1<=workers<=24
+    assert 1<=workers<=45
     n=api.api.load_stage('fill_'+phase+'_'+str(workers),workers)
     counts=Counter()
     with ThreadPoolExecutor(max_workers=n) as pool:
@@ -305,6 +318,6 @@ def main(root,phase,workers):
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('root',type=Path)
-    p.add_argument('phase',choices=['check','pilot','full','gate','extend','remaining','test','resume','sweep'])
-    p.add_argument('--workers',type=int,default=24)
+    p.add_argument('phase',choices=['check','pilot','full','gate','extend','remaining','test','resume','sweep','last_gate'])
+    p.add_argument('--workers',type=int,default=45)
     main(**vars(p.parse_args()))

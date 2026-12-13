@@ -104,7 +104,7 @@ class USTCClient:
     """Thread-safe client. Both concurrency and rpm are per distinct key."""
 
     def __init__(self, *, api_key=None, second_api_key=None, third_api_key=None,
-                 rpm=20, concurrency=20, timeout=90, wait_on_limit=True):
+                 rpm=20, concurrency=15, timeout=90, wait_on_limit=True):
         keys = [_user_key("USTC_API_KEY") if api_key is None else api_key.strip()]
         for slot, value in enumerate((second_api_key, third_api_key), start=2):
             if value is not None:
@@ -113,6 +113,8 @@ class USTCClient:
                 keys.append(_user_key(f"USTC_API_KEY_{slot}"))
         if not keys[0]:
             raise USTCError("Set USTC_API_KEY first")
+        if not (type(rpm) is int and 1<=rpm<=20 and type(concurrency) is int and 1<=concurrency<=15):
+            raise ValueError('Per key: 1..20 RPM and 1..15 concurrent requests')
         if min(rpm, concurrency, timeout) <= 0:
             raise ValueError("rpm, concurrency and timeout must be positive")
         self._context = ssl.create_default_context()
@@ -120,6 +122,7 @@ class USTCClient:
         self._turn = threading.Condition()
         self._local = threading.local()
         self._next = 0
+        self._next_launch = 0.0
         self._concurrency = concurrency
         self.wait_on_limit = wait_on_limit
         self.timeout = timeout
@@ -152,10 +155,16 @@ class USTCClient:
                         continue
                     if state.active >= self._concurrency:
                         continue
-                    ready = state.ready_at()
+                    # Space starts independently as well as across the pool. After
+                    # capacity stalls we never accumulate and release a burst.
+                    gap = 61 / state.starts.maxlen
+                    ready = max(state.ready_at(), self._next_launch)
+                    if state.starts:
+                        ready = max(ready, state.starts[-1] + gap)
                     if now < ready:
                         wake = min(wake, ready) if wake is not None else ready
                         continue
+                    self._next_launch = now + gap / len(self._keys)
                     state.starts.append(now)
                     state.active += 1
                     state.sent += 1

@@ -144,28 +144,28 @@ class USTCTests(unittest.TestCase):
             with self.assertRaises(USTCError):
                 final_text(data)
 
-    @patch("qamc.ustc.time.monotonic", side_effect=[0, 1, 5, 61])
+    @patch("qamc.ustc.time.monotonic", side_effect=[0, 1, 30.5, 60, 61])
     def test_rolling_limit(self, clock):
         client = USTCClient(api_key="test-only", rpm=2)
         with patch.object(client._turn, "wait") as sleep:
             for _ in range(3):
                 client._wait_turn()
-        sleep.assert_called_once_with(56)
+        self.assertEqual([c.args[0] for c in sleep.call_args_list],[29.5,1])
 
     def test_key_selection(self):
-        for second, third, expected in [("", "", 20), ("first", "first", 20),
-                                         ("", "third", 40), ("second", "second", 40),
-                                         ("second", "third", 60)]:
+        for second, third, expected in [("", "", 15), ("first", "first", 15),
+                                         ("", "third", 30), ("second", "second", 30),
+                                         ("second", "third", 45)]:
             with patch("qamc.ustc._user_key", side_effect=["first", second, third]):
                 self.assertEqual(USTCClient().max_workers, expected)
         with patch("qamc.ustc._user_key", side_effect=AssertionError):
-            self.assertEqual(USTCClient(api_key="explicit").max_workers, 20)
-            self.assertEqual(USTCClient(api_key="a", second_api_key="b").max_workers, 40)
+            self.assertEqual(USTCClient(api_key="explicit").max_workers, 15)
+            self.assertEqual(USTCClient(api_key="a", second_api_key="b").max_workers, 30)
 
     @patch("qamc.ustc._user_key", side_effect=["first", "second", ""])
     def test_parallel_order_and_capacity(self, keys):
         client = USTCClient(concurrency=1)
-        barrier = threading.Barrier(2, timeout=3)
+        barrier = threading.Barrier(2, timeout=6)
         active = set()
         lock = threading.Lock()
 
@@ -196,6 +196,27 @@ class USTCTests(unittest.TestCase):
         wait.assert_called_once_with(60)
         self.assertEqual(client.request_counts, (0, 2))
 
+    def test_pooled_pacing(self):
+        for bad in (dict(concurrency=16),dict(rpm=21)):
+            with self.assertRaises(ValueError):
+                USTCClient(api_key="test",**bad)
+        c=USTCClient(api_key="one",second_api_key="two",third_api_key="three")
+        t=[0.]
+        def advance(seconds):
+            t[0]+=seconds+1e-7
+        with patch("qamc.ustc.time.monotonic",side_effect=lambda:t[0]), patch.object(c._turn,"wait",side_effect=advance):
+            events=[]
+            for _ in range(90):
+                state=c._wait_turn()
+                events.append((t[0],c.last_key_index))
+                state.active-=1
+        self.assertEqual(c.request_counts,(30,30,30))
+        for i,(at,slot) in enumerate(events):
+            if i:self.assertGreaterEqual(at-events[i-1][0],61/60-1e-6)
+            recent=[a for a,j in events[:i+1] if j==slot and a>at-61]
+            self.assertLessEqual(len(recent),20)
+            if len(recent)>1:self.assertGreaterEqual(at-recent[-2],61/20-1e-6)
+
     def test_three_key_burst(self):
         client = USTCClient(api_key="a", second_api_key="b", third_api_key="c")
 
@@ -203,10 +224,10 @@ class USTCTests(unittest.TestCase):
             content = json.loads(body)["messages"][0]["content"]
             return reply(content.split()[3]), None
 
-        with patch.object(client, "_send", side_effect=echo):
-            row = burst(client, "stub", 60)
-        self.assertEqual(row["requests_per_key"], [20, 20, 20])
-        self.assertEqual(row["correct_per_key"], [20, 20, 20])
+        with patch.object(client, "_send", side_effect=echo), patch("qamc.ustc.time.monotonic",side_effect=iter(range(0,40000,4))):
+            row = burst(client, "stub", 45)
+        self.assertEqual(row["requests_per_key"], [15, 15, 15])
+        self.assertEqual(row["correct_per_key"], [15, 15, 15])
 
     def test_two_available_keys_keep_working(self):
         client = USTCClient(api_key="a", second_api_key="b", third_api_key="c")

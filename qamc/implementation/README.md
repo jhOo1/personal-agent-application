@@ -44,16 +44,9 @@ print(client.request_counts)  # 按 Key 顺序统计本实例的请求次数，�
 
 ### 并发与复测
 
-每个 Key 默认限制为 20 并发和每分钟 20 次请求，为每分钟的请求窗口预留 1 秒余量。两个 Key 最多同时调度 40 条请求，三个 Key 最多 60 条。若还在其他地方使用同一个 Key，可调低 `USTCClient(rpm=15, concurrency=5)` 的参数，参数分别作用于每个 Key。
+三个 Key 独立计额。每个 Key 最多同时执行 15 个请求，每分钟最多发出 20 个。三个 Key 的同时在途上限为 45。客户端按每把 Key 的 61 秒滑动窗口限速，并把三个 Key 的发出时刻错开。单把 Key 两次发起至少间隔 3.05 秒。短任务通常先达到请求速率限制。所有工作线程必须共用同一个客户端。
 
-以下第一条命令只跑离线测试。第二条会实际消耗额度，建议在 Key 空闲超过一分钟后运行。
-
-```powershell
-python -B -m unittest discover -s tests -v
-python -B scripts/ustc.py bench --models deepseek-flash qwen3.8-flash-next glm-5.3-flash --levels 1 5 20
-```
-
-每个模型每档发送一批随机校验码，逐条核对回答，批次间隔 62 秒。完整复测共 78 次请求，任一批次出现错误后停止后续批次。每行 JSON 记录该批请求数、客户端重叠调用峰值、结果计数、整批耗时、正确回答的延迟中位数和 P95，以及接口报告的 token 总量。客户端重叠调用数无法反映服务端内部排队情况。
+可用 python -B -m unittest discover -s tests -v 离线验证。真实任务的结算和重试说明见 [补跑记录](experiments/bench_completion/README.md)。下方早期短请求数据保留原设置，仅供历史对照。
 
 ### 2026-12-12 短请求实测
 
@@ -72,11 +65,11 @@ python -B scripts/ustc.py bench --models deepseek-flash qwen3.8-flash-next glm-5
 | 2 | 40/40 | 2.672 | 0.875 | 2.625 |
 | 3 | 60/60 | 3.265 | 1.500 | 2.594 |
 
-三个 Key 配置好后，可运行 `python -B scripts/ustc.py bench --models qwen3.8-flash-next --levels 60` 复测。`requests_per_key` 和 `correct_per_key` 分别列出各 Key 的请求数和正确数。每档只跑了一批，结果仅适用于本次短请求，长上下文、持续吞吐量和任务质量需分别评估。
+新配置将三个 Key 合计同时在途限制在 45 以内。`requests_per_key` 和 `correct_per_key` 分别列出各 Key 的请求数和正确数。每档只跑了一批，结果仅适用于本次短请求，长上下文、持续吞吐量和任务质量需分别评估。
 
 ### 2026-12-12 三 Key 短请求复测
 
-每个模型独立发一批，三把 Key 各 20 个校验码请求，每批间隔至少 62 秒。客户端观察到的峰值均为 60。这是当前配置上限，不能据此推断服务端极限或长答案吞吐量。
+每个模型独立发一批，三把 Key 各 20 个校验码请求，每批间隔至少 62 秒。客户端观察到的峰值均为 60。这是当时的配置上限，不能据此推断服务端极限或长答案吞吐量。
 
 | 模型 | 正确数 | 整批耗时（秒） | 中位数（秒） | P95（秒） |
 | --- | ---: | ---: | ---: | ---: |

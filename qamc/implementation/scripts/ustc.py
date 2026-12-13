@@ -89,7 +89,7 @@ def main():
     batch.add_argument("--max-tokens", type=int, default=1024)
     bench = commands.add_parser("bench")
     bench.add_argument("--models", nargs="+", default=MODELS)
-    bench.add_argument("--levels", type=int, nargs="+", default=[1, 5, 20])
+    bench.add_argument("--levels", type=int, nargs="+", default=[1, 5, 15])
     args = parser.parse_args()
     try:
         second = getpass.getpass("Temporary second key: ") if args.ask_second_key else None

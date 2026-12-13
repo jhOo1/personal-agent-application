@@ -36,9 +36,9 @@ class TestPace(unittest.TestCase):
         _,delay=self.client._send('/test',self.body,{},0)
         self.assertEqual(delay,17)
         self.assertTrue(all(s.paused_until>monotonic()+15 for s in self.client._keys))
-        self.assertEqual(self.client.max_level,12)
+        self.assertEqual(self.client.max_level,21)
         self.client._pause(18)
-        self.assertEqual(self.client.max_level,12)
+        self.assertEqual(self.client.max_level,21)
         self.assertTrue(all(s.paused_until>monotonic()+17 for s in self.client._keys))
         self.assertEqual(summary(self.data())['limited'],1)
 

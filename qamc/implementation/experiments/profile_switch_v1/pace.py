@@ -12,9 +12,9 @@ from qamc.ustc import USTCClient, USTCError, final_text
 
 class MeasuredClient(USTCClient):
     """One shared 61-second sliding window per key, including all retried requests."""
-    def __init__(self, directory, *, rpm=20, per_key=8, **options):
-        if not 1 <= rpm <= 20 or not 1 <= per_key <= 20:
-            raise ValueError('Maximum 20 RPM and 20 concurrent requests per key')
+    def __init__(self, directory, *, rpm=20, per_key=15, **options):
+        if not 1 <= rpm <= 20 or not 1 <= per_key <= 15:
+            raise ValueError('Maximum 20 RPM and 15 concurrent requests per key')
         super().__init__(rpm=rpm,concurrency=per_key,wait_on_limit=True,timeout=150,**options)
         self.file = Path(directory)/'timings.jsonl'
         self.lock = threading.Lock()

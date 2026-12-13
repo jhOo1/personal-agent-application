@@ -42,7 +42,7 @@ def run(jobs,directory,offline):
     from pace import MeasuredClient, report
     api=Followup(directory,True)
     if not offline:
-        api.client=MeasuredClient(directory, per_key=10)
+        api.client=MeasuredClient(directory)
         # Separate unrelated request locks during high-concurrency scoring.
         from threading import Lock
         api.locks=[Lock() for _ in range(4099)]
@@ -73,10 +73,10 @@ def run(jobs,directory,offline):
             split=max(0,len(requests)-60)
             if not offline and not (directory/'cross.json').exists():
                 api.client.new_window()
-            marks=batch('grade24',24,grade,requests[:split])
+            marks=batch('grade30',30,grade,requests[:split])
             if not offline and not (directory/'cross.json').exists():
                 api.client.new_window()
-            marks.update(batch('grade30',30,grade,requests[split:]))
+            marks.update(batch('grade45',45,grade,requests[split:]))
         result=[]
         for i in indices:
             r,wires,old=jobs[i]

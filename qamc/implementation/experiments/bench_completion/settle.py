@@ -27,7 +27,7 @@ ARMS, TRACKS = persist.ARMS, persist.TRACKS
 PARTIAL = 'utility_at_least_partial'
 SEED, REPS = 82461, 10000
 GROUPS_SHA = '0b08e2efb0e373634045b892fae466469a5b06498e3c5c0052dd20b4f95b4dc2'
-ATTEMPTS = ('regular', 'long', 'resume')
+ATTEMPTS = ('regular', 'long', 'resume', 'extended')
 FAILURES = {'invalid_Stage1', 'invalid_Stage2', 'invalid_judge', 'truncated', 'other_failure'}
 
 
