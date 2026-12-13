@@ -60,3 +60,20 @@ Run python -B extract300.py path/to/rp.zip to reproduce refresh300.json from the
 Each bound optimizes its own statistic. In particular the contribution of multi-error reversals can exceed the total if one-error reversals favor Des2Gen. For the 180 mixed profiles, separate bounds give 28–83 wins, 8–34 losses and 4–66 net wins. On 62 indexed mixed profiles the counts are 14 wins and 8 losses. Grouping indexed profiles by question gives 20 positive, 5 negative, 21 tied groups overall and 12, 5, 18 on mixed profiles. Exploratory two-sided sign tails dropping ties are 0.0041 and 0.1435.
 
 Across all 50 questions, even deleting the ten largest positive upper bounds removes at most 67 net wins. The conditional sign-flip tail for the 76 observed net wins is bounded above by 0.048375 using a convex majorant. Independent sign changes by question define that reference distribution. This analysis addresses repeated wording within this panel, not unseen questions or between-run changes.
+
+## Targeted receipt recovery and generation budget
+
+The registered 47-question results above stay fixed. The missing Drive + Support grade on release row 92 had two transport errors. One GLM-5.3-Flash request with the original prompt and stored answer scored 5 of 8 positions, whole 0. The supplementary total is 240/283 and 25/47. All 376 grades can now be recovered. No generation was repeated.
+
+On the separate 60-profile panel, plain Full on question 115 B and C lacked GLM suitability judgments. Both originals failed twice. C returned a valid judgment at 6,144 tokens. B produced no final text at the same cap and was retried alone at 16,384. Both supplemental grades are 1, bringing this arm to 58/60. Across the two panels this took four GLM submissions, one truncation, no rate limits or timeouts and maximum overlap two. Nonempty malformed auxiliary role guesses were left intact and not resampled.
+
+Run python -B budget47.py ROOT and python -B recover92.py ROOT, then python -B ../profile_switch_v1/recover115.py ROOT. These checks read the original private receipts and the new supplements without network access. Each recovery has a claim file and validates the original answer and the two failed grader attempts. Public summaries omit raw messages. The screen19.py checker in the anonymous package verifies the bound answers and pooled outcomes. The original and supplementary grades are separate.
+
+| Same planned writer on 47 questions | Logical calls | Total tokens | Writer tokens |
+|---|---:|---:|---:|
+| Full | 94 | 123012 | 93314 |
+| Prior Drive | 141 | 202912 | 81930 |
+| Prior Drive + Support | 141 | 211804 | 90822 |
+| Compiled | 211 | 356382 | 82915 |
+
+Each condition is charged the successful model requests it would use separately per question, counting an identical task plan once. Compiled includes selection before the deployed writer, followed by the same planned writer as the other arms. Counts exclude evaluation, the displaced native writer and retries. They do not measure wall time or actual shared billing.
