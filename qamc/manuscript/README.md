@@ -2,7 +2,9 @@
 
 [Current QAMC method paper (v4.12)](revisions/v4.12/QAMC_Revised.pdf) · [Editable LaTeX source](revisions/v4.12/QAMC_Revision_LaTeX.zip) · [Anonymous inference code](revisions/v4.12/QAMC_Policy.zip) · [Build and data checks](revisions/v4.12/README.md)
 
-[Previous method draft (v4.11)](revisions/v4.11/QAMC_Revised.pdf)
+The working manuscript stays in [revisions/v4.12](revisions/v4.12/). Edit the LaTeX files there and rebuild the PDF and source archive in place. Use local Git commits for revision history and identify each review by its manuscript commit.
+
+[Archived method draft (v4.11)](revisions/v4.11/QAMC_Revised.pdf)
 
 ## Original method paper (v4.1)
 
