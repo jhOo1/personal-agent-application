@@ -1,0 +1,473 @@
+{
+  "revision": "0f8bce80a03e6b86426485264b14ae7de49cc8f9",
+  "implicit_multi_sha256": "112bac9cda0e6393b92b3710d7461c1c4671b3ede25ed0d5fc2a8d8848c85762",
+  "implicit_multi_widths": [
+    4,
+    4,
+    4,
+    5,
+    6,
+    5,
+    2,
+    3,
+    7,
+    2,
+    7,
+    9,
+    6,
+    9,
+    4,
+    5,
+    5,
+    5,
+    3,
+    8,
+    7,
+    5,
+    4,
+    3,
+    4,
+    5,
+    6,
+    2,
+    3,
+    5,
+    8,
+    7,
+    4,
+    4,
+    5,
+    7,
+    8,
+    6,
+    8,
+    3,
+    4,
+    6,
+    5,
+    6,
+    5,
+    6,
+    5,
+    7,
+    6,
+    5,
+    7,
+    4,
+    6,
+    5,
+    2,
+    6,
+    4,
+    5,
+    5,
+    4,
+    4,
+    4,
+    4,
+    8,
+    6,
+    6,
+    5,
+    4,
+    7,
+    6,
+    6,
+    5,
+    4,
+    4,
+    6,
+    7,
+    5,
+    9,
+    6,
+    5,
+    8,
+    7,
+    3,
+    7,
+    6,
+    6,
+    7,
+    5,
+    4,
+    4,
+    6,
+    7,
+    4,
+    5,
+    4,
+    8,
+    5,
+    3,
+    6,
+    6,
+    6,
+    3,
+    3,
+    4,
+    3,
+    8,
+    7,
+    6,
+    5,
+    6,
+    5,
+    4,
+    2,
+    7,
+    5,
+    3,
+    8,
+    3,
+    7,
+    6,
+    4,
+    5,
+    4,
+    5,
+    5,
+    7,
+    8,
+    3,
+    7,
+    7,
+    7,
+    4,
+    8,
+    5,
+    4,
+    4,
+    3,
+    4,
+    7,
+    6,
+    4,
+    6,
+    5,
+    6,
+    4,
+    6,
+    8,
+    7,
+    7,
+    10
+  ],
+  "five_method_scores": "rpeval_release_five_v1/ANONYMOUS.json",
+  "status_source": "rpeval_release_five_v1/RESULT.json",
+  "indexed_qwen_scores": "rpeval_minimax_backbone_200_v1/ANONYMOUS.json",
+  "indexed_provenance": "rpeval_minimax_backbone_200_v1/settle.py, extract() reads the five-system scores by UID",
+  "coverage": {
+    "assigned": 600,
+    "positions": 1906,
+    "indexed": 200,
+    "missing": 5,
+    "confirmed": 2
+  },
+  "status": {
+    "DES2GEN": {
+      "GRADED": 597,
+      "KNOWN_LENGTH_FAILURE": 3
+    },
+    "MEMADAPTER": {
+      "GRADED": 598,
+      "INVALID_GENERATION_ValueError": 1,
+      "KNOWN_LENGTH_FAILURE": 1
+    },
+    "MEMGATE": {
+      "GRADED": 600
+    },
+    "QAMC": {
+      "GRADED": 600
+    },
+    "RP": {
+      "GRADED": 600
+    }
+  },
+  "totals": {
+    "QAMC": {
+      "Micro": {
+        "correct": 1608,
+        "graded_denominator": 1906,
+        "assigned_denominator": 1906,
+        "archived_bounds": [
+          1608,
+          1608
+        ]
+      },
+      "Macro": {
+        "correct": 403,
+        "graded_denominator": 600,
+        "assigned_denominator": 600,
+        "archived_bounds": [
+          403,
+          403
+        ]
+      }
+    },
+    "RP": {
+      "Micro": {
+        "correct": 1272,
+        "graded_denominator": 1906,
+        "assigned_denominator": 1906,
+        "archived_bounds": [
+          1272,
+          1272
+        ]
+      },
+      "Macro": {
+        "correct": 295,
+        "graded_denominator": 600,
+        "assigned_denominator": 600,
+        "archived_bounds": [
+          295,
+          295
+        ]
+      }
+    },
+    "DES2GEN": {
+      "Micro": {
+        "correct": 1358,
+        "graded_denominator": 1895,
+        "assigned_denominator": 1906,
+        "archived_bounds": [
+          1358,
+          1369
+        ]
+      },
+      "Macro": {
+        "correct": 333,
+        "graded_denominator": 597,
+        "assigned_denominator": 600,
+        "archived_bounds": [
+          333,
+          336
+        ]
+      }
+    },
+    "MEMADAPTER": {
+      "Micro": {
+        "correct": 1050,
+        "graded_denominator": 1894,
+        "assigned_denominator": 1906,
+        "archived_bounds": [
+          1050,
+          1062
+        ]
+      },
+      "Macro": {
+        "correct": 274,
+        "graded_denominator": 598,
+        "assigned_denominator": 600,
+        "archived_bounds": [
+          274,
+          276
+        ]
+      }
+    },
+    "MEMGATE": {
+      "Micro": {
+        "correct": 1326,
+        "graded_denominator": 1906,
+        "assigned_denominator": 1906,
+        "archived_bounds": [
+          1326,
+          1326
+        ]
+      },
+      "Macro": {
+        "correct": 297,
+        "graded_denominator": 600,
+        "assigned_denominator": 600,
+        "archived_bounds": [
+          297,
+          297
+        ]
+      }
+    }
+  },
+  "gaps": [
+    {
+      "arm": "DES2GEN",
+      "track": "explicit_preference/single",
+      "positions": 1,
+      "score_row_sha256": "d9705b428a03fda9d9e7ca2477f30d8456db44e1aa64c0a088df0400a4849113",
+      "row_index": null,
+      "basis": "unresolved",
+      "candidate_count": 100,
+      "candidates": "Indices 0 through 149 excluding the 50 indexed rows in this split"
+    },
+    {
+      "arm": "DES2GEN",
+      "track": "implicit_preference/multi",
+      "positions": 3,
+      "score_row_sha256": "69dfaa4cc61fb36035af9d2c52c1a8bffbf9b6971d563b719990b63bfba40953",
+      "row_index": null,
+      "basis": "unresolved",
+      "candidate_count": 8,
+      "candidate_indices": [
+        18,
+        39,
+        101,
+        102,
+        104,
+        115,
+        117,
+        136
+      ]
+    },
+    {
+      "arm": "DES2GEN",
+      "track": "implicit_preference/multi",
+      "positions": 7,
+      "score_row_sha256": "71be5655af0cc8f752713efb3a525365e7587b432ef7146932e53a580ee92656",
+      "row_index": 86,
+      "basis": "indexed Qwen scores",
+      "candidate_count": 1,
+      "public_payload_sha256": "28e940fd44059d7b7874417b82e42aebd9979bcc4159009acfc1637d1383acf3"
+    },
+    {
+      "arm": "MEMADAPTER",
+      "track": "implicit_preference/multi",
+      "positions": 2,
+      "score_row_sha256": "c77a003f44a02b8959acf69eaa7718591efbdda93233cba931bb6600edaf57d7",
+      "row_index": null,
+      "basis": "unresolved",
+      "candidate_count": 4,
+      "candidate_indices": [
+        6,
+        9,
+        27,
+        54
+      ]
+    },
+    {
+      "arm": "MEMADAPTER",
+      "track": "implicit_preference/multi",
+      "positions": 10,
+      "score_row_sha256": "75fe308450d83eee51808893d7579e4af736e3452fb9c7147e68d548e8802a42",
+      "row_index": 149,
+      "basis": "unique profile size in split",
+      "candidate_count": 1,
+      "public_payload_sha256": "41292cbf1260d92010504a7c4fe9a4409525e87f961b8dce510c691bb1f4eb71"
+    }
+  ],
+  "development": {
+    "paired_source": "b2_same_task_delivery_v1/PAIRED_ROWS.json",
+    "failure_source": "b2_rpe_released_memadapter_v1/OUTCOMES.json",
+    "group_source": "rpeval_six_system_wide_v1/ANONYMOUS.json",
+    "uid_sources": [
+      "rpe_figure17_coverage_v1/WAVE[1-3].json",
+      "rpe_external_coverage_v1/WAVE[1-3].json"
+    ],
+    "explicit_multi_sha256": "0c51f59275348687248c563f863787622711cd2f11a79d5d4c59401916a71796",
+    "family": 22,
+    "group": 16,
+    "figure17_group": "4daa1a13669b703783000ca563b5f007fa90c46ae11c72e80782499793ab0ea0",
+    "family_shape": [
+      [
+        2,
+        0,
+        "A"
+      ],
+      [
+        3,
+        1,
+        "C"
+      ],
+      [
+        3,
+        1,
+        "C"
+      ],
+      [
+        3,
+        1,
+        "C"
+      ],
+      [
+        4,
+        2,
+        "C"
+      ],
+      [
+        4,
+        2,
+        "C"
+      ]
+    ],
+    "family_shape_fields": [
+      "positions",
+      "applicable",
+      "highest role"
+    ],
+    "historical_links": [
+      {
+        "arm": "MEMADAPTER",
+        "historical_uid": "rpeval/formal_multi_v1/implicit/009",
+        "historical_failure": "INVALID_STAGE2_CONTRACT",
+        "observed_micro": {
+          "QAMC": 2,
+          "RP": 2,
+          "DES2GEN": 0,
+          "MEMADAPTER": null,
+          "MEMGATE": 2
+        },
+        "release_score_sha256": "c77a003f44a02b8959acf69eaa7718591efbdda93233cba931bb6600edaf57d7",
+        "release_identity_verified": false
+      },
+      {
+        "arm": "DES2GEN",
+        "historical_uid": "rpeval/formal_multi_v1/implicit/117",
+        "historical_failure": "MISSING_ACTOR",
+        "observed_micro": {
+          "QAMC": 2,
+          "RP": 3,
+          "DES2GEN": null,
+          "MEMADAPTER": 1,
+          "MEMGATE": 3
+        },
+        "release_score_sha256": "69dfaa4cc61fb36035af9d2c52c1a8bffbf9b6971d563b719990b63bfba40953",
+        "release_identity_verified": false
+      }
+    ],
+    "unmatched_five_method_micro_vectors": 4,
+    "interpretation": "The six historical assignments identify the original failed development cases. Each four-method score vector occurs only once in the release at its profile size. Four of 151 development vectors lack exact release matches. Score agreement alone cannot verify a release ID. Report new runs on 9 or 117 separately."
+  },
+  "interpretation": "Zero-based split coordinates. Score hashes identify anonymous outcomes. Public hashes cover PublicTask.payload() only. No original answer, answer hash or transport receipt for these five cells is in the score export.",
+  "failure_scope": "The release ledger aggregates failure codes by method. Length failures can arise during generation or grading. The MemAdapter generation error cannot be assigned to one of the two profile sizes from this ledger.",
+  "historical_missing_actors": [
+    {
+      "source": "rpe_external_coverage_v1/WAVE1.json",
+      "uid": "rpeval/formal_multi_v1/implicit/086",
+      "positions": 7
+    },
+    {
+      "source": "rpe_external_coverage_v1/WAVE2.json",
+      "uid": "rpeval/formal_multi_v1/implicit/117",
+      "positions": 3
+    },
+    {
+      "source": "rpe_external_coverage_v1/WAVE3.json",
+      "uid": "rpeval/formal_multi_v1/implicit/026",
+      "positions": 6
+    },
+    {
+      "source": "rpe_external_coverage_v1/WAVE3.json",
+      "uid": "rpeval/formal_multi_v1/implicit/108",
+      "positions": 5
+    }
+  ],
+  "historical_scope": "Earlier development only. A missing historical actor does not imply a missing grade in this release. In particular 117 remains a candidate.",
+  "generation_dependencies": [
+    "proposals/qamc_des2gen/core.py",
+    "paper_baseline_validation_156_v1/PROMPTS.json [base/d2g]",
+    "src/qamc/contextual_match/memadapter_bridge.py"
+  ],
+  "grading_dependencies": [
+    "b2_full_release_evaluation_v1/full_grading.py",
+    "arXiv 2601.16621v1, boxes/mgen_evaluator.tex",
+    "rpeval_figure14_judge_v1/format_control.py",
+    "rpeval_generative_quality_regrade_v1/trial.py"
+  ]
+}

@@ -36,7 +36,10 @@ class TestPace(unittest.TestCase):
         _,delay=self.client._send('/test',self.body,{},0)
         self.assertEqual(delay,17)
         self.assertTrue(all(s.paused_until>monotonic()+15 for s in self.client._keys))
-        self.assertEqual(self.client.max_level,30)
+        self.assertEqual(self.client.max_level,12)
+        self.client._pause(18)
+        self.assertEqual(self.client.max_level,12)
+        self.assertTrue(all(s.paused_until>monotonic()+17 for s in self.client._keys))
         self.assertEqual(summary(self.data())['limited'],1)
 
     @patch('qamc.ustc.HTTPSConnection')
@@ -50,6 +53,19 @@ class TestPace(unittest.TestCase):
         self.assertEqual(self.client.max_workers,12)
         self.assertTrue(all(s.starts.maxlen==9 for s in self.client._keys))
         self.assertEqual(summary(self.data())['valid'],1)
+
+    @patch('qamc.ustc.HTTPSConnection')
+    def test_unavailable(self,cls):
+        res=cls.return_value.getresponse.return_value
+        res.status=404
+        res.getheader.return_value=None
+        res.read.return_value=b'{"error":"no healthy deployment private-output"}'
+        with self.assertRaisesRegex(RuntimeError,'route unavailable'):
+            self.client._send('/test',self.body,{},0)
+        self.assertTrue(self.client.aborted)
+        self.assertEqual(self.data()[0]['category'],'capacity')
+        with self.assertRaises(RuntimeError):
+            self.client._wait_turn()
 
     def test_rolling(self):
         events=[dict(start=t,elapsed=1,overlap=1,ok=True,status=200,timeout=False,slot=2,model='m')

@@ -12,7 +12,7 @@ from qamc.ustc import USTCClient, USTCError, final_text
 
 class MeasuredClient(USTCClient):
     """One shared 61-second sliding window per key, including all retried requests."""
-    def __init__(self, directory, *, rpm=20, per_key=20, **options):
+    def __init__(self, directory, *, rpm=20, per_key=8, **options):
         if not 1 <= rpm <= 20 or not 1 <= per_key <= 20:
             raise ValueError('Maximum 20 RPM and 20 concurrent requests per key')
         super().__init__(rpm=rpm,concurrency=per_key,wait_on_limit=True,timeout=150,**options)
@@ -21,6 +21,7 @@ class MeasuredClient(USTCClient):
         self.stage = 'default'
         self.pending = 0
         self.max_level = self.max_workers
+        self.last_cut = float('-inf')
         self.start = time.time()
         self.aborted = False
         if self.file.exists():
@@ -40,6 +41,20 @@ class MeasuredClient(USTCClient):
             if isinstance(value,str) and value.isdigit() and len(value)<=12:
                 self._local.limits[field]=int(value)
 
+        self._local.category=None
+        if response.status in (404,500,502,503,504):
+            # Do not emit the response body, which may contain identifiers.
+            text=response.read(8192).decode('utf8','ignore').lower()
+            for reason,terms in [('capacity',('no healthy','no available','cooldown','overloaded','capacity','可用渠道','无可用','temporarily unavailable')),
+                                 ('budget',('budget','quota','额度','余额')),
+                                 ('timeout',('timeout','timed out','超时')),
+                                 ('route',('model not found','unknown model','invalid model','not exist','不存在')),
+                                 ('input',('context length','max_tokens','input too long'))]:
+                if any(t in text for t in terms):
+                    self._local.category=reason
+                    break
+            else:
+                self._local.category='other'
         limits=self._local.limits
         if limits:
             with self._turn:
@@ -60,6 +75,19 @@ class MeasuredClient(USTCClient):
                         self._concurrency=min(self._concurrency,cap)
                         self.max_level=min(self.max_level,self.max_workers)
 
+    def _pause(self,delay):
+        # A burst of 429 responses can describe one quota window. Advance
+        # the deadline for every reply, but lower concurrency only once.
+        with self._turn:
+            now=time.monotonic()
+            for state in self._keys:
+                state.paused_until=max(state.paused_until,now+delay)
+            if now-self.last_cut>=61:
+                self._concurrency=max(1,min(8,self._concurrency//2))
+                self.max_level=min(self.max_level,self.max_workers)
+                self.last_cut=now
+            self._turn.notify_all()
+
     def _wait_turn(self,pinned=None):
         if self.aborted:
             raise RuntimeError('Quota or service pause, keep the current receipts')
@@ -68,6 +96,7 @@ class MeasuredClient(USTCClient):
     def _send(self,path,body,headers,attempt):
         if self.aborted:
             raise RuntimeError('Quota or service pause, keep the current receipts')
+        self._local.category=None
         self._local.status=None
         self._local.limits={}
         t=time.monotonic()
@@ -80,11 +109,7 @@ class MeasuredClient(USTCClient):
             data,delay=super()._send(path,body,headers,attempt)
             if delay:
                 # Shared ceilings are possible. Back off every slot without key switching.
-                with self._turn:
-                    for state in self._keys:
-                        state.paused_until=max(state.paused_until,time.monotonic()+delay)
-                    self._concurrency=max(1,self._concurrency//2)
-                    self.max_level=min(self.max_level,self.max_workers)
+                self._pause(delay)
                 if delay>180 or attempt>=1 or self._local.status!=429:
                     self.aborted=True
                     raise RuntimeError('Provider limit, stop before further attempts')
@@ -95,6 +120,9 @@ class MeasuredClient(USTCClient):
             return data,delay
         except USTCError as err:
             row['timeout']='timeout' in str(err).lower()
+            if self._local.status in (404,500) or self._local.category=='budget':
+                self.aborted=True
+                raise RuntimeError('Provider route unavailable. Stop and keep prior receipts.') from None
             if self._local.status in (401,402,403):
                 self.aborted=True
                 raise RuntimeError('No available quota or permission') from None
@@ -107,7 +135,7 @@ class MeasuredClient(USTCClient):
             raise
         finally:
             row.update(elapsed=time.monotonic()-t,status=self._local.status,
-                       limits=self._local.limits)
+                       limits=self._local.limits,category=self._local.category)
             with self.lock:
                 self.pending-=1
                 with self.file.open('a',encoding='utf8') as f:

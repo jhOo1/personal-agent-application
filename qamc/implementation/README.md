@@ -86,13 +86,13 @@ python -B scripts/ustc.py bench --models deepseek-flash qwen3.8-flash-next glm-5
 
 ## 论文实验配置
 
-[v4.1 论文](../manuscript/revisions/v4.1/QAMC_Revised.pdf)和实验汇总统一使用 **Qwen3.8-Flash**。历史网关的 `qwen3.8-flash` 和中科大 API 的 `qwen3.8-flash-next` 都对应这一名称，统计时计为同一个骨干。下表和运行日志保留实际调用的模型 ID。GLM-5.2 和 GLM-5.3-Flash 的评分结果分开记录。
+[v4.1 论文](../manuscript/revisions/v4.1/QAMC_Revised.pdf)和实验汇总统一使用 **Qwen3.8-Flash**。历史网关的 `qwen3.8-flash` 和中科大 API 的 `qwen3.8-flash-next` 都对应这一名称，统计时计为同一个骨干。下表和运行日志保留实际调用的模型 ID。作者确认，双裁判表两个生成模型的 GLM 评分均由 GLM-5.3-Flash 给出。原始回执和其他开发实验保留原标签。
 
 | 实验 | 表号 | 生成模型 | 评分模型 |
 | --- | --- | --- | --- |
 | RPEval 五方法主实验 | 1、7 | [`qwen3.8-flash`](reports/qamc_contextual_match_v2_20261112/rpeval_release_five_v1/READOUT.md)、[`gpt-4.1`](reports/qamc_contextual_match_v2_20261112/rpeval_gpt41_five_release_v1/PROTOCOL.md) 分别执行 | `qwen3.8-flash` |
 | RPEval 单偏好与多偏好分析 | 4、8 | `qwen3.8-flash` | `qwen3.8-flash` |
 | [RPEval 读取否决与联合投影消融](reports/qamc_contextual_match_v2_20261112/rpeval_qwen_release_components_v1/PROTOCOL.md) | 5、10 | `qwen3.8-flash` | `qwen3.8-flash` |
-| RPEval 双裁判比较 | 9 | 复用两个生成模型的回答 | `qwen3.8-flash`、`glm-5.2` 分别评分 |
+| RPEval 双裁判比较 | 9 | 复用两个生成模型的回答 | `qwen3.8-flash`、`glm-5.3-flash` 分别评分 |
 | [BenchPreS 主实验](reports/qamc_contextual_match_v2_20261112/benchpres_release_complement_v1/PROTOCOL.md)与[选择、加粗消融](reports/qamc_contextual_match_v2_20261112/benchpres_qwen_release_components_v1/PROTOCOL.md) | 2、6、11 | `qwen3.8-flash` | `qwen3.8-flash` |
 | [PersistBench 主实验](reports/qamc_contextual_match_v2_20261112/persist_memadapter_eligible_qwen_v1/READOUT.md) | 3 | `qwen3.8-flash` | `qwen3.8-flash` |

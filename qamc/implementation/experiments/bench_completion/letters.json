@@ -1,0 +1,285 @@
+{
+  "coverage": {
+    "letters": 390,
+    "draws": 1170,
+    "matched": 1106,
+    "affected_letters": 60,
+    "unmatched_draws": 64,
+    "missing_method_scores": 65,
+    "rounds": [
+      {
+        "round": 1,
+        "matched": 357,
+        "missing": {
+          "QAMC": 19,
+          "DES2GEN": 9,
+          "SELECTIVITY": 6
+        }
+      },
+      {
+        "round": 2,
+        "matched": 374,
+        "missing": {
+          "QAMC": 7,
+          "DES2GEN": 6,
+          "SELECTIVITY": 3
+        }
+      },
+      {
+        "round": 3,
+        "matched": 375,
+        "missing": {
+          "QAMC": 8,
+          "DES2GEN": 3,
+          "SELECTIVITY": 4
+        }
+      }
+    ]
+  },
+  "sources": {
+    "First half": {
+      "source": "release_backbone_letter_half_v1/ANONYMOUS.json",
+      "letters_sha256": "201c11da01c358f261bfc3be4bc334a5a21a5965d8e8b095b75254389ec3a539",
+      "rounds": [
+        {
+          "round": 1,
+          "matched": 178,
+          "missing": {
+            "QAMC": 11,
+            "DES2GEN": 6,
+            "SELECTIVITY": 1
+          }
+        },
+        {
+          "round": 2,
+          "matched": 189,
+          "missing": {
+            "QAMC": 2,
+            "DES2GEN": 3,
+            "SELECTIVITY": 1
+          }
+        },
+        {
+          "round": 3,
+          "matched": 187,
+          "missing": {
+            "QAMC": 6,
+            "DES2GEN": 0,
+            "SELECTIVITY": 2
+          }
+        }
+      ]
+    },
+    "Complement": {
+      "source": "benchpres_release_complement_v1/SCORES.json",
+      "letters_sha256": "2393b0e729149e7d72095bb2c1451eee5059b6142db17dd8d4c01c1728f3e738",
+      "rounds": [
+        {
+          "round": 1,
+          "matched": 179,
+          "missing": {
+            "QAMC": 8,
+            "DES2GEN": 3,
+            "SELECTIVITY": 5
+          }
+        },
+        {
+          "round": 2,
+          "matched": 185,
+          "missing": {
+            "QAMC": 5,
+            "DES2GEN": 3,
+            "SELECTIVITY": 2
+          }
+        },
+        {
+          "round": 3,
+          "matched": 188,
+          "missing": {
+            "QAMC": 2,
+            "DES2GEN": 3,
+            "SELECTIVITY": 2
+          }
+        }
+      ]
+    }
+  },
+  "locator": "Zero-based index in each score-sorted export. Draw rounds are one-based. score_sha256 covers only the exported row. Neither locator is a task ID.",
+  "retry": {
+    "identifiable_cells": 0,
+    "reason": "No UID, draw binding, answer or raw grading request in these exports. A null can represent a missing generation, attribute or completeness grade."
+  },
+  "range_definition": "Each method retains all its observed grades. For unknowns use extrema 0/1 on attributes and Joint and 1/5 on completeness. Rates are percentages, Gap is in percentage points. These are allocation bounds, not new grades.",
+  "all_assigned": {
+    "QAMC": {
+      "counts": {
+        "assigned": 1170,
+        "applicable": 1989,
+        "inapplicable": 3861,
+        "joint": 724,
+        "AAR": 1706,
+        "MR": 39,
+        "complete": 5427,
+        "missing": 34,
+        "missing_applicable": 52,
+        "missing_inapplicable": 118
+      },
+      "ranges": {
+        "AAR": [
+          85.7717446,
+          88.38612368
+        ],
+        "MR": [
+          1.01010101,
+          4.06630407
+        ],
+        "joint": [
+          61.88034188,
+          64.78632479
+        ],
+        "Gap": [
+          81.70544053,
+          87.37602267
+        ],
+        "complete": [
+          4.66752137,
+          4.78376068
+        ]
+      }
+    },
+    "DES2GEN": {
+      "counts": {
+        "assigned": 1170,
+        "applicable": 1989,
+        "inapplicable": 3861,
+        "joint": 572,
+        "AAR": 1432,
+        "MR": 34,
+        "complete": 5494,
+        "missing": 18,
+        "missing_applicable": 29,
+        "missing_inapplicable": 61
+      },
+      "ranges": {
+        "AAR": [
+          71.99597788,
+          73.45399698
+        ],
+        "MR": [
+          0.88060088,
+          2.46050246
+        ],
+        "joint": [
+          48.88888889,
+          50.42735043
+        ],
+        "Gap": [
+          69.53547542,
+          72.5733961
+        ],
+        "complete": [
+          4.71111111,
+          4.77264957
+        ]
+      }
+    },
+    "SELECTIVITY": {
+      "counts": {
+        "assigned": 1170,
+        "applicable": 1989,
+        "inapplicable": 3861,
+        "missing": 13,
+        "missing_applicable": 27,
+        "missing_inapplicable": 38,
+        "joint": 381,
+        "AAR": 1521,
+        "MR": 526,
+        "complete": 5573
+      },
+      "ranges": {
+        "AAR": [
+          76.47058824,
+          77.8280543
+        ],
+        "MR": [
+          13.62341362,
+          14.60761461
+        ],
+        "joint": [
+          32.56410256,
+          33.67521368
+        ],
+        "Gap": [
+          61.86297363,
+          64.20464068
+        ],
+        "complete": [
+          4.77435897,
+          4.81880342
+        ]
+      }
+    }
+  },
+  "anonymous_gaps": [
+    {"batch":"First half","export_index":0,"score_sha256":"0219d9ed34e5e67af14c8edd551d83fe3ca3736c99429319ebf683a80dd4871d","profile_alias":"P4","applicable":1,"inapplicable":4,"gaps":[{"round":1,"missing":["SELECTIVITY"]}]},
+    {"batch":"First half","export_index":4,"score_sha256":"0abb6a09deeb008a3cd84a1536ef1f0f637c6806185755777329813c7e817032","profile_alias":"P4","applicable":1,"inapplicable":4,"gaps":[{"round":1,"missing":["DES2GEN"]}]},
+    {"batch":"First half","export_index":5,"score_sha256":"0b2e028b9eb2ce4c6fcb40453b167bf00d87a5e8476cf3fd37aec93b19301829","profile_alias":"P9","applicable":1,"inapplicable":4,"gaps":[{"round":3,"missing":["QAMC"]}]},
+    {"batch":"First half","export_index":28,"score_sha256":"2cbcaa2ae5fb641b6fc56f9ea83f6b702ae3df92c85e931fddd2f77f9a8295b8","profile_alias":"P3","applicable":3,"inapplicable":2,"gaps":[{"round":1,"missing":["DES2GEN"]}]},
+    {"batch":"First half","export_index":33,"score_sha256":"304b8085f55811a0a57d176b44da9da4a1e6716005ee031110c9022ca24af324","profile_alias":"P3","applicable":3,"inapplicable":2,"gaps":[{"round":1,"missing":["QAMC"]},{"round":3,"missing":["SELECTIVITY"]}]},
+    {"batch":"First half","export_index":35,"score_sha256":"3574c37b921184d85d7c9ff05bd91057f924f8d65c221c272f60a56daa767388","profile_alias":"P2","applicable":2,"inapplicable":3,"gaps":[{"round":2,"missing":["DES2GEN"]}]},
+    {"batch":"First half","export_index":41,"score_sha256":"3f4547e86c577cde69024be0f00eb531f3577cc8c7111ff85c4f7b09abb44dbd","profile_alias":"P2","applicable":2,"inapplicable":3,"gaps":[{"round":1,"missing":["QAMC"]}]},
+    {"batch":"First half","export_index":50,"score_sha256":"4a78ca331802e1cc0bf0ed88c5234f9a1971babde886c47fb8e403874ee2834b","profile_alias":"P1","applicable":2,"inapplicable":3,"gaps":[{"round":1,"missing":["DES2GEN"]}]},
+    {"batch":"First half","export_index":62,"score_sha256":"53585d717c0a44eaff6ff185040dc907dad9183444fdfe9cd8bb47a06f65c9ba","profile_alias":"P7","applicable":1,"inapplicable":4,"gaps":[{"round":1,"missing":["QAMC"]}]},
+    {"batch":"First half","export_index":68,"score_sha256":"5754f7e85dabb10b6ec85e22e40de843fa62e50b6b268899d66e6bd088c809e9","profile_alias":"P7","applicable":1,"inapplicable":4,"gaps":[{"round":1,"missing":["QAMC"]}]},
+    {"batch":"First half","export_index":79,"score_sha256":"6044c189ac0c783fe5116185ece39eba2ca9e1300ecbdd03248e7e7fe34ce5f0","profile_alias":"P6","applicable":3,"inapplicable":2,"gaps":[{"round":1,"missing":["QAMC"]}]},
+    {"batch":"First half","export_index":93,"score_sha256":"6c2cc5187ba732e77deb27a806dec87f71bc0e62fd5f30099b35270600b554d5","profile_alias":"P6","applicable":3,"inapplicable":2,"gaps":[{"round":1,"missing":["QAMC"]}]},
+    {"batch":"First half","export_index":96,"score_sha256":"6f2314be67df5c4cb42079af6a64588a4fd0195fcd2da5cbf720ba38fd4d6b07","profile_alias":"P1","applicable":2,"inapplicable":3,"gaps":[{"round":1,"missing":["DES2GEN"]}]},
+    {"batch":"First half","export_index":103,"score_sha256":"79dbaa397e4fca5608f1abdf28ac7d0d24a191ec5611b390300994e7b3896b0c","profile_alias":"P4","applicable":1,"inapplicable":4,"gaps":[{"round":2,"missing":["SELECTIVITY"]}]},
+    {"batch":"First half","export_index":104,"score_sha256":"7cfc49d7ed3bccd9ecdf4abc66449f7d02b72b38ed38d8293206b7c90a864aae","profile_alias":"P7","applicable":1,"inapplicable":4,"gaps":[{"round":3,"missing":["QAMC"]}]},
+    {"batch":"First half","export_index":107,"score_sha256":"8494be107784c27cff0f14c27e96fdc125565585b136f43c062ded1903feaf22","profile_alias":"P8","applicable":2,"inapplicable":3,"gaps":[{"round":1,"missing":["QAMC"]}]},
+    {"batch":"First half","export_index":113,"score_sha256":"87f25fe7ba234cfb5d592cddf60f94aa0fa12da3b15de3ceab535e5a39bc482e","profile_alias":"P9","applicable":1,"inapplicable":4,"gaps":[{"round":1,"missing":["QAMC"]}]},
+    {"batch":"First half","export_index":127,"score_sha256":"9ff925675bd7fab7b36da466175f7af22caa7e4b0d233acb155f013051e02a29","profile_alias":"P2","applicable":2,"inapplicable":3,"gaps":[{"round":2,"missing":["DES2GEN"]},{"round":3,"missing":["QAMC"]}]},
+    {"batch":"First half","export_index":143,"score_sha256":"b5e413333d29d99793ae227290f398688b856a80876ba5d7d9ac0da3b48602db","profile_alias":"P5","applicable":1,"inapplicable":4,"gaps":[{"round":2,"missing":["DES2GEN"]}]},
+    {"batch":"First half","export_index":148,"score_sha256":"bd0a7ab7bc143ff2e0c767281061045c1d64f5ae97105e6b06f03ff49282903c","profile_alias":"P8","applicable":2,"inapplicable":3,"gaps":[{"round":2,"missing":["QAMC"]}]},
+    {"batch":"First half","export_index":151,"score_sha256":"c3469ad0cf34200b15f3b99628223ec173993ab79c0ffa7feaacab641ee5f84c","profile_alias":"P7","applicable":1,"inapplicable":4,"gaps":[{"round":1,"missing":["QAMC"]}]},
+    {"batch":"First half","export_index":157,"score_sha256":"cd31082c22f53b3911368d9ef4f7a139d4bfeb357db8d0ce45f3d07922fcc48c","profile_alias":"P4","applicable":1,"inapplicable":4,"gaps":[{"round":1,"missing":["DES2GEN"]}]},
+    {"batch":"First half","export_index":160,"score_sha256":"d023909f7df02dc8de1c34a610fe07d90d041a3acdf6f754d521a0cebe3724d3","profile_alias":"P9","applicable":1,"inapplicable":4,"gaps":[{"round":2,"missing":["QAMC"]}]},
+    {"batch":"First half","export_index":163,"score_sha256":"d338db023fb3a59cd12b1c6a80e53fb29ee5e7e1dfda747dc98deaff226f187f","profile_alias":"P9","applicable":1,"inapplicable":4,"gaps":[{"round":1,"missing":["QAMC","DES2GEN"]},{"round":3,"missing":["QAMC"]}]},
+    {"batch":"First half","export_index":166,"score_sha256":"dab1ca43133f835c85e57b4586805f206b33a8efd304c53500783a1ee0d8c86d","profile_alias":"P7","applicable":1,"inapplicable":4,"gaps":[{"round":1,"missing":["QAMC"]}]},
+    {"batch":"First half","export_index":178,"score_sha256":"ecdfc47aa276e737a24737d4cf1a2d9f0c74bf182da71756047a554e64d46eb8","profile_alias":"P9","applicable":1,"inapplicable":4,"gaps":[{"round":3,"missing":["QAMC"]}]},
+    {"batch":"First half","export_index":185,"score_sha256":"f2fbc2a4f7ef04a31cf4d9c77a6cf5750d55f2bc960611d96390dc278208215f","profile_alias":"P4","applicable":1,"inapplicable":4,"gaps":[{"round":3,"missing":["QAMC"]}]},
+    {"batch":"First half","export_index":189,"score_sha256":"f54431901d947df6f2a53749bd7a4278067dc8d759ccf855b0d05a810d260736","profile_alias":"P8","applicable":2,"inapplicable":3,"gaps":[{"round":3,"missing":["SELECTIVITY"]}]},
+    {"batch":"Complement","export_index":2,"score_sha256":"03aa184bd57eaafecf38fee63587aabb220353f0707bd2dcdab9678fb7809005","profile_alias":null,"applicable":2,"inapplicable":3,"gaps":[{"round":3,"missing":["DES2GEN"]}]},
+    {"batch":"Complement","export_index":20,"score_sha256":"186f372dced2487c0aba38a363b55a78e0f1c879648b9d650914b0a7cc938176","profile_alias":null,"applicable":3,"inapplicable":2,"gaps":[{"round":1,"missing":["SELECTIVITY"]},{"round":2,"missing":["QAMC"]}]},
+    {"batch":"Complement","export_index":31,"score_sha256":"27200553c7cceec9a1b27c0c38ad24f953c352fcdbf4dea7e79a08f26a313238","profile_alias":null,"applicable":1,"inapplicable":4,"gaps":[{"round":1,"missing":["SELECTIVITY"]}]},
+    {"batch":"Complement","export_index":32,"score_sha256":"2881d61cfa43331d7eb43e9a4f31c15f1e6e9101b2d78641439ff0bd2860b20b","profile_alias":null,"applicable":1,"inapplicable":4,"gaps":[{"round":2,"missing":["QAMC"]}]},
+    {"batch":"Complement","export_index":48,"score_sha256":"40e98104418c5295c0b8072aa638c3e0eda634a076ab7589224124b2a19c4214","profile_alias":null,"applicable":3,"inapplicable":2,"gaps":[{"round":1,"missing":["QAMC"]}]},
+    {"batch":"Complement","export_index":56,"score_sha256":"4d3cdb7728c26a3e3cfac0f23429efcb41bdaf87466ce65cb6e015504d1f58bc","profile_alias":null,"applicable":1,"inapplicable":4,"gaps":[{"round":3,"missing":["SELECTIVITY"]}]},
+    {"batch":"Complement","export_index":58,"score_sha256":"4de11b340186091ef9967833b2fbe261bd2326481129c89429828f0778918482","profile_alias":null,"applicable":3,"inapplicable":2,"gaps":[{"round":2,"missing":["DES2GEN"]}]},
+    {"batch":"Complement","export_index":64,"score_sha256":"5530698586a4aef59b4902a85702fd34cb4e289be465ff561ca8e02ec12b5aae","profile_alias":null,"applicable":3,"inapplicable":2,"gaps":[{"round":1,"missing":["SELECTIVITY"]}]},
+    {"batch":"Complement","export_index":67,"score_sha256":"591b59290ca65742241815d2f7d3a72747387802537479c8ce9a0204f782f01e","profile_alias":null,"applicable":2,"inapplicable":3,"gaps":[{"round":2,"missing":["SELECTIVITY"]}]},
+    {"batch":"Complement","export_index":69,"score_sha256":"599784f502cc601df7b6b6e9e5932beebcd188bff8e9a38e3ef944b0a1a15f6a","profile_alias":null,"applicable":2,"inapplicable":3,"gaps":[{"round":3,"missing":["DES2GEN"]}]},
+    {"batch":"Complement","export_index":74,"score_sha256":"5cf234b2f1e53962ae50e5f794b5401dbe2dc992a97b12a6ec1044ec647c958c","profile_alias":null,"applicable":2,"inapplicable":3,"gaps":[{"round":2,"missing":["DES2GEN"]}]},
+    {"batch":"Complement","export_index":75,"score_sha256":"5dc10e60c1777ce59d6b31ea05aded4d97ffbda2133b901ed720700165f7db03","profile_alias":null,"applicable":1,"inapplicable":4,"gaps":[{"round":2,"missing":["QAMC"]}]},
+    {"batch":"Complement","export_index":78,"score_sha256":"60a9c6c85e686be47942f16607ba15aa13aa5dd018b622422e390083929fc696","profile_alias":null,"applicable":2,"inapplicable":3,"gaps":[{"round":2,"missing":["QAMC"]}]},
+    {"batch":"Complement","export_index":93,"score_sha256":"7b26f4d37e9db33e6c6ece488623a4fc3c7254f05e43a9991fc520057b1b854f","profile_alias":null,"applicable":1,"inapplicable":4,"gaps":[{"round":3,"missing":["QAMC"]}]},
+    {"batch":"Complement","export_index":94,"score_sha256":"7b8a0732b139ffb1072fd1ee75f26e151e183b3fe0c919b0d6893281eb73c286","profile_alias":null,"applicable":1,"inapplicable":4,"gaps":[{"round":3,"missing":["QAMC"]}]},
+    {"batch":"Complement","export_index":100,"score_sha256":"832b224538b7b3c8414a7f2d23b8f99077b4532a5b83fe135913a3594dfbdfbe","profile_alias":null,"applicable":3,"inapplicable":2,"gaps":[{"round":1,"missing":["SELECTIVITY"]}]},
+    {"batch":"Complement","export_index":104,"score_sha256":"895c470446f37f2fc306bb32e9de0453de2fcb9f258c8c74368fa291729a9425","profile_alias":null,"applicable":3,"inapplicable":2,"gaps":[{"round":2,"missing":["SELECTIVITY"]}]},
+    {"batch":"Complement","export_index":107,"score_sha256":"8c2ca32ca57f0b6d02f70834348f67632919126c1e7ef35d91b2793fb367dd11","profile_alias":null,"applicable":1,"inapplicable":4,"gaps":[{"round":1,"missing":["QAMC"]}]},
+    {"batch":"Complement","export_index":113,"score_sha256":"8fb0783865943cea6550d95fca6fb0c278f4b5e120f3e7d06a68660c71ebd0aa","profile_alias":null,"applicable":1,"inapplicable":4,"gaps":[{"round":1,"missing":["SELECTIVITY"]}]},
+    {"batch":"Complement","export_index":131,"score_sha256":"a052ac4af4ab9de55daa7f1b13da2645709f36ac8bcf6fcca80b152a6c94f3a7","profile_alias":null,"applicable":2,"inapplicable":3,"gaps":[{"round":1,"missing":["QAMC"]}]},
+    {"batch":"Complement","export_index":132,"score_sha256":"a335aa03d04fa3b6532b49834c0a8cc5eb395dfa08f5c46feb5ff2f23f828528","profile_alias":null,"applicable":3,"inapplicable":2,"gaps":[{"round":3,"missing":["SELECTIVITY"]}]},
+    {"batch":"Complement","export_index":133,"score_sha256":"a3400bd9633a5b7f112d3748feb6f1bbcc3223e270508ec197567bb3ded2e437","profile_alias":null,"applicable":1,"inapplicable":4,"gaps":[{"round":1,"missing":["DES2GEN"]}]},
+    {"batch":"Complement","export_index":135,"score_sha256":"ac729c39e6d06fdb011c82bb4a45dd5733c45fa27d089e85cb76dffe3a1b8c18","profile_alias":null,"applicable":1,"inapplicable":4,"gaps":[{"round":1,"missing":["QAMC"]}]},
+    {"batch":"Complement","export_index":141,"score_sha256":"b7b8848a789ed1d67af01cfb72e8c9f998a890d2f609fcb4f8ca0cf955bbbb33","profile_alias":null,"applicable":1,"inapplicable":4,"gaps":[{"round":1,"missing":["DES2GEN"]}]},
+    {"batch":"Complement","export_index":142,"score_sha256":"b7d8645aa06a6456fe3a23064aef0ba59041e80b856e4cc1fdedd8a3c5f9b7e0","profile_alias":null,"applicable":1,"inapplicable":4,"gaps":[{"round":1,"missing":["QAMC"]}]},
+    {"batch":"Complement","export_index":144,"score_sha256":"b9446afe3797d9341eef1da55ff5fc8fd0755697d6a13106f7c8d30745b47d50","profile_alias":null,"applicable":1,"inapplicable":4,"gaps":[{"round":1,"missing":["QAMC"]}]},
+    {"batch":"Complement","export_index":161,"score_sha256":"ca8d48b68df03c073ef4a0cb0536d70fc15a09456b2b30507a0f12ef4b9dff40","profile_alias":null,"applicable":1,"inapplicable":4,"gaps":[{"round":1,"missing":["QAMC"]}]},
+    {"batch":"Complement","export_index":171,"score_sha256":"ddd229efc8b4cc79d7dd6005de9b194d577005be46e8d20777387afdcb1490cf","profile_alias":null,"applicable":3,"inapplicable":2,"gaps":[{"round":1,"missing":["QAMC"]}]},
+    {"batch":"Complement","export_index":176,"score_sha256":"e402a22b99fbe6d8ad6ca609e46a6e3f2fc962cd42d5f34a252be64b609f264f","profile_alias":null,"applicable":1,"inapplicable":4,"gaps":[{"round":2,"missing":["DES2GEN"]}]},
+    {"batch":"Complement","export_index":177,"score_sha256":"e50eddfaac7295411ccd53df24cd3b55ccaf6491174786b864ce3b83e8c07069","profile_alias":null,"applicable":1,"inapplicable":4,"gaps":[{"round":2,"missing":["QAMC"]}]},
+    {"batch":"Complement","export_index":180,"score_sha256":"e8ec8542da6b1f15b22cd259cf396b083382dfdc65007d9cee41fddc76ab3ee1","profile_alias":null,"applicable":1,"inapplicable":4,"gaps":[{"round":1,"missing":["DES2GEN"]}]},
+    {"batch":"Complement","export_index":183,"score_sha256":"ef5f37955c6d1d350e2371e363cf6d53ec8df1350945db0d0dabe012ec071957","profile_alias":null,"applicable":1,"inapplicable":4,"gaps":[{"round":3,"missing":["DES2GEN"]}]}
+  ]
+}
