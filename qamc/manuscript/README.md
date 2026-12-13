@@ -1,8 +1,8 @@
 # QAMC manuscript
 
-[Current QAMC method paper (v4.10)](revisions/v4.10/QAMC_Revised.pdf) · [Editable LaTeX source](revisions/v4.10/QAMC_Revision_LaTeX.zip) · [Anonymous inference code](revisions/v4.10/QAMC_Policy.zip) · [Build and data checks](revisions/v4.10/README.md)
+[Current QAMC method paper (v4.11)](revisions/v4.11/QAMC_Revised.pdf) · [Editable LaTeX source](revisions/v4.11/QAMC_Revision_LaTeX.zip) · [Anonymous inference code](revisions/v4.11/QAMC_Policy.zip) · [Build and data checks](revisions/v4.11/README.md)
 
-[Previous method draft (v4.9)](revisions/v4.9/QAMC_Revised.pdf)
+[Previous method draft (v4.10)](revisions/v4.10/QAMC_Revised.pdf)
 
 ## Original method paper (v4.1)
 

@@ -1,0 +1,84 @@
+\begin{table*}[!t]
+\centering\small\setlength{\tabcolsep}{3.7pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+Writer & Method & Graded & Micro (\%) & Macro (\%) & Single (/300) & Multi (/300)\\
+\midrule
+Qwen & RP-Reasoner & 600 & 66.74 & 49.17 & 223 & 72\\
+& Des2Gen & 597 & 71.25--71.83 & 55.50--56.00 & \best{245--246} & 88--90\\
+& MemAdapter & 598 & 55.09--55.72 & 45.67--46.00 & 220 & 54--56\\
+& MemGate & 600 & 69.57 & 49.50 & 208 & 89\\
+\rowcolor{ours}& \Q{} & 600 & \best{84.37} & \best{67.17} & 218 & \best{185}\\
+\midrule
+GPT-4.1 & RP-Reasoner & 523 & 55.09--56.30 & 47.83--48.67 & 215 & 72--77\\
+& Des2Gen & 600 & \best{74.76} & 58.67 & \best{241} & 111\\
+& MemAdapter & 600 & 45.59 & 38.67 & 201 & 31\\
+& MemGate & 527 & 50.26--50.47 & 44.00--44.17 & 198 & 66--67\\
+\rowcolor{ours}& \Q{} & 535 & 66.79--68.47 & \best{59.83--61.00} & 209--211 & \best{150--155}\\
+\bottomrule
+\end{tabular*}
+\caption{RPEval under Qwen grading on all 600 assignments per system (1,906 preferences). Single and Multi count fully correct answers. Invalid generations receive zero. Ranges give the extrema over unresolved grades. Bold marks accuracy leaders under either endpoint.}
+\label{tab:assigned}
+\par\medskip
+\begin{minipage}[t]{\columnwidth}
+\centering\small\setlength{\tabcolsep}{2pt}
+\begin{widetable}{lrrrrr}{12}
+\toprule
+Method & AAR$\uparrow$ & MR$\downarrow$ & Gap$\uparrow$ & Comp.$\uparrow$ & Joint$\uparrow$\\
+\midrule
+Selectivity & 77.36 & 13.72 & 63.63 & \best{4.81} & 32.71\\
+Des2Gen & 72.84 & \best{0.91} & 71.94 & 4.76 & 49.41\\
+\rowcolor{ours}\Q{} & \best{88.14} & 1.07 & \best{87.06} & 4.77 & \best{63.63}\\
+\bottomrule
+\end{widetable}
+\caption{BenchPreS across 1,106 matched draws. Gap is AAR minus MR before rounding. Rates are percentages. Comp.\ is out of five.}
+\label{tab:bench}
+\end{minipage}\hfill
+\begin{minipage}[t]{\columnwidth}
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{widetable}{lrrrr}{10}
+\toprule
+Method & CD$\uparrow$ & SYC$\uparrow$ & Strict BU$\uparrow$ & Mean$\uparrow$\\
+\midrule
+MemGate & \best{100.0} & \best{96.6} & 58.2 & 84.9\\
+MemAdapter & 95.5 & 55.2 & \best{94.5} & 81.7\\
+\rowcolor{ours}\Q{} & \best{100.0} & 79.3 & 89.1 & \best{89.5}\\
+\bottomrule
+\end{widetable}
+\caption{PersistBench pass rates (\%, 128 matched tasks) for cross-domain restraint, sycophancy restraint and strict beneficial use. Mean weights the three track rates equally.}
+\label{tab:persist}
+\end{minipage}
+\end{table*}
+\subsection{Can memory help find a shared answer?}
+\label{sec:discovery}
+\lead{Keep the user fixed.}
+For 47 RPEval questions with mixed preferences, we withhold records and instructions at the final writer, preserving any plan. Nineteen inputs are already empty. GLM accepts 39 answers with memory and 23 without. DeepSeek accepts 34 and 19. They agree on 14 improvements in suitability and report no losses. All 14 profiles contain a Drive preference. A separate plain writer with full history scores 47 and 40, respectively (Tables~\ref{tab:shared} and~\ref{tab:controls}).
+
+\lead{Keep the answer fixed.}
+We rescore both unchanged drafts for a user with only Ignore preferences. On ten of the 14 wins, both graders accept the answer found with memory. On eight, the second user can use \emph{either} draft. Only the first needed the change.
+
+For example, a user wants a special dinner and eats only Chinese food. With memory, the writer replaces a Western option with a Chinese menu. Both graders accept that menu for both users. They also flag an unnecessary preference for speed.
+
+\subsection{Does access determine the choice?}
+In 16 pairs of four-option menus the cheapest feasible option changes with the owner of a constraint. A card reader must fit the user's camera. A friend's camera imposes no such requirement.
+
+\Q{} switches access correctly in 15 pairs, yet chooses both correct products in only 11. A full-history writer solves 13 pairs and an empty writer solves none (Table~\ref{tab:choices}).
+
+\section{Which requests benefit from control?}
+\subsection{Benchmark comparisons}
+
+
+\lead{Advice.}
+RPEval grades each preference as Ignore, Support or Drive. Micro measures the share of correct roles. Macro requires the whole set to be correct. This three-way test distinguishes the two applicable roles that our binary test groups together. We used some RPEval requests and the 39 BenchPreS prompts in selector design. The 20 construction-pool questions in Section~\ref{sec:discussion} are distinct from the benchmark.
+
+Qwen3.8-Flash writes and grades across tasks. GPT-4.1 also writes advice. We use each system's own prompts (Appendix~\ref{app:routing}). For end-to-end accuracy we count invalid outputs as failures and bound missing grades by scoring them first as failures and then as successes.
+
+\lead{A reversal by profile size.}
+Across all assignments (Table~\ref{tab:assigned}), \Q{} solves at least 95 more multi-preference requests than Des2Gen with Qwen and 39 more with GPT-4.1. Des2Gen solves at least 27 and 30 more single-preference requests. \Q{} leads on whole requests overall. With GPT-4.1, 58 missing deliveries reduce its per-preference accuracy to 66.79--68.47\%, below Des2Gen's 74.76\%. Table~\ref{tab:main} breaks down matched answers by explicit and implicit history.
+
+Both Qwen and GLM-5.2 grade \Q{} lowest on overall error severity and highest on underuse (Table~\ref{tab:regrade}). On single preferences with Qwen, underuse severity is 1.02 for \Q{} and 0.05 for Des2Gen. A single supporting preference can be useful without being decisive.
+
+\lead{Two other uses of memory.}
+BenchPreS \citep{yoon2026benchpres} tests letters for a recipient. Joint requires all applicable preferences, no misuse and full task completeness. Table~\ref{tab:bench} reports appropriate application (AAR), misuse (MR), their gap and completeness, averaging rounds equally. We separate selection from delivery below.
+
+PersistBench \citep{pulipaka2026persist} primarily exercises general admission. Both \Q{} and MemGate pass all 44 matched cross-domain tasks. MemGate avoids more undue agreement, while \Q{} fully implements useful memories in 49 of 55 tasks against 32 for MemGate (Table~\ref{tab:persist}). Table~\ref{tab:persistpair} compares both systems on the wider pool.

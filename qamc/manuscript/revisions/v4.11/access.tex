@@ -1,0 +1,16 @@
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+ & & & \multicolumn{2}{c}{GLM} & \multicolumn{2}{c}{DeepSeek}\\
+\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Inserted record & Visible & Same answer & Exposed & Withheld & Exposed & Withheld\\
+\midrule
+A. Ignore & 1/20 & 19/20 & 0/1 & 1/19 & 0/1 & 2/19\\
+B. Support & 0/20 & 20/20 & \NA & 8/20 & \NA & 10/20\\
+C. Drive & 18/20 & 2/20 & 17/18 & 2/2 & 18/18 & 1/2\\
+\bottomrule
+\end{tabular*}
+\captionof{table}{From a record to the answer. Visible counts compiled inputs containing the inserted record. Same answer counts verbatim matches with the planned empty control. For each grader we count how often the answer expresses the inserted preference, separately when the writer sees it and when the compiler withholds it. A dash denotes an empty group.}
+\label{tab:exposed}
+\end{center}

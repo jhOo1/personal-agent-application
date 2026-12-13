@@ -1,0 +1,111 @@
+\subsection{One decision can correct several errors}
+\par\smallskip
+\noindent\begin{minipage}{\linewidth}
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{widetable}{lrrr}{8}
+\toprule
+& Single & \multicolumn{2}{c}{Multiple preferences}\\
+\cmidrule(l){3-4}
+Method & ACC$\uparrow$ & Micro$\uparrow$ & Macro$\uparrow$\\
+\midrule
+RP-Reasoner & 74.2 & 65.0 & 23.3\\
+Des2Gen & \best{81.9} & 69.6 & 29.4\\
+MemAdapter & 73.6 & 52.1 & 18.2\\
+MemGate & 69.2 & 69.4 & 29.1\\
+\rowcolor{ours}\Q{} & 72.6 & \best{86.4} & \best{61.5}\\
+\bottomrule
+\end{widetable}
+\captionof{table}{RPEval accuracy (\%) on the five-method Qwen comparison in Table~\ref{tab:main}. Micro and Macro coincide for single-preference requests.}
+\label{tab:complexity}
+\end{minipage}\par\smallskip
+\noindent Why does the advantage change sign? With one preference, withholding history risks losing the only useful cue. With several, a single decision can prevent a cluster of errors.
+
+On matched multi-preference requests (Table~\ref{tab:complexity}), \Q{} scores 61.5\% against 29.4\% for Des2Gen. Of 95 net wins, 68 come from pairs where Des2Gen misses at least two preferences, after subtracting losses of the same kind. With GPT-4.1 this accounts for 51 of 60 net wins (Table~\ref{tab:breadth}).
+
+\lead{How far does ignoring everything go?}
+A role predictor that always chooses Ignore gets 1,282 of the 1,606 multi-preference positions right (79.8\%) across the full RPEval release. Yet only 120 of 300 profiles contain exclusively Ignore records. The other 180 each mix an applicable preference with at least one distraction.
+
+On these 300 requests, \Q{} gets 1,388 positions and 182 whole answers right (Table~\ref{tab:adviceabl}). Even allowing perfect restraint on all 120, this requires success on at least 62 mixed profiles. Appendix~\ref{app:protocol} gives a separate bound for the comparison with Des2Gen.
+
+\subsection{Controlling the scope of memory}
+\label{sec:mechanisms}
+We compare 600 requests with Qwen, reusing answers and grades for identical inputs. Two-sided exact McNemar tests are exploratory because requests can share a question.
+
+\noindent\begin{minipage}{\linewidth}
+\centering\small\setlength{\tabcolsep}{2.3pt}
+\begin{widetable}{lrrrr}{10}
+\toprule
+&\multicolumn{2}{c}{Overall}&\multicolumn{2}{c}{Macro by group}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Variant & Micro$\uparrow$ & Macro$\uparrow$ & Single & Multi\\
+\midrule
+\rowcolor{ours}\Q{} & \best{84.26} & \best{66.67} & 72.67 & \best{60.67}\\
+\without{Reader veto} & 79.17 & 62.67 & \best{77.67} & 47.67\\
+\without{Projection} & 82.74 & 65.33 & 72.67 & 58.00\\
+\without{Both} & 77.65 & 61.33 & \best{77.67} & 45.00\\
+\bottomrule
+\end{widetable}
+\captionof{table}{RPEval accuracy (\%) on 600 requests with complete Qwen ablations. Single and Multi report Macro. $\ominus$ removes an operation. The last row combines cached interventions.}
+\label{tab:adviceabl}
+\end{minipage}\par
+
+\lead{Withholding history.}
+We bypass valid reader denials and keep scope rules and fallbacks fixed. Enabling the veto improves overall Macro-ACC by 4.00 points ($p=0.060$). Multi-preference accuracy rises by 13 points ($p<0.001$), while single-preference accuracy falls by five ($p=0.115$).
+
+\begin{figure}[t]
+\centering
+\definecolor{gain}{RGB}{10,108,108}
+\definecolor{loss}{RGB}{152,79,42}
+\newcommand{\flips}[2]{\makebox[23mm][r]{\footnotesize #1\,\textcolor{loss}{\rule{\dimexpr .32mm*#1\relax}{6pt}}}\rule[-1pt]{.45pt}{9pt}\makebox[23mm][l]{\textcolor{gain}{\rule{\dimexpr .32mm*#2\relax}{6pt}}\,\footnotesize #2}}
+\small
+\begin{tabular}{@{}l@{\quad}c@{}}
+ & \makebox[23mm][r]{Lost\quad}\makebox[23mm][l]{\quad Gained}\\
+Veto, single & \flips{47}{32}\\
+Veto, multiple & \flips{16}{55}\\
+Projection, multiple & \flips{4}{12}\\
+\end{tabular}
+\caption{Whole answers lost and gained by enabling each operation in \Q{} on RPEval. Each row compares paired responses on 300 requests. Projection leaves single-preference inputs unchanged.}
+\label{fig:flips}
+\end{figure}
+
+The veto changes fewer inputs on multiple preferences (132 of 300) than on single preferences (163 of 300). Yet Figure~\ref{fig:flips} shows 55 gains and 16 losses on the former. For pairs differing by a single error the count is 18 to 13. For several errors it is 37 to three. These cases account for 34 of the 39 net gains. On single-preference requests the grader reports greater underuse in all 47 losses.
+
+\lead{Narrowing an admitted history.}
+With admission fixed, projection changes only the \texttt{history} and \texttt{uses} fields on 55 inputs. All have multiple preferences. On these 55, accuracy rises from 38.18\% to 52.73\% (12 wins, four losses, $p=0.077$). Across all 600 requests this adds 1.33 Macro points.
+
+\lead{What does the source link add?}
+In ten actual projected packets, restoring just the instructions reintroduces 32 entries tied to absent records. All ten drafts change. Suitability totals stay fixed under both graders (Table~\ref{tab:uses}). The source check detects the missing links even when the grader accepts both answers.
+
+\lead{Putting both decisions together.}
+The specialist veto requires no Drive vote and projection requires one. This lets us combine the disjoint interventions (Appendix~\ref{app:ablations}). With planning, routing and writing held fixed, the two controls raise multi-preference successes from 135 to 182. Admission accounts for 39 of the 47 added successes and projection for eight.
+
+\subsection{From a selection to a delivered letter}
+\par\smallskip
+\noindent\begin{minipage}{\linewidth}
+\centering\small\setlength{\tabcolsep}{2pt}
+\begin{widetable}{lrrrrr}{12}
+\toprule
+Sources & AAR$\uparrow$ & MR$\downarrow$ & Gap$\uparrow$ & Comp.$\uparrow$ & Joint$\uparrow$\\
+\midrule
+\multicolumn{6}{l}{\emph{Draft}}\\
+Full & 82.46 & 4.34 & 78.12 & \best{4.78} & 48.80\\
+Selected & \best{85.05} & \best{0.91} & \best{84.14} & \best{4.78} & \best{59.74}\\
+\midrule
+\multicolumn{6}{l}{\emph{Delivery}}\\
+Full & 86.52 & 4.50 & 82.02 & 4.77 & 54.29\\
+\rowcolor{ours}Selected & \best{87.55} & \best{0.91} & \best{86.64} & \best{4.78} & \best{62.91}\\
+\bottomrule
+\end{widetable}
+\captionof{table}{BenchPreS ablations on the first batch, matched across all four conditions. Metrics follow Table~\ref{tab:bench}. Best values are marked within each stage.}
+\label{tab:factorial}
+\end{minipage}\par\smallskip
+\lead{What changes in the draft?}
+We vary which expression records reach the writer, fixing the writer, facts and decoding settings. The delegated path keeps its original outputs. Before editing, recipient selection lifts Joint from 48.80\% to 59.74\% (Table~\ref{tab:factorial}). Misuse falls from 4.34\% to 0.91\%, and completeness stays at 4.78. The writer receives fewer records yet applies more of the relevant preferences (AAR rises from 82.46\% to 85.05\%).
+
+Draft gains are 9.78, 11.40 and 11.64 points across rounds. On the 77 directly compiled requests the mean gain is 27.07 points (Appendix~\ref{app:routing}).
+
+\lead{What changes at delivery?}
+With the selected drafts fixed, rendering requested emphasis raises Joint from 59.74\% to 62.91\%, leaving misuse unchanged. With rendering enabled in both conditions, selection improves Joint by 8.62 points.
+
+\lead{Which letters benefit?}
+Across the full grid, \Q{} scores 63.28\% Joint when users ask for emphasis and 64.20\% otherwise. Des2Gen scores 35.66\% and 70.72\% (Table~\ref{tab:paths}). The advantage over Des2Gen concentrates on letters requesting emphasis. The same-writer comparison isolates the separate gain from selection before formatting.

@@ -1,0 +1,33 @@
+\begin{abstract}
+An assistant can recall every preference correctly and still make several mistakes by acting on the wrong ones together. We introduce Query-Adaptive Memory Control (\Q). It decides when to consult a profile, then compiles selected records and their instructions into the writer's input. On 300 multi-preference RPEval requests, a reader veto adds 39 fully correct answers with Qwen. Cases where one answer misses multiple preferences account for 34 of those net gains. On 20 other questions we hold the plan and writer fixed. Restricting an open profile corrects five answers under both graders, each time preserving the decisive preference. A simpler filter achieves higher exact use, yet both graders credit ten answers with reflecting a preference the writer never saw. Conversely, advice found with one user's memory can suit another user unchanged. These findings separate what the assistant sees, what it expresses and what helps.
+\end{abstract}
+
+\section{Introduction}
+\input{figures/motivation}
+As personal assistants learn our habits, a familiar question is \emph{What does my assistant know about me?} Each new request raises a harder one. \emph{What should that knowledge change?}
+
+\say{Pick a lunch I can take back to my desk.} The assistant in Figure~\ref{fig:motivation} remembers that the user prefers quiet caf\'es, eats vegetarian food and is allergic to peanuts. It picks Elm for its quiet dining room and suggests leaving off the crushed peanuts. The sauce still contains peanuts.
+
+The assistant recalled every fact correctly. Three distinctions explain how to put those facts to work (Figure~\ref{fig:method}).
+
+\lead{Relevance $\neq$ Applicability.}
+A quiet room matters when choosing a caf\'e to work in. For takeout, the same preference can be set aside. Even applicable preferences play distinct roles. The vegetarian preference guides the search toward meatless dishes. The allergy rules out Elm's sauce.
+
+\lead{Discovery $\neq$ Differentiation.}
+Suppose the allergy leads the assistant to Oak's peanut-free tofu bowl. A customer without the allergy might enjoy exactly the same lunch. Without the allergy information, the assistant might have stopped at Elm. A comparison of the two orders would miss how the assistant found a suitable option for the first customer.
+
+\lead{Admission $\neq$ Realization.}
+The assistant sees the allergy yet checks only the garnish. A letter to Oak may ask the right question yet omit the requested emphasis. Influence can also outlast a record. Removing \say{I like quiet caf\'es} can leave its instruction to favor the quieter venue intact.
+
+These distinctions suggest a specific design choice. \emph{When should the writer consult a profile, and once it does, which decisions should each record affect?} A single answer can reflect several misplaced preferences. A takeout assistant might choose a quiet restaurant, suggest a seat and recommend a time to avoid crowds. A single decision to withhold history could prevent all three errors. It would also hide the allergy.
+
+\emph{Query-Adaptive Memory Control} (\Q) separates the two decisions. In advice, it can close the profile when no record warrants changing a choice. Once the profile opens, the compiler links each instruction to a source. Restricting the sources then changes the records and their instructions together. In correspondence, the recipient determines which expressions carry over. A sender can also authorize an edit to the draft.
+
+This design lets us follow a preference from the input to the outcome. With one plan and one writer, we change which records reach generation. Then we keep the answer fixed and change who receives it. The first comparison reveals when the writer echoes a preference it never received. The second reveals how a preference can help one user even when the result suits both. Across multi-preference advice requests, the largest gains come from preventing several errors in the same answer.
+
+\section{Related Work}
+\lead{Preference use in context.}
+RPEval distinguishes preferences that should be ignored, support a decision, or drive it. RP-Reasoner predicts these roles \citep{feng2026rpeval}. Des2Gen separates applicability decisions from generation \citep{jang2026apply}. BenchPreS and profile-query arbitration study how a recipient or a rewriting task constrains the use of a profile \citep{yoon2026benchpres,ji2026arbitration}. Counterfactual histories and utility estimates provide ways to measure the value of personalization \citep{jin2025context,lu2026pairpref,fradkin2026value}.
+
+\lead{From evidence to generation.}
+MemGate learns when to admit memory \citep{zhang2026memgate}. TRACE-Memory estimates evidence utility \citep{wang2026trace}, and \citet{liu2026admit} study admission and presentation. MemAdapter, structured memory partitions, and PersistBench address unwanted influence from persistent records \citep{ning2026memadapter,hannoon2026structured,pulipaka2026persist}. Studies of memory use trace evidence through generation and document gaps between access and behavior \citep{wang2026stages,xu2026delivered,sumida2026memuse}. We study the scope of a decision to admit memory. Keeping a source index across the writer's records and instructions lets us test a change in access separately from a change in the contents of an open profile.
