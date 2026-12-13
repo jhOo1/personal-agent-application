@@ -36,7 +36,7 @@ Tables & Comparison & Assigned & Matched outcomes\\
 \endgroup
 
 \topic{RPEval.}
-Micro scores individual roles and Macro scores complete requests. Three baseline splits had incomplete results without identifiable request IDs. We replace each entire 150-question split, reconstructing Des2Gen on explicit single and implicit multiple and using the original three-stage MemAdapter on implicit multiple. We retain other splits. Retries cover transport, malformed output or truncation up to 32,768 tokens. We keep the first valid fields.
+Micro scores individual roles and Macro scores complete requests. For the Qwen writer, three 150-question baseline splits replace incomplete runs. We use the reconstructed Des2Gen on explicit single and implicit multiple, and the three-stage MemAdapter on implicit multiple. For these replications we retry transport errors, malformed outputs and truncation up to 32,768 tokens, keeping the first valid fields. Other splits retain their original outcomes.
 
 \topic{GPT-4.1 coverage.}
 All methods have grades on 279 explicit and 238 implicit requests (279 and 235 for verbose generation). Invalid rankings score zero. Giving the seven unresolved QAMC outcomes zero or full credit yields 66.79--68.47\% Micro and 59.83--61.00\% Macro across all assignments. Des2Gen scores 74.76\% and 58.67\%.
@@ -58,4 +58,5 @@ Risk tracks require three passing draws. Strict beneficial use requires full cre
 
 \topic{Fixed choices.}
 Each menu supplies an Empty choice and two Compiled choices. Excluding the single menu with an invalid Empty answer leaves 13 of 15 four-choice successes for Compiled.
+\input{sections/procedure}
 \end{document}

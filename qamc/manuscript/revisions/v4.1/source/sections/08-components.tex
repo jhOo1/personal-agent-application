@@ -14,17 +14,14 @@ Across 94 question--profile assignments the two-draft pool gives $(B,S,P)=(67,80
 Pairing Empty with Both off instead gives $(56,69,76)$. Pairing it with a full-history writer using its own prompt gives $(56,82,86)$. Pooling all four drafts gives $(56,87,89)$. Three of four previously split questions, including the dorm example, now admit a common solution.
 
 \lead{Two active profiles.}
-Each grader rates 312 text--profile pairs. The specified parser accepts a single digit and assigns zero to malformed outputs. In 34 GLM replies, a score appears alone on the first line followed by an explanation. We read that line consistently for all 624 replies, recovering three zeros, 30 ones and one two before normalization. Under the original parser the GLM totals $(B,S,P,A_{\rm Compiled})$ are $(21.5,38,45,38)$ and the cross-grader gain is 6.99. The Compiled advantage in its own pool stays at 4.5 and reassignment still adds one. DeepSeek scores are unchanged. Prior Drive has one missing delivery, counted as zero.
+Each grader rates 312 text--profile pairs. In 34 GLM replies the requested digit occupies the first line and an explanation follows. We use the first line throughout. Requiring the entire reply to be a digit and scoring failures as zero gives GLM totals $(B,S,P,A_{\rm Compiled})=(21.5,38,45,38)$ and leaves DeepSeek unchanged. Both parsers give the same eight questions and the same four requiring a mixture in Section~\ref{sec:witness}. Prior Drive has one missing delivery, scored zero.
 
 We resample 24 whole questions 10,000 times. Under first-line scoring, the 95\% intervals for $P-S$ are $[3.5,9.5]$ and $[5,10.5]$. Requiring full credit gives gaps of 11 and eight. For cross-grader transfer, we average over tied optima, evaluate with the other grader and average directions within each question. For Compiled minus Full the intervals are $[-9,1]$ and $[-8.5,2]$.
 
-\lead{Can a shared answer replace both deliveries?}
-For delivered drafts $d_i$, replacing both with $y$ changes only scores for $d_i\ne y$. Thus
-\[
- A-S=\min_{y\in Y}\sum_{i:d_i\ne y}
- \bigl(u_i(d_i)-u_i(y)\bigr).
-\]
-Let $\ell_i(y),h_i(y)$ be the two grades in ascending order. Use one grade per cell throughout. Assigning $\ell_i(d_i)$ to each delivery and $h_i(y)$ to each alternative minimizes every difference simultaneously. This tight lower bound remains positive for Compiled on three questions.
+\lead{Testing single policies.}
+We keep the shared pool $Y$ fixed. For separate answers, let $D$ be the allowed pairs. To test whether one input policy suffices, take $D=\bigcup_k\{y_0,y_1^k,y_2^k\}^2$ over policies $k$, retaining all affiliations of identical texts. Write $r(d,y)$ for the sum in Eq.~\ref{eq:margin}. Choosing before resolving grades gives $\max_{d\in D}\min_y r(d,y)$. Choosing afterward gives $\min_y\max_{d\in D}r(d,y)$ since the same grades minimize every comparison to $y$.
+
+Both tests give four questions for one policy and eight for all pairs. Each of the eight has a pair originally written for its respective recipients. Counting only full credit gives three and five. Letting all 34 formatting exceptions vary from zero to full credit gives one and four for the second test. Within each question identical writer requests share an answer, giving 156 distinct inputs and drafts in total.
 
 \lead{Menu comparisons.}
 We match menu, plan and record order with no attached instructions. Twelve menus have both inputs for both users at both prices. Four lack one unique-price choice and three shared tied-price choices in total. Allowing either outcome for each, adding the secondary record changes the total by $-1$ to 0 at unique prices and 16 to 19 at ties.
@@ -46,7 +43,7 @@ The first batch has two ungraded direct drafts and five missing Des2Gen outcomes
 \section{Two more drafts per question}
 \label{app:expansion}
 \input{figures/expansion}
-At temperature zero we interleave both additions for the same 24 plans. Expansions from Compiled and Full contain 114 and 120 distinct drafts respectively. Of 392 ratings per grader, one GLM rating is missing and scores zero.
+We interleave both additions at temperature zero. Within the first batch, identical calls share a draft. We make a fresh call per added slot. All 96 return different text from their original, across 80 distinct inputs. The expansions from Compiled and Full contain 114 and 120 distinct drafts respectively. One GLM rating of 392 is missing and scores zero.
 
 For Compiled, switching versus repeating changes $P$ by $3$ $[-0.5,7.5]$ and $3.5$ $[-0.5,8.5]$ (10,000 paired question resamples). Cross-grader selection gives $2.48$ $[-1.48,7.31]$ averaged over directions. Starting from Full, both graders give switching one extra point.
 

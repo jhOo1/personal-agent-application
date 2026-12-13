@@ -53,10 +53,29 @@ We obtain 156 distinct drafts. We read each grader's score on the first line (Ap
 Pooling all policies (Figure~\ref{fig:paired}) raises the best shared score to 39.5 and 33.5, against 40 and 32.5 for Compiled. Full has the highest delivery scores. Choosing separately adds 6.5 and 7.5 points over sharing. If one grader chooses and the other scores, the gain averages 7.50 across directions ($[4.97,10.09]$).
 
 \lead{A gift for a teacher.}
-One user dislikes flowers. Another avoids inscriptions. The first gets an engraved bookmark. Each Compiled suggestion earns full credit for its recipient alone. A records-only draft offers a pen without engraving. It earns full credit for both.
+One user dislikes flowers. Another avoids inscriptions. The first Compiled draft suggests an engraved bookmark. Each draft earns full credit only for its intended recipient. A records-only draft offers a pen without engraving. It earns full credit for both.
 
-\lead{Where is the remaining gain?}
-Reassigning Empty and the two Compiled drafts optimally ($P_c$) recovers one point per grader over actual delivery. Other drafts account for 5 of 6 remaining points under GLM and 7.5 of 8.5 under DeepSeek ($P-P_c$).
+\subsection{Can one policy find both answers?}
+\label{sec:witness}
+We keep every draft as a shared alternative. Suppose we could pick the most favorable input policy for each question, give either of its drafts to either person, or fall back to Empty. Would this freedom be enough to beat the best shared answer?
+
+\lead{A test under grader disagreement.}
+Let $\ell_i(y)$ and $h_i(y)$ be the lower and higher grades for draft $y$ and user $i$. Allow each score to lie anywhere between them. For a proposed pair $d=(d_1,d_2)$, we want to know whether even the smallest advantage over sharing is positive. Whenever a person would receive the same draft either way, their score cancels. The remaining differences give
+\begin{equation}
+ m(d)=\min_{y\in Y}\sum_{i:d_i\ne y}
+ \bigl(\ell_i(d_i)-h_i(y)\bigr).
+ \label{eq:margin}
+\end{equation}
+For a given shared draft $y$, give it the higher grades and every other draft the lower grades. This attains the stated difference for all pairs simultaneously. Minimizing over $y$ gives the exact worst case for $d$.
+
+\lead{What each user needs.}
+On 12 of 24 questions, a shared draft improves on Empty for at least one person without hurting the other throughout these score ranges. On eight questions a fixed pair beats every shared alternative by at least half a point. Five questions satisfy both tests.
+
+\lead{When the input must differ.}
+On four of the eight questions a single policy suffices. The other four require drafts from different input policies to retain the guarantee. Even choosing the policy after resolving disagreements and allowing reassignment or fallback gives the same split (Appendix~\ref{app:controls}). The original Compiled deliveries pass on three questions and Full on four.
+
+\lead{A reunion in Chengdu.}
+One organizer needs step-free travel. A second wants to avoid holiday crowds. The Prior Drive draft for the first links short taxi rides with level routes. Both graders give it full credit for that user and zero for the other. For the second organizer, Compiled retains the same record as Prior Drive and adds an instruction to avoid busy sights. Its draft opens at a teahouse. Pairing these two drafts secures a half-point margin over every shared option (Supplement S1). Neither policy alone secures that margin.
 
 \lead{Could we just write again?}
-We add two calls per pair with the plan fixed (Table~\ref{tab:expansion}). Repeating Compiled raises $P$ by 1.5 and 4.5 points. Using Full instead yields 3 and 3.5 more than repeating. Both intervals span zero. A second attempt alone can uncover a better choice.
+We add two writer calls per question, keeping the plan fixed (Table~\ref{tab:expansion}). Repeating Compiled raises $P$ by 1.5 and 4.5 points. Using Full instead improves on repeating by 3 and 3.5 points in $P$, but only 0.5 and 0 in $S$. Both paired intervals for the difference in $P$ include zero. A second attempt with the same input can also uncover a better choice.

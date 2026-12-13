@@ -166,6 +166,8 @@ def check_choice():
 def verify():
  import paired_panel
  paired_panel.verify()
+ import choice_witness
+ choice_witness.check(choice_witness.report(exhaustive=True))
  import budget_panel
  budget=budget_panel.check()
  assert budget_panel.table(budget)==(root/'figures/expansion.tex').read_text(encoding='utf8')
@@ -248,5 +250,5 @@ def verify():
    _,name,*fields=[x.strip() for x in line.strip('|').split('|')]
    glms[name]=[str(D(v).quantize(D('0.1'),rounding=ROUND_HALF_UP)) for v in fields[:2]]+fields[2:]
  assert [glms[n] for n in ('RP-Reasoner','Des2Gen','MemAdapter','MemGate','QAMC')]==t[9][-5:]
- print(f'{len(data)} entries plus 24 expansion entries in 8 paper tables and 5 separate tabulations, plus 48 paired, price and benefit values verified. Repeated entries, leaders, coverage, withdrawal, disagreement, price and access checks passed.')
+ print(f'{len(data)} entries plus 24 expansion entries in 8 paper tables and 5 separate tabulations, plus 48 paired, price and benefit values verified. Repeated entries, leaders, coverage, withdrawal, fixed pairs, input identities, disagreement, price and access checks passed.')
 if __name__=='__main__':verify()

@@ -1,5 +1,5 @@
 \begin{abstract}
-An assistant recommends the same lunch to two people. One has a food allergy. Did memory help? We introduce Query-Adaptive Memory Control (\Q), which links each remembered fact to the instructions it contributes to a writer. We can withdraw both while keeping the task plan fixed. On RPEval, \Q{} improves whole-request accuracy over Des2Gen by 8.2 percentage points with Qwen. We then test when a memory helps discover an answer that two people could share. On 24 questions with two active profiles each, all four input policies gain from giving each person their own draft. For \Q{}, the advantage over sharing the best of its drafts and a no-memory answer is 4.5 and 3.5 points out of 48 under two graders. Adding drafts from other policies changes those margins to $+0.5$ and $-1$. Whether different answers help depends on the alternatives a writer finds.
+Two people receive the same lunch recommendation. One has a food allergy. Did memory help? The allergy may have helped the assistant find a meal that both people would choose. We introduce Query-Adaptive Memory Control (\Q), which links each record to the instructions it contributes to a writer. On RPEval, \Q{} improves whole-request accuracy over Des2Gen by 8.2 percentage points with Qwen. To study how memory shapes a decision, we vary the writer's input under a fixed task plan, then score each draft for two recipients. On 12 of 24 additional questions a shared draft improves on the no-memory answer for one user without hurting the other, even allowing for grader disagreement. On eight questions two drafts beat every shared alternative. Four of these guarantees require combining drafts from different memory policies. A better shared answer and a further gain from personalization can coexist.
 \end{abstract}
 
 \section{Introduction}
@@ -10,9 +10,9 @@ The assistant recalled every preference. It let the noise level decide where I a
 
 Suppose the assistant now recommends Oak's peanut-free tofu bowl. My colleague, who has no allergy, might happily order it too. The bowl's appeal to both of us tells us little about how the assistant found it. To find out, we need the answer it would have given me without my history.
 
-This comparison poses a technical problem. A writer can receive both a record about quiet caf\'es and a separate instruction to favor quiet venues. Removing the record leaves the instruction in place. And if we regenerate the entire response from scratch, we may change the task plan as well.
+There are two decisions to separate. What should the writer see while looking for an answer? Once it has found a good answer, who should receive it? The distinction is hard to study if a writer sees both a record about quiet caf\'es and a separate instruction to favor quiet venues. Removing the record leaves the instruction in place. Replanning the task may change the search itself.
 
-We introduce \emph{Query-Adaptive Memory Control} (\Q). It compiles a history into records and instructions that share source identifiers. We can keep a plan fixed, change the evidence available to the writer and trace the consequences through delivery. Three distinctions guide the design (Figure~\ref{fig:method}).
+We introduce \emph{Query-Adaptive Memory Control} (\Q). A use such as \say{prefer a quiet venue} carries the identifier of the record that licensed it. We can hold the plan fixed and withdraw the record, the instruction or both. Three distinctions guide our design (Figure~\ref{fig:method}).
 
 \lead{Relevance $\neq$ applicability.}
 A quiet room matters for a working lunch. For takeout, a dining preference can be topical yet irrelevant to the choice of meal. We decide whether to consult memory and which records to use.
@@ -24,7 +24,7 @@ A dietary constraint can help find a meal that works for both of us. We vary the
 A writer can see my request to emphasize the question about the sauce and still omit the emphasis. We compare the draft and the delivered letter on identical wording.
 
 \lead{Contributions.}
-We develop a way to intervene on records and their uses at the writer's input. We test how these interventions affect preference use in advice, letters and recurring requests. We then measure how much of a gain two users can share. A controlled price change lets us test whether a writer switches from a common answer to separate answers precisely when a secondary preference becomes decisive.
+We introduce source-linked compilation and use it to isolate the effects of records, instructions and rendering. We compare complete assistants on advice, letters and recurring requests. Finally, we give an exact test of whether any shared answer in a pool can match two personalized deliveries under grader disagreement. In a controlled travel task, a single price change switches which memory should decide the outcome.
 
 \section{Related Work}
 \lead{Deciding what to use.}

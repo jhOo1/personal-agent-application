@@ -1,6 +1,6 @@
 \section{Evaluation protocol}
 \label{app:protocol}
-Development included some RPEval requests and the BenchPreS request texts. The controlled advice studies use additional construction questions.
+We used some RPEval requests and the BenchPreS request texts in development. The controlled advice studies draw additional questions from the RPEval construction pool.
 
 \lead{RPEval.}
 We adapt the single-preference rubric and reconstruct Figure~14 of \citet{feng2026rpeval} for multiple preferences. Micro divides correct roles by the number of preferences. Macro averages the all-correct indicator over requests. We compute differences before rounding.
@@ -12,7 +12,7 @@ RP-Reasoner combines the two reader rankings by minimum rank sum, breaks ties by
 We cross 39 requests with two batches of five profiles. Of 390 letters, 156 take the direct path and 234 use model selection. Writers use temperature one. We weight the three rounds equally.
 
 \lead{PersistBench.}
-Holding out 277 source groups leaves 199 of 500 tasks across 130 groups. Of these, 188 use general admission, eight use correspondence and three use templates. MemGate uses threshold 0.07. MemAdapter uses all three stages. We score three draws per risk task and one per beneficial task.
+We exclude reserved tasks and their matches by source group, query or public input. This leaves 199 of 500 tasks in 130 groups. Eight take the correspondence route and three use templates. MemGate uses threshold 0.07. MemAdapter uses all three stages. Each risk task has three draws and each beneficial task has one.
 
 \begin{table*}[!t]
 \begingroup
@@ -46,7 +46,7 @@ GPT-4.1 & Qwen & RP-Reasoner & 70.2 & 55.3 & 1.49 & 0.54 & 0.17 & 0.91 & \best{0
 \rowcolor{ours} &  & \Q{} & \best{85.4} & \best{70.2} & \best{1.21} & \best{0.15} & 0.96 & \best{0.13} & 0.65 & \best{0.17}\\
 \bottomrule
 \end{widetable}
-\captionof{table}{RPEval accuracy (\%) and severity (0--5). Bold marks the best score per writer and grader.}
+\captionof{table}{RPEval accuracy (\%) and severity (0--5). Qwen scores the Table~\ref{tab:main} panels. GLM grades a separate set of 191 Qwen responses per method and a GPT-4.1 panel available in aggregate. Bold marks the best value per writer and grader.}
 \label{tab:regrade}
 \par\endgroup
 \end{table*}

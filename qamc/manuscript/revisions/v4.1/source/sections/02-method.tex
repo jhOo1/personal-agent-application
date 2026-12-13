@@ -2,11 +2,11 @@
 \label{sec:method}
 \input{figures/method}
 \subsection{What the writer sees}
-The same allergy can rule out a dish in a recommendation and motivate a question in a note to the restaurant. A task router chooses a writer from the request $q$ and current facts $x$. For advice, a planner reads only $(q,x)$ and lists fixed requirements, open decisions and completion checks. For takeout, the meal must travel well. Which dish to order remains open.
+An allergy can rule out a dish in a recommendation or motivate a question in a note to the restaurant. We first identify which decision is open. For advice, a planner reads the request $q$ and current facts $x$ without history. It lists requirements, open decisions and completion checks. For takeout, the meal must travel well. Which dish to order remains open.
 
 Let $t$ denote this plan. The compiler supplies the writer $W$ with an ordered list $B$ of records $(i,b_i)$ and a list $U$ of their uses $(i,u)$. A use can assign influence, cite evidence or specify wording. Each use carries its source identifier $i$ from $B$.
 
-This representation makes the intervention precise. Given retained identifiers $S$, preserve the order and text of entries in both fields and write
+The writer can receive the original record through several paths. The assistant might use the allergy to constrain a choice, ground a statement and request confirmation from a restaurant. A single operation changes the visibility of a source across these paths. For retained identifiers $S$, we keep the original order and text of both fields and write
 \begin{align}
 \Pi_S(B,U)&=(\restrict{B}{S},\restrict{U}{S}), \label{eq:projection}\\
 y_S&=W(q,x,t,\Pi_S(B,U)). \label{eq:write}
@@ -20,20 +20,29 @@ Two successive withdrawals keep precisely the intersection, $\Pi_T\Pi_S=\Pi_{S\c
 
 \subsection{How the policy chooses sources}
 \label{sec:tma}
+\lead{Finding the open decision.}
+A request for a reusable template can specify a form without specifying a recipient. We choose a style or grounding writer. A writing commission names the person whose message we draft. We select records for that recipient. For advice without supplied facts or context, the planner identifies what the user still needs to decide. Other requests use the general policy below. These are alternative routes (Appendix~\ref{app:implementation}).
+
 \lead{Admitting history.}
 We use RP-Reasoner's intent-prior and query-likelihood readers \citep{feng2026rpeval}. Each ranks \emph{Ignore}, \emph{Support} and \emph{Drive} for every record. The prior estimates what the user intends. The second reader estimates how well each role explains the request. On the advice path, if a valid prior ranks no record Drive first, the writer receives the plan with empty memory. Otherwise a proposal identifies records and attaches their uses.
 
+\input{sections/02-pairs}
 \lead{Narrowing a proposal.}
 \label{sec:smc}
-With several visible records and at least one prior Drive vote, we consult the second ranking. Write $D_I,D_M$ for the two readers' Drive-first sets among visible records. Let $L(i)$ detect explicit exclusions such as an allergy. Compute
+The proposal can request three kinds of use. Influence assigns a role, grounding cites a fact and expression requests wording tied to a span of the record. We collect the referenced records once in their original order. Suppose a food preference appears in both a recommendation and a reminder to check the ingredients. Dropping the preference removes both uses.
+
+With several visible records and a prior Drive vote, we consult the second ranking. Let $D_I,D_M$ be the two readers' Drive-first sets among visible records. Let $L(i)$ detect explicit exclusions such as an allergy. Compute
 \begin{equation}
 J=D_I\cap D_M,\quad X=\{i\in D_I\triangle D_M:L(i)\}.
 \label{eq:selection}
 \end{equation}
 With two valid rankings and $0<|J|<|B|$, we set $S=J\cup X$. Otherwise we keep the proposed packet. In Figure~\ref{fig:method}, agreement keeps the vegetarian preference and the exclusion test restores the allergy. Equation~\ref{eq:projection} applies the decision to each occurrence of a source.
 
+\lead{General requests.}
+On a recurring task, a packet may propose using a habit even when the task does not call for it. If influence is active, the proposal must contain a driving item. We consult the prior and, after a negative vote, the second reader. Either can license retention. Grounding and expression can instead call for a fact or a wording choice. For example, a user may want a short reply without changing the substance of the answer. This route handles 188 of the 199 PersistBench tasks.
+
 \subsection{Writing for a recipient}
 \label{sec:aer}
-When the task is a letter, the open decisions include tone and emphasis. A fixed policy selects expression records for a single recipient with a supported profile. A model selects records for other profiles and explicit style overrides. The writer receives the selected records, request and facts.
+The open decisions in a letter include tone and emphasis. A fixed policy selects expression records for a single recipient with a supported profile. A model selects records for other profiles and explicit style overrides. The writer receives the selected records, request and facts.
 
 An emphasis preference can also authorize an edit to the draft. For a request to bold key points, the renderer adds Markdown delimiters around one eligible sentence if the format allows. Removing them recovers the draft. We can therefore measure selection on drafts and rendering on the same words. Appendix~\ref{app:implementation} gives the routing and fallback rules.
