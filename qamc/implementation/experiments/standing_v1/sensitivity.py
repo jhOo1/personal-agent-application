@@ -232,6 +232,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path, help="Existing private standing_v1 root")
     args = parser.parse_args()
+    # On Windows, tempfile may probe the filesystem before resolving the token cache.
+    # Use only the already populated tokenizer directory under this read-only guard.
+    if os.environ.get("TEMP") and "TIKTOKEN_CACHE_DIR" not in os.environ:
+        cached = Path(os.environ["TEMP"]) / "data-gym-cache"
+        if cached.is_dir():
+            os.environ["TIKTOKEN_CACHE_DIR"] = str(cached)
     sys.addaudithook(guard)
     try:
         check(__debug__, "assertions required")

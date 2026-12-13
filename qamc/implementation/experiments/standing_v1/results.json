@@ -1,0 +1,289 @@
+{
+ "n": 200,
+ "unavailable_gold": 4,
+ "initial_gold_parsed": 188,
+ "specialist": 0,
+ "plans": 200,
+ "routes": {
+  "EMPTY_NATIVE": 144,
+  "KEEP": 56
+ },
+ "different": {
+  "empty": 56,
+  "full": 200,
+  "prior": 58,
+  "broad": 142,
+  "records": 56
+ },
+ "methods": {
+  "empty": {
+   "n": 200,
+   "usable_selection": 200,
+   "exact_selection": 50,
+   "selected": 0,
+   "applicable": 352,
+   "applicable_kept": 0,
+   "recall": 0.0,
+   "unrelated": 1782,
+   "unrelated_kept": 0,
+   "exposure": 0.0,
+   "parsed": 198,
+   "strict": 198,
+   "exact": 7,
+   "accuracy": 3.5,
+   "possible": 13,
+   "comparable": 194,
+   "omitted": 488,
+   "extra": 1073,
+   "nlsi": {
+    "valid": 200,
+    "errors": 0,
+    "exact": 7,
+    "f1": 25.4316
+   },
+   "taps": {
+    "valid": 200,
+    "errors": 0,
+    "exact": 8,
+    "f1": 27.5872
+   }
+  },
+  "full": {
+   "n": 200,
+   "usable_selection": 200,
+   "exact_selection": 0,
+   "selected": 2134,
+   "applicable": 352,
+   "applicable_kept": 352,
+   "recall": 100.0,
+   "unrelated": 1782,
+   "unrelated_kept": 1782,
+   "exposure": 100.0,
+   "parsed": 200,
+   "strict": 200,
+   "exact": 46,
+   "accuracy": 23.0,
+   "possible": 50,
+   "comparable": 196,
+   "omitted": 168,
+   "extra": 930,
+   "nlsi": {
+    "valid": 200,
+    "errors": 0,
+    "exact": 48,
+    "f1": 55.5067
+   },
+   "taps": {
+    "valid": 200,
+    "errors": 0,
+    "exact": 53,
+    "f1": 59.7573
+   }
+  },
+  "prior": {
+   "n": 200,
+   "usable_selection": 200,
+   "exact_selection": 54,
+   "selected": 17,
+   "applicable": 352,
+   "applicable_kept": 17,
+   "recall": 4.8295,
+   "unrelated": 1782,
+   "unrelated_kept": 0,
+   "exposure": 0.0,
+   "parsed": 198,
+   "strict": 198,
+   "exact": 7,
+   "accuracy": 3.5,
+   "possible": 13,
+   "comparable": 194,
+   "omitted": 470,
+   "extra": 1058,
+   "nlsi": {
+    "valid": 200,
+    "errors": 0,
+    "exact": 7,
+    "f1": 27.3024
+   },
+   "taps": {
+    "valid": 200,
+    "errors": 0,
+    "exact": 8,
+    "f1": 29.5004
+   }
+  },
+  "broad": {
+   "n": 200,
+   "usable_selection": 200,
+   "exact_selection": 122,
+   "selected": 307,
+   "applicable": 352,
+   "applicable_kept": 253,
+   "recall": 71.875,
+   "unrelated": 1782,
+   "unrelated_kept": 54,
+   "exposure": 3.0303,
+   "parsed": 198,
+   "strict": 198,
+   "exact": 27,
+   "accuracy": 13.5,
+   "possible": 33,
+   "comparable": 194,
+   "omitted": 231,
+   "extra": 979,
+   "nlsi": {
+    "valid": 200,
+    "errors": 0,
+    "exact": 28,
+    "f1": 46.8082
+   },
+   "taps": {
+    "valid": 200,
+    "errors": 0,
+    "exact": 31,
+    "f1": 50.8731
+   }
+  },
+  "records": {
+   "n": 200,
+   "usable_selection": 200,
+   "exact_selection": 54,
+   "selected": 113,
+   "applicable": 352,
+   "applicable_kept": 32,
+   "recall": 9.0909,
+   "unrelated": 1782,
+   "unrelated_kept": 81,
+   "exposure": 4.5455,
+   "parsed": 199,
+   "strict": 199,
+   "exact": 9,
+   "accuracy": 4.5,
+   "possible": 14,
+   "comparable": 195,
+   "omitted": 464,
+   "extra": 1085,
+   "nlsi": {
+    "valid": 200,
+    "errors": 0,
+    "exact": 9,
+    "f1": 28.4107
+   },
+   "taps": {
+    "valid": 200,
+    "errors": 0,
+    "exact": 11,
+    "f1": 30.6291
+   }
+  },
+  "compiled": {
+   "n": 200,
+   "usable_selection": 200,
+   "exact_selection": 54,
+   "selected": 113,
+   "applicable": 352,
+   "applicable_kept": 32,
+   "recall": 9.0909,
+   "unrelated": 1782,
+   "unrelated_kept": 81,
+   "exposure": 4.5455,
+   "parsed": 199,
+   "strict": 199,
+   "exact": 8,
+   "accuracy": 4.0,
+   "possible": 13,
+   "comparable": 195,
+   "omitted": 464,
+   "extra": 1155,
+   "nlsi": {
+    "valid": 200,
+    "errors": 0,
+    "exact": 8,
+    "f1": 26.9884
+   },
+   "taps": {
+    "valid": 200,
+    "errors": 0,
+    "exact": 9,
+    "f1": 29.0137
+   }
+  }
+ },
+ "contrasts": {
+  "empty": {
+   "wins": 1,
+   "losses": 0,
+   "ties": 199,
+   "pp": 0.5,
+   "ci": [
+    0.0,
+    1.5
+   ],
+   "unresolved_pp": [
+    0.0,
+    0.5
+   ],
+   "p_exact": null
+  },
+  "full": {
+   "wins": 4,
+   "losses": 42,
+   "ties": 154,
+   "pp": -19.0,
+   "ci": [
+    -25.0,
+    -13.0
+   ],
+   "unresolved_pp": [
+    -21.0,
+    -16.5
+   ],
+   "p_exact": null
+  },
+  "prior": {
+   "wins": 1,
+   "losses": 0,
+   "ties": 199,
+   "pp": 0.5,
+   "ci": [
+    0.0,
+    1.5
+   ],
+   "unresolved_pp": [
+    0.0,
+    0.5
+   ],
+   "p_exact": 1.0
+  },
+  "broad": {
+   "wins": 1,
+   "losses": 20,
+   "ties": 179,
+   "pp": -9.5,
+   "ci": [
+    -14.0,
+    -5.5
+   ],
+   "unresolved_pp": [
+    -11.5,
+    -8.0
+   ],
+   "p_exact": null
+  },
+  "records": {
+   "wins": 0,
+   "losses": 1,
+   "ties": 199,
+   "pp": -0.5,
+   "ci": [
+    -1.5,
+    0.0
+   ],
+   "unresolved_pp": [
+    -0.5,
+    -0.5
+   ],
+   "p_exact": null
+  }
+ }
+}
