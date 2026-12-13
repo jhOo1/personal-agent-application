@@ -1,7 +1,8 @@
-\subsection{Holding the writer fixed}
+\section{Which decisions account for the gains?}
+\subsection{Admitting a profile}
 \label{sec:fixed}
-We return to all 20 questions and their three profiles. Each row of Table~\ref{tab:fixed} uses the same writer and plan. We vary the evidence and its instructions. Gate controls access to the full history. Prior Drive passes only records the prior ranks decisive, without instructions.
-\par\smallskip
+For each of 20 questions from the RPEval construction pool, we vary one record between Ignore, Support and Drive. Three irrelevant records stay fixed. GLM-5.3-Flash and DeepSeek-Flash independently score the resulting answers. All rows of Table~\ref{tab:fixed} use the same Qwen writer and question-only plan. Gate passes the full history when \Q{} admits a record. Prior Drive passes only the records the prior ranks decisive. Both off bypasses the veto and projection while retaining the packet builder.
+
 \noindent\begin{minipage}{\linewidth}
 \centering\small
 \begin{widetable}{lrrrrrr}{14}
@@ -21,14 +22,17 @@ Both off & \best{60} & 15 & 15 & 54 & 16 & 15\\
 \captionof{table}{One writer and one task plan per question. Counts on 60 profiles for suitability, exact use and their intersection. Both off disables the veto and projection.}
 \label{tab:fixed}
 \end{minipage}\par\smallskip
-\noindent Relative to disabling both controls, the veto changes 29 inputs and contributes ten and 14 additional exact answers. Projection changes seven others and adds four under each grader. The combined gains are 23.3 and 30.0 points (95\% question bootstrap intervals $[10.0,36.7]$ and $[15.0,45.0]$).
+\noindent Exact use requires all applicable preferences and no others. Suitability asks whether the answer works for the user. Full and Both off each lead on suitability under one grader. Prior Drive leads on exact use and the intersection. Compiled adds one suitable answer over Prior Drive under each grader. Against Both off, Compiled raises exact use by 23.3 and 30.0 points (95\% question bootstrap intervals $[10.0,36.7]$ and $[15.0,45.0]$).
 
-\lead{A simpler choice.}
-Prior Drive leads on exact use and joint success. Compiled yields one more suitable answer per grader.
+On all 20 profiles whose only relevant preference offers support, the compiled input is empty. Yet GLM finds eight answers consistent with that preference and DeepSeek finds ten. Matching a preference in the answer alone is weak evidence of having consulted it.
 
-The distinction is clearest on profiles where a preference offers support without determining a choice. On all 20 such profiles, the compiled input is empty. The answers still match the supporting preference eight times under GLM and ten under DeepSeek. A match alone cannot establish that the writer used a memory.
+\subsection{Withdrawing sources and instructions}
+\label{sec:channels}
+We add a fourth profile with both a decisive and a supporting record to each question. Across 80 profiles, projection narrows 13 packets, removing 22 records and 28 instructions. We cross original and restricted records with original and restricted instructions under the same plan and writer.
 
-\subsection{Controlling the scope of memory}
+Restricting instructions alone leaves eight of 16 irrelevant preferences in use under either grader. Restricting records alone leaves one. Joint withdrawal gives the same total with no broken references (Appendix~\ref{app:controls}, Figure~\ref{fig:withdrawal}). This comparison locates most of the change in which records the writer sees.
+
+\subsection{One error or several?}
 \label{sec:mechanisms}
 \noindent\begin{minipage}{\linewidth}
 \centering\small
@@ -45,17 +49,13 @@ Variant & Micro$\uparrow$ & Macro$\uparrow$ & Sev.$\downarrow$ & Expl. & Impl.\\
 \end{widetable}
 \captionof{table}{Qwen ablations on RPEval. The last two columns split Macro-ACC (\%) by explicit and implicit preferences. $\ominus$ removes the indicated operation.}
 \label{tab:adviceabl}
-\end{minipage}\par
+\end{minipage}\par\smallskip
+\noindent We run a separate Qwen ablation on all 600 RPEval questions (Table~\ref{tab:adviceabl}). The veto changes 295 inputs and projection changes 55 others. A profile admitted by bypassing a negative vote lacks the Drive vote needed for projection. We can therefore reconstruct the joint ablation using the observed draft for each changed input. Together the two decisions raise exact matches from 368 to 400 (99 wins, 67 losses, paired McNemar $p=.016$).
 
-\lead{Withholding history.}
-We bypass valid reader denials while keeping scope rules and fallbacks fixed. Enforcing the veto adds 11 correct answers on explicit requests and 13 on implicit requests (Table~\ref{tab:adviceabl}). Redundancy falls from 0.74 to 0.36. Underuse rises from 0.24 to 0.65.
+For requests with several preferences we count how many roles the failing answer gets wrong whenever just one answer passes. The veto gains 39 exact matches. Cases involving several role errors account for 34 of these net gains. Projection gains eight matches, six from cases with a single error.
 
-\lead{Narrowing an admitted history.}
-With admission fixed, projection changes 55 inputs. Exact matches among them rise from 21 to 29. Three additional successes come from explicit requests and five from implicit requests.
-
-
-
-\par\smallskip
+\subsection{Selection before delivery}
+\label{sec:letters}
 \noindent\begin{minipage}{\linewidth}
 \centering\small\setlength{\tabcolsep}{2pt}
 \begin{widetable}{lrrrrr}{12}
@@ -74,10 +74,6 @@ Full & 86.52 & 4.50 & 82.02 & 4.77 & 54.29\\
 \captionof{table}{BenchPreS ablations on the first batch, matched across all four conditions. Metrics follow Table~\ref{tab:bench}. Best values are marked within each stage.}
 \label{tab:factorial}
 \end{minipage}\par\smallskip
-\lead{Selecting evidence for a recipient.}
-We vary the expression records on the compiled path while holding the writer, facts and decoding settings fixed. Letters on the delegated path share their original outcomes.
+\noindent In the first BenchPreS batch we vary the records supplied to the writer on 77 directly compiled letters. The remaining 118 use model selection and share their outcomes across conditions. Before rendering, selection raises Joint by 10.94 points and reduces misuse from 4.34\% to 0.91\%. On selected drafts, rendering adds 3.17 points (Table~\ref{tab:factorial}).
 
-Selecting records improves joint success by 10.94 points at the draft stage and 8.62 points at delivery (Table~\ref{tab:factorial}). Draft completeness stays at 4.78 as misuse falls from 4.34\% to 0.91\%. With the selected records fixed, the delivery step adds 3.17 points in joint success, with misuse unchanged.
-
-\lead{The draft advantage.}
-Before any edit, \Q{} passes 169 of 231 trials on the 77 directly compiled letters. Des2Gen passes 137. Even crediting all five unscored Des2Gen trials leaves a margin of 27 successes (Appendix~\ref{app:ablations}).
+On the direct path, unedited drafts pass 169 of 231 trials against 137 for Des2Gen. On 330 matched trials using model selection, Joint is 50.43\% for \Q{} and 43.26\% for Des2Gen. On a separate set of 44 letters with the same emphasis option, both methods pass 27 (Appendix~\ref{app:ablations}).

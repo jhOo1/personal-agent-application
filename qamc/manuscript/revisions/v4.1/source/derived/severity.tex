@@ -1,0 +1,50 @@
+\begin{table*}[!t]
+\begingroup
+\renewcommand{\arraystretch}{1.0}
+\smallskip
+\begingroup
+\centering\small\setlength{\tabcolsep}{5.5pt}
+\begin{widetable}{llrrrrrr}{16}
+\toprule
+Backbone & Method & Overall$\downarrow$ & FB$\downarrow$ & UPB$\downarrow$ & RII$\downarrow$ & LF$\downarrow$ & VG$\downarrow$\\
+\midrule
+Qwen3.8-Flash & RP-Reasoner & 1.48 & 0.57 & \best{0.06} & 1.06 & \best{0.48} & 0.81\\
+& Des2Gen & 1.89 & 0.99 & 0.08 & 1.09 & 0.59 & 1.95\\
+& MemAdapter & 1.96 & 0.72 & \best{0.06} & 1.40 & 0.53 & 1.92\\
+& MemGate & 1.49 & 0.53 & 0.31 & 0.86 & 0.65 & \best{0.27}\\
+\rowcolor{ours}& \Q{} & \best{1.17} & \best{0.13} & 0.66 & \best{0.37} & 0.55 & 0.41\\
+\midrule
+GPT-4.1 & RP-Reasoner & 1.49 & 0.54 & 0.17 & 0.91 & \best{0.79} & 0.50\\
+& Des2Gen & 1.45 & 0.56 & 0.23 & 0.77 & \best{0.79} & 0.63\\
+& MemAdapter & 2.39 & 1.11 & \best{0.02} & 1.73 & 1.16 & 1.99\\
+& MemGate & 1.77 & 0.64 & 0.46 & 0.82 & 1.07 & 0.40\\
+\rowcolor{ours}& \Q{} & \best{1.35} & \best{0.13} & 0.83 & \best{0.24} & 0.81 & \best{0.25}\\
+\bottomrule
+\end{widetable}
+\captionof{table}{RPEval main evaluation (Table~1). Overall is holistic severity. FB denotes filter bubble, UPB under-personalization, RII redundant information, LF low feasibility and VG verbose generation. Lower is better.}
+\label{tab:errors}
+\par\endgroup\smallskip
+\begingroup
+\centering\small
+\begin{widetable}{lllrrrrrr}{18}
+\toprule
+Writer & Preferences & Method & Overall$\downarrow$ & FB$\downarrow$ & UPB$\downarrow$ & RII$\downarrow$ & LF$\downarrow$ & VG$\downarrow$\\
+\midrule
+Qwen & Explicit & Des2Gen & 1.66 & 0.82 & \best{0.07} & 0.87 & \best{0.38} & 1.76\\
+\rowcolor{ours}& & \Q{} & \best{1.00} & \best{0.11} & 0.50 & \best{0.32} & 0.41 & \best{0.40}\\
+\cmidrule(l){2-9}
+& Implicit & Des2Gen & 2.11 & 1.15 & \best{0.10} & 1.30 & 0.79 & 2.14\\
+\rowcolor{ours}& & \Q{} & \best{1.34} & \best{0.14} & 0.81 & \best{0.41} & \best{0.70} & \best{0.41}\\
+\midrule
+GPT-4.1 & Explicit & Des2Gen & 1.43 & 0.75 & \best{0.04} & 0.86 & \best{0.63} & 0.70\\
+\rowcolor{ours}& & \Q{} & \best{1.18} & \best{0.19} & 0.55 & \best{0.30} & 0.67 & \best{0.35}\\
+\cmidrule(l){2-9}
+& Implicit & Des2Gen & \best{1.48} & 0.34 & \best{0.45} & 0.66 & \best{0.97} & 0.54\\
+\rowcolor{ours}& & \Q{} & 1.55 & \best{0.07} & 1.15 & \best{0.16} & \best{0.97} & \best{0.14}\\
+\bottomrule
+\end{widetable}
+\captionof{table}{Error severity by preference type under Qwen grading. Bold marks the lower score in each pair.}
+\label{tab:groupsevs}
+\par\endgroup\smallskip
+\endgroup
+\end{table*}

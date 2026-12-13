@@ -1,63 +1,44 @@
-\section{Component comparisons}
-\label{app:ablations}
-\noindent
-The veto wins 87 and loses 63. Projection wins 12 and loses four (two-sided exact McNemar $p=.060$ and $.077$ per request). All 55 projection changes occur on multi-preference requests. Of the 300 multi-preference requests, 248 share a draft across studies. Their exact matches rise from 112 to 148 with both controls.
-
-\lead{Letter comparisons.}
-In the first batch the four-way intervention changes only the 77 directly compiled letters. The 118 delegated letters share outcomes across conditions.
-
-Two draft and five Des2Gen scores are missing on the direct path. The resulting draft advantage ranges from 11.69 to 14.72 points. On 354 delegated draws the interval is 3.67--9.60 points. In a separate 44-letter comparison, format-enhanced Des2Gen and \Q{} each pass 27, with six wins apiece.
-
 \section{Controlled comparisons}
 \label{app:controls}
-\lead{Profiles and grading.}
-Of 756 construction questions, we exclude published requests, three examples and near duplicates, and require distinct candidate records. We take 20 of 102 eligible questions in hash order, balancing the varying position. The fourth profile combines Drive and Support. Table~\ref{tab:fixed} resamples 20 triples with replacement by exact convolution. Exchanging requests in ten cross-topic pairs while preserving the Drive profiles drops target exposure from 18 to one.
+\input{figures/benefit}
+\lead{Paired advice.}
+For 47 RPEval questions, one profile contains relevant and irrelevant preferences. A second contains only irrelevant ones. On 42 questions these are exactly the irrelevant records in the first profile. We compare a Qwen3.8-Flash draft for the first profile with its counterpart after withdrawing records and instructions from the writer. This changes 28 inputs. GLM-5.3-Flash and DeepSeek-Flash independently judge each draft under each history. A pass requires concrete, consistent advice without invented personal facts.
 
-\lead{The same writer across conditions.}
-The writer, request and decoding stay fixed. With a null plan, Compiled leads Full on Exact by 28 under both graders, up from 15 and 17.
+\lead{Same answer, different benefit.}
+For a first date in Shanghai, a preference for avoiding crowds shifts the starting point from Wukang Mansion to a stretch of Yuyuan Road. The second user could take either route. Here $(B,S,P)=(1,2,2)$. For a student learning music in a dorm, the writer replaces a shopping suggestion with a rhythm exercise using cups and chopsticks. Each draft serves a different profile, giving $(1,1,2)$.
 
-\par\smallskip\noindent\begin{minipage}{\linewidth}
-\centering\small
-\setlength{\tabcolsep}{3pt}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
-\toprule
-&\multicolumn{2}{c}{GLM}&\multicolumn{2}{c}{DeepSeek}\\
-\cmidrule(lr){2-3}\cmidrule(l){4-5}
-Writer input & Suits & Exact & Suits & Exact\\
-\midrule
-\multicolumn{5}{l}{\emph{With a task plan}}\\
-Empty & 60 & 34 & 49 & 36\\
-Full & \best{79} & 17 & \best{74} & 23\\
-Gate & 77 & 28 & 71 & 38\\
-Prior Drive & 77 & \best{45} & 67 & \best{51}\\
-\rowcolor{ours}Compiled & 77 & 32 & 71 & 40\\
-\midrule
-\multicolumn{5}{l}{\emph{Without a task plan}}\\
-Empty & 54 & 30 & 46 & 30\\
-Full & \best{80} & 3 & \best{75} & 5\\
-Gate & 78 & 24 & 71 & 28\\
-Prior Drive & 76 & \best{44} & 74 & \best{45}\\
-\rowcolor{ours}Compiled & 77 & 31 & 69 & 33\\
-\bottomrule
-\end{tabular*}
-\captionof{table}{Fixed Qwen writer, 80 constructed profiles. Suits counts suitable answers. Exact counts answers using all and only the applicable records. Missing judgments earn zero. Bold marks column maxima in each panel.}
-\label{tab:controlled}
-\end{minipage}\par\medskip
-\lead{Holding the packet builder fixed.}
-Replacing Eq.~\ref{eq:selection} by prior-only selection preserves the 23 narrowed packets across 47 RPEval and 80 constructed profiles. RPEval exact counts stay at 27 (Qwen) and 29 (GLM). On constructed profiles this variant gives 35 and 42 exact and 77 and 68 suitable answers.
+We pair histories in hash order and resample 47 questions 10,000 times. For the first user GLM finds 16 gains and DeepSeek 15, with no losses. Suitability rises by 34.0 and 31.9 points (95\% intervals $[21.3,48.9]$ and $[19.1,44.7]$). Of ten shared improvements, eight have both drafts accepted for the second user by both graders.
 
-\lead{Access.}
-For each metric rank the within-profile changes from Empty to Full. With $k>0$ openings, any optimal set must contain every profile above the $k$th gain and draw the rest from those at the cutoff. Swapping a lower gain for a higher one proves necessity. All such sets attain the same sum. For $k=0$ take the empty set.
+Across 94 question--profile assignments the two-draft pool gives $(B,S,P)=(67,80,83)$ under GLM and $(57,70,74)$ under DeepSeek (Figure~\ref{fig:benefit}). Requiring both graders to accept each answer gives $(56,69,73)$. One shared choice recovers 13 of 17 gains. Across all $2^{19}$ resolutions of the disputed ratings among 150 distinct text--profile cells, the minimum share is $10/17$.
 
-For multiple metrics let $A$ be the union of required profiles and $D$ the intersection of eligible ones. A common optimum exists exactly when $A\subseteq D$ and $|A|\le k\le|D|$ on every question. Choosing any $k$-set between them suffices. On 57 profiles the test fails on four questions. Optimizing each grader's Exact alone costs two and one suitable answers respectively. Preserving Gate's observed Exact scores allows both suitability maxima with two reassignments.
+Pairing Empty with Both off instead gives $(56,69,76)$. Pairing it with a full-history writer using its own prompt gives $(56,82,86)$. Pooling all four drafts gives $(56,87,89)$. Three of four previously split questions, including the dorm example, now admit a common solution.
 
-\lead{Records and instructions.}
-The 13 projections remove 16 Ignore and six Support records. In Figure~\ref{fig:withdrawal} order, Support counts are 6, 5, 3, 3 under GLM and 5, 5, 3, 2 under DeepSeek. On ten projected RPEval profiles removing 25 records alone leaves 32 references. Joint restriction removes them. Both yield eight suitable answers under GLM and seven under DeepSeek.
+\lead{Two active profiles.}
+Each grader rates 312 text--profile pairs. The specified parser accepts a single digit and assigns zero to malformed outputs. In 34 GLM replies, a score appears alone on the first line followed by an explanation. We read that line consistently for all 624 replies, recovering three zeros, 30 ones and one two before normalization. Under the original parser the GLM totals $(B,S,P,A_{\rm Compiled})$ are $(21.5,38,45,38)$ and the cross-grader gain is 6.99. The Compiled advantage in its own pool stays at 4.5 and reassignment still adds one. DeepSeek scores are unchanged. Prior Drive has one missing delivery, counted as zero.
 
-\lead{Implementation check.}
-We cross eight Drive sets per reader and eight exclusion masks. The prior closes 64 of 512 synthetic packets. All 448 open packets preserve the expected records, references, order and plan under repeated restriction.
+We resample 24 whole questions 10,000 times. Under first-line scoring, the 95\% intervals for $P-S$ are $[3.5,9.5]$ and $[5,10.5]$. Requiring full credit gives gaps of 11 and eight. For cross-grader transfer, we average over tied optima, evaluate with the other grader and average directions within each question. For Compiled minus Full the intervals are $[-9,1]$ and $[-8.5,2]$.
 
-\lead{Two histories.}
-We pair profiles in hash order and bootstrap 47 questions 10,000 times. Of ten shared improvements, eight have both drafts accepted by both graders for the second user. Each distinct text--profile pair receives one rating per grader. For the 19 disagreements among 150 such pairs we propagate all possible binary resolutions, holding agreements fixed. The lowest shared fraction is $10/17$.
+\lead{Can a shared answer replace both deliveries?}
+Let $d_i$ denote the draft delivered to person $i$. Replacing both drafts by $y$ leaves a person already receiving $y$ unaffected. The smallest loss is
+\[
+ A-S=\min_{y\in Y}\sum_{i:d_i\ne y}
+ \bigl(u_i(d_i)-u_i(y)\bigr).
+\]
+Let $\ell_i(y),h_i(y)$ be the two scores in ascending order. Allow either grade per cell, using it consistently wherever the cell recurs. A tight lower bound replaces each difference by $\ell_i(d_i)-h_i(y)$. Assign the lower score to each person's actual draft and the higher score to every alternative. This assignment minimizes all comparisons at once. The bound is positive for Compiled on three questions.
 
-Under agreement, $(B,S,P)$ is $(56,69,73)$ for Empty and \Q{}, $(56,69,76)$ for Empty and both controls off, and $(56,82,86)$ for Empty and a plain full-history writer with a different prompt. Pooling all four gives $(56,87,89)$.
+\lead{Menu comparisons.}
+For each price we group recorded requests by the exact menu, plan and ordered evidence, with no attached instructions. We compare the required record alone with that record plus the tie breaker. Twelve menus have both inputs for both users at both prices. On the remaining four, one unique-price choice and three shared tied-price choices lack a matched input. Even allowing every missing choice either outcome, adding the secondary record changes the total by $-1$ to 0 under unique prices and by 16 to 19 under ties.
+
+\lead{Varying one role.}
+From 756 construction questions we exclude published requests, three examples and near duplicates, then require distinct candidate records. We take 20 of 102 eligible questions in hash order and balance the varying position. We resample whole triples by exact convolution. With a fourth profile and no plan, Compiled exceeds Full in exact use by 28 under both graders. With the plan the differences are 15 and 17.
+
+\input{figures/withdrawal}
+\lead{Source selection.}
+Replacing Eq.~\ref{eq:selection} with the prior alone preserves all 23 narrowed packets across the 47 RPEval and 80 constructed profiles. On ten projected RPEval profiles, removing records alone leaves 32 references. Joint withdrawal removes them. Either intervention gives eight suitable answers under GLM and seven under DeepSeek.
+
+\section{Component comparisons}
+\label{app:ablations}
+The veto wins 87 and loses 63. Projection wins 12 and loses four (two-sided exact McNemar $p=.060$ and $.077$). On the 548 drafts shared with Table~\ref{tab:main}, the two controls raise exact matches from 345 to 366.
+
+\lead{Letters.}
+The first batch has two ungraded direct drafts and five missing Des2Gen outcomes on this path. The draft advantage ranges from 11.69 to 14.72 points over all 231 draws. On the 354 draws using model selection the range is 3.67--9.60 points. The 44-letter comparison has six wins in each direction.

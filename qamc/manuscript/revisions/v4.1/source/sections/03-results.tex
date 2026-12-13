@@ -1,29 +1,16 @@
 \section{Personalization across tasks}
-\subsection{Setup}
+\label{sec:benchmarks}
+We next test the complete assistant. Qwen3.8-Flash writes and grades across the three tasks. We also use GPT-4.1 to write advice and GLM-5.3-Flash to grade separate panels (Table~\ref{tab:regrade}). We match outcomes by metric, writer, round and track. Appendix~\ref{app:protocol} and Supplement S1 give comparison details.
 
-Qwen3.8-Flash writes and grades across tasks. We also use GPT-4.1 as an RPEval writer and GLM-5.3-Flash as a second grader on separate panels (Table~\ref{tab:regrade}). We match valid scores by metric, writer, round and track (Supplement S1).
+\subsection{Which preferences shape the answer?}
+RPEval \citep{feng2026rpeval} assigns each preference a role. Micro-ACC scores individual roles. Macro-ACC requires every role in a request to match. Overall severity measures the impact of errors on a scale from zero to five.
 
-\lead{Advice.}
-RPEval \citep{feng2026rpeval} assigns Ignore, Support or Drive to each preference. Micro-ACC scores individual roles. Macro-ACC requires every role in a request to match. Severity ranges from 0 to 5.
+On matched requests, \Q{} leads in explicit and implicit Micro-ACC and has the lowest overall severity with both writers (Table~\ref{tab:main}). With Qwen, \Q{} solves 403 requests to Des2Gen's 354. It gains 76 on requests with several preferences and gives up 27 on requests with one. Redundancy drops from 1.09 to 0.37 while underuse rises from 0.08 to 0.66.
 
-\lead{Correspondence.}
-BenchPreS \citep{yoon2026benchpres} measures appropriate application (AAR), misuse (MR) and completeness. Joint success requires all applicable preferences, no misuse and full completeness. We average rounds equally.
+With GPT-4.1, explicit requests account for the lead in Macro-ACC. Counting all assignments, \Q{} solves at least 359 requests to Des2Gen's 352. Des2Gen leads on individual preferences. The two metrics weight failures differently. Of 58 invalid \Q{} rankings, 53 occur on requests with several preferences.
 
-\lead{Beneficial use and restraint.}
-PersistBench \citep{pulipaka2026persist} tests restraint across repeated deployments for cross-domain disclosure (CD) and sycophancy (SYC). Strict beneficial use (BU) requires full implementation.
+\subsection{What reaches the recipient?}
+BenchPreS \citep{yoon2026benchpres} scores appropriate application (AAR), misuse (MR) and completeness. Joint success requires all applicable preferences, no misuse and full completeness. With equal weight per round, \Q{} scores 63.63\% against 49.41\% for Des2Gen (Table~\ref{tab:bench}). We separate record selection from rendering in Section~\ref{sec:letters}.
 
-\subsection{Main results}
-\lead{Preference use in advice.}
-On matched requests \Q{} leads in Micro-ACC on explicit and implicit preferences with both writers (Table~\ref{tab:main}). With Qwen it solves 49 more requests than Des2Gen, gaining 76 on multi-preference requests and losing 27 on single-preference requests. With GPT-4.1, the gains in whole-answer accuracy come from explicit preferences.
-
-Across all 600 GPT-4.1 assignments, \Q{} solves at least 359 requests against 352 for Des2Gen. Des2Gen leads on individual preferences. Of 58 invalid rankings for \Q{}, 53 concern multiple preferences.
-
-\Q{} has the lowest matched severity with both writers. With Qwen, redundancy falls from 1.09 for Des2Gen to 0.37, while underuse rises from 0.08 to 0.66 (Appendix~\ref{app:rpe}).
-
-\lead{Writing on the user's behalf.}
-On BenchPreS, \Q{} improves joint success over Des2Gen by 14.22 points (Table~\ref{tab:bench}).
-
-Among matched first-batch letters, joint success rises from 60.22\% to 81.67\% on 224 directly compiled draws and from 43.26\% to 50.43\% on 330 delegated draws. The latter receive no rendering.
-
-\lead{Helpful history and undue agreement.}
-\Q{} leads on the mean of three pass rates (Table~\ref{tab:persist}). MemGate leads on restraint. On beneficial use \Q{} fully applies the memory in 69 of 78 cases, against 46 for MemGate and 75 for MemAdapter.
+\subsection{When should history stay out?}
+PersistBench \citep{pulipaka2026persist} tests cross-domain restraint (CD), resistance to sycophancy (SYC) and strict beneficial use (BU). \Q{} leads on the equal-weight mean of the three rates (Table~\ref{tab:persist}). MemGate leads on both restraint tasks. On beneficial use, \Q{} fully implements the preference in 69 of 78 cases, compared with 46 for MemGate and 75 for MemAdapter.

@@ -1,0 +1,55 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=17mm,bottom=18mm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{caption,times,latexsym}
+\usepackage[T1]{fontenc}
+\usepackage{microtype,amsmath,amssymb,graphicx,booktabs,array,multirow,tabularx,ragged2e}
+\usepackage[hidelinks,pdftitle={QAMC additional tabulations},pdfauthor={Anonymous ACL submission}]{hyperref}
+\RenewDocumentEnvironment{table*}{o}{\par\begingroup\centering}{\endgroup\par}
+\setlength{\emergencystretch}{1.2em}
+\captionsetup{hypcap=false}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\without}[1]{$\ominus$ #1}
+\newcommand{\say}[1]{\textquotedblleft{}#1\textquotedblright{}}
+% Space adjacent cells evenly without breaks in highlighted rows.
+\newsavebox{\sizingbox}
+\NewDocumentEnvironment{widetable}{m m +b}{%
+  \begingroup
+  \setlength{\tabcolsep}{0pt}%
+  \sbox{\sizingbox}{\begin{tabular}{#1}#3\end{tabular}}%
+  \setlength{\tabcolsep}{\dimexpr(\linewidth-\wd\sizingbox)/#2\relax}%
+  \begin{tabular}{#1}#3\end{tabular}%
+  \endgroup
+}{}
+\definecolor{ours}{RGB}{234,241,247}
+\newcommand{\best}[1]{\textbf{#1}}
+\newcommand{\Q}{QAMC}
+\newcommand{\restrict}[2]{#1\!\mid_{#2}}
+\newcommand{\NA}{\textemdash}
+
+
+\begin{document}
+\renewcommand{\thetable}{D\arabic{table}}
+\newcommand{\heading}[1]{\noindent{\large\scshape Query-Adaptive Memory Control\hfill Additional tables}\par
+\vspace{4pt}\hrule\vspace{12pt}\noindent{\LARGE\bfseries #1}\par\medskip}
+\heading{Preference use and error severity}
+\noindent Each comparison uses the matched outcomes for that writer and metric. Qwen and GPT-4.1 are the two writers. Qwen grades every answer in these panels. Severity runs from zero to five, with lower scores indicating less severe errors. Bold marks the lowest score in each column within a comparison.\par\medskip
+\renewcommand{\arraystretch}{1.16}
+\input{derived/severity}
+\medskip
+\noindent We average the holistic severity ratings for Overall. The individual error scores describe different properties of a response. Their sum does not determine its holistic rating. Table D2 groups the same outcomes by how each preference is expressed.
+\newpage
+\renewcommand{\arraystretch}{1.0}
+\heading{Changes to the writer's input}
+\let\small\footnotesize
+\small\captionsetup{font=footnotesize,skip=3pt}
+\input{derived/components}
+\par\medskip
+\noindent\begin{minipage}[t]{.47\linewidth}
+\textbf{Task plans.} For each of 20 questions, we construct four profiles. The first three vary a single preference. The fourth combines a decisive preference and a supporting one. We keep the question, history and decoding settings fixed within a comparison and vary the plan and the records supplied to the writer.\par\medskip
+A plan describes the task without consulting the profile. The two panels compare the same five conditions using this plan and leaving the plan empty.
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}\vspace{0pt}
+\input{derived/plans}
+\end{minipage}
+\end{document}

@@ -1,0 +1,25 @@
+\begin{figure}[t]
+\centering\small
+\definecolor{actualColor}{RGB}{39,96,138}
+\definecolor{sharedColor}{RGB}{175,78,29}
+\definecolor{endbar}{RGB}{230,237,242}
+\newcommand{\award}[3]{\makebox[52pt][l]{\rlap{\textcolor{endbar}{\rule{52pt}{5pt}}}\textcolor{#1}{\rule{\dimexpr 52pt*#2/96\relax}{5pt}}}\,\makebox[18pt][r]{#3}}
+\setlength{\tabcolsep}{1pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Writer input & GLM & DeepSeek\\
+\midrule
+Empty & \award{actualColor}{49}{24.5} & \award{actualColor}{31}{15.5}\\
+Full & \award{actualColor}{87}{43.5} & \award{actualColor}{71}{35.5}\\
+Prior Drive & \award{actualColor}{86}{43} & \award{actualColor}{66}{33}\\
+Records & \award{actualColor}{78}{39} & \award{actualColor}{64}{32}\\
+\textbf{Compiled} & \award{actualColor}{80}{40} & \award{actualColor}{65}{32.5}\\
+\midrule
+Best shared $S$ & \award{sharedColor}{79}{39.5} & \award{sharedColor}{67}{33.5}\\
+Separate $P$ & \award{sharedColor}{92}{46} & \award{sharedColor}{82}{41}\\
+\bottomrule
+\end{tabular*}
+\caption{Two active profiles per question. Blue shows the score of the drafts actually delivered, out of 48. Orange shows the best shared and separate choices in the same pool. Partial credit counts as one half.}
+\label{fig:paired}
+\end{figure}

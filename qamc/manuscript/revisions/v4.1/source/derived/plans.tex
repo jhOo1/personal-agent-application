@@ -1,0 +1,27 @@
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{GLM}&\multicolumn{2}{c}{DeepSeek}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Writer input & Suits & Exact & Suits & Exact\\
+\midrule
+\multicolumn{5}{l}{\emph{With a task plan}}\\
+Empty & 60 & 34 & 49 & 36\\
+Full & \best{79} & 17 & \best{74} & 23\\
+Gate & 77 & 28 & 71 & 38\\
+Prior Drive & 77 & \best{45} & 67 & \best{51}\\
+\rowcolor{ours}Compiled & 77 & 32 & 71 & 40\\
+\midrule
+\multicolumn{5}{l}{\emph{Without a task plan}}\\
+Empty & 54 & 30 & 46 & 30\\
+Full & \best{80} & 3 & \best{75} & 5\\
+Gate & 78 & 24 & 71 & 28\\
+Prior Drive & 76 & \best{44} & 74 & \best{45}\\
+\rowcolor{ours}Compiled & 77 & 31 & 69 & 33\\
+\bottomrule
+\end{tabular*}
+\captionof{table}{Fixed Qwen writer, 80 constructed profiles. Suits counts suitable answers. Exact counts answers using all and only the applicable records. Missing judgments earn zero. Bold marks column maxima in each panel.}
+\label{tab:controlled}
+\end{minipage}\par\medskip

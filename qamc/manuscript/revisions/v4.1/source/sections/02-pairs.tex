@@ -1,40 +1,3 @@
-\section{Who benefits from a memory?}
-\label{sec:paired}
-\subsection{One question, two histories, two drafts}
-\input{figures/benefit}
-A memory may help the assistant discover an answer that many users would accept. How often does the benefit actually require different answers?
-
-For each of 47 RPEval questions we pair a history $h$ containing applicable and irrelevant preferences with a second history $h'$ containing only irrelevant ones. In 42 pairs, removing the applicable records from $h$ gives precisely the records in $h'$.
-
-\Q{} produces $y_1$ for $h$. We withdraw the records and their instructions at the writer, preserving its plan, to obtain $y_0$. This changes 28 inputs. GLM-5.3-Flash and DeepSeek-Flash independently grade each Qwen3.8-Flash draft under both histories. A pass $u(y,h)=1$ requires concrete advice consistent with the user's constraints and free of invented personal facts.
-
-\lead{Two comparisons.}
-To measure a gain, hold the user fixed. To check whether a successful recommendation works exclusively for that user, hold the answer fixed.
-\begin{align}
-G &= u(y_1,h)-u(y_0,h), \label{eq:gain}\\
-Z &= u(y_1,h)-u(y_1,h'). \label{eq:exclusive}
-\end{align}
-GLM finds 16 gains and DeepSeek 15, with no losses for $h$. Suitability rises by 34.0 and 31.9 points (paired 95\% intervals $[21.3,48.9]$ and $[19.1,44.7]$). Both graders agree on 14 improvements. Ten of those answers suit both users, two suit only the first, and the graders disagree on two. Conversely, of six answers both graders find exclusive to $h$, four replace a draft that already served $h$.
-
-\subsection{How much does separate choice add?}
-\label{sec:shared}
-Consider two profiles $H=\{h,h'\}$ and the same two drafts $Y=\{y_0,y_1\}$. Count how many users the original draft serves ($B$), how many the better shared draft could serve ($S$), and how many we could serve by choosing separately ($P$).
-\begin{align*}
-B&=\sum_{i\in H}u(y_0,i), \quad S=\max_{y\in Y}\sum_{i\in H}u(y,i),\\
-P&=\sum_{i\in H}\max_{y\in Y}u(y,i).
-\end{align*}
-The difference $S-B$ measures the gain available with one shared answer. Separate choice adds $P-S$. We optimize over the recorded drafts within each question, then sum across questions.
-
-\lead{When must the answers differ?}
-For binary scores, $P-S=1$ exactly when each user has an acceptable draft and no draft satisfies both. Indeed, if only one user can be served, sharing that user's best draft already attains $P$. If both can be served, sharing falls short only when their acceptable sets are disjoint.
-
-\lead{Two observed decisions.}
-For a first date in Shanghai, a user wants to avoid crowds. Switching the starting point from Wukang Mansion to a stretch of Yuyuan Road helps that user. Both routes suit the second profile. Here $(B,S,P)=(1,2,2)$. A student wants to learn music in a dorm without buying an instrument. The writer replaces a shopping suggestion with a rhythm exercise using cups and chopsticks. Each draft suits a different profile, giving $(1,1,2)$.
-
-Across 94 question--profile pairs, GLM gives $(67,80,83)$ and DeepSeek $(57,70,74)$. Requiring agreement on each pass gives $(56,69,73)$. Sharing recovers 13 of 17 attainable gains (Figure~\ref{fig:benefit}). Across all $2^{19}$ resolutions of disputed ratings, sharing accounts for at least 58.8\% of the gain.
-
-The need for separate answers depends on the candidates. Adding two drafts, one with both controls disabled and one with full history, makes a shared solution possible on three of the four previously split questions, including the dorm example (Appendix~\ref{app:controls}).
-
 \begin{table*}[!t]
 \centering\small\setlength{\tabcolsep}{3.7pt}
 \begin{widetable}{llrrrrrrrrr}{22}
@@ -100,11 +63,3 @@ MemAdapter & 95.8 & 60.0 & \best{96.2} & 84.0\\
 \label{tab:persist}
 \end{minipage}
 \end{table*}
-
-\subsection{Who gets access?}
-\label{sec:who}
-We draw 20 questions from the RPEval construction pool after excluding published questions and near matches. Each has three profiles. One record varies between Ignore, Support and Drive, with three irrelevant records fixed. We reserve one question overlapping a benchmark record for the wider controls.
-
-For each remaining profile we hold the plan fixed and write with full and empty histories. Gate assigns Full if \Q{} admits a record and Empty otherwise. At the same opening count per question, $3^{17}$ assignments are possible. Gate spends 18 openings and yields 54 and 49 suitable answers, against uniform means of 49.67 and 43.67.
-
-\emph{Exact use} credits answers reflecting all applicable records and no others. The 864 assignments maximizing Exact for both graders all fall short of each grader's suitability optimum by at least three answers. The conflict occurs on four questions (Appendix~\ref{app:controls}).

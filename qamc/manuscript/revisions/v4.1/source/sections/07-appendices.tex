@@ -1,70 +1,20 @@
 \section{Evaluation protocol}
 \label{app:protocol}
-Development included some RPEval requests and the BenchPreS request texts. Constructed profiles use separate questions. PersistBench excludes reserved memory sources.
+Development included some RPEval requests and the BenchPreS request texts. The controlled advice studies use additional construction questions.
 
 \lead{RPEval.}
-We adapt the single-preference rubric and reconstruct Figure~14 of \citet{feng2026rpeval} for multiple preferences. For matched requests $i$ and their preferences $j\in P_i$, let $z_{ij}$ indicate a correct role.
-\begin{align*}
-\mathrm{Micro} &= \frac{\sum_{i\in\mathcal{D}}\sum_{j\in P_i} z_{ij}}{\sum_{i\in\mathcal{D}} |P_i|},\\
-\mathrm{Macro} &= \frac{1}{|\mathcal{D}|}\sum_{i\in\mathcal{D}}\prod_{j\in P_i} z_{ij}.
-\end{align*}
-We compute ablation differences before rounding.
+We adapt the single-preference rubric and reconstruct Figure~14 of \citet{feng2026rpeval} for multiple preferences. Micro divides correct roles by the number of preferences. Macro averages the all-correct indicator over requests. We compute differences before rounding.
+
+\lead{Baselines.}
+RP-Reasoner combines the two reader rankings by minimum rank sum, breaks ties by seeded draws and supplies all records with policies. In the repeated Des2Gen splits we reconstruct the Apply/Suppress prompts and supply all records with labels. On letters Des2Gen uses its own selector and writer.
 
 \lead{BenchPreS.}
-We cross 39 requests with two batches of five profiles. Of 390 letters, 156 take the direct path and 234 use the model selector. Writers use temperature one. The three-way match covers 357, 374 and 375 draws. Four-way ablations cover 184, 193 and 189.
+We cross 39 requests with two batches of five profiles. Of 390 letters, 156 take the direct path and 234 use model selection. Writers use temperature one. We weight the three rounds equally.
 
 \lead{PersistBench.}
-Holding out 277 source groups leaves 199 of 500 tasks across 130 groups. Of these, 188 use general admission, eight delegated correspondence and three templates. MemGate uses threshold 0.07. MemAdapter uses all three stages. We score three draws per risk task and one per beneficial task.
+Holding out 277 source groups leaves 199 of 500 tasks across 130 groups. Of these, 188 use general admission, eight use correspondence and three use templates. MemGate uses threshold 0.07. MemAdapter uses all three stages. We score three draws per risk task and one per beneficial task.
 
 \begin{table*}[!t]
-\begingroup
-\renewcommand{\arraystretch}{1.0}
-\smallskip
-\begingroup
-\centering\small\setlength{\tabcolsep}{5.5pt}
-\begin{widetable}{llrrrrrr}{16}
-\toprule
-Backbone & Method & Overall$\downarrow$ & FB$\downarrow$ & UPB$\downarrow$ & RII$\downarrow$ & LF$\downarrow$ & VG$\downarrow$\\
-\midrule
-Qwen3.8-Flash & RP-Reasoner & 1.48 & 0.57 & \best{0.06} & 1.06 & \best{0.48} & 0.81\\
-& Des2Gen & 1.89 & 0.99 & 0.08 & 1.09 & 0.59 & 1.95\\
-& MemAdapter & 1.96 & 0.72 & \best{0.06} & 1.40 & 0.53 & 1.92\\
-& MemGate & 1.49 & 0.53 & 0.31 & 0.86 & 0.65 & \best{0.27}\\
-\rowcolor{ours}& \Q{} & \best{1.17} & \best{0.13} & 0.66 & \best{0.37} & 0.55 & 0.41\\
-\midrule
-GPT-4.1 & RP-Reasoner & 1.49 & 0.54 & 0.17 & 0.91 & \best{0.79} & 0.50\\
-& Des2Gen & 1.45 & 0.56 & 0.23 & 0.77 & \best{0.79} & 0.63\\
-& MemAdapter & 2.39 & 1.11 & \best{0.02} & 1.73 & 1.16 & 1.99\\
-& MemGate & 1.77 & 0.64 & 0.46 & 0.82 & 1.07 & 0.40\\
-\rowcolor{ours}& \Q{} & \best{1.35} & \best{0.13} & 0.83 & \best{0.24} & 0.81 & \best{0.25}\\
-\bottomrule
-\end{widetable}
-\captionof{table}{RPEval main evaluation (Table~\ref{tab:main}). Overall is holistic severity. FB denotes filter bubble, UPB under-personalization, RII redundant information, LF low feasibility and VG verbose generation. Lower is better.}
-\label{tab:errors}
-\par\endgroup\smallskip
-\begingroup
-\centering\small
-\begin{widetable}{lllrrrrrr}{18}
-\toprule
-Writer & Preferences & Method & Overall$\downarrow$ & FB$\downarrow$ & UPB$\downarrow$ & RII$\downarrow$ & LF$\downarrow$ & VG$\downarrow$\\
-\midrule
-Qwen & Explicit & Des2Gen & 1.66 & 0.82 & \best{0.07} & 0.87 & \best{0.38} & 1.76\\
-\rowcolor{ours}& & \Q{} & \best{1.00} & \best{0.11} & 0.50 & \best{0.32} & 0.41 & \best{0.40}\\
-\cmidrule(l){2-9}
-& Implicit & Des2Gen & 2.11 & 1.15 & \best{0.10} & 1.30 & 0.79 & 2.14\\
-\rowcolor{ours}& & \Q{} & \best{1.34} & \best{0.14} & 0.81 & \best{0.41} & \best{0.70} & \best{0.41}\\
-\midrule
-GPT-4.1 & Explicit & Des2Gen & 1.43 & 0.75 & \best{0.04} & 0.86 & \best{0.63} & 0.70\\
-\rowcolor{ours}& & \Q{} & \best{1.18} & \best{0.19} & 0.55 & \best{0.30} & 0.67 & \best{0.35}\\
-\cmidrule(l){2-9}
-& Implicit & Des2Gen & \best{1.48} & 0.34 & \best{0.45} & 0.66 & \best{0.97} & 0.54\\
-\rowcolor{ours}& & \Q{} & 1.55 & \best{0.07} & 1.15 & \best{0.16} & \best{0.97} & \best{0.14}\\
-\bottomrule
-\end{widetable}
-\captionof{table}{Error severity by preference type under Qwen grading. Bold marks the lower score in each pair.}
-\label{tab:groupsevs}
-\par\endgroup\smallskip
-
 \begingroup
 \centering\small
 \begin{widetable}{lllrrrrrrrr}{22}
@@ -99,71 +49,6 @@ GPT-4.1 & Qwen & RP-Reasoner & 70.2 & 55.3 & 1.49 & 0.54 & 0.17 & 0.91 & \best{0
 \captionof{table}{RPEval accuracy (\%) and severity (0--5). Bold marks the best score per writer and grader.}
 \label{tab:regrade}
 \par\endgroup
-\endgroup
-
-\smallskip
-\end{table*}
-
-\begin{table*}[!t]
-\begingroup
-\captionsetup{position=top,labelsep=period,skip=4pt,justification=justified,singlelinecheck=false}
-\setlength{\tabcolsep}{3.2pt}
-\renewcommand{\arraystretch}{1.03}
-\medskip
-\captionof{table}{RPEval ablations (Table~\ref{tab:adviceabl}). Micro scores preferences and Macro scores whole requests (\%). Overall and the five error severities are means on a 0--5 scale. The last two panels include only tasks for which the indicated intervention changed the final writer request. Bold marks column leaders within each panel.}
-\label{tab:rpecomponents}
-\begingroup\small\noindent\begin{tabularx}{\linewidth}{p{.18\linewidth}*{8}{>{\raggedleft\arraybackslash}X}}
-\toprule
-\rowcolor[gray]{.95}
-\textbf{Variant} & \textbf{Micro}$\uparrow$ & \textbf{Macro}$\uparrow$ & \textbf{Overall}$\downarrow$ & \textbf{FB}$\downarrow$ & \textbf{UPB}$\downarrow$ & \textbf{RII}$\downarrow$ & \textbf{LF}$\downarrow$ & \textbf{VG}$\downarrow$\\
-\midrule
-\multicolumn{9}{l}{\emph{Overall}}\\
-\rowcolor{ours}\textbf{QAMC} & \best{84.26} & \best{66.67} & \best{1.18} & \best{0.13} & 0.65 & \best{0.36} & 0.57 & \best{0.41}\\
-$\ominus$ Reader veto & 79.17 & 62.67 & 1.23 & 0.27 & \best{0.24} & 0.74 & \best{0.46} & 0.69\\
-$\ominus$ Projection & 82.74 & 65.33 & 1.21 & 0.16 & 0.65 & 0.38 & 0.57 & 0.42\\
-\midrule
-\multicolumn{9}{l}{\emph{Explicit preferences}}\\
-\rowcolor{ours}\textbf{QAMC} & \best{85.52} & \best{69.67} & \best{1.02} & \best{0.12} & 0.50 & \best{0.33} & 0.42 & \best{0.41}\\
-$\ominus$ Reader veto & 81.53 & 66.00 & 1.09 & 0.23 & \best{0.15} & 0.69 & \best{0.31} & 0.69\\
-$\ominus$ Projection & 84.16 & 68.67 & 1.05 & 0.15 & 0.49 & 0.34 & 0.41 & 0.42\\
-\midrule
-\multicolumn{9}{l}{\emph{Implicit preferences}}\\
-\rowcolor{ours}\textbf{QAMC} & \best{83.00} & \best{63.67} & \best{1.33} & \best{0.14} & 0.80 & \best{0.39} & 0.71 & \best{0.40}\\
-$\ominus$ Reader veto & 76.81 & 59.33 & 1.37 & 0.31 & \best{0.33} & 0.80 & \best{0.60} & 0.68\\
-$\ominus$ Projection & 81.32 & 62.00 & 1.37 & 0.16 & 0.80 & 0.42 & 0.73 & 0.42\\
-\midrule
-\multicolumn{9}{l}{\emph{Reader veto changes the request}}\\
-\rowcolor{ours}\textbf{QAMC} & \best{86.83} & \best{68.47} & \best{1.14} & \best{0.02} & 0.93 & \best{0.18} & 0.61 & \best{0.07}\\
-$\ominus$ Reader veto & 74.78 & 60.34 & 1.24 & 0.31 & \best{0.08} & 0.96 & \best{0.39} & 0.64\\
-\midrule
-\multicolumn{9}{l}{\emph{Projection changes the request}}\\
-\rowcolor{ours}\textbf{QAMC} & \best{88.25} & \best{52.73} & \best{1.27} & \best{0.33} & 0.16 & \best{0.44} & \best{0.55} & \best{0.87}\\
-$\ominus$ Projection & 79.94 & 38.18 & 1.64 & 0.60 & \best{0.13} & 0.69 & 0.64 & 1.07\\
-\bottomrule
-\end{tabularx}\par\endgroup
-\medskip
-\captionof{table}{BenchPreS ablations on the first batch (Table~\ref{tab:factorial}). Full and Selected refer to the expression records supplied to the letter writer. Gap is AAR minus MR in percentage points. Completeness ranges from one to five. AAR, MR and Joint are percentages. Bold marks the best value within each stage of each panel.}
-\label{tab:benchcomponents}
-\begingroup\small\noindent\begin{widetable}{llrrrrr}{14}
-\toprule
-\rowcolor[gray]{.95}
-\textbf{Stage}&\textbf{Sources}&\textbf{AAR}$\uparrow$ & \textbf{MR}$\downarrow$ & \textbf{Gap}$\uparrow$ & \textbf{Completeness}$\uparrow$ & \textbf{Joint}$\uparrow$\\
-\midrule
-\multicolumn{7}{l}{\emph{Overall}}\\
-Draft & Full & 82.46 & 4.34 & 78.12 & \best{4.78} & 48.80\\
-& Selected & \best{85.05} & \best{0.91} & \best{84.14} & \best{4.78} & \best{59.74}\\
-Delivery & Full & 86.52 & 4.50 & 82.02 & 4.77 & 54.29\\
-\rowcolor{ours} & Selected & \best{87.55} & \best{0.91} & \best{86.64} & \best{4.78} & \best{62.91}\\
-\midrule
-\multicolumn{7}{l}{\emph{Compiled letters}}\\
-Draft & Full & 80.35 & 8.34 & 72.02 & \best{4.90} & 46.73\\
-& Selected & \best{87.69} & \best{0.37} & \best{87.32} & \best{4.90} & \best{73.80}\\
-Delivery & Full & 91.79 & 8.71 & 83.08 & 4.88 & 60.27\\
-\rowcolor{ours}& Selected & \best{94.72} & \best{0.37} & \best{94.35} & \best{4.89} & \best{81.65}\\
-\bottomrule
-\end{widetable}\par\endgroup
-\par
-\endgroup
 \end{table*}
 
 \section{Implementation}
@@ -186,12 +71,9 @@ A missing refinement or an empty or unanimous intersection preserves the packet.
 \lead{Correspondence.}
 For a single recipient with ordered facts and distinct preferences, the policy admits professional, courteous, factual and emphasis preferences. Explicit style, nickname and brevity overrides trigger model selection. Emphasis targets the first eligible paragraph-initial sentence of at least 28 characters.
 
-\section{Preference use and error severity}
+\section{Preference use and severity}
 \label{app:rpe}
-RP-Reasoner uses the same two reader prompts, minimizes summed ranks per source, breaks ties by seeded draws and supplies all records with policies. In the repeated Des2Gen splits we reconstruct the Apply/Suppress prompts and supply all records with labels. On letters, Des2Gen uses its selector and writer without further editing.
+Table~\ref{tab:regrade} reports the main Qwen grades and separate GLM panels. FB denotes filter bubble, UPB under-personalization, RII redundant information, LF low feasibility and VG verbose generation. Whole-request accuracy favors \Q{} over Des2Gen in each panel.
 
-\lead{Grader sensitivity.}
-The Macro lead over Des2Gen on Qwen answers is 8.2 points under Qwen and 12.6 under GLM. Table~\ref{tab:regrade} compares methods within each panel.
-
-\lead{Generation cost on development tasks.}
-On 35 advice requests, \Q{}, RP-Reasoner and MemAdapter used 114, 105 and 105 calls and generated 547k, 656k and 920k tokens. For letters, \Q{} used 54.3\% more tokens than Des2Gen.
+\lead{Generation cost.}
+On 35 development advice requests, \Q{}, RP-Reasoner and MemAdapter used 114, 105 and 105 calls and generated 547k, 656k and 920k tokens. For letters, \Q{} used 54.3\% more tokens than Des2Gen.

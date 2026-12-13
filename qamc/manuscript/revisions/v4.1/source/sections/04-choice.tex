@@ -1,0 +1,59 @@
+\section{When should answers differ?}
+\label{sec:paired}
+\subsection{Separating discovery from assignment}
+\label{sec:shared}
+A memory can improve an answer that two people could share. In 47 advice pairs, both graders identify 14 improvements for a user with applicable preferences. Ten of these improved drafts also serve a user with only irrelevant history (Appendix~\ref{app:controls}). To test when sharing falls short, we give \emph{both} people an active preference.
+
+We run the writer with different inputs for the same question. For each distinct draft $y$, we then change the history used to \emph{evaluate} it. This gives a matrix with one row per draft and two columns, one for each recipient. Entry $u_i(y)$ measures suitability for person $i$ on a scale from zero to one.
+
+Let $y_0$ be the draft with memory withheld and $Y$ the pool of observed drafts including $y_0$. Compare three ways to use this pool.
+\begin{align}
+B&= u_1(y_0)+u_2(y_0), \nonumber\\
+S&=\max_{y\in Y}\{u_1(y)+u_2(y)\}, \label{eq:shared}\\
+P&=\max_{y\in Y}u_1(y)+\max_{y\in Y}u_2(y).\nonumber
+\end{align}
+$B$ gives both people the original answer. $S$ picks the best shared answer. $P$ picks the best answer for each person. If a method actually delivers $y_1$ and $y_2$, its score is $A=u_1(y_1)+u_2(y_2)$. Its gain satisfies
+\begin{equation}
+A-B=\underbrace{S-B}_{\text{shared gain}}+
+\underbrace{P-S}_{\text{separate choice}}-
+\underbrace{(P-A)}_{\text{delivery gap}}.
+\label{eq:gain}
+\end{equation}
+Within each question we compute both maxima over the same specified pool, then sum over questions. We compare a policy with the best shared choice among its own drafts and Empty, then with the best shared choice in a common expanded pool. $S$ and $P$ use hindsight. $A$ uses the writer's actual assignments.
+
+\lead{When does knowing the recipient help?}
+A shared answer attains $P$ exactly when the two sets of best drafts intersect. To see this, subtract each user's score on the best shared draft from their own maximum. Both differences are nonnegative and sum to $P-S$. They vanish together precisely when the shared draft is optimal for both. The test for actual deliveries is stricter. $A>S$ means that every shared draft would reduce total utility.
+
+\subsection{When one yuan changes the choice}
+\label{sec:choices}
+\input{figures/price}
+A commuter needs the airport express from Hudong Station. The cheapest bus departs from the wrong station. Of the feasible buses, two cost 36 yuan. One traveler prefers the front row, the other the back. The writer picks different seats. Raising the back-row price to 37 yuan makes the front seat the right choice for both.
+
+We vary one price on each of 16 menus. The travelers share a requirement and two irrelevant preferences. They differ only in the tie breaker. A deterministic key checks feasibility, then price, then preference. Each option label wins equally often. We reuse the original tied-price decisions and collect choices for the new prices.
+
+The pool contains Empty and both Compiled choices. At a unique minimum, $(B,S,P)=(18,32,32)$ and $A=31$. With ties, $(B,S,P)=(9,15,28)$ and $A=28$. The tie breaker creates a 13-pass advantage for separate choice. The writer realizes all 13.
+
+\lead{Which record made the difference?}
+For 12 menus we can match writer requests differing only in the presence of the secondary preference. At a unique minimum, both inputs give 24 of 24 correct choices. At a tie the same addition raises accuracy from 12 to 24 of 24. A record can be dispensable at one price and decisive at the next.
+
+\lead{Can a reader anticipate the switch?}
+Across all 16 menus, we require both travelers to receive the correct choice at both prices. Prior Drive solves six, Compiled solves 13 and passing Drive and Support together solves all 16 (Figure~\ref{fig:price}). Choosing records before comparing the options can discard the tie breaker too soon.
+
+\subsection{Two users with active constraints}
+\label{sec:symmetric}
+We draw 24 more questions from the RPEval construction pool after screening for overlap with previous studies. Each pair shares a supporting preference and two irrelevant records. Only the decisive record changes. We fix the pairs before generation and compute a single question-only plan per pair.
+
+The pool includes one Empty draft and two drafts per policy, one per user. Full and Prior Drive follow Table~\ref{tab:fixed}. Records uses the retained records alone. Compiled includes their instructions. All four use the same Qwen writer. GLM and DeepSeek see one draft and one history at a time. They give zero for unusable advice, half credit for advice requiring substantive revision and one for a ready answer.
+\input{figures/paired}
+
+\lead{Can one draft serve both people?}
+We obtain 156 distinct drafts. We read each grader's score on the first line (Appendix~\ref{app:controls}). We first give each policy three slots per question, one for Empty and one for each recipient. Across the four policies, actual deliveries beat the best shared choice within those slots by 4.5--8 points under GLM and 3.5--6.5 under DeepSeek. For Compiled the gains are 4.5 and 3.5 out of 48 (95\% paired intervals $[1,8]$ and $[0.5,7]$).
+
+\lead{What if we expand the choice?}
+We now let every policy contribute to the pool (Figure~\ref{fig:paired}). Compiled scores 40 and 32.5 against a best shared choice of 39.5 and 33.5. Full delivers the highest totals under both graders. In this larger pool, choosing separately can add 6.5 and 7.5 points over sharing. When one grader selects and the other scores, the advantage averages 7.50 points across directions ($[4.97,10.09]$).
+
+\lead{A gift for a teacher.}
+One user dislikes flowers. Another avoids personalized inscriptions. The first compiled reply suggests an engraved bookmark. Both users get full credit on their own replies, yet neither reply earns full credit for both. A records-only draft suggesting a good pen without engraving scores in full for both. This single additional option closes the gap.
+
+\lead{Where is the remaining gain?}
+Let $P_c$ be the best separate assignment using only Empty and the two Compiled drafts. Reassigning them can recover one point under each grader ($P_c-A$). Within the recorded pools, additional drafts account for 5 of 6 remaining points under GLM and 7.5 of 8.5 under DeepSeek ($P-P_c$).

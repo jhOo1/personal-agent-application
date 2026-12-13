@@ -1,36 +1,11 @@
-\section{What should each record change?}
-\label{sec:discussion}
-\subsection{One error or several?}
-The veto changes 295 writer inputs. Projection changes 55 others. A packet newly admitted by bypassing the veto lacks the Drive vote that would trigger projection. Thus we can recover the condition with both controls off by using the corresponding observed draft on each changed input. Together the controls raise exact matches from 368 to 400 of 600 (99 wins, 67 losses, nominal request-level McNemar $p=.016$). On the 548 answers shared with the main run, the counts rise from 345 to 366.
-
-On requests with several preferences, we count the role errors in the failing answer whenever exactly one answer passes. The veto wins 37 and loses three cases with multiple errors. It wins 18 and loses 13 with one error. Thus 34 of its 39 net gains correct several errors at once. Projection wins nine and loses three with one error, and wins three and loses one with several. Six of its eight net gains correct one error.
-
-\subsection{When one yuan changes the decision}
-\label{sec:choices}
-\input{figures/price}
-A commuter needs the airport express from Hudong Station. One user prefers the front row, another the back. The cheapest bus leaves from the wrong station. When both suitable trips cost 36 yuan, the writer picks different seats. Raising the back-row price to 37 yuan leads it to pick the front for both.
-
-We make the same intervention on 16 menus. Each pair of profiles shares a requirement and two irrelevant preferences. Only the tie breaker differs. We reuse the original tied-price decisions and collect the second set after raising one feasible price by one yuan. A deterministic key checks feasibility, price and then preference. Each option label wins equally often.
-
-For each menu we pool the empty choice and the two choices generated from compiled inputs. With a unique minimum, $(B,S,P)=(18,32,32)$ in aggregate. The right option appears on every menu and 31 of 32 users receive it. With ties, the counts become $(9,15,28)$. Separate selection now adds 13 passes.
-
-Prices determine when the choices should differ. Figure~\ref{fig:price} asks whether the writer follows that switch. On four-choice success, Prior Drive solves six menus, Compiled solves 13 and Drive plus Support solves all 16. A supporting preference becomes decisive once the primary constraint leaves equally good alternatives.
-
-\subsection{What travels with a record?}
-\label{sec:channels}
-\input{figures/withdrawal}
-We add a fourth profile with both a decisive and a supporting preference to each of the 20 questions in Section~\ref{sec:who}. Across 80 profiles, projection narrows 13 packets, removing 22 records and 28 instructions. We cross original and restricted records with original and restricted instructions, holding the plan and writer fixed.
-
-Restricting the instructions alone leaves eight distractions in use under either grader (Figure~\ref{fig:withdrawal}). Restricting the records alone leaves one. Joint withdrawal keeps that count at one and removes all 28 broken references. The records account for most of the behavioral change. The links allow us to distinguish these two effects.
-
 \section{Conclusion}
-The same two travelers should sometimes take the same bus and sometimes sit in different rows. The difference can come from a one-yuan change in price. \Q{} connects a record to the decision it can affect. With that connection in place, we can ask what would change without the record and who could still use the resulting answer.
+The same two travelers should sometimes take the same bus and sometimes choose different seats. One yuan can change which decision depends on memory. By linking records to their uses, \Q{} lets us change what the writer sees and trace what each recipient gains. A useful memory can help find a better answer even when both people would choose it.
 
 \section*{Limitations}
-The advice study generates drafts for one history and evaluates both histories on those drafts. Its bounds depend on the available answers. The price study generates for both histories and uses a deterministic key. Neither measures a user's eventual choice.
+Our estimates describe the drafts each writer produced. A larger pool can reveal a shared solution or a better individual choice. Model grades measure suitability against the supplied profiles. Users may weigh trade-offs differently. The price experiment provides a known optimum for tasks with an explicit priority order.
 
 \section*{Ethical Considerations}
-A personal constraint can guide a private recommendation without belonging in a message to a third party. Sharing in our analysis means evaluating the same draft for two profiles. No drafts are sent to recipients.
+A personal constraint can guide advice without belonging in a message to a third party. We evaluate shared drafts offline. No messages are sent to recipients.
 
 \section*{Acknowledgments}
 Generative AI assisted with literature search, study design, implementation, analysis, drafting and editing.

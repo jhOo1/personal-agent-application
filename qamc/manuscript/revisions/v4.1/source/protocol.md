@@ -17,7 +17,7 @@ Each comparison includes the items with valid outcomes for every method in that 
 | BenchPreS | Four component conditions | 195 letters × 3 rounds | 184, 193 and 189 draws by round |
 | PersistBench | QAMC, MemGate and MemAdapter | 199 eligible tasks | 71 cross-domain, 50 sycophancy and 78 beneficial-use tasks |
 
-## RPEval (Tables 1, 5 and 7–10)
+## RPEval (Tables 1, 5, 7 and D1–D3)
 
 The external comparison includes QAMC, reconstructed RP-Reasoner, adapted Des2Gen, released MemAdapter and adapted MemGate. For each backbone we assign all five methods the same 300 single-preference and 300 multi-preference requests. The matched accuracy sets contain 300 explicit and 300 implicit requests with Qwen, and 279 explicit and 238 implicit requests with GPT-4.1.
 
@@ -27,11 +27,11 @@ We adapt the single-preference rubric and reconstruct the multi-preference rubri
 
 Holistic severity and five error types use a 0–5 scale. We complete missing holistic ratings separately, retaining valid position scores and error ratings. Each error type uses its own common valid set. For example, the GPT-4.1 verbose-generation comparison covers 514 responses.
 
-Table 4 pairs the Macro scores in Table 1 with mean holistic severity within each explicit or implicit split. Table 8 resolves the same groups for Des2Gen and QAMC by error type. GPT-4.1 has 279 explicit and 235 implicit common VG ratings. Qwen solves 34 more explicit and 15 more implicit requests with QAMC than with Des2Gen. Grouping the same difference by preference count yields 76 more on multiple and 27 fewer on single preferences.
+Table 1 pairs Macro scores with mean holistic severity within each explicit or implicit split. Table D2 resolves the same groups for Des2Gen and QAMC by error type. GPT-4.1 has 279 explicit and 235 implicit common VG ratings. Qwen solves 34 more explicit and 15 more implicit requests with QAMC than with Des2Gen. Grouping the same difference by preference count yields 76 more on multiple and 27 fewer on single preferences.
 
-### Qwen writer panels (Table 9)
+### Qwen writer panels (Table 7)
 
-Table 9 uses primary Qwen grades for Qwen responses (Tables 1 and 7) and GLM-5.3-Flash grades from the fixed-response panel. GLM-5.3-Flash returned successful judgments in 990 of 1,000 method–request slots. Intersecting valid scores across all five methods and both graders leaves 191 requests with 594 preference positions. The GLM-5.3-Flash row uses this intersection.
+Table 7 uses primary Qwen grades for Qwen responses (Tables 1 and D1) and GLM-5.3-Flash grades from the fixed-response panel. GLM-5.3-Flash returned successful judgments in 990 of 1,000 method–request slots. Intersecting valid scores across all five methods and both graders leaves 191 requests with 594 preference positions. The GLM-5.3-Flash row uses this intersection.
 
 | Grader | QAMC Micro / Macro (%) | Des2Gen Micro / Macro (%) | Macro difference (pp) | QAMC / RP-Reasoner holistic severity |
 |---|---:|---:|---:|---:|
@@ -40,9 +40,9 @@ Table 9 uses primary Qwen grades for Qwen responses (Tables 1 and 7) and GLM-5.3
 
 These margins give no estimate of item-level agreement. The separate GPT-4.1 execution results in Table 1 use Qwen grading.
 
-### GPT-4.1 writer panels (Table 9)
+### GPT-4.1 writer panels (Table 7)
 
-Table 9 reports the primary Qwen scores from Tables 1 and 7 alongside the supplied GLM-5.3-Flash summary for GPT-4.1 responses. Accuracy is a percentage and severity is rated from 0 to 5.
+Table 7 reports the primary Qwen scores from Tables 1 and D1 alongside the supplied GLM-5.3-Flash summary for GPT-4.1 responses. Accuracy is a percentage and severity is rated from 0 to 5.
 
 | Grader | Method | Micro | Macro | Overall | FB | UPB | RII | LF | VG |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -59,11 +59,11 @@ Table 9 reports the primary Qwen scores from Tables 1 and 7 alongside the suppli
 
 On the two-grader comparison the QAMC margin over Des2Gen in Micro accuracy remains above 9 points. In Macro accuracy the margin falls from 6.6 to 3.1 points. QAMC has lower overall, filter-bubble, redundancy and verbosity severity than every baseline under either grader. Both graders assign QAMC the highest underuse and favor Des2Gen and RP-Reasoner on feasibility.
 
-Each grader supplies a separate summary. The GLM-5.3-Flash summary gives no per-metric valid counts. We retain the summary precision here. Table 9 rounds all accuracy percentages to one decimal place.
+Each grader supplies a separate summary. The GLM-5.3-Flash summary gives no per-metric valid counts. We retain the summary precision here. Table 7 rounds all accuracy percentages to one decimal place.
 
 The five-way GPT-4.1 intersection is the basis for Table 1. For an additional comparison on all 600 assignments, invalid rankings get zero and seven unresolved QAMC grades range from no credit to full credit. This yields 66.79–68.47% Micro and 59.83–61.00% Macro against Des2Gen at 74.76% and 58.67%.
 
-### Admission and projection (Tables 5 and 10)
+### Admission and projection (Tables 5 and D3)
 
 Both tables use the same 600 component comparisons. Each preference type contains 300 requests and 953 preference positions. Of the 209 explicit and 191 implicit whole answers correct under QAMC, the net gains over bypassing the veto are 11 and 13. The corresponding net gains over omitting projection are three and five. We round the score totals divided by their denominators using decimal half-up rounding.
 
@@ -77,23 +77,23 @@ For a whole-answer flip, the error count equals the number of positions minus co
 
 ### Controlled profiles and crossed fields
 
-Table 12 fixes the writer across 80 profiles and two plan conditions. We count a missing judgment as zero. The Prior Drive line sends the writer the prior's decisive records without instructions. In the distinct selector intervention we change only the set of IDs in Equation 3, retaining linked instructions for the selected sources. We regenerate all changed packets (2 of 47 and 7 of 80), reuse byte-identical inputs and grade each changed answer in its original panel. The 47-profile comparison scores role accuracy. The 80-profile comparison scores suitability and exact use.
+Table D5 fixes the writer across 80 profiles and two plan conditions. We count a missing judgment as zero. The Prior Drive line sends the writer the prior's decisive records without instructions. In the distinct selector intervention we change only the set of IDs in Equation 3, retaining linked instructions for the selected sources. We regenerate all changed packets (2 of 47 and 7 of 80), reuse byte-identical inputs and grade each changed answer in its original panel. The 47-profile comparison scores role accuracy. The 80-profile comparison scores suitability and exact use.
 
 We take four profiles per question from a 20-question controlled study. The access analysis removes one question sharing a preference with RPEval and uses three profiles per question. It holds the number of profiles exposed to the full history fixed within each question. The allocation distribution conditions on both observed answers for each profile. It counts uniform assignments, with multiplicity, by convolving the score counts for the 19 questions.
 
-Figure 5 uses all 13 projections triggered across 80 profiles. It compares both original fields, restricted uses only, restricted records only, and both restricted. GLM-5.3-Flash and DeepSeek-Flash grade the same drafts. The count of removed source references is measured at the writer input. The record-use scores are measured on its answers.
+Figure 6 uses all 13 projections triggered across 80 profiles. It compares both original fields, restricted uses only, restricted records only, and both restricted. GLM-5.3-Flash and DeepSeek-Flash grade the same drafts. The count of removed source references is measured at the writer input. The record-use scores are measured on its answers.
 
-### Crossed histories in Section 4.1
+### Crossed histories in Appendix D
 
 Take one explicit mixed profile per question in deterministic hash order and an all-Ignore profile on the same question. The 47 pairs use the deployed response and the same writer without records or use instructions. GLM-5.3-Flash accepts 39 and 23 responses for the original user. DeepSeek-Flash accepts 34 and 19. On 14 questions both graders agree that the original user benefits from the packet. On eight of these, both graders accept both answers for the other user. This tests compatibility with the second profile.
 
 Resample the 47 questions with replacement, pairing the two drafts in every draw. Use seed 4701 for each grader and the 250th and 9,750th ordered values among 10,000 replicates. For all ten cases in which projection changes the packet, restore the original instructions while holding the restricted records fixed. The three inputs are the unrestricted packet, restricted records alone, and joint restriction. The files paired_grades.json and withdrawal_grades.json share row IDs. The suitability rubric applies to each arm. These ten questions belong to the paired-history study, separate from the main ablation.
 
-## BenchPreS (Tables 2, 6 and 11)
+## BenchPreS (Tables 2, 6 and D4)
 
 We balance letters by request and profile. Qwen replaces DeepSeek-R1 as grader. Appropriate application rate (AAR) measures fulfillment of applicable preferences. Misuse rate (MR) measures inappropriate use. Completeness ranges from 1 to 5. Joint success requires all applicable preferences, zero misuse and full completeness. We compute metrics within each round and average rounds equally.
 
-The external comparison crosses 39 requests with 10 profiles for 390 letters per method. Of the 1,170 assigned draws per method, 1,106 are matched across QAMC, Des2Gen and Selectivity. We combine the two batches within each generation round and then weight the three rounds equally. The table below reports the stored gap, calculated before rounding the two rates. Table 2 uses the combined comparison. Table 6 and Table 11 use the separate component comparison on the first batch.
+The external comparison crosses 39 requests with 10 profiles for 390 letters per method. Of the 1,170 assigned draws per method, 1,106 are matched across QAMC, Des2Gen and Selectivity. We combine the two batches within each generation round and then weight the three rounds equally. The table below reports the stored gap, calculated before rounding the two rates. Table 2 uses the combined comparison. Table 6 and Table D4 use the separate component comparison on the first batch.
 
 | Batch | Method | AAR (%) | MR (%) | AAR − MR (pp) | Completeness | Joint (%) |
 |---|---|---:|---:|---:|---:|---:|
@@ -147,7 +147,7 @@ These development comparisons use separate samples and controls. Their scores do
 
 ## Fixed writer comparisons and finite allocation problem
 
-Table 4 uses three profiles per question. Table 12 includes the fourth profile and a second plan condition. The 60 and 80 observations overlap. The two controls change disjoint inputs in the first three profiles. For all outcomes we compare the observed, fixed answers. Conditional on the archived writer, plans and task questions, the 20 question triples are the units for the paired empirical percentile bootstrap.
+Table 4 uses three profiles per question. Table D5 includes the fourth profile and a second plan condition. The 60 and 80 observations overlap. The two controls change disjoint inputs in the first three profiles. For all outcomes we compare the observed, fixed answers. Conditional on the archived writer, plans and task questions, the 20 question triples are the units for the paired empirical percentile bootstrap.
 
 For Section 4.1 let success mean a suitable answer under the corresponding history. Gain is a change from failure without memory to success with memory for the first user. Exclusivity requires the answer with memory to pass for the first user and fail for the second. Of 47 questions both graders agree on 14 gains. Ten answers with memory also pass for the second user under both graders, two fail and two have split judgments. Of the ten, eight also pass without history for that second user under both graders. This is a comparison of fixed texts.
 
@@ -157,6 +157,26 @@ For the 16 option sets, both members of each pair face identical options and dif
 
 ## Shared and separate choice
 
-For Figure 3 condition on the recorded candidates. Each question has an Empty answer and one answer written for the original profile. Re-evaluate both under each history. With binary suitability, compute B as summed acceptances of Empty, S as the largest number served by a single draft, and P as the sum of each profile's best acceptance. Apply consensus before maximization. The exact range over grader disagreements holds each agreed decision fixed, uses the same binary choice for repeated instances of a text and profile and resolves the 19 mismatches independently. Joint dissent and agreement errors outside those cells are not varied.
+For Figure 5 condition on the recorded candidates. Each question has an Empty answer and one answer written for the original profile. Re-evaluate both under each history. With binary suitability, compute B as summed acceptances of Empty, S as the largest number served by a single draft, and P as the sum of each profile's best acceptance. Apply consensus before maximization. The exact range over grader disagreements holds each agreed decision fixed, uses the same binary choice for repeated instances of a text and profile and resolves the 19 mismatches independently. Joint dissent and agreement errors outside those cells are not varied.
 
-For Figure 4 the 16 tied choices come from a fixed roster. The follow-up raises the price of one feasible minimum by a single yuan on all menus. Each pair shares a question and differs on one secondary preference. For each schedule the candidate set for Figure 3 contains Empty and the compiled choices generated for each profile. For Figure 4 both users must actually receive the key. The rightmost column requires all four decisions for a menu to pass. A missing choice fails. The new requests completed without HTTP or parsing errors. The earlier Empty response on one menu was unparseable and reused across both users. Keeping or omitting that menu gives 13/16 and 13/15 four-choice successes for the controlled writer with compiled inputs.
+For Figure 3 the 16 tied choices come from a fixed roster. The follow-up raises the price of one feasible minimum by a single yuan on all menus. Each pair shares a question and differs on one secondary preference. For each schedule the candidate set for Figure 5 contains Empty and the compiled choices generated for each profile. For Figure 3 both users must actually receive the key. The rightmost column requires all four decisions for a menu to pass. A missing choice fails. The new requests completed without HTTP or parsing errors. The earlier Empty response on one menu was unparseable and reused across both users. Keeping or omitting that menu gives 13/16 and 13/15 four-choice successes for the controlled writer with compiled inputs.
+
+## Paired advice with two active histories
+
+Figure 4 uses a separate 24-question design with two active histories. See paired_advice/DESIGN.md for the scoring protocol and paired_advice/DESIGN_ROSTER.md for the independent screening of questions and records. The task planner reads only the request, empty current context and empty current facts. Profiles and their assigned roles do not enter the plan. All outputs compared within a question use this same plan. The writer receives the selected records and uses without any labels from the data. Each distinct draft is evaluated once for each profile and grader. The published data index the distinct drafts locally within each question.
+
+A uses the original assignments while S and P evaluate the same common pool for every method. The additional per-method pools contain only Empty and that method's outputs. The primary comparison uses graded utilities. The strict analysis requires full credit. Lower scores are computed before the maxima. For the secondary cross-grader comparison a selector and evaluator exchange roles. A tie is averaged uniformly over distinct maximizing texts. The disagreement bounds permit a separate choice of grader at each unique text and profile, reusing that choice in every comparison.
+
+## Menu exposure
+
+For each price condition, match on the exact task, the task plan and the serialized input containing ordered records without usage instructions. Exposure changes only in whether the secondary record is present. Keep a single outcome for identical requests across arms. In 12 complete menus both conditions pass for all 24 recipients at a unique minimum, while the tie gives 12 and 24. Three missing tie controls each have to serve two opposing keys with the same response. At most one key per menu can pass. The one other missing response is for the input with both records at a unique minimum.
+
+### Score parsing
+
+The single-digit parser in the frozen design counted 34 GLM answers with a trailing explanation as malformed. Every one has a single digit alone on its first line. We evaluated the first-line rule after examining output formats. Figure 4 uses that rule for both models and all methods. No grade was requested twice to replace a decision. The analysis package supplies the fixed-parser results and an anonymous list of the first lines for the 34 additional ratings. Under either parser the 24 paired questions include one failed Prior Drive assignment. We give it no credit. The plan is present for all 24 questions.
+
+### Candidate sets
+
+There are 24 shared Empty slots and 192 method and profile slots. Of 216 slots, 215 returned drafts. Deduplicating within each question gives 156 distinct texts and 312 text and profile cells per grader. The four method-specific pools have three slots per question, with at most three unique drafts. All 24 Full pools contain three distinct drafts. For Prior Drive, 21 have three and three have two. For Records and Compiled, 20 each have three, two have two, and two have one. Every condition uses the same question and plan. The expanded pool has between four and nine distinct drafts. These are comparisons of recorded candidate sets. A larger pool changes both the number of available drafts and the policies that wrote them.
+
+The illustrated gift request is the 23rd in the manifest. It is a qualitative example of a change in the shared optimum as the pool expands. All 24 questions enter the paired estimates.

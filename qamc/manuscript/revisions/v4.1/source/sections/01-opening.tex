@@ -1,32 +1,37 @@
 \begin{abstract}
-Two users get the same lunch recommendation. Did memory help either of them? We introduce Query-Adaptive Memory Control (\Q), which links remembered facts to the decisions they inform. Withdrawing records together with their instructions lets us compare answers under a fixed task plan. On 47 advice questions, two graders agree that memory turns an unsuitable answer into a suitable one in 14 cases. Ten of those answers also suit a second user. In hindsight, the best shared choice among recorded drafts per question accounts for 13 of the 17 additional passes attainable by choosing separately, counting only passes both graders endorse. A one-yuan price change can switch which users need different answers. On RPEval, \Q{} improves whole-answer accuracy over Des2Gen by 8.2 percentage points with Qwen.
+An assistant recommends the same lunch to two people. One has a food allergy. Did memory help? We introduce Query-Adaptive Memory Control (\Q), which links each remembered fact to the instructions it contributes to a writer. We can withdraw both while keeping the task plan fixed. On RPEval, \Q{} improves whole-request accuracy over Des2Gen by 8.2 percentage points with Qwen. We then test when a memory helps discover an answer that two people could share. On 24 questions with two active profiles each, all four input policies gain from giving each person their own draft. For \Q{}, the advantage over sharing the best of its drafts and a no-memory answer is 4.5 and 3.5 points out of 48 under two graders. Adding drafts from other policies changes those margins to $+0.5$ and $-1$. Whether different answers help depends on the alternatives a writer finds.
 \end{abstract}
 
 \section{Introduction}
 \input{figures/motivation}
 \say{Pick a lunch I can take back to my desk.} The assistant in Figure~\ref{fig:motivation} knows I eat vegetarian food, prefer quiet caf\'es and am allergic to peanuts. It picks Elm for its quiet dining room and suggests skipping the crushed peanuts. The sauce still contains peanuts.
 
-It recalled every preference. It let the noise level decide where I ate and let the allergy decide only the garnish. \emph{Which decision should each memory change?}
+The assistant recalled every preference. It let the noise level decide where I ate and let the allergy decide only the garnish. \emph{Which decision should each memory change?}
 
-Now suppose the assistant recommends Oak's peanut-free tofu bowl. A colleague without my dietary constraints might happily order it too. If the assistant had forgotten my allergy, I would have received a worse recommendation. My colleague would have been fine either way.
+Suppose the assistant now recommends Oak's peanut-free tofu bowl. My colleague, who has no allergy, might happily order it too. The bowl's appeal to both of us tells us little about how the assistant found it. To find out, we need the answer it would have given me without my history.
 
-We propose \emph{Query-Adaptive Memory Control} (\Q). An assistant often turns one record into several instructions. Removing a note about a quiet caf\'e can leave the writer with a direction to favor quiet venues. \Q{} links each instruction to its source so that a single decision can remove both. This gives us control over what the writer sees and a way to test what changed in the answer (Figure~\ref{fig:method}).
+This comparison poses a technical problem. A writer can receive both a record about quiet caf\'es and a separate instruction to favor quiet venues. Removing the record leaves the instruction in place. And if we regenerate the entire response from scratch, we may change the task plan as well.
+
+We introduce \emph{Query-Adaptive Memory Control} (\Q). It compiles a history into records and instructions that share source identifiers. We can keep a plan fixed, change the evidence available to the writer and trace the consequences through delivery. Three distinctions guide the design (Figure~\ref{fig:method}).
 
 \lead{Relevance $\neq$ applicability.}
-Noise matters if I want to work at a caf\'e. For takeout, the assistant can consult my profile for dietary constraints and set aside the noise preference.
+A quiet room matters for a working lunch. For takeout, a dining preference can be topical yet irrelevant to the choice of meal. We decide whether to consult memory and which records to use.
 
 \lead{Discovery $\neq$ differentiation.}
-An allergy can help the assistant find a lunch both people could eat. We compare two drafts for one person, then test each draft with both people.
+A dietary constraint can help find a meal that works for both of us. We vary the history shown to the writer, then hold each answer fixed and vary the person who receives it.
 
 \lead{Admission $\neq$ realization.}
-When writing to the restaurant, I might want the question about the sauce emphasized. We can check separately whether the assistant selected this preference and whether the recipient sees the emphasis.
+A writer can see my request to emphasize the question about the sauce and still omit the emphasis. We compare the draft and the delivered letter on identical wording.
 
 \lead{Contributions.}
-We introduce a compiler that controls access to a profile, the uses of its records and the presentation of a draft. We use it to separate the value of finding a better answer from the additional value of assigning different answers. We test the distinction on advice and on choices where a one-yuan price change determines whether two people should agree. Finally, we trace the effects of admission, source selection and delivery in three personalization benchmarks.
+We develop a way to intervene on records and their uses at the writer's input. We test how these interventions affect preference use in advice, letters and recurring requests. We then measure how much of a gain two users can share. A controlled price change lets us test whether a writer switches from a common answer to separate answers precisely when a secondary preference becomes decisive.
 
 \section{Related Work}
-\lead{Preference use in context.}
-RPEval distinguishes preferences that should be ignored, support a decision, or drive it. RP-Reasoner predicts these roles \citep{feng2026rpeval}. Des2Gen separates applicability decisions from generation \citep{jang2026apply}. BenchPreS and profile-query arbitration study how a recipient or a rewriting task constrains the use of a profile \citep{yoon2026benchpres,ji2026arbitration}. Counterfactual histories and utility estimates provide ways to measure the value of personalization \citep{jin2025context,lu2026pairpref,fradkin2026value}.
+\lead{Deciding what to use.}
+RPEval distinguishes preferences to ignore from those that support or drive a choice. RP-Reasoner predicts these roles \citep{feng2026rpeval}. Des2Gen separates applicability decisions from writing \citep{jang2026apply}. MemGate and TRACE-Memory estimate when to admit evidence \citep{zhang2026memgate,wang2026trace}. MemAdapter, structured partitions and PersistBench address unwanted influence from persistent records \citep{ning2026memadapter,hannoon2026structured,pulipaka2026persist}.
 
-\lead{From evidence to generation.}
-MemGate learns when to admit memory \citep{zhang2026memgate}. TRACE-Memory estimates evidence utility \citep{wang2026trace}. \citet{liu2026admit} study admission and presentation. MemAdapter, structured partitions and PersistBench address unwanted influence from persistent records \citep{ning2026memadapter,hannoon2026structured,pulipaka2026persist}. Work on generation traces what happens after access \citep{wang2026stages,xu2026delivered,sumida2026memuse}. We intervene on a record and the instructions it produces, keeping the task plan fixed.
+\lead{Following a record into an answer.}
+BenchPreS and profile-query arbitration study how a recipient or a rewriting task constrains preference use \citep{yoon2026benchpres,ji2026arbitration}. \citet{liu2026admit} separate admission from presentation. Studies of memory use trace what survives generation \citep{wang2026stages,xu2026delivered,sumida2026memuse}. We keep a link from each instruction to its source so we can intervene on the two independently under one task plan.
+
+\lead{Valuing a different answer.}
+Counterfactual evaluation varies user histories \citep{jin2025context}. PairPref varies the situation while keeping the preference and request fixed \citep{lu2026pairpref}. \citet{fradkin2026value} use preferences to route users among responses from different models. We keep one writer, vary the records it sees and evaluate the same drafts for both users. This lets us ask how much of the gain survives when everyone receives one answer. The residual is the value of knowing the recipient when choosing from these drafts \citep{howard1966information}.

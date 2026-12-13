@@ -4,7 +4,11 @@ import re,csv
 from decimal import Decimal as D
 root=Path(__file__).resolve().parent
 def read_tables(directory):
- text='\n'.join(x.read_text(encoding='utf8') for x in sorted((directory/'sections').glob('*.tex')))
+ # Keep the original panel IDs stable in the CSV across changes of layout.
+ # Panels 7,8,10,11,12 are analytical tables in tabulations.tex. Panel 9 is Table 7.
+ files=['sections/02-pairs.tex','sections/04-interventions.tex','derived/severity.tex',
+        'sections/07-appendices.tex','derived/components.tex']
+ text='\n'.join((directory/x).read_text(encoding='utf8') for x in files)
  ts=re.findall(r'\\begin\{(?:widetable|tabularx)\}(.*?)\\end\{(?:widetable|tabularx)\}',text,flags=re.S)
  assert len(ts)==11
  out={};bold={}
@@ -48,7 +52,7 @@ def check_studies():
  for name,lo,hi in [('compiled_draft_vs_Des2Gen',11.69,14.72), ('delegated_vs_Des2Gen',3.67,9.60)]:
   assert [round(x,2) for x in bounds[name]['arbitrary_missing_pp']]==[lo,hi]
  groups=report(root)
- app=(root/'sections/08-components.tex').read_text(encoding='utf8')
+ app=(root/'derived/plans.tex').read_text(encoding='utf8')
  rows=[l.removeprefix(r'\rowcolor{ours}') for l in app.splitlines()
        if re.match(r'^(?:\\rowcolor\{ours\})?(?:Empty|Full|Gate|Prior Drive|Compiled) &',l)]
  assert len(rows)==10
@@ -122,10 +126,13 @@ def check_questions():
  a=analyze_grid.compare(root/'decisions.json')['arms']
  assert [a[k]['both'] for k in ('empty','prior','compiled','deployed','broad','full')]==[0,6,13,12,16,16]
  assert a['prior']['fact']==32 and a['prior']['visible']==15
- assert '864' in (root/'sections/02-pairs.tex').read_text(encoding='utf8')
 
 def check_choice():
- import joint_choice,disagreement,openings,score
+ import joint_choice,disagreement,openings,score,exposure
+ paired_inputs=exposure.check()
+ assert len(paired_inputs['complete_menus'])==12
+ assert paired_inputs['complete_totals']==[[24,24],[12,24]]
+ assert paired_inputs['unique_change']==[-1,0] and paired_inputs['tied_change']==[16,19]
  pools=joint_choice.report(root)['bsp']
  assert pools['EQ']['GLM']==[67,80,83,13,3]
  assert pools['EQ']['DeepSeek']==[57,70,74,13,4]
@@ -157,6 +164,8 @@ def check_choice():
  return len(bars)*3+len(rows)*2
 
 def verify():
+ import paired_panel
+ paired_panel.verify()
  assert check_choice()==34
  check_mechanisms()
  check_studies()
@@ -228,5 +237,5 @@ def verify():
    _,name,*fields=[x.strip() for x in line.strip('|').split('|')]
    glms[name]=[str(D(v).quantize(D('0.1'),rounding=ROUND_HALF_UP)) for v in fields[:2]]+fields[2:]
  assert [glms[n] for n in ('RP-Reasoner','Des2Gen','MemAdapter','MemGate','QAMC')]==t[9][-5:]
- print(f'{len(data)} numeric entries in 12 tables and 34 values in Figures 3 and 4 verified. Repeated values agree across Tables 1/7/8/9, 5/10 and 6/11. Leaders, coverage, withdrawal, disagreement, price and access checks passed.')
+ print(f'{len(data)} entries in 7 paper tables and 5 separate tabulations, plus 48 paired, price and benefit values verified. Repeated entries, leaders, coverage, withdrawal, disagreement, price and access checks passed.')
 if __name__=='__main__':verify()

@@ -1,65 +1,39 @@
 \section{Query-Adaptive Memory Control}
 \label{sec:method}
-\subsection{From a source to a decision}
-The same allergy can rule out a dish, motivate a question about the sauce, or remain private in a letter. We represent a memory by its source and the decision it informs.
 \input{figures/method}
+\subsection{What the writer sees}
+The same allergy can rule out a dish in a recommendation and motivate a question in a note to the restaurant. A task router chooses a writer from the request $q$ and current facts $x$. For advice, a planner reads only $(q,x)$ and lists fixed requirements, open decisions and completion checks. For takeout, the meal must travel well. Which dish to order remains open.
 
-For request $q$ and current facts $x$, let $r=\rho(q,x)$ denote the task. Given ordered history $M$ and profile layout $\ell$, the compiler sends evidence and instructions $w$ to the writer and an authorized edit $a$ to the renderer.
+Let $t$ denote this plan. The compiler supplies the writer $W$ with an ordered list $B$ of records $(i,b_i)$ and a list $U$ of their uses $(i,u)$. A use can assign influence, cite evidence or specify wording. Each use carries its source identifier $i$ from $B$.
+
+This representation makes the intervention precise. Given retained identifiers $S$, preserve the order and text of entries in both fields and write
 \begin{align}
-(w,a) &= C_r(q,x,M,\ell), \label{eq:compile}\\
-d &= W_r(w), \qquad y=R_r(d;a). \label{eq:write}
+\Pi_S(B,U)&=(\restrict{B}{S},\restrict{U}{S}), \label{eq:projection}\\
+y_S&=W(q,x,t,\Pi_S(B,U)). \label{eq:write}
 \end{align}
-For advice, the edit is empty. In a letter, a record can inform what the writer asks and authorize emphasis on that question. Appendix~\ref{app:implementation} gives the task rules.
+Here restriction reads the identifier of each entry, across all three kinds of use. Thus withdrawing the quiet-caf\'e record $m_3$ also removes the direction $u_3$ to prefer a quiet venue. The instruction to check the sauce survives.
 
-\subsection{Admitting history for advice}
+\lead{What can we change independently?}
+For a fixed plan and writer we can withhold both fields, retain the records without instructions, or change either field alone. Crossing the two restrictions reveals which field carries a preference into an answer. Joint restriction preserves every allowed entry and guarantees
+$\operatorname{ids}(\restrict{U}{S})\subseteq\operatorname{ids}(\restrict{B}{S})$.
+Two successive withdrawals keep precisely the intersection, $\Pi_T\Pi_S=\Pi_{S\cap T}$, since each entry must pass both identifier tests. This lets us compare nested choices without regenerating intermediate instructions.
+
+\subsection{How the policy chooses sources}
 \label{sec:tma}
-The writer's task plan uses only the request and current facts. It lists the deliverable, fixed requirements, open decisions and checks for completion. For takeout, the meal must travel well. Which dish to order remains open.
+\lead{Admitting history.}
+We use RP-Reasoner's intent-prior and query-likelihood readers \citep{feng2026rpeval}. Each ranks \emph{Ignore}, \emph{Support} and \emph{Drive} for every record. The prior estimates what the user intends. The second reader estimates how well each role explains the request. On the advice path, if a valid prior ranks no record Drive first, the writer receives the plan with empty memory. Otherwise a proposal identifies records and attaches their uses.
 
-We use the intent-prior and query-likelihood readers of RP-Reasoner \citep{feng2026rpeval}. The first ranks what the user would intend. The second ranks how well each role explains the current request. Both return a permutation of \emph{Ignore}, \emph{Support} and \emph{Drive} for each record.
-
-Write $D_I$ for records the prior ranks Drive first. A valid empty $D_I$ closes the profile on the advice path. A Support vote alone cannot open it. Otherwise, the system builds a packet whose individual sources the compiler can still withdraw.
-
-\subsection{Source-linked memory compilation}
+\lead{Narrowing a proposal.}
 \label{sec:smc}
-Once the profile is open, the compiler decides which parts reach the writer.
-
-\lead{Records and their uses.}
-We represent the packet by an ordered list of records $B=((i,b_i))_{i\in I_B}$ and lists of instructions $U^c$ for the channels $c\in\mathcal C$ of influence, grounding and expression. An entry $(i,u)$ specifies the role of record $i$, cites it as evidence or gives a wording instruction. Each ID must occur in $B$. A plan generated from the task alone remains separate.
-
-\lead{Choosing the sources.}
-If several records are visible and at least one has a prior Drive vote, we obtain the query reader's ranking as needed. Let $D_I$ and $D_M$ denote the two sets of Drive-first IDs restricted to the visible records. We form
+With several visible records and at least one prior Drive vote, we consult the second ranking. Write $D_I,D_M$ for the two readers' Drive-first sets among visible records. Let $L(i)$ detect explicit exclusions such as an allergy. Compute
 \begin{equation}
-J=D_I\cap D_M,\qquad
-X=\{i\in D_I\triangle D_M:L(i)\}.
+J=D_I\cap D_M,\quad X=\{i\in D_I\triangle D_M:L(i)\}.
 \label{eq:selection}
 \end{equation}
-$J$ contains agreed choices and $X$ restores explicit exclusions among disputed choices. With two valid rankings and $0<|J|<|B|$, we keep $S=J\cup X$. Otherwise the packet stands, including any supporting sources. In Figure~\ref{fig:method}, $J$ keeps the vegetarian preference and $X$ restores the allergy.
-
-\lead{Projecting the packet.}
-We apply the same restriction to the ordered records and to each list of instructions, preserving the original text and order.
-\begin{equation}
-\boxed{\Pi_S(B,U)=(\restrict{B}{S},(\restrict{U^c}{S})_{c\in\mathcal C}).}
-\label{eq:projection}
-\end{equation}
-Thus withdrawing the quiet-caf\'e preference $m_3$ also removes the instruction $u_3$ to favor that venue. The same decision applies across channels.
-
-\begin{samepage}
-Since both fields use the same source set, every retained instruction has a visible source.
-\begin{equation}
-\bigcup_{c\in\mathcal C}\operatorname{ids}(\restrict{U^c}{S})
-\subseteq\operatorname{ids}(\restrict{B}{S}).
-\label{eq:invariant}
-\end{equation}
-\end{samepage}
-\lead{What survives a withdrawal?}
-For fixed $S$, projection keeps the largest valid packet obtainable by deletion. Every valid result must drop records outside $S$ and references to them. The compiler preserves all other entries and their order. Repeated restrictions compose as $\Pi_T\Pi_S=\Pi_{S\cap T}$.
-
-In an observed three-record packet, selection leaves one source and three of seven instructions. We can now test records and instructions separately (Section~\ref{sec:channels}).
+With two valid rankings and $0<|J|<|B|$, we set $S=J\cup X$. Otherwise we keep the proposed packet. In Figure~\ref{fig:method}, agreement keeps the vegetarian preference and the exclusion test restores the allergy. Equation~\ref{eq:projection} applies the decision to each occurrence of a source.
 
 \subsection{Writing for a recipient}
 \label{sec:aer}
-A sender might sign a note to a friend with a nickname but address a restaurant more formally. A request to emphasize the main question may apply to both.
+When the task is a letter, the open decisions include tone and emphasis. A fixed policy selects expression records for a single recipient with a supported profile. A model selects records for other profiles and explicit style overrides. The writer receives the selected records, request and facts.
 
-For letters with a single recipient and a supported profile, a fixed policy selects expression records to pass to the writer with the request and facts. A model handles other profiles and style overrides (Appendix~\ref{app:implementation}).
-
-If the sender asks for bold key points and the format permits it, the renderer adds Markdown delimiters to one eligible sentence. Removing them recovers the original draft. This lets us compare the two versions on identical wording.
+An emphasis preference can also authorize an edit to the draft. For a request to bold key points, the renderer adds Markdown delimiters around one eligible sentence if the format allows. Removing them recovers the draft. We can therefore measure selection on drafts and rendering on the same words. Appendix~\ref{app:implementation} gives the routing and fallback rules.
