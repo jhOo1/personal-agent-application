@@ -1,20 +1,20 @@
 \par\smallskip\noindent\begin{minipage}{\linewidth}
 \centering\small\setlength{\tabcolsep}{1.2pt}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
 \toprule
-& & \multicolumn{2}{c}{GLM} & \multicolumn{2}{c}{DeepSeek}\\
-\cmidrule(lr){3-4}\cmidrule(l){5-6}
-Start & Add & $S$ & $P$ & $S$ & $P$\\
+& & \multicolumn{2}{c}{GLM} & \multicolumn{2}{c}{DeepSeek} & \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Start & Add & $S$ & $P$ & $S$ & $P$ & Split\\
 \midrule
-Compiled & None & 35.5 & 41 & 29 & 33.5\\
- & Compiled & 39 & 42.5 & 34 & 38\\
- & Full & 39.5 & 45.5 & 34 & 41.5\\
+Compiled & None & 35.5 & 41 & 29 & 33.5 & 5\\
+ & Compiled & 39 & 42.5 & 34 & 38 & 4\\
+ & Full & 39.5 & 45.5 & 34 & 41.5 & 8\\
 \midrule
-Full & None & 35.5 & 43.5 & 29 & 35.5\\
- & Full & 38.5 & 44.5 & 33 & 41\\
- & Compiled & 40 & 45.5 & 34.5 & 42\\
+Full & None & 35.5 & 43.5 & 29 & 35.5 & 7\\
+ & Full & 38.5 & 44.5 & 33 & 41 & 7\\
+ & Compiled & 40 & 45.5 & 34.5 & 42 & 6\\
 \bottomrule
 \end{tabular*}
-\captionof{table}{Adding two writer calls per question. Start includes Empty and one draft per user. Add supplies another draft per user from the indicated policy. Both choices use the same five slots within a row with additions. Scores are out of 48.}
+\captionof{table}{Each pool starts with Empty and one draft per person. Add gives each person a second draft. $S$ and $P$ score the same pool out of 48. Split counts questions out of 24 on which one pair beats all shared drafts under both graders (Eq.~\ref{eq:margin}).}
 \label{tab:expansion}
 \end{minipage}\par\smallskip

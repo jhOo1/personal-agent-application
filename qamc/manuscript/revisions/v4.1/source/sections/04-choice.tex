@@ -1,8 +1,21 @@
 \section{When should answers differ?}
 \label{sec:paired}
+\subsection{When one yuan changes the choice}
+\label{sec:choices}
+\input{figures/price}
+A commuter needs the airport express from Hudong Station. The cheapest bus departs from the wrong station. Of the feasible buses, two cost 36 yuan. One traveler prefers the front row, the other the back. The writer picks different seats. Raising the back-row price to 37 yuan makes the front seat the right choice for both.
+
+We vary one price on each of 16 menus. The travelers share a requirement and two irrelevant preferences. They differ only in the tie breaker. A deterministic key checks feasibility, then price, then preference. Each option label wins equally often. We reuse the original tied-price decisions and collect choices for the new prices.
+
+\lead{Which record made the difference?}
+For 12 menus we can match writer requests differing only in the presence of the secondary preference. At a unique minimum, both inputs give 24 of 24 correct choices. At a tie the same addition raises accuracy from 12 to 24 of 24. A record can be dispensable at one price and decisive at the next.
+
+\lead{Can a reader anticipate the switch?}
+Across all 16 menus, we require both travelers to receive the correct choice at both prices. Prior Drive solves six, Compiled solves 13 and passing Drive and Support together solves all 16 (Figure~\ref{fig:price}). Choosing records before comparing the options can discard the tie breaker too soon.
+
 \subsection{Separating discovery from assignment}
 \label{sec:shared}
-A memory can improve an answer that two people could share. In 47 advice pairs, both graders identify 14 improvements for a user with applicable preferences. Ten of these improved drafts also serve a user with only irrelevant history (Appendix~\ref{app:controls}). To test when sharing falls short, we give \emph{both} people an active preference.
+On the bus, a price comparison tells us whether the travelers need different seats. For open-ended advice, several answers can be good. A draft written for one person might work just as well for another.
 
 We run the writer with different inputs for the same question. For each distinct draft $y$, we then change the history used to \emph{evaluate} it. This gives a matrix with one row per draft and two columns, one for each recipient. Entry $u_i(y)$ measures suitability for person $i$ on a scale from zero to one.
 
@@ -24,58 +37,38 @@ Within each question we compute both maxima over the same specified pool, then s
 \lead{When does knowing the recipient help?}
 A shared answer attains $P$ exactly when the two sets of best drafts intersect. To see this, subtract each user's score on the best shared draft from their own maximum. Both differences are nonnegative and sum to $P-S$. They vanish together precisely when the shared draft is optimal for both. The test for actual deliveries is stricter. $A>S$ means that every shared draft would reduce total utility.
 
-\subsection{When one yuan changes the choice}
-\label{sec:choices}
-\input{figures/price}
-A commuter needs the airport express from Hudong Station. The cheapest bus departs from the wrong station. Of the feasible buses, two cost 36 yuan. One traveler prefers the front row, the other the back. The writer picks different seats. Raising the back-row price to 37 yuan makes the front seat the right choice for both.
+On the 16 menus, the pool contains Empty and the two Compiled choices. At a unique minimum $(B,S,P)=(18,32,32)$ and $A=31$. At a tie $(B,S,P)=(9,15,28)$ and $A=28$. The writer realizes all 13 additional passes available by choosing seats separately.
 
-We vary one price on each of 16 menus. The travelers share a requirement and two irrelevant preferences. They differ only in the tie breaker. A deterministic key checks feasibility, then price, then preference. Each option label wins equally often. We reuse the original tied-price decisions and collect choices for the new prices.
-
-The pool contains Empty and both Compiled choices. At a unique minimum, $(B,S,P)=(18,32,32)$ and $A=31$. With ties, $(B,S,P)=(9,15,28)$ and $A=28$. The tie breaker creates a 13-pass advantage for separate choice. The writer realizes all 13.
-
-\lead{Which record made the difference?}
-For 12 menus we can match writer requests differing only in the presence of the secondary preference. At a unique minimum, both inputs give 24 of 24 correct choices. At a tie the same addition raises accuracy from 12 to 24 of 24. A record can be dispensable at one price and decisive at the next.
-
-\lead{Can a reader anticipate the switch?}
-Across all 16 menus, we require both travelers to receive the correct choice at both prices. Prior Drive solves six, Compiled solves 13 and passing Drive and Support together solves all 16 (Figure~\ref{fig:price}). Choosing records before comparing the options can discard the tie breaker too soon.
-
-\subsection{Two users with active constraints}
+\subsection{When a shared answer helps}
 \label{sec:symmetric}
-We draw 24 more questions from the RPEval construction pool after screening for overlap with previous studies. Each pair shares a supporting preference and two irrelevant records. Only the decisive record changes. We fix the pairs before generation and compute a single question-only plan per pair.
+On 47 RPEval questions, both graders identify 14 improvements for the user with applicable preferences. Ten of these drafts also serve a second user with only irrelevant history (Appendix~\ref{app:controls}). What happens when both users have an active constraint?
 
-The pool includes one Empty draft and two drafts per policy, one per user. Full and Prior Drive follow Table~\ref{tab:fixed}. Records uses the retained records alone. Compiled includes their instructions. All four use the same Qwen writer. GLM and DeepSeek see one draft and one history at a time. They give zero for unusable advice, half credit for advice requiring substantive revision and one for a ready answer.
+\lead{Two active profiles.}
+We draw 24 questions from the RPEval construction pool after excluding overlap with earlier studies. The profiles share a supporting preference and two irrelevant records. Only the decisive record changes. We fix the pairs before generation and use one question-only plan per pair.
+
+We collect one Empty draft and two drafts per policy, one per person. Full and Prior Drive follow Table~\ref{tab:fixed}. Records supplies the selected records alone. Compiled adds their linked instructions. The 156 distinct drafts each receive four scores, one per grader and recipient. GLM and DeepSeek see one draft and one history at a time. They give zero for unusable advice, half credit for advice requiring substantive revision and one for a ready answer.
 \input{figures/paired}
 
-\lead{Can one draft serve both people?}
-We obtain 156 distinct drafts. We read each grader's score on the first line (Appendix~\ref{app:controls}). We first give each policy three slots per question, one for Empty and one for each recipient. Across the four policies, actual deliveries beat the best shared choice within those slots by 4.5--8 points under GLM and 3.5--6.5 under DeepSeek. For Compiled the gains are 4.5 and 3.5 out of 48 (95\% paired intervals $[1,8]$ and $[0.5,7]$).
-
-\lead{What if we expand the choice?}
-Pooling all policies (Figure~\ref{fig:paired}) raises the best shared score to 39.5 and 33.5, against 40 and 32.5 for Compiled. Full has the highest delivery scores. Choosing separately adds 6.5 and 7.5 points over sharing. If one grader chooses and the other scores, the gain averages 7.50 across directions ($[4.97,10.09]$).
-
 \lead{A gift for a teacher.}
-One user dislikes flowers. Another avoids inscriptions. The first Compiled draft suggests an engraved bookmark. Each draft earns full credit only for its intended recipient. A records-only draft offers a pen without engraving. It earns full credit for both.
+One user dislikes flowers. Another avoids inscriptions. The first Compiled draft suggests an engraved bookmark. Each Compiled draft earns full credit only for its intended recipient. A records-only draft suggests a pen without engraving and earns full credit for both.
 
-\subsection{Can one policy find both answers?}
+\lead{Actual deliveries.}
+Within the three slots of Empty and the two Compiled drafts, the writer's assigned answers beat the best shared choice by 4.5 and 3.5 points out of 48 (95\% paired intervals $[1,8]$ and $[0.5,7]$). Pooling all four policies gives the best shared choice 39.5 and 33.5, close to Compiled's 40 and 32.5 (Figure~\ref{fig:paired}). Full delivers the highest totals. An intervention can change our estimate of whether two answers help simply by uncovering a better common option.
+
+\subsection{When a second decision still matters}
 \label{sec:witness}
-We keep every draft as a shared alternative. Suppose we could pick the most favorable input policy for each question, give either of its drafts to either person, or fall back to Empty. Would this freedom be enough to beat the best shared answer?
+\lead{A test for two graders.}
+To count a shared improvement, we require a single draft that helps one person without hurting the other relative to Empty, even using the lower grade for that draft and the higher grade for Empty. Twelve questions pass.
 
-\lead{A test under grader disagreement.}
-Let $\ell_i(y)$ and $h_i(y)$ be the lower and higher grades for draft $y$ and user $i$. Allow each score to lie anywhere between them. For a proposed pair $d=(d_1,d_2)$, we want to know whether even the smallest advantage over sharing is positive. Whenever a person would receive the same draft either way, their score cancels. The remaining differences give
+For separate choices we ask whether the \emph{same pair} beats every shared draft under each grader's complete set of ratings. Let $S_g$ be the best shared score under grader $g$ in the given pool. A pair $d$ passes if
 \begin{equation}
- m(d)=\min_{y\in Y}\sum_{i:d_i\ne y}
- \bigl(\ell_i(d_i)-h_i(y)\bigr).
+ \min_g\left[u_{1g}(d_1)+u_{2g}(d_2)-S_g\right]>0.
  \label{eq:margin}
 \end{equation}
-For a given shared draft $y$, give it the higher grades and every other draft the lower grades. This attains the stated difference for all pairs simultaneously. Minimizing over $y$ gives the exact worst case for $d$.
+Eight questions pass. Five of these also admit a shared improvement. For those five, a common answer helps at least one person at no cost to the other, and choosing separately helps further. The original Compiled deliveries pass on three questions and Full on six.
 
-\lead{What each user needs.}
-On 12 of 24 questions, a shared draft improves on Empty for at least one person without hurting the other throughout these score ranges. On eight questions a fixed pair beats every shared alternative by at least half a point. Five questions satisfy both tests.
-
-\lead{When one policy's drafts fall short.}
-On four of the eight questions a single policy suffices. The other four require drafts from different input policies to retain the guarantee. Even choosing the policy after resolving disagreements and allowing reassignment or fallback gives the same split (Appendix~\ref{app:controls}). The original Compiled deliveries pass on three questions and Full on four.
+\lead{The same budget for each comparison.}
+We add two writer calls to a pool of Empty and one draft per person. For each recipient we repeat the input or switch between Compiled and Full, holding the plan fixed. Each test uses the best shared draft in its own five slots. After Compiled, four questions pass with a repeat and eight with a switch. After Full, the counts are seven and six (Table~\ref{tab:expansion}). Repeating Compiled reveals two new cases for separate answers. On three others it uncovers a shared draft good enough to erase the advantage under at least one grader.
 
 \lead{A reunion in Chengdu.}
-One organizer needs step-free travel. A second wants to avoid holiday crowds. The Prior Drive draft for the first links short taxi rides with level routes. Both graders give it full credit for that user and zero for the other. For the second organizer, Compiled retains the same record as Prior Drive and adds an instruction to avoid busy sights. Its draft opens at a teahouse. Pairing these two drafts secures a half-point margin over every shared option (Supplement S1). Neither policy alone secures that margin.
-
-\lead{Could we just write again?}
-We add two writer calls per question, keeping the plan fixed (Table~\ref{tab:expansion}). Repeating Compiled raises $P$ by 1.5 and 4.5 points. Using Full instead improves on repeating by 3 and 3.5 points in $P$, but only 0.5 and 0 in $S$. Both paired intervals for the difference in $P$ include zero. A second attempt with the same input can also uncover a better choice.
+One organizer needs step-free travel. Another avoids crowds. Among seven distinct original drafts, Compiled beats the best shared itinerary under GLM and ties it under DeepSeek. Prior Drive does the reverse. Pairing its accessible route with Compiled's quieter teahouse itinerary beats the shared option by half a point under each grader (Supplement S1).

@@ -163,9 +163,33 @@ def check_choice():
  assert [[int(x) for x in bar] for bar in rows]==chart
  return len(bars)*3+len(rows)*2
 
+def verify_input_rules():
+ import json
+ data=root/'paired_advice'
+ cases=json.loads((data/'rule_sensitivity.json').read_bytes())['questions']
+ ids=json.loads((data/'advice_inputs.json').read_bytes())['questions']
+ assert len(cases)==len(ids)==24
+ rows=[v for q in cases for v in q['profiles']]
+ assert len(rows)==48
+ for q,ref in zip(cases,ids):
+  assert len(q['profiles'])==len(ref['profiles'])==2
+  for row,slot in zip(q['profiles'],ref['profiles']):
+   x=row['request']
+   assert x['compiled']==slot['request']['compiled']==x['neither']==x['no_count']==x['no_limit']
+   assert row['count_removed']==row['limit_restored']==0
+ assert sum(v['request']['compiled']!=v['request']['unrestricted'] for v in rows)==12
+ extra=[v for v in rows if v['request']['compiled']!=v['request']['prior_only']]
+ assert len(extra)==7
+ assert all(v['request']['compiled']==v['request']['unrestricted'] and not v['projection']['joint_drive'] for v in extra)
+ assert [sum(v['projection']['prior_only']['removed'][i] for v in extra) for i in range(3)]==[5,7,0]
+
 def verify():
+ verify_input_rules()
  import paired_panel
  paired_panel.verify()
+ import paired_choices
+ _,_,reunion=paired_choices.check()
+ assert reunion==(root/'figures/chengdu.tex').read_text(encoding='utf8')
  import choice_witness
  choice_witness.check(choice_witness.report(exhaustive=True))
  import budget_panel
@@ -250,5 +274,5 @@ def verify():
    _,name,*fields=[x.strip() for x in line.strip('|').split('|')]
    glms[name]=[str(D(v).quantize(D('0.1'),rounding=ROUND_HALF_UP)) for v in fields[:2]]+fields[2:]
  assert [glms[n] for n in ('RP-Reasoner','Des2Gen','MemAdapter','MemGate','QAMC')]==t[9][-5:]
- print(f'{len(data)} entries plus 24 expansion entries in 8 paper tables and 5 separate tabulations, plus 48 paired, price and benefit values verified. Repeated entries, leaders, coverage, withdrawal, fixed pairs, input identities, disagreement, price and access checks passed.')
+ print(f'{len(data)} entries plus 30 expansion entries in 8 paper tables and 5 separate tabulations, plus 48 paired, price and benefit values, 35 example scores and margins, and 48 rule comparisons verified. Repeated entries, leaders, coverage, withdrawal, fixed pairs, input identities, disagreement, price and access checks passed.')
 if __name__=='__main__':verify()

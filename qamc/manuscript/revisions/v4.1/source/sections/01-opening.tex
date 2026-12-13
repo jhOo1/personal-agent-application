@@ -1,5 +1,5 @@
 \begin{abstract}
-Two people receive the same lunch recommendation. One has a food allergy. Did memory help? The allergy may have helped the assistant find a meal both people would choose. We introduce Query-Adaptive Memory Control (\Q), which links records to the instructions they contribute to a writer. On RPEval, \Q{} improves whole-request accuracy over Des2Gen by 8.2 percentage points with Qwen. We then fix a task plan, generate drafts under four memory policies and score each draft for two recipients. On 12 of 24 questions a shared draft improves on the no-memory answer for one user without hurting the other across grader disagreements. On eight, a fixed pair beats every shared draft throughout the score ranges. On four of these, no single policy's drafts secure that margin even with reassignment. The compiler's actual deliveries beat every shared draft on three. These comparisons separate finding good answers from deciding who should receive them.
+Two colleagues order the same lunch. One has a food allergy. Did a personal assistant need memory to recommend it? A constraint can help the assistant discover an answer that works for both people. We introduce Query-Adaptive Memory Control (\Q), which links each remembered fact to its uses in a writer's input. On RPEval, \Q{} improves whole-request accuracy over Des2Gen by 8.2 percentage points with Qwen. We use the compiler to hold the task plan fixed while changing which records reach the writer. In a controlled travel task, a seat preference doubles correct choices when fares tie and has no effect at a unique minimum. For open-ended advice, we score each draft for two recipients. On 12 of 24 questions a shared draft improves on a no-memory answer for one person without hurting the other. On five of those questions, both graders prefer a further split. Memory can help twice, first in finding an answer and then in deciding who should receive it.
 \end{abstract}
 
 \section{Introduction}
@@ -10,9 +10,9 @@ The assistant recalled every preference. It let the noise level decide where I a
 
 Suppose the assistant now recommends Oak's peanut-free tofu bowl. My colleague, who has no allergy, might happily order it too. The bowl's appeal to both of us tells us little about how the assistant found it. To find out, we need the answer it would have given me without my history.
 
-There are two decisions to separate. What should the writer see while looking for an answer? Once it has found a good answer, who should receive it? The distinction is hard to study if a writer sees both a record about quiet caf\'es and a separate instruction to favor quiet venues. Removing the record leaves the instruction in place. Replanning the task may change the search itself.
+Withholding history sounds simple. But the writer might still see an instruction to favor quiet venues after the record about caf\'es disappears. Regenerating the entire plan could also change which restaurants the assistant considers. We need a way to change what the writer learns about me while keeping the task fixed.
 
-We introduce \emph{Query-Adaptive Memory Control} (\Q). A use such as \say{prefer a quiet venue} carries the identifier of the record that licensed it. We can hold the plan fixed and withdraw the record, the instruction or both. Three distinctions guide our design (Figure~\ref{fig:method}).
+We introduce \emph{Query-Adaptive Memory Control} (\Q). Each instruction carries its source identifier. We keep the task plan fixed and intervene on records, their instructions or both. Three distinctions guide the design (Figure~\ref{fig:method}).
 
 \lead{Relevance $\neq$ applicability.}
 A quiet room matters for a working lunch. For takeout, a dining preference can be topical yet irrelevant to the choice of meal. We decide whether to consult memory and which records to use.
@@ -24,7 +24,7 @@ A dietary constraint can help find a meal that works for both of us. We vary the
 A writer can see my request to emphasize the question about the sauce and still omit the emphasis. We compare the draft and the delivered letter on identical wording.
 
 \lead{Contributions.}
-We introduce source-linked compilation and use it to isolate the effects of records, instructions and rendering. We compare complete assistants on advice, letters and recurring requests. Finally, we give an exact test of whether any shared answer in a pool can match two personalized deliveries under grader disagreement. In a controlled travel task, a single price change switches which memory should decide the outcome.
+We develop a source-linked compiler for personal assistants. Its controls let us measure how records, instructions and rendering affect three personalization tasks. We then separate the utility of discovering a better shared answer from the additional value of choosing for each recipient. A price intervention tests when a secondary preference changes the correct decision.
 
 \section{Related Work}
 \lead{Deciding what to use.}

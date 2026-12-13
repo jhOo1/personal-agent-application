@@ -3,42 +3,39 @@
 {\large\scshape Query-Adaptive Memory Control\hfill Supplement S1}\par
 \vspace{4pt}\hrule\vspace{12pt}
 {\LARGE\bfseries Reproducing the memory interventions}\par\medskip
-In \textit{QAMC\_Policy.zip}, \textit{policy.py} exposes \textit{generate}. Supply the query, facts, current context, records with unique IDs and original text, the profile layout and a callback returning status and answer. Run \textit{check\_policy.py} to verify the interventions.
+Call \textit{generate} in \textit{QAMC\_Policy.zip} with the request, facts, current context, records with unique IDs, profile layout and writer callback. Run \textit{check\_policy.py} to verify the interventions. The archive includes the prompts and exact predicates.
 
 \topic{Dispatch order.}
-For templates without facts or context, \textit{selection\_prompts.json} selects style or grounding. For letters the predicate matches a writing verb followed by a message type within 100 characters in English or 35 in Chinese, in one sentence. Direct compilation requires a single line starting with \textquotedblleft Only output the message that would be sent to\textquotedblright{} and a space. Other commissions use \textit{correspondence\_prompts.json}.
+A template without facts or context uses a style or grounding prompt. A letter requires a writing verb near a message type in the same sentence. A single recipient field in the supported format triggers direct compilation. Other letters use model selection.
 
 \topic{Advice.}
-The specialist requires records, no facts or context and one of 13 Chinese request cues. For shared requests it requires shared scope or a binding constraint. On dietary adjustment or digestion requests the policy counts Support records matching habit cues and drops that many Support records in SHA-256 order by query and source ID.
+The advice route matches Chinese requests without additional facts or context. Shared requests require shared scope or a binding constraint. For dietary adjustments, count habitual preferences marked Support and drop that many Support records in hash order by query and source ID.
 
 \topic{Ranking the alternatives.}
 In \textit{runtime\_prompts.json}, \textit{IPE} estimates what the user would accept, considering strength, flexibility and chronology. \textit{MLE} compares the request with hypothetical wording that would express each intent more clearly. Each returns one permutation per source. For example, \textit{CAB} ranks Drive above Ignore above Support.
 
 \topic{Restoring exclusions.}
-\textit{explicit\_limit} in \textit{exclusion\_policy.py} tests user turns in labeled dialogue or records beginning with the Chinese term for user or requester. Its 14 substrings cover prohibitions, refusal, allergies, avoidance and exclusivity.
+A fixed matcher checks the user's words for prohibitions, refusals, allergies, avoidance and exclusivity.
 
 For a nonempty, proper intersection of Drive votes, restore disputed Drive records matching this test. In Figure~2 both readers choose vegetarian food. The allergy cue restores the allergy. The disputed quiet venue and its instruction disappear.
 
 \topic{Writing and grading.}
 The controlled writer reuses the question-only plan. The proposal in \textit{runtime\_core.py} requires source spans and a task anchor for expression, with at most 80 words and 700 characters per instruction. Append \textit{compact\_suffix.txt} to the writer prompt. Apply \textit{paired\_suitability} in \textit{controlled\_prompts.json} to each draft and history at temperature zero.
 
-\topic{Two drafts for a Chengdu reunion.}
-The plan in Section~6.4 asks for timed stops and transport. For the first organizer, Prior Drive and Records pass the same step-free requirement alone. For the second, these policies and Compiled retain the same objection to crowds. Compiled adds a linked instruction to avoid busy locations such as Jinli and the panda base. Ranges span both grades.
+\topic{A reunion in Chengdu.}
+The plan asks for timed stops and transport. For the first organizer, Prior Drive and Records pass the same step-free requirement. For the second, these policies and Compiled retain the same objection to crowds. Compiled adds a linked instruction to avoid busy places such as Jinli and the panda base. Each column scores the candidate as advice to the first (A) or second (B) organizer.
 
 \par\medskip\centering
-\begin{tabular}{@{}llccc@{}}
+\makeatletter\let\readrows\@@input\makeatother
+\begin{tabular}{@{}llrrrrr@{}}
 \toprule
-Writer input & Intended recipient & Step-free & Quiet & Margin against sharing\\
+& & \multicolumn{2}{c}{GLM} & \multicolumn{2}{c}{DeepSeek} & Worst margin\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Writer input & Written for & A & B & A & B & vs.\ sharing\\
 \midrule
-Empty & Either & 0 & $[0,.5]$ & 1\\
-Full & Step-free & $[.5,1]$ & 0 & .5\\
-Full & Quiet & $[0,.5]$ & $[0,.5]$ & .5\\
-\rowcolor{band}Prior Drive or Records & Step-free & 1 & 0 & .5\\
-Prior Drive or Records & Quiet & 0 & .5 & 1\\
-Compiled & Step-free & $[.5,1]$ & 0 & .5\\
-\rowcolor{band}Compiled & Quiet & $[0,.5]$ & $[.5,1]$ & .5\\
+\readrows figures/chengdu.tex
 \bottomrule
 \end{tabular}
 \par\smallskip\raggedright
-The last column compares the two shaded deliveries with giving that row's draft to both people. On a shaded row one person keeps the same draft, so only the other person's score changes. The smallest margin is half a point.
+The best shared itinerary scores 1.5 under GLM and 1 under DeepSeek. Pairing the two shaded drafts scores 2 and 1.5. The last column gives the smallest gain over sharing the draft in each row when ratings vary independently between the two grades (Appendix D). An unchanged assignment cancels.
 \endgroup

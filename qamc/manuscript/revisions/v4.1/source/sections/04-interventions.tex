@@ -1,4 +1,4 @@
-\section{Which decisions account for the gains?}
+\section{How memory changes an answer}
 \subsection{Admitting a profile}
 \label{sec:fixed}
 For each of 20 questions from the RPEval construction pool, we vary one record between Ignore, Support and Drive. Three irrelevant records stay fixed. GLM-5.3-Flash and DeepSeek-Flash independently score the resulting answers. All rows of Table~\ref{tab:fixed} use the same Qwen writer and question-only plan. Gate passes the full history when \Q{} admits a record. Prior Drive passes only the records the prior ranks decisive. Both off bypasses the veto and projection while retaining the packet builder.
@@ -52,7 +52,7 @@ Variant & Micro$\uparrow$ & Macro$\uparrow$ & Sev.$\downarrow$ & Expl. & Impl.\\
 \end{minipage}\par\smallskip
 \noindent We run a separate Qwen ablation on all 600 RPEval questions (Table~\ref{tab:adviceabl}). The veto changes 295 inputs and projection changes 55 others. A profile admitted by bypassing a negative vote lacks the Drive vote needed for projection. We can therefore reconstruct the joint ablation using the observed draft for each changed input. Together the two decisions raise exact matches from 368 to 400 (99 wins, 67 losses, paired McNemar $p=.016$).
 
-For requests with several preferences we count how many roles the failing answer gets wrong whenever just one answer passes. The veto gains 39 exact matches. Cases involving several role errors account for 34 of these net gains. Projection gains eight matches, six from cases with a single error.
+The veto gains 39 exact matches on requests with several preferences and loses 15 on those with one. For each change in correctness we count the role errors on the failing side. Several simultaneous errors account for 34 of the 39 net gains. Projection gains eight matches, six from cases with a single error.
 
 \subsection{Selection before delivery}
 \label{sec:letters}

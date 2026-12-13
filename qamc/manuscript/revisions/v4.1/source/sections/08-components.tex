@@ -14,14 +14,21 @@ Across 94 question--profile assignments the two-draft pool gives $(B,S,P)=(67,80
 Pairing Empty with Both off instead gives $(56,69,76)$. Pairing it with a full-history writer using its own prompt gives $(56,82,86)$. Pooling all four drafts gives $(56,87,89)$. Three of four previously split questions, including the dorm example, now admit a common solution.
 
 \lead{Two active profiles.}
-Each grader rates 312 text--profile pairs. In 34 GLM replies the requested digit occupies the first line and an explanation follows. We use the first line throughout. Requiring the entire reply to be a digit and scoring failures as zero gives GLM totals $(B,S,P,A_{\rm Compiled})=(21.5,38,45,38)$ and leaves DeepSeek unchanged. Both parsers give the same eight questions and the same four requiring a mixture in Section~\ref{sec:witness}. Prior Drive has one missing delivery, scored zero.
+Each grader rates 312 text--profile pairs. In 34 GLM replies the requested digit occupies the first line and an explanation follows. We use the first line throughout. Requiring the entire reply to be a digit and scoring failures as zero gives GLM totals $(B,S,P,A_{\rm Compiled})=(21.5,38,45,38)$ and leaves DeepSeek unchanged. Both parsers yield the same eight and four questions in the individual-grade analysis below. Prior Drive has one missing delivery, scored zero.
 
 We resample 24 whole questions 10,000 times. Under first-line scoring, the 95\% intervals for $P-S$ are $[3.5,9.5]$ and $[5,10.5]$. Requiring full credit gives gaps of 11 and eight. For cross-grader transfer, we average over tied optima, evaluate with the other grader and average directions within each question. For Compiled minus Full the intervals are $[-9,1]$ and $[-8.5,2]$.
 
-\lead{Testing single policies.}
-We keep the shared pool $Y$ fixed. For separate answers, let $D$ be the allowed pairs. To test whether one input policy suffices, take $D=\bigcup_k\{y_0,y_1^k,y_2^k\}^2$ over policies $k$, retaining all affiliations of identical texts. Write $r(d,y)$ for the sum in Eq.~\ref{eq:margin}. Choosing before resolving grades gives $\max_{d\in D}\min_y r(d,y)$. Choosing afterward gives $\min_y\max_{d\in D}r(d,y)$ since the same grades minimize every comparison to $y$.
+\lead{One grading panel at a time.}
+In the pooled study, $P>S$ on 11 questions for GLM and 14 for DeepSeek. On eight the same pair wins under both graders (Eq.~\ref{eq:margin}). On six of these, a single policy's two deliveries suffice. In each test every shared draft stays available, including drafts from other policies. If we let one grader select and the other score, the mean gain from separate choices is 7.50 points out of 48 across directions ($[4.97,10.09]$).
 
-Both tests give four questions for one policy and eight for all pairs. Each of the eight has a pair originally written for its respective recipients. Counting only full credit gives three and five. Letting all 34 formatting exceptions vary from zero to full credit gives one and four for the second test. Within each question identical writer requests share an answer, giving 156 distinct inputs and drafts in total.
+\lead{Varying individual grades.}
+Let $\ell_i(y),h_i(y)$ denote the lower and higher scores for person $i$ and answer $y$. For a pair $d$ and a shared answer $y$ the smallest margin is
+\[
+ r(d,y)=\sum_{i:d_i\ne y}\bigl(\ell_i(d_i)-h_i(y)\bigr).
+\]
+A repeated cell cancels. Taking the high scores on $y$ and low scores elsewhere attains all these minima for that $y$. For permitted pairs $D$, choosing first gives $\max_{d\in D}\min_y r(d,y)$. Resolving grades first gives $\min_y\max_{d\in D}r(d,y)$. We test all pairs and, separately, $D=\bigcup_k\{y_0,y_1^k,y_2^k\}^2$, which permits swapping or falling back to Empty within any one policy $k$.
+
+Both orders give eight versus four questions with a positive margin. Counting only full credit gives five versus three. Allowing all 34 formatting exceptions to range from zero to full credit gives four versus one when resolving grades first. Adding all repeat drafts gives six versus two for fixed pairs, allowing either draw of each input. These counts depend on the available alternatives.
 
 \lead{Menu comparisons.}
 We match menu, plan and record order with no attached instructions. Twelve menus have both inputs for both users at both prices. Four lack one unique-price choice and three shared tied-price choices in total. Allowing either outcome for each, adding the secondary record changes the total by $-1$ to 0 at unique prices and 16 to 19 at ties.
@@ -31,7 +38,11 @@ From 756 construction questions we exclude published requests, three examples an
 
 \input{figures/withdrawal}
 \lead{Source selection.}
-Replacing Eq.~\ref{eq:selection} with the prior alone preserves all 23 narrowed packets across the 47 RPEval and 80 constructed profiles. On ten projected RPEval profiles, removing records alone leaves 32 references. Joint withdrawal removes them. Either intervention gives eight suitable answers under GLM and seven under DeepSeek.
+Across the 47 RPEval and 80 constructed profiles the prior alone reproduces all 23 reductions in Eq.~\ref{eq:selection} and narrows nine additional proposals. On 80 profiles these extra reductions change exact use from 32 to 35 and 40 to 42, and suitability from 77 to 77 and 71 to 68. The two readers differ in when to preserve a broader proposal.
+
+On the 48 active profiles, agreement narrows 12 proposals. On seven more, the Drive sets are disjoint. Using only the prior would also remove seven supporting and five irrelevant records. Disabling the exclusion and dietary rules leaves all 48 writer inputs unchanged.
+
+On ten projected RPEval profiles removing only records leaves 32 references. Joint withdrawal removes them. Both conditions yield eight suitable answers under GLM and seven under DeepSeek.
 
 \section{Component comparisons}
 \label{app:ablations}
@@ -46,5 +57,3 @@ The first batch has two ungraded direct drafts and five missing Des2Gen outcomes
 We interleave both additions at temperature zero. Within the first batch, identical calls share a draft. We make a fresh call per added slot. All 96 return different text from their original, across 80 distinct inputs. The expansions from Compiled and Full contain 114 and 120 distinct drafts respectively. One GLM rating of 392 is missing and scores zero.
 
 For Compiled, switching versus repeating changes $P$ by $3$ $[-0.5,7.5]$ and $3.5$ $[-0.5,8.5]$ (10,000 paired question resamples). Cross-grader selection gives $2.48$ $[-1.48,7.31]$ averaged over directions. Starting from Full, both graders give switching one extra point.
-
-Under DeepSeek, adding Full to Compiled opens a gap ($P>S$) on seven questions and closes one. Repeating Compiled opens four and closes four.

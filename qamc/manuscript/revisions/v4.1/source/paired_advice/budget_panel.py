@@ -4,6 +4,7 @@ import argparse
 import json
 
 import equal_budget
+import paired_choices
 import pools
 
 HERE=Path(__file__).resolve().parent
@@ -29,24 +30,31 @@ def check():
                 assert t['coverage']['pools'][arm][name]['slots']==120
                 assert t[arm][j][name]['P']>=t[arm][j]['base']['P']
                 assert t[arm][j][name]['S']>=t[arm][j]['base']['S']
+    starts = [('compiled',), ('full',)]
+    arms = [starts[0], *paired_choices.EXPANSIONS[:2], starts[1], *paired_choices.EXPANSIONS[2:]]
+    passes = [{i for i,q in enumerate(data) if paired_choices.compare(q,k)['both']} for k in arms]
+    assert (len(passes[0]-passes[1]), len(passes[1]-passes[0]))==(3,2)
+    t['separate'] = [len(ids) for ids in passes]
+    assert t['separate']==[5,4,8,7,7,6]
     return t
 
 
 def table(t):
+    decisions=iter(t['separate'])
     lines=[r'\par\smallskip\noindent\begin{minipage}{\linewidth}',
            r'\centering\small\setlength{\tabcolsep}{1.2pt}',
-           r'\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}',
+           r'\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}',
            r'\toprule',
-           r'& & \multicolumn{2}{c}{GLM} & \multicolumn{2}{c}{DeepSeek}\\',
-           r'\cmidrule(lr){3-4}\cmidrule(l){5-6}',
-           r'Start & Add & $S$ & $P$ & $S$ & $P$\\']
+           r'& & \multicolumn{2}{c}{GLM} & \multicolumn{2}{c}{DeepSeek} & \\',
+           r'\cmidrule(lr){3-4}\cmidrule(lr){5-6}',
+           r'Start & Add & $S$ & $P$ & $S$ & $P$ & Split\\']
     for a,name,b in [('compiled','Compiled','Full'),('full','Full','Compiled')]:
         lines.append(r'\midrule')
         for mode,label in [('base','None'),('repeat',name),('mix',b)]:
             vals=[f"{t[a][j][mode][k]:g}" for j in ('GLM','DeepSeek') for k in ('S','P')]
-            lines.append(' & '.join([name if mode=='base' else '',label]+vals)+r'\\')
+            lines.append(' & '.join([name if mode=='base' else '',label]+vals+[str(next(decisions))])+r'\\')
     lines.extend([r'\bottomrule',r'\end{tabular*}',
-                  r'\captionof{table}{Adding two writer calls per question. Start includes Empty and one draft per user. Add supplies another draft per user from the indicated policy. Both choices use the same five slots within a row with additions. Scores are out of 48.}',
+                  r'\captionof{table}{Each pool starts with Empty and one draft per person. Add gives each person a second draft. $S$ and $P$ score the same pool out of 48. Split counts questions out of 24 on which one pair beats all shared drafts under both graders (Eq.~\ref{eq:margin}).}',
                   r'\label{tab:expansion}',r'\end{minipage}\par\smallskip'])
     return '\n'.join(lines)+'\n'
 

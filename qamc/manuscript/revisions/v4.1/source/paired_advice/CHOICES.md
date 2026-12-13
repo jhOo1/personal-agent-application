@@ -2,6 +2,10 @@
 
 These post hoc comparisons use the 24 frozen two-recipient questions. They operate on recorded drafts and two model ratings per recipient. Run `python -B choice_witness.py` offline. The principal pool is the union of Empty and all deliveries from Full, Prior Drive, Records and Compiled. An unavailable delivery gets zero. The two people share every common alternative, and a reused text has the same score for a given person wherever it appears.
 
+## Complete grader panels
+
+Run `python -B paired_choices.py` to reconstruct Equation 6 and the Chengdu example. Each grader scores all candidates in the pool. In 8 questions there is a common pair of drafts that beats even the best shared draft for each grader. In 6 of the 8, a single policy and Empty suffice. Direct delivery with Full passes on 6 and Compiled on 3. The following sensitivity analysis allows every grade to vary independently, which changes the single-policy count.
+
 ## Decision and reference
 
 Allow each cell to take any value between the two reported ratings. Against any common alternative y, a pair d has worst margin given by the sum of lower(d_i) minus upper(y) over recipients i with a different delivered answer. Reuse cancels. For a given y the same assignment makes this margin smallest for every pair at once. Thus the exact worst margin for a pair chosen in advance uses max over allowed pairs of min over y. Giving the chooser the resolved ratings first uses min over y of max over allowed pairs. These need not coincide. The script tests both expressions by enumerating 2,378 endpoint boards on the main pool and 2,159 across four incremental comparisons.
