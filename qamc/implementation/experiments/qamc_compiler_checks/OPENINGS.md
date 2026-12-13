@@ -1,0 +1,11 @@
+# Which profiles must receive history?
+
+Each profile has two candidate drafts written from a fixed task plan. A question has exactly k openings. The recorded Gate policy spends an opening on each profile on which QAMC exposed any record. The analysis substitutes a complete history or no history. It does not score the compiled draft or choose inputs during inference.
+
+For each objective compute the gain from Full over Empty per profile. At the k-th largest gain, every optimum includes all profiles strictly above the cutoff and selects the rest from those at or above it. For several objectives take the union of required profiles and the intersection of eligible ones. A common optimum exists exactly when the union lies within the intersection and their sizes bracket k. Any intermediate k-set is a witness. When k is zero, both sets are empty. Sorting costs O(m n log n) for n profiles and m objectives. This is a direct application of top-k selection. It also gives the number of ties and the best utility attainable on a secondary objective.
+
+The script checks all thresholds against the recorded panels in frontier.py and brute force on up to four profiles with two ternary gains. In the 57-profile comparison, maximizing GLM Exact loses at least 2 GLM and 3 DeepSeek suitability passes, and maximizing DeepSeek Exact loses 1 under either judge. Maximizing both Exact counts simultaneously costs 3 per judge. With 51 complete profiles those joint costs are 3 and 2. With 76 profiles they are 2 and 3.
+
+A second dynamic program retains the smallest number of within-question substitutions for every attainable total. For each judge, compare the unconstrained suitability maximum to the maximum subject to both Exact scores being no worse than Gate. Their difference is the unavoidable cost at Gate's Exact levels. The remaining difference to the observed suitability score is avoidable on the stored drafts. On 57 profiles the unavoidable costs are zero. Two opening substitutions suffice to reach both suitability maxima, improving on Gate by 2 and 1 while preserving at least its Exact counts. These data-dependent assignments describe evaluation ceilings.
+
+From here, run python -B openings.py with no credentials or third-party packages.
