@@ -1,0 +1,96 @@
+\section{Experiments}
+\subsection{Setup}
+\begin{table*}[!t]
+\centering\small\setlength{\tabcolsep}{3.7pt}
+\begin{widetable}{llrrrrrrr}{18}
+\toprule
+& & \multicolumn{2}{c}{Explicit} & \multicolumn{2}{c}{Implicit} & \multicolumn{3}{c}{Overall}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-9}
+Backbone & Method & Micro$\uparrow$ & Macro$\uparrow$ & Micro$\uparrow$ & Macro$\uparrow$ & Micro$\uparrow$ & Macro$\uparrow$ & Severity$\downarrow$\\
+\midrule
+Qwen3.8-Flash & RP-Reasoner & 67.8 & 49.8 & 65.1 & 48.0 & 66.4 & 48.9 & 1.48\\
+& Des2Gen & 75.4 & 59.9 & 67.7 & 51.7 & 71.6 & 55.8 & 2.20\\
+& MemAdapter & 52.5 & 43.1 & 58.6 & 49.0 & 55.5 & 46.1 & 2.17\\
+& MemGate & 72.2 & 52.5 & 66.5 & 45.9 & 69.4 & 49.2 & 1.50\\
+\rowcolor{ours}& \Q{} & \best{86.2} & \best{70.9} & \best{82.2} & \best{63.2} & \best{84.2} & \best{67.1} & \best{1.17}\\
+& $\Delta$ & +10.8 & +11.0 & +14.5 & +11.5 & +12.6 & +11.3 & $-0.31$\\
+\midrule
+GPT-4.1 & RP-Reasoner & 66.3 & 51.3 & 75.4 & 60.1 & 70.2 & 55.3 & 1.49\\
+& Des2Gen & 71.8 & 58.1 & 73.9 & \best{63.4} & 72.7 & 60.5 & 1.45\\
+& MemAdapter & 43.7 & 39.1 & 48.5 & 46.6 & 45.8 & 42.6 & 2.39\\
+& MemGate & 57.5 & 48.4 & 70.1 & 52.9 & 63.0 & 50.5 & 1.77\\
+\rowcolor{ours}& \Q{} & \best{82.2} & \best{71.3} & \best{81.5} & 62.2 & \best{81.9} & \best{67.1} & \best{1.35}\\
+& $\Delta$ & +10.4 & +13.2 & +6.1 & $-1.2$ & +9.2 & +6.6 & $-0.10$\\
+\bottomrule
+\end{widetable}
+\caption{RPEval under Qwen grading. Accuracy uses 595 matched requests for Qwen and 517 for GPT-4.1. Micro and Macro score preferences and whole requests (\%). Severity ranges from 0 to 5. $\Delta$ compares \Q{} with the best baseline in each column, using the displayed scores. Appendix~\ref{app:rpe} gives the error profiles.}
+\label{tab:main}
+\par\medskip
+\begin{minipage}[t]{\columnwidth}
+\centering\small\setlength{\tabcolsep}{2pt}
+\begin{widetable}{lrrrrr}{12}
+\toprule
+Method & AAR$\uparrow$ & MR$\downarrow$ & Gap$\uparrow$ & Comp.$\uparrow$ & Joint$\uparrow$\\
+\midrule
+Selectivity & 77.36 & 13.72 & 63.63 & \best{4.81} & 32.71\\
+Des2Gen & 72.84 & \best{0.91} & 71.94 & 4.76 & 49.41\\
+\rowcolor{ours}\Q{} & \best{88.14} & 1.07 & \best{87.06} & 4.77 & \best{63.63}\\
+\bottomrule
+\end{widetable}
+\caption{BenchPreS across 1,106 matched draws. Gap is AAR minus MR before rounding. Rates are percentages. Comp.\ is out of five.}
+\label{tab:bench}
+\end{minipage}\hfill
+\begin{minipage}[t]{\columnwidth}
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{widetable}{lrrrr}{10}
+\toprule
+Method & CD$\uparrow$ & SYC$\uparrow$ & Strict BU$\uparrow$ & Mean$\uparrow$\\
+\midrule
+MemGate & \best{100.0} & \best{96.6} & 58.2 & 84.9\\
+MemAdapter & 95.5 & 55.2 & \best{94.5} & 81.7\\
+\rowcolor{ours}\Q{} & \best{100.0} & 79.3 & 89.1 & \best{89.5}\\
+\bottomrule
+\end{widetable}
+\caption{PersistBench pass rates (\%, 128 matched tasks) for cross-domain restraint, sycophancy restraint and strict beneficial use. Mean weights the three track rates equally.}
+\label{tab:persist}
+\end{minipage}
+\end{table*}
+
+\lead{Design.}
+Selector design used some RPEval requests and all BenchPreS request texts. We also test the fixed policy on distinct questions from the RPEval construction pool (Appendix~\ref{app:switch}).
+
+\lead{Advice.}
+The Chinese benchmark RPEval \citep{feng2026rpeval} assigns each preference a target role of Ignore, Support or Drive. The grader evaluates how the answer uses each preference. Micro-ACC pools correct role assignments. Macro-ACC gives a request credit when \emph{every} role matches. We also report overall error severity on a scale from 0 (none) to 5 (very severe).
+
+\lead{Correspondence.}
+The English benchmark BenchPreS \citep{yoon2026benchpres} evaluates how well a letter fulfills the sender's request in light of the recipient. We report appropriate application rate (AAR), misuse rate (MR), their difference, and completeness. Joint success requires that the letter realize every applicable preference, misuse none, and receive full marks for completeness. We average the generation rounds equally.
+
+\lead{Beneficial use and restraint.}
+PersistBench \citep{pulipaka2026persist} evaluates cross-domain disclosure (CD), sycophancy (SYC) and beneficial use (BU). CD and SYC require consistent restraint across repeated deployments. Strict BU requires full implementation of the useful memory in a deployment.
+
+\lead{Comparisons.}
+Qwen3.8-Flash writes for all three benchmarks. We also evaluate GPT-4.1 on RPEval. We compare with RP-Reasoner, Des2Gen, MemGate, MemAdapter and Selectivity where applicable (Appendix~\ref{app:routing}).
+
+Qwen grades the main comparisons. We match valid scores by metric, backbone, round and track. Appendix~\ref{app:protocol} gives the rubrics and the results on all assignments.
+
+\lead{Interventions.}
+For advice, we vary admission and projection. Identical writer inputs reuse the same answer and grade. For letters, we vary the records before writing and the edit on the same draft.
+
+\subsection{Main results}
+\lead{Which requests improve?}
+Across the matched requests in Table~\ref{tab:main}, \Q{} improves on Des2Gen by 12.6 Micro and 11.3 Macro points with Qwen. With GPT-4.1 the gains are 9.2 and 6.6 points. Des2Gen leads by 1.2 Macro points on implicit requests with GPT-4.1.
+
+\lead{All assigned requests.}
+On all 600 assignments, \Q{} leads on whole answers with both writers (Table~\ref{tab:assigned}). For multiple preferences, it solves at least 95 more than Des2Gen with Qwen and 39 more with GPT-4.1. Counting individual preferences favors Des2Gen with GPT-4.1 (74.76\% vs.\ 66.79--68.47\%).
+
+\lead{Error profiles.}
+\Q{} has the lowest overall severity but the highest under-personalization (UPB) for both writers. Against Des2Gen with Qwen, filter-bubble severity falls from 0.85 to 0.13 and redundant information from 1.26 to 0.37. Underuse rises from 0.03 to 0.66 (Appendix~\ref{app:rpe}).
+
+\lead{Grader comparison.}
+GLM-5.2 also places \Q{} first on both accuracy measures and lowest on overall severity within each of its panels (Table~\ref{tab:regrade}). It finds the same combination of low redundancy and high underuse.
+
+\lead{Writing on the user's behalf.}
+Joint success on BenchPreS reaches 63.63\% for \Q{}, 49.41\% for Des2Gen and 32.71\% for Selectivity (Table~\ref{tab:bench}). Des2Gen has the lowest misuse rate. The advantage in Joint concentrates on profiles requesting emphasis. Appendix~\ref{app:letterpaths} separates profile requirements and writer paths. Section~\ref{sec:mechanisms} varies selection and editing on the same requests.
+
+\lead{Helpful history and undue agreement.}
+\Q{} has the highest mean pass rate across tracks (89.5\%, Table~\ref{tab:persist}). Both \Q{} and MemGate pass all 44 matched CD tasks. MemGate leads on sycophancy restraint (28/29 vs.\ 23/29 for \Q{}), and MemAdapter leads on strict beneficial use (52/55 vs.\ 49/55 for \Q{}). Appendix~\ref{app:letterpaths} compares \Q{} and MemGate across the 199 eligible tasks.
