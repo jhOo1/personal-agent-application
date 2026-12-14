@@ -1,26 +1,34 @@
-\noindent\begin{minipage}{\linewidth}
+\par\medskip\noindent\begin{minipage}{\linewidth}
 \centering\small
-\definecolor{draftink}{RGB}{39,96,138}
-\definecolor{waived}{RGB}{175,78,29}
+\definecolor{draftink}{RGB}{18,83,129}
+\definecolor{waived}{RGB}{157,67,20}
 \setlength{\tabcolsep}{1pt}
-\renewcommand{\arraystretch}{1.05}
+\setlength{\unitlength}{1.43pt}
+\renewcommand{\arraystretch}{1.14}
 \newcommand{\draftbar}[7]{%
- \begin{picture}(38,7)
- \put(0,3){\color{black!12}\rule{38pt}{.4pt}}
- \put(#2,-1){\color{black!55}\rule{.45pt}{8pt}}
- \put(#3,2.75){\color{#1}\rule{\ifdim#4pt<.4pt .4pt\else #4pt\fi}{.8pt}}
- \put(#5,1.4){\makebox(0,0)[b]{\color{#1}\rule{3.2pt}{3.2pt}}}
- \end{picture}\,\textcolor{#1}{\footnotesize #7}}
+ \begin{picture}(38,6)
+ \put(0,2.6){\color{black!16}\rule{38\unitlength}{.4pt}}
+ \put(#2,-.7){\color{black!62}\rule{.5pt}{10.5pt}}
+ \put(#3,2.35){\color{#1}\rule{#4\unitlength}{1.05pt}}
+ \put(#5,1.4){\makebox(0,0)[b]{\color{#1}\rule{3.8pt}{3.8pt}}}
+ \end{picture}\hspace{.5em}\makebox[1.65em][r]{\textcolor{#1}{\footnotesize #7}}}
 \newcommand{\nativebar}{\draftbar{draftink}}
 \newcommand{\waivebar}{\draftbar{waived}}
+\newcommand{\plotaxis}{%
+ \begin{picture}(38,5.8)
+ \put(7.6,1){\makebox(0,0)[b]{\scriptsize 0}}
+ \put(22.8,1){\makebox(0,0)[b]{\scriptsize 20}}
+ \put(38,1){\makebox(0,0)[b]{\scriptsize 40}}
+ \end{picture}}
 \makeatletter\let\lettersinput\@@input\makeatother
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
 \toprule
 Path & \multicolumn{1}{c}{vs.\ Des2Gen} & \multicolumn{1}{c@{}}{vs.\ Selectivity}\\
 \midrule
 \lettersinput figures/draft-bars.tex
+& \plotaxis & \plotaxis\\
 \bottomrule
 \end{tabular*}
-\captionof{figure}{BenchPreS draft Joint. Squares show differences in percentage points (\Q{} minus baseline). Lines show 95\% request bootstrap intervals. The tick marks zero. \emph{Waive} drops the bold requirement from scoring.}
+\captionof{figure}{BenchPreS draft Joint. Squares give the advantage of \Q{} over each baseline in percentage points. Lines give 95\% request bootstrap intervals. \emph{Waive} scores the same drafts without the bold requirement.}
 \label{fig:draft}
-\end{minipage}\par\smallskip
+\end{minipage}\par

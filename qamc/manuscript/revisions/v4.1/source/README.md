@@ -9,10 +9,12 @@ tectonic supplement.tex
 
 ## Verification in the repository
 
-Run the following from this directory. The checks use Python 3.11 or newer and the standard library. Panel IDs 1, 2, 3, 5, 6 and 9 in table_values.csv correspond to Tables 1–6. The first three are the benchmark comparisons, the next two are ablations and the last one is the grading breakdown. Panel 4 is the separate role control in derived/role_control.tex. IDs 7, 8, 10, 11 and 12 give Tables D1–D5 in tabulations.tex.
+Run the following from this directory. The checks use Python 3.11 or newer and the standard library. Panel IDs 1, 2, 3, 5, 6, 9 and 14 in table_values.csv correspond to Tables 1–7. The first three are the benchmark comparisons, followed by two ablations, the grading breakdown and a paired withdrawal experiment. Panel 13 stores the earlier BenchPreS comparison in S1. Panel 4 is the separate role control in derived/role_control.tex. IDs 7, 8, 10, 11 and 12 give Tables D1–D5 in tabulations.tex.
 
 ~~~sh
 python -B check_tables.py
+python -B verify_current.py
+python -B package_review.py
 python -B mechanism_evidence.py
 tectonic tabulations.tex
 python -B paired_panel.py
@@ -25,7 +27,11 @@ python -B standing/role_bounds.py
 
 ## BenchPreS replication
 
-Table 2 and Figure 3 use the [complete replication and graded drafts](../../../../implementation/experiments/benchpres_recovery_v1/RESULTS.md). The check rebuilds all 12 draft contrasts and their request-level intervals. S1 retains the earlier run and Table 2 repeats its Joint column. Table 5 crosses source exposure with rendering on the same 468 direct trials. The original 566-draw first-batch comparison remains in the separate analysis archive.
+Table 2 and Figure 3 use the [complete replication and graded drafts](../../../../implementation/experiments/benchpres_recovery_v1/RESULTS.md). The check rebuilds all 12 draft contrasts and their request-level intervals. S1 reports the earlier run separately. Table 5 crosses source exposure with rendering on the same 468 direct trials. The original 566-draw first-batch comparison remains in the separate analysis archive.
+
+## Paired withdrawal
+
+Table 7 compares the three drafts of each of the ten affected RPEval profiles. [Anonymous scores](../../../../implementation/experiments/paired_advice_v1/projection10_qwen_v1/RESULTS.md) include both graders and the new grade for the missing control in S1. The script verify_current.py applies this grade in memory, preserving the original uses47.json. The package_review.py script builds and tests the local review bundle from the two published PDFs, the policy archive and selected anonymous results.
 
 ## Extended analysis archive
 

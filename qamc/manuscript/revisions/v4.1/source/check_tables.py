@@ -7,6 +7,8 @@ def read_tables(directory):
  # Keep the original panel IDs stable in the CSV across changes of layout.
  # Panels 1,2,3,5,6,9 are Tables 1-6. Panel 4 is the standalone role control.
  # Panels 7,8,10,11,12 are the five extra panels in tabulations.tex.
+ # Panel 14 stores Table 7 on the mixed profiles affected by projection.
+ # Panel 13 stores the earlier BenchPreS table, now only shown in S1.
  files=['sections/02-pairs.tex','derived/role_control.tex','sections/04-interventions.tex','derived/severity.tex',
         'sections/07-appendices.tex','derived/components.tex']
  text='\n'.join((directory/x).read_text(encoding='utf8') for x in files)
@@ -391,7 +393,20 @@ def check_fresh_letters():
  table=(root/'sections/02-pairs.tex').read_text(encoding='utf8')
  assert '390 in each of three rounds' in s1 and '1,170 paired trials' in table
  assert '156 in each of three rounds' in s1 and '478 and 604' in s1 and '530 and 631' in s1
- assert '1,106 matches' in table and '357, 374, 375' in s1
+ assert '1,106 matches' in s1 and '357, 374, 375' in s1
+ assert all(len(row)==5 for row in t[2])
+ import matched
+ previous=matched.check(root)['all_letters']['all']
+ assert previous['common']==[357,374,375]
+ t[13]=[]
+ bold[13]=[]
+ for tag,arm in [('Selectivity',matched.S),('Des2Gen',matched.D),('QAMC',matched.Q)]:
+  line,=[l for l in s1.splitlines() if l.removeprefix(r'\rowcolor{band}').startswith(tag+' &')]
+  vals=re.findall(r'\d+\.\d+',line)
+  truth=previous['scores'][arm]
+  assert vals==[f'{truth[k]:.2f}' for k in ('AAR','MR','Gap','Completeness','Joint')]
+  t[13].append(vals)
+  bold[13].append([r'\textbf' in c for c in line.split('&')[1:]])
  assert max(map(int,data['first_valid_selector_attempt']))==13 and '13 attempts' in s1
  for j,name in enumerate(('SELECTIVITY','DES2GEN','QAMC')):
   row=panel['means'][name]
@@ -411,17 +426,63 @@ def check_fresh_letters():
   lo,hi=pair['cluster95_pp']
   assert f'{lo:.2f} to {hi:.2f}' in s1 and f"{pair['pp'][0]:.2f}" in s1
  text=(root/'sections/04-interventions.tex').read_text(encoding='utf8')
- assert all(x in text for x in ('604 of 1,170','631 after','83 extra draft passes','73 come',
-                               'rises to 97','286 and Des2Gen 255','183 to 309','171 gains, 45 losses','702 applicable preferences','90 of them','35 only','37 gains and 20 losses','to 336 with selection and 235'))
+ assert all(x in text for x in ('83 passes at draft time',r'604 vs.\ 521',r'110 at delivery (631 vs.\ 521)',
+                               '73 of the 83','margin of 97','183 to 309','171 gains, 45 losses',
+                               '702 applicable preference instances','610 after selection and 555',
+                               '90 only after selection and 35 only','37 to 20','183 to 235','309 to 336'))
  assert '13 of 80 inputs' in text and '28 references to absent sources' in text
+ assert '286 vs.\\ 255 draft passes' in s1 and '77 full-input controls' in s1
+ for key in ('all','O'):
+  attr=intervention['direct']['retained_'+key]
+  lo,hi=attr['cluster95']
+  assert f"{attr['margin']:.2f} " in text and f"CI {lo:.2f}--{hi:.2f}" in text
+ for stage in ('draft','delivery'):
+  diff=intervention['direct']['contrasts']['selection_'+stage]
+  assert f"{diff['pp']:.2f} points" in text
  delta=panel['means']['QAMC']['Joint']-panel['means']['DES2GEN']['Joint']
  prose=(root/'sections/03-results.tex').read_text(encoding='utf8')
  assert f'{delta:.2f} percentage points' in prose
- assert [t[2][i][1] for i in (2,1)]==re.findall(r'[\d.]+(?=\\%)',prose.split('inapplicable ones')[1].split(')')[0])
- assert '110 additional passes, 83' in (root/'sections/01-opening.tex').read_text(encoding='utf8')
+ low,high=delivery['Joint']['all']['QAMC_minus']['Des2Gen']['cluster95_pp']
+ assert f'{low:.2f}--{high:.2f}' in prose
+ assert [t[2][i][1] for i in (2,1)]==re.findall(r'[\d.]+(?=\\%)',prose.split('lower misuse (')[1].split(')')[0])
+ assert all(x in prose for x in ('631 of 1,170','Des2Gen passes 521','34 on explicit','15 on implicit'))
+ assert '468 paired BenchPreS trials' in opening and '702 applicable requirements' in opening
+ assert '28 of the 47 writer inputs' in s1 and '16 and 15 gains' in s1
+ assert all(x in text for x in ('14 requests both graders','In ten of these cases','In eight, either draft'))
+ assert all(x in text for x in ('178 to 202','55 matches and loses 16','32 matches and loses 47',
+                               '21 to 29','12 wins, four losses','99 wins, 67 losses'))
+ assert all(x in s1 for x in ('295 & 376 & 87 & 63 & .060','55 & 392 & 12 & 4 & .077',
+                              '350 & 368 & 99 & 67 & .016','628 and 508 passes'))
+ from panels import report
+ plans=report(root)
+ for arm in ('Full','Prior Drive','Compiled'):
+  row,=[l for l in s1.splitlines() if l.removeprefix(r'\rowcolor{band}').startswith(arm+' &')]
+  values=[next(c for c in plans[plan] if c[0]==arm)[field]
+          for field in (2,4) for plan in ('no_plan','planned')]
+  assert list(map(int,re.findall(r'\d+',row)))==values
+  assert row.count(r'\textbf')==(4 if arm=='Prior Drive' else 0)
+
+def check_withdrawal():
+ from verify_current import projection_summary
+ expected, controls=projection_summary()
+ section=(root/'sections/07-appendices.tex').read_text(encoding='utf8')
+ panel=section.split(r'\label{app:source}')[1].split(r'\label{tab:withdraw}')[0]
+ t[14]=[];bold[14]=[]
+ for label in ('None','Records','Both'):
+  line,=[l for l in panel.splitlines() if l.startswith(label+' &')]
+  t[14].append(re.findall(r'\d+(?:\.\d+)?',line))
+  bold[14].append([r'\best' in c for c in line.split('&')[1:]])
+ assert t[14]==expected and '25 records and 32 references' in panel
+ s1=(root/'supplement.tex').read_text(encoding='utf8')
+ q,r,c=controls['Qwen']['whole_P_R_C']
+ g,u,v=controls['GLM']['whole_P_R_C']
+ assert f'Qwen awards {c} exact matches in both conditions' in s1 and r==c
+ assert f'GLM awards {u} for records alone and {v} with uses' in s1
+ assert f'{q} and {g} matches, respectively' in s1 and '.50 for Qwen and 1.00 for GLM' in s1
 
 def verify():
  check_fresh_letters()
+ check_withdrawal()
  opening=(root/'sections/01-opening.tex').read_text(encoding='utf8').split(r'\end{abstract}')[0]
  assert [round(D(t[1][i][7])*6) for i in (4,1)]==[403,354]
  assert '403 of 600 requests, compared with 354 for Des2Gen' in opening
@@ -480,12 +541,6 @@ def verify():
   for idx,row in enumerate(rows):
    if row is not None:
     current=t[table][idx]
-    if table==2:
-     # All five earlier rates are in S1 and its Joint is also in Table 2.
-     lines=(root/'supplement.tex').read_text(encoding='utf8').splitlines()
-     start=('Selectivity &','Des2Gen &',r'\rowcolor{band}QAMC &')[idx]
-     current=re.findall(r'\d+\.\d+',next(l for l in lines if l.startswith(start)))
-     assert current[-1]==t[2][idx][-1]
     if table==1:current=[current[k] for k in (0,1,3,4,6,7,8)]
     assert row==current,(table,idx+1,row,current)
  assert [r[0] for r in t[1][5::6]]==['+11.0','+10.4']
@@ -524,7 +579,7 @@ def verify():
    values = [D(row[k]) for row in t[10][start:stop]]
    leader = (max if k < 2 else min)(values)
    assert [row[k] for row in bold[10][start:stop]] == [v == leader for v in values]
- for i,block,up in [(1,6,[1,1,0]*3),(2,3,[1,0,1,1,1,1]),(3,3,[1]*4),(4,6,[1]*6),(5,3,[1,1,0,1,1]),(6,2,[1,0,1,1,1]),(7,5,[0]*6),(8,2,[0]*6),(9,5,[1,1]+[0]*6),(11,2,[1,0,1,1,1])]:
+ for i,block,up in [(1,6,[1,1,0]*3),(2,3,[1,0,1,1,1]),(13,3,[1,0,1,1,1]),(14,3,[1,1,0]*2),(3,3,[1]*4),(4,6,[1]*6),(5,3,[1,1,0,1,1]),(6,2,[1,0,1,1,1]),(7,5,[0]*6),(8,2,[0]*6),(9,5,[1,1]+[0]*6),(11,2,[1,0,1,1,1])]:
   for start in range(0,len(t[i]),block):
    size=block-1 if i==1 else block
    for k,a in enumerate(up):
@@ -540,5 +595,5 @@ def verify():
    _,name,*fields=[x.strip() for x in line.strip('|').split('|')]
    glms[name]=[str(D(v).quantize(D('0.1'),rounding=ROUND_HALF_UP)) for v in fields[:2]]+fields[2:]
  assert [glms[n] for n in ('RP-Reasoner','Des2Gen','MemAdapter','MemGate','QAMC')]==t[9][-5:]
- print(f'{len(data)} entries, 1,170 fresh letter assignments per method and 12 plotted draft contrasts, plus 30 expansion entries and six matched contrasts across 6 paper tables and archived analyses, standing instructions rebuilt from 200 dialogues, plus 48 paired, price and benefit values, 35 example scores and margins, and 48 rule comparisons verified. Both 24-question blocks, 360 original and 192 additional ordered judgments, recipient comparisons, repeated entries, leaders, coverage, withdrawal, fixed pairs, input identities, disagreement, price and access checks passed.')
+ print(f'{len(data)} entries, 1,170 fresh letter assignments per method and 12 plotted draft contrasts, plus 30 expansion entries and six matched contrasts across 7 paper tables and archived analyses, standing instructions rebuilt from 200 dialogues, plus 48 paired, price and benefit values, 35 example scores and margins, and 48 rule comparisons verified. Both 24-question blocks, 360 original and 192 additional ordered judgments, recipient comparisons, repeated entries, leaders, coverage, withdrawal, fixed pairs, input identities, disagreement, price and access checks passed.')
 if __name__=='__main__':verify()

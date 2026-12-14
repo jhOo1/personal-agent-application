@@ -1,27 +1,29 @@
 \begin{abstract}
-Which decision should a memory change? A preference for quiet caf\'es can guide a working lunch and have little bearing on takeout. A food allergy still constrains the entire meal. We introduce Query-Adaptive Memory Control (\Q), which selects memories for the current task and links the instructions they generate to their sources. An assistant can then withdraw a record together with its instructions, or carry a selected requirement through to delivery. With Qwen on RPEval, \Q{} matches every preference role on 403 of 600 requests, compared with 354 for Des2Gen. On 1,170 BenchPreS trials, joint success reaches 53.93\% versus 44.53\% for Des2Gen. Of the 110 additional passes, 83 are already present in the drafts. In a controlled comparison, removing inapplicable records increases adherence to those that remain by 7.83 percentage points. On PersistBench, \Q{} achieves the highest mean pass rate across three tracks among the methods compared.
+An assistant can follow more of a user's preferences when it sees fewer of them. Which decision should each memory change? We introduce Query-Adaptive Memory Control (\Q), which selects records for the current task and links their explicit uses to their sources. In advice, withdrawing a record also withdraws its instructions. In correspondence, we can track a requirement from the writer's input to the delivered letter. In 468 paired BenchPreS trials, removing inapplicable records increased adherence to the same 702 applicable requirements by 7.83 percentage points before formatting. Across all 1,170 trials, joint success reached 53.93\% versus 44.53\% for Des2Gen. With Qwen on RPEval, \Q{} matched every preference role on 403 of 600 requests, compared with 354 for Des2Gen. On PersistBench, \Q{} achieved the highest mean pass rate across the three tracks among the methods tested (89.7\%).
 \end{abstract}
 
 \section{Introduction}
 \input{figures/motivation}
 \say{Pick a lunch I can take back to my desk.} The assistant in Figure~\ref{fig:motivation} remembers that I am vegetarian, prefer quiet caf\'es and have a peanut allergy. It picks Elm for its quiet dining room and suggests skipping the crushed peanuts. The sauce still contains peanuts.
 
-The assistant recalled all three preferences. The dining room determined the restaurant, while the allergy affected only the garnish. A better decision would rule out the dish at Elm and recommend Oak's peanut-free tofu bowl.
+The assistant recalled all three preferences. The dining room determined the restaurant, while the allergy affected only the garnish. A better answer would rule out the dish at Elm and recommend Oak's peanut-free tofu bowl.
 
-\emph{Which decision should each memory change?} This question guides how we use a profile, from deciding what the writer sees to checking what reaches the user. Figure~\ref{fig:method} illustrates three distinctions.
+\emph{Which decision should each memory change?} Three distinctions guide our answer (Figure~\ref{fig:method}).
 
 \lead{Relevance $\neq$ applicability.}
-The same preference for quiet can guide a meeting over lunch and play no role in a takeout order. The request determines which choices the preference can guide.
+A quiet dining room matters when I am meeting a colleague over lunch. The same preference has little bearing on a takeout order. The request determines which choices a preference can guide.
 
 \lead{Discovery $\neq$ differentiation.}
-My allergy can lead the assistant to Oak. A colleague with no allergy might welcome the same bowl. A memory can improve the search for a suitable answer even when two users accept the same result.
+My allergy may lead the assistant to Oak. A colleague without the allergy may welcome the same bowl. A memory can help an assistant find an answer that also suits someone else.
 
 \lead{Admission $\neq$ realization.}
-Suppose I ask the assistant to write to Oak and emphasize a question about the sauce. The writer can receive that request and still omit the emphasis. We need to distinguish the instructions given to the writer from the message the restaurant receives.
+Suppose I ask the assistant to write to Oak and emphasize a question about the sauce. The writer can receive that instruction and still bury the question in the letter. We can test separately whether the instruction reaches the writer and whether the writer follows it.
 
-We introduce \emph{Query-Adaptive Memory Control} (\Q). A record can inform several decisions. An allergy might rule out a dish and prompt a question about its ingredients. \Q{} links each use to its source. If the task changes and a record drops out, the compiler can remove every instruction derived from it in the same operation.
+These distinctions expose two problems with treating each memory as a piece of text to include or omit. Removing a record can leave behind an instruction it generated, such as \say{favor a quiet venue.} Keeping a record leaves open how faithfully the writer will use it.
 
-We study three decisions in personalized assistance. RPEval tests how preferences shape advice, BenchPreS tests what reaches a recipient, and PersistBench tests when to use a persistent preference across tasks. We then vary admission and source selection in advice, and separate record selection from rendering in correspondence.
+We introduce \emph{Query-Adaptive Memory Control} (\Q). The unit of control is a record together with the decisions it may guide. In advice, the compiler links instructions to their sources so it can withdraw both together. In correspondence, it selects preferences for the recipient and preserves a draft before applying authorized formatting.
+
+We test these decisions on three benchmarks. RPEval measures which preferences govern advice, BenchPreS measures what reaches a recipient, and PersistBench tests when a persistent preference should carry over to another task. Two paired experiments then ask whether a helpful answer can suit another profile and whether withholding a preference helps the writer act on one that remains.
 
 \section{Related Work}
 \lead{Deciding what to use.}

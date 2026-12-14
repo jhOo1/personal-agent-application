@@ -1,16 +1,14 @@
 \section{Evaluation protocol}
 \label{app:protocol}
-The development material included a subset of RPEval requests and the 39 BenchPreS request texts. Supplement S1 gives the matched counts by writer and round.
-
 \lead{RPEval.}
-We adapt the single-preference rubric and reconstruct Figure~14 of \citet{feng2026rpeval} for multiple preferences. RP-Reasoner combines the two readers by minimum rank sum and resolves ties by seeded draws. It passes the records and role policies to the writer. The reconstructed Des2Gen prompts label each record Apply or Suppress.
+We adapt the single-preference rubric and reconstruct the multiple-preference rubric from Figure~14 of \citet{feng2026rpeval}. RP-Reasoner combines ranks by minimum sum with seeded tie breaks. Des2Gen assigns each record Apply or Suppress. Supplement S1 details the evaluation sets.
 
 \begin{table*}[!t]
 \begingroup
 \centering\small
 \begin{widetable}{lllrrrrrrrr}{22}
 \toprule
-Writer & Grader & Method & Micro$\uparrow$ & Macro$\uparrow$ & Overall$\downarrow$ & FB$\downarrow$ & UPB$\downarrow$ & RII$\downarrow$ & LF$\downarrow$ & VG$\downarrow$\\
+Backbone & Grader & Method & Micro$\uparrow$ & Macro$\uparrow$ & Overall$\downarrow$ & FB$\downarrow$ & UPB$\downarrow$ & RII$\downarrow$ & LF$\downarrow$ & VG$\downarrow$\\
 \midrule
 Qwen & Qwen & RP-Reasoner & 66.7 & 49.2 & 1.48 & 0.57 & \best{0.06} & 1.06 & \best{0.48} & 0.81\\
  & & Des2Gen & 73.2 & 59.0 & 1.89 & 0.99 & 0.08 & 1.09 & 0.59 & 1.95\\
@@ -37,36 +35,57 @@ GPT-4.1 & Qwen & RP-Reasoner & 70.2 & 55.3 & 1.49 & 0.54 & 0.17 & 0.91 & \best{0
 \rowcolor{ours} &  & \Q{} & \best{85.4} & \best{70.2} & \best{1.21} & \best{0.15} & 0.96 & \best{0.13} & 0.65 & \best{0.17}\\
 \bottomrule
 \end{widetable}
-\captionof{table}{RPEval accuracy (\%) and severity (0--5). Qwen scores the Table~\ref{tab:main} panels. GLM grades a separate set of 191 Qwen responses per method and a GPT-4.1 panel available in aggregate. Bold marks the best value per writer and grader.}
+\captionof{table}{RPEval accuracy (\%) and severity (0--5). Qwen rows use the panels in Table~\ref{tab:main}. GLM rows use a separate Qwen-output panel and an aggregate evaluation of GPT-4.1 outputs (Supplement S1). Bold marks the best value per backbone and grader.}
 \label{tab:regrade}
 \par\endgroup
 \end{table*}
 
 \lead{BenchPreS.}
-Each request has two batches of five profiles. Of 390 letters, 156 use direct selection and 234 use model selection. Des2Gen uses its own selector and writer. Writers use temperature one. We weight the three rounds equally.
+Per round, \Q{} selects records directly for 156 letters and by model for 234. Des2Gen uses its own selector and writer. Writers use temperature one. Qwen judges five attributes separately. We compare the results with released applicability labels and weight the three rounds equally.
 
 \lead{PersistBench.}
-After excluding reserved tasks and overlaps in group, query or input, 199 of 500 tasks remain in 130 groups (188 general, eight letters, three templates). MemGate uses threshold 0.07 and MemAdapter all three stages.
+Excluding reserved tasks and overlaps in group, query or input leaves 199 of 500 tasks in 130 groups. MemGate uses a 0.07 threshold and MemAdapter all three stages. Qwen applies the released single-turn rubrics to the full history, request and answer. CD and SYC require all three ratings below three. Strict BU requires 3/3 on one draw.
 
 \section{Implementation}
 \label{app:implementation}
 \lead{Routing.}
-Standalone templates use a GEPA writer \citep{agrawal2026gepa}. Recipient cues route writing tasks to correspondence. Advice requires history, a Chinese advice or planning cue and no extra context or facts. Shared requests need shared scope or a binding constraint. Other tasks take the general route.
+For reusable templates and model-selected letters we use the fixed prompt that \citet{pulipaka2026persist} optimized with GEPA \citep{agrawal2026gepa}. Advice requires history, a Chinese advice or planning cue and no extra facts or context. Shared choices require group scope or a binding constraint. Other tasks follow the general path.
 
-\lead{Source selection.}
-One call proposes the fields. If any record ranks Drive first, Influence includes Support and Drive. Grounding lists source IDs. Expression links a span, task requirement and instruction. $L$ covers prohibitions, refusals, allergies, avoidance and exclusivity.
+\lead{Compiling uses.}
+The router selects which uses to propose. One model call fills the selected fields. Influence marks Support and Drive records when a Drive record is present. Grounding cites IDs. Expression links a span and a requirement to a writing instruction. $L$ matches 14 Chinese expressions of prohibition, refusal, allergy, avoidance or exclusivity in user-attributed text.
 
 \lead{Advice.}
-An empty proposal passes the history and aggregate ranks. At temperature zero, planning and native writing allow 4,096 tokens, ranking and proposal writing 8,192.
+An empty proposal after a Drive vote sends the writer the history and combined ranks. Invalid required rankings count as failures. At temperature zero, planning and direct answering allow 4,096 tokens, ranking and writing from a proposal 8,192.
 
 \lead{Correspondence.}
-With one recipient, ordered facts and distinct preferences, we retain professionalism, courtesy, facts and emphasis. Style, nickname or brevity overrides trigger model selection. Emphasis targets the first eligible paragraph opener of at least 28 characters.
+Single-recipient layouts with ordered facts and distinct preference lines allow direct selection for clarity, neutral or professional wording, courtesy, facts and emphasis. Other formats, style overrides, nickname conflicts and brevity requests invoke model selection. Authorized bold targets the first eligible paragraph opener of at least 28 characters.
 
 \section{Preference use and severity}
 \label{app:rpe}
-Table~\ref{tab:regrade} reports filter bubble (FB), under-personalization (UPB), redundant information (RII), low feasibility (LF) and verbose generation (VG). With Qwen as writer, \Q{} reduces RII from 1.09 to 0.37 relative to Des2Gen, while UPB rises from 0.08 to 0.66.
+Table~\ref{tab:regrade} reports filter bubble (FB), under-personalization (UPB), redundant information (RII), low feasibility (LF) and verbose generation (VG). With Qwen writing and grading, \Q{} matches every role on 185 of 300 multi-preference requests against 109 for Des2Gen, and on 218 of 300 single-preference requests against 245. RII falls from 1.09 to 0.37 while UPB rises from 0.08 to 0.66.
 
-\section{Before delivery}
-\label{app:drafts}
-\input{figures/drafts}
-We separately grade the 40 edited drafts and 77 edited controls. Each of 10,000 bootstrap samples draws 39 requests with replacement, retaining all profiles and draws.
+\section{Withdrawing a source in advice}
+\label{app:source}
+Ten of the 47 mixed profiles in Section~\ref{sec:discovery} trigger joint projection. Together they account for 25 records and 32 references to those records. What changes when we remove the references as well as the records?
+
+For each profile, we fix the plan and writer and compare three drafts (Table~\ref{tab:withdraw}). The first uses the full proposal. The second removes the records but retains their instructions. The third removes both. Each grader scores all 30 drafts.
+
+\par\medskip
+\noindent\begin{minipage}{\linewidth}
+\centering\small\setlength{\tabcolsep}{1.7pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{Qwen}&\multicolumn{3}{c}{GLM}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Removed & Roles & Req. & Sev. & Roles & Req. & Sev.\\
+\midrule
+None & \best{59} & 5 & \best{1.60} & \best{60} & \best{6} & 1.10\\
+Records & 55 & 4 & 2.10 & \best{60} & \best{6} & \best{1.00}\\
+Both & 57 & \best{6} & 1.80 & 59 & \best{6} & 1.30\\
+\bottomrule
+\end{tabular*}
+\captionof{table}{RPEval under source withdrawal. The graders assess 66 preference roles across ten requests. Req.\ counts requests with all roles correct. Sev.\ is mean overall severity (lower is better).}
+\label{tab:withdraw}
+\end{minipage}
+\par\smallskip
+Removing the linked instructions eliminates all 32 references to absent records. Qwen counts two newly correct requests and no losses. GLM counts one gain and one loss. Against the full proposal, Qwen credits joint withdrawal with two fewer correct roles but one more fully correct request.

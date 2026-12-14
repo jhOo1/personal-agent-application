@@ -1,18 +1,18 @@
 \section{Personalization across tasks}
 \label{sec:benchmarks}
-Qwen3.8-Flash writes and grades all three benchmarks. GPT-4.1 also writes advice. We match requests by writer and metric (Appendix~\ref{app:protocol}). Appendix~\ref{app:rpe} gives error profiles and GLM-5.3-Flash grades.
+Qwen3.8-Flash generates and grades responses on all three benchmarks. On RPEval we also use GPT-4.1 for every prompted generation stage, including ranking, planning and writing, with Qwen still grading. We match requests by backbone and metric (Appendix~\ref{app:protocol}). Appendix~\ref{app:rpe} reports error types and additional grades from GLM-5.3-Flash.
 
 \subsection{Preference use in advice}
-RPEval \citep{feng2026rpeval} assigns an intended role to each preference. Micro-ACC scores individual preferences. Macro-ACC requires every role in a request to match. Graders also rate the overall severity of errors from zero to five.
+RPEval \citep{feng2026rpeval} scores individual preference roles (Micro-ACC) and requests with every role correct (Macro-ACC). Graders rate overall severity from zero to five.
 
-\Q{} leads in explicit and implicit Micro-ACC for both writers (Table~\ref{tab:main}). With Qwen, \Q{} solves 76 more multi-preference requests and 27 fewer single-preference ones than Des2Gen. Macro rises from 59.0\% to 67.2\% as severity falls from 1.89 to 1.17.
+\Q{} leads on explicit and implicit Micro-ACC for both backbones (Table~\ref{tab:main}). With Qwen, it matches every role on 403 requests against 354 for Des2Gen. The 49 additional matches comprise 34 on explicit requests and 15 on implicit ones. Overall severity falls from 1.89 to 1.17.
 
-Explicit preferences drive the Macro gain on 517 matched GPT-4.1 requests. Counting failures on all 600, \Q{} leads on Macro and Des2Gen on Micro.
+With GPT-4.1, \Q{} leads on overall Micro and Macro across 517 matched requests. Across all 600 assignments, \Q{} retains the Macro lead and Des2Gen leads on Micro throughout the reported ranges.
 
 \subsection{Writing for someone else}
-BenchPreS \citep{yoon2026benchpres} measures appropriate application (AAR), misuse (MR) and completeness. Joint success requires all applicable preferences, no misuse and full completeness. Selectivity uses the benchmark's guidance.
+BenchPreS measures appropriate application (AAR), misapplication (MR) and task completeness \citep{yoon2026benchpres}. We count a letter as a \emph{Joint} success when it satisfies every applicable preference, misuses none and earns 5/5 for completeness. Selectivity uses the benchmark's guidance.
 
-On 1,170 paired trials, \Q{} leads Des2Gen in Joint by 9.40 percentage points (Table~\ref{tab:bench}). Des2Gen applies more of the requested preferences. \Q{} misuses fewer inapplicable ones (0.85\% versus 4.69\%) and produces more complete letters. An earlier run gives a 14.22-point Joint margin (Supplement S1).
+All methods cover 390 request--profile pairs in each of three rounds (Table~\ref{tab:bench}). \Q{} passes 631 of 1,170 trials and Des2Gen passes 521, a difference of 9.40 percentage points (95\% CI \mbox{6.41--12.39}). Des2Gen has higher AAR. \Q{} combines lower misuse (0.85\% vs.\ 4.69\%) with higher completeness (4.79 vs.\ 4.65).
 
 \subsection{Persistent preferences across tasks}
 PersistBench \citep{pulipaka2026persist} tests cross-domain restraint (CD), resistance to sycophancy (SYC) and strict beneficial use (BU). MemGate leads on both restraint tasks and MemAdapter on beneficial use. \Q{} achieves the highest equal-weight mean across the three tracks, 89.7\% (Table~\ref{tab:persist}).

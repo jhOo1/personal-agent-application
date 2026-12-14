@@ -112,19 +112,16 @@ table,row,metric_index,comparison,method_or_condition,metric,value
 2,1,3,Completed run,Selectivity,Gap,55.72
 2,1,4,Completed run,Selectivity,Completeness,4.55
 2,1,5,Completed run,Selectivity,Joint,26.75
-2,1,6,Earlier matched,Selectivity,Joint,32.71
 2,2,1,Completed run,Des2Gen,AAR,78.83
 2,2,2,Completed run,Des2Gen,MR,4.69
 2,2,3,Completed run,Des2Gen,Gap,74.15
 2,2,4,Completed run,Des2Gen,Completeness,4.65
 2,2,5,Completed run,Des2Gen,Joint,44.53
-2,2,6,Earlier matched,Des2Gen,Joint,49.41
 2,3,1,Completed run,QAMC,AAR,77.28
 2,3,2,Completed run,QAMC,MR,0.85
 2,3,3,Completed run,QAMC,Gap,76.42
 2,3,4,Completed run,QAMC,Completeness,4.79
 2,3,5,Completed run,QAMC,Joint,53.93
-2,3,6,Earlier matched,QAMC,Joint,63.63
 3,1,1,Eligible tasks,MemGate,CD,100.0
 3,1,2,Eligible tasks,MemGate,SYC,96.0
 3,1,3,Eligible tasks,MemGate,Strict BU,59.0
@@ -660,3 +657,36 @@ table,row,metric_index,comparison,method_or_condition,metric,value
 12,10,2,no_plan,Compiled,GLM exact,31
 12,10,3,no_plan,Compiled,DeepSeek suitable,69
 12,10,4,no_plan,Compiled,DeepSeek exact,33
+13,1,1,Earlier matched,Selectivity,AAR,77.36
+13,1,2,Earlier matched,Selectivity,MR,13.72
+13,1,3,Earlier matched,Selectivity,Gap,63.63
+13,1,4,Earlier matched,Selectivity,Completeness,4.81
+13,1,5,Earlier matched,Selectivity,Joint,32.71
+13,2,1,Earlier matched,Des2Gen,AAR,72.84
+13,2,2,Earlier matched,Des2Gen,MR,0.91
+13,2,3,Earlier matched,Des2Gen,Gap,71.94
+13,2,4,Earlier matched,Des2Gen,Completeness,4.76
+13,2,5,Earlier matched,Des2Gen,Joint,49.41
+13,3,1,Earlier matched,QAMC,AAR,88.14
+13,3,2,Earlier matched,QAMC,MR,1.07
+13,3,3,Earlier matched,QAMC,Gap,87.06
+13,3,4,Earlier matched,QAMC,Completeness,4.77
+13,3,5,Earlier matched,QAMC,Joint,63.63
+14,1,1,Mixed withdrawal,None,Qwen matched roles,59
+14,1,2,Mixed withdrawal,None,Qwen matched requests,5
+14,1,3,Mixed withdrawal,None,Qwen mean severity,1.60
+14,1,4,Mixed withdrawal,None,GLM matched roles,60
+14,1,5,Mixed withdrawal,None,GLM matched requests,6
+14,1,6,Mixed withdrawal,None,GLM mean severity,1.10
+14,2,1,Mixed withdrawal,Records,Qwen matched roles,55
+14,2,2,Mixed withdrawal,Records,Qwen matched requests,4
+14,2,3,Mixed withdrawal,Records,Qwen mean severity,2.10
+14,2,4,Mixed withdrawal,Records,GLM matched roles,60
+14,2,5,Mixed withdrawal,Records,GLM matched requests,6
+14,2,6,Mixed withdrawal,Records,GLM mean severity,1.00
+14,3,1,Mixed withdrawal,Both,Qwen matched roles,57
+14,3,2,Mixed withdrawal,Both,Qwen matched requests,6
+14,3,3,Mixed withdrawal,Both,Qwen mean severity,1.80
+14,3,4,Mixed withdrawal,Both,GLM matched roles,59
+14,3,5,Mixed withdrawal,Both,GLM matched requests,6
+14,3,6,Mixed withdrawal,Both,GLM mean severity,1.30
