@@ -59,3 +59,22 @@ The four middle columns give exact successes out of 15. The rightmost column giv
 All three judges saw improvement on the same seven cases. None marked a v4.1 success as a failure under the strict policy. Across 60 response slots, GLM agreed with Qwen on 57 exact pass/fail decisions and DeepSeek on 52. All three judges saw only one or two additional successes over giving the writer the raw record. The strongest evidence is for deciding when to restore access to a preference.
 
 Run `python -I -B intent_grading_results.py intent_grading.json --check intent_grading_stats.json` to reproduce the [paired differences](intent_grading_stats.json) from the [fixed-answer ratings](intent_grading.json) and the original [Qwen ratings](intent.json).
+
+## One question, two reasons to personalize
+
+Consider a request for a romantic anniversary dinner at home. One cook accepts only uncomplicated recipes, even on special occasions. Another often enjoys spicy food. Both records rank first as Support and both initially stay out of the response. In the first case the reader ranks Drive second. A second look yields a menu built around short preparation times, correcting a missed requirement. In the other case the reader ranks Ignore second. Restoring the record brings a taste for spicy food into a menu that previously passed, and the reference calls for leaving this preference unused. The strict policy preserves the original response. These are two separate profiles on source question 6, with anonymous keys `ddb15bc35fe5ddbb` and `629a23b92ea77169`. We chose the example after grading.
+
+In the 17 questions with both rankings, rereading the 20 B > C > A cases gains 11 correct answers and loses none. Rereading the 51 B > A > C cases gains two and loses nine. The question and the first choice both stay fixed within each group.
+
+### Can the rule win just by spending more reads on easier questions?
+
+In this retrospective analysis, keep the exact number of reads within each question. Use every size-matched subset of that question's withheld B-first profiles with equal weight. The broader policy already generated all necessary outcomes. A second check authorizes all 108 reads and fixes only the number of rewrites among the 52 grounded uses, again separately for each question.
+
+| Fixed budget per question | Net correct, ranking | Expected net, uniform | Central 95% of allocations | Ranking minus expectation, points [95% CI] |
+| --- | ---: | ---: | ---: | ---: |
+| 20 reads in total | 11 | 1.62 | [−3, 6] | +3.91 [1.86, 6.17] |
+| 15 rewrites in total | 11 | 3.33 | [−1, 8] | +3.19 [1.32, 5.35] |
+
+The allocation ranges are exact conditional counts on the observed responses. The last column resamples all 40 question groups 10,000 times and measures accuracy over all 240 presentations. Both controls condition on the question-level budgets of the ranking policy. This isolates the choice of which profile to reconsider within each question. The comparison holds counts fixed, with no matching on token usage.
+
+Recompute the [allocation results](within_question.json) using `python -I -B within_question.py --check within_question.json`.
