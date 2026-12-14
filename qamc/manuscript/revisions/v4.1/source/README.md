@@ -13,7 +13,10 @@ python -B two_people.py
 python -B recipient_margins.py
 python -B duels.py
 python -B uses47.py
+python -B standing/role_bounds.py
 ~~~
+
+The first-choice sensitivity calculation in Appendix G uses only the four anonymous ledgers under standing/. It replays the two possible admission decisions where a second reader would have been required. The reported upper bound counts instructions reaching the writer. Table 10 reports the original measured actions.
 
 The matched source comparison in Appendix D uses uses47.json. The 47 explicit multi-preference profiles contain both relevant and irrelevant records. We take one profile per eligible question, in the order of the SHA-256 digest of the compact JSON array ["link-v1",i] for zero-based row i. The three writer calls share one task plan per question (one null plan). Identical requests reuse an answer. Qwen supplies 47 valid triples. One GLM grade gives fractional slot credit so GLM supplies 46. The input-change groups are descriptive.
 

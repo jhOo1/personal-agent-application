@@ -341,7 +341,16 @@ def check_new_controls():
  assert [tr[k] for k in ('singleton_profiles','singleton_visible','singleton_needed')]==[122,30,260]
  assert tr['applicable_B']+tr['applicable_C']==212
  assert diagnose.read('audit')['writer_replay']['distinct_writers']==656
- assert '212 of 260' in (root/'sections/09-standing.tex').read_text(encoding='utf8')
+ from standing import role_bounds
+ bound=role_bounds.report()
+ assert bound['fixed_selection']==153
+ assert [g['n'] for g in bound['groups'].values()]==[65,10,47]
+ assert bound['all']['transmitted_upper']==[145,81,68]
+ assert bound['all']['applicable']==352 and bound['raw_BC'][0]==212
+ assert m['methods']['broad']['applicable_kept']==253
+ prose=(root/'sections/09-standing.tex').read_text(encoding='utf8')
+ for snippet in ('212 of 260','47 unresolved votes','145 of 352','253 with Drive plus Support'):
+  assert snippet in prose
 
 
 def verify():
