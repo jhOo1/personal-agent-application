@@ -18,6 +18,12 @@ Run choice_fact.py ROOT OUT with --live and --replay --save FILE. This synthetic
 
 Report the two decisions separately and jointly, plus the number of menus solved for all three profiles. Score the returned fields against the displayed product data. Invalid JSON or names fail. An independent stress test forces the whole record into a proposed requirement to measure whether either reader can undo a bad assignment. This injection never enters the end-to-end paths. Use task-only, full records, optional support, direct and independent views. Share identical writer requests within a menu. These fixtures test controlled behavior and remain separate from the three benchmark scores.
 
+### Results on 16 menus
+
+The [menu ledger](choice_fact.json) records 48 valid answers per arm. With the request alone, the writer identified the measured leader in 48/48 cases and placed the correct order in 32/48. All 16 errors concerned the user's own buying rule. Full records, optional support, Direct and Independent each solved both decisions for all three profiles on all 16 menus.
+
+In the injected stress test both readers retained 16/16 personal rules and rejected all 32 other assignments. In the normal pipeline each reader reviewed 16 cases and changed zero writer inputs. These cases separate choosing for a person from reporting a measurement. Full records already solve the task, so they provide no evidence of an incremental gain from an extra reader.
+
 ## Paired readout on existing decisions
 
 The two readers reviewed 388 uses across 176 writer inputs. They disagreed on 44 inputs. At least one changed 81 inputs, for which we generated fresh paired answers. The [review ledger](authority.json) contains all prospective cases. The [summary](authority_stats.json) replays the resulting panel using the denominators above. Reproduce it with python authority_results.py authority.json --intervals --check authority_stats.json.
