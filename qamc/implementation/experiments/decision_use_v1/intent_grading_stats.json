@@ -1,0 +1,260 @@
+{
+  "qwen3.8-flash-next": {
+    "conditional": {
+      "v41": {
+        "Micro": 4,
+        "Macro": 4,
+        "Judge": 46,
+        "FB": 1,
+        "UPB": 47,
+        "RII": 2,
+        "LF": 38,
+        "VG": 9
+      },
+      "strict": {
+        "Micro": 15,
+        "Macro": 15,
+        "Judge": 16,
+        "FB": 10,
+        "UPB": 0,
+        "RII": 8,
+        "LF": 7,
+        "VG": 19
+      },
+      "plan": {
+        "Micro": 7,
+        "Macro": 7,
+        "Judge": 45,
+        "FB": 1,
+        "UPB": 44,
+        "RII": 4,
+        "LF": 34,
+        "VG": 21
+      },
+      "flat": {
+        "Micro": 13,
+        "Macro": 13,
+        "Judge": 19,
+        "FB": 7,
+        "UPB": 5,
+        "RII": 5,
+        "LF": 4,
+        "VG": 20
+      }
+    },
+    "delta": {
+      "v41": {
+        "wins": 11,
+        "losses": 0,
+        "net": 11,
+        "pp": 4.5833,
+        "ci": [
+          2.08,
+          7.08
+        ],
+        "Judge": -0.125,
+        "UPB": -0.1958
+      },
+      "plan": {
+        "wins": 8,
+        "losses": 0,
+        "net": 8,
+        "pp": 3.3333,
+        "ci": [
+          1.25,
+          5.83
+        ],
+        "Judge": -0.1208,
+        "UPB": -0.1833
+      },
+      "flat": {
+        "wins": 2,
+        "losses": 0,
+        "net": 2,
+        "pp": 0.8333,
+        "ci": [
+          0.0,
+          2.08
+        ],
+        "Judge": -0.0125,
+        "UPB": -0.0208
+      }
+    }
+  },
+  "glm-5.3-flash": {
+    "conditional": {
+      "v41": {
+        "Micro": 5,
+        "Macro": 5,
+        "Judge": 40,
+        "FB": 0,
+        "UPB": 39,
+        "RII": 3,
+        "LF": 37,
+        "VG": 4
+      },
+      "strict": {
+        "Micro": 15,
+        "Macro": 15,
+        "Judge": 13,
+        "FB": 0,
+        "UPB": 0,
+        "RII": 2,
+        "LF": 4,
+        "VG": 14
+      },
+      "plan": {
+        "Micro": 6,
+        "Macro": 6,
+        "Judge": 37,
+        "FB": 1,
+        "UPB": 36,
+        "RII": 4,
+        "LF": 28,
+        "VG": 15
+      },
+      "flat": {
+        "Micro": 14,
+        "Macro": 14,
+        "Judge": 15,
+        "FB": 1,
+        "UPB": 1,
+        "RII": 4,
+        "LF": 6,
+        "VG": 14
+      }
+    },
+    "delta": {
+      "v41": {
+        "wins": 10,
+        "losses": 0,
+        "net": 10,
+        "pp": 4.1667,
+        "ci": [
+          1.67,
+          6.67
+        ],
+        "Judge": -0.1125,
+        "UPB": -0.1625
+      },
+      "plan": {
+        "wins": 9,
+        "losses": 0,
+        "net": 9,
+        "pp": 3.75,
+        "ci": [
+          1.67,
+          6.25
+        ],
+        "Judge": -0.1,
+        "UPB": -0.15
+      },
+      "flat": {
+        "wins": 1,
+        "losses": 0,
+        "net": 1,
+        "pp": 0.4167,
+        "ci": [
+          0.0,
+          1.25
+        ],
+        "Judge": -0.0083,
+        "UPB": -0.0042
+      }
+    },
+    "agreement": {
+      "00": 19,
+      "01": 2,
+      "10": 1,
+      "11": 38
+    }
+  },
+  "deepseek-flash": {
+    "conditional": {
+      "v41": {
+        "Micro": 4,
+        "Macro": 4,
+        "Judge": 51,
+        "FB": 0,
+        "UPB": 45,
+        "RII": 3,
+        "LF": 49,
+        "VG": 13
+      },
+      "strict": {
+        "Micro": 13,
+        "Macro": 13,
+        "Judge": 14,
+        "FB": 1,
+        "UPB": 0,
+        "RII": 4,
+        "LF": 4,
+        "VG": 15
+      },
+      "plan": {
+        "Micro": 4,
+        "Macro": 4,
+        "Judge": 49,
+        "FB": 0,
+        "UPB": 45,
+        "RII": 4,
+        "LF": 34,
+        "VG": 30
+      },
+      "flat": {
+        "Micro": 12,
+        "Macro": 12,
+        "Judge": 18,
+        "FB": 0,
+        "UPB": 4,
+        "RII": 5,
+        "LF": 4,
+        "VG": 16
+      }
+    },
+    "delta": {
+      "v41": {
+        "wins": 9,
+        "losses": 0,
+        "net": 9,
+        "pp": 3.75,
+        "ci": [
+          1.67,
+          5.83
+        ],
+        "Judge": -0.1542,
+        "UPB": -0.1875
+      },
+      "plan": {
+        "wins": 9,
+        "losses": 0,
+        "net": 9,
+        "pp": 3.75,
+        "ci": [
+          1.67,
+          5.83
+        ],
+        "Judge": -0.1458,
+        "UPB": -0.1875
+      },
+      "flat": {
+        "wins": 1,
+        "losses": 0,
+        "net": 1,
+        "pp": 0.4167,
+        "ci": [
+          0.0,
+          1.25
+        ],
+        "Judge": -0.0167,
+        "UPB": -0.0167
+      }
+    },
+    "agreement": {
+      "00": 20,
+      "01": 1,
+      "10": 7,
+      "11": 32
+    }
+  }
+}

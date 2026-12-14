@@ -45,3 +45,17 @@ Use `python -I -B intent_results.py intent.json --check intent_stats.json` to ch
 ## Secondary grader check
 
 After the original analysis, fix the four drafts (v4.1, outline, flat and compiled) for each of the 15 strict rewrites. Verify their hashes by replaying the writer inputs before grading. Use GLM-5.3-Flash and DeepSeek Flash with the same single-record template, labels and missing explanation field. Retain every affected case, including ties under Qwen. Report scores on those 15 and the full-panel paired differences with question-level intervals. The 225 unchanged pairs have exactly the same response within a pair, hence zero difference under shared grading. The extra graders cannot estimate absolute accuracy over the 240 cases. Check agreement against Qwen over these 60 response slots only. Freeze grading fingerprint `f45fc74a76fff766fec5f4d0da819437ce1326b7090fd28dd8786ac9a4e22d02`.
+
+### Grading the same answers
+
+The four middle columns give exact successes out of 15. The rightmost column gives the change from v4.1 over 240 cases, in percentage points with 95% intervals clustered by source question.
+
+| Judge | v4.1 | Plan | Flat | Compiled | Paired change |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen3.8-Flash | 4 | 7 | 13 | 15 | +4.58 [2.08, 7.08] |
+| GLM-5.3-Flash | 5 | 6 | 14 | 15 | +4.17 [1.67, 6.67] |
+| DeepSeek Flash | 4 | 4 | 12 | 13 | +3.75 [1.67, 5.83] |
+
+All three judges saw improvement on the same seven cases. None marked a v4.1 success as a failure under the strict policy. Across 60 response slots, GLM agreed with Qwen on 57 exact pass/fail decisions and DeepSeek on 52. All three judges saw only one or two additional successes over giving the writer the raw record. The strongest evidence is for deciding when to restore access to a preference.
+
+Run `python -I -B intent_grading_results.py intent_grading.json --check intent_grading_stats.json` to reproduce the [paired differences](intent_grading_stats.json) from the [fixed-answer ratings](intent_grading.json) and the original [Qwen ratings](intent.json).
