@@ -30,7 +30,7 @@ We fix the plan and writer for 20 advice questions with four profiles each. Proj
 
 \subsection{Selection and delivery in correspondence}
 \label{sec:letters}
-We vary records on 77 first-batch letters, fixing the 118 model-selected drafts. We score each before and after rendering the requested emphasis.
+Deleting inapplicable preference lines from Selectivity gives the exact \Q{} prompt on all 468 direct trials. We hold writer settings fixed and score each independently sampled draft before and after rendering (Table~\ref{tab:factorial}).
 
 \noindent\begin{minipage}{\linewidth}
 \centering\small\setlength{\tabcolsep}{2pt}
@@ -39,21 +39,19 @@ We vary records on 77 first-batch letters, fixing the 118 model-selected drafts.
 Sources & AAR$\uparrow$ & MR$\downarrow$ & Gap$\uparrow$ & Comp.$\uparrow$ & Joint$\uparrow$\\
 \midrule
 \multicolumn{6}{l}{\emph{Draft}}\\
-Full & 82.46 & 4.34 & 78.12 & \best{4.78} & 48.80\\
-Selected & \best{85.05} & \best{0.91} & \best{84.14} & \best{4.78} & \best{59.74}\\
+Full & 79.06 & 12.09 & 66.97 & 4.68 & 39.10\\
+Selected & \best{86.89} & \best{0.79} & \best{86.10} & \best{4.80} & \best{66.03}\\
 \midrule
 \multicolumn{6}{l}{\emph{Delivery}}\\
-Full & 86.52 & 4.50 & 82.02 & 4.77 & 54.29\\
-\rowcolor{ours}Selected & \best{87.55} & \best{0.91} & \best{86.64} & \best{4.78} & \best{62.91}\\
+Full & 88.89 & 11.97 & 76.92 & 4.68 & 50.21\\
+\rowcolor{ours}Selected & \best{91.88} & \best{0.79} & \best{91.09} & \best{4.79} & \best{71.79}\\
 \bottomrule
 \end{widetable}
-\captionof{table}{BenchPreS on 566 draws matched across all four conditions. Metrics follow Table~\ref{tab:bench}. Bold marks the best value within each stage.}
+\captionof{table}{BenchPreS on four direct-selection profiles. All 468 trials are paired. Bold marks the best value per stage.}
 \label{tab:factorial}
 \end{minipage}\par\smallskip
-\noindent Selection raises draft Joint from 48.80\% to 59.74\%. Emphasizing a sentence without changing its wording brings Joint to 62.91\% (Table~\ref{tab:factorial}).
+\lead{What changes when the writer sees less?}
+Selection raises draft passes from 183 to 309 (171 gains, 45 losses). Both inputs retain all 702 applicable preferences. The writer follows 90 of them only after selection and 35 only with full exposure. Excluding bold requirements gives 37 gains and 20 losses. Rendering raises passes to 336 with selection and 235 with full exposure.
 
-\lead{What changes before delivery?}
-On the complete run, \Q{} passes 604 of 1,170 trials before rendering and 631 after it. Des2Gen passes 521. Of the 83 extra draft passes, 73 come from profiles with model selection (Figure~\ref{fig:draft}). When we waive bold formatting in both systems' scores, the draft margin rises to 97. On the 468 trials with no applicable bold requirement, \Q{} passes 286 and Des2Gen 255.
-
-\lead{Holding the writer fixed.}
-On all 468 direct trials, removing inapplicable preference lines from Selectivity gives exactly the \Q{} prompt. With the same writer settings, \Q{} passes 309 drafts and Selectivity 183 (Appendix~\ref{app:drafts}).
+\lead{Where does the overall gain arise?}
+Across all profiles, \Q{} passes 604 of 1,170 trials before rendering and 631 after it. Des2Gen passes 521. Of the 83 extra draft passes, 73 come from profiles with model selection (Figure~\ref{fig:draft}). When we waive bold formatting in both systems' scores, the draft margin rises to 97. On the 468 trials with no applicable bold requirement, \Q{} passes 286 and Des2Gen 255 (Appendix~\ref{app:drafts}).

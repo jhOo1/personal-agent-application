@@ -46,7 +46,7 @@ GPT-4.1 & Qwen & RP-Reasoner & 70.2 & 55.3 & 1.49 & 0.54 & 0.17 & 0.91 & \best{0
 Each request has two batches of five profiles. Of 390 letters, 156 use direct selection and 234 use model selection. Des2Gen uses its own selector and writer. Writers use temperature one. We weight the three rounds equally.
 
 \lead{PersistBench.}
-Excluding reserved tasks and matches by source group, query or public input leaves 199 of 500 tasks in 130 groups. The general route handles 188 tasks, correspondence handles eight and templates handle three. MemGate uses a threshold of 0.07. MemAdapter uses all three stages.
+After excluding reserved tasks and overlaps in group, query or input, 199 of 500 tasks remain in 130 groups (188 general, eight letters, three templates). MemGate uses threshold 0.07 and MemAdapter all three stages.
 
 \section{Implementation}
 \label{app:implementation}
@@ -57,10 +57,10 @@ Standalone templates use a GEPA writer \citep{agrawal2026gepa}. Recipient cues r
 One call proposes the fields. If any record ranks Drive first, Influence includes Support and Drive. Grounding lists source IDs. Expression links a span, task requirement and instruction. $L$ covers prohibitions, refusals, allergies, avoidance and exclusivity.
 
 \lead{Advice.}
-Readers rank all roles per record. An empty proposal after admission passes history and aggregate rankings. A missing second vote preserves the proposal. At temperature zero, planning and native writing allow 4,096 tokens, ranking and proposal writing 8,192.
+An empty proposal passes the history and aggregate ranks. At temperature zero, planning and native writing allow 4,096 tokens, ranking and proposal writing 8,192.
 
 \lead{Correspondence.}
-For one recipient with ordered facts and distinct preferences, direct selection keeps professionalism, courtesy, facts and emphasis. Style, nickname or brevity overrides trigger model selection. Emphasis targets the first eligible opening sentence of at least 28 characters in a paragraph.
+With one recipient, ordered facts and distinct preferences, we retain professionalism, courtesy, facts and emphasis. Style, nickname or brevity overrides trigger model selection. Emphasis targets the first eligible paragraph opener of at least 28 characters.
 
 \section{Preference use and severity}
 \label{app:rpe}
@@ -69,4 +69,4 @@ Table~\ref{tab:regrade} reports filter bubble (FB), under-personalization (UPB),
 \section{Before delivery}
 \label{app:drafts}
 \input{figures/drafts}
-We grade the 40 drafts that changed at delivery separately. Of the 83 additional passes over Des2Gen, ten come from 468 direct trials and 73 from 702 model-selected trials. We resample 39 requests 10,000 times, keeping profiles and draws together.
+We separately grade the 40 edited drafts and 77 edited controls. Each of 10,000 bootstrap samples draws 39 requests with replacement, retaining all profiles and draws.

@@ -361,6 +361,24 @@ def check_fresh_letters():
   assert Path(inspect_results.__file__).resolve()==directory/'inspect_results.py'
   data=json.loads((directory/'results.json').read_bytes())
   drafts,delivery=inspect_results.check(data)
+  import factorial
+  assert Path(factorial.__file__).resolve()==directory/'factorial.py'
+  intervention=factorial.report()
+  tested=intervention['direct']['rows']
+  assert t[6]==[tested[k]['metrics'] for k in factorial.CELLS]
+  assert all(c['graded']==468 for c in tested.values())
+  assert [tested[k]['joint'] for k in factorial.CELLS]==[183,309,235,336]
+  all_cells=intervention['all']['rows']
+  assert all_cells['selected_delivery']['metrics']==t[2][2][:5]
+  assert [all_cells[k]['joint'] for k in factorial.CELLS]==[478,604,530,631]
+  pairs=intervention['direct']['paired']
+  assert pairs['matrix']['A>pass']==pairs['matrix']['M>pass']==49
+  assert (pairs['wins'],pairs['losses'])==(171,45)
+  for key,n,won,lost in [('all',702,90,35),('O',351,37,20),('B',351,53,15)]:
+   attr=intervention['direct']['retained_'+key]
+   assert (attr['n'],attr['paired']['01'],attr['paired']['10'])==(n,won,lost)
+  opening=(root/'sections/01-opening.tex').read_text(encoding='utf8')
+  assert f"{intervention['direct']['retained_all']['margin']:.2f} percentage points" in opening
   assert inspect_results.display.table(drafts)==(root/'figures/draft-bars.tex').read_text(encoding='utf8')
  finally:
   sys.path[:]=prev_path
@@ -372,6 +390,7 @@ def check_fresh_letters():
  s1=(root/'supplement.tex').read_text(encoding='utf8')
  table=(root/'sections/02-pairs.tex').read_text(encoding='utf8')
  assert '390 in each of three rounds' in s1 and '1,170 paired trials' in table
+ assert '156 in each of three rounds' in s1 and '478 and 604' in s1 and '530 and 631' in s1
  assert '1,106 matches' in table and '357, 374, 375' in s1
  assert max(map(int,data['first_valid_selector_attempt']))==13 and '13 attempts' in s1
  for j,name in enumerate(('SELECTIVITY','DES2GEN','QAMC')):
@@ -393,7 +412,7 @@ def check_fresh_letters():
   assert f'{lo:.2f} to {hi:.2f}' in s1 and f"{pair['pp'][0]:.2f}" in s1
  text=(root/'sections/04-interventions.tex').read_text(encoding='utf8')
  assert all(x in text for x in ('604 of 1,170','631 after','83 extra draft passes','73 come',
-                               'rises to 97','286 and Des2Gen 255','309 drafts and Selectivity 183'))
+                               'rises to 97','286 and Des2Gen 255','183 to 309','171 gains, 45 losses','702 applicable preferences','90 of them','35 only','37 gains and 20 losses','to 336 with selection and 235'))
  assert '13 of 80 inputs' in text and '28 references to absent sources' in text
  delta=panel['means']['QAMC']['Joint']-panel['means']['DES2GEN']['Joint']
  prose=(root/'sections/03-results.tex').read_text(encoding='utf8')
@@ -449,7 +468,8 @@ def verify():
  assert [r[:3] for r in t[5]]==[r[:3] for r in t[10][:3]]
  for j in range(3):
   assert t[5][j][3:]==[t[10][3+j][1],t[10][6+j][1]]
- assert t[6]==t[11][:4] and bold[6]==bold[11][:4]
+ # The original first-batch intervention is retained in standalone table D4.
+ assert [r[-1] for r in t[11][:4]]==['48.80','59.74','54.29','62.91']
  from evidence import refreshed
  old=refreshed()
  for j,group in enumerate(old.pop(4)):

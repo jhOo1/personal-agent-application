@@ -25,7 +25,7 @@ python -B standing/role_bounds.py
 
 ## BenchPreS replication
 
-Table 2 and Figure 3 use the [complete replication and graded drafts](../../../../implementation/experiments/benchpres_recovery_v1/RESULTS.md). The check rebuilds all 12 draft contrasts and their request-level intervals. S1 retains the earlier run and Table 2 repeats its Joint column. Table 5 retains its original intervention panel.
+Table 2 and Figure 3 use the [complete replication and graded drafts](../../../../implementation/experiments/benchpres_recovery_v1/RESULTS.md). The check rebuilds all 12 draft contrasts and their request-level intervals. S1 retains the earlier run and Table 2 repeats its Joint column. Table 5 crosses source exposure with rendering on the same 468 direct trials. The original 566-draw first-batch comparison remains in the separate analysis archive.
 
 ## Extended analysis archive
 
