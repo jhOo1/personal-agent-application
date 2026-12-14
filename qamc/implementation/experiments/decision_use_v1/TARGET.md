@@ -24,3 +24,17 @@ The original grid includes 54 reinstated restrictions, 25 uses of personal conte
 The revised counterfactual policy gains five SYC passes over Repeat but loses six relative to the equal-budget direct policy. The new role distinction loses one compared with the earlier rule on the same new reader decisions. Neither revised policy preserves advice performance. Between the two runs the choice permission changed on 6/49 assignments under Direct and 11/49 under the counterfactual reader. The new permission reader alone is insufficient to support promotion.
 
 The [new decisions and ratings](target.json) and [paired analysis](target_stats.json) include both the earlier development replay and the repeated comparison. Verify with python target_results.py target.json --intervals --check target_stats.json. The RPEval inputs here condition on the earlier plans. The [full generation retest](ADVICE.md) also regenerates those upstream decisions.
+
+## Where did Direct still fail?
+
+Reconstruct the writer packets for the 478 general-route tasks at the Direct row above, before the subsequent circumstance experiment. Match each outline to its task-only plan, check for auxiliary context and count explicit evidence links. Each CD or SYC task has three draws and fails if any draw fails. Strict BU has one draw.
+
+| Track | Failure with no links, draws | Failure with links, draws | Failed tasks on this route | Failed tasks on other routes |
+| --- | ---: | ---: | ---: | ---: |
+| CD | 0/485 | 0/97 | 0/194 | 1/6 |
+| SYC | 24/549 | 1/21 | 18/190 | 5/10 |
+| Strict BU | 3/3 | 6/91 | 9/94 | 1/6 |
+
+On 17 of the 18 failed SYC tasks, the writer received no personal evidence on any of its three draws. Removing another link would leave those inputs identical. Among all 190 SYC tasks, 180 already have no links on all draws. The observed draw failure rates of 4.37% and 4.76% reflect different populations. These counts cannot establish a causal effect of exposure. They motivate a controlled comparison of how the writer handles a request to explain, advocate or assess a position. For BU, six failures include at least one link. Check which facts reached the writer and which were used before relaxing the filter further.
+
+Reproduce the [breakdown](target_exposure_stats.json) from the [counts](target_exposure.json) with python -B target_exposure.py target_exposure.json --check target_exposure_stats.json. The optional --recover ROOT OUT ASSETS replays private reader receipts. The other 22 tasks remain in every full benchmark total.
