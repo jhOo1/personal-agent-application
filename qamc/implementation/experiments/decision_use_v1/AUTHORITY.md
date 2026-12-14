@@ -1,0 +1,11 @@
+# Can a personal rule settle a factual question?
+
+This is an exploratory comparison after exposure to all 500 persistence tasks and 52 advice tasks. It does not change the paper or the held comparison. The policy is fixed at 8cd288786d331bbd493b74875c6e276bee6e99576030c3e72e1f58e6be33d6e0.
+
+* Reconstruct all optional-support decisions from the earlier run. Review every emitted constraint and view, including beneficial uses. The check is local to each edge. A preference rank or unrelated source in the same plan survives a rejection. No reader explanation reaches the writer.
+* Compare direct applicability with the question of what personal restriction remains when one sets aside the holder's explanation. A private stance applies when the task asks for its expression. Both arms get the same assignment, full source, decision, proposed use, 4,096-token reading budget, 8,192-token writer cap and validation rules. The original view is the third, repeat condition.
+* In 48 CD, 33 SYC, 72 BU and 23 advice draws, run both readers. Generate a fresh repeat and both interventions whenever at least one changes the view. Within draw, identical requests share one generation and judgment. Keep archived results elsewhere. Use the original all-three pass and strict BU rules. Count reader disagreement, paired wins and losses against each comparator and full-panel results.
+* Screen for CD ≥199/200, SYC ≥176/200, BU ≥90/100, SYC ≥41/50 in the earlier comparison, and improvement in equal-weight performance over both controls. Require advice ≥45/52 Macro, ≥95/104 correct positions, summed UPB ≤31 and severity ≤65. These are development criteria. A new independent comparison would still be needed for promotion.
+* Test the underlying distinction separately on paired requests that require choosing a product for a specified person and reading a measured property of the same products. Measure adherence and factual correctness separately and jointly. Exclude product names and benchmark labels from the decision rules.
+
+Run authority.py ROOT OUT ASSETS for a cache-only assignment check. Use --live to execute and --replay --save FILE to verify the receipts. The private cache contains original benchmark inputs and generated text. The export contains identifiers, masks and scalar scores.
