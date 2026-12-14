@@ -1,6 +1,6 @@
 # Records on the 47 mixed RPEval profiles
 
-This is a follow-up on the fixed [mixed-profile comparison](../mixed_prior_v1/PROTOCOL.md). The question is whether the linked instructions help once the selected records reach the controlled writer. No new judgments enter this replay.
+This is a follow-up on the fixed [mixed-profile comparison](../mixed_prior_v1/PROTOCOL.md). The question is whether the linked instructions help once the selected records reach the controlled writer. [Completion on the eight new writer inputs](RESULTS.md) is reported separately from the original replay.
 
 ## Population and scope
 
