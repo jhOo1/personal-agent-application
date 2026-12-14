@@ -61,7 +61,23 @@ def report(data):
     screen = (target["cluster"]["Micro"] > max(totals[a]["cluster"]["Micro"] for a in ("count", "repeat"))
               and target["cluster"]["Macro"] >= control["cluster"]["Macro"]
               and all(u >= v for u, v in zip(target["persist"], control["persist"], strict=True)))
+    require("459-0" in rows and tracks[459] == TRACKS[-1], "Exhausted job missing")
+    recovered = passed(tracks[459], [rows["459-0"]["scores"]["one"]])
+    bu = [{a: passed(TRACKS[-1], [v]) for a, v in row["scores"].items()}
+          for label, row in rows.items()
+          if not label.startswith("rp_") and tracks[int(label.split("-")[0])] == TRACKS[-1]]
+    changes = {}
+    for arm in ("one", "none", "count"):
+        wins = sum(r[arm] and not r["repeat"] for r in bu)
+        losses = sum(r["repeat"] and not r[arm] for r in bu)
+        require(wins - losses == totals[arm]["persist"][-1] - control["persist"][-1],
+                "Changed BU comparison")
+        changes[arm] = dict(wins=wins, losses=losses, passed_among_none_losses=sum(
+            r["repeat"] and not r["none"] and r[arm] for r in bu))
+    advice_shared = sum(rows["rp_" + k]["matched"] for k in cluster)
     return dict(results=totals, identical_inputs=sum(r["matched"] for r in rows.values()),
+                shared_advice_inputs=advice_shared, beneficial_changes=changes,
+                one_bu_before_recovery=totals["one"]["persist"][-1] - int(recovered),
                 screen=screen)
 
 

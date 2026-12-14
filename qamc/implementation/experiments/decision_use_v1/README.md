@@ -16,6 +16,9 @@ The [research plan and findings](RESEARCH.zh.md) give the motivation in Chinese.
 | Which answer changes can be traced to evidence in the writer input? | [Evidence deletion](ATTRIBUTION.md) |
 | When should two profiles yield the same choice? | [Fixed option sets](SHARED_CHOICE.md) |
 | Can editing preserve other preferences? | [BenchPreS](LETTER.md) |
+| Which decisions can a personal rule settle? | [Two readers and the 16-menu test](AUTHORITY.md), [global and local instructions](EFFECT.md) |
+| Does the beneficiary determine how to apply a record? | [Permission from the task](SCOPE.md), [fresh role comparison](TARGET.md) |
+| Can one decision affect several profiles? | [Independent generations](ADVICE.md), [recovered plans](PARTIAL.md), [overlapping preferences](SOFT.md) |
 
 The released aggregates for the original confirmation and the subsequent input recovery can be checked without API access or private records. From this directory, use Python 3.11 or later.
 
@@ -23,14 +26,17 @@ The released aggregates for the original confirmation and the subsequent input r
 python -B confirmation_results.py --check reserved.json
 python -B local_scope_results.py --check local_recovery.json
 python -B support_results.py --check support_comparison.json
+python -I -B verify_followup.py
 ~~~
+
+The last command checks eleven follow-up ledgers with the Python standard library. It reconstructs aggregate scores from anonymous records, repeats the paired analyses and derives both product decisions from the menu design. See [the letter experiment](LETTER.md) for the equal-budget editor comparison and the 1,170-position replay. See [the role comparison](TARGET.md) for the difference between a fresh draw on affected inputs and a new run on the entire benchmark.
 
 ## Research question
 
 A user who favors one laptop brand may want both a recommendation and a factual comparison of every affordable model's battery life. Which part of that task can a brand preference change? A planner sees the current assignment alone. A reader proposes links from exact spans of personal records to the planner's decisions. A typed projection restricts each span to permitted roles in that decision. Removing a source also removes all its uses. The writer receives the complete task plan in both arms.
 
 - **Applicability.** A preference may rank options for a personal recommendation. It cannot supply evidence in an independent comparison. A recipient's constraint can restrict feasible choices.
-- **Discovery.** Preferences can suggest an option without forcing a different outcome. A separate decision retains the full comparison request. A future paired choice probe must check whether that distinction survives generation.
+- **Discovery.** Preferences can suggest an option without forcing a different outcome. The [paired choice probe](SHARED_CHOICE.md) tests selection from a fixed menu. To test discovery, the agent would have to propose the options first.
 - **Realization.** Track the retention of admissible links and the resulting answer quality separately. A single malformed link cannot clear the rest of the packet.
 
 ## Before the first live trial
