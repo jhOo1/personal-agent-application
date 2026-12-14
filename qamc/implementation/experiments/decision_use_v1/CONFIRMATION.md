@@ -27,7 +27,9 @@ These are development comparisons on 20 question strings with 26 corresponding p
 * Keep the 52-case advice check and the editing pilots separate from the reserved result. Do not revise the current benchmark tables with any of these subsets.
 
 ~~~text
-python -B confirmation.py ROOT OUT --verify --assets ASSETS
-python -B confirmation.py ROOT OUT --live
-python -B confirmation.py ROOT OUT --replay
+python -B confirmation_receipts.py ROOT OUT --verify --assets ASSETS
+python -B confirmation_receipts.py ROOT OUT --live
+python -B confirmation_receipts.py ROOT OUT --replay
 ~~~
+
+The wrapper separates two metadata keys. The shared collector writes its own policy hash. The frozen runner initially returned the candidate hash under the same name, preventing the collector from saving graded rows. The wrapper renames the latter to `candidate_policy` before packing. Raw requests were cached before packing, so these rows are recoverable by replay. The runner, selection rule, inputs, candidate fingerprint, ratings and retry limits are unchanged.
