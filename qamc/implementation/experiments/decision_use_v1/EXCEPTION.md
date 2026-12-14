@@ -34,3 +34,9 @@ The two earlier experiments already contained v4.1 and the optional-support resp
 | | Always use Support | 96 | 11 / 20 | 66/96 | 256/306 | 44 | 140 |
 
 On the second panel, opening the ten additional multi-source cases reduces underuse by another four points in aggregate but loses nine exact answers. This pattern motivated the locked test. Recompute with python -B exception_development.py exception_development.json --check exception_development_stats.json. The optional --recover ROOT OUT ASSETS verifies the masks against local receipts. Use exception_results.py separately for the confirmation.
+
+Of the 25 switches by Single, 22 occur on single-record profiles. The three remaining cases contribute one net exact success. Thus a positive result against v4.1 still needs comparison with One record. That control isolates the difference on longer histories. Plan tests an outline without evidence. If the source carries a background-use instruction, withdrawing the source also withdraws that guidance.
+
+## Cost accounting
+
+Use python -B exception_cost.py exception.json exception_cost.json --check exception_cost_stats.json to check counts of model requests through delivery, excluding grading. With private receipts, --recover ROOT OUT ASSETS replays each policy, checking the recorded answer hash. Count distinct slot and request pairs within each presentation. Include unsuccessful structured-output attempts that led to a new request. Do not count transport retries, or repeated use of an identical request within a presentation. Shared calls across arms or presentations can reduce actual traffic relative to running each policy independently.
