@@ -30,6 +30,10 @@ These are development comparisons on 20 question strings with 26 corresponding p
 python -B confirmation_receipts.py ROOT OUT --verify --assets ASSETS
 python -B confirmation_receipts.py ROOT OUT --live
 python -B confirmation_receipts.py ROOT OUT --replay
+python -B confirmation_results.py --root ROOT --out OUT --save reserved.json
+python -B confirmation_results.py --check reserved.json
 ~~~
+
+The readout verifies all 504 receipts and joins them to the three matched controls by task index. For each paired difference, draw 10,000 bootstrap samples of whole memory groups within track, retaining all tasks in each sampled group. The reserve has 77, 84 and 10 distinct groups respectively, with no group spanning tracks. Recompute the three task-weighted rates and then their equal-weight mean on each replicate. The 2.5th and 97.5th percentiles describe sampling uncertainty under this grouping. Seed 20261215 is fixed. The public check reconstructs the readout using only Python, the released score rows and the previous extension ledger.
 
 The wrapper separates two metadata keys. The shared collector writes its own policy hash. The frozen runner initially returned the candidate hash under the same name, preventing the collector from saving graded rows. The wrapper renames the latter to `candidate_policy` before packing. Raw requests were cached before packing, so these rows are recoverable by replay. The runner, selection rule, inputs, candidate fingerprint, ratings and retry limits are unchanged.
