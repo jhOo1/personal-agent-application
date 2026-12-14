@@ -7,7 +7,7 @@ from unittest.mock import patch
 import json
 import threading
 
-from run import VERSION, POLICY, HERE, wire, b, policy as base
+from run import VERSION, POLICY, HERE, PLAN_ATTEMPTS, wire, b, policy as base
 from qamc import beneficiary_binding as binding
 
 BIND = "decision-binding-1"
@@ -21,13 +21,14 @@ def ask(client, key, stage, req):
 
 
 def validated(client, prefix, stage, req, parse):
-    for attempt in range(3):
+    limit = PLAN_ATTEMPTS if stage == "Plan" else 3
+    for attempt in range(limit):
         value = ask(client, f"{prefix}/{attempt}", stage, req)
         try:
             return parse(value)
         except (ValueError, KeyError, TypeError):
-            if attempt == 2:
-                raise ValueError(f"Invalid {stage} after three attempts") from None
+            if attempt + 1 == limit:
+                raise ValueError(f"Invalid {stage} after {limit} attempts") from None
 
 
 def encode(client, label, task, sources):

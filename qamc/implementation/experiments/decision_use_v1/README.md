@@ -33,3 +33,14 @@ python -B run.py ROOT OUT --replay
 ```
 
 Use `--panel development` with the same OUT to extend a qualifying pilot in place. No CLI path dispatches the reserved tasks.
+
+## Development follow-up
+
+The first pass allowed three attempts to obtain literal query anchors. Two draws exhausted that limit on case or punctuation mismatches. In a documented completion pass we allow up to six attempts for this stage, preserving every earlier valid result. The planner sees the same prompt and query at each attempt. Accept the first valid plan before reading history, writing or grading. Keep the initial completion rate separate.
+
+[Beneficiary binding](BINDING.md) tests a restriction on who may influence each decision. [Advice regression screen](ADVICE.md) defines the companion test using fresh advice generations. The following comparisons apply the original track rules to every complete task. The second command requires the completed binding run.
+
+~~~text
+python -B comparison.py ROOT OUT --save FIRST_JSON
+python -B comparison.py ROOT OUT --bound --save BOUND_JSON
+~~~

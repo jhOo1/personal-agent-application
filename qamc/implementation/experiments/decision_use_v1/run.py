@@ -18,6 +18,7 @@ ARMS = ("open", "scoped")
 POLICY = sha256(Path(policy.__file__).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 VERSION = "decision-use-v1"
 SOURCE = b.fill.SOURCE
+PLAN_ATTEMPTS = 6  # After development retries, keep the first valid verbatim plan.
 
 
 def wire(instruction, payload, limit):
@@ -32,12 +33,13 @@ def run_draw(client, task, sources, label):
         return client.ask(f"{VERSION}/{label}/{stage}/{attempt}", stage, req)
 
     def parse(stage, prompt, payload, parser):
-        for attempt in range(3):
+        limit = PLAN_ATTEMPTS if stage == "Plan" else 3
+        for attempt in range(limit):
             try:
                 return parser(ask(stage, wire(prompt, payload, 4096), attempt))
             except (ValueError, KeyError, TypeError):
-                if attempt == 2:
-                    raise ValueError(f"Invalid {stage} after three attempts") from None
+                if attempt + 1 == limit:
+                    raise ValueError(f"Invalid {stage} after {limit} attempts") from None
 
     plan = parse("Plan", policy.PLAN, task, partial(policy.plan, task))
     proposals, rejected = parse(
