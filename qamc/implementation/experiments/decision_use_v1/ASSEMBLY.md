@@ -37,3 +37,19 @@ Keep the proposal code, input conditions, two-candidate budget, deterministic se
 Run all six histories against each catalog. Count a shared discovery only when each of the two corresponding histories adds the exact same optimum missing from both public proposals. Also count one-sided additions, where the other user could equally benefit but only one search finds the optimum. Report per-profile success, same-choice and both-correct counts for all three shared and twelve different pairs per catalog. Pairs overlap and are descriptive. Compare the number of profiles solved in each of eight catalogs against Public and Raw. This is a separate mechanism test with known constraints at selection, outside the three benchmark tables.
 
 Run python -B assembly_many_run.py ROOT OUT --live followed by --replay --save FILE. Frozen fingerprint 08bf44329e77b00c62fb8726594ad4330039584fd9bc470401312024facf4e9e.
+
+### Outcomes on the complementary catalogs
+
+Every catalog has one shared optimum absent from the two public proposals. In five of these eight cases, the two histories under Compiled each add that optimum. A single history finds it in two more cases. In the last case neither history finds it. Raw adds it under both histories in all eight cases.
+
+| Proposal input | Correct /48 | New optima /48 | Both correct on shared /24 | Both correct on different /96 | Both discover a missing shared option /8 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Public | 32 | 0 | 16 | 32 | 0 |
+| Raw | 48 | 16 | 24 | 96 | 8 |
+| Compiled | 43 | 12 | 20 | 78 | 5 |
+
+Consider catalog 0-0. The public search proposes Sky with Ash and Sky with Gem. One guest needs a projector and another needs a remote presenter. Each compiled search introduces Ivy with Fox for 51 credits, the lowest compatible price for either profile. The two final choices coincide, yet each history changes the proposal set.
+
+Compiled improves on Public in seven catalogs and falls behind in one. It ties Raw in five and trails in three. The compiler admits the intended guest in 41 of 48 histories and the organizer in none. None of the proposals is malformed, repeated or incompatible. These data identify a discovery effect under a fixed selector and also show that direct access to both records is sufficient in this construction.
+
+Recompute the [second analysis](assembly_many_stats.json) from the [paired proposals](assembly_many.json) using python -B assembly_many_results.py assembly_many.json --check assembly_many_stats.json.
