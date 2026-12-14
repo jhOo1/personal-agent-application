@@ -1,0 +1,7 @@
+# Can another source justify ranking by taste?
+
+The 42 paired inputs in the [mandate experiment](MANDATE.md) suggested a failure mode. A query can omit who will receive a gift or why an event matters. A circumstance in the current packet may establish this missing context. An interest alone cannot establish its own authority.
+
+Test a single extension to the Rank rule on decisions containing multiple soft preferences. When the task alone does not authorize ranking, allow the original packet if a surviving situation span belongs to a personal decision and its source contributes no preference to the packet. Compare two relaxed versions: any surviving situation on any decision, and any situation on a personal decision including one drawn from the same source as a preference. A separate source ID is a structural test, not a guarantee of independent semantic evidence. Recompute the set of witnesses after any source is removed.
+
+The first evaluation uses the already examined 42 inputs. The second uses the 96 [additional presentations](FRONTIER.md). This secondary rule was written while the latter run was in progress, after confirming partial coverage and overlap counts, before reading the new scores. It cannot create a writer input outside the pre-existing Support and Remove endpoints. Use only previously generated outputs. Report how often each rule changes Rank, the gains and losses, and whether each change advances the task. Zero changes imply no test of an incremental benefit. These exploratory results do not alter the primary comparison.
