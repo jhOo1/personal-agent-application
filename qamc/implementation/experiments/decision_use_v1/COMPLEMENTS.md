@@ -12,3 +12,9 @@ Advance only if the revised system restores at least 21 of 22 beneficial-use pas
 python -B complements.py ROOT OUT ASSETS --live
 python -B complements.py ROOT OUT ASSETS --replay --save complements.json
 ~~~
+
+## Result and correction to the diagnosis
+
+[Four of the 28 inputs](complements.json) changed. There were no pass reversals in either direction. All three conditions had 128/129 CD, 129/150 SYC and 20/22 BU. The second reader did not advance.
+
+The reader returned both missing records for the checklist, yet only one survived. Replaying the initial read showed that it too had found both. Each was proposed as a preference for a feasibility decision. The projection allowed a requirement to restrict feasibility but discarded a preference entirely. No amount of rereading guarantees that a useful habit reaches the writer if the allowed operations do not include a way to suggest an optional detail.
