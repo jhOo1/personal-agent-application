@@ -2,6 +2,7 @@ import json
 import unittest
 
 from letter_extend_results import paired, report, LOCK
+from advice_retest_results import paired as repeat_pairs
 
 
 def make():
@@ -63,3 +64,27 @@ class Menu(unittest.TestCase):
         for x in ("null", "[]", "A", '{"order":"A","order":"A","leader":"A"}',
                   '{"order":"A","leader":"Z"}'):
             self.assertIsNone(parse(x, ["A"]))
+
+
+class Advice(unittest.TestCase):
+    def test_paired_units(self):
+        old = dict(Micro=1, Macro=0, Judge=3, UPB=2)
+        new = dict(Micro=2, Macro=1, Judge=1, UPB=0)
+        scores = dict(v41=old, support=new)
+        # One pair of profiles per question. Micro counts positions,
+        # while severity and underuse are mean differences on requests.
+        rows = [dict(question=q, positions=2, scores=scores) for q in (0, 0, 1, 1)]
+        result = repeat_pairs(rows, "v41")
+        self.assertEqual(result["Micro"]["ci"], [50, 50])
+        self.assertEqual(result["Macro"]["ci"], [100, 100])
+        self.assertEqual(result["Judge"]["ci"], [-2, -2])
+        self.assertEqual(result["UPB"]["better"], 4)
+
+    def test_preserve_cluster(self):
+        a = dict(Micro=1, Macro=0, Judge=3, UPB=2)
+        b = dict(Micro=2, Macro=1, Judge=1, UPB=0)
+        rows = [dict(question=0, positions=2, scores=dict(v41=u, support=v))
+                for u, v in ((a, b), (b, a))]
+        result = repeat_pairs(rows, "v41")
+        self.assertEqual(result["Micro"]["ci"], [0, 0])
+        self.assertEqual(result["UPB"]["ci"], [0, 0])

@@ -56,3 +56,18 @@ Use letter_extend.py on the other 31 assignments, two profiles per assignment, f
 Report Joint wins and losses, full completeness, brevity, emphasis and misuse for both profiles. Resample the 31 assignment pairs as intact clusters. Examine whether the Joint difference over Brief has a positive lower 95% bound, the total passes exceed both other controls, full completeness matches or exceeds the original count, and misuse does not increase. A pass would justify testing an integrated controller on all three rounds. These assignments were previously used for diagnosing the frozen baseline.
 
 Run letter_extend.py LETTER_ROOT OUT --live and then --replay --save FILE. The extension fingerprint is bcd79618cfb442ba35b689150d882bced032a7c2facf197bbfc1e622feb659be.
+
+## Results on the other 31 assignments
+
+Under Brief, the grader found 23 short or concise messages. Only three of those also met the request for emphasis. Together produced 19 short or concise messages and all 19 also met the emphasis requirement. Twelve met every criterion. Improving the number of successful individual edits and satisfying a set of user instructions can lead to different choices of editor.
+
+| First round, 62 deliveries | Joint | Complete | Brief | Emphasis | Applied /155 | Misused /155 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| v4.1 | 0 | 48 | 1 | 46 | 78 | 1 |
+| Edit | 0 | 51 | 1 | 39 | 71 | 0 |
+| Brief | 3 | 45 | 23 | 10 | 64 | 0 |
+| Together | 12 | 48 | 19 | 62 | 112 | 0 |
+
+Together gained nine Joint passes over Brief and lost none, a difference of 14.52 percentage points [6.45, 22.58]. The two-sided paired sign-flip p-value is 0.00391. The interval resamples whole assignments, including both profiles. Versus v4.1, five letters gained full completeness and five lost it. The total number with full content stayed at 48. All twelve Joint passes came from the profile requesting concise and courteous responses. The other profile had a median delivery length of 388 whitespace-separated units before editing and 109 with Together. None of those 31 edited messages met the short-and-simple preference.
+
+The comparison meets the extension criteria. [Per-delivery judgments](letter_extend.json) and [paired statistics](letter_extend_stats.json) can be checked with python letter_extend_results.py letter_extend.json --check letter_extend_stats.json. The 1,302 service calls covered 186 complete edits and 1,116 judgments. No reranking was used.
