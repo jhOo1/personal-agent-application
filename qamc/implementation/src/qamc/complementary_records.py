@@ -1,4 +1,6 @@
 """Recover omitted habits that change a concrete step in an already personal task."""
+import json
+
 from qamc import decision_use as base
 
 PROMPT = """The current plan already contains a binding personal constraint.
