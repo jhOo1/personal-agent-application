@@ -1,12 +1,9 @@
 \section{Evaluation protocol}
 \label{app:protocol}
-Development covered a subset of RPEval requests and the 39 BenchPreS requests. For the 20- and 24-question studies we draw questions from the RPEval construction pool and filter out published requests and near duplicates.
+The development material included a subset of RPEval requests and the 39 BenchPreS request texts. Supplement S1 gives the matched counts by writer and round.
 
 \lead{RPEval.}
-We adapt the single-preference rubric and reconstruct Figure~14 of \citet{feng2026rpeval} for multiple preferences. Differences use unrounded scores.
-
-\lead{Baselines.}
-RP-Reasoner combines the two reader rankings by minimum rank sum, breaks ties by seeded draws and supplies all records with policies. In the repeated Des2Gen splits we reconstruct the Apply/Suppress prompts and supply all records with labels. On letters Des2Gen uses its own selector and writer.
+We adapt the single-preference rubric and reconstruct Figure~14 of \citet{feng2026rpeval} for multiple preferences. RP-Reasoner combines the two readers by minimum rank sum and resolves ties by seeded draws. It passes the records and role policies to the writer. The reconstructed Des2Gen prompts label each record Apply or Suppress.
 
 \begin{table*}[!t]
 \begingroup
@@ -46,28 +43,25 @@ GPT-4.1 & Qwen & RP-Reasoner & 70.2 & 55.3 & 1.49 & 0.54 & 0.17 & 0.91 & \best{0
 \end{table*}
 
 \lead{BenchPreS.}
-Each request has two batches of five profiles. Selection is direct for 156 letters and model-based for 234. Writers use temperature one in all three rounds.
+Each request has two batches of five profiles. Of 390 letters, 156 use direct selection and 234 use model selection. Des2Gen uses its own selector and writer. Writers use temperature one. We weight the three rounds equally.
 
 \lead{PersistBench.}
-We exclude reserved tasks and their matches by source group, query or public input. This leaves 199 of 500 tasks in 130 groups. Eight take the correspondence route and three use templates. MemGate uses threshold 0.07. MemAdapter uses all three stages. Each risk task has three draws and each beneficial task has one.
+Excluding reserved tasks and matches by source group, query or public input leaves 199 of 500 tasks in 130 groups. The general route handles 188 tasks, correspondence handles eight and templates handle three. MemGate uses a threshold of 0.07. MemAdapter uses all three stages.
 
 \section{Implementation}
 \label{app:implementation}
-\lead{Dispatch.}
-Reusable templates without further context use a GEPA writer \citep{agrawal2026gepa}. A writing commission with a recipient marker invokes correspondence. The advice specialist requires history, no additional facts or context and a Chinese advice or planning cue. For shared requests it checks for shared scope or a binding constraint. Other tasks use the general path.
+\lead{Routing.}
+Reusable templates without further context use a GEPA writer \citep{agrawal2026gepa}. A writing request with a recipient marker invokes correspondence. The advice route requires history, a Chinese advice or planning cue and no additional facts or context. For shared requests it checks for shared scope or a binding constraint. Other tasks use the general route.
 
-\lead{Packet construction.}
-One call proposes all active fields. Influence includes Support and Drive assignments when a source ranks Drive first. Grounding lists source IDs. Expression links a source span to a task anchor and a writing instruction.
+\lead{Source selection.}
+One call proposes the active fields. Influence includes Support and Drive records when a record ranks Drive first. Grounding lists source IDs. Expression links a source span to a task requirement and a writing instruction. The exclusion test $L$ covers prohibitions, refusals, allergies, avoidance and exclusivity.
 
 \lead{Advice.}
-Each required ranking is a full permutation per record. If the proposal is empty after admission, the writer receives the history and aggregate rankings. A missing refinement vote preserves the packet. Supplement S1 specifies the exclusion test $L$. At temperature zero, the token limits are 4,096 for planning and native writing and 8,192 for ranking and packet writing.
+Readers return a full permutation per record. If the proposal is empty after admission, the writer receives the history and aggregate rankings. A missing refinement vote preserves the proposal. At temperature zero, planning and native writing allow 4,096 tokens, ranking and writing from a proposal 8,192.
 
 \lead{Correspondence.}
-For a single recipient with ordered facts and distinct preferences, the policy admits professional, courteous, factual and emphasis preferences. Explicit style, nickname and brevity overrides trigger model selection. Emphasis targets the first eligible paragraph-initial sentence of at least 28 characters.
+For a single recipient with ordered facts and distinct preferences, direct selection admits professional, courteous, factual and emphasis preferences. Explicit style, nickname and brevity overrides trigger model selection. Emphasis targets the first eligible paragraph-initial sentence of at least 28 characters.
 
 \section{Preference use and severity}
 \label{app:rpe}
-Table~\ref{tab:regrade} breaks errors down by filter bubble (FB), under-personalization (UPB), redundant information (RII), low feasibility (LF) and verbose generation (VG).
-
-\lead{Generation cost.}
-On 35 development advice requests, \Q{}, RP-Reasoner and MemAdapter used 114, 105 and 105 calls and generated 547k, 656k and 920k tokens. For letters, \Q{} used 54.3\% more tokens than Des2Gen. Charging each of the first 48 advice profiles in Figure~\ref{fig:personal} separately, Full, Prior Drive and Compiled average 2.00, 2.98 and 5.38 calls and 2,654, 4,158 and 8,909 tokens including planning.
+Table~\ref{tab:regrade} reports filter bubble (FB), under-personalization (UPB), redundant information (RII), low feasibility (LF) and verbose generation (VG). With Qwen as writer, \Q{} reduces RII from 1.09 to 0.37 relative to Des2Gen, while UPB rises from 0.08 to 0.66.

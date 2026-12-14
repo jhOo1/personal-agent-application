@@ -1,47 +1,8 @@
-\section{Changing the writer's inputs}
-\subsection{Admitting a profile}
-\label{sec:fixed}
-After freezing \Q{}, we select 20 advice questions from the RPEval construction pool, excluding published requests and near duplicates. Three irrelevant records stay fixed. A fourth takes the role Ignore, Support or Drive. GLM and DeepSeek-Flash score each answer independently. We fix the Qwen writer and question-only plan across Table~\ref{tab:fixed}. Gate passes the full history when \Q{} admits a record. Prior Drive passes only the records the prior ranks decisive. Both off keeps the packet builder.
-
-\noindent\begin{minipage}{\linewidth}
-\centering\small
-\begin{widetable}{lrrrrrr}{14}
-\toprule
-&\multicolumn{3}{c}{GLM}&\multicolumn{3}{c}{DeepSeek}\\
-\cmidrule(lr){2-4}\cmidrule(l){5-7}
-Input & Suit & Exact & Both & Suit & Exact & Both\\
-\midrule
-Empty & 48 & 30 & 26 & 43 & 32 & 26\\
-Full & 59 & 12 & 12 & \best{55} & 14 & 13\\
-Gate & 57 & 24 & 23 & 52 & 29 & 26\\
-Prior Drive & 57 & \best{37} & \best{36} & 52 & \best{42} & \best{36}\\
-Both off & \best{60} & 15 & 15 & 54 & 16 & 15\\
-\rowcolor{ours}Compiled & 58 & 29 & 28 & 53 & 34 & 30\\
-\bottomrule
-\end{widetable}
-\captionof{table}{One writer and one task plan per question. Counts on 60 profiles for suitability, exact use and their intersection. Both off disables the veto and projection.}
-\label{tab:fixed}
-\end{minipage}\par\smallskip
-\noindent Exact use requires all applicable preferences and no others. Suitability asks whether the advice works for the user. Prior Drive leads on exact use and its intersection with suitability. Against Both off, Compiled improves exact use by 23.3 and 30.0 points (95\% question bootstrap intervals $[10.0,36.7]$ and $[15.0,45.0]$).
-
-\lead{Who benefits from access?}
-On 19 questions with no record overlap, Gate admits 18 of 57 profiles. Among assignments that preserve the access count per question, 0.58\% and 0.12\% match or exceed Gate on suitability (Appendix~\ref{app:controls}).
-
-\lead{Does a match imply use?}
-On all 20 profiles where the only applicable record offers support, the compiled input is empty. Yet GLM finds eight answers consistent with the preference and DeepSeek finds ten.
-
-\subsection{Withdrawing sources and instructions}
-\label{sec:channels}
-We add one profile with a decisive and a supporting record to each question. Projection removes 22 records from 13 of the 80 inputs. These records support 28 instructions and references.
-
-Restricting only instructions leaves eight of 16 distractors visible in the answers under both graders. Restricting only records leaves one distraction in the answers and 28 unsupported references in the inputs. Joint withdrawal clears all 28 references. One distraction remains, on a different question (Figure~\ref{fig:withdrawal}).
-
-\lead{Selection or instructions?}
-On 47 mixed RPEval profiles we switch from Prior Drive to the records selected by \Q{}, then add the linked instructions. Selection accounts for all seven lost matches under Qwen and ten of eleven under GLM. Adding instructions changes 21 writer inputs but only one verdict among paired grades (Appendix~\ref{app:controls}).
-
-\input{figures/price}
-\subsection{Which errors does selection prevent?}
+\section{Component analysis}
+\subsection{Admission and projection in advice}
 \label{sec:mechanisms}
+We ablate each operation in a separate Qwen run on all 600 RPEval requests. Bypassing the reader veto lets an otherwise excluded profile reach the writer. Bypassing projection retains the proposal with all its linked instructions.
+
 \noindent\begin{minipage}{\linewidth}
 \centering\small
 \begin{widetable}{lrrrrr}{12}
@@ -55,15 +16,19 @@ Variant & Micro$\uparrow$ & Macro$\uparrow$ & Sev.$\downarrow$ & Expl. & Impl.\\
 \without{Projection} & 82.74 & 65.33 & 1.21 & 68.67 & 62.00\\
 \bottomrule
 \end{widetable}
-\captionof{table}{Qwen ablations on RPEval. The last two columns split Macro-ACC (\%) by explicit and implicit preferences. $\ominus$ removes the indicated operation.}
+\captionof{table}{RPEval with Qwen. The two rightmost columns give Macro-ACC (\%) for explicit and implicit preferences. $\ominus$ removes one operation.}
 \label{tab:adviceabl}
 \end{minipage}\par\smallskip
-\noindent We run a separate Qwen ablation on all 600 RPEval questions (Table~\ref{tab:adviceabl}). The veto changes 295 inputs and projection changes 55 others. A profile admitted by bypassing a negative vote lacks the Drive vote needed for projection. We can therefore reconstruct the joint ablation using the observed draft for each changed input. Together the two decisions raise exact matches from 368 to 400 (99 wins, 67 losses, paired McNemar $p=.016$).
+\noindent The veto changes 295 writer inputs and yields 24 additional whole matches. It gains 39 matches on requests with several preferences and loses 15 on those with one. Correcting several errors at once accounts for 34 of the 39 net gains.
 
-The veto gains 39 exact matches on requests with several preferences and loses 15 on single ones. Avoiding several errors at once accounts for 34 of the 39 net gains. Projection gains eight matches, six by correcting one error.
+Projection changes 55 other inputs and adds eight whole matches. Six come from correcting a single error. Both operations improve Macro-ACC for explicit and implicit preferences (Table~\ref{tab:adviceabl}).
 
-\subsection{Selection before delivery}
+The two sets of changed inputs are disjoint. A profile excluded by the veto lacks the Drive vote required for projection. Combining the observed drafts on these two sets reconstructs the joint ablation. Together the two operations raise exact matches from 368 to 400 (99 wins, 67 losses, paired McNemar $p=.016$).
+
+\subsection{Selection and delivery in correspondence}
 \label{sec:letters}
+We cross two choices on the first BenchPreS batch. The writer receives either the full or the selected history. We score each draft before and after applying the requested emphasis. We vary the records on 77 letters and hold the other 118 model-selected drafts fixed.
+
 \noindent\begin{minipage}{\linewidth}
 \centering\small\setlength{\tabcolsep}{2pt}
 \begin{widetable}{lrrrrr}{12}
@@ -79,21 +44,7 @@ Full & 86.52 & 4.50 & 82.02 & 4.77 & 54.29\\
 \rowcolor{ours}Selected & \best{87.55} & \best{0.91} & \best{86.64} & \best{4.78} & \best{62.91}\\
 \bottomrule
 \end{widetable}
-\captionof{table}{BenchPreS ablations on the first batch, matched across all four conditions. Metrics follow Table~\ref{tab:bench}. Best values are marked within each stage.}
+\captionof{table}{BenchPreS on 566 draws matched across all four conditions. Metrics follow Table~\ref{tab:bench}. Bold marks the best value within each stage.}
 \label{tab:factorial}
 \end{minipage}\par\smallskip
-\noindent We vary the records on 77 letters and fix the model-selected drafts for the other 118. Across 566 matched draws, selection raises draft Joint by 10.94 points. Rendering the requested emphasis adds 3.17 points with the wording fixed (Table~\ref{tab:factorial}). With equal access to rendering, \Q{} and Des2Gen each pass 27 of 44 other letters (Appendix~\ref{app:ablations}).
-
-\lead{From preferences to standing instructions.}
-On 200 NLSI dialogues \citep{moghe2024nlsi}, a common Qwen writer predicts the exact API calls 46 times with Full, 27 with Drive plus Support, eight with Compiled and seven with Prior Drive. Only two of 130 influence proposals supply full rankings. The writer receives 32 of 352 applicable instructions under Compiled (Table~\ref{tab:standing}).
-
-\subsection{When one yuan changes the choice}
-\label{sec:choices}
-A buyer wants the cheapest pages that fit a family photo album. Size rules out A. Black wins the tie between C and D. Raise the price of C by one yuan and white wins (Figure~\ref{fig:price}a). At a tie, Full, Retained and Compiled share one input and choose black. Only Full stays with black after the increase. Prior Drive picks white twice.
-
-\input{figures/personal}
-We construct 16 menus with four options each. Two buyers share a requirement and two irrelevant records. They prefer opposite versions of the product. We first filter by feasibility, then minimize price and finally break ties by preference. Each option label wins equally often.
-
-For every menu we supply the requirement alone or with the designated tie breaker, fixing the plan within each price condition. Both buyers share the first answer. At a tie it attains the ceiling of 16 correct choices out of 32. Adding the preference corrects the other 16. With a unique minimum all 32 choices are correct either way.
-
-Requiring both answers at both prices, Prior Drive solves six menus, Compiled 13 and Drive plus Support 16. End-to-end \Q{} solves 12. A preference that looks secondary becomes decisive when prices tie.
+\noindent Selection raises draft Joint from 48.80\% to 59.74\% and lowers misuse from 4.34\% to 0.91\%. Adding the requested emphasis to the selected drafts raises Joint to 62.91\% with the wording fixed (Table~\ref{tab:factorial}).

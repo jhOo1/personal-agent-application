@@ -1,12 +1,19 @@
 # QAMC v4.1
 
-Build the two documents from this directory with Tectonic. The anonymous manuscript uses the ACL review style with line numbers, both original v4.1 figures and a controlled price comparison, paired advice and crossed input interventions.
+Build the two anonymous documents with Tectonic. The editable archive includes only the inputs for these two builds. The repository also contains the original offline checks, the data and the [authors' comparison notes](../QAMC_Additional_Analyses.md).
+
+~~~sh
+tectonic main.tex
+tectonic supplement.tex
+~~~
+
+## Verification in the repository
+
+Run the following from this directory. The checks use Python 3.11 or newer and the standard library. Panel IDs 1, 2, 3, 5, 6 and 9 in table_values.csv correspond to Tables 1–6. The first three are the benchmark comparisons, the next two are ablations and the last one is the grading breakdown. Panel 4 is the separate role control in derived/role_control.tex. IDs 7, 8, 10, 11 and 12 give Tables D1–D5 in tabulations.tex.
 
 ~~~sh
 python -B check_tables.py
 python -B mechanism_evidence.py
-tectonic main.tex
-tectonic supplement.tex
 tectonic tabulations.tex
 python -B paired_panel.py
 python -B two_people.py
@@ -16,11 +23,15 @@ python -B uses47.py
 python -B standing/role_bounds.py
 ~~~
 
+## Extended analysis archive
+
+The notes below use the table, figure and appendix numbering of the earlier expanded layout. The archived text in sections/04-choice.tex, sections/08-components.tex, sections/09-standing.tex and sections/procedure.tex is outside both current PDFs. The checks retain all 658 original entries, including the standalone panels.
+
 The first-choice sensitivity calculation in Appendix G uses only the four anonymous ledgers under standing/. It replays the two possible admission decisions where a second reader would have been required. The reported upper bound counts instructions reaching the writer. Table 10 reports the original measured actions.
 
 The matched source comparison in Appendix D uses uses47.json. The 47 explicit multi-preference profiles contain both relevant and irrelevant records. We take one profile per eligible question, in the order of the SHA-256 digest of the compact JSON array ["link-v1",i] for zero-based row i. The three writer calls share one task plan per question (one null plan). Identical requests reuse an answer. Qwen supplies 47 valid triples. One GLM grade gives fractional slot credit so GLM supplies 46. The input-change groups are descriptive.
 
-The checker uses only the Python standard library (3.11 or newer). It verifies 658 entries across seven manuscript tables and five extra analytical tables D1 to D5 against table_values.csv and checks column winners, ties, changes and repeated rows. The evidence module reconstructs the Qwen split totals, GPT-4.1 matched panels, PersistBench outcomes, paired ablation and two-history analysis. Table 7 retains summary statistics for the GLM panels. The files protocol.md and consistency_zh.md document comparisons and author checks.
+The checker verifies column winners, ties, changes and repeated rows against table_values.csv. The evidence module reconstructs the Qwen split totals, GPT-4.1 matched panels, PersistBench outcomes, paired ablation and two-history analysis. Table 7 retains summary statistics for the GLM panels. The files protocol.md and consistency_zh.md document comparisons and author checks.
 
 The matched.py and coverage_bounds.py scripts reconstruct the route-specific letter comparisons using anonymized draw outcomes in matched.json. The first script matches letters by round and the second bounds all unobserved outcomes on each route. The panels.py script checks Table D5 from panels.json, including its 57-profile comparison. The paired.py script reconstructs the controlled change in the selector from results.json. The separate QAMC_Policy.zip archive contains the executable policy and its prompts.
 
@@ -42,11 +53,7 @@ For Figure 5 run python -B joint_choice.py and python -B disagreement.py. Each o
 
 For Figure 4 run `python -B two_people.py` in this folder. The optional `--write` flag regenerates the figure from anonymous grades. The two examples use questions 12 and 14 in zero-based order from the first block. The plotted counts require the two graders to agree within a question on the same draft and beneficiary for sharing or the same fixed assignment for separate advice. `benefit.py` counts each question once. `paired_confirm/DESIGN.md` details the replication and `paired_confirm/results.json` records the paired test, coverage and generation costs by policy.
 
-For the earlier total-score comparison in `figures/paired.tex` run `python -B paired_panel.py`. This standalone figure is outside the main PDF. The script reads anonymous matrices and uses fixed question-level resamples. The file paired_advice/RESULTS.md reports the prespecified single-digit parser. For all policies under both parsers, including the first-line scores reported in the paper, run python -B paired_advice/pools.py. The file first_lines.json encodes the question, text, grader, profile and integer on the first line of each of the 34 multi-line responses. All indices are zero based. Run paired_advice/certificate.py and paired_advice/cross_eval.py for bounds and cross-grader selection. The input labels 0, 1 and 2 encode utilities 0, 0.5 and 1. The release includes the frozen question and profile manifest and roster builder, with no private request text or service receipts. For the earlier 12-menu matched-price check run `python -B exposure.py`. The 16-menu comparison in the paper is checked with `python -B contrast.py price_extra.json` against the four additional request hashes in `price_inputs.json` and both complete original policy tables.
-
-## Table mapping
-
-The CSV preserves its original panel IDs. IDs 1 to 6 and 9 are Tables 1 to 7 of the paper. IDs 7, 8, 10, 11 and 12 correspond to Tables D1 to D5 of tabulations.tex. Those panels report severity, the explicit and implicit split, advice ablations, letter ablations and writer-plan controls respectively.
+For the earlier total-score comparison in `figures/paired.tex` run `python -B paired_panel.py`. This standalone figure is outside the main PDF. The script reads anonymous matrices and uses fixed question-level resamples. The file paired_advice/RESULTS.md reports the prespecified single-digit parser. For all policies under both parsers, including the first-line scores in the expanded analyses, run python -B paired_advice/pools.py. The file first_lines.json encodes the question, text, grader, profile and integer on the first line of each of the 34 multi-line responses. All indices are zero based. Run paired_advice/certificate.py and paired_advice/cross_eval.py for bounds and cross-grader selection. The input labels 0, 1 and 2 encode utilities 0, 0.5 and 1. The release includes the frozen question and profile manifest and roster builder, with no private request text or service receipts. For the earlier 12-menu matched-price check run `python -B exposure.py`. The 16-menu comparison is checked with `python -B contrast.py price_extra.json` against the four additional request hashes in `price_inputs.json` and both complete original policy tables.
 
 ## Equal-budget expansion
 
@@ -68,4 +75,4 @@ Run `python -B paired_advice/cost_replay.py` to audit the generation ledger for 
 
 For the follow-up on three drafts run `python -B third.py`. This uses the original direct votes, the earlier ratings and the 192 new judgments against Empty. The output includes all 48 questions, the favorable completion of missing votes and the overlap with the score-sum rule. See [the comparison design](THIRD.md). The two ledgers identify display positions differently. In duels.json order zero shows person zero's draft first. In third.json it shows the current recipient's own draft first.
 
-For Table 10 run `python -B standing/action_table.py` to regenerate its LaTeX and `python -B standing/diagnose.py` to reconstruct the source counts. [The frozen design](standing/DESIGN.md) gives the NLSI task and writer controls. The checker recomputes all 200 paired outcomes for each of six conditions from their anonymized action flags. The scoring protocol, reference parser checks, field traces, costs and sample identifiers are included. The original messages, private receipts and service settings stay outside the editable archive.
+For Table 10 run `python -B standing/action_table.py` to regenerate its LaTeX and `python -B standing/diagnose.py` to reconstruct the source counts. [The frozen design](standing/DESIGN.md) gives the NLSI task and writer controls. The checker recomputes all 200 paired outcomes for each of six conditions from their anonymized action flags. The scoring protocol, reference parser checks, field traces, costs and sample identifiers are included. The anonymized analysis files omit private messages, receipts and service settings.

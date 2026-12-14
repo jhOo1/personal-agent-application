@@ -5,8 +5,9 @@ from decimal import Decimal as D
 root=Path(__file__).resolve().parent
 def read_tables(directory):
  # Keep the original panel IDs stable in the CSV across changes of layout.
- # Panels 7,8,10,11,12 are analytical tables in tabulations.tex. Panel 9 is Table 7.
- files=['sections/02-pairs.tex','sections/04-interventions.tex','derived/severity.tex',
+ # Panels 1,2,3,5,6,9 are Tables 1-6. Panel 4 is the standalone role control.
+ # Panels 7,8,10,11,12 are the five extra panels in tabulations.tex.
+ files=['sections/02-pairs.tex','derived/role_control.tex','sections/04-interventions.tex','derived/severity.tex',
         'sections/07-appendices.tex','derived/components.tex']
  text='\n'.join((directory/x).read_text(encoding='utf8') for x in files)
  ts=re.findall(r'\\begin\{(?:widetable|tabularx)\}(.*?)\\end\{(?:widetable|tabularx)\}',text,flags=re.S)
@@ -270,13 +271,10 @@ def check_delivery():
       other[mapped]+=1
  assert other==Counter(own=47,order=2,unknown=1)
  assert len(votes)==360 and votes.count(None)==9 and votes.count('A')==193 and votes.count('B')==158
- opening=(root/'sections/01-opening.tex').read_text(encoding='utf8').split(r'\end{abstract}')[0]
  for block,swap,share in zip(studies,(16,14),(5,3),strict=True):
   n=Counter(block['compiled'])
   assert sum(n.values())==24
   assert n['beats_shared']==share and 24-n['missing_pair']-n['no_swap_win']==swap
- assert 'from 16 to 32 out of 32' in opening and 'two studies of 24 questions' in opening
- assert '11 and eight questions' in opening and '16 and 14 questions' in opening
  assert 'from 16 to five and from 14 to three' in (root/'sections/04-choice.tex').read_text(encoding='utf8')
  replication = two_people.verify()
  claim=replication['primary']
@@ -354,6 +352,11 @@ def check_new_controls():
 
 
 def verify():
+ opening=(root/'sections/01-opening.tex').read_text(encoding='utf8').split(r'\end{abstract}')[0]
+ assert [round(D(t[1][i][7])*6) for i in (4,1)]==[403,354]
+ assert '403 of 600 requests, compared with 354 for Des2Gen' in opening
+ assert (t[2][2][4]+r'\% versus '+t[2][1][4]+r'\% for Des2Gen') in opening
+ assert 'highest mean pass rate' in opening and D(t[3][2][-1])>max(D(r[-1]) for r in t[3][:2])
  check_delivery()
  verify_input_rules()
  import paired_panel
@@ -417,8 +420,10 @@ def verify():
   result=controls47[judge]
   published='$'+r'\to'.join(str(n) for n in result['whole_P_R_C'])+'$'
   assert published in report and f"{result['n']} profiles" in report
- assert 'changes 21 writer inputs' in report and 'only one verdict among paired grades' in report
- assert 'all seven lost matches under Qwen and ten of eleven under GLM' in report
+ import json
+ assert sum(not x[1] for x in json.loads((root/'uses47.json').read_bytes()))==21
+ assert controls47['Qwen']['step_wins_ties_losses']==[[0,40,7],[0,47,0]]
+ assert controls47['GLM']['step_wins_ties_losses']==[[0,36,10],[0,45,1]]
  assert sum(sum(s['step_wins_ties_losses'][1][::2]) for s in controls47.values())==1
  assert '46 profiles, one invalid grade' in report
  assert '99 wins, 67 losses' in report and '14 improvements' in report and 'Ten drafts also serve' in report
@@ -458,5 +463,5 @@ def verify():
    _,name,*fields=[x.strip() for x in line.strip('|').split('|')]
    glms[name]=[str(D(v).quantize(D('0.1'),rounding=ROUND_HALF_UP)) for v in fields[:2]]+fields[2:]
  assert [glms[n] for n in ('RP-Reasoner','Des2Gen','MemAdapter','MemGate','QAMC')]==t[9][-5:]
- print(f'{len(data)} entries plus 30 expansion entries and six matched contrasts in 9 paper tables and 5 separate tabulations, Table 10 rebuilt from 200 dialogues, plus 48 paired, price and benefit values, 35 example scores and margins, and 48 rule comparisons verified. Both 24-question blocks, 360 original and 192 additional ordered judgments, recipient comparisons, repeated entries, leaders, coverage, withdrawal, fixed pairs, input identities, disagreement, price and access checks passed.')
+ print(f'{len(data)} entries plus 30 expansion entries and six matched contrasts across 6 paper tables and archived analyses, standing instructions rebuilt from 200 dialogues, plus 48 paired, price and benefit values, 35 example scores and margins, and 48 rule comparisons verified. Both 24-question blocks, 360 original and 192 additional ordered judgments, recipient comparisons, repeated entries, leaders, coverage, withdrawal, fixed pairs, input identities, disagreement, price and access checks passed.')
 if __name__=='__main__':verify()

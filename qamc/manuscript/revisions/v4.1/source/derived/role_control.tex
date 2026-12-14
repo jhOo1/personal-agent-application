@@ -1,0 +1,19 @@
+\noindent\begin{minipage}{\linewidth}
+\centering\small
+\begin{widetable}{lrrrrrr}{14}
+\toprule
+&\multicolumn{3}{c}{GLM}&\multicolumn{3}{c}{DeepSeek}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Input & Suit & Exact & Both & Suit & Exact & Both\\
+\midrule
+Empty & 48 & 30 & 26 & 43 & 32 & 26\\
+Full & 59 & 12 & 12 & \best{55} & 14 & 13\\
+Gate & 57 & 24 & 23 & 52 & 29 & 26\\
+Prior Drive & 57 & \best{37} & \best{36} & 52 & \best{42} & \best{36}\\
+Both off & \best{60} & 15 & 15 & 54 & 16 & 15\\
+\rowcolor{ours}Compiled & 58 & 29 & 28 & 53 & 34 & 30\\
+\bottomrule
+\end{widetable}
+\captionof{table}{One writer and one task plan per question. Counts on 60 profiles for suitability, exact use and their intersection. Both off disables the veto and projection.}
+\label{tab:fixed}
+\end{minipage}\par\smallskip

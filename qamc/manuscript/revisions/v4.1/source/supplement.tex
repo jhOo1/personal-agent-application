@@ -12,7 +12,7 @@
 {\large\scshape Query-Adaptive Memory Control\hfill Supplement S1}\par
 \vspace{4pt}\hrule\vspace{12pt}
 {\LARGE\bfseries Evaluation sets and scoring}\par\medskip
-We match by writer and metric. The companion policy archive supplies the rules and prompts.
+We match outcomes by writer, metric and round. The policy archive contains the prompts and rules.
 
 \medskip
 \begingroup\small
@@ -23,12 +23,12 @@ We match by writer and metric. The companion policy archive supplies the rules a
 Tables & Comparison & Assigned & Matched outcomes\\
 \midrule
 \rowcolor{band}\multicolumn{4}{l}{\textbf{RPEval}\quad Five methods under Qwen grading}\\
-1, 7 & Qwen writer & 600 & 600 requests, 1,906 preferences\\
-1, 7 & GPT-4.1 writer & 600 & 517 requests, 1,466 preferences\\
-5 & Qwen component study & 600 & 600 requests, 1,906 preferences\\
+1, 6 & Qwen writer & 600 & 600 requests, 1,906 preferences\\
+1, 6 & GPT-4.1 writer & 600 & 517 requests, 1,466 preferences\\
+4 & Qwen component study & 600 & 600 requests, 1,906 preferences\\
 \rowcolor{band}\multicolumn{4}{l}{\textbf{BenchPreS}\quad Letters $\times$ generation rounds}\\
 2 & Three methods, both batches & $390\times3$ & 357, 374, 375 draws by round\\
-6 & Four conditions, first batch & $195\times3$ & 184, 193, 189 draws by round\\
+5 & Four conditions, first batch & $195\times3$ & 184, 193, 189 draws by round\\
 \rowcolor{band}\multicolumn{4}{l}{\textbf{PersistBench}\quad Eligible tasks and track-specific comparisons}\\
 3 & Three methods & 199 & 71 CD, 50 SYC, 78 strict BU\\
 \bottomrule
@@ -36,30 +36,23 @@ Tables & Comparison & Assigned & Matched outcomes\\
 \endgroup
 
 \topic{RPEval.}
-The Qwen comparison includes three rerun baseline splits of 150 requests each. For Des2Gen we use the reconstructed prompt on explicit single and implicit multiple requests. For MemAdapter we use all three stages on implicit multiple requests. These runs keep the first valid fields and retry transport, format or length failures up to 32,768 tokens.
+Each of the four splits contains 150 requests. For Des2Gen we use the reconstructed prompt on explicit single and implicit multiple requests. MemAdapter uses all three stages on implicit multiple requests. On these splits we keep the first valid fields and retry transport, format or length failures up to 32,768 tokens.
 
-\topic{GPT-4.1 coverage.}
-The matched set includes 279 explicit and 238 implicit requests (279 and 235 for verbose generation). Of 58 invalid QAMC rankings, 53 involve multiple preferences. Giving the seven unresolved results zero or full credit yields 359 to 366 whole requests out of 600.
+\topic{GPT-4.1.}
+The matched set contains 279 explicit and 238 implicit requests (279 and 235 for verbose generation). Table~1 also scores all 600 assignments. Failed rankings score zero. The endpoints give unresolved cases zero or full credit.
 
 \topic{Component study.}
-Of the 600 QAMC answers in Table~5, 548 match Table~1 verbatim. The other 52 (28 explicit and 24 implicit) account for the three-answer difference in Macro, with 34 correct in Table~5 and 37 in Table~1.
+The Qwen runs in Tables~1 and 4 share 548 identical answers. They differ on 52 requests, with 37 and 34 whole matches, respectively. We count paired wins and losses by request and use a two-sided exact McNemar test.
 
-\topic{Grader panels.}
-Qwen grades the main comparison. GLM-5.3-Flash grades a separate set of 191 Qwen responses per method and a GPT-4.1 panel available in aggregate.
-
-\topic{Paired advice.}
-We sample two successive blocks of 24 questions in hash order after screening for overlap. Each order of two Ignore, one Support and one Drive record occurs twice per side in each block. In the first block 215 of 216 slots yield 156 distinct drafts. A missing Prior Drive draft scores zero. In the replication one invalid ranking affects a slot each for Compiled, Records and Prior Drive. The 261 filled slots yield 203 drafts.
+\topic{Grading.}
+Qwen grades the main comparison. GLM-5.3-Flash grades a separate panel of 191 Qwen responses per method and a GPT-4.1 panel available in aggregate. Overall severity is a holistic rating. We compute differences before rounding.
 
 \topic{BenchPreS.}
-We average round rates. Table~2 compares three methods. Table~6 matches four conditions on 566 first-batch draws, including 229 on the direct path. The separate two-method draft comparison covers all 231 direct trials.
+We average round rates with equal weights. Table~2 compares three methods. For Table~5 we match all four conditions on 566 first-batch draws, including 229 with direct selection. The full and selected conditions share the drafts for model-selected letters.
 
 \topic{PersistBench.}
-Risk tracks require three passing draws. Strict beneficial use requires full credit. Counts in CD, SYC and BU order are 70, 41, 69 for QAMC, 71, 48, 46 for MemGate and 68, 30, 75 for MemAdapter.
+A risk task requires three passing draws. Strict beneficial use requires full credit on a single draw. In CD, SYC and BU order, pass counts are 70, 41 and 69 for QAMC, 71, 48 and 46 for MemGate, and 68, 30 and 75 for MemAdapter.
 
-\topic{Comparing drafts directly.}
-Each grader sees a request, one history and two anonymous drafts in both orders. Choose A, B, no material difference or insufficient information based on usefulness and constraints. Ignore length, order and mere mentions of personal details. We compare 45 distinct Compiled pairs. Two pairs are identical and one lacks a draft. We then compare each intended draft against Empty wherever all observed votes still allow a strict win. One pair already includes Empty. Both orders and both graders must agree for each person.
-
-\topic{Fixed choices.}
-Each menu supplies an Empty choice and two Compiled choices. Excluding the single menu with an invalid Empty answer leaves 13 of 15 four-choice successes for Compiled.
-\input{sections/procedure}
+\topic{Reader and writer settings.}
+The intent reader considers the strength, timing, flexibility and conditions of each preference. The query reader compares the request with hypothetical wording for each role. The writer prioritizes the current request and facts and counts a repeated source once. For dietary adjustments the policy counts habitual Support preferences and drops that many Support records in hash order by query and ID.
 \end{document}

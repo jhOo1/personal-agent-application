@@ -1,46 +1,43 @@
 \section{Query-Adaptive Memory Control}
 \label{sec:method}
 \input{figures/method}
-\subsection{What the writer sees}
-For advice, a planner reads the request $q$ and current facts $x$ without history. The plan $t$ lists requirements, open decisions and checks. For takeout, the dish must travel well. Which dish to order remains open.
+\Q{} represents a memory by its source and the use the task gives it. Advice calls for choices among alternatives. Correspondence calls for facts and wording appropriate to a recipient. Both begin with the current request (Figure~\ref{fig:method}).
 
-The compiler gives the writer $W$ an ordered list $M$ of records $(i,m_i)$ and a list $U$ of uses $(i,u)$. The index $i$ names the source. A use specifies how the source should influence a choice, ground a factual claim or shape a phrase.
+\subsection{Task-conditioned memory admission}
+\label{sec:tma}
+For advice, a planner reads the request $q$ and current facts $x$ without the user's history. The plan $t$ lists requirements, open decisions and checks. In the takeout example, the meal must travel well. The choice of dish remains open.
 
-One record can have several uses. The allergy rules out Elm and prompts a question about the sauce at Oak. Given a set $S$ of allowed sources, we keep their records and uses in order.
+We use RP-Reasoner's two readers \citep{feng2026rpeval}. Each ranks three roles per record. \emph{Ignore} leaves the answer unchanged. \emph{Support} helps carry out a choice. \emph{Drive} can determine the choice itself. The prior reader estimates intent. The query reader assesses how well each role explains the wording of $q$.
+
+\lead{Reader veto.}
+If the prior returns valid rankings and no record has Drive as its top role, the writer receives the plan and an empty history. Otherwise the compiler proposes records and their uses. The veto applies to the profile as a whole. The next step decides which records to retain within an admitted profile.
+
+\subsection{Source-linked memory compilation}
+\label{sec:smc}
+Let $M$ be the ordered list of proposed records $(i,m_i)$ and $U$ the list of instructions $(i,u)$ derived from them. The source ID $i$ links a record to all its uses. An instruction can guide a choice, ground a claim in a fact, or shape the wording of an answer.
+
+\lead{Joint projection.}
+Consider an instruction to favor a quiet venue. Deleting the preference for quiet from the history would still leave that instruction in the writer's input. For a set $S$ of admitted source IDs, we instead restrict both lists by the same key, preserving their order.
 \begin{align}
 \Pi_S(M,U)&=(\restrict{M}{S},\restrict{U}{S}), \label{eq:projection}\\
 y_S&=W(q,x,t,\Pi_S(M,U)). \label{eq:write}
 \end{align}
-Each restriction tests the source ID. Removing the quiet-caf\'e record $m_3$ also removes instruction $u_3$ to favor a quiet venue. The direction to check the sauce survives.
-
-\lead{What can we change independently?}
-We can withdraw a source from the records, the instructions or both while holding the plan and writer fixed (Section~\ref{sec:channels}). Joint withdrawal leaves each explicit instruction with a visible source.
-\[
- \operatorname{ids}(\restrict{U}{S})\subseteq\operatorname{ids}(\restrict{M}{S}),\quad
- \Pi_T\Pi_S=\Pi_{S\cap T}.
-\]
-The second identity follows because each entry must pass both tests. We can narrow a proposal repeatedly without regenerating its instructions.
-
-\subsection{How the policy chooses sources}
-\label{sec:tma}
-\lead{Admitting history.}
-The request determines which sources can influence a decision (Appendix~\ref{app:implementation}). RP-Reasoner's prior and query readers \citep{feng2026rpeval} rank \emph{Ignore}, \emph{Support} and \emph{Drive} per record. The prior predicts intent. The query reader asks how well each role explains the wording. For advice, a valid prior with no Drive-first record sends the plan with empty memory to the writer. Otherwise a proposal links records and uses.
+Here $W$ is the writer. Each retained instruction has a visible source. A second restriction to $T$ keeps exactly the entries whose IDs pass both tests, so $\Pi_T\Pi_S=\Pi_{S\cap T}$. The compiler can narrow the proposal without rewriting its instructions.
 
 \input{sections/02-pairs}
-\lead{Narrowing a proposal.}
-\label{sec:smc}
-With several records and a prior Drive vote, we consult the second reader. Let $D_I,D_M$ be the readers' Drive-first sets in the proposal. Let $L(i)$ detect explicit exclusions such as allergies.
+\lead{Choosing $S$.}
+For a proposal with several records and a prior Drive vote, we consult the query reader. Within the proposal, let $D_I$ and $D_M$ contain the records each reader ranks Drive first. The predicate $L(i)$ identifies explicit exclusions such as allergies.
 \begin{equation}
-J=D_I\cap D_M,\quad X=\{i\in D_I\triangle D_M:L(i)\}.
+J=D_I\cap D_M,\enspace X=\{i\in D_I\triangle D_M\!:\! L(i)\}.
 \label{eq:selection}
 \end{equation}
-With valid rankings and $0<|J|<|M|$, we set $S=J\cup X$. Otherwise the proposal stays intact. In Figure~\ref{fig:method}, agreement keeps the vegetarian preference and $L$ restores the allergy.
-
-With no agreement, the proposal retains supporting records. Appendix~\ref{app:controls} compares this rule with restriction by the prior alone.
+When both rankings are valid and $0<|J|<|M|$, we use $S=J\cup X$. Otherwise we keep the proposal. In Figure~\ref{fig:method}, agreement retains the vegetarian preference. The exclusion rule also retains the allergy. The preference for quiet and its instruction drop out together.
 
 \lead{General requests.}
-When habits can influence a choice, a proposal needs a driving item. We consult the prior and, after a negative vote, the query reader. Either can authorize retention. Grounding and expression can also call for a fact or wording choice. This route handles 188 of 199 PersistBench tasks.
+For a general task, a preference that shapes a choice requires a driving record. We consult the prior and, after a negative vote, the query reader. Either reader can authorize retention. A task can also call for a fact or a wording choice (Appendix~\ref{app:implementation}).
 
-\subsection{Writing for a recipient}
+\subsection{Delivery to a recipient}
 \label{sec:aer}
-For one recipient in a supported layout, \Q{} selects records by category. A model handles other layouts and style overrides. The writer combines these records with current facts. Where the format permits, the renderer adds requested bold emphasis to one eligible sentence without changing the wording.
+In correspondence, the recipient determines which preferences may shape the draft. For a single recipient in a supported layout, \Q{} selects records by category. A model handles other layouts and explicit style overrides. The writer combines the selected records with the current facts.
+
+When the user requests bold emphasis and the format permits it, the renderer can emphasize one eligible sentence while preserving the wording. This gives us two observable outputs, the writer's draft and the delivered message.
