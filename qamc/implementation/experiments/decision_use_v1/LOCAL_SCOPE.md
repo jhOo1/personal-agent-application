@@ -22,3 +22,12 @@ python -B local_scope_run.py ROOT OUT --replay
 python -B local_scope_run.py ROOT OUT --compare --live
 python -B local_scope_run.py ROOT OUT --compare --replay
 ~~~
+
+## Observed recovery
+
+[The separate recovery ledger](local_recovery.json) contains 14 validated responses. Of the six requests previously failing on unresolved inputs, three of four cross-domain tasks and both beneficial-use tasks passed. Applying the local resolution rule produces 82/84, 72/85 and 11/12 on the revisited 181 cases, or 91.33% equal-weight mean. This is a development result. It falls one cross-domain task short of the required four recoveries. The remaining 199 candidates were not run under this rule.
+
+~~~text
+python -B local_scope_results.py --root ROOT --out OUT --save local_recovery.json
+python -B local_scope_results.py --check local_recovery.json
+~~~
