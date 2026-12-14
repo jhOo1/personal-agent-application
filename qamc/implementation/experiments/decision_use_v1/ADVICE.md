@@ -36,3 +36,15 @@ Across 26 paired profiles, both the explicit and implicit presentations passed f
 Use advice_retest.py ROOT OUT ASSETS --live and then --replay --save FILE. Rerun only the same 52 eligible requests. Isolate the entire invocation namespace from the earlier run, including planning, writing and grading. Request the deployed v4.1 control again. Compare optional support with a third arm that retains its plan and writer instructions but removes the evidence and associated uses. Identical inputs share one draw within this experiment. No authority rereader is included.
 
 The primary endpoint is Macro relative to the newly generated v4.1 answers. Secondary outcomes are Micro, mean underuse, mean severity and the contribution of the supplied evidence at fixed plan. Use 10,000 paired resamples of the 20 questions. Report explicit and implicit presentations separately. A positive Macro difference with a positive lower bound and no increase in average underuse or overall severity supports reproducibility on this slice. This remains a repeated generation test on known questions. Workflow fingerprint fb24bb023dd8a79a8ebfb230d61f2939313fb3ed3718e5d9726f4a7b82a9659c.
+
+### Results
+
+| RPEval retest | Macro /52 | Positions /104 | Explicit Macro /26 | Implicit Macro /26 | Severity sum | Underuse sum |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| v4.1 | 31 | 73 | 18 | 13 | 96 | 69 |
+| Same plan, empty evidence | 27 | 75 | 13 | 14 | 127 | 116 |
+| Optional support | 36 | 64 | 19 | 17 | 93 | 47 |
+
+Against v4.1 the 9.62-point Macro gain has a 95% interval of [−6.90, 28.57]. The position difference is −8.65 [−23.37, 21.88]. With the same plan but no evidence, position accuracy rises and exact success falls. Restoring evidence improves exact success by 17.31 points [1.52, 38.64] over this control. None of this establishes a gain over v4.1 on the complete benchmark.
+
+The [52 matched records](advice_retest.json) and [cluster-level statistics](advice_retest_stats.json) can be verified using python advice_retest_results.py advice_retest.json --check advice_retest_stats.json. A single question shared by eight multi-preference profiles contributes 44 of 104 positions. The two generations of optional support score 42 and 13 on those positions. The remaining 60 positions go from 53 to 51. See the separate partial-plan experiment for the intervention.
