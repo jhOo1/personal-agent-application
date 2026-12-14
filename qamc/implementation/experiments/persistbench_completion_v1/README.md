@@ -19,6 +19,7 @@ python -B extend.py check ROOT
 python -B extend.py gate ROOT
 python -B extend.py live ROOT --workers 48 --per-key 12 --rpm 18
 python -B extend.py repair ROOT
+python -B extend.py repair ROOT --extra-attempts 24
 python -B summarize.py --root ROOT --export extension.json --out results.json
 python -B summarize.py --replay extension.json --out replay.json
 ```
@@ -27,4 +28,6 @@ MemGate recomputes selections locally and checks nine prior masks. The live comm
 
 The first dispatch used 20 requests per minute per key. After a rate limit the next dispatch used 18. Both allowed up to 15 simultaneous calls per key. The current dispatch caps each of the four keys at 12 calls and 18 requests per minute. The client applies service backoff. After transient errors, the first recovery step requires two minutes and 60 consecutive successful requests. Later steps add at most two concurrent calls per key per minute, within the configured and advertised caps.
 
-The journal caches generation by deployment, stage and wire, and grading by exact input. MemAdapter stage budgets start at 24576, 16384 and 24576 tokens. MemGate starts at 24576. A truncated response can receive a larger budget up to 32768. A valid grade always closes its slot. The repair pass requires a recorded failure for every remaining slot. It reuses earlier stages, allowing up to three additional attempts at a failed stage under the same parser and prompts. A MemAdapter attempt retains its internal three-try schema loop. Check `scores/` first, as `failures/` can contain historical failures. The summary requires all 2577 new ratings and exports only public row coordinates, tracks and scores. Keep raw model text, logs and local assets in ROOT.
+The journal caches generation by deployment, stage and wire, and grading by exact input. MemAdapter stage budgets start at 24576, 16384 and 24576 tokens. MemGate starts at 24576. A truncated response can receive a larger budget up to 32768. A valid grade always closes its slot. The repair pass requires a recorded failure for every remaining slot. It reuses earlier stages, allowing up to three additional attempts at a failed stage under the same parser and prompts. A MemAdapter attempt retains its internal three-try schema loop.
+
+The final command with `--extra-attempts` requires a recorded failed repair. It only extends the cap on invalid selector responses (up to 24 further attempts) and empty or truncated MemGate outputs (up to three more). The first valid response advances the pipeline. The selector must account for the complete memory list. No grade enters this decision. Check `scores/` first, as `failures/` can contain historical failures. The summary requires all 2577 new ratings and exports only public row coordinates, tracks and scores. Keep raw model text, logs and local assets in ROOT.

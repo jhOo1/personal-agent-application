@@ -158,7 +158,7 @@ class Draw:
                     raise
 
 
-def run(root, cards, new, workers, rpm, repair=False, per_key=12):
+def run(root, cards, new, workers, rpm, repair=False, per_key=12, extra_attempts=0):
     import msvcrt
     lock = (root / 'run.lock').open('a+b')
     lock.seek(0)
@@ -173,6 +173,8 @@ def run(root, cards, new, workers, rpm, repair=False, per_key=12):
             validate(job, json.loads(f.read_bytes()))
         elif repair and not (root / 'failures' / f.name).is_file():
             raise ValueError('Use live to finish the initial queue before repair')
+        elif extra_attempts and not (root / 'failures' / (f.stem + '.repair.json')).is_file():
+            raise ValueError('Extra attempts require an exhausted repair pass')
         else:
             pending.append(job)
     if not pending:
@@ -193,7 +195,7 @@ def run(root, cards, new, workers, rpm, repair=False, per_key=12):
         draw = Draw(root, client, job)
         # Reconstruct previous attempts from the journal. Only a stage with
         # no usable output can advance to a fresh request key.
-        for _ in range(8 if repair else 4):
+        for _ in range(8 + extra_attempts if repair else 4):
             result = fill.one(job, cards[job['row_index']], draw, adapter, renderer, kept)
             if result['rating'] is not None:
                 validate(job, result)
@@ -211,10 +213,16 @@ def run(root, cards, new, workers, rpm, repair=False, per_key=12):
             else:
                 break
             stage = result['stages'][-1]
+            if stage == 'Selector' and status == 'INVALID_SELECTOR':
+                limit += extra_attempts
+            elif stage == 'MemGateWriter' and status.startswith(('Empty answer', 'Truncated')):
+                limit += min(3, extra_attempts)
             if draw.restarts[stage] >= limit:
                 break
             draw.restarts[stage] += 1
         suffix = '.repair.json' if repair else '.json'
+        if extra_attempts:
+            suffix = f'.repair-{extra_attempts}.json'
         fill.save(root / 'failures' / (draw.tag + suffix), result)
         return result['status']
 
@@ -260,14 +268,17 @@ if __name__ == '__main__':
     p.add_argument('--workers', type=int, default=48, choices=range(1, 61))
     p.add_argument('--per-key', type=int, default=12, choices=range(1, 16))
     p.add_argument('--rpm', type=int, default=18, choices=range(1, 21))
+    p.add_argument('--extra-attempts', type=int, default=0, choices=range(25))
     args = p.parse_args()
+    if args.extra_attempts and args.mode != 'repair':
+        p.error('Extra attempts apply only to failed repairs')
     cards, new = roster(args.root)
     assert len(list(jobs(cards, new))) == 2577
     if args.mode == 'gate':
         make_gate(args.root, cards, new)
     elif args.mode in ('live', 'repair'):
         run(args.root, cards, new, args.workers, args.rpm, repair=args.mode == 'repair',
-            per_key=args.per_key)
+            per_key=args.per_key, extra_attempts=args.extra_attempts)
     else:
         fill.bridges(args.root)
         for i in new:
