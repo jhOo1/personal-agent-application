@@ -2,11 +2,19 @@ import json
 import unittest
 from run import policy
 from qamc.local_scope import salvage
+from local_scope_results import joint_bootstrap, TRACKS
 
 
 class LocalScopeTests(unittest.TestCase):
     def setUp(self):
         self.task = {"query": "Please find a hotel for Liam."}
+
+    def test_paired_groups_crossing_tracks(self):
+        groups = {TRACKS[0]: {0: [1], 1: [-1]}, TRACKS[1]: {0: [-1], 1: [1]},
+                  TRACKS[2]: {0: [0, 0], 1: [0]}}
+        result = joint_bootstrap(groups, 1000)
+        self.assertEqual(result["mean"], [0, 0])
+        self.assertEqual(result[TRACKS[0]], [-100, 100])
 
     def test_unknown_party_does_not_close_other_aspects(self):
         ok = dict(owner="Liam", kind="constraint", aspect="Room access")

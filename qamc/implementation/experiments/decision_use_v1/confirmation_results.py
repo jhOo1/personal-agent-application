@@ -107,7 +107,7 @@ def intervals(grouped, n=DRAWS):
     return {t: quantiles(values) for t, values in simulations.items()}
 
 
-def summary(rows, old, n=DRAWS):
+def summary(rows, old, n=DRAWS, *, bootstrap=intervals):
     by_track = {t: [] for t in TRACKS}
     seen = set()
     for row in rows:
@@ -136,7 +136,7 @@ def summary(rows, old, n=DRAWS):
         for t, panel in by_track.items():
             for g, bits in panel:
                 groups[t][g].append(bits[CANDIDATE] - bits[m])
-        cis = intervals(groups, n)
+        cis = bootstrap(groups, n)
         contrasts[m] = {}
         for t in (*TRACKS, "mean"):
             stats = dict(pp=float(round(100 * (rates[CANDIDATE][t] - rates[m][t]), 2)), ci95=cis[t])
