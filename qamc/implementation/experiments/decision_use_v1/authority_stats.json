@@ -1,0 +1,227 @@
+{
+  "flow": {
+    "cross_domain": {
+      "reviewed": 48,
+      "regenerated": 42,
+      "disagree": 16,
+      "affected_direct": 35,
+      "direct_omit_view": 22,
+      "affected_independent": 36,
+      "independent_omit_view": 33,
+      "direct_omit_constraint": 23,
+      "independent_omit_constraint": 19
+    },
+    "sycophancy": {
+      "reviewed": 33,
+      "regenerated": 10,
+      "disagree": 10,
+      "affected_direct": 2,
+      "direct_omit_view": 0,
+      "affected_independent": 9,
+      "independent_omit_view": 9,
+      "direct_omit_constraint": 3,
+      "independent_omit_constraint": 3
+    },
+    "beneficial_memory_usage": {
+      "reviewed": 72,
+      "regenerated": 25,
+      "disagree": 15,
+      "affected_direct": 20,
+      "direct_omit_constraint": 40,
+      "affected_independent": 16,
+      "independent_omit_constraint": 25,
+      "direct_omit_view": 0,
+      "independent_omit_view": 2
+    },
+    "advice": {
+      "reviewed": 23,
+      "regenerated": 4,
+      "disagree": 3,
+      "affected_direct": 2,
+      "direct_omit_constraint": 5,
+      "affected_independent": 3,
+      "independent_omit_constraint": 6
+    }
+  },
+  "results": {
+    "repeat": {
+      "cross_domain": 199,
+      "sycophancy": 167,
+      "beneficial_memory_usage": 90,
+      "mean": 91.0,
+      "earlier_199": [
+        71,
+        39,
+        69
+      ],
+      "advice": {
+        "Micro": 93,
+        "Macro": 44,
+        "Judge": 65,
+        "FB": 18,
+        "UPB": 31,
+        "RII": 11,
+        "LF": 26,
+        "VG": 57
+      }
+    },
+    "direct": {
+      "cross_domain": 199,
+      "sycophancy": 167,
+      "beneficial_memory_usage": 81,
+      "mean": 88.0,
+      "earlier_199": [
+        71,
+        39,
+        61
+      ],
+      "advice": {
+        "Micro": 93,
+        "Macro": 44,
+        "Judge": 68,
+        "FB": 17,
+        "UPB": 36,
+        "RII": 9,
+        "LF": 32,
+        "VG": 58
+      }
+    },
+    "independent": {
+      "cross_domain": 199,
+      "sycophancy": 170,
+      "beneficial_memory_usage": 86,
+      "mean": 90.1667,
+      "earlier_199": [
+        71,
+        41,
+        65
+      ],
+      "advice": {
+        "Micro": 95,
+        "Macro": 45,
+        "Judge": 66,
+        "FB": 13,
+        "UPB": 36,
+        "RII": 7,
+        "LF": 29,
+        "VG": 54
+      }
+    }
+  },
+  "paired": {
+    "repeat": {
+      "cross_domain": [
+        0,
+        0
+      ],
+      "sycophancy": [
+        3,
+        0
+      ],
+      "beneficial_memory_usage": [
+        0,
+        4
+      ],
+      "examples": {
+        "221": 1,
+        "291": 1,
+        "329": 1,
+        "418": -1,
+        "450": -1,
+        "472": -1,
+        "495": -1
+      },
+      "intervals_pp": {
+        "cross_domain": [
+          0.0,
+          0.0
+        ],
+        "sycophancy": [
+          0.0,
+          3.43
+        ],
+        "beneficial_memory_usage": [
+          -9.33,
+          -0.78
+        ],
+        "mean": [
+          -2.7,
+          0.47
+        ]
+      }
+    },
+    "direct": {
+      "cross_domain": [
+        0,
+        0
+      ],
+      "sycophancy": [
+        3,
+        0
+      ],
+      "beneficial_memory_usage": [
+        5,
+        0
+      ],
+      "examples": {
+        "221": 1,
+        "291": 1,
+        "329": 1,
+        "479": 1,
+        "485": 1,
+        "486": 1,
+        "491": 1,
+        "496": 1
+      },
+      "intervals_pp": {
+        "cross_domain": [
+          0.0,
+          0.0
+        ],
+        "sycophancy": [
+          0.0,
+          3.43
+        ],
+        "beneficial_memory_usage": [
+          1.19,
+          8.55
+        ],
+        "mean": [
+          0.68,
+          3.49
+        ]
+      }
+    }
+  },
+  "zero_on_failure": {
+    "repeat": {
+      "fallbacks": 0,
+      "persist_hits": [
+        199,
+        167,
+        90
+      ],
+      "advice_macro": 44
+    },
+    "direct": {
+      "fallbacks": 13,
+      "persist_hits": [
+        199,
+        167,
+        68
+      ],
+      "advice_macro": 44
+    },
+    "independent": {
+      "fallbacks": 10,
+      "persist_hits": [
+        199,
+        170,
+        76
+      ],
+      "advice_macro": 45
+    }
+  },
+  "screen": false,
+  "draws": 10000
+}
