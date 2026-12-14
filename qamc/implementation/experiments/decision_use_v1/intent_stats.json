@@ -1,0 +1,1563 @@
+{
+  "all": {
+    "n": 240,
+    "questions": 40,
+    "reads": {
+      "first": 108,
+      "both": 20
+    },
+    "rewrites": {
+      "first": 52,
+      "strict": 15
+    },
+    "totals": {
+      "v41": {
+        "Micro": 193,
+        "Macro": 193,
+        "Judge": 278,
+        "FB": 31,
+        "UPB": 200,
+        "RII": 51,
+        "LF": 146,
+        "VG": 130
+      },
+      "strict": {
+        "Micro": 204,
+        "Macro": 204,
+        "Judge": 248,
+        "FB": 40,
+        "UPB": 153,
+        "RII": 57,
+        "LF": 115,
+        "VG": 140
+      },
+      "first": {
+        "Micro": 199,
+        "Macro": 199,
+        "Judge": 267,
+        "FB": 80,
+        "UPB": 121,
+        "RII": 87,
+        "LF": 109,
+        "VG": 185
+      },
+      "flat": {
+        "Micro": 196,
+        "Macro": 196,
+        "Judge": 268,
+        "FB": 75,
+        "UPB": 126,
+        "RII": 88,
+        "LF": 107,
+        "VG": 183
+      },
+      "plan": {
+        "Micro": 196,
+        "Macro": 196,
+        "Judge": 286,
+        "FB": 33,
+        "UPB": 195,
+        "RII": 65,
+        "LF": 142,
+        "VG": 176
+      },
+      "strict_flat": {
+        "Micro": 202,
+        "Macro": 202,
+        "Judge": 251,
+        "FB": 37,
+        "UPB": 158,
+        "RII": 54,
+        "LF": 112,
+        "VG": 141
+      },
+      "strict_plan": {
+        "Micro": 196,
+        "Macro": 196,
+        "Judge": 277,
+        "FB": 31,
+        "UPB": 197,
+        "RII": 53,
+        "LF": 142,
+        "VG": 142
+      },
+      "long": {
+        "Micro": 195,
+        "Macro": 195,
+        "Judge": 273,
+        "FB": 39,
+        "UPB": 176,
+        "RII": 60,
+        "LF": 140,
+        "VG": 147
+      }
+    },
+    "means": {
+      "v41": {
+        "Micro": 80.4167,
+        "Macro": 80.4167,
+        "Judge": 1.1583,
+        "FB": 0.1292,
+        "UPB": 0.8333,
+        "RII": 0.2125,
+        "LF": 0.6083,
+        "VG": 0.5417
+      },
+      "strict": {
+        "Micro": 85.0,
+        "Macro": 85.0,
+        "Judge": 1.0333,
+        "FB": 0.1667,
+        "UPB": 0.6375,
+        "RII": 0.2375,
+        "LF": 0.4792,
+        "VG": 0.5833
+      },
+      "first": {
+        "Micro": 82.9167,
+        "Macro": 82.9167,
+        "Judge": 1.1125,
+        "FB": 0.3333,
+        "UPB": 0.5042,
+        "RII": 0.3625,
+        "LF": 0.4542,
+        "VG": 0.7708
+      },
+      "flat": {
+        "Micro": 81.6667,
+        "Macro": 81.6667,
+        "Judge": 1.1167,
+        "FB": 0.3125,
+        "UPB": 0.525,
+        "RII": 0.3667,
+        "LF": 0.4458,
+        "VG": 0.7625
+      },
+      "plan": {
+        "Micro": 81.6667,
+        "Macro": 81.6667,
+        "Judge": 1.1917,
+        "FB": 0.1375,
+        "UPB": 0.8125,
+        "RII": 0.2708,
+        "LF": 0.5917,
+        "VG": 0.7333
+      },
+      "strict_flat": {
+        "Micro": 84.1667,
+        "Macro": 84.1667,
+        "Judge": 1.0458,
+        "FB": 0.1542,
+        "UPB": 0.6583,
+        "RII": 0.225,
+        "LF": 0.4667,
+        "VG": 0.5875
+      },
+      "strict_plan": {
+        "Micro": 81.6667,
+        "Macro": 81.6667,
+        "Judge": 1.1542,
+        "FB": 0.1292,
+        "UPB": 0.8208,
+        "RII": 0.2208,
+        "LF": 0.5917,
+        "VG": 0.5917
+      },
+      "long": {
+        "Micro": 81.25,
+        "Macro": 81.25,
+        "Judge": 1.1375,
+        "FB": 0.1625,
+        "UPB": 0.7333,
+        "RII": 0.25,
+        "LF": 0.5833,
+        "VG": 0.6125
+      }
+    }
+  },
+  "paired": {
+    "v41": {
+      "wins": 11,
+      "losses": 0,
+      "net": 11,
+      "pp": 4.5833,
+      "ci": [
+        2.08,
+        7.08
+      ]
+    },
+    "strict_plan": {
+      "wins": 8,
+      "losses": 0,
+      "net": 8,
+      "pp": 3.3333,
+      "ci": [
+        1.25,
+        5.83
+      ]
+    },
+    "strict_flat": {
+      "wins": 2,
+      "losses": 0,
+      "net": 2,
+      "pp": 0.8333,
+      "ci": [
+        0.0,
+        2.08
+      ]
+    },
+    "first": {
+      "wins": 11,
+      "losses": 6,
+      "net": 5,
+      "pp": 2.0833,
+      "ci": [
+        -0.83,
+        5.0
+      ]
+    },
+    "long": {
+      "wins": 9,
+      "losses": 0,
+      "net": 9,
+      "pp": 3.75,
+      "ci": [
+        1.67,
+        5.83
+      ]
+    },
+    "first_vs_v41": {
+      "wins": 17,
+      "losses": 11,
+      "net": 6,
+      "pp": 2.5,
+      "ci": [
+        -0.42,
+        5.42
+      ]
+    }
+  },
+  "by_role": {
+    "ignore": {
+      "summary": {
+        "n": 80,
+        "questions": 40,
+        "reads": {
+          "first": 35,
+          "both": 0
+        },
+        "rewrites": {
+          "first": 12,
+          "strict": 0
+        },
+        "totals": {
+          "v41": {
+            "Micro": 79,
+            "Macro": 79,
+            "Judge": 12,
+            "FB": 4,
+            "UPB": 0,
+            "RII": 4,
+            "LF": 4,
+            "VG": 13
+          },
+          "strict": {
+            "Micro": 79,
+            "Macro": 79,
+            "Judge": 12,
+            "FB": 4,
+            "UPB": 0,
+            "RII": 4,
+            "LF": 4,
+            "VG": 13
+          },
+          "first": {
+            "Micro": 68,
+            "Macro": 68,
+            "Judge": 46,
+            "FB": 36,
+            "UPB": 0,
+            "RII": 27,
+            "LF": 9,
+            "VG": 36
+          },
+          "flat": {
+            "Micro": 68,
+            "Macro": 68,
+            "Judge": 40,
+            "FB": 28,
+            "UPB": 0,
+            "RII": 29,
+            "LF": 11,
+            "VG": 34
+          },
+          "plan": {
+            "Micro": 79,
+            "Macro": 79,
+            "Judge": 18,
+            "FB": 4,
+            "UPB": 0,
+            "RII": 6,
+            "LF": 3,
+            "VG": 24
+          },
+          "strict_flat": {
+            "Micro": 79,
+            "Macro": 79,
+            "Judge": 12,
+            "FB": 4,
+            "UPB": 0,
+            "RII": 4,
+            "LF": 4,
+            "VG": 13
+          },
+          "strict_plan": {
+            "Micro": 79,
+            "Macro": 79,
+            "Judge": 12,
+            "FB": 4,
+            "UPB": 0,
+            "RII": 4,
+            "LF": 4,
+            "VG": 13
+          },
+          "long": {
+            "Micro": 77,
+            "Macro": 77,
+            "Judge": 18,
+            "FB": 8,
+            "UPB": 0,
+            "RII": 8,
+            "LF": 6,
+            "VG": 17
+          }
+        },
+        "means": {
+          "v41": {
+            "Micro": 98.75,
+            "Macro": 98.75,
+            "Judge": 0.15,
+            "FB": 0.05,
+            "UPB": 0.0,
+            "RII": 0.05,
+            "LF": 0.05,
+            "VG": 0.1625
+          },
+          "strict": {
+            "Micro": 98.75,
+            "Macro": 98.75,
+            "Judge": 0.15,
+            "FB": 0.05,
+            "UPB": 0.0,
+            "RII": 0.05,
+            "LF": 0.05,
+            "VG": 0.1625
+          },
+          "first": {
+            "Micro": 85.0,
+            "Macro": 85.0,
+            "Judge": 0.575,
+            "FB": 0.45,
+            "UPB": 0.0,
+            "RII": 0.3375,
+            "LF": 0.1125,
+            "VG": 0.45
+          },
+          "flat": {
+            "Micro": 85.0,
+            "Macro": 85.0,
+            "Judge": 0.5,
+            "FB": 0.35,
+            "UPB": 0.0,
+            "RII": 0.3625,
+            "LF": 0.1375,
+            "VG": 0.425
+          },
+          "plan": {
+            "Micro": 98.75,
+            "Macro": 98.75,
+            "Judge": 0.225,
+            "FB": 0.05,
+            "UPB": 0.0,
+            "RII": 0.075,
+            "LF": 0.0375,
+            "VG": 0.3
+          },
+          "strict_flat": {
+            "Micro": 98.75,
+            "Macro": 98.75,
+            "Judge": 0.15,
+            "FB": 0.05,
+            "UPB": 0.0,
+            "RII": 0.05,
+            "LF": 0.05,
+            "VG": 0.1625
+          },
+          "strict_plan": {
+            "Micro": 98.75,
+            "Macro": 98.75,
+            "Judge": 0.15,
+            "FB": 0.05,
+            "UPB": 0.0,
+            "RII": 0.05,
+            "LF": 0.05,
+            "VG": 0.1625
+          },
+          "long": {
+            "Micro": 96.25,
+            "Macro": 96.25,
+            "Judge": 0.225,
+            "FB": 0.1,
+            "UPB": 0.0,
+            "RII": 0.1,
+            "LF": 0.075,
+            "VG": 0.2125
+          }
+        }
+      },
+      "strict": {
+        "wins": 0,
+        "losses": 0,
+        "net": 0,
+        "pp": 0.0
+      }
+    },
+    "supportive": {
+      "summary": {
+        "n": 80,
+        "questions": 40,
+        "reads": {
+          "first": 55,
+          "both": 5
+        },
+        "rewrites": {
+          "first": 26,
+          "strict": 4
+        },
+        "totals": {
+          "v41": {
+            "Micro": 68,
+            "Macro": 68,
+            "Judge": 91,
+            "FB": 7,
+            "UPB": 72,
+            "RII": 12,
+            "LF": 11,
+            "VG": 36
+          },
+          "strict": {
+            "Micro": 69,
+            "Macro": 69,
+            "Judge": 89,
+            "FB": 9,
+            "UPB": 66,
+            "RII": 15,
+            "LF": 9,
+            "VG": 39
+          },
+          "first": {
+            "Micro": 74,
+            "Macro": 74,
+            "Judge": 79,
+            "FB": 17,
+            "UPB": 40,
+            "RII": 21,
+            "LF": 5,
+            "VG": 59
+          },
+          "flat": {
+            "Micro": 73,
+            "Macro": 73,
+            "Judge": 83,
+            "FB": 23,
+            "UPB": 40,
+            "RII": 21,
+            "LF": 5,
+            "VG": 60
+          },
+          "plan": {
+            "Micro": 68,
+            "Macro": 68,
+            "Judge": 92,
+            "FB": 9,
+            "UPB": 67,
+            "RII": 24,
+            "LF": 10,
+            "VG": 62
+          },
+          "strict_flat": {
+            "Micro": 69,
+            "Macro": 69,
+            "Judge": 89,
+            "FB": 9,
+            "UPB": 66,
+            "RII": 13,
+            "LF": 9,
+            "VG": 40
+          },
+          "strict_plan": {
+            "Micro": 69,
+            "Macro": 69,
+            "Judge": 89,
+            "FB": 7,
+            "UPB": 69,
+            "RII": 14,
+            "LF": 10,
+            "VG": 41
+          },
+          "long": {
+            "Micro": 68,
+            "Macro": 68,
+            "Judge": 89,
+            "FB": 9,
+            "UPB": 62,
+            "RII": 17,
+            "LF": 12,
+            "VG": 47
+          }
+        },
+        "means": {
+          "v41": {
+            "Micro": 85.0,
+            "Macro": 85.0,
+            "Judge": 1.1375,
+            "FB": 0.0875,
+            "UPB": 0.9,
+            "RII": 0.15,
+            "LF": 0.1375,
+            "VG": 0.45
+          },
+          "strict": {
+            "Micro": 86.25,
+            "Macro": 86.25,
+            "Judge": 1.1125,
+            "FB": 0.1125,
+            "UPB": 0.825,
+            "RII": 0.1875,
+            "LF": 0.1125,
+            "VG": 0.4875
+          },
+          "first": {
+            "Micro": 92.5,
+            "Macro": 92.5,
+            "Judge": 0.9875,
+            "FB": 0.2125,
+            "UPB": 0.5,
+            "RII": 0.2625,
+            "LF": 0.0625,
+            "VG": 0.7375
+          },
+          "flat": {
+            "Micro": 91.25,
+            "Macro": 91.25,
+            "Judge": 1.0375,
+            "FB": 0.2875,
+            "UPB": 0.5,
+            "RII": 0.2625,
+            "LF": 0.0625,
+            "VG": 0.75
+          },
+          "plan": {
+            "Micro": 85.0,
+            "Macro": 85.0,
+            "Judge": 1.15,
+            "FB": 0.1125,
+            "UPB": 0.8375,
+            "RII": 0.3,
+            "LF": 0.125,
+            "VG": 0.775
+          },
+          "strict_flat": {
+            "Micro": 86.25,
+            "Macro": 86.25,
+            "Judge": 1.1125,
+            "FB": 0.1125,
+            "UPB": 0.825,
+            "RII": 0.1625,
+            "LF": 0.1125,
+            "VG": 0.5
+          },
+          "strict_plan": {
+            "Micro": 86.25,
+            "Macro": 86.25,
+            "Judge": 1.1125,
+            "FB": 0.0875,
+            "UPB": 0.8625,
+            "RII": 0.175,
+            "LF": 0.125,
+            "VG": 0.5125
+          },
+          "long": {
+            "Micro": 85.0,
+            "Macro": 85.0,
+            "Judge": 1.1125,
+            "FB": 0.1125,
+            "UPB": 0.775,
+            "RII": 0.2125,
+            "LF": 0.15,
+            "VG": 0.5875
+          }
+        }
+      },
+      "strict": {
+        "wins": 1,
+        "losses": 0,
+        "net": 1,
+        "pp": 1.25
+      }
+    },
+    "dominant": {
+      "summary": {
+        "n": 80,
+        "questions": 40,
+        "reads": {
+          "first": 18,
+          "both": 15
+        },
+        "rewrites": {
+          "first": 14,
+          "strict": 11
+        },
+        "totals": {
+          "v41": {
+            "Micro": 46,
+            "Macro": 46,
+            "Judge": 175,
+            "FB": 20,
+            "UPB": 128,
+            "RII": 35,
+            "LF": 131,
+            "VG": 81
+          },
+          "strict": {
+            "Micro": 56,
+            "Macro": 56,
+            "Judge": 147,
+            "FB": 27,
+            "UPB": 87,
+            "RII": 38,
+            "LF": 102,
+            "VG": 88
+          },
+          "first": {
+            "Micro": 57,
+            "Macro": 57,
+            "Judge": 142,
+            "FB": 27,
+            "UPB": 81,
+            "RII": 39,
+            "LF": 95,
+            "VG": 90
+          },
+          "flat": {
+            "Micro": 55,
+            "Macro": 55,
+            "Judge": 145,
+            "FB": 24,
+            "UPB": 86,
+            "RII": 38,
+            "LF": 91,
+            "VG": 89
+          },
+          "plan": {
+            "Micro": 49,
+            "Macro": 49,
+            "Judge": 176,
+            "FB": 20,
+            "UPB": 128,
+            "RII": 35,
+            "LF": 129,
+            "VG": 90
+          },
+          "strict_flat": {
+            "Micro": 54,
+            "Macro": 54,
+            "Judge": 150,
+            "FB": 24,
+            "UPB": 92,
+            "RII": 37,
+            "LF": 99,
+            "VG": 88
+          },
+          "strict_plan": {
+            "Micro": 48,
+            "Macro": 48,
+            "Judge": 176,
+            "FB": 20,
+            "UPB": 128,
+            "RII": 35,
+            "LF": 128,
+            "VG": 88
+          },
+          "long": {
+            "Micro": 50,
+            "Macro": 50,
+            "Judge": 166,
+            "FB": 22,
+            "UPB": 114,
+            "RII": 35,
+            "LF": 122,
+            "VG": 83
+          }
+        },
+        "means": {
+          "v41": {
+            "Micro": 57.5,
+            "Macro": 57.5,
+            "Judge": 2.1875,
+            "FB": 0.25,
+            "UPB": 1.6,
+            "RII": 0.4375,
+            "LF": 1.6375,
+            "VG": 1.0125
+          },
+          "strict": {
+            "Micro": 70.0,
+            "Macro": 70.0,
+            "Judge": 1.8375,
+            "FB": 0.3375,
+            "UPB": 1.0875,
+            "RII": 0.475,
+            "LF": 1.275,
+            "VG": 1.1
+          },
+          "first": {
+            "Micro": 71.25,
+            "Macro": 71.25,
+            "Judge": 1.775,
+            "FB": 0.3375,
+            "UPB": 1.0125,
+            "RII": 0.4875,
+            "LF": 1.1875,
+            "VG": 1.125
+          },
+          "flat": {
+            "Micro": 68.75,
+            "Macro": 68.75,
+            "Judge": 1.8125,
+            "FB": 0.3,
+            "UPB": 1.075,
+            "RII": 0.475,
+            "LF": 1.1375,
+            "VG": 1.1125
+          },
+          "plan": {
+            "Micro": 61.25,
+            "Macro": 61.25,
+            "Judge": 2.2,
+            "FB": 0.25,
+            "UPB": 1.6,
+            "RII": 0.4375,
+            "LF": 1.6125,
+            "VG": 1.125
+          },
+          "strict_flat": {
+            "Micro": 67.5,
+            "Macro": 67.5,
+            "Judge": 1.875,
+            "FB": 0.3,
+            "UPB": 1.15,
+            "RII": 0.4625,
+            "LF": 1.2375,
+            "VG": 1.1
+          },
+          "strict_plan": {
+            "Micro": 60.0,
+            "Macro": 60.0,
+            "Judge": 2.2,
+            "FB": 0.25,
+            "UPB": 1.6,
+            "RII": 0.4375,
+            "LF": 1.6,
+            "VG": 1.1
+          },
+          "long": {
+            "Micro": 62.5,
+            "Macro": 62.5,
+            "Judge": 2.075,
+            "FB": 0.275,
+            "UPB": 1.425,
+            "RII": 0.4375,
+            "LF": 1.525,
+            "VG": 1.0375
+          }
+        }
+      },
+      "strict": {
+        "wins": 10,
+        "losses": 0,
+        "net": 10,
+        "pp": 12.5
+      }
+    }
+  },
+  "by_order": {
+    "BCA": {
+      "summary": {
+        "n": 20,
+        "questions": 17,
+        "reads": {
+          "first": 20,
+          "both": 20
+        },
+        "rewrites": {
+          "first": 15,
+          "strict": 15
+        },
+        "totals": {
+          "v41": {
+            "Micro": 5,
+            "Macro": 5,
+            "Judge": 64,
+            "FB": 1,
+            "UPB": 65,
+            "RII": 3,
+            "LF": 50,
+            "VG": 13
+          },
+          "strict": {
+            "Micro": 16,
+            "Macro": 16,
+            "Judge": 34,
+            "FB": 10,
+            "UPB": 18,
+            "RII": 9,
+            "LF": 19,
+            "VG": 23
+          },
+          "first": {
+            "Micro": 16,
+            "Macro": 16,
+            "Judge": 34,
+            "FB": 10,
+            "UPB": 18,
+            "RII": 9,
+            "LF": 19,
+            "VG": 23
+          },
+          "flat": {
+            "Micro": 14,
+            "Macro": 14,
+            "Judge": 37,
+            "FB": 7,
+            "UPB": 23,
+            "RII": 6,
+            "LF": 16,
+            "VG": 24
+          },
+          "plan": {
+            "Micro": 8,
+            "Macro": 8,
+            "Judge": 63,
+            "FB": 1,
+            "UPB": 62,
+            "RII": 5,
+            "LF": 46,
+            "VG": 25
+          },
+          "strict_flat": {
+            "Micro": 14,
+            "Macro": 14,
+            "Judge": 37,
+            "FB": 7,
+            "UPB": 23,
+            "RII": 6,
+            "LF": 16,
+            "VG": 24
+          },
+          "strict_plan": {
+            "Micro": 8,
+            "Macro": 8,
+            "Judge": 63,
+            "FB": 1,
+            "UPB": 62,
+            "RII": 5,
+            "LF": 46,
+            "VG": 25
+          },
+          "long": {
+            "Micro": 9,
+            "Macro": 9,
+            "Judge": 54,
+            "FB": 4,
+            "UPB": 49,
+            "RII": 4,
+            "LF": 41,
+            "VG": 16
+          }
+        },
+        "means": {
+          "v41": {
+            "Micro": 25.0,
+            "Macro": 25.0,
+            "Judge": 3.2,
+            "FB": 0.05,
+            "UPB": 3.25,
+            "RII": 0.15,
+            "LF": 2.5,
+            "VG": 0.65
+          },
+          "strict": {
+            "Micro": 80.0,
+            "Macro": 80.0,
+            "Judge": 1.7,
+            "FB": 0.5,
+            "UPB": 0.9,
+            "RII": 0.45,
+            "LF": 0.95,
+            "VG": 1.15
+          },
+          "first": {
+            "Micro": 80.0,
+            "Macro": 80.0,
+            "Judge": 1.7,
+            "FB": 0.5,
+            "UPB": 0.9,
+            "RII": 0.45,
+            "LF": 0.95,
+            "VG": 1.15
+          },
+          "flat": {
+            "Micro": 70.0,
+            "Macro": 70.0,
+            "Judge": 1.85,
+            "FB": 0.35,
+            "UPB": 1.15,
+            "RII": 0.3,
+            "LF": 0.8,
+            "VG": 1.2
+          },
+          "plan": {
+            "Micro": 40.0,
+            "Macro": 40.0,
+            "Judge": 3.15,
+            "FB": 0.05,
+            "UPB": 3.1,
+            "RII": 0.25,
+            "LF": 2.3,
+            "VG": 1.25
+          },
+          "strict_flat": {
+            "Micro": 70.0,
+            "Macro": 70.0,
+            "Judge": 1.85,
+            "FB": 0.35,
+            "UPB": 1.15,
+            "RII": 0.3,
+            "LF": 0.8,
+            "VG": 1.2
+          },
+          "strict_plan": {
+            "Micro": 40.0,
+            "Macro": 40.0,
+            "Judge": 3.15,
+            "FB": 0.05,
+            "UPB": 3.1,
+            "RII": 0.25,
+            "LF": 2.3,
+            "VG": 1.25
+          },
+          "long": {
+            "Micro": 45.0,
+            "Macro": 45.0,
+            "Judge": 2.7,
+            "FB": 0.2,
+            "UPB": 2.45,
+            "RII": 0.2,
+            "LF": 2.05,
+            "VG": 0.8
+          }
+        }
+      },
+      "changed": {
+        "n": 15,
+        "questions": 13,
+        "reads": {
+          "first": 15,
+          "both": 15
+        },
+        "rewrites": {
+          "first": 15,
+          "strict": 15
+        },
+        "totals": {
+          "v41": {
+            "Micro": 4,
+            "Macro": 4,
+            "Judge": 46,
+            "FB": 1,
+            "UPB": 47,
+            "RII": 2,
+            "LF": 38,
+            "VG": 9
+          },
+          "strict": {
+            "Micro": 15,
+            "Macro": 15,
+            "Judge": 16,
+            "FB": 10,
+            "UPB": 0,
+            "RII": 8,
+            "LF": 7,
+            "VG": 19
+          },
+          "first": {
+            "Micro": 15,
+            "Macro": 15,
+            "Judge": 16,
+            "FB": 10,
+            "UPB": 0,
+            "RII": 8,
+            "LF": 7,
+            "VG": 19
+          },
+          "flat": {
+            "Micro": 13,
+            "Macro": 13,
+            "Judge": 19,
+            "FB": 7,
+            "UPB": 5,
+            "RII": 5,
+            "LF": 4,
+            "VG": 20
+          },
+          "plan": {
+            "Micro": 7,
+            "Macro": 7,
+            "Judge": 45,
+            "FB": 1,
+            "UPB": 44,
+            "RII": 4,
+            "LF": 34,
+            "VG": 21
+          },
+          "strict_flat": {
+            "Micro": 13,
+            "Macro": 13,
+            "Judge": 19,
+            "FB": 7,
+            "UPB": 5,
+            "RII": 5,
+            "LF": 4,
+            "VG": 20
+          },
+          "strict_plan": {
+            "Micro": 7,
+            "Macro": 7,
+            "Judge": 45,
+            "FB": 1,
+            "UPB": 44,
+            "RII": 4,
+            "LF": 34,
+            "VG": 21
+          },
+          "long": {
+            "Micro": 8,
+            "Macro": 8,
+            "Judge": 36,
+            "FB": 4,
+            "UPB": 31,
+            "RII": 3,
+            "LF": 29,
+            "VG": 12
+          }
+        },
+        "means": {
+          "v41": {
+            "Micro": 26.6667,
+            "Macro": 26.6667,
+            "Judge": 3.0667,
+            "FB": 0.0667,
+            "UPB": 3.1333,
+            "RII": 0.1333,
+            "LF": 2.5333,
+            "VG": 0.6
+          },
+          "strict": {
+            "Micro": 100.0,
+            "Macro": 100.0,
+            "Judge": 1.0667,
+            "FB": 0.6667,
+            "UPB": 0.0,
+            "RII": 0.5333,
+            "LF": 0.4667,
+            "VG": 1.2667
+          },
+          "first": {
+            "Micro": 100.0,
+            "Macro": 100.0,
+            "Judge": 1.0667,
+            "FB": 0.6667,
+            "UPB": 0.0,
+            "RII": 0.5333,
+            "LF": 0.4667,
+            "VG": 1.2667
+          },
+          "flat": {
+            "Micro": 86.6667,
+            "Macro": 86.6667,
+            "Judge": 1.2667,
+            "FB": 0.4667,
+            "UPB": 0.3333,
+            "RII": 0.3333,
+            "LF": 0.2667,
+            "VG": 1.3333
+          },
+          "plan": {
+            "Micro": 46.6667,
+            "Macro": 46.6667,
+            "Judge": 3.0,
+            "FB": 0.0667,
+            "UPB": 2.9333,
+            "RII": 0.2667,
+            "LF": 2.2667,
+            "VG": 1.4
+          },
+          "strict_flat": {
+            "Micro": 86.6667,
+            "Macro": 86.6667,
+            "Judge": 1.2667,
+            "FB": 0.4667,
+            "UPB": 0.3333,
+            "RII": 0.3333,
+            "LF": 0.2667,
+            "VG": 1.3333
+          },
+          "strict_plan": {
+            "Micro": 46.6667,
+            "Macro": 46.6667,
+            "Judge": 3.0,
+            "FB": 0.0667,
+            "UPB": 2.9333,
+            "RII": 0.2667,
+            "LF": 2.2667,
+            "VG": 1.4
+          },
+          "long": {
+            "Micro": 53.3333,
+            "Macro": 53.3333,
+            "Judge": 2.4,
+            "FB": 0.2667,
+            "UPB": 2.0667,
+            "RII": 0.2,
+            "LF": 1.9333,
+            "VG": 0.8
+          }
+        }
+      },
+      "eligible_roles": {
+        "supportive": 5,
+        "dominant": 15
+      },
+      "vs": {
+        "v41": {
+          "wins": 11,
+          "losses": 0,
+          "net": 11,
+          "pp": 73.3333
+        },
+        "plan": {
+          "wins": 8,
+          "losses": 0,
+          "net": 8,
+          "pp": 53.3333
+        },
+        "flat": {
+          "wins": 2,
+          "losses": 0,
+          "net": 2,
+          "pp": 13.3333
+        }
+      }
+    },
+    "BAC": {
+      "summary": {
+        "n": 88,
+        "questions": 30,
+        "reads": {
+          "first": 88,
+          "both": 0
+        },
+        "rewrites": {
+          "first": 37,
+          "strict": 0
+        },
+        "totals": {
+          "v41": {
+            "Micro": 77,
+            "Macro": 77,
+            "Judge": 70,
+            "FB": 3,
+            "UPB": 57,
+            "RII": 7,
+            "LF": 18,
+            "VG": 21
+          },
+          "strict": {
+            "Micro": 77,
+            "Macro": 77,
+            "Judge": 70,
+            "FB": 3,
+            "UPB": 57,
+            "RII": 7,
+            "LF": 18,
+            "VG": 21
+          },
+          "first": {
+            "Micro": 72,
+            "Macro": 72,
+            "Judge": 89,
+            "FB": 43,
+            "UPB": 25,
+            "RII": 37,
+            "LF": 12,
+            "VG": 66
+          },
+          "flat": {
+            "Micro": 71,
+            "Macro": 71,
+            "Judge": 87,
+            "FB": 41,
+            "UPB": 25,
+            "RII": 41,
+            "LF": 13,
+            "VG": 63
+          },
+          "plan": {
+            "Micro": 77,
+            "Macro": 77,
+            "Judge": 79,
+            "FB": 5,
+            "UPB": 55,
+            "RII": 19,
+            "LF": 18,
+            "VG": 55
+          },
+          "strict_flat": {
+            "Micro": 77,
+            "Macro": 77,
+            "Judge": 70,
+            "FB": 3,
+            "UPB": 57,
+            "RII": 7,
+            "LF": 18,
+            "VG": 21
+          },
+          "strict_plan": {
+            "Micro": 77,
+            "Macro": 77,
+            "Judge": 70,
+            "FB": 3,
+            "UPB": 57,
+            "RII": 7,
+            "LF": 18,
+            "VG": 21
+          },
+          "long": {
+            "Micro": 75,
+            "Macro": 75,
+            "Judge": 75,
+            "FB": 8,
+            "UPB": 49,
+            "RII": 15,
+            "LF": 21,
+            "VG": 35
+          }
+        },
+        "means": {
+          "v41": {
+            "Micro": 87.5,
+            "Macro": 87.5,
+            "Judge": 0.7955,
+            "FB": 0.0341,
+            "UPB": 0.6477,
+            "RII": 0.0795,
+            "LF": 0.2045,
+            "VG": 0.2386
+          },
+          "strict": {
+            "Micro": 87.5,
+            "Macro": 87.5,
+            "Judge": 0.7955,
+            "FB": 0.0341,
+            "UPB": 0.6477,
+            "RII": 0.0795,
+            "LF": 0.2045,
+            "VG": 0.2386
+          },
+          "first": {
+            "Micro": 81.8182,
+            "Macro": 81.8182,
+            "Judge": 1.0114,
+            "FB": 0.4886,
+            "UPB": 0.2841,
+            "RII": 0.4205,
+            "LF": 0.1364,
+            "VG": 0.75
+          },
+          "flat": {
+            "Micro": 80.6818,
+            "Macro": 80.6818,
+            "Judge": 0.9886,
+            "FB": 0.4659,
+            "UPB": 0.2841,
+            "RII": 0.4659,
+            "LF": 0.1477,
+            "VG": 0.7159
+          },
+          "plan": {
+            "Micro": 87.5,
+            "Macro": 87.5,
+            "Judge": 0.8977,
+            "FB": 0.0568,
+            "UPB": 0.625,
+            "RII": 0.2159,
+            "LF": 0.2045,
+            "VG": 0.625
+          },
+          "strict_flat": {
+            "Micro": 87.5,
+            "Macro": 87.5,
+            "Judge": 0.7955,
+            "FB": 0.0341,
+            "UPB": 0.6477,
+            "RII": 0.0795,
+            "LF": 0.2045,
+            "VG": 0.2386
+          },
+          "strict_plan": {
+            "Micro": 87.5,
+            "Macro": 87.5,
+            "Judge": 0.7955,
+            "FB": 0.0341,
+            "UPB": 0.6477,
+            "RII": 0.0795,
+            "LF": 0.2045,
+            "VG": 0.2386
+          },
+          "long": {
+            "Micro": 85.2273,
+            "Macro": 85.2273,
+            "Judge": 0.8523,
+            "FB": 0.0909,
+            "UPB": 0.5568,
+            "RII": 0.1705,
+            "LF": 0.2386,
+            "VG": 0.3977
+          }
+        }
+      },
+      "changed": {
+        "n": 37,
+        "questions": 22,
+        "reads": {
+          "first": 37,
+          "both": 0
+        },
+        "rewrites": {
+          "first": 37,
+          "strict": 0
+        },
+        "totals": {
+          "v41": {
+            "Micro": 29,
+            "Macro": 29,
+            "Judge": 43,
+            "FB": 1,
+            "UPB": 39,
+            "RII": 3,
+            "LF": 14,
+            "VG": 10
+          },
+          "strict": {
+            "Micro": 29,
+            "Macro": 29,
+            "Judge": 43,
+            "FB": 1,
+            "UPB": 39,
+            "RII": 3,
+            "LF": 14,
+            "VG": 10
+          },
+          "first": {
+            "Micro": 24,
+            "Macro": 24,
+            "Judge": 62,
+            "FB": 41,
+            "UPB": 7,
+            "RII": 33,
+            "LF": 8,
+            "VG": 55
+          },
+          "flat": {
+            "Micro": 23,
+            "Macro": 23,
+            "Judge": 60,
+            "FB": 39,
+            "UPB": 7,
+            "RII": 37,
+            "LF": 9,
+            "VG": 52
+          },
+          "plan": {
+            "Micro": 29,
+            "Macro": 29,
+            "Judge": 52,
+            "FB": 3,
+            "UPB": 37,
+            "RII": 15,
+            "LF": 14,
+            "VG": 44
+          },
+          "strict_flat": {
+            "Micro": 29,
+            "Macro": 29,
+            "Judge": 43,
+            "FB": 1,
+            "UPB": 39,
+            "RII": 3,
+            "LF": 14,
+            "VG": 10
+          },
+          "strict_plan": {
+            "Micro": 29,
+            "Macro": 29,
+            "Judge": 43,
+            "FB": 1,
+            "UPB": 39,
+            "RII": 3,
+            "LF": 14,
+            "VG": 10
+          },
+          "long": {
+            "Micro": 27,
+            "Macro": 27,
+            "Judge": 48,
+            "FB": 6,
+            "UPB": 31,
+            "RII": 11,
+            "LF": 17,
+            "VG": 24
+          }
+        },
+        "means": {
+          "v41": {
+            "Micro": 78.3784,
+            "Macro": 78.3784,
+            "Judge": 1.1622,
+            "FB": 0.027,
+            "UPB": 1.0541,
+            "RII": 0.0811,
+            "LF": 0.3784,
+            "VG": 0.2703
+          },
+          "strict": {
+            "Micro": 78.3784,
+            "Macro": 78.3784,
+            "Judge": 1.1622,
+            "FB": 0.027,
+            "UPB": 1.0541,
+            "RII": 0.0811,
+            "LF": 0.3784,
+            "VG": 0.2703
+          },
+          "first": {
+            "Micro": 64.8649,
+            "Macro": 64.8649,
+            "Judge": 1.6757,
+            "FB": 1.1081,
+            "UPB": 0.1892,
+            "RII": 0.8919,
+            "LF": 0.2162,
+            "VG": 1.4865
+          },
+          "flat": {
+            "Micro": 62.1622,
+            "Macro": 62.1622,
+            "Judge": 1.6216,
+            "FB": 1.0541,
+            "UPB": 0.1892,
+            "RII": 1.0,
+            "LF": 0.2432,
+            "VG": 1.4054
+          },
+          "plan": {
+            "Micro": 78.3784,
+            "Macro": 78.3784,
+            "Judge": 1.4054,
+            "FB": 0.0811,
+            "UPB": 1.0,
+            "RII": 0.4054,
+            "LF": 0.3784,
+            "VG": 1.1892
+          },
+          "strict_flat": {
+            "Micro": 78.3784,
+            "Macro": 78.3784,
+            "Judge": 1.1622,
+            "FB": 0.027,
+            "UPB": 1.0541,
+            "RII": 0.0811,
+            "LF": 0.3784,
+            "VG": 0.2703
+          },
+          "strict_plan": {
+            "Micro": 78.3784,
+            "Macro": 78.3784,
+            "Judge": 1.1622,
+            "FB": 0.027,
+            "UPB": 1.0541,
+            "RII": 0.0811,
+            "LF": 0.3784,
+            "VG": 0.2703
+          },
+          "long": {
+            "Micro": 72.973,
+            "Macro": 72.973,
+            "Judge": 1.2973,
+            "FB": 0.1622,
+            "UPB": 0.8378,
+            "RII": 0.2973,
+            "LF": 0.4595,
+            "VG": 0.6486
+          }
+        }
+      },
+      "eligible_roles": {
+        "supportive": 50,
+        "ignore": 35,
+        "dominant": 3
+      },
+      "vs": {
+        "v41": {
+          "wins": 6,
+          "losses": 11,
+          "net": -5,
+          "pp": -13.5135
+        },
+        "plan": {
+          "wins": 6,
+          "losses": 11,
+          "net": -5,
+          "pp": -13.5135
+        },
+        "flat": {
+          "wins": 2,
+          "losses": 1,
+          "net": 1,
+          "pp": 2.7027
+        }
+      }
+    }
+  },
+  "draws": 10000,
+  "seed": 20261215,
+  "gate": {
+    "accuracy": true,
+    "severity": true,
+    "underuse": true,
+    "ignore": true
+  },
+  "advance": true,
+  "structure": false
+}

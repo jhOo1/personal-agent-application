@@ -21,3 +21,23 @@ Use the original cap recovery and replay policy. Every valid response is immutab
 The longer-first check above was planned before generation. We also inspected source lengths and introduced the reverse direction during collection, before examining new scores. On the released explicit split, median lengths in Unicode characters are 22 for Drive, 46.5 for Support and 46 for Ignore. Here they are 61.5, 49.5 and 45 respectively. A rule that happens to prioritize short records faces a different ordering in this panel.
 
 Within each presentation style, draw the same number of records from the withheld B-first pool as the ranking rule, sorted by ascending or descending length with label as a fixed tie breaker. Repeat within the pool that has grounded uses, matching the number of rewrites. In this second comparison every policy pays for all B-first reads. These checks use the same answer for each selected profile. They do not estimate token cost.
+
+## Results
+
+All 240 presentations replayed from the original requests and responses. The strict rule met all four advancement criteria. The source-pool experiment uses single records throughout, so the exact response and position hit rates coincide. Results below use Qwen as both writer and grader.
+
+| Input policy | Reads | Rewrites | Ignore /80 | Support /80 | Drive /80 | Correct /240 | Accuracy | Severity | Underuse |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| v4.1 | 0 | 0 | 79 | 68 | 46 | 193 | 80.42% | 1.158 | 0.833 |
+| B first | 108 | 52 | 68 | 74 | 57 | 199 | 82.92% | 1.113 | 0.504 |
+| B > C > A, plan alone | 20 | 15 | 79 | 69 | 48 | 196 | 81.67% | 1.154 | 0.821 |
+| B > C > A, flat record | 20 | 15 | 79 | 69 | 54 | 202 | 84.17% | 1.046 | 0.658 |
+| B > C > A, compiled | 20 | 15 | 79 | 69 | 56 | 204 | 85.00% | 1.033 | 0.638 |
+
+**When the agent considers two uses more appropriate than abstention, a local second read can recover an overlooked requirement.** Among the B-first denials, a decisive preference occurs in 15/20 when C ranks second and 3/88 when A ranks second. Reopening the first group yields 11 gains and no losses in 15 changes across 13 questions. Reopening the second yields six gains and 11 losses in 37 changes. The first group accounts for ten additional correct Drive answers and one additional Support answer. No Ignore answer changes under the strict rule.
+
+Against v4.1, the strict policy gains 4.58 points [2.08, 7.08]. Against Plan it gains 3.33 [1.25, 5.83]. Simply supplying the record explains much of this difference. The remaining 0.83-point margin over Flat [0.00, 2.08] misses the separate criterion for attributing an advantage to structured evidence. The margin over B first is 2.08 [−0.83, 5.00]. Intervals resample the 40 question groups.
+
+The length check also separates the two sources. On the prior 600 inputs, favoring shorter grounded records produced 19 net gains against 22 with the order rule. On the new panel, matching 15 rewrites produces four net gains for shorter records and two for longer records, against 11 from the order. Matching 20 reads instead gives one, two and 11 net gains respectively.
+
+Use `python -I -B intent_results.py intent.json --check intent_stats.json` to check the [paired results](intent_stats.json) from [individual scores](intent.json). Use `python -I -B length_probe.py --aux intent.json --check length_probe.json` for the [length comparison](length_probe.json). Both accept `--archive ASSETS/rp.zip` to repeat the corresponding input checks against the source archive.
