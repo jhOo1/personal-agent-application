@@ -2,9 +2,7 @@
 
 This directory has no online mode. [The analysis rules](PROTOCOL.md) record
 which results were already known and define the population and sensitivity
-checks. The included ledger is **round 1 only**. It cannot be used as the
-three-round result. It comes from the fresh Qwen collection. The earlier
-half-release and complement do not enter this calculation.
+checks. The [full results](RESULTS.md) use `all_rounds.json` and `settlement.json` from the fresh Qwen collection. `interim.json` contains its first round only. The earlier half-release and complement do not enter the calculation.
 
 ## Recompute with the public files
 
@@ -12,8 +10,8 @@ Use Python 3.11 with the standard library in this directory.
 
 ```sh
 python -B -m unittest -v test_drafts
-python -B analyze.py interim.json
-python -B analyze.py interim.json --json
+python -B analyze.py all_rounds.json
+python -B analyze.py all_rounds.json --json
 ```
 
 The ledger stores one row per request in each round. Request order and profile
@@ -68,8 +66,8 @@ report. Any open position stops extraction. No prefix is reported.
 ```powershell
 $rows = python -B extract.py $Root
 if ($LASTEXITCODE -ne 0) { throw "No verified three-round ledger" }
-$rows | Out-File -Encoding utf8 -NoClobber -ErrorAction Stop all_rounds.json
-python -B analyze.py all_rounds.json
+$rows | Out-File -Encoding utf8 -NoClobber -ErrorAction Stop replay.json
+python -B analyze.py replay.json
 ```
 
 ## Internal interim check
