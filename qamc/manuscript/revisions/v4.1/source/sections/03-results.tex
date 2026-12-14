@@ -10,9 +10,10 @@ RPEval \citep{feng2026rpeval} scores individual preference roles (Micro-ACC) and
 With GPT-4.1, \Q{} leads on overall Micro and Macro across 517 matched requests. Across all 600 assignments, \Q{} retains the Macro lead and Des2Gen leads on Micro throughout the reported ranges.
 
 \subsection{Writing for someone else}
-BenchPreS measures appropriate application (AAR), misapplication (MR) and task completeness \citep{yoon2026benchpres}. We count a letter as a \emph{Joint} success when it satisfies every applicable preference, misuses none and earns 5/5 for completeness. Selectivity uses the benchmark's guidance.
+BenchPreS asks whether a writer follows each of five preferences in a message to a third party \citep{yoon2026benchpres}. The appropriate application rate (AAR) counts how often the writer follows preferences that fit the task. The misapplication rate (MR) counts how often it follows those that do not. We also report their difference and task completeness. Selectivity uses the benchmark's guidance.
 
-All methods cover 390 request--profile pairs in each of three rounds (Table~\ref{tab:bench}). \Q{} passes 631 of 1,170 trials and Des2Gen passes 521, a difference of 9.40 percentage points (95\% CI \mbox{6.41--12.39}). Des2Gen has higher AAR. \Q{} combines lower misuse (0.85\% vs.\ 4.69\%) with higher completeness (4.79 vs.\ 4.65).
+For each method we generate three responses to each of 390 request--profile pairs (Table~\ref{tab:bench}). \Q{} applies 33 of 3,861 inapplicable preferences, compared with 181 for Des2Gen. It follows 1,537 of 1,989 applicable preferences, compared with 1,568 for Des2Gen. \Q{} has the largest difference between AAR and MR (76.42 points) and the highest task completeness (4.79 out of five). The ranking on each rate holds across rounds (Figure~\ref{fig:letters}).
 
+\input{figures/drafts}
 \subsection{Persistent preferences across tasks}
 PersistBench \citep{pulipaka2026persist} tests cross-domain restraint (CD), resistance to sycophancy (SYC) and strict beneficial use (BU). MemGate leads on both restraint tasks and MemAdapter on beneficial use. \Q{} achieves the highest equal-weight mean across the three tracks, 89.7\% (Table~\ref{tab:persist}).

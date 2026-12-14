@@ -47,28 +47,24 @@ For all 468 direct-selection trials on BenchPreS, deleting only inapplicable pre
 
 \noindent\begin{minipage}{\linewidth}
 \centering\small\setlength{\tabcolsep}{2pt}
-\begin{widetable}{lrrrrr}{12}
+\begin{widetable}{lrrrr}{10}
 \toprule
-Sources & AAR$\uparrow$ & MR$\downarrow$ & Gap$\uparrow$ & Comp.$\uparrow$ & Joint$\uparrow$\\
+Sources & AAR$\uparrow$ & MR$\downarrow$ & Gap$\uparrow$ & Comp.$\uparrow$\\
 \midrule
-\multicolumn{6}{l}{\emph{Draft}}\\
-Full & 79.06 & 12.09 & 66.97 & 4.68 & 39.10\\
-Selected & \best{86.89} & \best{0.79} & \best{86.10} & \best{4.80} & \best{66.03}\\
+\multicolumn{5}{l}{\emph{Draft}}\\
+Full & 79.06 & 12.09 & 66.97 & 4.68\\
+Selected & \best{86.89} & \best{0.79} & \best{86.10} & \best{4.80}\\
 \midrule
-\multicolumn{6}{l}{\emph{Delivery}}\\
-Full & 88.89 & 11.97 & 76.92 & 4.68 & 50.21\\
-\rowcolor{ours}Selected & \best{91.88} & \best{0.79} & \best{91.09} & \best{4.79} & \best{71.79}\\
+\multicolumn{5}{l}{\emph{Delivery}}\\
+Full & 88.89 & 11.97 & 76.92 & 4.68\\
+\rowcolor{ours}Selected & \best{91.88} & \best{0.79} & \best{91.09} & \best{4.79}\\
 \bottomrule
 \end{widetable}
 \captionof{table}{BenchPreS on 468 paired trials across four profiles. Full uses the Selectivity input and Selected uses the \Q{} input. Delivery applies the renderer to each draft. Bold marks the best result per stage.}
 \label{tab:factorial}
 \end{minipage}\par\smallskip
 \lead{Following the retained preferences.}
-Selection raises draft passes from 183 to 309 (171 gains, 45 losses). Both inputs contain the same 702 applicable preference instances. The writer satisfies 610 after selection and 555 with full exposure. It satisfies 90 only after selection and 35 only with full exposure, a gain of 7.83 percentage points (95\% CI 5.27--10.40). Among 351 requirements unrelated to bold emphasis, the split is 37 to 20, a gain of 4.84 points (95\% CI 1.14--8.55).
+The writer sees the same 702 applicable preferences in both conditions. It follows 555 in the full drafts and 610 after selection. Comparing the same preference in each pair, we find 90 gains and 35 losses. Draft AAR rises from 79.06\% to 86.89\%. At the same time, misapplications fall from 198 to 13 out of 1,638 opportunities (MR of 12.09\% and 0.79\%).
 
-\lead{Equal access to formatting.}
-Formatting raises Joint passes from 183 to 235 with full exposure and from 309 to 336 after selection. The selection advantage is 26.92 points before rendering and 21.58 points after it.
-
-\input{figures/drafts}
-\lead{Drafts across all profiles.}
-Across all 1,170 trials, the net lead over Des2Gen is 83 passes at draft time (604 vs.\ 521) and 110 at delivery (631 vs.\ 521). Model-selected profiles account for 73 of the 83 additional draft passes and direct selection for ten (Figure~\ref{fig:draft}). Waiving bold requirements for both systems gives a draft margin of 97 (Supplement S1).
+\lead{From draft to delivery.}
+The same formatting rule raises AAR in both conditions. The selected letters retain a higher AAR (91.88\% vs.\ 88.89\%) and a lower MR (0.79\% vs.\ 11.97\%). Filtering thus helps the writer follow preferences that were available in both inputs, even before the delivery step.

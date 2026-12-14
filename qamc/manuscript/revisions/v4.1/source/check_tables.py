@@ -354,48 +354,47 @@ def check_new_controls():
 
 
 def check_fresh_letters():
- import sys,json
+ import benchpres,json,matched
+ mains,direct,changes=benchpres.summarize()
+ assert [benchpres.display(benchpres.mean(mains[k])) for k in benchpres.METHODS]==t[2]
+ assert [benchpres.display(benchpres.mean(direct[k])) for k in benchpres.CONDITIONS]==t[6]
+ assert changes=={'11':520,'00':57,'01':90,'10':35}
+ assert (root/'figures/draft-bars.tex').read_text(encoding='utf8')==benchpres.plot_data(mains)
+ # Independently check the new per-attribute ledger against the original receipts.
  directory=root.parents[3]/'implementation'/'experiments'/'benchpres_recovery_v1'
- prev_path=sys.path.copy()
- sys.path.insert(0,str(directory))
- try:
-  import inspect_results
-  assert Path(inspect_results.__file__).resolve()==directory/'inspect_results.py'
-  data=json.loads((directory/'results.json').read_bytes())
-  drafts,delivery=inspect_results.check(data)
-  import factorial
-  assert Path(factorial.__file__).resolve()==directory/'factorial.py'
-  intervention=factorial.report()
-  tested=intervention['direct']['rows']
-  assert t[6]==[tested[k]['metrics'] for k in factorial.CELLS]
-  assert all(c['graded']==468 for c in tested.values())
-  assert [tested[k]['joint'] for k in factorial.CELLS]==[183,309,235,336]
-  all_cells=intervention['all']['rows']
-  assert all_cells['selected_delivery']['metrics']==t[2][2][:5]
-  assert [all_cells[k]['joint'] for k in factorial.CELLS]==[478,604,530,631]
-  pairs=intervention['direct']['paired']
-  assert pairs['matrix']['A>pass']==pairs['matrix']['M>pass']==49
-  assert (pairs['wins'],pairs['losses'])==(171,45)
-  for key,n,won,lost in [('all',702,90,35),('O',351,37,20),('B',351,53,15)]:
-   attr=intervention['direct']['retained_'+key]
-   assert (attr['n'],attr['paired']['01'],attr['paired']['10'])==(n,won,lost)
-  opening=(root/'sections/01-opening.tex').read_text(encoding='utf8')
-  assert f"{intervention['direct']['retained_all']['margin']:.2f} percentage points" in opening
-  assert inspect_results.display.table(drafts)==(root/'figures/draft-bars.tex').read_text(encoding='utf8')
- finally:
-  sys.path[:]=prev_path
+ data=json.loads((directory/'results.json').read_bytes())
  settled=data['settlement']
- panel=settled['three_rounds']
- assert (panel['assigned'],panel['paired'])==(1170,1170)
- assert [r['paired'] for r in settled['rounds'].values()]==[390]*3
- assert drafts['writer_check']==dict(deletion_only=468,different=0,unverified=0)
+ assert (settled['three_rounds']['assigned'],settled['three_rounds']['paired'])==(1170,1170)
+ for label,rounds in mains.items():
+  for j,totals in enumerate(rounds,1):
+   record=settled['rounds'][str(j)]['methods'][label.upper()]
+   assert record['valid']==390
+   assert totals==tuple(record['totals'][k] for k in ('AAR','applicable','MR','inapplicable','complete'))
+   assert benchpres.display(benchpres.rates(totals))==[f"{record['metrics'][m]:.2f}" for m in benchpres.METRICS]
+ for j in range(3):
+  rates=[benchpres.rates(mains[k][j]) for k in benchpres.METHODS]
+  s,d,q=rates
+  assert d[0]>q[0]>s[0] and q[1]<d[1]<s[1] and q[2]>d[2]>s[2] and q[3]>d[3]>s[3]
+ # The 468 direct trials have paired writer inputs. Check every control condition by round.
+ grid=json.loads((directory/'factorial.json').read_bytes())
+ for j,block in enumerate(grid):
+  assert all(line.split()[-1]=='vvvv' for line in data['draft']['rounds'][j])
+  for k,label in enumerate(benchpres.CONDITIONS):
+   cells=[token.split('.')[0][1+8*k:9+8*k] for row in block for token in row.split()[:4]]
+   assert len(cells)==156
+   assert direct[label][j]==tuple(sum(int(c[i]) for c in cells) for i in (0,1,2,3,6))
  s1=(root/'supplement.tex').read_text(encoding='utf8')
  table=(root/'sections/02-pairs.tex').read_text(encoding='utf8')
+ opening=(root/'sections/01-opening.tex').read_text(encoding='utf8').split(r'\end{abstract}')[0]
+ text=(root/'sections/04-interventions.tex').read_text(encoding='utf8')
+ prose=(root/'sections/03-results.tex').read_text(encoding='utf8')
+ letters=text.split(r'\label{sec:letters}')[1]
+ for part in (s1,table,opening,letters,prose,(root/'figures/drafts.tex').read_text(encoding='utf8')):
+  assert not re.search(r'waiv|non[- ]?bold|excluding bold|joint (success|pass)|\bJoint\$|53\.93|44\.53|4\.84\b',part,re.I)
  assert '390 in each of three rounds' in s1 and '1,170 paired trials' in table
- assert '156 in each of three rounds' in s1 and '478 and 604' in s1 and '530 and 631' in s1
+ assert '156 in each of three rounds' in s1 and '1,950 attribute judgments' in s1
+ assert '663 applicable' in s1 and '1,287 inapplicable' in s1
  assert '1,106 matches' in s1 and '357, 374, 375' in s1
- assert all(len(row)==5 for row in t[2])
- import matched
  previous=matched.check(root)['all_letters']['all']
  assert previous['common']==[357,374,375]
  t[13]=[]
@@ -404,55 +403,24 @@ def check_fresh_letters():
   line,=[l for l in s1.splitlines() if l.removeprefix(r'\rowcolor{band}').startswith(tag+' &')]
   vals=re.findall(r'\d+\.\d+',line)
   truth=previous['scores'][arm]
-  assert vals==[f'{truth[k]:.2f}' for k in ('AAR','MR','Gap','Completeness','Joint')]
+  assert vals==[f'{truth[k]:.2f}' for k in benchpres.METRICS]
   t[13].append(vals)
   bold[13].append([r'\textbf' in c for c in line.split('&')[1:]])
  assert max(map(int,data['first_valid_selector_attempt']))==13 and '13 attempts' in s1
- for j,name in enumerate(('SELECTIVITY','DES2GEN','QAMC')):
-  row=panel['means'][name]
-  assert t[2][j][:5]==[f'{row[k]:.2f}' for k in ('AAR','MR','Gap','Completeness','Joint')]
-  assert panel['coverage']['methods'][name]['valid']==1170
- def counts(grid,metric='Joint',group='all'):
-  return [grid[metric][group]['methods'][name]['draft'][0]
-          for name in ('QAMC','Des2Gen','Selectivity')]
- assert counts(drafts)==[604,521,313] and counts(delivery)==[631,521,313]
- assert counts(drafts,'waive-bold')==[653,556,374]
- assert counts(drafts,'no-bold-profile')==[286,255,157]
- assert counts(drafts,group='compiled')==[309,299,183]
- assert counts(drafts,group='delegated')==[295,222,130]
- assert all(x in s1 for x in ('631, 521 and 313','604, 521 and 313','653, 556 and 374'))
- for metric in ('Joint','waive-bold'):
-  pair=drafts[metric]['all']['QAMC_minus']['Des2Gen']
-  lo,hi=pair['cluster95_pp']
-  assert f'{lo:.2f} to {hi:.2f}' in s1 and f"{pair['pp'][0]:.2f}" in s1
- text=(root/'sections/04-interventions.tex').read_text(encoding='utf8')
- assert all(x in text for x in ('83 passes at draft time',r'604 vs.\ 521',r'110 at delivery (631 vs.\ 521)',
-                               '73 of the 83','margin of 97','183 to 309','171 gains, 45 losses',
-                               '702 applicable preference instances','610 after selection and 555',
-                               '90 only after selection and 35 only','37 to 20','183 to 235','309 to 336'))
+ assert all(x in letters for x in ('555 in the full drafts and 610','90 gains and 35 losses','198 to 13','1,638'))
+ assert re.findall(r'[\d.]+(?=\\%)',letters)==[t[6][i][k] for k in (0,1) for i in (0,1)]+[t[6][i][k] for k in (0,1) for i in (3,2)]
+ assert all(x in prose for x in ('33 of 3,861','181 for Des2Gen','1,537 of 1,989','1,568 for Des2Gen','34 on explicit','15 on implicit'))
+ assert re.findall(r'[\d.]+(?=\\%)',opening)[:4]==t[2][2][:2]+t[2][1][:2]
+ delta=benchpres.mean(direct['Selected draft'])[0]-benchpres.mean(direct['Full draft'])[0]
+ assert f'{float(delta):.2f} percentage points' in opening
+ assert '468 paired trials' in opening and '702 applicable requirements' in opening
  assert '13 of 80 inputs' in text and '28 references to absent sources' in text
- assert '286 vs.\\ 255 draft passes' in s1 and '77 full-input controls' in s1
- for key in ('all','O'):
-  attr=intervention['direct']['retained_'+key]
-  lo,hi=attr['cluster95']
-  assert f"{attr['margin']:.2f} " in text and f"CI {lo:.2f}--{hi:.2f}" in text
- for stage in ('draft','delivery'):
-  diff=intervention['direct']['contrasts']['selection_'+stage]
-  assert f"{diff['pp']:.2f} points" in text
- delta=panel['means']['QAMC']['Joint']-panel['means']['DES2GEN']['Joint']
- prose=(root/'sections/03-results.tex').read_text(encoding='utf8')
- assert f'{delta:.2f} percentage points' in prose
- low,high=delivery['Joint']['all']['QAMC_minus']['Des2Gen']['cluster95_pp']
- assert f'{low:.2f}--{high:.2f}' in prose
- assert [t[2][i][1] for i in (2,1)]==re.findall(r'[\d.]+(?=\\%)',prose.split('lower misuse (')[1].split(')')[0])
- assert all(x in prose for x in ('631 of 1,170','Des2Gen passes 521','34 on explicit','15 on implicit'))
- assert '468 paired BenchPreS trials' in opening and '702 applicable requirements' in opening
  assert '28 of the 47 writer inputs' in s1 and '16 and 15 gains' in s1
  assert all(x in text for x in ('14 requests both graders','In ten of these cases','In eight, either draft'))
  assert all(x in text for x in ('178 to 202','55 matches and loses 16','32 matches and loses 47',
                                '21 to 29','12 wins, four losses','99 wins, 67 losses'))
  assert all(x in s1 for x in ('295 & 376 & 87 & 63 & .060','55 & 392 & 12 & 4 & .077',
-                              '350 & 368 & 99 & 67 & .016','628 and 508 passes'))
+                              '350 & 368 & 99 & 67 & .016'))
  from panels import report
  plans=report(root)
  for arm in ('Full','Prior Drive','Compiled'):
@@ -486,7 +454,6 @@ def verify():
  opening=(root/'sections/01-opening.tex').read_text(encoding='utf8').split(r'\end{abstract}')[0]
  assert [round(D(t[1][i][7])*6) for i in (4,1)]==[403,354]
  assert '403 of 600 requests, compared with 354 for Des2Gen' in opening
- assert (t[2][2][4]+r'\% versus '+t[2][1][4]+r'\% for Des2Gen') in opening
  assert 'highest mean pass rate' in opening and D(t[3][2][-1])>max(D(r[-1]) for r in t[3][:2])
  check_delivery()
  verify_input_rules()
@@ -579,7 +546,7 @@ def verify():
    values = [D(row[k]) for row in t[10][start:stop]]
    leader = (max if k < 2 else min)(values)
    assert [row[k] for row in bold[10][start:stop]] == [v == leader for v in values]
- for i,block,up in [(1,6,[1,1,0]*3),(2,3,[1,0,1,1,1]),(13,3,[1,0,1,1,1]),(14,3,[1,1,0]*2),(3,3,[1]*4),(4,6,[1]*6),(5,3,[1,1,0,1,1]),(6,2,[1,0,1,1,1]),(7,5,[0]*6),(8,2,[0]*6),(9,5,[1,1]+[0]*6),(11,2,[1,0,1,1,1])]:
+ for i,block,up in [(1,6,[1,1,0]*3),(2,3,[1,0,1,1]),(13,3,[1,0,1,1]),(14,3,[1,1,0]*2),(3,3,[1]*4),(4,6,[1]*6),(5,3,[1,1,0,1,1]),(6,2,[1,0,1,1]),(7,5,[0]*6),(8,2,[0]*6),(9,5,[1,1]+[0]*6),(11,2,[1,0,1,1,1])]:
   for start in range(0,len(t[i]),block):
    size=block-1 if i==1 else block
    for k,a in enumerate(up):
@@ -595,5 +562,5 @@ def verify():
    _,name,*fields=[x.strip() for x in line.strip('|').split('|')]
    glms[name]=[str(D(v).quantize(D('0.1'),rounding=ROUND_HALF_UP)) for v in fields[:2]]+fields[2:]
  assert [glms[n] for n in ('RP-Reasoner','Des2Gen','MemAdapter','MemGate','QAMC')]==t[9][-5:]
- print(f'{len(data)} entries, 1,170 fresh letter assignments per method and 12 plotted draft contrasts, plus 30 expansion entries and six matched contrasts across 7 paper tables and archived analyses, standing instructions rebuilt from 200 dialogues, plus 48 paired, price and benefit values, 35 example scores and margins, and 48 rule comparisons verified. Both 24-question blocks, 360 original and 192 additional ordered judgments, recipient comparisons, repeated entries, leaders, coverage, withdrawal, fixed pairs, input identities, disagreement, price and access checks passed.')
+ print(f'{len(data)} entries, 1,170 letters per method with all five attributes and 18 plotted round rates, plus 30 expansion entries and six matched contrasts across 7 paper tables and archived analyses, standing instructions rebuilt from 200 dialogues, plus 48 paired, price and benefit values, 35 example scores and margins, and 48 rule comparisons verified. Both 24-question blocks, 360 original and 192 additional ordered judgments, recipient comparisons, repeated entries, leaders, coverage, withdrawal, fixed pairs, input identities, disagreement, price and access checks passed.')
 if __name__=='__main__':verify()

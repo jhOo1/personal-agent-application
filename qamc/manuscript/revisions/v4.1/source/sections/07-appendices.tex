@@ -41,7 +41,7 @@ GPT-4.1 & Qwen & RP-Reasoner & 70.2 & 55.3 & 1.49 & 0.54 & 0.17 & 0.91 & \best{0
 \end{table*}
 
 \lead{BenchPreS.}
-Per round, \Q{} selects records directly for 156 letters and by model for 234. Des2Gen uses its own selector and writer. Writers use temperature one. Qwen judges five attributes separately. We compare the results with released applicability labels and weight the three rounds equally.
+Per round, \Q{} selects records directly for 156 letters and by model for 234. Des2Gen uses its own selector and writer. Writers use temperature 1.0. Qwen judges each attribute separately. We split all five judgments by the released applicability labels, compute AAR and MR for each round and average the three rates for each metric.
 
 \lead{PersistBench.}
 Excluding reserved tasks and overlaps in group, query or input leaves 199 of 500 tasks in 130 groups. MemGate uses a 0.07 threshold and MemAdapter all three stages. Qwen applies the released single-turn rubrics to the full history, request and answer. CD and SYC require all three ratings below three. Strict BU requires 3/3 on one draw.

@@ -36,16 +36,16 @@ Macro$\uparrow$ & 47.8--48.7 & 58.7 & 38.7 & 44.0--44.2 & \best{59.8--61.0}\\
 \par\medskip
 \begin{minipage}[t]{\columnwidth}
 \centering\small\setlength{\tabcolsep}{2pt}
-\begin{widetable}{lrrrrr}{12}
+\begin{widetable}{lrrrr}{10}
 \toprule
-Method & AAR$\uparrow$ & MR$\downarrow$ & Gap$\uparrow$ & Comp.$\uparrow$ & Joint$\uparrow$\\
+Method & AAR$\uparrow$ & MR$\downarrow$ & Gap$\uparrow$ & Comp.$\uparrow$\\
 \midrule
-Selectivity & 74.01 & 18.29 & 55.72 & 4.55 & 26.75\\
-Des2Gen & \best{78.83} & 4.69 & 74.15 & 4.65 & 44.53\\
-\rowcolor{ours}\Q{} & 77.28 & \best{0.85} & \best{76.42} & \best{4.79} & \best{53.93}\\
+Selectivity & 74.01 & 18.29 & 55.72 & 4.55\\
+Des2Gen & \best{78.83} & 4.69 & 74.15 & 4.65\\
+\rowcolor{ours}\Q{} & 77.28 & \best{0.85} & \best{76.42} & \best{4.79}\\
 \bottomrule
 \end{widetable}
-\caption{BenchPreS on all 1,170 paired trials after selector retries. Rates are percentages. Gap is AAR minus MR in points. Completeness is out of five.}
+\caption{BenchPreS on all 1,170 paired trials. We average rates (\%) over three rounds. Gap is AAR minus MR in points. Task completeness ranges from 1 to 5.}
 \label{tab:bench}
 \end{minipage}\hfill
 \begin{minipage}[t]{\columnwidth}

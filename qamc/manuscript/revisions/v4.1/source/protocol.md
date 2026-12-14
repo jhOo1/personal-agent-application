@@ -1,5 +1,7 @@
 # QAMC evaluation protocol and coverage for the expanded comparison
 
+This file documents the archived comparison. For the current BenchPreS results see [S1](../QAMC_Supplement_S1.pdf), [the scoring guide](README.md#benchpres-replication) and [the attribute-level calculation](benchpres.py).
+
 We evaluate generated responses to requests with fixed user histories. The primary writer and grader use the served Qwen3.8-Flash alias. The second RPEval evaluation changes the execution backbone to GPT-4.1 and keeps grading fixed. We used benchmark examples to refine the routing and writing rules. Development included some RPEval requests and all BenchPreS request texts. Some request–profile pairs were new. Some generations come from earlier collection windows. We reuse drafts and scores when the writer request and scoring protocol match.
 
 ## Matched comparisons

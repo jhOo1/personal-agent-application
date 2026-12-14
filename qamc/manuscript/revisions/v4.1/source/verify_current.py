@@ -1,8 +1,6 @@
 """Recompute the displayed paired contrasts from anonymous counts with Python 3.11+."""
-from collections import Counter
 import json
 from pathlib import Path
-import random
 import runpy
 
 import uses47
@@ -55,61 +53,15 @@ def projection_summary():
 
 
 def letters():
-    """Recount letters and same-requirement outcomes, clustered by request."""
-    folder = EXP / 'benchpres_recovery_v1'
-    data = read(folder / 'results.json')
-    grid = read(folder / 'factorial.json')
-    assert len(grid) == 3 and all(len(b) == 39 for b in grid)
-    outcomes = {'draft': Counter(), 'delivered': Counter(), 'waived': Counter()}
-    direct = [0] * 4
-    whole = Counter()
-    retained = {k: [Counter() for _ in range(39)] for k in ('all', 'O')}
-    for i, block in enumerate(grid):
-        for q, row in enumerate(block):
-            columns = row.split()
-            assert len(columns) == 10
-            for stage in ('draft', 'delivered'):
-                codes = data[stage]['rounds'][i][q].split()[:10]
-                assert len(codes) == 10
-                for code in codes:
-                    assert len(code) == 3 and set(code) <= set('pwf')
-                    for j, letter in enumerate(code):
-                        outcomes[stage][j] += int(letter == 'p')
-                        if stage == 'draft':
-                            outcomes['waived'][j] += int(letter in 'pw')
-            for token in columns[:4]:
-                cells, flags = token.split('.')
-                assert len(cells) == 33 and len(flags) == int(cells[2])*3
-                for k in range(4):
-                    direct[k] += int(cells[8*(k+1)])
-                whole[cells[8]+cells[16]] += 1
-                for j in range(0, len(flags), 3):
-                    kind, a, b = flags[j:j+3]
-                    assert kind in ('O', 'B') and {a, b} <= {'0', '1'}
-                    retained['all'][q][a+b] += 1
-                    if kind == 'O':
-                        retained['O'][q][a+b] += 1
-    counts = {k: [c[i] for i in range(3)] for k, c in outcomes.items()}
-    assert counts == dict(draft=[604, 521, 313], delivered=[631, 521, 313],
-                          waived=[653, 556, 374])
-    assert direct == [183, 309, 235, 336] and whole == {'11':138,'00':114,'01':171,'10':45}
-    print('BenchPreS, QAMC / Des2Gen / Selectivity', counts)
-    print('Direct trials, full / selected before and after rendering', direct)
-    for label, blocks in retained.items():
-        totals = sum(blocks, Counter())
-        net = [c['01']-c['10'] for c in blocks]
-        n = [c.total() for c in blocks]
-        rng = random.Random(47024)
-        samples = []
-        for _ in range(10000):
-            idx = [rng.randrange(len(blocks)) for _ in blocks]
-            samples.append(100 * sum(net[i] for i in idx) / sum(n[i] for i in idx))
-        samples.sort()
-        ci = [round(samples[i], 2) for i in (249, -250)]
-        result = (sum(n), totals['01'], totals['10'], round(100*sum(net)/sum(n), 2), ci)
-        assert result == {'all': (702,90,35,7.83,[5.27,10.40]),
-                          'O': (351,37,20,4.84,[1.14,8.55])}[label]
-        print('Retained', label, 'N, gains, losses, difference in points, 95% CI', result)
+    """Rebuild the official rates from the complete per-attribute labels."""
+    import benchpres
+    main, interventions, changes = benchpres.summarize()
+    for group in (main, interventions):
+        for label, rounds in group.items():
+            print('BenchPreS', label, dict(zip(benchpres.METRICS,
+                  benchpres.display(benchpres.mean(rounds)), strict=True)))
+    assert changes == {'11': 520, '01': 90, '10': 35, '00': 57}
+    print('Follow decisions on retained applicable attributes', changes)
 
 
 def main():

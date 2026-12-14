@@ -1,34 +1,39 @@
 \par\medskip\noindent\begin{minipage}{\linewidth}
-\centering\small
-\definecolor{draftink}{RGB}{18,83,129}
-\definecolor{waived}{RGB}{157,67,20}
-\setlength{\tabcolsep}{1pt}
-\setlength{\unitlength}{1.43pt}
-\renewcommand{\arraystretch}{1.14}
-\newcommand{\draftbar}[7]{%
- \begin{picture}(38,6)
- \put(0,2.6){\color{black!16}\rule{38\unitlength}{.4pt}}
- \put(#2,-.7){\color{black!62}\rule{.5pt}{10.5pt}}
- \put(#3,2.35){\color{#1}\rule{#4\unitlength}{1.05pt}}
- \put(#5,1.4){\makebox(0,0)[b]{\color{#1}\rule{3.8pt}{3.8pt}}}
- \end{picture}\hspace{.5em}\makebox[1.65em][r]{\textcolor{#1}{\footnotesize #7}}}
-\newcommand{\nativebar}{\draftbar{draftink}}
-\newcommand{\waivebar}{\draftbar{waived}}
-\newcommand{\plotaxis}{%
- \begin{picture}(38,5.8)
- \put(7.6,1){\makebox(0,0)[b]{\scriptsize 0}}
- \put(22.8,1){\makebox(0,0)[b]{\scriptsize 20}}
- \put(38,1){\makebox(0,0)[b]{\scriptsize 40}}
- \end{picture}}
-\makeatletter\let\lettersinput\@@input\makeatother
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
-\toprule
-Path & \multicolumn{1}{c}{vs.\ Des2Gen} & \multicolumn{1}{c@{}}{vs.\ Selectivity}\\
-\midrule
-\lettersinput figures/draft-bars.tex
-& \plotaxis & \plotaxis\\
-\bottomrule
-\end{tabular*}
-\captionof{figure}{BenchPreS draft Joint. Squares give the advantage of \Q{} over each baseline in percentage points. Lines give 95\% request bootstrap intervals. \emph{Waive} scores the same drafts without the bold requirement.}
-\label{fig:draft}
-\end{minipage}\par
+\centering\footnotesize
+\definecolor{qink}{RGB}{12,82,137}
+\definecolor{dink}{RGB}{169,76,10}
+\definecolor{sink}{RGB}{74,80,86}
+\setlength{\unitlength}{\dimexpr\linewidth/212\relax}
+\newcommand{\qampoint}{\color{qink}\makebox(0,0){\small$\bullet$}}
+\newcommand{\despoint}{\color{dink}\makebox(0,0){\rule{3.2\unitlength}{3.2\unitlength}}}
+\newcommand{\selpoint}{\color{sink}\makebox(0,0){\small$\circ$}}
+\newcommand{\baselineplot}{\color{black!20}\rule{80\unitlength}{.4pt}}
+\newcommand{\benchrow}[7]{%
+  \put(0,\numexpr 58-12*#1\relax){\begin{picture}(212,0)
+    \put(12,0){\makebox(0,0){#1}}
+    \put(32,0){\baselineplot}\put(126,0){\baselineplot}
+    \put(32,0){\begin{picture}(80,0)
+      \put(#2,0){\selpoint}\put(#3,0){\despoint}\put(#4,0){\qampoint}
+    \end{picture}}
+    \put(126,0){\begin{picture}(80,0)
+      \put(#5,0){\selpoint}\put(#6,0){\despoint}\put(#7,0){\qampoint}
+    \end{picture}}
+  \end{picture}}}
+\newcommand{\markat}[2]{%
+  \put(#1,16){\color{black!12}\rule{.4pt}{35\unitlength}}%
+  \put(#1,9){\makebox(0,0){#2}}}
+\begin{picture}(212,82)
+\put(106,77){\makebox(0,0){%
+  \begin{picture}(8,4)\put(3,2){\selpoint}\end{picture}Selectivity\quad
+  \begin{picture}(8,4)\put(3,2){\despoint}\end{picture}Des2Gen\quad
+  \begin{picture}(8,4)\put(3,2){\qampoint}\end{picture}\Q{}}}
+\put(12,60){\makebox(0,0){Round}}
+\put(72,60){\makebox(0,0){AAR (\%) $\uparrow$}}
+\put(166,60){\makebox(0,0){MR (\%) $\downarrow$}}
+\markat{32}{70}\markat{68.364}{75}\markat{104.727}{80}
+\markat{126}{0}\markat{166}{10}\markat{206}{20}
+\input{figures/draft-bars}
+\end{picture}
+\captionof{figure}{BenchPreS by round. On the same 390 pairs in each round, \Q{} has the lowest MR and the second-highest AAR.}
+\label{fig:letters}
+\end{minipage}\par\medskip

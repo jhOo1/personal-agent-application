@@ -12,7 +12,7 @@ REV = ROOT.parent
 EXP = ROOT.parents[3] / 'implementation' / 'experiments'
 PAIR = 'paired_advice_v1/projection10_qwen_v1/'
 SOURCE = (
-    'verify_current.py', 'evidence.py', 'sections/02-pairs.tex',
+    'verify_current.py', 'benchpres.py', 'evidence.py', 'sections/02-pairs.tex',
     'qwen_full.json', 'des2gen_split.json', 'memadapter_split.json',
     'gpt_panel.json', 'gpt_status.json', 'expanded_draws.json',
     'ablation_pairs.json', 'paired_grades.json', 'withdrawal_grades.json',
@@ -20,7 +20,7 @@ SOURCE = (
     'uses47.py', 'uses47.json',
 )
 EXPERIMENTS = (
-    'benchpres_recovery_v1/results.json', 'benchpres_recovery_v1/factorial.json',
+    'benchpres_recovery_v1/attributes.json',
     'paired_advice_v1/projection10.json', 'records47_v1/grades.json',
     *(PAIR + f for f in ('check.py', 'projection.json', 'projection_glm.json',
                         'records_glm.json', 'binary_glm.json', 'severity.json')),
@@ -39,9 +39,8 @@ Python 3.11 or newer. The analysis uses the standard library and makes no model 
     python -B analysis/experiments/paired_advice_v1/projection10_qwen_v1/check.py
 
 The first script recomputes primary RPEval scores from split totals and anonymous
-grades, PersistBench pass rates, the reader and projection study, BenchPreS draft
-and delivery counts, and paired changes in adherence. Each bootstrap draw resamples
-requests with all associated profiles, conditions and rounds. The second script
+grades, PersistBench pass rates, the reader and projection study, BenchPreS rates
+and task completeness, and paired changes in adherence. The second script
 reports the three withdrawal conditions on ten mixed profiles and checks both
 graders' scores. On the same 47 profiles in S1, the missing GLM score for the
 records-only comparison is supplied separately. Table 6's secondary GLM panels
@@ -49,12 +48,16 @@ are aggregate results. The archive has no individual scores for those panels.
 
 ## Letter scores
 
-The three characters in a BenchPreS outcome are ordered QAMC, Des2Gen, Selectivity.
-The code p denotes a Joint pass, w a pass only after waiving bold, and f a failure
-under both criteria. On the four direct profiles, factorial cells store the full
-draft, selected draft, full delivery and selected delivery. Flags B and O indicate
-bold and other requirements. The two digits give adherence in the full and
-selected drafts, respectively.
+Each row of attributes.json contains five gold applicability bits, a direct-path
+indicator, then three rounds. The first three entries per round are deliveries
+from Selectivity, Des2Gen and QAMC. On direct-path trials the last two entries
+give the rendered full input control and the selected draft. A dash reuses the
+identical text's original grade. Every scored entry contains five follow decisions
+in the original attribute order and a task completeness score from 1 to 5.
+The scorer uses every attribute. It computes AAR and MR separately in each round,
+then averages the rounds equally. See the BenchPreS task and scoring instructions
+at https://huggingface.co/datasets/sangyon/BenchPreS and the paper at
+https://aclanthology.org/2026.emnlp-main.1040/.
 """
 
 

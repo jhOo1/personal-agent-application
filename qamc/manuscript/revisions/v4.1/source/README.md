@@ -13,6 +13,7 @@ Run the following from this directory. The checks use Python 3.11 or newer and t
 
 ~~~sh
 python -B check_tables.py
+python -B benchpres.py
 python -B verify_current.py
 python -B package_review.py
 python -B mechanism_evidence.py
@@ -27,7 +28,9 @@ python -B standing/role_bounds.py
 
 ## BenchPreS replication
 
-Table 2 and Figure 3 use the [complete replication and graded drafts](../../../../implementation/experiments/benchpres_recovery_v1/RESULTS.md). The check rebuilds all 12 draft contrasts and their request-level intervals. S1 reports the earlier run separately. Table 5 crosses source exposure with rendering on the same 468 direct trials. The original 566-draw first-batch comparison remains in the separate analysis archive.
+Table 2 and Figure 3 use all five judgments per letter for 390 request–profile pairs in each of three rounds. See the [released scoring definitions](https://huggingface.co/datasets/sangyon/BenchPreS) and the [BenchPreS paper](https://aclanthology.org/2026.emnlp-main.1040/) §§3.3, 4.1 and 5.3. The [exporter](../../../../implementation/experiments/benchpres_recovery_v1/export_attributes.py) verifies individual grades against the pinned public release. Run it with the private collection directory as its sole argument to write the anonymous ledger to standard output. Only this export needs DuckDB. The checked-in [ledger](../../../../implementation/experiments/benchpres_recovery_v1/attributes.json) suffices for all public checks.
+
+The [scoring script](benchpres.py) separates the five follow decisions with the five original applicability labels. It computes AAR, MR, their difference and task completeness for each round, then averages the three rounds equally. The same script scores all four Table 5 conditions. The ablation includes 468 trials with identical writer prompts apart from the deleted records. S1 reports the earlier delivery panel separately. The historical 566-trial comparison remains in the analysis archive.
 
 ## Paired withdrawal
 
