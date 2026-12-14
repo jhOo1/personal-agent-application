@@ -98,3 +98,21 @@ systems pass 20, 28 and 16 of 39 letters, respectively. All four no-bold
 profiles still contain an inapplicable emoji preference. The waiver and the
 natural no-bold subset are different checks. Neither establishes a general
 advantage over Des2Gen on the compiled path.
+
+## Manuscript readout
+
+Run `python -B -m unittest -q test_drafts test_display`. The plotting check
+uses only a synthetic fixture. The real readout takes a fully verified ledger
+and the independent JSON settlement from `settle_bench_rounds.py`.
+
+```sh
+python -B display.py all_rounds.json settlement.json
+```
+
+This command refuses interim grids. It checks the raw draft pass ranges
+independently, confirms every matched delivered pass count and the
+per-method coverage in all three rounds, then prints LaTeX rows. Comparisons
+for Direct, Model and All use the same horizontal scale. Thin intervals
+come from resampling requests. Thick intervals and printed endpoints use
+the original fixed assignments. Joint and the separate waiver use the
+same draws. The printed endpoints round to one decimal place.
