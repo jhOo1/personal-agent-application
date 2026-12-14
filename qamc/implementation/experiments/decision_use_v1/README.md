@@ -21,6 +21,7 @@ The [research plan and findings](RESEARCH.zh.md) give the motivation in Chinese.
 | Can one decision affect several profiles? | [Independent generations](ADVICE.md), [recovered plans](PARTIAL.md), [overlapping preferences](SOFT.md) |
 | When may a preference change the order of feasible options? | [Ranking](MANDATE.md), [96 additional inputs](FRONTIER.md), [context](CONTEXT_RANK.md) |
 | Which denial can the agent safely revisit? | [Single-source agreement](EXCEPTION.md), [situations and projects](REFERENT.md) |
+| When is a record relevant enough to use but too weak to decide the answer? | [Four waves of advice](PROFILE_COMPLETION.md), [the reader's second choice](PRIORITY.md) |
 | Did the writer have a relevant record? | [Input reconstruction](TARGET.md#where-did-direct-still-fail), [content and brevity](FOCUS.md) |
 | Can two people benefit from the same new proposal? | [Paired bundle search](ASSEMBLY.md) |
 
@@ -31,16 +32,17 @@ python -B confirmation_results.py --check reserved.json
 python -B local_scope_results.py --check local_recovery.json
 python -B support_results.py --check support_comparison.json
 python -I -B verify_followup.py
+python -I -B verify_phase_three.py
 ~~~
 
-The last command checks eleven follow-up ledgers with the Python standard library. It reconstructs aggregate scores from anonymous records, repeats the paired analyses and derives both product decisions from the menu design. See [the letter experiment](LETTER.md) for the equal-budget editor comparison and the 1,170-position replay. See [the role comparison](TARGET.md) for the difference between a fresh draw on affected inputs and a new run on the entire benchmark.
+The last two commands check the follow-up and third-stage ledgers with the Python standard library. They reconstruct aggregate scores from anonymous records, repeat the paired analyses and derive the product decisions from the menu design. The role check verifies the margins. [Full reference-role recovery](PROFILE_COMPLETION.md) also requires the local benchmark archive. See [the letter experiment](LETTER.md) for the equal-budget editor comparison and the 1,170-position replay. See [the role comparison](TARGET.md) for the difference between a fresh draw on affected inputs and a new run on the entire benchmark. The reported development results cover separate interventions. A joint policy still needs its own evaluation.
 
 ## Research question
 
 A user who favors one laptop brand may want both a recommendation and a factual comparison of every affordable model's battery life. Which part of that task can a brand preference change? A planner sees the current assignment alone. A reader proposes links from exact spans of personal records to the planner's decisions. A typed projection restricts each span to permitted roles in that decision. Removing a source also removes all its uses. The writer receives the complete task plan in both arms.
 
 - **Applicability.** A preference may rank options for a personal recommendation. It cannot supply evidence in an independent comparison. A recipient's constraint can restrict feasible choices.
-- **Discovery.** Preferences can suggest an option without forcing a different outcome. The [paired choice probe](SHARED_CHOICE.md) tests selection from a fixed menu. To test discovery, the agent would have to propose the options first.
+- **Discovery.** Preferences can suggest an option without forcing a different outcome. The [paired choice probe](SHARED_CHOICE.md) tests selection from a fixed menu. The [bundle search](ASSEMBLY.md) traces when each profile first proposes the shared optimum.
 - **Realization.** Track the retention of admissible links and the resulting answer quality separately. A single malformed link cannot clear the rest of the packet.
 
 ## Before the first live trial
