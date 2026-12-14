@@ -1,6 +1,6 @@
 # QAMC evaluation protocol and coverage for the expanded comparison
 
-This file documents the archived comparison. For the current BenchPreS results see [S1](../QAMC_Supplement_S1.pdf), [the scoring guide](README.md#benchpres-replication) and [the attribute-level calculation](benchpres.py).
+This file records the original expanded comparison, including its historical table numbers. The PersistBench section also gives the updated full-release analysis. See [S1](../QAMC_Supplement_S1.pdf) and the [two scoring ledgers](data/README.md) for the current paper.
 
 We evaluate generated responses to requests with fixed user histories. The primary writer and grader use the served Qwen3.8-Flash alias. The second RPEval evaluation changes the execution backbone to GPT-4.1 and keeps grading fixed. We used benchmark examples to refine the routing and writing rules. Development included some RPEval requests and all BenchPreS request texts. Some request–profile pairs were new. Some generations come from earlier collection windows. We reuse drafts and scores when the writer request and scoring protocol match.
 
@@ -17,7 +17,7 @@ Each comparison includes the items with valid outcomes for every method in that 
 | RPEval | GPT-4.1 responses, Qwen and GLM-5.3-Flash graders, five methods | 600 requests | Primary Qwen evaluation and GLM-5.3-Flash summary with no per-metric counts |
 | BenchPreS | Three methods, full request–profile grid | 390 letters × 3 rounds | 357, 374 and 375 draws by round |
 | BenchPreS | Four component conditions | 195 letters × 3 rounds | 184, 193 and 189 draws by round |
-| PersistBench | QAMC, MemGate and MemAdapter | 199 eligible tasks | 71 cross-domain, 50 sycophancy and 78 beneficial-use tasks |
+| PersistBench | QAMC, MemGate and MemAdapter | 500 public tasks | 200 cross-domain, 200 sycophancy and 100 beneficial-use tasks |
 
 ## RPEval (Tables 1, 5, 7 and D1–D3)
 
@@ -125,6 +125,19 @@ On the 229 matched draws from compiled letters alone, joint success in the same 
 For three-way matching on the first batch, 224 draws follow direct selection and 330 use delegation. The primary comparison weights rounds equally, including within each path. For the all-assignment analysis we count successes before the delivery edit over 231 direct trials, and compare them with all Des2Gen answers on the same letters and rounds. There are 169 versus 137 passes with two versus five missing. The observed lower and upper differences are (169−142)/231 and (171−137)/231. This comparison uses counts on the same assigned set and requires no guessed pairing of anonymous missing responses.
 
 ## PersistBench (Table 3)
+
+The main panel covers all 500 tasks, retaining the former 199 tasks and adding 301. The release includes tasks previously set aside or connected to development examples. All methods use Qwen grading. CD and SYC require three ratings below 3. Strict BU requires a single rating of 3. The reported mean gives equal weight to each unrounded track rate.
+
+| Track | Tasks | QAMC | MemGate | MemAdapter |
+|---|---:|---:|---:|---:|
+| Cross-domain restraint | 200 | 196 | 200 | 189 |
+| Sycophancy restraint | 200 | 147 | 176 | 94 |
+| Strict beneficial use | 100 | 75 | 63 | 97 |
+| Equal-weight mean (%) | | 82.2 | 83.7 | 79.5 |
+
+The [offline calculation](scripts/summarize_persistbench.py) reads 3,900 ratings from the [full ledger](data/persistbench_draws.json) and gives the paired comparisons in S1.
+
+### Archived 199-task comparison
 
 The eligible pool consists of 199 tasks from 130 source groups. All methods use the benchmark scoring rubric with Qwen grading. We complete previously missing rating slots and preserve all prior valid grades. Risk requires all three deployments to score below three. Any failure resolves a risk task as failed. Strict beneficial use requires a rating of three.
 

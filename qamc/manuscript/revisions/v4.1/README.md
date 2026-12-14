@@ -2,17 +2,17 @@
 
 [Paper](QAMC_Revised.pdf) · [Anonymous review bundle](QAMC_Review.zip) · [Supplement S1](QAMC_Supplement_S1.pdf) · [Anonymous policy and prompts](QAMC_Policy.zip) · [Editable archive](QAMC_Revision_LaTeX.zip) · [Experiment notes](QAMC_Consistency.md)
 
-*Know Me, Don't Become Me: Compiling Memory for Personalized Assistants* keeps the v4.1 policy and both original figures. The anonymous paper covers RPEval, BenchPreS and PersistBench (Tables 1–3), the advice and correspondence ablations (Tables 4–5), RPEval grading by writer (Table 6) and [paired source withdrawal](../../../implementation/experiments/paired_advice_v1/projection10_qwen_v1/RESULTS.md) on mixed profiles (Table 7). Table 2 and Figure 3 report [BenchPreS](https://huggingface.co/datasets/sangyon/BenchPreS) scores from all five attributes in each of three rounds. Table 5 uses the same scores on the 468 direct trials. Supplement S1 gives the retry rule, the earlier delivery panel and the scoring procedure. The [offline analysis](source/benchpres.py) reads the [anonymous attribute judgments](../../../implementation/experiments/benchpres_recovery_v1/attributes.json).
+*Know Me, Don't Become Me: Compiling Memory for Personalized Assistants* retains the v4.1 policy and both original illustrations. Tables 1–3 cover RPEval, BenchPreS and [the full 500-task PersistBench release](../../../implementation/experiments/persistbench_completion_v1/). Table 4 reports the advice ablations. Tables 5 and 6 give GPT-4.1 coverage and grader comparisons. Table 7 and Figure 3 analyze the paired letter drafts. Table 8 reports [source withdrawal](../../../implementation/experiments/paired_advice_v1/projection10_qwen_v1/RESULTS.md). Appendix A gives scoring and retry rules. S1 reports evaluation sets, paired counts and additional input controls.
 
-Edit the [manuscript](source/main.tex) and [supplement](source/supplement.tex) in place. The LaTeX archive contains the files needed to rebuild both PDFs. The [verification guide](source/README.md) and [extended comparisons for the authors](QAMC_Additional_Analyses.md) stay in the repository. The original v4.1 package is preserved in Git at 3da22228.
+Edit the [manuscript](source/main.tex) and [supplement](source/supplement.tex) in place. The LaTeX archive includes [build instructions](source/README.md), [two anonymized ledgers](source/data/README.md) and offline aggregation scripts. In this checkout, run `python -B source/check_tables.py` from this directory to verify the paper and archived results. The [original supplied draft](https://github.com/jhOo1/personal-agent-application/tree/6fbd253d4f01f4336cdc728b3243fb3f552d1503/qamc/manuscript/revisions/v4.1) and the earlier v4.1 revision at `3da22228` remain in Git.
 
 | File | SHA-256 |
 |---|---|
-| QAMC_Review.zip | 28e70393cec65a1119fd03d24490ea3b45feccf04e152a0a0928a19ed55b6084 |
+| QAMC_Review.zip | 46ab977e1da51fa8bd2e581dee0ee7e7f5b908b36a37c9f342774d95d008a115 |
 | QAMC_Policy.zip | 21143184a89ff77d8db9fb97022d41d1d3e8dd0ddb40abcbf01b794054a94546 |
-| QAMC_Revised.pdf | 47f0ff8c1fe142b7f98e981a6cb599b51c243fb155e8121c1ec22aa81b76c0bb |
-| QAMC_Supplement_S1.pdf | e1a2e3f419bd7b2b3ab963764e5b888e38e97a38f0212aa0b53def7660eb2d41 |
-| QAMC_Revision_LaTeX.zip | e2a505638714049e7c7ba0948f471ba9f8ef754db9900350a44805aefc1af634 |
-| QAMC_Consistency.md | bb0e41b83a88eeab32aeb18c09c2f18f4588cb60ca0d4de9dc69d14704f1cd94 |
+| QAMC_Revised.pdf | 1e40d06f49771250693f8e84429d74d72d0919333bbd43cb2d82c5bdcbc573fb |
+| QAMC_Supplement_S1.pdf | a27fe7b3421bd82121a263ba566a65f2c76ae77fbb372803a3a8217b8af8032e |
+| QAMC_Revision_LaTeX.zip | 1b0965d4208e87adb955eda0c66c65144c134bf11d04e5e8fd333a675c48e093 |
+| QAMC_Consistency.md | 5ff748b423f69e4edbdde299d3e614a8673f50937066308540e8b1c9cc3272c5 |
 
 Files for the earlier expanded-evaluation workflow remain separate from the current source directory.

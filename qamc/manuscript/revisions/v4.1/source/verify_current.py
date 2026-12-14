@@ -55,11 +55,15 @@ def projection_summary():
 def letters():
     """Rebuild the official rates from the complete per-attribute labels."""
     import benchpres
-    main, interventions, changes = benchpres.summarize()
-    for group in (main, interventions):
+    main, interventions, changes = benchpres.summarize(ROOT / 'data/benchpres_attributes.json')
+    from scripts.summarize_benchpres import report
+    scores = report()
+    for group, key in ((main, 'main'), (interventions, 'direct')):
         for label, rounds in group.items():
-            print('BenchPreS', label, dict(zip(benchpres.METRICS,
-                  benchpres.display(benchpres.mean(rounds)), strict=True)))
+            rates = scores[key][label]['mean']
+            assert benchpres.display(benchpres.mean(rounds)) == [
+                f'{rates[k]:.2f}' for k in benchpres.METRICS]
+            print('BenchPreS', label, {k: f'{v:.2f}' for k, v in rates.items()})
     assert changes == {'11': 520, '01': 90, '10': 35, '00': 57}
     print('Follow decisions on retained applicable attributes', changes)
 
@@ -78,7 +82,7 @@ def main():
     mechanism_evidence.report(ROOT)
     letters()
     rows, controls = projection_summary()
-    print('Table 7, no removal / records / both', rows)
+    print('Table 8, no removal / records / both', rows)
     print('S1, prior / records / compiled', {k: v['whole_P_R_C'] for k,v in controls.items()})
 
 

@@ -2,7 +2,7 @@
 
 [Current method paper (v4.1)](revisions/v4.1/QAMC_Revised.pdf) · [Supplement S1](revisions/v4.1/QAMC_Supplement_S1.pdf) · [LaTeX source](revisions/v4.1/QAMC_Revision_LaTeX.zip) · [Data checks](revisions/v4.1/QAMC_Consistency.md)
 
-The working manuscript is [v4.1](revisions/v4.1/). Edit [main.tex](revisions/v4.1/source/main.tex) and [supplement.tex](revisions/v4.1/source/supplement.tex) in place. The manuscript retains its original algorithm and both figures. RPEval and PersistBench use the completed comparisons described in S1.
+The working manuscript is [v4.1](revisions/v4.1/). Edit [main.tex](revisions/v4.1/source/main.tex) and [supplement.tex](revisions/v4.1/source/supplement.tex) in place. It retains the v4.1 policy and both original illustrations. Tables 1–3 cover RPEval, 1,170 paired BenchPreS trials and the [full 500-task PersistBench evaluation](../implementation/experiments/persistbench_completion_v1/results.json).
 
 ## Other drafts
 

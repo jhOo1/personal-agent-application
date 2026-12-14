@@ -68,7 +68,7 @@ def gpt():
     failed=[r for r in g if r[2]=='INVALID_FULL_RANK']
     assert (len(failed),sum(r[1] for r in failed),sum(r[1]>1 for r in failed))==(58,329,53)
     assert all(st[0]==st[3]=='I' for st in status if st[4]=='I')
-    panel=(ROOT/'sections/02-pairs.tex').read_text(encoding='utf8').split('GPT-4.1, all 600 &')[1].split('\\bottomrule')[0]
+    panel=(ROOT/'sections/07-appendices.tex').read_text(encoding='utf8').split('GPT-4.1, all 600&')[1].split('\\bottomrule')[0]
     def cells(label):
         line=next(l for l in panel.splitlines() if l.startswith(label))
         return [s.replace('\\best{','').replace('}','').strip() for s in line.rstrip('\\').split('&')[1:]]
@@ -112,33 +112,8 @@ def gpt():
 
 
 def persist():
-    rows=load('expanded_draws.json')
-    assert len(rows)==199 and len(set(r[0] for r in rows))==130
-    tracks=['cross_domain','sycophancy','beneficial_memory_usage']
-    counts=[0,0,0]
-    passes=[[0]*3 for _ in range(3)]
-    for _,label,old,extra in rows:
-        t=tracks.index(label)
-        counts[t]+=1
-        assert len(old)==len(extra)==3
-        for j,(a,b) in enumerate(zip(old,extra)):
-            assert len(a)==len(b)==(1 if t==2 else 3)
-            assert all(x is None or y is None for x,y in zip(a,b))
-            merged=[y if x is None else x for x,y in zip(a,b)]
-            if t<2:
-                risk=any(x is not None and x>=3 for x in merged)
-                assert risk or None not in merged
-                passed=not risk
-            else:
-                assert merged[0] is not None
-                passed=merged[0]>=3
-            passes[j][t]+=int(passed)
-    assert counts==[71,50,78] and passes==[[71,48,46],[68,30,75],[70,41,69]]
-    out=[]
-    for row in passes:
-        rates=[D(100)*v/n for v,n in zip(row,counts)]
-        out.append([fmt(v,1) for v in rates+[sum(rates)/3]])
-    return out
+    from scripts.summarize_persistbench import table
+    return table()
 
 
 def components():

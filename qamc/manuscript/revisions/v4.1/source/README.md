@@ -28,6 +28,7 @@ The two outputs are `main.pdf` and `supplement.pdf`. The source uses the unmodif
 - `figures/retained_preferences.pdf`: paired Selectivity/QAMC draft results for adherence to retained applicable preferences and misuse of inapplicable preferences. Panels use separate rate scales and absolute percentage-point changes; PNG and editable SVG versions are also included.
 - `scripts/plot_retained.py`: regenerates that vector plot from reported counts; no model calls.
 - `data/benchpres_attributes.json` and `scripts/summarize_benchpres.py`: preserved attribute judgments and deterministic aggregation for the main BenchPreS table and direct-path comparison, including Joint success.
+- `data/persistbench_draws.json` and `scripts/summarize_persistbench.py` reproduce the three track rates, their equal-weight mean and the paired comparisons for all 500 tasks.
 - `supplement.tex`: evaluation-set map and additional input controls.
 - `QAMC_Policy.zip`: unchanged frozen implementation and prompts supplied with this manuscript.
 

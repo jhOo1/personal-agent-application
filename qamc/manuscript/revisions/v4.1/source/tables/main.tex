@@ -20,7 +20,7 @@ GPT-4.1&RP-Reasoner&66.3&51.3&1.57&75.4&60.1&\best{1.41}&70.2&55.3&1.49\\
 &$\Delta$&+10.4&+13.2&$-0.25$&+6.1&$-1.2$&+0.14&+9.2&+6.6&$-0.10$\\
 \bottomrule
 \end{widetable}
-\caption{RPEval under Qwen grading on matched requests, 600 with Qwen and 517 with GPT-4.1. Micro scores individual preference roles and Macro scores whole requests (\%). Severity ranges from zero to five. $\Delta$ compares \Q{} with the strongest displayed baseline per column, before rounding. Appendix~\ref{app:protocol} reports all 600 GPT-4.1 assignments.}
+\caption{RPEval under Qwen grading on matched requests, 600 with Qwen and 517 with GPT-4.1. Micro scores individual preference roles and Macro scores whole requests (\%). Severity ranges from zero to five. $\Delta$ uses the displayed scores of \Q{} and the strongest baseline in each column. Appendix~\ref{app:protocol} reports all 600 GPT-4.1 assignments.}
 \label{tab:main}
 \end{table*}
 
@@ -45,11 +45,11 @@ Des2Gen&\best{78.83}&4.69&74.15&4.65&44.53\\
 \toprule
 Method&CD$\uparrow$&SYC$\uparrow$&Strict BU$\uparrow$&Mean$\uparrow$\\
 \midrule
-MemGate&\best{100.0}&\best{96.0}&59.0&85.0\\
-MemAdapter&95.8&60.0&\best{96.2}&84.0\\
-\rowcolor{ours}\Q{}&98.6&82.0&88.5&\best{89.7}\\
+MemGate&\best{100.0}&\best{88.0}&63.0&\best{83.7}\\
+MemAdapter&94.5&47.0&\best{97.0}&79.5\\
+\rowcolor{ours}\Q{}&98.0&73.5&75.0&82.2\\
 \bottomrule
 \end{widetable}
-\caption{PersistBench pass rates on 199 tasks (\%). Mean weights the three track rates equally.}
+\caption{PersistBench pass rates (\%) on all 500 tasks. Mean weights the three tracks equally.}
 \label{tab:persist}
 \end{table}

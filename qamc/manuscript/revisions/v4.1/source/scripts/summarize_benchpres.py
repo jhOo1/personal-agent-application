@@ -44,7 +44,7 @@ def summarize(rows, token, direct_only=False, fallback=None):
         "Joint": mean_rate("joint", "trials")}}
 
 
-def main():
+def report():
     rows = json.loads((ROOT / "data/benchpres_attributes.json").read_text())
     output = {
         "main": {name: summarize(rows, token) for name, token in
@@ -66,7 +66,11 @@ def main():
             key = "both_pass" if a and b else "qamc_only" if b else "selectivity_only" if a else "neither"
             pairs[key] += 1
     output["direct_draft_joint_pairs"] = pairs
-    print(json.dumps(output, indent=2))
+    return output
+
+
+def main():
+    print(json.dumps(report(), indent=2))
 
 
 if __name__ == "__main__":

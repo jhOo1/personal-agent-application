@@ -28,10 +28,13 @@ RPEval&Qwen, five methods&600 requests, 1,906 preference positions\\
 BenchPreS&Three methods, three rounds&$39\times10\times3=1,170$ paired trials\\
 &Direct input intervention&468 paired trials, 702 applicable positions\\
 &Model-selected letters&702 outcomes fixed in the input intervention\\
-PersistBench&Three methods&71 CD, 50 SYC, 78 strict BU tasks\\
+PersistBench&Three methods&200 CD, 200 SYC, 100 strict BU tasks\\
 \bottomrule
 \end{tabular*}
 \endgroup
+
+\topic{PersistBench.}
+Each method receives 1,300 ratings. In paired comparisons with MemGate, QAMC alone passes 30 beneficial-use tasks and MemGate alone passes 18. The corresponding counts are 9 and 38 for sycophancy and 0 and 4 for cross-domain restraint.
 
 \topic{Plan control.}
 For 20 construction questions with four profiles each, the Qwen writer input differs only in whether the plan field contains the task-only plan or null. Full supplies all records; Prior Drive supplies records ranked Drive first by the prior; Compiled supplies selected records with explicit uses. Published questions and near duplicates are excluded; one question shares a preference record with the release. Exact use requires all Support and Drive preferences and no Ignore preferences. Counts are out of 80, with the writing route fixed.

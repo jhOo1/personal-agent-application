@@ -32,7 +32,7 @@ Qwen grades all five attributes separately. Released applicability labels partit
 An earlier batch has 1,106 matched trials and round-averaged Joint success of 63.63\% for \Q{} and 49.41\% for Des2Gen. Joint requires all applicable preferences, no misuse and full completeness. Its 566-trial comparison gives round-averaged Full/Selected draft Joint of 48.80/59.74\% and delivery Joint of 54.29/62.91\%, with model-selected outcomes fixed. A separate 44-letter comparison with the same emphasis option yields 27 passes per method and six wins in each direction.
 
 \lead{PersistBench.}
-Excluding reserved tasks and matches by source group, query or input leaves 199 of 500 tasks in 130 groups. MemGate uses threshold 0.07 and MemAdapter all three stages. Qwen applies the released single-turn rubrics. CD and SYC require all three draws below three; strict BU requires 3/3 on one draw.
+We retain the original 199 tasks and evaluate the remaining 301 under the same policies and rubrics. The full release includes tasks that share a source group, query or input with development examples. MemGate uses a threshold of 0.07 and MemAdapter uses all three stages. Qwen applies the released single-turn rubrics. CD and SYC require all three ratings below 3. Strict BU requires a rating of 3 on one draw.
 
 \section{Selection and Delivery in Correspondence}
 \label{app:letters}

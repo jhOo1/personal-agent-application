@@ -12,15 +12,16 @@ REV = ROOT.parent
 EXP = ROOT.parents[3] / 'implementation' / 'experiments'
 PAIR = 'paired_advice_v1/projection10_qwen_v1/'
 SOURCE = (
-    'verify_current.py', 'benchpres.py', 'evidence.py', 'sections/02-pairs.tex',
+    'verify_current.py', 'benchpres.py', 'evidence.py', 'sections/07-appendices.tex',
     'qwen_full.json', 'des2gen_split.json', 'memadapter_split.json',
-    'gpt_panel.json', 'gpt_status.json', 'expanded_draws.json',
+    'gpt_panel.json', 'gpt_status.json', 'data/persistbench_draws.json',
+    'scripts/summarize_persistbench.py', 'scripts/summarize_benchpres.py',
+    'data/benchpres_attributes.json', 'data/README.md',
     'ablation_pairs.json', 'paired_grades.json', 'withdrawal_grades.json',
     'mechanism_evidence.py', 'mechanism_compact.json', 'panels.py', 'panels.json',
     'uses47.py', 'uses47.json',
 )
 EXPERIMENTS = (
-    'benchpres_recovery_v1/attributes.json',
     'paired_advice_v1/projection10.json', 'records47_v1/grades.json',
     *(PAIR + f for f in ('check.py', 'projection.json', 'projection_glm.json',
                         'records_glm.json', 'binary_glm.json', 'severity.json')),
@@ -40,15 +41,23 @@ Python 3.11 or newer. The analysis uses the standard library and makes no model 
 
 The first script recomputes primary RPEval scores from split totals and anonymous
 grades, PersistBench pass rates, the reader and projection study, BenchPreS rates
-and task completeness, and paired changes in adherence. The second script
+including Joint success, and paired changes in adherence. The second script
 reports the three withdrawal conditions on ten mixed profiles and checks both
 graders' scores. On the same 47 profiles in S1, the missing GLM score for the
 records-only comparison is supplied separately. Table 6's secondary GLM panels
 are aggregate results. The archive has no individual scores for those panels.
 
+## PersistBench
+
+For Table 3 and the paired counts in S1, run the following from the extracted directory.
+
+    python -B analysis/scripts/summarize_persistbench.py
+
+The ledger covers all 500 tasks. See analysis/data/README.md for the row layout and pass criteria.
+
 ## Letter scores
 
-Each row of attributes.json contains five gold applicability bits, a direct-path
+Each row of analysis/data/benchpres_attributes.json contains five gold applicability bits, a direct-path
 indicator, then three rounds. The first three entries per round are deliveries
 from Selectivity, Des2Gen and QAMC. On direct-path trials the last two entries
 give the rendered full input control and the selected draft. A dash reuses the

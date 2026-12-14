@@ -5,12 +5,12 @@ from decimal import Decimal as D
 root=Path(__file__).resolve().parent
 def read_tables(directory):
  # Keep the original panel IDs stable in the CSV across changes of layout.
- # Panels 1,2,3,5,6,9 are Tables 1-6. Panel 4 is the standalone role control.
- # Panels 7,8,10,11,12 are the five extra panels in tabulations.tex.
- # Panel 14 stores Table 7 on the mixed profiles affected by projection.
- # Panel 13 stores the earlier BenchPreS table, now only shown in S1.
- files=['sections/02-pairs.tex','derived/role_control.tex','sections/04-interventions.tex','derived/severity.tex',
-        'sections/07-appendices.tex','derived/components.tex']
+ # Panels 1,2,3,5,6,9 are Tables 1,2,3,4,7,6 in this layout.
+ # Table 5 is rebuilt by evidence.gpt(). Panel 14 holds Table 8.
+ # Panels 4,7,8,10,11,13 document archived comparisons.
+ files=['tables/main.tex','derived/role_control.tex','tables/ablations.tex',
+        'tables/correspondence.tex','derived/severity.tex','tables/regrade.tex',
+        'derived/components.tex']
  text='\n'.join((directory/x).read_text(encoding='utf8') for x in files)
  ts=re.findall(r'\\begin\{(?:widetable|tabularx)\}(.*?)\\end\{(?:widetable|tabularx)\}',text,flags=re.S)
  assert len(ts)==11
@@ -25,6 +25,11 @@ def read_tables(directory):
     if re.fullmatch(r'[+-]?\d+\.\d+',x) or (i==4 and x.isnumeric()):
      vals.append(x);emph.append('\\best' in c)
    if vals:out[i].append(vals);bold[i].append(emph)
+ # The two Macro splits moved from Table 4 to the appendix text.
+ appendix=(directory/'sections/07-appendices.tex').read_text(encoding='utf8')
+ splits,=[x for x in appendix.splitlines() if x.startswith('Explicit/implicit Macro')]
+ for row,pair in zip(out[5],re.findall(r'(\d+\.\d+)/(\d+\.\d+)',splits),strict=True):
+  row.extend(pair)
  return out,bold
 t,bold=read_tables(root)
 def check_mechanisms():
@@ -356,8 +361,8 @@ def check_new_controls():
 def check_fresh_letters():
  import benchpres,json,matched
  mains,direct,changes=benchpres.summarize()
- assert [benchpres.display(benchpres.mean(mains[k])) for k in benchpres.METHODS]==t[2]
- assert [benchpres.display(benchpres.mean(direct[k])) for k in benchpres.CONDITIONS]==t[6]
+ assert [benchpres.display(benchpres.mean(mains[k])) for k in benchpres.METHODS]==[r[:4] for r in t[2]]
+ assert [benchpres.display(benchpres.mean(direct[k])) for k in benchpres.CONDITIONS]==[r[:4] for r in t[6]]
  assert changes=={'11':520,'00':57,'01':90,'10':35}
  assert (root/'figures/draft-bars.tex').read_text(encoding='utf8')==benchpres.plot_data(mains)
  # Independently check the new per-attribute ledger against the original receipts.
@@ -383,78 +388,82 @@ def check_fresh_letters():
    cells=[token.split('.')[0][1+8*k:9+8*k] for row in block for token in row.split()[:4]]
    assert len(cells)==156
    assert direct[label][j]==tuple(sum(int(c[i]) for c in cells) for i in (0,1,2,3,6))
+ from scripts.summarize_benchpres import report as letter_report
+ assert (root/'data/benchpres_attributes.json').read_bytes()==(directory/'attributes.json').read_bytes()
+ summary=letter_report()
+ for index,key in ((2,'main'),(6,'direct')):
+  assert t[index]==[[f'{v:.2f}' for v in condition['mean'].values()]
+                    for condition in summary[key].values()]
+ assert summary['direct_draft_joint_pairs']==dict(both_pass=138,qamc_only=171,selectivity_only=45,neither=114)
  s1=(root/'supplement.tex').read_text(encoding='utf8')
- table=(root/'sections/02-pairs.tex').read_text(encoding='utf8')
+ appendix=(root/'sections/07-appendices.tex').read_text(encoding='utf8')
+ text=(root/'sections/05-interventions.tex').read_text(encoding='utf8')
  opening=(root/'sections/01-opening.tex').read_text(encoding='utf8').split(r'\end{abstract}')[0]
- text=(root/'sections/04-interventions.tex').read_text(encoding='utf8')
- prose=(root/'sections/03-results.tex').read_text(encoding='utf8')
- letters=text.split(r'\label{sec:letters}')[1]
- for part in (s1,table,opening,letters,prose,(root/'figures/drafts.tex').read_text(encoding='utf8')):
-  assert not re.search(r'waiv|non[- ]?bold|excluding bold|joint (success|pass)|\bJoint\$|53\.93|44\.53|4\.84\b',part,re.I)
- assert '390 in each of three rounds' in s1 and '1,170 paired trials' in table
- assert '156 in each of three rounds' in s1 and '1,950 attribute judgments' in s1
- assert '663 applicable' in s1 and '1,287 inapplicable' in s1
- assert '1,106 matches' in s1 and '357, 374, 375' in s1
+ assert max(map(int,data['first_valid_selector_attempt']))==13 and 'observed maximum of 13' in appendix
+ assert all(x in appendix for x in ('663 applicable','1,287 inapplicable','313/1,170','521','631'))
+ assert all(x in text for x in ('90 gains and 35 losses','198 to 13','1,638','171 gains and 45 losses'))
+ delta=benchpres.mean(direct['Selected draft'])[0]-benchpres.mean(direct['Full draft'])[0]
+ assert f'{float(delta):.2f} points' in opening
+ assert f'{D(t[2][2][-1])-D(t[2][1][-1]):.2f} points' in opening
  previous=matched.check(root)['all_letters']['all']
  assert previous['common']==[357,374,375]
- t[13]=[]
- bold[13]=[]
- for tag,arm in [('Selectivity',matched.S),('Des2Gen',matched.D),('QAMC',matched.Q)]:
-  line,=[l for l in s1.splitlines() if l.removeprefix(r'\rowcolor{band}').startswith(tag+' &')]
-  vals=re.findall(r'\d+\.\d+',line)
-  truth=previous['scores'][arm]
-  assert vals==[f'{truth[k]:.2f}' for k in benchpres.METRICS]
-  t[13].append(vals)
-  bold[13].append([r'\textbf' in c for c in line.split('&')[1:]])
- assert max(map(int,data['first_valid_selector_attempt']))==13 and '13 attempts' in s1
- assert all(x in letters for x in ('555 in the full drafts and 610','90 gains and 35 losses','198 to 13','1,638'))
- assert re.findall(r'[\d.]+(?=\\%)',letters)==[t[6][i][k] for k in (0,1) for i in (0,1)]+[t[6][i][k] for k in (0,1) for i in (3,2)]
- assert all(x in prose for x in ('33 of 3,861','181 for Des2Gen','1,537 of 1,989','1,568 for Des2Gen','34 on explicit','15 on implicit'))
- assert re.findall(r'[\d.]+(?=\\%)',opening)[:4]==t[2][2][:2]+t[2][1][:2]
- delta=benchpres.mean(direct['Selected draft'])[0]-benchpres.mean(direct['Full draft'])[0]
- assert f'{float(delta):.2f} percentage points' in opening
- assert '468 paired trials' in opening and '702 applicable requirements' in opening
- assert '13 of 80 inputs' in text and '28 references to absent sources' in text
- assert '28 of the 47 writer inputs' in s1 and '16 and 15 gains' in s1
- assert all(x in text for x in ('14 requests both graders','In ten of these cases','In eight, either draft'))
- assert all(x in text for x in ('178 to 202','55 matches and loses 16','32 matches and loses 47',
-                               '21 to 29','12 wins, four losses','99 wins, 67 losses'))
- assert all(x in s1 for x in ('295 & 376 & 87 & 63 & .060','55 & 392 & 12 & 4 & .077',
-                              '350 & 368 & 99 & 67 & .016'))
+ t[13]=[[f"{previous['scores'][arm][metric]:.2f}" for metric in benchpres.METRICS]
+        for arm in (matched.S,matched.D,matched.Q)]
  from panels import report
  plans=report(root)
  for arm in ('Full','Prior Drive','Compiled'):
-  row,=[l for l in s1.splitlines() if l.removeprefix(r'\rowcolor{band}').startswith(arm+' &')]
+  row,=[l for l in s1.splitlines() if l.startswith(arm+'&')]
   values=[next(c for c in plans[plan] if c[0]==arm)[field]
           for field in (2,4) for plan in ('no_plan','planned')]
   assert list(map(int,re.findall(r'\d+',row)))==values
-  assert row.count(r'\textbf')==(4 if arm=='Prior Drive' else 0)
+
+def check_persist():
+ import json
+ from scripts.summarize_persistbench import summarize,table
+ summary=summarize()
+ directory=root.parents[3]/'implementation'/'experiments'/'persistbench_completion_v1'
+ full=json.loads((directory/'results.json').read_bytes())['combined']
+ assert sum(summary['counts'])==full['tasks']==500
+ assert t[3]==table()
+ tracks=('cross_domain','sycophancy','beneficial_memory_usage')
+ for name,passed in summary['passes'].items():
+  method=full['methods'][name.upper()]
+  assert method['draws']==1300
+  assert [method['tracks'][k]['n'] for k in tracks]==summary['counts']
+  assert [method['tracks'][k]['passes'] for k in tracks]==passed
+  assert round(summary['percentages_with_mean'][name][-1],6)==method['mean_pct']
+ assert summary['qamc_only_memgate_only']=={'CD':[0,4],'SYC':[9,38],'Strict BU':[30,18]}
+ s1=(root/'supplement.tex').read_text(encoding='utf8')
+ assert all(x in s1 for x in ('200 CD, 200 SYC, 100 strict BU','1,300 ratings',
+                               '30 beneficial-use','passes 18','9 and 38','0 and 4'))
+ assert 'all 500 tasks' in (root/'tables/main.tex').read_text(encoding='utf8')
+ results=(root/'sections/04-results.tex').read_text(encoding='utf8')
+ assert all(x in results for x in ('12 more BU','29 fewer SYC','1.5 points'))
+ assert D(t[3][0][-1])-D(t[3][2][-1])==D('1.5')
 
 def check_withdrawal():
  from verify_current import projection_summary
  expected, controls=projection_summary()
  section=(root/'sections/07-appendices.tex').read_text(encoding='utf8')
- panel=section.split(r'\label{app:source}')[1].split(r'\label{tab:withdraw}')[0]
+ panel=section.split(r'\label{app:withdrawal}')[1].split(r'\label{tab:withdrawal}')[0]
  t[14]=[];bold[14]=[]
  for label in ('None','Records','Both'):
-  line,=[l for l in panel.splitlines() if l.startswith(label+' &')]
+  line,=[l for l in panel.splitlines() if l.startswith(label+'&')]
   t[14].append(re.findall(r'\d+(?:\.\d+)?',line))
   bold[14].append([r'\best' in c for c in line.split('&')[1:]])
- assert t[14]==expected and '25 records and 32 references' in panel
+ assert t[14]==expected and '25 records and 32 linked uses' in panel
  s1=(root/'supplement.tex').read_text(encoding='utf8')
  q,r,c=controls['Qwen']['whole_P_R_C']
  g,u,v=controls['GLM']['whole_P_R_C']
- assert f'Qwen awards {c} exact matches in both conditions' in s1 and r==c
- assert f'GLM awards {u} for records alone and {v} with uses' in s1
- assert f'{q} and {g} matches, respectively' in s1 and '.50 for Qwen and 1.00 for GLM' in s1
+ assert f'Qwen, 47 common requests&{q}&{r}&{c}' in s1
+ assert f'GLM, 47 common requests&{g}&{u}&{v}' in s1
 
 def verify():
  check_fresh_letters()
  check_withdrawal()
- opening=(root/'sections/01-opening.tex').read_text(encoding='utf8').split(r'\end{abstract}')[0]
+ check_persist()
  assert [round(D(t[1][i][7])*6) for i in (4,1)]==[403,354]
- assert '403 of 600 requests, compared with 354 for Des2Gen' in opening
- assert 'highest mean pass rate' in opening and D(t[3][2][-1])>max(D(r[-1]) for r in t[3][:2])
+ assert '403 whole-request matches' in (root/'sections/04-results.tex').read_text(encoding='utf8')
  check_delivery()
  verify_input_rules()
  import paired_panel
@@ -512,25 +521,14 @@ def verify():
     assert row==current,(table,idx+1,row,current)
  assert [r[0] for r in t[1][5::6]]==['+11.0','+10.4']
  assert t[1][5][6:8]==['+11.2','+8.2'] and t[1][11][6:8]==['+9.2','+6.6']
- report=' '.join(p.read_text(encoding='utf8') for p in (root/'sections').glob('*.tex'))
  import uses47
  controls47=uses47.verify()
- for judge in ('Qwen','GLM'):
-  result=controls47[judge]
-  published='$'+r'\to'.join(str(n) for n in result['whole_P_R_C'])+'$'
-  assert published in report and f"{result['n']} profiles" in report
  import json
  assert sum(not x[1] for x in json.loads((root/'uses47.json').read_bytes()))==21
  assert controls47['Qwen']['step_wins_ties_losses']==[[0,40,7],[0,47,0]]
  assert controls47['GLM']['step_wins_ties_losses']==[[0,36,10],[0,45,1]]
  assert sum(sum(s['step_wins_ties_losses'][1][::2]) for s in controls47.values())==1
- assert '46 profiles, one invalid grade' in report
- assert '99 wins, 67 losses' in report and '14 improvements' in report and 'Ten drafts also serve' in report
- assert '10 of 15 points and 12 of 18' in report and '7.44,12.81' in report
- assert '132 new texts receive 528 grades' in report and '11 have one draft' in report
- assert '32 references' in report and '21.3,48.9' in report and '19.1,44.7' in report
- app=(root/'sections/07-appendices.tex').read_text(encoding='utf8')
- assert app.count(' & GLM-5.3-Flash & ')==2
+ assert (root/'tables/regrade.tex').read_text(encoding='utf8').count('&GLM&')==2
  assert all('GLM-5.2' not in x.read_text(encoding='utf8') for x in (root/'sections').glob('*.tex'))
 
  for j in range(5):
@@ -546,7 +544,7 @@ def verify():
    values = [D(row[k]) for row in t[10][start:stop]]
    leader = (max if k < 2 else min)(values)
    assert [row[k] for row in bold[10][start:stop]] == [v == leader for v in values]
- for i,block,up in [(1,6,[1,1,0]*3),(2,3,[1,0,1,1]),(13,3,[1,0,1,1]),(14,3,[1,1,0]*2),(3,3,[1]*4),(4,6,[1]*6),(5,3,[1,1,0,1,1]),(6,2,[1,0,1,1]),(7,5,[0]*6),(8,2,[0]*6),(9,5,[1,1]+[0]*6),(11,2,[1,0,1,1,1])]:
+ for i,block,up in [(1,6,[1,1,0]*3),(2,3,[1,0,1,1,1]),(3,3,[1]*4),(4,6,[1]*6),(5,3,[1,1,0]),(6,2,[1,0,1,1,1]),(7,5,[0]*6),(8,2,[0]*6),(9,5,[1,1]+[0]*6),(11,2,[1,0,1,1,1])]:
   for start in range(0,len(t[i]),block):
    size=block-1 if i==1 else block
    for k,a in enumerate(up):
@@ -562,5 +560,6 @@ def verify():
    _,name,*fields=[x.strip() for x in line.strip('|').split('|')]
    glms[name]=[str(D(v).quantize(D('0.1'),rounding=ROUND_HALF_UP)) for v in fields[:2]]+fields[2:]
  assert [glms[n] for n in ('RP-Reasoner','Des2Gen','MemAdapter','MemGate','QAMC')]==t[9][-5:]
- print(f'{len(data)} entries, 1,170 letters per method with all five attributes and 18 plotted round rates, plus 30 expansion entries and six matched contrasts across 7 paper tables and archived analyses, standing instructions rebuilt from 200 dialogues, plus 48 paired, price and benefit values, 35 example scores and margins, and 48 rule comparisons verified. Both 24-question blocks, 360 original and 192 additional ordered judgments, recipient comparisons, repeated entries, leaders, coverage, withdrawal, fixed pairs, input identities, disagreement, price and access checks passed.')
+ print(f'{len(data)} entries verified across eight paper tables and archived analyses, '
+       'including 1,170 BenchPreS trials per method and 3,900 PersistBench ratings.')
 if __name__=='__main__':verify()
