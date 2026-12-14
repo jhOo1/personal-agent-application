@@ -2,9 +2,26 @@ import unittest
 
 from assembly_design import choose, menus, parse
 from assembly_results import outcome
+import assembly_many
+import assembly_many_results
 
 
 class Discovery(unittest.TestCase):
+    def test_shared_pair_credit_is_about_the_new_proposal(self):
+        for _, case in assembly_many.menus():
+            a, b, c = sorted(set(case["optimal"]))
+            row = dict(seed=list(a), profiles=[dict(outputs=dict(public=list(b), compiled=list(opt)))
+                                               for opt in case["optimal"]])
+            r = assembly_many_results.score(case, row, "compiled")
+            self.assertEqual((r["shared_pairs"], r["different_pairs"]), (3, 12))
+            self.assertEqual(r["shared_missing_public"], 1)
+            self.assertEqual(r["shared_both_added"], 1)
+            self.assertEqual(r["shared_one_added"], 0)
+            row["profiles"][case["optimal"].index(c)]["outputs"]["compiled"] = None
+            r = assembly_many_results.score(case, row, "compiled")
+            self.assertEqual(r["shared_both_added"], 0)
+            self.assertEqual(r["shared_one_added"], 1)
+
     def test_catalog_structure(self):
         seen = set()
         for key, case in menus():

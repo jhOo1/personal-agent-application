@@ -29,3 +29,11 @@ All second proposals parse, differ from their seeds and satisfy the public compa
 This diagnostic supports an effect of personal information on the candidate set. To test shared discovery, a more informative design would feature multiple equally plausible pairs of requirements within a single catalog. Then a single first proposal cannot already solve every shared case.
 
 See the [proposals](assembly.json) and [deterministic scoring](assembly_stats.json). To verify use python -B assembly_results.py assembly.json --check assembly_stats.json.
+
+## Complementary catalogs with three possible shared solutions
+
+Keep the proposal code, input conditions, two-candidate budget, deterministic selector and four types of purchase. Generate eight new catalogs with six possible requirements each. Draw component attributes, prices and blocked combinations from a fixed seed. Keep the first draw with twelve distinct compatible prices and exactly three different optimal bundles, each serving two of the six alternative requirements at minimum cost. This is selection on the constructed price structure, before any model response. A public seed and one public addition can jointly cover at most two of the three optima.
+
+Run all six histories against each catalog. Count a shared discovery only when each of the two corresponding histories adds the exact same optimum missing from both public proposals. Also count one-sided additions, where the other user could equally benefit but only one search finds the optimum. Report per-profile success, same-choice and both-correct counts for all three shared and twelve different pairs per catalog. Pairs overlap and are descriptive. Compare the number of profiles solved in each of eight catalogs against Public and Raw. This is a separate mechanism test with known constraints at selection, outside the three benchmark tables.
+
+Run python -B assembly_many_run.py ROOT OUT --live followed by --replay --save FILE. Frozen fingerprint 08bf44329e77b00c62fb8726594ad4330039584fd9bc470401312024facf4e9e.
