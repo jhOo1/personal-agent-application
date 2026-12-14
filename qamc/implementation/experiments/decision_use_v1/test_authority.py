@@ -7,6 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 from qamc import decision_authority as r
 from qamc import local_effect
 from qamc import assignment_scope
+from qamc import decision_target
 from authority_results import validate, baseline
 
 
@@ -110,3 +111,19 @@ class EdgeReview(unittest.TestCase):
         other = local_effect.intervene("instruction", arms["omit"][1], False)
         self.assertNotEqual(other["local"][1], arms["omit"][1])
         self.assertEqual(other["omit"][1]["decisions"][0]["evidence"], old[1:2])
+
+    def test_voice_has_stricter_default_than_a_participant_context(self):
+        view, _ = example()
+        flags = dict(choice="yes", stance="open")
+        self.assertEqual(decision_target.route(flags, "voice"), "omit")
+        self.assertEqual(decision_target.route(flags, "restriction"), "repeat")
+        view["decisions"][0]["kind"] = "personal"
+        self.assertEqual(decision_target.target(view, True), "context")
+        self.assertEqual(decision_target.compile_input("x", view, True, flags), ("x", view))
+        view["decisions"][0]["kind"] = "voice"
+        self.assertEqual(decision_target.target(view, True), "voice")
+        _, out = decision_target.compile_input("x", view, True, flags)
+        self.assertNotIn("view", [e["kind"] for e in out["decisions"][0]["evidence"]])
+        self.assertEqual(decision_target.compile_input("x", out, True, {}), ("x", out))
+        with self.assertRaises(ValueError):
+            decision_target.target(view, False)
