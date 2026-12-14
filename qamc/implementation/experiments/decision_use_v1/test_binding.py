@@ -5,6 +5,7 @@ import unittest
 from paired_jobs import binding, base, copy_owner_case
 from ablate_binding import match_inputs
 from blind_count import choose, flatten, signature
+from qamc import preference_activation as act
 
 
 class TestBinding(unittest.TestCase):
@@ -97,6 +98,18 @@ class TestBinding(unittest.TestCase):
         scoped = base.project(self.t, self.plan, self.edges, {"X", "Y", "Z"})
         bound = binding.project(self.t, self.plan, self.edges, {"X", "Y", "Z"}, [[2, 0]])
         self.assertEqual(choose({"scoped": scoped, "bound": bound}), (bound, 1))
+
+    def test_activation_checks_canonical_identifiers(self):
+        for value in ('[[2,0]]', '[2,0]', '[{"index":2,"aspect":0}]', '[{"link":2,"aspect":0}]'):
+            self.assertEqual(act.activation(self.links, self.aspects, value), (True, 0))
+        for value in ('[]', '[[1,9]]', '[[true,0]]', '[{"index":2,"aspect":0,"extra":1}]'):
+            self.assertFalse(act.activation(self.links, self.aspects, value)[0])
+
+    def test_activation_is_not_per_record_deletion(self):
+        scoped = base.project(self.t, self.plan, self.edges, {"X", "Y", "Z"})
+        self.assertEqual(len(flatten(act.packet(scoped, True))), 3)
+        self.assertEqual(flatten(act.packet(scoped, False)), [])
+        self.assertEqual(act.packet(scoped, False)["decisions"], self.project([]))
 
 
 if __name__ == "__main__":
