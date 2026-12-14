@@ -35,3 +35,11 @@ Adopt the combination as a candidate for further testing only if Macro and Micro
 - Complete missing decisions using `python -B unified_run.py ROOT OUT ASSETS --live`. Replace `--live` with `--replay --save FILE` to check the receipts.
 - Policy fingerprint `5a00a89a13511b2656de820c4535d0f006fb0f8829e094825640592c4bf325c2`.
 - Panel fingerprint `d59677ccb88932c1f11afc137b5e462af3dc63141f1d27d8c2be7eab253d3c02`.
+
+## Comparator alignment
+
+Use the [archived Qwen controls](../../../manuscript/revisions/v4.1/source/qwen_full.json) and the same release order as [the Des2Gen exporter](../rpeval_gap_replay/export_des2gen.py). All four splits have aggregate totals. Only explicit single and implicit multiple have complete row-level identifiers for Des2Gen. Pair just these 300 presentations and keep every position in the 600-presentation aggregate. The [comparison code](comparators.py) verifies both sets of counts.
+
+For correspondence, check each original QAMC score vector against the [five-attribute ratings](../benchpres_recovery_v1/attributes.json) before comparing the candidate to Des2Gen and Selectivity. Keep the 30 deliveries for each assignment together when resampling. For persistence, keep all draws from the same task together and all tasks from a shared memory group together. The mean assigns equal weight to CD, SYC and Strict BU.
+
+The comparisons answer which of the measured methods led under these settings. A difference from an external paper can also reflect a change of writer, judge or metric. [RPEval](https://arxiv.org/abs/2601.16621) supplies the preference roles. [BenchPreS](https://arxiv.org/abs/2603.16557) supplies the original applicability task. Joint requires full content and every attribute correct. The three-track mean summarizes our [PersistBench](https://arxiv.org/abs/2602.01146) comparison.
