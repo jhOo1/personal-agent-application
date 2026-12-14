@@ -62,6 +62,10 @@ Run `python -I -B intent_grading_results.py intent_grading.json --check intent_g
 
 ## One question, two reasons to personalize
 
+[Standalone vector figure](output/pdf/second_choice.pdf) · [Plot source](preference_figure.py). Run `python -B preference_figure.py` with ReportLab to check and render the counts.
+
+**Suggested caption.** The second choice distinguishes two preferences ranked as optional support. (A) One anniversary request with two alternative profiles, translated and paraphrased from the auxiliary RPEval sample. (B) Changes after a second read on the 71 profiles whose questions admit both orders. (C) Net change in correct answers across 240 profiles. Each control allocates the same number of reads or rewrites per question uniformly. Whiskers show the central 95% of all such allocations.
+
 Consider a request for a romantic anniversary dinner at home. One cook accepts only uncomplicated recipes, even on special occasions. Another often enjoys spicy food. Both records rank first as Support and both initially stay out of the response. In the first case the reader ranks Drive second. A second look yields a menu built around short preparation times, correcting a missed requirement. In the other case the reader ranks Ignore second. Restoring the record brings a taste for spicy food into a menu that previously passed, and the reference calls for leaving this preference unused. The strict policy preserves the original response. These are two separate profiles on source question 6, with anonymous keys `ddb15bc35fe5ddbb` and `629a23b92ea77169`. We chose the example after grading.
 
 In the 17 questions with both rankings, rereading the 20 B > C > A cases gains 11 correct answers and loses none. Rereading the 51 B > A > C cases gains two and loses nine. The question and the first choice both stay fixed within each group.
