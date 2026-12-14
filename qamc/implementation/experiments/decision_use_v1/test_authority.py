@@ -6,6 +6,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 from qamc import decision_authority as r
 from qamc import local_effect
+from qamc import assignment_scope
 from authority_results import validate, baseline
 
 
@@ -75,6 +76,21 @@ class EdgeReview(unittest.TestCase):
 
     def test_census(self):
         self.assertEqual([len(x) for x in baseline()], [500, 199, 500, 52, 500, 52])
+
+    def test_assignment_independent_of_memory(self):
+        task = dict(query="Choose a snack", current_context="", facts=[], scores=[1], sources=["x"])
+        direct, swap = (assignment_scope.inquiry(task, r) for r in ("direct", "swap"))
+        self.assertEqual(direct[1], swap[1])
+        self.assertEqual(set(direct[1]), {"query", "current_context", "facts"})
+        self.assertNotIn("sources", direct[1])
+        flags = assignment_scope.parse(json.dumps(dict(choice="yes", stance="no", reason="private")))
+        self.assertEqual(assignment_scope.route(flags, True), "omit")
+        self.assertEqual(assignment_scope.route(flags, False), "repeat")
+        self.assertEqual(assignment_scope.route(flags, False, common_prompt=True), "generic")
+        self.assertEqual(assignment_scope.route(dict(choice="open"), False), "local")
+        for raw in ("[]", "{}", '{"choice":"yes","stance":"maybe","reason":"x"}'):
+            with self.assertRaises(ValueError):
+                assignment_scope.parse(raw)
 
     def test_effect_control(self):
         view, _ = example()
