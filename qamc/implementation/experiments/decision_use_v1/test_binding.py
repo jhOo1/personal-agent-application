@@ -2,7 +2,7 @@
 import json
 import unittest
 
-from paired_jobs import binding, base, copy_owner_case
+from paired_jobs import binding, base, copy_owner_case, intact_links
 from ablate_binding import match_inputs
 from blind_count import choose, flatten, signature
 from qamc import preference_activation as act
@@ -110,6 +110,14 @@ class TestBinding(unittest.TestCase):
         self.assertEqual(len(flatten(act.packet(scoped, True))), 3)
         self.assertEqual(flatten(act.packet(scoped, False)), [])
         self.assertEqual(act.packet(scoped, False)["decisions"], self.project([]))
+
+    def test_damaged_quote_preserves_only_intact_links(self):
+        raw = '[{"quote":"has "unescaped" quotes"},' + json.dumps(self.edges[1]) + ']'
+        links, bad = base.links([dict(memory_id="X", text="Prefers black.")],
+                                self.plan, intact_links(raw))
+        self.assertEqual((links, bad), ([self.edges[1]], 1))
+        with self.assertRaises(ValueError):
+            intact_links('[{"quote": "invalid "text""}]')
 
 
 if __name__ == "__main__":

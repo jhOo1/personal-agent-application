@@ -58,6 +58,25 @@ def copy_owner_case(task, text):
     return binding.slots(task, json.dumps(data, ensure_ascii=False))
 
 
+def intact_links(text):
+    """Recover only complete, flat JSON objects inside a damaged link array."""
+    raw = text.strip()
+    if not (raw.startswith("[") and raw.endswith("]")):
+        raise ValueError("Missing outer array")
+    items = re.split(r"(?<=\})\s*,\s*(?=\{)", raw[1:-1])
+    output = []
+    for item in items:
+        try:
+            link = json.loads(item)
+        except json.JSONDecodeError:
+            link = None
+        output.append(link if isinstance(link, dict) else None)
+    if not any(output):
+        raise ValueError("No intact links")
+    # Null placeholders count as rejections in the standard source validator.
+    return json.dumps(output, ensure_ascii=False)
+
+
 def validated(client, prefix, stage, req, parse):
     limit = PLAN_ATTEMPTS if stage == "Plan" else 3
     for attempt in range(limit):
@@ -69,6 +88,8 @@ def validated(client, prefix, stage, req, parse):
                 if stage == "Aspects":
                     # Same assignment and final raw output, no new model call.
                     return copy_owner_case(json.loads(req["messages"][1]["content"]), value)
+                if stage == "Link":
+                    return parse(intact_links(value))
                 raise ValueError(f"Invalid {stage} after {limit} attempts") from None
 
 
