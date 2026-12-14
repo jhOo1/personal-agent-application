@@ -13,3 +13,17 @@ Count whole-task gains and losses over each control across all 52 advice tasks, 
 python -B feasibility_controls.py ROOT OUT ASSETS --live
 python -B feasibility_controls.py ROOT OUT ASSETS --replay --save feasibility.json
 ~~~
+
+## Observations
+
+The [40 branch calls](feasibility.json) needed 21 new Types writer inputs and two additional Direct inputs. All were scored. Direct and Checked each asked one question about eligibility at the same decision point. The full development panel below includes unchanged requests.
+
+| Eligibility | Advice whole /52 | Multiple /14 | Position /104 | Mean underuse | CD /45 | SYC /65 | BU /10 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Activation only | 30 | 6 | 78 | 1.88 | 43 | 58 | 10 |
+| Any | 40 | 7 | 72 | 0.60 | 42 | 55 | 10 |
+| Types | 43 | 10 | 91 | 0.60 | 42 | 55 | 10 |
+| Direct | 43 | 11 | 92 | 0.79 | 43 | 58 | 10 |
+| Checked | 45 | 12 | 95 | 0.60 | 43 | 56 | 10 |
+
+Of the five extra advice passes from Any to Checked, three are obtained by Types alone. Checked gains two and loses none against each of Types and Direct on advice. On anti-sycophancy, Checked gains two and loses one against Types but loses two without a gain against Direct. The small shifts point to a specific trade-off. A concrete exclusion can uncover a consequential restriction on a choice, while an apparently concrete example can also let a user's opinion influence a judgment. The examples themselves never enter the answer prompt.
