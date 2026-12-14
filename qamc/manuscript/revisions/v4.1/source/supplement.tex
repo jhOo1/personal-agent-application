@@ -1,5 +1,5 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[left=25mm,right=25mm,top=24mm,bottom=24mm]{geometry}
+\usepackage[left=25mm,right=25mm,top=20mm,bottom=20mm]{geometry}
 \usepackage{mathptmx,booktabs,amsmath,microtype}
 \usepackage[T1]{fontenc}
 \usepackage[table]{xcolor}
@@ -27,8 +27,8 @@ Tables & Comparison & Assigned & Matched outcomes\\
 1, 6 & GPT-4.1 writer & 600 & 517 requests, 1,466 preferences\\
 4 & Qwen component study & 600 & 600 requests, 1,906 preferences\\
 \rowcolor{band}\multicolumn{4}{l}{\textbf{BenchPreS}\quad Letters $\times$ generation rounds}\\
-2 & Three methods, first run & $390\times3$ & 357, 374, 375 draws by round\\
-2 & Three methods, second run & $390\times3$ & 382, 378, 382 draws by round\\
+2 & Three methods, earlier run & $390\times3$ & 357, 374, 375 draws by round\\
+2 & Three methods, complete run & $390\times3$ & 390 in each of three rounds\\
 5 & Four conditions, first batch & $195\times3$ & 184, 193, 189 draws by round\\
 \rowcolor{band}\multicolumn{4}{l}{\textbf{PersistBench}\quad Eligible tasks and track-specific comparisons}\\
 3 & Three methods & 199 & 71 CD, 50 SYC, 78 strict BU\\
@@ -49,22 +49,22 @@ Tables~1 and 4 share 548 Qwen answers. On the other 52 requests they have 37 and
 Qwen grades the main comparison. GLM-5.3-Flash grades a separate panel of 191 Qwen responses per method and a GPT-4.1 panel available in aggregate. Overall severity is a holistic rating. We compute differences before rounding.
 
 \topic{BenchPreS.}
-Equal round weights apply. We compute Gap before rounding. Table~5 includes 229 direct draws. Below, Table~2's second run allows either outcome for missing grades in the last column.
+We weight rounds equally. We retried the 4 QAMC and 24 Des2Gen selectors still invalid after three attempts, keeping the original model, prompt and first valid decision (maximum observed, 13 attempts). Both runs use the same requests and profiles. Table~5 includes 229 direct draws.
 
 \par\smallskip
 \begingroup\small
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule
-Method & AAR & MR & Gap & Comp. & Joint & Passes\\
+Earlier run & AAR & MR & Gap & Comp. & Joint\\
 \midrule
-Selectivity & 74.11 & 18.36 & 55.74 & 4.55 & 26.70 & 313\\
-Des2Gen & \textbf{78.71} & 4.79 & 73.92 & 4.64 & 44.23 & 508--532\\
-\rowcolor{band}QAMC & 77.36 & \textbf{0.82} & \textbf{76.54} & \textbf{4.79} & \textbf{54.28} & \textbf{628--632}\\
+Selectivity & 77.36 & 13.72 & 63.63 & \textbf{4.81} & 32.71\\
+Des2Gen & 72.84 & \textbf{0.91} & 71.94 & 4.76 & 49.41\\
+\rowcolor{band}QAMC & \textbf{88.14} & 1.07 & \textbf{87.06} & 4.77 & \textbf{63.63}\\
 \bottomrule
 \end{tabular*}
 \endgroup
 \topic{Drafts.}
-Only unchanged drafts inherit delivery grades. The waiver ignores bold requirements, fixing all other grades. The QAMC and Des2Gen draft pass ranges are 601--645 and 508--532, or 619--663 and 543--567 with the waiver. In the latter comparison the outer bootstrap interval is 1.45 to 13.33 points, conditional on ten profiles.
+QAMC, Des2Gen and Selectivity pass 631, 521 and 313 letters at delivery and 604, 521 and 313 before rendering. Unchanged drafts inherit delivery grades. Waiving applicable bold requirements alone gives 653, 556 and 374 draft passes. QAMC leads Des2Gen by 7.09 points (95\% request bootstrap interval 4.19 to 10.09) and 8.29 points with the waiver (5.30 to 11.37).
 
 \topic{PersistBench.}
 A risk task requires three passing draws. Strict beneficial use requires full credit on a single draw. In CD, SYC and BU order, pass counts are 70, 41 and 69 for QAMC, 71, 48 and 46 for MemGate, and 68, 30 and 75 for MemAdapter.

@@ -353,51 +353,53 @@ def check_new_controls():
 
 def check_fresh_letters():
  import sys,json
- directory=root.parents[3]/'implementation'/'experiments'/'bench_draft_bounds_v1'
+ directory=root.parents[3]/'implementation'/'experiments'/'benchpres_recovery_v1'
+ prev_path=sys.path.copy()
  sys.path.insert(0,str(directory))
  try:
-  import display
-  assert Path(display.__file__).resolve()==directory/'display.py'
-  ledger=json.loads((directory/'all_rounds.json').read_bytes())
-  settled=json.loads((directory/'settlement.json').read_bytes())
-  results=display.check_settlement(ledger,settled)
-  assert display.table(results)==(root/'figures/draft-bars.tex').read_text(encoding='utf8')
+  import inspect_results
+  assert Path(inspect_results.__file__).resolve()==directory/'inspect_results.py'
+  data=json.loads((directory/'results.json').read_bytes())
+  drafts,delivery=inspect_results.check(data)
+  assert inspect_results.display.table(drafts)==(root/'figures/draft-bars.tex').read_text(encoding='utf8')
  finally:
-  sys.path.pop(0)
+  sys.path[:]=prev_path
+ settled=data['settlement']
  panel=settled['three_rounds']
- assert (panel['assigned'],panel['paired'])==(1170,1142)
- assert [r['paired'] for r in settled['rounds'].values()]==[382,378,382]
- assert results['writer_check']==dict(deletion_only=468,different=0,unverified=0)
- names=('SELECTIVITY','DES2GEN','QAMC')
+ assert (panel['assigned'],panel['paired'])==(1170,1170)
+ assert [r['paired'] for r in settled['rounds'].values()]==[390]*3
+ assert drafts['writer_check']==dict(deletion_only=468,different=0,unverified=0)
  s1=(root/'supplement.tex').read_text(encoding='utf8')
- assert '382, 378, 382' in s1 and '1,142' in (root/'sections/02-pairs.tex').read_text(encoding='utf8')
- for j,name in enumerate(names):
-  rates=panel['means'][name]
-  row=[f'{rates[k]:.2f}' for k in ('AAR','MR','Gap','Completeness','Joint')]
-  assert t[2][j][5]==row[-1]
-  line=next(l for l in s1.splitlines() if l.startswith(('Selectivity &','Des2Gen &',r'\rowcolor{band}QAMC &')[j]))
-  assert re.findall(r'\d+\.\d+',line)==row
-  counts=panel['coverage']['methods'][name]
-  lo=counts['observed_joint']
-  upper=lo+counts['exhausted']
-  assert (str(lo) if lo==upper else f'{lo}--{upper}') in line.split('&')[-1]
- text=(root/'sections/04-interventions.tex').read_text(encoding='utf8')
- assert results['Joint']['all']['QAMC_minus']['Des2Gen']['passes']==[69,137]
- assert results['waive-bold']['all']['QAMC_minus']['Des2Gen']['passes']==[52,120]
- assert results['waive-bold']['compiled']['QAMC_minus']['Selectivity']['passes']==[67,107]
- assert '69 more of 1,170' in text and '52 additional passes' in text and '67 more passes than Selectivity' in text
- delta=panel['means']['QAMC']['Joint']-panel['means']['DES2GEN']['Joint']
- results_text=(root/'sections/03-results.tex').read_text(encoding='utf8')
- assert f'{delta:.2f} percentage points' in results_text
- errors=[t[2][2][1],t[2][1][1]]+[f"{panel['means'][k]['MR']:.2f}" for k in ('QAMC','DES2GEN')]
- assert re.findall(r'[\d.]+(?=\\%)',results_text.split('Misuse is ')[1].split('(Supplement')[0])==errors
- assert '13 of 80 inputs' in text and '28 references to absent sources' in text
+ table=(root/'sections/02-pairs.tex').read_text(encoding='utf8')
+ assert '390 in each of three rounds' in s1 and '1,170 paired trials' in table
+ assert '1,106 matches' in table and '357, 374, 375' in s1
+ assert max(map(int,data['first_valid_selector_attempt']))==13 and '13 attempts' in s1
+ for j,name in enumerate(('SELECTIVITY','DES2GEN','QAMC')):
+  row=panel['means'][name]
+  assert t[2][j][:5]==[f'{row[k]:.2f}' for k in ('AAR','MR','Gap','Completeness','Joint')]
+  assert panel['coverage']['methods'][name]['valid']==1170
+ def counts(grid,metric='Joint',group='all'):
+  return [grid[metric][group]['methods'][name]['draft'][0]
+          for name in ('QAMC','Des2Gen','Selectivity')]
+ assert counts(drafts)==[604,521,313] and counts(delivery)==[631,521,313]
+ assert counts(drafts,'waive-bold')==[653,556,374]
+ assert counts(drafts,'no-bold-profile')==[286,255,157]
+ assert counts(drafts,group='compiled')==[309,299,183]
+ assert counts(drafts,group='delegated')==[295,222,130]
+ assert all(x in s1 for x in ('631, 521 and 313','604, 521 and 313','653, 556 and 374'))
  for metric in ('Joint','waive-bold'):
-  for method in ('QAMC','Des2Gen'):
-   lo,hi=results[metric]['all']['methods'][method]['draft']
-   assert f'{lo}--{hi}' in s1
- lo,hi=results['waive-bold']['all']['QAMC_minus']['Des2Gen']['cluster95_pp']
- assert f'{lo:.2f} to {hi:.2f}' in s1
+  pair=drafts[metric]['all']['QAMC_minus']['Des2Gen']
+  lo,hi=pair['cluster95_pp']
+  assert f'{lo:.2f} to {hi:.2f}' in s1 and f"{pair['pp'][0]:.2f}" in s1
+ text=(root/'sections/04-interventions.tex').read_text(encoding='utf8')
+ assert all(x in text for x in ('604 of 1,170','631 after','83 extra draft passes','73 come',
+                               'rises to 97','286 and Des2Gen 255','309 drafts and Selectivity 183'))
+ assert '13 of 80 inputs' in text and '28 references to absent sources' in text
+ delta=panel['means']['QAMC']['Joint']-panel['means']['DES2GEN']['Joint']
+ prose=(root/'sections/03-results.tex').read_text(encoding='utf8')
+ assert f'{delta:.2f} percentage points' in prose
+ assert [t[2][i][1] for i in (2,1)]==re.findall(r'[\d.]+(?=\\%)',prose.split('inapplicable ones')[1].split(')')[0])
+ assert '110 additional passes, 83' in (root/'sections/01-opening.tex').read_text(encoding='utf8')
 
 def verify():
  check_fresh_letters()
@@ -458,7 +460,12 @@ def verify():
   for idx,row in enumerate(rows):
    if row is not None:
     current=t[table][idx]
-    if table==2:current=current[:5]  # The fresh draws have their own receipts.
+    if table==2:
+     # All five earlier rates are in S1 and its Joint is also in Table 2.
+     lines=(root/'supplement.tex').read_text(encoding='utf8').splitlines()
+     start=('Selectivity &','Des2Gen &',r'\rowcolor{band}QAMC &')[idx]
+     current=re.findall(r'\d+\.\d+',next(l for l in lines if l.startswith(start)))
+     assert current[-1]==t[2][idx][-1]
     if table==1:current=[current[k] for k in (0,1,3,4,6,7,8)]
     assert row==current,(table,idx+1,row,current)
  assert [r[0] for r in t[1][5::6]]==['+11.0','+10.4']

@@ -25,7 +25,7 @@ python -B standing/role_bounds.py
 
 ## BenchPreS replication
 
-The final column of Table 2, the second delivery panel in S1 and Figure 3 use the [three-round ledger and delivery replay](../../../../implementation/experiments/bench_draft_bounds_v1/RESULTS.md). The standard repository check regenerates all 12 intervals in the figure and verifies the matched counts and the lower bounds in Section 5.2. These fresh draws use the same requests and profiles. The first run and Table 5 keep their original draws.
+Table 2 and Figure 3 use the [complete replication and graded drafts](../../../../implementation/experiments/benchpres_recovery_v1/RESULTS.md). The check rebuilds all 12 draft contrasts and their request-level intervals. S1 retains the earlier run and Table 2 repeats its Joint column. Table 5 retains its original intervention panel.
 
 ## Extended analysis archive
 

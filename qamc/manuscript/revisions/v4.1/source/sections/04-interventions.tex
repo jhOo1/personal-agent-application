@@ -26,7 +26,7 @@ Projection changes 55 other inputs and adds eight whole matches. Six come from c
 A vetoed profile lacks the Drive vote needed for projection. The two operations thus change disjoint inputs. Combining their observed drafts gives 368 matches with both operations off and 400 with both on (99 wins, 67 losses, paired McNemar $p=.016$).
 
 \lead{Which deletion matters?}
-We fix the plan and writer for 20 advice questions with four profiles each. Projection narrows 13 of 80 inputs. Of 16 excluded distractors, GLM and DeepSeek-Flash detect ten and eleven without projection and eight each after deleting instructions alone. Removing the records alone or both together leaves one error per grader. Joint removal also clears 28 references to absent sources.
+We fix the plan and writer for 20 advice questions with four profiles each. Projection narrows 13 of 80 inputs. Of 16 excluded distractors, GLM and DeepSeek-Flash detect ten and eleven without projection and eight each after deleting instructions alone. Removing the records alone or both together leaves one error per grader. Joint removal also clears 28 references to absent sources from the writer's input.
 
 \subsection{Selection and delivery in correspondence}
 \label{sec:letters}
@@ -53,6 +53,7 @@ Full & 86.52 & 4.50 & 82.02 & 4.77 & 54.29\\
 \noindent Selection raises draft Joint from 48.80\% to 59.74\%. Emphasizing a sentence without changing its wording brings Joint to 62.91\% (Table~\ref{tab:factorial}).
 
 \lead{What changes before delivery?}
-On the second run, \Q{} passes at least 69 more of 1,170 trials than Des2Gen at the draft stage. This bound gives every unknown outcome to Des2Gen (Appendix~\ref{app:drafts}). Waiving the bold requirement for both systems leaves at least 52 additional passes. The advantage is clearest when a model selects the records (Figure~\ref{fig:draft}).
+On the complete run, \Q{} passes 604 of 1,170 trials before rendering and 631 after it. Des2Gen passes 521. Of the 83 extra draft passes, 73 come from profiles with model selection (Figure~\ref{fig:draft}). When we waive bold formatting in both systems' scores, the draft margin rises to 97. On the 468 trials with no applicable bold requirement, \Q{} passes 286 and Des2Gen 255.
 
-On all 468 direct trials, removing inapplicable preference lines from Selectivity gives exactly the \Q{} prompt. With the same writer settings and the waiver, \Q{} earns at least 67 more passes than Selectivity.
+\lead{Holding the writer fixed.}
+On all 468 direct trials, removing inapplicable preference lines from Selectivity gives exactly the \Q{} prompt. With the same writer settings, \Q{} passes 309 drafts and Selectivity 183 (Appendix~\ref{app:drafts}).
