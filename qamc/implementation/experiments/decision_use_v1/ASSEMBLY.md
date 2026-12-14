@@ -13,3 +13,19 @@ Cross four booking types with two optimality layouts and two public price condit
 Report both-correct catalogs, individual success, identical selections, new optima and the two price conditions. Compare pair wins and losses against both Public and Raw. Shared discoveries demonstrate a possible behavior. The four constructed domains and a selector with known requirements cannot establish benchmark performance or an advantage over Raw.
 
 Run python -B assembly_run.py ROOT OUT --live then --replay --save FILE. Use python -B assembly_results.py FILE to regenerate counts. Fingerprint a671ec8aac29450989ed2dcab309f6cef78738c5f8793dfd653d23f493ff09f5.
+
+## Outcomes
+
+| Search input | Optimal /32 | Both optimal /16 | Same answer /16 | New optima /32 | Both optimal when requirements diverge /8 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Public | 22 | 8 | 16 | 0 | 0 |
+| Raw | 30 | 14 | 9 | 8 | 6 |
+| Compiled | 27 | 12 | 12 | 5 | 4 |
+
+The first proposal already supplies the common optimum in all eight shared catalogs. This leaves no chance of adding a new shared optimum. On different-optimum catalogs, Public always produces the same final choice for both guests, and never satisfies both at minimum cost. Compiled gains four pairs over Public and loses two to Raw. The compiler admits the intended guest in 21 of 32 views and the organizer in none. Across the eight catalogs where the cheapest compatible bundle can serve at least one profile, Public, Raw and Compiled solve 12, 16 and 14 of 16 presentations. For the other eight catalogs the corresponding counts are 10, 14 and 13.
+
+All second proposals parse, differ from their seeds and satisfy the public compatibility rule. None of the new optimal additions is feasible for the alternative guest. For transfer, compare the newly proposed bundle itself with the other requirement. A selector could otherwise fall back to the public seed and appear to transfer an idea the personal record never supplied.
+
+This diagnostic supports an effect of personal information on the candidate set. To test shared discovery, a more informative design would feature multiple equally plausible pairs of requirements within a single catalog. Then a single first proposal cannot already solve every shared case.
+
+See the [proposals](assembly.json) and [deterministic scoring](assembly_stats.json). To verify use python -B assembly_results.py assembly.json --check assembly_stats.json.

@@ -46,7 +46,10 @@ def outcome(menu, row, arm):
                 incompatible=sum(bool(p) and tuple(p) not in menu["prices"] for p in proposals),
                 new_optimum=sum(credit), new_shared=int(all(credit) and menu["shared"]),
                 cross_optimal=sum(x == menu["optimal"][1-j] for j, x in enumerate(cross)),
-                cross_new_optimal=sum(credit[j] and x == menu["optimal"][1-j] for j,x in enumerate(cross)))
+                cross_new_optimal=sum(credit[j] and proposals[j] == list(menu["optimal"][1-j])
+                                      for j in range(2)),
+                cross_new_feasible=sum(credit[j] and tuple(proposals[j]) in menu["valid"][1-j]
+                                       for j in range(2)))
 
 
 def report(data):

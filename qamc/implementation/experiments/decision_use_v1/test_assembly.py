@@ -27,6 +27,7 @@ class Discovery(unittest.TestCase):
             x = outcome(m, row, "compiled")
             self.assertEqual(x["solved_pair"], 1)
             self.assertEqual(x["new_shared"], int(m["shared"] and not m["covered"]))
+            self.assertEqual(x["cross_new_optimal"], 2 * int(m["shared"] and not m["covered"]))
             self.assertEqual(x["new_optimum"], sum(o != m["plain"] for o in m["optimal"]))
             self.assertEqual(outcome(m, row, "public")["new_optimum"], 0)
             for p in people:
