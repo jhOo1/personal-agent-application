@@ -125,6 +125,10 @@ def build(data):
     stats = {}
     for k, rows in (("original", test), ("combined", full)):
         scores = summary(rows, ref, bootstrap=joint_bootstrap)
+        # The earlier readout's internal name was "checked". Keep the final variant explicit.
+        scores["percent"]["support"] = scores["percent"].pop("checked")
+        for track in scores["by_track"].values():
+            track["hits"]["support"] = track["hits"].pop("checked")
         for method in CONTROLS:
             for t in TRACKS:
                 target = old[k]["methods"][method]["tracks"][t]

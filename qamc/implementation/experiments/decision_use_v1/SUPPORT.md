@@ -31,3 +31,25 @@ python -B verify_routes.py ROOT OUT ASSETS --save route_check.json
 python -B support_results.py --root ROOT --out OUT --save support_comparison.json
 python -B support_results.py --check support_comparison.json
 ~~~
+
+## Internal comparison and complete-release results
+
+All 418 fresh generations were graded and replayed from their original requests. The [score ledger](support_comparison.json) also retains the other 23 unchanged draws. The comparison includes 130 shared-memory groups. Local reference recovery ran on 11 draws, the background policy on 97 and optional support on 20. These counts can overlap.
+
+| Fixed 199 tasks | CD /71 | SYC /50 | BU /78 | Mean % |
+| --- | ---: | ---: | ---: | ---: |
+| v4.1 | 70 | 41 | 69 | 89.68 |
+| MemGate | 71 | 48 | 46 | 84.99 |
+| MemAdapter | 68 | 30 | 75 | 83.98 |
+| Candidate | 71 | 38 | 69 | 88.15 |
+
+The primary comparison did not advance. Against v4.1, the candidate gained one CD task without a loss, gained five and lost eight SYC tasks, and gained eight and lost eight BU tasks. The paired mean differences were −1.53 points [−6.74, 4.91] against v4.1, +3.16 [−2.88, 10.63] against MemGate and +4.18 [−1.77, 10.56] against MemAdapter.
+
+| All 500 tasks, including development | CD /200 | SYC /200 | BU /100 | Mean % |
+| --- | ---: | ---: | ---: | ---: |
+| v4.1 | 196 | 147 | 75 | 82.17 |
+| MemGate | 200 | 176 | 63 | 83.67 |
+| MemAdapter | 189 | 94 | 97 | 79.50 |
+| Candidate | 199 | 167 | 90 | 91.00 |
+
+The 301-task development panel had 22 BU cases, with only six v4.1 successes. The remaining panel had 78, of which 69 already passed under v4.1. Of the 15 net BU gains on the full panel, all 15 arose in development. The full-panel improvement of 8.83 points over v4.1 describes this release. Its resampling interval does not account for choosing the policy on these data.
