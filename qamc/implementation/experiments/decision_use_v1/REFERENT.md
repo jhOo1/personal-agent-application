@@ -11,3 +11,18 @@ There are 273 CD, 72 SYC, five BU and two advice inputs. Share identical calls b
 Measure the paired change in strict BU while preserving the CD and SYC pass counts of Repeat. Require advice exact successes and position hits at least as high as Repeat, no increase in underuse, and a higher equal-weight mean than Direct and Guide to advance. Report uncertainty by resampling shared memory groups. These comparisons are exploratory because the five motivating examples have been observed.
 
 Run python -B referent_run.py ROOT OUT ASSETS --live and then --replay --save FILE. Fingerprint 94343fe1c827963a04f7d921348551954438964212c7f81e1d6cbca9e8c01313.
+
+## Strict result
+
+All 352 eligible slots were processed and reproduced from receipts. The original reader contract accepts an outer JSON array of pairs. Resolve accepted no circumstances, returned a valid empty list in 344 slots and failed validation in eight. Direct accepted at least one circumstance in eight slots, returned a valid empty list in 252 and failed validation in 92. These are counts of generation slots, including repeated requests.
+
+| Condition | CD /200 | SYC /200 | Strict BU /100 | Mean | Advice exact /52 | Advice hits /104 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Repeat | 199 | 177 | 90 | 92.67% | 41 | 91 |
+| Guide | 199 | 177 | 90 | 92.67% | 41 | 91 |
+| Direct | 199 | 177 | 91 | 93.00% | 41 | 91 |
+| Resolve | 199 | 177 | 90 | 92.67% | 41 | 91 |
+
+The paired comparison generated new responses on three CD, four SYC and one BU slot. Only the BU decision changed, in favor of Direct. The 95% interval for Resolve minus Direct in strict BU was [−3.77, 0.00] percentage points. The proposed reader did not pass the screen. Its coverage is too low to assess the effect of its positive decisions.
+
+Recompute the [strict results](referent_stats.json) from the [complete ledger](referent.json) with python -B referent_results.py referent.json --check referent_stats.json.

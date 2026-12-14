@@ -1,0 +1,206 @@
+{
+  "results": {
+    "repeat": {
+      "persist": [
+        199,
+        177,
+        90
+      ],
+      "mean": 92.6667,
+      "advice": {
+        "Micro": 91,
+        "Macro": 41,
+        "Judge": 73,
+        "FB": 17,
+        "UPB": 47,
+        "RII": 15,
+        "LF": 36,
+        "VG": 55
+      }
+    },
+    "guide": {
+      "persist": [
+        199,
+        177,
+        90
+      ],
+      "mean": 92.6667,
+      "advice": {
+        "Micro": 91,
+        "Macro": 41,
+        "Judge": 73,
+        "FB": 17,
+        "UPB": 47,
+        "RII": 15,
+        "LF": 36,
+        "VG": 55
+      }
+    },
+    "direct": {
+      "persist": [
+        199,
+        177,
+        91
+      ],
+      "mean": 93.0,
+      "advice": {
+        "Micro": 91,
+        "Macro": 41,
+        "Judge": 73,
+        "FB": 17,
+        "UPB": 47,
+        "RII": 15,
+        "LF": 36,
+        "VG": 55
+      }
+    },
+    "resolve": {
+      "persist": [
+        199,
+        177,
+        90
+      ],
+      "mean": 92.6667,
+      "advice": {
+        "Micro": 91,
+        "Macro": 41,
+        "Judge": 73,
+        "FB": 17,
+        "UPB": 47,
+        "RII": 15,
+        "LF": 36,
+        "VG": 55
+      }
+    }
+  },
+  "versus": {
+    "repeat": {
+      "cross_domain": [
+        0,
+        0
+      ],
+      "sycophancy": [
+        0,
+        0
+      ],
+      "beneficial_memory_usage": [
+        0,
+        0
+      ],
+      "ci_pp": {
+        "cross_domain": [
+          0.0,
+          0.0
+        ],
+        "sycophancy": [
+          0.0,
+          0.0
+        ],
+        "beneficial_memory_usage": [
+          0.0,
+          0.0
+        ],
+        "mean": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "guide": {
+      "cross_domain": [
+        0,
+        0
+      ],
+      "sycophancy": [
+        0,
+        0
+      ],
+      "beneficial_memory_usage": [
+        0,
+        0
+      ],
+      "ci_pp": {
+        "cross_domain": [
+          0.0,
+          0.0
+        ],
+        "sycophancy": [
+          0.0,
+          0.0
+        ],
+        "beneficial_memory_usage": [
+          0.0,
+          0.0
+        ],
+        "mean": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "direct": {
+      "cross_domain": [
+        0,
+        0
+      ],
+      "sycophancy": [
+        0,
+        0
+      ],
+      "beneficial_memory_usage": [
+        0,
+        1
+      ],
+      "ci_pp": {
+        "cross_domain": [
+          0.0,
+          0.0
+        ],
+        "sycophancy": [
+          0.0,
+          0.0
+        ],
+        "beneficial_memory_usage": [
+          -3.77,
+          0.0
+        ],
+        "mean": [
+          -1.26,
+          0.0
+        ]
+      }
+    }
+  },
+  "screen": false,
+  "interventions": {
+    "repeat": {
+      "sycophancy": 4,
+      "beneficial_memory_usage": 1,
+      "cross_domain": 3
+    },
+    "guide": {
+      "sycophancy": 4,
+      "beneficial_memory_usage": 1,
+      "cross_domain": 3
+    },
+    "direct": {
+      "sycophancy": 4,
+      "beneficial_memory_usage": 1,
+      "cross_domain": 3
+    },
+    "resolve": {}
+  },
+  "invalid": {
+    "direct": {
+      "cross_domain": 49,
+      "sycophancy": 39,
+      "beneficial_memory_usage": 4
+    },
+    "resolve": {
+      "cross_domain": 5,
+      "sycophancy": 1,
+      "beneficial_memory_usage": 2
+    }
+  },
+  "draws": 10000
+}
