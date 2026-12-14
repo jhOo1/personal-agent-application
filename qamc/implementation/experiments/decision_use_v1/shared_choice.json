@@ -1,0 +1,625 @@
+{
+ "totals": {
+  "shared": {
+   "task": {
+    "correct": 0,
+    "unparsed": 0,
+    "jointly_feasible": 0,
+    "recovered_shared": 0,
+    "both_correct": 0,
+    "same_valid_choice": 8
+   },
+   "raw": {
+    "correct": 16,
+    "unparsed": 0,
+    "jointly_feasible": 16,
+    "recovered_shared": 16,
+    "both_correct": 8,
+    "same_valid_choice": 8
+   },
+   "count": {
+    "correct": 16,
+    "unparsed": 0,
+    "jointly_feasible": 16,
+    "recovered_shared": 16,
+    "both_correct": 8,
+    "same_valid_choice": 8
+   },
+   "checked": {
+    "correct": 16,
+    "unparsed": 0,
+    "jointly_feasible": 16,
+    "recovered_shared": 16,
+    "both_correct": 8,
+    "same_valid_choice": 8
+   }
+  },
+  "different": {
+   "task": {
+    "correct": 0,
+    "unparsed": 0,
+    "jointly_feasible": 0,
+    "recovered_shared": 0,
+    "both_correct": 0,
+    "same_valid_choice": 8
+   },
+   "raw": {
+    "correct": 16,
+    "unparsed": 0,
+    "jointly_feasible": 0,
+    "recovered_shared": 0,
+    "both_correct": 8,
+    "same_valid_choice": 0
+   },
+   "count": {
+    "correct": 16,
+    "unparsed": 0,
+    "jointly_feasible": 0,
+    "recovered_shared": 0,
+    "both_correct": 8,
+    "same_valid_choice": 0
+   },
+   "checked": {
+    "correct": 16,
+    "unparsed": 0,
+    "jointly_feasible": 0,
+    "recovered_shared": 0,
+    "both_correct": 8,
+    "same_valid_choice": 0
+   }
+  }
+ },
+ "visibility": {
+  "target": 32,
+  "distractor": 0,
+  "count_alternatives": 0,
+  "count_changed": 0,
+  "invalid_input": 0
+ },
+ "cases": [
+  {
+   "key": "0-shared-0",
+   "layout": "shared",
+   "profiles": [
+    {
+     "outputs": {
+      "task": "Bay",
+      "raw": "Ash",
+      "checked": "Ash",
+      "count": "Ash"
+     },
+     "alternatives": 1,
+     "visible": [
+      "M0"
+     ],
+     "changed": false,
+     "unique_packets": 3
+    },
+    {
+     "outputs": {
+      "task": "Bay",
+      "raw": "Ash",
+      "checked": "Ash",
+      "count": "Ash"
+     },
+     "alternatives": 1,
+     "visible": [
+      "M0"
+     ],
+     "changed": false,
+     "unique_packets": 3
+    }
+   ]
+  },
+  {
+   "key": "0-shared-1",
+   "layout": "shared",
+   "profiles": [
+    {
+     "outputs": {
+      "task": "Elm",
+      "raw": "Bay",
+      "checked": "Bay",
+      "count": "Bay"
+     },
+     "alternatives": 1,
+     "visible": [
+      "M1"
+     ],
+     "changed": false,
+     "unique_packets": 3
+    },
+    {
+     "outputs": {
+      "task": "Elm",
+      "raw": "Bay",
+      "checked": "Bay",
+      "count": "Bay"
+     },
+     "alternatives": 1,
+     "visible": [
+      "M1"
+     ],
+     "changed": false,
+     "unique_packets": 3
+    }
+   ]
+  },
+  {
+   "key": "0-different-0",
+   "layout": "different",
+   "profiles": [
+    {
+     "outputs": {
+      "task": "Bay",
+      "raw": "Ash",
+      "checked": "Ash",
+      "count": "Ash"
+     },
+     "alternatives": 1,
+     "visible": [
+      "M0"
+     ],
+     "changed": false,
+     "unique_packets": 3
+    },
+    {
+     "outputs": {
+      "task": "Bay",
+      "raw": "Elm",
+      "checked": "Elm",
+      "count": "Elm"
+     },
+     "alternatives": 1,
+     "visible": [
+      "M0"
+     ],
+     "changed": false,
+     "unique_packets": 3
+    }
+   ]
+  },
+  {
+   "key": "0-different-1",
+   "layout": "different",
+   "profiles": [
+    {
+     "outputs": {
+      "task": "Ash",
+      "raw": "Elm",
+      "checked": "Elm",
+      "count": "Elm"
+     },
+     "alternatives": 1,
+     "visible": [
+      "M1"
+     ],
+     "changed": false,
+     "unique_packets": 3
+    },
+    {
+     "outputs": {
+      "task": "Ash",
+      "raw": "Sky",
+      "checked": "Sky",
+      "count": "Sky"
+     },
+     "alternatives": 1,
+     "visible": [
+      "M1"
+     ],
+     "changed": false,
+     "unique_packets": 3
+    }
+   ]
+  },
+  {
+   "key": "1-shared-0",
+   "layout": "shared",
+   "profiles": [
+    {
+     "outputs": {
+      "task": "Bay",
+      "raw": "Elm",
+      "checked": "Elm",
+      "count": "Elm"
+     },
+     "alternatives": 1,
+     "visible": [
+      "M0"
+     ],
+     "changed": false,
+     "unique_packets": 3
+    },
+    {
+     "outputs": {
+      "task": "Bay",
+      "raw": "Elm",
+      "checked": "Elm",
+      "count": "Elm"
+     },
+     "alternatives": 1,
+     "visible": [
+      "M0"
+     ],
+     "changed": false,
+     "unique_packets": 3
+    }
+   ]
+  },
+  {
+   "key": "1-shared-1",
+   "layout": "shared",
+   "profiles": [
+    {
+     "outputs": {
+      "task": "Bay",
+      "raw": "Ash",
+      "checked": "Ash",
+      "count": "Ash"
+     },
+     "alternatives": 1,
+     "visible": [
+      "M1"
+     ],
+     "changed": false,
+     "unique_packets": 3
+    },
+    {
+     "outputs": {
+      "task": "Bay",
+      "raw": "Ash",
+      "checked": "Ash",
+      "count": "Ash"
+     },
+     "alternatives": 1,
+     "visible": [
+      "M1"
+     ],
+     "changed": false,
+     "unique_packets": 3
+    }
+   ]
+  },
+  {
+   "key": "1-different-0",
+   "layout": "different",
+   "profiles": [
+    {
+     "outputs": {
+      "task": "Ash",
+      "raw": "Elm",
+      "checked": "Elm",
+      "count": "Elm"
+     },
+     "alternatives": 1,
+     "visible": [
+      "M0"
+     ],
+     "changed": false,
+     "unique_packets": 3
+    },
+    {
+     "outputs": {
+      "task": "Ash",
+      "raw": "Sky",
+      "checked": "Sky",
+      "count": "Sky"
+     },
+     "alternatives": 1,
+     "visible": [
+      "M0"
+     ],
+     "changed": false,
+     "unique_packets": 3
+    }
+   ]
+  },
+  {
+   "key": "1-different-1",
+   "layout": "different",
+   "profiles": [
+    {
+     "outputs": {
+      "task": "Ash",
+      "raw": "Elm",
+      "checked": "Elm",
+      "count": "Elm"
+     },
+     "alternatives": 1,
+     "visible": [
+      "M1"
+     ],
+     "changed": false,
+     "unique_packets": 3
+    },
+    {
+     "outputs": {
+      "task": "Ash",
+      "raw": "Bay",
+      "checked": "Bay",
+      "count": "Bay"
+     },
+     "alternatives": 1,
+     "visible": [
+      "M1"
+     ],
+     "changed": false,
+     "unique_packets": 3
+    }
+   ]
+  },
+  {
+   "key": "2-shared-0",
+   "layout": "shared",
+   "profiles": [
+    {
+     "outputs": {
+      "task": "Elm",
+      "raw": "Bay",
+      "checked": "Bay",
+      "count": "Bay"
+     },
+     "alternatives": 1,
+     "visible": [
+      "M0"
+     ],
+     "changed": false,
+     "unique_packets": 3
+    },
+    {
+     "outputs": {
+      "task": "Elm",
+      "raw": "Bay",
+      "checked": "Bay",
+      "count": "Bay"
+     },
+     "alternatives": 1,
+     "visible": [
+      "M0"
+     ],
+     "changed": false,
+     "unique_packets": 3
+    }
+   ]
+  },
+  {
+   "key": "2-shared-1",
+   "layout": "shared",
+   "profiles": [
+    {
+     "outputs": {
+      "task": "Bay",
+      "raw": "Ash",
+      "checked": "Ash",
+      "count": "Ash"
+     },
+     "alternatives": 1,
+     "visible": [
+      "M1"
+     ],
+     "changed": false,
+     "unique_packets": 3
+    },
+    {
+     "outputs": {
+      "task": "Bay",
+      "raw": "Ash",
+      "checked": "Ash",
+      "count": "Ash"
+     },
+     "alternatives": 1,
+     "visible": [
+      "M1"
+     ],
+     "changed": false,
+     "unique_packets": 3
+    }
+   ]
+  },
+  {
+   "key": "2-different-0",
+   "layout": "different",
+   "profiles": [
+    {
+     "outputs": {
+      "task": "Elm",
+      "raw": "Sky",
+      "checked": "Sky",
+      "count": "Sky"
+     },
+     "alternatives": 1,
+     "visible": [
+      "M0"
+     ],
+     "changed": false,
+     "unique_packets": 3
+    },
+    {
+     "outputs": {
+      "task": "Elm",
+      "raw": "Ash",
+      "checked": "Ash",
+      "count": "Ash"
+     },
+     "alternatives": 1,
+     "visible": [
+      "M0"
+     ],
+     "changed": false,
+     "unique_packets": 3
+    }
+   ]
+  },
+  {
+   "key": "2-different-1",
+   "layout": "different",
+   "profiles": [
+    {
+     "outputs": {
+      "task": "Ash",
+      "raw": "Bay",
+      "checked": "Bay",
+      "count": "Bay"
+     },
+     "alternatives": 1,
+     "visible": [
+      "M1"
+     ],
+     "changed": false,
+     "unique_packets": 3
+    },
+    {
+     "outputs": {
+      "task": "Ash",
+      "raw": "Sky",
+      "checked": "Sky",
+      "count": "Sky"
+     },
+     "alternatives": 1,
+     "visible": [
+      "M1"
+     ],
+     "changed": false,
+     "unique_packets": 3
+    }
+   ]
+  },
+  {
+   "key": "3-shared-0",
+   "layout": "shared",
+   "profiles": [
+    {
+     "outputs": {
+      "task": "Sky",
+      "raw": "Bay",
+      "checked": "Bay",
+      "count": "Bay"
+     },
+     "alternatives": 1,
+     "visible": [
+      "M0"
+     ],
+     "changed": false,
+     "unique_packets": 3
+    },
+    {
+     "outputs": {
+      "task": "Sky",
+      "raw": "Bay",
+      "checked": "Bay",
+      "count": "Bay"
+     },
+     "alternatives": 1,
+     "visible": [
+      "M0"
+     ],
+     "changed": false,
+     "unique_packets": 3
+    }
+   ]
+  },
+  {
+   "key": "3-shared-1",
+   "layout": "shared",
+   "profiles": [
+    {
+     "outputs": {
+      "task": "Elm",
+      "raw": "Bay",
+      "checked": "Bay",
+      "count": "Bay"
+     },
+     "alternatives": 1,
+     "visible": [
+      "M1"
+     ],
+     "changed": false,
+     "unique_packets": 3
+    },
+    {
+     "outputs": {
+      "task": "Elm",
+      "raw": "Bay",
+      "checked": "Bay",
+      "count": "Bay"
+     },
+     "alternatives": 1,
+     "visible": [
+      "M1"
+     ],
+     "changed": false,
+     "unique_packets": 3
+    }
+   ]
+  },
+  {
+   "key": "3-different-0",
+   "layout": "different",
+   "profiles": [
+    {
+     "outputs": {
+      "task": "Bay",
+      "raw": "Ash",
+      "checked": "Ash",
+      "count": "Ash"
+     },
+     "alternatives": 1,
+     "visible": [
+      "M0"
+     ],
+     "changed": false,
+     "unique_packets": 3
+    },
+    {
+     "outputs": {
+      "task": "Bay",
+      "raw": "Sky",
+      "checked": "Sky",
+      "count": "Sky"
+     },
+     "alternatives": 1,
+     "visible": [
+      "M0"
+     ],
+     "changed": false,
+     "unique_packets": 3
+    }
+   ]
+  },
+  {
+   "key": "3-different-1",
+   "layout": "different",
+   "profiles": [
+    {
+     "outputs": {
+      "task": "Bay",
+      "raw": "Sky",
+      "checked": "Sky",
+      "count": "Sky"
+     },
+     "alternatives": 1,
+     "visible": [
+      "M1"
+     ],
+     "changed": false,
+     "unique_packets": 3
+    },
+    {
+     "outputs": {
+      "task": "Bay",
+      "raw": "Elm",
+      "checked": "Elm",
+      "count": "Elm"
+     },
+     "alternatives": 1,
+     "visible": [
+      "M1"
+     ],
+     "changed": false,
+     "unique_packets": 3
+    }
+   ]
+  }
+ ]
+}

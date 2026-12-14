@@ -21,3 +21,9 @@ The primary outcomes are the number of **both-correct** pairs in each layout and
 python -B shared_choice.py ROOT OUT --live
 python -B shared_choice.py ROOT OUT --replay --save shared_choice.json
 ~~~
+
+## Results
+
+On all eight shared menus, both guests received the common optimum from Checked. On all eight different menus, they received their respective distinct optima. Across the 16 shared profile presentations, a task-only response chose a cheaper but infeasible option every time. It also missed all 16 distinct optima in the other layout. Task-only gave the same valid name for both guests in all 16 menus. Thus identical answers occur under both correct personalization and complete disregard of a guest requirement.
+
+Raw also solved all 32 presentations. Checked admitted the guest record 32 times and the organizer's opposing preference zero times. The link pool left no alternative for Count, so the count-matched arm reused every Checked input. The [result](shared_choice.json) illustrates the measurement issue. The menus offer no evidence that compilation improves over full history in this setting.
