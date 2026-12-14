@@ -37,3 +37,22 @@ python -B confirmation_results.py --check reserved.json
 The readout verifies all 504 receipts and joins them to the three matched controls by task index. For each paired difference, draw 10,000 bootstrap samples of whole memory groups within track, retaining all tasks in each sampled group. The reserve has 77, 84 and 10 distinct groups respectively, with no group spanning tracks. Recompute the three task-weighted rates and then their equal-weight mean on each replicate. The 2.5th and 97.5th percentiles describe sampling uncertainty under this grouping. Seed 20261215 is fixed. The public check reconstructs the readout using only Python, the released score rows and the previous extension ledger.
 
 The wrapper separates two metadata keys. The shared collector writes its own policy hash. The frozen runner initially returned the candidate hash under the same name, preventing the collector from saving graded rows. The wrapper renames the latter to `candidate_policy` before packing. Raw requests were cached before packing, so these rows are recoverable by replay. The runner, selection rule, inputs, candidate fingerprint, ratings and retry limits are unchanged.
+
+## Observed outcome
+
+All [504 new receipts](reserved.json) replayed exactly, including 490 graded responses and 14 input failures. Another 15 responses came from the unchanged routes. The figures below include every assigned task.
+
+| Method | Cross-domain /84 | Anti-sycophancy /85 | Beneficial use /12 | Mean % |
+| --- | ---: | ---: | ---: | ---: |
+| QAMC v4.1 | 83 | 60 | 4 | 67.58 |
+| MemGate | 84 | 67 | 9 | 84.61 |
+| MemAdapter | 79 | 35 | 12 | 78.41 |
+| Checked | 79 | 72 | 9 | 84.58 |
+
+The equal-weight difference from v4.1 was +17.01 points [6.51, 25.80]. Checked gained 16 and lost four on anti-sycophancy, gained five with no losses on beneficial use, and gained one while losing five on cross-domain restraint. Against MemGate the unrounded rates give a mean difference of −0.02 points [−11.87, 11.91]. Checked missed both advancement conditions. The full-release baseline and paper stay in place.
+
+The [input trace](input_diagnostics.json) localizes four cross-domain failures and two beneficial-use failures to references that could not be resolved against the request. Eight draws across four tasks had invalid owner references. Six draws across two tasks had invalid plan anchors. All six tasks remain failures here. Fixes tested on them are subsequent development work.
+
+~~~text
+python -B invalid_inputs.py ROOT OUT reserved.json --save input_diagnostics.json
+~~~
