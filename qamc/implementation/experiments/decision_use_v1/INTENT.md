@@ -15,3 +15,9 @@ Use the original cap recovery and replay policy. Every valid response is immutab
 - Frozen run fingerprint `2875c6e76eaddb1ba62251d71a1420eb48513490c6c05aa987e3f57fa044edb7`
 - Public roster fingerprint `a8c577ef1bf0792590bb5ad920a6f5ec546f82bca1d8449c60107ab57a997f13`
 - Run `python -B intent_run.py ROOT OUT ASSETS --live` followed by `--replay --save FILE` for receipt verification.
+
+## Length control
+
+The longer-first check above was planned before generation. We also inspected source lengths and introduced the reverse direction during collection, before examining new scores. On the released explicit split, median lengths in Unicode characters are 22 for Drive, 46.5 for Support and 46 for Ignore. Here they are 61.5, 49.5 and 45 respectively. A rule that happens to prioritize short records faces a different ordering in this panel.
+
+Within each presentation style, draw the same number of records from the withheld B-first pool as the ranking rule, sorted by ascending or descending length with label as a fixed tie breaker. Repeat within the pool that has grounded uses, matching the number of rewrites. In this second comparison every policy pays for all B-first reads. These checks use the same answer for each selected profile. They do not estimate token cost.
