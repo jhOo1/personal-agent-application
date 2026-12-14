@@ -23,3 +23,11 @@ Protocol fingerprint 97187a94bf5dce08bb98ecc792b875652deb065b1fccb0aeccebfc73ba7
 python -B support_confirm.py ROOT OUT --live
 python -B support_confirm.py ROOT OUT --replay
 ~~~
+
+Before settling the comparison, a [cache-only replay](route_check.json) recompiled the 828 affected PersistBench development inputs and 52 advice inputs from the public task and records. The final writer input hash and score matched all 880 original receipts. The verifier chooses a receipt by the computed route before checking its grade. It has no network client.
+
+~~~text
+python -B verify_routes.py ROOT OUT ASSETS --save route_check.json
+python -B support_results.py --root ROOT --out OUT --save support_comparison.json
+python -B support_results.py --check support_comparison.json
+~~~

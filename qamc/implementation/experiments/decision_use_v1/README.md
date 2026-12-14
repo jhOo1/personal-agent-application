@@ -1,6 +1,27 @@
 # Decision-specific use of personal history
 
-This is a development experiment against the QAMC v4.1 policy at `27dfbc0a`. The submitted policy, manuscript and benchmark tables remain frozen.
+This is a development experiment against the QAMC v4.1 policy at `27dfbc0a`. The reference policy, manuscript and benchmark tables remain frozen.
+
+## Start here
+
+The [research plan and findings](RESEARCH.zh.md) give the motivation in Chinese. Results belong to distinct stages. The 120 development and 181 confirmation tasks jointly form the subsequent 301-task development panel. The RPEval check covers only the 52 general-advice inputs that can change. The letter edits are a separate intervention.
+
+| Question | Evidence |
+| --- | --- |
+| What does a role match authorize? | [Initial comparison](DEVELOPMENT.md), [binding](BINDING_RESULTS.md), [activation](ACTIVATION.md) |
+| Which constraints can rule out a candidate answer? | [Selection](EXCLUSIONS.md), [RPEval](ADVICE.md), [equal-call controls](FEASIBILITY.md) |
+| Does the frozen choice advance? | [Confirmation](CONFIRMATION.md), [trace and follow-up](LOCAL_SCOPE.md) |
+| Can background affect an action without becoming content? | [Writer intervention](BACKGROUND.md), [missing records](COMPLEMENTS.md) |
+| Can a taste inform a feasible suggestion without imposing a requirement? | [Optional support](SUPPORT.md) |
+| When should two profiles yield the same choice? | [Fixed option sets](SHARED_CHOICE.md) |
+| Can editing preserve other preferences? | [BenchPreS](LETTER.md) |
+
+The released aggregates for the original confirmation and the subsequent input recovery can be checked without API access or private records. From this directory, use Python 3.11 or later.
+
+~~~text
+python -B confirmation_results.py --check reserved.json
+python -B local_scope_results.py --check local_recovery.json
+~~~
 
 ## Research question
 
