@@ -1,0 +1,13 @@
+# A bounded exception for profiles with one record
+
+The [disjoint-question comparison](EXCEPTION.md) included a simpler control. When v4.1 withheld history, the agent could reconsider a single record if the second reader connected it to at least one decision. It left longer profiles intact. This control produced a higher point estimate than reopening an arbitrary-length profile whenever a single source supported all proposed uses. The original hypothesis did not clear its primary interval criterion. We now describe the simpler control on the whole development panel, keeping the original comparison separate.
+
+## Protocol fixed before completion
+
+Use release labels to join the same Qwen writer, v4.1 control, pinned single or multiple rubric and optional-support writer across four waves. Verify the source question, public profile, reference, trial fingerprint and recorded scores before reusing each of the 482 prior observations. The 52 and 96 presentations are development replays. For those panels, reuse the previously measured Support outcome only on a denial with one input record and a validated use for that record. The 334-question-presentation comparison provides its prespecified One record control. Retain all these outcomes irrespective of later hypotheses. No anonymous historical row or external baseline is included.
+
+Complete the remaining 118 presentations in hashed order. They share question strings with earlier work. Generate and grade the control once per input, with the same structural recovery. A second reader is unnecessary for the 108 multiple-record profiles since both conditions are identical by construction. Only the remaining ten can invoke the extra reader, and only after a denial. This is an execution shortcut for the same rule. No comparison or preference label enters a reader, writer or switch.
+
+Report the 600-presentation panel as a multi-wave development analysis. Keep all 1,906 positions, group by exact question across waves, and compare by presentation style and profile size. Show paired question bootstrap intervals for the full set and separately for the 334 presentations in the previous experiment. The One record comparison with v4.1 is a secondary analysis chosen after the primary outcome. Preserve the full error profile, including filter bubbles, underuse, redundancy, low feasibility and verbosity, with the original rubric names in the data. Do not pool estimated gains with historical main-table scores.
+
+Run python -B profile_completion_run.py ROOT OUT ASSETS --live followed by --replay --save FILE. Frozen policy bf6e37efc86fb314333b637b2c754a623e726aa51cfe19c72b69cda31c5bc4d8. Roster 6baf01cf19c19447b7b8450e88dc85e738af7ad46b0451baea743c062f0f7705.
