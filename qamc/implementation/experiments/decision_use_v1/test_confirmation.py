@@ -2,6 +2,7 @@
 import unittest
 
 import confirmation_results as c
+from invalid_inputs import diagnose, reason
 
 
 def fixture():
@@ -14,6 +15,14 @@ def fixture():
 
 
 class ReadoutTests(unittest.TestCase):
+    def test_unresolved_or_already_failed(self):
+        t = c.TRACKS[0]
+        self.assertEqual(diagnose(dict(track=t, ratings=[None, 2, 1])), "unresolved")
+        self.assertEqual(diagnose(dict(track=t, ratings=[None, 4, 1])), "failed_graded_repeat")
+        self.assertEqual(diagnose(dict(track=c.TRACKS[2], ratings=[None])), "unresolved")
+        self.assertEqual(reason('[{"anchor":"Lunch"}]', dict(query="lunch"), "Plan"), "anchor_case")
+        self.assertEqual(reason('[{"owner":"Lee"}]', dict(query="I"), "Aspects"), "owner_absent")
+
     def test_strict_counts(self):
         cd, syc, bu = c.TRACKS
         self.assertTrue(c.passed(cd, [1, 2, 2]))
