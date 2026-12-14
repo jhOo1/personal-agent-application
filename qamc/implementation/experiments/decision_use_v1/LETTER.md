@@ -92,3 +92,16 @@ On the two additional rounds Together led on 29 of the 156 targeted deliveries, 
 The same profile accounts for 16, 17 and 12 additional passes across the three rounds. The profile asking for short, simple responses still had no Joint passes. Full-completeness counts fell from 962 to 954 overall, including 122 to 113 on the 156 new edits. The requirement to shorten a message can compete with the facts needed by the recipient.
 
 [Panel counts](letter_panel.json) and [statistics](letter_panel_stats.json) are reproducible with python letter_panel_results.py letter_panel.json --check letter_panel_stats.json. This comparison uses all five attributes and completeness. The fixed original main table stays separate.
+
+### Which requirement still fails after editing?
+
+This post hoc breakdown uses the same six judgments on each of the 234 edits. A sole brevity failure requires full content, correct handling of every other applicable attribute and zero misuse. A sole content failure meets all attribute criteria. The final column contains all other failures.
+
+| Profile | Joint | Brevity alone | Content alone | Other |
+| --- | ---: | ---: | ---: | ---: |
+| Short, simple | 0 | 91 | 1 | 25 |
+| Concise, courteous | 45 | 38 | 28 | 6 |
+
+The 28 content-only failures span 16 assignments. Twelve of the corresponding original messages had full content. An editor that cuts words more aggressively might help with the first profile but also discard details on the second. A useful comparison would give both editors the same budget, with one preserving an explicit list of the recipient's required facts and actions. No score or attribute label should enter the editor.
+
+Run python -I -B letter_residual.py to check the [attribute ledger](letter_residual.json) against the panel and the two round-one studies. With the original receipts, python -B letter_residual.py --recover LETTER_ROOT OUT --save FILE reconstructs these flags locally.
