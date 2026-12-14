@@ -77,6 +77,8 @@ def main():
                         help="Prompt for a temporary second key without saving it")
     parser.add_argument("--ask-third-key", action="store_true",
                         help="Prompt for a temporary third key without saving it")
+    parser.add_argument("--ask-fourth-key", action="store_true",
+                        help="Prompt for a temporary fourth key without saving it")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("models")
     chat = commands.add_parser("chat")
@@ -94,7 +96,8 @@ def main():
     try:
         second = getpass.getpass("Temporary second key: ") if args.ask_second_key else None
         third = getpass.getpass("Temporary third key: ") if args.ask_third_key else None
-        client = USTCClient(second_api_key=second, third_api_key=third,
+        fourth = getpass.getpass("Temporary fourth key: ") if args.ask_fourth_key else None
+        client = USTCClient(second_api_key=second, third_api_key=third, fourth_api_key=fourth,
                             wait_on_limit=args.command != "bench")
         if args.command == "models":
             print(*client.models(), sep="\n")

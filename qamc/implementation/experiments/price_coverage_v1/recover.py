@@ -95,7 +95,7 @@ def run(root, register=False, live=False, check=False):
         api=ev.Transport(folder, True)
         if live:
             api.client=MeasuredClient(folder)
-            assert len(api.client.request_counts)==3
+            assert len(api.client.request_counts) in (3, 4)
             assert api.client.load_stage('fixed-price',4)==4
         def one(slot):
             data,wire,cached=slot

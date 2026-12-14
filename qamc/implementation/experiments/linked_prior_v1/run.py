@@ -34,7 +34,7 @@ class Journal:
             (self.root / 'calls').mkdir(parents=True, exist_ok=True)
             self.client = MeasuredClient(self.root)
             self.client.wait_on_limit = False  # a single physical attempt per frozen input
-            assert len(self.client.request_counts) == 3
+            assert len(self.client.request_counts) in (3, 4)
 
     def ask(self, job):
         stage, args, size = job

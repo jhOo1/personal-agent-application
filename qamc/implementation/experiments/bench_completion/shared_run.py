@@ -40,7 +40,7 @@ def run(root,offline):
     cache.mkdir(exist_ok=True)
     client=MeasuredClient(cache)
     client.rest_until(max(x['start'] for x in previous)+61)
-    assert len(client.request_counts)==3
+    assert len(client.request_counts) in (3, 4)
     client.timeout=310
     api.api=fresh.api=client
     def finish(job):

@@ -142,7 +142,7 @@ def work(archive, root, live):
                 assert (bp/'PAUSE').exists()
                 assert json.loads((bp/'receipts/status.json').read_bytes())['state'] == 'paused'
             api.client = MeasuredClient(folder)
-            assert len(api.client.request_counts) == 3
+            assert len(api.client.request_counts) in (3, 4)
         pilot = gather(rows[:8], api, 16)
         ev.save(folder/'pilot.json', pilot)
         if not enough(pilot):

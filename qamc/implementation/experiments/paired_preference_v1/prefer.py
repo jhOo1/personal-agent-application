@@ -116,7 +116,7 @@ def main(archive, private, freeze=False, live=False, replay=False):
         api = ev.Transport(folder, True)
         if live:
             api.client = saved.MeasuredClient(folder)
-            assert len(api.client.request_counts) == 3
+            assert len(api.client.request_counts) in (3, 4)
         votes = saved.batch(api, 'paired-order', jobs, lambda k: parse(api.call(jobs[k])))
         rows = []
         for item in manifest['schedule']:

@@ -36,7 +36,7 @@ def batch(api, stage, jobs, call):
     ordered = sorted(jobs, key=lambda v: ev.digest([SAMPLE, stage, v]))
     if not ordered:
         return {}
-    workers = min(len(ordered), 45)
+    workers = min(len(ordered), api.client.max_workers if api.client else 45)
     if api.client:
         workers = api.client.load_stage(stage, workers)
     print(stage, len(ordered), "jobs", workers, "workers", flush=True)
@@ -129,7 +129,7 @@ def run(archive, folder, live=False):
         api = ev.Transport(folder, True)
         if live:
             api.client = MeasuredClient(folder)
-            assert len(api.client.request_counts) == 3
+            assert len(api.client.request_counts) in (3, 4)
         public = collect(rows, folder, api)
         ev.save(folder / "scores.json", public)
         if not live and (HERE / "grades.json").is_file():

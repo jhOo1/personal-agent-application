@@ -6,7 +6,7 @@
 
 新实验统一通过 [USTC 客户端](src/qamc/ustc.py) 调用模型，优先使用 `deepseek-flash`（默认）、`glm-5.3-flash` 和 `qwen3.8-flash-next`。执行实验时分别记录生成和评分所用的模型 ID。复现历史结果时参照下方的[论文实验配置](#论文实验配置)，原实验脚本保留各自的网关和模型设置。
 
-客户端只依赖 Python 标准库。默认读取 `USTC_API_KEY` 和可选的 `USTC_API_KEY_2`、`USTC_API_KEY_3`，Windows 上也会查找同名用户环境变量。空缺和重复的附加 Key 会自动跳过。显式传入 `USTCClient(api_key=key)` 时只使用指定的 Key。请勿把密钥写入代码或提交到仓库。
+客户端只依赖 Python 标准库。默认读取 `USTC_API_KEY` 和可选的 `USTC_API_KEY_2`、`USTC_API_KEY_3`、`USTC_API_KEY_4`，Windows 上也会查找同名用户环境变量。空缺和重复的附加 Key 会自动跳过。显式传入 `USTCClient(api_key=key)` 时只使用指定的 Key。请勿把密钥写入代码或提交到仓库。
 
 在本目录下运行以下命令。
 
@@ -18,7 +18,7 @@ python -B scripts/ustc.py chat "用一句话解释向量检索" --model glm-5.3-
 python -B scripts/ustc.py batch "解释召回率" "解释精确率" "解释 F1" --model qwen3.8-flash-next
 ```
 
-临时使用附加 Key 时，在 `batch` 或 `bench` 前加 `--ask-second-key` 或 `--ask-third-key`，按提示输入即可，不写入磁盘。Python 中也可用 `USTCClient(second_api_key=key2, third_api_key=key3)`。
+临时使用附加 Key 时，在 `batch` 或 `bench` 前加 `--ask-second-key`、`--ask-third-key` 或 `--ask-fourth-key`，按提示输入即可，不写入磁盘。Python 中也可用 `USTCClient(second_api_key=key2, third_api_key=key3, fourth_api_key=key4)`。
 
 在已安装 qamc 或设置了 `$env:PYTHONPATH = "src"` 的 Python 环境中，共用一个客户端即可并行调用。选择所有 Key 均已授权的模型。每条输入分给一个 Key，返回顺序与输入一致。单条 `chat()` 只发给一个模型。
 
@@ -44,7 +44,7 @@ print(client.request_counts)  # 按 Key 顺序统计本实例的请求次数，�
 
 ### 并发与复测
 
-三个 Key 独立计额。每个 Key 最多同时执行 15 个请求，每分钟最多发出 20 个。三个 Key 的同时在途上限为 45。客户端按每把 Key 的 61 秒滑动窗口限速，并把三个 Key 的发出时刻错开。单把 Key 两次发起至少间隔 3.05 秒。短任务通常先达到请求速率限制。所有工作线程必须共用同一个客户端。
+客户端支持最多四把不同的 Key，按实际可用数量分配任务。每把 Key 最多 15 个在途请求，按 61 秒滑动窗口最多发起 20 次。四把 Key 的配置上限为 60 个在途请求，每 61 秒最多发起 80 次。请求交错发出，实际吞吐受耗时、服务端配额和退避影响。单把 Key 两次发起至少间隔 3.05 秒。短任务通常先达到请求速率限制。所有工作线程必须共用同一个客户端。
 
 可用 python -B -m unittest discover -s tests -v 离线验证。真实任务的结算和重试说明见 [补跑记录](experiments/bench_completion/README.md)。下方早期短请求数据保留原设置，仅供历史对照。
 
@@ -65,7 +65,7 @@ print(client.request_counts)  # 按 Key 顺序统计本实例的请求次数，�
 | 2 | 40/40 | 2.672 | 0.875 | 2.625 |
 | 3 | 60/60 | 3.265 | 1.500 | 2.594 |
 
-新配置将三个 Key 合计同时在途限制在 45 以内。`requests_per_key` 和 `correct_per_key` 分别列出各 Key 的请求数和正确数。每档只跑了一批，结果仅适用于本次短请求，长上下文、持续吞吐量和任务质量需分别评估。
+按三把 Key 的当前设置，合计同时在途上限为 45。`requests_per_key` 和 `correct_per_key` 分别列出各 Key 的请求数和正确数。每档只跑了一批，结果仅适用于本次短请求，长上下文、持续吞吐量和任务质量需分别评估。
 
 ### 2026-12-12 三 Key 短请求复测
 

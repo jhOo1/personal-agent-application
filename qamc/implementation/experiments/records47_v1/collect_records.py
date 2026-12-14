@@ -88,7 +88,7 @@ class Journal:
             self.calls.mkdir(exist_ok=True)
             self.client = MeasuredClient(self.folder)
             self.client.wait_on_limit = False
-            assert len(self.client.request_counts) == 3
+            assert len(self.client.request_counts) in (3, 4)
             self.stamp = (self.bench/'receipts/timings.jsonl').stat().st_mtime_ns
 
     def ask(self, job):

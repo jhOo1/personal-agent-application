@@ -156,13 +156,13 @@ class USTCTests(unittest.TestCase):
         for second, third, expected in [("", "", 15), ("first", "first", 15),
                                          ("", "third", 30), ("second", "second", 30),
                                          ("second", "third", 45)]:
-            with patch("qamc.ustc._user_key", side_effect=["first", second, third]):
+            with patch("qamc.ustc._user_key", side_effect=["first", second, third, ""]):
                 self.assertEqual(USTCClient().max_workers, expected)
         with patch("qamc.ustc._user_key", side_effect=AssertionError):
             self.assertEqual(USTCClient(api_key="explicit").max_workers, 15)
             self.assertEqual(USTCClient(api_key="a", second_api_key="b").max_workers, 30)
 
-    @patch("qamc.ustc._user_key", side_effect=["first", "second", ""])
+    @patch("qamc.ustc._user_key", side_effect=["first", "second", "", ""])
     def test_parallel_order_and_capacity(self, keys):
         client = USTCClient(concurrency=1)
         barrier = threading.Barrier(2, timeout=6)
@@ -184,7 +184,7 @@ class USTCTests(unittest.TestCase):
             self.assertEqual(client.chat_many(prompts), prompts)
         self.assertEqual(client.request_counts, (4, 4))
 
-    @patch("qamc.ustc._user_key", side_effect=["first", "second", ""])
+    @patch("qamc.ustc._user_key", side_effect=["first", "second", "", ""])
     def test_one_paused_and_other_at_rpm(self, keys):
         client = USTCClient(rpm=1)
         client._keys[0].paused_until = 500
@@ -217,6 +217,35 @@ class USTCTests(unittest.TestCase):
             self.assertLessEqual(len(recent),20)
             if len(recent)>1:self.assertGreaterEqual(at-recent[-2],61/20-1e-6)
 
+    def test_fourth_key_selection(self):
+        names = ["USTC_API_KEY", "USTC_API_KEY_2", "USTC_API_KEY_3", "USTC_API_KEY_4"]
+        for fourth, expected in [("four", 60), ("two", 45), ("", 45)]:
+            with patch("qamc.ustc._user_key", side_effect=["one", "two", "three", fourth]) as lookup:
+                self.assertEqual(USTCClient().max_workers, expected)
+                self.assertEqual([call.args[0] for call in lookup.call_args_list], names)
+        with patch("qamc.ustc._user_key", side_effect=AssertionError):
+            self.assertEqual(USTCClient(api_key="a", fourth_api_key="d").max_workers, 30)
+            self.assertEqual(USTCClient(api_key="a", fourth_api_key="a").max_workers, 15)
+
+    def test_four_key_pacing(self):
+        client = USTCClient(api_key="a", second_api_key="b", third_api_key="c", fourth_api_key="d")
+        self.assertEqual(client.max_workers, 60)
+        times = [[] for _ in client.request_counts]
+        clock = [0.]
+        def advance(seconds):
+            clock[0] += seconds + 1e-7
+        with patch("qamc.ustc.time.monotonic", side_effect=lambda:clock[0]), \
+                patch.object(client._turn, "wait", side_effect=advance):
+            for _ in range(160):
+                state = client._wait_turn()
+                times[client.last_key_index].append(clock[0])
+                state.active -= 1
+        self.assertEqual(client.request_counts, (40, 40, 40, 40))
+        for starts in times:
+            for i, t in enumerate(starts[20:]):
+                self.assertGreaterEqual(t - starts[i], 61 - 1e-6)
+        self.assertGreaterEqual(times[1][0]-times[0][0], 61/80 - 1e-6)
+
     def test_three_key_burst(self):
         client = USTCClient(api_key="a", second_api_key="b", third_api_key="c")
 
@@ -236,7 +265,7 @@ class USTCTests(unittest.TestCase):
             self.assertEqual(client.chat_many(["one", "two", "three", "four"]), ["OK"] * 4)
         self.assertEqual(client.request_counts, (2, 0, 2))
 
-    @patch("qamc.ustc._user_key", side_effect=["first", "second", ""])
+    @patch("qamc.ustc._user_key", side_effect=["first", "second", "", ""])
     def test_retry_stays_on_original_key(self, keys):
         client = USTCClient()
         with patch.object(client, "_send", side_effect=[(None, 5), (reply(), None)]), \

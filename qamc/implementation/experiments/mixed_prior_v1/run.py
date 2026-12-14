@@ -93,7 +93,7 @@ def run(root,out,phase,live):
     api=Replay(root,out,live)
     def batch(tag,fn,jobs):
         items=sorted(set(jobs),key=digest)
-        workers=api.client.load_stage(phase+'_'+tag,45) if api.client else 6
+        workers=api.client.load_stage(phase+'_'+tag,api.client.max_workers) if api.client else 6
         with ThreadPoolExecutor(max_workers=workers) as pool:
             res=dict(zip(items,pool.map(fn,items)))
         print(phase,tag,len(items),api.client.request_counts if api.client else 'replay',flush=True)

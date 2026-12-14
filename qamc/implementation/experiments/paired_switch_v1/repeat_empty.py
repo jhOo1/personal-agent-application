@@ -40,7 +40,7 @@ def pooled(client, stage, jobs, method):
     jobs = sorted(jobs,key=lambda t:ev.digest([stage,t]))
     if not jobs:
         return {}
-    workers = min(len(jobs),45)
+    workers = min(len(jobs), client.max_workers if client else 45)
     if client:
         workers = client.load_stage(stage,workers)
     print(stage, 'jobs',len(jobs),'workers',workers,flush=True)
@@ -112,7 +112,7 @@ def run(archive,orig,folder,live):
             assert (b/'PAUSE').is_file() and json.loads(state.read_bytes())['state'] in ('paused','stopped','incomplete')
             assert time.time()-max(state.stat().st_mtime,(b/'receipts/timings.jsonl').stat().st_mtime)>=65
             api.client=MeasuredClient(folder)
-            assert len(api.client.request_counts)==3
+            assert len(api.client.request_counts) in (3, 4)
         pilot,good=gather(previous,folder,api,range(4))
         ev.save(folder/'pilot.json',pilot)
         if not good:

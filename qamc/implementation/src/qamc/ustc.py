@@ -103,10 +103,10 @@ class _KeyState:
 class USTCClient:
     """Thread-safe client. Both concurrency and rpm are per distinct key."""
 
-    def __init__(self, *, api_key=None, second_api_key=None, third_api_key=None,
+    def __init__(self, *, api_key=None, second_api_key=None, third_api_key=None, fourth_api_key=None,
                  rpm=20, concurrency=15, timeout=90, wait_on_limit=True):
         keys = [_user_key("USTC_API_KEY") if api_key is None else api_key.strip()]
-        for slot, value in enumerate((second_api_key, third_api_key), start=2):
+        for slot, value in enumerate((second_api_key, third_api_key, fourth_api_key), start=2):
             if value is not None:
                 keys.append(value.strip())
             elif api_key is None:

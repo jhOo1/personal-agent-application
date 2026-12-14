@@ -92,7 +92,7 @@ def prepare(row, api, system):
 
 def batch(api, stage, jobs, execute):
     order = sorted(jobs, key=lambda j:ev.digest(['nlsi-v1',stage,j]))
-    workers = min(len(order),45)
+    workers = min(len(order), api.client.max_workers if api.client else 45)
     if api.client:
         workers = api.client.load_stage(stage,workers)
     print(stage, len(order), 'tasks', workers, 'workers',flush=True)
@@ -180,7 +180,7 @@ def run(root,phase,live,check):
                         self.aborted=True
                     return super()._wait_turn(pinned)
             api.client = Paced(folder)
-            assert len(api.client.request_counts)==3
+            assert len(api.client.request_counts) in (3, 4)
         logs = collect(inputs,api,system)
         pin(folder/'outputs.json',logs)
         print('Syntax',audit(logs),flush=True)

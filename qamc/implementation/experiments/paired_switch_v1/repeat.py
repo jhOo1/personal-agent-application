@@ -127,7 +127,7 @@ def run(archive,orig,folder,live):
             assert (bench/'PAUSE').is_file() and json.loads(status.read_bytes())['state']=='paused'
             assert time.time()-status.stat().st_mtime>=65
             api.client=MeasuredClient(folder)
-            assert len(api.client.request_counts)==3
+            assert len(api.client.request_counts) in (3, 4)
         gather(old,folder,api)
 
 

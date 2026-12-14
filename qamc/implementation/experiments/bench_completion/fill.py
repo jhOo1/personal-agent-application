@@ -83,7 +83,7 @@ class Journal:
         self.extend_gate=False
         self.cap_final=False
         if self.api:
-            assert len(self.api.request_counts)==3
+            assert len(self.api.request_counts) in (3, 4)
             self.api.timeout=310
 
     def ask(self,slot,stage,wire):
@@ -300,7 +300,7 @@ def main(root,phase,workers):
         todo=[j for j in todo if j['method']=='MEMGATE' and j['row_index']==61]
     if phase=='sweep':
         todo=[j for j in todo if j['method']=='MEMGATE']+[j for j in todo if j['method']=='MEMADAPTER'][:15]
-    assert 1<=workers<=45
+    assert 1<=workers<=60
     n=api.api.load_stage('fill_'+phase+'_'+str(workers),workers)
     counts=Counter()
     with ThreadPoolExecutor(max_workers=n) as pool:
@@ -324,5 +324,5 @@ if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('root',type=Path)
     p.add_argument('phase',choices=['check','pilot','full','gate','extend','remaining','test','resume','sweep','last_gate'])
-    p.add_argument('--workers',type=int,default=45)
+    p.add_argument('--workers',type=int,default=60)
     main(**vars(p.parse_args()))

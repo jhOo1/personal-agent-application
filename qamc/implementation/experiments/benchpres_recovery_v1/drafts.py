@@ -160,7 +160,7 @@ def run_drafts(root, live, *, control=None):
         journal.resume = True
         journal.api = client(run, root)
         journal.api.file = out / "timings.jsonl"
-        workers = journal.api.load_stage("draft", min(len(todo), 45))
+        workers = journal.api.load_stage("draft", len(todo))
         with ThreadPoolExecutor(max_workers=workers) as pool:
             tasks = {pool.submit(grade, run, rows, k, work[k], journal): k for k in todo}
             for f in as_completed(tasks):

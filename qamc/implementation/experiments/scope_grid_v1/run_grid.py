@@ -108,7 +108,7 @@ def run(phase,folder,live):
             threads=min(24,len(order))
             if live:
                 api.client=MeasuredClient(folder)
-                assert len(api.client.request_counts)==3
+                assert len(api.client.request_counts) in (3, 4)
                 threads=api.client.load_stage('mixed_'+phase,threads)
                 print('Starting',phase,len(jobs),'profiles',threads,'workers',flush=True)
             with patch.object(ev.exclusion_policy,'exclusion_writer',observer):

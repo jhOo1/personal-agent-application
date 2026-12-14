@@ -94,7 +94,7 @@ def run(archive,private,freeze=False,live=False,replay=False):
         api=ev.Transport(folder,True)
         if live:
             api.client=saved.MeasuredClient(folder)
-            assert len(api.client.request_counts)==3
+            assert len(api.client.request_counts) in (3, 4)
         results=saved.batch(api,'own-empty',jobs,lambda k:p.parse(api.call(jobs[k])))
         rows=[]
         for item in manifest['rows']:

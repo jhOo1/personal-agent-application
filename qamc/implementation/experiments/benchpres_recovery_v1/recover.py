@@ -27,7 +27,7 @@ def client(run, root):
                     (d/"timings.jsonl").read_bytes().splitlines()[-120:]), default=0)
     time.sleep(max(0, previous + 61 - time.time()))
     api = run.fill.MeasuredClient(root, per_key=15)
-    check(len(api.request_counts) == 3, "Require three independent slots")
+    check(len(api.request_counts) in (3, 4), "Require three or four independent slots")
     api.timeout = 310
     return api
 
@@ -130,7 +130,7 @@ def one_block(run, review, root, rows, roster, jobs, block, live, shared):
     journal.api = shared[0]
     journal.api.file = out / "timings.jsonl"
     journal.resume = True
-    workers = journal.api.load_stage("gap", min(45, len(todo)))
+    workers = journal.api.load_stage("gap", len(todo))
     print("Pending by method", dict(Counter(j[1] for j in todo)), "workers", workers, flush=True)
     with ThreadPoolExecutor(max_workers=workers) as pool:
         tasks = {pool.submit(run.run_one, j, rows, roster, journal, out): j for j in todo}

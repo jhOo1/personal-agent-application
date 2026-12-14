@@ -222,7 +222,7 @@ def dispatch(private, folder, pending, stage):
         client.timeout = 240
     if counts[GLM, 32768]:
         client.timeout = 360
-    assert len(client.request_counts) == 3
+    assert len(client.request_counts) in (3, 4)
 
     def submit(key):
         req = allowed[key]

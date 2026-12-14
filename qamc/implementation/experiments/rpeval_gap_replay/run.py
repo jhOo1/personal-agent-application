@@ -98,7 +98,7 @@ def execute(folder,output,live,label,rows,gen,grade):
     results={}
     for ids in [range(8),range(8,150)]:
         stage=label+('_pilot' if ids.start==0 else '_full')
-        workers=api.api.load_stage(stage,45) if live else 4
+        workers=api.api.load_stage(stage,api.api.max_workers) if live else 4
         with ThreadPoolExecutor(max_workers=workers) as pool:
             futures=[pool.submit(collect,folder,api,label,i,rows[i],gen,grade) for i in ids]
             try:
