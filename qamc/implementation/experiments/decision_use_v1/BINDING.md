@@ -27,3 +27,21 @@ python -B bind_dev.py ROOT OUT --replay
 ~~~
 
 The original 181-task partition stays out of development. This document records the development choice, not a new benchmark claim.
+
+## Disentangling three decisions
+
+Use exactly the cached writer inputs to form two intermediate comparisons. The task gate keeps the Scoped packet whenever the task specifies any personal aspect. Otherwise it removes all links. The match gate keeps Scoped whenever at least one aspect matches. Otherwise it removes all links. Bound additionally removes individual links from nonempty packets. Each intermediate packet must match one of the actual generations byte for byte. Assign the cached outcome by input equivalence before inspecting its grade.
+
+In a separate development control, hold the number of links per draw, the counts of each evidence type, the number of distinct source IDs and all exact constraint links fixed at the Bound values. Enumerate the subsets of the Scoped pool that meet those conditions across the whole assignment. Use a single seeded uniform draw including Bound itself. The seed is derived from the fixed string in blind_count.py and the Scoped input. The sampled control has no role-based ranking. Preserve decision identifiers and evidence order. Different quotes can have different lengths.
+
+Publish both the number of tasks with alternatives and those where the sampled packet differs. Empty or full retention leaves no choice at this budget. Reuse all identical packets. Only changed packets require fresh generations. Report complete task outcomes as well as conditional changes, with tasks as the unit. This exploratory comparison was specified after examining the first partial development traces and before making control calls.
+
+~~~text
+python -B ablate_binding.py ROOT OUT --save GATES_JSON
+python -B blind_count.py ROOT OUT --live
+python -B blind_count.py ROOT OUT --replay --save COUNTS_JSON
+~~~
+
+## Incomplete calls
+
+Keep completed assignments unchanged. If three strict aspect parses fail, a unique query substring with only ASCII capitalization differences can restore the literal owner span in the last response. Validate the full result again. Truncated completions retain their original receipts. Retry a truncated writer once at the original cap before permitting more completion space. A malformed or missing grade cannot trigger regeneration of a valid answer.

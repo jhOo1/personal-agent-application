@@ -2,7 +2,9 @@
 import json
 import unittest
 
-from paired_jobs import binding, base
+from paired_jobs import binding, base, copy_owner_case
+from ablate_binding import match_inputs
+from blind_count import choose, flatten, signature
 
 
 class TestBinding(unittest.TestCase):
@@ -53,11 +55,48 @@ class TestBinding(unittest.TestCase):
         roles = binding.slots(self.t, '[{"owner":"$user","kind":"style","aspect":"register"}]')
         self.assertEqual(binding.candidates(self.plan, self.edges, roles), [])
 
+    def test_literal_owner_repair(self):
+        spec = '[{"owner":"my sister","kind":"preference","aspect":"color"}]'
+        self.assertEqual(copy_owner_case({"query": "My sister needs a gift"}, spec)[0]["owner"],
+                         "My sister")
+        for query in ("A different person", "My sister or MY SISTER", "My stepsister"):
+            with self.assertRaises(ValueError):
+                copy_owner_case({"query": query}, spec)
+
+    def test_gate_ablation(self):
+        scoped = base.project(self.t, self.plan, self.edges, {"X", "Y", "Z"})
+        blank = dict(assignment=self.t, decisions=self.project([]))
+        partial = dict(assignment=self.t, decisions=self.project([[2, 0]]))
+        for n, k, packet, expected in [(0, 0, blank, ("bound", "bound")),
+                                        (1, 0, blank, ("scoped", "bound")),
+                                        (1, 1, partial, ("scoped", "scoped"))]:
+            acts = match_inputs(self.t, dict(scoped=scoped, bound=packet),
+                                dict(admitted=3, aspects=n, bound=k))
+            self.assertEqual((acts["task_gate"], acts["match_gate"]), expected)
+
     def test_projection_subsequence(self):
         scoped = base.project(self.t, self.plan, self.edges, {"X", "Y", "Z"})
         first, second = self.project([[2, 0], [1, 0]])
         self.assertEqual(first["evidence"], scoped["decisions"][0]["evidence"][:2])
         self.assertEqual(second, scoped["decisions"][1])
+
+    def test_role_blind_alternatives(self):
+        scoped = base.project(self.t, self.plan, self.edges, {"X", "Y", "Z"})
+        bound = dict(assignment=self.t, decisions=self.project([[2, 0]]))
+        matched, n = choose({"scoped": scoped, "bound": bound})
+        self.assertEqual(n, 2)
+        self.assertEqual(signature(flatten(matched)), signature(flatten(bound)))
+        self.assertEqual(matched, choose({"scoped": scoped, "bound": bound})[0])
+        self.assertEqual(choose({"scoped": scoped, "bound": scoped}), (scoped, 1))
+        blank = dict(assignment=self.t, decisions=self.project([]))
+        self.assertEqual(choose({"scoped": scoped, "bound": blank}), (blank, 1))
+
+    def test_preserve_constraints(self):
+        for edge in self.edges[:3]:
+            edge["kind"] = "constraint"
+        scoped = base.project(self.t, self.plan, self.edges, {"X", "Y", "Z"})
+        bound = binding.project(self.t, self.plan, self.edges, {"X", "Y", "Z"}, [[2, 0]])
+        self.assertEqual(choose({"scoped": scoped, "bound": bound}), (bound, 1))
 
 
 if __name__ == "__main__":

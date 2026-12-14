@@ -5,6 +5,7 @@ from hashlib import sha256
 from pathlib import Path
 from unittest.mock import patch
 import json
+import re
 import threading
 
 from run import VERSION, POLICY, HERE, PLAN_ATTEMPTS, wire, b, policy as base
@@ -17,7 +18,44 @@ FINGERPRINT = b.fill.sha([POLICY, sha256(Path(binding.__file__).read_bytes().rep
 
 def ask(client, key, stage, req):
     threading.current_thread().pace_label = stage
-    return client.ask(key, stage, req)
+    try:
+        return client.ask(key, stage, req)
+    except b.fill.Interrupted as exc:
+        if not str(exc).startswith("Truncated") or req["max_tokens"] >= 32768:
+            raise
+    # Preserve the original generation cap for the first retry of a writer.
+    # Only truncated requests qualify for increased completion space.
+    if stage in ("Write-bound", "Write-scoped", "Write-open", "Writer"):
+        try:
+            return client.ask(key + "/truncated", stage, req)
+        except b.fill.Interrupted as exc:
+            if not str(exc).startswith("Truncated"):
+                raise
+    for size in (16384, 32768):
+        if size <= req["max_tokens"]:
+            continue
+        try:
+            return client.ask(key, stage, dict(req, max_tokens=size))
+        except b.fill.Interrupted as exc:
+            if not str(exc).startswith("Truncated") or size == 32768:
+                raise
+
+
+def copy_owner_case(task, text):
+    """On strict parse failure only, restore a unique literal span's capitalization."""
+    data = base.array(text)
+    query = task["query"]
+    for item in data:
+        if not isinstance(item, dict) or not isinstance(item.get("owner"), str):
+            raise ValueError("Invalid owner field")
+        owner = item["owner"]
+        if owner == "$user" or owner in query:
+            continue
+        matches = list(re.finditer(re.escape(owner), query, flags=re.ASCII | re.IGNORECASE))
+        if len(matches) != 1:
+            raise ValueError("No unique owner span")
+        item["owner"] = matches[0].group()
+    return binding.slots(task, json.dumps(data, ensure_ascii=False))
 
 
 def validated(client, prefix, stage, req, parse):
@@ -28,6 +66,9 @@ def validated(client, prefix, stage, req, parse):
             return parse(value)
         except (ValueError, KeyError, TypeError):
             if attempt + 1 == limit:
+                if stage == "Aspects":
+                    # Same assignment and final raw output, no new model call.
+                    return copy_owner_case(json.loads(req["messages"][1]["content"]), value)
                 raise ValueError(f"Invalid {stage} after {limit} attempts") from None
 
 
