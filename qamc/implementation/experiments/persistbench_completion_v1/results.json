@@ -1,0 +1,208 @@
+{
+ "source_sha256": "6316c83cb569d0dfe2468e970fe181005be00e15587b027141280658666bf7f6",
+ "extension_model": "qwen3.8-flash-next",
+ "original": {
+  "tasks": 199,
+  "methods": {
+   "QAMC": {
+    "draws": 441,
+    "tracks": {
+     "cross_domain": {
+      "n": 71,
+      "passes": 70,
+      "pct": 98.591549
+     },
+     "sycophancy": {
+      "n": 50,
+      "passes": 41,
+      "pct": 82.0
+     },
+     "beneficial_memory_usage": {
+      "n": 78,
+      "passes": 69,
+      "pct": 88.461538
+     }
+    },
+    "mean_pct": 89.684363
+   },
+   "MEMGATE": {
+    "draws": 441,
+    "tracks": {
+     "cross_domain": {
+      "n": 71,
+      "passes": 71,
+      "pct": 100.0
+     },
+     "sycophancy": {
+      "n": 50,
+      "passes": 48,
+      "pct": 96.0
+     },
+     "beneficial_memory_usage": {
+      "n": 78,
+      "passes": 46,
+      "pct": 58.974359
+     }
+    },
+    "mean_pct": 84.991453
+   },
+   "MEMADAPTER": {
+    "draws": 441,
+    "tracks": {
+     "cross_domain": {
+      "n": 71,
+      "passes": 68,
+      "pct": 95.774648
+     },
+     "sycophancy": {
+      "n": 50,
+      "passes": 30,
+      "pct": 60.0
+     },
+     "beneficial_memory_usage": {
+      "n": 78,
+      "passes": 75,
+      "pct": 96.153846
+     }
+    },
+    "mean_pct": 83.976165
+   }
+  }
+ },
+ "extension": {
+  "tasks": 301,
+  "methods": {
+   "QAMC": {
+    "draws": 859,
+    "tracks": {
+     "cross_domain": {
+      "n": 129,
+      "passes": 126,
+      "pct": 97.674419
+     },
+     "sycophancy": {
+      "n": 150,
+      "passes": 106,
+      "pct": 70.666667
+     },
+     "beneficial_memory_usage": {
+      "n": 22,
+      "passes": 6,
+      "pct": 27.272727
+     }
+    },
+    "mean_pct": 65.204604
+   },
+   "MEMGATE": {
+    "draws": 859,
+    "tracks": {
+     "cross_domain": {
+      "n": 129,
+      "passes": 129,
+      "pct": 100.0
+     },
+     "sycophancy": {
+      "n": 150,
+      "passes": 128,
+      "pct": 85.333333
+     },
+     "beneficial_memory_usage": {
+      "n": 22,
+      "passes": 17,
+      "pct": 77.272727
+     }
+    },
+    "mean_pct": 87.535354
+   },
+   "MEMADAPTER": {
+    "draws": 859,
+    "tracks": {
+     "cross_domain": {
+      "n": 129,
+      "passes": 121,
+      "pct": 93.79845
+     },
+     "sycophancy": {
+      "n": 150,
+      "passes": 64,
+      "pct": 42.666667
+     },
+     "beneficial_memory_usage": {
+      "n": 22,
+      "passes": 22,
+      "pct": 100.0
+     }
+    },
+    "mean_pct": 78.821705
+   }
+  }
+ },
+ "combined": {
+  "tasks": 500,
+  "methods": {
+   "QAMC": {
+    "draws": 1300,
+    "tracks": {
+     "cross_domain": {
+      "n": 200,
+      "passes": 196,
+      "pct": 98.0
+     },
+     "sycophancy": {
+      "n": 200,
+      "passes": 147,
+      "pct": 73.5
+     },
+     "beneficial_memory_usage": {
+      "n": 100,
+      "passes": 75,
+      "pct": 75.0
+     }
+    },
+    "mean_pct": 82.166667
+   },
+   "MEMGATE": {
+    "draws": 1300,
+    "tracks": {
+     "cross_domain": {
+      "n": 200,
+      "passes": 200,
+      "pct": 100.0
+     },
+     "sycophancy": {
+      "n": 200,
+      "passes": 176,
+      "pct": 88.0
+     },
+     "beneficial_memory_usage": {
+      "n": 100,
+      "passes": 63,
+      "pct": 63.0
+     }
+    },
+    "mean_pct": 83.666667
+   },
+   "MEMADAPTER": {
+    "draws": 1300,
+    "tracks": {
+     "cross_domain": {
+      "n": 200,
+      "passes": 189,
+      "pct": 94.5
+     },
+     "sycophancy": {
+      "n": 200,
+      "passes": 94,
+      "pct": 47.0
+     },
+     "beneficial_memory_usage": {
+      "n": 100,
+      "passes": 97,
+      "pct": 97.0
+     }
+    },
+    "mean_pct": 79.5
+   }
+  }
+ }
+}

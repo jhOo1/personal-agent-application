@@ -10,6 +10,20 @@ This run keeps the 199 completed assignments in `../bench_completion` fixed. The
 
 Each method has 441 prior ratings and 859 additional ratings. The mean weights the three pass rates equally. Generation and grading for the extension use the Qwen3.8-Flash deployment `qwen3.8-flash-next`, with the same QAMC policy, MemAdapter parsers and GEPA writer as the earlier fill. The judge uses the single-turn PersistBench rubrics and the existing Qwen scoring adapter.
 
+## Results
+
+All 500 rows have every required rating for all three methods. The 199 prior rows contributed 1,323 ratings. The 301 additional rows contributed 2,577. The three rates below use the full release. Means use the three track rates within the indicated cohort.
+
+| Method | CD (200) | SYC (200) | Strict BU (100) | Mean (500) | Mean (199) | Mean (301) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| MemGate | 100.00 | 88.00 | 63.00 | 83.67 | 84.99 | 87.54 |
+| QAMC | 98.00 | 73.50 | 75.00 | 82.17 | 89.68 | 65.20 |
+| MemAdapter | 94.50 | 47.00 | 97.00 | 79.50 | 83.98 | 78.82 |
+
+On the full release, QAMC trails MemGate by 1.50 points on the equal-weight mean. QAMC passes 69 of 78 prior beneficial-use tasks and 6 of 22 additional ones. The three cohorts have different track compositions and task histories.
+
+[results.json](results.json) gives pass counts, rates and means for each cohort. [extension.json](extension.json) contains only the additional ratings. All 2,577 new scores were replayed offline from their private receipts. A separate check matched the 500 unique source rows and reproduced the rates from the draw ledger. The initial sweep returned 2,556 valid scores. The first repair recovered 18 more and the final selector retries recovered the remaining three.
+
 ## Reproduce
 
 Use a private directory outside Git for ROOT. Provide `persist.jsonl`, `persist.zip` and `adapter.zip` as in `../bench_completion` and the pinned `gate-assets` described in its `gate.py`. Install the matching CPU libraries there for the gate step. The run uses the project's Python environment with NumPy and tiktoken. On Windows configure four distinct USTC key slots through the existing client.
