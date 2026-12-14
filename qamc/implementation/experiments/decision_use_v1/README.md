@@ -4,7 +4,7 @@ This is a development experiment against the QAMC v4.1 policy at `27dfbc0a`. The
 
 ## Start here
 
-The [research plan and findings](RESEARCH.zh.md) give the motivation in Chinese. Results belong to distinct stages. The 120 development and 181 confirmation tasks jointly form the subsequent 301-task development panel. The RPEval check covers only the 52 general-advice inputs that can change. The letter edits are a separate intervention.
+The [research plan and findings](RESEARCH.zh.md) give the motivation in Chinese. Results belong to distinct stages. The 120 development and 181 confirmation tasks jointly form the subsequent 301-task development panel. The first advice check covers 52 inputs on the general route. Later comparisons use separate questions, including the original specialist routes. Letter editing and synthetic discovery are separate interventions.
 
 | Question | Evidence |
 | --- | --- |
@@ -19,6 +19,10 @@ The [research plan and findings](RESEARCH.zh.md) give the motivation in Chinese.
 | Which decisions can a personal rule settle? | [Two readers and the 16-menu test](AUTHORITY.md), [global and local instructions](EFFECT.md) |
 | Does the beneficiary determine how to apply a record? | [Permission from the task](SCOPE.md), [fresh role comparison](TARGET.md) |
 | Can one decision affect several profiles? | [Independent generations](ADVICE.md), [recovered plans](PARTIAL.md), [overlapping preferences](SOFT.md) |
+| When may a preference change the order of feasible options? | [Ranking](MANDATE.md), [96 additional inputs](FRONTIER.md), [context](CONTEXT_RANK.md) |
+| Which denial can the agent safely revisit? | [Single-source agreement](EXCEPTION.md), [situations and projects](REFERENT.md) |
+| Did the writer have a relevant record? | [Input reconstruction](TARGET.md#where-did-direct-still-fail), [content and brevity](FOCUS.md) |
+| Can two people benefit from the same new proposal? | [Paired bundle search](ASSEMBLY.md) |
 
 The released aggregates for the original confirmation and the subsequent input recovery can be checked without API access or private records. From this directory, use Python 3.11 or later.
 
