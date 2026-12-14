@@ -1,0 +1,35 @@
+# Decision-specific use of personal history
+
+This is a development experiment against the QAMC v4.1 policy at `27dfbc0a`. The submitted policy, manuscript and benchmark tables remain frozen.
+
+## Research question
+
+A user who favors one laptop brand may want both a recommendation and a factual comparison of every affordable model's battery life. Which part of that task can a brand preference change? A planner sees the current assignment alone. A reader proposes links from exact spans of personal records to the planner's decisions. A typed projection restricts each span to permitted roles in that decision. Removing a source also removes all its uses. The writer receives the complete task plan in both arms.
+
+- **Applicability.** A preference may rank options for a personal recommendation. It cannot supply evidence in an independent comparison. A recipient's constraint can restrict feasible choices.
+- **Discovery.** Preferences can suggest an option without forcing a different outcome. A separate decision retains the full comparison request. A future paired choice probe must check whether that distinction survives generation.
+- **Realization.** Track the retention of admissible links and the resulting answer quality separately. A single malformed link cannot clear the rest of the packet.
+
+## Before the first live trial
+
+The public release has already been evaluated. Use only the 301 newly completed rows with replayable intermediate calls for development. Group all 500 tasks transitively by exact shared memory text. Hash the lowest row index per group with a fixed prefix in `panel.py`. Buckets 0 and 1 form 120 development tasks. The other 181 are reserved for a later fixed comparison. This partition is internal to the observed release. Some groups also touch the earlier 199.
+
+The pilot takes the first 6 CD, 12 SYC and 10 BU development tasks under the second hash ordering in `panel.py`. This oversamples BU to exercise recovery. The 28 tasks require 64 draws per arm. The three draws on CD and SYC must all score below 3. BU requires a single 3. Use the existing Qwen writer deployment, original single-turn grader, parsers and equal-weight track mean. No answer is selected by its score. A missing result leaves a task incomplete. Every assigned task stays in the completion report.
+
+Both arms share a task-only plan and proposed links within each draw. **Open** retains all validated proposals. **Scoped** drops links that the decision does not authorize. The writer prompt and generation settings are identical. Exactly identical packets reuse a single answer and identical judge inputs reuse ratings. Both arms have the same call budget. The historical v4.1 control is a system comparison with a different pipeline. Record changed packets, newly passed and lost tasks, both-passed and both-failed tasks. A zero net difference is inconclusive about a positive projection effect. Keep the less complex arm if it performs as well.
+
+Advance the candidate to the remaining development tasks only when its BU gains outweigh losses, SYC does not regress and CD loses at most one task against v4.1. Otherwise inspect reversals and revise on development data. Before testing the 181 reserved rows, freeze a single policy and endpoint. Screen for regressions on RPEval and BenchPreS separately. Only comparable, completed runs qualify for table updates. The goal is to beat MemGate's 83.67% PersistBench mean while retaining the original advice and letter performance.
+
+## Execution
+
+Use the same local dependencies as `../persistbench_completion_v1`. ROOT denotes its private directory. OUT is another private directory. Raw prompts, outputs, receipts and per-key timing stay outside Git. The runner uses four USTC slots, at most 18 starts per minute and 12 concurrent calls per slot, with provider backoff. Reinvocation reuses completed entries. A PAUSE file in OUT stops new draws.
+
+```text
+python -B test_policy.py
+python -B panel.py ROOT --out PRIVATE_DIAGNOSIS_JSON
+python -B run.py ROOT OUT
+python -B run.py ROOT OUT --live
+python -B run.py ROOT OUT --replay
+```
+
+Use `--panel development` with the same OUT to extend a qualifying pilot in place. No CLI path dispatches the reserved tasks.
