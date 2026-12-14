@@ -5,6 +5,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 from qamc import decision_authority as r
+from qamc import local_effect
 from authority_results import validate, baseline
 
 
@@ -74,3 +75,22 @@ class EdgeReview(unittest.TestCase):
 
     def test_census(self):
         self.assertEqual([len(x) for x in baseline()], [500, 199, 500, 52, 500, 52])
+
+    def test_effect_control(self):
+        view, _ = example()
+        expected = json.dumps(view)
+        arms = local_effect.intervene("instruction", view, True)
+        self.assertEqual(arms["generic"][0], arms["local"][0])
+        self.assertEqual(arms["omit"][0], arms["local"][0])
+        self.assertEqual(arms["generic"][1], arms["repeat"][1])
+        old = view["decisions"][0]["evidence"]
+        local = arms["local"][1]["decisions"][0]["evidence"]
+        self.assertEqual(local[:2], old[:2])
+        self.assertNotEqual(local[2], old[2])
+        self.assertEqual(dict(local[2], use=old[2]["use"]), old[2])
+        self.assertEqual(arms["omit"][1]["decisions"][0]["evidence"], old[:2])
+        self.assertEqual(expected, json.dumps(view))
+        self.assertEqual(local_effect.intervene("instruction", arms["omit"][1], True), {})
+        other = local_effect.intervene("instruction", arms["omit"][1], False)
+        self.assertNotEqual(other["local"][1], arms["omit"][1])
+        self.assertEqual(other["omit"][1]["decisions"][0]["evidence"], old[1:2])
