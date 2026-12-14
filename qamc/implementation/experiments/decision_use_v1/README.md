@@ -13,6 +13,7 @@ The [research plan and findings](RESEARCH.zh.md) give the motivation in Chinese.
 | Does the frozen choice advance? | [Confirmation](CONFIRMATION.md), [trace and follow-up](LOCAL_SCOPE.md) |
 | Can background affect an action without becoming content? | [Writer intervention](BACKGROUND.md), [missing records](COMPLEMENTS.md) |
 | Can a taste inform a feasible suggestion without imposing a requirement? | [Optional support](SUPPORT.md) |
+| Which answer changes can be traced to evidence in the writer input? | [Evidence deletion](ATTRIBUTION.md) |
 | When should two profiles yield the same choice? | [Fixed option sets](SHARED_CHOICE.md) |
 | Can editing preserve other preferences? | [BenchPreS](LETTER.md) |
 
@@ -21,6 +22,7 @@ The released aggregates for the original confirmation and the subsequent input r
 ~~~text
 python -B confirmation_results.py --check reserved.json
 python -B local_scope_results.py --check local_recovery.json
+python -B support_results.py --check support_comparison.json
 ~~~
 
 ## Research question

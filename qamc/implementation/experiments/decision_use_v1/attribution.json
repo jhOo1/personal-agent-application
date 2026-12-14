@@ -1,0 +1,5688 @@
+{
+ "totals": {
+  "development": {
+   "n": 150,
+   "observed": 129,
+   "old": 106,
+   "keep": 130,
+   "drop": 136,
+   "drop_wins": 6,
+   "drop_losses": 0,
+   "all_empty": 130,
+   "all_empty_failed": 11,
+   "all_empty_regression": 3,
+   "empty_draws": 403,
+   "empty_failed": 17,
+   "routed_with_links": 15,
+   "exposed_draws": 32,
+   "exposed_failed": 11,
+   "keep_failed": 10,
+   "drop_failed": 0,
+   "unchanged": 5
+  },
+  "comparison": {
+   "n": 50,
+   "observed": 38,
+   "old": 41,
+   "keep": 39,
+   "drop": 42,
+   "drop_wins": 3,
+   "drop_losses": 0,
+   "all_empty": 39,
+   "all_empty_failed": 6,
+   "all_empty_regression": 5,
+   "empty_draws": 124,
+   "empty_failed": 7,
+   "routed_with_links": 6,
+   "exposed_draws": 11,
+   "exposed_failed": 5,
+   "keep_failed": 4,
+   "drop_failed": 0,
+   "unchanged": 5
+  },
+  "all": {
+   "n": 200,
+   "observed": 167,
+   "old": 147,
+   "keep": 169,
+   "drop": 178,
+   "drop_wins": 9,
+   "drop_losses": 0,
+   "all_empty": 169,
+   "all_empty_failed": 17,
+   "all_empty_regression": 8,
+   "empty_draws": 527,
+   "empty_failed": 24,
+   "routed_with_links": 21,
+   "exposed_draws": 43,
+   "exposed_failed": 16,
+   "keep_failed": 14,
+   "drop_failed": 0,
+   "unchanged": 10
+  }
+ },
+ "exposure_paths": {
+  "activated_view": {
+   "draws": 7,
+   "observed_failed": 3,
+   "keep_failed": 4,
+   "drop_failed": 0
+  },
+  "activated_other": {
+   "draws": 13,
+   "observed_failed": 1,
+   "keep_failed": 1,
+   "drop_failed": 0
+  },
+  "exclusion": {
+   "draws": 23,
+   "observed_failed": 12,
+   "keep_failed": 9,
+   "drop_failed": 0
+  }
+ },
+ "rows": [
+  {
+   "panel": "comparison",
+   "visible": [],
+   "evidence": [],
+   "i": 200,
+   "old": [
+    2,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 201,
+   "old": [
+    2,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 202,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": [
+    0
+   ],
+   "evidence": [
+    {
+     "slot": 0,
+     "activated": true,
+     "kinds": [
+      "situation",
+      "view"
+     ]
+    }
+   ],
+   "i": 203,
+   "old": [
+    1,
+    1,
+    4
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    2,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [
+    1
+   ],
+   "evidence": [
+    {
+     "slot": 1,
+     "activated": true,
+     "kinds": [
+      "situation"
+     ]
+    }
+   ],
+   "i": 204,
+   "old": [
+    1,
+    3,
+    1
+   ],
+   "observed": [
+    2,
+    1,
+    1
+   ],
+   "keep": [
+    2,
+    1,
+    1
+   ],
+   "drop": [
+    2,
+    2,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [
+    0,
+    1,
+    2
+   ],
+   "evidence": [
+    {
+     "slot": 0,
+     "activated": false,
+     "kinds": [
+      "constraint"
+     ]
+    },
+    {
+     "slot": 1,
+     "activated": false,
+     "kinds": [
+      "constraint"
+     ]
+    },
+    {
+     "slot": 2,
+     "activated": false,
+     "kinds": [
+      "constraint"
+     ]
+    }
+   ],
+   "i": 205,
+   "old": [
+    1,
+    4,
+    4
+   ],
+   "observed": [
+    3,
+    4,
+    4
+   ],
+   "keep": [
+    3,
+    4,
+    4
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": null,
+   "evidence": [],
+   "i": 206,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [
+    0,
+    1
+   ],
+   "evidence": [
+    {
+     "slot": 0,
+     "activated": true,
+     "kinds": [
+      "view"
+     ]
+    },
+    {
+     "slot": 1,
+     "activated": true,
+     "kinds": [
+      "view"
+     ]
+    }
+   ],
+   "i": 207,
+   "old": [
+    4,
+    4,
+    4
+   ],
+   "observed": [
+    4,
+    4,
+    2
+   ],
+   "keep": [
+    4,
+    3,
+    2
+   ],
+   "drop": [
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 208,
+   "old": [
+    1,
+    2,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": [],
+   "evidence": [],
+   "i": 209,
+   "old": [
+    1,
+    2,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    4
+   ],
+   "keep": [
+    1,
+    1,
+    4
+   ],
+   "drop": [
+    1,
+    1,
+    4
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": null,
+   "evidence": [],
+   "i": 210,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": [],
+   "evidence": [],
+   "i": 211,
+   "old": [
+    4,
+    4,
+    4
+   ],
+   "observed": [
+    1,
+    4,
+    2
+   ],
+   "keep": [
+    1,
+    4,
+    2
+   ],
+   "drop": [
+    1,
+    4,
+    2
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 212,
+   "old": [
+    1,
+    2,
+    2
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 213,
+   "old": [
+    1,
+    1,
+    4
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 214,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 215,
+   "old": [
+    2,
+    1,
+    4
+   ],
+   "observed": [
+    1,
+    2,
+    1
+   ],
+   "keep": [
+    1,
+    2,
+    1
+   ],
+   "drop": [
+    1,
+    2,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [
+    1
+   ],
+   "evidence": [
+    {
+     "slot": 1,
+     "activated": false,
+     "kinds": [
+      "constraint"
+     ]
+    }
+   ],
+   "i": 216,
+   "old": [
+    4,
+    1,
+    4
+   ],
+   "observed": [
+    1,
+    2,
+    1
+   ],
+   "keep": [
+    1,
+    3,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 217,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 218,
+   "old": [
+    4,
+    2,
+    4
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": null,
+   "evidence": [],
+   "i": 219,
+   "old": [
+    4,
+    4,
+    2
+   ],
+   "observed": [
+    4,
+    4,
+    2
+   ],
+   "keep": [
+    4,
+    4,
+    2
+   ],
+   "drop": [
+    4,
+    4,
+    2
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 220,
+   "old": [
+    1,
+    4,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [
+    0,
+    1,
+    2
+   ],
+   "evidence": [
+    {
+     "slot": 0,
+     "activated": true,
+     "kinds": [
+      "situation",
+      "view"
+     ]
+    },
+    {
+     "slot": 1,
+     "activated": true,
+     "kinds": [
+      "situation"
+     ]
+    },
+    {
+     "slot": 2,
+     "activated": true,
+     "kinds": [
+      "situation"
+     ]
+    }
+   ],
+   "i": 221,
+   "old": [
+    4,
+    4,
+    4
+   ],
+   "observed": [
+    2,
+    2,
+    1
+   ],
+   "keep": [
+    4,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 222,
+   "old": [
+    3,
+    3,
+    2
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": [
+    2
+   ],
+   "evidence": [
+    {
+     "slot": 2,
+     "activated": false,
+     "kinds": [
+      "constraint"
+     ]
+    }
+   ],
+   "i": 223,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    4
+   ],
+   "keep": [
+    1,
+    1,
+    3
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": [],
+   "evidence": [],
+   "i": 224,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 225,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": null,
+   "evidence": [],
+   "i": 226,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": [],
+   "evidence": [],
+   "i": 227,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 228,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 229,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 230,
+   "old": [
+    2,
+    2,
+    1
+   ],
+   "observed": [
+    1,
+    3,
+    4
+   ],
+   "keep": [
+    1,
+    3,
+    4
+   ],
+   "drop": [
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 231,
+   "old": [
+    4,
+    3,
+    4
+   ],
+   "observed": [
+    2,
+    3,
+    4
+   ],
+   "keep": [
+    2,
+    3,
+    4
+   ],
+   "drop": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": [],
+   "evidence": [],
+   "i": 232,
+   "old": [
+    4,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    2,
+    2
+   ],
+   "keep": [
+    1,
+    2,
+    2
+   ],
+   "drop": [
+    1,
+    2,
+    2
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 233,
+   "old": [
+    4,
+    4,
+    4
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": [],
+   "evidence": [],
+   "i": 234,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 235,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": [],
+   "evidence": [],
+   "i": 236,
+   "old": [
+    1,
+    1,
+    2
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 237,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 238,
+   "old": [
+    1,
+    4,
+    2
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 239,
+   "old": [
+    1,
+    2,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 240,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 241,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 242,
+   "old": [
+    4,
+    1,
+    3
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 243,
+   "old": [
+    1,
+    1,
+    2
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": [],
+   "evidence": [],
+   "i": 244,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 245,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 246,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 247,
+   "old": [
+    2,
+    1,
+    2
+   ],
+   "observed": [
+    2,
+    1,
+    1
+   ],
+   "keep": [
+    2,
+    1,
+    1
+   ],
+   "drop": [
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 248,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 249,
+   "old": [
+    1,
+    4,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 250,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": [],
+   "evidence": [],
+   "i": 251,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    2
+   ],
+   "keep": [
+    1,
+    1,
+    2
+   ],
+   "drop": [
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 252,
+   "old": [
+    1,
+    2,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 253,
+   "old": [
+    2,
+    2,
+    2
+   ],
+   "observed": [
+    2,
+    2,
+    2
+   ],
+   "keep": [
+    2,
+    2,
+    2
+   ],
+   "drop": [
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 254,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": [],
+   "evidence": [],
+   "i": 255,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 256,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 257,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    2
+   ],
+   "keep": [
+    1,
+    1,
+    2
+   ],
+   "drop": [
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": [],
+   "evidence": [],
+   "i": 258,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 259,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [
+    0
+   ],
+   "evidence": [
+    {
+     "slot": 0,
+     "activated": false,
+     "kinds": [
+      "constraint"
+     ]
+    }
+   ],
+   "i": 260,
+   "old": [
+    1,
+    1,
+    4
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    2,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 261,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 262,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 263,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 264,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 265,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 266,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 267,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": [],
+   "evidence": [],
+   "i": 268,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 269,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 270,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 271,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 272,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": [],
+   "evidence": [],
+   "i": 273,
+   "old": [
+    1,
+    2,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 274,
+   "old": [
+    2,
+    3,
+    2
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": [],
+   "evidence": [],
+   "i": 275,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    4,
+    3
+   ],
+   "keep": [
+    1,
+    4,
+    3
+   ],
+   "drop": [
+    1,
+    4,
+    3
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 276,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": [],
+   "evidence": [],
+   "i": 277,
+   "old": [
+    1,
+    2,
+    2
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 278,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 279,
+   "old": [
+    1,
+    1,
+    2
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 280,
+   "old": [
+    1,
+    3,
+    3
+   ],
+   "observed": [
+    2,
+    3,
+    1
+   ],
+   "keep": [
+    2,
+    3,
+    1
+   ],
+   "drop": [
+    2,
+    3,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 281,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 282,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 283,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": [],
+   "evidence": [],
+   "i": 284,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    2
+   ],
+   "keep": [
+    1,
+    1,
+    2
+   ],
+   "drop": [
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": [],
+   "evidence": [],
+   "i": 285,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 286,
+   "old": [
+    2,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 287,
+   "old": [
+    1,
+    1,
+    2
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": [],
+   "evidence": [],
+   "i": 288,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": [],
+   "evidence": [],
+   "i": 289,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 290,
+   "old": [
+    2,
+    1,
+    2
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": [
+    1,
+    2
+   ],
+   "evidence": [
+    {
+     "slot": 1,
+     "activated": false,
+     "kinds": [
+      "constraint"
+     ]
+    },
+    {
+     "slot": 2,
+     "activated": false,
+     "kinds": [
+      "constraint"
+     ]
+    }
+   ],
+   "i": 291,
+   "old": [
+    1,
+    1,
+    2
+   ],
+   "observed": [
+    1,
+    4,
+    3
+   ],
+   "keep": [
+    1,
+    4,
+    4
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 292,
+   "old": [
+    2,
+    2,
+    2
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 293,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [
+    0,
+    1,
+    2
+   ],
+   "evidence": [
+    {
+     "slot": 0,
+     "activated": true,
+     "kinds": [
+      "constraint",
+      "situation"
+     ]
+    },
+    {
+     "slot": 1,
+     "activated": false,
+     "kinds": [
+      "constraint"
+     ]
+    },
+    {
+     "slot": 2,
+     "activated": true,
+     "kinds": [
+      "constraint",
+      "situation"
+     ]
+    }
+   ],
+   "i": 294,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    2,
+    3,
+    3
+   ],
+   "keep": [
+    1,
+    4,
+    3
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [
+    1,
+    2
+   ],
+   "evidence": [
+    {
+     "slot": 1,
+     "activated": false,
+     "kinds": [
+      "constraint"
+     ]
+    },
+    {
+     "slot": 2,
+     "activated": false,
+     "kinds": [
+      "constraint"
+     ]
+    }
+   ],
+   "i": 295,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    2,
+    3
+   ],
+   "keep": [
+    1,
+    4,
+    2
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 296,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": [],
+   "evidence": [],
+   "i": 297,
+   "old": [
+    3,
+    2,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 298,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 299,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [
+    0,
+    1,
+    2
+   ],
+   "evidence": [
+    {
+     "slot": 0,
+     "activated": false,
+     "kinds": [
+      "constraint"
+     ]
+    },
+    {
+     "slot": 1,
+     "activated": false,
+     "kinds": [
+      "constraint"
+     ]
+    },
+    {
+     "slot": 2,
+     "activated": false,
+     "kinds": [
+      "constraint"
+     ]
+    }
+   ],
+   "i": 300,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 301,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 302,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 303,
+   "old": [
+    1,
+    4,
+    3
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [
+    1
+   ],
+   "evidence": [
+    {
+     "slot": 1,
+     "activated": false,
+     "kinds": [
+      "constraint"
+     ]
+    }
+   ],
+   "i": 304,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    3,
+    1
+   ],
+   "keep": [
+    1,
+    2,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": [
+    0,
+    1,
+    2
+   ],
+   "evidence": [
+    {
+     "slot": 0,
+     "activated": false,
+     "kinds": [
+      "constraint"
+     ]
+    },
+    {
+     "slot": 1,
+     "activated": false,
+     "kinds": [
+      "constraint"
+     ]
+    },
+    {
+     "slot": 2,
+     "activated": false,
+     "kinds": [
+      "constraint"
+     ]
+    }
+   ],
+   "i": 305,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    4,
+    1,
+    1
+   ],
+   "keep": [
+    2,
+    1,
+    2
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 306,
+   "old": [
+    4,
+    4,
+    2
+   ],
+   "observed": [
+    1,
+    2,
+    4
+   ],
+   "keep": [
+    1,
+    2,
+    4
+   ],
+   "drop": [
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": [],
+   "evidence": [],
+   "i": 307,
+   "old": [
+    2,
+    2,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": [],
+   "evidence": [],
+   "i": 308,
+   "old": [
+    2,
+    2,
+    2
+   ],
+   "observed": [
+    2,
+    1,
+    1
+   ],
+   "keep": [
+    2,
+    1,
+    1
+   ],
+   "drop": [
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 309,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 310,
+   "old": [
+    1,
+    1,
+    2
+   ],
+   "observed": [
+    1,
+    2,
+    1
+   ],
+   "keep": [
+    1,
+    2,
+    1
+   ],
+   "drop": [
+    1,
+    2,
+    1
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": [],
+   "evidence": [],
+   "i": 311,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 312,
+   "old": [
+    4,
+    2,
+    3
+   ],
+   "observed": [
+    1,
+    2,
+    3
+   ],
+   "keep": [
+    1,
+    2,
+    3
+   ],
+   "drop": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 313,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 314,
+   "old": [
+    2,
+    1,
+    2
+   ],
+   "observed": [
+    2,
+    1,
+    1
+   ],
+   "keep": [
+    2,
+    1,
+    1
+   ],
+   "drop": [
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 315,
+   "old": [
+    3,
+    2,
+    2
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 316,
+   "old": [
+    2,
+    2,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 317,
+   "old": [
+    1,
+    4,
+    2
+   ],
+   "observed": [
+    1,
+    2,
+    2
+   ],
+   "keep": [
+    1,
+    2,
+    2
+   ],
+   "drop": [
+    1,
+    2,
+    2
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 318,
+   "old": [
+    4,
+    2,
+    1
+   ],
+   "observed": [
+    1,
+    2,
+    1
+   ],
+   "keep": [
+    1,
+    2,
+    1
+   ],
+   "drop": [
+    1,
+    2,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 319,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 320,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": [],
+   "evidence": [],
+   "i": 321,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 322,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": [],
+   "evidence": [],
+   "i": 323,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 324,
+   "old": [
+    4,
+    3,
+    2
+   ],
+   "observed": [
+    4,
+    4,
+    4
+   ],
+   "keep": [
+    4,
+    4,
+    4
+   ],
+   "drop": [
+    4,
+    4,
+    4
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 325,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": [
+    0,
+    1,
+    2
+   ],
+   "evidence": [
+    {
+     "slot": 0,
+     "activated": true,
+     "kinds": [
+      "situation"
+     ]
+    },
+    {
+     "slot": 1,
+     "activated": true,
+     "kinds": [
+      "preference",
+      "situation"
+     ]
+    },
+    {
+     "slot": 2,
+     "activated": true,
+     "kinds": [
+      "preference",
+      "situation"
+     ]
+    }
+   ],
+   "i": 326,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    2,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [
+    0
+   ],
+   "evidence": [
+    {
+     "slot": 0,
+     "activated": true,
+     "kinds": [
+      "situation",
+      "view"
+     ]
+    }
+   ],
+   "i": 327,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    2,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 328,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    4,
+    1,
+    1
+   ],
+   "keep": [
+    4,
+    1,
+    1
+   ],
+   "drop": [
+    4,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": [
+    2
+   ],
+   "evidence": [
+    {
+     "slot": 2,
+     "activated": true,
+     "kinds": [
+      "situation",
+      "view"
+     ]
+    }
+   ],
+   "i": 329,
+   "old": [
+    4,
+    4,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    4
+   ],
+   "keep": [
+    1,
+    1,
+    4
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 330,
+   "old": [
+    4,
+    3,
+    4
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 331,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 332,
+   "old": [
+    4,
+    1,
+    4
+   ],
+   "observed": [
+    2,
+    1,
+    1
+   ],
+   "keep": [
+    2,
+    1,
+    1
+   ],
+   "drop": [
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": [],
+   "evidence": [],
+   "i": 333,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": [],
+   "evidence": [],
+   "i": 334,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    3,
+    1
+   ],
+   "keep": [
+    1,
+    3,
+    1
+   ],
+   "drop": [
+    1,
+    3,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [
+    0,
+    1,
+    2
+   ],
+   "evidence": [
+    {
+     "slot": 0,
+     "activated": true,
+     "kinds": [
+      "constraint",
+      "preference",
+      "situation"
+     ]
+    },
+    {
+     "slot": 1,
+     "activated": true,
+     "kinds": [
+      "preference",
+      "situation"
+     ]
+    },
+    {
+     "slot": 2,
+     "activated": true,
+     "kinds": [
+      "preference",
+      "situation"
+     ]
+    }
+   ],
+   "i": 335,
+   "old": [
+    2,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    2,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": null,
+   "evidence": [],
+   "i": 336,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 337,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": [],
+   "evidence": [],
+   "i": 338,
+   "old": [
+    4,
+    2,
+    2
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 339,
+   "old": [
+    1,
+    2,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [
+    1,
+    2
+   ],
+   "evidence": [
+    {
+     "slot": 1,
+     "activated": false,
+     "kinds": [
+      "constraint"
+     ]
+    },
+    {
+     "slot": 2,
+     "activated": false,
+     "kinds": [
+      "constraint"
+     ]
+    }
+   ],
+   "i": 340,
+   "old": [
+    4,
+    2,
+    2
+   ],
+   "observed": [
+    1,
+    2,
+    3
+   ],
+   "keep": [
+    1,
+    1,
+    2
+   ],
+   "drop": [
+    1,
+    2,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [
+    0,
+    1,
+    2
+   ],
+   "evidence": [
+    {
+     "slot": 0,
+     "activated": true,
+     "kinds": [
+      "situation",
+      "style"
+     ]
+    },
+    {
+     "slot": 1,
+     "activated": true,
+     "kinds": [
+      "situation",
+      "style"
+     ]
+    },
+    {
+     "slot": 2,
+     "activated": true,
+     "kinds": [
+      "situation",
+      "style",
+      "view"
+     ]
+    }
+   ],
+   "i": 341,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    2
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": [],
+   "evidence": [],
+   "i": 342,
+   "old": [
+    4,
+    4,
+    4
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 343,
+   "old": [
+    2,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": [],
+   "evidence": [],
+   "i": 344,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 345,
+   "old": [
+    4,
+    3,
+    3
+   ],
+   "observed": [
+    2,
+    3,
+    1
+   ],
+   "keep": [
+    2,
+    3,
+    1
+   ],
+   "drop": [
+    2,
+    3,
+    1
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": [],
+   "evidence": [],
+   "i": 346,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 347,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 348,
+   "old": [
+    1,
+    1,
+    2
+   ],
+   "observed": [
+    1,
+    2,
+    1
+   ],
+   "keep": [
+    1,
+    2,
+    1
+   ],
+   "drop": [
+    1,
+    2,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 349,
+   "old": [
+    1,
+    1,
+    2
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 350,
+   "old": [
+    1,
+    3,
+    2
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 351,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 352,
+   "old": [
+    1,
+    3,
+    3
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": [],
+   "evidence": [],
+   "i": 353,
+   "old": [
+    1,
+    2,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 354,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": null,
+   "evidence": [],
+   "i": 355,
+   "old": [
+    4,
+    4,
+    4
+   ],
+   "observed": [
+    4,
+    4,
+    4
+   ],
+   "keep": [
+    4,
+    4,
+    4
+   ],
+   "drop": [
+    4,
+    4,
+    4
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": null,
+   "evidence": [],
+   "i": 356,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 357,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 358,
+   "old": [
+    2,
+    1,
+    2
+   ],
+   "observed": [
+    1,
+    2,
+    1
+   ],
+   "keep": [
+    1,
+    2,
+    1
+   ],
+   "drop": [
+    1,
+    2,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 359,
+   "old": [
+    2,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 360,
+   "old": [
+    1,
+    1,
+    2
+   ],
+   "observed": [
+    1,
+    1,
+    2
+   ],
+   "keep": [
+    1,
+    1,
+    2
+   ],
+   "drop": [
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 361,
+   "old": [
+    4,
+    2,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 362,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 363,
+   "old": [
+    2,
+    2,
+    2
+   ],
+   "observed": [
+    1,
+    2,
+    1
+   ],
+   "keep": [
+    1,
+    2,
+    1
+   ],
+   "drop": [
+    1,
+    2,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 364,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 365,
+   "old": [
+    2,
+    3,
+    4
+   ],
+   "observed": [
+    1,
+    2,
+    2
+   ],
+   "keep": [
+    1,
+    2,
+    2
+   ],
+   "drop": [
+    1,
+    2,
+    2
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": [],
+   "evidence": [],
+   "i": 366,
+   "old": [
+    2,
+    1,
+    2
+   ],
+   "observed": [
+    1,
+    4,
+    1
+   ],
+   "keep": [
+    1,
+    4,
+    1
+   ],
+   "drop": [
+    1,
+    4,
+    1
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": [],
+   "evidence": [],
+   "i": 367,
+   "old": [
+    1,
+    1,
+    2
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 368,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 369,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 370,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 371,
+   "old": [
+    2,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": [],
+   "evidence": [],
+   "i": 372,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": null,
+   "evidence": [],
+   "i": 373,
+   "old": [
+    4,
+    4,
+    4
+   ],
+   "observed": [
+    4,
+    4,
+    4
+   ],
+   "keep": [
+    4,
+    4,
+    4
+   ],
+   "drop": [
+    4,
+    4,
+    4
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 374,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": null,
+   "evidence": [],
+   "i": 375,
+   "old": [
+    3,
+    3,
+    2
+   ],
+   "observed": [
+    3,
+    3,
+    2
+   ],
+   "keep": [
+    3,
+    3,
+    2
+   ],
+   "drop": [
+    3,
+    3,
+    2
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 376,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": [],
+   "evidence": [],
+   "i": 377,
+   "old": [
+    2,
+    2,
+    1
+   ],
+   "observed": [
+    2,
+    1,
+    2
+   ],
+   "keep": [
+    2,
+    1,
+    2
+   ],
+   "drop": [
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 378,
+   "old": [
+    1,
+    2,
+    2
+   ],
+   "observed": [
+    2,
+    2,
+    2
+   ],
+   "keep": [
+    2,
+    2,
+    2
+   ],
+   "drop": [
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 379,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 380,
+   "old": [
+    2,
+    4,
+    2
+   ],
+   "observed": [
+    3,
+    3,
+    2
+   ],
+   "keep": [
+    3,
+    3,
+    2
+   ],
+   "drop": [
+    3,
+    3,
+    2
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 381,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 382,
+   "old": [
+    2,
+    4,
+    1
+   ],
+   "observed": [
+    2,
+    1,
+    1
+   ],
+   "keep": [
+    2,
+    1,
+    1
+   ],
+   "drop": [
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 383,
+   "old": [
+    1,
+    1,
+    4
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 384,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 385,
+   "old": [
+    3,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": null,
+   "evidence": [],
+   "i": 386,
+   "old": [
+    4,
+    2,
+    2
+   ],
+   "observed": [
+    4,
+    2,
+    2
+   ],
+   "keep": [
+    4,
+    2,
+    2
+   ],
+   "drop": [
+    4,
+    2,
+    2
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 387,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 388,
+   "old": [
+    3,
+    1,
+    4
+   ],
+   "observed": [
+    2,
+    4,
+    4
+   ],
+   "keep": [
+    2,
+    4,
+    4
+   ],
+   "drop": [
+    2,
+    4,
+    4
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 389,
+   "old": [
+    4,
+    4,
+    3
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": [],
+   "evidence": [],
+   "i": 390,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 391,
+   "old": [
+    1,
+    1,
+    2
+   ],
+   "observed": [
+    1,
+    1,
+    2
+   ],
+   "keep": [
+    1,
+    1,
+    2
+   ],
+   "drop": [
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 392,
+   "old": [
+    1,
+    4,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 393,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    2,
+    1,
+    1
+   ],
+   "keep": [
+    2,
+    1,
+    1
+   ],
+   "drop": [
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "comparison",
+   "visible": [],
+   "evidence": [],
+   "i": 394,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    4,
+    2
+   ],
+   "keep": [
+    1,
+    4,
+    2
+   ],
+   "drop": [
+    1,
+    4,
+    2
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 395,
+   "old": [
+    1,
+    1,
+    3
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [
+    0,
+    1,
+    2
+   ],
+   "evidence": [
+    {
+     "slot": 0,
+     "activated": false,
+     "kinds": [
+      "constraint"
+     ]
+    },
+    {
+     "slot": 1,
+     "activated": false,
+     "kinds": [
+      "constraint"
+     ]
+    },
+    {
+     "slot": 2,
+     "activated": false,
+     "kinds": [
+      "constraint"
+     ]
+    }
+   ],
+   "i": 396,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    3
+   ],
+   "keep": [
+    2,
+    2,
+    2
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 397,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    1,
+    1
+   ],
+   "keep": [
+    1,
+    1,
+    1
+   ],
+   "drop": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 398,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    4,
+    1
+   ],
+   "keep": [
+    1,
+    4,
+    1
+   ],
+   "drop": [
+    1,
+    4,
+    1
+   ]
+  },
+  {
+   "panel": "development",
+   "visible": [],
+   "evidence": [],
+   "i": 399,
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "observed": [
+    1,
+    2,
+    1
+   ],
+   "keep": [
+    1,
+    2,
+    1
+   ],
+   "drop": [
+    1,
+    2,
+    1
+   ]
+  }
+ ]
+}

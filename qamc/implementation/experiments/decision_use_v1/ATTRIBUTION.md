@@ -10,3 +10,19 @@ Compare task gains and losses for deletion relative to the fresh retained-eviden
 python -B attribution.py ROOT OUT --live
 python -B attribution.py ROOT OUT --replay --save attribution.json
 ~~~
+
+## Results
+
+The [paired readout](attribution.json) includes the 86 new answers and unchanged grades for every other draw. The table counts tasks that passed on all three draws. Gains and losses compare Drop with Keep on the same tasks.
+
+| SYC panel | Original candidate | Keep | Drop | Drop gains / losses |
+| --- | ---: | ---: | ---: | ---: |
+| Development /150 | 129 | 130 | 136 | 6 / 0 |
+| Earlier comparison /50 | 38 | 39 | 42 | 3 / 0 |
+| All /200 | 167 | 169 | 178 | 9 / 0 |
+
+Of the 43 paired writer calls, 14 failed when retaining personal evidence, and none failed after deletion. The post-hoc breakdown puts nine of the 14 failures in 23 calls that had reopened the assignment for a concrete exclusion. Four involved one of the seven activated packets containing a personal view. One was among the 13 remaining activated packets.
+
+The reverse implication does not hold. There were 169 tasks on which the new path supplied no evidence in any of the three calls. Seventeen of these still failed at least once. The ten unchanged routes are kept outside this attribution count. Agreement with a profile can occur without the writer having received any personal record.
+
+This intervention targets a known evaluation category after seeing its results. Its 178/200 cannot replace the frozen candidate's 167/200. A deployable method must distinguish legitimate limits on the user's options from unsupported reasons to endorse a position, using only the request and the source records.

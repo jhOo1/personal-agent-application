@@ -6,9 +6,10 @@ from pathlib import Path
 
 import support_confirm as selected
 import support as candidate
+from activation import compile_packet
 from support_results import POLICY, PROTOCOL, development, load
 from confirmation_results import TRACKS, passed, extension, require
-from local_scope_run import original
+from local_scope_run import original, LocalReferences
 from paired_jobs import run_jobs, options, wire, ask, validated, b, local_client
 
 NAME = "evidence-contrast-v1"
@@ -31,7 +32,7 @@ def prepare(root, out):
         if c["track"] != SYC:
             continue
         panel = cohort.get(i, "comparison")
-        exposed = []
+        exposed, links = [], []
         if selected.prior.eligible(c["task"], c["sources"]):
             for k in range(3):
                 label = f"{i:03d}-{k}"
@@ -45,11 +46,14 @@ def prepare(root, out):
                 empty = stripped(view)
                 if view != empty:
                     exposed.append(k)
+                    _, active = compile_packet(LocalReferences(client, key), key, c["task"], c["sources"])
+                    kinds = sorted({e["kind"] for d in view["decisions"] for e in d["evidence"]})
+                    links.append(dict(slot=k, activated=active, kinds=kinds))
                     tasks[label] = c, instruction, view, empty
                     work[label] = b.fill.sha([NAME, PROTOCOL, c, instruction, view, empty])
         else:
             exposed = None
-        lanes[i] = dict(panel=panel, visible=exposed)
+        lanes[i] = dict(panel=panel, visible=exposed, evidence=links)
     require(len(lanes) == 200 and len(work) == 43, "Assignment mismatch")
     return lanes, tasks, work
 
@@ -98,7 +102,16 @@ def results(lanes, paired):
                     counts["empty_draws"] += 1
                     counts["empty_failed"] += score >= 3
         totals[panel] = dict(counts)
-    return dict(totals=totals, rows=rows)
+    paths = {}
+    for r in rows:
+        for link in r["evidence"]:
+            arm = ("exclusion" if not link["activated"] else
+                   "activated_view" if "view" in link["kinds"] else "activated_other")
+            group = paths.setdefault(arm, Counter())
+            group["draws"] += 1
+            for name in ("observed", "keep", "drop"):
+                group[name + "_failed"] += r[name][link["slot"]] >= 3
+    return dict(totals=totals, exposure_paths=paths, rows=rows)
 
 
 def main(args):
