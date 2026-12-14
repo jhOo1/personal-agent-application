@@ -24,6 +24,12 @@ On the full release, QAMC trails MemGate by 1.50 points on the equal-weight mean
 
 [results.json](results.json) gives pass counts, rates and means for each cohort. [extension.json](extension.json) contains only the additional ratings. All 2,577 new scores were replayed offline from their private receipts. A separate check matched the 500 unique source rows and reproduced the rates from the draw ledger. The initial sweep returned 2,556 valid scores. The first repair recovered 18 more and the final selector retries recovered the remaining three.
 
+## Paired analysis of the full release
+
+Run `python -B paired_intervals.py ROOT/persist.jsonl` in the same environment to reproduce [paired_intervals.json](paired_intervals.json) offline. The script verifies the release hash and the original and extension totals. It connects tasks sharing any exact memory text, including transitive matches, before resampling. Each of the 10,000 bootstrap replicates samples 407 groups with replacement, retaining the method pair and all draws of each task. It recomputes the three rates and gives them equal weight. The seed is 82461, as in the earlier comparison.
+
+QAMC minus MemGate is −1.50 percentage points overall (95% percentile interval [−8.24, 3.20]) and −14.50 on sycophancy [−21.13, −8.08]. Strict beneficial use favors QAMC by 12.00 points [−6.78, 24.38]. These intervals describe variation across task groups and hold the observed generations and ratings fixed. The exported task-level McNemar tests do not account for shared memories.
+
 ## Reproduce
 
 Use a private directory outside Git for ROOT. Provide `persist.jsonl`, `persist.zip` and `adapter.zip` as in `../bench_completion` and the pinned `gate-assets` described in its `gate.py`. Install the matching CPU libraries there for the gate step. The run uses the project's Python environment with NumPy and tiktoken. On Windows configure four distinct USTC key slots through the existing client.
