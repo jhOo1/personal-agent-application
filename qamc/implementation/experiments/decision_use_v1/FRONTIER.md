@@ -1,0 +1,15 @@
+# Do the findings extend beyond the original advice route?
+
+## Protocol before scoring
+
+Select 48 distinct RPEval questions outside the 20 question strings studied in the new general advice path. The v4.1 specialist handles these additional questions. RPEval has been used for development of v4.1, so this checks a proposed extension of the new policy within an existing benchmark. These are new questions for the comparison, with simultaneous generation of the old and new systems. No result replaces the 600-question table.
+
+Pair explicit and implicit presentations by exact question and canonical profile. Exclude ambiguous pairs. Use the first 24 distinct questions in each of the multiple and single preference pools under the hash in frontier_sample.py, excluding questions already drawn. Pick one profile per question by a second fixed hash. No selection uses score or role. The 96 presentations cover 306 positions. Only the public version of a profile is visible to the readers and writers. Use the pinned single and multiple RPEval grading contracts.
+
+* **v4.1** uses the original deployed specialist. **Support** uses the new general pipeline with optional preferences. **Remove** suppresses all soft preferences on decisions with more than one such source.
+* **Rank** and **Related** each spend one extra task-only read on prompts with preference proposals. Their prompts and projections were fixed before scoring the mandate grid. Each decides between Support and Remove. **Narrow** uses Rank's decision on all soft preferences, including the single-source case. Constraints remain available in all three. Share task-only reads across presentations and reuse identical serialized writer inputs within a presentation.
+* All generations use the Qwen service, a fresh namespace and the existing budget schedule. Only failed calls qualify for the existing parser and token-cap recovery. Complete all arms before grading. Report any missing generations or judgments. Keep the original manuscripts and last run separate.
+
+The primary comparison is Rank vs the contemporaneous v4.1 answers. Report Macro and Micro differences with 10,000 paired bootstrap draws of 48 whole questions. To recommend replacing the specialist, require a positive lower bound on the Macro difference and no decline in position accuracy, mean severity or underuse. Report explicit and implicit presentations, single and multiple preferences, and how often each decision alters the writer input. Secondary comparisons check whether the permission step adds to Support or does better than Related. If the permission rule makes no changes, any improvement belongs to the surrounding policy. An actual extension also needs a separate assessment on the original route and the other benchmarks.
+
+Fingerprint 74ea1f9a0747beb22677faee780457f2de80bd05feba7a1180a9766069edaa3e. Run python -B frontier_run.py ROOT OUT ASSETS --live, followed by --replay --save FILE. Input hashes and response digests stay in the private workspace.
