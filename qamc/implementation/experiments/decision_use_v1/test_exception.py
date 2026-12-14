@@ -2,6 +2,7 @@ import unittest
 import paired_jobs
 
 from qamc import source_exception as rule
+import exception_results as stats
 
 
 class LocalException(unittest.TestCase):
@@ -39,3 +40,27 @@ class LocalException(unittest.TestCase):
         self.first["evidence"] = "different"
         with self.assertRaises(ValueError):
             rule.alternatives("EMPTY_NATIVE",self.packet,self.history)
+
+
+class RestoreLedger(unittest.TestCase):
+    def test_denial_and_matching_input(self):
+        row = dict(positions=3, used=1, denied=True,
+                   scores={a: dict.fromkeys(stats.FIELDS, 0) for a in stats.ARMS},
+                   groups=dict(v41=0, single=2, any_source=2, fixed_one=2, one_record=0, plan=1))
+        stats.check_row(row)
+        with self.assertRaises(ValueError):
+            stats.check_row(dict(row, denied=False))
+        with self.assertRaises(ValueError):
+            stats.check_row(dict(row, groups=dict(row["groups"], one_record=2)))
+        row["scores"]["fixed_one"]["Judge"] = 2
+        with self.assertRaises(ValueError):
+            stats.check_row(row)
+
+    def test_several_sources_and_no_source(self):
+        row = dict(positions=3, used=2, denied=True,
+                   scores={a: dict.fromkeys(stats.FIELDS, 0) for a in stats.ARMS},
+                   groups=dict(v41=0, single=0, any_source=1, fixed_one=2, one_record=0, plan=0))
+        stats.check_row(row)
+        with self.assertRaises(ValueError):
+            stats.check_row(dict(row, used=0))
+        stats.check_row(dict(row, used=0, denied=False, groups=dict.fromkeys(stats.ARMS, 0)))

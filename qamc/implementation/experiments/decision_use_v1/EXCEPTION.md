@@ -17,3 +17,20 @@ Include every remaining question string from the pinned RPEval release, with all
 The primary endpoint is the paired difference in Macro between Single and v4.1. Resample all presentations of each question together, 10,000 draws, seed 20261215. Require a positive lower 95% bound, nondecreasing Micro and no increase in mean severity or underuse. Compare against Plan to isolate the contribution of the admitted evidence. Compare against the three other controls to identify the value of source agreement. A gain over the specialist alone cannot establish superiority over these controls. Report both presentation styles and both profile sizes. This comparison covers 334 presentations. Keep development scores separate.
 
 Run python -B exception_run.py ROOT OUT ASSETS --live then --replay --save FILE. Policy fingerprint 5cc6b3c95cf1e64529a79944b578f587bb203c68fa2a027005f729c4ee2b7382. Roster eb2d7f1059251769d6206233c885d8c4b1af6d5b0f65d9f5724d53b3b6f5b5e1.
+
+## Development replay
+
+The two earlier experiments already contained v4.1 and the optional-support response on every input. Replaying the reader on saved calls reproduces the v4.1 answer hash and the Support writer request hash on every presentation. The rows below route between those two observed responses. No new generations enter this table.
+
+| Panel | Rule | Switched | Exact wins / losses vs v4.1 | Exact | Position hits | Sum of underuse | Sum of severity |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 20 questions | v4.1 | 0 | 0 / 0 | 31/52 | 73/104 | 69 | 96 |
+| | Single | 8 | 6 / 0 | 37/52 | 79/104 | 40 | 73 |
+| | Any | 15 | 7 / 3 | 35/52 | 64/104 | 26 | 77 |
+| | Always use Support | 52 | 11 / 6 | 36/52 | 64/104 | 47 | 93 |
+| 48 questions | v4.1 | 0 | 0 / 0 | 75/96 | 282/306 | 81 | 110 |
+| | Single | 17 | 6 / 2 | 79/96 | 287/306 | 51 | 96 |
+| | Any | 27 | 6 / 11 | 70/96 | 264/306 | 47 | 115 |
+| | Always use Support | 96 | 11 / 20 | 66/96 | 256/306 | 44 | 140 |
+
+On the second panel, opening the ten additional multi-source cases reduces underuse by another four points in aggregate but loses nine exact answers. This pattern motivated the locked test. Recompute with python -B exception_development.py exception_development.json --check exception_development_stats.json. The optional --recover ROOT OUT ASSETS verifies the masks against local receipts. Use exception_results.py separately for the confirmation.
