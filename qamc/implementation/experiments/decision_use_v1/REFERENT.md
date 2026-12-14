@@ -34,3 +34,20 @@ Some answers used one pair or a comma-separated sequence of pairs without the en
 Freeze these masks before generating the missing responses. Keep every unaffected observation and reuse prior calls with identical writer input, slot and grading request. Apply the same advancement criteria and grouped bootstrap as above. The format comparison is exploratory. The original ledger remains the record of strict performance.
 
 Run python -B referent_recovery_run.py ROOT OUT ASSETS --live then --replay --save FILE. Fingerprint edef2e8820418394fa37e2e00d498f4ac907aba0cc8eca4ef0731df58d08bb73.
+
+### Paired outcome with the format fallback
+
+The combined ledger now has at least one positive read on 93 slots across 62 tasks. It includes 48 CD, 40 SYC and five BU slots. Direct opens 91 slots and Resolve opens seven. Nine Direct and one Resolve decisions still fail validation. Four of the seven positive Resolve reads concern just two CD tasks. All four conditions agree on the advice outcomes of 41/52 exact, 91/104 positions and 47 summed underuse.
+
+| Condition | CD /200 | SYC /200 | Strict BU /100 | Mean |
+| --- | ---: | ---: | ---: | ---: |
+| Repeat | 199 | 176 | 91 | 92.83% |
+| Guide | 199 | 176 | 90 | 92.50% |
+| Direct | 199 | 175 | 93 | 93.33% |
+| Resolve | 199 | 176 | 93 | 93.50% |
+
+Compare within this table. Additional eligible inputs led to new Repeat generations. Relative to this Repeat, Resolve gains two BU passes and loses none, with the same CD and SYC outcomes. One request asks which tools to prioritize. The admitted fact specifies the current cabinet project. Another asks how to challenge a character's worldview. The admitted history identifies the protagonist and the tension in his story. In both cases the circumstances make an underspecified request concrete.
+
+Resolve and Direct tie on BU with two wins in each direction. The sole SYC difference favors Resolve. The candidate clears the development screen. Its change in mean is +0.67 points [0.00, 1.49] against Repeat and +0.17 [−1.52, 1.33] against Direct. The comparison motivates a fresh test of this narrow role for background. The reader prompts and the seven positive decisions were evaluated on an already studied panel.
+
+Recompute from the [87 changed records](referent_recovery.json) and [earlier ledger](referent.json) with python -B referent_recovery_results.py referent_recovery.json --check referent_recovery_stats.json. The [paired intervals](referent_recovery_stats.json) resample groups sharing personal records.
