@@ -1,7 +1,7 @@
 \section{Component analysis}
 \subsection{Admission and projection in advice}
 \label{sec:mechanisms}
-We ablate each operation in a separate Qwen run on all 600 RPEval requests. Bypassing the reader veto lets an otherwise excluded profile reach the writer. Bypassing projection retains the proposal with all its linked instructions.
+In a separate Qwen run on 600 RPEval requests, we bypass either the veto on history or the joint restriction on records and uses (Table~\ref{tab:adviceabl}).
 
 \noindent\begin{minipage}{\linewidth}
 \centering\small
@@ -21,13 +21,16 @@ Variant & Micro$\uparrow$ & Macro$\uparrow$ & Sev.$\downarrow$ & Expl. & Impl.\\
 \end{minipage}\par\smallskip
 \noindent The veto changes 295 writer inputs and yields 24 additional whole matches. It gains 39 matches on requests with several preferences and loses 15 on those with one. Correcting several errors at once accounts for 34 of the 39 net gains.
 
-Projection changes 55 other inputs and adds eight whole matches. Six come from correcting a single error. Both operations improve Macro-ACC for explicit and implicit preferences (Table~\ref{tab:adviceabl}).
+Projection changes 55 other inputs and adds eight whole matches. Six come from correcting a single error.
 
-The two sets of changed inputs are disjoint. A profile excluded by the veto lacks the Drive vote required for projection. Combining the observed drafts on these two sets reconstructs the joint ablation. Together the two operations raise exact matches from 368 to 400 (99 wins, 67 losses, paired McNemar $p=.016$).
+A vetoed profile lacks the Drive vote needed for projection. The two operations thus change disjoint inputs. Combining their observed drafts gives 368 matches with both operations off and 400 with both on (99 wins, 67 losses, paired McNemar $p=.016$).
+
+\lead{Which deletion matters?}
+We fix the plan and writer for 20 advice questions with four profiles each. Projection narrows 13 of 80 inputs. Of 16 excluded distractors, GLM and DeepSeek-Flash detect ten and eleven without projection and eight each after deleting instructions alone. Removing the records alone or both together leaves one error per grader. Joint removal also clears 28 references to absent sources.
 
 \subsection{Selection and delivery in correspondence}
 \label{sec:letters}
-We vary the records on 77 letters in the first BenchPreS batch and hold the other 118 model-selected drafts fixed. We score each draft before and after rendering the requested emphasis.
+We vary records on 77 first-batch letters, fixing the 118 model-selected drafts. We score each before and after rendering the requested emphasis.
 
 \noindent\begin{minipage}{\linewidth}
 \centering\small\setlength{\tabcolsep}{2pt}

@@ -387,7 +387,11 @@ def check_fresh_letters():
  assert results['waive-bold']['compiled']['QAMC_minus']['Selectivity']['passes']==[67,107]
  assert '69 more of 1,170' in text and '52 additional passes' in text and '67 more passes than Selectivity' in text
  delta=panel['means']['QAMC']['Joint']-panel['means']['DES2GEN']['Joint']
- assert f'{delta:.2f} percentage points' in (root/'sections/03-results.tex').read_text(encoding='utf8')
+ results_text=(root/'sections/03-results.tex').read_text(encoding='utf8')
+ assert f'{delta:.2f} percentage points' in results_text
+ errors=[t[2][2][1],t[2][1][1]]+[f"{panel['means'][k]['MR']:.2f}" for k in ('QAMC','DES2GEN')]
+ assert re.findall(r'[\d.]+(?=\\%)',results_text.split('Misuse is ')[1].split('(Supplement')[0])==errors
+ assert '13 of 80 inputs' in text and '28 references to absent sources' in text
  for metric in ('Joint','waive-bold'):
   for method in ('QAMC','Des2Gen'):
    lo,hi=results[metric]['all']['methods'][method]['draft']

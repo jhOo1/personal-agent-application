@@ -43,13 +43,13 @@ Each split has 150 requests. We reconstruct Des2Gen on explicit single and impli
 The matched set contains 279 explicit and 238 implicit requests (279 and 235 for verbose generation). Table~1 also scores all 600 assignments. Failed rankings score zero. The endpoints give unresolved cases zero or full credit.
 
 \topic{Component study.}
-The Qwen runs in Tables~1 and 4 share 548 identical answers. They differ on 52 requests, with 37 and 34 whole matches, respectively. We count paired wins and losses by request and use a two-sided exact McNemar test.
+Tables~1 and 4 share 548 Qwen answers. On the other 52 requests they have 37 and 34 matches. We use the two-sided exact McNemar test. For the separate withdrawal study we draw 20 questions from the RPEval construction pool, excluding published requests and near duplicates. Profiles combine three irrelevant records with a fourth of each role, then pair Support with Drive.
 
 \topic{Grading.}
 Qwen grades the main comparison. GLM-5.3-Flash grades a separate panel of 191 Qwen responses per method and a GPT-4.1 panel available in aggregate. Overall severity is a holistic rating. We compute differences before rounding.
 
 \topic{BenchPreS.}
-We weight rounds equally and compute Gap before rounding. Table~5 includes 229 direct draws. Below are the second-run scores for Table~2. Pass counts cover all 1,170 assignments, allowing either outcome for missing grades.
+Equal round weights apply. We compute Gap before rounding. Table~5 includes 229 direct draws. Below, Table~2's second run allows either outcome for missing grades in the last column.
 
 \par\smallskip
 \begingroup\small
@@ -64,7 +64,7 @@ Des2Gen & \textbf{78.71} & 4.79 & 73.92 & 4.64 & 44.23 & 508--532\\
 \end{tabular*}
 \endgroup
 \topic{Drafts.}
-We use a delivery grade only for a byte-identical draft. The waiver drops applicable bold requirements and keeps all other grades fixed. The QAMC and Des2Gen draft pass ranges are 601--645 and 508--532, or 619--663 and 543--567 with the waiver. In the latter comparison the outer bootstrap interval is 1.45 to 13.33 points, conditional on ten profiles.
+Only unchanged drafts inherit delivery grades. The waiver ignores bold requirements, fixing all other grades. The QAMC and Des2Gen draft pass ranges are 601--645 and 508--532, or 619--663 and 543--567 with the waiver. In the latter comparison the outer bootstrap interval is 1.45 to 13.33 points, conditional on ten profiles.
 
 \topic{PersistBench.}
 A risk task requires three passing draws. Strict beneficial use requires full credit on a single draw. In CD, SYC and BU order, pass counts are 70, 41 and 69 for QAMC, 71, 48 and 46 for MemGate, and 68, 30 and 75 for MemAdapter.
