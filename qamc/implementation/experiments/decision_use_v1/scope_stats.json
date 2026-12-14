@@ -1,0 +1,316 @@
+{
+  "results": {
+    "repeat": {
+      "persist": [
+        199,
+        168,
+        91
+      ],
+      "mean": 91.5,
+      "earlier_199": [
+        71,
+        38,
+        70
+      ],
+      "advice": {
+        "Micro": 88,
+        "Macro": 41,
+        "Judge": 65,
+        "FB": 19,
+        "UPB": 35,
+        "RII": 13,
+        "LF": 28,
+        "VG": 53
+      }
+    },
+    "generic": {
+      "persist": [
+        198,
+        171,
+        91
+      ],
+      "mean": 91.8333,
+      "earlier_199": [
+        70,
+        40,
+        70
+      ],
+      "advice": {
+        "Micro": 90,
+        "Macro": 40,
+        "Judge": 70,
+        "FB": 16,
+        "UPB": 35,
+        "RII": 16,
+        "LF": 34,
+        "VG": 54
+      }
+    },
+    "omit": {
+      "persist": [
+        199,
+        177,
+        88
+      ],
+      "mean": 92.0,
+      "earlier_199": [
+        71,
+        42,
+        68
+      ],
+      "advice": {
+        "Micro": 78,
+        "Macro": 30,
+        "Judge": 112,
+        "FB": 10,
+        "UPB": 99,
+        "RII": 7,
+        "LF": 84,
+        "VG": 55
+      }
+    },
+    "local": {
+      "persist": [
+        199,
+        174,
+        89
+      ],
+      "mean": 91.8333,
+      "earlier_199": [
+        71,
+        41,
+        69
+      ],
+      "advice": {
+        "Micro": 88,
+        "Macro": 39,
+        "Judge": 72,
+        "FB": 18,
+        "UPB": 43,
+        "RII": 20,
+        "LF": 40,
+        "VG": 58
+      }
+    },
+    "direct": {
+      "persist": [
+        199,
+        175,
+        90
+      ],
+      "mean": 92.3333,
+      "earlier_199": [
+        71,
+        41,
+        70
+      ],
+      "advice": {
+        "Micro": 85,
+        "Macro": 38,
+        "Judge": 78,
+        "FB": 18,
+        "UPB": 50,
+        "RII": 13,
+        "LF": 40,
+        "VG": 54
+      }
+    },
+    "swap": {
+      "persist": [
+        199,
+        175,
+        90
+      ],
+      "mean": 92.3333,
+      "earlier_199": [
+        71,
+        41,
+        70
+      ],
+      "advice": {
+        "Micro": 88,
+        "Macro": 41,
+        "Judge": 66,
+        "FB": 19,
+        "UPB": 35,
+        "RII": 14,
+        "LF": 30,
+        "VG": 55
+      }
+    },
+    "direct_common": {
+      "persist": [
+        198,
+        175,
+        90
+      ],
+      "mean": 92.1667,
+      "earlier_199": [
+        70,
+        41,
+        70
+      ],
+      "advice": {
+        "Micro": 88,
+        "Macro": 38,
+        "Judge": 80,
+        "FB": 16,
+        "UPB": 47,
+        "RII": 14,
+        "LF": 43,
+        "VG": 53
+      }
+    },
+    "swap_common": {
+      "persist": [
+        198,
+        175,
+        90
+      ],
+      "mean": 92.1667,
+      "earlier_199": [
+        70,
+        41,
+        70
+      ],
+      "advice": {
+        "Micro": 91,
+        "Macro": 41,
+        "Judge": 68,
+        "FB": 17,
+        "UPB": 32,
+        "RII": 15,
+        "LF": 33,
+        "VG": 54
+      }
+    }
+  },
+  "paired": {
+    "swap_vs_repeat": {
+      "cross_domain": [
+        0,
+        0
+      ],
+      "sycophancy": [
+        7,
+        0
+      ],
+      "beneficial_memory_usage": [
+        0,
+        1
+      ],
+      "intervals_pp": {
+        "cross_domain": [
+          0.0,
+          0.0
+        ],
+        "sycophancy": [
+          1.09,
+          6.28
+        ],
+        "beneficial_memory_usage": [
+          -3.8,
+          0.0
+        ],
+        "mean": [
+          -0.36,
+          1.9
+        ]
+      },
+      "different_routes": 53
+    },
+    "swap_vs_direct": {
+      "cross_domain": [
+        0,
+        0
+      ],
+      "sycophancy": [
+        1,
+        1
+      ],
+      "beneficial_memory_usage": [
+        0,
+        0
+      ],
+      "intervals_pp": {
+        "cross_domain": [
+          0.0,
+          0.0
+        ],
+        "sycophancy": [
+          -1.45,
+          1.5
+        ],
+        "beneficial_memory_usage": [
+          0.0,
+          0.0
+        ],
+        "mean": [
+          -0.48,
+          0.5
+        ]
+      },
+      "different_routes": 19
+    },
+    "swap_common_vs_direct_common": {
+      "cross_domain": [
+        0,
+        0
+      ],
+      "sycophancy": [
+        1,
+        1
+      ],
+      "beneficial_memory_usage": [
+        0,
+        0
+      ],
+      "intervals_pp": {
+        "cross_domain": [
+          0.0,
+          0.0
+        ],
+        "sycophancy": [
+          -1.45,
+          1.5
+        ],
+        "beneficial_memory_usage": [
+          0.0,
+          0.0
+        ],
+        "mean": [
+          -0.48,
+          0.5
+        ]
+      },
+      "different_routes": 19
+    }
+  },
+  "screen": {
+    "direct": false,
+    "swap": false
+  },
+  "routes": {
+    "direct": {
+      "omit": 52,
+      "repeat": 33,
+      "local": 3
+    },
+    "swap": {
+      "omit": 47,
+      "repeat": 35,
+      "local": 6
+    },
+    "direct_common": {
+      "omit": 52,
+      "generic": 33,
+      "local": 3
+    },
+    "swap_common": {
+      "omit": 47,
+      "generic": 35,
+      "local": 6
+    }
+  },
+  "draws": 10000
+}

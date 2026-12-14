@@ -9,3 +9,11 @@ This is an offline policy comparison after inspecting the [four writer variants]
 Look for at least 199 CD, 176 SYC and 90 BU passes, a mean above the matched original writer, at least 41 advice Macro passes and underuse sum at most 35. Compare both routers at fixed budget. If they tie, there is no evidence to prefer the counterfactual question. Neither result can turn the original panel into an independent test.
 
 Run scope_replay.py ROOT OUT ASSETS --live followed by --replay --save FILE. Recompute with scope_results.py FILE --intervals. Fingerprint 08ed541f34a3341d043b23d50bddf99ce4c74928ca01d37cf6556e023639ebec.
+
+## Results
+
+The readers disagreed about the operation on 19 of 88 writer inputs. Both routed policies reached CD 199/200, SYC 175/200 and BU 90/100, yielding 92.33%. The counterfactual reader traded one SYC win for one loss against the direct reader. Both missed the 176-pass goal. Relative to the matched Repeat control the counterfactual policy gains seven SYC passes and loses one BU pass. Its mean advantage is 0.83 points [−0.36, 1.90].
+
+The difference appears on advice. The direct reader retained enough evidence for 38/52 Macro hits with an underuse sum of 50. The counterfactual reader achieved 41/52 and 35, matching Repeat. Keeping the writer reminder constant leaves the three-hit difference intact. Thus the counterfactual question preserved more of the original advice performance on these inputs. The repeated writer experiment is needed to assess dependence on the existing draws.
+
+The [permission ledger](scope.json) maps a single decision pair to every occurrence of the same assignment. Recompute [all results](scope_stats.json) with python scope_results.py scope.json --intervals --check scope_stats.json.
