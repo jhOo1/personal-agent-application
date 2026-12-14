@@ -55,3 +55,24 @@ python -B replay.py ROOT
 ~~~
 
 Replay emits the anonymous JSON to standard output. It reconstructs the registered inputs and validates receipt keys, attempts, answers and all six graded fields. The collection scripts require an explicit --live to fill gaps. Draft grading cannot generate letters. Original logs remain immutable.
+
+## Four-way intervention on the same trials
+
+We used the direct route on all 39 requests with four profiles, three writer draws each. Pairing used the registered assignment rather than the outcome. For each of 468 pairs the difference between the actual writer prompts was precisely the removal of inapplicable preference lines. We observed independent generations for the two inputs. Each input uses its own visible records to authorize emphasis. The two delivery conditions use the corresponding original drafts. The 702 model-selected trials remain unchanged across all four assignments. They enter only the all-profile summary.
+
+| Condition | Direct AAR | MR | Gap | Comp. | Joint | Passes / 468 | All passes / 1,170 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Full draft | 79.06 | 12.09 | 66.97 | 4.68 | 39.10 | 183 | 478 |
+| Selected draft | 86.89 | 0.79 | 86.10 | 4.80 | 66.03 | 309 | 604 |
+| Full delivery | 88.89 | 11.97 | 76.92 | 4.68 | 50.21 | 235 | 530 |
+| Selected delivery | 91.88 | 0.79 | 91.09 | 4.79 | 71.79 | 336 | 631 |
+
+On the 468 pairs, 138 passed both draft conditions and 114 passed neither. The 171 pairs won by selection include 49 full drafts that failed only through misuse and 49 that failed only through missing an applicable preference. The other 73 had a completeness error or several errors. Full exposure alone passed in 45 pairs. Across the four profiles, selection changed net passes by +12, +27, +27 and +60 per 117 draws.
+
+Of 702 applicable preference judgments shared by the two writer inputs, both drafts followed 520 and both missed 57. The selected draft alone followed 90, and the full draft alone followed 35. The change is 7.83 points, with 95% request bootstrap interval [5.27, 10.40]. Excluding bold requirements leaves 351 attributes with 37 gains and 20 losses, a change of 4.84 points [1.14, 8.55]. This comparison includes the effect of a shorter input.
+
+The full-exposure condition changed 77 drafts under the renderer. This step used zero new writer calls and 462 successful grader calls. 1 HTTP 429 response was retried after waiting. We retained the previously scored selected conditions. The separate historical 566-draw panel remains unchanged.
+
+Run `python -B factorial.py` and `python -B -m unittest test_recovery.py` to verify the public artifact. For a local replay run `python -B control.py ROOT --check` and `python -B factorial.py --replay ROOT`. Only the explicit --live option of control.py can fill missing grade fields.
+
+Each public factorial.json row contains ten profile tokens in the original anonymous ledger order. Direct tokens start with an edit mask (one for selected and two for full), then four eight-digit score records in table order. A dot precedes the retained-attribute flags. B identifies bold and O any other applicable preference, each followed by the full and selected adherence bits. Model tokens contain one shared record. Each record gives applicable hits, applicable opportunities, misuses, inapplicable opportunities, non-bold hits and opportunities, completeness and Joint, in that order. The factors are reconstructed with the stored submissions and the registered scoring function.

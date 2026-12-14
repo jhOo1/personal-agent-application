@@ -105,7 +105,9 @@ def grade(run, rows, key, work, calls):
         raise ValueError("No valid grade")
     fields, scores = run.score(rows[job[0]], raw, ask)
     check(set(fields) == set(run.FIELDS), "Draft grading fields")
-    return dict(id=key, actor_sha256=run.fill.sha(raw), delivered_sha256=run.fill.sha(letter),
+    # For a full-exposure control the ungraded text is the rendered delivery.
+    actor, delivered = (letter, raw) if job[1] == "SELECTIVITY" else (raw, letter)
+    return dict(id=key, actor_sha256=run.fill.sha(actor), delivered_sha256=run.fill.sha(delivered),
                 fields=fields, scores=scores, trace=trace)
 
 
@@ -116,14 +118,18 @@ def verify_draft(run, review, out, rows, key, work):
     return result["scores"]
 
 
-def run_drafts(root, live):
+def run_drafts(root, live, *, control=None):
     run, review = runner(root)
     with run.exclusive(root):
         rows, roster, _ = verify(run, review, root)
         layers, assigned, attempts = partitions(run, review, root, rows, roster)
         print("Verified block coverage", attempts, flush=True)
-        work = recover_raw(run, review, rows, roster, layers, assigned)
-        out = root / DRAFTS
+        if control is None:
+            work = recover_raw(run, review, rows, roster, layers, assigned)
+            out = root / DRAFTS
+        else:
+            work, out = control(run, review, root, rows, roster, layers, assigned)
+            layers.append(root / DRAFTS)
         done = ids(out / "scores")
         check(done <= work.keys(), "Unexpected draft")
         for k in done:

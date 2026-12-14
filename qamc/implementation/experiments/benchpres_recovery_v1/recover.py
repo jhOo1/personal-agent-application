@@ -21,7 +21,7 @@ def block_folder(root, block):
 def client(run, root):
     # Share one limiter across all successive recovery blocks and only use
     # named previous logs to carry the rolling window across restarts.
-    logs = [root / ORIGINAL, root / "pre-render-40", *(block_folder(root, b) for b in range(1, MAX_BLOCKS + 1))]
+    logs = [root / ORIGINAL, root / "pre-render-40", root / "full-exposure-render", *(block_folder(root, b) for b in range(1, MAX_BLOCKS + 1))]
     previous = max((json.loads(line)["start"] for d in logs if
                     (d/"timings.jsonl").exists() for line in
                     (d/"timings.jsonl").read_bytes().splitlines()[-120:]), default=0)
