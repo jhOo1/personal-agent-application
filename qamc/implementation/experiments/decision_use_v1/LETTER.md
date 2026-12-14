@@ -22,3 +22,16 @@ python -B letter_pilot.py LETTER_ROOT OUT --replay --save brief.json
 ~~~
 
 LETTER_ROOT is the private completed letter run. OUT is the shared trial directory for this development series. All 96 archived ratings for the 16 pilot letters replayed under the same evaluator before fresh calls.
+
+## What happened in the first paired edit?
+
+The [first edit](brief.json) satisfied brevity on 6/16 letters, compared with 0/16 under both v4.1 and general editing. Full completeness rose from 12 to 13. However, total applicable preferences followed fell from 21/40 to 17/40. Joint remained 0/16 across all arms. Brief failed the selection rule. Keep the current letter policy.
+
+In each of the six brief deliveries that met the length preference, the explicit emphasis requirement went unmet. The next development probe holds the same 16 drafts, editing instruction, length target, writer, temperature and scoring rules fixed. **Together** additionally compiles the author's explicit emphasis and courteous-tone instructions alongside brevity. A small lexical matcher reads these style requests from the public profile. No grading labels enter the edit. The model performs the edit directly. No renderer runs afterward.
+
+Compare Together with Brief on the same cases. The primary measure is improvement in Joint without a reduction in full-completeness count relative to v4.1 or increased misuse. Recheck whether the same author gains both brevity and emphasis. Report the individual outcomes and number of distinct assignments. These eight known assignments cannot substitute for an independently evaluated letter run.
+
+~~~text
+python -B letter_joint.py LETTER_ROOT OUT --live
+python -B letter_joint.py LETTER_ROOT OUT --replay --save joint_edit.json
+~~~
