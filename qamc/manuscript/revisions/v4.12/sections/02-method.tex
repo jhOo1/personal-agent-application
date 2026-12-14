@@ -9,42 +9,10 @@ Let $q$ denote the request, $x$ the current facts, $M$ the ordered history and $
 w &= C_r(q,x,M,\ell), \label{eq:compile}\\
 y_0 &= W_r(w), \qquad y=R_r(y_0;w). \label{eq:write}
 \end{align}
-The task sets the available operations (Algorithm~\ref{alg:scope}). For advice we can close the profile. For specialist advice we can also narrow an open profile. For letters we select recipient-appropriate preferences and can edit emphasis after writing. The common object of control is the evidence available to the writer.
+The task sets the available operations. For advice we can close the profile. For specialist advice we can also narrow an open profile. For letters we select recipient-appropriate preferences and can edit emphasis after writing. The common object of control is the evidence available to the writer.
 
 \lead{Routing.}
 The router $\rho$ first checks for a reusable template requested without additional facts or context. It then checks for a writing request that names its recipient in an output instruction. The remaining requests enter the advice path. Only specialist advice uses the two-reader projection. General admission handles 188 of 199 PersistBench tasks. Direct compilation handles 77 of 195 letters in the first batch (Appendix~\ref{app:implementation}).
-
-\begin{figure}[t]
-\centering
-\begin{minipage}{\linewidth}
-\small\raggedright
-\hrule\smallskip
-\refstepcounter{algorithm}\label{alg:scope}
-\textbf{Algorithm \thealgorithm}\quad Compile and answer a request\\
-\smallskip\hrule\smallskip
-\textbf{Input} request $q$, facts $x$, history $M$, layout $\ell$\\
-$r\gets\rho(q,x)$\\
-\textbf{if} $r$ is a letter and $(q,M,\ell)$ qualifies \textbf{then}\\
-\quad $E\gets$ select expression records for recipient\\
-\quad $y_0\gets W_r(q,x,E)$\\
-\quad \textbf{return} $R_r(y_0;q,x,E)$\\
-\textbf{if} $r$ is specialist advice \textbf{then}\\
-\quad \textbf{if} shared and unprotected \textbf{return} $W_r(q,x,\varnothing)$\\
-\quad $D_I\gets$ prior reader's driving records\\
-\quad \textbf{if} $D_I=\varnothing$ \textbf{return} writer with empty history\\
-\quad $U\gets$ validate channel proposals on $(q,x,M)$\\
-\quad $B\gets$ records referenced by $U$, in order\\
-\quad \textbf{if} $B$ is empty \textbf{return} native fallback\\
-\quad $p\gets \mathrm{Plan}(q,x)$, \quad $S\gets\mathrm{ids}(B)$\\
-\quad \textbf{if} $|B|>1$ and $D_I\cap S\ne\varnothing$ \textbf{then}\\
-\qquad Find $J,X$ by Eq.~\ref{eq:selection} on visible IDs\\
-\qquad \textbf{if} $0<|J|<|B|$ \textbf{then} $S\gets J\cup X$\\
-\quad \textbf{return} $W_r(q,x,p,\Pi_S(B,U))$\\
-\textbf{return} delegated writer for $r$\\
-\smallskip\hrule\smallskip
-\textit{The algorithm assumes valid rankings.} Appendix~\ref{app:implementation} specifies delegation, empty packets and missing rankings.
-\end{minipage}
-\end{figure}
 
 \subsection{Task-conditioned memory admission}
 \label{sec:tma}
