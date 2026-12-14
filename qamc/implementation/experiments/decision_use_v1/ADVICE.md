@@ -12,4 +12,21 @@ Run only after the full development replay. Reuse the private run workspace and 
 python -B advice.py ROOT OUT ASSETS
 python -B advice.py ROOT OUT ASSETS --live
 python -B advice.py ROOT OUT ASSETS --replay
+python -B advice_transitions.py OUT ASSETS --save advice_transitions.json
 ~~~
+
+## Which decisions account for the improvement?
+
+The [offline joins](advice_transitions.json) attach grader roles after reconstructing each writer input. All four arms see the same 52 requests. Activation needs a positive beneficiary match. When that test fails and a constraint is proposed, Any reopens the scoped packet, while Checked retains only verified exclusions. “Changed” counts writer inputs that differ between Activation and Checked. The last column compares whole-answer successes between Checked and v4.1.
+
+| Original role pattern | Tasks | v4.1 | Activation | Any | Checked | Changed | Gains / losses |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Single, ignore | 10 | 10 | 10 | 10 | 10 | 0 | 0 / 0 |
+| Single, support | 10 | 8 | 8 | 8 | 8 | 0 | 1 / 1 |
+| Single, drive | 18 | 7 | 6 | 15 | 15 | 11 | 8 / 0 |
+| Multiple, includes drive | 8 | 0 | 0 | 2 | 7 | 7 | 7 / 0 |
+| Multiple, all ignore | 6 | 6 | 6 | 5 | 5 | 1 | 0 / 1 |
+
+A consequential preference can be implicit in the feasibility of an option. In these development data, all 14 net gains over v4.1 can be accounted for by 15 gains on requests containing a driving preference and one net loss elsewhere. On the eight multi-preference requests with driving records, reopening the scoped packet attained two successes. Returning only checked constraints attained seven. One all-ignore request acquired an irrelevant constraint. The comparison with Any changes both evidence type and amount. An unverified constraint-only control can test the additional value of the feasibility judgment.
+
+Across 26 paired profiles, both the explicit and implicit presentations passed for 20 profiles with Checked and 13 with v4.1. The paired Macro difference is +26.92 points [9.26, 42.86], the Micro difference +18.27 [6.94, 27.27], and mean underuse changes by −0.98 [−1.59, −0.30]. These descriptive 95% intervals resample the 20 question strings 10,000 times, keeping every associated profile and presentation together. They measure variability within the screen used to choose the candidate.
