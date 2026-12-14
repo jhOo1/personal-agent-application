@@ -18,10 +18,11 @@ Use a private directory outside Git for ROOT. Provide `persist.jsonl`, `persist.
 python -B extend.py check ROOT
 python -B extend.py gate ROOT
 python -B extend.py live ROOT --workers 60 --rpm 18
+python -B extend.py repair ROOT
 python -B summarize.py --root ROOT --export extension.json --out results.json
 python -B summarize.py --replay extension.json --out replay.json
 ```
 
 MemGate recomputes selections locally and checks nine prior masks. The live command also accepts a gate file produced while the other methods run. A missing gate file leaves MemGate pending. Create `ROOT/PAUSE` to drain active draws before changing settings, then rename the marker and repeat the live command. A file lock prevents concurrent workers from opening the same run. The first dispatch used 20 requests per minute per key. After a rate limit, the next dispatch uses 18. Each key permits up to 15 simultaneous calls. The client observes service backoff.
 
-The journal caches generation by deployment, stage and wire, and grading by exact input. MemAdapter stage budgets start at 24576, 16384 and 24576 tokens. MemGate starts at 24576. A truncated response can receive a larger budget up to 32768. Only failed stages receive fresh attempts. A valid grade always closes its slot. Check `scores/` first, as `failures/` can contain historical failures. The summary requires all 2577 new ratings and exports only public row coordinates, tracks and scores. Keep raw model text, logs and local assets in ROOT.
+The journal caches generation by deployment, stage and wire, and grading by exact input. MemAdapter stage budgets start at 24576, 16384 and 24576 tokens. MemGate starts at 24576. A truncated response can receive a larger budget up to 32768. A valid grade always closes its slot. The repair pass requires a recorded failure for every remaining slot. It reuses earlier stages, allowing up to three additional attempts at a failed stage under the same parser and prompts. A MemAdapter attempt retains its internal three-try schema loop. Check `scores/` first, as `failures/` can contain historical failures. The summary requires all 2577 new ratings and exports only public row coordinates, tracks and scores. Keep raw model text, logs and local assets in ROOT.

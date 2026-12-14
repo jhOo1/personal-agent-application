@@ -124,7 +124,7 @@ class Draw:
                     raise
 
 
-def run(root, cards, new, workers, rpm):
+def run(root, cards, new, workers, rpm, repair=False):
     import msvcrt
     lock = (root / 'run.lock').open('a+b')
     lock.seek(0)
@@ -137,6 +137,8 @@ def run(root, cards, new, workers, rpm):
         f = root / 'scores' / (label(job) + '.json')
         if f.exists():
             validate(job, json.loads(f.read_bytes()))
+        elif repair and not (root / 'failures' / f.name).is_file():
+            raise ValueError('Use live to finish the initial queue before repair')
         else:
             pending.append(job)
     if not pending:
@@ -155,19 +157,31 @@ def run(root, cards, new, workers, rpm):
 
     def process(job):
         draw = Draw(root, client, job)
-        for _ in range(4):
+        # Reconstruct previous attempts from the journal. Only a stage with
+        # no usable output can advance to a fresh request key.
+        for _ in range(8 if repair else 4):
             result = fill.one(job, cards[job['row_index']], draw, adapter, renderer, kept)
             if result['rating'] is not None:
                 validate(job, result)
                 fill.save(draw.root / (draw.tag + '.json'), result)
                 return 'graded'
-            if not result['stages'] or not result['status'].startswith(('invalid_', 'INVALID_', 'Truncated')):
+            if not result['stages']:
+                break
+            status = result['status']
+            if status.startswith(('invalid_', 'INVALID_', 'Truncated')):
+                limit = 5 if repair else 2
+            elif repair and status in ('Empty answer', 'Invalid API response', 'TimeoutError',
+                                       'RemoteDisconnected', 'ConnectionResetError', 'HTTP 502',
+                                       'HTTP 503', 'HTTP 504'):
+                limit = 3
+            else:
                 break
             stage = result['stages'][-1]
-            if draw.restarts[stage] >= 2:
+            if draw.restarts[stage] >= limit:
                 break
             draw.restarts[stage] += 1
-        fill.save(root / 'failures' / (draw.tag + '.json'), result)
+        suffix = '.repair.json' if repair else '.json'
+        fill.save(root / 'failures' / (draw.tag + suffix), result)
         return result['status']
 
     counts = Counter()
@@ -206,7 +220,7 @@ def run(root, cards, new, workers, rpm):
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser()
-    p.add_argument('mode', choices=['check', 'gate', 'live'])
+    p.add_argument('mode', choices=['check', 'gate', 'live', 'repair'])
     p.add_argument('root', type=Path)
     p.add_argument('--workers', type=int, default=60, choices=range(1, 61))
     p.add_argument('--rpm', type=int, default=18, choices=range(1, 21))
@@ -215,8 +229,8 @@ if __name__ == '__main__':
     assert len(list(jobs(cards, new))) == 2577
     if args.mode == 'gate':
         make_gate(args.root, cards, new)
-    elif args.mode == 'live':
-        run(args.root, cards, new, args.workers, args.rpm)
+    elif args.mode in ('live', 'repair'):
+        run(args.root, cards, new, args.workers, args.rpm, repair=args.mode == 'repair')
     else:
         fill.bridges(args.root)
         for i in new:
