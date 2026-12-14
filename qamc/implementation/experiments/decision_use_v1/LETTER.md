@@ -48,3 +48,11 @@ The [paired edits](joint_edit.json) reveal why a length-only instruction can fai
 | Together | 4 | 13 | 5 | 16 | 29 | 0 |
 
 All four additional passes occur in the same author profile, which requests concise, courteous writing with emphasis. The other profile, which requests short and simple responses with emphasis, remains at zero of eight. The next test should keep the same editor and both profiles on the remaining assignments. Preserve their original six judgments per letter and count the outcomes by assignment before considering changes to the paper.
+
+## Fixed extension
+
+Use letter_extend.py on the other 31 assignments, two profiles per assignment, first delivery only. Freeze the pilot prompts and model. Compare Together with Brief as the primary equal-budget contrast, then Edit and v4.1. Keep the six original criteria, including emphasis. Each editor sees exactly the same original delivery. Score all three variants before analyzing differences. The editor sees no scoring labels. Pool neither pilot outcomes nor additional rounds into this comparison.
+
+Report Joint wins and losses, full completeness, brevity, emphasis and misuse for both profiles. Resample the 31 assignment pairs as intact clusters. Examine whether the Joint difference over Brief has a positive lower 95% bound, the total passes exceed both other controls, full completeness matches or exceeds the original count, and misuse does not increase. A pass would justify testing an integrated controller on all three rounds. These assignments were previously used for diagnosing the frozen baseline.
+
+Run letter_extend.py LETTER_ROOT OUT --live and then --replay --save FILE. The extension fingerprint is bcd79618cfb442ba35b689150d882bced032a7c2facf197bbfc1e622feb659be.

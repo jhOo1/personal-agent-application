@@ -5,6 +5,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 from qamc import decision_authority as r
+from authority_results import validate, baseline
 
 
 def example():
@@ -57,3 +58,19 @@ class EdgeReview(unittest.TestCase):
         self.assertFalse(r.shortlist(out, []))
         self.assertEqual(r.project(out, []), out)
         self.assertEqual(out["decisions"][0]["evidence"][0]["kind"], "preference")
+
+    def test_matched_control(self):
+        row = dict(kinds=["constraint"], masks=dict(repeat=[True], direct=[True], independent=[False]),
+                   scores=dict(repeat=3, direct=3, independent=2))
+        self.assertTrue(validate(row))
+        row["scores"]["direct"] = 2
+        with self.assertRaises(ValueError):
+            validate(row)
+        row["scores"] = {}
+        with self.assertRaises(ValueError):
+            validate(row)
+        row["masks"]["independent"] = [True]
+        self.assertFalse(validate(row))
+
+    def test_census(self):
+        self.assertEqual([len(x) for x in baseline()], [500, 199, 500, 52, 500, 52])
