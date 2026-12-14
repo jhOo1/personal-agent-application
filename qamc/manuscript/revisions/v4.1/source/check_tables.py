@@ -77,7 +77,7 @@ def check_selector_use():
 
 def check_studies():
  check_selector_use()
- check_letter_routes((root/'sections/03-results.tex').read_text(encoding='utf8'))
+ check_letter_routes((root/'sections/08-components.tex').read_text(encoding='utf8'))
  from coverage_bounds import sensitivity
  from panels import report
  from paired import report as compare
@@ -316,7 +316,7 @@ def check_delivery():
  assert 'Of 50 judgments' in text and '47 still favor' in text
  assert 'intended draft in 17 cases' in text and 'other draft in six' in text
  assert '351 of 360' in sup and '13 and 10 questions' in sup
- assert '23 of 48' in text and '15.1' in sup and '96 successful' in sup
+ assert '23 of 48' in sup and '15.1' in sup and '96 successful' in sup
  assert f"{costs['Mixed']['calls']} calls versus {costs['Empty-matched']['calls']}" in sup
 
 def check_new_controls():
@@ -402,6 +402,16 @@ def verify():
  assert [r[0] for r in t[1][5::6]]==['+11.0','+10.4']
  assert t[1][5][6:8]==['+11.2','+8.2'] and t[1][11][6:8]==['+9.2','+6.6']
  report=' '.join(p.read_text(encoding='utf8') for p in (root/'sections').glob('*.tex'))
+ import uses47
+ controls47=uses47.verify()
+ for judge in ('Qwen','GLM'):
+  result=controls47[judge]
+  published='$'+r'\to'.join(str(n) for n in result['whole_P_R_C'])+'$'
+  assert published in report and f"{result['n']} profiles" in report
+ assert 'changes 21 writer inputs' in report and 'only one verdict among paired grades' in report
+ assert 'all seven lost matches under Qwen and ten of eleven under GLM' in report
+ assert sum(sum(s['step_wins_ties_losses'][1][::2]) for s in controls47.values())==1
+ assert '46 profiles, one invalid grade' in report
  assert '99 wins, 67 losses' in report and '14 improvements' in report and 'Ten drafts also serve' in report
  assert '10 of 15 points and 12 of 18' in report and '7.44,12.81' in report
  assert '132 new texts receive 528 grades' in report and '11 have one draft' in report

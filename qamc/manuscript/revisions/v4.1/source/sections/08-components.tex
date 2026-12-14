@@ -5,13 +5,15 @@
 The best separate score in $Y$ is $P=\sum_i\max_{d\in Y}u_i(d)$. Figure~\ref{fig:benefit} sums the gain from sharing ($C-B$) and from separate choices ($P-C$).
 
 \lead{Paired advice.}
-We pair 47 mixed RPEval profiles with irrelevant ones. On 42, the latter contain exactly the distractors of the former. Removing records and uses changes 28 writer inputs. Graders require concrete, consistent advice without invented facts.
+We pair 47 mixed RPEval profiles with irrelevant ones. On 42, the irrelevant profile contains exactly the distractors from its partner. Both graders identify 14 improvements over Empty for the first user. Ten drafts also serve the second user. Removing records and uses changes 28 writer inputs. Graders require concrete, consistent advice without invented facts.
 
 GLM and DeepSeek find 16 and 15 gains for the first person and no losses (95\% intervals in points $[21.3,48.9]$ and $[19.1,44.7]$, 10,000 question resamples). The two drafts yield $(B,C,P)=(67,80,83)$ and $(57,70,74)$ out of 94. Requiring both graders to accept an answer gives $(56,69,73)$. One answer recovers 13 of 17 gains. Across $2^{19}$ resolutions of the disputed ratings, the minimum share is $10/17$.
 
 Adding Both off and a full-history writer with its own prompt gives $(56,87,89)$. Three of four questions that needed two answers now admit one.
 
 \lead{Two active profiles.}
+For 23 of 48 Compiled drafts, both graders give the intended user a higher score than with Empty. On the other user they agree on a loss in three cases and disagree about a loss in six. The remaining 14 yield 11 shared gains.
+
 Each grader scores 312 draft--profile pairs. We read the first line and score the missing Prior Drive answer as zero.
 
 Pooling all four policies with Empty, the 95\% intervals for $P-C$ from 10,000 question resamples are $[3.5,9.5]$ and $[5,10.5]$. For Compiled minus Full the intervals are $[-9,1]$ and $[-8.5,2]$. For cross-grader selection we average tied optima and both directions.
@@ -34,10 +36,15 @@ Only 25 questions can still pass with missing votes resolved favorably. Empty du
 The 128 decisions in Figure~\ref{fig:price}b use 96 distinct writer inputs. Each pair of buyers shares one requirement-only answer.
 
 \lead{Varying one role.}
-Of 756 questions, 102 pass the filters for published requests, examples, near duplicates and distinct records. We take 20 in hash order and balance record position. We exclude question pairs with normalized sequence similarity of at least 0.72. Excluding one record overlap leaves 19 questions for access. Exact convolution covers $3^{17}$ assignments and includes two recovered GLM grades. On 80 profiles Compiled gains 28 exact matches over Full per grader without a plan and 15 and 17 with one.
+Of 756 questions, 102 pass the filters for published requests, examples, near duplicates and distinct records. We take 20 in hash order and balance record position. We exclude question pairs with normalized sequence similarity of at least 0.72. Excluding one record overlap leaves 19 questions for access. Exact convolution covers $3^{17}$ assignments and includes two recovered GLM grades. Gate yields 54 and 49 suitable answers against 49.67 and 43.67 on average with random access. Exact counts are 24 and 28 against averages of 24.67 and 26. On 80 profiles Compiled gains 28 exact matches over Full per grader without a plan and 15 and 17 with one.
 
 \input{figures/withdrawal}
+\lead{Records and uses.}
+For each distinct question we take one explicit RPEval profile with both relevant and irrelevant records. Holding the writer and plan fixed, we change the sources from Prior Drive to those of \Q{}, then add their uses. Exact hits are $34\to27\to27$ under Qwen (47 profiles) and $40\to30\to29$ under GLM (46 profiles, one invalid grade). The sources differ on 19 of 47 profiles. Eight changes add only Ignore records and five remove just one Drive record.
+
 \lead{Source selection.}
+Restricting the proposal by the prior's Drive votes keeps linked uses. On seven changed profiles, both graders credit all seven decisive preferences either way. With agreement, they credit three and four of five supporting preferences, versus two each with the prior alone.
+
 On 47 RPEval and 80 constructed profiles the prior alone makes the same 23 reductions as Eq.~\ref{eq:selection} and nine more. For seven changed profiles, irrelevant uses fall from six of 16 per grader to zero and one. On all 80, exact matches rise from 32 to 35 and 40 to 42. Suitable answers stay at 77 and fall from 71 to 68.
 
 Of 48 active profiles, agreement narrows 12. In seven with disjoint Drive sets the prior alone drops seven supporting and five irrelevant records.
@@ -49,7 +56,9 @@ On ten RPEval profiles, joint withdrawal clears 32 references left by removing r
 The veto wins 87 and loses 63. Projection wins 12 and loses four (two-sided exact McNemar $p=.060$ and $.077$). On the 548 drafts shared with Table~\ref{tab:main}, the two controls raise exact matches from 345 to 366.
 
 \lead{Letters.}
-Allowing either outcome for missing grades bounds the lead over Des2Gen at 11.69--14.72 points on 231 direct drafts and 3.67--9.60 on 354 model-selected deliveries. With equal rendering each wins six of 44 other letters.
+We compare \Q{} and Des2Gen deliveries by path in the first batch. With model selection (330 matched trials), Joint is 50.43\% versus 43.26\%. With direct selection (224 matched trials), it is 81.67\% versus 60.22\%. Before rendering, the direct drafts pass 169 of 231 trials against 137 for Des2Gen.
+
+Allowing either outcome for missing grades bounds the lead over Des2Gen at 11.69--14.72 points on 231 direct drafts and 3.67--9.60 on 354 model-selected deliveries. Each method wins six of the 44 format-matched letters in Section~\ref{sec:letters}.
 
 \section{Matching writer calls}
 \label{app:expansion}

@@ -1,32 +1,19 @@
-\section{When should answers differ?}
+\section{Changing who gets each answer}
 \label{sec:paired}
-\subsection{When one yuan changes the choice}
-\label{sec:choices}
-\input{figures/personal}
-A buyer wants the cheapest pages that fit a family photo album. Size rules out A. Black wins the tie between C and D. Raise the price of C by one yuan and white wins (Figure~\ref{fig:price}a). At a tie, Full, Retained and Compiled share one input and choose black. Only Full stays with black after the increase. Prior Drive picks white twice.
-
-We construct 16 menus with four options each. Two buyers share a requirement and two irrelevant records. They prefer opposite versions of the product. We first filter by feasibility, then minimize price and finally break ties by preference. Each option label wins equally often.
-
-\lead{Which record made the difference?}
-For every menu we supply the requirement alone or with the designated tie breaker, fixing the plan within each price condition. Both buyers share the first answer. At a tie it attains the ceiling of 16 correct choices out of 32. Adding the preference corrects the other 16. With a unique minimum all 32 choices are correct either way.
-
-\lead{What should the writer see?}
-Prior Drive solves six menus, Compiled 13 and Drive plus Support 16. Support can break a tie.
-
-\subsection{Two tests on the same drafts}
+\subsection{The best shared answer}
 \label{sec:shared}
-Would one choice work for both buyers?
+For each price, keep the two recommendations and the answer written without history. We vary only the assignment.
 
 \lead{Can one answer help?}
-Let $d_0$ be the answer written without memory (Empty), and $d_1,d_2$ the drafts written for two people. For person $i$, write $u_i(d)$ for the suitability of draft $d$. We count a \emph{shared gain} if one person $i$ benefits and the other $j$ loses nothing,
+Let $d_0$ denote this last answer (Empty) and $d_1,d_2$ the drafts written for two people. For person $i$, write $u_i(d)$ for the suitability of draft $d$. We count a \emph{shared gain} if one person $i$ benefits and the other $j$ loses nothing,
 \begin{equation}
  u_i(d)>u_i(d_0),\quad u_j(d)\ge u_j(d_0).
 \label{eq:personal}
 \end{equation}
-We try both people as the beneficiary of each draft, including the extra drafts written without history. Both graders must agree on the draft and beneficiary. A question counts once if any draft passes.
+We try each draft and both possible beneficiaries. On advice, both graders must agree on the draft and beneficiary. Each question counts once.
 
 \lead{Are separate answers better?}
-For each grader, compare the intended total $A$ with the best shared total $C$ among the same drafts $Y=\{d_0,d_1,d_2\}$.
+Compare the intended total $A$ with the best shared total $C$ among the same drafts $Y=\{d_0,d_1,d_2\}$.
 \begin{align}
  A &= u_1(d_1)+u_2(d_2), \label{eq:swap}\\
  C &= \max_{d\in Y}\{u_1(d)+u_2(d)\}. \label{eq:shared}
@@ -36,43 +23,37 @@ Write $B$ for the total from sharing $d_0$. Let $a=u_1(d_1)-u_1(d_2)$ and $b=u_2
  A-C = \min\{a,b,A-B\}.
 \label{eq:margin}
 \end{equation}
-A gain for one person can decide the swap test. To beat sharing, all three margins must be positive under both graders.
+A swap can lose even if only one person cares. To beat sharing, all three margins must be positive under both graders. In Figure~\ref{fig:personal}a, a swap sends the second visitor to the boardwalk and costs a point. Both could visit the atrium for full credit. At the wedding, sharing either gift costs half a point.
 
 \lead{The one-yuan switch.}
 A correct choice earns one point. At a unique minimum, one Compiled choice strictly improves both buyers' scores over Empty on seven menus. Separate choices never help. At a tie the two buyers have different correct options by design. Compiled delivers both on 13 of 16 menus.
 
-\subsection{Sharing advice}
+\subsection{Assigning advice to two people}
 \label{sec:symmetric}
-On 47 RPEval questions, we pair a user who has applicable preferences with one who has only irrelevant records. Both graders identify 14 improvements over Empty for the first user. Ten drafts also serve the second user (Appendix~\ref{app:controls}). We next give both people a decisive preference.
+We take two successive blocks of 24 advice questions in hash order after screening for overlap with published requests and Section~\ref{sec:fixed}. For each pair we fix one supporting preference, two irrelevant records, the plan and the Qwen writer. Only the decisive record changes. Full and Prior Drive follow Table~\ref{tab:fixed}. Records supplies the retained records alone. Compiled adds their linked instructions. Repeat gives the writer additional chances without memory.
 
-\lead{Two active profiles.}
-We draw 24 more questions after excluding near matches to the published requests and Section~\ref{sec:fixed}. For each pair we fix one supporting preference, two irrelevant records, the plan and the Qwen writer. Only the decisive record changes. Full and Prior Drive follow Table~\ref{tab:fixed}. Records supplies the retained records alone. Compiled adds their linked instructions. Repeat gives the writer additional chances without memory.
+GLM and DeepSeek score each draft for each user separately (Figure~\ref{fig:personal}). Advice earns zero if unusable, half credit if it needs substantial revision and one if ready to use.
 
-GLM and DeepSeek score each draft for each user separately. Advice earns zero if unusable, half credit if it needs substantial revision and one if ready to use.
+\lead{When does a swap overstate the gain?}
+Across all four policies, the intended pair beats a swap more often than it beats sharing. For Compiled the counts fall from 16 to five and from 14 to three. In each study, 10 of the 11 differences involve a tie. If one person gets the same score for both drafts, sharing the other person's draft preserves the total.
 
-\lead{One person gains.}
-For 23 of 48 Compiled drafts, both graders give the intended user a higher score than with Empty. No draft earns a higher score from both graders for the other user. Of the 23, both graders lower the other user's score in three cases and disagree about a loss in six. The remaining 14 yield shared gains on 11 questions (Figure~\ref{fig:personal}).
+\lead{What does a tie mean?}
+On those 20 questions we also ask each grader to choose between the two drafts for each person, reversing presentation order. Of 50 judgments favoring the intended draft, 47 still favor it in both orders. Among 30 ties, graders consistently prefer the intended draft in 17 cases and the other draft in six.
+
+\lead{Who prefers a separate answer?}
+For an ordinal test we include Empty. Both graders must prefer each person's draft to every distinct alternative in both orders. Sharing any draft then hurts someone. Eleven and eight questions pass this test, including all eight wins under summed ratings and nine of the 20 tie cases (Appendix~\ref{app:controls}).
 
 \subsection{Would another attempt suffice?}
 \label{sec:witness}
 We match the writer calls per question in the first study (66 in total for Compiled plus Empty) with new draws from Empty at temperature zero. Repeat gives one shared gain against eleven with Compiled. Taking two extra draws per question gives the same contrast.
 
 \lead{A second study.}
-Before generation, we fix the next 24 questions in hash order and specify one primary comparison, Compiled versus Repeat on Eq.~\ref{eq:personal}. We interleave a fresh Empty and two draws per condition at temperature 0.7.
+For the next 24 questions we specify one primary comparison before generation. We compare Compiled and Repeat on Eq.~\ref{eq:personal}. We interleave a fresh Empty and two draws per condition at temperature 0.7.
 
 Compiled yields a shared improvement on six questions and Repeat on two, with six wins, two losses and 16 ties. The difference is four questions (95\% paired bootstrap interval $[-1,9]$, two-sided exact McNemar $p=.289$).
 
 \lead{Can both people use it?}
 On the two blocks, requiring at least half credit for both people under both graders leaves seven and four shared gains with Compiled, six and eight with Full, and zero and two with Repeat.
 
-\lead{When does a swap overstate the gain?}
-Across all four policies, the intended pair beats a swap more often than it beats sharing (Figure~\ref{fig:personal}). For Compiled the counts fall from 16 to five and from 14 to three. In each study, 10 of the 11 differences involve a tie. If one person gets the same score for both drafts, sharing the other person's draft preserves the total.
-
-\lead{What does a tie mean?}
-On these 20 questions each grader compares both drafts for each user in both orders. Of 50 judgments favoring the intended draft, 47 still favor it in both orders. Among 30 ties, graders consistently prefer the intended draft in 17 cases and the other draft in six.
-
-\lead{Who prefers a separate answer?}
-We require both graders to prefer each recipient's draft to every distinct alternative in both orders, including comparisons with Empty. Sharing any draft then hurts someone. Eleven and eight questions pass this test, including all eight wins under summed ratings and nine of the 20 tie cases (Appendix~\ref{app:controls}).
-
 \lead{What does selection add?}
-Full yields ten shared gains per study. In the second, Full and Repeat use 96 calls each with planning. Compiled uses 240 with selection. Selection improves exact use over Full (Table~\ref{tab:fixed}), while Full can already find options worth sharing.
+Full yields ten shared gains per study. In the second, Full and Repeat use 96 calls each with planning. Compiled uses 240 with selection. Restricting sources improves exact use over Full (Table~\ref{tab:fixed}). Full already finds options worth sharing.

@@ -2,9 +2,9 @@
 \label{sec:method}
 \input{figures/method}
 \subsection{What the writer sees}
-An allergy can rule out a dish in a recommendation or motivate a question in a note to the restaurant. We first identify the decision that remains open. For advice, a planner reads the request $q$ and current facts $x$ without history. It lists requirements, open decisions and checks. For takeout, the dish must travel well. Which dish to order remains open.
+For advice, a planner reads the request $q$ and current facts $x$ without history. The plan $t$ lists requirements, open decisions and checks. For takeout, the dish must travel well. Which dish to order remains open.
 
-Let $t$ denote this plan. The compiler gives the writer $W$ an ordered list $M$ of records $(i,m_i)$ and a list $U$ of uses $(i,u)$. The index $i$ names the source. A use specifies how the source should influence a choice, ground a factual claim or shape a phrase.
+The compiler gives the writer $W$ an ordered list $M$ of records $(i,m_i)$ and a list $U$ of uses $(i,u)$. The index $i$ names the source. A use specifies how the source should influence a choice, ground a factual claim or shape a phrase.
 
 One record can have several uses. The allergy rules out Elm and prompts a question about the sauce at Oak. Given a set $S$ of allowed sources, we keep their records and uses in order.
 \begin{align}
@@ -23,11 +23,8 @@ The second identity follows because each entry must pass both tests. We can narr
 
 \subsection{How the policy chooses sources}
 \label{sec:tma}
-\lead{Finding the open decision.}
-A template can draw on facts or style. A letter must also respect who will read it. For advice, the planner identifies choices left open by the request. Appendix~\ref{app:implementation} gives the routing rules.
-
 \lead{Admitting history.}
-RP-Reasoner's prior and query readers \citep{feng2026rpeval} rank \emph{Ignore}, \emph{Support} and \emph{Drive} per record. The prior predicts intent. The query reader asks how well each role explains the wording. For advice, a valid prior with no Drive-first record sends the plan with empty memory to the writer. Otherwise a proposal links records and uses.
+The request determines which sources can influence a decision (Appendix~\ref{app:implementation}). RP-Reasoner's prior and query readers \citep{feng2026rpeval} rank \emph{Ignore}, \emph{Support} and \emph{Drive} per record. The prior predicts intent. The query reader asks how well each role explains the wording. For advice, a valid prior with no Drive-first record sends the plan with empty memory to the writer. Otherwise a proposal links records and uses.
 
 \input{sections/02-pairs}
 \lead{Narrowing a proposal.}
@@ -39,8 +36,7 @@ J=D_I\cap D_M,\quad X=\{i\in D_I\triangle D_M:L(i)\}.
 \end{equation}
 With valid rankings and $0<|J|<|M|$, we set $S=J\cup X$. Otherwise the proposal stays intact. In Figure~\ref{fig:method}, agreement keeps the vegetarian preference and $L$ restores the allergy.
 
-\lead{Why keep a proposal?}
-If only the prior finds a decisive preference, $J=\varnothing$. The full proposal survives, including any supporting records (Section~\ref{sec:channels}).
+With no agreement, the proposal retains supporting records. Appendix~\ref{app:controls} compares this rule with restriction by the prior alone.
 
 \lead{General requests.}
 When habits can influence a choice, a proposal needs a driving item. We consult the prior and, after a negative vote, the query reader. Either can authorize retention. Grounding and expression can also call for a fact or wording choice. This route handles 188 of 199 PersistBench tasks.

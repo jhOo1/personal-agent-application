@@ -12,7 +12,10 @@ python -B paired_panel.py
 python -B two_people.py
 python -B recipient_margins.py
 python -B duels.py
+python -B uses47.py
 ~~~
+
+The matched source comparison in Appendix D uses uses47.json. The 47 explicit multi-preference profiles contain both relevant and irrelevant records. We take one profile per eligible question, in the order of the SHA-256 digest of the compact JSON array ["link-v1",i] for zero-based row i. The three writer calls share one task plan per question (one null plan). Identical requests reuse an answer. Qwen supplies 47 valid triples. One GLM grade gives fractional slot credit so GLM supplies 46. The input-change groups are descriptive.
 
 The checker uses only the Python standard library (3.11 or newer). It verifies 658 entries across seven manuscript tables and five extra analytical tables D1 to D5 against table_values.csv and checks column winners, ties, changes and repeated rows. The evidence module reconstructs the Qwen split totals, GPT-4.1 matched panels, PersistBench outcomes, paired ablation and two-history analysis. Table 7 retains summary statistics for the GLM panels. The files protocol.md and consistency_zh.md document comparisons and author checks.
 
