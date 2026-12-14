@@ -23,9 +23,13 @@ python -B uses47.py
 python -B standing/role_bounds.py
 ~~~
 
+## BenchPreS replication
+
+The final column of Table 2, the second delivery panel in S1 and Figure 3 use the [three-round ledger and delivery replay](../../../../implementation/experiments/bench_draft_bounds_v1/RESULTS.md). The standard repository check regenerates all 12 intervals in the figure and verifies the matched counts and the lower bounds in Section 5.2. These fresh draws use the same requests and profiles. The first run and Table 5 keep their original draws.
+
 ## Extended analysis archive
 
-The notes below use the table, figure and appendix numbering of the earlier expanded layout. The archived text in sections/04-choice.tex, sections/08-components.tex, sections/09-standing.tex and sections/procedure.tex is outside both current PDFs. The checks retain all 658 original entries, including the standalone panels.
+The notes below use the table, figure and appendix numbering of the earlier expanded layout. The archived text in sections/04-choice.tex, sections/08-components.tex, sections/09-standing.tex and sections/procedure.tex is outside both current PDFs. The checks retain all 658 original entries, including the standalone panels, and three second-run delivery scores.
 
 The first-choice sensitivity calculation in Appendix G uses only the four anonymous ledgers under standing/. It replays the two possible admission decisions where a second reader would have been required. The reported upper bound counts instructions reaching the writer. Table 10 reports the original measured actions.
 

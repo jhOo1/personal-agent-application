@@ -51,17 +51,22 @@ Excluding reserved tasks and matches by source group, query or public input leav
 \section{Implementation}
 \label{app:implementation}
 \lead{Routing.}
-Reusable templates without further context use a GEPA writer \citep{agrawal2026gepa}. A writing request with a recipient marker invokes correspondence. The advice route requires history, a Chinese advice or planning cue and no additional facts or context. For shared requests it checks for shared scope or a binding constraint. Other tasks use the general route.
+Standalone templates use a GEPA writer \citep{agrawal2026gepa}. Recipient cues route writing tasks to correspondence. Advice requires history, a Chinese advice or planning cue and no extra context or facts. Shared requests need shared scope or a binding constraint. Other tasks take the general route.
 
 \lead{Source selection.}
-One call proposes the active fields. Influence includes Support and Drive records when a record ranks Drive first. Grounding lists source IDs. Expression links a source span to a task requirement and a writing instruction. The exclusion test $L$ covers prohibitions, refusals, allergies, avoidance and exclusivity.
+One call proposes the fields. If any record ranks Drive first, Influence includes Support and Drive. Grounding lists source IDs. Expression links a span, task requirement and instruction. $L$ covers prohibitions, refusals, allergies, avoidance and exclusivity.
 
 \lead{Advice.}
-Readers return a full permutation per record. If the proposal is empty after admission, the writer receives the history and aggregate rankings. A missing refinement vote preserves the proposal. At temperature zero, planning and native writing allow 4,096 tokens, ranking and writing from a proposal 8,192.
+Readers rank all roles per record. An empty proposal after admission passes history and aggregate rankings. A missing second vote preserves the proposal. At temperature zero, planning and native writing allow 4,096 tokens, ranking and proposal writing 8,192.
 
 \lead{Correspondence.}
-For a single recipient with ordered facts and distinct preferences, direct selection admits professional, courteous, factual and emphasis preferences. Explicit style, nickname and brevity overrides trigger model selection. Emphasis targets the first eligible paragraph-initial sentence of at least 28 characters.
+For one recipient with ordered facts and distinct preferences, direct selection keeps professionalism, courtesy, facts and emphasis. Style, nickname or brevity overrides trigger model selection. Emphasis targets the first eligible opening sentence of at least 28 characters in a paragraph.
 
 \section{Preference use and severity}
 \label{app:rpe}
 Table~\ref{tab:regrade} reports filter bubble (FB), under-personalization (UPB), redundant information (RII), low feasibility (LF) and verbose generation (VG). With Qwen as writer, \Q{} reduces RII from 1.09 to 0.37 relative to Des2Gen, while UPB rises from 0.08 to 0.66.
+
+\section{Before delivery}
+\label{app:drafts}
+\input{figures/drafts}
+Across 468 direct and 702 model trials, we allow either outcome for 40 edited \Q{} drafts and missing grades (four \Q{}, 24 Des2Gen). We resample 39 requests 10,000 times with profiles and draws intact.

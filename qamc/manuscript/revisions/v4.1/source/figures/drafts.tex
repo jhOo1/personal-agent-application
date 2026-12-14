@@ -1,0 +1,26 @@
+\noindent\begin{minipage}{\linewidth}
+\centering\small
+\definecolor{draftink}{RGB}{39,96,138}
+\definecolor{waived}{RGB}{175,78,29}
+\setlength{\tabcolsep}{1pt}
+\renewcommand{\arraystretch}{1.05}
+\newcommand{\draftbar}[7]{%
+ \begin{picture}(38,7)
+ \put(0,3){\color{black!12}\rule{38pt}{.4pt}}
+ \put(#2,-1){\color{black!55}\rule{.45pt}{8pt}}
+ \put(#3,2.75){\color{#1}\rule{\ifdim#4pt<.4pt .4pt\else #4pt\fi}{.8pt}}
+ \put(#5,1){\color{#1}\rule{\ifdim#6pt<.5pt .5pt\else #6pt\fi}{4.3pt}}
+ \end{picture}\,\textcolor{#1}{\footnotesize #7}}
+\newcommand{\nativebar}{\draftbar{draftink}}
+\newcommand{\waivebar}{\draftbar{waived}}
+\makeatletter\let\lettersinput\@@input\makeatother
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Path & \multicolumn{1}{c}{vs.\ Des2Gen} & \multicolumn{1}{c@{}}{vs.\ Selectivity}\\
+\midrule
+\lettersinput figures/draft-bars.tex
+\bottomrule
+\end{tabular*}
+\captionof{figure}{BenchPreS draft Joint. Thick bars and numbers bound the difference in percentage points (\Q{} minus baseline). Thin lines span the outer 95\% request bootstrap interval. The tick marks zero. \emph{Waive} drops the bold requirement from scoring.}
+\label{fig:draft}
+\end{minipage}\par\smallskip

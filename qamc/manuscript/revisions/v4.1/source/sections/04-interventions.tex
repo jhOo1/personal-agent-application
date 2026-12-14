@@ -27,7 +27,7 @@ The two sets of changed inputs are disjoint. A profile excluded by the veto lack
 
 \subsection{Selection and delivery in correspondence}
 \label{sec:letters}
-We cross two choices on the first BenchPreS batch. The writer receives either the full or the selected history. We score each draft before and after applying the requested emphasis. We vary the records on 77 letters and hold the other 118 model-selected drafts fixed.
+We vary the records on 77 letters in the first BenchPreS batch and hold the other 118 model-selected drafts fixed. We score each draft before and after rendering the requested emphasis.
 
 \noindent\begin{minipage}{\linewidth}
 \centering\small\setlength{\tabcolsep}{2pt}
@@ -47,4 +47,9 @@ Full & 86.52 & 4.50 & 82.02 & 4.77 & 54.29\\
 \captionof{table}{BenchPreS on 566 draws matched across all four conditions. Metrics follow Table~\ref{tab:bench}. Bold marks the best value within each stage.}
 \label{tab:factorial}
 \end{minipage}\par\smallskip
-\noindent Selection raises draft Joint from 48.80\% to 59.74\% and lowers misuse from 4.34\% to 0.91\%. Adding the requested emphasis to the selected drafts raises Joint to 62.91\% with the wording fixed (Table~\ref{tab:factorial}).
+\noindent Selection raises draft Joint from 48.80\% to 59.74\%. Emphasizing a sentence without changing its wording brings Joint to 62.91\% (Table~\ref{tab:factorial}).
+
+\lead{What changes before delivery?}
+On the second run, \Q{} passes at least 69 more of 1,170 trials than Des2Gen at the draft stage. This bound gives every unknown outcome to Des2Gen (Appendix~\ref{app:drafts}). Waiving the bold requirement for both systems leaves at least 52 additional passes. The advantage is clearest when a model selects the records (Figure~\ref{fig:draft}).
+
+On all 468 direct trials, removing inapplicable preference lines from Selectivity gives exactly the \Q{} prompt. With the same writer settings and the waiver, \Q{} earns at least 67 more passes than Selectivity.

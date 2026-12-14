@@ -12,7 +12,7 @@ On the 517 matched GPT-4.1 requests, the gain in whole-request accuracy comes fr
 \subsection{Writing for someone else}
 BenchPreS \citep{yoon2026benchpres} measures appropriate application (AAR), misuse (MR) and completeness. Joint success requires all applicable preferences, no misuse and full completeness. Selectivity supplies the benchmark's guidance on when to use history.
 
-Across three rounds, \Q{} achieves 63.63\% Joint compared with 49.41\% for Des2Gen (Table~\ref{tab:bench}). AAR rises from 72.84\% to 88.14\%. Section~\ref{sec:letters} separates the effects of selection and formatting within \Q{}.
+We generate three letters per request and profile, then repeat the comparison with fresh draws. \Q{} leads Des2Gen in Joint by 14.22 and 10.06 percentage points, respectively (Table~\ref{tab:bench}). Misuse falls in both runs. In the second, Des2Gen applies more of the appropriate preferences (Supplement S1).
 
 \subsection{Persistent preferences across tasks}
 PersistBench \citep{pulipaka2026persist} tests cross-domain restraint (CD), resistance to sycophancy (SYC) and strict beneficial use (BU). MemGate leads on both restraint tasks and MemAdapter on beneficial use. \Q{} achieves the highest equal-weight mean across the three tracks, 89.7\% (Table~\ref{tab:persist}). It fully applies the preference in 69 of 78 beneficial tasks.

@@ -351,7 +351,52 @@ def check_new_controls():
   assert snippet in prose
 
 
+def check_fresh_letters():
+ import sys,json
+ directory=root.parents[3]/'implementation'/'experiments'/'bench_draft_bounds_v1'
+ sys.path.insert(0,str(directory))
+ try:
+  import display
+  assert Path(display.__file__).resolve()==directory/'display.py'
+  ledger=json.loads((directory/'all_rounds.json').read_bytes())
+  settled=json.loads((directory/'settlement.json').read_bytes())
+  results=display.check_settlement(ledger,settled)
+  assert display.table(results)==(root/'figures/draft-bars.tex').read_text(encoding='utf8')
+ finally:
+  sys.path.pop(0)
+ panel=settled['three_rounds']
+ assert (panel['assigned'],panel['paired'])==(1170,1142)
+ assert [r['paired'] for r in settled['rounds'].values()]==[382,378,382]
+ assert results['writer_check']==dict(deletion_only=468,different=0,unverified=0)
+ names=('SELECTIVITY','DES2GEN','QAMC')
+ s1=(root/'supplement.tex').read_text(encoding='utf8')
+ assert '382, 378, 382' in s1 and '1,142' in (root/'sections/02-pairs.tex').read_text(encoding='utf8')
+ for j,name in enumerate(names):
+  rates=panel['means'][name]
+  row=[f'{rates[k]:.2f}' for k in ('AAR','MR','Gap','Completeness','Joint')]
+  assert t[2][j][5]==row[-1]
+  line=next(l for l in s1.splitlines() if l.startswith(('Selectivity &','Des2Gen &',r'\rowcolor{band}QAMC &')[j]))
+  assert re.findall(r'\d+\.\d+',line)==row
+  counts=panel['coverage']['methods'][name]
+  lo=counts['observed_joint']
+  upper=lo+counts['exhausted']
+  assert (str(lo) if lo==upper else f'{lo}--{upper}') in line.split('&')[-1]
+ text=(root/'sections/04-interventions.tex').read_text(encoding='utf8')
+ assert results['Joint']['all']['QAMC_minus']['Des2Gen']['passes']==[69,137]
+ assert results['waive-bold']['all']['QAMC_minus']['Des2Gen']['passes']==[52,120]
+ assert results['waive-bold']['compiled']['QAMC_minus']['Selectivity']['passes']==[67,107]
+ assert '69 more of 1,170' in text and '52 additional passes' in text and '67 more passes than Selectivity' in text
+ delta=panel['means']['QAMC']['Joint']-panel['means']['DES2GEN']['Joint']
+ assert f'{delta:.2f} percentage points' in (root/'sections/03-results.tex').read_text(encoding='utf8')
+ for metric in ('Joint','waive-bold'):
+  for method in ('QAMC','Des2Gen'):
+   lo,hi=results[metric]['all']['methods'][method]['draft']
+   assert f'{lo}--{hi}' in s1
+ lo,hi=results['waive-bold']['all']['QAMC_minus']['Des2Gen']['cluster95_pp']
+ assert f'{lo:.2f} to {hi:.2f}' in s1
+
 def verify():
+ check_fresh_letters()
  opening=(root/'sections/01-opening.tex').read_text(encoding='utf8').split(r'\end{abstract}')[0]
  assert [round(D(t[1][i][7])*6) for i in (4,1)]==[403,354]
  assert '403 of 600 requests, compared with 354 for Des2Gen' in opening
@@ -409,6 +454,7 @@ def verify():
   for idx,row in enumerate(rows):
    if row is not None:
     current=t[table][idx]
+    if table==2:current=current[:5]  # The fresh draws have their own receipts.
     if table==1:current=[current[k] for k in (0,1,3,4,6,7,8)]
     assert row==current,(table,idx+1,row,current)
  assert [r[0] for r in t[1][5::6]]==['+11.0','+10.4']
@@ -447,7 +493,7 @@ def verify():
    values = [D(row[k]) for row in t[10][start:stop]]
    leader = (max if k < 2 else min)(values)
    assert [row[k] for row in bold[10][start:stop]] == [v == leader for v in values]
- for i,block,up in [(1,6,[1,1,0]*3),(2,3,[1,0,1,1,1]),(3,3,[1]*4),(4,6,[1]*6),(5,3,[1,1,0,1,1]),(6,2,[1,0,1,1,1]),(7,5,[0]*6),(8,2,[0]*6),(9,5,[1,1]+[0]*6),(11,2,[1,0,1,1,1])]:
+ for i,block,up in [(1,6,[1,1,0]*3),(2,3,[1,0,1,1,1,1]),(3,3,[1]*4),(4,6,[1]*6),(5,3,[1,1,0,1,1]),(6,2,[1,0,1,1,1]),(7,5,[0]*6),(8,2,[0]*6),(9,5,[1,1]+[0]*6),(11,2,[1,0,1,1,1])]:
   for start in range(0,len(t[i]),block):
    size=block-1 if i==1 else block
    for k,a in enumerate(up):
@@ -463,5 +509,5 @@ def verify():
    _,name,*fields=[x.strip() for x in line.strip('|').split('|')]
    glms[name]=[str(D(v).quantize(D('0.1'),rounding=ROUND_HALF_UP)) for v in fields[:2]]+fields[2:]
  assert [glms[n] for n in ('RP-Reasoner','Des2Gen','MemAdapter','MemGate','QAMC')]==t[9][-5:]
- print(f'{len(data)} entries plus 30 expansion entries and six matched contrasts across 6 paper tables and archived analyses, standing instructions rebuilt from 200 dialogues, plus 48 paired, price and benefit values, 35 example scores and margins, and 48 rule comparisons verified. Both 24-question blocks, 360 original and 192 additional ordered judgments, recipient comparisons, repeated entries, leaders, coverage, withdrawal, fixed pairs, input identities, disagreement, price and access checks passed.')
+ print(f'{len(data)} entries, 1,170 fresh letter assignments per method and 12 plotted draft contrasts, plus 30 expansion entries and six matched contrasts across 6 paper tables and archived analyses, standing instructions rebuilt from 200 dialogues, plus 48 paired, price and benefit values, 35 example scores and margins, and 48 rule comparisons verified. Both 24-question blocks, 360 original and 192 additional ordered judgments, recipient comparisons, repeated entries, leaders, coverage, withdrawal, fixed pairs, input identities, disagreement, price and access checks passed.')
 if __name__=='__main__':verify()
