@@ -1,36 +1,37 @@
 \begin{abstract}
-An assistant can follow more of a user's preferences when it sees fewer of them. Which decision should each memory change? We introduce Query-Adaptive Memory Control (\Q), which selects records for the current task and links their explicit uses to their sources. In advice, withdrawing a record also withdraws its instructions. On BenchPreS, \Q{} followed 77.28\% of applicable preferences and 0.85\% of inapplicable ones, compared with 78.83\% and 4.69\% for Des2Gen. In 468 paired trials, removing inapplicable records increased adherence to the same 702 applicable requirements by 7.83 percentage points before formatting. With Qwen on RPEval, \Q{} matched every preference role on 403 of 600 requests, compared with 354 for Des2Gen. On PersistBench, \Q{} achieved the highest mean pass rate across the three tracks among the methods tested (89.7\%).
+A personal agent can remember a user's preferences, habits and constraints yet apply them to the wrong decision. The current request determines how this personal knowledge should shape its response. We introduce Query-Adaptive Memory Control (\Q), which compiles personal memory into task-conditioned writer inputs. Task-specific policies decide which sources to admit. In advice, each source remains linked to its explicit uses, so withdrawing a record also withdraws its guidance while preserving the remaining packet and plan. Across three personalization benchmarks, \Q{} improves whole-request accuracy over Des2Gen by 8.2 percentage points on RPEval with Qwen and joint letter success by 9.40 points on BenchPreS. Controlled letter drafts reveal a further effect: removing only inapplicable preferences improves adherence to unchanged applicable preferences by 7.83 points while reducing misuse. Fixed-draft cross-profile judgments identify memory-assisted answers that also suit another user. Effective personal agents must determine how personal knowledge serves the current request and carry that decision through to the response.
 \end{abstract}
 
 \section{Introduction}
-\input{figures/motivation}
-\say{Pick a lunch I can take back to my desk.} The assistant in Figure~\ref{fig:motivation} remembers that I am vegetarian, prefer quiet caf\'es and have a peanut allergy. It picks Elm for its quiet dining room and suggests skipping the crushed peanuts. The sauce still contains peanuts.
+\begin{figure}[t]
+\centering
+\includegraphics[width=.96\columnwidth]{figures/motivation_clean.png}
+\caption{A personal agent can recall a preference yet apply it to the wrong decision. In this illustrative takeout scenario, dining-room noise is immaterial, while the allergy constrains the entire dish. The current request determines each record's role.}
+\label{fig:motivation}
+\end{figure}
 
-The assistant recalled all three preferences. The dining room determined the restaurant, while the allergy affected only the garnish. A better answer would rule out the dish at Elm and recommend Oak's peanut-free tofu bowl.
+\say{Pick a lunch I can take back to my desk.} The personal agent in Figure~\ref{fig:motivation} remembers that I am vegetarian, prefer quiet caf\'es and have a peanut allergy. It picks Elm for its quiet dining room and suggests skipping the crushed peanuts. The sauce still contains peanuts.
 
-\emph{Which decision should each memory change?} Three distinctions guide our answer (Figure~\ref{fig:method}).
+The agent has the relevant history. The failure is in how that history shapes the decision: a dining preference determines a takeout venue, while a safety constraint affects only the garnish. A better answer would rule out the dish at Elm and recommend Oak's peanut-free tofu bowl. \emph{Preferences and habits describe the user; the current request determines how the agent should act on them.}
+
+Work on personalized language models has improved the representation and retrieval of user history \citep{liu2025pplug,tan2025rmm}. For a personal agent advising or writing on the user's behalf, a further question remains: \emph{which decision should each preference change?} Three distinctions guide our design and evaluation (Figure~\ref{fig:method}).
 
 \lead{Relevance $\neq$ applicability.}
-A quiet dining room matters when I am meeting a colleague over lunch. The same preference has little bearing on a takeout order. The request determines which choices a preference can guide.
+The same quiet-caf\'e preference is useful when choosing a place to meet and immaterial when choosing a meal to take away. A personal record's role depends on the current task. Selection should reflect that role.
 
 \lead{Discovery $\neq$ differentiation.}
-My allergy may lead the assistant to Oak. A colleague without the allergy may welcome the same bowl. A memory can help an assistant find an answer that also suits someone else.
+My allergy may lead the agent to Oak. A colleague without the allergy may welcome the same bowl. Personal memory can help the agent find a suitable answer even when the recommendation also works for someone else.
 
 \lead{Admission $\neq$ realization.}
-Suppose I ask the assistant to write to Oak and emphasize a question about the sauce. The writer can receive that instruction and still bury the question in the letter. We can test separately whether the instruction reaches the writer and whether the writer follows it.
+An allergy can be present in the prompt and still fail to constrain the sauce. Access to relevant personal information is only the first step; the writer must act on it. We therefore examine both which preferences reach generation and which survive into the answer.
 
-These distinctions expose two problems with treating each memory as a piece of text to include or omit. Removing a record can leave behind an instruction it generated, such as \say{favor a quiet venue.} Keeping a record leaves open how faithfully the writer will use it.
+These distinctions motivate \emph{Query-Adaptive Memory Control} (\Q), which controls how personal history enters the agent's response. Task-conditioned policies decide whether to admit memory and which sources to retain. The advice compiler represents a record together with the explicit instructions derived from it. Source identifiers then carry a withdrawal through both fields. Removing the quiet-caf\'e preference also removes the instruction to favor a quiet venue, without rewriting the remaining packet or its task plan.
 
-We introduce \emph{Query-Adaptive Memory Control} (\Q). The unit of control is a record together with the decisions it may guide. In advice, the compiler links instructions to their sources so it can withdraw both together. In correspondence, it selects preferences for the recipient and preserves a draft before applying authorized formatting.
+We evaluate advice, writing on the user's behalf and tasks with persistent preferences. Controlled interventions separate source choice, preference realization and recipient suitability. They reveal a benefit of selective exposure: removing inapplicable preferences can help the writer follow the applicable preferences that remain unchanged.
 
-We test these decisions on three benchmarks. RPEval measures which preferences govern advice, BenchPreS measures what reaches a recipient, and PersistBench tests when a persistent preference should carry over to another task. Two paired experiments then ask whether a helpful answer can suit another profile and whether withholding a preference helps the writer act on one that remains.
-
-\section{Related Work}
-\lead{Deciding what to use.}
-RPEval assigns preferences the roles Ignore, Support and Drive. RP-Reasoner estimates these roles from user intent and request wording \citep{feng2026rpeval}. Des2Gen separates the decision to apply a preference from writing the answer \citep{jang2026apply}. MemGate and TRACE-Memory estimate when to admit evidence \citep{zhang2026memgate,wang2026trace}. MemAdapter, structured partitions and PersistBench address unwanted influence from persistent records \citep{ning2026memadapter,hannoon2026structured,pulipaka2026persist}.
-
-\lead{From a record to an instruction.}
-BenchPreS and profile-query arbitration study how a recipient or a rewriting task constrains preference use \citep{yoon2026benchpres,ji2026arbitration}. \citet{liu2026admit} separate admission from presentation. Other studies trace how memory survives generation \citep{wang2026stages,xu2026delivered,sumida2026memuse}. We focus on a dependency within the writer's input. Removing a record can leave an instruction derived from it. We use source identifiers to update both together.
-
-\lead{The value of a preference.}
-Counterfactual evaluations vary user histories \citep{jin2025context} or change the situation while holding a preference and request fixed \citep{lu2026pairpref}. \citet{fradkin2026value} use preferences to route users among answers from different models. The value of information depends on the choice it informs \citep{howard1966information}. In our setting, that choice might be which dishes to consider, which facts to include, or how to phrase a message.
+\lead{Contributions.}
+\begin{itemize}
+\item \textbf{Task-conditioned control of personal memory.} \Q{} selects personal records for the current request. Its advice compiler propagates source withdrawal through records and explicit uses while preserving the remaining text, order and plan.
+\item \textbf{A realization benefit of selection.} On paired letter drafts, removing only inapplicable lines improves adherence to unchanged applicable preferences by 7.83 points and raises whole-letter success from 183 to 309 of 468 trials.
+\item \textbf{Discovery beyond differentiation.} Fixed-draft recipient comparisons identify answers that improve the original profile's outcome and remain suitable for another, separating the value of finding an answer from its exclusivity.
+\end{itemize}

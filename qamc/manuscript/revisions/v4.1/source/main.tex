@@ -1,40 +1,40 @@
 \documentclass[11pt]{article}
-\usepackage[table]{xcolor}
+\PassOptionsToPackage{table}{xcolor}
 \usepackage[review]{acl}
 \usepackage{times,latexsym}
 \usepackage[T1]{fontenc}
-\usepackage{microtype,amsmath,amssymb,graphicx,booktabs,array,multirow,tabularx,ragged2e}
-\hypersetup{pdftitle={Know Me, Don't Become Me: Compiling Memory for Personalized Assistants},pdfauthor={Anonymous ACL submission}}
-\setlength{\emergencystretch}{1.2em}
-\captionsetup{hypcap=false}
-\newcommand{\lead}[1]{\par\medskip\noindent\textbf{#1}\enspace\ignorespaces}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype,amsmath,amssymb,graphicx,booktabs,array,multirow,ragged2e}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{enumitem}
+\definecolor{ours}{RGB}{234,242,248}
+\definecolor{inkblue}{RGB}{38,88,128}
+\newcommand{\Q}{QAMC}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\best}[1]{\textbf{#1}}
 \newcommand{\without}[1]{$\ominus$ #1}
-\newcommand{\say}[1]{\textquotedblleft{}#1\textquotedblright{}}
-% Space adjacent cells evenly without breaks in highlighted rows.
+\newcommand{\restrict}[2]{#1\!\mid_{#2}}
+\newcommand{\say}[1]{``#1''}
 \newsavebox{\sizingbox}
 \NewDocumentEnvironment{widetable}{m m +b}{%
-  \begingroup
-  \setlength{\tabcolsep}{0pt}%
-  \sbox{\sizingbox}{\begin{tabular}{#1}#3\end{tabular}}%
-  \setlength{\tabcolsep}{\dimexpr(\linewidth-\wd\sizingbox)/#2\relax}%
-  \begin{tabular}{#1}#3\end{tabular}%
-  \endgroup
+ \begingroup\setlength{\tabcolsep}{0pt}%
+ \sbox{\sizingbox}{\begin{tabular}{#1}#3\end{tabular}}%
+ \setlength{\tabcolsep}{\dimexpr(\linewidth-\wd\sizingbox)/#2\relax}%
+ \begin{tabular}{#1}#3\end{tabular}\endgroup
 }{}
-\definecolor{ours}{RGB}{234,241,247}
-\newcommand{\best}[1]{\textbf{#1}}
-\newcommand{\Q}{QAMC}
-\newcommand{\restrict}[2]{#1\!\mid_{#2}}
-\newcommand{\NA}{\textemdash}
-
+\setlength{\emergencystretch}{1em}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
 \title{Know Me, Don't Become Me:\\Compiling Memory for Personalized Assistants}
 \author{Anonymous ACL submission}
 \begin{document}
 \maketitle
 \input{sections/01-opening}
-\input{sections/02-method}
-\input{sections/03-results}
-\input{sections/04-interventions}
-\input{sections/05-discussion}
+\input{sections/02-related}
+\input{sections/03-method}
+\input{sections/04-results}
+\input{sections/05-interventions}
+\input{sections/06-conclusion}
 \input{sections/06-references}
 \appendix
 \input{sections/07-appendices}

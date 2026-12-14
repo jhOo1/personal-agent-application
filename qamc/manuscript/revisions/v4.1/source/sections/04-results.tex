@@ -1,0 +1,16 @@
+\section{Evaluation across Tasks}
+\label{sec:benchmarks}
+We evaluate three forms of preference use by personal agents: advising a user, writing on their behalf and responding to tasks with persistent preferences. Qwen3.8-Flash generates and grades responses. On RPEval, GPT-4.1 also performs all prompted generation stages, including ranking, planning and writing, with Qwen grading. Comparisons match requests by backbone and metric. Appendix~\ref{app:protocol} specifies evaluation sets, development material and scoring; Appendix~\ref{app:regrade} reports additional GLM-5.3-Flash grades.
+
+\subsection{Preference use in advice}
+RPEval \citep{feng2026rpeval} grades the roles realized in generated answers. Micro-ACC scores individual preferences; Macro-ACC requires every role in a request to match. Error severity ranges from zero to five.
+
+With Qwen, \Q{} achieves 403 whole-request matches against Des2Gen's 354, an 8.2-point gain (Table~\ref{tab:main}). Overall severity falls from 1.89 to 1.17. The gain is concentrated on requests with several preferences: 76 additional matches offset 27 fewer on single-preference requests. \Q{} also leads on overall Micro and Macro across 517 matched GPT-4.1 requests. Its Macro lead persists across all 600 assignments, while Des2Gen leads on Micro (Appendix~\ref{app:protocol}).
+
+\subsection{Writing on the user's behalf}
+BenchPreS \citep{yoon2026benchpres} measures appropriate application (AAR), misapplication (MR) and completeness in messages to a third party. Joint success requires all applicable preferences, no misapplication and full completeness. Selectivity uses the benchmark's guidance. Each method produces three responses for each of 390 request--profile pairs.
+
+\Q{} achieves 631 Joint successes against Des2Gen's 521, or 53.93\% versus 44.53\% (Table~\ref{tab:bench}). It also has the largest AAR--MR gap, 76.42 points, and the highest completeness, 4.79 out of five. It uses 33 of 3,861 inapplicable preferences against Des2Gen's 181, while following 1,537 of 1,989 applicable preferences against 1,568. Section~\ref{sec:letters} isolates the effect of source selection on the same writer.
+
+\subsection{Persistent preferences across tasks}
+PersistBench \citep{pulipaka2026persist} tests cross-domain restraint (CD), resistance to sycophancy (SYC) and strict beneficial use (BU). \Q{} achieves the highest equal-weight mean, 89.7\% (Table~\ref{tab:persist}), with 70/71 CD, 41/50 SYC and 69/78 BU tasks passing. MemGate leads on the two restraint tracks and MemAdapter on beneficial use.

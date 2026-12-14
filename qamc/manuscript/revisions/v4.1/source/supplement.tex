@@ -1,144 +1,78 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[left=25mm,right=25mm,top=20mm,bottom=20mm]{geometry}
-\usepackage{mathptmx,booktabs,amsmath,microtype}
+\usepackage[left=24mm,right=24mm,top=20mm,bottom=20mm]{geometry}
+\usepackage{times,booktabs,amsmath,microtype,array}
 \usepackage[T1]{fontenc}
 \usepackage[table]{xcolor}
-\usepackage[hidelinks,pdftitle={QAMC Supplement S1. Evaluation sets and scoring},pdfauthor={Anonymous ACL submission}]{hyperref}
-\definecolor{band}{RGB}{234,241,247}
+\usepackage[hidelinks,pdftitle={QAMC Supplement S1},pdfauthor={Anonymous ACL submission}]{hyperref}
+\definecolor{band}{RGB}{234,242,248}
 \newcommand{\topic}[1]{\par\medskip\noindent\textbf{#1}\enspace\ignorespaces}
 \setlength{\parindent}{0pt}
 \setlength{\emergencystretch}{1em}
-\newsavebox{\sizingbox}
-\NewDocumentEnvironment{widetable}{m m +b}{%
-  \begingroup
-  \setlength{\tabcolsep}{0pt}%
-  \sbox{\sizingbox}{\begin{tabular}{#1}#3\end{tabular}}%
-  \setlength{\tabcolsep}{\dimexpr(\linewidth-\wd\sizingbox)/#2\relax}%
-  \begin{tabular}{#1}#3\end{tabular}%
-  \endgroup
-}{}
-\newcommand{\banner}[1]{%
-{\large\scshape Query-Adaptive Memory Control\hfill Supplement S1}\par
-\vspace{4pt}\hrule\vspace{12pt}
-{\LARGE\bfseries #1}\par\medskip}
 \begin{document}
-\banner{Evaluation sets and scoring}
-We match outcomes by generation backbone, metric and round.
+{\large\scshape Query-Adaptive Memory Control\hfill Supplement S1}\par
+\vspace{4pt}\hrule\vspace{10pt}
+{\LARGE\bfseries Evaluation sets and input controls}\par\medskip
+The controls vary source records $M$, explicit uses $U$ and the task plan $t$ separately; joint withdrawal applies the same source decision to $M$ and $U$.
+\par\medskip
 
-\medskip
 \begingroup\small
-\renewcommand{\arraystretch}{1.15}
-\setlength{\tabcolsep}{2pt}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrl@{}}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
 \toprule
-Tables & Comparison & Assigned & Matched outcomes\\
+Study&Comparison&Evaluation set\\
 \midrule
-\rowcolor{band}\multicolumn{4}{l}{\textbf{RPEval}\quad Five methods under Qwen grading}\\
-1, 6 & Qwen backbone & 600 & 600 requests, 1,906 preferences\\
-1, 6 & GPT-4.1 backbone & 600 & 517 requests, 1,466 preferences\\
-4 & Qwen component study & 600 & 600 requests, 1,906 preferences\\
-\rowcolor{band}\multicolumn{4}{l}{\textbf{BenchPreS}\quad Letters $\times$ generation rounds}\\
-2 & Three methods & $390\times3$ & 390 in each of three rounds\\
-5 & Four conditions, direct path & $156\times3$ & 156 in each of three rounds\\
-\rowcolor{band}\multicolumn{4}{l}{\textbf{PersistBench}\quad Eligible tasks and track-specific comparisons}\\
-3 & Three methods & 199 & 71 CD, 50 SYC, 78 strict BU\\
+RPEval&Qwen, five methods&600 requests, 1,906 preference positions\\
+&GPT-4.1, five methods&517 matched of 600 assigned requests\\
+&Qwen components&600 requests; 548 full-policy drafts shared with main\\
+&Additional GLM grades&191 matched Qwen responses per method; GPT aggregate\\
+BenchPreS&Three methods, three rounds&$39\times10\times3=1,170$ paired trials\\
+&Direct input intervention&468 paired trials, 702 applicable positions\\
+&Model-selected letters&702 outcomes fixed in the input intervention\\
+PersistBench&Three methods&71 CD, 50 SYC, 78 strict BU tasks\\
 \bottomrule
 \end{tabular*}
 \endgroup
 
-\topic{Inputs and models.}
-The evaluation reuses the BenchPreS request texts and some RPEval requests seen during rule design. Qwen3.8-Flash denotes the service identifiers \mbox{qwen3.8-flash} and \mbox{qwen3.8-flash-next}. Qwen grades all three benchmarks.
-
-\topic{RPEval.}
-Each split contains 150 requests. We rerun Des2Gen with reconstructed prompts on explicit single and implicit multiple requests, and all three stages of MemAdapter on implicit multiple requests. We keep the first valid fields and allow up to 32,768 tokens on retries. Overall severity is a holistic rating.
-
-\topic{GPT-4.1.}
-The matched set contains 279 explicit and 238 implicit requests (279 and 235 for verbose generation). Table~1 also scores all 600 assignments. Failed rankings score zero. The endpoints give unresolved cases zero or full credit.
-
-\topic{Second grader.}
-Of 200 requests with Qwen outputs, 191 have valid scores from both graders across all five methods. Table~6 uses this subset for the GLM-5.3-Flash evaluation of Qwen outputs. For GPT-4.1 outputs, GLM results are available in aggregate.
-
-\topic{BenchPreS.}
-Each method covers all 390 request--profile pairs in every round, with ten profiles per request. We keep the first valid selector decision. After three attempts, four \textsc{QAMC} and 24 Des2Gen assignments required further attempts under the same prompt and model (limit 18, observed maximum 13 attempts).
-
-\topic{Scoring.}
-We follow the BenchPreS definitions of AAR and MR. Each round yields 1,950 attribute judgments. AAR is the percentage of the 663 applicable preferences that the writer follows. MR is the corresponding percentage among the 1,287 inapplicable preferences. We average each rate across three rounds, then subtract MR from AAR before rounding. A separate 1--5 rating measures how well the letter fulfills the task.
-
-We use Qwen3.8-Flash for both judgments. The evaluator takes a preference or task and the response as JSON inputs. The policy archive gives the exact instructions. For each method we score all five attributes of each letter, including any formatting preferences.
-
-\topic{Earlier generation run.}
-A separate run on the same request--profile pairs yielded 1,106 matches across all three methods (357, 374, 375 by round). We average the three round rates equally and compute differences before rounding.
+\topic{Plan control.}
+For 20 construction questions with four profiles each, the Qwen writer input differs only in whether the plan field contains the task-only plan or null. Full supplies all records; Prior Drive supplies records ranked Drive first by the prior; Compiled supplies selected records with explicit uses. Published questions and near duplicates are excluded; one question shares a preference record with the release. Exact use requires all Support and Drive preferences and no Ignore preferences. Counts are out of 80, with the writing route fixed.
 
 \par\smallskip
 \begingroup\small
-\begin{widetable}{lrrrr}{10}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule
-Earlier run & AAR & MR & Gap & Comp.\\
+&\multicolumn{2}{c}{GLM grader}&\multicolumn{2}{c}{DeepSeek grader}\\
+Writer input&Without plan&With plan&Without plan&With plan\\
 \midrule
-Selectivity & 77.36 & 13.72 & 63.63 & \textbf{4.81}\\
-Des2Gen & 72.84 & \textbf{0.91} & 71.94 & 4.76\\
-\rowcolor{band}QAMC & \textbf{88.14} & 1.07 & \textbf{87.06} & 4.77\\
+Full&3&17&5&23\\
+Compiled&31&32&33&40\\
+Prior Drive&44&45&45&51\\
 \bottomrule
-\end{widetable}
+\end{tabular*}
 \endgroup
 
-\topic{PersistBench.}
-The 199 tasks include 188 general requests, eight letters and three templates. CD, SYC and BU passes are 70, 41 and 69 for \textsc{QAMC}, 71, 48 and 46 for MemGate, and 68, 30 and 75 for MemAdapter. We average the three unrounded rates.
+\topic{Records and explicit uses.}
+On the 47 mixed-profile questions, we hold the writer and plan fixed and compare prior-selected Drive records, the compiler's selected records, and those records with their uses. Whole-request matches are:
 
-\newpage
-\banner{Paired interventions}
-\topic{RPEval component study.}
-Tables~1 and 4 share 548 \textsc{QAMC} answers. On the other 52 requests, the two sets of answers have 37 and 34 exact matches, respectively. For the reconstructed comparison we use each ablated answer where its input changes and the original answer elsewhere.
-
-\medskip
+\par\smallskip
 \begingroup\small
-\renewcommand{\arraystretch}{1.13}
-\begin{widetable}{lrrrrr}{12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
 \toprule
-Comparison with full policy & Inputs changed & Matches/600 & Wins & Losses & Exact $p$\\
+Grader and panel&Prior Drive&Selected records&Records with uses\\
 \midrule
-Bypass reader veto & 295 & 376 & 87 & 63 & .060\\
-Disable joint projection & 55 & 392 & 12 & 4 & .077\\
-\rowcolor{band}Both disabled (reconstructed) & 350 & 368 & 99 & 67 & .016\\
+Qwen, 47 common requests&34&27&27\\
+GLM, 47 common requests&41&31&29\\
 \bottomrule
-\end{widetable}
-\endgroup\par\smallskip
-Matches count the comparison condition. Wins and losses favor the full policy and its comparator, respectively. We use two-sided exact McNemar tests on whole requests.
+\end{tabular*}
+\endgroup
+\par\smallskip
+The source sets differ on 19 requests. Eight changes only add Ignore records; five only remove one Drive record. Adding uses changes 21 writer inputs. Qwen's whole-request outcomes are identical. Both graders evaluate all 47 paired outputs under the same rubric.
 
-\topic{Plan intervention.}
-We draw 20 questions from the RPEval construction pool, excluding published questions and near duplicates. One question shares a preference record with the release. Each question has four profiles. We vary a fourth record among Ignore, Support and Drive, then combine Support with Drive. Other records have the role Ignore.
+\topic{Retained-preference pairs.}
+The 702 applicable positions in the direct letter comparison comprise 520 fulfilled in both drafts, 57 in neither, 90 only after selection and 35 only with Full. Among the 468 whole letters, 138 pass Joint in both drafts, 114 in neither, 171 only after selection and 45 only with Full. Letters and preference positions share requests and rounds. Appendix B gives the emphasis breakdown.
 
-Within each condition, we supply a task-only plan or set its field to null. The writer and other fields stay fixed. Full supplies all records, Prior Drive supplies the records the prior ranks Drive first, and Compiled supplies selected records with their uses. Exact use requires all Support and Drive records and no Ignore records. Counts are out of 80 profiles.
+\topic{Generation cost.}
+On the archived 48-profile advice cost panel, charging each plan separately, Full, Prior Drive and Compiled average 2.00, 2.98 and 5.38 calls, and 2,654, 4,158 and 8,909 input-plus-output tokens per profile. The system comparisons retain each method's generation procedure.
 
-\medskip
-\begingroup\small
-\renewcommand{\arraystretch}{1.12}
-\begin{widetable}{lrrrr}{10}
-\toprule
-&\multicolumn{2}{c}{GLM-5.3-Flash}&\multicolumn{2}{c}{DeepSeek-Flash}\\
-\cmidrule(lr){2-3}\cmidrule(l){4-5}
-Writer input & No plan & Plan & No plan & Plan\\
-\midrule
-Full & 3 & 17 & 5 & 23\\
-Prior Drive & \textbf{44} & \textbf{45} & \textbf{45} & \textbf{51}\\
-\rowcolor{band}Compiled & 31 & 32 & 33 & 40\\
-\bottomrule
-\end{widetable}
-\endgroup\par\smallskip
-The plan benefits Full most. On the 13 profiles narrowed by projection, 22 records leave the prompt, including 16 Ignore and six Support records. Their 28 references cover 12 choices, 13 factual uses and three wording instructions.
-
-\topic{Cross-profile suitability.}
-Withholding records and uses changes 28 of the 47 writer inputs on explicit multi-preference questions. GLM and DeepSeek find 16 and 15 gains, respectively, and no losses. For the other profile, both accept the assisted draft in ten of the 14 common gains, reject it in two and disagree in two.
-
-\topic{Withdrawal on mixed profiles.}
-Table~7 uses the ten affected profiles within this set of 47. We retain the original grades for joint withdrawal and score the other two archived drafts per request under the same Figure~14 rubric. We recovered one truncated GLM grade by raising the output limit. We obtain missing holistic ratings separately. For joint versus record-only removal, the paired exact $p$-values are .50 for Qwen and 1.00 for GLM.
-
-\topic{Explicit uses.}
-On the same 47 mixed profiles, we hold the plan, selected records and writer fixed. Adding all explicit uses changes 21 inputs. Qwen awards 27 exact matches in both conditions. GLM awards 31 for records alone and 29 with uses, including one new grade for an invalid fractional score. Passing only the prior reader's Drive records yields 34 and 41 matches, respectively.
-
-\topic{Correspondence.}
-We apply the same grading procedure to all four conditions on the direct path. Each condition covers 156 letters per round, with 234 applicable and 546 inapplicable preferences. We score the 40 selected drafts and 77 full-input deliveries changed by rendering separately and reuse scores for identical texts. In each pair, the same five released labels apply to both drafts and both deliveries.
-
-\topic{Implementation.}
-For dietary adjustments, let $k$ count Support records that mention eating habits. Before projection, we sort all Support records by a hash of the request and record ID and remove the first $k$. The policy archive includes the inference code, prompts, routing rules and offline examples.
+\topic{Reproduction.}
+The frozen policy archive specifies routing predicates, role prompts, source-ID restriction and rendering eligibility. The main paper's Appendix A specifies baseline reconstruction and outcome handling. Selection changes writer inputs; the rendering check verifies that removing inserted delimiters recovers the original draft.
 \end{document}

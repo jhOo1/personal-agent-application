@@ -1,0 +1,38 @@
+\section{Ablations and Controlled Analysis}
+\label{sec:interventions}
+We intervene at the writer's input to distinguish how admission, source withdrawal and selection affect preference use, then change the recipient to test whether useful personal memory entails an exclusive answer.
+
+\subsection{RPEval ablations and source withdrawal}
+\label{sec:advicecontrols}
+On the 600-request RPEval component panel, bypassing the reader veto reduces whole-request matches from 400 to 376; disabling joint projection reduces them to 392 (Table~\ref{tab:adviceabl}). The veto changes memory admission and the writing route. Projection restricts the admitted packet while preserving its plan. Reconstructing the combined ablation from the corresponding affected outputs gives 368 matches, versus 400 with both operations (99 wins, 67 losses; exact McNemar $p=.016$). Appendix~\ref{app:regrade} gives the panel alignment and individual comparisons.
+\input{tables/ablations}
+
+\lead{The path from a source to its instructions.}
+We hold the plan and writer fixed on 20 questions with four profiles each. Projection narrows 13 of the 80 packets. Among 16 excluded distractors, GLM and DeepSeek detect ten and eleven in the original answers, and eight each when only instructions are restricted. Record-only and joint withdrawal each leave one distraction per grader. Joint withdrawal additionally removes all 28 indexed uses of withdrawn records from the compiled packet.
+
+This crossing locates most of the behavioral change in record visibility, while source links make withdrawal consistent across the compiled input. Appendix~\ref{app:withdrawal} gives the paired occurrences and a ten-request comparison. Prior-only selection is strongest in the fixed-writer controls in Supplement S1, which separately varies planning and explicit uses.
+
+\subsection{Selection improves realization}
+\label{sec:letters}
+Removing an inapplicable record reduces the opportunity to misuse it. The more demanding test is whether selection also changes adherence to an applicable preference that remains in view.
+
+For all 468 direct-selection trials on BenchPreS, deleting only inapplicable preference lines from the Selectivity input gives the exact \Q{} input. The request, facts, applicable preferences, writer parameters and all other prompt bytes are identical. The writer generates a fresh draft for each condition. We compare these drafts before any presentation edit.
+
+The same 702 applicable preference instances appear in both conditions. The writer follows 555 with Selectivity and 610 with \Q{}, increasing AAR from 79.06\% to 86.89\% (Figure~\ref{fig:retained}). Paired by request, round and preference, selection produces 90 gains and 35 losses. Misapplications fall from 198 to 13 out of 1,638 opportunities, or 12.09\% to 0.79\%. Selection thus changes both inappropriate influence and the realization of appropriate preferences.
+
+Whole-letter Joint success rises from 183 to 309 of 468 drafts (39.10\% to 66.03\%), with 171 gains and 45 losses. The preference-level improvement therefore also appears in complete letters.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/retained_preferences.pdf}
+\caption{Selectivity and \Q{} on 468 paired BenchPreS letter drafts from four direct-path profiles. The same writer receives the full or \Q{}-selected preferences; inputs differ only in inapplicable preference lines. \Q{} improves adherence and reduces misuse. Panels use separate rate scales; boxes show percentage-point changes.}
+\label{fig:retained}
+\end{figure}
+
+Appendix~\ref{app:letters} reports the full draft--delivery comparison and the preference-level breakdown.
+
+\subsection{Personal memory and a shared answer}
+\label{sec:shared}
+On 47 RPEval questions, we compare the \Q{} draft for a mixed profile with a control that withholds records and uses from the same writer, preserving any plan. GLM and DeepSeek independently score both drafts for that profile and for a second whose records are all Ignore.
+
+Both graders identify 14 questions where the memory-assisted draft succeeds for the mixed profile and the control fails. On ten, both also accept that same draft for the second profile. An answer another user can share may thus have been found with the help of personal memory.

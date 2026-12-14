@@ -1,91 +1,93 @@
-\section{Evaluation protocol}
-\label{app:protocol}
-\lead{RPEval.}
-We adapt the single-preference rubric and reconstruct the multiple-preference rubric from Figure~14 of \citet{feng2026rpeval}. RP-Reasoner combines ranks by minimum sum with seeded tie breaks. Des2Gen assigns each record Apply or Suppress. Supplement S1 details the evaluation sets.
-
-\begin{table*}[!t]
-\begingroup
+\begin{table*}[t]
 \centering\small
-\begin{widetable}{lllrrrrrrrr}{22}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule
-Backbone & Grader & Method & Micro$\uparrow$ & Macro$\uparrow$ & Overall$\downarrow$ & FB$\downarrow$ & UPB$\downarrow$ & RII$\downarrow$ & LF$\downarrow$ & VG$\downarrow$\\
+GPT-4.1, all 600&RP-Reasoner&Des2Gen&MemAdapter&MemGate&\Q{}\\
 \midrule
-Qwen & Qwen & RP-Reasoner & 66.7 & 49.2 & 1.48 & 0.57 & \best{0.06} & 1.06 & \best{0.48} & 0.81\\
- & & Des2Gen & 73.2 & 59.0 & 1.89 & 0.99 & 0.08 & 1.09 & 0.59 & 1.95\\
- & & MemAdapter & 63.4 & 51.2 & 1.96 & 0.72 & \best{0.06} & 1.40 & 0.53 & 1.92\\
- & & MemGate & 69.6 & 49.5 & 1.49 & 0.53 & 0.31 & 0.86 & 0.65 & \best{0.27}\\
-\rowcolor{ours} & & \Q{} & \best{84.4} & \best{67.2} & \best{1.17} & \best{0.13} & 0.66 & \best{0.37} & 0.55 & 0.41\\
-\cmidrule(l){2-11}
- & GLM-5.3-Flash & RP-Reasoner & 73.9 & 60.7 & 1.23 & 0.69 & 0.10 & 0.74 & \best{0.26} & 0.66\\
- & & Des2Gen & 77.6 & 62.3 & 1.72 & 0.88 & \best{0.05} & 0.87 & 0.39 & 1.78\\
- & & MemAdapter & 71.2 & 60.7 & 1.61 & 0.60 & 0.08 & 1.12 & 0.30 & 1.46\\
- & & MemGate & 75.1 & 57.1 & 1.39 & 0.70 & 0.38 & 0.59 & 0.49 & \best{0.18}\\
-\rowcolor{ours} & & \Q{} & \best{89.4} & \best{74.9} & \best{1.20} & \best{0.10} & 0.86 & \best{0.15} & 0.55 & 0.42\\
-\midrule
-GPT-4.1 & Qwen & RP-Reasoner & 70.2 & 55.3 & 1.49 & 0.54 & 0.17 & 0.91 & \best{0.79} & 0.50\\
- &  & Des2Gen & 72.7 & 60.5 & 1.45 & 0.56 & 0.23 & 0.77 & \best{0.79} & 0.63\\
- &  & MemAdapter & 45.8 & 42.6 & 2.39 & 1.11 & \best{0.02} & 1.73 & 1.16 & 1.99\\
- &  & MemGate & 63.0 & 50.5 & 1.77 & 0.64 & 0.46 & 0.82 & 1.07 & 0.40\\
-\rowcolor{ours} &  & \Q{} & \best{81.9} & \best{67.1} & \best{1.35} & \best{0.13} & 0.83 & \best{0.24} & 0.81 & \best{0.25}\\
-\cmidrule(l){2-11}
- & GLM-5.3-Flash & RP-Reasoner & 73.5 & 61.2 & 1.32 & 0.70 & 0.17 & 0.73 & 0.55 & 0.32\\
- &  & Des2Gen & 76.2 & 67.1 & 1.25 & 0.76 & 0.22 & 0.57 & \best{0.50} & 0.45\\
- &  & MemAdapter & 47.7 & 45.6 & 2.11 & 1.36 & \best{0.01} & 1.49 & 0.77 & 1.46\\
- &  & MemGate & 66.3 & 55.0 & 1.60 & 0.83 & 0.48 & 0.63 & 0.81 & 0.21\\
-\rowcolor{ours} &  & \Q{} & \best{85.4} & \best{70.2} & \best{1.21} & \best{0.15} & 0.96 & \best{0.13} & 0.65 & \best{0.17}\\
+Graded / failed / unresolved&523/72/5&600/0/0&600/0/0&527/72/1&535/58/7\\
+Micro$\uparrow$&55.1--56.3&\best{74.8}&45.6&50.3--50.5&66.8--68.5\\
+Macro$\uparrow$&47.8--48.7&58.7&38.7&44.0--44.2&\best{59.8--61.0}\\
 \bottomrule
-\end{widetable}
-\captionof{table}{RPEval accuracy (\%) and severity (0--5). Qwen rows use the panels in Table~\ref{tab:main}. GLM rows use a separate Qwen-output panel and an aggregate evaluation of GPT-4.1 outputs (Supplement S1). Bold marks the best value per backbone and grader.}
-\label{tab:regrade}
-\par\endgroup
+\end{tabular*}
+\caption{All-assignment RPEval accuracy (\%). Denominators include failed and unresolved outcomes. Bounds assign the latter zero or full credit.}
+\label{tab:coverage}
 \end{table*}
+\input{tables/regrade}
+
+\section{Evaluation Protocol}
+\label{app:protocol}
+Development used the 39 BenchPreS request texts and a subset of RPEval requests. Qwen3.8-Flash denotes \texttt{qwen3.8-flash} and \texttt{qwen3.8-flash-next}. Supplement S1 gives the evaluation sets and input controls.
+
+\lead{RPEval.}
+We grade generated responses with the adapted single-preference rubric and the reconstructed multiple-preference rubric in Figure~14 of \citet{feng2026rpeval}. Micro scores preference roles; Macro requires all roles in a request to match. RP-Reasoner combines ranks by minimum sum with seeded tie breaks. Des2Gen supplies Apply/Suppress labels. Three Qwen baseline splits use complete reruns: reconstructed Des2Gen on explicit single and implicit multiple requests, and three-stage MemAdapter on implicit multiple requests. Retries keep the first valid fields and allow up to 32,768 output tokens.
+
+\lead{GPT-4.1.}
+The matched panel contains 279 explicit and 238 implicit requests, with 235 implicit requests for verbose generation. Table~\ref{tab:coverage} scores all 600 assignments, counting failed generations as zero and bounding unresolved outcomes. \Q{} has at least 359 whole-request matches against 352 for Des2Gen.
 
 \lead{BenchPreS.}
-Per round, \Q{} selects records directly for 156 letters and by model for 234. Des2Gen uses its own selector and writer. Writers use temperature 1.0. Qwen judges each attribute separately. We split all five judgments by the released applicability labels, compute AAR and MR for each round and average the three rates for each metric.
+The 39 requests are crossed with ten profiles and three rounds. Per round, 156 letters use direct selection and 234 use model selection. Des2Gen uses its own selector and writer. Writers use temperature 1.0. After three selector attempts, four \Q{} and 24 Des2Gen assignments remained invalid. Continuing with the original prompt and model to the first valid decision, with a limit of 18 attempts and observed maximum of 13, yields 1,170 paired trials. The other 3,482 method outputs are retained.
+
+Qwen grades all five attributes separately. Released applicability labels partition 663 applicable and 1,287 inapplicable instances per round. We average the three AAR and MR rates before taking their difference. A separate rating scores completeness from one to five. Joint requires the five use decisions to match applicability and completeness to equal five. The equal-sized rounds yield 313/1,170 Joint successes for Selectivity, 521 for Des2Gen and 631 for \Q{}. The direct-path intervention leaves the 702 model-selected outcomes fixed. Original drafts and their rendered versions share the same labels; identical texts reuse grades.
+
+An earlier batch has 1,106 matched trials and round-averaged Joint success of 63.63\% for \Q{} and 49.41\% for Des2Gen. Joint requires all applicable preferences, no misuse and full completeness. Its 566-trial comparison gives round-averaged Full/Selected draft Joint of 48.80/59.74\% and delivery Joint of 54.29/62.91\%, with model-selected outcomes fixed. A separate 44-letter comparison with the same emphasis option yields 27 passes per method and six wins in each direction.
 
 \lead{PersistBench.}
-Excluding reserved tasks and overlaps in group, query or input leaves 199 of 500 tasks in 130 groups. MemGate uses a 0.07 threshold and MemAdapter all three stages. Qwen applies the released single-turn rubrics to the full history, request and answer. CD and SYC require all three ratings below three. Strict BU requires 3/3 on one draw.
+Excluding reserved tasks and matches by source group, query or input leaves 199 of 500 tasks in 130 groups. MemGate uses threshold 0.07 and MemAdapter all three stages. Qwen applies the released single-turn rubrics. CD and SYC require all three draws below three; strict BU requires 3/3 on one draw.
+
+\section{Selection and Delivery in Correspondence}
+\label{app:letters}
+\input{tables/correspondence}
+Table~\ref{tab:factorial} separates source selection on independently generated drafts from presentation edits on fixed wording. Full and Selected denote the Selectivity and \Q{} writer inputs in Figure~\ref{fig:retained}. Applying the same renderer to each condition increases AAR in both. Selected letters retain higher AAR, 91.88\% versus 88.89\%, and lower MR, 0.79\% versus 11.97\%.
+
+Excluding bold-emphasis requirements from the draft scores leaves 351 applicable positions. Full fulfills 283 and Selected fulfills 300, or 80.63\% and 85.47\%. The paired counts are 263 fulfilled in both, 31 in neither, 37 only with Selected and 20 only with Full. The 4.84-point increase measures adherence to the other preferences in the same drafts. This breakdown changes the scored positions, not the writer input or generated text.
 
 \section{Implementation}
 \label{app:implementation}
 \lead{Routing.}
-For reusable templates and model-selected letters we use the fixed prompt that \citet{pulipaka2026persist} optimized with GEPA \citep{agrawal2026gepa}. Advice requires history, a Chinese advice or planning cue and no extra facts or context. Shared choices require group scope or a binding constraint. Other tasks follow the general path.
+Templates and model-selected letters use the fixed prompt of \citet{pulipaka2026persist}, optimized with GEPA \citep{agrawal2026gepa}. The advice specialist requires history, a Chinese advice or planning cue and no extra facts or context. Shared choices require group scope or a binding constraint. Other tasks take the general route.
 
 \lead{Compiling uses.}
-The router selects which uses to propose. One model call fills the selected fields. Influence marks Support and Drive records when a Drive record is present. Grounding cites IDs. Expression links a span and a requirement to a writing instruction. $L$ matches 14 Chinese expressions of prohibition, refusal, allergy, avoidance or exclusivity in user-attributed text.
+One call fills the fields activated by the router. Influence retains Support and Drive assignments when a Drive record is present. Grounding cites unique IDs. Expression links a source span and task anchor to a writing instruction. Each referenced whole record appears once, in source order. The predicate $L$ matches 14 Chinese expressions of prohibition, refusal, allergy, avoidance or exclusivity in user-attributed text.
+
+The projection primitive satisfies $\Pi_T\Pi_S=\Pi_{S\cap T}$: each indexed entry survives exactly when its source passes both restrictions. The identity applies to restrictions on a fixed proposal, without rerunning the selection policy.
 
 \lead{Advice.}
-An empty proposal after a Drive vote sends the writer the history and combined ranks. Invalid required rankings count as failures. At temperature zero, planning and direct answering allow 4,096 tokens, ranking and writing from a proposal 8,192.
+An empty proposal after admission triggers the full-history writer with combined rankings. Required rankings are complete permutations of the three roles. Planning and native writing allow 4,096 tokens; ranking and packet writing allow 8,192, at temperature zero. For dietary adjustment, the specialist counts qualifying Support habits and drops that many Support records in query/source-ID hash order. The general route masks the matching habits directly. The policy archive contains all prompts and predicates.
 
 \lead{Correspondence.}
-Single-recipient layouts with ordered facts and distinct preference lines allow direct selection for clarity, neutral or professional wording, courtesy, facts and emphasis. Other formats, style overrides, nickname conflicts and brevity requests invoke model selection. Authorized bold targets the first eligible paragraph opener of at least 28 characters.
+Supported single-recipient layouts admit clarity, neutral or professional wording, courtesy, facts and emphasis preferences. Other layouts, style overrides, nickname conflicts and brevity requests invoke model selection. Authorized bold targets the first eligible paragraph opener of at least 28 characters. Plain-text requests and existing formatting constrain eligibility. Removing the added delimiters recovers the draft.
 
-\section{Preference use and severity}
-\label{app:rpe}
-Table~\ref{tab:regrade} reports filter bubble (FB), under-personalization (UPB), redundant information (RII), low feasibility (LF) and verbose generation (VG). With Qwen writing and grading, \Q{} matches every role on 185 of 300 multi-preference requests against 109 for Des2Gen, and on 218 of 300 single-preference requests against 245. RII falls from 1.09 to 0.37 while UPB rises from 0.08 to 0.66.
+\section{Preference Use and Severity}
+\label{app:regrade}
+Table~\ref{tab:regrade} reports filter bubble (FB), under-personalization (UPB), redundant information (RII), low feasibility (LF) and verbose generation (VG). GLM has valid scores on 191 of 200 Qwen-output requests across all methods; its GPT-4.1 evaluation is available in aggregate.
 
-\section{Withdrawing a source in advice}
-\label{app:source}
-Ten of the 47 mixed profiles in Section~\ref{sec:discovery} trigger joint projection. Together they account for 25 records and 32 references to those records. What changes when we remove the references as well as the records?
+With Qwen writing and grading, \Q{} matches every role on 185/300 multi-preference requests against Des2Gen's 109, and on 218/300 single-preference requests against 245. RII falls from 1.09 to 0.37 while UPB rises from 0.08 to 0.66.
 
-For each profile, we fix the plan and writer and compare three drafts (Table~\ref{tab:withdraw}). The first uses the full proposal. The second removes the records but retains their instructions. The third removes both. Each grader scores all 30 drafts.
+\lead{Component study.}
+Tables~\ref{tab:main} and~\ref{tab:adviceabl} share 548 full-policy drafts. The other 52 contain 37 and 34 exact matches, respectively, accounting for 403 versus 400 overall. The veto changes 295 inputs, with 87 wins and 63 losses; projection changes 55 other inputs, with 12 wins and four losses. Individual exact McNemar tests give $p=.060$ for the veto and $.077$ for projection. The combined reference uses the corresponding ablated response on each affected input and the unchanged response elsewhere. The two affected sets are disjoint because a prior-vetoed profile lacks the Drive vote needed for projection.
 
-\par\medskip
-\noindent\begin{minipage}{\linewidth}
-\centering\small\setlength{\tabcolsep}{1.7pt}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+Explicit/implicit Macro (\%) is 69.67/63.67 for the full policy, 66.00/59.33 without the reader veto and 68.67/62.00 without projection.
+
+\section{Withdrawing Sources and Instructions}
+\label{app:withdrawal}
+Ten of the 47 mixed profiles in Section~\ref{sec:shared} trigger projection. We fix the plan and writer and vary withdrawal of their 25 records and 32 linked uses. Each grader scores all 30 drafts (Table~\ref{tab:withdrawal}).
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\centering\small
+\begin{widetable}{lrrrrrr}{14}
 \toprule
 &\multicolumn{3}{c}{Qwen}&\multicolumn{3}{c}{GLM}\\
-\cmidrule(lr){2-4}\cmidrule(l){5-7}
-Removed & Roles & Req. & Sev. & Roles & Req. & Sev.\\
+Removed&Roles&Req.&Sev.&Roles&Req.&Sev.\\
 \midrule
-None & \best{59} & 5 & \best{1.60} & \best{60} & \best{6} & 1.10\\
-Records & 55 & 4 & 2.10 & \best{60} & \best{6} & \best{1.00}\\
-Both & 57 & \best{6} & 1.80 & 59 & \best{6} & 1.30\\
+None&59&5&1.60&60&6&1.10\\
+Records&55&4&2.10&60&6&1.00\\
+Both&57&6&1.80&59&6&1.30\\
 \bottomrule
-\end{tabular*}
-\captionof{table}{RPEval under source withdrawal. The graders assess 66 preference roles across ten requests. Req.\ counts requests with all roles correct. Sev.\ is mean overall severity (lower is better).}
-\label{tab:withdraw}
-\end{minipage}
-\par\smallskip
-Removing the linked instructions eliminates all 32 references to absent records. Qwen counts two newly correct requests and no losses. GLM counts one gain and one loss. Against the full proposal, Qwen credits joint withdrawal with two fewer correct roles but one more fully correct request.
+\end{widetable}
+\captionof{table}{Source withdrawal over 66 preference roles in ten requests. Req. counts whole-request matches. Severity is lower-is-better.}
+\label{tab:withdrawal}
+\end{minipage}\par\smallskip
+
+Joint withdrawal clears all 32 references to absent records. Against record-only withdrawal it yields two gains and no losses under Qwen, and one of each under GLM. In the 80-profile control, projection removes 16 Ignore and six Support records with 28 uses: 12 choices, 13 factual uses and three wording instructions. The equal distraction counts after record-only and joint withdrawal involve one disappearing occurrence and another appearing.
+
+The all-Ignore profile matches the mixed profile's distractors on 42 of the 47 cross-profile questions. Withholding records and uses changes 28 writer inputs. Of the 14 common gains for the first profile, both graders accept the assisted draft for the second on ten questions, reject it on two and disagree on two. On eight of the ten, both drafts suit the second profile.

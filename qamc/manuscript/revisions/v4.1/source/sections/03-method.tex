@@ -1,0 +1,64 @@
+\section{Query-Adaptive Memory Control}
+\label{sec:method}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.99\textwidth]{figures/method_clean.png}
+\caption{\Q{} controls how personal memory shapes the agent's response. The advice path admits a packet and carries source decisions through records and linked instructions. Reader agreement retains the vegetarian preference, and an explicit exclusion rule preserves the allergy. The correspondence path selects expression preferences for the recipient before delivery. Votes and replies are illustrative. Layout inspired by \citet{feng2026know}; icons adapted from Streamline (CC BY 4.0).}
+\label{fig:method}
+\end{figure*}
+
+We study a personal agent given a current request and an existing history of preferences, habits and constraints. Its writer produces a response from the selected records and guidance. Task dispatch selects the execution path; within a structured path, a capability router activates \emph{influence} over a choice, \emph{grounding} for a claim or \emph{expression} in a message.
+
+On the advice-specialist route, a prior decision first admits memory or bypasses it. After admission, a nonempty compiled proposal receives a task-only plan, undergoes source selection and reaches the writer. Correspondence selects preferences for the recipient directly (Section~\ref{sec:expression}).
+
+\subsection{Compile records with their uses}
+\label{sec:packet}
+Let $H$ be the supplied ordered personal history, $q$ the request and $x$ the current facts and context. One compilation call fills the active use fields. We validate their source references, collect their entries as $U=[(i,u)]$ and include each referenced whole record once, in source order: $M=H|_{\operatorname{ids}(U)}$. Every use therefore refers to a record in $M$; one record can support several uses.
+
+Influence specifies a record's role in the decision, grounding cites a record, and expression supplies a bounded writing instruction after validating a source-span reference and a verbatim task anchor.
+
+For a nonempty admitted proposal, a planner reads only $(q,x)$. Its plan $t$ identifies requirements, open decisions and completion checks. For takeout, the dish must travel well; which dish to order remains open. The planner sees neither the history nor its compiled uses.
+
+\subsection{Propagate source decisions}
+\label{sec:projection}
+A decision to remove a source must also reach the guidance derived from it. Given retained identifiers $S$, joint projection restricts records and uses by the same key:
+\begin{align}
+\Pi_S(M,U)&=(\restrict{M}{S},\restrict{U}{S}),\label{eq:projection}\\
+y_S&=W(q,x,t,\Pi_S(M,U)).\label{eq:write}
+\end{align}
+If the quiet-caf\'e record leaves, its instruction to favor a quiet venue leaves with it. The allergy and the direction to check the sauce survive.
+
+Projection preserves the wording and order of surviving entries and leaves the task plan unchanged. Because every proposed use has a source in $M$, joint restriction preserves
+\[
+\operatorname{ids}(\restrict{U}{S})\subseteq
+\operatorname{ids}(\restrict{M}{S}).
+\]
+Every retained explicit use therefore has a retained source, without regenerating surviving instructions. Restricting the fields separately provides the record-only, use-only and joint interventions in Section~\ref{sec:advicecontrols}.
+
+\subsection{Choose sources for the task}
+\label{sec:admission}
+The selection policy decides which sources may enter the packet. We use RP-Reasoner's intent-prior and query-likelihood readers \citep{feng2026rpeval}, each ranking Ignore, Support and Drive for every record in $H$. Ignore leaves a choice unchanged; Support helps carry out a choice; Drive can determine the choice itself.
+
+\lead{Admission.}
+On the advice specialist, a valid prior with no Drive-first source sends the request to a writer with empty history and no separate plan. A Drive vote opens the profile for compilation. The planner is called for a nonempty proposal. Admission therefore controls both memory access and the writing route.
+
+\lead{Selection within an admitted packet.}
+With several visible records and a prior Drive vote among them, the query reader supplies a second view. Let $D_I,D_M$ be the two Drive-first sets among visible records, and let $L(i)$ identify explicit exclusion wording. Compute
+\begin{equation}
+J=D_I\cap D_M,\quad
+X=\{i\in D_I\triangle D_M:L(i)\}.
+\label{eq:selection}
+\end{equation}
+With valid rankings and $0<|J|<|M|$, retain $S=J\cup X$; otherwise preserve the proposal. Agreement identifies a nonempty set both readers treat as decisive; the exclusion rule retains explicit constraints among disputed Drive sources. If the Drive sets are disjoint, the policy keeps the compiled proposal.
+
+In Figure~\ref{fig:method}, $D_I=\{m_1,m_2\}$ and $D_M=\{m_1\}$. The allergy makes $X=\{m_2\}$, so $S=\{m_1,m_2\}$. Joint projection removes the quiet-venue record $m_3$ and all its indexed uses, preserving the vegetarian and allergy records, their guidance and the existing plan.
+
+\input{tables/main}
+\lead{General requests.}
+The general route admits an already proposed influence packet when either reader gives a Drive vote. It consults the query reader after a valid negative prior decision. Grounding and expression follow their task requirements. Appendix~\ref{app:implementation} specifies the dispatch and fallback conditions.
+
+\subsection{Select preferences for communication}
+\label{sec:expression}
+For correspondence, the open decisions concern how the user's message should be expressed. Category rules select preferences directly for recognized single-recipient profiles; a model handles other layouts and style overrides. The writer receives the selected original preferences, request and facts.
+
+On the direct path, retained emphasis preferences can additionally authorize a wording-preserving presentation edit. We keep the generated draft and delivered version separately, so selection during generation can be evaluated independently of this edit. Appendix~\ref{app:implementation} gives the rendering operation and eligibility rules.
