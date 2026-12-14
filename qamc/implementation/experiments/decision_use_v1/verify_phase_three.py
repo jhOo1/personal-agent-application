@@ -22,6 +22,7 @@ import assembly_many_results
 import profile_completion_results
 import profile_roles
 import priority_results
+import priority_check
 
 
 def check(name, analyze):
@@ -53,6 +54,8 @@ def verify():
     profile_roles.verify(profile_completion_results.reconstruct(load("profile_completion")), load("profile_roles"))
     print("Verified profile role margins")
     check("priority", priority_results.report)
+    priority_check.verify(load("priority_check"))
+    print("Verified read and rewrite quotas and role margins")
 
 
 if __name__ == "__main__":

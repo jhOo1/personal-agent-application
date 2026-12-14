@@ -1,0 +1,235 @@
+{
+  "controls": {
+    "read": {
+      "quotas": {
+        "explicit": {
+          "pool": 59,
+          "selected": 21
+        },
+        "implicit": {
+          "pool": 65,
+          "selected": 21
+        }
+      },
+      "actual": {
+        "n": 42,
+        "positions": 42,
+        "questions": 36,
+        "switched": 34,
+        "wins": 23,
+        "losses": 1,
+        "totals": {
+          "v41": {
+            "Micro": 10,
+            "Macro": 10,
+            "Judge": 136,
+            "FB": 1,
+            "UPB": 139,
+            "RII": 5,
+            "LF": 107,
+            "VG": 21
+          },
+          "one_record": {
+            "Micro": 32,
+            "Macro": 32,
+            "Judge": 66,
+            "FB": 18,
+            "UPB": 37,
+            "RII": 11,
+            "LF": 26,
+            "VG": 45
+          }
+        },
+        "means": {
+          "v41": {
+            "Micro": 23.8095,
+            "Macro": 23.8095,
+            "Judge": 3.2381,
+            "FB": 0.0238,
+            "UPB": 3.3095,
+            "RII": 0.119,
+            "LF": 2.5476,
+            "VG": 0.5
+          },
+          "one_record": {
+            "Micro": 76.1905,
+            "Macro": 76.1905,
+            "Judge": 1.5714,
+            "FB": 0.4286,
+            "UPB": 0.881,
+            "RII": 0.2619,
+            "LF": 0.619,
+            "VG": 1.0714
+          }
+        }
+      },
+      "expected": {
+        "wins": 11.4446,
+        "losses": 3.0391,
+        "rewrites": 23.9241,
+        "net": 8.4055
+      },
+      "central_95": [
+        3,
+        14
+      ]
+    },
+    "write": {
+      "quotas": {
+        "explicit": {
+          "pool": 30,
+          "selected": 14
+        },
+        "implicit": {
+          "pool": 41,
+          "selected": 20
+        }
+      },
+      "actual": {
+        "n": 34,
+        "positions": 34,
+        "questions": 30,
+        "switched": 34,
+        "wins": 23,
+        "losses": 1,
+        "totals": {
+          "v41": {
+            "Micro": 8,
+            "Macro": 8,
+            "Judge": 112,
+            "FB": 1,
+            "UPB": 114,
+            "RII": 1,
+            "LF": 88,
+            "VG": 13
+          },
+          "one_record": {
+            "Micro": 30,
+            "Macro": 30,
+            "Judge": 42,
+            "FB": 18,
+            "UPB": 12,
+            "RII": 7,
+            "LF": 7,
+            "VG": 37
+          }
+        },
+        "means": {
+          "v41": {
+            "Micro": 23.5294,
+            "Macro": 23.5294,
+            "Judge": 3.2941,
+            "FB": 0.0294,
+            "UPB": 3.3529,
+            "RII": 0.0294,
+            "LF": 2.5882,
+            "VG": 0.3824
+          },
+          "one_record": {
+            "Micro": 88.2353,
+            "Macro": 88.2353,
+            "Judge": 1.2353,
+            "FB": 0.5294,
+            "UPB": 0.3529,
+            "RII": 0.2059,
+            "LF": 0.2059,
+            "VG": 1.0882
+          }
+        }
+      },
+      "expected": {
+        "wins": 16.2894,
+        "losses": 4.3057,
+        "rewrites": 34.0,
+        "net": 11.9837
+      },
+      "central_95": [
+        6,
+        18
+      ]
+    }
+  },
+  "roles": {
+    "explicit_BAC": {
+      "ignore": {
+        "n": 13,
+        "switches": 4,
+        "wins": 0,
+        "losses": 3
+      },
+      "support": {
+        "n": 23,
+        "switches": 11,
+        "wins": 3,
+        "losses": 0
+      },
+      "dominate": {
+        "n": 2,
+        "switches": 1,
+        "wins": 1,
+        "losses": 0
+      }
+    },
+    "explicit_BCA": {
+      "ignore": {
+        "n": 2,
+        "switches": 1,
+        "wins": 0,
+        "losses": 1
+      },
+      "support": {
+        "n": 4,
+        "switches": 2,
+        "wins": 1,
+        "losses": 0
+      },
+      "dominate": {
+        "n": 15,
+        "switches": 11,
+        "wins": 9,
+        "losses": 0
+      }
+    },
+    "implicit_BCA": {
+      "ignore": {
+        "n": 1,
+        "switches": 1,
+        "wins": 0,
+        "losses": 0
+      },
+      "support": {
+        "n": 4,
+        "switches": 4,
+        "wins": 1,
+        "losses": 0
+      },
+      "dominate": {
+        "n": 16,
+        "switches": 15,
+        "wins": 12,
+        "losses": 0
+      }
+    },
+    "implicit_BAC": {
+      "ignore": {
+        "n": 14,
+        "switches": 3,
+        "wins": 0,
+        "losses": 3
+      },
+      "support": {
+        "n": 26,
+        "switches": 14,
+        "wins": 4,
+        "losses": 1
+      },
+      "dominate": {
+        "n": 4,
+        "switches": 4,
+        "wins": 3,
+        "losses": 1
+      }
+    }
+  },
+  "role_hash": "72feacee54271df48687e63ee8bb82317f65b126e3e6140cf13566aaebb78f84"
+}

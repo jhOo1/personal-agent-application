@@ -43,8 +43,33 @@ In the full panel, the broad control rewrote 34 B > C > A answers (+23/−1), 37
 
 In these samples the clearest improvement over the plan alone occurs when both uses outrank abstention. The packet restores the record and its instruction together. The groups differ in initial difficulty, so a prospective comparison should keep the three answers paired within each input and fix the rule in advance.
 
+## Which decisions does the second choice recover?
+
+Of the 124 withheld records with B first, 42 have C second and 82 have A second. The benchmark marks the preference as decisive on 31/42 and 6/82 respectively. The separation occurs in both explicit profiles (15/21 and 2/38) and implicit profiles (16/21 and 4/44). We join the reference roles only after reconstruction.
+
+| Reference role | B > C > A inputs | Rewritten | Gains / losses | B > A > C inputs | Rewritten | Gains / losses |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Ignore | 3 | 2 | 0 / 1 | 27 | 7 | 0 / 6 |
+| Support | 8 | 6 | 2 / 0 | 49 | 25 | 7 / 1 |
+| Drive | 31 | 26 | 21 / 0 | 6 | 5 | 4 / 1 |
+
+The stricter policy recovers 21 decisive preferences among its 23 gains. Its 34 rewrites involve 30 question strings. It raises Drive success from 54 to 75 out of 100 and Support from 74 to 76. Ignore success moves from 99 to 98. The ranking can flag an omitted requirement even when the reader's first choice calls it optional.
+
+## Does the allocation matter at a fixed number of decisions?
+
+Hold every observed outcome fixed. For each presentation style, give a uniform random subset the same number of interventions as the stricter policy. Calculate the exact distribution of the net number of additional correct answers by counting subsets of improved, harmed and unchanged cases without replacement. Combine the two distributions by convolution. These ranges describe random allocations on this finite ledger. They do not measure uncertainty on new questions.
+
+| Allocation decision | Explicit quota | Implicit quota | Random mean net gain | Central 95% of random allocations | Ranked net gain |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Which records to reread | 21/59 | 21/65 | 8.41 | [3, 14] | 22 |
+| Which grounded packets to rewrite | 14/30 | 20/41 | 11.98 | [6, 18] | 22 |
+
+The read control would rewrite 23.92 answers on average because some packets have no supported use. The rewrite control assumes both policies already paid for all 124 reads and selects 34 of 71 grounded packets. These two checks match different decisions. Neither assumes equal token counts. The ranking was chosen on these observations, so these comparisons motivate a fixed prospective test.
+
 ## Cost and verification
 
 On those 334 presentations, the [request ledger](exception_cost.json) gives 915 model calls through delivery for v4.1. Skipping unnecessary reads would give 1,657 for all withheld single records, 1,399 for B first and 1,097 for B > C > A. These are projected counts from the recorded calls per presentation, excluding grading, transport retries and cross-presentation reuse.
 
 Run `python -I -B priority_results.py priority.json --check priority_stats.json` to reproduce the [statistics](priority_stats.json) from the [rankings](priority.json) and earlier ledgers. To verify against the private cached responses, run `python -B priority_results.py priority.json --recover ROOT OUT ASSETS --check priority_stats.json`. Neither command requests a generation.
+
+Run `python -I -B priority_check.py --check priority_check.json` to recompute both [allocation controls](priority_check.json) and check role margins. Add `--archive ASSETS/rp.zip` to repeat the role join using the pinned reference archive.
