@@ -40,3 +40,22 @@ Of the 25 switches by Single, 22 occur on single-record profiles. The three rema
 ## Cost accounting
 
 Use python -B exception_cost.py exception.json exception_cost.json --check exception_cost_stats.json to check counts of model requests through delivery, excluding grading. With private receipts, --recover ROOT OUT ASSETS replays each policy, checking the recorded answer hash. Count distinct slot and request pairs within each presentation. Include unsuccessful structured-output attempts that led to a new request. Do not count transport retries, or repeated use of an identical request within a presentation. Shared calls across arms or presentations can reduce actual traffic relative to running each policy independently.
+
+## Results on the 117 other question strings
+
+The 334 inputs yielded complete outcomes for all six conditions. There were 241 denials. The second pass found no justified use in 139 of these, one source in 73, and multiple sources in 29. Of the 73 Single interventions, 67 already had only one input record.
+
+| Condition | Changes | Exact /334 | Positions /910 | Severity | UPB | Calls per input |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| v4.1 | 0 | 250 | 792 | 1.147 | 0.766 | 2.74 |
+| Single | 73 | 264 | 805 | 1.072 | 0.416 | 5.99 |
+| Any | 102 | 249 | 748 | 1.219 | 0.377 | 6.08 |
+| Fixed one | 102 | 255 | 787 | 1.168 | 0.398 | 6.08 |
+| One record | 67 | 266 | 808 | 1.048 | 0.419 | 5.97 |
+| Plan | 73 | 255 | 797 | 1.165 | 0.728 | 5.99 |
+
+Single gains 29 exact successes and loses 15 against v4.1. Its Macro gain of 4.19 points [−0.31, 9.01] misses the primary threshold. Micro increases by 1.43 [−0.27, 3.56]. Underuse falls by 0.350 [−0.52, −0.21] and severity by 0.075 [−0.23, 0.07]. Exact success improves by seven on each presentation style. Against Plan, Single reduces underuse by 0.311 [−0.47, −0.17], while its 2.69-point Macro difference has an interval of [−1.52, 7.27].
+
+Against Any and Fixed one, Single gains 4.49 [2.03, 7.14] and 2.69 [0.59, 5.06] Macro points. Against One record it loses 0.60 [−1.81, 0.58]. On the six longer profiles where Single intervenes, one improves and three regress. In the 204 single-record presentations, both policies raise exact success from 157 to 173. This result motivates the [secondary full-panel description](PROFILE_COMPLETION.md). It does not establish an advantage for counting supported sources over the length check.
+
+See the [anonymous comparison](exception.json), [paired intervals](exception_stats.json), [call counts](exception_cost.json) and [cost summary](exception_cost_stats.json). Recompute with python -B exception_results.py exception.json --check exception_stats.json.
