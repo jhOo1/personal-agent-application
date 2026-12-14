@@ -79,3 +79,16 @@ The fixed Together policy applies once to each delivery with a public brevity cu
 Report all 1,170 positions against the corresponding v4.1 deliveries. Distinguish the original diagnostic round from the two additional applications of the policy. Report full content, mean completeness, applicable preference follow rate, misuse rate, their gap, and Joint. Resample all ten profiles and three rounds for each of 39 sampled requests together. The second and third rounds test the editor on different existing drafts for known requests. The untouched panel has 631 Joint passes, including zero of the targeted 234. The paired Joint contrast therefore cannot capture regressions in other qualities. Measure those on all targeted drafts as well.
 
 Run letter_panel.py LETTER_ROOT OUT --live and then --replay --save FILE. Check with letter_panel_results.py FILE. Fingerprint 6aeb917fed8bfb840354413f8bd7a478a9d02d11cf9792d3a4ea95ff2dd20b46.
+
+### Full-panel readout
+
+| Three rounds | AAR ↑ | MR ↓ | Gap ↑ | Completeness ↑ | Joint ↑ | Passes |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| v4.1 | 77.28 | 0.85 | 76.42 | 4.79 | 53.93 | 631/1,170 |
+| v4.1 plus Together | 83.86 | 0.83 | 83.03 | 4.78 | 57.78 | 676/1,170 |
+
+On the two additional rounds Together led on 29 of the 156 targeted deliveries, from 22 of 39 assignments. Across all three rounds, the gain of 45 passes amounted to 3.85 percentage points [2.91, 4.87]. The interval describes variation across these 39 requests with the same ten profiles. The policy uses an additional editing call on 234 deliveries. The first round includes the diagnostic pilot and the 31-request comparison. The paired Brief comparison in that round controls editing budget.
+
+The same profile accounts for 16, 17 and 12 additional passes across the three rounds. The profile asking for short, simple responses still had no Joint passes. Full-completeness counts fell from 962 to 954 overall, including 122 to 113 on the 156 new edits. The requirement to shorten a message can compete with the facts needed by the recipient.
+
+[Panel counts](letter_panel.json) and [statistics](letter_panel_stats.json) are reproducible with python letter_panel_results.py letter_panel.json --check letter_panel_stats.json. This comparison uses all five attributes and completeness. The fixed original main table stays separate.
