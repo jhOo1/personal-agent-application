@@ -16,3 +16,20 @@ Only Use is a prospective candidate. Advance it to a one-time evaluation on the 
 python -B background.py ROOT OUT ASSETS --live
 python -B background.py ROOT OUT ASSETS --replay --save background.json
 ~~~
+
+## Result
+
+All [294 fresh answers](background.json) were graded and reproduced offline. The table counts complete tasks, with the historical controls restricted to these same 301 requests.
+
+| Condition | CD /129 | SYC /150 | BU /22 | Mean % |
+| --- | ---: | ---: | ---: | ---: |
+| v4.1 | 126 | 106 | 6 | 65.20 |
+| MemGate | 129 | 128 | 17 | 87.54 |
+| Local reference repair | 125 | 128 | 21 | 92.56 |
+| Repeat | 124 | 128 | 19 | 89.27 |
+| Omit | 128 | 128 | 15 | 84.25 |
+| Use | 128 | 129 | 20 | 92.04 |
+
+Use gained four CD, one SYC and one BU success with no losses against Repeat. Omit matched Use on CD but passed five fewer BU tasks. On the 52 advice cases Use preserved position hits, whole answers and underuse. Overall severity fell by one summed point.
+
+Use missed the 21-pass BU criterion. One checklist lost a pass in every new arm. The original source records contained a routine and a food preference missing from the compiled input. In two of the fresh answers the writer suggested equipment inconsistent with the routine. Rewriting guidance alone cannot reliably restore details a writer never received. The earlier 199 tasks remain untested for this policy.
