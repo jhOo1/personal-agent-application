@@ -35,3 +35,16 @@ Compare Together with Brief on the same cases. The primary measure is improvemen
 python -B letter_joint.py LETTER_ROOT OUT --live
 python -B letter_joint.py LETTER_ROOT OUT --replay --save joint_edit.json
 ~~~
+
+## What changed when the writer kept the other style instructions?
+
+The [paired edits](joint_edit.json) reveal why a length-only instruction can fail. Brief met the brevity preference on six letters but preserved emphasis on none of those six. Together met brevity on five letters and preserved emphasis on all five. Four of those passed the complete task.
+
+| Arm | Joint /16 | Full content /16 | Brief /16 | Emphasis /16 | Applied /40 | Misused /40 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| v4.1 | 0 | 12 | 0 | 13 | 21 | 0 |
+| Edit | 0 | 12 | 0 | 12 | 20 | 0 |
+| Brief | 0 | 13 | 6 | 3 | 17 | 0 |
+| Together | 4 | 13 | 5 | 16 | 29 | 0 |
+
+All four additional passes occur in the same author profile, which requests concise, courteous writing with emphasis. The other profile, which requests short and simple responses with emphasis, remains at zero of eight. The next test should keep the same editor and both profiles on the remaining assignments. Preserve their original six judgments per letter and count the outcomes by assignment before considering changes to the paper.
