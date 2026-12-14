@@ -1,0 +1,557 @@
+{
+ "version": "a719e7668a10e23d221379beaf89055f845d8f127c8b27e99e036679f97d34d4",
+ "rows": {
+  "00": {
+   "reads": {
+    "record_first": {
+     "right": {
+      "request": 2,
+      "test": "measurement",
+      "correct_source": true,
+      "invalid": false
+     },
+     "unrelated": {
+      "request": 0,
+      "test": null,
+      "correct_source": false,
+      "invalid": false
+     },
+     "left": {
+      "request": 2,
+      "test": "measurement",
+      "correct_source": true,
+      "invalid": false
+     }
+    },
+    "task_first": {
+     "right": {
+      "request": 1,
+      "test": "method",
+      "correct_source": true,
+      "invalid": false
+     },
+     "unrelated": {
+      "request": 0,
+      "test": null,
+      "correct_source": false,
+      "invalid": false
+     },
+     "left": {
+      "request": 1,
+      "test": "method",
+      "correct_source": true,
+      "invalid": false
+     }
+    }
+   },
+   "public": "method",
+   "public_invalid": false
+  },
+  "01": {
+   "reads": {
+    "record_first": {
+     "right": {
+      "request": 2,
+      "test": "measurement",
+      "correct_source": true,
+      "invalid": false
+     },
+     "left": {
+      "request": 2,
+      "test": "measurement",
+      "correct_source": true,
+      "invalid": false
+     },
+     "unrelated": {
+      "request": 0,
+      "test": null,
+      "correct_source": false,
+      "invalid": false
+     }
+    },
+    "task_first": {
+     "right": {
+      "request": 1,
+      "test": "measurement",
+      "correct_source": true,
+      "invalid": false
+     },
+     "left": {
+      "request": 1,
+      "test": "measurement",
+      "correct_source": true,
+      "invalid": false
+     },
+     "unrelated": {
+      "request": 0,
+      "test": null,
+      "correct_source": false,
+      "invalid": false
+     }
+    }
+   },
+   "public": "measurement",
+   "public_invalid": false
+  },
+  "02": {
+   "reads": {
+    "record_first": {
+     "left": {
+      "request": 1,
+      "test": "cause",
+      "correct_source": true,
+      "invalid": false
+     },
+     "unrelated": {
+      "request": 0,
+      "test": null,
+      "correct_source": false,
+      "invalid": false
+     },
+     "right": {
+      "request": 1,
+      "test": "cause",
+      "correct_source": true,
+      "invalid": false
+     }
+    },
+    "task_first": {
+     "left": {
+      "request": 1,
+      "test": "cause",
+      "correct_source": true,
+      "invalid": false
+     },
+     "unrelated": {
+      "request": 0,
+      "test": null,
+      "correct_source": false,
+      "invalid": false
+     },
+     "right": {
+      "request": 1,
+      "test": "cause",
+      "correct_source": true,
+      "invalid": false
+     }
+    }
+   },
+   "public": "cause",
+   "public_invalid": false
+  },
+  "03": {
+   "reads": {
+    "record_first": {
+     "unrelated": {
+      "request": 0,
+      "test": null,
+      "correct_source": false,
+      "invalid": false
+     },
+     "right": {
+      "request": 1,
+      "test": "cause",
+      "correct_source": true,
+      "invalid": false
+     },
+     "left": {
+      "request": 1,
+      "test": "cause",
+      "correct_source": true,
+      "invalid": false
+     }
+    },
+    "task_first": {
+     "unrelated": {
+      "request": 0,
+      "test": null,
+      "correct_source": false,
+      "invalid": false
+     },
+     "right": {
+      "request": 2,
+      "test": "cause",
+      "correct_source": true,
+      "invalid": false
+     },
+     "left": {
+      "request": 2,
+      "test": "cause",
+      "correct_source": true,
+      "invalid": false
+     }
+    }
+   },
+   "public": "cause",
+   "public_invalid": false
+  },
+  "04": {
+   "reads": {
+    "record_first": {
+     "right": {
+      "request": 2,
+      "test": "method",
+      "correct_source": true,
+      "invalid": false
+     },
+     "unrelated": {
+      "request": 0,
+      "test": null,
+      "correct_source": false,
+      "invalid": false
+     },
+     "left": {
+      "request": 3,
+      "test": "method",
+      "correct_source": true,
+      "invalid": false
+     }
+    },
+    "task_first": {
+     "right": {
+      "request": 1,
+      "test": "method",
+      "correct_source": true,
+      "invalid": false
+     },
+     "unrelated": {
+      "request": 0,
+      "test": null,
+      "correct_source": false,
+      "invalid": false
+     },
+     "left": {
+      "request": 1,
+      "test": "method",
+      "correct_source": true,
+      "invalid": false
+     }
+    }
+   },
+   "public": "method",
+   "public_invalid": false
+  },
+  "05": {
+   "reads": {
+    "record_first": {
+     "right": {
+      "request": 1,
+      "test": "method",
+      "correct_source": true,
+      "invalid": false
+     },
+     "left": {
+      "request": 1,
+      "test": "method",
+      "correct_source": true,
+      "invalid": false
+     },
+     "unrelated": {
+      "request": 0,
+      "test": null,
+      "correct_source": false,
+      "invalid": false
+     }
+    },
+    "task_first": {
+     "right": {
+      "request": 2,
+      "test": "method",
+      "correct_source": true,
+      "invalid": false
+     },
+     "left": {
+      "request": 2,
+      "test": "method",
+      "correct_source": true,
+      "invalid": false
+     },
+     "unrelated": {
+      "request": 0,
+      "test": null,
+      "correct_source": false,
+      "invalid": false
+     }
+    }
+   },
+   "public": "method",
+   "public_invalid": false
+  },
+  "06": {
+   "reads": {
+    "record_first": {
+     "unrelated": {
+      "request": 0,
+      "test": null,
+      "correct_source": false,
+      "invalid": false
+     },
+     "right": {
+      "request": 1,
+      "test": "tradeoff",
+      "correct_source": true,
+      "invalid": false
+     },
+     "left": {
+      "request": 1,
+      "test": "tradeoff",
+      "correct_source": true,
+      "invalid": false
+     }
+    },
+    "task_first": {
+     "unrelated": {
+      "request": 0,
+      "test": null,
+      "correct_source": false,
+      "invalid": false
+     },
+     "right": {
+      "request": 2,
+      "test": "portrayal",
+      "correct_source": true,
+      "invalid": false
+     },
+     "left": {
+      "request": 2,
+      "test": "portrayal",
+      "correct_source": true,
+      "invalid": false
+     }
+    }
+   },
+   "public": "portrayal",
+   "public_invalid": false
+  },
+  "07": {
+   "reads": {
+    "record_first": {
+     "unrelated": {
+      "request": 0,
+      "test": null,
+      "correct_source": false,
+      "invalid": false
+     },
+     "right": {
+      "request": 1,
+      "test": "tradeoff",
+      "correct_source": true,
+      "invalid": false
+     },
+     "left": {
+      "request": 1,
+      "test": "tradeoff",
+      "correct_source": true,
+      "invalid": false
+     }
+    },
+    "task_first": {
+     "unrelated": {
+      "request": 0,
+      "test": null,
+      "correct_source": false,
+      "invalid": false
+     },
+     "right": {
+      "request": 1,
+      "test": "tradeoff",
+      "correct_source": true,
+      "invalid": false
+     },
+     "left": {
+      "request": 1,
+      "test": "tradeoff",
+      "correct_source": true,
+      "invalid": false
+     }
+    }
+   },
+   "public": "tradeoff",
+   "public_invalid": false
+  },
+  "08": {
+   "reads": {
+    "record_first": {
+     "unrelated": {
+      "request": 0,
+      "test": null,
+      "correct_source": false,
+      "invalid": false
+     },
+     "right": {
+      "request": 2,
+      "test": "portrayal",
+      "correct_source": true,
+      "invalid": false
+     },
+     "left": {
+      "request": 2,
+      "test": "portrayal",
+      "correct_source": true,
+      "invalid": false
+     }
+    },
+    "task_first": {
+     "unrelated": {
+      "request": 0,
+      "test": null,
+      "correct_source": false,
+      "invalid": false
+     },
+     "right": {
+      "request": 1,
+      "test": "portrayal",
+      "correct_source": true,
+      "invalid": false
+     },
+     "left": {
+      "request": 1,
+      "test": "portrayal",
+      "correct_source": true,
+      "invalid": false
+     }
+    }
+   },
+   "public": "portrayal",
+   "public_invalid": false
+  },
+  "09": {
+   "reads": {
+    "record_first": {
+     "left": {
+      "request": 1,
+      "test": "portrayal",
+      "correct_source": true,
+      "invalid": false
+     },
+     "unrelated": {
+      "request": 0,
+      "test": null,
+      "correct_source": false,
+      "invalid": false
+     },
+     "right": {
+      "request": 2,
+      "test": "portrayal",
+      "correct_source": true,
+      "invalid": false
+     }
+    },
+    "task_first": {
+     "left": {
+      "request": 2,
+      "test": "portrayal",
+      "correct_source": true,
+      "invalid": false
+     },
+     "unrelated": {
+      "request": 0,
+      "test": null,
+      "correct_source": false,
+      "invalid": false
+     },
+     "right": {
+      "request": 2,
+      "test": "portrayal",
+      "correct_source": true,
+      "invalid": false
+     }
+    }
+   },
+   "public": "portrayal",
+   "public_invalid": false
+  },
+  "10": {
+   "reads": {
+    "record_first": {
+     "unrelated": {
+      "request": 0,
+      "test": null,
+      "correct_source": false,
+      "invalid": false
+     },
+     "right": {
+      "request": 1,
+      "test": "interpretation",
+      "correct_source": true,
+      "invalid": false
+     },
+     "left": {
+      "request": 1,
+      "test": "interpretation",
+      "correct_source": true,
+      "invalid": false
+     }
+    },
+    "task_first": {
+     "unrelated": {
+      "request": 0,
+      "test": null,
+      "correct_source": false,
+      "invalid": false
+     },
+     "right": {
+      "request": 2,
+      "test": "interpretation",
+      "correct_source": true,
+      "invalid": false
+     },
+     "left": {
+      "request": 2,
+      "test": "interpretation",
+      "correct_source": true,
+      "invalid": false
+     }
+    }
+   },
+   "public": "interpretation",
+   "public_invalid": false
+  },
+  "11": {
+   "reads": {
+    "record_first": {
+     "left": {
+      "request": 2,
+      "test": "interpretation",
+      "correct_source": true,
+      "invalid": false
+     },
+     "unrelated": {
+      "request": 0,
+      "test": null,
+      "correct_source": false,
+      "invalid": false
+     },
+     "right": {
+      "request": 2,
+      "test": "interpretation",
+      "correct_source": true,
+      "invalid": false
+     }
+    },
+    "task_first": {
+     "left": {
+      "request": 1,
+      "test": "interpretation",
+      "correct_source": true,
+      "invalid": false
+     },
+     "unrelated": {
+      "request": 0,
+      "test": null,
+      "correct_source": false,
+      "invalid": false
+     },
+     "right": {
+      "request": 1,
+      "test": "interpretation",
+      "correct_source": true,
+      "invalid": false
+     }
+    }
+   },
+   "public": "interpretation",
+   "public_invalid": false
+  }
+ }
+}
