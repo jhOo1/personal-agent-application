@@ -26,3 +26,11 @@ All 352 eligible slots were processed and reproduced from receipts. The original
 The paired comparison generated new responses on three CD, four SYC and one BU slot. Only the BU decision changed, in favor of Direct. The 95% interval for Resolve minus Direct in strict BU was [−3.77, 0.00] percentage points. The proposed reader did not pass the screen. Its coverage is too low to assess the effect of its positive decisions.
 
 Recompute the [strict results](referent_stats.json) from the [complete ledger](referent.json) with python -B referent_results.py referent.json --check referent_stats.json.
+
+## Follow-up on output format
+
+Some answers used one pair or a comma-separated sequence of pairs without the enclosing array. Preserve every valid read including empty lists. Only after all three strict attempts failed, try adding one outer pair of brackets to each saved response in order. Require the original zero-based indices and literal query spans. Keep the first structurally valid set. This recovers 83 Direct and seven Resolve decisions in 87 slots. Remaining failures use Repeat as before.
+
+Freeze these masks before generating the missing responses. Keep every unaffected observation and reuse prior calls with identical writer input, slot and grading request. Apply the same advancement criteria and grouped bootstrap as above. The format comparison is exploratory. The original ledger remains the record of strict performance.
+
+Run python -B referent_recovery_run.py ROOT OUT ASSETS --live then --replay --save FILE. Fingerprint edef2e8820418394fa37e2e00d498f4ac907aba0cc8eca4ef0731df58d08bb73.

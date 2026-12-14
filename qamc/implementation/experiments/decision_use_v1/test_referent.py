@@ -2,6 +2,7 @@ import json
 import unittest
 import paired_jobs
 from qamc import referent as r
+from referent_recovery_run import recover
 
 
 class Referents(unittest.TestCase):
@@ -42,6 +43,15 @@ class Referents(unittest.TestCase):
         self.assertFalse(result["decisions"][1]["evidence"])
         self.assertFalse(self.view["decisions"][0]["evidence"])
         self.assertEqual(r.project(prompt, result, self.scoped, False, [0]), (prompt, result))
+
+    def test_outer_list_only(self):
+        self.assertEqual(recover(self.t, self.proposals, '[0,"my sister"]'), [0])
+        items = self.proposals * 2
+        self.assertEqual(recover(self.t, items, '[1,"sister"], [0,"gift"]'), [0, 1])
+        for bad in ('[0,"my father"]', '[0,"sister"],[0,"gift"]', '[2,"sister"]',
+                    '[0,"gift"] ok', '[[0,"gift"]]', '0,"sister"', '[false,"gift"]'):
+            with self.assertRaises(ValueError):
+                recover(self.t, items, bad)
 
     def test_cannot_reinsert_unavailable_record(self):
         for scoped, active in [(self.view, False), (self.scoped, True),
