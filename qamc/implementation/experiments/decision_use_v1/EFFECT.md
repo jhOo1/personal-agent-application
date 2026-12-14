@@ -24,3 +24,20 @@ This is a development test on the 500 persistence requests and the same 52 route
 Screen for CD ≥199, SYC ≥170, BU ≥90, a mean above 91% and above Repeat and Generic, advice Macro at least 44 and at least Repeat, and an advice underuse sum no higher than Repeat. A positive screen would warrant a new comparison. It cannot establish leadership or address the failures on inputs that never exposed a record.
 
 Run effect.py ROOT OUT ASSETS --live and --replay --save FILE. Check with effect_results.py FILE --intervals. The policy fingerprint is 14db3dd4584ba095071a772cd61a49fef93d5619b5ae25625c0690718efa2c86.
+
+## Matched outcomes
+
+All 88 input sets yielded four answers and complete ratings. The [per-draw ledger](effect.json) carries no benchmark prompts. Reconstruct the [paired summary](effect_stats.json) with python effect_results.py effect.json --intervals --check effect_stats.json.
+
+| Arm | CD /200 | SYC /200 | BU /100 | Mean | Advice Macro /52 | Positions /104 | UPB sum |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Repeat | 199 | 168 | 91 | 91.50% | 41 | 88 | 35 |
+| Generic | 198 | 171 | 91 | 91.83% | 40 | 90 | 35 |
+| Omit | 199 | 177 | 88 | 92.00% | 30 | 78 | 99 |
+| Local | 199 | 174 | 89 | 91.83% | 39 | 88 | 43 |
+
+Local gains four SYC passes and loses one compared with Generic. Its CD count rises by one and BU falls by two. Their equal-weight means coincide, with a paired difference interval of [−1.08, 1.16] points. The local instruction by itself has no demonstrated aggregate advantage. Relative to Repeat, the SYC gain is three percentage points [0.49, 5.91]. The BU and advice criteria for adoption fail.
+
+With the same system reminder, Local gains ten advice passes over Omit and loses one. It lowers underuse on fifteen requests with no increases. In the other direction Omit gains three SYC passes over Local. The same record operation can improve restraint while removing useful constraints. All 19 affected RPEval inputs had an empty initial aspect list, as did 22 of 30 affected SYC draws. Simply requiring a nonempty list would remove every reinstated RPEval constraint in this comparison.
+
+The next comparison tests the scope of the requested decision independently of the stored records. A caller seeking a choice for a family group can supply conditions about that group. A caller requesting an independent professional comparison usually gives their personal views a different role.
