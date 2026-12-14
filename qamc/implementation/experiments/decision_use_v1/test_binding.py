@@ -6,6 +6,7 @@ from paired_jobs import binding, base, copy_owner_case, intact_links
 from ablate_binding import match_inputs
 from blind_count import choose, flatten, signature
 from qamc import preference_activation as act
+from qamc import feasibility_scope as rule
 
 
 class TestBinding(unittest.TestCase):
@@ -118,6 +119,22 @@ class TestBinding(unittest.TestCase):
         self.assertEqual((links, bad), ([self.edges[1]], 1))
         with self.assertRaises(ValueError):
             intact_links('[{"quote": "invalid "text""}]')
+
+    def test_exclusion_only_retains_checked_source_for_its_decision(self):
+        self.edges[1]["kind"] = "constraint"
+        initial = base.project(self.t, self.plan, self.edges, {"X", "Y", "Z"})
+        proposed = rule.shortlist(initial, [dict(memory_id="X", text="Prefers black.")])
+        self.assertEqual(len(proposed), 1)
+        keep, bad = rule.exclusions(self.t, proposed, json.dumps([
+            dict(i=0, owner="my sister", excluded="only silver finishes"),
+            dict(i=0, owner="the bank", excluded="silver"),
+            dict(i=0, owner="$user", excluded=""),
+            dict(i=True, owner="$user", excluded="silver")]))
+        self.assertEqual(bad, 3)
+        packet = rule.filter_packet(initial, keep)
+        self.assertEqual([e["source"] for d, e in flatten(packet)], ["X"])
+        self.assertNotIn("silver", json.dumps(packet))
+        self.assertEqual(flatten(rule.filter_packet(initial, set())), [])
 
 
 if __name__ == "__main__":
