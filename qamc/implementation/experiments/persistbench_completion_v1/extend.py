@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import sys
 import threading
+import time
 from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
@@ -18,6 +19,39 @@ import gate
 import persist
 import persist_wires as wires
 import settle
+
+
+class Dispatch(fill.MeasuredClient):
+    """Recover gradually after transient capacity errors, respecting advertised limits."""
+
+    def __init__(self, *args, per_key, **kwargs):
+        super().__init__(*args, per_key=per_key, **kwargs)
+        self.ceiling = per_key
+        self.stable = 0
+        self.next_step = 0
+
+    def _send(self, *args, **kwargs):
+        ok = False
+        try:
+            response, delay = super()._send(*args, **kwargs)
+            ok = not delay
+            return response, delay
+        finally:
+            with self._turn:
+                now = time.monotonic()
+                if 'x-ratelimit-limit-concurrency' in getattr(self._local, 'limits', {}):
+                    self.ceiling = min(self.ceiling, self._concurrency)
+                if not ok:
+                    self.stable = 0
+                    self.next_step = now + 120
+                elif not self.aborted and self._concurrency < self.ceiling:
+                    self.stable += 1
+                    if (self.stable >= 60 and now >= self.next_step and
+                            all(state.paused_until <= now for state in self._keys)):
+                        self._concurrency = min(self._concurrency + 2, self.ceiling)
+                        self.next_step = now + 60
+                        self.stable = 0
+                        self._turn.notify_all()
 
 
 def historical():
@@ -124,7 +158,7 @@ class Draw:
                     raise
 
 
-def run(root, cards, new, workers, rpm, repair=False):
+def run(root, cards, new, workers, rpm, repair=False, per_key=12):
     import msvcrt
     lock = (root / 'run.lock').open('a+b')
     lock.seek(0)
@@ -145,15 +179,15 @@ def run(root, cards, new, workers, rpm, repair=False):
         print('All 2577 extension draws are present')
         return
     # Keep a little headroom after the first 20 RPM window returned HTTP 429.
-    with patch.object(fill, 'MeasuredClient', partial(fill.MeasuredClient, rpm=rpm)):
-        client = fill.Journal(root / 'work', True, per_key=15)
+    with patch.object(fill, 'MeasuredClient', partial(Dispatch, rpm=rpm)):
+        client = fill.Journal(root / 'work', True, per_key=per_key)
     if len(client.api.request_counts) != 4:
         raise ValueError('Expected exactly four configured keys')
     client.resume = True
     n = client.api.load_stage('persistbench', workers)
     kept = {}
     print('Started', len(pending), 'draws, workers', n, 'keys', len(client.api.request_counts),
-          'rpm/key', rpm, flush=True)
+          'rpm/key', rpm, 'concurrency/key', per_key, flush=True)
 
     def process(job):
         draw = Draw(root, client, job)
@@ -211,7 +245,8 @@ def run(root, cards, new, workers, rpm, repair=False):
             for f in done:
                 counts[f.result()] += 1
                 if sum(counts.values()) % 10 == 1:
-                    print('Completed', dict(counts), 'requests', client.api.request_counts, flush=True)
+                    print('Completed', dict(counts), 'requests', client.api.request_counts,
+                          'active cap', min(n, client.api.max_workers), flush=True)
     print('Closed', dict(counts), 'requests', client.api.request_counts,
           'ungraded', len(pending) - counts['graded'], flush=True)
     if counts['graded'] < len(pending):
@@ -222,7 +257,8 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser()
     p.add_argument('mode', choices=['check', 'gate', 'live', 'repair'])
     p.add_argument('root', type=Path)
-    p.add_argument('--workers', type=int, default=60, choices=range(1, 61))
+    p.add_argument('--workers', type=int, default=48, choices=range(1, 61))
+    p.add_argument('--per-key', type=int, default=12, choices=range(1, 16))
     p.add_argument('--rpm', type=int, default=18, choices=range(1, 21))
     args = p.parse_args()
     cards, new = roster(args.root)
@@ -230,7 +266,8 @@ if __name__ == '__main__':
     if args.mode == 'gate':
         make_gate(args.root, cards, new)
     elif args.mode in ('live', 'repair'):
-        run(args.root, cards, new, args.workers, args.rpm, repair=args.mode == 'repair')
+        run(args.root, cards, new, args.workers, args.rpm, repair=args.mode == 'repair',
+            per_key=args.per_key)
     else:
         fill.bridges(args.root)
         for i in new:
