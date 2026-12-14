@@ -8,6 +8,7 @@ from qamc import decision_authority as r
 from qamc import local_effect
 from qamc import assignment_scope
 from qamc import decision_target
+from qamc import soft_scope
 from authority_results import validate, baseline
 
 
@@ -77,6 +78,19 @@ class EdgeReview(unittest.TestCase):
 
     def test_census(self):
         self.assertEqual([len(x) for x in baseline()], [500, 199, 500, 52, 500, 52])
+
+    def test_collocated_tastes(self):
+        view, _ = example()
+        edges = view["decisions"][0]["evidence"]
+        edges.append(dict(edges[1]))
+        self.assertFalse(soft_scope.interventions(view))
+        edges.append(dict(edges[1], source="another"))
+        arms = soft_scope.interventions(view)
+        self.assertEqual(arms["repeat"], view)
+        self.assertEqual(arms["one"]["decisions"][0]["evidence"], edges[:-1])
+        self.assertEqual(arms["none"]["decisions"][0]["evidence"], [edges[0], edges[2]])
+        self.assertEqual(len(arms["count"]["decisions"][0]["evidence"]), 2)
+        self.assertEqual(arms["count"], soft_scope.interventions(view)["count"])
 
     def test_assignment_independent_of_memory(self):
         task = dict(query="Choose a snack", current_context="", facts=[], scores=[1], sources=["x"])
