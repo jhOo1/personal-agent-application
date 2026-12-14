@@ -1,7 +1,7 @@
 \section{How memory changes an answer}
 \subsection{Admitting a profile}
 \label{sec:fixed}
-For each of 20 questions from the RPEval construction pool, we vary one record between Ignore, Support and Drive. Three irrelevant records stay fixed. GLM-5.3-Flash and DeepSeek-Flash independently score the resulting answers. All rows of Table~\ref{tab:fixed} use the same Qwen writer and question-only plan. Gate passes the full history when \Q{} admits a record. Prior Drive passes only the records the prior ranks decisive. Both off keeps the packet builder.
+After freezing \Q{}, we select 20 advice questions from the RPEval construction pool, excluding published requests and near duplicates. Three irrelevant records stay fixed. A fourth takes the role Ignore, Support or Drive. GLM and DeepSeek-Flash score each answer independently. We fix the Qwen writer and question-only plan across Table~\ref{tab:fixed}. Gate passes the full history when \Q{} admits a record. Prior Drive passes only the records the prior ranks decisive. Both off keeps the packet builder.
 
 \noindent\begin{minipage}{\linewidth}
 \centering\small
@@ -87,4 +87,4 @@ Full & 86.52 & 4.50 & 82.02 & 4.77 & 54.29\\
 On the direct path the drafts pass 169 of 231 trials against 137 for Des2Gen. When both systems can render emphasis on 44 separate letters, each passes 27 (Appendix~\ref{app:ablations}).
 
 \subsection{Standing instructions}
-On 200 NLSI dialogues \citep{moghe2024nlsi} we pair the frozen controller with a common Qwen writer that predicts API calls. Full matches 46 references. Compiled matches eight and Prior Drive seven (one win, no losses, $p=1$). In 122 dialogues the reader supplies one role per record where the compiler expects a ranking (Appendix~\ref{app:nlsi}).
+On 200 NLSI dialogues \citep{moghe2024nlsi} we pair the frozen controller with a common Qwen writer that predicts API calls. Full matches 46 references. Compiled matches eight and Prior Drive seven (one win, no losses, $p=1$). In 122 dialogues the compiler rejects single role labels because it requires a full ranking per record (Appendix~\ref{app:nlsi}).
