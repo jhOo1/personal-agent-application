@@ -12,3 +12,16 @@ For each candidate independently, extend only if it improves Joint over Together
 
 - Fingerprint `49db617f638bb205423ea9e3cffe0705ace29ad2589a3ea9c618ea4050da07a4`
 - Use `python -B recipient_run.py LETTER_ROOT OUT --panel pilot --live`, then replace `--live` with `--replay --save FILE` for offline reproduction.
+
+## Pilot
+
+| Policy | Short and simple Joint /8 | Concise and courteous Joint /8 | Brevity /16 | Complete /16 | Joint /16 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| v4.1 | 0 | 0 | 0 | 12 | 0 |
+| Together | 0 | 4 | 5 | 13 | 4 |
+| Trim | 2 | 4 | 13 | 8 | 6 |
+| Keep | 2 | 5 | 13 | 8 | 7 |
+
+Both options gained a complete message and lost five relative to v4.1. Neither misused any preference. Keep gained four and lost three Joint successes against the matched Trim control. Giving more space and protecting the basis of the message recovered two short-and-simple successes, but both conditions missed the full-content requirement. Stop this experiment at the pilot.
+
+Run `python -I -B recipient_results.py recipient_pilot.json --check recipient_pilot_stats.json` for the [paired observations](recipient_pilot.json) and [summary](recipient_pilot_stats.json).
