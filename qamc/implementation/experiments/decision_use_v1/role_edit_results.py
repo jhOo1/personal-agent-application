@@ -81,6 +81,18 @@ def report(data, intervals=True):
             principal = panel
     counts = {a: totals(tracks, h) for a, h in hits.items()}
     require(counts["draft"]["passes"] == [200, 179, 93], "Different base")
+    # Reuse the same routed edits for both single-action ablations. Every task
+    # belongs to at most one path, so this preserves all three of its siblings.
+    ablations = {}
+    for path in ARMS:
+        keys = eligible[path]
+        partial = {i: hits[ROUTED if i in keys else "draft"][i] for i in tracks}
+        ablations[path] = dict(totals(tracks, partial), edits=sum(a == path for a in active.values()),
+                               wins=sum(partial[i] > hits["draft"][i] for i in keys),
+                               losses=sum(partial[i] < hits["draft"][i] for i in keys))
+    for j, n in enumerate(counts["draft"]["passes"]):
+        require(sum(v["passes"][j] - n for v in ablations.values()) == counts[ROUTED]["passes"][j] - n,
+                "Unaccounted path overlap")
     comparisons = {}
     for test, (a, b, part) in TESTS.items():
         delta = summarize_delta(tracks, groups, hits, a, b, eligible[part], intervals)
@@ -110,6 +122,7 @@ def report(data, intervals=True):
                 == counts[ROUTED]["passes"], "Different comparison panel")
         benchmarks = against["paired"]
     return dict(counts=counts, comparisons=comparisons, tests=passed_tests, edited_texts=changed,
+                ablations=ablations,
                 repeated=repeated, reference_deltas=benchmarks,
                 external_controls=controls, external_margins=margins, tasks={k: len(eligible[k]) for k in ARMS},
                 seed=SEED, draws=DRAWS if intervals else 0)

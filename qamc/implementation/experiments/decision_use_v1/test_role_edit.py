@@ -41,6 +41,8 @@ class PairedEditor(unittest.TestCase):
         r = regrade.report(data, False)
         self.assertEqual(r["comparisons"]["retention"]["lost"], [int(k[:3])])
         self.assertEqual(r["comparisons"]["focus"]["mean"], -0.1667)
+        self.assertEqual(r["ablations"]["personal"]["losses"], 0)
+        self.assertEqual(r["ablations"]["check"]["losses"], 1)
         self.assertEqual(r["comparisons"]["instruct"]["mean"], 0)
 
     def test_added_record(self):
@@ -53,6 +55,8 @@ class PairedEditor(unittest.TestCase):
             row["scores"][arm] = 3
         r = regrade.report(data, False)
         self.assertEqual(r["comparisons"]["restore"]["gained"], [int(k[:3])])
+        self.assertEqual(r["ablations"]["personal"]["passes"], [200, 179, 94])
+        self.assertEqual(r["ablations"]["check"]["passes"], [200, 179, 93])
         self.assertEqual(r["comparisons"]["generic"]["mean"], 0.3333)
         self.assertEqual(r["comparisons"]["expose"]["mean"], 0)
 
