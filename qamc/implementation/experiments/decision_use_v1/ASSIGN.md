@@ -4,7 +4,7 @@
 
 The [offline screen](assignment_counts.json) identified 215 PersistBench and 24 RPEval general inputs with personal evidence. Include every such input. All other positions keep their current candidate answers and scores. Only the treatment of evidence in the shared general writer is under test. Correspondence and specialist reconsideration stay fixed.
 
-Freeze the request, planner and reader results, ordered decisions, quoted spans, source IDs, allowed uses, temperature, system instruction and maximum output. Order spans and uses independently, identically across arms. With **Flat**, ask the writer to infer which uses apply where. With **Linked**, supply the correct decision, quote and use indices. Provide no false links. Keep the same one-call budget for each writer. Extra input characters in Linked are the assignment indices. The presentation in both arms differs from the current nested representation, so only their paired difference isolates explicit indices.
+Freeze the request, planner and reader results, ordered decisions, quoted spans, source IDs, allowed uses, temperature, system instruction and maximum output. Order spans and uses independently, identically across arms. With **Flat**, ask the writer to infer which uses apply where. With **Linked**, supply the reader's original decision, quote and use indices. Provide no false links. Keep the same one-call budget for each writer. Extra input characters in Linked are the assignment indices. The presentation in both arms differs from the current nested representation, so only their paired difference isolates explicit indices.
 
 Order the two calls by hashes of the assignment key and condition. Run the normal Qwen3.8-Flash writing and grading protocols. The judge receives the usual task materials and the response alone. Identical texts within a pair receive one grade. Keep every sibling draw of a repeated task, substituting both arms on every eligible position. Require all three draws for restraint. Preserve the one-draw strict pass rule on beneficial use.
 
@@ -17,7 +17,7 @@ Use [assign_run.py](assign_run.py) with `ROOT OUT ASSETS --live`, then `--replay
 
 ## Additional checks specified from inputs while jobs ran
 
-The [input screen](assign_screen.py) counts the complete plan, including decisions without evidence. All 21 single-link inputs (7 advice and 14 persistence) have two to six decisions. No writer sees a single link with a single possible target. Single-link results therefore cover a simpler assignment problem and cannot serve as a pure formatting control.
+The [input screen](assign_screen.py) counts the complete plan, including decisions without evidence. All 21 single-link inputs (7 advice and 14 persistence) have two to six decisions. No plan has both a single link and a single decision. Single-link results therefore cover a simpler assignment problem and cannot serve as a pure formatting control.
 
 Also check two different sources of the same type under identical instructions, each connected to a decision that lacks the other's source. In the [input metadata](assign_screen.json), 128 persistence and three advice positions meet this condition. All fall within the original screen. It restricts the structural test without determining semantic compatibility. The other 61 first-screen positives remain in the primary contrast.
 
