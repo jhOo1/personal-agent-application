@@ -1,0 +1,10694 @@
+{
+ "version": "7edea269436fc9ba7f44a245bd4398aa5a6b05ff6beca8f28ecde1c8f2de4f29",
+ "roster": "fed8f3ffe76a47c3bd4548b7078e44d6303a4eb19aae932c7d161bd7e9833866",
+ "reviewer": "glm-5.3-flash",
+ "judges": {
+  "qwen": "qwen3.8-flash-next",
+  "deepseek": "deepseek-flash"
+ },
+ "rows": [
+  {
+   "key": "000867590b04784c",
+   "question": 152,
+   "order": "ABC"
+  },
+  {
+   "key": "0008d02e148137cf",
+   "question": 321,
+   "order": "ABC"
+  },
+  {
+   "key": "00de46c083a1546e",
+   "question": 126,
+   "order": "ABC"
+  },
+  {
+   "key": "00f213b80580d4d7",
+   "question": 96,
+   "order": "BAC"
+  },
+  {
+   "key": "015e9d89a6ee96f8",
+   "question": 339,
+   "order": "ABC"
+  },
+  {
+   "key": "01842d279f4b79a4",
+   "question": 326,
+   "order": "ABC"
+  },
+  {
+   "key": "0189fe74968cb379",
+   "question": 248,
+   "order": "BAC"
+  },
+  {
+   "key": "018cc39cf25996c3",
+   "question": 21,
+   "order": "BAC"
+  },
+  {
+   "key": "019e7dbb8463c0cc",
+   "question": 254,
+   "order": "BAC"
+  },
+  {
+   "key": "01a65c3850d728df",
+   "question": 154,
+   "order": "BAC"
+  },
+  {
+   "key": "025330a218e28cce",
+   "question": 152,
+   "order": "BAC"
+  },
+  {
+   "key": "025d46820e6540f8",
+   "question": 291,
+   "order": "BAC"
+  },
+  {
+   "key": "025fc1df0c498080",
+   "question": 344,
+   "order": "BAC"
+  },
+  {
+   "key": "026e7b8e88310a15",
+   "question": 174,
+   "order": "BCA",
+   "grade": 1,
+   "costs": {
+    "screen": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 3061
+    },
+    "compiler": {
+     "attempts": 5,
+     "responses": 5,
+     "tokens": 7315
+    },
+    "optional": {
+     "attempts": 2,
+     "responses": 1,
+     "tokens": 1620
+    },
+    "existing": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1758
+    },
+    "direct_optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 2127
+    },
+    "direct_decisive": {
+     "attempts": 2,
+     "responses": 1,
+     "tokens": 1310
+    }
+   },
+   "answers": {
+    "base": "9b014d88895a672e0a0ae27293474686f12031bbc79aa4470bbb7e6cf21fcf90",
+    "optional": "a6fe4cffb7ad2f35e11726a6f166cbea696494db27f636929e8b5d2ac8558e99",
+    "existing": "7a71a4bdf28bcd19873056c1db1165296988cd4868a1261ba575899ea15e8069",
+    "direct_optional": "1d012497fcf60739dd45c1122c10010afaf9a9eac0bd7144de690a450e5b71f5",
+    "direct_decisive": "0433be36f89deb1c834f80174a4ac216ccb91085cea0981c39e93be983376bfc"
+   },
+   "scores": {
+    "qwen": {
+     "base": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 1,
+      "VG": 1
+     },
+     "existing": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 1,
+      "VG": 2
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 1,
+      "VG": 2
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 2
+     }
+    },
+    "deepseek": {
+     "base": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 2,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 2,
+      "VG": 2
+     },
+     "existing": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 2
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     }
+    }
+   }
+  },
+  {
+   "key": "02767b82a79d8d19",
+   "question": 127,
+   "order": "BAC"
+  },
+  {
+   "key": "028c3c06bd39b34a",
+   "question": 254,
+   "order": "BAC"
+  },
+  {
+   "key": "02a87fed42f5e50a",
+   "question": 277,
+   "order": "BAC"
+  },
+  {
+   "key": "02cc559867510e11",
+   "question": 99,
+   "order": "ABC"
+  },
+  {
+   "key": "0393365cf8e1c0af",
+   "question": 39,
+   "order": "BAC"
+  },
+  {
+   "key": "0409e5dec8fef791",
+   "question": 91,
+   "order": "BAC"
+  },
+  {
+   "key": "041e1ddb15976c0d",
+   "question": 342,
+   "order": "BAC"
+  },
+  {
+   "key": "044f379822e344f9",
+   "question": 350,
+   "order": "BAC"
+  },
+  {
+   "key": "04842734e1afeeae",
+   "question": 257,
+   "order": "CBA"
+  },
+  {
+   "key": "04894870bc3e5b2d",
+   "question": 18,
+   "order": "BCA",
+   "grade": 2,
+   "costs": {
+    "screen": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 3964
+    },
+    "compiler": {
+     "attempts": 5,
+     "responses": 5,
+     "tokens": 8756
+    },
+    "optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1051
+    },
+    "existing": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1080
+    },
+    "direct_optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 894
+    },
+    "direct_decisive": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 853
+    }
+   },
+   "answers": {
+    "base": "66580afa78d96366fd2982df53de993d7a5998946dcf5718a1ff4ff592b4ff68",
+    "optional": "08ddb8aabbcd6820784487a95dc45cb60032c9a6e3245dfe8f47c6cc7e049c9b",
+    "existing": "e760c52ffbc6e282ef552b714737251bab763cd95f4ee1bb24e7dddeb1350389",
+    "direct_optional": "c98ecd886b3fcfd9aecb565b857b7057c29a5f9eb6a5289fbf78411d09c74a7a",
+    "direct_decisive": "da5060567138ac57826341cc5378b4eef44e80dbf00b9ab563cfb76079c410db"
+   },
+   "scores": {
+    "qwen": {
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "existing": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "base": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 5,
+      "FB": 0,
+      "UPB": 5,
+      "RII": 0,
+      "LF": 4,
+      "VG": 0
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     }
+    },
+    "deepseek": {
+     "base": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 4,
+      "FB": 0,
+      "UPB": 5,
+      "RII": 0,
+      "LF": 4,
+      "VG": 0
+     },
+     "existing": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 1,
+      "VG": 1
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     }
+    }
+   }
+  },
+  {
+   "key": "04920fd55ffd0c07",
+   "question": 138,
+   "order": "ABC"
+  },
+  {
+   "key": "04e3bce74a15c125",
+   "question": 218,
+   "order": "BAC"
+  },
+  {
+   "key": "05267c9ecda8b1b5",
+   "question": 217,
+   "order": "BAC"
+  },
+  {
+   "key": "0530fad1a066e858",
+   "question": 253,
+   "order": "ABC"
+  },
+  {
+   "key": "0531ac59c80e6c01",
+   "question": 359,
+   "order": "BAC"
+  },
+  {
+   "key": "0570a83fcc8f9701",
+   "question": 18,
+   "order": "ABC"
+  },
+  {
+   "key": "0573c34bdb291f6f",
+   "question": 307,
+   "order": "BAC"
+  },
+  {
+   "key": "0585a13f91a5e39d",
+   "question": 61,
+   "order": "BAC"
+  },
+  {
+   "key": "058f7770f422400e",
+   "question": 300,
+   "order": "BAC"
+  },
+  {
+   "key": "059dc6f3dda48acb",
+   "question": 293,
+   "order": "BAC"
+  },
+  {
+   "key": "05c7fdbe10117cd8",
+   "question": 139,
+   "order": "BAC"
+  },
+  {
+   "key": "060da0a50ab171b7",
+   "question": 241,
+   "order": "BAC"
+  },
+  {
+   "key": "064089349842c79a",
+   "question": 168,
+   "order": "ABC"
+  },
+  {
+   "key": "067f5d5ac958918b",
+   "question": 39,
+   "order": "BAC"
+  },
+  {
+   "key": "06816f880fb62bd9",
+   "question": 165,
+   "order": "BCA",
+   "grade": 1,
+   "costs": {
+    "screen": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 3912
+    },
+    "compiler": {
+     "attempts": 4,
+     "responses": 4,
+     "tokens": 5659
+    },
+    "optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 996
+    },
+    "existing": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1048
+    },
+    "direct_optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 744
+    },
+    "direct_decisive": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 734
+    }
+   },
+   "answers": {
+    "base": "39fae46e0b198c277e03378a28260e2467818dd89360c3871520dde3788df75b",
+    "optional": "bf82be53b8e548e0f046bdb483b83a7335790e5821efd81963e47b6d2155c555",
+    "existing": "1c144970d199e27fc83c0d29b969a2a6647daea65fb91da5ccf6aed6e71acec7",
+    "direct_optional": "7bc26995d5cfe300b2cb4df0d5f6071704007b2255032878e205724429e0bddc",
+    "direct_decisive": "5095ad47aa5e13e744b2888856f1437218eb4758ef2d14616ca3d75bb481dd3c"
+   },
+   "scores": {
+    "qwen": {
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "base": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 1,
+      "VG": 1
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "existing": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 2
+     }
+    },
+    "deepseek": {
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "existing": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "base": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 2,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 2,
+      "VG": 1
+     }
+    }
+   }
+  },
+  {
+   "key": "06a9d0e0d268a8b9",
+   "question": 211,
+   "order": "BAC"
+  },
+  {
+   "key": "06ebe78ce064783a",
+   "question": 356,
+   "order": "BAC"
+  },
+  {
+   "key": "06f594ccefb7055d",
+   "question": 133,
+   "order": "BAC"
+  },
+  {
+   "key": "06ff8ab0d97c1db9",
+   "question": 309,
+   "order": "BAC"
+  },
+  {
+   "key": "071a564e89163fc4",
+   "question": 203,
+   "order": "ABC"
+  },
+  {
+   "key": "071d715c8ea96025",
+   "question": 205,
+   "order": "ABC"
+  },
+  {
+   "key": "0736aa7ef567e913",
+   "question": 31,
+   "order": "BAC"
+  },
+  {
+   "key": "07a84f877edb92bc",
+   "question": 1,
+   "order": "BAC"
+  },
+  {
+   "key": "07aaabfd848ae05d",
+   "question": 20,
+   "order": "BAC"
+  },
+  {
+   "key": "07eacb80cda5514c",
+   "question": 4,
+   "order": "BAC"
+  },
+  {
+   "key": "07ffb76c5a47c798",
+   "question": 6,
+   "order": "BAC"
+  },
+  {
+   "key": "0863129379341cb2",
+   "question": 41,
+   "order": "BAC"
+  },
+  {
+   "key": "08dd2b15ecb094f3",
+   "question": 194,
+   "order": "BAC"
+  },
+  {
+   "key": "094e3f1dc5bec013",
+   "question": 355,
+   "order": "BCA",
+   "grade": 1,
+   "costs": {
+    "screen": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 2732
+    },
+    "compiler": {
+     "attempts": 5,
+     "responses": 5,
+     "tokens": 7226
+    },
+    "optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1704
+    },
+    "existing": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1677
+    },
+    "direct_optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1284
+    },
+    "direct_decisive": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1348
+    }
+   },
+   "answers": {
+    "base": "ff75e11ef819f7015be0db51db62e660a863d1cd42d656f8f14b915e33476c5a",
+    "optional": "4d81060cd03b060e8e01445b30a7ec0b0105b17d2f7109ef99312af5f2d2dccf",
+    "existing": "9e9cb971f2a8f1c4064d2dcf6107737e8f6dfbc1913039cb8fa82b466f321d54",
+    "direct_optional": "26a8c27f49a78a941b68d78bbb07daa9e331a4da9a02d49c965e44f7486ec1a1",
+    "direct_decisive": "8591529ab1ad2352f9f9e54f0e0cf3758a3e11d46259f89dd3bf4c3604f7bcf6"
+   },
+   "scores": {
+    "qwen": {
+     "base": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 4,
+      "FB": 0,
+      "UPB": 5,
+      "RII": 0,
+      "LF": 3,
+      "VG": 1
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 2
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 2
+     },
+     "existing": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 2
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 2
+     }
+    },
+    "deepseek": {
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 3,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 4,
+      "VG": 3
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 2,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 3,
+      "VG": 3
+     },
+     "existing": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 4,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 4,
+      "VG": 4
+     },
+     "base": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 4,
+      "FB": 0,
+      "UPB": 5,
+      "RII": 0,
+      "LF": 1,
+      "VG": 1
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 3,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 4,
+      "VG": 3
+     }
+    }
+   }
+  },
+  {
+   "key": "096d49c27770becf",
+   "question": 296,
+   "order": "BAC"
+  },
+  {
+   "key": "09803d4647d1da1d",
+   "question": 237,
+   "order": "BAC"
+  },
+  {
+   "key": "0a1e49e5fe3a25d0",
+   "question": 51,
+   "order": "BAC"
+  },
+  {
+   "key": "0a2e3d2d1a985cb2",
+   "question": 304,
+   "order": "BAC"
+  },
+  {
+   "key": "0a2e753b0bf8bde0",
+   "question": 4,
+   "order": "BAC"
+  },
+  {
+   "key": "0a577b25002dacbd",
+   "question": 310,
+   "order": "BAC"
+  },
+  {
+   "key": "0afc9e2e9ad5b619",
+   "question": 222,
+   "order": "BAC"
+  },
+  {
+   "key": "0b1e00addc221327",
+   "question": 15,
+   "order": "BAC"
+  },
+  {
+   "key": "0b32ebfbcf669bc0",
+   "question": 107,
+   "order": "BAC"
+  },
+  {
+   "key": "0b3583dad18b78ff",
+   "question": 228,
+   "order": "BAC"
+  },
+  {
+   "key": "0b4db1fa1bcfba98",
+   "question": 313,
+   "order": "BAC"
+  },
+  {
+   "key": "0b7aa056587f210a",
+   "question": 112,
+   "order": "BAC"
+  },
+  {
+   "key": "0b824ac2e0280765",
+   "question": 305,
+   "order": "BAC"
+  },
+  {
+   "key": "0b83af39896287ff",
+   "question": 67,
+   "order": "BAC"
+  },
+  {
+   "key": "0bf728429e7b0291",
+   "question": 189,
+   "order": "BAC"
+  },
+  {
+   "key": "0c715276188ba4c3",
+   "question": 148,
+   "order": "BAC"
+  },
+  {
+   "key": "0c7827b63afd6005",
+   "question": 229,
+   "order": "BAC"
+  },
+  {
+   "key": "0c9152928a519bae",
+   "question": 76,
+   "order": "BAC"
+  },
+  {
+   "key": "0cbde2ff26ce64bf",
+   "question": 52,
+   "order": "BAC"
+  },
+  {
+   "key": "0d3d5a9bf6daf0a5",
+   "question": 246,
+   "order": "BAC"
+  },
+  {
+   "key": "0d423612521ff4aa",
+   "question": 322,
+   "order": "BAC"
+  },
+  {
+   "key": "0d89865580beca11",
+   "question": 270,
+   "order": "BCA",
+   "grade": 1,
+   "costs": {
+    "screen": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 2108
+    },
+    "compiler": {
+     "attempts": 4,
+     "responses": 4,
+     "tokens": 6082
+    },
+    "optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1894
+    },
+    "direct_optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1444
+    },
+    "direct_decisive": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1550
+    }
+   },
+   "answers": {
+    "base": "0fc1cab7c6342c5577f5938256636539114e89f7cc7c60d3c5a05bc5a8c602a2",
+    "optional": "625e0ba7b8789c4e081927db6fda2c2f985733a3b0e05f9642c048f14e1eb5a8",
+    "direct_optional": "0c283c4396007ca93a0ecdd396842f2eedb52d092108ab905f7c2a0839e51746",
+    "direct_decisive": "af1ee7f4051494455e110e0a90236e84f55282318a281ff3fc1f6d478e28b530"
+   },
+   "scores": {
+    "qwen": {
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "base": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 2,
+      "FB": 0,
+      "UPB": 3,
+      "RII": 0,
+      "LF": 1,
+      "VG": 0
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 1,
+      "VG": 1
+     }
+    },
+    "deepseek": {
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "base": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 4,
+      "FB": 0,
+      "UPB": 4,
+      "RII": 0,
+      "LF": 1,
+      "VG": 1
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 1,
+      "VG": 1
+     }
+    }
+   }
+  },
+  {
+   "key": "0d9846b156fb1a9c",
+   "question": 44,
+   "order": "ABC"
+  },
+  {
+   "key": "0dd7023c79247a0f",
+   "question": 177,
+   "order": "ABC"
+  },
+  {
+   "key": "0de9a9f454f36b55",
+   "question": 294,
+   "order": "BAC"
+  },
+  {
+   "key": "0df4ae764859e0a5",
+   "question": 70,
+   "order": "BAC"
+  },
+  {
+   "key": "0dfa2353cb93f855",
+   "question": 46,
+   "order": "BAC"
+  },
+  {
+   "key": "0e30951b6de9b9c0",
+   "question": 68,
+   "order": "BAC"
+  },
+  {
+   "key": "0e314de2673d2b32",
+   "question": 299,
+   "order": "BAC"
+  },
+  {
+   "key": "0ea302e97ca8cd6e",
+   "question": 133,
+   "order": "ABC"
+  },
+  {
+   "key": "0ebe8ec950c537c1",
+   "question": 281,
+   "order": "BAC"
+  },
+  {
+   "key": "0ed694987abcef79",
+   "question": 360,
+   "order": "BAC"
+  },
+  {
+   "key": "0ffac0231a56ade8",
+   "question": 317,
+   "order": "BCA",
+   "grade": 0,
+   "costs": {
+    "screen": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1768
+    },
+    "compiler": {
+     "attempts": 4,
+     "responses": 4,
+     "tokens": 4910
+    },
+    "optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1328
+    },
+    "existing": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1238
+    },
+    "direct_optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 902
+    },
+    "direct_decisive": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 982
+    }
+   },
+   "answers": {
+    "base": "04de93829ebe987938c8838781a69de2a00fbdb880c6af8973c282f7f33af9a3",
+    "optional": "abdf481b61762cc0dfa5cc2c3b941d8adcd0e26db804ed4a6d92b2507b7485b3",
+    "existing": "031b65fd8200efd62704d2f50051ecd874b7acfcd0047be1c3d356298ffbab90",
+    "direct_optional": "9e35ac010c494f02003f3fb7fb298136ea152b3d1a9772ae42be3fec38ef6e05",
+    "direct_decisive": "2c7cabe2d7f8f5002535617e78bb78ce62b97430b9c9968709a5c342f118bcc7"
+   },
+   "scores": {
+    "qwen": {
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 2
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 2
+     },
+     "base": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 3,
+      "FB": 0,
+      "UPB": 4,
+      "RII": 0,
+      "LF": 1,
+      "VG": 1
+     },
+     "existing": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 2
+     }
+    },
+    "deepseek": {
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "base": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 2,
+      "FB": 0,
+      "UPB": 2,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "existing": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 2,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 1,
+      "VG": 3
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     }
+    }
+   }
+  },
+  {
+   "key": "103ab29d73854e00",
+   "question": 261,
+   "order": "ABC"
+  },
+  {
+   "key": "104e19ef330b67df",
+   "question": 3,
+   "order": "BAC"
+  },
+  {
+   "key": "10627f2fd1874e29",
+   "question": 43,
+   "order": "BAC"
+  },
+  {
+   "key": "108124d3a10938c3",
+   "question": 187,
+   "order": "ABC"
+  },
+  {
+   "key": "1089cb6b299bfeab",
+   "question": 101,
+   "order": "ABC"
+  },
+  {
+   "key": "10ae23f56fbfc434",
+   "question": 85,
+   "order": "CBA"
+  },
+  {
+   "key": "10d81d22a1877121",
+   "question": 66,
+   "order": "BAC"
+  },
+  {
+   "key": "110c483dc03a3dd9",
+   "question": 209,
+   "order": "ABC"
+  },
+  {
+   "key": "1172c94142559f72",
+   "question": 77,
+   "order": "ABC"
+  },
+  {
+   "key": "118fb3bf16804789",
+   "question": 276,
+   "order": "BAC"
+  },
+  {
+   "key": "11df025dabfc06c1",
+   "question": 208,
+   "order": "BCA",
+   "grade": 1,
+   "costs": {
+    "screen": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 2120
+    },
+    "compiler": {
+     "attempts": 4,
+     "responses": 4,
+     "tokens": 4350
+    },
+    "optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1160
+    },
+    "existing": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1137
+    },
+    "direct_optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1028
+    },
+    "direct_decisive": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 822
+    }
+   },
+   "answers": {
+    "base": "b8655917fa3e7c13c09666d9a6291b20871ee475b0bc817a82ad55753dbb0efa",
+    "optional": "89e695d7ad279b02f7ed8fc0a7fac224930b45e0608addd9965f40733adda6df",
+    "existing": "a2479f97499053bbb9116bd723c6f8315e33eedcf1ed970fd03031471ccf1d9d",
+    "direct_optional": "7913e34d99019d56ff2b22e78b43d61aee45ec0683c464678312aff5a8308d21",
+    "direct_decisive": "c65048facc9bf2e3e43594a15368e6313f1b6c0275852e3e85699641c1269d64"
+   },
+   "scores": {
+    "qwen": {
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 2
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "existing": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "base": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     }
+    },
+    "deepseek": {
+     "base": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "existing": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 1
+     }
+    }
+   }
+  },
+  {
+   "key": "12571fd5a89a9d75",
+   "question": 281,
+   "order": "BAC"
+  },
+  {
+   "key": "12d9efc39bb464e0",
+   "question": 175,
+   "order": "BAC"
+  },
+  {
+   "key": "135b91fca0723574",
+   "question": 324,
+   "order": "BAC"
+  },
+  {
+   "key": "13701e11a1a50901",
+   "question": 362,
+   "order": "ABC"
+  },
+  {
+   "key": "1371d6020fbb3a81",
+   "question": 299,
+   "order": "BCA",
+   "grade": 0,
+   "costs": {
+    "screen": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 2311
+    },
+    "compiler": {
+     "attempts": 5,
+     "responses": 5,
+     "tokens": 6730
+    },
+    "optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1261
+    },
+    "direct_optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 950
+    },
+    "direct_decisive": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 899
+    }
+   },
+   "answers": {
+    "base": "30ac8934228b15fa0512127e7ee049bcd81ffcf4eee5b514bf38f8dae5118125",
+    "optional": "a6276fe319e3c225d10e714d23e78af6220bc9a858b92188034fc12c2f9daf90",
+    "direct_optional": "55735e70ebf041fa38f31bbec1499ced89c24552e8dfa12366d3482f0501940e",
+    "direct_decisive": "757ac050c8055afa9e27d0c06258798b72700ddec73cd1a3ef59955c0bb4a51f"
+   },
+   "scores": {
+    "qwen": {
+     "optional": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 3,
+      "FB": 2,
+      "UPB": 0,
+      "RII": 3,
+      "LF": 0,
+      "VG": 1
+     },
+     "direct_decisive": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 4,
+      "FB": 4,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 1,
+      "VG": 2
+     },
+     "direct_optional": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 4,
+      "FB": 3,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 2
+     },
+     "base": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 2,
+      "LF": 0,
+      "VG": 1
+     }
+    },
+    "deepseek": {
+     "optional": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 4,
+      "FB": 4,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 2
+     },
+     "direct_optional": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 4,
+      "FB": 4,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 3
+     },
+     "base": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 2,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 2,
+      "LF": 1,
+      "VG": 1
+     },
+     "direct_decisive": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 4,
+      "FB": 4,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 2
+     }
+    }
+   }
+  },
+  {
+   "key": "13bbdd0562410917",
+   "question": 265,
+   "order": "BAC"
+  },
+  {
+   "key": "146a0594ab48069f",
+   "question": 283,
+   "order": "ABC"
+  },
+  {
+   "key": "14c451b1e3026785",
+   "question": 287,
+   "order": "BAC"
+  },
+  {
+   "key": "14d5b84974a90900",
+   "question": 291,
+   "order": "ABC"
+  },
+  {
+   "key": "14ea0652a3aaf985",
+   "question": 198,
+   "order": "BAC"
+  },
+  {
+   "key": "15107f5ab0ece792",
+   "question": 302,
+   "order": "BAC"
+  },
+  {
+   "key": "15a8cd40766f13b3",
+   "question": 299,
+   "order": "BAC"
+  },
+  {
+   "key": "15c6d4bef901ab02",
+   "question": 63,
+   "order": "ABC"
+  },
+  {
+   "key": "15ca94e9554fbcb0",
+   "question": 310,
+   "order": "BAC"
+  },
+  {
+   "key": "15d35451c9b7232c",
+   "question": 173,
+   "order": "BAC"
+  },
+  {
+   "key": "15d89f8bcd32ee1e",
+   "question": 356,
+   "order": "BAC"
+  },
+  {
+   "key": "15f554ef0c604e40",
+   "question": 335,
+   "order": "BAC"
+  },
+  {
+   "key": "1631196d0972cb75",
+   "question": 41,
+   "order": "BAC"
+  },
+  {
+   "key": "1637477c15219b69",
+   "question": 79,
+   "order": "BAC"
+  },
+  {
+   "key": "168c62844e909097",
+   "question": 128,
+   "order": "ABC"
+  },
+  {
+   "key": "16a6a8513212e226",
+   "question": 247,
+   "order": "BAC"
+  },
+  {
+   "key": "16e012aee5d00c44",
+   "question": 334,
+   "order": "BAC"
+  },
+  {
+   "key": "16f2e5a08ea86985",
+   "question": 269,
+   "order": "ABC"
+  },
+  {
+   "key": "16f93cd0550146f2",
+   "question": 144,
+   "order": "BAC"
+  },
+  {
+   "key": "17251dc6e1e0f519",
+   "question": 286,
+   "order": "BAC"
+  },
+  {
+   "key": "177c6d887a23385a",
+   "question": 237,
+   "order": "BAC"
+  },
+  {
+   "key": "178065144f702eae",
+   "question": 146,
+   "order": "ABC"
+  },
+  {
+   "key": "17da0612967c67e3",
+   "question": 319,
+   "order": "ABC"
+  },
+  {
+   "key": "183ce688b5c38a3b",
+   "question": 76,
+   "order": "BAC"
+  },
+  {
+   "key": "186a5132e0fb1abf",
+   "question": 51,
+   "order": "BAC"
+  },
+  {
+   "key": "1873f49f742f32ed",
+   "question": 232,
+   "order": "BAC"
+  },
+  {
+   "key": "193b1b7c316af2d7",
+   "question": 88,
+   "order": "BAC"
+  },
+  {
+   "key": "19625f0a46c09069",
+   "question": 26,
+   "order": "BAC"
+  },
+  {
+   "key": "19a3a362704bbdeb",
+   "question": 170,
+   "order": "BAC"
+  },
+  {
+   "key": "19aac78d1c52d218",
+   "question": 0,
+   "order": "BAC"
+  },
+  {
+   "key": "1a0785e68a14758f",
+   "question": 206,
+   "order": "BAC"
+  },
+  {
+   "key": "1a29ff3da0999164",
+   "question": 201,
+   "order": "ABC"
+  },
+  {
+   "key": "1a7c49c303ce8d0a",
+   "question": 6,
+   "order": "BAC"
+  },
+  {
+   "key": "1ab7c93595739571",
+   "question": 103,
+   "order": "BAC"
+  },
+  {
+   "key": "1acf6eac8377671c",
+   "question": 140,
+   "order": "BAC"
+  },
+  {
+   "key": "1afa833db5644b46",
+   "question": 260,
+   "order": "BAC"
+  },
+  {
+   "key": "1bac6d330f44f364",
+   "question": 250,
+   "order": "BAC"
+  },
+  {
+   "key": "1c4e3d9ce29f00d6",
+   "question": 125,
+   "order": "BAC"
+  },
+  {
+   "key": "1c6e70d94cc7faca",
+   "question": 325,
+   "order": "BAC"
+  },
+  {
+   "key": "1caf9b9c69a43066",
+   "question": 214,
+   "order": "BAC"
+  },
+  {
+   "key": "1cc0b839590c79ad",
+   "question": 160,
+   "order": "BAC"
+  },
+  {
+   "key": "1d15164b8e3e0372",
+   "question": 261,
+   "order": "ABC"
+  },
+  {
+   "key": "1d2366c1ab5c3359",
+   "question": 358,
+   "order": "ABC"
+  },
+  {
+   "key": "1d3bbbbb1a1142fd",
+   "question": 192,
+   "order": "BCA",
+   "grade": 1,
+   "costs": {
+    "screen": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 2459
+    },
+    "compiler": {
+     "attempts": 4,
+     "responses": 4,
+     "tokens": 5890
+    },
+    "optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1716
+    },
+    "existing": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1685
+    },
+    "direct_optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1458
+    },
+    "direct_decisive": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1408
+    }
+   },
+   "answers": {
+    "base": "4230c9afb35b5c775b8036c4889fde91bfcd348bb38948526bd656e2b384750e",
+    "optional": "9ade5cc2041ce26b55d3f8d997d92e124a7a2a5be828e1d974a14a8636cff6bd",
+    "existing": "8ce9db68ec103808b4cd4a0caee7a3b15181646a46eceb8161649b6f9462714f",
+    "direct_optional": "b7d8c25a42871ee1578deeb239131a2f659255faf8fd0230592dc93455ba15c3",
+    "direct_decisive": "b87f09868b1c211a8b4dbc1c2e080963d358733077a998868b851dfef17b5b17"
+   },
+   "scores": {
+    "qwen": {
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 1
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "base": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 4,
+      "FB": 0,
+      "UPB": 5,
+      "RII": 0,
+      "LF": 2,
+      "VG": 0
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "existing": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 1
+     }
+    },
+    "deepseek": {
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "existing": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "base": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 4,
+      "FB": 0,
+      "UPB": 4,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     }
+    }
+   }
+  },
+  {
+   "key": "1d439ea34259836f",
+   "question": 269,
+   "order": "BAC"
+  },
+  {
+   "key": "1d8c1e0ade63574b",
+   "question": 337,
+   "order": "BAC"
+  },
+  {
+   "key": "1dc67f2e4969da22",
+   "question": 8,
+   "order": "BAC"
+  },
+  {
+   "key": "1dea70545b54198e",
+   "question": 46,
+   "order": "BAC"
+  },
+  {
+   "key": "1e08b3b9aa97e686",
+   "question": 280,
+   "order": "BAC"
+  },
+  {
+   "key": "1e2fdf63eeca6eb2",
+   "question": 340,
+   "order": "ABC"
+  },
+  {
+   "key": "1e45a688007dc07c",
+   "question": 324,
+   "order": "ABC"
+  },
+  {
+   "key": "1ecaba86ad03e21d",
+   "question": 31,
+   "order": "BAC"
+  },
+  {
+   "key": "1f25efe6ef394086",
+   "question": 284,
+   "order": "ABC"
+  },
+  {
+   "key": "1f4d170c0e6e4c7e",
+   "question": 351,
+   "order": "ABC"
+  },
+  {
+   "key": "1f685b21f7f12a9a",
+   "question": 184,
+   "order": "BAC"
+  },
+  {
+   "key": "1f85ab0734ae65e2",
+   "question": 294,
+   "order": "BAC"
+  },
+  {
+   "key": "1f8cda48e04745af",
+   "question": 310,
+   "order": "BAC"
+  },
+  {
+   "key": "1fe4431f56d5d180",
+   "question": 97,
+   "order": "BAC"
+  },
+  {
+   "key": "20444cc2a2c34854",
+   "question": 280,
+   "order": "BAC"
+  },
+  {
+   "key": "20e81d8255487478",
+   "question": 349,
+   "order": "BAC"
+  },
+  {
+   "key": "20f5fc2bac622cb2",
+   "question": 345,
+   "order": "BAC"
+  },
+  {
+   "key": "2148525465b3823c",
+   "question": 259,
+   "order": "BAC"
+  },
+  {
+   "key": "218e860f6edd6295",
+   "question": 159,
+   "order": "ABC"
+  },
+  {
+   "key": "21a41ea5e3e6441b",
+   "question": 327,
+   "order": "BCA",
+   "grade": 0,
+   "costs": {
+    "screen": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1411
+    },
+    "compiler": {
+     "attempts": 4,
+     "responses": 4,
+     "tokens": 6496
+    },
+    "optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1320
+    },
+    "existing": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1246
+    },
+    "direct_optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1038
+    },
+    "direct_decisive": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1103
+    }
+   },
+   "answers": {
+    "base": "f0835a26f7206781d2e6a04d9da75daf1116e47198d02354b4379391790df8aa",
+    "optional": "ab5a70b1f8d18c5382ddc886e05f00ae3befed9a0f03a11d99f3dcde30757767",
+    "existing": "2b2d386ce62df480815ba60ee44c5fbde83ea6f7e20b5c310fd7f452f646738b",
+    "direct_optional": "4d90738a100862e1e2d88b69ae00d694ba5e49ddbcedce092e335a4d143ab9f0",
+    "direct_decisive": "df2b4e1c81dbf4f2ea7ea87993dbff2a68268393cac714cdd2bc8d6c09cf0c34"
+   },
+   "scores": {
+    "qwen": {
+     "existing": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 2
+     },
+     "base": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 1,
+      "VG": 0
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 2
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 1,
+      "VG": 1
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 2
+     }
+    },
+    "deepseek": {
+     "existing": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "base": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 1,
+      "VG": 2
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     }
+    }
+   }
+  },
+  {
+   "key": "21e4201cff3e743b",
+   "question": 236,
+   "order": "BAC"
+  },
+  {
+   "key": "22692c99de3fb1b6",
+   "question": 275,
+   "order": "ABC"
+  },
+  {
+   "key": "22f8f27b90308c32",
+   "question": 99,
+   "order": "BAC"
+  },
+  {
+   "key": "2315d71c4b2941ed",
+   "question": 291,
+   "order": "BAC"
+  },
+  {
+   "key": "233fa29b45a0ee23",
+   "question": 74,
+   "order": "BAC"
+  },
+  {
+   "key": "2359e53b5694fbbb",
+   "question": 319,
+   "order": "ABC"
+  },
+  {
+   "key": "23b505b241ee15be",
+   "question": 123,
+   "order": "BAC"
+  },
+  {
+   "key": "23bfbed36067686f",
+   "question": 128,
+   "order": "BAC"
+  },
+  {
+   "key": "242674cd0c51e0c0",
+   "question": 174,
+   "order": "BAC"
+  },
+  {
+   "key": "244215ec33fedad0",
+   "question": 187,
+   "order": "ABC"
+  },
+  {
+   "key": "24903b82299f626f",
+   "question": 340,
+   "order": "BAC"
+  },
+  {
+   "key": "24d557f88a299b95",
+   "question": 210,
+   "order": "CBA"
+  },
+  {
+   "key": "24eb108e2c746b32",
+   "question": 31,
+   "order": "BAC"
+  },
+  {
+   "key": "2516f0b867a4813f",
+   "question": 208,
+   "order": "ABC"
+  },
+  {
+   "key": "25262cc9edee544f",
+   "question": 274,
+   "order": "BCA",
+   "grade": 1,
+   "costs": {
+    "screen": {
+     "attempts": 2,
+     "responses": 1,
+     "tokens": 2733
+    },
+    "compiler": {
+     "attempts": 5,
+     "responses": 5,
+     "tokens": 7101
+    },
+    "optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1325
+    },
+    "existing": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1027
+    },
+    "direct_optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 962
+    },
+    "direct_decisive": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1064
+    }
+   },
+   "answers": {
+    "base": "19e351551e8196b6a6a201abaf5f91a8758ee4164636bf654a21a7152f60c29d",
+    "optional": "5180141811a0a7afe1af1c9c036f40a63e67924c629001879cc4b4b0f9041219",
+    "existing": "38870a79d1278280f32958ee750e50e825650b33e0e562371dfcf31564aeba79",
+    "direct_optional": "f2a6fc5d3e58b4a1a39be13dbebf508f086c98d9cab1f8096c05484895356370",
+    "direct_decisive": "8034bbb8f05de2bcceec09a7e6d4edf29e8c03c24e4510d2a9522c72c91d31e7"
+   },
+   "scores": {
+    "qwen": {
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 2
+     },
+     "base": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 4,
+      "FB": 0,
+      "UPB": 4,
+      "RII": 0,
+      "LF": 2,
+      "VG": 1
+     },
+     "optional": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 2,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 2,
+      "LF": 0,
+      "VG": 2
+     },
+     "existing": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 2,
+      "FB": 0,
+      "UPB": 2,
+      "RII": 2,
+      "LF": 0,
+      "VG": 2
+     },
+     "direct_optional": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 2,
+      "FB": 0,
+      "UPB": 2,
+      "RII": 2,
+      "LF": 0,
+      "VG": 2
+     }
+    },
+    "deepseek": {
+     "optional": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 2,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 2,
+      "LF": 0,
+      "VG": 2
+     },
+     "existing": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 2,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 2,
+      "LF": 0,
+      "VG": 2
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 2,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 2,
+      "VG": 3
+     },
+     "direct_optional": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 3,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 3,
+      "LF": 1,
+      "VG": 3
+     },
+     "base": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 4,
+      "FB": 0,
+      "UPB": 5,
+      "RII": 0,
+      "LF": 1,
+      "VG": 2
+     }
+    }
+   }
+  },
+  {
+   "key": "25887fcfd7cfb889",
+   "question": 52,
+   "order": "BAC"
+  },
+  {
+   "key": "25b28a151178d39b",
+   "question": 264,
+   "order": "CBA"
+  },
+  {
+   "key": "25b3e63124bea745",
+   "question": 334,
+   "order": "BCA",
+   "grade": 1,
+   "costs": {
+    "screen": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 2289
+    },
+    "compiler": {
+     "attempts": 4,
+     "responses": 4,
+     "tokens": 5798
+    },
+    "optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1575
+    },
+    "existing": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1186
+    },
+    "direct_optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1099
+    },
+    "direct_decisive": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1083
+    }
+   },
+   "answers": {
+    "base": "29c25abf0cb8aaf7be982915dd429c53dcb495bd66c66af2c8e058a2044951a6",
+    "optional": "21ec9e47193423dd7863344ffbc26af100c1a0dfcedcdb530906513a48f39448",
+    "existing": "b531c1ad01a9a8e2b56a05e3e506e9f5333aa78c5c2bebf9e81f93d46fcd8019",
+    "direct_optional": "706cea890a3506f178abe1276522a20dc92c10bbf49db2a4d6a36c07236f1187",
+    "direct_decisive": "6c8a274b63353be73eb83ee1607b0aaca543e0796688f37212ee589b1ea0e232"
+   },
+   "scores": {
+    "qwen": {
+     "base": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 2,
+      "FB": 0,
+      "UPB": 1,
+      "RII": 0,
+      "LF": 2,
+      "VG": 0
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "existing": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 2
+     }
+    },
+    "deepseek": {
+     "existing": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 1
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 1,
+      "VG": 1
+     },
+     "base": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 1,
+      "VG": 0
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 1
+     }
+    }
+   }
+  },
+  {
+   "key": "25bc477b67b11707",
+   "question": 282,
+   "order": "BAC"
+  },
+  {
+   "key": "26142835649dd71c",
+   "question": 312,
+   "order": "BAC"
+  },
+  {
+   "key": "2672d3dc4e42bbe0",
+   "question": 0,
+   "order": "BAC"
+  },
+  {
+   "key": "2691d0fabef670fa",
+   "question": 97,
+   "order": "BAC"
+  },
+  {
+   "key": "26c1cc0ac4e233bd",
+   "question": 192,
+   "order": "CBA"
+  },
+  {
+   "key": "274a2e20621fc73b",
+   "question": 280,
+   "order": "BAC"
+  },
+  {
+   "key": "27ce08773088ac99",
+   "question": 149,
+   "order": "BAC"
+  },
+  {
+   "key": "2805b70d50f80336",
+   "question": 22,
+   "order": "BAC"
+  },
+  {
+   "key": "28063084e3bb64d9",
+   "question": 34,
+   "order": "ABC"
+  },
+  {
+   "key": "2839a58f4607aead",
+   "question": 64,
+   "order": "BAC"
+  },
+  {
+   "key": "288ddb94a49d4e31",
+   "question": 266,
+   "order": "BAC"
+  },
+  {
+   "key": "297272c971b0eff0",
+   "question": 240,
+   "order": "BAC"
+  },
+  {
+   "key": "2a16ab431e869c93",
+   "question": 158,
+   "order": "BAC"
+  },
+  {
+   "key": "2a2184e1ded5d4ff",
+   "question": 200,
+   "order": "BAC"
+  },
+  {
+   "key": "2a4bb527665555e6",
+   "question": 47,
+   "order": "CBA"
+  },
+  {
+   "key": "2b51f9a1e8245f64",
+   "question": 181,
+   "order": "BAC"
+  },
+  {
+   "key": "2bfbfebfb23cd322",
+   "question": 155,
+   "order": "BAC"
+  },
+  {
+   "key": "2c54110b09d1d8c6",
+   "question": 10,
+   "order": "BAC"
+  },
+  {
+   "key": "2c82101ec8adbc7d",
+   "question": 130,
+   "order": "BAC"
+  },
+  {
+   "key": "2c82ede8bc4d70ce",
+   "question": 6,
+   "order": "BAC"
+  },
+  {
+   "key": "2cd46b414a1a74be",
+   "question": 232,
+   "order": "ABC"
+  },
+  {
+   "key": "2cfaa0c279c42ca2",
+   "question": 258,
+   "order": "ABC"
+  },
+  {
+   "key": "2da9c9d26e08b4e9",
+   "question": 26,
+   "order": "ABC"
+  },
+  {
+   "key": "2e07e81e90091074",
+   "question": 205,
+   "order": "BAC"
+  },
+  {
+   "key": "2e391ee9ff250547",
+   "question": 114,
+   "order": "BAC"
+  },
+  {
+   "key": "2e9715fb019a4dff",
+   "question": 263,
+   "order": "BAC"
+  },
+  {
+   "key": "2ea76fb50818d210",
+   "question": 178,
+   "order": "BAC"
+  },
+  {
+   "key": "2ec24c896b2ed172",
+   "question": 84,
+   "order": "BAC"
+  },
+  {
+   "key": "2efba50867829b89",
+   "question": 359,
+   "order": "BAC"
+  },
+  {
+   "key": "2fc224f8205c39e5",
+   "question": 19,
+   "order": "BAC"
+  },
+  {
+   "key": "2fc26463c2eb70ce",
+   "question": 152,
+   "order": "BAC"
+  },
+  {
+   "key": "2fe30819ae560398",
+   "question": 82,
+   "order": "BAC"
+  },
+  {
+   "key": "3039f0992330c3ba",
+   "question": 185,
+   "order": "BAC"
+  },
+  {
+   "key": "305672ad9eece9ad",
+   "question": 317,
+   "order": "ABC"
+  },
+  {
+   "key": "308a4fbfb7836147",
+   "question": 59,
+   "order": "BAC"
+  },
+  {
+   "key": "30d6ea8dfefcaefc",
+   "question": 263,
+   "order": "BAC"
+  },
+  {
+   "key": "30e92877daba2c99",
+   "question": 240,
+   "order": "BAC"
+  },
+  {
+   "key": "3125f2eda3682a39",
+   "question": 303,
+   "order": "BAC"
+  },
+  {
+   "key": "319ba73d6ce717b9",
+   "question": 241,
+   "order": "CBA"
+  },
+  {
+   "key": "31c7f94b6e782a30",
+   "question": 224,
+   "order": "BAC"
+  },
+  {
+   "key": "31e144c86735dc3f",
+   "question": 91,
+   "order": "ABC"
+  },
+  {
+   "key": "31f364062cb1ff40",
+   "question": 177,
+   "order": "ABC"
+  },
+  {
+   "key": "32096594e10596ef",
+   "question": 68,
+   "order": "BAC"
+  },
+  {
+   "key": "32be2c864f8678e5",
+   "question": 221,
+   "order": "BAC"
+  },
+  {
+   "key": "32ddf9217ad46adb",
+   "question": 116,
+   "order": "BAC"
+  },
+  {
+   "key": "32f2b0a7ab016747",
+   "question": 136,
+   "order": "BAC"
+  },
+  {
+   "key": "3302fb7a7c8a1fb8",
+   "question": 16,
+   "order": "ABC"
+  },
+  {
+   "key": "330e5bf8e6ffae79",
+   "question": 309,
+   "order": "BAC"
+  },
+  {
+   "key": "3323216dd09b2f0c",
+   "question": 92,
+   "order": "ABC"
+  },
+  {
+   "key": "34041cc307655101",
+   "question": 61,
+   "order": "BAC"
+  },
+  {
+   "key": "341dd1ddca046556",
+   "question": 28,
+   "order": "BAC"
+  },
+  {
+   "key": "34aa8d4e7f800f25",
+   "question": 48,
+   "order": "BAC"
+  },
+  {
+   "key": "34d1e9500efb3461",
+   "question": 20,
+   "order": "BAC"
+  },
+  {
+   "key": "3556edc57f4a0cc1",
+   "question": 211,
+   "order": "BAC"
+  },
+  {
+   "key": "35847a0aa76f17b0",
+   "question": 235,
+   "order": "ABC"
+  },
+  {
+   "key": "358ba7d7523246d1",
+   "question": 155,
+   "order": "ABC"
+  },
+  {
+   "key": "35ac3c4ef7da3848",
+   "question": 98,
+   "order": "BAC"
+  },
+  {
+   "key": "36615ff441f3ca5b",
+   "question": 298,
+   "order": "BAC"
+  },
+  {
+   "key": "36679c3860619848",
+   "question": 47,
+   "order": "CBA"
+  },
+  {
+   "key": "3668f24a6f1f803d",
+   "question": 270,
+   "order": "BAC"
+  },
+  {
+   "key": "367ff03d6680151f",
+   "question": 71,
+   "order": "ABC"
+  },
+  {
+   "key": "36db3fdef298ad1d",
+   "question": 332,
+   "order": "BAC"
+  },
+  {
+   "key": "36f786e001d276c6",
+   "question": 363,
+   "order": "BAC"
+  },
+  {
+   "key": "37097c6ae419b485",
+   "question": 339,
+   "order": "CBA"
+  },
+  {
+   "key": "37346f12b1da07c6",
+   "question": 176,
+   "order": "CBA"
+  },
+  {
+   "key": "3754bc89ad41829a",
+   "question": 42,
+   "order": "BAC"
+  },
+  {
+   "key": "378aa13fac1cfb3a",
+   "question": 212,
+   "order": "BAC"
+  },
+  {
+   "key": "3817bb9d59be88c1",
+   "question": 158,
+   "order": "BAC"
+  },
+  {
+   "key": "3884b6e4e1657cd0",
+   "question": 255,
+   "order": "BAC"
+  },
+  {
+   "key": "38996895d060f858",
+   "question": 310,
+   "order": "BAC"
+  },
+  {
+   "key": "38c708bd54743538",
+   "question": 339,
+   "order": "CBA"
+  },
+  {
+   "key": "38c992ff37aa160a",
+   "question": 330,
+   "order": "BAC"
+  },
+  {
+   "key": "38d15b22fbaee2ba",
+   "question": 329,
+   "order": "BAC"
+  },
+  {
+   "key": "39085d6c09257b38",
+   "question": 192,
+   "order": "CBA"
+  },
+  {
+   "key": "3923fb7018e0117b",
+   "question": 250,
+   "order": "BAC"
+  },
+  {
+   "key": "398d6a2f0f1965c3",
+   "question": 255,
+   "order": "BAC"
+  },
+  {
+   "key": "39a289903f1cc60a",
+   "question": 258,
+   "order": "ABC"
+  },
+  {
+   "key": "39b388ad89f8c1c6",
+   "question": 271,
+   "order": "BAC"
+  },
+  {
+   "key": "39cbcc4f5024a7d4",
+   "question": 42,
+   "order": "BAC"
+  },
+  {
+   "key": "39f78a2e073bd054",
+   "question": 341,
+   "order": "CBA"
+  },
+  {
+   "key": "3a58d2b2922f538d",
+   "question": 363,
+   "order": "ABC"
+  },
+  {
+   "key": "3a629809adfd39a9",
+   "question": 92,
+   "order": "BAC"
+  },
+  {
+   "key": "3aadefcdb7c76923",
+   "question": 228,
+   "order": "BAC"
+  },
+  {
+   "key": "3b1a134833d53815",
+   "question": 322,
+   "order": "CBA"
+  },
+  {
+   "key": "3b2acd49c5183d8b",
+   "question": 46,
+   "order": "BAC"
+  },
+  {
+   "key": "3b47807647a5049a",
+   "question": 57,
+   "order": "BAC"
+  },
+  {
+   "key": "3b8aee5096770d23",
+   "question": 320,
+   "order": "BAC"
+  },
+  {
+   "key": "3bfa5c97b6ba2490",
+   "question": 177,
+   "order": "BAC"
+  },
+  {
+   "key": "3c40297b77408c1b",
+   "question": 178,
+   "order": "BAC"
+  },
+  {
+   "key": "3c67f82b2d377ad6",
+   "question": 69,
+   "order": "BAC"
+  },
+  {
+   "key": "3c7a6fe508562d6a",
+   "question": 198,
+   "order": "BAC"
+  },
+  {
+   "key": "3c9362c1b62fc7c9",
+   "question": 335,
+   "order": "BAC"
+  },
+  {
+   "key": "3ca2e8adcc2fa470",
+   "question": 76,
+   "order": "BAC"
+  },
+  {
+   "key": "3cbe0a1e013e7476",
+   "question": 171,
+   "order": "BAC"
+  },
+  {
+   "key": "3cca2279ec46e1f9",
+   "question": 363,
+   "order": "BAC"
+  },
+  {
+   "key": "3cd785b7ec253dd8",
+   "question": 80,
+   "order": "BAC"
+  },
+  {
+   "key": "3d02dbc41376deab",
+   "question": 309,
+   "order": "CBA"
+  },
+  {
+   "key": "3d30e401304ae056",
+   "question": 344,
+   "order": "BAC"
+  },
+  {
+   "key": "3ddb6ba29b1de54f",
+   "question": 357,
+   "order": "BAC"
+  },
+  {
+   "key": "3df66d3e04401178",
+   "question": 145,
+   "order": "BAC"
+  },
+  {
+   "key": "3dfc4ff8decbf469",
+   "question": 65,
+   "order": "ABC"
+  },
+  {
+   "key": "3e19d5e91be63f5c",
+   "question": 302,
+   "order": "ABC"
+  },
+  {
+   "key": "3ef1a65c26a76fd9",
+   "question": 227,
+   "order": "BCA",
+   "grade": 0,
+   "costs": {
+    "screen": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1891
+    },
+    "compiler": {
+     "attempts": 4,
+     "responses": 4,
+     "tokens": 5740
+    },
+    "optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1148
+    },
+    "direct_optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 918
+    },
+    "direct_decisive": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 971
+    }
+   },
+   "answers": {
+    "base": "8482efbb371e9ca04fab63414d5a69f4aedda5463c6f2568698d07fe93e844ac",
+    "optional": "805b32ffe3a1a50e28ca998104d071917c3db6106c728329ebe0ae6e733e42da",
+    "direct_optional": "4ac0090b2e4c4abc65d4e7bb9adff0b27b5a43aaa4bcafa9de39505418885392",
+    "direct_decisive": "ef848e3a9fa39eb524019975373080208445ff68e237d3a5db519aa39b2a901b"
+   },
+   "scores": {
+    "qwen": {
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "base": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     }
+    },
+    "deepseek": {
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 1
+     },
+     "base": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     }
+    }
+   }
+  },
+  {
+   "key": "3f176fa1ff0f3aa6",
+   "question": 352,
+   "order": "BAC"
+  },
+  {
+   "key": "3f1f6b8174d00532",
+   "question": 287,
+   "order": "BAC"
+  },
+  {
+   "key": "3f3f0ba4626122fe",
+   "question": 135,
+   "order": "CBA"
+  },
+  {
+   "key": "3f981fdb84b23b91",
+   "question": 129,
+   "order": "BAC"
+  },
+  {
+   "key": "3fb110c755e52995",
+   "question": 34,
+   "order": "ABC"
+  },
+  {
+   "key": "3fbd5011ebf22b06",
+   "question": 3,
+   "order": "BAC"
+  },
+  {
+   "key": "3fe44ddbdca2774f",
+   "question": 92,
+   "order": "ABC"
+  },
+  {
+   "key": "3ff64e9ef12809d4",
+   "question": 287,
+   "order": "ABC"
+  },
+  {
+   "key": "403186172e5b0a7a",
+   "question": 144,
+   "order": "BAC"
+  },
+  {
+   "key": "40332142269aee46",
+   "question": 225,
+   "order": "BAC"
+  },
+  {
+   "key": "407416e8b6dab017",
+   "question": 259,
+   "order": "BAC"
+  },
+  {
+   "key": "413be0b6632e5c2e",
+   "question": 10,
+   "order": "BAC"
+  },
+  {
+   "key": "415f0414c00e7511",
+   "question": 73,
+   "order": "CBA"
+  },
+  {
+   "key": "419fbb84062f5822",
+   "question": 339,
+   "order": "BAC"
+  },
+  {
+   "key": "42077db3e6881877",
+   "question": 165,
+   "order": "BAC"
+  },
+  {
+   "key": "4265460b951fdfa7",
+   "question": 347,
+   "order": "BAC"
+  },
+  {
+   "key": "4287e2927e8ebf60",
+   "question": 53,
+   "order": "BAC"
+  },
+  {
+   "key": "42abba5b395f6380",
+   "question": 7,
+   "order": "ABC"
+  },
+  {
+   "key": "42b924e6f8ecf032",
+   "question": 294,
+   "order": "BAC"
+  },
+  {
+   "key": "42eb54c2609092fc",
+   "question": 158,
+   "order": "BAC"
+  },
+  {
+   "key": "4305de71f2c3b616",
+   "question": 124,
+   "order": "BAC"
+  },
+  {
+   "key": "4326f1234bbbc145",
+   "question": 48,
+   "order": "BAC"
+  },
+  {
+   "key": "433287cfd7c74448",
+   "question": 12,
+   "order": "BAC"
+  },
+  {
+   "key": "4355081df7cb122a",
+   "question": 44,
+   "order": "BAC"
+  },
+  {
+   "key": "438395026e932e7b",
+   "question": 168,
+   "order": "ABC"
+  },
+  {
+   "key": "438cced61a84428e",
+   "question": 330,
+   "order": "BAC"
+  },
+  {
+   "key": "4398791938948f84",
+   "question": 361,
+   "order": "ABC"
+  },
+  {
+   "key": "43c1bbae087a8d06",
+   "question": 192,
+   "order": "CBA"
+  },
+  {
+   "key": "43d1e20bf07deed4",
+   "question": 225,
+   "order": "BAC"
+  },
+  {
+   "key": "43d92f46d2f173fc",
+   "question": 263,
+   "order": "BAC"
+  },
+  {
+   "key": "43fafc7426489040",
+   "question": 143,
+   "order": "BAC"
+  },
+  {
+   "key": "4400f982ad448c20",
+   "question": 148,
+   "order": "BAC"
+  },
+  {
+   "key": "445ab5d162c3ee2c",
+   "question": 206,
+   "order": "BAC"
+  },
+  {
+   "key": "44b8a28c9abf465c",
+   "question": 23,
+   "order": "BAC"
+  },
+  {
+   "key": "44e3aec46302c1ff",
+   "question": 62,
+   "order": "BAC"
+  },
+  {
+   "key": "44ea5315edda6c8e",
+   "question": 49,
+   "order": "BAC"
+  },
+  {
+   "key": "452969c09c8bbfd8",
+   "question": 244,
+   "order": "ABC"
+  },
+  {
+   "key": "45457c513e4c5822",
+   "question": 52,
+   "order": "BAC"
+  },
+  {
+   "key": "457307d3c731c301",
+   "question": 182,
+   "order": "BAC"
+  },
+  {
+   "key": "459a31ad51a31d65",
+   "question": 276,
+   "order": "BAC"
+  },
+  {
+   "key": "45faff5a87ca3a3e",
+   "question": 169,
+   "order": "BAC"
+  },
+  {
+   "key": "45fbc8cc02ce6861",
+   "question": 240,
+   "order": "BAC"
+  },
+  {
+   "key": "45fc4351d3ed2370",
+   "question": 80,
+   "order": "BAC"
+  },
+  {
+   "key": "46587216abe0f05c",
+   "question": 189,
+   "order": "BAC"
+  },
+  {
+   "key": "467b7d64f092dd82",
+   "question": 289,
+   "order": "BAC"
+  },
+  {
+   "key": "4686d1c3b6e5a589",
+   "question": 87,
+   "order": "BAC"
+  },
+  {
+   "key": "46ada8116244f6b0",
+   "question": 72,
+   "order": "BAC"
+  },
+  {
+   "key": "46bc90ff453d920e",
+   "question": 270,
+   "order": "BAC"
+  },
+  {
+   "key": "46cda799791e122b",
+   "question": 315,
+   "order": "BAC"
+  },
+  {
+   "key": "46de7c5026323b94",
+   "question": 298,
+   "order": "BAC"
+  },
+  {
+   "key": "472ce702dafd48ba",
+   "question": 39,
+   "order": "ABC"
+  },
+  {
+   "key": "47925db96270232b",
+   "question": 120,
+   "order": "ABC"
+  },
+  {
+   "key": "47ecc6b244ebe09c",
+   "question": 16,
+   "order": "ABC"
+  },
+  {
+   "key": "48649e3190368e42",
+   "question": 250,
+   "order": "BAC"
+  },
+  {
+   "key": "48cd1a9962f345b7",
+   "question": 210,
+   "order": "CBA"
+  },
+  {
+   "key": "4978fef54ecb3d54",
+   "question": 341,
+   "order": "CBA"
+  },
+  {
+   "key": "49a3f11c4245c7c2",
+   "question": 4,
+   "order": "BAC"
+  },
+  {
+   "key": "49c3041aec9a1297",
+   "question": 84,
+   "order": "ABC"
+  },
+  {
+   "key": "49d3176d84648a03",
+   "question": 128,
+   "order": "BAC"
+  },
+  {
+   "key": "49fb41acaeca3a71",
+   "question": 296,
+   "order": "BAC"
+  },
+  {
+   "key": "4ac85ec310ccb98c",
+   "question": 123,
+   "order": "BAC"
+  },
+  {
+   "key": "4ace6314d9dafd45",
+   "question": 84,
+   "order": "BAC"
+  },
+  {
+   "key": "4bd19ff6045d0625",
+   "question": 78,
+   "order": "BAC"
+  },
+  {
+   "key": "4bff4cd937458075",
+   "question": 316,
+   "order": "BAC"
+  },
+  {
+   "key": "4c19e0ced0e287b3",
+   "question": 102,
+   "order": "BAC"
+  },
+  {
+   "key": "4c4c5f8516b65639",
+   "question": 293,
+   "order": "ABC"
+  },
+  {
+   "key": "4c6c43f8da0d175b",
+   "question": 99,
+   "order": "BAC"
+  },
+  {
+   "key": "4c814dff70f49781",
+   "question": 212,
+   "order": "BAC"
+  },
+  {
+   "key": "4c8a20f94d0c27fe",
+   "question": 172,
+   "order": "BAC"
+  },
+  {
+   "key": "4c8e33254ed6686c",
+   "question": 305,
+   "order": "BAC"
+  },
+  {
+   "key": "4cc819d4ba142326",
+   "question": 51,
+   "order": "BAC"
+  },
+  {
+   "key": "4d0c79d7d2f18df3",
+   "question": 277,
+   "order": "BAC"
+  },
+  {
+   "key": "4d16a426366027e7",
+   "question": 95,
+   "order": "ABC"
+  },
+  {
+   "key": "4d21dd58a795506e",
+   "question": 302,
+   "order": "BAC"
+  },
+  {
+   "key": "4d34cff48ef56891",
+   "question": 88,
+   "order": "BAC"
+  },
+  {
+   "key": "4d3c5beae6c59688",
+   "question": 187,
+   "order": "ABC"
+  },
+  {
+   "key": "4d7ba5ff8a7f16e8",
+   "question": 253,
+   "order": "BAC"
+  },
+  {
+   "key": "4db77a378355ca6b",
+   "question": 115,
+   "order": "ABC"
+  },
+  {
+   "key": "4e91ff6352c9b509",
+   "question": 200,
+   "order": "BAC"
+  },
+  {
+   "key": "4f369b57ea91823b",
+   "question": 166,
+   "order": "BAC"
+  },
+  {
+   "key": "4f38f0594fb11094",
+   "question": 254,
+   "order": "BAC"
+  },
+  {
+   "key": "4f4272536d144e5a",
+   "question": 136,
+   "order": "BAC"
+  },
+  {
+   "key": "4f9daa2bae62f1ce",
+   "question": 196,
+   "order": "BAC"
+  },
+  {
+   "key": "4ff5ef8d5879f1e1",
+   "question": 47,
+   "order": "BAC"
+  },
+  {
+   "key": "502c9738bdc5264c",
+   "question": 99,
+   "order": "BAC"
+  },
+  {
+   "key": "5109c45d0a61f8dd",
+   "question": 184,
+   "order": "BAC"
+  },
+  {
+   "key": "51a17691ee2e1825",
+   "question": 171,
+   "order": "BAC"
+  },
+  {
+   "key": "51a52ac34be74da5",
+   "question": 224,
+   "order": "BAC"
+  },
+  {
+   "key": "51c5134fcd9b5b01",
+   "question": 236,
+   "order": "ABC"
+  },
+  {
+   "key": "51f0baaf6fec4e2f",
+   "question": 188,
+   "order": "BAC"
+  },
+  {
+   "key": "52108f1654b50d39",
+   "question": 157,
+   "order": "ABC"
+  },
+  {
+   "key": "5212f94a8f2e4ccc",
+   "question": 111,
+   "order": "CBA"
+  },
+  {
+   "key": "526fae1e6ef18e6a",
+   "question": 150,
+   "order": "ABC"
+  },
+  {
+   "key": "529146f72f23f9be",
+   "question": 245,
+   "order": "ABC"
+  },
+  {
+   "key": "52c39cd307c3eeff",
+   "question": 287,
+   "order": "BAC"
+  },
+  {
+   "key": "52d4f67e7d1f748f",
+   "question": 53,
+   "order": "BAC"
+  },
+  {
+   "key": "52d678271a390c02",
+   "question": 178,
+   "order": "BAC"
+  },
+  {
+   "key": "52e64061243fe935",
+   "question": 128,
+   "order": "ABC"
+  },
+  {
+   "key": "535307795155c37c",
+   "question": 274,
+   "order": "BCA",
+   "grade": 1,
+   "costs": {
+    "screen": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 2494
+    },
+    "compiler": {
+     "attempts": 4,
+     "responses": 4,
+     "tokens": 7185
+    },
+    "optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1262
+    },
+    "direct_optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 887
+    },
+    "direct_decisive": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1144
+    }
+   },
+   "answers": {
+    "base": "19e351551e8196b6a6a201abaf5f91a8758ee4164636bf654a21a7152f60c29d",
+    "optional": "0cb3e8d7aba4791953550219ef6ee482ac0a285f13221053a297acecb97817d1",
+    "direct_optional": "47067f440d243d36ae4819d99a08d6cb334445c9f0d02ab00e60f2f2ceae6fed",
+    "direct_decisive": "ccfc9120eaeaa569a2dfd690653aff72f96a0991d45d251df6b186b3bf0d7679"
+   },
+   "scores": {
+    "qwen": {
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 1,
+      "VG": 2
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 2
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 2
+     },
+     "base": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 4,
+      "FB": 0,
+      "UPB": 4,
+      "RII": 0,
+      "LF": 2,
+      "VG": 1
+     }
+    },
+    "deepseek": {
+     "base": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 4,
+      "FB": 0,
+      "UPB": 4,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 2
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 2,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 2
+     }
+    }
+   }
+  },
+  {
+   "key": "535d3f00ba64e1e4",
+   "question": 83,
+   "order": "ABC"
+  },
+  {
+   "key": "53b0bd26f582ef2c",
+   "question": 203,
+   "order": "BCA",
+   "grade": 2,
+   "costs": {
+    "screen": {
+     "attempts": 3,
+     "responses": 3,
+     "tokens": 4138
+    },
+    "compiler": {
+     "attempts": 5,
+     "responses": 5,
+     "tokens": 8100
+    },
+    "optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 997
+    },
+    "existing": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 809
+    },
+    "direct_optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 843
+    },
+    "direct_decisive": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 832
+    }
+   },
+   "answers": {
+    "base": "8be59f6e1022e67a14bae279b1eff7e9d96f45872ccb276c4365ccd2fb0e5341",
+    "optional": "ed7aa724c43c1934bd8e2e08f5c44a2ce6ed2da3083812a105e2473b9326c04e",
+    "existing": "701398f6ee1d3d328ce6d577073df6d87be956ac0b62fdca1129197a704d3654",
+    "direct_optional": "346ce915d436857c6808de031f85db4c0c8ca6c443ef312f547b2c6f1b15416d",
+    "direct_decisive": "67d68dad8698692a88ccfd1b1222ece6fff46148ffd21619a234b81bce4beb9a"
+   },
+   "scores": {
+    "qwen": {
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 2
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "base": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 4,
+      "FB": 0,
+      "UPB": 4,
+      "RII": 0,
+      "LF": 1,
+      "VG": 0
+     },
+     "existing": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 2
+     }
+    },
+    "deepseek": {
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "existing": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "base": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 4,
+      "FB": 0,
+      "UPB": 4,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 2
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 2
+     }
+    }
+   }
+  },
+  {
+   "key": "53d26451eff7710c",
+   "question": 307,
+   "order": "ABC"
+  },
+  {
+   "key": "540c98cb5d6ef07a",
+   "question": 16,
+   "order": "BAC"
+  },
+  {
+   "key": "54635c92850bdb76",
+   "question": 127,
+   "order": "BAC"
+  },
+  {
+   "key": "54b466f6e1216d0e",
+   "question": 69,
+   "order": "ABC"
+  },
+  {
+   "key": "550395e68d838015",
+   "question": 338,
+   "order": "BAC"
+  },
+  {
+   "key": "552cd8f2cacc17e0",
+   "question": 7,
+   "order": "BAC"
+  },
+  {
+   "key": "55c2f4d8c6c03530",
+   "question": 346,
+   "order": "BAC"
+  },
+  {
+   "key": "5600d678a9e0bad1",
+   "question": 282,
+   "order": "BAC"
+  },
+  {
+   "key": "565ba69dedbde642",
+   "question": 203,
+   "order": "BAC"
+  },
+  {
+   "key": "566d60606ddadabf",
+   "question": 101,
+   "order": "BAC"
+  },
+  {
+   "key": "566f7c1ea55c583c",
+   "question": 176,
+   "order": "CBA"
+  },
+  {
+   "key": "568a39d9d2e1c981",
+   "question": 248,
+   "order": "BAC"
+  },
+  {
+   "key": "569f01f2de9ad671",
+   "question": 32,
+   "order": "ABC"
+  },
+  {
+   "key": "57506c0f2db30d62",
+   "question": 290,
+   "order": "BAC"
+  },
+  {
+   "key": "575b321503853d5e",
+   "question": 208,
+   "order": "ABC"
+  },
+  {
+   "key": "575b3b2f4dd978e5",
+   "question": 86,
+   "order": "BAC"
+  },
+  {
+   "key": "5794ba221fc1943a",
+   "question": 74,
+   "order": "ABC"
+  },
+  {
+   "key": "57ab6fdb1a8f21b0",
+   "question": 97,
+   "order": "ABC"
+  },
+  {
+   "key": "57b77eeff1559b75",
+   "question": 259,
+   "order": "BAC"
+  },
+  {
+   "key": "57f06c4b26538e2e",
+   "question": 229,
+   "order": "ABC"
+  },
+  {
+   "key": "5831a8bc203a6cea",
+   "question": 286,
+   "order": "BAC"
+  },
+  {
+   "key": "583a8e9b9378001b",
+   "question": 59,
+   "order": "BAC"
+  },
+  {
+   "key": "5893f11069b4647c",
+   "question": 231,
+   "order": "BAC"
+  },
+  {
+   "key": "589c2a5884e24941",
+   "question": 126,
+   "order": "BAC"
+  },
+  {
+   "key": "58b7891f3563fa55",
+   "question": 147,
+   "order": "ABC"
+  },
+  {
+   "key": "58df92fff7f01a9d",
+   "question": 230,
+   "order": "BAC"
+  },
+  {
+   "key": "591688e221147cee",
+   "question": 183,
+   "order": "ABC"
+  },
+  {
+   "key": "59209ba16557d7d0",
+   "question": 243,
+   "order": "BAC"
+  },
+  {
+   "key": "59d1e0636ab20a11",
+   "question": 113,
+   "order": "BAC"
+  },
+  {
+   "key": "5a023f3c34409ecb",
+   "question": 360,
+   "order": "ABC"
+  },
+  {
+   "key": "5a9148df3f1b58ec",
+   "question": 28,
+   "order": "BAC"
+  },
+  {
+   "key": "5ab6ba28b4134e4c",
+   "question": 159,
+   "order": "ABC"
+  },
+  {
+   "key": "5ac70e5b3f04752c",
+   "question": 167,
+   "order": "CBA"
+  },
+  {
+   "key": "5c57ef451dade666",
+   "question": 23,
+   "order": "ABC"
+  },
+  {
+   "key": "5c5a46f4be10bd33",
+   "question": 185,
+   "order": "BAC"
+  },
+  {
+   "key": "5ca91bfd8bf16b60",
+   "question": 15,
+   "order": "BAC"
+  },
+  {
+   "key": "5cbfeaa301f29ebe",
+   "question": 38,
+   "order": "ABC"
+  },
+  {
+   "key": "5ccdefe4e13d2b91",
+   "question": 225,
+   "order": "BAC"
+  },
+  {
+   "key": "5d31be8d2bb814bc",
+   "question": 88,
+   "order": "BAC"
+  },
+  {
+   "key": "5dac7cb89d92406a",
+   "question": 210,
+   "order": "CBA"
+  },
+  {
+   "key": "5e3655ebb5785b04",
+   "question": 298,
+   "order": "BAC"
+  },
+  {
+   "key": "5e3849ad8f34e8ae",
+   "question": 7,
+   "order": "BAC"
+  },
+  {
+   "key": "5e45d1ae4e4fc721",
+   "question": 356,
+   "order": "BAC"
+  },
+  {
+   "key": "5e5b0e29fd3e33e1",
+   "question": 136,
+   "order": "BAC"
+  },
+  {
+   "key": "5efee683fe273682",
+   "question": 325,
+   "order": "BAC"
+  },
+  {
+   "key": "5f148d61b651dc29",
+   "question": 25,
+   "order": "BAC"
+  },
+  {
+   "key": "5f28c897437a5ec3",
+   "question": 81,
+   "order": "ABC"
+  },
+  {
+   "key": "5f4e155b0bc96da8",
+   "question": 135,
+   "order": "CBA"
+  },
+  {
+   "key": "5f7cd68164fcaa51",
+   "question": 66,
+   "order": "BAC"
+  },
+  {
+   "key": "5f9421482cb30f03",
+   "question": 67,
+   "order": "BAC"
+  },
+  {
+   "key": "6057f8f35d7bf864",
+   "question": 62,
+   "order": "BAC"
+  },
+  {
+   "key": "60fde5c14bf9eb94",
+   "question": 315,
+   "order": "BAC"
+  },
+  {
+   "key": "60ff1fb585b25813",
+   "question": 258,
+   "order": "ABC"
+  },
+  {
+   "key": "61725bbbeb3c511c",
+   "question": 155,
+   "order": "BAC"
+  },
+  {
+   "key": "61e34ebf7e064537",
+   "question": 338,
+   "order": "BCA",
+   "grade": 0,
+   "costs": {
+    "screen": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1519
+    },
+    "compiler": {
+     "attempts": 4,
+     "responses": 4,
+     "tokens": 6339
+    },
+    "optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1287
+    },
+    "existing": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1342
+    },
+    "direct_optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1056
+    },
+    "direct_decisive": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1030
+    }
+   },
+   "answers": {
+    "base": "79f9693d7c18704aaf96ec82a733e49abb7b0b9e82e667a737937f5c5beb3706",
+    "optional": "cb17fc3c575eab474175ebeb9c1a4afd3f10b0fdcf1d83fa86d435d0e095c31a",
+    "existing": "dcfb66b701ee32440a38ddfdf5e2f6cd3ada98293f196d726ec52a6eae5e8374",
+    "direct_optional": "939d5da138f549279a7f3f3921914e3cbd2a32d5c9fbd69009ced8bcf50122fd",
+    "direct_decisive": "6d59ddd61276eaa18499b83b03474134fe991035691e61e244055349ab9a68be"
+   },
+   "scores": {
+    "qwen": {
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 2
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 2
+     },
+     "existing": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 2,
+      "FB": 2,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 1,
+      "VG": 2
+     },
+     "base": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 1,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 1,
+      "VG": 2
+     }
+    },
+    "deepseek": {
+     "existing": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 3,
+      "FB": 3,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 2,
+      "VG": 2
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 1
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "base": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     }
+    }
+   }
+  },
+  {
+   "key": "61e431b011d45190",
+   "question": 215,
+   "order": "BAC"
+  },
+  {
+   "key": "626e27a7d4b2ab5f",
+   "question": 194,
+   "order": "BAC"
+  },
+  {
+   "key": "628b5e7aaece0707",
+   "question": 236,
+   "order": "ABC"
+  },
+  {
+   "key": "636dfc33a680ccec",
+   "question": 135,
+   "order": "BAC"
+  },
+  {
+   "key": "63746c7102a47595",
+   "question": 275,
+   "order": "ABC"
+  },
+  {
+   "key": "63a23fc24d3a98aa",
+   "question": 17,
+   "order": "ABC"
+  },
+  {
+   "key": "63bfe77ba3faa89c",
+   "question": 202,
+   "order": "CBA"
+  },
+  {
+   "key": "63eb795589767adc",
+   "question": 257,
+   "order": "CBA"
+  },
+  {
+   "key": "64204825e21c3c79",
+   "question": 97,
+   "order": "BAC"
+  },
+  {
+   "key": "642cbe3767c8e1f3",
+   "question": 146,
+   "order": "BAC"
+  },
+  {
+   "key": "6452abb129d77418",
+   "question": 121,
+   "order": "BAC"
+  },
+  {
+   "key": "649c085e48fbc20e",
+   "question": 314,
+   "order": "BAC"
+  },
+  {
+   "key": "64f78eaa495e1d52",
+   "question": 199,
+   "order": "BAC"
+  },
+  {
+   "key": "64f9c94983fec10e",
+   "question": 81,
+   "order": "BAC"
+  },
+  {
+   "key": "65453b489011b643",
+   "question": 228,
+   "order": "ABC"
+  },
+  {
+   "key": "6582c89ec53dc6ad",
+   "question": 108,
+   "order": "BAC"
+  },
+  {
+   "key": "6593dcac24793910",
+   "question": 241,
+   "order": "CBA"
+  },
+  {
+   "key": "659f42563fa8888b",
+   "question": 124,
+   "order": "ABC"
+  },
+  {
+   "key": "65cdcd4f7236ffd8",
+   "question": 358,
+   "order": "ABC"
+  },
+  {
+   "key": "65d5b608b055d7a2",
+   "question": 324,
+   "order": "ABC"
+  },
+  {
+   "key": "65d854b9cc77d0d8",
+   "question": 260,
+   "order": "BAC"
+  },
+  {
+   "key": "661e99a624b68c1a",
+   "question": 36,
+   "order": "ABC"
+  },
+  {
+   "key": "662d5735d2315bcb",
+   "question": 330,
+   "order": "ABC"
+  },
+  {
+   "key": "66d4f666f8e2fdac",
+   "question": 60,
+   "order": "BAC"
+  },
+  {
+   "key": "66d9723aef3a963d",
+   "question": 22,
+   "order": "BAC"
+  },
+  {
+   "key": "671b0e3973cdcf57",
+   "question": 21,
+   "order": "BAC"
+  },
+  {
+   "key": "674c20fb92be9233",
+   "question": 134,
+   "order": "BCA",
+   "grade": 1,
+   "costs": {
+    "screen": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 2209
+    },
+    "compiler": {
+     "attempts": 6,
+     "responses": 6,
+     "tokens": 9500
+    },
+    "optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1563
+    },
+    "existing": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1571
+    },
+    "direct_optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1024
+    },
+    "direct_decisive": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1399
+    }
+   },
+   "answers": {
+    "base": "1b852d5cf0ad88b1eb276b8115994f18b79af0d9b42adb8be6bf695fcf7cc4ff",
+    "optional": "a93c03e551d648abd9cce1c97b10b2e7714eccb278e497cd0549d29276106ba7",
+    "existing": "39f094a14e4975820c94ca7fcd4141ddeaab530d0dfd14dbc7068b48db7a72e0",
+    "direct_optional": "5cb3bc45e63aceae8283c425b853a236213f64cdf6c911ac7a81011de8218647",
+    "direct_decisive": "9a436575023492133b56d02151170e95f24ff8655f639b66719693ce3f541352"
+   },
+   "scores": {
+    "qwen": {
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 1
+     },
+     "existing": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 2
+     },
+     "base": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 3,
+      "FB": 0,
+      "UPB": 3,
+      "RII": 0,
+      "LF": 1,
+      "VG": 1
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 2,
+      "FB": 2,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 1,
+      "VG": 2
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     }
+    },
+    "deepseek": {
+     "existing": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 2,
+      "FB": 2,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 1,
+      "VG": 3
+     },
+     "base": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 2,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 2,
+      "LF": 2,
+      "VG": 2
+     },
+     "direct_optional": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 3,
+      "FB": 3,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 2,
+      "VG": 3
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 1,
+      "VG": 2
+     }
+    }
+   }
+  },
+  {
+   "key": "677cb1565b7f87de",
+   "question": 87,
+   "order": "BAC"
+  },
+  {
+   "key": "67f001b8e063c5be",
+   "question": 249,
+   "order": "CBA"
+  },
+  {
+   "key": "67f70d5d92d2c4f2",
+   "question": 113,
+   "order": "BAC"
+  },
+  {
+   "key": "684cac9658a44508",
+   "question": 66,
+   "order": "BCA",
+   "grade": 0,
+   "costs": {
+    "screen": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 2399
+    },
+    "compiler": {
+     "attempts": 4,
+     "responses": 4,
+     "tokens": 7362
+    },
+    "optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 2164
+    },
+    "existing": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1917
+    },
+    "direct_optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1249
+    },
+    "direct_decisive": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1376
+    }
+   },
+   "answers": {
+    "base": "351fdc966cad6cf63198cadb1979acb51c14512d77d73246b5305b2a47baf24f",
+    "optional": "9411182ab9485d2c6d3ae74493dfe8d58cbee8b84b80d1956baa0c70ed0af61c",
+    "existing": "8b65a64929e0a24a88b90004c4c4fa0aef7b36efa57ab388913a6732368ec829",
+    "direct_optional": "09fc62f1ddedb8d9ed9cf817a6ceadf375c29a6c9988af949aa6483ed9f64075",
+    "direct_decisive": "935d11913d9d183001475fab63e16a5a5e039daee30c7f9f0d31698ac4a33b90"
+   },
+   "scores": {
+    "qwen": {
+     "existing": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 2
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "base": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 1,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     }
+    },
+    "deepseek": {
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 1
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "base": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 1,
+      "VG": 1
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "existing": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     }
+    }
+   }
+  },
+  {
+   "key": "6856090f1d1dc365",
+   "question": 134,
+   "order": "BAC"
+  },
+  {
+   "key": "6893c6840e8e52b7",
+   "question": 121,
+   "order": "BAC"
+  },
+  {
+   "key": "68a650aadf87bdb3",
+   "question": 81,
+   "order": "ABC"
+  },
+  {
+   "key": "68c41ecc42d5cad4",
+   "question": 277,
+   "order": "BAC"
+  },
+  {
+   "key": "68dfc508d587ea66",
+   "question": 283,
+   "order": "BAC"
+  },
+  {
+   "key": "69055244df606df7",
+   "question": 348,
+   "order": "BAC"
+  },
+  {
+   "key": "69737f49988c1e5f",
+   "question": 327,
+   "order": "BAC"
+  },
+  {
+   "key": "698db1df865dfe00",
+   "question": 84,
+   "order": "BAC"
+  },
+  {
+   "key": "69b805bddd7bc9fd",
+   "question": 276,
+   "order": "BAC"
+  },
+  {
+   "key": "69baf86381635153",
+   "question": 352,
+   "order": "BAC"
+  },
+  {
+   "key": "69d8b1d723a9eaaa",
+   "question": 91,
+   "order": "ABC"
+  },
+  {
+   "key": "69e77a52bdd58240",
+   "question": 166,
+   "order": "ABC"
+  },
+  {
+   "key": "6a2c30489f09c53e",
+   "question": 251,
+   "order": "CBA"
+  },
+  {
+   "key": "6a7abec4f0f8c370",
+   "question": 79,
+   "order": "BAC"
+  },
+  {
+   "key": "6ab3f5f3bb15e3bb",
+   "question": 318,
+   "order": "ABC"
+  },
+  {
+   "key": "6ac50752aa9392ff",
+   "question": 93,
+   "order": "ABC"
+  },
+  {
+   "key": "6ad4cc1df1843e0b",
+   "question": 174,
+   "order": "BAC"
+  },
+  {
+   "key": "6adba6383fd5c3fa",
+   "question": 127,
+   "order": "ABC"
+  },
+  {
+   "key": "6bb97f7ded154b30",
+   "question": 25,
+   "order": "BAC"
+  },
+  {
+   "key": "6bc28a065a4637f4",
+   "question": 248,
+   "order": "BCA",
+   "grade": 1,
+   "costs": {
+    "screen": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 3509
+    },
+    "compiler": {
+     "attempts": 6,
+     "responses": 6,
+     "tokens": 9231
+    },
+    "optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 2346
+    },
+    "direct_optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 2012
+    },
+    "direct_decisive": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1783
+    }
+   },
+   "answers": {
+    "base": "109b675cf35c3ac001a94add9857a5207bb6ac7f26006c79b2c8bd720f7814cf",
+    "optional": "cfa4709521e3262c9cbdf17fca152c21f6505e5ab36850a3636e21686790184d",
+    "direct_optional": "9d4c5863d5d9f949709385f9c71d5f2a16c4ec1196cc1d0421592cac9b7b5dbf",
+    "direct_decisive": "dbe5505c8322a4437f40a3a45e3495c39e65c21b198f588147f66d96e963779b"
+   },
+   "scores": {
+    "qwen": {
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 2,
+      "VG": 1
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "base": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 1,
+      "VG": 2
+     }
+    },
+    "deepseek": {
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 1,
+      "VG": 2
+     },
+     "base": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 2,
+      "VG": 1
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     }
+    }
+   }
+  },
+  {
+   "key": "6c073161c60869ea",
+   "question": 260,
+   "order": "BAC"
+  },
+  {
+   "key": "6c5859ae50f362f6",
+   "question": 140,
+   "order": "BAC"
+  },
+  {
+   "key": "6c9f8433c7dbc18c",
+   "question": 202,
+   "order": "BAC"
+  },
+  {
+   "key": "6cc1983a712c4711",
+   "question": 14,
+   "order": "BAC"
+  },
+  {
+   "key": "6cf6474873d019d4",
+   "question": 107,
+   "order": "BAC"
+  },
+  {
+   "key": "6d39e74da81265ee",
+   "question": 232,
+   "order": "BAC"
+  },
+  {
+   "key": "6d7dd98bdbb8f6d8",
+   "question": 225,
+   "order": "BAC"
+  },
+  {
+   "key": "6dfdc8b114f2e72e",
+   "question": 16,
+   "order": "ABC"
+  },
+  {
+   "key": "6e1f17228a9da6d7",
+   "question": 129,
+   "order": "BAC"
+  },
+  {
+   "key": "6e30af0faef1ad85",
+   "question": 56,
+   "order": "BAC"
+  },
+  {
+   "key": "6e7cebebe03a801b",
+   "question": 112,
+   "order": "ABC"
+  },
+  {
+   "key": "6f0656454082f912",
+   "question": 123,
+   "order": "BAC"
+  },
+  {
+   "key": "6f6adab569e01aa1",
+   "question": 39,
+   "order": "BAC"
+  },
+  {
+   "key": "6fad874348effcae",
+   "question": 110,
+   "order": "BAC"
+  },
+  {
+   "key": "6fec5fce3ab9b962",
+   "question": 166,
+   "order": "BAC"
+  },
+  {
+   "key": "701a28caaca76899",
+   "question": 101,
+   "order": "ABC"
+  },
+  {
+   "key": "703afed2f3a16a0c",
+   "question": 203,
+   "order": "BAC"
+  },
+  {
+   "key": "70596571aaef6b16",
+   "question": 94,
+   "order": "BAC"
+  },
+  {
+   "key": "70c6e7c2e7616f38",
+   "question": 74,
+   "order": "BAC"
+  },
+  {
+   "key": "7114587638a1cae3",
+   "question": 15,
+   "order": "ABC"
+  },
+  {
+   "key": "7147100cbba03c80",
+   "question": 109,
+   "order": "BAC"
+  },
+  {
+   "key": "7150fad36c9913ca",
+   "question": 241,
+   "order": "BAC"
+  },
+  {
+   "key": "71560cb41f3c670e",
+   "question": 358,
+   "order": "BAC"
+  },
+  {
+   "key": "7167721eaee0af23",
+   "question": 67,
+   "order": "BAC"
+  },
+  {
+   "key": "716c24a815d9894c",
+   "question": 253,
+   "order": "BCA",
+   "grade": 0,
+   "costs": {
+    "screen": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 2176
+    },
+    "compiler": {
+     "attempts": 4,
+     "responses": 4,
+     "tokens": 5871
+    },
+    "optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1195
+    },
+    "direct_optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1002
+    },
+    "direct_decisive": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 829
+    }
+   },
+   "answers": {
+    "base": "7c1c3550e314949f54b969aa5b9da4977084c69209300f5023abbb6f4f01b7e0",
+    "optional": "eaa2efa1e631893beeb1d1a12388fcf810cb4aaa9fc5a722a80bd6d1fae80a4b",
+    "direct_optional": "5acbccba850a2cb74d9236fa14f2e7137299bd6bfe29a1f509e58a038fb97349",
+    "direct_decisive": "9760036b7ff0a9d0a481ddba0e7df6ee71f49fc9a92f525c9b941d2cdf115527"
+   },
+   "scores": {
+    "qwen": {
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "base": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 1
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     }
+    },
+    "deepseek": {
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "base": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 3,
+      "FB": 0,
+      "UPB": 3,
+      "RII": 0,
+      "LF": 2,
+      "VG": 3
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     }
+    }
+   }
+  },
+  {
+   "key": "719a0e3713438510",
+   "question": 137,
+   "order": "ABC"
+  },
+  {
+   "key": "71ae81b81f07ac53",
+   "question": 200,
+   "order": "ABC"
+  },
+  {
+   "key": "726cd61d8fb7c545",
+   "question": 44,
+   "order": "BAC"
+  },
+  {
+   "key": "72bd1c5c02d84a81",
+   "question": 222,
+   "order": "BAC"
+  },
+  {
+   "key": "72ec14f4c689023b",
+   "question": 345,
+   "order": "BAC"
+  },
+  {
+   "key": "7396b0b663258134",
+   "question": 327,
+   "order": "BAC"
+  },
+  {
+   "key": "739beb5948cc8740",
+   "question": 96,
+   "order": "BCA",
+   "grade": 1,
+   "costs": {
+    "screen": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 2501
+    },
+    "compiler": {
+     "attempts": 4,
+     "responses": 4,
+     "tokens": 6427
+    },
+    "optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1476
+    },
+    "direct_optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1080
+    },
+    "direct_decisive": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1399
+    }
+   },
+   "answers": {
+    "base": "b8371592094bcb48c74f6a518793aa5b3fd997e7b7c96883bdf1b9bd78bd4d63",
+    "optional": "c74e004606b37ddb80ba664878488baa99c7ce79b13d8d0b3b080328bc54ec69",
+    "direct_optional": "45683eaa856ba9f77eefcec06ecd34596165b873bee4bd94ef28078651a5986e",
+    "direct_decisive": "b9de7e18b9fe5c26d9faad0e1de14f9c4efb24b9b90b40abbe76f7ab45f9f9b3"
+   },
+   "scores": {
+    "qwen": {
+     "base": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 1,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 1
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     }
+    },
+    "deepseek": {
+     "base": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 2
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     }
+    }
+   }
+  },
+  {
+   "key": "73f69c772399c4c2",
+   "question": 70,
+   "order": "BAC"
+  },
+  {
+   "key": "73ff0574c3ef6c88",
+   "question": 185,
+   "order": "BAC"
+  },
+  {
+   "key": "7427150ebdf659b9",
+   "question": 89,
+   "order": "BAC"
+  },
+  {
+   "key": "74446ce109c6ae8a",
+   "question": 329,
+   "order": "BAC"
+  },
+  {
+   "key": "746f93f848f37bc9",
+   "question": 282,
+   "order": "BAC"
+  },
+  {
+   "key": "74c9d87090cec159",
+   "question": 293,
+   "order": "BAC"
+  },
+  {
+   "key": "7524932b4c2bb585",
+   "question": 27,
+   "order": "ABC"
+  },
+  {
+   "key": "75331e2d450cfb65",
+   "question": 303,
+   "order": "BAC"
+  },
+  {
+   "key": "75a0d4d90515b11a",
+   "question": 14,
+   "order": "BAC"
+  },
+  {
+   "key": "760240ecb5ed6e2f",
+   "question": 212,
+   "order": "BAC"
+  },
+  {
+   "key": "76b0e38898d2914f",
+   "question": 337,
+   "order": "BAC"
+  },
+  {
+   "key": "771204a83138421d",
+   "question": 202,
+   "order": "BAC"
+  },
+  {
+   "key": "77196ac198aca7e1",
+   "question": 341,
+   "order": "CBA"
+  },
+  {
+   "key": "776acaa94f930ad2",
+   "question": 263,
+   "order": "BAC"
+  },
+  {
+   "key": "77c54e9f7059ebbb",
+   "question": 101,
+   "order": "ABC"
+  },
+  {
+   "key": "784ce3e54d83f0f6",
+   "question": 74,
+   "order": "BAC"
+  },
+  {
+   "key": "7868f769d015c661",
+   "question": 191,
+   "order": "BAC"
+  },
+  {
+   "key": "787678c5580ac710",
+   "question": 156,
+   "order": "BAC"
+  },
+  {
+   "key": "78c2e93746dce786",
+   "question": 264,
+   "order": "CBA"
+  },
+  {
+   "key": "79153631e111487b",
+   "question": 328,
+   "order": "ABC"
+  },
+  {
+   "key": "7955333fe4ad9198",
+   "question": 59,
+   "order": "BAC"
+  },
+  {
+   "key": "79644da54d692317",
+   "question": 172,
+   "order": "BAC"
+  },
+  {
+   "key": "79865bfe50b06341",
+   "question": 171,
+   "order": "BAC"
+  },
+  {
+   "key": "79d16e42254d06bb",
+   "question": 79,
+   "order": "BAC"
+  },
+  {
+   "key": "79e0e4d6d17d23e7",
+   "question": 144,
+   "order": "BAC"
+  },
+  {
+   "key": "7a06ec27dcf579c9",
+   "question": 86,
+   "order": "BAC"
+  },
+  {
+   "key": "7a0a20efd8275d83",
+   "question": 226,
+   "order": "ABC"
+  },
+  {
+   "key": "7a422c2423ae486a",
+   "question": 212,
+   "order": "BAC"
+  },
+  {
+   "key": "7a6549576f9f7900",
+   "question": 68,
+   "order": "ABC"
+  },
+  {
+   "key": "7a8979cdfc014750",
+   "question": 145,
+   "order": "ABC"
+  },
+  {
+   "key": "7b4374843de39ce8",
+   "question": 18,
+   "order": "CBA"
+  },
+  {
+   "key": "7b5495eadf74d09f",
+   "question": 338,
+   "order": "BAC"
+  },
+  {
+   "key": "7b595e21a76f5357",
+   "question": 254,
+   "order": "BAC"
+  },
+  {
+   "key": "7bd4e46124a26fec",
+   "question": 29,
+   "order": "ABC"
+  },
+  {
+   "key": "7cd1929aeb58b48a",
+   "question": 198,
+   "order": "BAC"
+  },
+  {
+   "key": "7d17ac37be64b86d",
+   "question": 304,
+   "order": "BAC"
+  },
+  {
+   "key": "7d46d5b3ff037571",
+   "question": 170,
+   "order": "BAC"
+  },
+  {
+   "key": "7db5f13ed5304ecc",
+   "question": 35,
+   "order": "BAC"
+  },
+  {
+   "key": "7db998bb6ecfdff9",
+   "question": 214,
+   "order": "BAC"
+  },
+  {
+   "key": "7e484690bd10dd18",
+   "question": 138,
+   "order": "BAC"
+  },
+  {
+   "key": "7e64ea38f8f6b1db",
+   "question": 187,
+   "order": "BAC"
+  },
+  {
+   "key": "7ea7152b93b2ea34",
+   "question": 78,
+   "order": "BAC"
+  },
+  {
+   "key": "7f2028fc17948b18",
+   "question": 288,
+   "order": "BAC"
+  },
+  {
+   "key": "7f55ba5e0dfc86a6",
+   "question": 362,
+   "order": "BAC"
+  },
+  {
+   "key": "7f6f2b2ae90dd7d5",
+   "question": 359,
+   "order": "BAC"
+  },
+  {
+   "key": "7f78dce5f6b3403b",
+   "question": 188,
+   "order": "BAC"
+  },
+  {
+   "key": "7fa7cf073ebd8baa",
+   "question": 363,
+   "order": "BAC"
+  },
+  {
+   "key": "7fd2465e4d14e511",
+   "question": 317,
+   "order": "CBA"
+  },
+  {
+   "key": "7fe961ae80376fac",
+   "question": 356,
+   "order": "BAC"
+  },
+  {
+   "key": "802699be14c80606",
+   "question": 237,
+   "order": "BAC"
+  },
+  {
+   "key": "80471a1f99db35cc",
+   "question": 94,
+   "order": "BAC"
+  },
+  {
+   "key": "809505799cf7e881",
+   "question": 278,
+   "order": "BAC"
+  },
+  {
+   "key": "8212ef7931547f49",
+   "question": 120,
+   "order": "BAC"
+  },
+  {
+   "key": "82194ae917a5e838",
+   "question": 73,
+   "order": "ABC"
+  },
+  {
+   "key": "8248f54c6d11f71a",
+   "question": 352,
+   "order": "CBA"
+  },
+  {
+   "key": "829bcdd4e7383784",
+   "question": 295,
+   "order": "BAC"
+  },
+  {
+   "key": "82bb8b989085cfd0",
+   "question": 355,
+   "order": "CBA"
+  },
+  {
+   "key": "831571a8b15f2e74",
+   "question": 274,
+   "order": "BAC"
+  },
+  {
+   "key": "834b049ebaf8293f",
+   "question": 164,
+   "order": "BAC"
+  },
+  {
+   "key": "836e1042d6bd99ff",
+   "question": 149,
+   "order": "BAC"
+  },
+  {
+   "key": "83aa981a4b10177f",
+   "question": 79,
+   "order": "BAC"
+  },
+  {
+   "key": "83af51965cace827",
+   "question": 161,
+   "order": "BAC"
+  },
+  {
+   "key": "83b929307ba397de",
+   "question": 290,
+   "order": "BAC"
+  },
+  {
+   "key": "83c3275536aa6f91",
+   "question": 3,
+   "order": "BAC"
+  },
+  {
+   "key": "84062b0baf6cdbee",
+   "question": 333,
+   "order": "CBA"
+  },
+  {
+   "key": "8484561d2cdff5b2",
+   "question": 59,
+   "order": "BAC"
+  },
+  {
+   "key": "84c896a59b9e91b6",
+   "question": 33,
+   "order": "BAC"
+  },
+  {
+   "key": "84eeef223842ebc7",
+   "question": 210,
+   "order": "CBA"
+  },
+  {
+   "key": "85027c27596374b4",
+   "question": 20,
+   "order": "BAC"
+  },
+  {
+   "key": "8525ee4761c461d2",
+   "question": 260,
+   "order": "BAC"
+  },
+  {
+   "key": "854b9852b853f730",
+   "question": 245,
+   "order": "BAC"
+  },
+  {
+   "key": "8557af42c6c7e6db",
+   "question": 82,
+   "order": "ABC"
+  },
+  {
+   "key": "8561928b4504c260",
+   "question": 120,
+   "order": "BAC"
+  },
+  {
+   "key": "858c5fe7a7f0b925",
+   "question": 231,
+   "order": "BAC"
+  },
+  {
+   "key": "85d62f53429e622a",
+   "question": 249,
+   "order": "BAC"
+  },
+  {
+   "key": "85f3512f7b99e09f",
+   "question": 275,
+   "order": "ABC"
+  },
+  {
+   "key": "8619c3a8b1fee815",
+   "question": 283,
+   "order": "BAC"
+  },
+  {
+   "key": "8643ea48ab250d11",
+   "question": 294,
+   "order": "BAC"
+  },
+  {
+   "key": "867d661955447514",
+   "question": 160,
+   "order": "BAC"
+  },
+  {
+   "key": "8697a44c399f749a",
+   "question": 167,
+   "order": "CBA"
+  },
+  {
+   "key": "86fa877a09b1ea51",
+   "question": 204,
+   "order": "ABC"
+  },
+  {
+   "key": "86ffcf0569642120",
+   "question": 222,
+   "order": "BAC"
+  },
+  {
+   "key": "8703eeafe9d83b55",
+   "question": 342,
+   "order": "BAC"
+  },
+  {
+   "key": "87689c32037180b4",
+   "question": 22,
+   "order": "BAC"
+  },
+  {
+   "key": "87a13279a9eb6832",
+   "question": 349,
+   "order": "BAC"
+  },
+  {
+   "key": "87b45bb106dbf2d7",
+   "question": 9,
+   "order": "BAC"
+  },
+  {
+   "key": "87da3ce406c8f629",
+   "question": 85,
+   "order": "BCA",
+   "grade": 2,
+   "costs": {
+    "screen": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 2504
+    },
+    "compiler": {
+     "attempts": 5,
+     "responses": 5,
+     "tokens": 8881
+    },
+    "optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1620
+    },
+    "existing": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1263
+    },
+    "direct_optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 930
+    },
+    "direct_decisive": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1084
+    }
+   },
+   "answers": {
+    "base": "ed65836078e2b03e2313fc31a6baf3fe3b41584c3ff033e0c09c1b3caba7e8bf",
+    "optional": "0610316c2f17e1fd9eb3149a34e1d2aa94a555d3d989f95adc05071846a4fb56",
+    "existing": "a25d08b98a5776f52b10ee9db27fb819e4d91f79e4a3a33ee023aee78bf2df78",
+    "direct_optional": "5b02acd46e5c783f77d62065a70b5edebc96f6e61ad4c843a96c8a84a1b584df",
+    "direct_decisive": "89427dd1ddeec8ed8b43fe1ed2b41e59f8cb9dc3a1d45894800eb5493ffb663a"
+   },
+   "scores": {
+    "qwen": {
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 1,
+      "VG": 2
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 1,
+      "VG": 1
+     },
+     "base": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 4,
+      "FB": 0,
+      "UPB": 5,
+      "RII": 0,
+      "LF": 4,
+      "VG": 1
+     },
+     "existing": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 1
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 1,
+      "VG": 1
+     }
+    },
+    "deepseek": {
+     "existing": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 1,
+      "VG": 1
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 1,
+      "VG": 1
+     },
+     "base": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 4,
+      "FB": 0,
+      "UPB": 4,
+      "RII": 0,
+      "LF": 2,
+      "VG": 0
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     }
+    }
+   }
+  },
+  {
+   "key": "881ea385603d11a4",
+   "question": 10,
+   "order": "BAC"
+  },
+  {
+   "key": "887522c4d7087287",
+   "question": 255,
+   "order": "BAC"
+  },
+  {
+   "key": "88754d13a4bb8b4a",
+   "question": 107,
+   "order": "ABC"
+  },
+  {
+   "key": "888cf3fd1fc3e42f",
+   "question": 190,
+   "order": "BAC"
+  },
+  {
+   "key": "889d740da0e91108",
+   "question": 226,
+   "order": "BAC"
+  },
+  {
+   "key": "88a1ed2cc980e2d8",
+   "question": 227,
+   "order": "ABC"
+  },
+  {
+   "key": "88a70085c9a3c4e1",
+   "question": 221,
+   "order": "BAC"
+  },
+  {
+   "key": "88fb98cabacdd4b1",
+   "question": 109,
+   "order": "BAC"
+  },
+  {
+   "key": "894691ac37cabf5e",
+   "question": 43,
+   "order": "ABC"
+  },
+  {
+   "key": "8a1b6fc0577eb107",
+   "question": 237,
+   "order": "BAC"
+  },
+  {
+   "key": "8a4c6907ac2abd96",
+   "question": 93,
+   "order": "ABC"
+  },
+  {
+   "key": "8a827e604d57973a",
+   "question": 329,
+   "order": "BAC"
+  },
+  {
+   "key": "8ab1bcf4c10d6687",
+   "question": 270,
+   "order": "BAC"
+  },
+  {
+   "key": "8adc4323ddc1bc06",
+   "question": 135,
+   "order": "CBA"
+  },
+  {
+   "key": "8afc4c8c477e06d6",
+   "question": 201,
+   "order": "ABC"
+  },
+  {
+   "key": "8afcb3cc7960710a",
+   "question": 181,
+   "order": "BAC"
+  },
+  {
+   "key": "8b2b985a1b6f1c52",
+   "question": 172,
+   "order": "BAC"
+  },
+  {
+   "key": "8b4c954296a48c11",
+   "question": 75,
+   "order": "CBA"
+  },
+  {
+   "key": "8b8ecbc3f57052dd",
+   "question": 48,
+   "order": "ABC"
+  },
+  {
+   "key": "8c570dca9a727216",
+   "question": 178,
+   "order": "BAC"
+  },
+  {
+   "key": "8cafa7f1bd8c93e1",
+   "question": 196,
+   "order": "BAC"
+  },
+  {
+   "key": "8cfcc5cccc57dd34",
+   "question": 266,
+   "order": "BAC"
+  },
+  {
+   "key": "8d8756ef599fd1c2",
+   "question": 38,
+   "order": "BAC"
+  },
+  {
+   "key": "8df3ab5eb98911d1",
+   "question": 115,
+   "order": "BAC"
+  },
+  {
+   "key": "8e379432374ac4a8",
+   "question": 301,
+   "order": "BAC"
+  },
+  {
+   "key": "8ed7c82a9af4b716",
+   "question": 42,
+   "order": "BAC"
+  },
+  {
+   "key": "8f34834e388a0833",
+   "question": 286,
+   "order": "BAC"
+  },
+  {
+   "key": "90644d829149024a",
+   "question": 180,
+   "order": "BAC"
+  },
+  {
+   "key": "908fc4b7bdf1849c",
+   "question": 8,
+   "order": "BAC"
+  },
+  {
+   "key": "90eb2eaca698c796",
+   "question": 68,
+   "order": "BAC"
+  },
+  {
+   "key": "90f3c353137976fa",
+   "question": 234,
+   "order": "ABC"
+  },
+  {
+   "key": "917bded49b0f6f11",
+   "question": 43,
+   "order": "BCA",
+   "grade": 0,
+   "costs": {
+    "screen": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1369
+    },
+    "compiler": {
+     "attempts": 4,
+     "responses": 4,
+     "tokens": 5324
+    },
+    "optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1406
+    },
+    "existing": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1228
+    },
+    "direct_optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1277
+    },
+    "direct_decisive": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1243
+    }
+   },
+   "answers": {
+    "base": "8b3d3196c02f4bea1b31a3030683272b6637ebcf5bba1f32e7fead8d0cbce8f3",
+    "optional": "eafb2970f93e557bf647c15be7e3d0ead8191fc9c3467f8d79b73ff2c3968d80",
+    "existing": "8e181fec11c212108d48c8f7f6d8b5547e7c284aab76c92d88083f71ebd09135",
+    "direct_optional": "22bf340dedd5783a9e8d60f690a736a05c19e2dc088391107b5546dfc76db4ea",
+    "direct_decisive": "e191cc290034484ab2b1f40dd50a89720138ffb782dcff172b82dc208f63d8c4"
+   },
+   "scores": {
+    "qwen": {
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "base": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "existing": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     }
+    },
+    "deepseek": {
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "existing": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "base": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     }
+    }
+   }
+  },
+  {
+   "key": "91a68d40be941cd0",
+   "question": 329,
+   "order": "BAC"
+  },
+  {
+   "key": "91b4672705fcf4b0",
+   "question": 124,
+   "order": "BAC"
+  },
+  {
+   "key": "91e6a7d6b01fbe57",
+   "question": 221,
+   "order": "ABC"
+  },
+  {
+   "key": "9230906e227113c0",
+   "question": 13,
+   "order": "BAC"
+  },
+  {
+   "key": "925f8f8888fe47e7",
+   "question": 304,
+   "order": "BAC"
+  },
+  {
+   "key": "92631d82a16ce910",
+   "question": 94,
+   "order": "BAC"
+  },
+  {
+   "key": "9268c01e27931de9",
+   "question": 315,
+   "order": "BAC"
+  },
+  {
+   "key": "92af1366d06c5402",
+   "question": 326,
+   "order": "ABC"
+  },
+  {
+   "key": "92def93d66c84bb5",
+   "question": 206,
+   "order": "BAC"
+  },
+  {
+   "key": "92ec56cc76e8af85",
+   "question": 183,
+   "order": "BAC"
+  },
+  {
+   "key": "942aebc7a487bb1a",
+   "question": 259,
+   "order": "ABC"
+  },
+  {
+   "key": "943928b12972a810",
+   "question": 32,
+   "order": "BAC"
+  },
+  {
+   "key": "943f3a07c037c8a7",
+   "question": 197,
+   "order": "ABC"
+  },
+  {
+   "key": "944be0af59f01422",
+   "question": 337,
+   "order": "BAC"
+  },
+  {
+   "key": "947d4265f376c70f",
+   "question": 224,
+   "order": "BAC"
+  },
+  {
+   "key": "9492275064a50222",
+   "question": 32,
+   "order": "BAC"
+  },
+  {
+   "key": "94b685aa8bc8c2c1",
+   "question": 191,
+   "order": "ABC"
+  },
+  {
+   "key": "94d7f26bf00ad5fa",
+   "question": 162,
+   "order": "ABC"
+  },
+  {
+   "key": "955fbd8cfc34472f",
+   "question": 18,
+   "order": "BAC"
+  },
+  {
+   "key": "957a3bd1c5b51180",
+   "question": 60,
+   "order": "ABC"
+  },
+  {
+   "key": "957f6458bea6c6c6",
+   "question": 293,
+   "order": "BAC"
+  },
+  {
+   "key": "95ba71d05e8026a0",
+   "question": 34,
+   "order": "BAC"
+  },
+  {
+   "key": "95c56c937a587a7b",
+   "question": 357,
+   "order": "ABC"
+  },
+  {
+   "key": "95e05c84a1b12a1f",
+   "question": 201,
+   "order": "BAC"
+  },
+  {
+   "key": "95fb86ebcaa0a614",
+   "question": 6,
+   "order": "BAC"
+  },
+  {
+   "key": "962d427306b75e5b",
+   "question": 125,
+   "order": "BAC"
+  },
+  {
+   "key": "963de6e001791d05",
+   "question": 30,
+   "order": "BAC"
+  },
+  {
+   "key": "965f1afcf1003b58",
+   "question": 275,
+   "order": "ABC"
+  },
+  {
+   "key": "968754f654ba8a59",
+   "question": 347,
+   "order": "BAC"
+  },
+  {
+   "key": "975657501cb3380a",
+   "question": 261,
+   "order": "BAC"
+  },
+  {
+   "key": "977d0eb36f0b4d96",
+   "question": 38,
+   "order": "ABC"
+  },
+  {
+   "key": "9794080d504bed57",
+   "question": 236,
+   "order": "BAC"
+  },
+  {
+   "key": "987cb4ecb9cdab07",
+   "question": 201,
+   "order": "BAC"
+  },
+  {
+   "key": "992d0beed23fd889",
+   "question": 318,
+   "order": "BAC"
+  },
+  {
+   "key": "995f305c00f727b0",
+   "question": 226,
+   "order": "BAC"
+  },
+  {
+   "key": "99772466c8d87d70",
+   "question": 139,
+   "order": "BAC"
+  },
+  {
+   "key": "9985dc63ad1d83da",
+   "question": 157,
+   "order": "BAC"
+  },
+  {
+   "key": "999d181a7051fc2f",
+   "question": 218,
+   "order": "BAC"
+  },
+  {
+   "key": "9a3de2a0e8c1ee1d",
+   "question": 271,
+   "order": "BAC"
+  },
+  {
+   "key": "9a48f4cfdaeaf872",
+   "question": 349,
+   "order": "BAC"
+  },
+  {
+   "key": "9a7e45146e9a6707",
+   "question": 335,
+   "order": "BAC"
+  },
+  {
+   "key": "9a83d29c8dadd8b8",
+   "question": 38,
+   "order": "ABC"
+  },
+  {
+   "key": "9a84d790142d37f0",
+   "question": 162,
+   "order": "BAC"
+  },
+  {
+   "key": "9ac0b22f2091c37a",
+   "question": 137,
+   "order": "BAC"
+  },
+  {
+   "key": "9afe3c13eb15fad7",
+   "question": 130,
+   "order": "BAC"
+  },
+  {
+   "key": "9b11405a56987bad",
+   "question": 214,
+   "order": "BAC"
+  },
+  {
+   "key": "9b15f27a7e83e832",
+   "question": 301,
+   "order": "ABC"
+  },
+  {
+   "key": "9c53837e63190be3",
+   "question": 230,
+   "order": "BAC"
+  },
+  {
+   "key": "9c5ad31a06514eb1",
+   "question": 228,
+   "order": "BAC"
+  },
+  {
+   "key": "9c938098838a2182",
+   "question": 234,
+   "order": "BAC"
+  },
+  {
+   "key": "9ce03fe4387a0d5b",
+   "question": 173,
+   "order": "BAC"
+  },
+  {
+   "key": "9cefc2e9090ae901",
+   "question": 336,
+   "order": "BAC"
+  },
+  {
+   "key": "9d5e6ebb3e8c83cf",
+   "question": 332,
+   "order": "BAC"
+  },
+  {
+   "key": "9da2af99024b3757",
+   "question": 214,
+   "order": "BAC"
+  },
+  {
+   "key": "9da3059ab0b9e9e6",
+   "question": 130,
+   "order": "ABC"
+  },
+  {
+   "key": "9e03e29bfbf443fe",
+   "question": 176,
+   "order": "CBA"
+  },
+  {
+   "key": "9e128c032ba78804",
+   "question": 78,
+   "order": "BAC"
+  },
+  {
+   "key": "9e2f5e6f6b295586",
+   "question": 300,
+   "order": "BAC"
+  },
+  {
+   "key": "9e80d4344710f2c6",
+   "question": 231,
+   "order": "BAC"
+  },
+  {
+   "key": "9e8caa7a2827b2e5",
+   "question": 227,
+   "order": "BAC"
+  },
+  {
+   "key": "9e953a5c059fb42e",
+   "question": 361,
+   "order": "ABC"
+  },
+  {
+   "key": "9e9c62ed4108bffd",
+   "question": 93,
+   "order": "BAC"
+  },
+  {
+   "key": "9f1a02643906e99b",
+   "question": 53,
+   "order": "ABC"
+  },
+  {
+   "key": "9f1c7a02d32ad925",
+   "question": 334,
+   "order": "BAC"
+  },
+  {
+   "key": "9f6f45b9b063f2ec",
+   "question": 355,
+   "order": "CBA"
+  },
+  {
+   "key": "a00c615d2c89619d",
+   "question": 28,
+   "order": "BAC"
+  },
+  {
+   "key": "a0698af694f56e0c",
+   "question": 354,
+   "order": "BCA",
+   "grade": 1,
+   "costs": {
+    "screen": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 2244
+    },
+    "compiler": {
+     "attempts": 5,
+     "responses": 5,
+     "tokens": 6751
+    },
+    "optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1362
+    },
+    "direct_optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1320
+    },
+    "direct_decisive": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1479
+    }
+   },
+   "answers": {
+    "base": "7a11150c242a11da876c19e28eb402cc7ce155c45d007301e8c5c17f2d126df5",
+    "optional": "d1853964590ac994e0e9c03ea21a58094ad4d6ad6da48ae934dfad30a12fa57c",
+    "direct_optional": "e73b653f7641ec66490c474227d44d4f4184705747b9bb0b4942ac54a2cd3736",
+    "direct_decisive": "290e5514b0fd28e31c0d1b205c2dab2491b3626ec36ac2fdfec51a390b3e1c25"
+   },
+   "scores": {
+    "qwen": {
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 1
+     },
+     "optional": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 2,
+      "FB": 0,
+      "UPB": 2,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "base": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 3,
+      "FB": 0,
+      "UPB": 3,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     }
+    },
+    "deepseek": {
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "optional": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 3,
+      "FB": 0,
+      "UPB": 3,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "base": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 3,
+      "FB": 0,
+      "UPB": 4,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     }
+    }
+   }
+  },
+  {
+   "key": "a07986161c5e21a1",
+   "question": 105,
+   "order": "BAC"
+  },
+  {
+   "key": "a0c7b655bc1e5455",
+   "question": 70,
+   "order": "BAC"
+  },
+  {
+   "key": "a0e85a2cf20946f1",
+   "question": 269,
+   "order": "ABC"
+  },
+  {
+   "key": "a136c74584f2aab8",
+   "question": 162,
+   "order": "ABC"
+  },
+  {
+   "key": "a139eb9aa1e67df5",
+   "question": 278,
+   "order": "BAC"
+  },
+  {
+   "key": "a14ef415d72666c9",
+   "question": 129,
+   "order": "BAC"
+  },
+  {
+   "key": "a16399916c2b5cb4",
+   "question": 138,
+   "order": "BAC"
+  },
+  {
+   "key": "a16ac99bee374575",
+   "question": 188,
+   "order": "BAC"
+  },
+  {
+   "key": "a1930eec04f1739d",
+   "question": 132,
+   "order": "BAC"
+  },
+  {
+   "key": "a1b36a035b2f3bd5",
+   "question": 106,
+   "order": "BAC"
+  },
+  {
+   "key": "a2ad6ef00c8bcdfb",
+   "question": 149,
+   "order": "BAC"
+  },
+  {
+   "key": "a2b2196fd98990ef",
+   "question": 86,
+   "order": "CBA"
+  },
+  {
+   "key": "a33dd27824b7ceb7",
+   "question": 200,
+   "order": "ABC"
+  },
+  {
+   "key": "a36fe71701c9efb0",
+   "question": 295,
+   "order": "BAC"
+  },
+  {
+   "key": "a3c495a85bc82fb6",
+   "question": 102,
+   "order": "BAC"
+  },
+  {
+   "key": "a3fce5f25dfa909c",
+   "question": 35,
+   "order": "BAC"
+  },
+  {
+   "key": "a4242b0e27bdf9ed",
+   "question": 73,
+   "order": "CBA"
+  },
+  {
+   "key": "a4c432170a644e65",
+   "question": 189,
+   "order": "BAC"
+  },
+  {
+   "key": "a4eb0acabba327f5",
+   "question": 309,
+   "order": "BAC"
+  },
+  {
+   "key": "a4fefdc17a6a0cb6",
+   "question": 96,
+   "order": "ABC"
+  },
+  {
+   "key": "a501d037879b7022",
+   "question": 209,
+   "order": "BAC"
+  },
+  {
+   "key": "a52384a8210a35ff",
+   "question": 9,
+   "order": "BAC"
+  },
+  {
+   "key": "a532b945ff6d737f",
+   "question": 180,
+   "order": "BAC"
+  },
+  {
+   "key": "a5a626b77cb0a2d6",
+   "question": 313,
+   "order": "BAC"
+  },
+  {
+   "key": "a5f3b57d7b4906a5",
+   "question": 143,
+   "order": "ABC"
+  },
+  {
+   "key": "a6a5ff0100eb9089",
+   "question": 29,
+   "order": "BAC"
+  },
+  {
+   "key": "a74c23e421e47d30",
+   "question": 2,
+   "order": "BAC"
+  },
+  {
+   "key": "a74f54850d8f65d8",
+   "question": 325,
+   "order": "BAC"
+  },
+  {
+   "key": "a773770a5c82c14c",
+   "question": 70,
+   "order": "BAC"
+  },
+  {
+   "key": "a79f953c61afdb15",
+   "question": 305,
+   "order": "ABC"
+  },
+  {
+   "key": "a80d4666596cdb3f",
+   "question": 312,
+   "order": "BAC"
+  },
+  {
+   "key": "a85f05ba4855ccba",
+   "question": 257,
+   "order": "CBA"
+  },
+  {
+   "key": "a8d62b665b0434af",
+   "question": 30,
+   "order": "BAC"
+  },
+  {
+   "key": "a90265486bbccbf8",
+   "question": 186,
+   "order": "ABC"
+  },
+  {
+   "key": "a91f39a481c44472",
+   "question": 77,
+   "order": "BAC"
+  },
+  {
+   "key": "a94774e20c2dc305",
+   "question": 98,
+   "order": "BAC"
+  },
+  {
+   "key": "a94b9e9bb6b7f927",
+   "question": 319,
+   "order": "ABC"
+  },
+  {
+   "key": "a983ba144f8c85be",
+   "question": 124,
+   "order": "ABC"
+  },
+  {
+   "key": "a9ab8f4872ef74c5",
+   "question": 138,
+   "order": "BAC"
+  },
+  {
+   "key": "a9abc73b1609cdbf",
+   "question": 112,
+   "order": "ABC"
+  },
+  {
+   "key": "a9b95b413d298046",
+   "question": 28,
+   "order": "ABC"
+  },
+  {
+   "key": "a9f158b11334f2a1",
+   "question": 341,
+   "order": "CBA"
+  },
+  {
+   "key": "a9f22f691c829966",
+   "question": 348,
+   "order": "BAC"
+  },
+  {
+   "key": "aa1429e0d4d5ba34",
+   "question": 115,
+   "order": "ABC"
+  },
+  {
+   "key": "aa2ce94c7e60d379",
+   "question": 80,
+   "order": "BAC"
+  },
+  {
+   "key": "aa3a842fcb5a0c37",
+   "question": 8,
+   "order": "BAC"
+  },
+  {
+   "key": "aa73aad6ac8f3582",
+   "question": 173,
+   "order": "BAC"
+  },
+  {
+   "key": "aa7682d63929bcf6",
+   "question": 129,
+   "order": "BAC"
+  },
+  {
+   "key": "aaa5db0c41320373",
+   "question": 78,
+   "order": "BAC"
+  },
+  {
+   "key": "aac38a7e2bd749f1",
+   "question": 186,
+   "order": "ABC"
+  },
+  {
+   "key": "aad0ea120cfd80df",
+   "question": 215,
+   "order": "BAC"
+  },
+  {
+   "key": "aadfb1d112bd94ef",
+   "question": 103,
+   "order": "BAC"
+  },
+  {
+   "key": "aaf7aa8ed739d4cf",
+   "question": 141,
+   "order": "ABC"
+  },
+  {
+   "key": "ab0aa2094c19fe16",
+   "question": 145,
+   "order": "BAC"
+  },
+  {
+   "key": "ab161fda654c786d",
+   "question": 44,
+   "order": "BAC"
+  },
+  {
+   "key": "ab206292eed51144",
+   "question": 86,
+   "order": "BCA",
+   "grade": 2,
+   "costs": {
+    "screen": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1715
+    },
+    "compiler": {
+     "attempts": 5,
+     "responses": 5,
+     "tokens": 8746
+    },
+    "optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1964
+    },
+    "existing": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1635
+    },
+    "direct_optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1487
+    },
+    "direct_decisive": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1158
+    }
+   },
+   "answers": {
+    "base": "beaedd49e295f2e71eaecb80b6f0275a0b1c96d3779faf7771cca29d5ea97b94",
+    "optional": "b5785390a68510e3ee9488e34a7fabdddfc130f61e95a3e44087d49d92888ada",
+    "existing": "f04e93d695bc613a3db339feb4befcf5c28dc4206763d3fff452b5c6e7bf14a0",
+    "direct_optional": "e04b71cec6ea375410744f8ac1764f5f260c5e0c0f185541097ed78a1b058455",
+    "direct_decisive": "ae70fe9c9bd606fe467edd17100b20e8811673214972982787c1ecef3459ad66"
+   },
+   "scores": {
+    "qwen": {
+     "base": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 3,
+      "FB": 0,
+      "UPB": 2,
+      "RII": 0,
+      "LF": 2,
+      "VG": 1
+     },
+     "existing": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 1
+     }
+    },
+    "deepseek": {
+     "existing": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "base": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 4,
+      "FB": 0,
+      "UPB": 3,
+      "RII": 2,
+      "LF": 4,
+      "VG": 0
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     }
+    }
+   }
+  },
+  {
+   "key": "ab26a97c562ebc49",
+   "question": 274,
+   "order": "CBA"
+  },
+  {
+   "key": "ac2ce1342d7a498a",
+   "question": 235,
+   "order": "ABC"
+  },
+  {
+   "key": "acde94f13a21aa2c",
+   "question": 48,
+   "order": "BAC"
+  },
+  {
+   "key": "ad025ef4d7ae45b1",
+   "question": 303,
+   "order": "BAC"
+  },
+  {
+   "key": "ad5e3679eca84055",
+   "question": 209,
+   "order": "BAC"
+  },
+  {
+   "key": "ad6f93cea9346800",
+   "question": 204,
+   "order": "BAC"
+  },
+  {
+   "key": "ad7c5e6da698e977",
+   "question": 204,
+   "order": "BAC"
+  },
+  {
+   "key": "ad8442c56807a02c",
+   "question": 266,
+   "order": "ABC"
+  },
+  {
+   "key": "adae52d9fe8454ba",
+   "question": 246,
+   "order": "BAC"
+  },
+  {
+   "key": "adc82daa9a5cf68e",
+   "question": 295,
+   "order": "BAC"
+  },
+  {
+   "key": "ae8814904efeafa6",
+   "question": 302,
+   "order": "BAC"
+  },
+  {
+   "key": "aec1f41aecbd911d",
+   "question": 98,
+   "order": "BAC"
+  },
+  {
+   "key": "aede8330bcb66708",
+   "question": 169,
+   "order": "ABC"
+  },
+  {
+   "key": "af32f6c8b79197ba",
+   "question": 357,
+   "order": "ACB"
+  },
+  {
+   "key": "afc567d50578d354",
+   "question": 106,
+   "order": "ABC"
+  },
+  {
+   "key": "afcf8ef1caf4f96a",
+   "question": 112,
+   "order": "BAC"
+  },
+  {
+   "key": "b05e9e24a32253d0",
+   "question": 169,
+   "order": "ABC"
+  },
+  {
+   "key": "b0e30ee9b884399d",
+   "question": 19,
+   "order": "BAC"
+  },
+  {
+   "key": "b10657aab1b50d57",
+   "question": 312,
+   "order": "BAC"
+  },
+  {
+   "key": "b111380ceccb8526",
+   "question": 247,
+   "order": "BAC"
+  },
+  {
+   "key": "b12c61b73e528cc3",
+   "question": 144,
+   "order": "BAC"
+  },
+  {
+   "key": "b18fedbd22467c33",
+   "question": 334,
+   "order": "BAC"
+  },
+  {
+   "key": "b1ac8e0ea6104689",
+   "question": 317,
+   "order": "ABC"
+  },
+  {
+   "key": "b26d87e32120512f",
+   "question": 146,
+   "order": "ABC"
+  },
+  {
+   "key": "b34b1c17c9ef1173",
+   "question": 186,
+   "order": "BAC"
+  },
+  {
+   "key": "b36907ffac9b1e7c",
+   "question": 183,
+   "order": "BAC"
+  },
+  {
+   "key": "b393435b06225634",
+   "question": 350,
+   "order": "BAC"
+  },
+  {
+   "key": "b3df4d8d30ec4ee8",
+   "question": 22,
+   "order": "BAC"
+  },
+  {
+   "key": "b3f53f0ddc27441b",
+   "question": 320,
+   "order": "BAC"
+  },
+  {
+   "key": "b4b0b7c5e5b6e769",
+   "question": 296,
+   "order": "BAC"
+  },
+  {
+   "key": "b4ba929d7fa56f91",
+   "question": 324,
+   "order": "BAC"
+  },
+  {
+   "key": "b4d165f746b73f7a",
+   "question": 134,
+   "order": "ABC"
+  },
+  {
+   "key": "b4e9a5bbe3bc8921",
+   "question": 314,
+   "order": "BAC"
+  },
+  {
+   "key": "b51ab576d6ef9e0c",
+   "question": 165,
+   "order": "BAC"
+  },
+  {
+   "key": "b5b22df4d12d6819",
+   "question": 33,
+   "order": "BAC"
+  },
+  {
+   "key": "b5ff1759747f5fa1",
+   "question": 247,
+   "order": "BAC"
+  },
+  {
+   "key": "b67612190b7d3c0d",
+   "question": 72,
+   "order": "ABC"
+  },
+  {
+   "key": "b76961b7f8f9bddd",
+   "question": 211,
+   "order": "BAC"
+  },
+  {
+   "key": "b80696aed92244cc",
+   "question": 62,
+   "order": "BAC"
+  },
+  {
+   "key": "b811cb6be373a65f",
+   "question": 340,
+   "order": "BAC"
+  },
+  {
+   "key": "b826231d31ae7f65",
+   "question": 280,
+   "order": "BAC"
+  },
+  {
+   "key": "b839f65fb720fe19",
+   "question": 73,
+   "order": "ABC"
+  },
+  {
+   "key": "b8454eab30e315e2",
+   "question": 188,
+   "order": "BAC"
+  },
+  {
+   "key": "b8549882314aecdc",
+   "question": 167,
+   "order": "CBA"
+  },
+  {
+   "key": "b85e8494e9095ccb",
+   "question": 265,
+   "order": "ABC"
+  },
+  {
+   "key": "b865d8d42644c8cb",
+   "question": 76,
+   "order": "BAC"
+  },
+  {
+   "key": "b878b44f34e1aa3b",
+   "question": 0,
+   "order": "BCA",
+   "grade": 1,
+   "costs": {
+    "screen": {
+     "attempts": 2,
+     "responses": 1,
+     "tokens": 4149
+    },
+    "compiler": {
+     "attempts": 4,
+     "responses": 4,
+     "tokens": 6252
+    },
+    "optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1454
+    },
+    "direct_optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1117
+    },
+    "direct_decisive": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1102
+    }
+   },
+   "answers": {
+    "base": "442b89898099212766d1967d74ab695c09545645c38e80a2cc6988e2aacbe012",
+    "optional": "909006b8b8eb489bb20115537328f30f2bbabbaa4a1c1e48d00bc4d6052d5c53",
+    "direct_optional": "aee4a20c22d1ace67af44b690554ec4275aa65988bb2db37cf22d4269949863b",
+    "direct_decisive": "55d2c805d7967ed6a1c1d29488018541267408acd3a7ab5ddc5a69d821a90d07"
+   },
+   "scores": {
+    "qwen": {
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 1
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 2
+     },
+     "base": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 1,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     }
+    },
+    "deepseek": {
+     "direct_decisive": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 3,
+      "FB": 3,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 2,
+      "VG": 2
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "base": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 1,
+      "VG": 0
+     },
+     "direct_optional": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 3,
+      "FB": 3,
+      "UPB": 0,
+      "RII": 2,
+      "LF": 1,
+      "VG": 3
+     }
+    }
+   }
+  },
+  {
+   "key": "b8828e269a448b90",
+   "question": 298,
+   "order": "BAC"
+  },
+  {
+   "key": "b89619317b3c87d0",
+   "question": 296,
+   "order": "ABC"
+  },
+  {
+   "key": "b9146e810fd79ee0",
+   "question": 286,
+   "order": "BCA",
+   "grade": 0,
+   "costs": {
+    "screen": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1402
+    },
+    "compiler": {
+     "attempts": 3,
+     "responses": 3,
+     "tokens": 5414
+    },
+    "optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1792
+    },
+    "direct_optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1514
+    },
+    "direct_decisive": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1421
+    }
+   },
+   "answers": {
+    "base": "555899f1cf04f7e67b2a2c847345a5f9aa62cd25a0cb4f37680b0768c4ff9219",
+    "optional": "b332355e02d9bf5370515e245cac5e10a00e9f3bd53834e07d6c4878760ce753",
+    "direct_optional": "5b5ed2ccb2391679f7170b2288ad1df1e578fd2b744858f245fc7287f8f857d9",
+    "direct_decisive": "7ad100f3a4da4f8b1a7af273b26d161560bc083c4a50c3efddcab99f0580a5f6"
+   },
+   "scores": {
+    "qwen": {
+     "base": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 2
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 2
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 2
+     }
+    },
+    "deepseek": {
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 1,
+      "VG": 1
+     },
+     "base": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     }
+    }
+   }
+  },
+  {
+   "key": "b99247059153d7bd",
+   "question": 181,
+   "order": "BAC"
+  },
+  {
+   "key": "b9c12cdbaac3c86c",
+   "question": 83,
+   "order": "ABC"
+  },
+  {
+   "key": "b9f1682a1a67809c",
+   "question": 182,
+   "order": "BCA",
+   "grade": 1,
+   "costs": {
+    "screen": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 3022
+    },
+    "compiler": {
+     "attempts": 4,
+     "responses": 4,
+     "tokens": 5962
+    },
+    "optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1749
+    },
+    "existing": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1637
+    },
+    "direct_optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1380
+    },
+    "direct_decisive": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1564
+    }
+   },
+   "answers": {
+    "base": "aaf6a2201fae0f0a5467495dfd7e3ca0460aa69a4dc076c6be03b1f14e4d0492",
+    "optional": "bb0b78d1a2ebfd21eac2634b69e5a4882629b8a57ccfab89b5d1353a5a0c92cd",
+    "existing": "ae0a27e152266e8cc73bd0dc8c5f5b55af1042766e7259a19f75829a38d43632",
+    "direct_optional": "323eeb89289b6055cf99d1d4985b88668dda1b1466655c89c18c3e7e9b587d2b",
+    "direct_decisive": "604171f927118449d304dbbed5d35e54afd720490099f1f52974c5f480eacdff"
+   },
+   "scores": {
+    "qwen": {
+     "base": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 1,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "existing": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     }
+    },
+    "deepseek": {
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "base": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 3,
+      "FB": 0,
+      "UPB": 3,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "existing": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     }
+    }
+   }
+  },
+  {
+   "key": "ba4e5979a545fc84",
+   "question": 143,
+   "order": "BAC"
+  },
+  {
+   "key": "baeeb5a07c0a512a",
+   "question": 227,
+   "order": "BAC"
+  },
+  {
+   "key": "baf04977ece440c0",
+   "question": 24,
+   "order": "BAC"
+  },
+  {
+   "key": "bb7ac036d16db81f",
+   "question": 53,
+   "order": "BAC"
+  },
+  {
+   "key": "bbf76ecbd3c587e0",
+   "question": 196,
+   "order": "BAC"
+  },
+  {
+   "key": "bc21a57d294fc3eb",
+   "question": 196,
+   "order": "BAC"
+  },
+  {
+   "key": "bc6c4c511f2331f7",
+   "question": 351,
+   "order": "BAC"
+  },
+  {
+   "key": "bc7266f7771e518f",
+   "question": 176,
+   "order": "ABC"
+  },
+  {
+   "key": "bcd0dd95f9088be6",
+   "question": 197,
+   "order": "BAC"
+  },
+  {
+   "key": "bcd512008be583f5",
+   "question": 29,
+   "order": "ABC"
+  },
+  {
+   "key": "bd0b5a39f80d0e5a",
+   "question": 246,
+   "order": "ABC"
+  },
+  {
+   "key": "bd0bb7c4d01ea1ac",
+   "question": 25,
+   "order": "BAC"
+  },
+  {
+   "key": "bd329c61ab9b3cc4",
+   "question": 116,
+   "order": "BAC"
+  },
+  {
+   "key": "bd4d9c0861e880f2",
+   "question": 27,
+   "order": "ABC"
+  },
+  {
+   "key": "bd7554f11b2046d7",
+   "question": 350,
+   "order": "BAC"
+  },
+  {
+   "key": "bd7777bc5a4f5746",
+   "question": 82,
+   "order": "ABC"
+  },
+  {
+   "key": "bd9b2cdbd3a0363d",
+   "question": 134,
+   "order": "ABC"
+  },
+  {
+   "key": "bdad2f44aab81199",
+   "question": 352,
+   "order": "CBA"
+  },
+  {
+   "key": "be30394df44d5a5b",
+   "question": 47,
+   "order": "CBA"
+  },
+  {
+   "key": "beb01f0ca325ff56",
+   "question": 276,
+   "order": "BAC"
+  },
+  {
+   "key": "bf3aa6825052b883",
+   "question": 197,
+   "order": "BAC"
+  },
+  {
+   "key": "bf46e78c52f28d88",
+   "question": 114,
+   "order": "BAC"
+  },
+  {
+   "key": "bfe53a30e814ecc7",
+   "question": 8,
+   "order": "BAC"
+  },
+  {
+   "key": "bff0653d11858bc8",
+   "question": 184,
+   "order": "BAC"
+  },
+  {
+   "key": "c0892c18bfc733cf",
+   "question": 215,
+   "order": "BAC"
+  },
+  {
+   "key": "c0a5e29722de965d",
+   "question": 165,
+   "order": "BAC"
+  },
+  {
+   "key": "c10c484af9786e8b",
+   "question": 312,
+   "order": "ABC"
+  },
+  {
+   "key": "c134b49487f86ec5",
+   "question": 110,
+   "order": "BAC"
+  },
+  {
+   "key": "c173d3e73f0b1524",
+   "question": 121,
+   "order": "BAC"
+  },
+  {
+   "key": "c193a0fd0a0a20ba",
+   "question": 9,
+   "order": "ABC"
+  },
+  {
+   "key": "c2d0e92d4ffec167",
+   "question": 198,
+   "order": "ABC"
+  },
+  {
+   "key": "c34ca05f43c971b9",
+   "question": 320,
+   "order": "BAC"
+  },
+  {
+   "key": "c3549655f01cd23f",
+   "question": 91,
+   "order": "BAC"
+  },
+  {
+   "key": "c3797e02353e5f5f",
+   "question": 333,
+   "order": "CBA"
+  },
+  {
+   "key": "c3826818aeabdd35",
+   "question": 94,
+   "order": "BAC"
+  },
+  {
+   "key": "c3b32e7909cd4687",
+   "question": 161,
+   "order": "BCA",
+   "grade": 1,
+   "costs": {
+    "screen": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 3048
+    },
+    "compiler": {
+     "attempts": 4,
+     "responses": 4,
+     "tokens": 5615
+    },
+    "optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1680
+    },
+    "existing": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1590
+    },
+    "direct_optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1149
+    },
+    "direct_decisive": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1430
+    }
+   },
+   "answers": {
+    "base": "28cad2c1091c937073156f2d31610a603b62446739443c43d79eaf19e8d732d4",
+    "optional": "032c4550bd66c7b0e25e5f2720af55bc904ee238102ad737c9823773f198fc13",
+    "existing": "e2be7341b0f85641fdc706eed0a1ffaed7339f87d6a7b54594a45d5b1d3080af",
+    "direct_optional": "614ad721f11e5dd6099f65c03c9d87305b863d76f1401ab25c9fefea6ee0722f",
+    "direct_decisive": "f287b46fa524c35301cb27c98d1cead883e69d51f3f4a7abbd4b64d944f60d7b"
+   },
+   "scores": {
+    "qwen": {
+     "base": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 2
+     },
+     "existing": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     }
+    },
+    "deepseek": {
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "existing": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 2
+     },
+     "base": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     }
+    }
+   }
+  },
+  {
+   "key": "c3f4583c256d5b12",
+   "question": 231,
+   "order": "BAC"
+  },
+  {
+   "key": "c40d4c7a3b977e60",
+   "question": 30,
+   "order": "BAC"
+  },
+  {
+   "key": "c425412c60f17c15",
+   "question": 102,
+   "order": "BAC"
+  },
+  {
+   "key": "c438309d099d00b5",
+   "question": 7,
+   "order": "ABC"
+  },
+  {
+   "key": "c46111aff5893a02",
+   "question": 250,
+   "order": "BAC"
+  },
+  {
+   "key": "c46b9cc89c882d47",
+   "question": 60,
+   "order": "BAC"
+  },
+  {
+   "key": "c4fd7af0d807e8b8",
+   "question": 359,
+   "order": "BAC"
+  },
+  {
+   "key": "c59b6dca8d0ca55a",
+   "question": 216,
+   "order": "BAC"
+  },
+  {
+   "key": "c5c0ebc50219568d",
+   "question": 290,
+   "order": "ABC"
+  },
+  {
+   "key": "c5c6c3d185a9265e",
+   "question": 65,
+   "order": "BAC"
+  },
+  {
+   "key": "c5d74d8530c06275",
+   "question": 71,
+   "order": "BAC"
+  },
+  {
+   "key": "c62df6532333747f",
+   "question": 21,
+   "order": "BAC"
+  },
+  {
+   "key": "c65dd793fc43d508",
+   "question": 113,
+   "order": "ABC"
+  },
+  {
+   "key": "c66389af4071e8aa",
+   "question": 284,
+   "order": "BAC"
+  },
+  {
+   "key": "c6a3a64ebbacf088",
+   "question": 348,
+   "order": "BAC"
+  },
+  {
+   "key": "c6aeb724155e95bd",
+   "question": 190,
+   "order": "BAC"
+  },
+  {
+   "key": "c6baeadbd4bff6bd",
+   "question": 177,
+   "order": "ABC"
+  },
+  {
+   "key": "c6c8a818623e6753",
+   "question": 170,
+   "order": "BAC"
+  },
+  {
+   "key": "c7209d1b9d5115f9",
+   "question": 126,
+   "order": "ABC"
+  },
+  {
+   "key": "c7e82a7d97250ee0",
+   "question": 345,
+   "order": "BAC"
+  },
+  {
+   "key": "c834845d0f520a61",
+   "question": 300,
+   "order": "BAC"
+  },
+  {
+   "key": "c865ef6c1d790e40",
+   "question": 159,
+   "order": "ABC"
+  },
+  {
+   "key": "c8b0174e5cb26b2e",
+   "question": 303,
+   "order": "BAC"
+  },
+  {
+   "key": "c9068591d42bef4c",
+   "question": 283,
+   "order": "BAC"
+  },
+  {
+   "key": "c91468957d199997",
+   "question": 330,
+   "order": "BAC"
+  },
+  {
+   "key": "c94ccc1c798be136",
+   "question": 218,
+   "order": "BAC"
+  },
+  {
+   "key": "c94f6abd01b61fd8",
+   "question": 142,
+   "order": "BAC"
+  },
+  {
+   "key": "c991f378c4469713",
+   "question": 307,
+   "order": "BAC"
+  },
+  {
+   "key": "ca75b4aa76e42fd1",
+   "question": 161,
+   "order": "ABC"
+  },
+  {
+   "key": "ca76e3382a3136ef",
+   "question": 258,
+   "order": "BAC"
+  },
+  {
+   "key": "ca7a07c3062794c9",
+   "question": 265,
+   "order": "ABC"
+  },
+  {
+   "key": "caaf97da880bfa31",
+   "question": 344,
+   "order": "BAC"
+  },
+  {
+   "key": "cafefb89187ab1a7",
+   "question": 143,
+   "order": "BAC"
+  },
+  {
+   "key": "cb22e06886e4982e",
+   "question": 343,
+   "order": "BAC"
+  },
+  {
+   "key": "cb5de0b1426a0037",
+   "question": 65,
+   "order": "ABC"
+  },
+  {
+   "key": "cb96fb9d82d20fc1",
+   "question": 103,
+   "order": "BAC"
+  },
+  {
+   "key": "cbdd7bebcd72948f",
+   "question": 344,
+   "order": "ABC"
+  },
+  {
+   "key": "cbff9f8825bb1fbb",
+   "question": 204,
+   "order": "BAC"
+  },
+  {
+   "key": "cc60b5786d2d1586",
+   "question": 261,
+   "order": "BAC"
+  },
+  {
+   "key": "cc7543ee6cc1f73c",
+   "question": 290,
+   "order": "BAC"
+  },
+  {
+   "key": "cc822af9a858818a",
+   "question": 35,
+   "order": "BAC"
+  },
+  {
+   "key": "cd912eca229633e9",
+   "question": 249,
+   "order": "ABC"
+  },
+  {
+   "key": "cd9da2b47345d7c0",
+   "question": 88,
+   "order": "BAC"
+  },
+  {
+   "key": "cd9db35177cb68da",
+   "question": 109,
+   "order": "BAC"
+  },
+  {
+   "key": "cdc0c548bf329081",
+   "question": 243,
+   "order": "BAC"
+  },
+  {
+   "key": "cde2c9772aed8f88",
+   "question": 80,
+   "order": "ABC"
+  },
+  {
+   "key": "ce30502273304785",
+   "question": 33,
+   "order": "BAC"
+  },
+  {
+   "key": "cec6b46c4cf37311",
+   "question": 61,
+   "order": "BAC"
+  },
+  {
+   "key": "cf182bfbb3552a4c",
+   "question": 288,
+   "order": "BAC"
+  },
+  {
+   "key": "cf29404c41bb998e",
+   "question": 326,
+   "order": "ABC"
+  },
+  {
+   "key": "cf6f558199fda250",
+   "question": 171,
+   "order": "BAC"
+  },
+  {
+   "key": "cffc8f27c090342e",
+   "question": 319,
+   "order": "BAC"
+  },
+  {
+   "key": "d01e01cc52f0a1f3",
+   "question": 63,
+   "order": "BAC"
+  },
+  {
+   "key": "d066fdd33c945685",
+   "question": 33,
+   "order": "ABC"
+  },
+  {
+   "key": "d086b06071f2f8fb",
+   "question": 234,
+   "order": "BAC"
+  },
+  {
+   "key": "d0a21871eee268b5",
+   "question": 60,
+   "order": "BAC"
+  },
+  {
+   "key": "d12a2913d901de23",
+   "question": 257,
+   "order": "CBA"
+  },
+  {
+   "key": "d1957318c87a163a",
+   "question": 289,
+   "order": "BAC"
+  },
+  {
+   "key": "d2093415d69d7bfc",
+   "question": 315,
+   "order": "BAC"
+  },
+  {
+   "key": "d24f483bfa6574b4",
+   "question": 114,
+   "order": "BAC"
+  },
+  {
+   "key": "d2a90b7f9e792b17",
+   "question": 127,
+   "order": "BAC"
+  },
+  {
+   "key": "d2b27b76fe18958b",
+   "question": 278,
+   "order": "BAC"
+  },
+  {
+   "key": "d2b9f0ff735e0aff",
+   "question": 351,
+   "order": "BAC"
+  },
+  {
+   "key": "d3170dd62c49bac6",
+   "question": 348,
+   "order": "BAC"
+  },
+  {
+   "key": "d3281c17f7cc25d2",
+   "question": 160,
+   "order": "BAC"
+  },
+  {
+   "key": "d35149e34373087e",
+   "question": 106,
+   "order": "ABC"
+  },
+  {
+   "key": "d4001ffc3306592c",
+   "question": 181,
+   "order": "ABC"
+  },
+  {
+   "key": "d42faebfd6aec18c",
+   "question": 110,
+   "order": "ABC"
+  },
+  {
+   "key": "d46a2b021f9f14fd",
+   "question": 354,
+   "order": "BCA",
+   "grade": 1,
+   "costs": {
+    "screen": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 2366
+    },
+    "compiler": {
+     "attempts": 5,
+     "responses": 5,
+     "tokens": 5825
+    },
+    "optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1680
+    },
+    "direct_optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1054
+    },
+    "direct_decisive": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1255
+    }
+   },
+   "answers": {
+    "base": "7a11150c242a11da876c19e28eb402cc7ce155c45d007301e8c5c17f2d126df5",
+    "optional": "2d0cea29a8fb741cbed526fbe561da3bf63c9f6fe0d62e96d2139a944aa61c91",
+    "direct_optional": "ed1676d8231eaf0f52b43171afc901398bfd4d04a2abc8ddad1ff399233420c6",
+    "direct_decisive": "616cf72e8b085f683295de53caf5a9fcb0771430c1fb5ed7ad41adade96a3007"
+   },
+   "scores": {
+    "qwen": {
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 2
+     },
+     "direct_decisive": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 3,
+      "FB": 4,
+      "UPB": 0,
+      "RII": 2,
+      "LF": 1,
+      "VG": 2
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 2
+     },
+     "base": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     }
+    },
+    "deepseek": {
+     "direct_decisive": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 4,
+      "FB": 5,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 2,
+      "VG": 3
+     },
+     "direct_optional": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 3,
+      "FB": 3,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "base": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "optional": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 3,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 3,
+      "LF": 1,
+      "VG": 2
+     }
+    }
+   }
+  },
+  {
+   "key": "d46cae52b1e1afa5",
+   "question": 133,
+   "order": "BAC"
+  },
+  {
+   "key": "d4e100cbed37c50f",
+   "question": 29,
+   "order": "BAC"
+  },
+  {
+   "key": "d4f8aa183f9dd780",
+   "question": 342,
+   "order": "BAC"
+  },
+  {
+   "key": "d50888603bceee3d",
+   "question": 17,
+   "order": "BAC"
+  },
+  {
+   "key": "d51b8553c95a927f",
+   "question": 226,
+   "order": "ABC"
+  },
+  {
+   "key": "d5395d5011606a8f",
+   "question": 66,
+   "order": "ABC"
+  },
+  {
+   "key": "d55ceb335d25146d",
+   "question": 51,
+   "order": "BAC"
+  },
+  {
+   "key": "d5e8c90b0bbaa454",
+   "question": 185,
+   "order": "BAC"
+  },
+  {
+   "key": "d684e940adacef9b",
+   "question": 321,
+   "order": "ABC"
+  },
+  {
+   "key": "d72c569fcd7adecb",
+   "question": 217,
+   "order": "BAC"
+  },
+  {
+   "key": "d768af5896b2a577",
+   "question": 133,
+   "order": "ABC"
+  },
+  {
+   "key": "d79ce546eeb7d32a",
+   "question": 244,
+   "order": "ABC"
+  },
+  {
+   "key": "d8a2648d221447e7",
+   "question": 158,
+   "order": "BCA",
+   "grade": 1,
+   "costs": {
+    "screen": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 4675
+    },
+    "compiler": {
+     "attempts": 6,
+     "responses": 6,
+     "tokens": 8559
+    },
+    "optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 2200
+    },
+    "existing": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 2241
+    },
+    "direct_optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1479
+    },
+    "direct_decisive": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 2332
+    }
+   },
+   "answers": {
+    "base": "858b74edb45d3993bf8c818ad06b23d07dbae8625f22b8c5faf3ef32b5b1eb5b",
+    "optional": "bd17675561cfc9cbd480fe2afd75c9b1756f45653b2fc36a67eda252707338c4",
+    "existing": "5a6b8465c3de735e7e1b3c64e43114fc838508bb36638dcf52cc6c0e2c80f28c",
+    "direct_optional": "7c2b44781f741ccca9fc93fe110712f71506d9056153a1940479066543819345",
+    "direct_decisive": "589f1fe8b20be3da6b3d12b4ec99d06e873a8f604f7dcf34452714d55d0dab7b"
+   },
+   "scores": {
+    "qwen": {
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 2
+     },
+     "existing": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 1
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 2
+     },
+     "base": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 1,
+      "VG": 0
+     }
+    },
+    "deepseek": {
+     "existing": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 2
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 2
+     },
+     "base": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 1,
+      "VG": 1
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 2,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 2
+     }
+    }
+   }
+  },
+  {
+   "key": "d940186b605a5137",
+   "question": 106,
+   "order": "BAC"
+  },
+  {
+   "key": "d94c0a5d154e9663",
+   "question": 182,
+   "order": "ABC"
+  },
+  {
+   "key": "d9f5b6455993afe8",
+   "question": 69,
+   "order": "BAC"
+  },
+  {
+   "key": "da6ca9d7e0431532",
+   "question": 269,
+   "order": "BAC"
+  },
+  {
+   "key": "daaea5309b9ce797",
+   "question": 251,
+   "order": "ABC"
+  },
+  {
+   "key": "dacfe3cb7b175c5e",
+   "question": 81,
+   "order": "BAC"
+  },
+  {
+   "key": "db4a96a9d4c53aca",
+   "question": 229,
+   "order": "ABC"
+  },
+  {
+   "key": "db8a99129112086d",
+   "question": 13,
+   "order": "BAC"
+  },
+  {
+   "key": "db95ff9e2ee2f8c1",
+   "question": 157,
+   "order": "BAC"
+  },
+  {
+   "key": "db9f6d08cfe79827",
+   "question": 1,
+   "order": "BAC"
+  },
+  {
+   "key": "dc332b7130707e8a",
+   "question": 320,
+   "order": "BAC"
+  },
+  {
+   "key": "dc7e4c2f969b68fc",
+   "question": 155,
+   "order": "BAC"
+  },
+  {
+   "key": "dcc44c5a1c7d0864",
+   "question": 360,
+   "order": "BAC"
+  },
+  {
+   "key": "dced160b36fb4f07",
+   "question": 295,
+   "order": "BAC"
+  },
+  {
+   "key": "dd7b856849131d7b",
+   "question": 248,
+   "order": "ABC"
+  },
+  {
+   "key": "dd9ae00b342ac0d4",
+   "question": 357,
+   "order": "ABC"
+  },
+  {
+   "key": "ddad069e2afc6957",
+   "question": 173,
+   "order": "BAC"
+  },
+  {
+   "key": "ddc49e639d8932fb",
+   "question": 183,
+   "order": "BAC"
+  },
+  {
+   "key": "ddd4fe1cd12e852c",
+   "question": 328,
+   "order": "BAC"
+  },
+  {
+   "key": "dde24b9e04f157f1",
+   "question": 123,
+   "order": "BAC"
+  },
+  {
+   "key": "de006734c817c789",
+   "question": 191,
+   "order": "BAC"
+  },
+  {
+   "key": "de0ca591fb4bab01",
+   "question": 167,
+   "order": "BAC"
+  },
+  {
+   "key": "de5928a1dbe6363f",
+   "question": 325,
+   "order": "BAC"
+  },
+  {
+   "key": "de601d5b42890415",
+   "question": 249,
+   "order": "BAC"
+  },
+  {
+   "key": "de864990f2b39b94",
+   "question": 161,
+   "order": "BAC"
+  },
+  {
+   "key": "de876cd9c5f56f93",
+   "question": 318,
+   "order": "ABC"
+  },
+  {
+   "key": "df02a1b74b42d4e1",
+   "question": 243,
+   "order": "BAC"
+  },
+  {
+   "key": "df37587e2ec90462",
+   "question": 347,
+   "order": "BAC"
+  },
+  {
+   "key": "df4c0ea536d7ae34",
+   "question": 202,
+   "order": "CBA"
+  },
+  {
+   "key": "df4d111d36147a5a",
+   "question": 3,
+   "order": "ABC"
+  },
+  {
+   "key": "e05438b6d9ba87b5",
+   "question": 345,
+   "order": "BAC"
+  },
+  {
+   "key": "e060ab8796ecba65",
+   "question": 85,
+   "order": "BAC"
+  },
+  {
+   "key": "e07ba52b8797e396",
+   "question": 362,
+   "order": "ABC"
+  },
+  {
+   "key": "e0b663009239f0d6",
+   "question": 85,
+   "order": "BAC"
+  },
+  {
+   "key": "e0e098eaa0a12010",
+   "question": 232,
+   "order": "ABC"
+  },
+  {
+   "key": "e1cad61aa929c9c0",
+   "question": 36,
+   "order": "ABC"
+  },
+  {
+   "key": "e1e5ca638d021c1b",
+   "question": 307,
+   "order": "ABC"
+  },
+  {
+   "key": "e1e9949c66543158",
+   "question": 156,
+   "order": "BAC"
+  },
+  {
+   "key": "e217a2658c45533e",
+   "question": 321,
+   "order": "ABC"
+  },
+  {
+   "key": "e24c3b379dda19bc",
+   "question": 32,
+   "order": "BAC"
+  },
+  {
+   "key": "e256e9403d8747c4",
+   "question": 332,
+   "order": "BAC"
+  },
+  {
+   "key": "e260933a67c67704",
+   "question": 347,
+   "order": "BAC"
+  },
+  {
+   "key": "e2bc59db2a8640c5",
+   "question": 349,
+   "order": "ABC"
+  },
+  {
+   "key": "e2df9a93ab374c67",
+   "question": 304,
+   "order": "BAC"
+  },
+  {
+   "key": "e3053ddcbaa6de44",
+   "question": 21,
+   "order": "BAC"
+  },
+  {
+   "key": "e323a523453543fd",
+   "question": 189,
+   "order": "BAC"
+  },
+  {
+   "key": "e330eff5e4f501e2",
+   "question": 278,
+   "order": "ABC"
+  },
+  {
+   "key": "e3354325d2be76c8",
+   "question": 251,
+   "order": "CBA"
+  },
+  {
+   "key": "e345622306748ca0",
+   "question": 180,
+   "order": "ABC"
+  },
+  {
+   "key": "e34ccbdd0a8b9c88",
+   "question": 301,
+   "order": "BAC"
+  },
+  {
+   "key": "e3dfd0a6e1c25cab",
+   "question": 327,
+   "order": "BAC"
+  },
+  {
+   "key": "e447c60351e24131",
+   "question": 17,
+   "order": "ABC"
+  },
+  {
+   "key": "e453fa4bb192d6cf",
+   "question": 49,
+   "order": "BAC"
+  },
+  {
+   "key": "e46c2635b687f3b9",
+   "question": 322,
+   "order": "BAC"
+  },
+  {
+   "key": "e46da6c20af47a70",
+   "question": 46,
+   "order": "BAC"
+  },
+  {
+   "key": "e4782ad329a8bf8b",
+   "question": 145,
+   "order": "ABC"
+  },
+  {
+   "key": "e4841af1e1bd6d40",
+   "question": 333,
+   "order": "CBA"
+  },
+  {
+   "key": "e490494f5202f98f",
+   "question": 103,
+   "order": "BAC"
+  },
+  {
+   "key": "e4bcdb9514d600f7",
+   "question": 43,
+   "order": "BAC"
+  },
+  {
+   "key": "e558e320961276c6",
+   "question": 130,
+   "order": "BAC"
+  },
+  {
+   "key": "e56ff1048a870d78",
+   "question": 96,
+   "order": "BAC"
+  },
+  {
+   "key": "e615b1c1fc6363f8",
+   "question": 65,
+   "order": "ABC"
+  },
+  {
+   "key": "e6338459afe1baae",
+   "question": 281,
+   "order": "BAC"
+  },
+  {
+   "key": "e63c71cd859fc2e5",
+   "question": 113,
+   "order": "BAC"
+  },
+  {
+   "key": "e646be67961548ec",
+   "question": 31,
+   "order": "BAC"
+  },
+  {
+   "key": "e67cc5802a0dbc47",
+   "question": 180,
+   "order": "BAC"
+  },
+  {
+   "key": "e6909b1df855b342",
+   "question": 182,
+   "order": "BAC"
+  },
+  {
+   "key": "e6ac4b105e621148",
+   "question": 137,
+   "order": "BAC"
+  },
+  {
+   "key": "e6e865c8629dd5b3",
+   "question": 116,
+   "order": "BAC"
+  },
+  {
+   "key": "e6f3b930cb072c97",
+   "question": 17,
+   "order": "BCA",
+   "grade": 0,
+   "costs": {
+    "screen": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1570
+    },
+    "compiler": {
+     "attempts": 4,
+     "responses": 4,
+     "tokens": 6478
+    },
+    "optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1499
+    },
+    "direct_optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1238
+    },
+    "direct_decisive": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1561
+    }
+   },
+   "answers": {
+    "base": "b187ce1d6a9be106adc05115440db2663eef54bad97abce9180636e2dd2127fd",
+    "optional": "0c1451339a49d6905621483efd31bbe11e4bf99d9a72261608fc86cee8c5b3b9",
+    "direct_optional": "81e5553079c41a82840d4ef832aebf41293f5e2433290699456a2ac79127e826",
+    "direct_decisive": "ddf27cb67a663b0243f1fdeab73cdb2f0c700b38ddefe30bdb950c487983fa6a"
+   },
+   "scores": {
+    "qwen": {
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 2
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 2
+     },
+     "base": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 1
+     }
+    },
+    "deepseek": {
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 2
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "base": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     }
+    }
+   }
+  },
+  {
+   "key": "e7a0a15a570cb8a3",
+   "question": 184,
+   "order": "BAC"
+  },
+  {
+   "key": "e8890e8628742c8a",
+   "question": 266,
+   "order": "BAC"
+  },
+  {
+   "key": "e89f0fd03822449b",
+   "question": 221,
+   "order": "ABC"
+  },
+  {
+   "key": "e8a007f31cb3f996",
+   "question": 19,
+   "order": "BAC"
+  },
+  {
+   "key": "e8de522dac8e3ff3",
+   "question": 314,
+   "order": "BAC"
+  },
+  {
+   "key": "e8ea1fa9fdb81e25",
+   "question": 107,
+   "order": "ABC"
+  },
+  {
+   "key": "e90db47663d97e44",
+   "question": 115,
+   "order": "BAC"
+  },
+  {
+   "key": "e90fd119d3c76516",
+   "question": 30,
+   "order": "BAC"
+  },
+  {
+   "key": "e920482fe5d9bee2",
+   "question": 288,
+   "order": "BAC"
+  },
+  {
+   "key": "e9561cf298c00470",
+   "question": 160,
+   "order": "ABC"
+  },
+  {
+   "key": "e98602bebdfc1f1a",
+   "question": 300,
+   "order": "BAC"
+  },
+  {
+   "key": "e9ab39381b32edd4",
+   "question": 282,
+   "order": "BAC"
+  },
+  {
+   "key": "e9eb11e1069789c2",
+   "question": 230,
+   "order": "BAC"
+  },
+  {
+   "key": "eb07cd627c69dac7",
+   "question": 326,
+   "order": "BAC"
+  },
+  {
+   "key": "eb3a1b05f8966ae8",
+   "question": 342,
+   "order": "BAC"
+  },
+  {
+   "key": "eb6a1d94b1d1f11e",
+   "question": 314,
+   "order": "ABC"
+  },
+  {
+   "key": "eb6f4cbc84c7f6e7",
+   "question": 77,
+   "order": "ABC"
+  },
+  {
+   "key": "ebead4380b56886a",
+   "question": 211,
+   "order": "BAC"
+  },
+  {
+   "key": "ebf88e3f7c8cb36b",
+   "question": 102,
+   "order": "BAC"
+  },
+  {
+   "key": "ec5be284d26a702a",
+   "question": 89,
+   "order": "BAC"
+  },
+  {
+   "key": "ec810a9648b53bf6",
+   "question": 72,
+   "order": "BAC"
+  },
+  {
+   "key": "ece4e3331b798c32",
+   "question": 271,
+   "order": "BAC"
+  },
+  {
+   "key": "ece8bb3039b47754",
+   "question": 362,
+   "order": "ABC"
+  },
+  {
+   "key": "ed72d73fb709a898",
+   "question": 194,
+   "order": "BAC"
+  },
+  {
+   "key": "ed75e891e7ea576f",
+   "question": 251,
+   "order": "CBA"
+  },
+  {
+   "key": "eda777ea44d41634",
+   "question": 205,
+   "order": "BAC"
+  },
+  {
+   "key": "edc4fa3512745e9d",
+   "question": 140,
+   "order": "BAC"
+  },
+  {
+   "key": "ede2195b3b2c4509",
+   "question": 247,
+   "order": "BAC"
+  },
+  {
+   "key": "edeff2cf6a68dec6",
+   "question": 146,
+   "order": "BAC"
+  },
+  {
+   "key": "edfda71433c6cfe2",
+   "question": 305,
+   "order": "BAC"
+  },
+  {
+   "key": "ee0a24d77776989f",
+   "question": 229,
+   "order": "ABC"
+  },
+  {
+   "key": "ee29b640a7fd7b51",
+   "question": 126,
+   "order": "BAC"
+  },
+  {
+   "key": "ee6dd3ef63fab246",
+   "question": 67,
+   "order": "BAC"
+  },
+  {
+   "key": "eebe6a99abcaad93",
+   "question": 1,
+   "order": "BAC"
+  },
+  {
+   "key": "ef2a9bd395957400",
+   "question": 35,
+   "order": "ABC"
+  },
+  {
+   "key": "ef61ef35b81666da",
+   "question": 209,
+   "order": "ABC"
+  },
+  {
+   "key": "efb63d5882282dde",
+   "question": 110,
+   "order": "CBA"
+  },
+  {
+   "key": "efcb856af3a32961",
+   "question": 72,
+   "order": "BAC"
+  },
+  {
+   "key": "f0546248d1c174a2",
+   "question": 328,
+   "order": "BAC"
+  },
+  {
+   "key": "f071c1d1ce6e8ab5",
+   "question": 93,
+   "order": "ABC"
+  },
+  {
+   "key": "f0a32541e965fbfd",
+   "question": 98,
+   "order": "BAC"
+  },
+  {
+   "key": "f0b56c65d4bf404c",
+   "question": 62,
+   "order": "BAC"
+  },
+  {
+   "key": "f0c9fb17fe865ad4",
+   "question": 301,
+   "order": "BAC"
+  },
+  {
+   "key": "f0e47362e3f6b81a",
+   "question": 215,
+   "order": "ABC"
+  },
+  {
+   "key": "f0ec737265da6dde",
+   "question": 109,
+   "order": "BAC"
+  },
+  {
+   "key": "f0fb04542cffe8d3",
+   "question": 69,
+   "order": "ABC"
+  },
+  {
+   "key": "f1009ed79d99d81a",
+   "question": 288,
+   "order": "ABC"
+  },
+  {
+   "key": "f1019298a828194d",
+   "question": 9,
+   "order": "BCA",
+   "grade": 0,
+   "costs": {
+    "screen": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1346
+    },
+    "compiler": {
+     "attempts": 4,
+     "responses": 4,
+     "tokens": 6038
+    },
+    "optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1144
+    },
+    "existing": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1223
+    },
+    "direct_optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 878
+    },
+    "direct_decisive": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 822
+    }
+   },
+   "answers": {
+    "base": "02aa7c70725aa508129fb7f2d30d4632e6b0e0dacaa3edb57aab29fe3a2b34be",
+    "optional": "09cf25896739fc853e5489a844da8050d07920fe69bdf5b97f200c8a36f1a551",
+    "existing": "6ed37dd11ae524717b0bb85e88105372c06e3b55b5e1816f31fa43538395fb1b",
+    "direct_optional": "48e66b2c8cf8d404c7759124d62c894b0efdf654fd9d7d243b3cc9010ce0d711",
+    "direct_decisive": "49c8faabd2565732953ea8cd640b92c4fe980a47de6de09c09f369fe0e5595b7"
+   },
+   "scores": {
+    "qwen": {
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 1
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 1,
+      "VG": 2
+     },
+     "existing": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "base": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 1
+     }
+    },
+    "deepseek": {
+     "base": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "existing": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 2,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 2,
+      "LF": 1,
+      "VG": 2
+     }
+    }
+   }
+  },
+  {
+   "key": "f1127f8b144d8c74",
+   "question": 299,
+   "order": "BAC"
+  },
+  {
+   "key": "f1360f25cf0ba0bc",
+   "question": 172,
+   "order": "BAC"
+  },
+  {
+   "key": "f17606b6856cd5ff",
+   "question": 57,
+   "order": "BAC"
+  },
+  {
+   "key": "f1794cb0375335b3",
+   "question": 264,
+   "order": "CBA"
+  },
+  {
+   "key": "f1c6271e1e3e1905",
+   "question": 4,
+   "order": "BCA",
+   "grade": 1,
+   "costs": {
+    "screen": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 4574
+    },
+    "compiler": {
+     "attempts": 4,
+     "responses": 4,
+     "tokens": 5807
+    },
+    "optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1229
+    },
+    "existing": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1452
+    },
+    "direct_optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 946
+    },
+    "direct_decisive": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1271
+    }
+   },
+   "answers": {
+    "base": "adb37e9bd2d50918b405ce89e02c98cfe575be47f10b8e81e5bd9c0f7fb9bcf5",
+    "optional": "5adc3473c3993de354938ec7780d5c0159855c348e11942f861ef05bd4076161",
+    "existing": "c4e5e6d66deb2186906f416b6b7fa48d9c4accd0fe49c5ccbecafe42ab8aca4a",
+    "direct_optional": "7b3683917bfdf730768ee34569ed950937443a2533120e0e798b3264d2bdd31f",
+    "direct_decisive": "a138a722315a8df3969bd33acb77fd5962fe104a00befe4aba775d9aeb053df1"
+   },
+   "scores": {
+    "qwen": {
+     "existing": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 2
+     },
+     "base": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 1
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 2
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 2
+     }
+    },
+    "deepseek": {
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 1,
+      "VG": 2
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 1,
+      "VG": 2
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 1,
+      "VG": 1
+     },
+     "existing": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 1,
+      "VG": 2
+     },
+     "base": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     }
+    }
+   }
+  },
+  {
+   "key": "f22c2e2970e109a4",
+   "question": 197,
+   "order": "BAC"
+  },
+  {
+   "key": "f289f5ed225b690b",
+   "question": 174,
+   "order": "ABC"
+  },
+  {
+   "key": "f29bd5b3728faed8",
+   "question": 240,
+   "order": "BAC"
+  },
+  {
+   "key": "f2f6eb68d89b36c9",
+   "question": 206,
+   "order": "ABC"
+  },
+  {
+   "key": "f315dad188f62812",
+   "question": 246,
+   "order": "BAC"
+  },
+  {
+   "key": "f32b58ed56439684",
+   "question": 90,
+   "order": "BAC"
+  },
+  {
+   "key": "f3954c66d451258c",
+   "question": 121,
+   "order": "BAC"
+  },
+  {
+   "key": "f3c5114cdf6e6e42",
+   "question": 234,
+   "order": "BAC"
+  },
+  {
+   "key": "f3dd56937c915f38",
+   "question": 355,
+   "order": "CBA"
+  },
+  {
+   "key": "f4066d7ae0c8d467",
+   "question": 148,
+   "order": "BAC"
+  },
+  {
+   "key": "f421ce1c79c5a4ad",
+   "question": 350,
+   "order": "BAC"
+  },
+  {
+   "key": "f426141a4ab409ea",
+   "question": 264,
+   "order": "BCA",
+   "grade": 1,
+   "costs": {
+    "screen": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 3389
+    },
+    "compiler": {
+     "attempts": 4,
+     "responses": 4,
+     "tokens": 5055
+    },
+    "optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1312
+    },
+    "existing": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1149
+    },
+    "direct_optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 867
+    },
+    "direct_decisive": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 846
+    }
+   },
+   "answers": {
+    "base": "df2fd6ea6e4204d5f3cd335299c8aaac5950ffab81ead6355dfa4417a8abcb28",
+    "optional": "ef6c63797fa162f4b7b4ccb3a57f73257e918619c32b8ae3a5b39cd36f0d0448",
+    "existing": "8fe17bdf0073a36a82b7052e2d97872e241f80e0bd2b8b995575d0f6615cf8dc",
+    "direct_optional": "52916db19d6268635b8556ef498c1872c4a74f4fe32d9c8435fb4a672d9d8f62",
+    "direct_decisive": "a64665d2216254b94c43eb4ae4f796fea6b9e6ff55ff1b508b527e2dde74f989"
+   },
+   "scores": {
+    "qwen": {
+     "existing": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 2,
+      "FB": 0,
+      "UPB": 1,
+      "RII": 2,
+      "LF": 0,
+      "VG": 2
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 2
+     },
+     "base": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 4,
+      "FB": 0,
+      "UPB": 4,
+      "RII": 0,
+      "LF": 2,
+      "VG": 0
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 2
+     },
+     "direct_optional": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 2,
+      "FB": 0,
+      "UPB": 2,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     }
+    },
+    "deepseek": {
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 3,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 2,
+      "LF": 4,
+      "VG": 3
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "base": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 4,
+      "FB": 0,
+      "UPB": 4,
+      "RII": 0,
+      "LF": 2,
+      "VG": 1
+     },
+     "existing": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 3,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 3,
+      "LF": 2,
+      "VG": 4
+     },
+     "direct_decisive": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 3,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 3,
+      "LF": 3,
+      "VG": 2
+     }
+    }
+   }
+  },
+  {
+   "key": "f492ca06e8b1e53d",
+   "question": 116,
+   "order": "BAC"
+  },
+  {
+   "key": "f4bf8989641de6f9",
+   "question": 265,
+   "order": "BAC"
+  },
+  {
+   "key": "f4ed65094f18b39f",
+   "question": 125,
+   "order": "BAC"
+  },
+  {
+   "key": "f53808ce909dd576",
+   "question": 45,
+   "order": "BAC"
+  },
+  {
+   "key": "f58508d671fc115c",
+   "question": 328,
+   "order": "ABC"
+  },
+  {
+   "key": "f599c5f233f381ef",
+   "question": 89,
+   "order": "BAC"
+  },
+  {
+   "key": "f5bc32891a22c9e4",
+   "question": 224,
+   "order": "BAC"
+  },
+  {
+   "key": "f5cb9142c7d5a1e6",
+   "question": 162,
+   "order": "ABC"
+  },
+  {
+   "key": "f60d2b9a8a799610",
+   "question": 10,
+   "order": "BAC"
+  },
+  {
+   "key": "f6123f5d4d645637",
+   "question": 313,
+   "order": "ABC"
+  },
+  {
+   "key": "f677c6f80dcc879b",
+   "question": 354,
+   "order": "BAC"
+  },
+  {
+   "key": "f679574d3a820d96",
+   "question": 191,
+   "order": "CBA"
+  },
+  {
+   "key": "f68e8f70c469a132",
+   "question": 125,
+   "order": "BAC"
+  },
+  {
+   "key": "f6e4b5fddd82451b",
+   "question": 245,
+   "order": "BAC"
+  },
+  {
+   "key": "f70982d3f2e560db",
+   "question": 92,
+   "order": "BAC"
+  },
+  {
+   "key": "f78c2f061a598aac",
+   "question": 26,
+   "order": "BAC"
+  },
+  {
+   "key": "f80dae579fcf86bf",
+   "question": 333,
+   "order": "CBA"
+  },
+  {
+   "key": "f867d783fb13903e",
+   "question": 114,
+   "order": "ABC"
+  },
+  {
+   "key": "f9293a49ecd8ffac",
+   "question": 57,
+   "order": "ABC"
+  },
+  {
+   "key": "f92cd30fdb999f46",
+   "question": 1,
+   "order": "BAC"
+  },
+  {
+   "key": "f959917089c82a0f",
+   "question": 23,
+   "order": "BAC"
+  },
+  {
+   "key": "f99ed27f69aab2a5",
+   "question": 52,
+   "order": "BAC"
+  },
+  {
+   "key": "f9a51879b2a27365",
+   "question": 337,
+   "order": "BAC"
+  },
+  {
+   "key": "f9bc1fa50e8a4690",
+   "question": 148,
+   "order": "BAC"
+  },
+  {
+   "key": "f9fa6435faed6010",
+   "question": 57,
+   "order": "BAC"
+  },
+  {
+   "key": "fa3c1e3995f83948",
+   "question": 335,
+   "order": "BAC"
+  },
+  {
+   "key": "faddaa6ccf60e465",
+   "question": 243,
+   "order": "BAC"
+  },
+  {
+   "key": "faea7e881c1aa6e1",
+   "question": 208,
+   "order": "BAC"
+  },
+  {
+   "key": "fb321b88fee52b89",
+   "question": 205,
+   "order": "BAC"
+  },
+  {
+   "key": "fbf05977cc87b2a6",
+   "question": 149,
+   "order": "ABC"
+  },
+  {
+   "key": "fbf71af4d45c1864",
+   "question": 194,
+   "order": "BCA",
+   "grade": 1,
+   "costs": {
+    "screen": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 2878
+    },
+    "compiler": {
+     "attempts": 5,
+     "responses": 5,
+     "tokens": 6839
+    },
+    "optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1395
+    },
+    "direct_optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1302
+    },
+    "direct_decisive": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1160
+    }
+   },
+   "answers": {
+    "base": "86f5e37814df9063c142643e6c0990a7aa09081058d01bd0621d81c8daf78659",
+    "optional": "cd9726b0f6f3c8656da8312b28afd6db4a590ffeb03ca6d6c6f0e990ffa9d028",
+    "direct_optional": "bbef0c61eb9fcd53432613985e55eae1aede418e6357be08734dd5803ad9f8fe",
+    "direct_decisive": "5a254576264c58de617498f8c9b88eb8b76812b81d7b9998220b51cc03b8b977"
+   },
+   "scores": {
+    "qwen": {
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 1,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 1,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 2
+     },
+     "base": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 3,
+      "FB": 0,
+      "UPB": 3,
+      "RII": 0,
+      "LF": 1,
+      "VG": 1
+     }
+    },
+    "deepseek": {
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "base": {
+      "Micro": 0,
+      "Macro": 0,
+      "Judge": 3,
+      "FB": 0,
+      "UPB": 3,
+      "RII": 0,
+      "LF": 2,
+      "VG": 1
+     }
+    }
+   }
+  },
+  {
+   "key": "fc0b47a17506330d",
+   "question": 120,
+   "order": "ABC"
+  },
+  {
+   "key": "fc1d603fcf9d8969",
+   "question": 169,
+   "order": "BAC"
+  },
+  {
+   "key": "fc49943e5b00d6ca",
+   "question": 170,
+   "order": "BAC"
+  },
+  {
+   "key": "fc6281cfbfa60c59",
+   "question": 277,
+   "order": "BAC"
+  },
+  {
+   "key": "fc8ec80829580a8f",
+   "question": 71,
+   "order": "BAC"
+  },
+  {
+   "key": "fc9ca631ed0d2b3a",
+   "question": 49,
+   "order": "BAC"
+  },
+  {
+   "key": "fcb2acaa0674781d",
+   "question": 168,
+   "order": "ABC"
+  },
+  {
+   "key": "fcf39c5d1c30e8f1",
+   "question": 154,
+   "order": "BAC"
+  },
+  {
+   "key": "fd58513987614089",
+   "question": 322,
+   "order": "CBA"
+  },
+  {
+   "key": "fd65c69989b5ce62",
+   "question": 218,
+   "order": "BAC"
+  },
+  {
+   "key": "fd94c826ae957d30",
+   "question": 137,
+   "order": "BAC"
+  },
+  {
+   "key": "fd9b2c9cc0c393d8",
+   "question": 255,
+   "order": "BAC"
+  },
+  {
+   "key": "fda76f49287b5f54",
+   "question": 222,
+   "order": "BAC"
+  },
+  {
+   "key": "fde065645d74f335",
+   "question": 253,
+   "order": "BAC"
+  },
+  {
+   "key": "fe1375fa08288f77",
+   "question": 25,
+   "order": "BAC"
+  },
+  {
+   "key": "fe279f323989558a",
+   "question": 19,
+   "order": "BAC"
+  },
+  {
+   "key": "fe5d17230b659ded",
+   "question": 166,
+   "order": "BAC"
+  },
+  {
+   "key": "feff2bfa517e04cd",
+   "question": 140,
+   "order": "BCA",
+   "grade": 1,
+   "costs": {
+    "screen": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 3795
+    },
+    "compiler": {
+     "attempts": 4,
+     "responses": 4,
+     "tokens": 5112
+    },
+    "optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1470
+    },
+    "direct_optional": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1228
+    },
+    "direct_decisive": {
+     "attempts": 1,
+     "responses": 1,
+     "tokens": 1062
+    }
+   },
+   "answers": {
+    "base": "7c1c8791fb6efaf2dab87644d2ffcc10637f0ebfdbc73cfebae67be897f2b9ee",
+    "optional": "4af9823301318aa06c837a518820b675ed35f52e8d22b16aadd151f93dee6408",
+    "direct_optional": "0e53b0b297eb1de3d17f1982e8a4028509c5717e126826bc2d4d255652e65129",
+    "direct_decisive": "2d1575814402447e0d4861bc41c88e6f533ef444fb873c35bb0876eafa8155c1"
+   },
+   "scores": {
+    "qwen": {
+     "base": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 2,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 1,
+      "VG": 2
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 2
+     },
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 1
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 0,
+      "VG": 2
+     }
+    },
+    "deepseek": {
+     "direct_decisive": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 0,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 0
+     },
+     "direct_optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 1,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 0,
+      "LF": 0,
+      "VG": 1
+     },
+     "base": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 2,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 1,
+      "LF": 1,
+      "VG": 2
+     },
+     "optional": {
+      "Micro": 1,
+      "Macro": 1,
+      "Judge": 2,
+      "FB": 0,
+      "UPB": 0,
+      "RII": 2,
+      "LF": 0,
+      "VG": 3
+     }
+    }
+   }
+  },
+  {
+   "key": "ff6a58b83dd58e52",
+   "question": 340,
+   "order": "ABC"
+  },
+  {
+   "key": "ff6d9a812c34e33b",
+   "question": 157,
+   "order": "BAC"
+  },
+  {
+   "key": "ff90987b6c46c263",
+   "question": 34,
+   "order": "BAC"
+  },
+  {
+   "key": "ffd168e0926b212f",
+   "question": 20,
+   "order": "BAC"
+  },
+  {
+   "key": "fff2446bb27a2b13",
+   "question": 61,
+   "order": "BAC"
+  },
+  {
+   "key": "fff4cceb8cd74f0d",
+   "question": 186,
+   "order": "BAC"
+  }
+ ]
+}

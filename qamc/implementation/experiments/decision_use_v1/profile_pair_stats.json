@@ -1,0 +1,737 @@
+{
+  "costs": {
+    "direct_decisive": {
+      "attempts": 38,
+      "responses": 37,
+      "tokens": 44709,
+      "writes": 37
+    },
+    "direct_optional": {
+      "attempts": 37,
+      "responses": 37,
+      "tokens": 43167,
+      "writes": 37
+    },
+    "original": {
+      "attempts": 187,
+      "responses": 187,
+      "tokens": 276865,
+      "writes": 23
+    },
+    "rank": {
+      "attempts": 201,
+      "responses": 201,
+      "tokens": 298099,
+      "writes": 37
+    },
+    "screen": {
+      "attempts": 187,
+      "responses": 185,
+      "tokens": 314058,
+      "writes": 26
+    },
+    "screen_decisive": {
+      "attempts": 68,
+      "responses": 65,
+      "tokens": 130222,
+      "writes": 26
+    },
+    "screen_link": {
+      "attempts": 178,
+      "responses": 176,
+      "tokens": 299719,
+      "writes": 17
+    },
+    "screen_optional": {
+      "attempts": 67,
+      "responses": 65,
+      "tokens": 128895,
+      "writes": 26
+    }
+  },
+  "draws": 10000,
+  "eligible": 37,
+  "eligible_questions": 35,
+  "levels": {
+    "0": 11,
+    "1": 22,
+    "2": 4
+  },
+  "links": 23,
+  "n": 1129,
+  "orders": {
+    "ABC": 246,
+    "ACB": 1,
+    "BAC": 782,
+    "BCA": 37,
+    "CBA": 63
+  },
+  "questions": 317,
+  "results": {
+    "deepseek": {
+      "levels": {
+        "0": {
+          "base": 8,
+          "changes": {
+            "direct_decisive": {
+              "gains": 2,
+              "losses": 0,
+              "net": 2,
+              "pp": 18.1818,
+              "severity": 0.27273,
+              "underuse": -0.45455
+            },
+            "direct_optional": {
+              "gains": 2,
+              "losses": 0,
+              "net": 2,
+              "pp": 18.1818,
+              "severity": 0.36364,
+              "underuse": -0.45455
+            },
+            "original": {
+              "gains": 1,
+              "losses": 1,
+              "net": 0,
+              "pp": 0.0,
+              "severity": 0.18182,
+              "underuse": -0.18182
+            },
+            "rank": {
+              "gains": 2,
+              "losses": 1,
+              "net": 1,
+              "pp": 9.0909,
+              "severity": 0.27273,
+              "underuse": -0.45455
+            }
+          },
+          "linked": 6,
+          "n": 11
+        },
+        "1": {
+          "base": 13,
+          "changes": {
+            "direct_decisive": {
+              "gains": 8,
+              "losses": 2,
+              "net": 6,
+              "pp": 27.2727,
+              "severity": -0.63636,
+              "underuse": -1.63636
+            },
+            "direct_optional": {
+              "gains": 8,
+              "losses": 3,
+              "net": 5,
+              "pp": 22.7273,
+              "severity": -0.63636,
+              "underuse": -1.63636
+            },
+            "original": {
+              "gains": 3,
+              "losses": 0,
+              "net": 3,
+              "pp": 13.6364,
+              "severity": -0.22727,
+              "underuse": -0.95455
+            },
+            "rank": {
+              "gains": 6,
+              "losses": 1,
+              "net": 5,
+              "pp": 22.7273,
+              "severity": -0.45455,
+              "underuse": -1.5
+            }
+          },
+          "linked": 13,
+          "n": 22
+        },
+        "2": {
+          "base": 0,
+          "changes": {
+            "direct_decisive": {
+              "gains": 4,
+              "losses": 0,
+              "net": 4,
+              "pp": 100.0,
+              "severity": -3.5,
+              "underuse": -4.0
+            },
+            "direct_optional": {
+              "gains": 4,
+              "losses": 0,
+              "net": 4,
+              "pp": 100.0,
+              "severity": -3.5,
+              "underuse": -4.0
+            },
+            "original": {
+              "gains": 4,
+              "losses": 0,
+              "net": 4,
+              "pp": 100.0,
+              "severity": -3.5,
+              "underuse": -4.0
+            },
+            "rank": {
+              "gains": 4,
+              "losses": 0,
+              "net": 4,
+              "pp": 100.0,
+              "severity": -3.5,
+              "underuse": -4.0
+            }
+          },
+          "linked": 4,
+          "n": 4
+        }
+      },
+      "paired": {
+        "direct_decisive_vs_direct_optional": {
+          "ci_pp": [
+            -0.1799,
+            0.4288
+          ],
+          "equal_question_pp": 0.0789,
+          "gains": 2,
+          "losses": 1,
+          "net": 1,
+          "pp": 0.0886,
+          "severity": -0.00089,
+          "underuse": 0.0
+        },
+        "original_vs_direct_decisive": {
+          "ci_pp": [
+            -0.991,
+            0.0
+          ],
+          "equal_question_pp": -0.3943,
+          "gains": 2,
+          "losses": 7,
+          "net": -5,
+          "pp": -0.4429,
+          "severity": 0.00709,
+          "underuse": 0.01594
+        },
+        "original_vs_direct_optional": {
+          "ci_pp": [
+            -0.8795,
+            0.0903
+          ],
+          "equal_question_pp": -0.3155,
+          "gains": 3,
+          "losses": 7,
+          "net": -4,
+          "pp": -0.3543,
+          "severity": 0.0062,
+          "underuse": 0.01594
+        },
+        "rank_vs_original": {
+          "ci_pp": [
+            -0.0893,
+            0.6975
+          ],
+          "equal_question_pp": 0.2103,
+          "gains": 4,
+          "losses": 1,
+          "net": 3,
+          "pp": 0.2657,
+          "severity": -0.00354,
+          "underuse": -0.01329
+        },
+        "screen_decisive_vs_direct_decisive": {
+          "ci_pp": [
+            -0.446,
+            0.0
+          ],
+          "equal_question_pp": -0.1577,
+          "gains": 0,
+          "losses": 2,
+          "net": -2,
+          "pp": -0.1771,
+          "severity": -0.00266,
+          "underuse": 0.00443
+        },
+        "screen_link_vs_original": {
+          "ci_pp": [
+            -0.2648,
+            0.2655
+          ],
+          "equal_question_pp": 0.0263,
+          "gains": 1,
+          "losses": 1,
+          "net": 0,
+          "pp": 0.0,
+          "severity": -0.00177,
+          "underuse": 0.00177
+        },
+        "screen_optional_vs_direct_optional": {
+          "ci_pp": [
+            -0.446,
+            0.0
+          ],
+          "equal_question_pp": -0.1577,
+          "gains": 0,
+          "losses": 2,
+          "net": -2,
+          "pp": -0.1771,
+          "severity": -0.00354,
+          "underuse": 0.00443
+        },
+        "screen_vs_direct_decisive": {
+          "ci_pp": [
+            -0.6981,
+            0.0893
+          ],
+          "equal_question_pp": -0.2366,
+          "gains": 1,
+          "losses": 4,
+          "net": -3,
+          "pp": -0.2657,
+          "severity": 0.00089,
+          "underuse": 0.00709
+        },
+        "screen_vs_direct_optional": {
+          "ci_pp": [
+            -0.6167,
+            0.262
+          ],
+          "equal_question_pp": -0.1577,
+          "gains": 2,
+          "losses": 4,
+          "net": -2,
+          "pp": -0.1771,
+          "severity": 0.0,
+          "underuse": 0.00709
+        },
+        "screen_vs_original": {
+          "ci_pp": [
+            -0.262,
+            0.6233
+          ],
+          "equal_question_pp": 0.1577,
+          "gains": 4,
+          "losses": 2,
+          "net": 2,
+          "pp": 0.1771,
+          "severity": -0.0062,
+          "underuse": -0.00886
+        },
+        "screen_vs_rank": {
+          "ci_pp": [
+            -0.4318,
+            0.1802
+          ],
+          "equal_question_pp": -0.0526,
+          "gains": 1,
+          "losses": 2,
+          "net": -1,
+          "pp": -0.0886,
+          "severity": -0.00266,
+          "underuse": 0.00443
+        }
+      },
+      "policies": {
+        "direct_decisive": {
+          "gains": 14,
+          "losses": 2,
+          "net": 12,
+          "pp": 1.0629,
+          "severity": -0.02214,
+          "underuse": -0.05049
+        },
+        "direct_optional": {
+          "gains": 14,
+          "losses": 3,
+          "net": 11,
+          "pp": 0.9743,
+          "severity": -0.02126,
+          "underuse": -0.05049
+        },
+        "original": {
+          "gains": 8,
+          "losses": 1,
+          "net": 7,
+          "pp": 0.62,
+          "severity": -0.01506,
+          "underuse": -0.03454
+        },
+        "rank": {
+          "gains": 12,
+          "losses": 2,
+          "net": 10,
+          "pp": 0.8857,
+          "severity": -0.0186,
+          "underuse": -0.04783
+        },
+        "screen": {
+          "gains": 10,
+          "losses": 1,
+          "net": 9,
+          "pp": 0.7972,
+          "severity": -0.02126,
+          "underuse": -0.0434
+        },
+        "screen_decisive": {
+          "gains": 12,
+          "losses": 2,
+          "net": 10,
+          "pp": 0.8857,
+          "severity": -0.0248,
+          "underuse": -0.04606
+        },
+        "screen_link": {
+          "gains": 7,
+          "losses": 0,
+          "net": 7,
+          "pp": 0.62,
+          "severity": -0.01683,
+          "underuse": -0.03277
+        },
+        "screen_optional": {
+          "gains": 12,
+          "losses": 3,
+          "net": 9,
+          "pp": 0.7972,
+          "severity": -0.0248,
+          "underuse": -0.04606
+        }
+      }
+    },
+    "qwen": {
+      "levels": {
+        "0": {
+          "base": 9,
+          "changes": {
+            "direct_decisive": {
+              "gains": 1,
+              "losses": 0,
+              "net": 1,
+              "pp": 9.0909,
+              "severity": 0.27273,
+              "underuse": -0.54545
+            },
+            "direct_optional": {
+              "gains": 1,
+              "losses": 0,
+              "net": 1,
+              "pp": 9.0909,
+              "severity": 0.09091,
+              "underuse": -0.54545
+            },
+            "original": {
+              "gains": 1,
+              "losses": 0,
+              "net": 1,
+              "pp": 9.0909,
+              "severity": 0.09091,
+              "underuse": -0.54545
+            },
+            "rank": {
+              "gains": 1,
+              "losses": 0,
+              "net": 1,
+              "pp": 9.0909,
+              "severity": 0.27273,
+              "underuse": -0.54545
+            }
+          },
+          "linked": 6,
+          "n": 11
+        },
+        "1": {
+          "base": 13,
+          "changes": {
+            "direct_decisive": {
+              "gains": 9,
+              "losses": 1,
+              "net": 8,
+              "pp": 36.3636,
+              "severity": -0.81818,
+              "underuse": -1.72727
+            },
+            "direct_optional": {
+              "gains": 7,
+              "losses": 0,
+              "net": 7,
+              "pp": 31.8182,
+              "severity": -0.86364,
+              "underuse": -1.5
+            },
+            "original": {
+              "gains": 4,
+              "losses": 0,
+              "net": 4,
+              "pp": 18.1818,
+              "severity": -0.5,
+              "underuse": -0.90909
+            },
+            "rank": {
+              "gains": 7,
+              "losses": 0,
+              "net": 7,
+              "pp": 31.8182,
+              "severity": -0.81818,
+              "underuse": -1.5
+            }
+          },
+          "linked": 13,
+          "n": 22
+        },
+        "2": {
+          "base": 0,
+          "changes": {
+            "direct_decisive": {
+              "gains": 4,
+              "losses": 0,
+              "net": 4,
+              "pp": 100.0,
+              "severity": -3.0,
+              "underuse": -4.0
+            },
+            "direct_optional": {
+              "gains": 4,
+              "losses": 0,
+              "net": 4,
+              "pp": 100.0,
+              "severity": -3.0,
+              "underuse": -4.0
+            },
+            "original": {
+              "gains": 3,
+              "losses": 0,
+              "net": 3,
+              "pp": 75.0,
+              "severity": -3.0,
+              "underuse": -4.0
+            },
+            "rank": {
+              "gains": 3,
+              "losses": 0,
+              "net": 3,
+              "pp": 75.0,
+              "severity": -3.0,
+              "underuse": -4.0
+            }
+          },
+          "linked": 4,
+          "n": 4
+        }
+      },
+      "paired": {
+        "direct_decisive_vs_direct_optional": {
+          "ci_pp": [
+            -0.1797,
+            0.4344
+          ],
+          "equal_question_pp": 0.0526,
+          "gains": 2,
+          "losses": 1,
+          "net": 1,
+          "pp": 0.0886,
+          "severity": 0.00266,
+          "underuse": -0.00443
+        },
+        "original_vs_direct_decisive": {
+          "ci_pp": [
+            -0.9726,
+            -0.0872
+          ],
+          "equal_question_pp": -0.3943,
+          "gains": 1,
+          "losses": 6,
+          "net": -5,
+          "pp": -0.4429,
+          "severity": 0.00443,
+          "underuse": 0.01594
+        },
+        "original_vs_direct_optional": {
+          "ci_pp": [
+            -0.7993,
+            0.0859
+          ],
+          "equal_question_pp": -0.3417,
+          "gains": 1,
+          "losses": 5,
+          "net": -4,
+          "pp": -0.3543,
+          "severity": 0.00709,
+          "underuse": 0.01151
+        },
+        "rank_vs_original": {
+          "ci_pp": [
+            0.0,
+            0.6173
+          ],
+          "equal_question_pp": 0.2366,
+          "gains": 3,
+          "losses": 0,
+          "net": 3,
+          "pp": 0.2657,
+          "severity": -0.00443,
+          "underuse": -0.01151
+        },
+        "screen_decisive_vs_direct_decisive": {
+          "ci_pp": [
+            -0.2705,
+            0.0
+          ],
+          "equal_question_pp": -0.0789,
+          "gains": 0,
+          "losses": 1,
+          "net": -1,
+          "pp": -0.0886,
+          "severity": -0.00266,
+          "underuse": 0.00531
+        },
+        "screen_link_vs_original": {
+          "ci_pp": [
+            -0.2705,
+            0.0
+          ],
+          "equal_question_pp": -0.0789,
+          "gains": 0,
+          "losses": 1,
+          "net": -1,
+          "pp": -0.0886,
+          "severity": -0.00089,
+          "underuse": 0.00531
+        },
+        "screen_optional_vs_direct_optional": {
+          "ci_pp": [
+            -0.2705,
+            0.0
+          ],
+          "equal_question_pp": -0.0789,
+          "gains": 0,
+          "losses": 1,
+          "net": -1,
+          "pp": -0.0886,
+          "severity": -0.00089,
+          "underuse": 0.00531
+        },
+        "screen_vs_direct_decisive": {
+          "ci_pp": [
+            -0.6173,
+            0.0
+          ],
+          "equal_question_pp": -0.2366,
+          "gains": 1,
+          "losses": 4,
+          "net": -3,
+          "pp": -0.2657,
+          "severity": -0.00266,
+          "underuse": 0.00974
+        },
+        "screen_vs_direct_optional": {
+          "ci_pp": [
+            -0.5348,
+            0.1759
+          ],
+          "equal_question_pp": -0.184,
+          "gains": 1,
+          "losses": 3,
+          "net": -2,
+          "pp": -0.1771,
+          "severity": 0.0,
+          "underuse": 0.00531
+        },
+        "screen_vs_original": {
+          "ci_pp": [
+            -0.1744,
+            0.5362
+          ],
+          "equal_question_pp": 0.1577,
+          "gains": 3,
+          "losses": 1,
+          "net": 2,
+          "pp": 0.1771,
+          "severity": -0.00709,
+          "underuse": -0.0062
+        },
+        "screen_vs_rank": {
+          "ci_pp": [
+            -0.2705,
+            0.0
+          ],
+          "equal_question_pp": -0.0789,
+          "gains": 0,
+          "losses": 1,
+          "net": -1,
+          "pp": -0.0886,
+          "severity": -0.00266,
+          "underuse": 0.00531
+        }
+      },
+      "policies": {
+        "direct_decisive": {
+          "gains": 14,
+          "losses": 1,
+          "net": 13,
+          "pp": 1.1515,
+          "severity": -0.02391,
+          "underuse": -0.05314
+        },
+        "direct_optional": {
+          "gains": 12,
+          "losses": 0,
+          "net": 12,
+          "pp": 1.0629,
+          "severity": -0.02657,
+          "underuse": -0.04872
+        },
+        "original": {
+          "gains": 8,
+          "losses": 0,
+          "net": 8,
+          "pp": 0.7086,
+          "severity": -0.01949,
+          "underuse": -0.0372
+        },
+        "rank": {
+          "gains": 11,
+          "losses": 0,
+          "net": 11,
+          "pp": 0.9743,
+          "severity": -0.02391,
+          "underuse": -0.04872
+        },
+        "screen": {
+          "gains": 10,
+          "losses": 0,
+          "net": 10,
+          "pp": 0.8857,
+          "severity": -0.02657,
+          "underuse": -0.0434
+        },
+        "screen_decisive": {
+          "gains": 13,
+          "losses": 1,
+          "net": 12,
+          "pp": 1.0629,
+          "severity": -0.02657,
+          "underuse": -0.04783
+        },
+        "screen_link": {
+          "gains": 7,
+          "losses": 0,
+          "net": 7,
+          "pp": 0.62,
+          "severity": -0.02037,
+          "underuse": -0.03189
+        },
+        "screen_optional": {
+          "gains": 11,
+          "losses": 0,
+          "net": 11,
+          "pp": 0.9743,
+          "severity": -0.02746,
+          "underuse": -0.0434
+        }
+      }
+    }
+  },
+  "seed": 20261215
+}

@@ -70,12 +70,16 @@ def prompts():
     tree = ast.parse((EXP/"role_instruction_run.py").read_text(encoding="utf-8"))
     direct, = [ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and
                getattr(n.targets[0],"id",None) == "ACTIONS"]
+    expansion = ast.parse((EXP/"profile_pairs.py").read_text(encoding="utf-8"))
+    writer, = [ast.literal_eval(n.value) for n in expansion.body if isinstance(n,ast.Assign)
+               and getattr(n.targets[0],"id",None) == "DIRECT"]
     legacy = IMPL/"reports/qamc_contextual_match_v2_20261112/source_exclusion_rescue_v1/exclusion_policy.py"
     text = legacy.read_text(encoding="utf-8")
     rule, = re.findall(r'^EXCLUSION = re.compile\(r"([^"]+)"\)',text,re.M)
     require(len(rule.split("|")) == 14, "Wrong exclusion rule")
     sections = {"Decision plan": decision_use.PLAN, "Evidence proposal":decision_use.LINK,
                 "Writer":decision_use.WRITE, "Additional guidance for situation links":situational_use.GUIDANCE,
+                "Single-call writer on additional profiles":writer,
                 "Direct optional instruction":direct["optional"], "Direct decisive instruction":direct["decisive"],
                 "Omission check":omission_probe.PROMPT,
                 "Draft need check for the separate advice extension":need_gate.PROMPT,
@@ -108,6 +112,16 @@ The allocation comparison fixes reads per question and counts all allocations wi
 Each row in screen.json represents one of 361 additional questions with one record. A missing order means the initial decision cannot be reopened. The independent reviewer sees only the question, record and original draft. Need is 0 for no change, 1 for an opportunity and 2 for a concrete deficit. Positive reviews must quote the record and draft. A link indicates that the original compiler could substantiate a use. We store a pair of scores for each grader on all BCA and positive BAC cases. The first score is for the initial draft and the second for the compiled answer or the plan with an optional record when no link exists. The other positions have zero paired effect by design and no absolute grade is imputed.
 
 The script computes the mean net change in whole-answer successes after averaging all ties under a write cap. It resamples questions, recomputes the common cap in every sample, and displays 95% percentile intervals based on 10,000 draws. The rank, need, link, positive, positive_link and graded rules respectively use uniform BCA, need alone, links first within BCA, positive BCA, links first among positive BCA and decreasing positive need within BCA. The separate screen does not enter Table 6.
+
+## Additional profiles on the same questions
+
+    python -I -B profile_report.py --check profile_pair_stats.json
+
+This replay uses only Python 3.10+ and the two local JSON files. The 1,129 new profiles use different records for 317 questions from the 361-question study. A row key identifies one assignment. Rows sharing a question stay together in each of 10,000 bootstrap draws. The policies produce identical decisions outside BCA, yielding zero paired differences there. Only BCA rows have answer hashes, outcomes and counts of calls. The hashes permit identity checks without sharing text.
+
+Original reopens a withheld record when the order is BCA and writes if the reader finds a link. Rank additionally permits a plan with optional advice when the link is missing. Screen uses exactly the rank candidates but requires need above zero. Screen_link applies the same test to original. The two direct prompts omit planning and the link check. Each direct candidate can also be screened. Review sees the record and initial answer, never the order or candidate.
+
+The policies field gives gains and losses from the common draft. Paired contrasts compare two policies directly. Positive pp favors the first policy. Lower severity and underuse are better. Costs start after the shared draft, charge all post-draft model steps including review, and exclude outcome grading. Responses count successful model returns, including structured answers that required another attempt. Calls and tokens represent replayed policy paths, not a sum across policies.
 """
 
 
@@ -118,6 +132,8 @@ def main():
              "replay_screen.py": (HERE/"replay_screen.py").read_text(encoding="utf-8"),
              "screen.json":json.dumps(list(screen()),indent=2)+"\n",
              "profiles.json":json.dumps(records, indent=2)+"\n"}
+    for name in ("profile_report.py", "profile_pairs.json", "profile_pair_stats.json"):
+        files[name] = (EXP/name).read_text(encoding="utf-8")
     forbidden = re.compile(r"sk-[a-zA-Z0-9]{12,}|[a-z]:[\\/]|/Users/|@[\w-]+\.|Bearer |personal-agent-application|github\.com", re.I)
     target = EXP/"output/QAMC_Advice_Replay.zip"
     with TemporaryDirectory() as tmp:
@@ -137,6 +153,8 @@ def main():
         require("9 [3.21429, 1.50932, 3.75, 5.0, 5.0, 5.0]" in check.stdout
                 and "9 [3.85714, 1.81988, 4.5, 6.0, 6.0, 6.0]" in check.stdout,
                 "Wrong draft-screen result")
+        subprocess.run([sys.executable, "-I", "-B", "profile_report.py", "--check", "profile_pair_stats.json"],
+                       cwd=tmp,check=True,stdout=subprocess.PIPE)
         print(proc.stdout)
         target.write_bytes(path.read_bytes())
     print(target.name,sha256(target.read_bytes()).hexdigest())

@@ -182,6 +182,8 @@ if __name__ == "__main__":
     group.add_argument("--save", type=Path)
     group.add_argument("--check", type=Path)
     args = p.parse_args()
+    if args.save and (args.save.resolve() == args.ledger.resolve() or args.save.name == "profile_stats.json"):
+        p.error("Use a distinct report path, e.g. profile_pair_stats.json")
     raw = args.ledger.read_bytes()
     result = report(json.loads(raw))
     if args.check:

@@ -1,5 +1,6 @@
 """Offline tests for the scope, crossed writers, costs and question-level comparisons."""
 from copy import deepcopy
+from pathlib import Path
 import json
 import unittest
 from unittest.mock import patch
@@ -32,6 +33,32 @@ def ledger():
 
 
 class TestSelection(unittest.TestCase):
+    def test_released_policy_and_replay(self):
+        path = Path(__file__).resolve().parent
+        source = json.loads((path / "profile_pairs.json").read_bytes())
+        self.assertEqual(source["version"], exp.LOCK)
+        self.assertEqual(source["roster"], exp.source.ROSTER)
+        result = stats.report(source)
+        self.assertEqual(result, json.loads((path / "profile_pair_stats.json").read_bytes()))
+        self.assertEqual((result["n"], result["questions"]), (1129, 317))
+        self.assertEqual((result["eligible"], result["eligible_questions"]), (37, 35))
+        self.assertEqual(result["levels"], {"0":11, "1":22, "2":4})
+        for with_gate, without in (("screen","rank"), ("screen_link","original"),
+                                   ("screen_optional","direct_optional"), ("screen_decisive","direct_decisive")):
+            for row in source["rows"]:
+                chosen, steps = stats.decision(row, with_gate)
+                writer, calls = stats.decision(row, without)
+                if row["order"] != "BCA":
+                    self.assertEqual((chosen, steps), ("base", []))
+                elif row["grade"]:
+                    self.assertEqual((chosen, steps), (writer, ["screen", *calls]))
+                else:
+                    self.assertEqual((chosen, steps), ("base", ["screen"]))
+            for judge in result["results"].values():
+                delta = judge["paired"][with_gate + "_vs_" + without]
+                self.assertEqual(delta["net"], judge["policies"][with_gate]["net"]
+                                 - judge["policies"][without]["net"])
+
     def test_control(self):
         changed = eligible()
         for p in stats.POLICIES:
