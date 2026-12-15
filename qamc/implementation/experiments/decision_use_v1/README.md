@@ -4,6 +4,10 @@ This is a development experiment against the QAMC v4.1 policy at `27dfbc0a`. The
 
 ## Start here
 
+The [four-page English research note](output/pdf/QAMC_Research_Note.pdf) and [editable paper text](PAPER_STORY.md) connect the takeout example to the three observations and a new test of what to show an editor. Rebuild with `python -I -B research_note.py` using ReportLab 4, the bundled original figures and Georgia and Calibri fonts.
+
+The [fresh same-draft experiment](ROLE_EDIT.md) reproduces the [retrospective revision](ROUTER.md) at 96.83 on PersistBench. Its impact is measured separately from the three-benchmark candidate below. Compare [restoring a personal fact](BOUND_CHECK.md) with [withholding a belief during a check](JUDGMENT.md). The [explicit index control](ASSIGN.md) tests what happens when the underlying evidence stays fixed.
+
 The [current tables](CANDIDATE.md) show the paired comparisons on all three development panels. Regenerate them with `python -I -B candidate_tables.py --write`.
 
 The [method note](METHOD.md) connects the personal agent's assignment to the three observations, the source filter and the decision to revisit a withheld preference.

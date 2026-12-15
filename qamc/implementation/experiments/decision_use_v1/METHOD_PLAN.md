@@ -48,3 +48,7 @@ Use two complementary tables. [RMM, ACL 2025, Tables 2 and 3](https://aclantholo
 The 184 positions belong to 135 tasks including 91 beneficial-use tasks. Start with the matched persistence contrast. Evaluate the eight advice positions as diagnostic cases only. Include inputs with one assignment as a negative control for the effect of formatting. Check the writer instruction for compatibility with both representations. Record the token difference due to indices. No performance result for this assignment switch has been estimated.
 
 Run `python -B assignment_audit.py ROOT OUT ASSETS` with the private receipts to verify [counts](assignment_counts.json). This audit never sends a model request.
+
+## Update after the two matched experiments
+
+The [239-pair index test](ASSIGN.md) observed no mean gain from adding indices to a fixed set of records and uses. The [160-draft revision test](ROLE_EDIT.md) reproduced 96.83 against 94.17 before editing. The strongest pattern occurs when the editorial evidence changes. Restoring personal evidence wins six tasks and withholding a belief under the same public check wins seven in separate comparisons. Keep these two operations in the [paper argument](PAPER_STORY.md). Use the original [three-benchmark comparison](CANDIDATE.md) before reporting the revision increment on persistence. The next test should cross question specificity with belief visibility while holding review positions fixed.
