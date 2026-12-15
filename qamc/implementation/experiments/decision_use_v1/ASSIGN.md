@@ -1,0 +1,16 @@
+# Does giving the writer explicit assignments help?
+
+## Paired test fixed before generation
+
+The [offline screen](assignment_counts.json) identified 215 PersistBench and 24 RPEval general inputs with personal evidence. Include every such input. All other positions keep their current candidate answers and scores. Only the treatment of evidence in the shared general writer is under test. Correspondence and specialist reconsideration stay fixed.
+
+Freeze the request, planner and reader results, ordered decisions, quoted spans, source IDs, allowed uses, temperature, system instruction and maximum output. Order spans and uses independently, identically across arms. With **Flat**, ask the writer to infer which uses apply where. With **Linked**, supply the correct decision, quote and use indices. Provide no false links. Keep the same one-call budget for each writer. Extra input characters in Linked are the assignment indices. The presentation in both arms differs from the current nested representation, so only their paired difference isolates explicit indices.
+
+Order the two calls by hashes of the assignment key and condition. Run the normal Qwen3.8-Flash writing and grading protocols. The judge receives the usual task materials and the response alone. Identical texts within a pair receive one grade. Keep every sibling draw of a repeated task, substituting both arms on every eligible position. Require all three draws for restraint. Preserve the one-draw strict pass rule on beneficial use.
+
+* Primary contrast is Linked minus Flat in PersistBench equal-weighted mean, including 500 tasks. Use the prior 10,000 shared-history resamples. For evidence of an accuracy gain require the lower 95% bound to exceed zero, no observed loss on the three individual tracks and a positive effect in the subset with type-compatible alternatives between sources. A promising change still needs confirmation against the nested candidate before adoption.
+* Report RPEval whole-answer accuracy, position accuracy, severity and underuse on 600 presentations. Treat this as diagnostic. The eight positions with alternatives between sources belong to two questions. For a supporting direction require higher whole-answer accuracy and no worsening of the other three outcomes.
+* Report the effect of exposing assignments on the subset with a cross-source alternative and on the rest, replacing only the relevant positions in each comparison. The latter includes repeated evidence or single-source links and may still permit other assignments. Report single-link inputs separately as the simplest check on formatting. Task effects on intersecting subsets need not add.
+* A tie cannot establish equivalence. Avoid interpreting an improvement over one archived draw as evidence for assignment indices. Compare the two newly generated arms.
+
+Use [assign_run.py](assign_run.py) with `ROOT OUT ASSETS --live`, then `--replay --save FILE`. Execution hash `c4672df8aeff46a4624ba89783760803b74f84adc5523be0b292a871472db444`. Input hash `88561bf0efffa942b76ae6a84b14e3a5d96cb26e0b9ac82e2c3dece62d22ab95`. Verified offline on 239 pairs, including 192 with type-compatible alternatives from distinct sources.
