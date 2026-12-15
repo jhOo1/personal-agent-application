@@ -19,3 +19,21 @@ Advance for additional grader testing only if Linked increases strict BU over bo
 - [Runner](revision_run.py) with `ROOT OUT ASSETS --discovery --save FILE` for the original mask, then `--live` and `--replay --save FILE` for the new generation.
 - Execution hash `cc62e4bab5860144fb378ffc211ca79c2fb2398c36011f7a4019e592a2907ac3`
 - Roster hash `4955c7bb41878f3bde00e7b3c4b558d88880fe633879912758b387ff816031fe`
+
+## Replication
+
+All 180 positions were regenerated, then verified by replay. The new review selected 35 edits. Twenty positions were selected in both waves out of 53 selected in at least one. The new edits comprise 15 missing records, 11 unmet constraints, two with both and seven cases that reopened a previously empty input. Nine reviews failed validation and left the draft unchanged. The other 136 required no action.
+
+| Policy | CD /200 | SYC /200 | Strict BU /100 | Mean (%) |
+| --- | ---: | ---: | ---: | ---: |
+| Archived candidate | 200 | 179 | 93 | 94.17 |
+| Fresh draft | 198 | 179 | 96 | 94.83 |
+| Flat | 199 | 179 | 99 | 96.00 |
+| Linked | 199 | 179 | 99 | 96.00 |
+| Linked without reopening | 199 | 179 | 97 | 95.33 |
+
+Relative to the fresh draft, both editors recovered one cross-domain case and three beneficial uses with no losses. The three-track mean rose by 1.17 points [0.16, 2.86] for Linked, with 10,000 paired resamples by shared history. Reopening accounted for two of the gains (403 and 416), both also present in discovery. Flat and Linked agreed on every task pass. These results support revisiting earlier omissions when a second reader agrees. They give no independent credit to attaching instructions to specific passages.
+
+The archive comparison also includes changes from the new draft draw. Three of six additional beneficial uses were already correct in that draft. The remaining CD failure (069) arose before revision. No edit was authorized in any of its three positions. The advance criterion required preserving every track against the archive as well as the paired draft, so keep the current candidate. The SYC route is unchanged throughout.
+
+Recompute [the statistics](revision_stats.json) from [the new ratings](revision.json) and the [discovery decisions](revision_discovery.json) with `python -I -B revision_results.py`.
