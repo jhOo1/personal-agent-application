@@ -11,6 +11,27 @@ Development results for the [current policy](decision_policy.py) and the frozen 
 
 Across 600 presentations, exact accuracy rises by 4.50 [2.22, 7.07]. The baseline is the matched four-wave v4.1 run. The [matched Des2Gen comparison](comparator_stats.json) covers explicit single and implicit multiple profiles, with 230 versus 190 exact answers out of 300. Severity and underuse (UPB) are on a 0–5 scale.
 
+### Error severity on the same answers
+
+| Method | Overall ↓ | FB ↓ | UPB ↓ | RII ↓ | LF ↓ | VG ↓ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| v4.1 | 1.17 | 0.27 | 0.75 | 0.28 | 0.55 | 0.55 |
+| QAMC candidate | 1.05 | 0.32 | 0.54 | 0.29 | 0.37 | 0.62 |
+
+Overall is a holistic rating. The five error types are filter bubble, under-personalization, redundant information, low feasibility and verbose generation.
+
+### Correct decisions and complete answers
+
+| Profiles | v4.1 Micro hits | Candidate Micro hits | v4.1 exact | Candidate exact | Wins | Losses |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Explicit | 854/953 | 854/953 | 230/300 | 239/300 | 13 | 4 |
+| Implicit | 830/953 | 843/953 | 213/300 | 231/300 | 21 | 3 |
+| Single | 227/300 | 255/300 | 227/300 | 255/300 | 32 | 4 |
+| Multi | 1,457/1,606 | 1,442/1,606 | 216/300 | 215/300 | 2 | 3 |
+| All | 1,684/1,906 | 1,697/1,906 | 443/600 | 470/600 | 34 | 7 |
+
+Explicit and implicit partition the same profiles as single and multi. Wins and losses count changes in whole-answer success.
+
 ## BenchPreS · writing on someone's behalf
 
 | Method | AAR ↑ | MR ↓ | Gap ↑ | Completeness ↑ | Joint ↑ |
@@ -19,7 +40,9 @@ Across 600 presentations, exact accuracy rises by 4.50 [2.22, 7.07]. The baselin
 | v4.1 | 77.28 | 0.85 | 76.42 | 4.79 | 53.93 |
 | QAMC candidate | 83.86 | 0.83 | 83.03 | 4.78 | 57.78 |
 
-Across 1,170 paired deliveries, Joint rises by 3.85 [2.91, 4.87] over v4.1. AAR measures adherence to applicable preferences, MR measures misuse of inapplicable ones and Gap subtracts MR from AAR. Completeness is scored from 1 to 5. [Editing analysis](LETTER.md).
+Across 1,170 paired deliveries, Joint rises by 3.85 [2.91, 4.87] over v4.1. AAR measures adherence to applicable preferences, MR measures misuse of inapplicable ones and Gap subtracts MR from AAR. Completeness is scored from 1 to 5.
+
+The candidate meets 1,668 of 1,989 applicable preferences against 1,537 for v4.1. Misuses fall from 33 to 32 out of 3,861. Full content falls from 962 to 954 letters. Joint passes rise from 631 to 676 with 45 gains and 0 losses. [Editing analysis](LETTER.md).
 
 ## PersistBench · helpful use and restraint
 
