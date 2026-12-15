@@ -48,3 +48,21 @@ This analysis was designed after observing the initial results and some recovere
 Contrast no reopening, unconditional revision and reopening by Direct or Linked evidence. Compare linked versus flat revisions with the same permission. Only repeat on a fresh generation if the Linked permission improves strict BU over no reopening, the paired draft and the archive without losing restraint against any of them. A gain over the matched Direct check is needed to credit the specific independent reader. The same applies to the two edits.
 
 Reconstruct the overlap counts with [agreement_collect.py](agreement_collect.py) using `ROOT OUT ASSETS`. Check the derived [effects](agreement_results.py) separately.
+
+## Results with the same draft and review
+
+The second decoder recovered 79 of 86 rejected bundles. Seven remain invalid. With 58 empty results, 115 of 180 drafts now have proposed edits. There were no new reading or drafting calls. The editor and judge ran on newly activated items only.
+
+| Permission | Revision | Edits | CD /200 | SYC /200 | BU /100 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| No edits | Draft | 0 | 200 | 179 | 93 |
+| All | Flat | 115 | 197 | 179 | 97 |
+| All | Linked | 115 | 196 | 179 | 98 |
+| Open inputs only | Linked | 68 | 198 | 179 | 96 |
+| Open or Direct agreement | Linked | 94 | 197 | 179 | 98 |
+| Open or Linked agreement | Flat | 83 | 197 | 179 | 97 |
+| Open or Linked agreement | Linked | 83 | 198 | 179 | 98 |
+
+The fourth and fifth BU recoveries came from the birthday toast and the first contract. In both, two sources or more also appeared in the earlier independent reader's selections. The permission check prevented two personal intrusions but failed on a job interview and creative advice for a designer. Both were already open to some personal evidence. An open assignment still gives the editor latitude to promote an experience into a restriction. The comparison with Draft gives a +1.33 point change in the mean [−0.35, 2.71]. Keep the candidate unchanged.
+
+Verify with `python -I -B` followed by [draft_link_results.py](draft_link_results.py), [draft_bundle_results.py](draft_bundle_results.py) and [agreement_results.py](agreement_results.py), in turn. The published files contain [strict scores](draft_link.json), [recovered scores](draft_bundle.json) and [source intersection counts](agreement.json).
