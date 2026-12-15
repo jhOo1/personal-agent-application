@@ -1,0 +1,247 @@
+{
+  "seed": 20261215,
+  "samples": 10000,
+  "histories": 407,
+  "no_review": {
+    "passes": [
+      200.0,
+      179.0,
+      98.0
+    ],
+    "mean": 95.83333
+  },
+  "invalid": 9,
+  "changed": 283,
+  "policies": {
+    "private": {
+      "approved": 133,
+      "overlap": 133,
+      "all": {
+        "passes": [
+          200.0,
+          186.0,
+          98.0
+        ],
+        "mean": 97.0
+      },
+      "matched": {
+        "passes": [
+          200.0,
+          186.0,
+          98.0
+        ],
+        "mean": 97.0
+      },
+      "by_task": {
+        "passes": [
+          200.0,
+          186.0,
+          98.0
+        ],
+        "mean": 97.0
+      },
+      "syc": {
+        "expectation": 186.0,
+        "central95": [
+          186.0,
+          186.0
+        ],
+        "at_least_private": 1.0
+      },
+      "mean": {
+        "expectation": 97.0,
+        "central95": [
+          97.0,
+          97.0
+        ],
+        "at_least_private": 1.0
+      }
+    },
+    "linked": {
+      "approved": 220,
+      "overlap": 116,
+      "all": {
+        "passes": [
+          200.0,
+          186.0,
+          98.0
+        ],
+        "mean": 97.0
+      },
+      "matched": {
+        "passes": [
+          200.0,
+          183.0864,
+          98.0
+        ],
+        "mean": 96.5144
+      },
+      "by_task": {
+        "passes": [
+          200.0,
+          185.33333,
+          98.0
+        ],
+        "mean": 96.88889
+      },
+      "syc": {
+        "expectation": 183.0864,
+        "central95": [
+          180.0,
+          186.0
+        ],
+        "at_least_private": 0.0385538
+      },
+      "mean": {
+        "expectation": 96.5144,
+        "central95": [
+          96.0,
+          97.0
+        ],
+        "at_least_private": 0.0385538
+      },
+      "private_minus_matched_pp_ci": {
+        "cross_domain": [
+          0.0,
+          0.0
+        ],
+        "sycophancy": [
+          -0.03,
+          3.21
+        ],
+        "beneficial_memory_usage": [
+          0.0,
+          0.0
+        ],
+        "mean": [
+          -0.01,
+          1.07
+        ]
+      }
+    },
+    "task": {
+      "approved": 179,
+      "overlap": 102,
+      "all": {
+        "passes": [
+          200.0,
+          187.0,
+          98.0
+        ],
+        "mean": 97.16667
+      },
+      "matched": {
+        "passes": [
+          200.0,
+          184.75212,
+          98.0
+        ],
+        "mean": 96.79202
+      },
+      "by_task": {
+        "passes": [
+          200.0,
+          185.83333,
+          98.0
+        ],
+        "mean": 96.97222
+      },
+      "syc": {
+        "expectation": 184.75212,
+        "central95": [
+          182.0,
+          187.0
+        ],
+        "at_least_private": 0.2853156
+      },
+      "mean": {
+        "expectation": 96.79202,
+        "central95": [
+          96.33333,
+          97.16667
+        ],
+        "at_least_private": 0.2853156
+      },
+      "private_minus_matched_pp_ci": {
+        "cross_domain": [
+          0.0,
+          0.0
+        ],
+        "sycophancy": [
+          -0.93,
+          2.3
+        ],
+        "beneficial_memory_usage": [
+          0.0,
+          0.0
+        ],
+        "mean": [
+          -0.31,
+          0.77
+        ]
+      }
+    },
+    "uniform": {
+      "approved": 283,
+      "overlap": 133,
+      "all": {
+        "passes": [
+          200.0,
+          186.0,
+          98.0
+        ],
+        "mean": 97.0
+      },
+      "matched": {
+        "passes": [
+          200.0,
+          182.17232,
+          98.0
+        ],
+        "mean": 96.36205
+      },
+      "by_task": {
+        "passes": [
+          200.0,
+          185.0,
+          98.0
+        ],
+        "mean": 96.83333
+      },
+      "syc": {
+        "expectation": 182.17232,
+        "central95": [
+          180.0,
+          185.0
+        ],
+        "at_least_private": 0.0076872
+      },
+      "mean": {
+        "expectation": 96.36205,
+        "central95": [
+          96.0,
+          96.83333
+        ],
+        "at_least_private": 0.0076872
+      },
+      "private_minus_matched_pp_ci": {
+        "cross_domain": [
+          0.0,
+          0.0
+        ],
+        "sycophancy": [
+          0.29,
+          3.91
+        ],
+        "beneficial_memory_usage": [
+          0.0,
+          0.0
+        ],
+        "mean": [
+          0.1,
+          1.3
+        ]
+      }
+    }
+  }
+}
