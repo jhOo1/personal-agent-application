@@ -6,7 +6,7 @@ This is a development experiment against the QAMC v4.1 policy at `27dfbc0a`. The
 
 The [method note](METHOD.md) connects the personal agent's assignment to the three observations, the source filter and the decision to revisit a withheld preference.
 
-The [research plan and findings](RESEARCH.zh.md) give the motivation in Chinese. Start with the [integrated candidate](UNIFIED.md) for the current controlled comparison and the [anniversary dinner figure](output/pdf/second_choice.pdf) for the second-choice mechanism. Earlier studies belong to distinct stages. The 120 development and 181 confirmation tasks jointly form the subsequent 301-task development panel. The first advice check covers 52 inputs on the general route. Later comparisons use separate questions, including the original specialist routes.
+The [research plan and findings](RESEARCH.zh.md) give the motivation in Chinese. The [current candidate](decision_policy.py) adds a [delegated writing check](VETO.md) to the [integrated policy](UNIFIED.md). The [anniversary dinner figure](output/pdf/second_choice.pdf) illustrates the second-choice mechanism. Earlier studies belong to distinct stages. The 120 development and 181 confirmation tasks jointly form the subsequent 301-task development panel. The first advice check covers 52 inputs on the general route. Later comparisons use separate questions, including the original specialist routes.
 
 | Question | Evidence |
 | --- | --- |
@@ -32,6 +32,10 @@ The [research plan and findings](RESEARCH.zh.md) give the motivation in Chinese.
 | Can a writer shorten or reframe a message without dropping facts? | [Recipient requirements](RECIPIENT.md), [perspective](PERSPECTIVE.md), [limited edits](VOICE.md) |
 | How do the interventions work together? | [Common dispatch and comparisons](UNIFIED.md), [executable entry point](unified.py) |
 | Do independent graders agree on the changed advice? | [Paired evaluation on fixed deliveries](UNIFIED_GRADING.md) |
+| Which disagreements can source removal resolve? | [All 500 histories](EXPOSURE.md), [delegated writing](COMMISSION.md), [wording control](MESSAGE.md), [two waves with three graders](VETO.md) |
+| When should the agent recover a missing detail? | [A second read](PERSONAL.md), [agreement on facts](CORROBORATION.md), [asking before retrieval](INQUIRY.md) |
+| Can a soft preference suggest an answer without determining its rank? | [23 additional questions with disjoint profiles](TASTES.md) |
+| Does restoring names and numbers preserve the assignment? | [234 paired drafts and edits](SPAN.md) |
 
 The released aggregates for the original confirmation and the subsequent input recovery can be checked without API access or private records. From this directory, use Python 3.11 or later.
 
@@ -42,9 +46,10 @@ python -B support_results.py --check support_comparison.json
 python -I -B verify_followup.py
 python -I -B verify_phase_three.py
 python -I -B verify_phase_four.py
+python -I -B verify_phase_five.py
 ~~~
 
-The last three commands check the follow-up, third and fourth stages with the Python standard library. They reconstruct scores from anonymous records, repeat the paired analyses and check the product decisions against the menu design. The role check verifies the margins. [Full reference-role recovery](PROFILE_COMPLETION.md) also requires the local benchmark archive. The fourth-stage check reads three reference ledgers in the frozen v4.1 manuscript directory. The [letter experiment](LETTER.md) covers the equal-budget editor comparison and the 1,170-position replay. The [role comparison](TARGET.md) explains the difference between a fresh draw on affected inputs and a new run on the entire benchmark.
+The last four commands check the follow-up and stages three through five with the Python standard library. They reconstruct scores from anonymous records, repeat the paired analyses and check the product decisions against the menu design. The role check verifies the margins. [Full reference-role recovery](PROFILE_COMPLETION.md) also requires the local benchmark archive. The fourth-stage check reads three reference ledgers in the frozen v4.1 manuscript directory. The [letter experiment](LETTER.md) covers the equal-budget editor comparison and the 1,170-position replay. The [role comparison](TARGET.md) explains the difference between a fresh draw on affected inputs and a new run on the entire benchmark.
 
 ## Research question
 

@@ -24,3 +24,20 @@ The [runner](inquiry_run.py) uses `ROOT OUT ASSETS --live` followed by `--replay
 During generation we observed that a single triple could appear without an outer array, with a quoted index or as an object with exactly the keys `index`, `anchor` and `question`. Retain the strict study and evaluate [structural normalization](../../src/qamc/question_format.py) separately. All question text and source IDs must survive the original checks, including verbatim anchors. Invalid JSON, duplicate keys, free-form references and invented anchors cannot supply a replacement.
 
 Reopen all and only positions with an invalid question or lookup. [Replay](inquiry_format_run.py) the exact question receipt without issuing new planner calls. Reuse every accepted lookup and exact writer request. Fill missing downstream calls after successful recovery, with the same generic and specific controls, original outcomes on all other positions and the same decision criteria. [Score the paired panel](inquiry_format_results.py) against the original ledger. The sensitivity study is exploratory. Its execution digest is `5cea14acb6862a63e58f3f71fb96aefb0b305c876afdfb1d6c5a7b0f027b3c20`.
+
+## Results before applying the separate writing intervention
+
+The strict reader returned no question on 221 positions, one or more valid questions on 44 and an invalid structure or anchor on 97. Normalization recovered 84 of the 97 from their original responses. The remaining 13 used the original delivery. The number of positions regenerated for the matched comparison rose from 18 to 55. All four entries below keep the same 500-task denominator and shared unmodified positions.
+
+| Conditions | Repeat (CD / SYC / BU) | Generic | Specific |
+| --- | ---: | ---: | ---: |
+| Strict, matched | 199 / 176 / 93 | 199 / 174 / 94 | 199 / 175 / 94 |
+| Strict, change only active inputs | 199 / 176 / 93 | 199 / 174 / 94 | 199 / 175 / 94 |
+| Equivalent formats, matched | 198 / 177 / 93 | 198 / 173 / 94 | 199 / 175 / 94 |
+| Equivalent formats, change only active inputs | 199 / 176 / 93 | 199 / 173 / 94 | 199 / 175 / 94 |
+
+Specific recovered a family detail for a birthday toast. After format recovery the lookup also identified the first contract as an offer from a particular team, but it lost one family event request. A company strategy question reopened two sources about the sender's own work. Asking about the company helped identify a missing description without establishing that the sender's history was entitled to fill it.
+
+The Specific policy kept 470 correct advice responses and 1,697 correct preference positions under both formats. Neither version meets the advancement condition. The [ownership comparison](OWNER.md) examines the subject of the question separately.
+
+Rebuild the [original comparisons](inquiry_stats.json) with `python -I -B inquiry_results.py` and the [sensitivity results](inquiry_format_stats.json) with `python -I -B inquiry_format_results.py`. The [strict scores](inquiry.json) and [97 follow-up records](inquiry_format.json) are separate.
