@@ -29,13 +29,57 @@ Entries are expected **net additional correct answers**. Compared with uniform B
 
 Without a cap, `binary` gains six answers and loses one relative to the original on the release, and gains three with no losses on the balanced panel. That changes correctness from 470 to 475 and from 204 to 207. With the same fallback, `rank` makes exactly the same correctness decisions. Screening saves four writes on each panel. The release denominator for preference accuracy (Micro) is 1,906 and for whole-answer accuracy (Macro) is 600.
 
+## Independent questions
+
+All 361 questions have a recorded initial order. Of the 277 withheld singletons ranked Support first, 14 rank Dominate second. The 170 pairs cover all 14 and every positive need among the other 263. The remaining assignments have zero effect in every contrast. The GLM reviewer had no access to the order. Qwen wrote and graded the pairs. After the primary analysis DeepSeek graded the exact same base and selected candidate for each of the 170 positions. Candidate text hashes and grouping are checked before comparing grades.
+
+| Second choice | Need | Pairs | Qwen gains / losses | DeepSeek gains / losses |
+|---|---:|---:|---:|---:|
+| Dominate | 0 | 5 | 0 / 0 | 0 / 0 |
+| Dominate | 1 | 6 | 3 / 1 | 3 / 0 |
+| Dominate | 2 | 3 | 3 / 0 | 3 / 0 |
+| Ignore | 1 | 155 | 23 / 73 | 36 / 77 |
+| Ignore | 2 | 1 | 0 / 0 | 0 / 0 |
+
+At grade 1 the six Dominate-second cases all have a verified use. Among 50 Ignore-second cases with a verified use, Qwen records 7 gains and 24 losses, DeepSeek 11 and 24. This comparison conditions on an observed ranking. Initial accuracy and case mix differ. In the one Ignore-second grade-2 case, neither a free rewrite, a targeted repair nor the task-only editor improved correctness under Qwen.
+
+### Matched write cap of nine
+
+Nine is the smaller of 12 links and nine positive reviews. All nine positives have links. Expected net changes in correct answers are shown alongside question-bootstrap intervals for the graded rule minus each control, in percentage points across 361 questions.
+
+| Selector | Qwen | 95% interval | DeepSeek | 95% interval |
+|---|---:|---:|---:|---:|
+| Order only | 3.21 | [0.00, 1.00] | 3.86 | [0.14, 1.05] |
+| Grade only | 1.51 | [−0.18, 2.33] | 1.82 | [0.14, 2.43] |
+| Within order, links first | 3.75 | [0.00, 0.78] | 4.50 | [0.00, 0.83] |
+| Positive, with or without link priority | 5.00 | [0, 0] | 6.00 | [0, 0] |
+| Graded | 5.00 | — | 6.00 | — |
+
+The graded and binary rules make identical selections at K. Qwen's expected net changes for caps 4, 7, 11 and 14 are 3.33, 4.33, 5 and 5 with grade priority and 2.22, 3.89, 5 and 5 with a binary screen. Only three observations have grade 2 in scope. None of the primary differences establishes a stable advantage over link priority. We retain the binary screen as a controlled extension, with the original main comparisons unchanged.
+
+### Uncapped execution
+
+Both graders find exactly the same six corrections. Only Qwen records one additional regression. No correctness judgment under either grader changes between the 12 original, 14 fallback and nine screened rewrites. The five grade-zero cases were already correct, including three with verified links. The screen reduces rewriting without changing the identity of the correct answers here. A first draft suggesting model building already accommodates a user's enjoyment of making things. Another draft includes treadmill work despite a refusal to use one. Both rank Support then Dominate.
+
+| Execution on the 14 candidates after the common draft | Reviewed | Compiled | Rewritten | Successful calls | Attempts | Tokens reported on successes |
+|---|---:|---:|---:|---:|---:|---:|
+| Original | 0 | 14 | 12 | 78 | 80 | 122,646 |
+| Fallback | 0 | 14 | 14 | 80 | 82 | 125,175 |
+| Positive screen first | 14 | 9 | 9 | 68 | 72 | 116,355 |
+
+The final row includes the reviewer. These totals replay only the calls needed by each policy after the common draft. They exclude scoring and the extra counterfactuals evaluated for analysis. They do not measure dollar cost or latency. The fixed-cap study supplies K externally and cannot be used to infer how many reader calls a policy saves.
+
 ## Reproduction
 
 Use Python 3.10+ from this directory. Public checks do not contact a provider.
 
 ```text
 python -I -B need_budget.py --check need_budget_stats.json
-python -B -m unittest test_need_budget
+python -I -B need_budget.py --held need_paired.json --receipts need_receipts.json --check need_paired_stats.json
+python -I -B need_regrade_results.py --check need_deepseek_stats.json
+python -B -m unittest test_need_budget test_need_apply
 ```
 
 For the confirmation, run the [two initial stages](NEED_CONFIRM.md), then `need_pairs.py ROOT OUT ASSETS --live` and repeat with `--replay --save need_paired.json`. To verify hashes and account for calls from local receipts, run `need_receipts.py ROOT OUT ASSETS need_paired.json need_receipts.json` offline. The ledger records only hashes and counts. Shared blanks on unreached branches imply a zero **difference** and do not imply an absolute score.
+
+`need_apply.py ROOT OUT ASSETS` checks the alternative execution order against local receipts. The order test short-circuits the review, the threshold can short-circuit compilation and the writer receives no review fields. For a separate grader run `need_regrade.py ROOT OUT ASSETS --live` then `--replay --save need_deepseek.json`. No answer generation is needed for this last step.

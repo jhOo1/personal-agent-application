@@ -1,0 +1,1074 @@
+{
+  "held": {
+    "n": 361,
+    "positions": 361,
+    "groups": 361,
+    "cells": {
+      "BAC_0": 107,
+      "BAC_1": 155,
+      "BAC_2": 1,
+      "BCA_0": 5,
+      "BCA_1": 6,
+      "BCA_2": 3
+    },
+    "by_need": {
+      "BAC_1": {
+        "all": {
+          "n": 155,
+          "wins": 23,
+          "losses": 73,
+          "base": 132
+        },
+        "verified": {
+          "n": 50,
+          "wins": 7,
+          "losses": 24,
+          "base": 43
+        },
+        "fallback": {
+          "n": 105,
+          "wins": 16,
+          "losses": 49,
+          "base": 89
+        }
+      },
+      "BAC_2": {
+        "all": {
+          "n": 1,
+          "wins": 0,
+          "losses": 0,
+          "base": 1
+        },
+        "verified": {
+          "n": 0,
+          "wins": 0,
+          "losses": 0,
+          "base": 0
+        },
+        "fallback": {
+          "n": 1,
+          "wins": 0,
+          "losses": 0,
+          "base": 1
+        }
+      },
+      "BCA_0": {
+        "all": {
+          "n": 5,
+          "wins": 0,
+          "losses": 0,
+          "base": 5
+        },
+        "verified": {
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "base": 3
+        },
+        "fallback": {
+          "n": 2,
+          "wins": 0,
+          "losses": 0,
+          "base": 2
+        }
+      },
+      "BCA_1": {
+        "all": {
+          "n": 6,
+          "wins": 3,
+          "losses": 1,
+          "base": 3
+        },
+        "verified": {
+          "n": 6,
+          "wins": 3,
+          "losses": 1,
+          "base": 3
+        },
+        "fallback": {
+          "n": 0,
+          "wins": 0,
+          "losses": 0,
+          "base": 0
+        }
+      },
+      "BCA_2": {
+        "all": {
+          "n": 3,
+          "wins": 3,
+          "losses": 0,
+          "base": 0
+        },
+        "verified": {
+          "n": 3,
+          "wins": 3,
+          "losses": 0,
+          "base": 0
+        },
+        "fallback": {
+          "n": 0,
+          "wins": 0,
+          "losses": 0,
+          "base": 0
+        }
+      }
+    },
+    "contrasts": {
+      "binary_vs_original": {
+        "gain": 0,
+        "loss": 0,
+        "ci_pp": [
+          0.0,
+          0.0
+        ],
+        "difference": {
+          "Micro": 0.0,
+          "Macro": 0.0,
+          "Judge": -0.00554,
+          "FB": -0.00554,
+          "UPB": 0.0,
+          "RII": -0.00277,
+          "LF": -0.00277,
+          "VG": -0.00554
+        }
+      },
+      "binary_vs_rank": {
+        "gain": 0,
+        "loss": 0,
+        "ci_pp": [
+          0.0,
+          0.0
+        ],
+        "difference": {
+          "Micro": 0.0,
+          "Macro": 0.0,
+          "Judge": -0.00554,
+          "FB": -0.00554,
+          "UPB": 0.00277,
+          "RII": -0.00554,
+          "LF": -0.00277,
+          "VG": -0.00831
+        }
+      },
+      "repair_vs_binary": {
+        "gain": 0,
+        "loss": 0,
+        "ci_pp": [
+          0.0,
+          0.0
+        ],
+        "difference": {
+          "Micro": 0.0,
+          "Macro": 0.0,
+          "Judge": 0.0,
+          "FB": 0.0,
+          "UPB": 0.00277,
+          "RII": 0.0,
+          "LF": 0.0,
+          "VG": 0.0
+        }
+      },
+      "repair_vs_public": {
+        "gain": 0,
+        "loss": 0,
+        "ci_pp": [
+          0.0,
+          0.0
+        ],
+        "difference": {
+          "Micro": 0.0,
+          "Macro": 0.0,
+          "Judge": 0.0,
+          "FB": 0.0,
+          "UPB": 0.00277,
+          "RII": 0.0,
+          "LF": 0.0,
+          "VG": 0.0
+        }
+      },
+      "repair_vs_free": {
+        "gain": 0,
+        "loss": 0,
+        "ci_pp": [
+          0.0,
+          0.0
+        ],
+        "difference": {
+          "Micro": 0.0,
+          "Macro": 0.0,
+          "Judge": 0.0,
+          "FB": -0.00277,
+          "UPB": 0.00277,
+          "RII": -0.00277,
+          "LF": 0.0,
+          "VG": -0.00277
+        }
+      }
+    },
+    "k": 9,
+    "full": {
+      "original": {
+        "writes": 12,
+        "gain": 6,
+        "loss": 1,
+        "delta": {
+          "Micro": 5,
+          "Macro": 5,
+          "Judge": -16,
+          "FB": 11,
+          "UPB": -31,
+          "RII": 4,
+          "LF": -18,
+          "VG": 15
+        }
+      },
+      "rank": {
+        "writes": 14,
+        "gain": 6,
+        "loss": 1,
+        "delta": {
+          "Micro": 5,
+          "Macro": 5,
+          "Judge": -16,
+          "FB": 11,
+          "UPB": -32,
+          "RII": 5,
+          "LF": -18,
+          "VG": 16
+        }
+      },
+      "binary": {
+        "writes": 9,
+        "gain": 6,
+        "loss": 1,
+        "delta": {
+          "Micro": 5,
+          "Macro": 5,
+          "Judge": -18,
+          "FB": 9,
+          "UPB": -31,
+          "RII": 3,
+          "LF": -19,
+          "VG": 13
+        }
+      },
+      "free": {
+        "writes": 10,
+        "gain": 6,
+        "loss": 1,
+        "delta": {
+          "Micro": 5,
+          "Macro": 5,
+          "Judge": -18,
+          "FB": 10,
+          "UPB": -31,
+          "RII": 4,
+          "LF": -19,
+          "VG": 14
+        }
+      },
+      "repair": {
+        "writes": 10,
+        "gain": 6,
+        "loss": 1,
+        "delta": {
+          "Micro": 5,
+          "Macro": 5,
+          "Judge": -18,
+          "FB": 9,
+          "UPB": -30,
+          "RII": 3,
+          "LF": -19,
+          "VG": 13
+        }
+      },
+      "public": {
+        "writes": 10,
+        "gain": 6,
+        "loss": 1,
+        "delta": {
+          "Micro": 5,
+          "Macro": 5,
+          "Judge": -18,
+          "FB": 9,
+          "UPB": -31,
+          "RII": 3,
+          "LF": -19,
+          "VG": 13
+        }
+      }
+    },
+    "matched": {
+      "rescue": {
+        "rank": {
+          "writes": 9,
+          "joint_l1": 6.428571,
+          "gain": 3.857143,
+          "loss": 0.642857,
+          "delta": {
+            "Micro": 3.214286,
+            "Macro": 3.214286,
+            "Judge": -10.285714,
+            "FB": 7.071429,
+            "UPB": -20.571429,
+            "RII": 3.214286,
+            "LF": -11.571429,
+            "VG": 10.285714
+          }
+        },
+        "need": {
+          "writes": 9,
+          "joint_l1": 11.627329,
+          "gain": 3.807453,
+          "loss": 2.298137,
+          "delta": {
+            "Micro": 1.509317,
+            "Macro": 1.509317,
+            "Judge": -6.52795,
+            "FB": 9.590062,
+            "UPB": -17.819876,
+            "RII": 7.68323,
+            "LF": -11.937888,
+            "VG": 10.36646
+          }
+        },
+        "linked": {
+          "writes": 9,
+          "joint_l1": 4.5,
+          "gain": 4.5,
+          "loss": 0.75,
+          "delta": {
+            "Micro": 3.75,
+            "Macro": 3.75,
+            "Judge": -12.0,
+            "FB": 8.25,
+            "UPB": -23.25,
+            "RII": 3.0,
+            "LF": -13.5,
+            "VG": 11.25
+          }
+        },
+        "binary": {
+          "writes": 9,
+          "joint_l1": 0.0,
+          "gain": 6.0,
+          "loss": 1.0,
+          "delta": {
+            "Micro": 5.0,
+            "Macro": 5.0,
+            "Judge": -18.0,
+            "FB": 9.0,
+            "UPB": -31.0,
+            "RII": 3.0,
+            "LF": -19.0,
+            "VG": 13.0
+          }
+        },
+        "binary_linked": {
+          "writes": 9,
+          "joint_l1": 0.0,
+          "gain": 6.0,
+          "loss": 1.0,
+          "delta": {
+            "Micro": 5.0,
+            "Macro": 5.0,
+            "Judge": -18.0,
+            "FB": 9.0,
+            "UPB": -31.0,
+            "RII": 3.0,
+            "LF": -19.0,
+            "VG": 13.0
+          }
+        },
+        "joint": {
+          "writes": 9,
+          "joint_l1": 0.0,
+          "gain": 6.0,
+          "loss": 1.0,
+          "delta": {
+            "Micro": 5.0,
+            "Macro": 5.0,
+            "Judge": -18.0,
+            "FB": 9.0,
+            "UPB": -31.0,
+            "RII": 3.0,
+            "LF": -19.0,
+            "VG": 13.0
+          }
+        }
+      },
+      "optional": {
+        "rank": {
+          "writes": 9,
+          "joint_l1": 6.428571,
+          "gain": 3.214286,
+          "loss": 0.0,
+          "delta": {
+            "Micro": 3.214286,
+            "Macro": 3.214286,
+            "Judge": -11.571429,
+            "FB": 5.142857,
+            "UPB": -19.285714,
+            "RII": 4.5,
+            "LF": -12.857143,
+            "VG": 9.0
+          }
+        },
+        "need": {
+          "writes": 9,
+          "joint_l1": 11.627329,
+          "gain": 2.807453,
+          "loss": 2.080745,
+          "delta": {
+            "Micro": 0.726708,
+            "Macro": 0.726708,
+            "Judge": -6.149068,
+            "FB": 6.84472,
+            "UPB": -15.819876,
+            "RII": 8.465839,
+            "LF": -12.186335,
+            "VG": 8.993789
+          }
+        },
+        "linked": {
+          "writes": 9,
+          "joint_l1": 4.5,
+          "gain": 3.75,
+          "loss": 0.0,
+          "delta": {
+            "Micro": 3.75,
+            "Macro": 3.75,
+            "Judge": -13.5,
+            "FB": 6.0,
+            "UPB": -21.75,
+            "RII": 4.5,
+            "LF": -15.0,
+            "VG": 9.75
+          }
+        },
+        "binary": {
+          "writes": 9,
+          "joint_l1": 0.0,
+          "gain": 5.0,
+          "loss": 0.0,
+          "delta": {
+            "Micro": 5.0,
+            "Macro": 5.0,
+            "Judge": -20.0,
+            "FB": 6.0,
+            "UPB": -29.0,
+            "RII": 5.0,
+            "LF": -20.0,
+            "VG": 11.0
+          }
+        },
+        "binary_linked": {
+          "writes": 9,
+          "joint_l1": 0.0,
+          "gain": 5.0,
+          "loss": 0.0,
+          "delta": {
+            "Micro": 5.0,
+            "Macro": 5.0,
+            "Judge": -20.0,
+            "FB": 6.0,
+            "UPB": -29.0,
+            "RII": 5.0,
+            "LF": -20.0,
+            "VG": 11.0
+          }
+        },
+        "joint": {
+          "writes": 9,
+          "joint_l1": 0.0,
+          "gain": 5.0,
+          "loss": 0.0,
+          "delta": {
+            "Micro": 5.0,
+            "Macro": 5.0,
+            "Judge": -20.0,
+            "FB": 6.0,
+            "UPB": -29.0,
+            "RII": 5.0,
+            "LF": -20.0,
+            "VG": 11.0
+          }
+        }
+      }
+    },
+    "curve": {
+      "4": {
+        "rank": {
+          "writes": 4,
+          "joint_l1": 4.285714,
+          "gain": 1.714286,
+          "loss": 0.285714,
+          "delta": {
+            "Micro": 1.428571,
+            "Macro": 1.428571,
+            "Judge": -4.571429,
+            "FB": 3.142857,
+            "UPB": -9.142857,
+            "RII": 1.428571,
+            "LF": -5.142857,
+            "VG": 4.571429
+          }
+        },
+        "need": {
+          "writes": 4,
+          "joint_l1": 2.0,
+          "gain": 3.0,
+          "loss": 0.0,
+          "delta": {
+            "Micro": 3.0,
+            "Macro": 3.0,
+            "Judge": -11.0,
+            "FB": 4.0,
+            "UPB": -14.0,
+            "RII": 2.0,
+            "LF": -12.0,
+            "VG": 4.0
+          }
+        },
+        "linked": {
+          "writes": 4,
+          "joint_l1": 4.0,
+          "gain": 2.0,
+          "loss": 0.333333,
+          "delta": {
+            "Micro": 1.666667,
+            "Macro": 1.666667,
+            "Judge": -5.333333,
+            "FB": 3.666667,
+            "UPB": -10.333333,
+            "RII": 1.333333,
+            "LF": -6.0,
+            "VG": 5.0
+          }
+        },
+        "binary": {
+          "writes": 4,
+          "joint_l1": 3.333333,
+          "gain": 2.666667,
+          "loss": 0.444444,
+          "delta": {
+            "Micro": 2.222222,
+            "Macro": 2.222222,
+            "Judge": -8.0,
+            "FB": 4.0,
+            "UPB": -13.777778,
+            "RII": 1.333333,
+            "LF": -8.444444,
+            "VG": 5.777778
+          }
+        },
+        "binary_linked": {
+          "writes": 4,
+          "joint_l1": 3.333333,
+          "gain": 2.666667,
+          "loss": 0.444444,
+          "delta": {
+            "Micro": 2.222222,
+            "Macro": 2.222222,
+            "Judge": -8.0,
+            "FB": 4.0,
+            "UPB": -13.777778,
+            "RII": 1.333333,
+            "LF": -8.444444,
+            "VG": 5.777778
+          }
+        },
+        "joint": {
+          "writes": 4,
+          "joint_l1": 0.0,
+          "gain": 3.5,
+          "loss": 0.166667,
+          "delta": {
+            "Micro": 3.333333,
+            "Macro": 3.333333,
+            "Judge": -12.166667,
+            "FB": 4.0,
+            "UPB": -16.833333,
+            "RII": 1.333333,
+            "LF": -13.166667,
+            "VG": 4.666667
+          }
+        }
+      },
+      "7": {
+        "rank": {
+          "writes": 7,
+          "joint_l1": 5.0,
+          "gain": 3.0,
+          "loss": 0.5,
+          "delta": {
+            "Micro": 2.5,
+            "Macro": 2.5,
+            "Judge": -8.0,
+            "FB": 5.5,
+            "UPB": -16.0,
+            "RII": 2.5,
+            "LF": -9.0,
+            "VG": 8.0
+          }
+        },
+        "need": {
+          "writes": 7,
+          "joint_l1": 7.776398,
+          "gain": 3.484472,
+          "loss": 1.378882,
+          "delta": {
+            "Micro": 2.10559,
+            "Macro": 2.10559,
+            "Judge": -8.31677,
+            "FB": 7.354037,
+            "UPB": -16.291925,
+            "RII": 5.409938,
+            "LF": -11.962733,
+            "VG": 7.819876
+          }
+        },
+        "linked": {
+          "writes": 7,
+          "joint_l1": 3.5,
+          "gain": 3.5,
+          "loss": 0.583333,
+          "delta": {
+            "Micro": 2.916667,
+            "Macro": 2.916667,
+            "Judge": -9.333333,
+            "FB": 6.416667,
+            "UPB": -18.083333,
+            "RII": 2.333333,
+            "LF": -10.5,
+            "VG": 8.75
+          }
+        },
+        "binary": {
+          "writes": 7,
+          "joint_l1": 1.333333,
+          "gain": 4.666667,
+          "loss": 0.777778,
+          "delta": {
+            "Micro": 3.888889,
+            "Macro": 3.888889,
+            "Judge": -14.0,
+            "FB": 7.0,
+            "UPB": -24.111111,
+            "RII": 2.333333,
+            "LF": -14.777778,
+            "VG": 10.111111
+          }
+        },
+        "binary_linked": {
+          "writes": 7,
+          "joint_l1": 1.333333,
+          "gain": 4.666667,
+          "loss": 0.777778,
+          "delta": {
+            "Micro": 3.888889,
+            "Macro": 3.888889,
+            "Judge": -14.0,
+            "FB": 7.0,
+            "UPB": -24.111111,
+            "RII": 2.333333,
+            "LF": -14.777778,
+            "VG": 10.111111
+          }
+        },
+        "joint": {
+          "writes": 7,
+          "joint_l1": 0.0,
+          "gain": 5.0,
+          "loss": 0.666667,
+          "delta": {
+            "Micro": 4.333333,
+            "Macro": 4.333333,
+            "Judge": -15.666667,
+            "FB": 7.0,
+            "UPB": -25.333333,
+            "RII": 2.333333,
+            "LF": -16.666667,
+            "VG": 9.666667
+          }
+        }
+      },
+      "11": {
+        "rank": {
+          "writes": 11,
+          "joint_l1": 5.857143,
+          "gain": 4.714286,
+          "loss": 0.785714,
+          "delta": {
+            "Micro": 3.928571,
+            "Macro": 3.928571,
+            "Judge": -12.571429,
+            "FB": 8.642857,
+            "UPB": -25.142857,
+            "RII": 3.928571,
+            "LF": -14.142857,
+            "VG": 12.571429
+          }
+        },
+        "need": {
+          "writes": 11,
+          "joint_l1": 13.478261,
+          "gain": 4.130435,
+          "loss": 3.217391,
+          "delta": {
+            "Micro": 0.913043,
+            "Macro": 0.913043,
+            "Judge": -4.73913,
+            "FB": 11.826087,
+            "UPB": -19.347826,
+            "RII": 9.956522,
+            "LF": -11.913043,
+            "VG": 12.913043
+          }
+        },
+        "linked": {
+          "writes": 11,
+          "joint_l1": 3.5,
+          "gain": 5.5,
+          "loss": 0.916667,
+          "delta": {
+            "Micro": 4.583333,
+            "Macro": 4.583333,
+            "Judge": -14.666667,
+            "FB": 10.083333,
+            "UPB": -28.416667,
+            "RII": 3.666667,
+            "LF": -16.5,
+            "VG": 13.75
+          }
+        },
+        "binary": {
+          "writes": 9,
+          "joint_l1": 0.0,
+          "gain": 6.0,
+          "loss": 1.0,
+          "delta": {
+            "Micro": 5.0,
+            "Macro": 5.0,
+            "Judge": -18.0,
+            "FB": 9.0,
+            "UPB": -31.0,
+            "RII": 3.0,
+            "LF": -19.0,
+            "VG": 13.0
+          }
+        },
+        "binary_linked": {
+          "writes": 9,
+          "joint_l1": 0.0,
+          "gain": 6.0,
+          "loss": 1.0,
+          "delta": {
+            "Micro": 5.0,
+            "Macro": 5.0,
+            "Judge": -18.0,
+            "FB": 9.0,
+            "UPB": -31.0,
+            "RII": 3.0,
+            "LF": -19.0,
+            "VG": 13.0
+          }
+        },
+        "joint": {
+          "writes": 9,
+          "joint_l1": 0.0,
+          "gain": 6.0,
+          "loss": 1.0,
+          "delta": {
+            "Micro": 5.0,
+            "Macro": 5.0,
+            "Judge": -18.0,
+            "FB": 9.0,
+            "UPB": -31.0,
+            "RII": 3.0,
+            "LF": -19.0,
+            "VG": 13.0
+          }
+        }
+      },
+      "14": {
+        "rank": {
+          "writes": 14,
+          "joint_l1": 5.0,
+          "gain": 6.0,
+          "loss": 1.0,
+          "delta": {
+            "Micro": 5.0,
+            "Macro": 5.0,
+            "Judge": -16.0,
+            "FB": 11.0,
+            "UPB": -32.0,
+            "RII": 5.0,
+            "LF": -18.0,
+            "VG": 16.0
+          }
+        },
+        "need": {
+          "writes": 14,
+          "joint_l1": 16.254658,
+          "gain": 4.614907,
+          "loss": 4.596273,
+          "delta": {
+            "Micro": 0.018634,
+            "Macro": 0.018634,
+            "Judge": -2.055901,
+            "FB": 15.180124,
+            "UPB": -21.639752,
+            "RII": 13.36646,
+            "LF": -11.875776,
+            "VG": 16.732919
+          }
+        },
+        "linked": {
+          "writes": 14,
+          "joint_l1": 5.0,
+          "gain": 6.0,
+          "loss": 1.0,
+          "delta": {
+            "Micro": 5.0,
+            "Macro": 5.0,
+            "Judge": -16.0,
+            "FB": 11.0,
+            "UPB": -32.0,
+            "RII": 5.0,
+            "LF": -18.0,
+            "VG": 16.0
+          }
+        },
+        "binary": {
+          "writes": 9,
+          "joint_l1": 0.0,
+          "gain": 6.0,
+          "loss": 1.0,
+          "delta": {
+            "Micro": 5.0,
+            "Macro": 5.0,
+            "Judge": -18.0,
+            "FB": 9.0,
+            "UPB": -31.0,
+            "RII": 3.0,
+            "LF": -19.0,
+            "VG": 13.0
+          }
+        },
+        "binary_linked": {
+          "writes": 9,
+          "joint_l1": 0.0,
+          "gain": 6.0,
+          "loss": 1.0,
+          "delta": {
+            "Micro": 5.0,
+            "Macro": 5.0,
+            "Judge": -18.0,
+            "FB": 9.0,
+            "UPB": -31.0,
+            "RII": 3.0,
+            "LF": -19.0,
+            "VG": 13.0
+          }
+        },
+        "joint": {
+          "writes": 9,
+          "joint_l1": 0.0,
+          "gain": 6.0,
+          "loss": 1.0,
+          "delta": {
+            "Micro": 5.0,
+            "Macro": 5.0,
+            "Judge": -18.0,
+            "FB": 9.0,
+            "UPB": -31.0,
+            "RII": 3.0,
+            "LF": -19.0,
+            "VG": 13.0
+          }
+        }
+      }
+    },
+    "realized": {
+      "rank": {
+        "writes": 9,
+        "joint_l1": 8.0,
+        "gain": 3.0,
+        "loss": 0.0,
+        "delta": {
+          "Micro": 3.0,
+          "Macro": 3.0,
+          "Judge": -10.0,
+          "FB": 5.0,
+          "UPB": -17.0,
+          "RII": 3.0,
+          "LF": -11.0,
+          "VG": 7.0
+        }
+      },
+      "need": {
+        "writes": 9,
+        "joint_l1": 12.0,
+        "gain": 3.0,
+        "loss": 4.0,
+        "delta": {
+          "Micro": -1.0,
+          "Macro": -1.0,
+          "Judge": -2.0,
+          "FB": 11.0,
+          "UPB": -14.0,
+          "RII": 14.0,
+          "LF": -10.0,
+          "VG": 11.0
+        }
+      },
+      "linked": {
+        "writes": 9,
+        "joint_l1": 4.0,
+        "gain": 5.0,
+        "loss": 0.0,
+        "delta": {
+          "Micro": 5.0,
+          "Macro": 5.0,
+          "Judge": -15.0,
+          "FB": 7.0,
+          "UPB": -25.0,
+          "RII": 3.0,
+          "LF": -17.0,
+          "VG": 10.0
+        }
+      },
+      "binary": {
+        "writes": 9,
+        "joint_l1": 0.0,
+        "gain": 6.0,
+        "loss": 1.0,
+        "delta": {
+          "Micro": 5.0,
+          "Macro": 5.0,
+          "Judge": -18.0,
+          "FB": 9.0,
+          "UPB": -31.0,
+          "RII": 3.0,
+          "LF": -19.0,
+          "VG": 13.0
+        }
+      },
+      "binary_linked": {
+        "writes": 9,
+        "joint_l1": 0.0,
+        "gain": 6.0,
+        "loss": 1.0,
+        "delta": {
+          "Micro": 5.0,
+          "Macro": 5.0,
+          "Judge": -18.0,
+          "FB": 9.0,
+          "UPB": -31.0,
+          "RII": 3.0,
+          "LF": -19.0,
+          "VG": 13.0
+        }
+      },
+      "joint": {
+        "writes": 9,
+        "joint_l1": 0.0,
+        "gain": 6.0,
+        "loss": 1.0,
+        "delta": {
+          "Micro": 5.0,
+          "Macro": 5.0,
+          "Judge": -18.0,
+          "FB": 9.0,
+          "UPB": -31.0,
+          "RII": 3.0,
+          "LF": -19.0,
+          "VG": 13.0
+        }
+      }
+    },
+    "intervals": {
+      "rank": [
+        0.0,
+        1.0
+      ],
+      "need": [
+        -0.18,
+        2.33
+      ],
+      "linked": [
+        0.0,
+        0.78
+      ],
+      "binary": [
+        0.0,
+        0.0
+      ],
+      "binary_linked": [
+        0.0,
+        0.0
+      ]
+    },
+    "uncapped_costs": {
+      "original": {
+        "screen": {},
+        "compiler": {
+          "attempts": 68,
+          "responses": 66,
+          "tokens": 104513
+        },
+        "write": {
+          "attempts": 12,
+          "responses": 12,
+          "tokens": 18133
+        },
+        "total": {
+          "attempts": 80,
+          "responses": 78,
+          "tokens": 122646
+        }
+      },
+      "rank": {
+        "screen": {},
+        "compiler": {
+          "attempts": 68,
+          "responses": 66,
+          "tokens": 104513
+        },
+        "write": {
+          "attempts": 14,
+          "responses": 14,
+          "tokens": 20662
+        },
+        "total": {
+          "attempts": 82,
+          "responses": 80,
+          "tokens": 125175
+        }
+      },
+      "binary": {
+        "screen": {
+          "attempts": 16,
+          "responses": 14,
+          "tokens": 31158
+        },
+        "compiler": {
+          "attempts": 47,
+          "responses": 45,
+          "tokens": 71472
+        },
+        "write": {
+          "attempts": 9,
+          "responses": 9,
+          "tokens": 13725
+        },
+        "total": {
+          "attempts": 72,
+          "responses": 68,
+          "tokens": 116355
+        }
+      }
+    }
+  }
+}
