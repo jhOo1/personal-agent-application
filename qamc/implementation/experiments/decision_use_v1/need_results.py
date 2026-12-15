@@ -22,6 +22,14 @@ SCREEN = "f345c64d78086bdb7aaeb5daff59c582cdf0379240744ab471d4fe80c8d5c2e7"
 OPTIONAL = "74cb23e49a70c68f0c513f6ec995e5056ee5dcc10777455c9ce61aae0e21e938"
 
 
+def validate_single(scores):
+    require(set(scores)==set(FIELDS)
+            and all(type(scores[k]) is int for k in ("Micro","Macro"))
+            and scores["Micro"]==scores["Macro"] in (0,1)
+            and all(type(scores[k]) in (int,float) and 0<=scores[k]<=5
+                    for k in FIELDS if k not in ("Micro","Macro")), "Invalid scores")
+
+
 def reconstruct():
     screen, fresh = load("need_screen"),load("need_optional")
     require(screen["inputs"]==SCREEN and fresh["inputs"]==OPTIONAL, "Wrong panel")
@@ -52,9 +60,8 @@ def reconstruct():
             require(linked or compiled==base, "Unjustified rewrite")
             pair.update(order=record["order"], grade=grade, linked=linked, existing=compiled,
                         rescue=compiled if linked else optional, optional=optional)
-            for item in (compiled,optional):
-                require(set(item)==set(FIELDS) and item["Macro"]==item["Micro"] in (0,1)
-                        and all(type(v)==int and 0<=v<=5 for v in item.values()), "Invalid scores")
+            for item in (base,compiled,optional):
+                validate_single(item)
         panels["release" if release else "auxiliary"].append(pair)
     require(set(scores)==set(screen["rows"]) and
             [sum(bool(r["order"]) for r in p) for p in panels.values()]==[124,108], "Wrong denominator")
