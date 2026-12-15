@@ -12,6 +12,7 @@ from confirmation_results import TRACKS, SEED, DRAWS, passed, require
 from support_results import load
 from router_results import select
 from assign_results import totals, summarize_delta
+from unified_results import persist
 
 LOCK = "9e1397e53a991a020a08355fcb75b8702a116e8def28c6995b24fa7ee197af03"
 ARMS = {"personal": ("existing", "flat", "bound"), "check": ("generic", "reported", "focused")}
@@ -67,13 +68,17 @@ def report(data, intervals=True):
         return {i: int(passed(t, values[i])) for i, t in tracks.items()}
 
     hits = {"draft": task_hits(draft)}
+    principal = None
     for personal, check in product(*ARMS.values()):
         panel = {i: list(r) for i, r in draft.items()}
         for key, row in data["rows"].items():
             arm = personal if row["path"] == "personal" else check
             i, j = map(int, key.split("-"))
             panel[i][j] = row["scores"][arm]
-        hits[personal + "_" + check] = task_hits(panel)
+        name = personal + "_" + check
+        hits[name] = task_hits(panel)
+        if name == ROUTED:
+            principal = panel
     counts = {a: totals(tracks, h) for a, h in hits.items()}
     require(counts["draft"]["passes"] == [200, 179, 93], "Different base")
     comparisons = {}
@@ -94,7 +99,18 @@ def report(data, intervals=True):
     base = load("veto_panel")["controls"]["by_track"]
     controls = {a: [base[t]["hits"][a] for t in TRACKS] for a in ("MEMGATE", "MEMADAPTER")}
     margins = [n - max(c[j] for c in controls.values()) for j, n in enumerate(counts[ROUTED]["passes"])]
+    # Supplementary diagnostics have no effect on the three advancement tests above.
+    historical = load("router_stats")["changes"]["combined_vs_draft"]
+    fresh = comparisons["retention"]
+    repeated = {key: sorted(set(historical[key]) & set(fresh[key])) for key in ("gained", "lost")}
+    benchmarks = {}
+    if intervals:
+        against = persist(tracks, groups, principal)
+        require([against["by_track"][t]["hits"]["resolve"] for t in TRACKS]
+                == counts[ROUTED]["passes"], "Different comparison panel")
+        benchmarks = against["paired"]
     return dict(counts=counts, comparisons=comparisons, tests=passed_tests, edited_texts=changed,
+                repeated=repeated, reference_deltas=benchmarks,
                 external_controls=controls, external_margins=margins, tasks={k: len(eligible[k]) for k in ARMS},
                 seed=SEED, draws=DRAWS if intervals else 0)
 

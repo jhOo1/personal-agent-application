@@ -21,3 +21,7 @@ On five personal positions the first two inputs coincide. The check compares onl
 3. Test the stronger assignment claim with Routed versus Expose. The mixed comparison changes two different controls. Interpret it only alongside the corresponding isolated comparisons. Neither this design nor the archival replay measures a change in real-world utility.
 
 Use the same 407 shared-history groups and 10,000 paired resamples. Rebuild the frozen inputs with [role_edit_run.py](role_edit_run.py) and `ROOT OUT ASSETS`. Use `--live` then `--replay --save FILE`. The offline audit identified 475 distinct editor calls across 160 positions. Execution hash `9e1397e53a991a020a08355fcb75b8702a116e8def28c6995b24fa7ee197af03`. Input hash `d7e6db76e3ef619c1d0afb2b561cff3c5d7159c69b8c1f60d43b93807c3b3791`.
+
+### Supplementary readout
+
+While the editor queue was active, add two descriptive checks. How many task-level gains persist from the retrospective composition to the fresh draw? How large are paired gaps between the new Routed panel and the archived v4.1, MemGate and MemAdapter on the same 500 tasks? Reuse the existing shared-history bootstrap. Keep all advancement criteria unchanged.
