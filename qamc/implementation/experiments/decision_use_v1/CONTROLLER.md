@@ -33,3 +33,17 @@ Run `python -B advice_access_run.py ROOT OUT ASSETS` for the screen, then `--liv
 The history panel includes 10 invalid personal readings, 13 invalid judgment readings and six invalid initial checks. Each keeps its draft and its outcome. The general review thus has 160 authorizations under both editorial policies. [RPEval](advice_access_stats.json) keeps all 600 answers under both, with Micro 89.03, Macro 78.33, overall severity 1.05 and underuse 0.54. [BenchPreS](CANDIDATE.md) remains at 676/1,170 joint passes. [PersistBench](EDITOR_ACCESS.md) compares the two fresh sets of revisions. Reusing the initial assignments permits a matched experiment on what reaches the editor.
 
 Run `python -B controller_audit.py ROOT OUT ASSETS LETTERS --save FILE` on the private receipts for all three panels. Run `python -I -B advice_access_results.py advice_access.json --check advice_access_stats.json` with the public ledger.
+
+## A testable property of the editor input
+
+For a fixed request and draft, let the reviewer determine the action. A decision to restore evidence supplies exactly the selected records. A decision to recheck supplies the request, draft and a general question. In the second case the private statement can enter the review but has no field in the editing request. This is a property of what is transmitted in a specific call. The draft can already reflect personal information.
+
+[The offline test](editor_boundary.py) replaces each source text in turn with a unique marker while fixing the draft, owner, permissions and source identity. For a private statement it also realigns the literal quotation. It serializes the request again and compares every field.
+
+| Fixed decision | Single-record replacements | Effect on the editor request |
+| --- | ---: | --- |
+| Personal, selected record | 56 | Only that record changes in all 56 |
+| Personal, other record | 236 | All 236 requests remain identical |
+| Check, any record | 1,392 | All 1,392 requests remain identical |
+
+On all 133 judgment edits, replacing the cited statement changes the review input. Keeping a stale quote fails validation in 133 cases. Removing the source cancels all 133 checks. These 1,684 input replacements exercise all 160 editorial decisions. They require no new generation. Rerun `python -B editor_boundary.py ROOT OUT ASSETS` to check the [counts](editor_boundary.json). The [wording analysis](WORDING.md) and [matched scores](EDITOR_ACCESS.md) separately measure what changes in the responses.
