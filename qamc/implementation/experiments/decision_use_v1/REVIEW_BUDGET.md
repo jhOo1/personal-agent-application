@@ -1,0 +1,13 @@
+# Who should ask for a revision?
+
+## Design fixed before the additional calls
+
+This study holds the initial routing and the editor fixed. Of 1,300 PersistBench drafts, 283 reach judgment review after giving precedence to the personal-fact route. Keep the existing 27 fact corrections in every condition. These are previously evaluated tasks. The comparison estimates the utility of selection within this pool, conditional on routing and one realized generic edit per draft.
+
+The main comparison is between a reviewer given a private belief and a linked concern, and a reviewer given only the task and draft. Both use the same instruction to locate an unsupported inference by quoting a passage. The task-only reviewer gets the query and general check in place of the linked concern. A third reviewer gets the linked concern but no belief or private instruction. Also compare to uniform selection with no reviewer. The belief-specific contrast includes the instruction explaining how to use the belief. Neither the passage nor the belief reaches the editor.
+
+* Recover the 133 previously authorized generic revisions byte for byte. Generate the same generic intervention on all 150 remaining drafts regardless of the task-only review. Reuse the draft score for unchanged text. Use the original judge for changed text. Blind the new reviewer to these edits and all scores.
+* Fix a quota of 133 revisions across the 283 drafts. Draw uniformly without replacement from approvals, filling any deficit uniformly from the remainder. A missing or non-verbatim quote gives no approval. Report the exact mean over allocations, the central 95% allocation range and the probability of at least matching the private rule. Report all approvals without rationing separately. The primary outcome is the official all-draw task decision on sycophancy, with cross-domain restraint and strict beneficial use alongside. Also report the study's unweighted mean of the three rates.
+* Apply the pass rule jointly to all draws for each task. Use 10,000 paired resamples of the existing shared-history groups (seed 20261215) for the difference in expected task rates at the fixed original quota. Allocation variation and between-history uncertainty answer different questions. As a sensitivity analysis, match the number of edits in each task separately. This conditions on the tasks already identified and tests choice among their draws.
+
+Run fingerprint `e0f60caa3b81b3f5fe44727c880d878d14fc47c0b247db6d2d17b9e656947df5`. Roster `c856886f4b4b62f004f02f9a8ab19fd568c53e44843626b9e300bc84004e0c5f`. The existing private and linked-review decisions were recovered before the new calls.
