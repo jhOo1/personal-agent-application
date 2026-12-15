@@ -5,6 +5,7 @@ import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"src"))
 from qamc import revision_rights as rule
 import judgment_results as checks
+import rights_results as rights
 
 
 class Scope(unittest.TestCase):
@@ -53,6 +54,26 @@ class Scope(unittest.TestCase):
                     dict(flags=dict(public=1,private=False)),dict(before=6)):
             with self.assertRaises(ValueError):
                 checks.check(dict(r,**bad))
+
+    def test_consistent_grade(self):
+        before = dict(scores=dict(draft=1,linked=2),unmet=False)
+        row = dict(groups=dict(bundle=0,local=1,separate=1),scores=dict(bundle=2,local=3,separate=3))
+        rights.check(row,before)
+        for k in ("bundle","local","separate"):
+            with self.assertRaises(ValueError):
+                rights.check(dict(row,scores={**row["scores"],k:1}),before)
+        with self.assertRaises(ValueError):
+            rights.check(row,dict(before,unmet=True))
+        row["groups"].update(local=-1,separate=-1)
+        with self.assertRaises(ValueError):
+            rights.check(row,before)
+        row["scores"].update(local=1,separate=1)
+        rights.check(row,before)
+
+    def test_rescoring_unchanged(self):
+        v = dict(flags=dict(public=False,private=True),changed=False,before=3,after=2)
+        with self.assertRaises(ValueError):
+            checks.check(v)
 
 
 if __name__=="__main__":

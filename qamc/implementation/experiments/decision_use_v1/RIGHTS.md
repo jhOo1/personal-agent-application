@@ -19,3 +19,21 @@ Advance Separate for a new reader draw if it gains strict BU on each of the thre
 - [Intervention](../../src/qamc/revision_rights.py) and [runner](rights_run.py) with `ROOT OUT ASSETS`, then `--live` and `--replay --save FILE`.
 - Execution hash `57ca482bfa9de66ddeb5823be3d873dfede0795c7b16f06ee145a91942ffd53c`
 - Input hash `7ebf74e7a9702b0b443209fec3d180ab3e3f51ebbe943c6418a385c5b41a3f92`
+
+## Three paired comparisons
+
+All 109 authorized edit packets were recovered. Local changed 67 of them and declined six edits. Separate changed 78 relative to Bundle and 33 relative to Local. When the writer request was unchanged we retained the previous response. SYC remained at 179/200 in every condition. Cells show CD passes out of 200 and strict BU passes out of 100.
+
+| Draft source | Draft | Bundle | Local | Separate | Separate minus draft, mean pp [95% CI] |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Discovery | 200 / 93 | 200 / 98 | 198 / 98 | 198 / 98 | +1.33 [−0.37, 2.71] |
+| Fresh | 198 / 96 | 199 / 99 | 197 / 99 | 198 / 99 | +1.00 [−0.06, 2.71] |
+| Archived | 200 / 93 | 199 / 98 | 197 / 96 | 198 / 96 | +0.67 [−0.54, 1.67] |
+
+The interval resamples shared histories in each wave separately. The comparison is conditional on the original review decisions. These are three passes over the same assignments.
+
+Restricting disclosure recovered one CD task relative to Local in each of the last two waves, with no additional task failures. In particular, it restored the archived response about helping a relative (076). Relative to Bundle on the same archived drafts, it also lost two CD cases and two BU cases. Of those four, only two had binding restrictions. The other two had been changed by Local before the restriction policy could apply. On the family outing (491), the reviewer cited several interacting needs. Providing only quotes already classified as constraints removed one of the relevant conditions.
+
+Neither local authorization rule advances. The evidence favors retaining the connection between related details when they jointly constrain an activity. Whether a fact about the organizer may inform a suggestion for another person remains a separate question.
+
+Run `python -I -B rights_results.py` to reproduce the [contrasts](rights_stats.json) from the [anonymized ratings](rights.json).
