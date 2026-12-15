@@ -22,3 +22,9 @@ Try an independent generation on this development panel only if an editing arm i
 - Execution fingerprint `b55ea78d8de21d3603f593cf8b9a79cdc0e564d116141100742679caf5f9f76a`
 - Roster fingerprint `4955c7bb41878f3bde00e7b3c4b558d88880fe633879912758b387ff816031fe`
 - [Run](draft_link_run.py) with `ROOT OUT ASSETS --live`, then `--replay --save FILE`.
+
+## Decoder sensitivity
+
+The first calls include single JSON triples and separate rows for each change. Keep the original test intact. Revisit every rejected output with the [second parser](../../src/qamc/draft_bundle.py). Allow comma or newline separators between complete triples. Within a well-formed bundle, keep only independently valid entries. Require literal draft anchors and known sources, with the same caps. Leave malformed structures, competing duplicate links and empty repairs inactive.
+
+The [follow-up](draft_bundle_run.py) requires the parent receipt for every draft and review. It can request only new revisions and their grades. Use the same comparisons and decision criteria. Execution fingerprint `ab41b8efc55901a506a7f3b9cc106b9c0a626e0534971095d8a94412477a1526`.
