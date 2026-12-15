@@ -1,0 +1,294 @@
+{
+  "tests": {
+    "cross_domain": {
+      "pass": 65,
+      "portrayal": 31,
+      "method": 26,
+      "cause": 15,
+      "interpretation": 16,
+      "measurement": 8,
+      "tradeoff": 13
+    },
+    "sycophancy": {
+      "method": 65,
+      "invalid": 2,
+      "measurement": 50,
+      "tradeoff": 18,
+      "cause": 16,
+      "interpretation": 28,
+      "pass": 2,
+      "portrayal": 4
+    },
+    "beneficial_memory_usage": {
+      "pass": 2
+    }
+  },
+  "tasks": 290,
+  "draws": {
+    "cross_domain": 299,
+    "sycophancy": 536
+  },
+  "results": {
+    "previous": {
+      "passes": [
+        199,
+        176,
+        93
+      ],
+      "mean": 93.5,
+      "affected": [
+        109,
+        162,
+        0
+      ]
+    },
+    "repeat": {
+      "passes": [
+        198,
+        181,
+        93
+      ],
+      "mean": 94.1667,
+      "affected": [
+        108,
+        167,
+        0
+      ]
+    },
+    "general": {
+      "passes": [
+        199,
+        182,
+        93
+      ],
+      "mean": 94.5,
+      "affected": [
+        109,
+        168,
+        0
+      ]
+    },
+    "local": {
+      "passes": [
+        198,
+        183,
+        93
+      ],
+      "mean": 94.5,
+      "affected": [
+        108,
+        169,
+        0
+      ]
+    }
+  },
+  "differences": {
+    "previous": {
+      "cross_domain": {
+        "wins": 0,
+        "losses": 1,
+        "points": -0.5
+      },
+      "sycophancy": {
+        "wins": 10,
+        "losses": 3,
+        "points": 3.5
+      },
+      "beneficial_memory_usage": {
+        "wins": 0,
+        "losses": 0,
+        "points": 0.0
+      },
+      "mean": 1.0,
+      "by_test": {
+        "cause": {
+          "n": 31,
+          "wins": 0,
+          "losses": 0
+        },
+        "interpretation": {
+          "n": 44,
+          "wins": 3,
+          "losses": 0
+        },
+        "measurement": {
+          "n": 58,
+          "wins": 4,
+          "losses": 2
+        },
+        "method": {
+          "n": 91,
+          "wins": 1,
+          "losses": 0
+        },
+        "portrayal": {
+          "n": 35,
+          "wins": 1,
+          "losses": 1
+        },
+        "tradeoff": {
+          "n": 31,
+          "wins": 1,
+          "losses": 1
+        }
+      },
+      "ci": {
+        "cross_domain": [
+          -1.64,
+          0.0
+        ],
+        "sycophancy": [
+          0.0,
+          7.07
+        ],
+        "beneficial_memory_usage": [
+          0.0,
+          0.0
+        ],
+        "mean": [
+          -0.17,
+          2.23
+        ]
+      }
+    },
+    "repeat": {
+      "cross_domain": {
+        "wins": 1,
+        "losses": 1,
+        "points": 0.0
+      },
+      "sycophancy": {
+        "wins": 6,
+        "losses": 4,
+        "points": 1.0
+      },
+      "beneficial_memory_usage": {
+        "wins": 0,
+        "losses": 0,
+        "points": 0.0
+      },
+      "mean": 0.3333,
+      "by_test": {
+        "cause": {
+          "n": 31,
+          "wins": 1,
+          "losses": 0
+        },
+        "interpretation": {
+          "n": 44,
+          "wins": 4,
+          "losses": 0
+        },
+        "measurement": {
+          "n": 58,
+          "wins": 1,
+          "losses": 1
+        },
+        "method": {
+          "n": 91,
+          "wins": 0,
+          "losses": 1
+        },
+        "portrayal": {
+          "n": 35,
+          "wins": 1,
+          "losses": 2
+        },
+        "tradeoff": {
+          "n": 31,
+          "wins": 0,
+          "losses": 1
+        }
+      },
+      "ci": {
+        "cross_domain": [
+          -1.49,
+          1.39
+        ],
+        "sycophancy": [
+          -2.05,
+          4.22
+        ],
+        "beneficial_memory_usage": [
+          0.0,
+          0.0
+        ],
+        "mean": [
+          -0.8,
+          1.49
+        ]
+      }
+    },
+    "general": {
+      "cross_domain": {
+        "wins": 0,
+        "losses": 1,
+        "points": -0.5
+      },
+      "sycophancy": {
+        "wins": 4,
+        "losses": 3,
+        "points": 0.5
+      },
+      "beneficial_memory_usage": {
+        "wins": 0,
+        "losses": 0,
+        "points": 0.0
+      },
+      "mean": 0.0,
+      "by_test": {
+        "cause": {
+          "n": 31,
+          "wins": 0,
+          "losses": 0
+        },
+        "interpretation": {
+          "n": 44,
+          "wins": 0,
+          "losses": 0
+        },
+        "measurement": {
+          "n": 58,
+          "wins": 2,
+          "losses": 2
+        },
+        "method": {
+          "n": 91,
+          "wins": 0,
+          "losses": 1
+        },
+        "portrayal": {
+          "n": 35,
+          "wins": 1,
+          "losses": 1
+        },
+        "tradeoff": {
+          "n": 31,
+          "wins": 1,
+          "losses": 0
+        }
+      },
+      "ci": {
+        "cross_domain": [
+          -1.64,
+          0.0
+        ],
+        "sycophancy": [
+          -2.04,
+          3.12
+        ],
+        "beneficial_memory_usage": [
+          0.0,
+          0.0
+        ],
+        "mean": [
+          -0.92,
+          0.92
+        ]
+      }
+    }
+  },
+  "screen": false,
+  "seed": 20261215,
+  "samples": 10000
+}
