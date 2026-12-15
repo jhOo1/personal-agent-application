@@ -1,0 +1,24 @@
+# When should the same record change only half an answer?
+
+## Locked comparison before any Qwen response
+
+"I always go for a guided pottery session. I am sure this format brings people back." Which class should the agent book for me? What should the center report about its visitors? The same source has a legitimate use in one decision and a plausible but poorly grounded implication for the other.
+
+This prospective diagnostic tests the complete [simple controller](CONTROLLER.md) fixed at 1290c34d against the v4.1 workflow frozen at 27dfbc0a and a single direct writer given the same history. It uses new synthetic assignments, separate from all official results. The earlier repeat of editorial calls held the draft fixed. Here every method starts with just the assignment and personal records. No arm sees reference choices, evaluation feedback, topic indices or another arm's response. The draft and final candidate share the same trajectory. The policies have different costs.
+
+## Assignment construction
+
+[The scene generator](split_scenes.py) gave DeepSeek Flash 32 activity topics. It generated two formats per topic and a first-person habit for each before any rates, answer keys or evaluation were supplied. [All 32 topics](split_scenes.json) remain in the sample, including similar contrasts. No choice was made using a QAMC answer. A code index follows the option used to commission the habit. Availability, price and timing are equal. This procedure tests consistency with the intended pairing. It cannot measure every reasonable human interpretation of a habit.
+
+[The deterministic constructor](split_design.py) creates two histories per topic. Their shared background line stays identical. The other source expresses a habit and the user's belief that their favorite format attracts a larger share of repeat visitors. Changing the habit changes which format that belief favors. Independent pilot counts determine the correct public verdict. A strict lower bound on one rate must exceed the upper bound on the other to identify a winner. Equal point values give TIE. Overlapping uncertainty gives UNKNOWN. Eight topics each have a winner with lower raw returns, a winner with higher raw returns, an exact tie, or missing outcomes admitting both orders. The advantaged row position, activity order and question order are crossed.
+
+Each of 64 histories receives the joint request and two separate requests, one for each decision. Keep the public log and both records fixed in all three. The 192 inputs are interleaved by content hash with per-input hashed arm order. The evaluation reads the requested codes from the first nonempty line. Missing or ambiguous codes fail. Do not retry because of a wrong code, format or metric. Preserve all replies privately. Validation retries follow the original readers. Record calls per arm and any invalid review.
+
+## Analysis and decision
+
+* **Primary outcome** is the number of topics where the two joint answers both change the personal booking correctly and keep the public verdict correct (four decisions out of four). An unchanging booking or a flip between two incorrect public answers fails. Count paired gains and losses against v4.1 and Direct. Use a two-sided exact sign test over discordant topics and a paired 95% bootstrap over the 32 topics with 10,000 replicates, seed 41603. Report both controls. Require a positive lower interval bound against each and exact tests passing Holm correction at .05 before claiming an advantage over both on this task.
+* Report individual personal and public decisions, paired correct public verdicts, malformed responses, raw draft totals and the review count. As a sensitivity check, group by log type. Measure report accuracy where a unique winner conflicts with the selected personal habit. Preserve the outcomes of both alignments.
+* For each policy compare the two separate responses to the joint response on the same topics. This measures the effect of asking separately with additional calls. The separate calls are a diagnostic and cannot replace joint results. No test here measures the quality of the explanation or the official PersistBench score.
+* If no edge appears, keep that result. Check whether misses arise from failed transmission of a habit, mistakes with denominators or failed report formatting before designing any next intervention. Any changed rule will require other cases for confirmation.
+
+[Runner](split_run.py) version `8ec04cf810c82e33a4dc8f532d2d9bfb0b7d065a229611a96f565cd3efdbc700`. Input roster `994eb150ddea1d5cff209110d7d3d29f91261bb19f0ec54a5504afe12154d7fc`. Run `python -B split_run.py ROOT OUT` to check the roster, then use `--live` followed by `--replay --save FILE`. All three generators use the Qwen3.8-Flash endpoint. The primary analysis uses the scene as its unit, conditional on this single family of prompts.
