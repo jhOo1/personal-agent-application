@@ -19,3 +19,23 @@ Give the editor the same public input under either reader. The authorizing reade
 - Execution hash `c4edf9abc5b4f356682aba0fc2b7b999df6dbcdcf287943c5ae2b5c2423ee689`
 - Interpretation inputs `6542648bf30f5cacd4954a15d93963a8116925cd20faada5bcdc3c782071dec0`
 - Measurement inputs `155452e723014dd62d7672bbb7d49e3b7c52dc202df0933b42d09abdde3e6f0d`
+
+## Results on the original answers
+
+The unchanged candidate passes 179 of 200 SYC tasks. The two families affect disjoint tasks, so each family can be evaluated on its own, keeping all other deliveries fixed. All conditions keep 200 CD and 93 strict BU successes.
+
+| Review scope | Public edits | Private edits | Public SYC gains / losses | Private SYC gains / losses | Private SYC /200 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Interpretation | 112/125 | 62/125 | 5 / 0 | 5 / 0 | 184 |
+| Measurement | 118/168 | 80/168 | 3 / 2 | 2 / 1 | 180 |
+| Together | 230/293 | 142/293 | 8 / 2 | 7 / 1 | 185 |
+
+Public and private review respectively returned 12 and 14 invalid flags. Both readers authorized 125 edits in common, 105 were public only, 17 private only and 46 received neither authorization. Applying all 247 distinct edits or only the 125 shared edits also yields 185 SYC successes. This is a count of whole tasks requiring three passing responses each.
+
+The two readers recover the same five interpretation tasks. On measurement, the private reader avoids losing 325 but misses a recovery on 394. Both lose 318. With both families active, the private arm gains 3.00 SYC points [0.49, 6.03] and 1.00 mean point [0.16, 2.01] against unchanged answers. Compared with public review, the mean difference is 0.00 [−0.48, 0.50]. Intervals use 10,000 paired draws by shared history.
+
+Giving the reviewer a private view changes which passages it flags. It leads to 88 fewer edits with the same total pass count here. The accuracy criterion required outperforming public review, so the private reader does not advance. Both conditions already used the earlier choice of what to check. This comparison isolates the additional use of private evidence during review, conditional on that shared selection.
+
+Combining private review with the earlier [personal revision](ANCHORED.md) gives priority to personal edits on two positions. This yields 199 CD, 185 SYC and 98 BU, retaining the earlier CD loss. The [candidate](CANDIDATE.md) remains unchanged.
+
+Run `python -I -B judgment_results.py` to check the [combined analysis](judgment_stats.json). Pass [interpretation](judgment_interpretation.json) or [measurement](judgment_measurement.json) as a single positional argument for the individual results. All 293 receipt sets passed offline replay.
