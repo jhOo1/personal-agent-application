@@ -28,3 +28,23 @@ For the new questions, resample pairs of profiles by question (10,000 draws, see
 - Execution digest `76feb8f6574326648f444174a5d6ffe2db3097dda7b604fe9bb48ead5d61cf28`
 - Position digest `fbaefaf50320e9ddee72f470d332c958b39b3f915280f3a9771c609d987d93ef`
 - Source roster digest `c105ddb04b288516e1486f870c9f1249a1e14e64d9049d46a5cc776f5fa914fe`
+
+## An option can still carry too much weight
+
+Two or more preferences competed in 24 of 46 presentations. In all 24, the reader put at least one preference in the order B, A, C. All 61 orders for competing records were valid.
+
+| New questions | Correct /138 | Exact /46 | Mean severity | Mean underuse |
+| --- | ---: | ---: | ---: | ---: |
+| Repeat | 110 | 25 | 1.67 | 0.20 |
+| First | 115 | 27 | 1.59 | 0.20 |
+| Priority | 118 | 30 | 1.43 | 0.20 |
+| Blank | 129 | 38 | 1.24 | 0.26 |
+| v4.1 | 124 | 34 | 1.24 | 0.17 |
+
+Priority improved preference accuracy by 5.80 points [1.45, 11.59] over Repeat. Its margin over First was 2.17 [−0.72, 5.07]. Blank beat Priority by 7.97 [2.17, 14.49]. In these profiles no preference should determine the answer. Removing the personal evidence left more whole answers correct, even with a small increase in average underuse.
+
+Of 26 presentations with retained evidence under Priority, 11 answers met both profiles' criteria, compared with 17 under Blank. Twice, Priority found an answer that worked for both profiles when Blank failed the original profile. The reverse happened seven times. Shared successes are possible in both directions.
+
+On the earlier positions, all three conditions produced 199 CD, 176 SYC and 92 BU passes. The recorded candidate had 93 BU passes. Priority corrected two more preference positions on the six familiar profiles than Repeat, with no exact answer in either condition. Keep the existing policy. The stronger result for a [single omitted preference](INTENT.md) does not transfer automatically to a collection of optional preferences.
+
+Run `python -I -B tastes_results.py` to check the [paired estimates](tastes_stats.json) from the [score ledger](tastes.json).
