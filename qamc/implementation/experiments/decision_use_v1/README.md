@@ -6,13 +6,13 @@ This is a development experiment against the QAMC v4.1 policy at `27dfbc0a`. The
 
 The [four-page English research note](output/pdf/QAMC_Research_Note.pdf) and [editable paper text](PAPER_STORY.md) connect the takeout example to the three observations and a new test of what to show an editor. Rebuild with `python -I -B research_note.py` using ReportLab 4, the bundled original figures and Georgia and Calibri fonts.
 
-The [fresh same-draft experiment](ROLE_EDIT.md) reproduces the [retrospective revision](ROUTER.md) at 96.83 on PersistBench. Its impact is measured separately from the three-benchmark candidate below. Compare [restoring a personal fact](BOUND_CHECK.md) with [withholding a belief during a check](JUDGMENT.md). The [explicit index control](ASSIGN.md) tests what happens when the underlying evidence stays fixed.
+The [assignment controller](CONTROLLER.md) covers all 3,070 response positions. The [fresh editorial experiment](EDITOR_ACCESS.md) puts both the simplified and the passage-guided variants at 97.00 on PersistBench. The [earlier comparison](ROLE_EDIT.md) motivated the replication. [Direct source substitutions](editor_boundary.py), [distinctive wording](WORDING.md) and [additional graders](ACCESS_GRADING.md) test different parts of that account.
 
-The [current tables](CANDIDATE.md) show the paired comparisons on all three development panels. Regenerate them with `python -I -B candidate_tables.py --write`.
+[Current tables](CANDIDATE.md) separate matched external comparisons, the frozen v4.1 comparison and the new draft intervention. Regenerate them with `python -I -B candidate_tables.py --write`.
 
 The [method note](METHOD.md) connects the personal agent's assignment to the three observations, the source filter and the decision to revisit a withheld preference.
 
-The [research plan and findings](RESEARCH.zh.md) give the motivation in Chinese. The [current candidate](decision_policy.py) adds a [delegated writing check](VETO.md) to the [integrated policy](UNIFIED.md). The [anniversary dinner figure](output/pdf/second_choice.pdf) illustrates the second-choice mechanism. Earlier studies belong to distinct stages. The 120 development and 181 confirmation tasks jointly form the subsequent 301-task development panel. The first advice check covers 52 inputs on the general route. Later comparisons use separate questions, including the original specialist routes.
+The [research plan and findings](RESEARCH.zh.md) give the motivation in Chinese. The [pre-review policy](decision_policy.py) adds a [delegated writing check](VETO.md) to the [integrated policy](UNIFIED.md). The [anniversary dinner figure](output/pdf/second_choice.pdf) illustrates the second-choice mechanism. Earlier studies belong to distinct stages. The 120 development and 181 confirmation tasks jointly form the subsequent 301-task development panel. The first advice check covers 52 inputs on the general route. Later comparisons use separate questions, including the original specialist routes.
 
 | Question | Evidence |
 | --- | --- |

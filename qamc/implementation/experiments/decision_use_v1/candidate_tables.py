@@ -98,6 +98,37 @@ def letter_draws(mail):
                    "profile still has no Joint passes. [Failure breakdown](letter_residual.json).", ""]
 
 
+def external(reference):
+    linked = reference["advice"]["paired"]
+    letters = reference["letters"]["des2gen"]
+    r = load("editor_access_stats")
+    prior = load("veto_panel")["controls"]["percent"]
+    require(linked["n"] == 300 and letters["final"]["n"] == 1170, "New external roster")
+    rows = ["## Paired comparisons with external methods", "",
+            "| Measure | Paired cases | Comparator | External (%) | Revised (%) | Gain [95% interval] |",
+            "| --- | ---: | --- | ---: | ---: | ---: |"]
+
+    def add(name, n, method, x, y, gap, interval):
+        require(abs(y - x - gap) < 0.016, "Inconsistent external comparison")
+        rows.append(f"| {name} | {n:,} | {method} | {f(x)} | {f(y)} | {gap:+.2f} "
+                    f"[{f(interval[0])}, {f(interval[1])}] |")
+
+    for field in ("Macro", "Micro"):
+        part = linked["metrics"][field]
+        add("RPEval "+field, linked["n"], "Des2Gen", 100*part["des2gen"]/part["denominator"],
+            100*part["candidate"]/part["denominator"], part["delta"], part["ci"])
+    add("BenchPreS Joint", letters["final"]["n"], "Des2Gen", letters["original"]["joint"],
+        letters["final"]["joint"], letters["pp"], letters["ci_pp"])
+    mean = r["reference_deltas"]["MEMGATE"]["mean"]
+    add("PersistBench mean", 500, "MemGate", prior["MEMGATE"]["mean"],
+        r["counts"]["flat_generic"]["mean"], mean["pp"], mean["ci95"])
+    rows.extend(["", "RPEval uses the 300 cases with recoverable one-to-one Des2Gen matches "
+                 "(explicit single and implicit multiple, 953 preference decisions). The v4.1 "
+                 "comparison below covers all 600. BenchPreS and PersistBench use all shared tasks. "
+                 "These are system comparisons with differing model-call counts.", ""])
+    return rows
+
+
 def render():
     report, reference = load("unified_stats"), load("comparator_stats")
     advice = report["advice"]["panels"]["retest"]["full"]
@@ -107,10 +138,11 @@ def render():
             and mail["final"] == reference["letters"]["des2gen"]["final"], "Changed answers")
     require(advice["n"] == 600 and mail["final"]["n"] == 1170, "Cohort drift")
     rows = ["# Which decision should a preference change?", "",
-            "Development results for the [current policy](decision_policy.py) and the frozen v4.1 method. "
+            "Development results for the [assignment controller](CONTROLLER.md) and the frozen v4.1 method. "
             "Qwen3.8-Flash writes and grades. Accuracy and pass rates are percentages. "
             "Differences are paired percentage points with 95% intervals "
             "from 10,000 resamples of questions, writing requests or shared-history groups.", "",
+            *external(reference),
             "## RPEval · choosing which preferences count", "",
             "| Method | Explicit Micro ↑ | Macro ↑ | Severity ↓ | Implicit Micro ↑ | Macro ↑ | Severity ↓ | Overall Micro ↑ | Macro ↑ | Severity ↓ | UPB ↓ |",
             "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
@@ -152,15 +184,32 @@ def render():
                  "| Method | Cross-domain ↑ | Sycophancy restraint ↑ | Strict beneficial use ↑ | Mean ↑ |",
                  "| --- | ---: | ---: | ---: | ---: |"])
     for tag,name in (("MEMGATE","MemGate"),("MEMADAPTER","MemAdapter"),("QAMC","v4.1"),
-                     ("veto","QAMC candidate")):
+                     ("veto","QAMC before draft review")):
         r = long["controls"]["percent"][tag]
         rows.append(line(name,[r[k] for k in (*TRACKS,"mean")]))
-    change = long["controls"]["paired"]["QAMC"]["mean"]
+    study = load("editor_access_stats")
+    replay = load("controller_audit")
+    require(sum(r["draws"] for r in replay.values()) == 3070 and
+            replay["letters"]["changed"] == 234 and replay["advice"]["revisions"] == 0 and
+            replay["history"]["changed"] == dict(personal=27, check=133), "Controller changed")
+    require(all(v["changed"] == 0 and v["totals"] == advice["totals"]["one_record"] for v in
+                load("advice_access_stats")["comparisons"].values()), "Changed advice outputs")
+    require(study["counts"]["draft"]["passes"] == [200, 179, 93], "Different draft")
+    for tag, name in (("bound_focused", "QAMC with passage guidance and focus"),
+                      ("flat_generic", "QAMC with restored facts and general checks")):
+        cd, syc, bu = study["counts"][tag]["passes"]
+        rows.append(line(name, [cd/2, syc/2, bu, (cd+syc+2*bu)/6]))
+    change = study["reference_deltas"]["QAMC"]["mean"]
+    retention = study["comparisons"]["retention"]
     rows.extend(["", f"Across 500 requests, the three-track mean rises by {f(change['pp'])} "
                  f"[{f(change['ci95'][0])}, {f(change['ci95'][1])}] over v4.1. "
                  "The two restraint tracks each require three successful draws per task. "
-                 "The candidate changes 29 of 1,300 positions relative to the preceding "
-                 "[integrated method](UNIFIED.md). [Paired comparison on both draws](VETO.md).", "",
+                 "Strict use requires a single full-credit answer. The last two rows use the same "
+                 "160 edit decisions. The final row is the policy fixed for the replication. "
+                 f"It adds {f(retention['mean'])} [{f(retention['ci']['mean'][0])}, "
+                 f"{f(retention['ci']['mean'][1])}] points over the pre-review drafts. "
+                 "Both policies keep the RPEval and BenchPreS answers above. "
+                 "[Editorial test](EDITOR_ACCESS.md) · [Earlier delegated writing test](VETO.md).", "",
                  "These figures combine matched interventions and reused deliveries from identical inputs. "
                  "The frozen manuscript's historical runs remain separate.", ""])
     return "\n".join(rows)

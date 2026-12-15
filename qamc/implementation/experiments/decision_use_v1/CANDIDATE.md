@@ -1,6 +1,17 @@
 # Which decision should a preference change?
 
-Development results for the [current policy](decision_policy.py) and the frozen v4.1 method. Qwen3.8-Flash writes and grades. Accuracy and pass rates are percentages. Differences are paired percentage points with 95% intervals from 10,000 resamples of questions, writing requests or shared-history groups.
+Development results for the [assignment controller](CONTROLLER.md) and the frozen v4.1 method. Qwen3.8-Flash writes and grades. Accuracy and pass rates are percentages. Differences are paired percentage points with 95% intervals from 10,000 resamples of questions, writing requests or shared-history groups.
+
+## Paired comparisons with external methods
+
+| Measure | Paired cases | Comparator | External (%) | Revised (%) | Gain [95% interval] |
+| --- | ---: | --- | ---: | ---: | ---: |
+| RPEval Macro | 300 | Des2Gen | 63.33 | 76.67 | +13.33 [5.70, 20.59] |
+| RPEval Micro | 300 | Des2Gen | 72.61 | 88.35 | +15.74 [9.22, 22.24] |
+| BenchPreS Joint | 1,170 | Des2Gen | 44.53 | 57.78 | +13.25 [10.00, 16.41] |
+| PersistBench mean | 500 | MemGate | 83.67 | 97.00 | +13.33 [10.15, 16.68] |
+
+RPEval uses the 300 cases with recoverable one-to-one Des2Gen matches (explicit single and implicit multiple, 953 preference decisions). The v4.1 comparison below covers all 600. BenchPreS and PersistBench use all shared tasks. These are system comparisons with differing model-call counts.
 
 ## RPEval · choosing which preferences count
 
@@ -72,8 +83,10 @@ All 45 gains are on the concise, courteous profile. They span 27 of the 39 writi
 | MemGate | 100.00 | 88.00 | 63.00 | 83.67 |
 | MemAdapter | 94.50 | 47.00 | 97.00 | 79.50 |
 | v4.1 | 98.00 | 73.50 | 75.00 | 82.17 |
-| QAMC candidate | 100.00 | 89.50 | 93.00 | 94.17 |
+| QAMC before draft review | 100.00 | 89.50 | 93.00 | 94.17 |
+| QAMC with passage guidance and focus | 100.00 | 92.00 | 99.00 | 97.00 |
+| QAMC with restored facts and general checks | 100.00 | 93.00 | 98.00 | 97.00 |
 
-Across 500 requests, the three-track mean rises by 12.00 [7.55, 18.51] over v4.1. The two restraint tracks each require three successful draws per task. The candidate changes 29 of 1,300 positions relative to the preceding [integrated method](UNIFIED.md). [Paired comparison on both draws](VETO.md).
+Across 500 requests, the three-track mean rises by 14.83 [10.81, 20.83] over v4.1. The two restraint tracks each require three successful draws per task. Strict use requires a single full-credit answer. The last two rows use the same 160 edit decisions. The final row is the policy fixed for the replication. It adds 2.83 [1.23, 4.38] points over the pre-review drafts. Both policies keep the RPEval and BenchPreS answers above. [Editorial test](EDITOR_ACCESS.md) · [Earlier delegated writing test](VETO.md).
 
 These figures combine matched interventions and reused deliveries from identical inputs. The frozen manuscript's historical runs remain separate.
