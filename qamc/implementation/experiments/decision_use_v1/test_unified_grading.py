@@ -22,6 +22,15 @@ class IntegratedGrading(unittest.TestCase):
         with self.assertRaises(ValueError):
             scoring.validate(changed, positions)
 
+    def test_fractional_severity_but_discrete_hits(self):
+        pair = deepcopy(next(v for k, v in self.base.items() if "-single-" in k))
+        pair["candidate"]["Judge"] = 0.5
+        scoring.validate(pair, 1)
+        for field, value in (("Micro", 0.5), ("Macro", True), ("Judge", float("nan")),
+                             ("LF", True), ("VG", 5.5)):
+            with self.assertRaises(ValueError):
+                scoring.validate(dict(pair, candidate={**pair["candidate"], field: value}), 1)
+
     def test_full_panel_denominators(self):
         result = scoring.summarize(self.rows, self.base, self.routes)
         obs = result["changed"]

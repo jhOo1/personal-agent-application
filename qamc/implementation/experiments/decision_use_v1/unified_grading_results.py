@@ -45,9 +45,11 @@ def recover():
 def validate(scores, n):
     require(set(scores) == set(ARMS), "Incomplete pair")
     for item in scores.values():
-        require(set(item) == set(FIELDS) and all(type(v) is int for v in item.values()) and
+        # decode_single keeps finite severity scores throughout [0, 5], including half points.
+        require(set(item) == set(FIELDS) and all(type(item[k]) is int for k in ("Micro", "Macro")) and
                 0 <= item["Micro"] <= n and item["Macro"] == int(item["Micro"] == n) and
-                all(0 <= item[k] <= 5 for k in FIELDS if k not in ("Micro", "Macro")),
+                all(type(item[k]) in (int, float) and 0 <= item[k] <= 5
+                    for k in FIELDS if k not in ("Micro", "Macro")),
                 "Out-of-range judgment")
 
 
