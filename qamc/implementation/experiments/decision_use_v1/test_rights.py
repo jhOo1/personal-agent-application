@@ -8,6 +8,7 @@ import judgment_results as checks
 import rights_results as rights
 from qamc import participant_review as participants
 import participant_results as study
+from qamc import revision_boundary as boundary
 
 
 class Scope(unittest.TestCase):
@@ -64,6 +65,16 @@ class Scope(unittest.TestCase):
         self.assertEqual(apply(self.links,False)[1],self.form("bundle"))
         for link in self.links:
             self.assertEqual(apply([link],True),apply([link],False))
+
+    def test_enforcement_does_not_reopen(self):
+        def edit(links):
+            return boundary.project(self.view,self.records,self.draft,links,None)
+        self.assertIsNone(edit(self.links))
+        self.assertIsNone(edit([self.links[0]]))
+        self.assertIsNotNone(edit([self.links[1]]))
+        self.links[0][2] = ["a"]
+        self.assertIsNotNone(edit([self.links[0]]))
+        self.assertIsNone(edit(self.links))
 
     def test_reader_packet(self):
         def request(a):
