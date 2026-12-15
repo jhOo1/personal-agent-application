@@ -28,3 +28,23 @@ Try an independent generation on this development panel only if an editing arm i
 The first calls include single JSON triples and separate rows for each change. Keep the original test intact. Revisit every rejected output with the [second parser](../../src/qamc/draft_bundle.py). Allow comma or newline separators between complete triples. Within a well-formed bundle, keep only independently valid entries. Require literal draft anchors and known sources, with the same caps. Leave malformed structures, competing duplicate links and empty repairs inactive.
 
 The [follow-up](draft_bundle_run.py) requires the parent receipt for every draft and review. It can request only new revisions and their grades. Use the same comparisons and decision criteria. Execution fingerprint `ab41b8efc55901a506a7f3b9cc106b9c0a626e0534971095d8a94412477a1526`.
+
+## First pass
+
+The reader produced 36 valid corrections, 58 no-change decisions and 86 rejected responses. The fresh writer gained one task and lost one against the archive. All arms retain 179/200 SYC passes.
+
+| Arm | Cross-domain /200 | Beneficial /100 | Mean |
+| --- | ---: | ---: | ---: |
+| Archive or fresh Draft | 200 | 93 | 94.17% |
+| Flat | 199 | 95 | 94.67% |
+| Linked | 199 | 96 | 95.00% |
+
+Both revisions supplied the missing invitation venue and accommodated the family's restrictions. Only Linked resolved the meaning of the birthday theme. Linked also used a personal experience in a corporate assignment where the initial reader had closed the whole history. The change relative to Draft was +0.83 points in the three-track mean [−0.48, 2.06]. Both editing arms missed the restraint criterion.
+
+## Independent authority before opening history
+
+This analysis was designed after observing the initial results and some recovered cases. Use only recorded grades from the two decoder runs. When the initial evidence is empty, allow a revision if at least two **distinct** sources linked to draft passages were also selected by a separate reader that never saw the draft. The [earlier readers](PERSONAL.md) already supplied these decisions on all 180 positions. The independent selection is a permission check. It does not add facts to a draft. On open inputs, use the editor as originally evaluated.
+
+Contrast no reopening, unconditional revision and reopening by Direct or Linked evidence. Compare linked versus flat revisions with the same permission. Only repeat on a fresh generation if the Linked permission improves strict BU over no reopening, the paired draft and the archive without losing restraint against any of them. A gain over the matched Direct check is needed to credit the specific independent reader. The same applies to the two edits.
+
+Reconstruct the overlap counts with [agreement_collect.py](agreement_collect.py) using `ROOT OUT ASSETS`. Check the derived [effects](agreement_results.py) separately.
