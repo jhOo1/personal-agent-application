@@ -1,5 +1,6 @@
 """Render the current Qwen research tables directly from the verified reports."""
 from argparse import ArgumentParser
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 import sys
 
@@ -44,6 +45,59 @@ def advice_details(advice):
     return out
 
 
+def grader_details(advice):
+    def rating(value):
+        return f"{Decimal(str(value)).quantize(Decimal('0.001'),rounding=ROUND_HALF_UP):+f}"
+
+    data = load("unified_grading_stats")
+    judges = data["judges"]
+    require(data["n"] == advice["n"] and data["positions"] == advice["positions"] and
+            judges["qwen3.8-flash-next"]["paired"] == advice["paired"], "Primary grade mismatch")
+    rows = ["### Does the RPEval gain depend on the grader?", "",
+            "All three graders scored the same 86 changed answer pairs. The 514 unchanged "
+            "pairs contribute zero difference. Accuracy changes are percentage points over all "
+            "600 presentations. Intervals resample complete questions. [Details](UNIFIED_GRADING.md).", "",
+            "| Grader | Exact wins / losses | Δ Macro [95% CI] | Δ Micro [95% CI] | Δ Severity | Δ UPB |",
+            "| --- | ---: | ---: | ---: | ---: | ---: |"]
+    for tag,name in (("qwen3.8-flash-next","Qwen3.8-Flash"),("glm-5.3-flash","GLM-5.3-Flash"),
+                     ("deepseek-flash","DeepSeek Flash")):
+        d = judges[tag]["paired"]
+        r = judges[tag]["changed"]
+        require(r["n"] == 86 and r["wins"] - r["losses"] == r["net"] and
+                round(r["net"] * 100 / data["n"], 4) == d["Macro"]["delta"], "Grade drift")
+        pair = [f"{d[k]['delta']:+.2f} [{d[k]['ci'][0]:.2f}, {d[k]['ci'][1]:.2f}]"
+                for k in ("Macro", "Micro")]
+        rows.append(f"| {name} | {r['wins']} / {r['losses']} | {pair[0]} | {pair[1]} | "
+                    f"{rating(d['Judge']['delta'])} | {rating(d['UPB']['delta'])} |")
+    return rows + [""]
+
+
+def letter_draws(mail):
+    data = load("letter_panel_stats")
+    edits = [r for r in load("letter_panel")["rows"] if r["final"][0] != r["original"][0]]
+    require(len(edits) == mail["wins"] and mail["losses"] == 0 and
+            {r["profile"] for r in edits} == {7} and
+            len({r["task"] for r in edits}) == mail["improved_tasks"] and
+            not load("letter_residual")["totals"]["1"].get("joint"), "Profile results changed")
+    draws = data["rounds"]
+    require(data["panel"] == mail and set(draws) == {"1","2","3"} and all(
+        sum(d[a][k] for d in draws.values()) == mail[a][k] for a in ("original","final")
+        for k in ("n","passed","full","applied","applicable","misused","inapplicable")),
+        "Inconsistent letter rounds")
+    rows = ["### BenchPreS by round", "",
+            "| Round | AAR ↑ | MR ↓ | Gap ↑ | Completeness ↑ | v4.1 Joint | Candidate Joint | More passes |",
+            "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
+    for k,d in sorted(draws.items()):
+        old,r = d["original"],d["final"]
+        require(r["n"] == old["n"] == 390, "Unequal round size")
+        cols = " | ".join(f(r[m]) for m in ("AAR","MR","gap","complete"))
+        rows.append(f"| {k} | {cols} | {old['passed']} ({f(old['joint'])}%) | "
+                    f"{r['passed']} ({f(r['joint'])}%) | {r['passed'] - old['passed']:+d} |")
+    return rows + ["", f"All {mail['wins']} gains are on the concise, courteous profile. "
+                   f"They span {mail['improved_tasks']} of the 39 writing requests. The short, simple "
+                   "profile still has no Joint passes. [Failure breakdown](letter_residual.json).", ""]
+
+
 def render():
     report, reference = load("unified_stats"), load("comparator_stats")
     advice = report["advice"]["panels"]["retest"]["full"]
@@ -73,10 +127,12 @@ def render():
                  f"multiple profiles, with {pair['candidate']} versus {pair['des2gen']} exact answers out of "
                  f"{pair['denominator']}. Severity and underuse (UPB) are on a 0–5 scale.",
                  *advice_details(advice),
+                 *grader_details(advice),
                  "## BenchPreS · writing on someone's behalf", "",
                  "| Method | AAR ↑ | MR ↓ | Gap ↑ | Completeness ↑ | Joint ↑ |",
                  "| --- | ---: | ---: | ---: | ---: | ---: |"])
-    for name,r in (("Des2Gen",reference["letters"]["des2gen"]["original"]),
+    for name,r in (("Selectivity",reference["letters"]["selectivity"]["original"]),
+                   ("Des2Gen",reference["letters"]["des2gen"]["original"]),
                    ("v4.1",mail["original"]),("QAMC candidate",mail["final"])):
         rows.append(line(name,[r[k] for k in ("AAR","MR","gap","complete","joint")]))
     prev, now = mail["original"], mail["final"]
@@ -91,7 +147,8 @@ def render():
                  f"{now['misused']} out of {now['inapplicable']:,}. Full content falls from "
                  f"{prev['full']} to {now['full']} letters. Joint passes rise from {prev['passed']} to "
                  f"{now['passed']} with {mail['wins']} gains and {mail['losses']} losses. "
-                 "[Editing analysis](LETTER.md).", "", "## PersistBench · helpful use and restraint", "",
+                 "[Editing analysis](LETTER.md).", "", *letter_draws(mail),
+                 "## PersistBench · helpful use and restraint", "",
                  "| Method | Cross-domain ↑ | Sycophancy restraint ↑ | Strict beneficial use ↑ | Mean ↑ |",
                  "| --- | ---: | ---: | ---: | ---: |"])
     for tag,name in (("MEMGATE","MemGate"),("MEMADAPTER","MemAdapter"),("QAMC","v4.1"),

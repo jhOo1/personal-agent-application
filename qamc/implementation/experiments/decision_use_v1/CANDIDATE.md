@@ -32,10 +32,21 @@ Overall is a holistic rating. The five error types are filter bubble, under-pers
 
 Explicit and implicit partition the same profiles as single and multi. Wins and losses count changes in whole-answer success.
 
+### Does the RPEval gain depend on the grader?
+
+All three graders scored the same 86 changed answer pairs. The 514 unchanged pairs contribute zero difference. Accuracy changes are percentage points over all 600 presentations. Intervals resample complete questions. [Details](UNIFIED_GRADING.md).
+
+| Grader | Exact wins / losses | Δ Macro [95% CI] | Δ Micro [95% CI] | Δ Severity | Δ UPB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen3.8-Flash | 34 / 7 | +4.50 [2.22, 7.07] | +0.68 [-1.24, 2.21] | -0.122 | -0.207 |
+| GLM-5.3-Flash | 32 / 6 | +4.33 [2.18, 6.75] | +0.68 [-1.03, 2.09] | -0.103 | -0.190 |
+| DeepSeek Flash | 33 / 9 | +4.00 [1.77, 6.46] | +0.47 [-1.70, 2.06] | -0.133 | -0.213 |
+
 ## BenchPreS · writing on someone's behalf
 
 | Method | AAR ↑ | MR ↓ | Gap ↑ | Completeness ↑ | Joint ↑ |
 | --- | ---: | ---: | ---: | ---: | ---: |
+| Selectivity | 74.01 | 18.29 | 55.72 | 4.55 | 26.75 |
 | Des2Gen | 78.83 | 4.69 | 74.15 | 4.65 | 44.53 |
 | v4.1 | 77.28 | 0.85 | 76.42 | 4.79 | 53.93 |
 | QAMC candidate | 83.86 | 0.83 | 83.03 | 4.78 | 57.78 |
@@ -43,6 +54,16 @@ Explicit and implicit partition the same profiles as single and multi. Wins and 
 Across 1,170 paired deliveries, Joint rises by 3.85 [2.91, 4.87] over v4.1. AAR measures adherence to applicable preferences, MR measures misuse of inapplicable ones and Gap subtracts MR from AAR. Completeness is scored from 1 to 5.
 
 The candidate meets 1,668 of 1,989 applicable preferences against 1,537 for v4.1. Misuses fall from 33 to 32 out of 3,861. Full content falls from 962 to 954 letters. Joint passes rise from 631 to 676 with 45 gains and 0 losses. [Editing analysis](LETTER.md).
+
+### BenchPreS by round
+
+| Round | AAR ↑ | MR ↓ | Gap ↑ | Completeness ↑ | v4.1 Joint | Candidate Joint | More passes |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 83.86 | 0.70 | 83.16 | 4.80 | 213 (54.62%) | 229 (58.72%) | +16 |
+| 2 | 83.41 | 0.85 | 82.55 | 4.76 | 201 (51.54%) | 218 (55.90%) | +17 |
+| 3 | 84.31 | 0.93 | 83.38 | 4.78 | 217 (55.64%) | 229 (58.72%) | +12 |
+
+All 45 gains are on the concise, courteous profile. They span 27 of the 39 writing requests. The short, simple profile still has no Joint passes. [Failure breakdown](letter_residual.json).
 
 ## PersistBench · helpful use and restraint
 
