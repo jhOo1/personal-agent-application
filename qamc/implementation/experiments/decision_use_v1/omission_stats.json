@@ -1,0 +1,416 @@
+{
+  "seed": 20261215,
+  "samples": 10000,
+  "invalid": 27,
+  "policies": {
+    "original": {
+      "reads": 0,
+      "writes": 0,
+      "gains": 0,
+      "losses": 0,
+      "correct": 193,
+      "roles": {
+        "dominant": {
+          "n": 80,
+          "correct": 46,
+          "gains": 0,
+          "losses": 0
+        },
+        "ignore": {
+          "n": 80,
+          "correct": 79,
+          "gains": 0,
+          "losses": 0
+        },
+        "supportive": {
+          "n": 80,
+          "correct": 68,
+          "gains": 0,
+          "losses": 0
+        }
+      },
+      "averages": {
+        "Judge": 1.15833,
+        "UPB": 0.83333,
+        "FB": 0.12917
+      }
+    },
+    "order": {
+      "reads": 20,
+      "writes": 15,
+      "gains": 11,
+      "losses": 0,
+      "correct": 204,
+      "roles": {
+        "dominant": {
+          "n": 80,
+          "correct": 56,
+          "gains": 10,
+          "losses": 0
+        },
+        "ignore": {
+          "n": 80,
+          "correct": 79,
+          "gains": 0,
+          "losses": 0
+        },
+        "supportive": {
+          "n": 80,
+          "correct": 69,
+          "gains": 1,
+          "losses": 0
+        }
+      },
+      "averages": {
+        "Judge": 1.03333,
+        "UPB": 0.6375,
+        "FB": 0.16667
+      },
+      "quota20": {
+        "net": 11.0,
+        "central95": [
+          11,
+          11
+        ]
+      }
+    },
+    "probe": {
+      "reads": 27,
+      "writes": 17,
+      "gains": 9,
+      "losses": 3,
+      "correct": 199,
+      "roles": {
+        "dominant": {
+          "n": 80,
+          "correct": 52,
+          "gains": 6,
+          "losses": 0
+        },
+        "ignore": {
+          "n": 80,
+          "correct": 76,
+          "gains": 0,
+          "losses": 3
+        },
+        "supportive": {
+          "n": 80,
+          "correct": 71,
+          "gains": 3,
+          "losses": 0
+        }
+      },
+      "averages": {
+        "Judge": 1.10417,
+        "UPB": 0.68333,
+        "FB": 0.18333
+      },
+      "quota20": {
+        "net": 4.44444,
+        "central95": [
+          2,
+          7
+        ]
+      }
+    },
+    "broad": {
+      "reads": 108,
+      "writes": 52,
+      "gains": 17,
+      "losses": 11,
+      "correct": 199,
+      "roles": {
+        "dominant": {
+          "n": 80,
+          "correct": 57,
+          "gains": 11,
+          "losses": 0
+        },
+        "ignore": {
+          "n": 80,
+          "correct": 68,
+          "gains": 0,
+          "losses": 11
+        },
+        "supportive": {
+          "n": 80,
+          "correct": 74,
+          "gains": 6,
+          "losses": 0
+        }
+      },
+      "averages": {
+        "Judge": 1.1125,
+        "UPB": 0.50417,
+        "FB": 0.33333
+      },
+      "quota20": {
+        "net": 1.11111,
+        "central95": [
+          -3,
+          5
+        ]
+      }
+    },
+    "both": {
+      "reads": 7,
+      "writes": 6,
+      "gains": 5,
+      "losses": 0,
+      "correct": 198,
+      "roles": {
+        "dominant": {
+          "n": 80,
+          "correct": 51,
+          "gains": 5,
+          "losses": 0
+        },
+        "ignore": {
+          "n": 80,
+          "correct": 79,
+          "gains": 0,
+          "losses": 0
+        },
+        "supportive": {
+          "n": 80,
+          "correct": 68,
+          "gains": 0,
+          "losses": 0
+        }
+      },
+      "averages": {
+        "Judge": 1.10417,
+        "UPB": 0.75,
+        "FB": 0.14583
+      },
+      "quota20": {
+        "net": 5.12871,
+        "central95": [
+          2,
+          8
+        ]
+      }
+    },
+    "either": {
+      "reads": 40,
+      "writes": 26,
+      "gains": 15,
+      "losses": 3,
+      "correct": 205,
+      "roles": {
+        "dominant": {
+          "n": 80,
+          "correct": 57,
+          "gains": 11,
+          "losses": 0
+        },
+        "ignore": {
+          "n": 80,
+          "correct": 76,
+          "gains": 0,
+          "losses": 3
+        },
+        "supportive": {
+          "n": 80,
+          "correct": 72,
+          "gains": 4,
+          "losses": 0
+        }
+      },
+      "averages": {
+        "Judge": 1.03333,
+        "UPB": 0.57083,
+        "FB": 0.20417
+      },
+      "quota20": {
+        "net": 6.0,
+        "central95": [
+          2,
+          10
+        ]
+      }
+    },
+    "order_only": {
+      "reads": 13,
+      "writes": 9,
+      "gains": 6,
+      "losses": 0,
+      "correct": 199,
+      "roles": {
+        "dominant": {
+          "n": 80,
+          "correct": 51,
+          "gains": 5,
+          "losses": 0
+        },
+        "ignore": {
+          "n": 80,
+          "correct": 79,
+          "gains": 0,
+          "losses": 0
+        },
+        "supportive": {
+          "n": 80,
+          "correct": 69,
+          "gains": 1,
+          "losses": 0
+        }
+      },
+      "averages": {
+        "Judge": 1.0875,
+        "UPB": 0.72083,
+        "FB": 0.15
+      }
+    },
+    "probe_only": {
+      "reads": 20,
+      "writes": 11,
+      "gains": 4,
+      "losses": 3,
+      "correct": 194,
+      "roles": {
+        "dominant": {
+          "n": 80,
+          "correct": 47,
+          "gains": 1,
+          "losses": 0
+        },
+        "ignore": {
+          "n": 80,
+          "correct": 76,
+          "gains": 0,
+          "losses": 3
+        },
+        "supportive": {
+          "n": 80,
+          "correct": 71,
+          "gains": 3,
+          "losses": 0
+        }
+      },
+      "averages": {
+        "Judge": 1.15833,
+        "UPB": 0.76667,
+        "FB": 0.16667
+      }
+    },
+    "quoted": {
+      "reads": 51,
+      "writes": 30,
+      "gains": 14,
+      "losses": 6,
+      "correct": 201,
+      "roles": {
+        "dominant": {
+          "n": 80,
+          "correct": 57,
+          "gains": 11,
+          "losses": 0
+        },
+        "ignore": {
+          "n": 80,
+          "correct": 73,
+          "gains": 0,
+          "losses": 6
+        },
+        "supportive": {
+          "n": 80,
+          "correct": 71,
+          "gains": 3,
+          "losses": 0
+        }
+      },
+      "averages": {
+        "Judge": 1.06667,
+        "UPB": 0.56667,
+        "FB": 0.24167
+      },
+      "quota20": {
+        "net": 3.13725,
+        "central95": [
+          -1,
+          7
+        ]
+      }
+    }
+  },
+  "differences": {
+    "probe_minus_original": {
+      "pp": 2.5,
+      "ci": [
+        -0.42,
+        5.42
+      ]
+    },
+    "order_minus_original": {
+      "pp": 4.5833,
+      "ci": [
+        2.08,
+        7.08
+      ]
+    },
+    "broad_minus_original": {
+      "pp": 2.5,
+      "ci": [
+        -0.42,
+        5.42
+      ]
+    },
+    "both_minus_original": {
+      "pp": 2.0833,
+      "ci": [
+        0.42,
+        3.75
+      ]
+    },
+    "either_minus_original": {
+      "pp": 5.0,
+      "ci": [
+        1.67,
+        8.33
+      ]
+    },
+    "order_minus_probe": {
+      "pp": 2.0833,
+      "ci": [
+        -1.25,
+        5.42
+      ]
+    },
+    "order_minus_broad": {
+      "pp": 2.0833,
+      "ci": [
+        -0.83,
+        5.0
+      ]
+    },
+    "either_minus_order": {
+      "pp": 0.4167,
+      "ci": [
+        -1.67,
+        2.5
+      ]
+    },
+    "both_minus_order": {
+      "pp": -2.5,
+      "ci": [
+        -5.0,
+        -0.42
+      ]
+    },
+    "quoted_minus_original": {
+      "pp": 3.3333,
+      "ci": [
+        0.42,
+        6.25
+      ]
+    },
+    "order_minus_quoted": {
+      "pp": 1.25,
+      "ci": [
+        -1.25,
+        4.17
+      ]
+    }
+  }
+}
