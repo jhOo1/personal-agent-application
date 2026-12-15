@@ -19,3 +19,17 @@ The existing [matched design](EDITOR_ACCESS.md) compares two endpoint policies. 
 Apply the same rules to all 600 advice presentations. [The runner](advice_access_run.py) checks all changed inputs and identifies 28 of the 52 general drafts that still need a decision. Reuse every unchanged answer and grade. Grade only new texts, never select a revision by grade. Report both modes across the original 600 presentations, clustering matched comparisons by the original question. Verify stability against the earlier candidate as well as the frozen policy.
 
 Run `python -B advice_access_run.py ROOT OUT ASSETS` for the screen, then `--live` and `--replay --save FILE`. Locked policy `6fbf348ac70729d924f5d42a74a93b53cb91ddddda7da2eeb3fa4df70c4196ad`. Panel `84e8f51eeaa7ac3b8972d3be68ca09a0bc804e26c0d79859b29fb00556256ff9`.
+
+## Full replay
+
+[All 3,070 positions](controller_audit.json) pass the offline dispatch and request checks. The aggregates count assignments and do not combine benchmark scores.
+
+| Panel | Decisions | Effect of draft review |
+| --- | --- | --- |
+| RPEval | 286 keep, 262 reconsider, 52 compile. Reconsideration changes 34 inputs. | Of 28 eligible screens, 27 end there. One proceeds to review and keeps the draft. |
+| BenchPreS | 234 of 1,170 letters receive compatible author instructions. | This path terminates with the author edit or preserves the letter. |
+| PersistBench | 1,246 general drafts, 39 delegated draws including 29 vetoes, 15 unchanged draws. | Personal evidence checks authorize 27 of 180 edits. Judgment checks authorize 133 of 283. The other 783 general draws keep their draft. |
+
+The history panel includes 10 invalid personal readings, 13 invalid judgment readings and six invalid initial checks. Each keeps its draft and its outcome. The general review thus has 160 authorizations under both editorial policies. [RPEval](advice_access_stats.json) keeps all 600 answers under both, with Micro 89.03, Macro 78.33, overall severity 1.05 and underuse 0.54. [BenchPreS](CANDIDATE.md) remains at 676/1,170 joint passes. [PersistBench](EDITOR_ACCESS.md) compares the two fresh sets of revisions. Reusing the initial assignments permits a matched experiment on what reaches the editor.
+
+Run `python -B controller_audit.py ROOT OUT ASSETS LETTERS --save FILE` on the private receipts for all three panels. Run `python -I -B advice_access_results.py advice_access.json --check advice_access_stats.json` with the public ledger.
