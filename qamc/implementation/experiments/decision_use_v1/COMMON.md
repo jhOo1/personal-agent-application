@@ -17,3 +17,20 @@ Regenerate only on the union of switches, with shared writer calls for equal inp
 - [Runtime](../../src/qamc/common_choice.py) and [runner](common_run.py) with `ROOT OUT ASSETS --live`, then `--replay --save FILE`.
 - Execution fingerprint `909639c733c38fd0472f2a86feee1b270f342120f13403d258c282ea11b262f0`
 - Position fingerprint `a6bd105ddff0c103d7758765bc151037748ee458b78655627c439bc01e2d973f`
+
+## Results
+
+Seven advice profiles and two persistence positions triggered the comparison. Three decisions were invalid and kept their inputs, including one advice profile where several quotes came from the same record. All outcomes below retain unchanged positions. Exact and position counts in the middle columns refer to the eight profiles of the shared task. Both severity columns give means over 600.
+
+| Condition | Hits /44 | Exact /8 | Hits /1,906 | Exact /600 | Severity ↓ | Underuse ↓ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Archived candidate | 13 | 0 | 1,697 | 470 | 1.048 | 0.543 |
+| Repeat | 16 | 0 | 1,700 | 470 | 1.048 | 0.545 |
+| Withdraw | 33 | 2 | 1,717 | 472 | 1.032 | 0.550 |
+| Veto | 36 | 4 | 1,720 | 474 | 1.023 | 0.550 |
+
+Veto increased hits by 20 against Repeat and three against Withdraw. All conditions preserved 200 CD, 179 SYC and 93 BU passes. Filter bubble severity fell from 26 to eight summed points in the eight advice profiles. Underuse rose from three to six. One implicit profile supplied four of the six points. The reader found no firm requirement in that history even though the speaker repeatedly declined alternatives in earlier conversations.
+
+The new method failed its underuse guard. Keep the archived candidate. A next test should distinguish willingness to reject a concrete alternative from judgments about which option someone likes best. Use a new question family to check the distinction independently of these eight profiles.
+
+Verify [scores](common.json) against the [full panels](common_stats.json) with `python -I -B common_results.py`.
