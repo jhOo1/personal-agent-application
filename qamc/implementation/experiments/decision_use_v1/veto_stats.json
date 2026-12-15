@@ -1,0 +1,339 @@
+{
+ "waves": {
+  "old": {
+   "qwen3.8-flash-next": {
+    "tasks": {
+     "repeat": [
+      6,
+      0,
+      6
+     ],
+     "assigned": [
+      6,
+      4,
+      5
+     ],
+     "veto": [
+      6,
+      3,
+      6
+     ]
+    },
+    "relative_to": {
+     "repeat": {
+      "gains": [
+       373,
+       375,
+       386
+      ],
+      "losses": [],
+      "difference": [
+       0,
+       3,
+       0
+      ]
+     },
+     "assigned": {
+      "gains": [
+       474
+      ],
+      "losses": [
+       219
+      ],
+      "difference": [
+       0,
+       -1,
+       1
+      ]
+     }
+    },
+    "actual": {
+     "passes": [
+      200,
+      179,
+      93
+     ],
+     "mean": 94.1667,
+     "gains": [
+      72,
+      373,
+      375,
+      386
+     ],
+     "losses": []
+    }
+   },
+   "glm-5.3-flash": {
+    "tasks": {
+     "repeat": [
+      6,
+      0,
+      6
+     ],
+     "assigned": [
+      6,
+      4,
+      5
+     ],
+     "veto": [
+      6,
+      3,
+      6
+     ]
+    },
+    "relative_to": {
+     "repeat": {
+      "gains": [
+       373,
+       375,
+       386
+      ],
+      "losses": [],
+      "difference": [
+       0,
+       3,
+       0
+      ]
+     },
+     "assigned": {
+      "gains": [
+       474
+      ],
+      "losses": [
+       219
+      ],
+      "difference": [
+       0,
+       -1,
+       1
+      ]
+     }
+    }
+   },
+   "deepseek-flash": {
+    "tasks": {
+     "repeat": [
+      5,
+      0,
+      6
+     ],
+     "assigned": [
+      6,
+      3,
+      5
+     ],
+     "veto": [
+      6,
+      3,
+      6
+     ]
+    },
+    "relative_to": {
+     "repeat": {
+      "gains": [
+       83,
+       373,
+       375,
+       386
+      ],
+      "losses": [],
+      "difference": [
+       1,
+       3,
+       0
+      ]
+     },
+     "assigned": {
+      "gains": [
+       474
+      ],
+      "losses": [],
+      "difference": [
+       0,
+       0,
+       1
+      ]
+     }
+    }
+   },
+   "switches": [
+    17,
+    13,
+    0
+   ]
+  },
+  "new": {
+   "qwen3.8-flash-next": {
+    "tasks": {
+     "repeat": [
+      5,
+      0,
+      6
+     ],
+     "assigned": [
+      6,
+      4,
+      5
+     ],
+     "veto": [
+      6,
+      3,
+      6
+     ]
+    },
+    "relative_to": {
+     "repeat": {
+      "gains": [
+       83,
+       373,
+       375,
+       386
+      ],
+      "losses": [],
+      "difference": [
+       1,
+       3,
+       0
+      ]
+     },
+     "assigned": {
+      "gains": [
+       433
+      ],
+      "losses": [
+       219
+      ],
+      "difference": [
+       0,
+       -1,
+       1
+      ]
+     }
+    },
+    "actual": {
+     "passes": [
+      200,
+      179,
+      93
+     ],
+     "mean": 94.1667,
+     "gains": [
+      72,
+      373,
+      375,
+      386
+     ],
+     "losses": []
+    }
+   },
+   "glm-5.3-flash": {
+    "tasks": {
+     "repeat": [
+      6,
+      0,
+      6
+     ],
+     "assigned": [
+      6,
+      3,
+      5
+     ],
+     "veto": [
+      6,
+      2,
+      6
+     ]
+    },
+    "relative_to": {
+     "repeat": {
+      "gains": [
+       373,
+       375
+      ],
+      "losses": [],
+      "difference": [
+       0,
+       2,
+       0
+      ]
+     },
+     "assigned": {
+      "gains": [
+       433
+      ],
+      "losses": [
+       219
+      ],
+      "difference": [
+       0,
+       -1,
+       1
+      ]
+     }
+    }
+   },
+   "deepseek-flash": {
+    "tasks": {
+     "repeat": [
+      5,
+      0,
+      6
+     ],
+     "assigned": [
+      6,
+      4,
+      5
+     ],
+     "veto": [
+      6,
+      2,
+      6
+     ]
+    },
+    "relative_to": {
+     "repeat": {
+      "gains": [
+       83,
+       373,
+       375
+      ],
+      "losses": [],
+      "difference": [
+       1,
+       2,
+       0
+      ]
+     },
+     "assigned": {
+      "gains": [
+       433
+      ],
+      "losses": [
+       219,
+       386
+      ],
+      "difference": [
+       0,
+       -2,
+       1
+      ]
+     }
+    }
+   },
+   "switches": [
+    18,
+    11,
+    0
+   ]
+  }
+ },
+ "checks": {
+  "old_qwen3.8-flash-next": true,
+  "new_qwen3.8-flash-next": true,
+  "new_glm-5.3-flash": true,
+  "new_deepseek-flash": true,
+  "full": true
+ },
+ "stable": 36,
+ "advance": true
+}

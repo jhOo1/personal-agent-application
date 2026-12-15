@@ -5,6 +5,7 @@ from pathlib import Path
 import json
 
 import veto_run as study
+import decision_policy as policy
 from confirmation_results import TRACKS, require
 from routing_check import advice_cases
 from panel import partition
@@ -22,20 +23,22 @@ def check(root, out, assets, letters):
     eligible = set()
     for i,c in cards.items():
         task, history = c["task"], c["sources"]
-        if gate.eligible(task, history):
+        if policy.action(task, history) == "check_authority":
             require(u.branch(task, history) == "keep", "Overlapping intervention")
             eligible.add(i)
+        else:
+            require(policy.action(task, history) == u.branch(task, history), "Changed history branch")
     require(eligible == {int(k.split("-")[0]) for k in cases} and len(cards) == 500,
             "Different writing pool")
     advice, assignments = 0, 0
     for _,task,history,_ in advice_cases(assets/"rp.zip"):
-        require(not gate.eligible(task, history), "Unexpected advice intervention")
+        require(policy.action(task, history) == u.branch(task, history), "Unexpected advice intervention")
         advice += 1
     full = u.letters.lp.benchmark(letters)
     rows, _ = full.dataset(letters)
     for r in rows:
         _,task,history,_ = full.public(r["prompt"])
-        require(not gate.eligible(task, history), "Changed structured letter")
+        require(policy.action(task, history) == u.branch(task, history), "Changed structured letter")
         assignments += 1
     require(advice == 600 and assignments == 390, "Different input counts")
     cache = study.local_client(out)
@@ -46,7 +49,7 @@ def check(root, out, assets, letters):
         for key, case in cases.items():
             task, records, card = case
             reader = old.Reader(client, key)
-            replacement = gate.request(reader, key, task, records)
+            replacement = policy.request(reader, key, task, records, policy.Incumbent())
             answers, active = study.deliveries(client, key, case)
             require(active == (replacement is not None), "Inconsistent action")
             expected = "assigned" if active else "repeat"

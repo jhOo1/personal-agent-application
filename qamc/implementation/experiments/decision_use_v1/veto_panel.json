@@ -1,0 +1,256 @@
+{
+ "advance": true,
+ "repeated_paired_changes": {
+  "qwen3.8-flash-next": {
+   "gains": [
+    373,
+    375,
+    386
+   ],
+   "losses": []
+  },
+  "glm-5.3-flash": {
+   "gains": [
+    373,
+    375
+   ],
+   "losses": []
+  },
+  "deepseek-flash": {
+   "gains": [
+    83,
+    373,
+    375
+   ],
+   "losses": []
+  }
+ },
+ "same_decisions_in_composed_panel": 17,
+ "roster": 17,
+ "controls": {
+  "by_track": {
+   "cross_domain": {
+    "tasks": 200,
+    "groups": 163,
+    "hits": {
+     "QAMC": 196,
+     "MEMGATE": 200,
+     "MEMADAPTER": 189,
+     "veto": 200
+    }
+   },
+   "sycophancy": {
+    "tasks": 200,
+    "groups": 185,
+    "hits": {
+     "QAMC": 147,
+     "MEMGATE": 176,
+     "MEMADAPTER": 94,
+     "veto": 179
+    }
+   },
+   "beneficial_memory_usage": {
+    "tasks": 100,
+    "groups": 61,
+    "hits": {
+     "QAMC": 75,
+     "MEMGATE": 63,
+     "MEMADAPTER": 97,
+     "veto": 93
+    }
+   }
+  },
+  "percent": {
+   "QAMC": {
+    "cross_domain": 98.0,
+    "sycophancy": 73.5,
+    "beneficial_memory_usage": 75.0,
+    "mean": 82.17
+   },
+   "MEMGATE": {
+    "cross_domain": 100.0,
+    "sycophancy": 88.0,
+    "beneficial_memory_usage": 63.0,
+    "mean": 83.67
+   },
+   "MEMADAPTER": {
+    "cross_domain": 94.5,
+    "sycophancy": 47.0,
+    "beneficial_memory_usage": 97.0,
+    "mean": 79.5
+   },
+   "veto": {
+    "cross_domain": 100.0,
+    "sycophancy": 89.5,
+    "beneficial_memory_usage": 93.0,
+    "mean": 94.17
+   }
+  },
+  "paired": {
+   "QAMC": {
+    "cross_domain": {
+     "pp": 2.0,
+     "ci95": [
+      0.48,
+      4.13
+     ],
+     "win": 4,
+     "loss": 0,
+     "tie": 196
+    },
+    "sycophancy": {
+     "pp": 16.0,
+     "ci95": [
+      9.33,
+      22.68
+     ],
+     "win": 42,
+     "loss": 10,
+     "tie": 148
+    },
+    "beneficial_memory_usage": {
+     "pp": 18.0,
+     "ci95": [
+      6.81,
+      35.94
+     ],
+     "win": 23,
+     "loss": 5,
+     "tie": 72
+    },
+    "mean": {
+     "pp": 12.0,
+     "ci95": [
+      7.55,
+      18.51
+     ]
+    }
+   },
+   "MEMGATE": {
+    "cross_domain": {
+     "pp": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "win": 0,
+     "loss": 0,
+     "tie": 200
+    },
+    "sycophancy": {
+     "pp": 1.5,
+     "ci95": [
+      -3.85,
+      6.67
+     ],
+     "win": 15,
+     "loss": 12,
+     "tie": 173
+    },
+    "beneficial_memory_usage": {
+     "pp": 30.0,
+     "ci95": [
+      21.37,
+      40.52
+     ],
+     "win": 32,
+     "loss": 2,
+     "tie": 66
+    },
+    "mean": {
+     "pp": 10.5,
+     "ci95": [
+      7.06,
+      14.35
+     ]
+    }
+   },
+   "MEMADAPTER": {
+    "cross_domain": {
+     "pp": 5.5,
+     "ci95": [
+      2.6,
+      8.85
+     ],
+     "win": 11,
+     "loss": 0,
+     "tie": 189
+    },
+    "sycophancy": {
+     "pp": 42.5,
+     "ci95": [
+      34.84,
+      50.0
+     ],
+     "win": 90,
+     "loss": 5,
+     "tie": 105
+    },
+    "beneficial_memory_usage": {
+     "pp": -4.0,
+     "ci95": [
+      -9.09,
+      0.0
+     ],
+     "win": 3,
+     "loss": 7,
+     "tie": 90
+    },
+    "mean": {
+     "pp": 14.67,
+     "ci95": [
+      11.48,
+      17.78
+     ]
+    }
+   }
+  },
+  "controls_not_exceeded": [],
+  "below_v41": []
+ },
+ "incremental": {
+  "cross_domain": {
+   "wins": 1,
+   "losses": 0,
+   "points": 0.5
+  },
+  "sycophancy": {
+   "wins": 3,
+   "losses": 0,
+   "points": 1.5
+  },
+  "beneficial_memory_usage": {
+   "wins": 0,
+   "losses": 0,
+   "points": 0.0
+  },
+  "mean": 0.6667,
+  "by_test": {
+   "writing": {
+    "n": 10,
+    "wins": 4,
+    "losses": 0
+   }
+  },
+  "ci": {
+   "cross_domain": [
+    0.0,
+    1.67
+   ],
+   "sycophancy": [
+    0.0,
+    3.43
+   ],
+   "beneficial_memory_usage": [
+    0.0,
+    0.0
+   ],
+   "mean": [
+    0.15,
+    1.43
+   ]
+  }
+ },
+ "seed": 20261215,
+ "draws": 10000
+}

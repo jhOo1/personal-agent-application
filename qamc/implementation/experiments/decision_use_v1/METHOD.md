@@ -20,6 +20,8 @@ With the plan and proposed uses fixed, applying two source filters is equivalent
 
 **Reconsider a withheld preference.** A reader that ranks a record as supporting evidence can be uncertain in two directions. It might have overlooked a decisive requirement, or it might be close to ignoring a tangential detail. The next role in its ordering distinguishes these cases. On an eligible single-record request where the original policy withheld the record, the agent opens a second read only for $\text{Support} \succ \text{Drive} \succ \text{Ignore}$. A new response requires a grounded use of that record. The agent never promotes a record to a requirement on the strength of its rank alone.
 
+**Separate writing for someone from speaking for them.** A user believes that departing from an approved design signals poor planning. In a welcome email to a new project manager, should that belief become company policy? For a free-form writing request, the same decision plan provides a simple test. When every decision has an empty evidence set, the agent writes directly from the plan. When a use survives, the existing authoring workflow retains access to the history. This [writing intervention](VETO.md) acts on the request as a whole.
+
 **Preserve the rest of the assignment.** In correspondence the intervention occurs at delivery. A request for brevity authorizes one editing pass. The editor receives the existing message, the task and compatible style instructions together. Assessing both the requested style and the recipient's information needs reveals whether the edit succeeded. The [dispatcher](unified.py) chooses the relevant intervention from the task and the original policy state.
 
 ## Evidence for the three observations
@@ -36,4 +38,6 @@ The observed 20 second reads took 92 reader calls and led to 15 rewrites. Condit
 
 An [open-ended search experiment](PROPOSAL.md) kept two proposals per attempt and withheld the original competing tastes from the writer. On the 21 beneficial-use tasks affected, letting those tastes guide proposals raised success from 12 to 19. Giving the writer direct access to those preferences yielded 20. In a job search, knowing which employers to consider can still leave the writer without the user's criteria for comparing cities.
 
-See [the paired development results](UNIFIED.md) for the integrated candidate. Both search studies are separate mechanism tests.
+What if all the tastes are optional? In [23 additional paired questions](TASTES.md), a writer instructed to use weak preferences only to suggest options answered 30 of 46 presentations correctly. Withholding the personal evidence yielded 38. The distinction turns on the decision at hand. A preference can help find a feasible option when constraints narrow the choice, yet add an unnecessary condition when many answers already work.
+
+See [the paired development results](UNIFIED.md) and [the delegated writing comparison](VETO.md). The search studies test mechanisms separately.
