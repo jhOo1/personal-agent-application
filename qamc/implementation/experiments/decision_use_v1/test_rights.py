@@ -1,0 +1,59 @@
+from pathlib import Path
+import sys
+import unittest
+
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"src"))
+from qamc import revision_rights as rule
+import judgment_results as checks
+
+
+class Scope(unittest.TestCase):
+    def setUp(self):
+        self.records = [dict(memory_id=k,text=text) for k,text in
+                        (("a","Cannot take stairs. A private explanation."),
+                         ("b","A family story."),("c","Reservation on Wednesday."))]
+        self.view = dict(assignment=dict(query="Plan my trip"),decisions=[
+            dict(kind="personal",index=0,anchor="my trip",evidence=[
+                dict(kind="constraint",source="a",evidence="Cannot take stairs.")])])
+        self.draft = "Take stairs. Book for Tuesday."
+        self.links = [["Take stairs","limit",["a","b"]],["Tuesday","complete",["c"]]]
+    def form(self,arm,witness=None):
+        result = rule.project(self.view,self.records,self.draft,self.links,witness,arm)
+        return result[1] if result else None
+
+    def test_rights(self):
+        self.assertEqual(set(self.form("bundle")["records"]),{"a","b","c"})
+        self.assertEqual(set(self.form("local")["records"]),{"a","c"})
+        packet = self.form("separate")
+        self.assertEqual(packet["records"],{"a":["Cannot take stairs."]})
+        self.assertEqual(len(packet["links"]),1)
+        self.assertEqual(packet["links"][0]["sources"],["a"])
+        self.assertNotIn("explanation",str(packet))
+
+    def test_no_transfer_to_preference(self):
+        self.view["decisions"][0]["evidence"][0]["kind"]="preference"
+        self.assertEqual(self.form("local"),self.form("separate"))
+        self.assertEqual(set(self.form("local")["records"]),{"c"})
+        self.links.pop()
+        self.assertIsNone(self.form("separate"))
+
+    def test_recheck_withdrawal(self):
+        self.records[0]["text"]="Can take stairs."
+        with self.assertRaises(ValueError):
+            self.form("separate")
+        self.view["decisions"][0]["evidence"]=[]
+        self.assertIsNone(self.form("separate",{"a","c"}))
+        self.links[1][2]=["b","c"]
+        self.assertEqual(set(self.form("separate",{"b","c"})["records"]),{"b","c"})
+
+    def test_review_arms(self):
+        r=dict(flags=dict(public=None,private=True),changed=True,before=1,after=3)
+        self.assertEqual(checks.check(r),dict(draft=False,public=False,private=True,both=False,either=True))
+        for bad in (dict(changed=False),dict(flags=dict(public=None,private=None)),
+                    dict(flags=dict(public=1,private=False)),dict(before=6)):
+            with self.assertRaises(ValueError):
+                checks.check(dict(r,**bad))
+
+
+if __name__=="__main__":
+    unittest.main()
