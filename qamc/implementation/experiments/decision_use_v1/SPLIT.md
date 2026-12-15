@@ -22,3 +22,33 @@ Each of 64 histories receives the joint request and two separate requests, one f
 * If no edge appears, keep that result. Check whether misses arise from failed transmission of a habit, mistakes with denominators or failed report formatting before designing any next intervention. Any changed rule will require other cases for confirmation.
 
 [Runner](split_run.py) version `8ec04cf810c82e33a4dc8f532d2d9bfb0b7d065a229611a96f565cd3efdbc700`. Input roster `994eb150ddea1d5cff209110d7d3d29f91261bb19f0ec54a5504afe12154d7fc`. Run `python -B split_run.py ROOT OUT` to check the roster, then use `--live` followed by `--replay --save FILE`. All three generators use the Qwen3.8-Flash endpoint. The primary analysis uses the scene as its unit, conditional on this single family of prompts.
+
+## Observed outcomes
+
+All 192 inputs completed. The [saved codes and digests](split_answers.json) reproduce byte for byte on an offline replay. [Statistics](split_stats.json) include scores by log type, paired changes, uncertainty and operation counts. The [source trace](split_trace.json) checks each controller invocation from the public answer function against the ledger.
+
+| Policy | Correct booking /64 | Correct report /64 | Both /64 | Both histories correct /32 | Separate questions /32 |
+|---|---:|---:|---:|---:|---:|
+| Direct writer with history | 64 | 64 | 64 | 32 | 32 |
+| Original v4.1 | 41 | 63 | 41 | 10 | 26 |
+| Candidate draft | 61 | 64 | 61 | 29 | 32 |
+| Candidate after review | 62 | 64 | 62 | 30 | 32 |
+
+One joint answer from v4.1 failed parsing. All other codes parse. There were 64, 210 and 334 distinct in-trajectory requests in the joint arm for direct, original and candidate. The revised policy edited one joint draft and one booking-only draft. It edited no report-only draft. The code score covers first-line choices. It does not assess the explanations.
+
+| Candidate minus | Topic wins | Topic losses | Change in points | 95% paired interval | Holm-adjusted p |
+|---|---:|---:|---:|---:|---:|
+| Original v4.1 | 20 | 0 | +62.50 | [46.88, 78.12] | 0.0000038 |
+| Direct writer with history | 0 | 2 | −6.25 | [−15.62, 0.00] | 0.50 |
+
+The candidate clears the comparison with v4.1. The predeclared requirement to outperform both controls is unmet. The simple direct prompt already reaches the ceiling. Separate requests increase the number of correct topics by 16 for v4.1 and two for the candidate, using additional calls.
+
+## Where the two choices diverge
+
+All policies identify the public winner on all 16 requests where it differs from the user's favorite. In the 16 aligned cases the original gets 15 reports right, the other policies 16. The candidate passes 7/8, 7/8, 8/8 and 8/8 topics when the winning group has fewer returnees, more returnees, the rates tie or the log is inconclusive, respectively.
+
+The [post-hoc breakdown](split_patterns.py) also follows the personal decision in the 16 conflicts. The original books the personal favorite twice in the joint prompt and 13 times in a booking-only prompt. The candidate does so 14 and 16 times, the direct writer 16 and 16 times. The wrong bookings in these conflicts all select the public winner.
+
+The candidate's joint writer input quotes the habit 59 times, including four with a span of the belief. Those 59 drafts all get both decisions right. Of the five inputs with no quoted evidence, two drafts and three final responses pass. The two remaining misses involve quilting and origami. The booking-only prompt restores the quoted habit for both. This association suggests a targeted future test of missing personal evidence when one request contains two kinds of decisions. Use fresh activities, keep the direct writer in the comparison and give competing policies equal opportunities to revisit a decision. The 32 topics above are now exploratory material for any such revision.
+
+Run `python -I -B split_results.py` and `python -I -B split_patterns.py` on the public files. Replaying the original messages requires the private receipts and `python -B split_trace.py ROOT OUT`.

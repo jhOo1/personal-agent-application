@@ -6,6 +6,7 @@ import unittest
 
 import split_design as design
 import split_results as stats
+import split_patterns as patterns
 
 
 def mock_data():
@@ -20,6 +21,20 @@ def mock_data():
 
 
 class Split(unittest.TestCase):
+    def test_observed_conflicts(self):
+        report = patterns.verify()
+        conflicts = report["group"]["conflict"]
+        self.assertEqual([conflicts[k+"_same"] for k in ("v41", "candidate", "direct")],
+                         [14, 2, 0])
+        self.assertEqual([conflicts[k+"_solo_pick"] for k in ("v41", "candidate", "direct")],
+                         [13, 16, 16])
+
+    def test_trace_requires_every_input(self):
+        data = mock_data()
+        trace = dict(roster=stats.DIGEST, by_input={})
+        with self.assertRaisesRegex(ValueError, "Trace does not cover"):
+            patterns.describe(data, trace)
+
     def test_constructor(self):
         seen=set()
         for i,s in enumerate(design.scenes()):
