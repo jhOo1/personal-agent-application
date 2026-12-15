@@ -43,7 +43,7 @@ def reconstruct():
         if release and routes.get(k)=="general":
             require(not valid,"General path overlap")
             base = candidate[k]["candidate"]
-        pair = dict(group=r["question"], n=r.get("positions",1), base=base, order=None, grade=None)
+        pair = dict(key=k, group=r["question"], n=r.get("positions",1), base=base, order=None, grade=None)
         if valid:
             grade = screen["rows"][k]["need"]
             linked = r["changed"] if release else bool(r["groups"]["first"])

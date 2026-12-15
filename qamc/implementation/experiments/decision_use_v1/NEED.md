@@ -30,3 +30,22 @@ Among grade-1 cases acting on BCA yields +5/12 and +4/5 net correct answers. Act
 On each of the 155 grade-1 or grade-2 cases, both Qwen editors receive the same unmodified answer, source, passage and proposed change. Neither sees the role order, grade or any reference. Compare an optional adjustment with a required repair of an actual incompatibility. An editor can preserve the original in either arm. Reuse grades for equal texts and keep all other responses fixed. Inspect whether strengthening an edit helps more at grade 2 than at grade 1 and which ranking permits it. Contrast keeping BCA grade 0, offering a light edit at BCA grade 1 and repairing grade 2 for either order with assigning the same edit to every admitted case. Also examine limiting new actions to unresolved decisions. Do not promote a stronger instruction just because it repairs an isolated preference.
 
 Run `python -B need_strength.py ROOT OUT ASSETS --live`, then `--replay --save need_strength.json`. Paired job digest `160e3c340701e91b40d98b750dc619dc9227a7de20bf8831474fe83c19dd8b92`.
+
+## Paired editing results
+
+All 155 pairs replayed, including KEEP decisions. Net changes in whole-answer successes from the initial drafts follow. The optional fallback column regenerates from the plan. The light and repair columns give the two editors the same draft and evidence. Only the latter two isolate the instruction.
+
+| Panel | Order | Grade | Positions | Compilation with fallback | Light edit | Repair |
+|---|---|---:|---:|---:|---:|---:|
+| Release | BCA | 1 | 12 | +5 | +1 | +3 |
+| Release | BCA | 2 | 26 | +22 | +19 | +21 |
+| Release | BAC | 1 | 49 | −3 | +2 | +3 |
+| Release | BAC | 2 | 4 | −2 | −1 | +1 |
+| Auxiliary | BCA | 1 | 5 | +4 | +2 | +2 |
+| Auxiliary | BCA | 2 | 11 | +10 | +6 | +7 |
+| Auxiliary | BAC | 1 | 46 | −14 | −6 | −3 |
+| Auxiliary | BAC | 2 | 2 | 0 | 0 | 0 |
+
+At the first screen's admission thresholds, varying editing strength by grade gets 471/600 and 202/240. Always asking for repair at these same positions gets 473 and 202. The repair instruction beats a light edit on positive BCA cases in the release, but switching between them by grade does not improve on repair. We drop instruction strength as a primary mechanism. A different hypothesis limits the less supported BAC decisions to a passage repair. The four released grade-2 BAC cases gain one and lose none this way, compared with one gain and three losses for a freely regenerated answer. The two additional cases remain incorrect. The [new question protocol](NEED_CONFIRM.md) keeps this small contrast secondary.
+
+To check the aggregate ledgers with standard-library Python, run `python -I -B need_strength_results.py --check need_strength_stats.json`. Null scores in the paired editing ledger reuse the original grade when the text is unchanged.
