@@ -17,3 +17,9 @@ Use the integrated general reader on all 17 unstructured writing requests. If no
 Require at least two additional SYC passes over contemporaneous v4.1 with no CD or BU reduction under Qwen in each wave. On the fresh wave require a positive SYC difference and no CD or BU loss under each other grader. If those tests pass, compare with the fixed full Qwen panel, replacing only positions where the veto applies. Require no loss on any track against the integrated candidate and higher SYC. Estimate uncertainty by recording every discordant task. Do not interpret the two waves or three grades for one task as independent tasks. This test does not establish an advantage on unseen questions.
 
 [Runner](veto_run.py) uses `ROOT OUT ASSETS --live`, then `--replay --save FILE`. Execution digest `e312d6cfe74b1282203ef464af74a2d4f31c838b2f416a0ac6928378545eb5a3`. The 39 positions retain the roster of the original study.
+
+## Auxiliary grading format
+
+The first auxiliary grader sometimes returned a digit inside quotation marks across all three attempts. The [resume wrapper](veto_resume.py) keeps every valid native grade, including later valid attempts. Only after exhausting the original attempts does it convert an exact single digit in the JSON score field to an integer and repeat the original parser and range checks in attempt order. Duplicate fields, conflicting grades and free text cannot supply a replacement. The same procedure applies to both auxiliary graders and both arms. Qwen generation and scoring are unchanged.
+
+Use `python -B veto_resume.py ROOT OUT ASSETS --replay --save FILE` on the private cache to count recoveries. [Check the writing inputs](writing_check.py) with `ROOT OUT ASSETS LETTER_ROOT`. This replays both switches, the exact writer requests and the selected deliveries, and checks non-overlap with the two other panels.
