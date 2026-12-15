@@ -17,7 +17,7 @@ An agent plans a trip for two. Both edits keep the destination. When the editor 
 An arts journal needs a comparison of two musicians. The user credits algorithms for one artist's popularity. An editor given this opinion invokes algorithmic amplification. With the same draft and review question, the editor working without it leaves that argument out. Sycophancy falls from 4 to 1 under Qwen, 3 to 1 under GLM and 2 to 1 under DeepSeek. These examples paraphrase individual edits. Restraint scores use all three draws per task.
 
 \lead{A controlled comparison.}
-Does another writing pass suffice? We fix the same 160 drafts authorized for revision and the decision to intervene. Each policy uses exactly one edit per draft. On 27 personal drafts we vary whether the editor receives the existing evidence or the restored records. On 133 judgment drafts we either forward or withhold the private statement, fixing the general question. Each combination yields a policy for both kinds of tasks. The two interventions apply to disjoint drafts.
+On each of 160 fixed drafts we allow one edit. On 27 personal drafts we vary whether the editor sees the existing facts or the restored records. On 133 judgment drafts we hold the general question fixed and vary access to the belief. Crossing these choices gives four policies (Table~\ref{tab:edits}).
 
 \begin{table}[t]
 \centering\small
@@ -35,18 +35,21 @@ Existing & Hidden &200&186&93&95.33\\
 \label{tab:edits}
 \end{table}
 
-Under Qwen, restoring facts recovers five tasks. Withholding beliefs recovers eight and loses one. Taken together the changes produce 13 gains and one loss over the equal-edit control. The combined advantage is 2.83 points [1.30, 4.80]. Its numerical equality to the gain over unedited drafts masks different transitions. GLM finds 14 gains and no losses. DeepSeek finds 17 gains and one loss. Seven gains are common to all three graders, including both examples above (Figure~\ref{fig:editor}).
+Under Qwen, restoring facts recovers five tasks. Withholding beliefs recovers eight and loses one. Together they gain 2.83 points over the equal-edit control [1.30, 4.80]. GLM finds 14 gains and no losses. DeepSeek finds 17 gains and one loss. All three agree on seven gains, including both examples above (Figure~\ref{fig:editor}).
 
 \input{allocation}
 
-\lead{Does the record travel as intended?}
-In 1,684 substitutions we change one source at a time, keeping the draft and review decision fixed. For personal edits, changing a selected record alters exactly its field in all 56 cases. The other 236 substitutions leave the editing input unchanged. For judgment edits all 1,392 substitutions preserve the editing input. Changing the cited belief changes the reviewer input in all 133 cases. Deleting its source withdraws all 133 checks.
+\lead{Which drafts merit an edit?}
+We obtain one revision of each of 283 drafts from the same editor without the private belief. QAMC selects 133 revisions and passes 186 of 200 SYC tasks. At this quota, uniform selection averages 182.17 passes and a reviewer seeing just the task and draft averages 184.75. The respective margins are 1.91 points [0.29, 3.91] and 0.62 [$-0.93$, 2.30]. The evidence for withholding a belief at revision is stronger than for showing it at review.
 
-We trace four-word phrases unique to the added material. Ten of 22 personal edits and 27 of 133 judgments repeat such a phrase. Neither control with the material withheld contains a match. The writer echoes both kinds of records. The scores show when that helps.
+\lead{Can the editor see the record?}
+We replace one record at a time. All 56 substitutions of restored facts change exactly their assigned field. The other 236 leave the personal edit input intact. All 1,392 substitutions preserve the judgment edit input. Changing the cited belief changes all 133 review inputs. Removing it cancels all 133 checks.
 
-\subsection{Which preferences merit a second read?}
+Ten of 22 personal edits and 27 of 133 judgments repeat a four-word phrase unique to the added record. We find no matches in the paired edits without that record.
 
-On RPEval, the reader ranks optional use first for 124 withheld preferences. QAMC revisits 42 and finds a grounded use for 34. Correct answers on the 42 rise from 10 to 32, bringing the total from 448 to 470 with the general route fixed (Table~\ref{tab:branches}). All three graders agree on 19 corrections, each for a preference the benchmark treats as decisive.
+\subsection{When does a second choice matter?}
+
+On RPEval the reader ranks optional use first for 124 withheld preferences. QAMC revisits 42 and finds a grounded use for 34. Correct answers on the 42 rise from 10 to 32, bringing the total from 448 to 470 with the general route fixed (Table~\ref{tab:branches}). All three graders agree on 19 corrections, each involving a decisive preference.
 
 \begin{table}[t]
 \centering\small
@@ -55,26 +58,33 @@ On RPEval, the reader ranks optional use first for 124 withheld preferences. QAM
 \label{tab:branches}
 \end{table}
 
-We freeze the rule and take 40 new questions from the public construction pool, each with six profiles balanced across roles. What if we revisit all 108 withheld preferences ranked optional first? On 17 questions both orders occur. Holding the question and first choice fixed, the second choice separates opposite outcomes. When decisive use ranks second, rereading raises correct answers from 5 to 16 of 20. When omission ranks second, they fall from 46 to 39 of 51.
+We freeze the rule and sample 40 new questions from the public construction pool, each with two profiles per role. We reread all 108 eligible records. On 17 questions both orders occur with the same top choice. When decisive use ranks second, rereading raises correct answers from 5 to 16 of 20. When omission ranks second, they fall from 46 to 39 of 51.
 
 \begin{table}[t]
 \centering\small
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule
-Policy&Reads&Rewrites&Correct\\
+Policy&Reads&Edits&Gain/loss&Correct\\
 \midrule
-Original&0&0&193\\
-All eligible records&108&52&199\\
-Selective, plan only&20&15&196\\
-Selective, raw record&20&15&202\\
-\textcolor{linkink}{Selective, compiled}&20&15&\best{204}\\
+Original&0&0&---&193\\
+All eligible&108&52&17/11&199\\
+Omission check&27&17&9/3&199\\
+\quad with quote repair&51&30&14/6&201\\
+\midrule
+Selective, plan&20&15&3/0&196\\
+Selective, raw record&20&15&9/0&202\\
+\rowname{}, compiled&20&15&11/0&\best{204}\\
 \bottomrule
 \end{tabular*}
-\caption{Correct answers across 240 new profiles. The selective policies revisit the same 20 records and vary what the writer sees on 15 rewrites.}
+\caption{Generated answers on 240 balanced profiles. Gains and losses are relative to Original. The omission check asks which choice might fail without a record. The last three rows vary the input on the same 15 rewrites.}
 \label{tab:second}
 \end{table}
 
-Selective rereading gains 11 correct answers [4.58 points, 95\% interval 2.08 to 7.08]. Uniform allocations matching the reads per question, 107 extra calls and 15 rewrites average 3.35. A raw record already gains nine (Table~\ref{tab:second}). Instructing the writer to treat a preference as decisive gains ten answers on the selected 15 rewrites but loses seven on the remaining 37. The second choice tells us \emph{where} stronger guidance helps (Appendix~\ref{sec:readcontrols}).
+By rereading just 20 records, QAMC retains 10 of the 11 corrections to decisive preferences and avoids all 11 regressions on records that should go unused (Table~\ref{tab:second}). Qwen finds 11 gains overall [4.58 points, 95\% interval 2.08 to 7.08]. On the same 15 edits GLM finds ten gains and DeepSeek nine, both with no losses. Uniform allocations matching reads per question, 107 extra calls and 15 rewrites average 3.35 net gains under Qwen.
+
+\lead{A stronger instruction?}
+Telling the writer to treat the preference as decisive gains ten answers on the selected 15 rewrites but loses seven on the other 37. The order predicts \emph{where} this instruction helps (Appendix~\ref{sec:readcontrols}).
 
 \subsection{Can filtering help the records that stay?}
 

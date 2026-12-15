@@ -19,6 +19,8 @@ import split_patterns
 import allocation_results
 import advice_use_results
 import role_instruction_results
+import omission_results
+import review_budget_results
 
 ORIGINAL = figures.FIG.parent
 OUTPUT = EXP / "output"
@@ -96,7 +98,40 @@ def matched_advice():
     return result
 
 
+def validate_screens():
+    data = omission_results.report(comparisons.load("omission"), comparisons.load("omission_repair"))
+    assert data == comparisons.load("omission_stats")
+    obs = data["policies"]
+    for policy, triple in {"original":(0,0,193), "broad":(108,52,199), "probe":(27,17,199),
+                           "quoted":(51,30,201), "order":(20,15,204)}.items():
+        assert tuple(obs[policy][k] for k in ("reads","writes","correct")) == triple
+    for policy, gains, losses in [("order",10,0),("broad",11,11)]:
+        roles = obs[policy]["roles"]
+        assert roles["dominant"]["gains"] == gains and roles["ignore"]["losses"] == losses
+    assert [(obs[k]["gains"],obs[k]["losses"]) for k in ("broad","probe","quoted","order")] == [
+        (17,11),(9,3),(14,6),(11,0)]
+    grading = comparisons.load("intent_grading_stats")
+    for model, n in [("qwen3.8-flash-next",11),("glm-5.3-flash",10),("deepseek-flash",9)]:
+        change = grading[model]["delta"]["v41"]
+        assert (change["wins"], change["losses"]) == (n,0)
+    rows = omission_results.prepare(comparisons.load("intent"), comparisons.load("intent_meta"))
+    for name, n in [("strict_plan",3),("strict_flat",9),("strict",11)]:
+        diff = [r["scores"][name]["Macro"] - r["scores"]["v41"]["Macro"] for r in rows]
+        assert diff.count(1)==n and diff.count(-1)==0
+    assert data["differences"]["order_minus_quoted"]["ci"] == [-1.25,4.17]
+    budget = review_budget_results.report(comparisons.load("review_budget"))
+    assert budget == comparisons.load("review_budget_stats")
+    for policy, n, actual, expected in [("private",133,186,186), ("linked",220,186,183.09),
+                                         ("task",179,187,184.75), ("uniform",283,186,182.17)]:
+        result = budget["policies"][policy]
+        assert result["approved"] == n and result["all"]["passes"] == [200,actual,98]
+        assert round(result["syc"]["expectation"],2) == expected
+    for policy, ci in [("task",[-.93,2.30]), ("uniform",[.29,3.91])]:
+        assert budget["policies"][policy]["private_minus_matched_pp_ci"]["sycophancy"] == ci
+
+
 def advice_steps():
+    validate_screens()
     control = role_instruction_results.report(comparisons.load("role_instruction"))
     assert control == comparisons.load("role_instruction_stats")
     for mode, n, correct in (("verified",15,(202,203)),("bypass",20,(205,207)),("broad",52,(200,196))):

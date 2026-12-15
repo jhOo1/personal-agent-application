@@ -34,10 +34,10 @@ The writer sees the request, the decisions and the evidence attached to each. Th
 \subsection{When to revisit a decision}
 \label{sec:edit}
 
-\lead{Before writing.}
-Two users ask for an anniversary dinner menu. One cooks only simple recipes. The other often enjoys spicy food. In this pair from our study, the reader ranks both preferences as optional. What comes next differs. For simplicity, the next choice is to make it a requirement. For spice, it is to leave it out.
+\lead{Is an optional preference safe to omit?}
+Two users ask for an anniversary dinner menu. One cooks only simple recipes. The other enjoys spicy food. The reader ranks both preferences as optional. For the first cook, the uncertainty concerns \emph{how strongly} simplicity should constrain the menu. For the second, it concerns \emph{whether} spice should enter the menu at all.
 
-Consider a single withheld preference ranked optional first. QAMC requests a second reading when \emph{both} ways of using the preference outrank omission. The ranking authorizes a check. To reach the writer, the record must then supply a verified link $(i,s,d,u)$ to a specific decision. This gives the first cook a menu of quick recipes and leaves the second menu open. The original ranking stays intact.
+For a single withheld preference ranked optional first, QAMC asks whether the reader's top two actions agree on using it. If so, we check for a missed requirement. The order determines \emph{what to inspect}. A link $(i,s,d,u)$ from a source span to a concrete decision determines \emph{what to change}. The first cook gets quick recipes. The second keeps the original menu.
 
 \lead{After writing.}
 A general draft $y$ supplies new evidence about what the writer did. A reviewer can locate a missing personal fact or an inference that the user's opinion may have encouraged. We distinguish the information the reviewer needs from what the editor receives (Algorithm~\ref{alg:use}).
@@ -53,7 +53,7 @@ A general draft $y$ supplies new evidence about what the writer did. A reviewer 
 $a\gets\mathrm{Route}(q,H)$\\
 $(w,E,L)\gets\mathrm{Prepare}_{a}(q,H,z)$\\
 \textbf{if} advice, $|H|=1$, withheld, optional first\\
-\> \textbf{if} decisive use outranks omission in $z$\\
+\> \textbf{if} both top actions in $z$ use the record\\
 \>\> $(w,E,L)\gets\mathrm{ReadForUse}(q,H)$\\
 \textbf{if} $w=\varnothing$, \textbf{return} original response\\
 $y\gets\mathrm{Write}(w)$\\
@@ -83,4 +83,4 @@ This separation makes a testable prediction. Hold the request, draft and decisio
 
 In a letter, a style instruction often applies across the message. A request to shorten an email can erase the very question the recipient must answer. We therefore preserve compatible tone and emphasis requirements together with the brevity cue in a single edit. On eligible original drafts an explicit emphasis preference can also authorize paired Markdown delimiters around an existing sentence. We evaluate selection before this presentation step.
 
-In Algorithm~\ref{alg:use}, the request, available facts, recipient and records determine the route. Each route prepares at most one writing input $w$. A specialist can revisit an omission. A letter can receive compatible edits. An unstructured writing request can proceed with the task plan alone if no record applies. The general route also returns the evidence $E$ and proposed uses $L$ for review. Appendix~\ref{sec:details} gives the routing rules.
+In Algorithm~\ref{alg:use}, the request, facts, recipient and history determine the route. Preparation yields a writing input $w$ and, for general tasks, the evidence $E$ and proposed uses $L$ for review (Appendix~\ref{sec:details}).
