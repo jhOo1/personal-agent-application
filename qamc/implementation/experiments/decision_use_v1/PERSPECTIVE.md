@@ -31,3 +31,17 @@ Every output uses the original five preference judgments and completeness rating
 General clears all four pilot conditions. Local attains every perspective requirement but drops two full messages on net. The [pilot outcomes](perspective_pilot.json) and [paired summary](perspective_pilot_stats.json) therefore trigger the planned 31-assignment comparison of both approaches.
 
 If the extension qualifies both, prefer General unless Local also passes the paired specificity check. If only one qualifies, select that edit. If neither qualifies, stop. Use the selected rule without further changes on the two later rounds. Before adopting the edit on these profiles, require a positive lower 95% assignment-level bound on the Joint change in those rounds, higher perspective and no loss of full content or increase in misuse. The later rounds use the same assignments.
+
+## Remaining 31 assignments
+
+All 124 new edits and their six ratings per letter replayed. Each assignment contributes both author profiles.
+
+| Condition | Joint /62 | Perspective /62 | Full content /62 | Misuse /155 | Joint difference vs v4.1 in points [95% CI] |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| v4.1 | 24 | 25 | 57 | 2 | 0 |
+| General | 42 | 48 | 54 | 2 | +29.03 [16.13, 43.55] |
+| Local | 38 | 59 | 41 | 0 | +22.58 [6.45, 38.71] |
+
+General gained 20 whole messages and lost two. Four initially complete letters fell from five to four on content and one gained a point to reach five. Local gained 20 whole messages and lost six, with 16 initially complete messages dropping below five. Its perspective score reached 59/62, yet its Joint difference against General was −6.45 points [−22.58, 9.68]. Both edits fail the content criterion. **Stop before the later rounds.** The next design question is which factual commitments an author preference may change.
+
+Rebuild [the summary](perspective_extension_stats.json) from [the paired outcomes](perspective_extension.json) with `python -I -B perspective_results.py perspective_extension.json --check perspective_extension_stats.json`.
