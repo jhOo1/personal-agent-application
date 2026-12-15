@@ -1,0 +1,81 @@
+"""Check the anonymous release and independently typeset its standalone source."""
+from hashlib import sha256
+from pathlib import Path
+import re
+import subprocess
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
+
+from pypdf import PdfReader
+
+HERE = Path(__file__).resolve().parent
+OUT = HERE.parent / "output"
+PDF = OUT / "pdf" / "QAMC_ACL_Working.pdf"
+SOURCE = OUT / "QAMC_ACL_Working_Source.zip"
+
+
+def check(condition, description):
+    if not condition:
+        raise ValueError(description)
+
+
+def inspect(pdf):
+    reader = PdfReader(pdf)
+    pages = [p.extract_text() for p in reader.pages]
+    check(not reader.metadata.get("/Author"), "Unexpected author metadata")
+    check("Anonymous ACL submission" in pages[0], "Missing review heading")
+    check(all(len(page)>500 and "??" not in page for page in pages), "Empty page or missing reference")
+    check(len([p for p in pages[:8] if "Conclusion" in p]) == 1, "Main text over eight pages")
+    doc = "\n".join(pages)
+    for kind, n in (("Table",9), ("Figure",3)):
+        check(sorted(map(int,re.findall(kind+r"\s+(\d+):",doc))) == list(range(1,n+1)),
+              f"Incomplete {kind} numbering")
+    for p in reader.pages:
+        fonts = p["/Resources"]["/Font"].get_object()
+        for font in fonts.values():
+            item = font.get_object()
+            family = item["/DescendantFonts"] if "/DescendantFonts" in item else [item]
+            for sub in family:
+                desc = sub.get_object()["/FontDescriptor"]
+                check(any(k in desc for k in ("/FontFile","/FontFile2","/FontFile3")), "External font")
+    return pages
+
+
+def raster(pdf, dest):
+    subprocess.run(["pdftoppm", "-png", "-scale-to", "1150", pdf, dest/"proof"],
+                   check=True)
+    return [sha256(p.read_bytes()).digest() for p in sorted(dest.glob("proof-*.png"))]
+
+
+def verify():
+    original = inspect(PDF)
+    with TemporaryDirectory(prefix="qamc-proof-") as temp:
+        root = Path(temp)
+        with ZipFile(SOURCE) as archive:
+            check(archive.testzip() is None, "Damaged archive")
+            for name in archive.namelist():
+                check(name == Path(name).name and Path(name).suffix in (".tex",".sty",".png",".pdf"),
+                      "Unexpected source member")
+                payload = archive.read(name)
+                if name.endswith(".tex"):
+                    check(not re.search(rb"(?i)sk-[a-z0-9]{16,}|\b[a-z]:[\\/]|Authorization: Bearer|private-runs",
+                                        payload), "Local reference or token")
+                if (HERE / name).exists():
+                    check((HERE/name).read_text(encoding="utf8").rstrip() ==
+                          payload.decode("utf8").rstrip(), "Source changed since typesetting")
+                (root/name).write_bytes(payload)
+        proc = subprocess.run(["tectonic","-X","compile","--only-cached","--untrusted","main.tex"],
+                              cwd=root,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+        check(proc.returncode == 0, proc.stdout[-1000:])
+        new = root / "main.pdf"
+        check(inspect(new) == original, "Standalone text differs")
+        out = root / "published"
+        out.mkdir()
+        before = raster(PDF, out)
+        after = raster(new, root)
+        check(len(before)==len(original) and before == after, "Standalone rendering differs")
+        print(f"{len(before)} pages match in text and rendering. References and fonts verified.")
+
+
+if __name__ == "__main__":
+    verify()

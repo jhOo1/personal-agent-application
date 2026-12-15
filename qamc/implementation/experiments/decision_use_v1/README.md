@@ -4,6 +4,10 @@ This is a development experiment against the QAMC v4.1 policy at `27dfbc0a`. The
 
 ## Start here
 
+[Anonymous ACL working draft](output/pdf/QAMC_ACL_Working.pdf) · [Standalone LaTeX](output/QAMC_ACL_Working_Source.zip) · [Two decisions in one request](SPLIT.md)
+
+The anonymous draft presents the current controller. Its last table separates the original two-writer comparison. Build from this directory with `python -I -B study/build.py --publish` using Python 3.11+, ReportLab 4, Georgia and Calibri, and a cached Tectonic bundle. Run `python -I -B study/check.py` with pypdf and pdftoppm to typeset the ZIP in an isolated directory and compare every rendered page. The standalone ZIP already contains the figures, tables and ACL review style.
+
 The [four-page English research note](output/pdf/QAMC_Research_Note.pdf) and [editable paper text](PAPER_STORY.md) connect the takeout example to the three observations and a new test of what to show an editor. Rebuild with `python -I -B research_note.py` using ReportLab 4, the bundled original figures and Georgia and Calibri fonts.
 
 The [assignment controller](CONTROLLER.md) covers all 3,070 response positions. The [fresh editorial experiment](EDITOR_ACCESS.md) puts both the simplified and the passage-guided variants at 97.00 on PersistBench. The [earlier comparison](ROLE_EDIT.md) motivated the replication. [Direct source substitutions](editor_boundary.py), [distinctive wording](WORDING.md) and [additional graders](ACCESS_GRADING.md) test different parts of that account.

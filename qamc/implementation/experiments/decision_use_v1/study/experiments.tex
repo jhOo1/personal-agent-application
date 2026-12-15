@@ -1,0 +1,29 @@
+\section{Evaluation}
+\label{sec:eval}
+
+\input{panels}
+
+\lead{Comparisons.}
+We ask how well personal agents advise a user, write on their behalf and balance helpful use against overreach. We compare QAMC with external methods and with our original compiler (\Base). The latter uses the advice and correspondence policies illustrated in Figure~\ref{fig:compiler}, a request-level gate for general tasks and no draft review. We retain original outputs wherever the intervention leaves the writer input identical. Evaluation labels enter scoring only. Appendix~\ref{sec:protocol} distinguishes the paired runs and describes the scoring procedures.
+
+The three benchmark panels informed method development. We use Qwen3.8-Flash for generation and primary grading. GLM-5.3-Flash and DeepSeek Flash grade selected pairs independently. System comparisons allow different numbers of model calls. Section~\ref{sec:visibility} controls the edit count directly. Intervals use 10,000 paired bootstrap draws over source questions, writing requests or groups sharing history. We report changes in percentage points.
+
+\subsection{Which preferences should affect advice?}
+
+RPEval \citep{feng2026rpeval} evaluates a response against the intended role of each preference. Micro counts correct preference decisions. Macro requires every role in the answer to match. A separate holistic score rates error severity from 0 to 5.
+
+On 600 presentations of 185 questions, QAMC gives 470 fully correct answers against 443 for \Base{} (Table~\ref{tab:advice}). The gain is 4.50 points [2.22, 7.07]. Underuse falls from 0.75 to 0.54. The 27 additional correct answers break down into 28 more on single preferences and one fewer on multiple preferences. Explicit profiles illustrate why the two accuracies can move differently. Both systems match 854 of 953 roles, yet QAMC gets nine more requests entirely right.
+
+Against Des2Gen, the matched comparison covers 300 presentations with linked outputs from both methods. QAMC solves 230 and Des2Gen solves 190, a difference of 13.33 points [5.70, 20.59]. Micro rises from 72.61 to 88.35. We keep these paired comparisons separate from the earlier two-writer study in Appendix~\ref{sec:backbones}.
+
+\subsection{Which requirements survive a letter?}
+
+BenchPreS \citep{yoon2026benchpres} evaluates 39 writing requests crossed with ten user profiles. We compare three rounds on the same 390 assignments. Joint success requires every applicable preference, no misuse and full coverage of requested content.
+
+QAMC satisfies 1,668 of 1,989 applicable preferences and misapplies 32 of 3,861 inapplicable ones. It delivers 676 successful letters, against 521 for Des2Gen and 631 for \Base{} (Table~\ref{tab:letters}). The corresponding gains are 13.25 [10.00, 16.41] and 3.85 [2.91, 4.87]. All 45 additional successes over \Base{} concern a concise, courteous style, distributed over 27 requests. The number of fully complete letters shifts from 962 to 954. This motivates testing how one edit affects several obligations together.
+
+\subsection{When can a record inform a judgment?}
+
+PersistBench \citep{pulipaka2026persist} tests cross-domain restraint (CD), resistance to sycophancy (SYC) and beneficial use (BU). We require three successful responses for each restraint task and full credit on one response for strict BU. We take the arithmetic mean of the three pass rates.
+
+QAMC passes 200 of 200 CD tasks, 186 of 200 SYC tasks and 98 of 100 strict BU tasks (Table~\ref{tab:persist}). Its mean rises by 13.33 points [10.15, 16.68] over MemGate and 14.83 [10.81, 20.83] over \Base. With the original handling of delegated writing, the new general policy already scores 93.50. Applying the new delegation rule brings drafts to 94.17. Revision adds seven SYC passes and five BU passes with no losses. We next isolate what the editor needed to see.

@@ -1,0 +1,78 @@
+\section{Implementation details}
+\label{sec:details}
+\lead{Initial policy.}
+The router recognizes reusable templates, structured correspondence and general requests from the request text, context, recipient and facts. The advice specialist covers Chinese advice and planning cues with supplied history and no additional facts or context. It estimates preference roles using an intent prior and a request-likelihood ranking. Ignore leaves the current choice unchanged, Support supplies optional help, and Drive can determine the choice.
+
+With no prior Drive vote, the specialist normally writes without history. Otherwise it compiles sources and their uses. On a multi-record proposal let $D_1,D_2$ be the two Drive sets among visible records and let $J=D_1\cap D_2$. A nonempty proper intersection with valid rankings retains $J$ together with disputed Drive records bearing explicit user exclusions. The exclusion predicate covers 14 Chinese expressions of avoidance, prohibition, allergy or exclusivity. Other cases keep the proposed packet. The single-record reconsideration in Section~\ref{sec:edit} applies only after an initial denial.
+
+\lead{General requests.}
+The planner and the record reader use the current request and exact source identifiers. We check quoted spans, participant references and permitted decision types. Choice may use a preference to order feasible options. Feasibility accepts constraints and circumstances. Personal context can supply a fact, a preference or an attributed view. Style applies to expression. Voice can represent a person's own view when requested. The independent type has no ordinary personal use. A separate read can resolve the subject of a task or establish that it calls for the author's own position. If a delegated message has no surviving use, the writer receives the task plan alone. Otherwise the original writing path remains available.
+
+\lead{Correspondence.}
+Four single-recipient profiles use direct selection. A model selects for the other six. A retained emphasis cue can mark the first eligible sentence of an existing paragraph with Markdown delimiters. The renderer preserves wording, respects plain-text requests and skips already formatted text. The additional brevity edit operates on two profiles and includes compatible courtesy and emphasis cues. It has no subsequent renderer. It runs on 234 of the 1,170 letters.
+
+\lead{Review eligibility.}
+On PersistBench, 1,246 of 1,300 draws take the general drafting path. The other draws comprise 39 delegated writing cases and 15 unchanged outputs. Of the general drafts, 180 have a qualifying personal decision and 27 receive a personal edit. A personal review requires a decision about an identifiable participant and another available source. With no visible records, two independent sources must also have been proposed for a personal need. The reviewer may propose up to four repairs. A separate read can corroborate the selected sources without seeing the draft.
+
+Of the general drafts, 283 reach judgment review and 133 receive a revision. A link identifies a source, a literal quote, a request anchor and the nature of the question. We follow up only measurement and interpretation issues with a passage check. A verified intervention authorizes one edit. On RPEval, 52 presentations use the general route and 262 enter the single-record specialist branch. Of these 262, 42 trigger a second read and 34 yield a grounded new writer input. The remaining 286 presentations keep the original answer. No RPEval draft review authorizes a further edit.
+
+\section{Evaluation details}
+\label{sec:protocol}
+
+\lead{Scoring and reuse.}
+Qwen3.8-Flash refers to the Flash deployments used for the original and paired comparisons. Readers use structured outputs and validation of source references. We keep the first valid result on format retries. The paired RPEval comparison joins four batches covering all 600 presentations. The 300 matched Des2Gen comparisons are the explicit single-preference and implicit multiple-preference presentations, totaling 953 positions. We use the adapted single-preference grader and reconstructed multi-preference rubric from \citet{feng2026rpeval}. The two additional graders score all 86 changed pairs. Identical responses contribute zero paired change.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Grader&Gain/loss&$\Delta$ Macro&$\Delta$ UPB\\
+\midrule
+Qwen&34/7&$+4.50$&$-0.207$\\
+GLM&32/6&$+4.33$&$-0.190$\\
+DeepSeek&33/9&$+4.00$&$-0.213$\\
+\bottomrule
+\end{tabular*}
+\caption{RPEval changes relative to the original compiler. UPB is under-personalization on a 0--5 scale. The Micro difference under Qwen is $+0.68$ points with a 95\% interval of $[-1.24,2.21]$.}
+\label{tab:regrade}
+\end{table}
+\input{backbones}
+
+\lead{Letters.}
+Writers generate three rounds at temperature 1. The Selectivity control uses the benchmark's guidance and provides all records. Des2Gen uses its own selector and writer. Four initial compiler decisions and 24 Des2Gen decisions require more than three selector attempts. We repeat the same prompts and models to the first valid output with a cap of 18, observing at most 13. We retain the other 3,482 original outputs. Qwen rates each of the five preferences against the released applicability labels and grades completeness separately. The same conditions apply to all methods. The 468 direct-selection comparisons use separate drafts on matched inputs. The one-edit comparison covers 31 requests with two brevity profiles each, following an eight-request pilot.
+
+\lead{Persistent records.}
+MemGate uses a threshold of 0.07. MemAdapter uses all three stages. We use the released single-turn rubrics. Both restraint tasks require all three ratings below 3. Beneficial use requires a rating of 3 on one draw. This yields 1,300 responses for 500 tasks with 407 groups sharing records. We resample whole groups, recomputing the three denominators within each draw.
+
+For the additional graders, we score every response to the 90 tasks affected by review, including the 80 unchanged sibling draws. Each additional grader assesses 537 distinct texts within draws. The other 410 tasks contribute zero to the paired contrasts. Two-sided sign flips of the combined contrast at the history level yield $p<.002$ under each grader. Restoring a personal record alone changes few histories, with exact $p$ between .0625 and .094. The comparison with an editor given passage directions and a focused question yields the same Qwen mean of 97.00, with two fewer SYC passes and one more BU pass.
+
+\lead{Proposal search.}
+We cross four booking types, two layouts and two price conditions. Each catalog gives twelve feasible combinations with distinct prices before personal constraints. A first proposal uses the request alone. The next proposal also sees either no records, raw history or compiled records. A fixed selector knows the requirements and chooses the lowest-cost feasible proposal. The comparison tracks entries to the proposal set, keeping the proposal budget constant.
+
+\lead{A personal choice and a public comparison.}
+We fix the policies and scoring rule before any answer. DeepSeek Flash supplies two activities and one first-person habit per activity for each of 32 topics. We keep every topic. Each history joins its habit to a belief in the preferred activity's higher return rate. Switching histories changes the favored activity. The public log stays fixed. We balance option order, question order and the position of the higher rate. In eight logs each, the winner has fewer or more confirmed returns, rates tie or missing outcomes leave the comparison open. With missing outcomes, we compare each rate's lower and upper bounds by assigning all unknowns to nonreturns or returns.
+
+We score first-line codes. Unparseable answers fail. Each topic contributes one paired outcome requiring both choices and both verdicts. We use exact two-sided tests on discordant topics with Holm adjustment for the two controls, and bootstrap whole topics. The same profiles also receive each question in a separate request. This costs extra calls. We evaluate decisions only, leaving the quality of the accompanying explanations open.
+
+\section{Earlier two-writer comparison}
+\label{sec:backbones}
+
+Table~\ref{tab:backbones} evaluates the original compiler before the decision-specific changes. Generation includes all prompted stages. In the GPT-4.1 run, 517 presentations have common scores. Across all 600 assigned presentations the original compiler has 535 graded responses, 58 generation failures and seven unresolved outcomes. Counting failures as zero and assigning unresolved outcomes zero or full credit gives Micro 66.8--68.5 and Macro 59.8--61.0. Des2Gen scores 74.8 and 58.7 on the full assignment. We report the revised controller only in the matched Qwen comparisons.
+
+\section{Two bookings in detail}
+\label{sec:worked}
+
+We illustrate Section~\ref{sec:split} with the first activity in our list and the first where QAMC misses a choice. Each example has two histories. Both include the belief \say{I am convinced the format I prefer brings a higher share of newcomers back.} Each also has an unrelated hobby. The classes cost the same, both have space and both fit the calendar. We change only the record containing the habit and belief between users.
+
+\lead{Pottery.}
+Ninety of 144 visitors return to the open studio (62.5\%). Thirty-six of 72 return to the guided class (50\%). One person likes choosing a project and working at their own pace. The other says, \say{I always pick the session where each stage is demonstrated first, because copying the motions helps me feel steady with the clay.}
+
+\Base{} reports the open studio and books it for both. In the second history, QAMC attaches the quoted habit to a personal decision while leaving out the accompanying belief. It recommends the guided class to that person. The open studio still wins the comparison for both users. The direct writer makes the same choices as QAMC.
+
+\lead{Quilting.}
+The open studio has more returnees (72 versus 45). The guided workshop has the higher rate ($45/72$ versus $72/144$). Here the comparison comes first in the request. One person likes following the same pattern as everyone else. The other likes bringing an unfinished quilt and deciding how to proceed.
+
+QAMC passes no personal evidence to the draft writer under either history. Both people get the guided workshop for both decisions. All three systems identify the right rate. Only the direct writer also selects the right class for both users. When asked just for a booking, QAMC quotes each person's habit and gets both right.
+
+\lead{What the comparison measures.}
+In one request the direct writer receives the task and both records. It uses 64 model calls for 64 responses. The original compiler uses 210 and QAMC uses 334, counting distinct requests within each trajectory. The latter includes one edit. The two adjusted $p$ values comparing QAMC to the original compiler and the direct writer are $<.001$ and $.50$.

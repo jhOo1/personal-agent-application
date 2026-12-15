@@ -1,0 +1,45 @@
+\begin{abstract}
+A personal agent remembers that I like quiet caf\'es. That preference can settle where I meet a friend. Can it also settle which caf\'e serves better food? We study \emph{which decision a personal record should change}. Query-Adaptive Memory Control (QAMC) links each use of a record to a decision and controls who sees the evidence during revision. A missing fact can go to the writer. A belief can prompt a reviewer to check a claim without telling the writer which conclusion I favor. In paired comparisons with an earlier compiler, QAMC improves whole-answer accuracy on RPEval by 4.50 points, joint letter success on BenchPreS by 3.85 points and the mean of three PersistBench pass rates by 14.83 points. Holding the drafts and edit counts fixed, changing what the editor sees improves the last measure by 2.83 to 3.50 points across three graders. A memory can change what an agent checks without deciding its answer.
+\end{abstract}
+
+\section{Introduction}
+\begin{figure}[t]
+\centering
+\includegraphics[width=.98\columnwidth]{motivation_clean.png}
+\caption{An illustrative takeout order. The agent remembers all three records. A dining preference dominates a choice it need not affect, and a dietary constraint reaches the garnish but misses the sauce.}
+\label{fig:lunch}
+\end{figure}
+
+\say{Pick a lunch I can take back to my desk.} My assistant remembers that I am vegetarian, prefer quiet caf\'es and have a peanut allergy. It picks Elm for its quiet dining room and asks the kitchen to leave off the crushed peanuts. The sauce still contains peanuts (Figure~\ref{fig:lunch}).
+
+One answer gives one memory too much influence and another too little. The agent already has all three records. What matters is where each enters the decision. The allergy should rule out Elm's dish. Noise matters again if I want to catch up with a friend over lunch.
+
+Now suppose I often say that quiet caf\'es serve better food. I ask which caf\'e has better food. \say{Elm,} the assistant replies. \say{It's quieter.} \emph{Whose judgment am I getting?}
+
+A personal agent can put my belief to good use here. A reviewer who knows my view can check whether the recommendation rests on anything beyond the association I already make. A writer evaluating the food can work from evidence about the caf\'es alone. The same record can guide scrutiny and stay out of the evidence for the conclusion.
+
+The reverse mistake matters too. Suppose I ask both where I would enjoy meeting a friend and which caf\'e serves better food. The restaurant that wins the comparison can be too loud for our meeting. A system can get the facts right and still book the wrong table.
+
+We study how to give preferences, habits and constraints this kind of control over individual decisions. Three observations connect the problem to the design of Query-Adaptive Memory Control (QAMC).
+
+\lead{Relevance $\ne$ applicability.}
+Quiet caf\'es are relevant to lunch in both requests. The change from pickup to a meeting determines whether quiet belongs among the selection criteria. QAMC attaches an intended use and a decision to each proposed piece of evidence. A second reading can recover an underestimated preference.
+
+\lead{Discovery $\ne$ differentiation.}
+My allergy might lead the agent to Oak's tofu bowl. A colleague without the allergy might happily order it too. Looking only at whether our orders differ would miss how Oak entered consideration. We test this distinction by recording the options an agent proposes before it chooses.
+
+\lead{Admission $\ne$ realization.}
+Even an admitted constraint can fail to reach the answer. We test what happens to the \emph{same} preference when other records leave the writer's input. In correspondence, the writer follows 610 of 702 retained preferences after filtering, up from 555. QAMC also revisits a draft when the writer needs a missing fact or the reasoning warrants a check.
+
+\lead{Contributions.}
+We introduce a compiler that binds a personal record to the decision it can inform. We extend that binding through revision, separating the evidence that warrants intervention from the evidence needed to carry it out. Finally, we test the distinction by intervening on the writer's input, matching the number of edits and tracing which constraints survive into the response.
+
+\section{Related Work}
+\lead{Selecting personal evidence.}
+Personal representations and reflective memory management help agents access a user's history \citep{liu2025pplug,tan2025rmm}. MemGate filters unreliable memories \citep{zhang2026memgate}. RUMS selects records by estimating how informative they are about a response \citep{fisher2026response}. RP-Reasoner infers the role of a preference \citep{feng2026rpeval}, and Des2Gen separates applicability decisions from writing \citep{jang2026apply}. We use these distinctions inside an answer. A record may inform one choice, supply a reason to review another and have no place in the final justification.
+
+\lead{Controlling influence.}
+Persistent histories can elicit cross-domain leakage and sycophancy \citep{pulipaka2026persist,ning2026memadapter}. Recent work studies how to organize memory and how to present admitted records \citep{hannoon2026structured,liu2026admit}. We ask when a record should reach a reviewer but stay out of the next writer input. We test this directly with different evidence on the same draft.
+
+\lead{Measuring useful personalization.}
+BenchPreS measures whether an assistant uses appropriate preferences when writing for someone else \citep{yoon2026benchpres}. PairPref varies the situation while preserving the request and preference \citep{lu2026pairpref}. We also vary histories while holding a request fixed. By inspecting proposals and evaluating the same answer for two profiles, we distinguish finding a useful answer from producing an exclusive one.

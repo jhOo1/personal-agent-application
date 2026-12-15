@@ -1,0 +1,87 @@
+\section{Query-Adaptive Memory Control}
+\label{sec:method}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.965\textwidth]{method_clean.png}
+\caption{The three distinctions and the initial compiler. In the advice example, an exclusion preserves the allergy. Withdrawing the venue preference also withdraws its instruction. In a message to the restaurant, the constraint determines what to ask and a writing preference determines which request to emphasize. Section~\ref{sec:edit} extends this control to draft revision.}
+\label{fig:compiler}
+\end{figure*}
+
+The input is a request $q$ including current facts and an ordered history $H=(m_i)$ with stable source identifiers. We take the supplied history as given. Our unit of control is a \emph{use} of a record by a particular decision. A vegetarian preference can guide a search. An allergy can exclude the dish that search found. Both can inform a question to a restaurant without either prescribing its tone.
+
+The compiler works at two points. Before writing it assigns each decision the evidence it may use. During revision it asks which of those assignments need repair. The key distinction is between information that warrants a change and information that should guide the new answer. A user belief can warrant a check without supplying evidence for its outcome.
+
+\subsection{From records to decisions}
+
+\lead{Plan before consulting history.}
+On general requests a planner reads $q$ alone. It identifies up to six decisions, each with a kind and a verbatim anchor in $q$. The kinds distinguish feasibility, choice, personal context, style, the author's voice and independent judgment. One request can contain several of these. A reader then proposes links
+\[
+\ell=(i,s,d,u),
+\]
+where $s$ is a verbatim span of $m_i$, $d$ indexes a planned decision and $u$ states a proposed use. We reject links that cannot be traced to their source or decision. The plan stays intact when a decision receives no personal evidence.
+
+\lead{Assign evidence locally.}
+For each decision the controller considers whether the record applies to the people concerned and whether its use is appropriate for the decision. A habit can rank feasible choices for its owner. An attributed opinion can shape the owner's voice. An independent comparison has no personal evidence slot. With $L_d$ the links admitted for $d$ and $S$ the retained sources, the corresponding evidence is
+\[
+E_d(S)=\{(i,s,u)\mid (i,s,d,u)\in L_d, i\in S\}.
+\]
+Within a fixed set of accepted links, further source restrictions compose by intersection. A discarded source cannot leave an explicit instruction with a dangling reference. Figure~\ref{fig:compiler} shows the equivalent restriction on the two lists of records and uses in the advice specialist.
+
+\lead{What the writer can change.}
+The writer sees the request, the decisions and the evidence attached to each. The instructions let preferences suggest and rank feasible options. A constraint may disqualify a candidate. Restricting an independent decision's evidence controls its assigned inputs. The same writer can see evidence for neighboring decisions. We therefore test what actually changes in the answer.
+
+\subsection{When to revisit a decision}
+\label{sec:edit}
+
+\lead{Before writing.}
+For advice with a single preference, two records can both rank \emph{Support} first yet have different implications. Consider an insistence on simple recipes and a fondness for spicy food when planning an anniversary dinner. One might be an underestimated requirement. The other might be incidental.
+
+Our advice specialist uses the intent reader of \citet{feng2026rpeval}, which orders Ignore, Support and Drive. If its initial rule withholds a single preference, we obtain a new reading precisely for
+\[
+  \text{Support}\succ\text{Drive}\succ\text{Ignore}.
+\]
+Here both ways of using the preference outrank leaving it unused. We reopen the decision. Only a grounded use can authorize a new writer input. Otherwise the original answer stands.
+
+\lead{After writing.}
+A general draft $y$ supplies new evidence about what the writer did. A reviewer can locate a missing personal fact or an inference that the user's opinion may have encouraged. We distinguish the information the reviewer needs from what the editor receives (Algorithm~\ref{alg:use}).
+
+\begin{figure}[t]
+\hrule\smallskip
+\small
+\refstepcounter{algorithm}\label{alg:use}
+\textbf{Algorithm \thealgorithm.\enspace QAMC}\\[3pt]
+\textbf{Given} request $q$, records $H$ and initial policy state $z$ (reader order or draft if needed).
+\begin{tabbing}
+\hspace{1em}\=\hspace{1em}\=\kill
+$a\gets\mathrm{Route}(q,H)$\\
+$(w,E,L)\gets\mathrm{Prepare}_{a}(q,H,z)$\\
+\textbf{if} $w=\varnothing$, \textbf{return} original response\\
+$y\gets\mathrm{Write}(w)$\\
+\textbf{if} $a\ne\mathrm{general}$, \textbf{return} $y$\\
+\textbf{if} $E,L$ qualify for personal review\\
+\> $A\gets$ records for a verified repair to $y$\\
+\> \textbf{if} authorized, \textbf{return} $\mathrm{Edit}(q,y,H|_A)$\\
+\> \textbf{return} $y$\\
+\textbf{if} all $E_d$ are empty\\
+\> $\ell\gets$ trace a contested judgment to $H$\\
+\> \textbf{if} valid and the reviewer flags a passage\\
+\>\> \textbf{return} $\mathrm{Edit}(q,y,c(q))$\\
+\textbf{return} $y$
+\end{tabbing}
+\hrule
+\end{figure}
+
+\lead{Restore.}
+An eligible personal review ties a proposed correction to a passage of the draft and a set of source identifiers. Resolving a person, completing a fact or combining details requires a missing source. Enforcing a limit requires a constraint already in view. When the draft writer had no personal evidence, another reader who cannot see the draft must corroborate at least two distinct sources. A successful review sends the editor the selected records together with $q$ and $y$.
+
+\lead{Recheck.}
+If no personal review takes priority and no evidence reached the writer, a reader may link a private belief to an open judgment in the request. The reviewer sees the statement and the draft. It must identify a passage that gives an interpretation or measure more weight than the evidence warrants. Agreement by itself does not warrant an edit. The editor receives $q$, $y$ and a general instruction $c(q)$ to re-evaluate the inference against the task. No private statement, record identifier or reviewer explanation is appended.
+
+This separation makes a testable prediction. Hold the request, draft and decision to recheck fixed. Replacing a cited belief can alter the review input while leaving every byte of the editor input unchanged. Under restoration, replacing the selected fact should change precisely its field. We test both predictions in Section~\ref{sec:visibility}.
+
+\subsection{Writing on the user's behalf}
+
+In a letter, a style instruction often applies across the message. A request to shorten an email can erase the very question the recipient must answer. We therefore preserve compatible tone and emphasis requirements together with the brevity cue in a single edit. On eligible original drafts an explicit emphasis preference can also authorize paired Markdown delimiters around an existing sentence. We evaluate selection before this presentation step.
+
+In Algorithm~\ref{alg:use}, the request, available facts, recipient and records determine the route. Each route prepares at most one writing input $w$. A specialist can revisit an omission. A letter can receive compatible edits. An unstructured writing request can proceed with the task plan alone if no record applies. The general route also returns the evidence $E$ and proposed uses $L$ for review. Appendix~\ref{sec:details} gives the routing rules.

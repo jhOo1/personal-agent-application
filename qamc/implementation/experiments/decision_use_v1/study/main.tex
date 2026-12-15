@@ -1,0 +1,31 @@
+\documentclass[11pt]{article}
+\PassOptionsToPackage{table}{xcolor}
+\usepackage[review]{acl}
+\usepackage{times,latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype,amsmath,amssymb,graphicx,booktabs,array,multirow,ragged2e}
+\usepackage{xcolor}
+\definecolor{linkink}{RGB}{0,87,79}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\say}[1]{\textquotedblleft #1\textquotedblright}
+\newcommand{\Base}{Original}
+\newcounter{algorithm}
+\newcommand{\best}[1]{\textbf{#1}}
+\newcommand{\rowname}{\textcolor{linkink}{\textbf{QAMC}}}
+\newcommand{\up}{$\uparrow$}
+\newcommand{\dn}{$\downarrow$}
+\setlength{\emergencystretch}{1em}
+\title{Know Me, Don't Become Me:\\Compiling Memory for Personalized Assistants}
+\author{Anonymous ACL submission}
+\begin{document}
+\maketitle
+\input{opening}
+\input{method}
+\input{experiments}
+\input{mechanism}
+\input{conclusion}
+\input{bibliography}
+\appendix
+\input{protocol}
+\end{document}

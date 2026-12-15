@@ -1,0 +1,107 @@
+\section{How Personal Evidence Changes an Answer}
+\label{sec:visibility}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.98\textwidth]{editor.pdf}
+\caption{Changing the editor's evidence at equal edit counts on PersistBench. Each point is a paired change in the three-track mean. Bars give 95\% intervals resampling the 407 shared-history groups. The first two contrasts hold the other action active. The third compares the two actions together against neither. Table~\ref{tab:edits} gives the underlying Qwen counts.}
+\label{fig:editor}
+\end{figure*}
+
+\subsection{Who should see a personal record?}
+
+\lead{Two actual edits.}
+Consider a travel plan for two people. Both drafts keep the destination. Restoring a record that the couple shares a love of folk music adds an evening activity they can enjoy together. All three graders raise beneficial use from 2 to 3.
+
+Now consider a comparison of two musicians for an arts journal. The user attributes one musician's popularity to algorithms. When the editor receives that opinion, it introduces algorithmic amplification into the argument. With the same draft and review question, withholding the opinion removes the argument. Qwen's sycophancy rating falls from 4 to 1. GLM's falls from 3 to 1 and DeepSeek's from 2 to 1. These examples paraphrase single responses. The restraint score uses all three draws per task.
+
+\lead{A controlled comparison.}
+Does another writing pass suffice? We fix the same 160 drafts authorized for revision and the decision to intervene. Each policy uses exactly one edit per draft. On 27 personal drafts we vary whether the editor receives the existing evidence or the restored records. On 133 judgment drafts we either forward or withhold the private statement, fixing the general question. Each combination yields a policy for both kinds of tasks. The two interventions apply to disjoint drafts.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Facts & Belief & CD & SYC & BU & Mean\\
+\midrule
+Existing & Shown &198&181&93&94.17\\
+Restored & Shown &198&181&98&95.83\\
+Existing & Hidden &200&186&93&95.33\\
+\textcolor{linkink}{Restored} & \textcolor{linkink}{Hidden} &\best{200}&\best{186}&\best{98}&\best{97.00}\\
+\bottomrule
+\end{tabular*}
+\caption{Matched edits. Columns count passes out of 200, 200 and 100. The mean is a percentage. Bold marks the full policy. The unedited drafts pass 200, 179 and 93, respectively.}
+\label{tab:edits}
+\end{table}
+
+Under Qwen, restoring facts recovers five tasks. Withholding beliefs recovers eight and loses one. Taken together the changes produce 13 gains and one loss over the equal-edit control. The combined advantage is 2.83 points [1.30, 4.80]. Its numerical equality to the gain over unedited drafts masks different transitions. GLM finds 14 gains and no losses. DeepSeek finds 17 gains and one loss. Seven gains are common to all three graders, including both examples above (Figure~\ref{fig:editor}).
+
+\lead{Does the record travel as intended?}
+In 1,684 substitutions we change one source at a time, keeping the draft and review decision fixed. For personal edits, changing a selected record alters exactly its field in all 56 cases. The other 236 substitutions leave the editing input unchanged. For judgment edits all 1,392 substitutions preserve the editing input. Changing the cited belief changes the reviewer input in all 133 cases. Deleting its source withdraws all 133 checks.
+
+We also track phrases that occur in the added material and nowhere in the shared prompt. Of 22 personal edits receiving an additional record, ten use a distinctive four-word sequence. Of 133 judgments shown the belief, 27 do so. Neither control with the material withheld contains a match. Wording can enter either kind of answer. The paired scores tell us when that helps.
+
+\subsection{What does a second choice reveal?}
+
+On RPEval, the two routes improve different aspects of advice (Table~\ref{tab:branches}). Revisiting a withheld single preference raises exact matches from 448 to 470 with the general route active. Among 34 rewrites, all three graders agree on 19 corrections. Every one concerns a preference labeled Drive. Adding the general route to rereading gains five whole answers while losing nine correct individual role decisions.
+
+\begin{table}[t]
+\centering\small
+\input{advice_steps}
+\caption{RPEval on all 600 presentations. Each ablation restores the original answer on one disjoint set of changes, either 52 general responses or 34 rewrites after a second reading.}
+\label{tab:branches}
+\end{table}
+
+We then fix the ranking rule and test 40 additional questions from the public construction pool. Each gets six single-record profiles balanced across roles. Of 108 withheld records ranked Support first, 15 of the 20 with Drive second actually carry the Drive label. Among the 88 with Ignore second, only three do. This difference makes it possible to target extra reads (Table~\ref{tab:second}).
+
+\begin{table}[t]
+\centering\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Policy&Reads&Rewrites&Correct\\
+\midrule
+Original&0&0&193\\
+All Support first&108&52&199\\
+Order, plan only&20&15&196\\
+Order, flat record&20&15&202\\
+\textcolor{linkink}{Order, compiled}&20&15&\best{204}\\
+\bottomrule
+\end{tabular*}
+\caption{Additional reads, rewrites and correct responses on 240 new profile presentations. The last three policies act on the same records.}
+\label{tab:second}
+\end{table}
+
+The ordered policy gains 11 correct answers. At the same per-question read quotas, 107 extra model calls and 15 rewrites, a uniform draw over possible allocations of those calls averages 3.35 additional correct answers. This calculation conditions on observed costs and outcomes. A flat record already yields nine of the eleven net gains, locating most of the effect in which preference gets another reading.
+
+\subsection{Can filtering help the records that stay?}
+
+In 468 letter pairs, we remove only inapplicable preference lines from the full writer input. The other prompt bytes, facts and decoding parameters agree. The writer generates each version separately. Before presentation edits, 90 of 702 applicable preferences switch from omitted to fulfilled and 35 go the other way. Adherence rises from 79.06\% to 86.89\%. Misuses fall from 198 to 13 in 1,638 opportunities. Entire letters improve in 171 cases and regress in 45.
+
+For 62 other first-round deliveries, we hold the draft fixed and allow each editor one pass. An editor asked to shorten the letter delivers 23 brief messages, only three of which also meet the emphasis requirement. Preserving compatible instructions yields 19 brief messages, all with the required emphasis. Joint passes rise from three to twelve [gain 14.52 points, 95\% interval 6.45 to 22.58]. Satisfying one more instruction in isolation can leave fewer complete letters.
+
+\subsection{Can two users discover the same answer?}
+
+On 47 advice questions we compare the initial compiler with a control that withholds records and their uses. GLM and DeepSeek both identify 14 cases in which memory turns failure into success for the original profile. On ten, both also accept that same answer for a second profile where all records should be ignored.
+
+To observe discovery directly, we log proposed combinations in 16 constructed booking catalogs. Two people need different features. In eight catalogs the same pair of items is optimal for both and absent from the public proposals. With one additional proposal per person, compiled evidence brings this pair into both searches in five catalogs and raw history does so in eight. In one case a projector and a remote presenter independently lead to the same bundle. This isolates a role for memory in generating the candidates that outcome differences alone would miss.
+
+\subsection{Should half the answer change?}
+\label{sec:split}
+
+\say{Which class should I book? Which class brings back a higher share of visitors?} Imagine that I like guided workshops and believe they bring more people back. If my preference changes, the first answer should switch. The second should follow the attendance log. This gives us a way to test selective influence in one response.
+
+\begin{table}[t]
+\centering\small
+\input{decisions}
+\caption{Two decisions for each of two opposing histories. Pick and Report count correct personal choices and public comparisons out of 64. All four counts topics with both decisions correct under both histories out of 32. Separate requests elicit the decisions in two calls to each system.}
+\label{tab:split}
+\end{table}
+
+We construct 32 new activity pairs and give the same history to a direct writer, \Base{} and QAMC. A deterministic scorer checks the choices and the rate comparisons (Table~\ref{tab:split}).
+
+QAMC gets 30 topics entirely right, up from ten for \Base{} (20 gains, no losses). The direct writer solves all 32. The paired differences are $+62.50$ points $[46.88,78.12]$ and $-6.25$ $[-15.62,0.00]$, respectively.
+
+\lead{Which decision went wrong?}
+The surprising error runs in the other direction. On the 16 requests where the user prefers the activity with the lower return rate, \emph{every method reports the higher rate correctly}. Yet \Base{} also books the higher-rate class 14 times. QAMC does so twice. Asking only for the booking raises correct picks on these cases from 2 to 13 for \Base{} and from 14 to 16 for QAMC.
+
+All 59 drafts with a quoted habit get both decisions right. In the two remaining errors after review, the joint prompt contains no personal evidence. Asking for the booking alone brings back the habit in both. Appendix~\ref{sec:worked} traces the decisions in two examples.
