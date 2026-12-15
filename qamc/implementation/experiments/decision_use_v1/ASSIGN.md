@@ -14,3 +14,13 @@ Order the two calls by hashes of the assignment key and condition. Run the norma
 * A tie cannot establish equivalence. Avoid interpreting an improvement over one archived draw as evidence for assignment indices. Compare the two newly generated arms.
 
 Use [assign_run.py](assign_run.py) with `ROOT OUT ASSETS --live`, then `--replay --save FILE`. Execution hash `c4672df8aeff46a4624ba89783760803b74f84adc5523be0b292a871472db444`. Input hash `88561bf0efffa942b76ae6a84b14e3a5d96cb26e0b9ac82e2c3dece62d22ab95`. Verified offline on 239 pairs, including 192 with type-compatible alternatives from distinct sources.
+
+## Additional checks specified from inputs while jobs ran
+
+The [input screen](assign_screen.py) counts the complete plan, including decisions without evidence. All 21 single-link inputs (7 advice and 14 persistence) have two to six decisions. No writer sees a single link with a single possible target. Single-link results therefore cover a simpler assignment problem and cannot serve as a pure formatting control.
+
+Also check two different sources of the same type under identical instructions, each connected to a decision that lacks the other's source. In the [input metadata](assign_screen.json), 128 persistence and three advice positions meet this condition. All fall within the original screen. It restricts the structural test without determining semantic compatibility. The other 61 first-screen positives remain in the primary contrast.
+
+For persistence start from all Flat and insert Linked on each subset, retaining required siblings. Report the four combinations for cross-source positions and their complement. The interaction can matter for a three-draw outcome. Count the number of tasks and source groups with changes. Compare early and late writer and grader order as a sensitivity check. These analyses share the same pairs as the primary assessment.
+
+Rebuild with `python -B assign_screen.py ROOT OUT ASSETS`. No grades or generated responses enter the screen.
