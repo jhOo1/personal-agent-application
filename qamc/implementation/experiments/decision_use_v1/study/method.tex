@@ -37,7 +37,7 @@ The writer sees the request, the decisions and the evidence attached to each. Th
 \lead{Is an optional preference safe to omit?}
 Two users ask for an anniversary dinner menu. One cooks only simple recipes. The other enjoys spicy food. The reader ranks both preferences as optional. Its next choice for simplicity is to require it. For spice, it is to omit it. The uncertainty concerns \emph{how strongly} simplicity should constrain the menu and \emph{whether} spice should enter it at all.
 
-For a single withheld preference ranked optional first, QAMC asks whether the reader's top two actions agree on using it. If so, we check for a missed requirement. The order determines \emph{what to inspect}. A link $(i,s,d,u)$ from a source span to a concrete decision determines \emph{what to change}. The first cook gets quick recipes. The second keeps the original menu.
+For a single withheld preference ranked optional first, QAMC reopens the choice only if both leading roles favor use. A second reader must link a source span to a concrete decision before the writer revises the answer. The order determines \emph{what to inspect}. The link determines \emph{what the writer may use}. The first cook gets quick recipes. The second keeps the original menu.
 
 \lead{After writing.}
 A general draft $y$ supplies new evidence about what the writer did. A reviewer can locate a missing personal fact or an inference that the user's opinion may have encouraged. We distinguish the information the reviewer needs from what the editor receives (Algorithm~\ref{alg:use}).

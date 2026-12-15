@@ -32,11 +32,11 @@ My allergy might lead the agent to Oak's tofu bowl. A colleague without the alle
 Even an admitted constraint can fail to reach the answer. We test what happens to the \emph{same} preference when other records leave the writer's input. In correspondence, the writer follows 610 of 702 retained preferences after filtering, up from 555. QAMC also revisits a draft when the writer needs a missing fact or the reasoning warrants a check.
 
 \lead{Contributions.}
-We link each proposed use of a record to a decision. QAMC separates the evidence that warrants a second look from the evidence that should reach the writer. We test both choices by reallocating a fixed number of reads and edits, then changing which records the writer sees on the same drafts.
+We separate two decisions about personal memory. When should the agent take a second look? Which evidence should reach the writer? QAMC links records to individual decisions so it can vary these choices separately. We test both and ask when a draft already meets the user's needs.
 
 \section{Related Work}
 \lead{Selecting personal evidence.}
-Personal representations and reflective memory management help agents access a user's history \citep{liu2025pplug,tan2025rmm}. MemGate filters unreliable memories \citep{zhang2026memgate}. RUMS estimates how informative a record is about a response \citep{fisher2026response}. Des2Gen separates applicability decisions from writing \citep{jang2026apply}. We reuse RP-Reasoner's intent ranking \citep{feng2026rpeval} in advice. Holding the top choice fixed lets us test whether the rest of the order predicts the value of another read.
+Personal representations and reflective memory management help agents access a user's history \citep{liu2025pplug,tan2025rmm}. MemGate filters unreliable memories \citep{zhang2026memgate}. RUMS estimates how informative a record is about a response \citep{fisher2026response}. Des2Gen separates applicability from writing \citep{jang2026apply}. RP-Reasoner combines rankings to select an intent \citep{feng2026rpeval}. We reuse its prior ranking to decide when a withheld preference warrants another look, holding the top intent fixed.
 
 \lead{Controlling influence.}
 Persistent histories can elicit cross-domain leakage and sycophancy \citep{pulipaka2026persist,ning2026memadapter}. Recent work studies how to organize memory and how to present admitted records \citep{hannoon2026structured,liu2026admit}. We ask when a record should reach a reviewer but stay out of the next writer input. We test this directly with different evidence on the same draft.

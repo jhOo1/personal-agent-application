@@ -86,7 +86,14 @@ Selective, raw record&20&15&9/0&202\\
 By rereading just 20 records, QAMC retains 10 of the 11 corrections to decisive preferences and avoids all 11 regressions on records that should go unused (Table~\ref{tab:second}). Qwen finds 11 gains overall [4.58 points, 95\% interval 2.08 to 7.08]. On the same 15 edits GLM finds ten gains and DeepSeek nine, both with no losses. Uniform allocations matching reads per question, 107 extra calls and 15 rewrites average 3.35 net gains under Qwen.
 
 \lead{A stronger instruction?}
-Telling the writer to treat the preference as decisive gains ten answers on the selected 15 rewrites but loses seven on the other 37. The order predicts \emph{where} this instruction helps (Appendix~\ref{sec:readcontrols}).
+A decisive instruction gains ten answers on the 15 selected rewrites but loses seven on the other 37. At 15 rewrites, compilation adds just two correct answers over raw records. The larger difference lies in which records we reread (Appendix~\ref{sec:readcontrols}).
+
+\lead{Does the draft still need the preference?}
+One draft already suggests building models to a user who enjoys crafts. Another prescribes a treadmill to someone who refuses to use one. Both records rank optional first and decisive second. Only the workout needs a change.
+
+In a separate test on 361 new questions, a reviewer blind to the ranking flags nine of the 14 drafts with this order. Screening before compilation cuts QAMC's 12 rewrites to nine. Qwen and DeepSeek each accept the same answers under both policies. Both identify the same six corrections. Qwen alone finds one regression.
+
+At a fixed need level (a possible improvement, $N=1$), Qwen finds three gains and one loss in six rewrites with decisive use second. With omission second it finds 23 gains and 73 losses in 155 rewrites (Appendix~\ref{sec:draftscreen}).
 
 \subsection{Can filtering help the records that stay?}
 

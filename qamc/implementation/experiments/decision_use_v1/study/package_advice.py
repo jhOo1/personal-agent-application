@@ -17,6 +17,9 @@ from confirmation_results import require
 from support_results import load
 from intent_results import prepare, policy
 import omission_probe
+import need_gate
+import need_budget
+import need_regrade_results
 import omission_results
 import matched_calls
 from qamc import decision_use, situational_use
@@ -50,6 +53,19 @@ def rows():
         yield row
 
 
+def screen():
+    main,receipts,other=[load(n) for n in ("need_paired","need_receipts","need_deepseek")]
+    first=need_budget.heldout(main)
+    second=need_regrade_results.join(main,receipts,other)
+    for a,b in zip(first,second,strict=True):
+        require(a["key"]==b["key"],"Wrong paired advice")
+        row=dict(order=a["order"],need=a["grade"],link=a.get("linked"))
+        if "base" in a:
+            for model,item in (("Qwen",a),("DeepSeek",b)):
+                row[model]=[item[key]["Macro"] for key in ("base","rescue")]
+        yield row
+
+
 def prompts():
     tree = ast.parse((EXP/"role_instruction_run.py").read_text(encoding="utf-8"))
     direct, = [ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and
@@ -62,6 +78,7 @@ def prompts():
                 "Writer":decision_use.WRITE, "Additional guidance for situation links":situational_use.GUIDANCE,
                 "Direct optional instruction":direct["optional"], "Direct decisive instruction":direct["decisive"],
                 "Omission check":omission_probe.PROMPT,
+                "Draft need check for the separate advice extension":need_gate.PROMPT,
                 "Initial compiler exclusion expressions for multiple records":rule}
     return "\n\n".join("## "+title+"\n\n"+v.strip() for title,v in sections.items())+"\n"
 
@@ -83,6 +100,14 @@ The original field gives the initial outcome. The reread, plan and raw fields gi
 Probe is true for a proposed decision that cites literal spans from both inputs, false for an empty reply object, null for an invalid or ineligible case. Repair identifies responses recovered by allowing quotes inside the three fields. Judgments give original and rewritten outcomes on the 15 changed responses for Qwen3.8-Flash, GLM-5.3-Flash and DeepSeek Flash. Unchanged replies have zero paired effect. The script resamples entire questions.
 
 The allocation comparison fixes reads per question and counts all allocations with exactly 107 extra model requests and 15 rewrites. It uses observed costs retrospectively. Prompts.md contains selected system instructions and the exclusion expressions for the earlier multi-record compiler. The counts require no model access. This is a score replay. It does not regenerate answers or redistribute benchmark requests.
+
+## Separate question-level draft check
+
+    python -I replay_screen.py
+
+Each row in screen.json represents one of 361 additional questions with one record. A missing order means the initial decision cannot be reopened. The independent reviewer sees only the question, record and original draft. Need is 0 for no change, 1 for an opportunity and 2 for a concrete deficit. Positive reviews must quote the record and draft. A link indicates that the original compiler could substantiate a use. We store a pair of scores for each grader on all BCA and positive BAC cases. The first score is for the initial draft and the second for the compiled answer or the plan with an optional record when no link exists. The other positions have zero paired effect by design and no absolute grade is imputed.
+
+The script computes the mean net change in whole-answer successes after averaging all ties under a write cap. It resamples questions, recomputes the common cap in every sample, and displays 95% percentile intervals based on 10,000 draws. The rank, need, link, positive, positive_link and graded rules respectively use uniform BCA, need alone, links first within BCA, positive BCA, links first among positive BCA and decreasing positive need within BCA. The separate screen does not enter Table 6.
 """
 
 
@@ -90,6 +115,8 @@ def main():
     records = list(rows())
     files = {"README.md":README, "Prompts.md":prompts(),
              "replay_advice.py": (HERE/"replay_advice.py").read_text(encoding="utf-8"),
+             "replay_screen.py": (HERE/"replay_screen.py").read_text(encoding="utf-8"),
+             "screen.json":json.dumps(list(screen()),indent=2)+"\n",
              "profiles.json":json.dumps(records, indent=2)+"\n"}
     forbidden = re.compile(r"sk-[a-zA-Z0-9]{12,}|[a-z]:[\\/]|/Users/|@[\w-]+\.|Bearer |personal-agent-application|github\.com", re.I)
     target = EXP/"output/QAMC_Advice_Replay.zip"
@@ -105,6 +132,11 @@ def main():
         proc = subprocess.run([sys.executable,"-I","-B","replay_advice.py"],cwd=tmp,check=True,
                               stdout=subprocess.PIPE, text=True)
         require("150923618 3.35366" in proc.stdout, "Wrong allocation result")
+        check = subprocess.run([sys.executable,"-I","-B","replay_screen.py"],cwd=tmp,check=True,
+                               stdout=subprocess.PIPE,text=True)
+        require("9 [3.21429, 1.50932, 3.75, 5.0, 5.0, 5.0]" in check.stdout
+                and "9 [3.85714, 1.81988, 4.5, 6.0, 6.0, 6.0]" in check.stdout,
+                "Wrong draft-screen result")
         print(proc.stdout)
         target.write_bytes(path.read_bytes())
     print(target.name,sha256(target.read_bytes()).hexdigest())

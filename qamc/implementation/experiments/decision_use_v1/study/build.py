@@ -22,6 +22,8 @@ import role_instruction_results
 import omission_results
 import review_budget_results
 import public_screen_results
+import need_budget
+import need_regrade_results
 
 ORIGINAL = figures.FIG.parent
 OUTPUT = EXP / "output"
@@ -99,7 +101,39 @@ def matched_advice():
     return result
 
 
+def check_advice_extension():
+    ledger=need_regrade_results.load("need_paired")
+    receipts=need_regrade_results.load("need_receipts")
+    first=need_budget.heldout(ledger)
+    second=need_regrade_results.join(ledger,receipts,need_regrade_results.load("need_deepseek"))
+    costs=need_budget.costs(ledger,receipts)
+    assert [costs[m]["total"]["responses"] for m in ("original","binary")]==[78,68]
+    assert len(first)==361 and sum(bool(r["order"]) for r in first)==277
+    assert sum(r["order"]=="BCA" for r in first)==14
+    assert sum(r.get("linked",False) for r in first if r["order"]=="BCA" and r["grade"])==9
+    for rows,loss,changes in ((first,1,[(3,1),(23,73)]),(second,0,[(3,0),(36,77)])):
+        assert need_budget.quota(rows)==9
+        for method,n in (("original",12),("binary",9)):
+            x=need_budget.single(rows,method)
+            assert (x["writes"],x["gain"],x["loss"])==(n,6,loss)
+        assert not any(need_budget.paired(rows,"binary","original",0)[k] for k in ("gain","loss"))
+        cells=need_budget.breakdown(rows)
+        for k,n,(plus,minus) in zip(("BCA_1","BAC_1"),(6,155),changes):
+            c=cells[k]["all"]
+            assert (c["n"],c["wins"],c["losses"])==(n,plus,minus)
+    def corrections(rows):
+        return {r["key"] for r in rows if need_budget.action(r,"binary") and need_budget.gain(r)>0}
+    assert corrections(first)==corrections(second)
+    cells=need_budget.breakdown(first)
+    assert [cells[k]["all"]["base"] for k in ("BCA_1","BAC_1")]==[3,132]
+    assert cells["BAC_1"]["verified"]==dict(n=50,wins=7,losses=24,base=43)
+    assert [round(need_budget.policy(first,m,9)["delta"]["Macro"],2) for m in
+            ("rank","need","linked","joint")]==[3.21,1.51,3.75,5]
+    assert need_budget.resample(first,need_budget.DRAWS)["linked"]==[0,0.78]
+
+
 def validate_screens():
+    check_advice_extension()
     data = omission_results.report(comparisons.load("omission"), comparisons.load("omission_repair"))
     assert data == comparisons.load("omission_stats")
     obs = data["policies"]

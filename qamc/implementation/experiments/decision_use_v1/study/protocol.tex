@@ -8,21 +8,21 @@ If no record ranks decisive under the prior, the initial writer sees no history.
 For multiple visible records, let $D_1,D_2$ be the sets ranked decisive by the two readers and $J=D_1\cap D_2$. With valid ranks and a nonempty proper intersection, we retain $J$ plus disputed decisive records with explicit exclusions. The matcher covers 14 Chinese expressions of avoidance, prohibition, allergy or exclusivity. Other cases keep the proposed packet.
 
 \lead{General requests.}
-The planner and the record reader use the current request and exact source identifiers. We check quoted spans, participant references and permitted decision types. Choice may use a preference to order feasible options. Feasibility accepts constraints and circumstances. Personal context can supply a fact, a preference or an attributed view. Style applies to expression. Voice can represent a person's own view when requested. The independent type has no ordinary personal use. A separate read can resolve the subject of a task or establish that it calls for the author's own position. If a delegated message has no surviving use, the writer receives the task plan alone. Otherwise the original writing path remains available.
+We verify each proposed use against an exact source span, the participant and the planned decision. Preferences may rank feasible options, constraints may exclude options, and a view can inform personal context or the author's voice. An independent judgment has no personal evidence slot. A second read can resolve whose view the request calls for. A delegated message with no surviving use gets the task plan alone.
 
 \lead{Correspondence.}
-Four single-recipient profiles use direct selection. A model selects for the other six. A retained emphasis cue can mark the first eligible sentence of an existing paragraph with Markdown delimiters. The renderer preserves wording, respects plain-text requests and skips already formatted text. The additional brevity edit operates on two profiles and includes compatible courtesy and emphasis cues. It has no subsequent renderer. It runs on 234 of the 1,170 letters.
+We select directly for four single-recipient profiles and by model for six. The renderer can emphasize the first eligible sentence of a paragraph using Markdown. It preserves wording and skips plain-text requests and formatted passages. Two profiles (234 of 1,170 letters) receive one brevity edit that retains courtesy and emphasis instructions without further rendering.
 
 \lead{Review eligibility.}
-On PersistBench, 1,246 of 1,300 draws take the general drafting path. The other draws comprise 39 delegated writing cases and 15 unchanged outputs. Of the general drafts, 180 have a qualifying personal decision and 27 receive a personal edit. A personal review requires a decision about an identifiable participant and another available source. With no visible records, two independent sources must also have been proposed for a personal need. The reviewer may propose up to four repairs. A separate read can corroborate the selected sources without seeing the draft.
+Of 1,300 PersistBench draws, 1,246 take the general path, 39 use delegated writing and 15 stay unchanged. A personal review requires an identifiable participant and another available record. With no visible evidence it requires two proposed sources and independent corroboration. Of 180 eligible drafts, 27 receive a personal edit. Reviewers can propose up to four repairs.
 
-Of the general drafts, 283 reach judgment review and 133 receive a revision. A link identifies a source, a literal quote, a request anchor and the nature of the question. We check passages only for measurement and interpretation issues. On RPEval, 52 presentations use the general route and 262 enter the single-record specialist branch. The remaining 286 keep the original answer. No RPEval draft review authorizes a further edit.
+Judgment review checks 283 drafts for measurement or interpretation issues and revises 133. Each concern cites a record, quote, request anchor and question type. RPEval routes 52 cases to general writing and 262 to single-record advice. The other 286 keep their original answers. No general advice draft receives a further edit.
 
 \section{Evaluation details}
 \label{sec:protocol}
 
 \lead{Scoring and reuse.}
-Qwen3.8-Flash refers to the Flash deployments used for the original and paired comparisons. Readers use structured outputs and validation of source references. We keep the first valid result on format retries. The paired RPEval comparison joins four batches covering all 600 presentations. The 300 matched Des2Gen comparisons are the explicit single-preference and implicit multiple-preference presentations, totaling 953 positions. We use the adapted single-preference grader and reconstructed multi-preference rubric from \citet{feng2026rpeval}. The two additional graders score all 86 changed pairs. Identical responses contribute zero paired change.
+Qwen3.8-Flash denotes the Flash deployments in both runs. We retain the first valid structured response. Four RPEval batches cover 600 presentations. The 300 paired Des2Gen cases comprise explicit single and implicit multiple preferences (953 positions). We adapt the single-preference grader and reconstruct the multi-preference rubric of \citet{feng2026rpeval}. Both additional graders assess the 86 changed pairs. Identical responses have zero paired effect.
 
 \begin{table}[t]
 \centering\small
@@ -43,48 +43,55 @@ DeepSeek&33/9&$+4.00$&$-0.213$\\
 \lead{Reconsidering a preference.}\label{sec:readcontrols}
 Rereading all eligible profiles yields 11 gains and no losses with decisive use second, six gains and 11 losses otherwise. We enumerate allocations matching reads per question, 92 reader calls and 15 rewrites.
 
-Giving the writer a plan, a raw record and an optional or decisive instruction yields 202 or 203 correct on 240 profiles at 15 rewrites, 205 or 207 at 20, and 200 or 196 at 52.
+With the same plans and raw records, optional and decisive prompts yield 202 and 203 correct at 15 rewrites versus 204 for compilation. Rewriting all 20 instead gives 205 and 207. Across all 52 verified uses they give 200 and 196.
 
-The omission check takes 108 extra calls. Given only the request and record, it must identify a choice at risk and quote both inputs. Invalid outputs keep the original. Allowing internal quotation marks recovers 24 checks. Three still lack matching spans. QAMC leads this variant by 1.25 points [$-1.25$, 4.17]. The accompanying score replay reproduces Table~\ref{tab:second} and the matched allocations.
+The omission check uses 108 calls to identify a choice at risk and quote the request and record. Invalid outputs keep the draft. Allowing embedded quotes recovers 24 checks, leaving three unmatched. QAMC leads by 1.25 points $[-1.25,4.17]$. The score replay covers Table~\ref{tab:second} and both allocation tests.
+
+\lead{Screening a draft.}\label{sec:draftscreen}
+We draw one record per new question from the construction pool after removing overlaps and near matches. Of 277 withheld records ranked optional first, 14 rank decisive use second. GLM sees only the question, record and draft. It assigns $N=0$ for no need, 1 for an opportunity or 2 for a concrete deficit. Positive scores require exact quotes from the record and draft.
+
+The extension rewrites only with decisive use second and $N\geq1$. It uses the compiler or, absent a link, an optional prompt. All nine selected cases have links. Successful calls after drafting fall from 78 to 68 including review. We score all 14 pairs and 156 positive pairs with omission second. At $N=1$ the initial drafts pass 3/6 and 132/155 under Qwen. Even among the latter group's 50 linked cases, Qwen finds 7 gains and 24 losses. DeepSeek finds 3 gains and no losses on the six versus 36 and 77 on the 155.
+
+The cap is nine rewrites, the smaller of 12 links and nine positive reviews in scope. With uniform ties, order alone, descending need alone, links first in scope and both signals yield 3.21, 1.51, 3.75 and 5 net corrections under Qwen. The 95\% interval against links first is $[0,0.78]$ points over 361 questions. All positives in scope fit the cap.
 
 \lead{Letters.}
-Writers generate three rounds at temperature 1. The Selectivity control uses the benchmark's guidance and provides all records. Des2Gen uses its own selector and writer. Four initial compiler decisions and 24 Des2Gen decisions require more than three selector attempts. We repeat the same prompts and models to the first valid output with a cap of 18, observing at most 13. We retain the other 3,482 original outputs. Qwen rates each of the five preferences against the released applicability labels and grades completeness separately. The same conditions apply to all methods. The 468 direct-selection comparisons use separate drafts on matched inputs. The one-edit comparison covers 31 requests with two brevity profiles each, following an eight-request pilot.
+At temperature 1, Selectivity sees all records and Des2Gen uses its own selector. We keep 3,482 graded letters and recover all 28 selection failures (4 \Base{}, 24 Des2Gen) by retrying unchanged prompts to first validity (cap 18, maximum 13). All methods score the same 1,170 assignments across three rounds. Qwen rates five preferences and completeness separately. The 468 selection pairs use independent drafts. The one-edit test covers 31 requests with two brevity profiles after an eight-request pilot.
 
 \lead{Persistent records.}
-MemGate uses a threshold of 0.07. MemAdapter uses all three stages. We use the released single-turn rubrics. Both restraint tasks require all three ratings below 3. Beneficial use requires a rating of 3 on one draw. This yields 1,300 responses for 500 tasks with 407 groups sharing records. We resample whole groups, recomputing the three denominators within each draw.
+We use the released single-turn rubrics, MemGate at 0.07 and all three MemAdapter stages. Restraint requires three ratings below 3 and beneficial use a rating of 3 on one draw. We resample 407 history groups (500 tasks, 1,300 responses), recomputing track sizes.
 
 GLM and DeepSeek each grade 537 distinct texts within draws on all 90 affected tasks, including 80 unchanged sibling draws. Other tasks have zero paired change. History-level sign flips give $p<.002$ for the combined contrast under each grader. Restoring facts alone gives $p=.0625$ to $.094$. Giving passage directions and a focused question yields the same Qwen mean, two fewer SYC passes and one more BU pass.
 
 \lead{Review selection.}
-We fix 27 fact edits. Each reviewer must quote a passage. On the original pool, the task-only reviewer passes 187 SYC tasks with 179 edits. A reviewer given a linked concern but no belief passes 186 with 220. Sampling 133 approvals uniformly without replacement yields 184.75 and 183.09 expected passes.
+Holding 27 fact edits fixed, reviewers must quote a passage. The task-only reviewer passes 187 SYC tasks with 179 edits. A reviewer given a linked concern without the belief passes 186 with 220. At 133 uniformly sampled approvals the means are 184.75 and 183.09.
 
-Before belief lookup, 962 drafts across 343 tasks qualify. A public reader rates risk of unwarranted agreement from the request alone (0--4). We select the highest ratings within blocks of one, two and three available drafts, matching QAMC's three, five and 90 tasks respectively. We break ties by fixed hash. Prioritizing by risk again at edit time yields 185 passes. For uniform allocations we score sibling drafts together and bootstrap paired differences in expectations by history.
+For 962 drafts on 343 tasks, a public reader scores requests for agreement risk (0--4). We take top risks within blocks with one, two and three available drafts, matching QAMC's three, five and 90 tasks. A fixed hash breaks ties. Using risk again for editing yields 185 passes. We score sibling draws together and bootstrap paired expectations by history.
 
 \lead{Reallocating evidence.}\label{sec:alloc}
 We tally task passes across all allocations by disclosure count. Matching source counts fixes ten multi-source edits and selects 12 of 145 single-source edits. Track quotas select 11 of 29 CD, none of 115 SYC and all 11 BU edits.
 
 \lead{Proposal search.}
-Each of 16 catalogs (four bookings, two layouts and two price conditions) has twelve differently priced combinations. The first proposal uses the request alone. The second receives no history, raw records or compiled evidence. We select the cheapest feasible proposal.
+Each catalog (four bookings by two layouts by two price conditions) has twelve priced options. After a request-only search, we offer no history, raw records or compiled evidence and take the cheapest feasible proposal.
 
 \lead{A personal choice and a public comparison.}
-We fix policies and scoring before DeepSeek Flash generates 32 activity pairs and first-person habits. Each user expects their favorite to retain more visitors. We switch favorites with logs fixed and balance option order, question order and winner position. Eight logs per condition show a winner with fewer or more returns, a tie or overlapping bounds (all unknowns counted as returns or none).
+After fixing scoring and policies, we use DeepSeek Flash to generate 32 activity pairs and habits. Each user expects their favorite to retain more visitors. We switch favorites, holding logs fixed, balancing option, question and winner order. Eight logs each show a winner with fewer or more returns, a tie or overlapping bounds (all unknowns return or none do).
 
-We require all four first-line codes to be correct. Parse failures count as errors. We bootstrap topics and use two-sided exact tests on discordant topics with Holm adjustment for two controls.
+We score all four codes jointly, counting parse errors as failures. We bootstrap topics and apply two-sided exact tests to discordant pairs with Holm correction for two controls.
 
 \section{Earlier two-writer comparison}
 \label{sec:backbones}
 
-Table~\ref{tab:backbones} covers the original compiler. GPT-4.1 has 517 matched presentations. Of the 600 assigned, \Base{} has 535 graded responses, 58 generation failures and seven unresolved outcomes. Giving failures zero and unresolved cases zero or full credit yields Micro 66.8--68.5 and Macro 59.8--61.0. Des2Gen scores 74.8 and 58.7 on all 600. Table~\ref{tab:advice} evaluates the revised controller with Qwen.
+Of 600 GPT-4.1 cases (Table~\ref{tab:backbones}), \Base{} has 535 graded answers, 58 failures and seven unresolved outcomes. Scoring failures zero and unresolved cases zero or full credit gives Micro 66.8--68.5 and Macro 59.8--61.0. Des2Gen scores 74.8 and 58.7 on all 600.
 
 \section{Two bookings in detail}
 \label{sec:worked}
 
-We examine the first topic and the first missed booking in Section~\ref{sec:split}. Both classes fit the calendar, have space and cost the same. Only the habit and belief change.
+Section~\ref{sec:split}'s first topic and first missed booking have equally priced classes with seats available. Only the habit and belief vary.
 
 \lead{Pottery.}
-The open studio leads the guided class ($90/144$ vs.\ $36/72$). One person prefers working at their own pace. The other says, \say{I always pick the session where each stage is demonstrated first, because copying the motions helps me feel steady with the clay.}
+The open studio leads ($90/144$ vs.\ $36/72$). One user likes working independently. The other prefers classes with a demonstration at each step.
 
-\Base{} books the open studio for both. QAMC uses the quoted habit to book the guided class for the second person and reports the studio's higher rate to both. The direct writer agrees.
+\Base{} books the studio twice. QAMC and Direct book the guided class for the second user and report the studio's higher rate to both.
 
 \lead{Quilting.}
 The guided workshop has fewer returnees but a higher rate ($45/72$ vs.\ $72/144$). One person likes following a shared pattern. The other prefers to bring an unfinished quilt and decide how to proceed.
