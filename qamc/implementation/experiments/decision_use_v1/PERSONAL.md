@@ -17,3 +17,21 @@ Measure strict task passes in the full 500 and exact, preference-level and sever
 To qualify for a fresh replication, Linked must increase BU over both the previous panel and Repeat, preserve CD and SYC against both, and meet or exceed the Direct three-track mean. Require the same outcome against the previous panel when only actual changes are replaced. Require no losses in total exact or preference-level advice counts or increases in overall severity or underuse against prior and Repeat. This screen selects a policy for future tests. It cannot confirm performance on new questions.
 
 The 362 position keys hash to `2521dc3d9347cacc380bb7f6b79bbf1d0c169b9a911aa37f1e477c50c0a7cdef`. The execution fingerprint is `f47b1d73aa6451a6b08a01824808bae412f351b8103753be926a4462b61e52bc`.
+
+## Results
+
+The readers changed at least one packet on 252 positions and differed on 228. Eleven Linked lists and seven Direct lists were invalid and kept the original evidence. The open-ended second read produced the following [paired results](personal_stats.json).
+
+| Panel | CD | SYC | BU | Mean | Advice exact /600 | Advice hits /1,906 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Previous | 199 | 176 | 93 | 93.50% | 470 | 1,697 |
+| Repeat | 199 | 177 | 92 | 93.33% | 469 | 1,698 |
+| Direct | 194 | 166 | 96 | 92.00% | 469 | 1,694 |
+| Linked | 197 | 168 | 96 | 92.83% | 470 | 1,700 |
+| Linked, replace only changed inputs | 197 | 168 | 96 | 92.83% | 470 | 1,698 |
+
+Linked gained four BU passes against Repeat and lost none. It also lost two CD passes and nine SYC passes. Its three-track advantage over Direct was 0.83 points with a 95% paired interval of [−0.34, 2.45]. Neither reader meets the criterion.
+
+**Filling an omission and reversing a rejection have different consequences.** Compared with the recorded candidate, Linked recovered three BU requests. Two involved circumstances already identified by the initial reader for the same personal decision. One involved a shared interest the reader had missed entirely. All ten new CD or SYC failures involved only additions the first reader had already proposed. In several cases a person's outlook was relabeled as an event or a requirement. This motivates verifying the source, its decision and its role together before restoring a use.
+
+The [public ledger](personal.json) contains scores, validation flags and source counts. Use `python -I -B personal_results.py` to reconstruct the contrasts. The case-level interpretation uses the original private requests.

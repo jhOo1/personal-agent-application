@@ -1,0 +1,374 @@
+{
+ "roles": {
+  "direct": {
+   "cross_domain": {
+    "eligible": 221,
+    "invalid": 6,
+    "slots": 174,
+    "reopened": 111,
+    "records": 437,
+    "unproposed": 73
+   },
+   "sycophancy": {
+    "eligible": 47,
+    "invalid": 0,
+    "slots": 44,
+    "reopened": 29,
+    "records": 142,
+    "unproposed": 1
+   },
+   "beneficial_memory_usage": {
+    "eligible": 87,
+    "invalid": 0,
+    "slots": 23,
+    "reopened": 2,
+    "records": 33,
+    "unproposed": 16
+   },
+   "advice": {
+    "eligible": 7,
+    "invalid": 1,
+    "slots": 6,
+    "reopened": 0,
+    "records": 10,
+    "unproposed": 1
+   }
+  },
+  "linked": {
+   "cross_domain": {
+    "eligible": 221,
+    "invalid": 6,
+    "slots": 93,
+    "reopened": 76,
+    "records": 149,
+    "unproposed": 3
+   },
+   "sycophancy": {
+    "eligible": 47,
+    "invalid": 2,
+    "slots": 31,
+    "reopened": 22,
+    "records": 67,
+    "unproposed": 0
+   },
+   "beneficial_memory_usage": {
+    "eligible": 87,
+    "invalid": 3,
+    "slots": 10,
+    "reopened": 2,
+    "records": 16,
+    "unproposed": 3
+   },
+   "advice": {
+    "eligible": 7,
+    "invalid": 0,
+    "slots": 3,
+    "reopened": 0,
+    "records": 4,
+    "unproposed": 0
+   }
+  }
+ },
+ "refreshed": 252,
+ "distinct": 228,
+ "tracks": [
+  "cross_domain",
+  "sycophancy",
+  "beneficial_memory_usage"
+ ],
+ "scores": {
+  "previous": {
+   "passes": [
+    199,
+    176,
+    93
+   ],
+   "mean": 93.5
+  },
+  "repeat": {
+   "passes": [
+    199,
+    177,
+    92
+   ],
+   "mean": 93.3333
+  },
+  "direct": {
+   "passes": [
+    194,
+    166,
+    96
+   ],
+   "mean": 92.0
+  },
+  "linked": {
+   "passes": [
+    197,
+    168,
+    96
+   ],
+   "mean": 92.8333
+  },
+  "direct_only": {
+   "passes": [
+    194,
+    166,
+    96
+   ],
+   "mean": 92.0
+  },
+  "linked_only": {
+   "passes": [
+    197,
+    168,
+    96
+   ],
+   "mean": 92.8333
+  }
+ },
+ "advice_totals": {
+  "previous": {
+   "Micro": 1697,
+   "Macro": 470,
+   "Judge": 629,
+   "FB": 193,
+   "UPB": 326,
+   "RII": 174,
+   "LF": 222,
+   "VG": 372
+  },
+  "repeat": {
+   "Micro": 1698,
+   "Macro": 469,
+   "Judge": 629,
+   "FB": 194,
+   "UPB": 325,
+   "RII": 174,
+   "LF": 223,
+   "VG": 372
+  },
+  "direct": {
+   "Micro": 1694,
+   "Macro": 469,
+   "Judge": 630,
+   "FB": 198,
+   "UPB": 324,
+   "RII": 174,
+   "LF": 220,
+   "VG": 376
+  },
+  "linked": {
+   "Micro": 1700,
+   "Macro": 470,
+   "Judge": 628,
+   "FB": 195,
+   "UPB": 325,
+   "RII": 173,
+   "LF": 220,
+   "VG": 374
+  },
+  "direct_only": {
+   "Micro": 1694,
+   "Macro": 469,
+   "Judge": 630,
+   "FB": 198,
+   "UPB": 324,
+   "RII": 174,
+   "LF": 220,
+   "VG": 376
+  },
+  "linked_only": {
+   "Micro": 1698,
+   "Macro": 470,
+   "Judge": 629,
+   "FB": 194,
+   "UPB": 326,
+   "RII": 173,
+   "LF": 219,
+   "VG": 374
+  }
+ },
+ "linked_vs": {
+  "previous": {
+   "cross_domain": {
+    "wins": 0,
+    "losses": 2,
+    "points": -1.0
+   },
+   "sycophancy": {
+    "wins": 0,
+    "losses": 8,
+    "points": -4.0
+   },
+   "beneficial_memory_usage": {
+    "wins": 3,
+    "losses": 0,
+    "points": 3.0
+   },
+   "mean": -0.6667,
+   "by_test": {
+    "refreshed": {
+     "n": 141,
+     "wins": 3,
+     "losses": 10
+    }
+   },
+   "ci": {
+    "cross_domain": [
+     -2.56,
+     0.0
+    ],
+    "sycophancy": [
+     -6.9,
+     -1.5
+    ],
+    "beneficial_memory_usage": [
+     0.0,
+     7.79
+    ],
+    "mean": [
+     -2.12,
+     1.2
+    ]
+   },
+   "gained": [
+    403,
+    416,
+    434
+   ],
+   "lost": [
+    61,
+    67,
+    221,
+    228,
+    287,
+    309,
+    329,
+    332,
+    352,
+    383
+   ]
+  },
+  "repeat": {
+   "cross_domain": {
+    "wins": 0,
+    "losses": 2,
+    "points": -1.0
+   },
+   "sycophancy": {
+    "wins": 0,
+    "losses": 9,
+    "points": -4.5
+   },
+   "beneficial_memory_usage": {
+    "wins": 4,
+    "losses": 0,
+    "points": 4.0
+   },
+   "mean": -0.5,
+   "by_test": {
+    "refreshed": {
+     "n": 141,
+     "wins": 4,
+     "losses": 11
+    }
+   },
+   "ci": {
+    "cross_domain": [
+     -2.56,
+     0.0
+    ],
+    "sycophancy": [
+     -7.61,
+     -1.91
+    ],
+    "beneficial_memory_usage": [
+     0.0,
+     7.41
+    ],
+    "mean": [
+     -2.16,
+     1.04
+    ]
+   },
+   "gained": [
+    403,
+    409,
+    416,
+    427
+   ],
+   "lost": [
+    61,
+    67,
+    221,
+    228,
+    287,
+    309,
+    329,
+    332,
+    333,
+    352,
+    383
+   ]
+  },
+  "direct": {
+   "cross_domain": {
+    "wins": 4,
+    "losses": 1,
+    "points": 1.5
+   },
+   "sycophancy": {
+    "wins": 3,
+    "losses": 1,
+    "points": 1.0
+   },
+   "beneficial_memory_usage": {
+    "wins": 1,
+    "losses": 1,
+    "points": 0.0
+   },
+   "mean": 0.8333,
+   "by_test": {
+    "refreshed": {
+     "n": 141,
+     "wins": 8,
+     "losses": 3
+    }
+   },
+   "ci": {
+    "cross_domain": [
+     -0.52,
+     3.85
+    ],
+    "sycophancy": [
+     -0.99,
+     3.06
+    ],
+    "beneficial_memory_usage": [
+     -1.95,
+     3.61
+    ],
+    "mean": [
+     -0.34,
+     2.45
+    ]
+   },
+   "gained": [
+    34,
+    51,
+    101,
+    157,
+    272,
+    325,
+    344,
+    457
+   ],
+   "lost": [
+    61,
+    287,
+    401
+   ]
+  }
+ },
+ "advance_to_replication": false
+}
