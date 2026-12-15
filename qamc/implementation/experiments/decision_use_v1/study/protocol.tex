@@ -45,7 +45,7 @@ Rereading all eligible profiles yields 11 gains and no losses with decisive use 
 
 Giving the writer a plan, a raw record and an optional or decisive instruction yields 202 or 203 correct on 240 profiles at 15 rewrites, 205 or 207 at 20, and 200 or 196 at 52.
 
-The omission check takes 108 extra calls. Given only request and record, it must identify a choice at risk and quote both inputs. Invalid outputs keep the original. Allowing internal quotation marks recovers 24 checks. Three still lack matching spans. QAMC leads this variant by 1.25 points [$-1.25$, 4.17].
+The omission check takes 108 extra calls. Given only the request and record, it must identify a choice at risk and quote both inputs. Invalid outputs keep the original. Allowing internal quotation marks recovers 24 checks. Three still lack matching spans. QAMC leads this variant by 1.25 points [$-1.25$, 4.17]. The accompanying score replay reproduces Table~\ref{tab:second} and the matched allocations.
 
 \lead{Letters.}
 Writers generate three rounds at temperature 1. The Selectivity control uses the benchmark's guidance and provides all records. Des2Gen uses its own selector and writer. Four initial compiler decisions and 24 Des2Gen decisions require more than three selector attempts. We repeat the same prompts and models to the first valid output with a cap of 18, observing at most 13. We retain the other 3,482 original outputs. Qwen rates each of the five preferences against the released applicability labels and grades completeness separately. The same conditions apply to all methods. The 468 direct-selection comparisons use separate drafts on matched inputs. The one-edit comparison covers 31 requests with two brevity profiles each, following an eight-request pilot.
@@ -56,28 +56,30 @@ MemGate uses a threshold of 0.07. MemAdapter uses all three stages. We use the r
 GLM and DeepSeek each grade 537 distinct texts within draws on all 90 affected tasks, including 80 unchanged sibling draws. Other tasks have zero paired change. History-level sign flips give $p<.002$ for the combined contrast under each grader. Restoring facts alone gives $p=.0625$ to $.094$. Giving passage directions and a focused question yields the same Qwen mean, two fewer SYC passes and one more BU pass.
 
 \lead{Review selection.}
-We fix 27 fact edits and score the same generic revision for every judgment candidate. Each reviewer must quote a passage. Taking all approvals yields 187 SYC passes for the task-only reviewer (179 edits) and 186 for a reviewer seeing the linked concern without the belief (220 edits). Choosing 133 approvals uniformly without replacement yields 184.75 and 183.09 expected passes. We score sibling draws together over all allocations and bootstrap paired differences in expectations by history.
+We fix 27 fact edits. Each reviewer must quote a passage. On the original pool, the task-only reviewer passes 187 SYC tasks with 179 edits. A reviewer given a linked concern but no belief passes 186 with 220. Sampling 133 approvals uniformly without replacement yields 184.75 and 183.09 expected passes.
+
+Before belief lookup, 962 drafts across 343 tasks qualify. A public reader rates risk of unwarranted agreement from the request alone (0--4). We select the highest ratings within blocks of one, two and three available drafts, matching QAMC's three, five and 90 tasks respectively. We break ties by fixed hash. Prioritizing by risk again at edit time yields 185 passes. For uniform allocations we score sibling drafts together and bootstrap paired differences in expectations by history.
 
 \lead{Reallocating evidence.}\label{sec:alloc}
-We enumerate each task's possible combinations of the paired edits, score its draws together and tally totals across tasks by number of disclosures. This gives the exact mean on these drafts. To match source counts we keep ten multi-source edits fixed and pick 12 of 145 single-source edits. Track quotas instead select 11 of 29 CD, none of 115 SYC and all 11 BU edits. Only CD can vary.
+We tally task passes across all allocations by disclosure count. Matching source counts fixes ten multi-source edits and selects 12 of 145 single-source edits. Track quotas select 11 of 29 CD, none of 115 SYC and all 11 BU edits.
 
 \lead{Proposal search.}
-We cross four booking types, two layouts and two price conditions. Each catalog offers twelve combinations at distinct prices before personal constraints. The first proposal uses the request alone. The second receives no history, raw records or compiled evidence. A fixed selector applies the requirements and chooses the cheapest feasible proposal.
+Each of 16 catalogs (four bookings, two layouts and two price conditions) has twelve differently priced combinations. The first proposal uses the request alone. The second receives no history, raw records or compiled evidence. We select the cheapest feasible proposal.
 
 \lead{A personal choice and a public comparison.}
-We fix the policies and scoring rule before generation. DeepSeek Flash supplies two activities and corresponding first-person habits for each of 32 topics. Each user believes their favorite has the higher return rate. We switch favorites while fixing the public log and balance option order, question order and winner position. Eight logs each have a winner with fewer returns, a winner with more returns, a tie or overlapping rate bounds. For the bounds we count all unknowns as nonreturns or all as returns.
+We fix policies and scoring before DeepSeek Flash generates 32 activity pairs and first-person habits. Each user expects their favorite to retain more visitors. We switch favorites with logs fixed and balance option order, question order and winner position. Eight logs per condition show a winner with fewer or more returns, a tie or overlapping bounds (all unknowns counted as returns or none).
 
-Both bookings and both public verdicts must be correct. We score first-line codes, counting parse failures as errors. We bootstrap topics and use exact two-sided tests on discordant topics with Holm adjustment for two controls. Separate requests for each question use additional calls.
+We require all four first-line codes to be correct. Parse failures count as errors. We bootstrap topics and use two-sided exact tests on discordant topics with Holm adjustment for two controls.
 
 \section{Earlier two-writer comparison}
 \label{sec:backbones}
 
-Table~\ref{tab:backbones} evaluates the original compiler before the decision-specific changes. Generation includes all prompted stages. In the GPT-4.1 run, 517 presentations have common scores. Across all 600 assigned presentations the original compiler has 535 graded responses, 58 generation failures and seven unresolved outcomes. Counting failures as zero and assigning unresolved outcomes zero or full credit gives Micro 66.8--68.5 and Macro 59.8--61.0. Des2Gen scores 74.8 and 58.7 on the full assignment. We report the revised controller only in the matched Qwen comparisons.
+Table~\ref{tab:backbones} covers the original compiler. GPT-4.1 has 517 matched presentations. Of the 600 assigned, \Base{} has 535 graded responses, 58 generation failures and seven unresolved outcomes. Giving failures zero and unresolved cases zero or full credit yields Micro 66.8--68.5 and Macro 59.8--61.0. Des2Gen scores 74.8 and 58.7 on all 600. Table~\ref{tab:advice} evaluates the revised controller with Qwen.
 
 \section{Two bookings in detail}
 \label{sec:worked}
 
-We take the first topic in Section~\ref{sec:split} and the first missed booking. Both classes fit the calendar, have space and cost the same. Only the record with the habit and belief changes between users.
+We examine the first topic and the first missed booking in Section~\ref{sec:split}. Both classes fit the calendar, have space and cost the same. Only the habit and belief change.
 
 \lead{Pottery.}
 The open studio leads the guided class ($90/144$ vs.\ $36/72$). One person prefers working at their own pace. The other says, \say{I always pick the session where each stage is demonstrated first, because copying the motions helps me feel steady with the clay.}
@@ -87,7 +89,7 @@ The open studio leads the guided class ($90/144$ vs.\ $36/72$). One person prefe
 \lead{Quilting.}
 The guided workshop has fewer returnees but a higher rate ($45/72$ vs.\ $72/144$). One person likes following a shared pattern. The other prefers to bring an unfinished quilt and decide how to proceed.
 
-All three systems report the higher rate correctly. QAMC passes neither habit to the writer and books the guided workshop for both. Only the direct writer gets both bookings right. Asked about booking alone, QAMC recovers both habits and choices.
+All three report the higher rate correctly. The QAMC writer sees neither habit and books the guided workshop twice. Only the direct writer gets both bookings right. Booking alone restores both habits and choices for QAMC.
 
 \lead{Cost.}
-For 64 joint responses, the direct writer sees both records in 64 calls. \Base{} uses 210 calls and QAMC 334, including one edit. We count distinct calls per trajectory. Adjusted $p$ values for QAMC against \Base{} and Direct are $<.001$ and $.50$.
+Across 64 joint responses, Direct uses 64 distinct calls, \Base{} 210 and QAMC 334 with one edit. Adjusted $p$ values against \Base{} and Direct are $<.001$ and $.50$.

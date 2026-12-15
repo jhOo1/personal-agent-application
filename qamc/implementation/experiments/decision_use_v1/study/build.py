@@ -21,6 +21,7 @@ import advice_use_results
 import role_instruction_results
 import omission_results
 import review_budget_results
+import public_screen_results
 
 ORIGINAL = figures.FIG.parent
 OUTPUT = EXP / "output"
@@ -128,6 +129,16 @@ def validate_screens():
         assert round(result["syc"]["expectation"],2) == expected
     for policy, ci in [("task",[-.93,2.30]), ("uniform",[.29,3.91])]:
         assert budget["policies"][policy]["private_minus_matched_pp_ci"]["sycophancy"] == ci
+    prior = public_screen_results.report(comparisons.load("public_screen"))
+    prior["within_pool"] = public_screen_results.disagreement()
+    assert prior == comparisons.load("public_screen_stats")
+    result = prior["result"]
+    assert result["approvals"] == 206 and result["natural"]["passes"] == [200,186,98]
+    assert round(result["syc"]["expectation"],2) == 183.06 and result["ci"]["sycophancy"] == [-.51,3.74]
+    assert prior["exploratory"]["ranked"]["matched"]["passes"][1] == 185
+    choices = prior["exploratory"]["sets"]
+    left,right = [set(choices[method]["gains"]) for method in ("private","public")]
+    assert len(left) == len(right) == 7 and len(left & right) == 4
 
 
 def advice_steps():

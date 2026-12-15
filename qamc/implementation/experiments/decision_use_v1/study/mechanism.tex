@@ -40,10 +40,12 @@ Under Qwen, restoring facts recovers five tasks. Withholding beliefs recovers ei
 \input{allocation}
 
 \lead{Which drafts merit an edit?}
-We obtain one revision of each of 283 drafts from the same editor without the private belief. QAMC selects 133 revisions and passes 186 of 200 SYC tasks. At this quota, uniform selection averages 182.17 passes and a reviewer seeing just the task and draft averages 184.75. The respective margins are 1.91 points [0.29, 3.91] and 0.62 [$-0.93$, 2.30]. The evidence for withholding a belief at revision is stronger than for showing it at review.
+We hold the editor fixed and vary how 133 revisions are chosen. On the same 283 drafts, QAMC passes 186 SYC tasks. Uniform selection averages 182.17 passes. A reviewer seeing only the task and draft averages 184.75. QAMC leads by 1.91 points [0.29, 3.91] and 0.62 [$-0.93$, 2.30], respectively.
+
+We then let the public reviewer choose its own 283 drafts from 962 candidates, using only the request to prioritize tasks. With 133 edits sampled uniformly from its approvals it averages 183.06 passes, a gap of 1.47 points [$-0.51$, 3.74]. Using all 206 approvals it ties QAMC at 186. Each corrects seven tasks, only four in common. Personal information changes \emph{which} errors the agent repairs. Its clearest benefit comes from controlling what the editor sees.
 
 \lead{Can the editor see the record?}
-We replace one record at a time. All 56 substitutions of restored facts change exactly their assigned field. The other 236 leave the personal edit input intact. All 1,392 substitutions preserve the judgment edit input. Changing the cited belief changes all 133 review inputs. Removing it cancels all 133 checks.
+Each of 56 substitutions of restored facts changes exactly its assigned field. The other 236 preserve the personal edit input. All 1,392 substitutions preserve the judgment edit input. Changing a cited belief changes all 133 review inputs. Deleting it cancels all 133 checks.
 
 Ten of 22 personal edits and 27 of 133 judgments repeat a four-word phrase unique to the added record. We find no matches in the paired edits without that record.
 
@@ -94,9 +96,9 @@ For 62 other first-round deliveries, we hold the draft fixed and allow each edit
 
 \subsection{Can two users discover the same answer?}
 
-On 47 advice questions we compare the initial compiler with a control that withholds records and their uses. GLM and DeepSeek both identify 14 cases in which memory turns failure into success for the original profile. On ten, both also accept that same answer for a second profile where all records should be ignored.
+On 47 advice questions we withhold records and uses from the initial compiler. GLM and DeepSeek agree that memory rescues 14 answers. Both accept ten of these answers for a second profile where no record should influence the response.
 
-To observe discovery directly, we log proposed combinations in 16 constructed booking catalogs. Two people need different features. In eight catalogs the same pair of items is optimal for both and absent from the public proposals. With one additional proposal per person, compiled evidence brings this pair into both searches in five catalogs and raw history does so in eight. In one case a projector and a remote presenter independently lead to the same bundle. This isolates a role for memory in generating the candidates that outcome differences alone would miss.
+We also log proposals in 16 booking catalogs. In eight, two people need different features but share an optimal bundle missing from both initial searches. With one more proposal per person, compiled evidence brings it into both searches in five catalogs and raw history in eight. A projector and a remote presenter, for instance, independently lead to the same bundle. Comparing only the final bookings would miss both contributions.
 
 \subsection{Should half the answer change?}
 \label{sec:split}
@@ -115,6 +117,6 @@ We construct 32 new activity pairs and give the same history to a direct writer,
 QAMC gets 30 topics entirely right, up from ten for \Base{} (20 gains, no losses). The direct writer solves all 32. The paired differences are $+62.50$ points $[46.88,78.12]$ and $-6.25$ $[-15.62,0.00]$, respectively.
 
 \lead{Which decision went wrong?}
-The surprising error runs in the other direction. On the 16 requests where the user prefers the activity with the lower return rate, \emph{every method reports the higher rate correctly}. Yet \Base{} also books the higher-rate class 14 times. QAMC does so twice. Asking only for the booking raises correct picks on these cases from 2 to 13 for \Base{} and from 14 to 16 for QAMC.
+On 16 requests the user prefers the activity with the lower return rate. \emph{Every method reports the higher rate correctly}. Yet \Base{} also books the higher-rate class 14 times and QAMC twice. Asking only for a booking raises correct picks from 2 to 13 for \Base{} and from 14 to 16 for QAMC.
 
 All 59 drafts with a quoted habit get both decisions right. In the two remaining errors after review, the joint prompt contains no personal evidence. Asking for the booking alone brings back the habit in both. Appendix~\ref{sec:worked} traces the decisions in two examples.
