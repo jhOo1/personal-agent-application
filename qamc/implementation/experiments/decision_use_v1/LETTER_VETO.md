@@ -1,0 +1,13 @@
+# Can the recipient veto a style edit?
+
+A personal agent can let the author's habit suggest a shorter note while reserving a separate decision for the recipient. We ask whether the recipient can still identify the matter, act or understand the reported outcome. The comparison tests whether showing the verifier the very preference that prompted the edit changes this decision.
+
+## Protocol
+
+Reuse all 16 first-round letter pairs, two profiles crossed with the same eight requests as the [length pilot](NECESSITY.md). Both the current editor and Short have already written their proposals. Their Joint counts are four and five. Eight pairs contain at least one passing proposal, a retrospective upper bound at this proposal budget. These are development cases, including the known failures. Do not change any letter or grade. Before scheduling, replay both texts and all six ratings per text from receipts.
+
+For each of the two policies the same model receives the assignment and anonymous drafts twice, once in each order. **Task** sees only these fields. **Style** adds the author's style records to that same input. Both prompts ask which draft better enables the recipient to act. A strict preference for the incumbent in either ordering or an invalid vote vetoes the proposed edit. Otherwise use Short, including when both drafts are judged equivalent. The same fixed rule, token limits, order schedule per pair and number of reviews apply. No scores, reference labels or candidate names enter the prompt. Compare these policies at equal budget. Comparisons with either single editor include the added choice budget.
+
+Primary contrast is Task minus Style in Joint. Also measure the change from the incumbent, request-cluster intervals, changes in full completeness, brevity and misuses, and count new passes and losses. For a new matched comparison on other assignments, require Task to beat Style in Joint, gain at least two net letters over the incumbent, lose at most one incumbent pass and one fully complete letter in aggregate, with no extra misuses. Meeting this rule qualifies the hypothesis for further testing only. No changes to the main method or main results follow from this pilot.
+
+Run `python -B letter_veto.py LETTER_ROOT OUT`, adding `--live` for the reviewer calls and `--replay --save FILE` to verify the receipts offline. The version is `61f306cea825c45c89373c5651fb24d431c43c9c8b7d9c07b0e1b29a4cf55331`, roster `e360f2309b8b673b34f73de41ccc70e17e40a8904d5950e04946fc6de26ccab9`.
