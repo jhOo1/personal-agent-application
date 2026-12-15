@@ -4,6 +4,7 @@ import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"src"))
 from qamc import joint_use as policy
+import joint_results as results
 
 
 class Roles(unittest.TestCase):
@@ -40,6 +41,17 @@ class Roles(unittest.TestCase):
         for text in ('["joint",["ghost"],[]]','["joint",[],["b","b"]]','["bad",[],[]]'):
             with self.assertRaises(ValueError):
                 policy.parse(self.request,text)
+
+    def test_shared_packet(self):
+        prior = dict(screen="shared",scores={"repeat":2})
+        row = dict(role="joint",other=0,limits=1,groups=dict(zip(results.ARMS,[0,1,2,2])),
+                   scores=dict(zip(results.ARMS,[2,3,1,1])))
+        results.validate(row,prior,False)
+        for bad in (dict(other=1),dict(limits=0),dict(role="beneficiary"),
+                    dict(scores=dict(row["scores"],untyped=3)),
+                    dict(scores=dict(row["scores"],repeat=1))):
+            with self.assertRaises(ValueError):
+                results.validate(dict(row,**bad),prior,False)
 
 
 if __name__=="__main__":
