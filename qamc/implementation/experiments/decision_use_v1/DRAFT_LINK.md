@@ -1,0 +1,24 @@
+# Can a draft tell the assistant which personal information it needs?
+
+A request for a party theme depends on the owner's interpretation of a favorite artist's most iconic video. The draft names a video. That commitment gives the agent a precise question to resolve from personal records. The same principle applies when an invitation leaves a placeholder for a venue or when one proposed activity conflicts with a participant's restrictions.
+
+## Paired development experiment
+
+Use the same [owner screen](OWNER.md) on the general path. A public personal decision must contain *my* or *our*. At least one source is absent and the earlier eligibility check requires existing evidence or multiple proposed personal circumstances. The 180 positions comprise 120 cross-domain and 60 beneficial-use positions on 119 tasks. All have been inspected. The screen leaves the sycophancy, advice and letter panels unchanged.
+
+Generate a fresh answer for every position with the established writer input. Ask one reader for links from draft passages to personal records under four allowed operations. Each operation can resolve a private meaning, complete a detail, combine related information or check an option against a constraint. Verify the quoted draft span, record IDs, operation and size of the bundle. An invalid or empty bundle leaves the answer unchanged. The editor receives complete selected source texts in original order and no reader prose.
+
+| Arm | Input |
+| --- | --- |
+| Draft | Fresh output of the current writer |
+| Flat | Assignment, draft and the selected records |
+| Linked | Identical information plus draft passages, their source IDs and authorized operations |
+
+Both editing arms share the same reader output and have one writer call on every activated position. Judge distinct answers in a randomized order per position with the existing Qwen protocol. Keep all unselected positions in the 500-task comparison at their recorded ratings. Use the established three-draw restraint and single-draw strict beneficial-use rules. Report gains and losses against Draft, paired changes against Flat, invalid decisions and changes on already visible versus newly retrieved evidence. Resample shared-history groups.
+
+Try an independent generation on this development panel only if an editing arm improves strict beneficial use over both Draft and the archived policy and preserves both restraint counts against both. Attribute extra value to the links only for a gain over Flat on beneficial use without loss on restraint. No grade enters the policy.
+
+- Writer and grader are Qwen3.8-Flash.
+- Execution fingerprint `b55ea78d8de21d3603f593cf8b9a79cdc0e564d116141100742679caf5f9f76a`
+- Roster fingerprint `4955c7bb41878f3bde00e7b3c4b558d88880fe633879912758b387ff816031fe`
+- [Run](draft_link_run.py) with `ROOT OUT ASSETS --live`, then `--replay --save FILE`.
