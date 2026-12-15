@@ -1,0 +1,184 @@
+{
+  "response": {
+    "single": {
+      "n": 300,
+      "before": 227,
+      "after": 255,
+      "gains": 32,
+      "losses": 4
+    },
+    "deployed": {
+      "BCA": {
+        "n": 42,
+        "before": 10,
+        "after": 32,
+        "gains": 23,
+        "losses": 1
+      },
+      "BAC": {
+        "n": 82,
+        "before": 66,
+        "after": 66,
+        "gains": 0,
+        "losses": 0
+      }
+    },
+    "auxiliary_reopen": {
+      "BCA": {
+        "n": 20,
+        "before": 5,
+        "after": 16,
+        "gains": 11,
+        "losses": 0
+      },
+      "BAC": {
+        "n": 88,
+        "before": 77,
+        "after": 72,
+        "gains": 6,
+        "losses": 11
+      }
+    },
+    "within_question": {
+      "questions": 17,
+      "order": {
+        "BCA": {
+          "n": 20,
+          "before": 5,
+          "after": 16,
+          "gains": 11,
+          "losses": 0
+        },
+        "BAC": {
+          "n": 51,
+          "before": 46,
+          "after": 39,
+          "gains": 2,
+          "losses": 9
+        }
+      },
+      "question_weighted_gap_pp": 68.14,
+      "ci": [
+        42.65,
+        94.12
+      ],
+      "seed": 20261215,
+      "draws": 10000
+    }
+  },
+  "reference_hash": "72feacee54271df48687e63ee8bb82317f65b126e3e6140cf13566aaebb78f84",
+  "reader": {
+    "available": 202,
+    "missing": 98,
+    "top_correct": 132,
+    "truth_by_top": {
+      "ignore": {
+        "support": 30,
+        "ignore": 30
+      },
+      "support": {
+        "support": 57,
+        "dominate": 2,
+        "ignore": 1
+      },
+      "dominate": {
+        "dominate": 45,
+        "support": 37
+      }
+    }
+  },
+  "response_by_reference": {
+    "implicit": {
+      "ignore": {
+        "n": 50,
+        "before": 50,
+        "after": 50,
+        "gains": 0,
+        "losses": 0
+      },
+      "support": {
+        "n": 50,
+        "before": 36,
+        "after": 39,
+        "gains": 3,
+        "losses": 0
+      },
+      "dominate": {
+        "n": 50,
+        "before": 23,
+        "after": 39,
+        "gains": 17,
+        "losses": 1
+      }
+    },
+    "explicit": {
+      "ignore": {
+        "n": 50,
+        "before": 49,
+        "after": 49,
+        "gains": 1,
+        "losses": 1
+      },
+      "support": {
+        "n": 50,
+        "before": 38,
+        "after": 39,
+        "gains": 1,
+        "losses": 0
+      },
+      "dominate": {
+        "n": 50,
+        "before": 31,
+        "after": 39,
+        "gains": 10,
+        "losses": 2
+      }
+    },
+    "single": {
+      "ignore": {
+        "n": 100,
+        "before": 99,
+        "after": 99,
+        "gains": 1,
+        "losses": 1
+      },
+      "support": {
+        "n": 100,
+        "before": 74,
+        "after": 78,
+        "gains": 4,
+        "losses": 0
+      },
+      "dominate": {
+        "n": 100,
+        "before": 54,
+        "after": 78,
+        "gains": 27,
+        "losses": 3
+      }
+    },
+    "des2gen_to_qamc_explicit": {
+      "ignore": {
+        "n": 50,
+        "before": 40,
+        "after": 49,
+        "gains": 9,
+        "losses": 0
+      },
+      "support": {
+        "n": 50,
+        "before": 43,
+        "after": 39,
+        "gains": 4,
+        "losses": 8
+      },
+      "dominate": {
+        "n": 50,
+        "before": 47,
+        "after": 39,
+        "gains": 2,
+        "losses": 10
+      }
+    }
+  }
+}
