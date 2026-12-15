@@ -38,4 +38,13 @@ For each of 390 request and profile combinations, count Joint passes over three 
 
 All 45 additional successful letters come from the concise, courteous profile. On this profile 27 requests go from never passing to passing at least once. Among them, 15 pass in two or more draws. The 39 requests paired with the short, simple profile still account for 39 of the 86 combinations with no passes. [Draft analysis](LETTER.md) separates brevity from missing content.
 
+### Why do extra attribute successes lead to different outcomes?
+
+| Profile (117 deliveries each) | Applicable attributes met | All content present | Joint |
+| --- | ---: | ---: | ---: |
+| Short, simple | 75 → 118 of 234 | 92 → 91 | 0 → 0 |
+| Concise, courteous | 219 → 307 of 351 | 90 → 83 | 0 → 45 |
+
+These two profiles account for all 131 additional applicable attributes met. For 41 of the 45 new Joint successes the original message already had full content. The other four met both the content and the attribute criteria after editing. On the short, simple profile, 91 final messages meet every condition except brevity. This is a direct test case for whether a writer can shorten a message while preserving what the recipient needs to know.
+
 Run `python -I -B profile_results.py` to verify the [cell counts](profile_stats.json) against the paired records.

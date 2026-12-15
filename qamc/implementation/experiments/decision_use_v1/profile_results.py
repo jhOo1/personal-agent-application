@@ -69,7 +69,19 @@ def writing():
     r = load("letter_panel_stats")["panel"]
     require(len(freq)==390 and all(sum(n*pair[j] for pair,n in flow.items())==r[a]["passed"]
                                    for j,a in enumerate(("original","final"))),"Unmatched totals")
-    return dict(changed_profiles=sorted({p for (t,p),(a,b) in freq.items() if a!=b}),
+    profiles = {}
+    for p in sorted({x["profile"] for x in data["rows"]}):
+        subset = [x for x in data["rows"] if x["profile"]==p]
+        require(len(subset)==117,"Missing profile")
+        moved = [x for x in subset if x["final"][0]>x["original"][0]]
+        totals = {a:dict(passes=sum(x[a][0] for x in subset),full=sum(x[a][1]==5 for x in subset),
+                         applied=sum(x[a][2] for x in subset),applicable=sum(x[a][4] for x in subset))
+                  for a in ("original","final")}
+        profiles[str(p)] = dict(totals,improved=len(moved),
+                                already_full=sum(x["original"][1]==5 for x in moved),
+                                lost_full=sum(x["original"][1]==5>x["final"][1] for x in subset),
+                                gained_full=sum(x["original"][1]<5==x["final"][1] for x in subset))
+    return dict(profiles=profiles,changed_profiles=sorted({p for (t,p),(a,b) in freq.items() if a!=b}),
                 passes_by_original_and_final=[[flow[i,j] for j in range(4)] for i in range(4)])
 
 
@@ -81,4 +93,4 @@ if __name__=="__main__":
     if p.parse_args().write:
         path.write_text(json.dumps(summary,indent=1,sort_keys=True)+"\n",encoding="utf8",newline="\n")
     require(json.loads(path.read_bytes())==summary,"Profile report drift")
-    print(summary["advice"]["multi_questions"], summary["letters"])
+    print(summary["advice"]["multi_questions"],summary["letters"]["passes_by_original_and_final"])
