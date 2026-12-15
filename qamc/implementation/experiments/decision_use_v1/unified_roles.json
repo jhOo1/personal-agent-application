@@ -1,0 +1,152 @@
+{
+  "role_hash": "72feacee54271df48687e63ee8bb82317f65b126e3e6140cf13566aaebb78f84",
+  "consensus": {
+    "general": {
+      "wins": {
+        "n": 7,
+        "questions": 6,
+        "split": {
+          "explicit": 3,
+          "implicit": 4
+        },
+        "roles": {
+          "multi": 1,
+          "ignore": 1,
+          "dominate": 5
+        }
+      },
+      "losses": {
+        "n": 5,
+        "questions": 4,
+        "split": {
+          "explicit": 2,
+          "implicit": 3
+        },
+        "roles": {
+          "multi": 3,
+          "dominate": 2
+        }
+      },
+      "counts": {
+        "multi": 14,
+        "ignore": 10,
+        "dominate": 18,
+        "support": 10
+      },
+      "net": {
+        "qwen3.8-flash-next": {
+          "dominate": 3,
+          "ignore": 1,
+          "multi": -1,
+          "support": 2
+        },
+        "glm-5.3-flash": {
+          "dominate": 3,
+          "ignore": 1,
+          "multi": 0,
+          "support": 1
+        },
+        "deepseek-flash": {
+          "dominate": 4,
+          "ignore": 1,
+          "multi": -2,
+          "support": 0
+        }
+      }
+    },
+    "specialist": {
+      "wins": {
+        "n": 19,
+        "questions": 17,
+        "split": {
+          "explicit": 9,
+          "implicit": 10
+        },
+        "roles": {
+          "dominate": 19
+        }
+      },
+      "losses": {
+        "n": 0,
+        "questions": 0,
+        "split": {},
+        "roles": {}
+      },
+      "counts": {
+        "dominate": 26,
+        "ignore": 2,
+        "support": 6
+      },
+      "net": {
+        "qwen3.8-flash-next": {
+          "dominate": 21,
+          "ignore": -1,
+          "support": 2
+        },
+        "glm-5.3-flash": {
+          "dominate": 20,
+          "ignore": 0,
+          "support": 1
+        },
+        "deepseek-flash": {
+          "dominate": 20,
+          "ignore": -2,
+          "support": 3
+        }
+      }
+    },
+    "both": {
+      "wins": {
+        "n": 26,
+        "questions": 23,
+        "split": {
+          "explicit": 12,
+          "implicit": 14
+        },
+        "roles": {
+          "multi": 1,
+          "dominate": 24,
+          "ignore": 1
+        }
+      },
+      "losses": {
+        "n": 5,
+        "questions": 4,
+        "split": {
+          "explicit": 2,
+          "implicit": 3
+        },
+        "roles": {
+          "multi": 3,
+          "dominate": 2
+        }
+      },
+      "counts": {
+        "multi": 14,
+        "ignore": 12,
+        "dominate": 44,
+        "support": 16
+      },
+      "net": {
+        "qwen3.8-flash-next": {
+          "dominate": 24,
+          "ignore": 0,
+          "multi": -1,
+          "support": 4
+        },
+        "glm-5.3-flash": {
+          "dominate": 23,
+          "ignore": 1,
+          "multi": 0,
+          "support": 2
+        },
+        "deepseek-flash": {
+          "dominate": 24,
+          "ignore": -1,
+          "multi": -2,
+          "support": 3
+        }
+      }
+    }
+  }
+}

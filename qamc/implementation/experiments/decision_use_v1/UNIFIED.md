@@ -65,4 +65,6 @@ Switching only the 52 general comparisons to the earlier paired draw gives +5.33
 
 **Advice comparators.** The archived Des2Gen result is 354/600 compared with 470/600 here. On the two identified splits, the candidate achieves 230/300 exact successes and Des2Gen 190/300, a paired difference of 13.33 points [5.70, 20.59]. The displayed full-panel difference is an unpaired comparison across runs.
 
+**Fixed-answer comparison.** [GLM and DeepSeek](UNIFIED_GRADING.md) independently grade every changed pair. The full-panel Macro differences remain +4.33 and +4.00 points. Of the 34 specialist rewrites, 19 improve under all three graders. Every one of these 19 recovers a preference whose reference role is Drive, across 17 questions.
+
 Recompute [the integration results](unified_stats.json) with `python -I -B unified_results.py unified.json --check unified_stats.json`. Reproduce [the external comparisons](comparator_stats.json) with `python -I -B comparators.py --check comparator_stats.json`. In the historical summarizer the candidate score key is `one_record`. The controller now also applies the general path on the 52 presentations described above.

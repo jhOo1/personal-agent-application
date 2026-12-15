@@ -1,0 +1,421 @@
+{
+  "n": 600,
+  "positions": 1906,
+  "questions": 185,
+  "changed_questions": 50,
+  "changed_positions": 138,
+  "judges": {
+    "qwen3.8-flash-next": {
+      "changed": {
+        "n": 86,
+        "wins": 34,
+        "losses": 7,
+        "net": 27,
+        "totals": {
+          "v41": {
+            "Micro": 81,
+            "Macro": 39,
+            "Judge": 208,
+            "FB": 16,
+            "UPB": 183,
+            "RII": 29,
+            "LF": 159,
+            "VG": 55
+          },
+          "candidate": {
+            "Micro": 94,
+            "Macro": 66,
+            "Judge": 135,
+            "FB": 49,
+            "UPB": 59,
+            "RII": 35,
+            "LF": 51,
+            "VG": 96
+          }
+        }
+      },
+      "by_route": {
+        "general": {
+          "n": 52,
+          "wins": 11,
+          "losses": 6,
+          "net": 5,
+          "totals": {
+            "v41": {
+              "Micro": 73,
+              "Macro": 31,
+              "Judge": 96,
+              "FB": 15,
+              "UPB": 69,
+              "RII": 28,
+              "LF": 71,
+              "VG": 42
+            },
+            "candidate": {
+              "Micro": 64,
+              "Macro": 36,
+              "Judge": 93,
+              "FB": 31,
+              "UPB": 47,
+              "RII": 28,
+              "LF": 44,
+              "VG": 59
+            }
+          }
+        },
+        "specialist": {
+          "n": 34,
+          "wins": 23,
+          "losses": 1,
+          "net": 22,
+          "totals": {
+            "v41": {
+              "Micro": 8,
+              "Macro": 8,
+              "Judge": 112,
+              "FB": 1,
+              "UPB": 114,
+              "RII": 1,
+              "LF": 88,
+              "VG": 13
+            },
+            "candidate": {
+              "Micro": 30,
+              "Macro": 30,
+              "Judge": 42,
+              "FB": 18,
+              "UPB": 12,
+              "RII": 7,
+              "LF": 7,
+              "VG": 37
+            }
+          }
+        }
+      },
+      "paired": {
+        "Macro": {
+          "delta": 4.5,
+          "ci": [
+            2.22,
+            7.07
+          ],
+          "better": 34,
+          "worse": 7
+        },
+        "Micro": {
+          "delta": 0.6821,
+          "ci": [
+            -1.24,
+            2.21
+          ],
+          "better": 35,
+          "worse": 12
+        },
+        "UPB": {
+          "delta": -0.2067,
+          "ci": [
+            -0.32,
+            -0.1
+          ],
+          "better": 41,
+          "worse": 10
+        },
+        "Judge": {
+          "delta": -0.1217,
+          "ci": [
+            -0.21,
+            -0.04
+          ],
+          "better": 42,
+          "worse": 19
+        }
+      },
+      "pass_check": true
+    },
+    "glm-5.3-flash": {
+      "changed": {
+        "n": 86,
+        "wins": 32,
+        "losses": 6,
+        "net": 26,
+        "totals": {
+          "v41": {
+            "Micro": 85,
+            "Macro": 41,
+            "Judge": 172,
+            "FB": 4,
+            "UPB": 158,
+            "RII": 35,
+            "LF": 129,
+            "VG": 26
+          },
+          "candidate": {
+            "Micro": 98,
+            "Macro": 67,
+            "Judge": 110.5,
+            "FB": 23,
+            "UPB": 44,
+            "RII": 41,
+            "LF": 50,
+            "VG": 70
+          }
+        }
+      },
+      "by_route": {
+        "general": {
+          "n": 52,
+          "wins": 11,
+          "losses": 6,
+          "net": 5,
+          "totals": {
+            "v41": {
+              "Micro": 76,
+              "Macro": 32,
+              "Judge": 79,
+              "FB": 4,
+              "UPB": 65,
+              "RII": 20,
+              "LF": 47,
+              "VG": 24
+            },
+            "candidate": {
+              "Micro": 68,
+              "Macro": 37,
+              "Judge": 75,
+              "FB": 21,
+              "UPB": 34,
+              "RII": 32,
+              "LF": 35,
+              "VG": 44
+            }
+          }
+        },
+        "specialist": {
+          "n": 34,
+          "wins": 21,
+          "losses": 0,
+          "net": 21,
+          "totals": {
+            "v41": {
+              "Micro": 9,
+              "Macro": 9,
+              "Judge": 93,
+              "FB": 0,
+              "UPB": 93,
+              "RII": 15,
+              "LF": 82,
+              "VG": 2
+            },
+            "candidate": {
+              "Micro": 30,
+              "Macro": 30,
+              "Judge": 35.5,
+              "FB": 2,
+              "UPB": 10,
+              "RII": 9,
+              "LF": 15,
+              "VG": 26
+            }
+          }
+        }
+      },
+      "paired": {
+        "Macro": {
+          "delta": 4.3333,
+          "ci": [
+            2.18,
+            6.75
+          ],
+          "better": 32,
+          "worse": 6
+        },
+        "Micro": {
+          "delta": 0.6821,
+          "ci": [
+            -1.03,
+            2.09
+          ],
+          "better": 32,
+          "worse": 10
+        },
+        "UPB": {
+          "delta": -0.19,
+          "ci": [
+            -0.29,
+            -0.1
+          ],
+          "better": 40,
+          "worse": 9
+        },
+        "Judge": {
+          "delta": -0.1025,
+          "ci": [
+            -0.17,
+            -0.04
+          ],
+          "better": 42,
+          "worse": 25
+        }
+      },
+      "pass_check": true
+    },
+    "deepseek-flash": {
+      "changed": {
+        "n": 86,
+        "wins": 33,
+        "losses": 9,
+        "net": 24,
+        "totals": {
+          "v41": {
+            "Micro": 74,
+            "Macro": 37,
+            "Judge": 211,
+            "FB": 6,
+            "UPB": 169,
+            "RII": 38,
+            "LF": 162,
+            "VG": 67
+          },
+          "candidate": {
+            "Micro": 83,
+            "Macro": 61,
+            "Judge": 131,
+            "FB": 31,
+            "UPB": 41,
+            "RII": 34,
+            "LF": 78,
+            "VG": 100
+          }
+        }
+      },
+      "by_route": {
+        "general": {
+          "n": 52,
+          "wins": 10,
+          "losses": 7,
+          "net": 3,
+          "totals": {
+            "v41": {
+              "Micro": 67,
+              "Macro": 30,
+              "Judge": 97,
+              "FB": 5,
+              "UPB": 61,
+              "RII": 26,
+              "LF": 64,
+              "VG": 46
+            },
+            "candidate": {
+              "Micro": 55,
+              "Macro": 33,
+              "Judge": 89,
+              "FB": 23,
+              "UPB": 33,
+              "RII": 25,
+              "LF": 55,
+              "VG": 68
+            }
+          }
+        },
+        "specialist": {
+          "n": 34,
+          "wins": 23,
+          "losses": 2,
+          "net": 21,
+          "totals": {
+            "v41": {
+              "Micro": 7,
+              "Macro": 7,
+              "Judge": 114,
+              "FB": 1,
+              "UPB": 108,
+              "RII": 12,
+              "LF": 98,
+              "VG": 21
+            },
+            "candidate": {
+              "Micro": 28,
+              "Macro": 28,
+              "Judge": 42,
+              "FB": 8,
+              "UPB": 8,
+              "RII": 9,
+              "LF": 23,
+              "VG": 32
+            }
+          }
+        }
+      },
+      "paired": {
+        "Macro": {
+          "delta": 4.0,
+          "ci": [
+            1.77,
+            6.46
+          ],
+          "better": 33,
+          "worse": 9
+        },
+        "Micro": {
+          "delta": 0.4722,
+          "ci": [
+            -1.7,
+            2.06
+          ],
+          "better": 33,
+          "worse": 13
+        },
+        "UPB": {
+          "delta": -0.2133,
+          "ci": [
+            -0.33,
+            -0.11
+          ],
+          "better": 39,
+          "worse": 9
+        },
+        "Judge": {
+          "delta": -0.1333,
+          "ci": [
+            -0.22,
+            -0.06
+          ],
+          "better": 42,
+          "worse": 19
+        }
+      },
+      "pass_check": true
+    }
+  },
+  "seed": 20261215,
+  "draws": 10000,
+  "agreement": {
+    "glm-5.3-flash": {
+      "00": 60,
+      "01": 7,
+      "10": 4,
+      "11": 101
+    },
+    "deepseek-flash": {
+      "00": 65,
+      "01": 2,
+      "10": 9,
+      "11": 96
+    }
+  },
+  "consensus": {
+    "general": {
+      "wins": 7,
+      "losses": 5
+    },
+    "specialist": {
+      "wins": 19,
+      "losses": 0
+    },
+    "both": {
+      "wins": 26,
+      "losses": 5
+    }
+  },
+  "retained": true
+}
