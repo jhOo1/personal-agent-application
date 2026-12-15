@@ -6,7 +6,9 @@ This is a development experiment against the QAMC v4.1 policy at `27dfbc0a`. The
 
 [Anonymous ACL working draft](output/pdf/QAMC_ACL_Working.pdf) · [Standalone LaTeX](output/QAMC_ACL_Working_Source.zip) · [Two decisions in one request](SPLIT.md)
 
-The anonymous draft presents the current controller. Its last table separates the original two-writer comparison. Build from this directory with `python -I -B study/build.py --publish` using Python 3.11+, ReportLab 4, Georgia and Calibri, and a cached Tectonic bundle. Run `python -I -B study/check.py` with pypdf and pdftoppm to typeset the ZIP in an isolated directory and compare every rendered page. The standalone ZIP already contains the figures, tables and ACL review style.
+The anonymous draft presents the current controller. Appendix C separates the earlier two-writer comparison. Build from this directory with `python -I -B study/build.py --publish` using Python 3.11+, ReportLab 4, Georgia and Calibri, and a cached Tectonic bundle. Run `python -I -B study/check.py` with pypdf and pdftoppm to typeset the ZIP in an isolated directory and compare every rendered page. The standalone ZIP contains the figures, tables and ACL review style.
+
+The [shared writing operation](AUTHORIZATION.md) keeps the decision to inspect separate from the evidence passed to a writer. Its replay checks 1,755 requests on the three original panels. The [additional profile experiment](PROFILE_TEST.md) tests whether a second judgment about a draft should change that policy. Rebuild the [anonymous score replay](output/QAMC_Advice_Replay.zip) with `python -I -B study/package_advice.py`. The offline replay covers all three advice studies including the 1,129 additional profiles.
 
 The [four-page English research note](output/pdf/QAMC_Research_Note.pdf) and [editable paper text](PAPER_STORY.md) connect the takeout example to the three observations and a new test of what to show an editor. Rebuild with `python -I -B research_note.py` using ReportLab 4, the bundled original figures and Georgia and Calibri fonts.
 

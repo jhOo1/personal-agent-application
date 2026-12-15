@@ -8,9 +8,10 @@
 \label{fig:compiler}
 \end{figure*}
 
-The input is a request $q$ including current facts and an ordered history $H=(m_i)$ with stable source identifiers. We take the supplied history as given. Our unit of control is a \emph{use} of a record by a particular decision. A vegetarian preference can guide a search. An allergy can exclude the dish that search found. Both can inform a question to a restaurant without either prescribing its tone.
+Given a request $q$ with current facts, records $H=(m_i)$ and an initial response $y$ when available, QAMC decides what to inspect and what to pass on to the writer.
 
-QAMC first assigns evidence to decisions. It can reopen an assignment before writing or after seeing a draft. In both cases we separate the reason to inspect a decision from the evidence the writer receives. A missing requirement can pass both tests. A belief about the answer to an independent question can pass only the first.
+\lead{A writing action and its evidence.}
+An inspection returns an action $a$ (keep, write, or edit) and permitted uses $U$ of personal records. A writer sees $q$ and $U$, plus the draft for edits. Even with $U=\varnothing$, the agent can either keep a draft or revise it from task evidence alone.
 
 \subsection{From records to decisions}
 
@@ -22,14 +23,14 @@ On general requests a planner reads $q$ alone. It identifies up to six decisions
 where $s$ is a verbatim span of $m_i$, $d$ indexes a planned decision and $u$ states a proposed use. We reject links that cannot be traced to their source or decision. The plan stays intact when a decision receives no personal evidence.
 
 \lead{Assign evidence locally.}
-For each decision the controller considers whether the record applies to the people concerned and whether its use is appropriate for the decision. A habit can rank feasible choices for its owner. An attributed opinion can shape the owner's voice. An independent comparison has no personal evidence slot. With $L_d$ the links admitted for $d$ and $S$ the retained sources, the corresponding evidence is
+For each decision $d$, the reader checks whose preference is at stake and how it applies. A habit can rank feasible options for its owner. A view can inform the owner's voice. An independent comparison has no personal evidence slot. Given verified links $L$ and permitted source--decision pairs $P$, we compile
 \[
-E_d(S)=\{(i,s,u)\mid (i,s,d,u)\in L_d, i\in S\}.
+ U_d(P)=\{(i,s,u)\mid(i,s,d,u)\in L,\ (i,d)\in P\}.
 \]
-Within a fixed set of accepted links, further source restrictions compose by intersection. A discarded source cannot leave an explicit instruction with a dangling reference. Figure~\ref{fig:compiler} shows the equivalent restriction on the two lists of records and uses in the advice specialist.
+Withdrawing $(i,d)$ removes both the quote and its instruction at $d$.
 
-\lead{What the writer can change.}
-The writer sees the request, the decisions and the evidence attached to each. The instructions let preferences suggest and rank feasible options. A constraint may disqualify a candidate. Restricting an independent decision's evidence controls its assigned inputs. The same writer can see evidence for neighboring decisions. We therefore test what actually changes in the answer.
+\lead{Why index the decision?}
+An allergy can guide both a dish choice and a question to the kitchen. Once the dish is fixed, the question can remain. Suppose record $i$ serves decisions $d$ and $e\ne d$. Removing $(i,d)$ changes $U_d$ but preserves the source IDs $\sigma(P\setminus\{(i,d)\})=\sigma(P)$. A single inclusion bit for $i$ cannot express this change. One record serves multiple decisions in 211 of 273 plans with personal evidence.
 
 \subsection{When to revisit a decision}
 \label{sec:edit}
@@ -37,36 +38,35 @@ The writer sees the request, the decisions and the evidence attached to each. Th
 \lead{Is an optional preference safe to omit?}
 Two users ask for an anniversary dinner menu. One cooks only simple recipes. The other enjoys spicy food. The reader ranks both preferences as optional. Its next choice for simplicity is to require it. For spice, it is to omit it. The uncertainty concerns \emph{how strongly} simplicity should constrain the menu and \emph{whether} spice should enter it at all.
 
-For a single withheld preference ranked optional first, QAMC reopens the choice only if both leading roles favor use. A second reader must link a source span to a concrete decision before the writer revises the answer. The order determines \emph{what to inspect}. The link determines \emph{what the writer may use}. The first cook gets quick recipes. The second keeps the original menu.
+Let $\pi$ rank optional support ($S$), decisive use ($D$) and omission ($I$) using the prior of \citet{feng2026rpeval}. When $S$ ranks first for a single withheld preference, QAMC reopens the choice only if $D$ ranks second. A second reader must link a source span to a decision. Without a link the answer stands. The order determines \emph{what to inspect}. The link determines \emph{what the writer may use}.
 
 \lead{After writing.}
-A general draft $y$ supplies new evidence about what the writer did. A reviewer can locate a missing personal fact or an inference that the user's opinion may have encouraged. We distinguish the information the reviewer needs from what the editor receives (Algorithm~\ref{alg:use}).
+A draft can reveal a missing fact or a questionable inference. Both review paths return an action and its evidence (Algorithm~\ref{alg:use}). The editor sees the result of the review without receiving the reviewer's reasoning.
 
 \begin{figure}[t]
 \hrule\smallskip
 \small
 \refstepcounter{algorithm}\label{alg:use}
 \textbf{Algorithm \thealgorithm.\enspace QAMC}\\[3pt]
-\textbf{Given} request $q$, records $H$ and initial policy state $z$ (reader order or draft if needed).
+\textbf{Input} Request $q$, history $H$, initial answer $y_0$ and role order $\pi$ when available.
 \begin{tabbing}
 \hspace{1em}\=\hspace{1em}\=\kill
-$a\gets\mathrm{Route}(q,H)$\\
-$(w,E,L)\gets\mathrm{Prepare}_{a}(q,H,z)$\\
-\textbf{if} advice, $|H|=1$, withheld, optional first\\
-\> \textbf{if} both top actions in $z$ use the record\\
-\>\> $(w,E,L)\gets\mathrm{ReadForUse}(q,H)$\\
-\textbf{if} $w=\varnothing$, \textbf{return} original response\\
-$y\gets\mathrm{Write}(w)$\\
-\textbf{if} $a\ne\mathrm{general}$, \textbf{return} $y$\\
-\textbf{if} $E,L$ qualify for personal review\\
-\> $A\gets$ records for a verified repair to $y$\\
-\> \textbf{if} authorized, \textbf{return} $\mathrm{Edit}(q,y,H|_A)$\\
-\> \textbf{return} $y$\\
-\textbf{if} all $E_d$ are empty\\
-\> $\ell\gets$ trace a contested judgment to $H$\\
-\> \textbf{if} valid and the reviewer flags a passage\\
-\>\> \textbf{return} $\mathrm{Edit}(q,y,c(q))$\\
-\textbf{return} $y$
+$r\gets\mathrm{Route}(q,H)$\\
+\textbf{if} $r$ is single-record advice\\
+\> \textbf{if} already admitted or $\pi\ne(S,D,I)$\\
+\>\> \textbf{return} $y_0$\\
+\> $(a,U)\gets\mathrm{ReadForUse}(q,H)$\\
+\textbf{else} $(a,U)\gets\mathrm{Prepare}_r(q,H,y_0)$\\
+$y\gets\mathrm{Execute}(q,y_0,a,U)$\\
+\textbf{if} $r$ is not general, \textbf{return} $y$\\[2pt]
+$(b,V)\gets(\mathrm{keep},\varnothing)$\\
+\textbf{if} eligible for personal review\\
+\> $A\gets\mathrm{VerifyRepair}(q,H,U,y)$\\
+\> \textbf{if} $A\ne\varnothing$, $(b,V)\gets(\mathrm{edit},H|_A)$\\
+\textbf{else if} $U=\varnothing$ and a belief is linked\\
+\> \textbf{if} the reviewer flags a passage in $y$\\
+\>\> $(b,V)\gets(\mathrm{edit},\varnothing)$\\
+\textbf{return} $\mathrm{Execute}(q,y,b,V)$
 \end{tabbing}
 \hrule
 \end{figure}
@@ -83,4 +83,4 @@ This separation makes a testable prediction. Hold the request, draft and decisio
 
 In a letter, a style instruction often applies across the message. A request to shorten an email can erase the very question the recipient must answer. We therefore preserve compatible tone and emphasis requirements together with the brevity cue in a single edit. On eligible original drafts an explicit emphasis preference can also authorize paired Markdown delimiters around an existing sentence. We evaluate selection before this presentation step.
 
-In Algorithm~\ref{alg:use}, the request, facts, recipient and history determine the route. Preparation yields a writing input $w$ and, for general tasks, the evidence $E$ and proposed uses $L$ for review (Appendix~\ref{sec:details}).
+Appendix~\ref{sec:details} gives routing and eligibility rules.

@@ -1,4 +1,4 @@
-\section{How Personal Evidence Changes an Answer}
+\section{How Memory Changes an Answer}
 \label{sec:visibility}
 
 \begin{figure*}[t]
@@ -44,7 +44,10 @@ We hold the editor fixed and vary how 133 revisions are chosen. On the same 283 
 
 We then let the public reviewer choose its own 283 drafts from 962 candidates, using only the request to prioritize tasks. With 133 edits sampled uniformly from its approvals it averages 183.06 passes, a gap of 1.47 points [$-0.51$, 3.74]. Using all 206 approvals it ties QAMC at 186. Each corrects seven tasks, only four in common. Personal information changes \emph{which} errors the agent repairs. Its clearest benefit comes from controlling what the editor sees.
 
-\lead{Can the editor see the record?}
+\lead{Can one use change in isolation?}
+Across general writing and advice, we test 1,279 local withdrawals in the 211 plans with shared records. Each preserves all source IDs and every other decision's explicit evidence (Appendix~\ref{sec:local}).
+
+\lead{What reaches the editor?}
 Each of 56 substitutions of restored facts changes exactly its assigned field. The other 236 preserve the personal edit input. All 1,392 substitutions preserve the judgment edit input. Changing a cited belief changes all 133 review inputs. Deleting it cancels all 133 checks.
 
 Ten of 22 personal edits and 27 of 133 judgments repeat a four-word phrase unique to the added record. We find no matches in the paired edits without that record.
@@ -60,7 +63,7 @@ On RPEval the reader ranks optional use first for 124 withheld preferences. QAMC
 \label{tab:branches}
 \end{table}
 
-We freeze the rule and sample 40 new questions from the public construction pool, each with two profiles per role. We reread all 108 eligible records. On 17 questions both orders occur with the same top choice. When decisive use ranks second, rereading raises correct answers from 5 to 16 of 20. When omission ranks second, they fall from 46 to 39 of 51.
+We freeze the rule and sample 40 questions from the public construction pool, each with two profiles per role. We reread all 108 eligible records. On 17 questions both orders occur with the same top choice. With decisive use second, correct answers rise from 5 to 16 of 20. With omission second, they fall from 46 to 39 of 51.
 
 \begin{table}[t]
 \centering\small
@@ -89,15 +92,21 @@ By rereading just 20 records, QAMC retains 10 of the 11 corrections to decisive 
 A decisive instruction gains ten answers on the 15 selected rewrites but loses seven on the other 37. At 15 rewrites, compilation adds just two correct answers over raw records. The larger difference lies in which records we reread (Appendix~\ref{sec:readcontrols}).
 
 \lead{Does the draft still need the preference?}
-One draft already suggests building models to a user who enjoys crafts. Another prescribes a treadmill to someone who refuses to use one. Both records rank optional first and decisive second. Only the workout needs a change.
+A draft already suggests building models to a user who enjoys crafts. Another prescribes a treadmill to someone who refuses to use one. Both records rank optional first and decisive second. Only the workout needs a change.
 
-In a separate test on 361 new questions, a reviewer blind to the ranking flags nine of the 14 drafts with this order. Screening before compilation cuts QAMC's 12 rewrites to nine. Qwen and DeepSeek each accept the same answers under both policies. Both identify the same six corrections. Qwen alone finds one regression.
+GLM evaluates each draft without seeing the ranking. On 361 new questions, consider drafts where GLM sees room for improvement but no concrete deficit. Qwen finds 3 gains and 1 loss in 6 rewrites with decisive use second, against 23 gains and 73 losses in 155 with omission second. Requiring a positive need assessment cuts QAMC's 12 rewrites to nine. Each grader (Qwen and DeepSeek) gives the same pass decisions with and without screening.
 
-At a fixed need level (a possible improvement, $N=1$), Qwen finds three gains and one loss in six rewrites with decisive use second. With omission second it finds 23 gains and 73 losses in 155 rewrites (Appendix~\ref{sec:draftscreen}).
+\lead{How much guidance does the writer need?}
+We vary the preference on 317 of those questions, yielding 1,129 additional profiles. The order selects 37 for inspection. QAMC verifies a use for 23. Passing the remaining 14 records as optional advice adds three net successes over QAMC under each grader. Screening the resulting 37 candidates saves 11 rewrites but costs one net success under each grader (Table~\ref{tab:profiles}).
 
-\subsection{Can filtering help the records that stay?}
+On the 37 selected records a single call treating the preference as decisive gives the largest observed net gain over the initial draft (13 under Qwen, 12 under DeepSeek). In the balanced study, extending that instruction beyond the selected records lost seven net answers. Which preferences receive the instruction matters.
 
-In 468 letter pairs, we delete only inapplicable preference lines. All other prompt bytes and decoding settings stay fixed. The writer generates each version separately. We track the same 702 applicable preferences in both drafts. Before any presentation edit, 90 omissions become successes and 35 successes become omissions. Adherence rises from 79.06\% to 86.89\%. Misuses fall from 198 to 13 in 1,638 opportunities. Entire letters improve in 171 cases and regress in 45.
+\subsection{Does filtering help retained preferences?}
+\label{sec:letters}
+
+If filtering only prevented misuse, compliance with the preferences left in view would stay flat. We test that prediction on four profiles across all 39 requests and three rounds. In each of 468 pairs we remove only the inapplicable preference lines and generate two independent drafts with the same writer settings.
+
+Before any presentation edit, the writer follows 555 of the same 702 requirements with all records and 610 after filtering. It recovers 90 omissions and introduces 35, a gain of 7.83 points [5.27, 10.40]. Misuses drop from 198 to 13 in 1,638 opportunities. Entire letters improve in 171 pairs and regress in 45. Joint success rises from 39.10\% to 66.03\%, a gain of 26.92 points [20.73, 33.33].
 
 For 62 other first-round deliveries, we hold the draft fixed and allow each editor one pass. An editor asked to shorten the letter delivers 23 brief messages, only three of which also meet the emphasis requirement. Preserving compatible instructions yields 19 brief messages, all with the required emphasis. Joint passes rise from three to twelve [gain 14.52 points, 95\% interval 6.45 to 22.58]. Satisfying one more instruction in isolation can leave fewer complete letters.
 

@@ -3,6 +3,7 @@ from argparse import ArgumentParser
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile, ZIP_DEFLATED
+import json
 import re
 import shutil
 import subprocess
@@ -24,6 +25,7 @@ import review_budget_results
 import public_screen_results
 import need_budget
 import need_regrade_results
+import profile_report
 
 ORIGINAL = figures.FIG.parent
 OUTPUT = EXP / "output"
@@ -101,6 +103,31 @@ def matched_advice():
     return result
 
 
+def check_selective_use():
+    actions = comparisons.load("authorization_replay")
+    assert sum(group["calls"] for group in actions.values()) == 1755
+    assert actions["check"]["empty_same_input"] == 133
+    assert actions["personal"]["removed"] == 56
+    initial, second = actions["compile"], actions["reconsider"]
+    assert (initial["calls"], initial["calls"]-initial["without_sources"],
+            second["calls"], second["without_sources"]) == (1298, 239, 34, 0)
+    assert (initial["several_decisions"], second["several_decisions"]) == (187, 24)
+    assert initial["different_directions"] + second["different_directions"] == 78
+    assert initial["local_withdrawals"] + second["local_withdrawals"] == 1279
+    # Keep the letter evaluator in its own import path.
+    assay = EXP.parent / "benchpres_recovery_v1" / "factorial.py"
+    letters = json.loads(subprocess.check_output([sys.executable, "-I", "-B", str(assay)]))["direct"]
+    pairs = letters["paired"]
+    assert [pairs[k] for k in ("wins", "losses", "both", "neither")] == [171, 45, 138, 114]
+    for name, (all_rows, filtered, n) in {"AAR":(555, 610, 702), "MR":(198, 13, 1638)}.items():
+        assert [pairs["counts"][name + "_" + k] for k in ("full", "selected", "n")] == [all_rows, filtered, n]
+    retained = letters["retained_all"]
+    assert retained["paired"] == {"01":90, "10":35, "00":57, "11":520}
+    for item, key, expected in [(retained, "margin", [7.83, 5.27, 10.40]),
+                                (letters["contrasts"]["selection_draft"], "pp", [26.92, 20.73, 33.33])]:
+        assert [round(x, 2) for x in (item[key], *item["cluster95"])] == expected
+
+
 def check_advice_extension():
     ledger=need_regrade_results.load("need_paired")
     receipts=need_regrade_results.load("need_receipts")
@@ -130,6 +157,51 @@ def check_advice_extension():
     assert [round(need_budget.policy(first,m,9)["delta"]["Macro"],2) for m in
             ("rank","need","linked","joint")]==[3.21,1.51,3.75,5]
     assert need_budget.resample(first,need_budget.DRAWS)["linked"]==[0,0.78]
+
+
+def profile_comparison():
+    d = profile_report.report(comparisons.load("profile_pairs"))
+    assert d == comparisons.load("profile_pair_stats")
+    assert (d["n"], d["questions"], d["eligible"], d["eligible_questions"]) == (1129, 317, 37, 35)
+    assert d["levels"] == {"0":11, "1":22, "2":4}
+    assert d["links"] == 23
+    for key, writes, tokens in [("rank",37,298099), ("screen",26,314058)]:
+        assert (d["costs"][key]["writes"], d["costs"][key]["tokens"]) == (writes, tokens)
+    for judge, net, interval in (("qwen",13,[-0.271,0.0]), ("deepseek",12,[-0.432,0.180])):
+        p = d["results"][judge]
+        assert p["paired"]["rank_vs_original"]["net"] == 3
+        change = p["paired"]["screen_vs_rank"]
+        assert change["net"] == -1 and round(change["pp"], 3) == -0.089
+        assert [round(v,3) for v in change["ci_pp"]] == interval
+        assert p["policies"]["direct_decisive"]["net"] == net == max(
+            v["net"] for v in p["policies"].values())
+    rows = []
+    for writer, base, test in (("QAMC", "original", "screen_link"),
+                               ("With fallback", "rank", "screen"),
+                               ("Direct optional", "direct_optional", "screen_optional"),
+                               ("Direct decisive", "direct_decisive", "screen_decisive")):
+        if rows:
+            rows.append(r"\addlinespace[2pt]")
+        for name, gate, arm in ((writer,"No",base), ("","Yes",test)):
+            cost = d["costs"][arm]
+            cells = [name, gate, str(cost["writes"]), str(cost["responses"])]
+            for judge in ("qwen", "deepseek"):
+                v = d["results"][judge]["policies"][arm]
+                cells.append(f"{v['gains']}/{v['losses']}")
+            rows.append(" & ".join(cells) + r"\\")
+    return r"""\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Writer & Screen & Edits & Calls & Qwen & DS\\
+\midrule
+""" + "\n".join(rows) + r"""
+\bottomrule
+\end{tabular*}
+\caption{Draft screening on 37 eligible profiles. Qwen and DeepSeek (DS) count gains/losses from the shared draft. Calls include all successful model responses after drafting, including screening and excluding grading. Each row pair uses identical candidate answers.}
+\label{tab:profiles}
+\end{table}"""
 
 
 def validate_screens():
@@ -288,11 +360,18 @@ def bibliography(document):
     keys={k.strip() for group in re.findall(r"\\cite[pt]\{([^}]+)\}",document) for k in group.split(",")}
     old=READ(ORIGINAL/"sections/06-references.tex")
     added=r"""\bibitem[Fisher et~al.(2026)]{fisher2026response} Jillian Fisher, Jennifer Neville, and Chan Young Park. 2026. Response-aware user memory selection for LLM personalization. In \href{https://aclanthology.org/2026.emnlp-main.185/}{\emph{Proceedings of EMNLP}}, pages 4215--4267."""
-    db=old.splitlines()+[added]
+    extra = [
+        r"""\bibitem[Z. Feng et~al.(2026)]{feng2026act} Zhaoxin Feng, Jianfei Ma, and Emmanuele Chersoni. 2026. \href{https://arxiv.org/abs/2607.29433}{In sight, but out of mind: Do memory agents act on what they know about users?} \emph{arXiv:2607.29433}.""",
+        r"""\bibitem[Wang et~al.(2026)]{wang2026prisk} Yumeng Wang, Yuchen Wu, Cheng Qian, Zhiyuan Fan, Hyeonjeong Ha, Shujin Wu, Jiayu Liu, Heng Ji, and Ge Wang. 2026. \href{https://aclanthology.org/2026.emnlp-main.679/}{Evaluating the hidden costs of personalization in large language models}. In \emph{Proceedings of EMNLP}, pages 15641--15665.""",
+    ]
+    db=old.splitlines()+[added]+extra
     by_key={line.split("]{",1)[1].split("}")[0]:line for line in db if line.startswith(r"\bibitem[")}
-    lines=sorted(by_key[k] for k in keys)
-    if sum("Feng et~al.(2026" in row for row in lines)==1:
-        lines=[row.replace("2026a","2026") if "{feng2026rpeval}" in row else row for row in lines]
+    references = {k: by_key[k] for k in keys}
+    if "feng2026rpeval" in references:
+        name = "X. Feng" if "feng2026act" in references else "Feng"
+        references["feng2026rpeval"] = references["feng2026rpeval"].replace(
+            "2026a", "2026").replace("[Feng et~al.", "[" + name + " et~al.")
+    lines=sorted(references.values(), key=lambda v: v.replace("[X. Feng", "[Feng X").replace("[Z. Feng", "[Feng Z"))
     return "\n".join([r"\begin{thebibliography}{99}",r"\RaggedRight",*lines,r"\end{thebibliography}"])
 
 
@@ -321,6 +400,7 @@ def figure(dest):
 
 
 def build(root, proof=None, publish=False):
+    check_selective_use()
     for name in ["motivation_clean.png","method_clean.png"]:
         shutil.copyfile(ORIGINAL/"figures"/name,root/name)
     shutil.copyfile(ORIGINAL/"acl.sty",root/"acl.sty")
@@ -328,6 +408,7 @@ def build(root, proof=None, publish=False):
         write(root/tex.name, READ(tex))
     write(root/"panels.tex",panels())
     write(root/"advice_steps.tex",advice_steps())
+    write(root/"screened.tex",profile_comparison())
     write(root/"decisions.tex",decisions())
     write(root/"allocation.tex",allocation())
     write(root/"backbones.tex",history())
