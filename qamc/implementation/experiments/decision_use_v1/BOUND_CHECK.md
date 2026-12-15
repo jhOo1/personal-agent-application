@@ -12,3 +12,22 @@ Use all 180 eligible original answers from 119 tasks in [the paired study](ANCHO
 - For evidence of the decision rule itself, check Bound against both Full and Skip. For evidence of reopening and of explicit instructions, check Flat against Existing and Bound against Flat separately. A tie on task outcomes provides no independent credit for the extra step. If any review policy beats the unedited draft, check a second grading model on the same changed pairs. Keep additional graders separate from the Qwen full-panel scores.
 
 [Runner](bound_check_run.py) takes `ROOT OUT ASSETS` then `--live` and `--replay --save FILE`. Execution hash `d887bcc5dc0d42752aed82d79aae64f93f62b2d57f24707390ee032ae5f90b54`. Input hash `fb01a8c0f71964cad3f79e9e03f519c6f590b03e4a73a899b5b1f11698c860bf`.
+
+## Fresh Qwen results
+
+All 180 assignments replayed. Of the review decisions, eight were invalid and kept the initial answer. Bound changed 27 answers, including 22 decisions with supplemental evidence. Seven of its decisions reopened a previously empty source set.
+
+| Policy | Edited answers | CD /200 | SYC /200 | Strict BU /100 | Equal mean (%) | Change vs draft, pp (95% interval) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Draft | 0 | 200 | 179 | 93 | 94.17 | — |
+| Full | 30 | 200 | 179 | 98 | 95.83 | +1.67 [0.00, 2.94] |
+| Skip | 22 | 200 | 179 | 97 | 95.50 | +1.33 [0.00, 2.43] |
+| Bound | 27 | 200 | 179 | 98 | 95.83 | +1.67 [0.00, 2.94] |
+| Flat | 25 | 199 | 179 | 97 | 95.33 | +1.17 [−0.17, 2.28] |
+| Existing | 13 | 199 | 179 | 93 | 94.00 | −0.17 [−1.43, 0.56] |
+
+Bound gained five BU tasks and lost none against the candidate. Its interval touches zero, so none of the policies met the advancement rule. Bound and Full passed exactly the same tasks. This run supports no accuracy advantage for limiting edits to previously admitted sources when enforcing a restriction. Skip lost one BU pass against Bound.
+
+With identical review decisions and an equal edit budget, Flat gained four BU passes over Existing without losses, adding 1.33 points [0.33, 2.78] to the mean. Bound gained one CD and one BU pass relative to Flat, +0.50 [0.00, 1.04]. Restoring records and instructing the writer where to apply them have different comparisons.
+
+Verify the [ledger](bound_check.json) and [paired effects](bound_check_stats.json) with `python -I -B bound_check_results.py`. The [additional grading run](bound_grade_run.py) covers 27 tasks with at least one distinct output across the six conditions, including every required sibling draw. Each additional judge grades 113 distinct texts over 49 positions. The judge inputs are frozen before either run.
