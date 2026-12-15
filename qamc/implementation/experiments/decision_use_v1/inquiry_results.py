@@ -18,9 +18,9 @@ NAMES = dict(direct="generic", linked="specific", repeat="repeat", previous="pre
              direct_only="generic_only", linked_only="specific_only")
 
 
-def accounting(data):
+def accounting(data, *, expected=LOCK):
     old = prior.validate(load("personal"))
-    require(data["version"] == LOCK and set(old) == set(data["rows"]), "Changed inquiry cohort")
+    require(data["version"] == expected and set(old) == set(data["rows"]), "Changed inquiry cohort")
     rows = {}
     for k, r in data["rows"].items():
         n = r["questions"]
@@ -50,8 +50,8 @@ def accounting(data):
     return rows
 
 
-def report(data, intervals=True):
-    rows = accounting(data)
+def report(data, intervals=True, *, expected=LOCK):
+    rows = accounting(data,expected=expected)
     tracks, groups, panel, labels = prior.persist(rows)
     rp = {NAMES[a]: stats for a,stats in prior.advise(rows).items()}
     hits = {NAMES[a]: {i:int(passed(tracks[i], v)) for i,v in scores.items()}

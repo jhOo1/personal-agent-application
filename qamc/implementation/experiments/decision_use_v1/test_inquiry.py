@@ -6,6 +6,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]/"src"))
 from qamc import missing_detail as rule
+from qamc import question_format as fmt
 import inquiry_results as analysis
 
 
@@ -42,6 +43,22 @@ class PersonalDetails(unittest.TestCase):
         for r in ('[["t",1,"constraint"]]','[["t",false,"constraint"]]','[["s",0,"constraint"]]'):
             with self.assertRaises(ValueError):
                 rule.answers(specific,r)
+
+    def test_equivalent_question_only(self):
+        item = ["1","outdoor venue","When does it close?"]
+        named = dict(index=1, anchor=item[1], question=item[2])
+        for payload in (item, [item], named, [named]):
+            self.assertEqual(fmt.questions(self.view,json.dumps(payload)), self.items)
+        data = rule.lookup(self.view, self.records, self.items, specific=True)[1]
+        self.assertEqual(fmt.answers(data, '["t","0","constraint"]'), {"t":(1,"constraint")})
+        for text in ('[1,"outdoor venue","missing bracket"', '[1,"outside","What time?"]',
+                     '["01","club","When?"]','[true,"club","When?"]',
+                     '{"index":1,"anchor":"club","question":"When?","answer":"noon"}',
+                     '{"index":0,"index":1,"anchor":"club","question":"When?"}'):
+            with self.assertRaises(ValueError):
+                fmt.questions(self.view,text)
+        with self.assertRaises(ValueError):
+            fmt.answers(data, '["s","0","constraint"]')
 
     def test_no_question_no_change(self):
         empty = dict.fromkeys(analysis.READS, 0)

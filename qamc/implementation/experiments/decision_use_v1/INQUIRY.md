@@ -18,3 +18,9 @@ The [runner](inquiry_run.py) uses `ROOT OUT ASSETS --live` followed by `--replay
 
 - Execution digest `7f227b448e32448764a7efc899e41c53ae8fd32aabe11f452154ae3efb395259`
 - Position digest `2521dc3d9347cacc380bb7f6b79bbf1d0c169b9a911aa37f1e477c50c0a7cdef`
+
+## Paired sensitivity to equivalent JSON formats
+
+During generation we observed that a single triple could appear without an outer array, with a quoted index or as an object with exactly the keys `index`, `anchor` and `question`. Retain the strict study and evaluate [structural normalization](../../src/qamc/question_format.py) separately. All question text and source IDs must survive the original checks, including verbatim anchors. Invalid JSON, duplicate keys, free-form references and invented anchors cannot supply a replacement.
+
+Reopen all and only positions with an invalid question or lookup. [Replay](inquiry_format_run.py) the exact question receipt without issuing new planner calls. Reuse every accepted lookup and exact writer request. Fill missing downstream calls after successful recovery, with the same generic and specific controls, original outcomes on all other positions and the same decision criteria. [Score the paired panel](inquiry_format_results.py) against the original ledger. The sensitivity study is exploratory. Its execution digest is `5cea14acb6862a63e58f3f71fb96aefb0b305c876afdfb1d6c5a7b0f027b3c20`.
