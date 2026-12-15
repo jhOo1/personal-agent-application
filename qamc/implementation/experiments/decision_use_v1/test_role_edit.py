@@ -28,6 +28,7 @@ class PairedEditor(unittest.TestCase):
     def test_no_changes(self):
         r = regrade.report(self.zero, False)
         self.assertEqual(len(r["counts"]), 10)
+        self.assertEqual(r["distinct_new_answers"], 0)
         self.assertTrue(all(c["passes"] == [200, 179, 93] for c in r["counts"].values()))
         self.assertEqual(r["external_margins"], [0, 3, -4])
         self.assertEqual(r["tasks"], dict(check=65, personal=25))
@@ -55,6 +56,7 @@ class PairedEditor(unittest.TestCase):
             row["scores"][arm] = 3
         r = regrade.report(data, False)
         self.assertEqual(r["comparisons"]["restore"]["gained"], [int(k[:3])])
+        self.assertEqual(r["distinct_new_answers"], 1)
         self.assertEqual(r["ablations"]["personal"]["passes"], [200, 179, 94])
         self.assertEqual(r["ablations"]["check"]["passes"], [200, 179, 93])
         self.assertEqual(r["comparisons"]["generic"]["mean"], 0.3333)

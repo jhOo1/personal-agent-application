@@ -121,7 +121,9 @@ def report(data, intervals=True):
         require([against["by_track"][t]["hits"]["resolve"] for t in TRACKS]
                 == counts[ROUTED]["passes"], "Different comparison panel")
         benchmarks = against["paired"]
+    new_answers = sum(len(set(r["groups"].values())) - 1 for r in data["rows"].values())
     return dict(counts=counts, comparisons=comparisons, tests=passed_tests, edited_texts=changed,
+                distinct_new_answers=new_answers,
                 ablations=ablations,
                 repeated=repeated, reference_deltas=benchmarks,
                 external_controls=controls, external_margins=margins, tasks={k: len(eligible[k]) for k in ARMS},
