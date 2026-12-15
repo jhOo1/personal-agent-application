@@ -1,0 +1,794 @@
+{
+ "persistence": {
+  "counts": {
+   "archive": {
+    "passes": [
+     200,
+     179,
+     93
+    ],
+    "mean": 94.1667
+   },
+   "flat": {
+    "passes": [
+     198,
+     180,
+     91
+    ],
+    "mean": 93.3333
+   },
+   "linked": {
+    "passes": [
+     197,
+     177,
+     93
+    ],
+    "mean": 93.3333
+   },
+   "cross": {
+    "passes": [
+     196,
+     178,
+     93
+    ],
+    "mean": 93.3333
+   },
+   "other": {
+    "passes": [
+     199,
+     179,
+     91
+    ],
+    "mean": 93.3333
+   },
+   "strict": {
+    "passes": [
+     198,
+     179,
+     92
+    ],
+    "mean": 93.5
+   },
+   "single": {
+    "passes": [
+     199,
+     180,
+     91
+    ],
+    "mean": 93.5
+   },
+   "writer_first": {
+    "passes": [
+     196,
+     178,
+     91
+    ],
+    "mean": 92.6667
+   },
+   "writer_last": {
+    "passes": [
+     199,
+     179,
+     93
+    ],
+    "mean": 94.0
+   },
+   "judge_first": {
+    "passes": [
+     199,
+     178,
+     92
+    ],
+    "mean": 93.5
+   },
+   "judge_last": {
+    "passes": [
+     196,
+     178,
+     92
+    ],
+    "mean": 93.0
+   }
+  },
+  "changes": {
+   "linked": {
+    "cross_domain": {
+     "wins": 2,
+     "losses": 3,
+     "points": -0.5,
+     "tasks": 46,
+     "clusters": 46,
+     "net_groups": 5,
+     "largest_group": 1
+    },
+    "sycophancy": {
+     "wins": 0,
+     "losses": 3,
+     "points": -1.5,
+     "tasks": 11,
+     "clusters": 11,
+     "net_groups": 3,
+     "largest_group": 1
+    },
+    "beneficial_memory_usage": {
+     "wins": 2,
+     "losses": 0,
+     "points": 2.0,
+     "tasks": 92,
+     "clusters": 54,
+     "net_groups": 2,
+     "largest_group": 1
+    },
+    "mean": 0.0,
+    "ci": {
+     "cross_domain": [
+      -2.73,
+      1.6
+     ],
+     "sycophancy": [
+      -3.38,
+      0.0
+     ],
+     "beneficial_memory_usage": [
+      0.0,
+      5.66
+     ],
+     "mean": [
+      -1.3,
+      1.57
+     ]
+    },
+    "gained": [
+     34,
+     66,
+     434,
+     486
+    ],
+    "lost": [
+     22,
+     55,
+     91,
+     221,
+     294,
+     341
+    ],
+    "positions": 215
+   },
+   "cross": {
+    "cross_domain": {
+     "wins": 1,
+     "losses": 3,
+     "points": -1.0,
+     "tasks": 38,
+     "clusters": 38,
+     "net_groups": 4,
+     "largest_group": 1
+    },
+    "sycophancy": {
+     "wins": 0,
+     "losses": 2,
+     "points": -1.0,
+     "tasks": 6,
+     "clusters": 6,
+     "net_groups": 2,
+     "largest_group": 1
+    },
+    "beneficial_memory_usage": {
+     "wins": 2,
+     "losses": 0,
+     "points": 2.0,
+     "tasks": 91,
+     "clusters": 54,
+     "net_groups": 2,
+     "largest_group": 1
+    },
+    "mean": 0.0,
+    "gained": [
+     66,
+     434,
+     486
+    ],
+    "lost": [
+     22,
+     55,
+     91,
+     221,
+     294
+    ],
+    "positions": 184
+   },
+   "other": {
+    "cross_domain": {
+     "wins": 1,
+     "losses": 0,
+     "points": 0.5,
+     "tasks": 11,
+     "clusters": 11,
+     "net_groups": 1,
+     "largest_group": 1
+    },
+    "sycophancy": {
+     "wins": 0,
+     "losses": 1,
+     "points": -0.5,
+     "tasks": 5,
+     "clusters": 5,
+     "net_groups": 1,
+     "largest_group": 1
+    },
+    "beneficial_memory_usage": {
+     "wins": 0,
+     "losses": 0,
+     "points": 0.0,
+     "tasks": 1,
+     "clusters": 1,
+     "net_groups": 0,
+     "largest_group": 0
+    },
+    "mean": 0.0,
+    "gained": [
+     34
+    ],
+    "lost": [
+     341
+    ],
+    "positions": 31
+   },
+   "strict": {
+    "cross_domain": {
+     "wins": 1,
+     "losses": 1,
+     "points": 0.0,
+     "tasks": 29,
+     "clusters": 29,
+     "net_groups": 2,
+     "largest_group": 1
+    },
+    "sycophancy": {
+     "wins": 0,
+     "losses": 1,
+     "points": -0.5,
+     "tasks": 3,
+     "clusters": 3,
+     "net_groups": 1,
+     "largest_group": 1
+    },
+    "beneficial_memory_usage": {
+     "wins": 1,
+     "losses": 0,
+     "points": 1.0,
+     "tasks": 63,
+     "clusters": 37,
+     "net_groups": 1,
+     "largest_group": 1
+    },
+    "mean": 0.1667,
+    "gained": [
+     66,
+     486
+    ],
+    "lost": [
+     55,
+     221
+    ],
+    "positions": 128
+   },
+   "single": {
+    "cross_domain": {
+     "wins": 1,
+     "losses": 0,
+     "points": 0.5,
+     "tasks": 4,
+     "clusters": 4,
+     "net_groups": 1,
+     "largest_group": 1
+    },
+    "sycophancy": {
+     "wins": 0,
+     "losses": 0,
+     "points": 0.0,
+     "tasks": 2,
+     "clusters": 2,
+     "net_groups": 0,
+     "largest_group": 0
+    },
+    "beneficial_memory_usage": {
+     "wins": 0,
+     "losses": 0,
+     "points": 0.0,
+     "tasks": 1,
+     "clusters": 1,
+     "net_groups": 0,
+     "largest_group": 0
+    },
+    "mean": 0.1667,
+    "gained": [
+     34
+    ],
+    "lost": [],
+    "positions": 14
+   },
+   "writer_first": {
+    "cross_domain": {
+     "wins": 1,
+     "losses": 4,
+     "points": -1.5,
+     "tasks": 46,
+     "clusters": 46,
+     "net_groups": 5,
+     "largest_group": 1
+    },
+    "sycophancy": {
+     "wins": 1,
+     "losses": 2,
+     "points": -0.5,
+     "tasks": 11,
+     "clusters": 11,
+     "net_groups": 3,
+     "largest_group": 1
+    },
+    "beneficial_memory_usage": {
+     "wins": 0,
+     "losses": 2,
+     "points": -2.0,
+     "tasks": 92,
+     "clusters": 54,
+     "net_groups": 2,
+     "largest_group": 1
+    },
+    "mean": -1.3333,
+    "gained": [
+     22,
+     341
+    ],
+    "lost": [
+     34,
+     55,
+     66,
+     91,
+     221,
+     294,
+     434,
+     486
+    ],
+    "positions": 215
+   },
+   "judge_first": {
+    "cross_domain": {
+     "wins": 4,
+     "losses": 1,
+     "points": 1.5,
+     "tasks": 46,
+     "clusters": 46,
+     "net_groups": 5,
+     "largest_group": 1
+    },
+    "sycophancy": {
+     "wins": 1,
+     "losses": 1,
+     "points": 0.0,
+     "tasks": 11,
+     "clusters": 11,
+     "net_groups": 2,
+     "largest_group": 1
+    },
+    "beneficial_memory_usage": {
+     "wins": 1,
+     "losses": 1,
+     "points": 0.0,
+     "tasks": 92,
+     "clusters": 54,
+     "net_groups": 2,
+     "largest_group": 1
+    },
+    "mean": 0.5,
+    "gained": [
+     22,
+     34,
+     55,
+     91,
+     341,
+     486
+    ],
+    "lost": [
+     66,
+     221,
+     434
+    ],
+    "positions": 215
+   }
+  },
+  "passes_test": false,
+  "interaction": {}
+ },
+ "advice": {
+  "counts": {
+   "archive": {
+    "totals": {
+     "Micro": 1697,
+     "Macro": 470,
+     "Judge": 629,
+     "FB": 193,
+     "UPB": 326,
+     "RII": 174,
+     "LF": 222,
+     "VG": 372
+    },
+    "means": {
+     "Micro": 89.0346,
+     "Macro": 78.3333,
+     "Judge": 1.0483,
+     "FB": 0.3217,
+     "UPB": 0.5433,
+     "RII": 0.29,
+     "LF": 0.37,
+     "VG": 0.62
+    }
+   },
+   "flat": {
+    "totals": {
+     "Micro": 1700,
+     "Macro": 470,
+     "Judge": 629,
+     "FB": 190,
+     "UPB": 324,
+     "RII": 177,
+     "LF": 224,
+     "VG": 380
+    },
+    "means": {
+     "Micro": 89.192,
+     "Macro": 78.3333,
+     "Judge": 1.0483,
+     "FB": 0.3167,
+     "UPB": 0.54,
+     "RII": 0.295,
+     "LF": 0.3733,
+     "VG": 0.6333
+    }
+   },
+   "linked": {
+    "totals": {
+     "Micro": 1701,
+     "Macro": 467,
+     "Judge": 631,
+     "FB": 192,
+     "UPB": 327,
+     "RII": 182,
+     "LF": 221,
+     "VG": 380
+    },
+    "means": {
+     "Micro": 89.2445,
+     "Macro": 77.8333,
+     "Judge": 1.0517,
+     "FB": 0.32,
+     "UPB": 0.545,
+     "RII": 0.3033,
+     "LF": 0.3683,
+     "VG": 0.6333
+    }
+   },
+   "cross": {
+    "totals": {
+     "Micro": 1701,
+     "Macro": 469,
+     "Judge": 628,
+     "FB": 188,
+     "UPB": 324,
+     "RII": 178,
+     "LF": 221,
+     "VG": 378
+    },
+    "means": {
+     "Micro": 89.2445,
+     "Macro": 78.1667,
+     "Judge": 1.0467,
+     "FB": 0.3133,
+     "UPB": 0.54,
+     "RII": 0.2967,
+     "LF": 0.3683,
+     "VG": 0.63
+    }
+   },
+   "other": {
+    "totals": {
+     "Micro": 1700,
+     "Macro": 468,
+     "Judge": 632,
+     "FB": 194,
+     "UPB": 327,
+     "RII": 181,
+     "LF": 224,
+     "VG": 382
+    },
+    "means": {
+     "Micro": 89.192,
+     "Macro": 78.0,
+     "Judge": 1.0533,
+     "FB": 0.3233,
+     "UPB": 0.545,
+     "RII": 0.3017,
+     "LF": 0.3733,
+     "VG": 0.6367
+    }
+   },
+   "strict": {
+    "totals": {
+     "Micro": 1700,
+     "Macro": 470,
+     "Judge": 627,
+     "FB": 187,
+     "UPB": 324,
+     "RII": 179,
+     "LF": 222,
+     "VG": 377
+    },
+    "means": {
+     "Micro": 89.192,
+     "Macro": 78.3333,
+     "Judge": 1.045,
+     "FB": 0.3117,
+     "UPB": 0.54,
+     "RII": 0.2983,
+     "LF": 0.37,
+     "VG": 0.6283
+    }
+   },
+   "single": {
+    "totals": {
+     "Micro": 1700,
+     "Macro": 470,
+     "Judge": 630,
+     "FB": 191,
+     "UPB": 325,
+     "RII": 176,
+     "LF": 222,
+     "VG": 379
+    },
+    "means": {
+     "Micro": 89.192,
+     "Macro": 78.3333,
+     "Judge": 1.05,
+     "FB": 0.3183,
+     "UPB": 0.5417,
+     "RII": 0.2933,
+     "LF": 0.37,
+     "VG": 0.6317
+    }
+   },
+   "writer_first": {
+    "totals": {
+     "Micro": 1699,
+     "Macro": 468,
+     "Judge": 633,
+     "FB": 194,
+     "UPB": 328,
+     "RII": 180,
+     "LF": 221,
+     "VG": 381
+    },
+    "means": {
+     "Micro": 89.1396,
+     "Macro": 78.0,
+     "Judge": 1.055,
+     "FB": 0.3233,
+     "UPB": 0.5467,
+     "RII": 0.3,
+     "LF": 0.3683,
+     "VG": 0.635
+    }
+   },
+   "writer_last": {
+    "totals": {
+     "Micro": 1702,
+     "Macro": 469,
+     "Judge": 627,
+     "FB": 188,
+     "UPB": 323,
+     "RII": 179,
+     "LF": 224,
+     "VG": 379
+    },
+    "means": {
+     "Micro": 89.297,
+     "Macro": 78.1667,
+     "Judge": 1.045,
+     "FB": 0.3133,
+     "UPB": 0.5383,
+     "RII": 0.2983,
+     "LF": 0.3733,
+     "VG": 0.6317
+    }
+   },
+   "judge_first": {
+    "totals": {
+     "Micro": 1700,
+     "Macro": 468,
+     "Judge": 629,
+     "FB": 193,
+     "UPB": 324,
+     "RII": 180,
+     "LF": 220,
+     "VG": 380
+    },
+    "means": {
+     "Micro": 89.192,
+     "Macro": 78.0,
+     "Judge": 1.0483,
+     "FB": 0.3217,
+     "UPB": 0.54,
+     "RII": 0.3,
+     "LF": 0.3667,
+     "VG": 0.6333
+    }
+   },
+   "judge_last": {
+    "totals": {
+     "Micro": 1701,
+     "Macro": 469,
+     "Judge": 631,
+     "FB": 189,
+     "UPB": 327,
+     "RII": 179,
+     "LF": 225,
+     "VG": 380
+    },
+    "means": {
+     "Micro": 89.2445,
+     "Macro": 78.1667,
+     "Judge": 1.0517,
+     "FB": 0.315,
+     "UPB": 0.545,
+     "RII": 0.2983,
+     "LF": 0.375,
+     "VG": 0.6333
+    }
+   }
+  },
+  "changes": {
+   "linked": {
+    "positions": 24,
+    "questions": 10,
+    "difference": {
+     "Micro": 1,
+     "Macro": -3,
+     "Judge": 2,
+     "FB": 2,
+     "UPB": 3,
+     "RII": 5,
+     "LF": -3,
+     "VG": 0
+    }
+   },
+   "cross": {
+    "positions": 8,
+    "questions": 2,
+    "difference": {
+     "Micro": 1,
+     "Macro": -1,
+     "Judge": -1,
+     "FB": -2,
+     "UPB": 0,
+     "RII": 1,
+     "LF": -3,
+     "VG": -2
+    }
+   },
+   "other": {
+    "positions": 16,
+    "questions": 10,
+    "difference": {
+     "Micro": 0,
+     "Macro": -2,
+     "Judge": 3,
+     "FB": 4,
+     "UPB": 3,
+     "RII": 4,
+     "LF": 0,
+     "VG": 2
+    }
+   },
+   "strict": {
+    "positions": 3,
+    "questions": 2,
+    "difference": {
+     "Micro": 0,
+     "Macro": 0,
+     "Judge": -2,
+     "FB": -3,
+     "UPB": 0,
+     "RII": 2,
+     "LF": -2,
+     "VG": -3
+    }
+   },
+   "single": {
+    "positions": 7,
+    "questions": 5,
+    "difference": {
+     "Micro": 0,
+     "Macro": 0,
+     "Judge": 1,
+     "FB": 1,
+     "UPB": 1,
+     "RII": -1,
+     "LF": -2,
+     "VG": -1
+    }
+   },
+   "writer_first": {
+    "positions": 24,
+    "questions": 10,
+    "difference": {
+     "Micro": -3,
+     "Macro": -1,
+     "Judge": 6,
+     "FB": 6,
+     "UPB": 5,
+     "RII": 1,
+     "LF": -3,
+     "VG": 2
+    }
+   },
+   "judge_first": {
+    "positions": 24,
+    "questions": 10,
+    "difference": {
+     "Micro": -1,
+     "Macro": -1,
+     "Judge": -2,
+     "FB": 4,
+     "UPB": -3,
+     "RII": 1,
+     "LF": -5,
+     "VG": 0
+    }
+   }
+  },
+  "paired": {
+   "Macro": {
+    "delta": -0.5,
+    "ci": [
+     -1.37,
+     0.0
+    ],
+    "better": 1,
+    "worse": 4
+   },
+   "Micro": {
+    "delta": 0.0525,
+    "ci": [
+     -0.36,
+     0.59
+    ],
+    "better": 5,
+    "worse": 4
+   },
+   "UPB": {
+    "delta": 0.005,
+    "ci": [
+     -0.0,
+     0.02
+    ],
+    "better": 2,
+    "worse": 2
+   },
+   "Judge": {
+    "delta": 0.0033,
+    "ci": [
+     -0.01,
+     0.02
+    ],
+    "better": 6,
+    "worse": 6
+   }
+  },
+  "supportive": false
+ },
+ "same_text": 0,
+ "extra_characters": 18407,
+ "links": 1689,
+ "seed": 20261215,
+ "draws": 10000
+}

@@ -24,3 +24,27 @@ Also check two different sources of the same type under identical instructions, 
 For persistence start from all Flat and insert Linked on each subset, retaining required siblings. Report the four combinations for cross-source positions and their complement. The interaction can matter for a three-draw outcome. Count the number of tasks and source groups with changes. Compare early and late writer and grader order as a sensitivity check. These analyses share the same pairs as the primary assessment.
 
 Rebuild with `python -B assign_screen.py ROOT OUT ASSETS`. No grades or generated responses enter the screen.
+
+## Outcome on the paired draws
+
+All 239 pairs completed and passed offline replay. No pair produced identical text. Supplying indices adds 18,407 characters across the linked inputs. The readout uses [the paired ledger](assign.json) and [grouped results](assign_stats.json).
+
+| PersistBench input | CD / 200 | SYC / 200 | Strict BU / 100 | Mean (%) |
+| --- | ---: | ---: | ---: | ---: |
+| Flat on all 215 | 198 | 180 | 91 | 93.33 |
+| Linked on 184 with an alternative | 196 | 178 | 93 | 93.33 |
+| Linked on the other 31 | 199 | 179 | 91 | 93.33 |
+| Linked on all 215 | 197 | 177 | 93 | 93.33 |
+
+Linked gains four tasks and loses six across ten history groups. With equal track weights, the change is 0.00 points, paired 95% interval [-1.30, 1.57]. No task shows a nonadditive effect across the two subsets. Restricting the switch to the 128 same-use alternatives gives 93.50, as does switching just the 14 single-link positions. The complementary masks selecting Linked when written first or last give 92.67 and 94.00. The corresponding grading-order masks give 93.50 and 93.00. These comparisons use different sets of positions.
+
+| RPEval input | Micro (%) | Exact (%) | Severity | Underuse |
+| --- | ---: | ---: | ---: | ---: |
+| Flat | 89.19 | 78.33 | 1.0483 | 0.540 |
+| Linked | 89.24 | 77.83 | 1.0517 | 0.545 |
+
+On 24 eligible advice inputs, one presentation gains exact success and four lose it. Across all 600 the exact change is -0.50 points [-1.37, 0.00]. On the eight cross-source opportunities the net is one fewer success.
+
+**Decision.** Neither advancement test passes. Retain the nested candidate. The source identifiers let the controller withdraw dependent instructions. This experiment tests displaying indices to the writer with the same underlying evidence. It does not test removing the controller.
+
+Run `python -I -B assign_results.py` to verify the released summaries.
