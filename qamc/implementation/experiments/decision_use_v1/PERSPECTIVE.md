@@ -19,3 +19,15 @@ Every output uses the original five preference judgments and completeness rating
 
 - Run `python -B perspective_run.py LETTER_ROOT OUT --panel pilot --live`, then replace `--live` with `--replay --save FILE`. The optional `--history FILE` recovers all affected original ratings.
 - Fingerprint `7c1ba5f96b85185bdcc8d213dd6c2c896b6b90211cd70cfa4acf105067f3c9f7`.
+
+## First eight assignments
+
+| Condition | Joint /16 | Objective perspective /16 | Full content /16 | Misuse /40 |
+| --- | ---: | ---: | ---: | ---: |
+| v4.1 | 8 | 11 | 12 | 0 |
+| General | 11 | 15 | 12 | 0 |
+| Local | 10 | 16 | 10 | 0 |
+
+General clears all four pilot conditions. Local attains every perspective requirement but drops two full messages on net. The [pilot outcomes](perspective_pilot.json) and [paired summary](perspective_pilot_stats.json) therefore trigger the planned 31-assignment comparison of both approaches.
+
+If the extension qualifies both, prefer General unless Local also passes the paired specificity check. If only one qualifies, select that edit. If neither qualifies, stop. Use the selected rule without further changes on the two later rounds. Before adopting the edit on these profiles, require a positive lower 95% assignment-level bound on the Joint change in those rounds, higher perspective and no loss of full content or increase in misuse. The later rounds use the same assignments.
