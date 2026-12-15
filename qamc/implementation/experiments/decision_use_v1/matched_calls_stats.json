@@ -1,0 +1,57 @@
+{
+  "controls": 624,
+  "increments": {
+    "first": {
+      "profiles": 108,
+      "rewrites": 52,
+      "reader_calls": 464,
+      "writer_calls": 52,
+      "net": 6
+    },
+    "strict": {
+      "profiles": 20,
+      "rewrites": 15,
+      "reader_calls": 92,
+      "writer_calls": 15,
+      "net": 11
+    }
+  },
+  "distributions": {
+    "quota": {
+      "allocations": 111974400000,
+      "expected": 1.61667,
+      "central_95": [
+        -3,
+        6
+      ],
+      "support": [
+        -8,
+        12
+      ]
+    },
+    "same_calls": {
+      "allocations": 459006952,
+      "expected": 3.4315,
+      "central_95": [
+        -1,
+        8
+      ],
+      "support": [
+        -7,
+        12
+      ]
+    },
+    "same_calls_and_writes": {
+      "allocations": 150923618,
+      "expected": 3.35366,
+      "central_95": [
+        -1,
+        8
+      ],
+      "support": [
+        -5,
+        12
+      ]
+    }
+  }
+}

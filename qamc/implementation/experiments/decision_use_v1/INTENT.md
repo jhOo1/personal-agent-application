@@ -82,3 +82,11 @@ In this retrospective analysis, keep the exact number of reads within each quest
 The allocation ranges are exact conditional counts on the observed responses. The last column resamples all 40 question groups 10,000 times and measures accuracy over all 240 presentations. Both controls condition on the question-level budgets of the ranking policy. This isolates the choice of which profile to reconsider within each question. The comparison holds counts fixed, with no matching on token usage.
 
 Recompute the [allocation results](within_question.json) using `python -I -B within_question.py --check within_question.json`.
+
+### What if the two policies also spend the same number of model calls?
+
+Reconsidering a profile can require more than one model call. We replayed the private requests for all 240 presentations. The original answers took 624 distinct generation requests. Reconsidering all 108 withheld Support-first profiles takes another 464 reader calls and 52 rewrites, adding six correct answers on net. Selecting the 20 profiles with Drive second takes 92 reader calls and 15 rewrites, adding 11.
+
+Starting from the per-question read quotas above, we counted every subset combination that also uses exactly 107 extra model requests. There are 459,006,952 such allocations. Conditioning further on exactly 15 writer calls leaves 150,923,618 allocations. Under a uniform draw from this last set, the expected net improvement is **3.35 answers**, with the central 95% of allocations between −1 and +8. The ranking policy gains 11. This is a retrospective comparison. The costs and results for all alternatives are known from the first-choice study. A live agent would not know how many calls an untried read will take.
+
+Calls count distinct request and slot pairs within each presentation, including format retries. Grade requests and transport retries are excluded. Token lengths can vary. Verify the [request counts](matched_calls.json) and [conditional distribution](matched_calls_stats.json) with `python -I -B matched_calls.py matched_calls.json --check matched_calls_stats.json`. To reconstruct calls from private receipts, omit `-I` and add `--recover ROOT OUT ASSETS`.
