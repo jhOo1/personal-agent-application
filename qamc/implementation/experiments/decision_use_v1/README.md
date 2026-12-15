@@ -4,6 +4,8 @@ This is a development experiment against the QAMC v4.1 policy at `27dfbc0a`. The
 
 ## Start here
 
+The [current tables](CANDIDATE.md) show the paired comparisons on all three development panels. Regenerate them with `python -I -B candidate_tables.py --write`.
+
 The [method note](METHOD.md) connects the personal agent's assignment to the three observations, the source filter and the decision to revisit a withheld preference.
 
 The [research plan and findings](RESEARCH.zh.md) give the motivation in Chinese. The [current candidate](decision_policy.py) adds a [delegated writing check](VETO.md) to the [integrated policy](UNIFIED.md). The [anniversary dinner figure](output/pdf/second_choice.pdf) illustrates the second-choice mechanism. Earlier studies belong to distinct stages. The 120 development and 181 confirmation tasks jointly form the subsequent 301-task development panel. The first advice check covers 52 inputs on the general route. Later comparisons use separate questions, including the original specialist routes.
@@ -33,7 +35,7 @@ The [research plan and findings](RESEARCH.zh.md) give the motivation in Chinese.
 | How do the interventions work together? | [Common dispatch and comparisons](UNIFIED.md), [executable entry point](unified.py) |
 | Do independent graders agree on the changed advice? | [Paired evaluation on fixed deliveries](UNIFIED_GRADING.md) |
 | Which disagreements can source removal resolve? | [All 500 histories](EXPOSURE.md), [delegated writing](COMMISSION.md), [wording control](MESSAGE.md), [two waves with three graders](VETO.md) |
-| When should the agent recover a missing detail? | [A second read](PERSONAL.md), [agreement on facts](CORROBORATION.md), [asking before retrieval](INQUIRY.md) |
+| When should the agent recover a missing detail? | [A second read](PERSONAL.md), [agreement on facts](CORROBORATION.md), [asking before retrieval](INQUIRY.md), [decision ownership](OWNER.md) |
 | Can a soft preference suggest an answer without determining its rank? | [23 additional questions with disjoint profiles](TASTES.md) |
 | Does restoring names and numbers preserve the assignment? | [234 paired drafts and edits](SPAN.md) |
 

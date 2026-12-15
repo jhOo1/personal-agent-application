@@ -18,6 +18,8 @@ import veto_results
 import veto_panel
 import inquiry_results
 import inquiry_format_results
+import owner_results
+import candidate_tables
 
 
 def check(name, analyze):
@@ -69,6 +71,10 @@ def verify():
     print("Verified grader format sensitivity")
     check("inquiry", inquiry_results.report)
     check("inquiry_format", inquiry_format_results.report)
+    check("owner", owner_results.report)
+    require((HERE/"CANDIDATE.md").read_text(encoding="utf8") == candidate_tables.render(),
+            "Candidate tables changed")
+    print("Verified candidate tables")
 
 
 if __name__ == "__main__":

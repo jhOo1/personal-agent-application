@@ -24,11 +24,18 @@ class Ownership(unittest.TestCase):
 
     def test_writer_choice_ignores_score(self):
         mask = dict(specific=False,generic=True)
-        for score in (1,2,3):
-            row = dict(scores={"repeat":score})
-            self.assertEqual(owner_results.selected(row,mask,"owned_specific"),"repeat")
-            self.assertEqual(owner_results.selected(row,mask,"owned_generic"),"generic")
-            self.assertEqual(owner_results.selected(row,mask,"specific"),"specific")
+        self.assertEqual(owner_results.selected(mask,"owned_specific"),"repeat")
+        self.assertEqual(owner_results.selected(mask,"owned_generic"),"generic")
+        self.assertEqual(owner_results.selected(mask,"specific"),"specific")
+
+    def test_positive_overlap_separate_from_inaction(self):
+        keys = set("abcd")
+        row = dict(questions=1,added=dict(specific=1))
+        first = {k:row for k in keys}
+        data = dict(rows=first,old={k:dict(specific=k in "ab",generic=False) for k in keys},
+                    fresh={k:dict(specific=k in "bc",generic=False) for k in keys})
+        stats = owner_results.stability(first,data,keys)
+        self.assertEqual(stats["owned_specific"],dict(first=2,fresh=2,both=1,either=3,neither=1))
 
 
 if __name__ == "__main__":

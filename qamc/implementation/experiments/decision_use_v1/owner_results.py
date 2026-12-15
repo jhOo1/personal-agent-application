@@ -17,7 +17,7 @@ LOCK = "22a2f95e5ae572f29b891d9f82d95666e8ed1d4b92f1cb7f38a81ea119bba0b6"
 KEYS = "4955c7bb41878f3bde00e7b3c4b558d88880fe633879912758b387ff816031fe"
 
 
-def selected(row, mask, arm):
+def selected(mask, arm):
     if arm == "repeat":
         return arm
     mode = arm.removeprefix("owned_")
@@ -53,7 +53,7 @@ def analyze(rows, gates, eligible):
                 if not r["scores"]:
                     continue
                 i,slot = map(int,k.split("-"))
-                source = selected(r,gates[k],arm.replace("deploy_", "owned_"))
+                source = selected(gates[k],arm.replace("deploy_", "owned_"))
                 if arm.startswith("deploy_"):
                     if source == "repeat":
                         continue
@@ -76,6 +76,21 @@ def analyze(rows, gates, eligible):
                 beats_generic=better("owned_specific","owned_generic"))
 
 
+def stability(old, data, eligible):
+    """Count positive overlap. Agreement on many inactive positions can mask churn."""
+    result = {}
+    measures = {"question":lambda r,m:bool(r["questions"]),
+                "specific":lambda r,m:bool(r["added"]["specific"]),
+                "owned_specific":lambda r,m:m["specific"],
+                "owned_generic":lambda r,m:m["generic"]}
+    for name,accept in measures.items():
+        first = {k for k in eligible if accept(old[k],data["old"][k])}
+        fresh = {k for k in eligible if accept(data["rows"][k],data["fresh"][k])}
+        result[name] = dict(first=len(first),fresh=len(fresh),both=len(first & fresh),
+                            either=len(first | fresh),neither=len(eligible - (first | fresh)))
+    return result
+
+
 def report(data):
     eligible = set(data["rows"])
     require(data["version"]==LOCK and len(eligible)==180 and
@@ -86,7 +101,8 @@ def report(data):
     trial.accounting(dict(version=LOCK,rows={**old,**data["rows"]}),expected=LOCK)
     first = analyze(old,data["old"],eligible)
     fresh = analyze(data["rows"],data["fresh"],eligible)
-    return dict(first=first, fresh=fresh, proceed=first["proceed"] and fresh["proceed"],
+    return dict(first=first, fresh=fresh, overlap=stability(old,data,eligible),
+                proceed=first["proceed"] and fresh["proceed"],
                 beats_generic=first["beats_generic"] and fresh["beats_generic"])
 
 

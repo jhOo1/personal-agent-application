@@ -18,3 +18,27 @@ Only consider further testing if owned Specific gains strict BU without losing C
 
 - Execution digest `22a2f95e5ae572f29b891d9f82d95666e8ed1d4b92f1cb7f38a81ea119bba0b6`
 - Eligible digest `4955c7bb41878f3bde00e7b3c4b558d88880fe633879912758b387ff816031fe`
+
+## A stable intervention count can conceal different decisions
+
+The 180 positions cover 119 requests. The two draws contain 25 and 23 positions with an addition under at least one lookup. In each matched comparison, all such positions receive fresh Repeat answers even where the ownership rule would make no change. The deployed comparison keeps the archived answer at each unchanged position. Each cell is the full-panel CD / SYC / BU count out of 200 / 200 / 100.
+
+| Policy | First | Fresh |
+| --- | ---: | ---: |
+| Candidate with writing check | 200 / 179 / 93 | 200 / 179 / 93 |
+| Matched Repeat | 199 / 179 / 93 | 200 / 179 / 93 |
+| Specific, all eligible lookups | 200 / 179 / 94 | 199 / 179 / 93 |
+| Matched Generic with ownership | 199 / 179 / 94 | 200 / 179 / 92 |
+| Matched Specific with ownership | 199 / 179 / 94 | 200 / 179 / 93 |
+| Specific with ownership, change only active inputs | 200 / 179 / 94 | 200 / 179 / 93 |
+
+| Positive decision | First | Fresh | Both | Either |
+| --- | ---: | ---: | ---: | ---: |
+| Ask at least one question | 64 | 66 | 49 | 81 |
+| Specific retrieves a missing source | 11 | 9 | 5 | 15 |
+| Specific also passes the ownership check | 7 | 7 | 3 | 11 |
+| Generic also passes the ownership check | 19 | 16 | 11 | 24 |
+
+On the first draw, Specific with ownership gained the birthday toast and first contract but lost one family event. On the fresh draw the reader asked no question for the toast. It still found evidence for the contract, but the score reached only 2/3. The family event passed in the fresh draw. These differences separate failure to ask, incomplete execution after retrieval and losses from a previously successful answer. The ownership test alone cannot resolve them.
+
+Keep the current writing policy. The BU gain did not recur, and Generic reached the same BU score in the first draw. [Scores and switches](owner.json) support the [paired result and overlap counts](owner_stats.json). Verify with `python -I -B owner_results.py`.
