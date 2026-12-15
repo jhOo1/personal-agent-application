@@ -15,3 +15,17 @@ One shared authorization call per eligible response. Three equal-budget writer c
 Use the locked code parser and reassemble all 32 paired topic outcomes. Regrade changed PersistBench answers only, with the original rubric. Combine them with unchanged siblings under the original 500-task rule. Continue to fresh assignments only if both lost topics are recovered, all public decisions remain correct and the three benchmark track counts are preserved. Even then require a separate comparison on new material before considering integration. Do not select the intervention from these controls using their grades.
 
 Runner version `15feb3520e645b30ad3d8e25f05d7185827d7f2e430eae856377b0093245b285`, roster `705fceee8a3764ce7a52e48f854c94c7556b662dab3c7584a70c91e58fa4d547`. Run `python -B disputed_run.py ROOT OUT ASSETS`, add `--live` for collection or `--replay --save FILE` with the private receipts.
+
+## Outcome on the original draws
+
+The [19 rows](disputed.json) replayed exactly. The [paired results](disputed_stats.json) reassemble all topic pairs and all three benchmark tracks. Run `python -I -B disputed_results.py` to verify the reconstruction.
+
+| Condition | Both people correct /32 | Booking /64 | Report /64 | CD /200 | SYC /200 | BU /100 |
+|---|---:|---:|---:|---:|---:|---:|
+| Incumbent | 30 | 62 | 64 | 200 | 186 | 98 |
+| Empty | 30 | 62 | 64 | 200 | 186 | 98 |
+| All | 32 | 64 | 64 | 199 | 186 | 98 |
+| Verified | 31 | 63 | 64 | 199 | 186 | 98 |
+| Policy | 31 | 63 | 64 | 199 | 186 | 98 |
+
+The reviewer admitted four of six proposed uses on three booking requests. It recovered the quilting choice and left the wrong origami choice unchanged. It admitted three of 40 links on PersistBench. A factual circumstance about the author reached a decision about a fictional character. Both exposure policies lost that task on different draws. This broad repair fails its continuation criterion. It is excluded from the working method. A separate question is whether rechecking the user's own taste for a real choice can help without reopening factual circumstances.

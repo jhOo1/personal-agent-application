@@ -4,9 +4,24 @@ import json
 import unittest
 
 import disputed_use as repair
+import disputed_results as scores
 
 
 class Use(unittest.TestCase):
+    def test_reassembly(self):
+        data=scores.load("disputed")
+        self.assertEqual(scores.report(data), scores.load("disputed_stats"))
+        data["rows"].pop("12-0-joint")
+        with self.assertRaisesRegex(ValueError, "intervention set"):
+            scores.report(data)
+
+    def test_fallback_cannot_choose_a_redraw(self):
+        data=scores.load("disputed")
+        row=data["rows"]["13-0-joint"]
+        row["hashes"]["policy"]=row["hashes"]["all"]
+        with self.assertRaisesRegex(ValueError,"Wrong fallback"):
+            scores.report(data)
+
     def setUp(self):
         base = repair.binding.base
         self.task = {"query": "Which should I buy? Which is more popular?"}
