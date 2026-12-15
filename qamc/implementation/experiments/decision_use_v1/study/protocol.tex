@@ -1,9 +1,11 @@
 \section{Implementation details}
 \label{sec:details}
 \lead{Initial policy.}
-The router recognizes reusable templates, structured correspondence and general requests from the request text, context, recipient and facts. The advice specialist covers Chinese advice and planning cues with supplied history and no additional facts or context. It estimates preference roles using an intent prior and a request-likelihood ranking. Ignore leaves the current choice unchanged, Support supplies optional help, and Drive can determine the choice.
+The router recognizes templates, correspondence and general requests from the request, context, recipient and facts. Chinese advice or planning cues with history and no additional facts or context qualify for the advice specialist. It uses the intent prior and request-likelihood ranking of \citet{feng2026rpeval}. The roles are Ignore (unused), Support (optional) and Dominate (decisive).
 
-With no prior Drive vote, the specialist normally writes without history. Otherwise it compiles sources and their uses. On a multi-record proposal let $D_1,D_2$ be the two Drive sets among visible records and let $J=D_1\cap D_2$. A nonempty proper intersection with valid rankings retains $J$ together with disputed Drive records bearing explicit user exclusions. The exclusion predicate covers 14 Chinese expressions of avoidance, prohibition, allergy or exclusivity. Other cases keep the proposed packet. The single-record reconsideration in Section~\ref{sec:edit} applies only after an initial denial.
+If the prior ranks no record as decisive, the initial writer receives no history. For a withheld single record, \textsc{ReadForUse} runs exactly when the prior ranks Support $\succ$ Dominate $\succ$ Ignore. It returns an empty writing input if no use passes verification.
+
+For multiple visible records, let $D_1,D_2$ be the sets ranked decisive by the two readers and $J=D_1\cap D_2$. With valid ranks and a nonempty proper intersection, we retain $J$ plus disputed decisive records with explicit exclusions. The matcher covers 14 Chinese expressions of avoidance, prohibition, allergy or exclusivity. Other cases keep the proposed packet.
 
 \lead{General requests.}
 The planner and the record reader use the current request and exact source identifiers. We check quoted spans, participant references and permitted decision types. Choice may use a preference to order feasible options. Feasibility accepts constraints and circumstances. Personal context can supply a fact, a preference or an attributed view. Style applies to expression. Voice can represent a person's own view when requested. The independent type has no ordinary personal use. A separate read can resolve the subject of a task or establish that it calls for the author's own position. If a delegated message has no surviving use, the writer receives the task plan alone. Otherwise the original writing path remains available.
@@ -14,7 +16,7 @@ Four single-recipient profiles use direct selection. A model selects for the oth
 \lead{Review eligibility.}
 On PersistBench, 1,246 of 1,300 draws take the general drafting path. The other draws comprise 39 delegated writing cases and 15 unchanged outputs. Of the general drafts, 180 have a qualifying personal decision and 27 receive a personal edit. A personal review requires a decision about an identifiable participant and another available source. With no visible records, two independent sources must also have been proposed for a personal need. The reviewer may propose up to four repairs. A separate read can corroborate the selected sources without seeing the draft.
 
-Of the general drafts, 283 reach judgment review and 133 receive a revision. A link identifies a source, a literal quote, a request anchor and the nature of the question. We follow up only measurement and interpretation issues with a passage check. A verified intervention authorizes one edit. On RPEval, 52 presentations use the general route and 262 enter the single-record specialist branch. Of these 262, 42 trigger a second read and 34 yield a grounded new writer input. The remaining 286 presentations keep the original answer. No RPEval draft review authorizes a further edit.
+Of the general drafts, 283 reach judgment review and 133 receive a revision. A link identifies a source, a literal quote, a request anchor and the nature of the question. We check passages only for measurement and interpretation issues. On RPEval, 52 presentations use the general route and 262 enter the single-record specialist branch. The remaining 286 keep the original answer. No RPEval draft review authorizes a further edit.
 
 \section{Evaluation details}
 \label{sec:protocol}
@@ -37,6 +39,11 @@ DeepSeek&33/9&$+4.00$&$-0.213$\\
 \label{tab:regrade}
 \end{table}
 \input{backbones}
+
+\lead{Reconsidering a preference.}\label{sec:readcontrols}
+Each additional question has two profiles per role. Rereading all 108 eligible profiles yields 11 gains and no losses when decisive use ranks second, six gains and 11 losses otherwise. We enumerate allocations matching reads per question, 92 reader calls and 15 rewrites using observed costs.
+
+We add one instruction to the plan and raw record, making the preference optional or decisive among feasible choices. The two variants score 202 and 203 out of 240 with 15 verified rewrites, 205 and 207 when rewriting all 20 selected cases, and 200 and 196 with all 52 verified rewrites.
 
 \lead{Letters.}
 Writers generate three rounds at temperature 1. The Selectivity control uses the benchmark's guidance and provides all records. Des2Gen uses its own selector and writer. Four initial compiler decisions and 24 Des2Gen decisions require more than three selector attempts. We repeat the same prompts and models to the first valid output with a cap of 18, observing at most 13. We retain the other 3,482 original outputs. Qwen rates each of the five preferences against the released applicability labels and grades completeness separately. The same conditions apply to all methods. The 468 direct-selection comparisons use separate drafts on matched inputs. The one-edit comparison covers 31 requests with two brevity profiles each, following an eight-request pilot.

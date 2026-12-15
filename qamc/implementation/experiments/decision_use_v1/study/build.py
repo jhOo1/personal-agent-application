@@ -17,6 +17,8 @@ import comparators as comparisons
 import split_results
 import split_patterns
 import allocation_results
+import advice_use_results
+import role_instruction_results
 
 ORIGINAL = figures.FIG.parent
 OUTPUT = EXP / "output"
@@ -95,6 +97,24 @@ def matched_advice():
 
 
 def advice_steps():
+    control = role_instruction_results.report(comparisons.load("role_instruction"))
+    assert control == comparisons.load("role_instruction_stats")
+    for mode, n, correct in (("verified",15,(202,203)),("bypass",20,(205,207)),("broad",52,(200,196))):
+        arm = control["trials"][mode]
+        assert arm["controls_on"] == n
+        assert tuple(arm["panel"][mode+"_"+a]["correct"] for a in role_instruction_results.ACTIONS) == correct
+    broad = control["trials"]["broad"]["within"]
+    assert [(broad[o]["v41"]["correct"],broad[o]["broad_decisive"]["correct"])
+            for o in ("BCA","BAC")] == [(4,14),(29,22)]
+    evidence, _ = advice_use_results.response_report()
+    assert evidence == comparisons.load("advice_use")["response"]
+    selected = evidence["deployed"]["BCA"]
+    assert (sum(v["n"] for v in evidence["deployed"].values()),
+            selected["n"],selected["before"],selected["after"]) == (124,42,10,32)
+    same = evidence["within_question"]
+    assert same["questions"] == 17
+    assert [(same["order"][o]["n"],same["order"][o]["before"],same["order"][o]["after"])
+            for o in ("BCA","BAC")] == [(20,5,16),(51,46,39)]
     data = comparisons.load("branch_replay")["rpeval"]
     fields = ["Micro", "Macro", "Judge", "UPB"]
     methods = ["v41","without_specialist","without_general","candidate"]

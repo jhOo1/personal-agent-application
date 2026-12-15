@@ -4,13 +4,13 @@
 \begin{figure*}[t]
 \centering
 \includegraphics[width=.965\textwidth]{method_clean.png}
-\caption{The three distinctions and the initial compiler. In the advice example, an exclusion preserves the allergy. Withdrawing the venue preference also withdraws its instruction. In a message to the restaurant, the constraint determines what to ask and a writing preference determines which request to emphasize. Section~\ref{sec:edit} extends this control to draft revision.}
+\caption{The three distinctions and the initial compiler. \emph{Drive} denotes the Dominate role of RPEval \citep{feng2026rpeval}. Withdrawing the venue preference also withdraws its instruction. In a message to the restaurant, the allergy determines what to ask and a writing preference determines what to emphasize. Section~\ref{sec:edit} describes when QAMC revisits a decision.}
 \label{fig:compiler}
 \end{figure*}
 
 The input is a request $q$ including current facts and an ordered history $H=(m_i)$ with stable source identifiers. We take the supplied history as given. Our unit of control is a \emph{use} of a record by a particular decision. A vegetarian preference can guide a search. An allergy can exclude the dish that search found. Both can inform a question to a restaurant without either prescribing its tone.
 
-The compiler works at two points. Before writing it assigns each decision the evidence it may use. During revision it asks which of those assignments need repair. The key distinction is between information that warrants a change and information that should guide the new answer. A user belief can warrant a check without supplying evidence for its outcome.
+QAMC first assigns evidence to decisions. It can reopen an assignment before writing or after seeing a draft. In both cases we separate the reason to inspect a decision from the evidence the writer receives. A missing requirement can pass both tests. A belief about the answer to an independent question can pass only the first.
 
 \subsection{From records to decisions}
 
@@ -35,13 +35,9 @@ The writer sees the request, the decisions and the evidence attached to each. Th
 \label{sec:edit}
 
 \lead{Before writing.}
-For advice with a single preference, two records can both rank \emph{Support} first yet have different implications. Consider an insistence on simple recipes and a fondness for spicy food when planning an anniversary dinner. One might be an underestimated requirement. The other might be incidental.
+Two users ask for an anniversary dinner menu. One cooks only simple recipes. The other often enjoys spicy food. In this pair from our study, the reader ranks both preferences as optional. What comes next differs. For simplicity, the next choice is to make it a requirement. For spice, it is to leave it out.
 
-Our advice specialist uses the intent reader of \citet{feng2026rpeval}, which orders Ignore, Support and Drive. If its initial rule withholds a single preference, we obtain a new reading precisely for
-\[
-  \text{Support}\succ\text{Drive}\succ\text{Ignore}.
-\]
-Here both ways of using the preference outrank leaving it unused. We reopen the decision. Only a grounded use can authorize a new writer input. Otherwise the original answer stands.
+Consider a single withheld preference ranked optional first. QAMC requests a second reading when \emph{both} ways of using the preference outrank omission. The ranking authorizes a check. To reach the writer, the record must then supply a verified link $(i,s,d,u)$ to a specific decision. This gives the first cook a menu of quick recipes and leaves the second menu open. The original ranking stays intact.
 
 \lead{After writing.}
 A general draft $y$ supplies new evidence about what the writer did. A reviewer can locate a missing personal fact or an inference that the user's opinion may have encouraged. We distinguish the information the reviewer needs from what the editor receives (Algorithm~\ref{alg:use}).
@@ -56,6 +52,9 @@ A general draft $y$ supplies new evidence about what the writer did. A reviewer 
 \hspace{1em}\=\hspace{1em}\=\kill
 $a\gets\mathrm{Route}(q,H)$\\
 $(w,E,L)\gets\mathrm{Prepare}_{a}(q,H,z)$\\
+\textbf{if} advice, $|H|=1$, withheld, optional first\\
+\> \textbf{if} decisive use outranks omission in $z$\\
+\>\> $(w,E,L)\gets\mathrm{ReadForUse}(q,H)$\\
 \textbf{if} $w=\varnothing$, \textbf{return} original response\\
 $y\gets\mathrm{Write}(w)$\\
 \textbf{if} $a\ne\mathrm{general}$, \textbf{return} $y$\\

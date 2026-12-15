@@ -1,5 +1,5 @@
 \begin{abstract}
-A personal agent knows that I like quiet caf\'es and believe they serve better food. My preference can guide a booking. Should my belief guide a food review? We introduce Query-Adaptive Memory Control (QAMC), which assigns personal evidence to individual decisions. During revision, a missing fact can go to the writer. A belief can trigger a check without telling the writer which conclusion I favor. Compared with an earlier compiler, QAMC improves whole-answer accuracy on RPEval by 4.50 points, joint letter success on BenchPreS by 3.85 points and the mean of three PersistBench pass rates by 14.83 points. We then fix 160 drafts and allow one edit each. Restoring facts for personal choices and withholding beliefs for independent judgments together raise the PersistBench mean by 2.83 to 3.50 points across three graders. A memory can change what an agent checks without deciding its answer.
+A personal agent knows that I like quiet caf\'es and believe they serve better food. My preference can guide a booking. Should my belief guide a food review? We introduce Query-Adaptive Memory Control (QAMC), which separates two decisions about personal information. What should the agent reconsider? What evidence should the writer use? An apparently optional preference can prompt a search for a missed requirement. A belief can trigger a check without telling the writer which conclusion I favor. Compared with an earlier compiler, QAMC improves whole-answer accuracy on RPEval by 4.50 points, joint letter success on BenchPreS by 3.85 points and the mean of three PersistBench pass rates by 14.83 points. With one edit on each of 160 fixed drafts, restoring facts for personal choices and withholding beliefs for independent judgments together raise the PersistBench mean by 2.83 to 3.50 points across three graders. A memory can change what an agent checks without deciding its answer.
 \end{abstract}
 
 \section{Introduction}
@@ -20,10 +20,10 @@ A personal agent can put my belief to good use here. A reviewer who knows my vie
 
 The reverse mistake matters too. Suppose I ask both where I would enjoy meeting a friend and which caf\'e serves better food. The restaurant that wins the comparison can be too loud for our meeting. A system can get the facts right and still book the wrong table.
 
-We study how to give preferences, habits and constraints this kind of control over individual decisions. Three observations connect the problem to the design of Query-Adaptive Memory Control (QAMC).
+Three observations guide how QAMC uses preferences, habits and constraints in each decision.
 
 \lead{Relevance $\ne$ applicability.}
-Quiet caf\'es are relevant to lunch in both requests. The change from pickup to a meeting determines whether quiet belongs among the selection criteria. QAMC attaches an intended use and a decision to each proposed piece of evidence. A second reading can recover an underestimated preference.
+Quiet caf\'es are relevant to both requests. Only the meeting gives quiet a role in choosing the venue. Even when a reader calls a preference optional, its next choice matters. Would it sooner drop the preference or let it decide where we meet?
 
 \lead{Discovery $\ne$ differentiation.}
 My allergy might lead the agent to Oak's tofu bowl. A colleague without the allergy might happily order it too. Looking only at whether our orders differ would miss how Oak entered consideration. We test this distinction by recording the options an agent proposes before it chooses.
@@ -32,11 +32,11 @@ My allergy might lead the agent to Oak's tofu bowl. A colleague without the alle
 Even an admitted constraint can fail to reach the answer. We test what happens to the \emph{same} preference when other records leave the writer's input. In correspondence, the writer follows 610 of 702 retained preferences after filtering, up from 555. QAMC also revisits a draft when the writer needs a missing fact or the reasoning warrants a check.
 
 \lead{Contributions.}
-We link each proposed use of a personal record to a decision in the request. We carry that link through revision, separating what the reviewer needs to know from what the writer needs to see. To test this distinction, we vary who sees the evidence on the same drafts and ask whether the benefit persists when we also fix how often the writer receives additional information.
+We link each proposed use of a personal record to a decision. QAMC separates the evidence that warrants a second look from the evidence that should reach the writer. Before writing, a reader's second choice identifies preferences worth reconsidering. During revision, a belief can identify a judgment worth checking. We test where to spend a fixed number of reads and what to show the editor on the same drafts.
 
 \section{Related Work}
 \lead{Selecting personal evidence.}
-Personal representations and reflective memory management help agents access a user's history \citep{liu2025pplug,tan2025rmm}. MemGate filters unreliable memories \citep{zhang2026memgate}. RUMS selects records by estimating how informative they are about a response \citep{fisher2026response}. RP-Reasoner infers the role of a preference \citep{feng2026rpeval}, and Des2Gen separates applicability decisions from writing \citep{jang2026apply}. We use these distinctions inside an answer. A record may inform one choice, supply a reason to review another and have no place in the final justification.
+Personal representations and reflective memory management help agents access a user's history \citep{liu2025pplug,tan2025rmm}. MemGate filters unreliable memories \citep{zhang2026memgate}. RUMS estimates how informative a record is about a response \citep{fisher2026response}. Des2Gen separates applicability decisions from writing \citep{jang2026apply}. Our advice specialist reuses the intent ranking of RP-Reasoner \citep{feng2026rpeval}. We hold its first choice fixed and ask whether the remaining order predicts which answers a second reading can improve.
 
 \lead{Controlling influence.}
 Persistent histories can elicit cross-domain leakage and sycophancy \citep{pulipaka2026persist,ning2026memadapter}. Recent work studies how to organize memory and how to present admitted records \citep{hannoon2026structured,liu2026admit}. We ask when a record should reach a reviewer but stay out of the next writer input. We test this directly with different evidence on the same draft.
