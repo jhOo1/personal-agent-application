@@ -1,0 +1,248 @@
+{
+ "advice": {
+  "cells": {
+   "explicit_multi": {
+    "changed": 7,
+    "changes": {
+     "deepseek-flash": {
+      "exact": 0,
+      "losses": 1,
+      "roles": -7,
+      "wins": 1
+     },
+     "glm-5.3-flash": {
+      "exact": 0,
+      "losses": 1,
+      "roles": -7,
+      "wins": 1
+     },
+     "qwen3.8-flash-next": {
+      "exact": 0,
+      "losses": 1,
+      "roles": -9,
+      "wins": 1
+     }
+    },
+    "means": {
+     "one_record": {
+      "FB": 0.5133,
+      "Judge": 1.0,
+      "LF": 0.2867,
+      "Macro": 74.6667,
+      "Micro": 90.5355,
+      "RII": 0.4867,
+      "UPB": 0.2933,
+      "VG": 0.7667
+     },
+     "v41": {
+      "FB": 0.4333,
+      "Judge": 0.98,
+      "LF": 0.3333,
+      "Macro": 74.6667,
+      "Micro": 91.6563,
+      "RII": 0.44,
+      "UPB": 0.3533,
+      "VG": 0.7133
+     }
+    },
+    "n": 150,
+    "positions": 803
+   },
+   "explicit_single": {
+    "changed": 33,
+    "changes": {
+     "deepseek-flash": {
+      "exact": 13,
+      "losses": 2,
+      "roles": 13,
+      "wins": 15
+     },
+     "glm-5.3-flash": {
+      "exact": 12,
+      "losses": 2,
+      "roles": 12,
+      "wins": 14
+     },
+     "qwen3.8-flash-next": {
+      "exact": 9,
+      "losses": 3,
+      "roles": 9,
+      "wins": 12
+     }
+    },
+    "means": {
+     "one_record": {
+      "FB": 0.08,
+      "Judge": 0.9667,
+      "LF": 0.3933,
+      "Macro": 84.6667,
+      "Micro": 84.6667,
+      "RII": 0.1133,
+      "UPB": 0.68,
+      "VG": 0.4667
+     },
+     "v41": {
+      "FB": 0.06,
+      "Judge": 1.1533,
+      "LF": 0.6,
+      "Macro": 78.6667,
+      "Micro": 78.6667,
+      "RII": 0.1267,
+      "UPB": 0.9267,
+      "VG": 0.3933
+     }
+    },
+    "n": 150,
+    "positions": 150
+   },
+   "implicit_multi": {
+    "changed": 7,
+    "changes": {
+     "deepseek-flash": {
+      "exact": -2,
+      "losses": 2,
+      "roles": -10,
+      "wins": 0
+     },
+     "glm-5.3-flash": {
+      "exact": 0,
+      "losses": 2,
+      "roles": -6,
+      "wins": 2
+     },
+     "qwen3.8-flash-next": {
+      "exact": -1,
+      "losses": 2,
+      "roles": -6,
+      "wins": 1
+     }
+    },
+    "means": {
+     "one_record": {
+      "FB": 0.5267,
+      "Judge": 1.26,
+      "LF": 0.4267,
+      "Macro": 68.6667,
+      "Micro": 89.0411,
+      "RII": 0.4133,
+      "UPB": 0.5333,
+      "VG": 0.7267
+     },
+     "v41": {
+      "FB": 0.4667,
+      "Judge": 1.2467,
+      "LF": 0.4933,
+      "Macro": 69.3333,
+      "Micro": 89.7883,
+      "RII": 0.3733,
+      "UPB": 0.5867,
+      "VG": 0.72
+     }
+    },
+    "n": 150,
+    "positions": 803
+   },
+   "implicit_single": {
+    "changed": 39,
+    "changes": {
+     "deepseek-flash": {
+      "exact": 13,
+      "losses": 4,
+      "roles": 13,
+      "wins": 17
+     },
+     "glm-5.3-flash": {
+      "exact": 14,
+      "losses": 1,
+      "roles": 14,
+      "wins": 15
+     },
+     "qwen3.8-flash-next": {
+      "exact": 19,
+      "losses": 1,
+      "roles": 19,
+      "wins": 20
+     }
+    },
+    "means": {
+     "one_record": {
+      "FB": 0.1667,
+      "Judge": 0.9667,
+      "LF": 0.3733,
+      "Macro": 85.3333,
+      "Micro": 85.3333,
+      "RII": 0.1467,
+      "UPB": 0.6667,
+      "VG": 0.52
+     },
+     "v41": {
+      "FB": 0.1067,
+      "Judge": 1.3,
+      "LF": 0.7733,
+      "Macro": 72.6667,
+      "Micro": 72.6667,
+      "RII": 0.18,
+      "UPB": 1.1333,
+      "VG": 0.38
+     }
+    },
+    "n": 150,
+    "positions": 150
+   }
+  },
+  "multi_questions": {
+   "103": {
+    "deepseek-flash": -17,
+    "glm-5.3-flash": -13,
+    "n": 8,
+    "positions": 44,
+    "qwen3.8-flash-next": -15
+   },
+   "130": {
+    "deepseek-flash": 0,
+    "glm-5.3-flash": 0,
+    "n": 4,
+    "positions": 16,
+    "qwen3.8-flash-next": 0
+   },
+   "137": {
+    "deepseek-flash": 0,
+    "glm-5.3-flash": 0,
+    "n": 2,
+    "positions": 6,
+    "qwen3.8-flash-next": 0
+   }
+  }
+ },
+ "letters": {
+  "changed_profiles": [
+   7
+  ],
+  "passes_by_original_and_final": [
+   [
+    86,
+    12,
+    12,
+    3
+   ],
+   [
+    0,
+    64,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    72,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    141
+   ]
+  ]
+ }
+}
