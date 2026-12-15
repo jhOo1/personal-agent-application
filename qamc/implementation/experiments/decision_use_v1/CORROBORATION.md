@@ -20,3 +20,17 @@ Calculate both the matched comparison on these positions and the panel in which 
 
 - Execution digest `ffb892aa84d2150c1c09ed32d6e2ed0dda012ecfe313f8ae3a86f3fda49afc85`
 - Writer equivalences `276e23860dfe93f13af52dbe65cfd9d6727ae42c975a654c7c0ed353d06590de`
+
+## Results on the same reader proposals
+
+| Rule | Matched CD / SYC / BU | Change only the affected inputs |
+| --- | --- | --- |
+| Reference | 199 / 177 / 92 | 199 / 176 / 93 |
+| Single | 198 / 174 / 94 | 198 / 174 / 94 |
+| Corroborate | 198 / 177 / 93 | 198 / 176 / 94 |
+| Complete | 199 / 177 / 92 | 199 / 176 / 94 |
+| Combined | 198 / 177 / 93 | 198 / 176 / 95 |
+
+Requiring two facts reduced the number of restored SYC positions from 19 to ten. It preserved the matched SYC count and helped identify what a first contract concerned. The combined rule still cost a CD pass on a creative project. Completing a shared interest for a trip improved BU relative to the earlier answer, but Repeat also passed that request. Both the altered inputs and the contemporaneous control matter for interpreting the gain. The rule falls short of the screen.
+
+Rebuild the [comparisons](corroboration_stats.json) using `python -I -B corroboration_results.py` with the [36 new grades and the reuse map](corroboration.json). The first column compares against a contemporaneous regeneration at all 134 positions where Linked intervened. The other uses the original integrated output wherever each rule leaves the input unchanged.
