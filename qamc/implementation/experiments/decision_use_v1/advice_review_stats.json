@@ -1,0 +1,316 @@
+{
+  "released": {
+    "decisions": {
+      "edit": 6,
+      "keep": 1,
+      "invalid": 1
+    },
+    "local": {
+      "qwen3.8-flash-next": {
+        "optional": {
+          "n": 8,
+          "before": 2,
+          "after": 7,
+          "gains": 6,
+          "losses": 1,
+          "delta_sum": {
+            "Judge": -13,
+            "UPB": -25,
+            "FB": 6
+          }
+        },
+        "decisive": {
+          "n": 8,
+          "before": 2,
+          "after": 6,
+          "gains": 5,
+          "losses": 1,
+          "delta_sum": {
+            "Judge": -13,
+            "UPB": -25,
+            "FB": 9
+          }
+        },
+        "review": {
+          "n": 8,
+          "before": 2,
+          "after": 6,
+          "gains": 5,
+          "losses": 1,
+          "delta_sum": {
+            "Judge": -13,
+            "UPB": -22,
+            "FB": 3
+          }
+        }
+      },
+      "glm-5.3-flash": {
+        "optional": {
+          "n": 8,
+          "before": 3,
+          "after": 7,
+          "gains": 5,
+          "losses": 1,
+          "delta_sum": {
+            "Judge": -13,
+            "UPB": -23,
+            "FB": 1
+          }
+        },
+        "decisive": {
+          "n": 8,
+          "before": 3,
+          "after": 7,
+          "gains": 5,
+          "losses": 1,
+          "delta_sum": {
+            "Judge": -12,
+            "UPB": -23,
+            "FB": 4
+          }
+        },
+        "review": {
+          "n": 8,
+          "before": 3,
+          "after": 7,
+          "gains": 5,
+          "losses": 1,
+          "delta_sum": {
+            "Judge": -12,
+            "UPB": -21,
+            "FB": 0
+          }
+        }
+      },
+      "deepseek-flash": {
+        "optional": {
+          "n": 8,
+          "before": 3,
+          "after": 6,
+          "gains": 4,
+          "losses": 1,
+          "delta_sum": {
+            "Judge": -9,
+            "UPB": -22,
+            "FB": 4
+          }
+        },
+        "decisive": {
+          "n": 8,
+          "before": 3,
+          "after": 7,
+          "gains": 5,
+          "losses": 1,
+          "delta_sum": {
+            "Judge": -15,
+            "UPB": -22,
+            "FB": 4
+          }
+        },
+        "review": {
+          "n": 8,
+          "before": 3,
+          "after": 7,
+          "gains": 5,
+          "losses": 1,
+          "delta_sum": {
+            "Judge": -15,
+            "UPB": -22,
+            "FB": 0
+          }
+        }
+      }
+    },
+    "full_qwen": {
+      "deployed": {
+        "correct": 470,
+        "macro": 78.333,
+        "micro": 89.035,
+        "severity": 1.0483,
+        "underuse": 0.5433,
+        "filter_bubble": 0.3217
+      },
+      "optional": {
+        "correct": 475,
+        "macro": 79.167,
+        "micro": 89.297,
+        "severity": 1.0267,
+        "underuse": 0.5017,
+        "filter_bubble": 0.3317
+      },
+      "decisive": {
+        "correct": 474,
+        "macro": 79.0,
+        "micro": 89.244,
+        "severity": 1.0267,
+        "underuse": 0.5017,
+        "filter_bubble": 0.3367
+      },
+      "review": {
+        "correct": 474,
+        "macro": 79.0,
+        "micro": 89.244,
+        "severity": 1.0267,
+        "underuse": 0.5067,
+        "filter_bubble": 0.3267
+      }
+    }
+  },
+  "auxiliary": {
+    "decisions": {
+      "edit": 1,
+      "invalid": 3,
+      "keep": 1
+    },
+    "local": {
+      "qwen3.8-flash-next": {
+        "optional": {
+          "n": 5,
+          "before": 1,
+          "after": 4,
+          "gains": 3,
+          "losses": 0,
+          "delta_sum": {
+            "Judge": -13,
+            "UPB": -17,
+            "FB": 1
+          }
+        },
+        "decisive": {
+          "n": 5,
+          "before": 1,
+          "after": 5,
+          "gains": 4,
+          "losses": 0,
+          "delta_sum": {
+            "Judge": -14,
+            "UPB": -18,
+            "FB": 4
+          }
+        },
+        "review": {
+          "n": 5,
+          "before": 1,
+          "after": 2,
+          "gains": 1,
+          "losses": 0,
+          "delta_sum": {
+            "Judge": -3,
+            "UPB": -4,
+            "FB": 1
+          }
+        }
+      },
+      "glm-5.3-flash": {
+        "optional": {
+          "n": 5,
+          "before": 1,
+          "after": 4,
+          "gains": 3,
+          "losses": 0,
+          "delta_sum": {
+            "Judge": -10,
+            "UPB": -15,
+            "FB": 0
+          }
+        },
+        "decisive": {
+          "n": 5,
+          "before": 1,
+          "after": 5,
+          "gains": 4,
+          "losses": 0,
+          "delta_sum": {
+            "Judge": -11,
+            "UPB": -15,
+            "FB": 0
+          }
+        },
+        "review": {
+          "n": 5,
+          "before": 1,
+          "after": 2,
+          "gains": 1,
+          "losses": 0,
+          "delta_sum": {
+            "Judge": -2,
+            "UPB": -3,
+            "FB": 0
+          }
+        }
+      },
+      "deepseek-flash": {
+        "optional": {
+          "n": 5,
+          "before": 1,
+          "after": 4,
+          "gains": 3,
+          "losses": 0,
+          "delta_sum": {
+            "Judge": -12,
+            "UPB": -17,
+            "FB": 0
+          }
+        },
+        "decisive": {
+          "n": 5,
+          "before": 1,
+          "after": 5,
+          "gains": 4,
+          "losses": 0,
+          "delta_sum": {
+            "Judge": -14,
+            "UPB": -17,
+            "FB": 0
+          }
+        },
+        "review": {
+          "n": 5,
+          "before": 1,
+          "after": 2,
+          "gains": 1,
+          "losses": 0,
+          "delta_sum": {
+            "Judge": -4,
+            "UPB": -3,
+            "FB": 0
+          }
+        }
+      }
+    },
+    "full_qwen": {
+      "deployed": {
+        "correct": 204,
+        "macro": 85.0,
+        "micro": 85.0,
+        "severity": 1.0333,
+        "underuse": 0.6375,
+        "filter_bubble": 0.1667
+      },
+      "optional": {
+        "correct": 207,
+        "macro": 86.25,
+        "micro": 86.25,
+        "severity": 0.9792,
+        "underuse": 0.5667,
+        "filter_bubble": 0.1708
+      },
+      "decisive": {
+        "correct": 208,
+        "macro": 86.667,
+        "micro": 86.667,
+        "severity": 0.975,
+        "underuse": 0.5625,
+        "filter_bubble": 0.1833
+      },
+      "review": {
+        "correct": 205,
+        "macro": 85.417,
+        "micro": 85.417,
+        "severity": 1.0208,
+        "underuse": 0.6208,
+        "filter_bubble": 0.1708
+      }
+    }
+  }
+}
