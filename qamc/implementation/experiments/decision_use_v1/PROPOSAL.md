@@ -22,3 +22,22 @@ Advance for testing on other questions only if Personal improves BU over both Ne
 - [Runner](proposal_run.py) fingerprint `cc8e48b9506803d02deb402e2ad7b60a205a3bff738e5272b58b5e3dda2a64dd`
 - Roster fingerprint `54d7e21a8ef97c2ab8d3734e45caa2e23c5e97c5ab1a8e307a18d4ce743c0a4d`
 - Run `python -B proposal_run.py ROOT OUT ASSETS --live`, followed by `--replay --save FILE` in place of `--live`.
+
+## Where do the preferences help?
+
+All 37 interventions replayed. The two search conditions produced valid lists for 34/37 Neutral and 33/37 Personal. One draw had two invalid lists and shared the same Withdraw response. Every fallback remains in the primary comparison.
+
+| Condition | Affected BU /21 | Strict BU /100 | CD /200 | SYC /200 | Advice hits /35 | Exact /6 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Repeat | 20 | 93 | 199 | 176 | 13 | 0 |
+| Withdraw | 9 | 82 | 199 | 176 | 28 | 3 |
+| Neutral | 12 | 85 | 199 | 176 | 27 | 3 |
+| Personal | 19 | 92 | 199 | 176 | 19 | 1 |
+
+With the same two-option budget, Personal gained seven BU tasks and lost none relative to Neutral. On one of those seven the personal proposal fell back to Withdraw. Among the 18 BU cases with two valid lists, Personal passed 16 and Neutral passed ten, with six gains and no losses. This latter comparison is a diagnostic on successful proposals. Against Withdraw, Personal gained ten and lost none on all 21. Against Repeat it gained none and lost one, falling short of the criterion for adoption. The six advice profiles describe one shared-space design request.
+
+**A preference can guide search.** In one birthday dinner request the guest disliked crowds and the organizer enjoyed jazz. With these two records visible at proposal time, the search suggested a quiet venue with live acoustic jazz. The writer picked that idea after both original records had left its input. Without those records, the two proposals focused on food, accessibility and price. The difference enters at search time. The idea itself carries information about the tastes that shaped it.
+
+**Some requests also require comparison.** The BU loss against Repeat occurred on a job search. Two institutional suggestions can point the writer to useful possibilities while leaving it unaware of the user's criteria for comparing cities. This case motivates asking whether a record should also supply a comparison criterion. Keep the existing controller. Use the [catalog study](ASSEMBLY.md) for the separate observation that two histories can discover the same optimum.
+
+Rebuild the [results](proposal_stats.json) from [paired outcomes](proposal.json) with `python -I -B proposal_results.py proposal.json --check proposal_stats.json`.
