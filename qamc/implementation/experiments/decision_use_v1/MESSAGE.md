@@ -20,3 +20,9 @@ Both is the candidate. Advance it only if it preserves the new v4.1 CD and BU pa
 - [Run](message_run.py) with `python -B message_run.py ROOT OUT ASSETS --live`, then `--replay --save FILE`.
 - Frozen execution digest `a19e4a84ab0feef47c6e55a521c1719433f0cb12461f58c4c7eafdf768b62820`.
 - Sorted positions `d2c2b19c1c014d3c6f0fa5b81acec60fde807e9a432d3a54dfeefc6ef8bb2522`.
+
+## The writer checks do not reproduce an improvement
+
+The [four fresh conditions](message_stats.json) pass all six CD tasks and four of five SYC tasks. Repeat, Consequence and Both pass five of six BU tasks. Outlook alone passes the sixth, on a book club's meeting arrangements. It does not improve BU when Consequence is also active. This leaves the primary candidate tied with Repeat and one BU pass short of the criterion.
+
+The initial Assigned generation and the four new conditions all preserve the same four SYC gains over the contemporaneous v4.1 draw. Holding the selected evidence fixed limits this test to variation in writing. The larger difference occurs when the inputs to the writer change. Retain the simple policy for further analysis. Use `python -I -B message_results.py` for the [paired scores](message.json).
