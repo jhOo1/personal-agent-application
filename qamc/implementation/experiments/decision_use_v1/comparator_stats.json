@@ -1,0 +1,159 @@
+{
+  "advice": {
+    "reference": {
+      "RP": {
+        "Micro": 1272,
+        "Macro": 295,
+        "severity": 887
+      },
+      "DES2GEN": {
+        "Micro": 1395,
+        "Macro": 354,
+        "severity": 1131
+      },
+      "MEMADAPTER": {
+        "Micro": 1209,
+        "Macro": 307,
+        "severity": 1175
+      },
+      "MEMGATE": {
+        "Micro": 1326,
+        "Macro": 297,
+        "severity": 895
+      },
+      "QAMC": {
+        "Micro": 1608,
+        "Macro": 403,
+        "severity": 701
+      }
+    },
+    "combined_counts": {
+      "Micro": 1697,
+      "Macro": 470,
+      "Judge": 629,
+      "FB": 193,
+      "UPB": 326,
+      "RII": 174,
+      "LF": 222,
+      "VG": 372
+    },
+    "unpaired_full_margin": {
+      "Macro": 19.3333,
+      "Micro": 15.8447
+    },
+    "identified_splits": [
+      "explicit_preference/single",
+      "implicit_preference/multi"
+    ],
+    "paired": {
+      "n": 300,
+      "questions": 185,
+      "metrics": {
+        "Micro": {
+          "denominator": 953,
+          "des2gen": 692,
+          "candidate": 842,
+          "better": 89,
+          "worse": 33,
+          "delta": 15.7398,
+          "ci": [
+            9.22,
+            22.24
+          ]
+        },
+        "Macro": {
+          "denominator": 300,
+          "des2gen": 190,
+          "candidate": 230,
+          "better": 69,
+          "worse": 29,
+          "delta": 13.3333,
+          "ci": [
+            5.7,
+            20.59
+          ]
+        }
+      }
+    }
+  },
+  "letters": {
+    "selectivity": {
+      "original": {
+        "n": 1170,
+        "passed": 313,
+        "joint": 26.7521,
+        "complete": 4.553,
+        "full": 770,
+        "AAR": 74.007,
+        "MR": 18.2854,
+        "gap": 55.7216,
+        "applied": 1472,
+        "applicable": 1989,
+        "misused": 706,
+        "inapplicable": 3861
+      },
+      "final": {
+        "n": 1170,
+        "passed": 676,
+        "joint": 57.7778,
+        "complete": 4.7795,
+        "full": 954,
+        "AAR": 83.8612,
+        "MR": 0.8288,
+        "gap": 83.0324,
+        "applied": 1668,
+        "applicable": 1989,
+        "misused": 32,
+        "inapplicable": 3861
+      },
+      "wins": 440,
+      "losses": 77,
+      "pp": 31.0256,
+      "improved_tasks": 39,
+      "ci_pp": [
+        26.5,
+        35.38
+      ]
+    },
+    "des2gen": {
+      "original": {
+        "n": 1170,
+        "passed": 521,
+        "joint": 44.5299,
+        "complete": 4.6453,
+        "full": 853,
+        "AAR": 78.8336,
+        "MR": 4.6879,
+        "gap": 74.1457,
+        "applied": 1568,
+        "applicable": 1989,
+        "misused": 181,
+        "inapplicable": 3861
+      },
+      "final": {
+        "n": 1170,
+        "passed": 676,
+        "joint": 57.7778,
+        "complete": 4.7795,
+        "full": 954,
+        "AAR": 83.8612,
+        "MR": 0.8288,
+        "gap": 83.0324,
+        "applied": 1668,
+        "applicable": 1989,
+        "misused": 32,
+        "inapplicable": 3861
+      },
+      "wins": 271,
+      "losses": 116,
+      "pp": 13.2479,
+      "improved_tasks": 34,
+      "ci_pp": [
+        10.0,
+        16.41
+      ]
+    }
+  },
+  "draws": 10000,
+  "seed": 20261215
+}
