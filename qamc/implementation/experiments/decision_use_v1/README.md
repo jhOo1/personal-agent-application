@@ -14,6 +14,10 @@ The [assignment controller](CONTROLLER.md) covers all 3,070 response positions. 
 
 [Current tables](CANDIDATE.md) separate matched external comparisons, the frozen v4.1 comparison and the new draft intervention. Regenerate them with `python -I -B candidate_tables.py --write`.
 
+[Where should extra information go?](ALLOCATION.md) holds 160 edits and 22 uses of extra evidence fixed, then reallocates the same number of opportunities across the original paired answers. The three graders favor role-specific allocation over uniform allocation on average. A control matching benchmark track quotas leaves little difference.
+
+Further development probes are separate from the controller. [Resolving disputed uses](DISPUTED.md) and [rereading personal choices](CHOICE_SCOPE.md) trace the missed bookings. [Shortening letters](NECESSITY.md) and [recipient checks](LETTER_VETO.md) test whether another edit can improve delivery while preserving content.
+
 The [method note](METHOD.md) connects the personal agent's assignment to the three observations, the source filter and the decision to revisit a withheld preference.
 
 The [research plan and findings](RESEARCH.zh.md) give the motivation in Chinese. The [pre-review policy](decision_policy.py) adds a [delegated writing check](VETO.md) to the [integrated policy](UNIFIED.md). The [anniversary dinner figure](output/pdf/second_choice.pdf) illustrates the second-choice mechanism. Earlier studies belong to distinct stages. The 120 development and 181 confirmation tasks jointly form the subsequent 301-task development panel. The first advice check covers 52 inputs on the general route. Later comparisons use separate questions, including the original specialist routes.
