@@ -38,6 +38,8 @@ The [research plan and findings](RESEARCH.zh.md) give the motivation in Chinese.
 | When should the agent recover a missing detail? | [A second read](PERSONAL.md), [agreement on facts](CORROBORATION.md), [asking before retrieval](INQUIRY.md), [decision ownership](OWNER.md) |
 | Can a soft preference suggest an answer without determining its rank? | [23 additional questions with disjoint profiles](TASTES.md) |
 | Does restoring names and numbers preserve the assignment? | [234 paired drafts and edits](SPAN.md) |
+| When does a proposal justify revising the draft? | [Draft evidence and reader agreement](DRAFT_LINK.md), [fresh drafts and paired edits](REVISION.md) |
+| Can one person's preference settle a shared decision? | [Individual restrictions](COMMON.md), [refusal and a separate sample of questions](CONSENT.md) |
 
 The released aggregates for the original confirmation and the subsequent input recovery can be checked without API access or private records. From this directory, use Python 3.11 or later.
 
@@ -49,9 +51,10 @@ python -I -B verify_followup.py
 python -I -B verify_phase_three.py
 python -I -B verify_phase_four.py
 python -I -B verify_phase_five.py
+python -I -B verify_phase_six.py
 ~~~
 
-The last four commands check the follow-up and stages three through five with the Python standard library. They reconstruct scores from anonymous records, repeat the paired analyses and check the product decisions against the menu design. The role check verifies the margins. [Full reference-role recovery](PROFILE_COMPLETION.md) also requires the local benchmark archive. The fourth-stage check reads three reference ledgers in the frozen v4.1 manuscript directory. The [letter experiment](LETTER.md) covers the equal-budget editor comparison and the 1,170-position replay. The [role comparison](TARGET.md) explains the difference between a fresh draw on affected inputs and a new run on the entire benchmark.
+The last five commands check the follow-up and stages three through six with the Python standard library. They reconstruct scores from anonymous records, repeat the paired analyses and check the product decisions against the menu design. The role check verifies the margins. [Full reference-role recovery](PROFILE_COMPLETION.md) also requires the local benchmark archive. The fourth-stage check reads three reference ledgers in the frozen v4.1 manuscript directory. The [letter experiment](LETTER.md) covers the equal-budget editor comparison and the 1,170-position replay. The [role comparison](TARGET.md) explains the difference between a fresh draw on affected inputs and a new run on the entire benchmark.
 
 ## Research question
 

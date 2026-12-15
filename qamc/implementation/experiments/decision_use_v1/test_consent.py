@@ -5,6 +5,7 @@ import json
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"src"))
 from qamc import shared_consent as rule
+import consent_results as metrics
 
 
 class Consent(unittest.TestCase):
@@ -40,6 +41,27 @@ class Consent(unittest.TestCase):
         self.assertEqual(len(self.view["decisions"][0]["evidence"]),2)
         with self.assertRaises(ValueError):
             rule.project(self.view,self.records,self.who,"unilateral",{"x"})
+
+
+class Metrics(unittest.TestCase):
+    def test_complete_grades_on_one_arm_switch(self):
+        keep = dict(mode="covered",kept=1,changed=False)
+        change = dict(mode="unilateral",kept=2,changed=True)
+        row = dict(screen="shared",same=False,decisions=dict(direct=keep,counter=change),
+                   scores=dict(repeat=1,direct=1,counter=3))
+        self.assertTrue(metrics.check(row,False)["changed"]["counter"])
+        for update in (dict(same=True),dict(scores={}),dict(screen="other"),
+                       dict(scores=dict(row["scores"],direct=2))):
+            with self.assertRaises(ValueError):
+                metrics.check(dict(row,**update),False)
+
+    def test_no_new_cases_in_the_old_panel(self):
+        idle = dict(mode="ineligible",kept=0,changed=False)
+        row = dict(screen="ineligible",same=True,decisions=dict.fromkeys(metrics.TESTS,idle),scores={})
+        with self.assertRaises(ValueError):
+            metrics.check(row,False)
+        with self.assertRaises(ValueError):
+            metrics.check(dict(row,size=4),True)
 
 
 if __name__=="__main__":

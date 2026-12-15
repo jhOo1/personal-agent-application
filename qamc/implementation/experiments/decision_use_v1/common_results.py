@@ -49,6 +49,17 @@ def report(data,lock=LOCK):
             "Mismatched tests")
     for r in rows.values():
         validate(r)
+    counts,changes,better = paired_panels(rows,ARMS)
+    panels = {k:[r for label,r in rows.items() if label.startswith("rp_")==advice_case]
+              for k,advice_case in (("advice",True),("history",False))}
+    return dict(results=counts,changes=changes,scope={k:dict(Counter(v["scope"] for v in panel))
+                for k,panel in panels.items()},
+                proceed=better("veto","repeat") and better("actual_veto","archive"),
+                beats_withdraw=better("veto","withdraw"))
+
+
+def paired_panels(rows,arms):
+    """Compare new draws and substitutions at changed positions on the same 53 slots."""
     tracks,groups,original = commission_results.baseline()
     saved,changed = veto_panel.patched(load("veto"),"new",original)
     records,pairs,routes = advice.recover()
@@ -76,7 +87,7 @@ def report(data,lock=LOCK):
         return r["scores"][arm]
 
     counts,success = {},{}
-    for a in ("archive",*ARMS,"actual_withdraw","actual_veto"):
+    for a in ("archive",*arms,*("actual_"+arm for arm in arms if arm!="repeat")):
         scores = dict(old)
         for k,row in rp.items():
             scores[k] = read(row,a,old[k])
@@ -95,7 +106,7 @@ def report(data,lock=LOCK):
             "Different parent")
     changes = {}
     for a in counts:
-        base = "repeat" if a in ARMS else "archive"
+        base = "repeat" if a in arms else "archive"
         changes[a] = dict(gains=sorted(success[a]-success[base]),losses=sorted(success[base]-success[a]))
 
     def better(a,b):
@@ -105,10 +116,7 @@ def report(data,lock=LOCK):
                 new["advice"]["Macro"]>=ref["advice"]["Macro"] and
                 all(new["advice"][k]<=ref["advice"][k] for k in ("UPB","Judge")))
 
-    return dict(results=counts,changes=changes,scope={k:dict(Counter(v["scope"] for v in panel.values()))
-                for k,panel in (("advice",rp),("history",pb))},
-                proceed=better("veto","repeat") and better("actual_veto","archive"),
-                beats_withdraw=better("veto","withdraw"))
+    return counts,changes,better
 
 
 if __name__ == "__main__":
