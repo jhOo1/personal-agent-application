@@ -6,6 +6,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"src"))
 from qamc import revision_rights as rule
 import judgment_results as checks
 import rights_results as rights
+from qamc import participant_review as participants
 
 
 class Scope(unittest.TestCase):
@@ -54,6 +55,29 @@ class Scope(unittest.TestCase):
                     dict(flags=dict(public=1,private=False)),dict(before=6)):
             with self.assertRaises(ValueError):
                 checks.check(dict(r,**bad))
+
+    def test_priority_requires_both(self):
+        def apply(links,enabled):
+            return participants.project(self.view,self.records,self.draft,links,None,enabled)
+        self.assertEqual(apply(self.links,True)[1],self.form("separate"))
+        self.assertEqual(apply(self.links,False)[1],self.form("bundle"))
+        for link in self.links:
+            self.assertEqual(apply([link],True),apply([link],False))
+
+    def test_reader_packet(self):
+        def request(a):
+            return participants.inquiry(self.view,self.records,self.draft,a)
+        prompt,p = request("ordinary")
+        new,q = request("participant")
+        self.assertEqual(p,q)
+        self.assertEqual(prompt+participants.SCOPE,new)
+        self.assertEqual(set(p),{"assignment","draft","records"})
+
+    def test_no_unconfirmed_addition(self):
+        self.view["decisions"][0]["evidence"] = []
+        for flag in (False,True):
+            self.assertIsNone(participants.project(self.view,self.records,self.draft,
+                                                   self.links,{"c"},flag))
 
     def test_consistent_grade(self):
         before = dict(scores=dict(draft=1,linked=2),unmet=False)
