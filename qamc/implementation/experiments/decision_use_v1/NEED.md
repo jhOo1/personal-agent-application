@@ -9,3 +9,24 @@ Use the existing 124 released and 108 auxiliary pairs as development data. Both 
 Primary endpoint is whole-answer correctness, with severity, underuse and filter-bubble error checked separately. Benchmark and auxiliary scores stay separate. Hold the general, correspondence, and multi-preference branches unchanged. Further independent confirmation requires disjoint questions and a frozen rule. Keep the prior paper unchanged during exploration.
 
 Screen run fingerprint `b678dca23d90ad4c6e1360b1c3e97170107e6b0e01f4b26c69fb20f8fb2e96ec`. Roster fingerprint `f345c64d78086bdb7aaeb5daff59c582cdf0379240744ab471d4fe80c8d5c2e7`. Run `python -B need_run.py ROOT OUT ASSETS --live` with the private parent receipts, then `--replay --save need_screen.json`. No new role estimator, reference answer, or role label enters the reviewer.
+
+## Development results
+
+All 232 draft reviews and 167 newly generated optional alternatives replayed successfully. A further 65 optional responses were reused. The tables use the same optional fallback whenever the existing source compiler returns no link. The original controller makes no change in that situation. The 600 and 240 denominators include all unchanged positions.
+
+| Policy | Release correct | Writes | Additional correct | Writes |
+|---|---:|---:|---:|---:|
+| Original controller | 470 | 34 | 204 | 15 |
+| Same order with optional fallback | 475 | 42 | 207 | 20 |
+| Fixed low with fallback | 470 | 91 | 193 | 64 |
+| Fixed high with fallback | 468 | 30 | 203 | 13 |
+| Rank-conditioned with fallback | 473 | 42 | 207 | 18 |
+| Reversed with fallback | 465 | 79 | 189 | 59 |
+
+Among grade-1 cases acting on BCA yields +5/12 and +4/5 net correct answers. Acting on BAC yields −3/49 and −14/46. These cells explain both differences from fixed thresholds. But all eight BCA grade-0 decisions are neutral, while the six BAC grade-2 changes lose two answers overall. The joint screening rule has no demonstrated advantage over a matched rank-only fallback. Analyses are exploratory. Run `python -I -B need_results.py --check need_stats.json` to reconstruct the panels, including the fixed-write expectations, from public ledgers.
+
+## Second probe, fixed before drawing edits
+
+On each of the 155 grade-1 or grade-2 cases, both Qwen editors receive the same unmodified answer, source, passage and proposed change. Neither sees the role order, grade or any reference. Compare an optional adjustment with a required repair of an actual incompatibility. An editor can preserve the original in either arm. Reuse grades for equal texts and keep all other responses fixed. Inspect whether strengthening an edit helps more at grade 2 than at grade 1 and which ranking permits it. Contrast keeping BCA grade 0, offering a light edit at BCA grade 1 and repairing grade 2 for either order with assigning the same edit to every admitted case. Also examine limiting new actions to unresolved decisions. Do not promote a stronger instruction just because it repairs an isolated preference.
+
+Run `python -B need_strength.py ROOT OUT ASSETS --live`, then `--replay --save need_strength.json`. Paired job digest `160e3c340701e91b40d98b750dc619dc9227a7de20bf8831474fe83c19dd8b92`.
