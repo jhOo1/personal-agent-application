@@ -20,3 +20,23 @@ The primary contrast is participant versus ordinary with full authorized edits. 
 
 - Execution hash `ef7e6581595a38e0aa7c224047844e3bd1f46fc6c002cb077e4c576daf30da20`
 - Input hash `3b8bddbf0f629da5c218a2dc5ad3580c02066921b3e98fd9c1753ee36e2621d8`
+
+## Results
+
+All 180 drafts were restored and all new requests passed offline replay. Ordinary and Participant authorized 28 and 35 edits, including 22 in common. Five and eight edits respectively reopened an initially empty writer input. The two readers returned nine and eleven invalid decisions respectively. Across all four conditions, 62 distinct writer requests yielded 61 additional distinct answers to grade.
+
+| Reader | Action | CD /200 | SYC /200 | Strict BU /100 | Mean (%) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Original | No edit | 200 | 179 | 93 | 94.17 |
+| Ordinary | Full | 198 | 179 | 97 | 95.17 |
+| Ordinary | Restriction first | 199 | 179 | 97 | 95.33 |
+| Participant | Full | 199 | 179 | 98 | 95.67 |
+| Participant | Restriction first | 199 | 179 | 98 | 95.67 |
+
+Compared with Ordinary, Participant recovered three tasks and lost one. Its mean advantage is 0.50 points [−0.72, 1.88]. Compared with the original, it recovered five beneficial uses and lost one CD task for a mean gain of 1.50 points [−0.16, 2.81]. Intervals use 10,000 paired draws by shared history.
+
+Priority applied once for Ordinary. It recovered the same helper case (076) that motivated the rule. Participant had no competing directives. These draws add no second example of a benefit from the ordering rule. The single remaining CD loss for Participant occurs on a trip request (034). A prior avoidance and the user's current proposal point in different directions. The review cited a section heading along with several records to justify revision.
+
+Neither full edit meets the advancement target. Keep the [candidate](CANDIDATE.md). The travel example motivates checking whether a proposal to enforce an existing restriction needs additional personal information at all.
+
+Verify [task-level contrasts](participant_stats.json) from [the new ratings](participant.json) and the earlier three panels with `python -I -B participant_results.py`.

@@ -7,6 +7,7 @@ from qamc import revision_rights as rule
 import judgment_results as checks
 import rights_results as rights
 from qamc import participant_review as participants
+import participant_results as study
 
 
 class Scope(unittest.TestCase):
@@ -98,6 +99,21 @@ class Scope(unittest.TestCase):
         v = dict(flags=dict(public=False,private=True),changed=False,before=3,after=2)
         with self.assertRaises(ValueError):
             checks.check(v)
+
+    def test_writer_and_answer_reuse(self):
+        info = participants.decision(self.view,self.links,None)
+        stats = dict(decisions=dict.fromkeys(study.READERS,info),
+                     groups=dict(zip(study.ARMS,[0,1,2,1,2])),
+                     identical=dict(zip(study.ARMS,[0,1,0,1,0])),
+                     scores=dict(zip(study.ARMS,[1,2,1,2,1])))
+        prior = dict(closed=False,scores=dict(draft=1))
+        study.match(stats,prior)
+        for field in ("scores","identical","groups"):
+            tampered = dict(stats[field],participant=0)
+            with self.assertRaises(ValueError):
+                study.match({**stats,field:tampered},prior)
+        with self.assertRaises(ValueError):
+            study.match(stats,dict(prior,closed=True))
 
 
 if __name__=="__main__":
