@@ -19,3 +19,23 @@ Consider a second-judge check if Linked improves strict BU without decreasing CD
 - Run [anchored_run.py](anchored_run.py) with `ROOT OUT ASSETS` to verify the original texts, then `--live` and `--replay --save FILE`.
 - Execution fingerprint `47bb6c03838bd1e15671046ffc0437ab3f0f6a6bc5e4f3d41d5387eeedebddf5`
 - Roster fingerprint `4955c7bb41878f3bde00e7b3c4b558d88880fe633879912758b387ff816031fe`
+
+## Fixed-draft results
+
+The 180 original answers and grades matched their generation receipts. Six reviews failed validation. Of 36 authorized edits, 30 involved at least one new source, including nine on initially empty packets. Linked and Flat each changed 35 texts. Existing changed 23. The 500-task comparison uses the same draft for all conditions at each position.
+
+| Condition | CD /200 | SYC /200 | BU /100 | Mean (%) |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 200 | 179 | 93 | 94.17 |
+| Existing | 199 | 179 | 91 | 93.33 |
+| Flat | 199 | 179 | 96 | 95.00 |
+| Linked | 199 | 179 | 98 | 95.67 |
+| Linked without reopening | 199 | 179 | 96 | 95.00 |
+
+The cleanest contrast is Flat versus Existing. Adding the previously withheld evidence recovered five strict beneficial uses with zero task losses, a 1.67 point mean difference [0.45, 3.38]. Three recoveries were gains over the original draft and two prevented a loss caused by editing. The latter distinction matters because Existing alone lost more cases than it recovered.
+
+Linked recovered five BU tasks relative to the original and lost one CD task. The 1.50 point mean difference has an interval of [−0.17, 2.84]. Against Flat, Linked gained three tasks and lost one, a mean difference of 0.67 [−0.18, 1.59]. The birthday toast and the first contract improved over the corresponding draft in all three studies. Both involve reopening a previously empty packet.
+
+The CD loss prevents advancement. Someone asking how to help a relative study had a constraint about what they would discuss with family. The review mixed that limit with a private experience from the helper's own past. The latter detail entered an answer about someone else. The constraint can guide the choice of supportive action without supplying a reason to recount the helper's experience. Test separate permissions to exclude an unsuitable action and to add personal material.
+
+Verify the [anonymized scores](anchored.json) and [paired statistics](anchored_stats.json) with `python -I -B anchored_results.py`.
