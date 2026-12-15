@@ -31,3 +31,19 @@ Bound gained five BU tasks and lost none against the candidate. Its interval tou
 With identical review decisions and an equal edit budget, Flat gained four BU passes over Existing without losses, adding 1.33 points [0.33, 2.78] to the mean. Bound gained one CD and one BU pass relative to Flat, +0.50 [0.00, 1.04]. Restoring records and instructing the writer where to apply them have different comparisons.
 
 Verify the [ledger](bound_check.json) and [paired effects](bound_check_stats.json) with `python -I -B bound_check_results.py`. The [additional grading run](bound_grade_run.py) covers 27 tasks with at least one distinct output across the six conditions, including every required sibling draw. Each additional judge grades 113 distinct texts over 49 positions. The judge inputs are frozen before either run.
+
+## Independent grading of the changed answers
+
+GLM-5.3-Flash and DeepSeek Flash each completed all 49 draws from 11 CD and 16 BU tasks. The task rule is unchanged. Each CD task must pass all three draws. Unchanged texts contribute exactly zero to paired differences, so these differences use the full benchmark denominators. The extra judges supply no absolute full-panel scores.
+
+| Contrast | Qwen | GLM | DeepSeek |
+| --- | ---: | ---: | ---: |
+| Bound vs Draft, BU gains / losses | 5 / 0 | 5 / 0 | 7 / 0 |
+| Bound vs Draft, CD gains / losses | 0 / 0 | 0 / 0 | 0 / 2 |
+| Bound vs Draft, mean pp | +1.67 [0.00, 2.94] | +1.67 [0.00, 2.94] | +2.00 [−0.35, 3.94] |
+| Flat vs Existing, mean pp | +1.33 [0.33, 2.78] | +1.67 [0.39, 3.00] | +1.67 [0.39, 2.97] |
+| Bound vs Flat, mean pp | +0.50 [0.00, 1.04] | +0.33 [0.00, 0.72] | +0.17 [−0.64, 0.84] |
+
+Restoring evidence gained four, five and five BU passes respectively with no lost passes across all three tracks. This is the clearest result of the controlled comparison. The three judges evaluate the same answers. Each saw identical task success for Bound and Full. Explicit passage instructions have weaker support and one judge recorded two CD regressions. The candidate remains fixed.
+
+The [readout](bound_grade_results.py) also verifies that reconstructing the Qwen differences on this smaller panel recovers all primary paired changes. After three unusable native parses, 18 GLM scores and zero DeepSeek scores used the exact quoted digit in an otherwise valid rating object. Verify [additional grades](bound_grade.json) and [statistics](bound_grade_stats.json) with `python -I -B bound_grade_results.py`.

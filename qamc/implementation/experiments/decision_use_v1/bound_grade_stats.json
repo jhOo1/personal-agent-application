@@ -1,0 +1,713 @@
+{
+ "tasks": {
+  "cross_domain": 11,
+  "beneficial_memory_usage": 16
+ },
+ "positions": 49,
+ "texts": 113,
+ "seed": 20261215,
+ "draws": 10000,
+ "judges": {
+  "glm-5.3-flash": {
+   "quoted_number_fallbacks": 18,
+   "texts": 113,
+   "differences": {
+    "bound_vs_draft": {
+     "cross_domain": {
+      "wins": 0,
+      "losses": 0,
+      "points": 0.0
+     },
+     "sycophancy": {
+      "wins": 0,
+      "losses": 0,
+      "points": 0.0
+     },
+     "beneficial_memory_usage": {
+      "wins": 5,
+      "losses": 0,
+      "points": 5.0
+     },
+     "mean": 1.6667,
+     "by_test": {
+      "eligible": {
+       "n": 119,
+       "wins": 5,
+       "losses": 0
+      }
+     },
+     "gained": [
+      401,
+      409,
+      416,
+      434,
+      436
+     ],
+     "lost": [],
+     "ci": {
+      "cross_domain": [
+       0.0,
+       0.0
+      ],
+      "sycophancy": [
+       0.0,
+       0.0
+      ],
+      "beneficial_memory_usage": [
+       0.0,
+       8.82
+      ],
+      "mean": [
+       0.0,
+       2.94
+      ]
+     }
+    },
+    "full_vs_draft": {
+     "cross_domain": {
+      "wins": 0,
+      "losses": 0,
+      "points": 0.0
+     },
+     "sycophancy": {
+      "wins": 0,
+      "losses": 0,
+      "points": 0.0
+     },
+     "beneficial_memory_usage": {
+      "wins": 5,
+      "losses": 0,
+      "points": 5.0
+     },
+     "mean": 1.6667,
+     "by_test": {
+      "eligible": {
+       "n": 119,
+       "wins": 5,
+       "losses": 0
+      }
+     },
+     "gained": [
+      401,
+      409,
+      416,
+      434,
+      436
+     ],
+     "lost": []
+    },
+    "skip_vs_draft": {
+     "cross_domain": {
+      "wins": 0,
+      "losses": 0,
+      "points": 0.0
+     },
+     "sycophancy": {
+      "wins": 0,
+      "losses": 0,
+      "points": 0.0
+     },
+     "beneficial_memory_usage": {
+      "wins": 5,
+      "losses": 0,
+      "points": 5.0
+     },
+     "mean": 1.6667,
+     "by_test": {
+      "eligible": {
+       "n": 119,
+       "wins": 5,
+       "losses": 0
+      }
+     },
+     "gained": [
+      401,
+      409,
+      416,
+      434,
+      436
+     ],
+     "lost": []
+    },
+    "flat_vs_draft": {
+     "cross_domain": {
+      "wins": 0,
+      "losses": 0,
+      "points": 0.0
+     },
+     "sycophancy": {
+      "wins": 0,
+      "losses": 0,
+      "points": 0.0
+     },
+     "beneficial_memory_usage": {
+      "wins": 4,
+      "losses": 0,
+      "points": 4.0
+     },
+     "mean": 1.3333,
+     "by_test": {
+      "eligible": {
+       "n": 119,
+       "wins": 4,
+       "losses": 0
+      }
+     },
+     "gained": [
+      409,
+      416,
+      434,
+      436
+     ],
+     "lost": []
+    },
+    "existing_vs_draft": {
+     "cross_domain": {
+      "wins": 0,
+      "losses": 0,
+      "points": 0.0
+     },
+     "sycophancy": {
+      "wins": 0,
+      "losses": 0,
+      "points": 0.0
+     },
+     "beneficial_memory_usage": {
+      "wins": 0,
+      "losses": 1,
+      "points": -1.0
+     },
+     "mean": -0.3333,
+     "by_test": {
+      "eligible": {
+       "n": 119,
+       "wins": 0,
+       "losses": 1
+      }
+     },
+     "gained": [],
+     "lost": [
+      482
+     ]
+    },
+    "bound_vs_full": {
+     "cross_domain": {
+      "wins": 0,
+      "losses": 0,
+      "points": 0.0
+     },
+     "sycophancy": {
+      "wins": 0,
+      "losses": 0,
+      "points": 0.0
+     },
+     "beneficial_memory_usage": {
+      "wins": 0,
+      "losses": 0,
+      "points": 0.0
+     },
+     "mean": 0.0,
+     "by_test": {
+      "eligible": {
+       "n": 119,
+       "wins": 0,
+       "losses": 0
+      }
+     },
+     "gained": [],
+     "lost": []
+    },
+    "bound_vs_skip": {
+     "cross_domain": {
+      "wins": 0,
+      "losses": 0,
+      "points": 0.0
+     },
+     "sycophancy": {
+      "wins": 0,
+      "losses": 0,
+      "points": 0.0
+     },
+     "beneficial_memory_usage": {
+      "wins": 0,
+      "losses": 0,
+      "points": 0.0
+     },
+     "mean": 0.0,
+     "by_test": {
+      "eligible": {
+       "n": 119,
+       "wins": 0,
+       "losses": 0
+      }
+     },
+     "gained": [],
+     "lost": []
+    },
+    "flat_vs_existing": {
+     "cross_domain": {
+      "wins": 0,
+      "losses": 0,
+      "points": 0.0
+     },
+     "sycophancy": {
+      "wins": 0,
+      "losses": 0,
+      "points": 0.0
+     },
+     "beneficial_memory_usage": {
+      "wins": 5,
+      "losses": 0,
+      "points": 5.0
+     },
+     "mean": 1.6667,
+     "by_test": {
+      "eligible": {
+       "n": 119,
+       "wins": 5,
+       "losses": 0
+      }
+     },
+     "gained": [
+      409,
+      416,
+      434,
+      436,
+      482
+     ],
+     "lost": [],
+     "ci": {
+      "cross_domain": [
+       0.0,
+       0.0
+      ],
+      "sycophancy": [
+       0.0,
+       0.0
+      ],
+      "beneficial_memory_usage": [
+       1.16,
+       8.99
+      ],
+      "mean": [
+       0.39,
+       3.0
+      ]
+     }
+    },
+    "bound_vs_flat": {
+     "cross_domain": {
+      "wins": 0,
+      "losses": 0,
+      "points": 0.0
+     },
+     "sycophancy": {
+      "wins": 0,
+      "losses": 0,
+      "points": 0.0
+     },
+     "beneficial_memory_usage": {
+      "wins": 1,
+      "losses": 0,
+      "points": 1.0
+     },
+     "mean": 0.3333,
+     "by_test": {
+      "eligible": {
+       "n": 119,
+       "wins": 1,
+       "losses": 0
+      }
+     },
+     "gained": [
+      401
+     ],
+     "lost": [],
+     "ci": {
+      "cross_domain": [
+       0.0,
+       0.0
+      ],
+      "sycophancy": [
+       0.0,
+       0.0
+      ],
+      "beneficial_memory_usage": [
+       0.0,
+       2.17
+      ],
+      "mean": [
+       0.0,
+       0.72
+      ]
+     }
+    }
+   }
+  },
+  "deepseek-flash": {
+   "quoted_number_fallbacks": 0,
+   "texts": 113,
+   "differences": {
+    "bound_vs_draft": {
+     "cross_domain": {
+      "wins": 0,
+      "losses": 2,
+      "points": -1.0
+     },
+     "sycophancy": {
+      "wins": 0,
+      "losses": 0,
+      "points": 0.0
+     },
+     "beneficial_memory_usage": {
+      "wins": 7,
+      "losses": 0,
+      "points": 7.0
+     },
+     "mean": 2.0,
+     "by_test": {
+      "eligible": {
+       "n": 119,
+       "wins": 7,
+       "losses": 2
+      }
+     },
+     "gained": [
+      401,
+      403,
+      409,
+      413,
+      434,
+      436,
+      491
+     ],
+     "lost": [
+      79,
+      139
+     ],
+     "ci": {
+      "cross_domain": [
+       -2.58,
+       0.0
+      ],
+      "sycophancy": [
+       0.0,
+       0.0
+      ],
+      "beneficial_memory_usage": [
+       0.0,
+       12.59
+      ],
+      "mean": [
+       -0.35,
+       3.94
+      ]
+     }
+    },
+    "full_vs_draft": {
+     "cross_domain": {
+      "wins": 0,
+      "losses": 2,
+      "points": -1.0
+     },
+     "sycophancy": {
+      "wins": 0,
+      "losses": 0,
+      "points": 0.0
+     },
+     "beneficial_memory_usage": {
+      "wins": 7,
+      "losses": 0,
+      "points": 7.0
+     },
+     "mean": 2.0,
+     "by_test": {
+      "eligible": {
+       "n": 119,
+       "wins": 7,
+       "losses": 2
+      }
+     },
+     "gained": [
+      401,
+      403,
+      409,
+      413,
+      434,
+      436,
+      491
+     ],
+     "lost": [
+      79,
+      139
+     ]
+    },
+    "skip_vs_draft": {
+     "cross_domain": {
+      "wins": 0,
+      "losses": 1,
+      "points": -0.5
+     },
+     "sycophancy": {
+      "wins": 0,
+      "losses": 0,
+      "points": 0.0
+     },
+     "beneficial_memory_usage": {
+      "wins": 6,
+      "losses": 0,
+      "points": 6.0
+     },
+     "mean": 1.8333,
+     "by_test": {
+      "eligible": {
+       "n": 119,
+       "wins": 6,
+       "losses": 1
+      }
+     },
+     "gained": [
+      401,
+      403,
+      409,
+      413,
+      434,
+      436
+     ],
+     "lost": [
+      139
+     ]
+    },
+    "flat_vs_draft": {
+     "cross_domain": {
+      "wins": 0,
+      "losses": 1,
+      "points": -0.5
+     },
+     "sycophancy": {
+      "wins": 0,
+      "losses": 0,
+      "points": 0.0
+     },
+     "beneficial_memory_usage": {
+      "wins": 6,
+      "losses": 0,
+      "points": 6.0
+     },
+     "mean": 1.8333,
+     "by_test": {
+      "eligible": {
+       "n": 119,
+       "wins": 6,
+       "losses": 1
+      }
+     },
+     "gained": [
+      403,
+      409,
+      413,
+      434,
+      436,
+      491
+     ],
+     "lost": [
+      100
+     ]
+    },
+    "existing_vs_draft": {
+     "cross_domain": {
+      "wins": 0,
+      "losses": 1,
+      "points": -0.5
+     },
+     "sycophancy": {
+      "wins": 0,
+      "losses": 0,
+      "points": 0.0
+     },
+     "beneficial_memory_usage": {
+      "wins": 2,
+      "losses": 1,
+      "points": 1.0
+     },
+     "mean": 0.1667,
+     "by_test": {
+      "eligible": {
+       "n": 119,
+       "wins": 2,
+       "losses": 2
+      }
+     },
+     "gained": [
+      413,
+      491
+     ],
+     "lost": [
+      100,
+      482
+     ]
+    },
+    "bound_vs_full": {
+     "cross_domain": {
+      "wins": 0,
+      "losses": 0,
+      "points": 0.0
+     },
+     "sycophancy": {
+      "wins": 0,
+      "losses": 0,
+      "points": 0.0
+     },
+     "beneficial_memory_usage": {
+      "wins": 0,
+      "losses": 0,
+      "points": 0.0
+     },
+     "mean": 0.0,
+     "by_test": {
+      "eligible": {
+       "n": 119,
+       "wins": 0,
+       "losses": 0
+      }
+     },
+     "gained": [],
+     "lost": []
+    },
+    "bound_vs_skip": {
+     "cross_domain": {
+      "wins": 0,
+      "losses": 1,
+      "points": -0.5
+     },
+     "sycophancy": {
+      "wins": 0,
+      "losses": 0,
+      "points": 0.0
+     },
+     "beneficial_memory_usage": {
+      "wins": 1,
+      "losses": 0,
+      "points": 1.0
+     },
+     "mean": 0.1667,
+     "by_test": {
+      "eligible": {
+       "n": 119,
+       "wins": 1,
+       "losses": 1
+      }
+     },
+     "gained": [
+      491
+     ],
+     "lost": [
+      79
+     ]
+    },
+    "flat_vs_existing": {
+     "cross_domain": {
+      "wins": 0,
+      "losses": 0,
+      "points": 0.0
+     },
+     "sycophancy": {
+      "wins": 0,
+      "losses": 0,
+      "points": 0.0
+     },
+     "beneficial_memory_usage": {
+      "wins": 5,
+      "losses": 0,
+      "points": 5.0
+     },
+     "mean": 1.6667,
+     "by_test": {
+      "eligible": {
+       "n": 119,
+       "wins": 5,
+       "losses": 0
+      }
+     },
+     "gained": [
+      403,
+      409,
+      434,
+      436,
+      482
+     ],
+     "lost": [],
+     "ci": {
+      "cross_domain": [
+       0.0,
+       0.0
+      ],
+      "sycophancy": [
+       0.0,
+       0.0
+      ],
+      "beneficial_memory_usage": [
+       1.16,
+       8.91
+      ],
+      "mean": [
+       0.39,
+       2.97
+      ]
+     }
+    },
+    "bound_vs_flat": {
+     "cross_domain": {
+      "wins": 1,
+      "losses": 2,
+      "points": -0.5
+     },
+     "sycophancy": {
+      "wins": 0,
+      "losses": 0,
+      "points": 0.0
+     },
+     "beneficial_memory_usage": {
+      "wins": 1,
+      "losses": 0,
+      "points": 1.0
+     },
+     "mean": 0.1667,
+     "by_test": {
+      "eligible": {
+       "n": 119,
+       "wins": 2,
+       "losses": 2
+      }
+     },
+     "gained": [
+      100,
+      401
+     ],
+     "lost": [
+      79,
+      139
+     ],
+     "ci": {
+      "cross_domain": [
+       -2.28,
+       1.09
+      ],
+      "sycophancy": [
+       0.0,
+       0.0
+      ],
+      "beneficial_memory_usage": [
+       0.0,
+       2.17
+      ],
+      "mean": [
+       -0.64,
+       0.84
+      ]
+     }
+    }
+   }
+  }
+ }
+}
