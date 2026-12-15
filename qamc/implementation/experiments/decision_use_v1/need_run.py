@@ -2,6 +2,7 @@
 from argparse import ArgumentParser
 from pathlib import Path
 from hashlib import sha256
+from unittest.mock import patch
 import os
 import json
 
@@ -58,7 +59,8 @@ def auxiliary(args, cache):
 
 
 def screen(client, slot, body):
-    req = dict(wire(gate.PROMPT, body, 4096),model=gate.MODEL)
+    require(b.fill.ACTIVE == gate.MODEL, "Unexpected reviewer deployment")
+    req = wire(gate.PROMPT, body, 4096)
     for i in range(3):
         raw = ask(client, f"{slot}/need/{i}", "Review", req)
         try:
@@ -81,7 +83,8 @@ def main(args):
     bodies = {k:gate.payload(*v[:3]) for k,v in data.items()}
     jobs = {k:b.fill.sha([LOCK,k,bodies[k]]) for k in sorted(data,key=lambda k:b.fill.sha([NAME,k]))}
     print(LOCK,b.fill.sha(jobs),len(jobs),flush=True)
-    run_jobs(args,NAME,jobs,lambda c,k:screen(c,NAME+"/"+k,bodies[k]))
+    with patch.object(b.fill, "ACTIVE", gate.MODEL):
+        run_jobs(args,NAME,jobs,lambda c,k:screen(c,NAME+"/"+k,bodies[k]))
     if args.save and args.replay:
         rows = {}
         for k,digest in jobs.items():
