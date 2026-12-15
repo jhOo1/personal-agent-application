@@ -4,7 +4,9 @@ This is a development experiment against the QAMC v4.1 policy at `27dfbc0a`. The
 
 ## Start here
 
-The [research plan and findings](RESEARCH.zh.md) give the motivation in Chinese. Results belong to distinct stages. The 120 development and 181 confirmation tasks jointly form the subsequent 301-task development panel. The first advice check covers 52 inputs on the general route. Later comparisons use separate questions, including the original specialist routes. Letter editing and synthetic discovery are separate interventions.
+The [method note](METHOD.md) connects the personal agent's assignment to the three observations, the source filter and the decision to revisit a withheld preference.
+
+The [research plan and findings](RESEARCH.zh.md) give the motivation in Chinese. Start with the [integrated candidate](UNIFIED.md) for the current controlled comparison and the [anniversary dinner figure](output/pdf/second_choice.pdf) for the second-choice mechanism. Earlier studies belong to distinct stages. The 120 development and 181 confirmation tasks jointly form the subsequent 301-task development panel. The first advice check covers 52 inputs on the general route. Later comparisons use separate questions, including the original specialist routes.
 
 | Question | Evidence |
 | --- | --- |
@@ -24,6 +26,12 @@ The [research plan and findings](RESEARCH.zh.md) give the motivation in Chinese.
 | When is a record relevant enough to use but too weak to decide the answer? | [Four waves of advice](PROFILE_COMPLETION.md), [the reader's second choice](PRIORITY.md) |
 | Did the writer have a relevant record? | [Input reconstruction](TARGET.md#where-did-direct-still-fail), [content and brevity](FOCUS.md) |
 | Can two people benefit from the same new proposal? | [Paired bundle search](ASSEMBLY.md) |
+| Can tastes affect search without being delivered as instructions? | [Two-option test on advice and persistence](PROPOSAL.md) |
+| Can an agent identify the omitted preference for the same request? | [New questions, three graders and within-question allocation](INTENT.md) |
+| Should a belief suggest a question to check? | [Opposite beliefs](REVERSAL.md), [independent judgment](INDEPENDENT.md) |
+| Can a writer shorten or reframe a message without dropping facts? | [Recipient requirements](RECIPIENT.md), [perspective](PERSPECTIVE.md), [limited edits](VOICE.md) |
+| How do the interventions work together? | [Common dispatch and comparisons](UNIFIED.md), [executable entry point](unified.py) |
+| Do independent graders agree on the changed advice? | [Paired evaluation on fixed deliveries](UNIFIED_GRADING.md) |
 
 The released aggregates for the original confirmation and the subsequent input recovery can be checked without API access or private records. From this directory, use Python 3.11 or later.
 
@@ -33,9 +41,10 @@ python -B local_scope_results.py --check local_recovery.json
 python -B support_results.py --check support_comparison.json
 python -I -B verify_followup.py
 python -I -B verify_phase_three.py
+python -I -B verify_phase_four.py
 ~~~
 
-The last two commands check the follow-up and third-stage ledgers with the Python standard library. They reconstruct aggregate scores from anonymous records, repeat the paired analyses and derive the product decisions from the menu design. The role check verifies the margins. [Full reference-role recovery](PROFILE_COMPLETION.md) also requires the local benchmark archive. See [the letter experiment](LETTER.md) for the equal-budget editor comparison and the 1,170-position replay. See [the role comparison](TARGET.md) for the difference between a fresh draw on affected inputs and a new run on the entire benchmark. The reported development results cover separate interventions. A joint policy still needs its own evaluation.
+The last three commands check the follow-up, third and fourth stages with the Python standard library. They reconstruct scores from anonymous records, repeat the paired analyses and check the product decisions against the menu design. The role check verifies the margins. [Full reference-role recovery](PROFILE_COMPLETION.md) also requires the local benchmark archive. The fourth-stage check reads three reference ledgers in the frozen v4.1 manuscript directory. The [letter experiment](LETTER.md) covers the equal-budget editor comparison and the 1,170-position replay. The [role comparison](TARGET.md) explains the difference between a fresh draw on affected inputs and a new run on the entire benchmark.
 
 ## Research question
 
