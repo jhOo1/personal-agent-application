@@ -15,3 +15,9 @@ Run the [editor](../../src/qamc/voice_edits.py) on the 16 pilot letters. Advance
 - [Runner](voice_run.py) fingerprint `62e5658f2a6cd0c68c60bde211cb8ea6c6099075d3cfbb63a098a575e213cc3e`
 - Pilot fingerprint `c4a8768365d6cf84aae334f705d40969c6c0c53f71ff57042f6f15e0c7e39bd8`
 - Run `python -B voice_run.py LETTER_ROOT OUT --panel pilot --live`, followed by `--replay --save FILE` in place of `--live`. Use `voice_results.py` for the metrics. The next stages, when triggered, are `extension` and `rounds`.
+
+## Pilot outcome
+
+The editor made 37 local replacements across 13 letters. It returned an empty list for three. All 37 replacements passed the anchor and format checks. All conditions retained 12 full-content messages and incurred zero misuse. The perspective count rose from 11 to 13 and Joint from eight to nine. The two improvements and one regression give +6.25 points [−12.50, 25.00]. General passed two more letters than the limited editor on this pilot.
+
+**Stop the limited edit.** It preserved the full-content count, but one net additional success fell short of the required two. The 62 other first-round positions and the two later rounds retain their original deliveries. Recompute [the outcomes](voice_pilot_stats.json) with `python -I -B voice_results.py voice_pilot.json --check voice_pilot_stats.json`.
