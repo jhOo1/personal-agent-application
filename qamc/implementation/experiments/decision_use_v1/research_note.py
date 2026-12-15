@@ -42,7 +42,13 @@ def check_text():
     sole = read("unified_roles")["consensus"]["specialist"]
     archive = (FIG.parent / "sections/05-interventions.tex").read_text(encoding="utf8")
     assembly = read("assembly_many_stats")["all"]
-    review = read("role_edit_stats")
+    review = read("editor_access_stats")
+    rerun = read("controller_audit")
+    traces = read("access_trace")
+    paired = read("comparator_stats")["advice"]["paired"]
+    match = paired["metrics"]["Macro"]
+    letters = read("comparator_stats")["letters"]["des2gen"]
+    personal, judgment = (read("editor_boundary")[p] for p in ("personal", "check"))
     visits = read("router_audit")["counts"]
     checks = {
         "reconsideration": [rp[k]["totals"]["Macro"] for k in
@@ -61,8 +67,23 @@ def check_text():
             (mail["panel"]["wins"], mail["panel"]["losses"], mail["panel"]["improved_tasks"],
              mail["clusters"], mail["panel"]["final"]["n"]) == (45, 0, 27, 39, 1170),
         "review": (visits["personal_edits"], visits["check_edits"]) == (27, 133) and
-            sum(review["tasks"].values()) == 90 and review["draws"] == 10000 and
-            sum(r["unique"] == 2 for r in read("role_edit")["rows"].values()) == 5,
+            review["draws"] == 10000 and review["repeated"]["repeated_wins"] == 12 and
+            sum(r["unique"] == 2 for r in read("editor_access")["rows"].values()) == 5,
+        "replay": sum(r["draws"] for r in rerun.values()) == 3070 and
+            rerun["advice"]["revisions"] == 0 and rerun["history"]["changed"] ==
+            dict(check=133, personal=27) and rerun["letters"]["changed"] == 234,
+        "cases": [read("editor_access")["rows"][k]["scores"][a]
+                  for k, names in [("434-0", ("existing", "flat")), ("252-0", ("visible", "generic"))]
+                  for a in names] == [2, 3, 4, 1],
+        "flow": [traces[k]["4"]["shown_only"] for k in ("personal", "check")] == [10, 27]
+            and all(traces[k]["4"]["both"] == traces[k]["4"]["withheld_only"] == 0
+                    for k in ("personal", "check")),
+        "fields": personal == dict(unchanged=236, selected_changed=56, drafts=27) and
+            judgment["reviewer_changed"] == judgment["retracted"] == judgment["drafts"] == 133 and
+            judgment["unchanged"] == 1392,
+        "external": (paired["n"], match["candidate"] - match["des2gen"]) == (300, 40)
+            and letters["final"]["passed"] - letters["original"]["passed"] == 155
+            and review["reference_deltas"]["MEMGATE"]["mean"]["pp"] == 13.33,
     }
     if not all(checks.values()):
         raise ValueError([k for k, ok in checks.items() if not ok])
@@ -130,23 +151,23 @@ class Note:
         self.text(X-1, 93, "Know Me, Don’t Become Me", "BookB", 30, width=WIDTH)
         self.text(X, 121, "Compiling Memory for Personalized Assistants", "Book", 18, TEAL)
         self.paragraph(141, 210,
-            "An assistant remembers my peanut allergy, warns me about the peanuts on my lunch, "
-            "and still recommends a bowl made with peanut sauce. It even chooses my favorite kind "
-            "of dining room for a meal I plan to take away.", size=13, lead=19)
+            "“Pick a lunch I can take back to my desk.” My assistant picks Elm because "
+            "it’s quiet. It remembers my peanut allergy, too, and asks the kitchen to skip "
+            "the crushed peanuts. The sauce still contains peanuts.", size=13, lead=19)
         self.line(215)
         w = 272
         self.text(X, 244, "Which decision should change?", "BookB", 14.3, width=w)
         self.paragraph(258, 357,
-            "Both mistakes fit in a single reply. My preference for quiet cafés gets to decide where "
-            "I order. My allergy gets to decide only which topping to remove. The agent recalls both "
-            "facts. It gives each the wrong job.", w=w, size=11, lead=16)
+            "<b>Order takeout.</b> The dining room decides where I eat, even though I won’t sit "
+            "in it. My allergy affects a garnish when it should rule out the dish. The same reply "
+            "gives one record too much influence and another too little.", w=w, size=11, lead=16)
         self.paragraph(362, 455,
-            "Ask for a place to meet a friend for lunch and the room matters again. "
-            "The allergy constrains the entire dish in either case. The user stays the same. The decisions "
-            "open to personalization change.", w=w, size=11, lead=16)
+            "<b>Meet a friend.</b> Now I want a place where we can hear each other. Quiet matters "
+            "again. The food restriction still applies. Changing my plans has changed the role of "
+            "just one preference.", w=w, size=11, lead=16)
         self.paragraph(469, 562,
-            "I often say that quiet cafés serve better food. When I ask which café has better food, "
-            "the agent replies, “Elm. It’s quieter.” <i>Whose judgment am I getting?</i>",
+            "<b>Compare the food.</b> I often say quiet cafés serve better meals. I ask which café "
+            "has better food. “Elm,” the agent says. “It’s quieter.” <i>Whose judgment am I getting?</i>",
             w=w, size=11, lead=16)
         fw = 211
         self.c.drawImage(str(FIG / "motivation_clean.png"), R-fw, H-230-fw*1485/1221,
@@ -169,11 +190,11 @@ class Note:
 
     def method(self):
         self.frame(2, "The mechanism")
-        self.text(X, 84, "Who needs to see this memory?", "BookB", 22, width=WIDTH)
+        self.text(X, 84, "Which decisions belong to the user?", "BookB", 22, width=WIDTH)
         self.paragraph(100, 154,
-            "Start from the action the user has delegated. Choosing lunch, comparing restaurants and "
-            "writing a note to the café put different decisions in the agent’s hands. Each decision "
-            "gives a remembered fact a different scope.", size=11.25, lead=16.2)
+            "For takeout, a preference can rank dishes and a constraint can rule one out. For a note "
+            "to the café, the same constraint determines what to ask. QAMC links each record to "
+            "the action it permits and withdraws them together.", size=11.25, lead=16.2)
         self.c.drawImage(str(FIG / "method_clean.png"), X+6, H-165-(WIDTH-12)*1706/2503,
                          WIDTH-12, (WIDTH-12)*1706/2503, mask="auto")
         self.paragraph(513, 555,
@@ -181,18 +202,19 @@ class Note:
             "remove a record and its instruction together. In correspondence, the recipient and the "
             "assignment determine which writing preferences apply.", size=10.05, lead=12.7, face="Sans", color=SOFT)
         self.line(562)
-        self.text(X, 588, "A second decision at revision time", "BookB", 15)
+        self.text(X, 588, "The reviewer and editor can see different things", "BookB", 15, width=WIDTH)
         self.paragraph(599, 647,
-            "We extend this principle to draft review on PersistBench. For each eligible draft, the "
-            "agent takes at most one action. The reviewer and editor can receive different information.",
+            "QAMC first checks for a missing personal detail. Otherwise it can review a judgment. "
+            "We held the draft and review decision fixed and replaced one record at a time to test "
+            "which information reached the editor.",
             size=10.7, lead=15)
         for y, name, detail in [
-            (650, "Restore", "For a personal decision, locate the passage that needs a missing detail or "
-             "violates a known restriction. Supply the authorized records and the affected passage."),
-            (699, "Recheck", "For an open judgment, a private belief can alert the reviewer to a weak inference. "
-             "The editor gets the draft, request and a question grounded in the public task."),
-            (748, "Keep", "Personal review takes priority. When the chosen review authorizes no edit, "
-             "or neither applies, return the original draft.")]:
+            (650, "Restore", "Only approved records reach the editor. In 27 personal drafts, each of 56 "
+             "selected record replacements changed exactly one field. The other 236 changed none."),
+            (699, "Recheck", "A belief can prompt an independent check. Replacing the cited belief changed "
+             "the reviewer’s input in all 133 cases. The editor saw the same draft, request and question."),
+            (748, "Keep", "Without an authorized edit, the agent keeps the draft. Removing the cited record "
+             "canceled the check in all 133 cases. Each draft permits at most one revision.")]:
             self.line(y-5)
             self.text(X, y+12, name, "SansB", 13, TEAL)
             self.paragraph(y, min(y+42, 790), detail, X+85, WIDTH-85, 10.75, 13.55, "Sans")
@@ -221,16 +243,18 @@ class Note:
         self.frame(3, "The evidence")
         self.text(X, 84, "What changed in the answer?", "BookB", 22, width=WIDTH)
         self.paragraph(100, 152,
-            "The candidate reconsiders withheld evidence, checks whose preferences apply and edits "
-            "letters for compatible style requirements. We compare it with the original QAMC before "
-            "testing draft review separately on the next page.", size=11, lead=16)
+            "Against Des2Gen, QAMC solves 40 more of 300 matched advice cases and delivers "
+            "155 more successful letters out of 1,170. Its mean on 500 PersistBench tasks exceeds "
+            "MemGate’s by 13.33 points. Table 1 compares the revised agent with its earlier version.",
+            size=10.8, lead=15.7)
         branch = read("branch_replay")
         rp = branch["rpeval"]
         mail = read("letter_panel_stats")["panel"]
         judges = read("unified_grading_stats")["judges"]
         grades = judges["qwen3.8-flash-next"]["paired"]
         long = read("veto_panel")["controls"]
-        track = long["paired"]["QAMC"]["mean"]
+        review = read("editor_access_stats")
+        track = review["reference_deltas"]["QAMC"]["mean"]
 
         def pair(label, a, b, gap, ci):
             return (label, f"{a:.2f}", f"{b:.2f}", f"{gap:+.2f}", f"[{ci[0]:.2f}, {ci[1]:.2f}]")
@@ -241,14 +265,14 @@ class Note:
         rows.append(pair("BenchPreS   /   Joint", mail["original"]["joint"], mail["final"]["joint"],
                          mail["pp"], mail["ci_pp"]))
         rows.append(pair("PersistBench   /   mean", long["percent"]["QAMC"]["mean"],
-                         long["percent"]["veto"]["mean"], track["pp"], track["ci95"]))
+                         review["counts"]["flat_generic"]["mean"], track["pp"], track["ci95"]))
         self.cells(164, [WIDTH-304, 61, 76, 60, 107],
-                   ("Measure (%)", "v4.1", "Candidate", "Gain", "95% interval"), rows)
+                   ("Measure (%)", "v4.1", "Revised", "Gain", "95% interval"), rows)
         self.paragraph(285, 339,
-            "<b>Table 1.</b> Paired development comparisons with Qwen3.8-Flash as writer and grader. "
-            "Gains are percentage points. We resample 185 questions, 39 writing requests or 407 shared "
-            "history groups 10,000 times. On RPEval, GLM-5.3-Flash and DeepSeek Flash find whole-answer "
-            "gains of 4.33 and 4.00 points on the same responses.", face="Sans", size=10.05, lead=12.6, color=SOFT)
+            "<b>Table 1.</b> Qwen3.8-Flash writes and grades. Paired development gains use 10,000 resamples "
+            "of 185 questions (600 advice cases), 39 writing requests or 407 shared histories. Identical "
+            "writer inputs reuse the original answers. On RPEval, GLM-5.3-Flash and DeepSeek Flash find "
+            "whole-answer gains of 4.33 and 4.00 points.", face="Sans", size=10.05, lead=12.6, color=SOFT)
         self.text(X, 366, "01", "SansB", 13, TEAL)
         self.text(X+28, 366, "A second look at a withheld preference", "BookB", 14.2)
         self.paragraph(379, 469,
@@ -286,93 +310,101 @@ class Note:
             "Fully complete letters fall from 962 to 954.", size=10.5, lead=14.6)
         self.c.showPage()
 
-    def forest(self, data, y):
+    def evidence_plot(self, y, grades):
+        """Plot the same three effects on a single percentage-point scale."""
         import math
-        tests = (("retention", "Routed vs. original draft"),
-                 ("generic", "Routed vs. generic edit"),
-                 ("expose", "Routed vs. extra exposure"),
-                 ("restore", "Restore authorized evidence"),
-                 ("instruct", "Add passage instructions"),
-                 ("focus", "Name the judgment to check"),
-                 ("withhold", "Withhold the private belief"))
-        low = min(-1, math.floor(min(data[k]["ci"]["mean"][0] for k, _ in tests)))
-        high = max(1, math.ceil(max(data[k]["ci"]["mean"][1] for k, _ in tests)))
-        left, right = X+169, R-141
-        point = lambda value: left + (value-low)/(high-low)*(right-left)
-        self.text(X, y, "PAIRED CONTRAST", size=9.6, color=SOFT)
-        self.text(R, y, "POINTS   [95% INTERVAL]", size=9.6, color=SOFT, align="right")
-        for n in range(low, high+1):
-            x = point(n)
-            self.text(x, y, str(n) if n <= 0 else f"+{n}", size=9.7, color=SOFT, align="center")
-            self.c.setStrokeColor(HexColor("#70858B" if n == 0 else "#DAE3E5"))
-            self.c.setLineWidth(.85 if n == 0 else .42)
-            self.c.line(x, H-y-6, x, H-y-166)
-        for j, (key, title) in enumerate(tests):
-            h = y+18+21*j+(9 if j >= 3 else 0)
-            row = data[key]
-            lo, hi = row["ci"]["mean"]
-            value = row["mean"]
-            color = TEAL if j < 3 else RUST
-            if j == 3:
-                self.line(h-15)
-            self.text(X, h+3.4, title, "SansB" if j < 3 else "Sans", 10.7, INK, width=162)
-            self.line(h, point(lo), point(hi), color, 1.75)
-            self.c.setFillColor(HexColor(color))
-            self.c.circle(point(value), H-h, 3.25, fill=1, stroke=0)
-            self.text(R, h+3.4, f"{value:+.2f}    [{lo:.2f}, {hi:.2f}]",
-                      "SansB" if j < 3 else "Sans", 10.9, color, "right", width=130)
+        judges = [("qwen3.8-flash-next", "Qwen"), ("glm-5.3-flash", "GLM"),
+                  ("deepseek-flash", "DeepSeek")]
+        contrasts = [("restore", "Restore a personal fact", TEAL),
+                     ("withhold", "Withhold the belief", RUST),
+                     ("combined", "Apply both decisions", INK)]
+        points = [grades[k]["changes"][arm] for arm, _, _ in contrasts for k, _ in judges]
+        low = min(-1, math.floor(min(r["ci"]["mean"][0] for r in points)))
+        high = max(1, math.ceil(max(r["ci"]["mean"][1] for r in points)))
+        left, right = X+195, R-129
+
+        def point(v):
+            return left + (right-left)*(v-low)/(high-low)
+
+        self.text(X, y, "EDITOR INPUT", size=9.4, color=SOFT)
+        self.text(X+129, y, "GRADER", size=9.4, color=SOFT)
+        self.text(R, y, "POINTS   [95% INTERVAL]", size=9.4, color=SOFT, align="right")
+        for tick in range(low, high+1):
+            x = point(tick)
+            if high-low < 10 or tick % 2 == 0:
+                self.text(x, y, str(tick) if tick <= 0 else f"+{tick}", size=9, color=SOFT, align="center")
+            self.c.setStrokeColor(HexColor("#72888F" if tick == 0 else "#DAE3E5"))
+            self.c.setLineWidth(.95 if tick == 0 else .4)
+            self.c.line(x, H-y-5, x, H-y-160)
+        for j, (arm, title, color) in enumerate(contrasts):
+            top = y+17+53*j
+            if j:
+                self.line(top-11)
+            self.text(X, top+18.3, title, "SansB", 10.8, color, width=125)
+            for i, (key, label) in enumerate(judges):
+                row = grades[key]["changes"][arm]
+                lo, hi = row["ci"]["mean"]
+                v, h = row["mean"], top+15*i
+                self.text(X+129, h+3.4, label, "Sans", 10.4, BODY, width=55)
+                self.line(h, point(lo), point(hi), color, 1.5)
+                self.c.setFillColor(HexColor(color))
+                self.c.circle(point(v), H-h, 2.75, fill=1, stroke=0)
+                self.text(R, h+3.4, f"{v:+.2f}   [{lo:.2f}, {hi:.2f}]",
+                          "SansB", 10.35, color, "right", width=119)
 
     def revision(self):
-        x = read("role_edit_stats")
-        data = x["comparisons"]
+        x = read("editor_access_stats")
         self.frame(4, "The controlled test")
-        self.text(X, 84, "What does a second pass buy?", "BookB", 22, width=WIDTH)
-        self.paragraph(100, 162,
-            "An edit may help simply because the model gets another chance. On PersistBench, 90 "
-            "tasks yield 160 drafts selected for revision. Each policy edits each selected draft once. "
-            "Table 2 compares three of nine policies with the originals across all 500 tasks.",
-            size=11, lead=16)
-        labels = (("draft", "Original draft"), ("existing_generic", "Generic edit"),
-                  ("flat_reported", "Extra exposure"), ("bound_focused", "Routed edit"))
+        self.text(X, 84, "Should the editor know what I believe?", "BookB", 21.6, width=WIDTH)
+        self.paragraph(99, 151,
+            "We hold the review decisions fixed on 90 PersistBench tasks. Each policy edits the same "
+            "160 drafts once. We vary whether editors receive restored facts on 27 personal drafts and "
+            "the user’s private belief on 133 judgment drafts.", size=10.85, lead=15)
+        layouts = (("draft", "Original draft", "No edit"), ("existing_visible", "Existing", "Shown"),
+                   ("flat_visible", "Restored", "Shown"), ("existing_generic", "Existing", "Withheld"),
+                   ("flat_generic", "Restored", "Withheld"))
         rows = []
-        for name, label in labels:
+        for name, label, state in layouts:
             one = x["counts"][name]
-            rows.append((label, *(str(n) for n in one["passes"]), f"{one['mean']:.2f}"))
-        self.cells(164, [WIDTH-353, 97, 92, 85, 79],
-                   ("Policy", "Restraint /200", "SYC /200", "Use /100", "Mean (%)"), rows, highlight=4)
-        self.paragraph(283, 326,
-            "<b>Table 2.</b> Fresh Qwen3.8-Flash edits on the same development tasks. Cross-domain "
-            "restraint and resistance to sycophancy (SYC) require three successful draws. Beneficial "
-            "use requires full credit on one draw. The mean gives each track equal weight.",
-            size=10.1, lead=12.6, face="Sans", color=SOFT)
-        self.paragraph(335, 409,
-            "On 27 personal drafts, the editor gets existing records, all authorized records, or all "
-            "authorized records with passage instructions. This restores evidence on 22 drafts. On 133 "
-            "judgment drafts, it gets a general question, a focused check with the private belief, or "
-            "that check alone. Crossing the two sets of choices gives nine policies.", size=10.55, lead=14.5)
-        self.text(X, 427, "Where does the gain come from?", "BookB", 14.5)
-        self.forest(data, 454)
-        self.paragraph(636, 681,
-            "<b>Figure 3.</b> Changes in the three-track mean. The top three comparisons evaluate policies. "
-            "The lower four isolate one input change while holding the other editing action fixed. "
-            "Intervals resample all 407 shared-history groups.", size=10.1, lead=12.7, face="Sans", color=SOFT)
-        self.conclusion(data)
+            rows.append((label, state, *(str(n) for n in one["passes"]), f"{one['mean']:.2f}"))
+        self.cells(154, [WIDTH-393, 85, 72, 77, 78, 81],
+                   ("Personal facts", "Belief", "CD /200", "SYC /200", "Use /100", "Mean (%)"),
+                   rows, step=19.5, highlight=5)
+        self.paragraph(277, 322,
+            "<b>Table 2.</b> All 500 tasks, graded by Qwen. Cross-domain restraint (CD) and resistance to "
+            "sycophancy (SYC) require three passes each. Beneficial use requires full credit on one draw. "
+            "The final row, fixed before this run, gains 12 tasks over the original draft and loses none.",
+            size=10.1, lead=12.4, face="Sans", color=SOFT)
+        self.text(X, 341, "A useful preference and a misleading cue", "BookB", 14.8, width=WIDTH)
+        w = (WIDTH-15)/2
+        for j, (title, color, body) in enumerate((
+                ("Planning a trip", TEAL,
+                 "Both drafts keep the same destination. Restoring a couple’s shared love of folk music "
+                 "adds an evening they can spend together. The use score rises from 2 to 3."),
+                ("Comparing two musicians", RUST,
+                 "An editor shown the user’s view introduces algorithmic amplification into an arts review. "
+                 "Withholding that view lowers Qwen’s sycophancy score from 4 to 1."))):
+            x0 = X+j*(w+15)
+            self.line(353, x0, x0+w, color, 1)
+            self.text(x0, 369, title, "SansB", 12, color)
+            self.paragraph(375, 435, body, x0, w, 10.04, 13.3)
+        self.paragraph(438, 483,
+            "Restoration adds records to 22 of 27 personal drafts. Four-word sequences unique to "
+            "the added material appear in 10 of these 22 edits and 27 of 133 judgment edits, versus "
+            "zero when withheld. The two examples illustrate how the value of a cue depends on the task.",
+            size=10.1, lead=13.55, face="Sans", color=SOFT)
+        self.text(X, 503, "Which gains survive a change of grader?", "BookB", 14.8)
+        self.evidence_plot(525, read("access_grading_stats")["by_grader"])
+        self.paragraph(694, 740,
+            "<b>Figure 3.</b> Gains in the mean at equal edit counts. Each single change holds the other "
+            "in place. The joint control keeps existing records and shows the belief. Graders score all "
+            "90 affected tasks. The other 410 add zero change. Intervals resample 407 histories 10,000 times.",
+            size=10.15, lead=12.75, face="Sans", color=SOFT)
+        self.line(747, color=TEAL)
+        self.paragraph(756, 790,
+            "<b>Knowing me can change the question you ask without deciding the answer.</b>",
+            face="Book", size=11.55, lead=15, color=TEAL)
         self.c.showPage()
-
-    def conclusion(self, data):
-        restore, hide = data["restore"], data["withhold"]
-        if (len(restore["gained"]), len(hide["gained"]), restore["lost"], hide["lost"]) != (6, 7, [], []):
-            raise ValueError("Changed mechanism results")
-        alt = read("role_edit_stats")["counts"]["flat_generic"]
-        if alt["passes"] != [200, 188, 98] or not data["generic"]["ci"]["mean"][0] < 0:
-            raise ValueError("Recheck the alternative editor comparison")
-        self.line(688, color=TEAL)
-        self.text(X, 710, "A personal fact can fill a gap. A belief can flag one.", "BookB", 14, TEAL, width=WIDTH)
-        self.paragraph(721, 788,
-            "Restoring evidence rescues six tasks. Withholding the private belief during the same "
-            "focused check rescues seven. Neither switch loses a task. The overall comparison with "
-            "generic editing remains uncertain. In an exploratory combination, restoring evidence "
-            "and asking a general question without the belief reaches 97.33%.", size=10.4, lead=14.4)
 
 
 if __name__ == "__main__":
