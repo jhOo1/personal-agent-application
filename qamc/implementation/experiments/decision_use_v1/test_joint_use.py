@@ -53,6 +53,19 @@ class Roles(unittest.TestCase):
             with self.assertRaises(ValueError):
                 results.validate(dict(row,**bad),prior,False)
 
+    def test_replication_keeps_same_input_grades_together(self):
+        prior = dict(screen="shared",scores={"repeat":2})
+        row = dict(role="beneficiary",other=2,limits=0,groups=dict.fromkeys(results.ARMS,0),
+                   scores=dict.fromkeys(results.ARMS,1))
+        results.validate(row,prior,False,fresh=True)
+        with self.assertRaises(ValueError):
+            results.validate(row,prior,False)
+        with self.assertRaises(ValueError):
+            results.validate(dict(row,scores={}),prior,False,fresh=True)
+        with self.assertRaises(ValueError):
+            results.validate(dict(row,scores=dict(row["scores"],withdraw=2)),
+                             prior,False,fresh=True)
+
 
 if __name__=="__main__":
     unittest.main()

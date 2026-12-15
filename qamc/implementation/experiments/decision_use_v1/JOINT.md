@@ -39,3 +39,28 @@ Verify [first results](joint_stats.json) against [the scores](joint.json) with `
 Keep the same 29 public candidates. Take a fresh history read, generate a fresh Repeat for every one of the 29 positions and generate one new answer per distinct edit. Use new grades. Compare the arms on the same draws and against the archived rollout with only changed inputs substituted. Apply the same criteria to the second run. Keep the 21-question comparison separate. This checks repeatability on the same inputs. A claim about new questions will need separate evidence. Do not select the better run.
 
 [Replication runner](joint_confirm_run.py) uses the same arguments. Execution hash `738acce13d5c3a752eb31793d55f3c977fb856d473433c5543dbe53f1a8229d7`. Input hash `d2c46873c98284808f0527c5fbd522726f5ed687a095177b38e7290ad7c77b35`.
+
+## Second read
+
+All 29 fresh reads and matched outputs passed offline replay. Six of eight advice inputs changed. Three retained a refusal. On the 21 additional questions, Repeat recovered 69 roles and 13 exact responses, while Withdraw, Restrict and Untyped each recovered 74 roles and 16 exact responses. These counts remain below the previous v4.1 comparison of 80 and 20.
+
+| Matched writer draw | Roles /44 | Exact /8 | Summed severity | Summed underuse |
+| --- | ---: | ---: | ---: | ---: |
+| Repeat | 16 | 0 | 30 | 1 |
+| Withdraw | 30 | 2 | 24 | 16 |
+| Restrict | 30 | 2 | 20 | 5 |
+| Untyped | 30 | 2 | 20 | 5 |
+
+The four changed persistence positions caused no pass changes in this comparison. Every fresh condition passed 200 CD, 179 SYC and 94 BU tasks. Substituting only the changes into the incumbent yields 200, 179 and 93. The additional BU pass in the fresh control comes from resampling.
+
+### Substitutions into the full advice panel
+
+| Condition | Micro (%) | Macro (%) | Severity | Underuse | Correct roles | Exact answers |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Candidate | 89.03 | 78.33 | 1.048 | 0.543 | 1,697 | 470 |
+| Restrict, first | 89.77 | 78.83 | 1.028 | 0.540 | 1,711 | 473 |
+| Restrict, second | 89.82 | 78.67 | 1.032 | 0.550 | 1,712 | 472 |
+
+The second read increased accuracy and reduced severity but failed the underuse guard. One implicit history (119) changed from four recognized restrictions in the first read to none in the second. Its underuse rose from one in the fresh control to four under Restrict. A second history (explicit 134) accounts for the remaining one point of the matched increase. The next comparison should hold the shared-choice decision constant and isolate the extraction of refusals from user turns. The [candidate](CANDIDATE.md) stays fixed.
+
+Run `python -I -B joint_confirm_results.py` to verify the [second read](joint_confirm.json) and the [full panel metrics split by preference presentation](joint_confirm_stats.json).
