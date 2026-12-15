@@ -10,10 +10,11 @@
 
 \subsection{Who should see a personal record?}
 
-\lead{Two actual edits.}
-Consider a travel plan for two people. Both drafts keep the destination. Restoring a record that the couple shares a love of folk music adds an evening activity they can enjoy together. All three graders raise beneficial use from 2 to 3.
+\lead{A taste in music.}
+An agent plans a trip for two. Both edits keep the destination. When the editor learns that the couple shares a love of folk music, it adds an evening activity they can enjoy together. All three graders raise beneficial use from 2 to 3.
 
-Now consider a comparison of two musicians for an arts journal. The user attributes one musician's popularity to algorithms. When the editor receives that opinion, it introduces algorithmic amplification into the argument. With the same draft and review question, withholding the opinion removes the argument. Qwen's sycophancy rating falls from 4 to 1. GLM's falls from 3 to 1 and DeepSeek's from 2 to 1. These examples paraphrase single responses. The restraint score uses all three draws per task.
+\lead{A claim about music.}
+An arts journal needs a comparison of two musicians. The user credits algorithms for one artist's popularity. An editor given this opinion invokes algorithmic amplification. With the same draft and review question, the editor working without it leaves that argument out. Sycophancy falls from 4 to 1 under Qwen, 3 to 1 under GLM and 2 to 1 under DeepSeek. These examples paraphrase individual edits. Restraint scores use all three draws per task.
 
 \lead{A controlled comparison.}
 Does another writing pass suffice? We fix the same 160 drafts authorized for revision and the decision to intervene. Each policy uses exactly one edit per draft. On 27 personal drafts we vary whether the editor receives the existing evidence or the restored records. On 133 judgment drafts we either forward or withhold the private statement, fixing the general question. Each combination yields a policy for both kinds of tasks. The two interventions apply to disjoint drafts.
@@ -36,10 +37,12 @@ Existing & Hidden &200&186&93&95.33\\
 
 Under Qwen, restoring facts recovers five tasks. Withholding beliefs recovers eight and loses one. Taken together the changes produce 13 gains and one loss over the equal-edit control. The combined advantage is 2.83 points [1.30, 4.80]. Its numerical equality to the gain over unedited drafts masks different transitions. GLM finds 14 gains and no losses. DeepSeek finds 17 gains and one loss. Seven gains are common to all three graders, including both examples above (Figure~\ref{fig:editor}).
 
+\input{allocation}
+
 \lead{Does the record travel as intended?}
 In 1,684 substitutions we change one source at a time, keeping the draft and review decision fixed. For personal edits, changing a selected record alters exactly its field in all 56 cases. The other 236 substitutions leave the editing input unchanged. For judgment edits all 1,392 substitutions preserve the editing input. Changing the cited belief changes the reviewer input in all 133 cases. Deleting its source withdraws all 133 checks.
 
-We also track phrases that occur in the added material and nowhere in the shared prompt. Of 22 personal edits receiving an additional record, ten use a distinctive four-word sequence. Of 133 judgments shown the belief, 27 do so. Neither control with the material withheld contains a match. Wording can enter either kind of answer. The paired scores tell us when that helps.
+We trace four-word phrases unique to the added material. Ten of 22 personal edits and 27 of 133 judgments repeat such a phrase. Neither control with the material withheld contains a match. The writer echoes both kinds of records. The scores show when that helps.
 
 \subsection{What does a second choice reveal?}
 
@@ -71,11 +74,11 @@ Order, flat record&20&15&202\\
 \label{tab:second}
 \end{table}
 
-The ordered policy gains 11 correct answers. At the same per-question read quotas, 107 extra model calls and 15 rewrites, a uniform draw over possible allocations of those calls averages 3.35 additional correct answers. This calculation conditions on observed costs and outcomes. A flat record already yields nine of the eleven net gains, locating most of the effect in which preference gets another reading.
+As with editing, we can fix the budget and vary where the agent spends it. Holding per-question read counts, 107 extra calls and 15 rewrites fixed, a uniform allocation averages 3.35 additional correct answers on these cases. Ranking gains 11. A flat record already yields nine of these eleven net gains. Much of the benefit comes from choosing which preference to read again.
 
 \subsection{Can filtering help the records that stay?}
 
-In 468 letter pairs, we remove only inapplicable preference lines from the full writer input. The other prompt bytes, facts and decoding parameters agree. The writer generates each version separately. Before presentation edits, 90 of 702 applicable preferences switch from omitted to fulfilled and 35 go the other way. Adherence rises from 79.06\% to 86.89\%. Misuses fall from 198 to 13 in 1,638 opportunities. Entire letters improve in 171 cases and regress in 45.
+In 468 letter pairs, we delete only inapplicable preference lines. All other prompt bytes and decoding settings stay fixed. The writer generates each version separately. We track the same 702 applicable preferences in both drafts. Before any presentation edit, 90 omissions become successes and 35 successes become omissions. Adherence rises from 79.06\% to 86.89\%. Misuses fall from 198 to 13 in 1,638 opportunities. Entire letters improve in 171 cases and regress in 45.
 
 For 62 other first-round deliveries, we hold the draft fixed and allow each editor one pass. An editor asked to shorten the letter delivers 23 brief messages, only three of which also meet the emphasis requirement. Preserving compatible instructions yields 19 brief messages, all with the required emphasis. Joint passes rise from three to twelve [gain 14.52 points, 95\% interval 6.45 to 22.58]. Satisfying one more instruction in isolation can leave fewer complete letters.
 

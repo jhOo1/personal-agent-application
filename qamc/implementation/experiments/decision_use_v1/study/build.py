@@ -16,6 +16,7 @@ import research_note as figures
 import comparators as comparisons
 import split_results
 import split_patterns
+import allocation_results
 
 ORIGINAL = figures.FIG.parent
 OUTPUT = EXP / "output"
@@ -195,6 +196,19 @@ def bibliography(document):
     return "\n".join([r"\begin{thebibliography}{99}",r"\RaggedRight",*lines,r"\end{thebibliography}"])
 
 
+def allocation():
+    result = allocation_results.report(figures.read("allocation_inputs"))
+    if result != figures.read("allocation_stats"):
+        raise ValueError("Recheck controls on editor inputs")
+    def span(mode):
+        points = [judge[mode]["advantage_pp"] for judge in result.values()]
+        return f"{min(points):.2f}--{max(points):.2f}"
+    return (r"""\lead{Which edits need more information?}
+On 155 of 160 drafts the editor inputs differ. QAMC forwards extra evidence on 22 personal edits. We recombine the paired answers to compute the mean score for a uniformly chosen set of 22. QAMC leads this control by POS points across graders. Matching the number of extra sources per edit reduces the lead to SIZE points. Matching quotas by task type instead leaves TRACK points. These quotas fix every SYC and BU decision (Appendix~\ref{sec:alloc})."""
+            .replace("POS",span("positions")).replace("SIZE",span("by_size"))
+            .replace("TRACK",span("by_track")))
+
+
 def figure(dest):
     figures.check_text()
     chart = figures.Note(dest)
@@ -215,6 +229,7 @@ def build(root, proof=None, publish=False):
     write(root/"panels.tex",panels())
     write(root/"advice_steps.tex",advice_steps())
     write(root/"decisions.tex",decisions())
+    write(root/"allocation.tex",allocation())
     write(root/"backbones.tex",history())
     paper="\n".join(READ(f) for f in root.glob("*.tex"))
     write(root/"bibliography.tex",bibliography(paper))

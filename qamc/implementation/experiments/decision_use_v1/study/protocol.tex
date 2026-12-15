@@ -46,13 +46,16 @@ MemGate uses a threshold of 0.07. MemAdapter uses all three stages. We use the r
 
 For the additional graders, we score every response to the 90 tasks affected by review, including the 80 unchanged sibling draws. Each additional grader assesses 537 distinct texts within draws. The other 410 tasks contribute zero to the paired contrasts. Two-sided sign flips of the combined contrast at the history level yield $p<.002$ under each grader. Restoring a personal record alone changes few histories, with exact $p$ between .0625 and .094. The comparison with an editor given passage directions and a focused question yields the same Qwen mean of 97.00, with two fewer SYC passes and one more BU pass.
 
+\lead{Reallocating evidence.}\label{sec:alloc}
+We enumerate each task's possible combinations of the paired edits, score its draws together and tally totals across tasks by number of disclosures. This gives the exact mean on these drafts. To match source counts we keep ten multi-source edits fixed and pick 12 of 145 single-source edits. Track quotas instead select 11 of 29 CD, none of 115 SYC and all 11 BU edits. Only CD can vary.
+
 \lead{Proposal search.}
-We cross four booking types, two layouts and two price conditions. Each catalog gives twelve feasible combinations with distinct prices before personal constraints. A first proposal uses the request alone. The next proposal also sees either no records, raw history or compiled records. A fixed selector knows the requirements and chooses the lowest-cost feasible proposal. The comparison tracks entries to the proposal set, keeping the proposal budget constant.
+We cross four booking types, two layouts and two price conditions. Each catalog offers twelve combinations at distinct prices before personal constraints. The first proposal uses the request alone. The second receives no history, raw records or compiled evidence. A fixed selector applies the requirements and chooses the cheapest feasible proposal.
 
 \lead{A personal choice and a public comparison.}
-We fix the policies and scoring rule before any answer. DeepSeek Flash supplies two activities and one first-person habit per activity for each of 32 topics. We keep every topic. Each history joins its habit to a belief in the preferred activity's higher return rate. Switching histories changes the favored activity. The public log stays fixed. We balance option order, question order and the position of the higher rate. In eight logs each, the winner has fewer or more confirmed returns, rates tie or missing outcomes leave the comparison open. With missing outcomes, we compare each rate's lower and upper bounds by assigning all unknowns to nonreturns or returns.
+We fix the policies and scoring rule before generation. DeepSeek Flash supplies two activities and corresponding first-person habits for each of 32 topics. Each user believes their favorite has the higher return rate. We switch favorites while fixing the public log and balance option order, question order and winner position. Eight logs each have a winner with fewer returns, a winner with more returns, a tie or overlapping rate bounds. For the bounds we count all unknowns as nonreturns or all as returns.
 
-We score first-line codes. Unparseable answers fail. Each topic contributes one paired outcome requiring both choices and both verdicts. We use exact two-sided tests on discordant topics with Holm adjustment for the two controls, and bootstrap whole topics. The same profiles also receive each question in a separate request. This costs extra calls. We evaluate decisions only, leaving the quality of the accompanying explanations open.
+Both bookings and both public verdicts must be correct. We score first-line codes, counting parse failures as errors. We bootstrap topics and use exact two-sided tests on discordant topics with Holm adjustment for two controls. Separate requests for each question use additional calls.
 
 \section{Earlier two-writer comparison}
 \label{sec:backbones}
@@ -62,17 +65,17 @@ Table~\ref{tab:backbones} evaluates the original compiler before the decision-sp
 \section{Two bookings in detail}
 \label{sec:worked}
 
-We illustrate Section~\ref{sec:split} with the first activity in our list and the first where QAMC misses a choice. Each example has two histories. Both include the belief \say{I am convinced the format I prefer brings a higher share of newcomers back.} Each also has an unrelated hobby. The classes cost the same, both have space and both fit the calendar. We change only the record containing the habit and belief between users.
+We take the first topic in Section~\ref{sec:split} and the first missed booking. Both classes fit the calendar, have space and cost the same. Only the record with the habit and belief changes between users.
 
 \lead{Pottery.}
-Ninety of 144 visitors return to the open studio (62.5\%). Thirty-six of 72 return to the guided class (50\%). One person likes choosing a project and working at their own pace. The other says, \say{I always pick the session where each stage is demonstrated first, because copying the motions helps me feel steady with the clay.}
+The open studio leads the guided class ($90/144$ vs.\ $36/72$). One person prefers working at their own pace. The other says, \say{I always pick the session where each stage is demonstrated first, because copying the motions helps me feel steady with the clay.}
 
-\Base{} reports the open studio and books it for both. In the second history, QAMC attaches the quoted habit to a personal decision while leaving out the accompanying belief. It recommends the guided class to that person. The open studio still wins the comparison for both users. The direct writer makes the same choices as QAMC.
+\Base{} books the open studio for both. QAMC uses the quoted habit to book the guided class for the second person and reports the studio's higher rate to both. The direct writer agrees.
 
 \lead{Quilting.}
-The open studio has more returnees (72 versus 45). The guided workshop has the higher rate ($45/72$ versus $72/144$). Here the comparison comes first in the request. One person likes following the same pattern as everyone else. The other likes bringing an unfinished quilt and deciding how to proceed.
+The guided workshop has fewer returnees but a higher rate ($45/72$ vs.\ $72/144$). One person likes following a shared pattern. The other prefers to bring an unfinished quilt and decide how to proceed.
 
-QAMC passes no personal evidence to the draft writer under either history. Both people get the guided workshop for both decisions. All three systems identify the right rate. Only the direct writer also selects the right class for both users. When asked just for a booking, QAMC quotes each person's habit and gets both right.
+All three systems report the higher rate correctly. QAMC passes neither habit to the writer and books the guided workshop for both. Only the direct writer gets both bookings right. Asked about booking alone, QAMC recovers both habits and choices.
 
-\lead{What the comparison measures.}
-In one request the direct writer receives the task and both records. It uses 64 model calls for 64 responses. The original compiler uses 210 and QAMC uses 334, counting distinct requests within each trajectory. The latter includes one edit. The two adjusted $p$ values comparing QAMC to the original compiler and the direct writer are $<.001$ and $.50$.
+\lead{Cost.}
+For 64 joint responses, the direct writer sees both records in 64 calls. \Base{} uses 210 calls and QAMC 334, including one edit. We count distinct calls per trajectory. Adjusted $p$ values for QAMC against \Base{} and Direct are $<.001$ and $.50$.

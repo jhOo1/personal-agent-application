@@ -1,5 +1,5 @@
 \begin{abstract}
-A personal agent remembers that I like quiet caf\'es. That preference can settle where I meet a friend. Can it also settle which caf\'e serves better food? We study \emph{which decision a personal record should change}. Query-Adaptive Memory Control (QAMC) links each use of a record to a decision and controls who sees the evidence during revision. A missing fact can go to the writer. A belief can prompt a reviewer to check a claim without telling the writer which conclusion I favor. In paired comparisons with an earlier compiler, QAMC improves whole-answer accuracy on RPEval by 4.50 points, joint letter success on BenchPreS by 3.85 points and the mean of three PersistBench pass rates by 14.83 points. Holding the drafts and edit counts fixed, changing what the editor sees improves the last measure by 2.83 to 3.50 points across three graders. A memory can change what an agent checks without deciding its answer.
+A personal agent knows that I like quiet caf\'es and believe they serve better food. My preference can guide a booking. Should my belief guide a food review? We introduce Query-Adaptive Memory Control (QAMC), which assigns personal evidence to individual decisions. During revision, a missing fact can go to the writer. A belief can trigger a check without telling the writer which conclusion I favor. Compared with an earlier compiler, QAMC improves whole-answer accuracy on RPEval by 4.50 points, joint letter success on BenchPreS by 3.85 points and the mean of three PersistBench pass rates by 14.83 points. We then fix 160 drafts and allow one edit each. Restoring facts for personal choices and withholding beliefs for independent judgments together raise the PersistBench mean by 2.83 to 3.50 points across three graders. A memory can change what an agent checks without deciding its answer.
 \end{abstract}
 
 \section{Introduction}
@@ -32,7 +32,7 @@ My allergy might lead the agent to Oak's tofu bowl. A colleague without the alle
 Even an admitted constraint can fail to reach the answer. We test what happens to the \emph{same} preference when other records leave the writer's input. In correspondence, the writer follows 610 of 702 retained preferences after filtering, up from 555. QAMC also revisits a draft when the writer needs a missing fact or the reasoning warrants a check.
 
 \lead{Contributions.}
-We introduce a compiler that binds a personal record to the decision it can inform. We extend that binding through revision, separating the evidence that warrants intervention from the evidence needed to carry it out. Finally, we test the distinction by intervening on the writer's input, matching the number of edits and tracing which constraints survive into the response.
+We link each proposed use of a personal record to a decision in the request. We carry that link through revision, separating what the reviewer needs to know from what the writer needs to see. To test this distinction, we vary who sees the evidence on the same drafts and ask whether the benefit persists when we also fix how often the writer receives additional information.
 
 \section{Related Work}
 \lead{Selecting personal evidence.}
