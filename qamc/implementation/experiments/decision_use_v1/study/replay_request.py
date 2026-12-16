@@ -23,10 +23,16 @@ def replay(rows, plans):
     changes = {(j, r): [Counter() for _ in TRACKS] for j in JUDGES for r in RULES}
     flips = {k: [0, 0] for k in changes}
     seen = {k: [0, 0] for k in RULES}
+    disagreements = {k: Counter() for k in RULES}
     totals = {k: [0]*3 for k in (*RULES, "QAMC")}
     for (t, g, actions, ratings), types in zip(rows, plans, strict=True):
         sizes[t][g] += 1
         check(all((p is None) == (not a) for p, a in zip(types, actions, strict=True)))
+        for name, allowed in RULES.items():
+            differs = any(a and (bool(allowed.intersection(p)) != (a == 1))
+                          for a, p in zip(actions, types, strict=True))
+            if differs:
+                disagreements[name][TRACKS[t]] += 1
         for judge, grades in zip(JUDGES, ratings):
             full = passes(t, actions, grades, "Restored Hidden")
             if judge == "Qwen":
@@ -54,7 +60,8 @@ def replay(rows, plans):
         points = [100*sum(c.values())/n for c, n in zip(cells, DEN, strict=True)]
         effect.setdefault(name, {})[j] = dict(points=points, mean=round(sum(points)/3, 4),
                                               ci=ci[j, name][-1], wins_losses=flips[j, name])
-    return dict(enabled=seen, passed=totals, qamc_minus_request=effect)
+    check(disagreements["Personal"] == {"CD": 9, "SYC": 7})
+    return dict(enabled=seen, different_tasks=disagreements, passed=totals, qamc_minus_request=effect)
 
 
 if __name__ == "__main__":

@@ -182,7 +182,7 @@ Panel & Linked & No link & All selected\\
 """ + "\n".join(rows) + r"""
 \bottomrule
 \end{tabular*}
-\caption{Correct answers (QAMC $\to$ direct writing) among profiles selected by the same ranking, graded by Qwen. QAMC keeps the draft when it finds no link. Direct writing supplies the selected preference in one call. The last row draws from 1,129 additional profiles.}
+\caption{Two ways to act on the same QAMC selection. Each cell reports correct answers with link verification $\to$ one-call writing, out of the selected profiles in that group. Qwen grades both.}
 \label{tab:profiles}
 \end{table}"""
 

@@ -57,10 +57,10 @@ We draw one record per question on 361 additional questions from the public cons
 
 \input{screened}
 
-\lead{Writing after selection.}
-We sample up to four unused records per question in hash order, excluding near duplicates. The resulting 1,129 profiles cover 317 of the 361 questions. The ranking selects 37 profiles on 35 questions. On these, QAMC uses 187 successful calls after drafting, including review and format retries. Direct writing uses 37. The other 1,092 responses stay fixed. DeepSeek scores 28 versus 33 correct on the 37 selected profiles.
+\lead{One-call writing after selection.}
+Without a verified link, one-call writing adds 4, 4 and 3 net correct answers (Table~\ref{tab:profiles}). Across RPEval and the balanced panel, accuracy rises by 0.67 points $[-0.46,1.85]$ and 1.25 $[-0.42,2.92]$. Mean underuse falls by 0.062 $[0.02,0.11]$ and 0.075 $[0.02,0.15]$, respectively. We resample questions.
 
-We apply the same direct instruction to the selected profiles in RPEval and the balanced study. The whole-panel gains over QAMC are 0.67 points $[-0.46,1.85]$ and 1.25 $[-0.42,2.92]$. Mean underuse falls by 0.062 $[0.02,0.11]$ and 0.075 $[0.02,0.15]$, respectively. We resample questions within each panel.
+For the last panel we take up to four unused records per question in hash order, excluding near duplicates. Of 1,129 profiles on 317 questions, QAMC selects 37 on 35 questions. With verification and with one-call writing, respectively, it uses 187 and 37 successful calls after drafting (including format retries). DeepSeek scores 28 and 33 correct.
 
 \lead{Letters.}
 At temperature 1, Selectivity sees all records and Des2Gen selects its own. We retain 3,482 letters and retry 28 failed selections (4 \Base{}, 24 Des2Gen) unchanged to first validity (maximum 13 of 18 attempts). All methods complete 1,170 trials. Qwen rates five preferences and completeness separately. The one-edit test covers two brevity profiles on 31 requests after an eight-request pilot.
@@ -78,11 +78,13 @@ Across 962 drafts on 343 tasks, a reader rates agreement risk (0--4) from the re
 \lead{Reallocating evidence.}\label{sec:alloc}
 We tally task passes across all allocations by disclosure count. Matching source counts fixes ten multi-source edits and selects 12 of 145 single-source edits. Track quotas select 11 of 29 CD, none of 115 SYC and all 11 BU edits.
 
+Under Qwen, the personal rule passes 199/187/98 tasks (CD/SYC/BU). Adding feasibility and choice exposes 67 beliefs and yields 198/185/98. QAMC minus each rule gives 0.00 points [$-0.48$, 0.49] and 0.50 $[-0.17$, 1.29].
+
 \lead{Proposal search.}
 Each catalog (four bookings by two layouts by two price conditions) has twelve priced options. After a request-only search, we offer no history, raw records or compiled evidence and take the cheapest feasible proposal.
 
-\lead{A personal choice and a public comparison.}
-DeepSeek Flash generates 32 activity pairs and habits under fixed policies. Each user expects their favorite to retain more visitors. We switch favorites at fixed attendance, balancing option, question and winner order. Eight logs each give a winner with fewer or more returns, a tie or overlapping bounds (all unknowns return or none do). We score four codes jointly, count parse errors as failures, resample topics and apply Holm correction to two exact paired tests.
+\lead{Paired bookings.}
+DeepSeek Flash generates 32 activity pairs and habits. Users expect their favorite to retain more visitors. We switch favorites at fixed attendance, balancing option, question and winner order. Eight logs each give a winner with fewer or more returns, a tie or overlapping bounds (all unknowns return or none do). We score four codes jointly, fail parse errors, resample topics and apply Holm correction to two exact paired tests.
 
 \section{Earlier two-writer comparison}
 \label{sec:backbones}
@@ -92,8 +94,8 @@ Of 600 GPT-4.1 cases (Table~\ref{tab:backbones}), \Base{} has 535 graded answers
 \section{Two bookings in detail}
 \label{sec:worked}
 
-Both activities have seats at equal prices (Section~\ref{sec:split}). In pottery the open studio leads ($90/144$ vs.\ $36/72$). \Base{} books it for both users. QAMC and Direct book a guided class for the user who prefers demonstrations. Both still report the studio's higher rate.
+At equal prices the pottery studio leads on returns ($90/144$ vs.\ $36/72$). \Base{} books it for both users. QAMC and Direct report its lead but book a guided class for the user who prefers demonstrations.
 
-In quilting the guided workshop leads ($45/72$ vs.\ $72/144$). All report this correctly. With no habit in view QAMC books it even for the user who wants to work independently. Asking for a booking alone restores both habits and correct choices.
+In quilting all report the workshop's lead ($45/72$ vs.\ $72/144$). Without the habit, QAMC books it for both users. Asking only for bookings restores both habits and correct choices.
 
 Direct, \Base{} and QAMC use 64, 210 and 334 calls for 64 joint responses. Adjusted $p$ values against \Base{} and Direct are $<.001$ and $.50$.

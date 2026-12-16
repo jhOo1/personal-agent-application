@@ -39,6 +39,9 @@ Under Qwen, restoring facts recovers five tasks. Withholding beliefs recovers ei
 
 \input{allocation}
 
+\lead{Can the request alone guide disclosure?}
+We keep the same drafts and candidate records. If the request plan contains a personal decision, the editor gets the extra record. This rule restores all the same facts and also passes 26 beliefs on 16 tasks. QAMC gains one task and loses one under Qwen. Both other graders find one gain and no loss. The request plan alone thus recovers much of the benefit of selective disclosure (Appendix~\ref{sec:alloc}).
+
 \lead{Which drafts merit an edit?}
 We hold the editor fixed and vary how 133 revisions are chosen. On the same 283 drafts, QAMC passes 186 SYC tasks. Uniform selection averages 182.17 passes. A reviewer seeing only the task and draft averages 184.75. QAMC leads by 1.91 points [0.29, 3.91] and 0.62 [$-0.93$, 2.30], respectively.
 
@@ -93,13 +96,13 @@ $D$ second&0&20&14/0&\best{207}\\
 
 By rereading just 20 records, QAMC retains 10 of the 11 corrections to decisive preferences and avoids all 11 regressions on records that should go unused (Table~\ref{tab:second}). Qwen finds 11 gains overall [4.58 points, 95\% interval 2.08 to 7.08]. On the same 15 edits GLM finds ten gains and DeepSeek nine, both with no losses. Uniform allocations matching reads per question, 107 extra calls and 15 rewrites average 3.35 net gains under Qwen.
 
-\lead{Does selection still matter for a direct writer?}
-We remove the planner and link check. The writer receives one instruction to prioritize the preference among feasible options. It sees neither the ranking nor the reference role. Applying it to all 108 optional-first profiles costs 16 net answers. Applying it to the 20 with $D$ second gains 14 and loses none.
+\lead{Can selection carry over to a one-call writer?}
+We keep QAMC's ranking and replace the second reading and link check with a single writing call. The writer receives the preference and an instruction to use it to choose among feasible options. It sees neither the ranking nor the reference role. Applying this instruction to all 108 optional-first profiles costs 16 net answers. Applying it to the 20 with $D$ second gains 14 and loses none.
 
 Could these 20 writes simply fall on easier questions? For each question we keep the same number of writes and average over all allocations to its optional-first profiles. The second-ranked role beats this expectation on all 17 questions with both orders. Over the 240 profiles it gives 207 correct answers against an expected 191.65, a gain of 6.40 points [3.64, 9.48]. Thus the order helps even a writer that receives no decision plan.
 
-\lead{When does the link check change the outcome?}
-Now fix the selected profiles. On 34 RPEval cases with a verified link, QAMC and direct writing each solve 30. On the eight without a link, QAMC keeps the draft and solves two. Direct writing solves six. These eight cases account for the net change from 470 to 474 correct answers (Table~\ref{tab:profiles}).
+\lead{Where do the two writers differ?}
+We fix the 42 profiles selected on RPEval. Both variants solve 30 of the 34 with a verified link. When the reader finds no link, the main policy keeps the draft and solves two of eight. The one-call variant solves six. This accounts for the entire change from 470 to 474 correct answers. The same pattern recurs on two further panels (Table~\ref{tab:profiles}).
 
 \subsection{Does filtering help retained preferences?}
 \label{sec:letters}
