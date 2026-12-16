@@ -25,20 +25,18 @@ RPEval routes 52 cases to general writing (no further edits) and 262 to single-r
 \label{sec:protocol}
 
 \lead{Scoring and reuse.}
-We take the first valid structured output. RPEval covers 1,906 decisions. Des2Gen uses one protocol across two batches (explicit single and implicit multiple, then the other splits). We adapt the single-record grader and reconstruct the multi-record rubric of \citet{feng2026rpeval}. GLM and DeepSeek rescore all 86 changed pairs for verified QAMC against \Base{}. The supplement gives routing examples, grading prompts and offline analyses.
+We take the first valid structured output. RPEval covers 1,906 decisions. Des2Gen uses one protocol across two batches (explicit single and implicit multiple, then the other splits). We adapt the single-record grader and reconstruct the multi-record rubric of \citet{feng2026rpeval}. GLM and DeepSeek rescore all alternatives on the 94 affected cases. Identical answers contribute zero paired change.
 
 \begin{table}[t]
 \centering\small
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrr@{}}
 \toprule
-Grader&Gain/loss&$\Delta$ Macro&$\Delta$ UPB\\
+Grader&QAMC&Gain/loss&$\Delta$ Macro&$\Delta$ UPB\\
 \midrule
-Qwen&34/7&$+4.50$&$-0.207$\\
-GLM&32/6&$+4.33$&$-0.190$\\
-DeepSeek&33/9&$+4.00$&$-0.213$\\
-\bottomrule
+\input{regrade}
 \end{tabular*}
-\caption{RPEval with verification relative to the original compiler. UPB is under-personalization on a 0--5 scale. The Micro difference under Qwen is $+0.68$ points with a 95\% interval of $[-1.24,2.21]$.}
+\caption{RPEval changes from the original compiler across 600 cases. Macro is in percentage points. UPB measures under-personalization on a 0--5 scale.}
 \label{tab:regrade}
 \end{table}
 \input{backbones}
@@ -55,7 +53,7 @@ Three independent GPT-6.3-astra sessions each supplied 12 Chinese requests and t
 
 We share a draft within each of 12 questions with both orders and interleave all 48 candidate writes. The 15 selections gain 13 answers under Qwen and 11 under DeepSeek with no losses. They beat the uniform expectation on 12 questions under Qwen and nine under DeepSeek (one tie). Intervals resample all 36 questions.
 
-Longest-first shares an expected 12.5 of 15 selections here and 9.83 of 20 on the earlier panel. Ranking beats bigram overlap by 6.48 and 4.96 points under Qwen. Earlier feature controls are retrospective. Light execution uses 16,779 tokens in 15 calls. Separate verification uses 100,047 in 69 attempts. Both exclude shared ranking, drafts and grading.
+Longest-first shares an expected 12.5 of 15 selections here and 9.83 of 20 on the earlier panel. In a follow-up we pair selected records with longer skipped alternatives within each question. Averaging changes per question, Qwen favors selection on seven of nine earlier questions and one of two new questions. The rest tie. Ranking beats bigram overlap by 4.96 and 6.48 points on the earlier and new panels, respectively.
 
 \lead{Inspecting a draft.}\label{sec:draftscreen}
 GLM reads the request, record and initial draft, rating the need for revision as absent, an opportunity or a concrete deficit. The latter two require quotes from both record and draft.
@@ -65,9 +63,12 @@ We draw one record per question on 361 additional questions from the public cons
 \input{screened}
 
 \lead{One-call writing after selection.}
-Without a verified link, one-call writing adds 4, 4 and 3 net correct answers (Table~\ref{tab:profiles}). Across RPEval and the balanced panel, accuracy rises by 0.67 points $[-0.46,1.85]$ and 1.25 $[-0.42,2.92]$. Mean underuse falls by 0.062 $[0.02,0.11]$ and 0.075 $[0.02,0.15]$, respectively. We resample questions.
+Across RPEval and the balanced panel, switching from verification to light execution changes accuracy by $+0.67$ points $[-0.46,1.85]$ and $+1.25$ $[-0.42,2.92]$ (Table~\ref{tab:profiles}). Mean underuse falls by 0.062 $[0.02,0.11]$ and 0.075 $[0.02,0.15]$. We resample questions.
 
-For the last panel we take up to four unused records per question in hash order, excluding near duplicates. Of 1,129 profiles on 317 questions, QAMC selects 37 on 35 questions. With verification and with one-call writing, respectively, it uses 187 and 37 successful calls after drafting (including format retries). DeepSeek scores 28 and 33 correct.
+For the additional panel we take up to four unused records per question in hash order, excluding near duplicates. QAMC selects 37 of 1,129 profiles across 317 questions. DeepSeek scores 28 correct with verification and 33 with light execution.
+
+\lead{Cost after selection.}
+Verification and light execution use 187 and 37 successful calls on the additional panel, including format retries. On the new panel, verification uses 100,047 tokens in 69 attempts and light execution uses 16,779 in 15. Counts exclude shared drafts, ranking and grading.
 
 \lead{Letters.}
 At temperature 1, Selectivity sees all records and Des2Gen selects its own. We retain 3,482 letters and retry 28 failed selections (4 \Base{}, 24 Des2Gen) unchanged to first validity (maximum 13 of 18 attempts). All methods complete 1,170 trials. Qwen rates five preferences and completeness separately. The one-edit test covers two brevity profiles on 31 requests after an eight-request pilot. Across all rounds the concise, courteous profile moves from 0 to 45 Joint passes out of 117. The short, simple profile stays at zero.
@@ -110,7 +111,7 @@ GLM is the primary grader (two-sided exact paired $p=.0043$). DeepSeek also find
 
 For local disclosure the graders agree on the stance of 80/80 statements and 75/80 memos. Of 17 Joint disagreements, 13 involve a quality judgment and four concern stability alone. Requiring both memos to recommend the same non-neutral side changes the global and local counts to 13 and 27 for GLM, six and 13 for DeepSeek.
 
-A fixed rule giving the view only to the statement passes 31 and 17 issues respectively. The supplement includes all 320 synthetic texts, prompts and paired scores.
+The supplement includes all 320 synthetic texts, prompts and paired scores.
 
 \section{A booking and a rate comparison}
 \label{sec:worked}

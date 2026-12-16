@@ -12,7 +12,7 @@ We developed the policies on these three panels. Qwen3.8-Flash generates and gra
 
 RPEval \citep{feng2026rpeval} scores the generated answer against each preference's intended role. Micro counts correct uses. In multi-preference requests, 1,282 of 1,606 records should go unused. Macro gives a request credit only if the answer handles every preference correctly. A separate score rates overall error severity from 0 to 5.
 
-With light execution QAMC solves 474 of 600 presentations of 185 questions against 392 for Des2Gen, a gain of 13.67 points [7.00, 20.14] (Table~\ref{tab:advice}). The two QAMC variants let us separate the choice of records from the way a writer uses them.
+With light execution QAMC solves 474 of 600 presentations of 185 questions against 392 for Des2Gen, a gain of 13.67 points [7.00, 20.14] (Table~\ref{tab:advice}). Across three graders it gains 30 to 32 net correct answers over \Base{} (Table~\ref{tab:regrade}).
 
 With multiple preferences, Des2Gen, \Base{} and both QAMC variants solve 131, 216 and 215 cases out of 300. The initial compiler already captures the advantage here. With one preference, the counts are 261 for Des2Gen and 227 for \Base{}. Verification recovers 28 net answers and light execution recovers 32. Across all 600 cases mean underuse falls from 0.75 for \Base{} to 0.54 with verification and 0.48 with light execution. Appendix~\ref{sec:backbones} reports the earlier two-writer study.
 

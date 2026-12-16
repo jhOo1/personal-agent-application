@@ -131,6 +131,21 @@ def check_advice_extension():
     assert need_budget.resample(first,need_budget.DRAWS)["linked"]==[0,0.78]
 
 
+def regrade_table():
+    rows = []
+    stats = comparisons.load("light_regrade_stats")
+    for model, label in (("qwen3.8-flash-next","Qwen"), ("glm-5.3-flash","GLM"),
+                         ("deepseek-flash","DeepSeek")):
+        for variant in ("verified", "light"):
+            r = stats[model][variant]
+            if round((r["wins"]-r["losses"])/6,4) != r["macro"]:
+                raise ValueError("Unexpected paired macro change")
+            rows.append("%s & %s & %d/%d & $%+.2f$ & $%+.3f$"%(
+                label if variant == "verified" else "",variant.capitalize(),
+                r["wins"],r["losses"],r["macro"],r["upb"])+r"\\")
+    return "\n".join(rows + [r"\bottomrule"])
+
+
 def profile_comparison():
     d = profile_report.report(comparisons.load("profile_pairs"))
     assert d == comparisons.load("profile_pair_stats")
@@ -183,7 +198,7 @@ Panel & Linked & No link & All selected\\
 """ + "\n".join(rows) + r"""
 \bottomrule
 \end{tabular*}
-\caption{Two ways to act on the same QAMC selection. Each cell reports correct answers with link verification $\to$ one-call writing, out of the selected profiles in that group. Qwen grades both.}
+\caption{Fixed QAMC selections, grouped by whether the verifier links a preference to a decision. Cells show correct answers (verified $\to$ light) over group size under Qwen.}
 \label{tab:profiles}
 \end{table}"""
 
@@ -436,6 +451,7 @@ def build(root, proof=None, publish=False):
         write(root/tex.name, READ(tex))
     write(root/"panels.tex",panels())
     write(root/"advice_steps.tex",advice_steps())
+    write(root/"regrade.tex",regrade_table())
     write(root/"screened.tex",profile_comparison())
     write(root/"decisions.tex",decisions())
     write(root/"brief_table.tex",brief_table())

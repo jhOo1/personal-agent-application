@@ -82,29 +82,29 @@ Omission check&27&17&9/3&199\\
 \midrule
 Selective, plan&20&15&3/0&196\\
 Selective, raw record&20&15&9/0&202\\
-\rowname{}, compiled&20&15&11/0&204\\
+QAMC (verify)&20&15&11/0&204\\
 \midrule
 \multicolumn{5}{@{}l}{\emph{One-call writer, same instruction throughout}}\\
 All eligible&0&108&24/40&177\\
 Uniform (mean)&0&20&---&191.65\\
-$D$ second&0&20&14/0&\best{207}\\
+\rowname{} (light)&0&20&14/0&\best{207}\\
 \bottomrule
 \end{tabular*}
-\caption{Correct answers on 240 balanced profiles. Reads count extra readings after ranking. Gains and losses are relative to Original. Uniform averages all allocations with the same rewrite count per question.}
+\caption{Accuracy on 240 profiles. Both QAMC variants select the 20 profiles with $D$ second. Reads follow ranking. Gains and losses compare with Original. Uniform averages allocations with the same rewrite count per question.}
 \label{tab:second}
 \end{table}
 
 By rereading just 20 records, QAMC retains 10 of the 11 corrections to decisive preferences and avoids all 11 regressions on records that should go unused (Table~\ref{tab:second}). Qwen finds 11 gains overall [4.58 points, 95\% interval 2.08 to 7.08]. On the same 15 edits GLM finds ten gains and DeepSeek nine, both with no losses. Uniform allocations matching reads per question, 107 extra calls and 15 rewrites average 3.35 net gains under Qwen.
 
-\lead{Which drafts merit a rewrite?}
-The one-call writer sees the preference but neither its ranking nor its reference role. Giving it all 108 optional-first profiles costs 16 net answers. Giving it the 20 selected by QAMC gains 14 and loses none.
+\lead{How much does selection contribute?}
+We give the same one-call writer the task and a preference, withholding its rank and reference role. Rewriting all 108 optional-first cases yields 24 gains and 40 losses. With QAMC selection, 20 rewrites yield 14 gains and no losses.
 
-Could the 20 writes simply fall on easier questions? For each question we keep the same number of writes and average over all allocations to its optional-first profiles. The second-ranked role beats this expectation on all 17 questions with both orders. Over the 240 profiles it gives 207 correct answers against an expected 191.65, a gain of 6.40 points [3.64, 9.48].
+We next fix the number of writes \emph{within each question}. QAMC beats the mean over all allocations to optional-first profiles on all 17 questions where the orders differ. Across 240 profiles, QAMC solves 207 against an expected 191.65, a gain of 6.40 points [3.64, 9.48].
 
 We repeat the comparison with interleaved writes on 36 newly constructed questions and six profiles each. With 15 writes across the 12 questions where the selection can differ, the gain over uniform allocation is 3.06 points [1.50, 4.84] under Qwen and 1.65 [0.12, 3.27] under DeepSeek. Selecting the longest records ties the ranking here and trails it by 3.96 points on the earlier panel (Appendix~\ref{sec:fresh}).
 
-\lead{When does the choice of writer matter?}
-Both writers solve 30 of the 34 linked RPEval cases. In the remaining eight verification retains two correct drafts. Light execution solves six, bringing the overall total to 474 (Table~\ref{tab:profiles}). On the new panel both graders find four gains and no losses from light execution, with 15 successful calls after selection against 68 for verification.
+\lead{What changes after selection?}
+Of 42 selected RPEval preferences, 34 have a verified link. Both variants solve 30 of these. On the other eight, retaining the draft solves two and light execution solves six (Table~\ref{tab:profiles}). On the new panel both graders count four gains and no losses for light execution relative to verification.
 
 \subsection{Does filtering help retained preferences?}
 \label{sec:letters}
@@ -137,7 +137,7 @@ We construct 40 issues, each with a neutral brief and two opposing views. We app
 
 Both editors start from the same neutral line and receive the same instruction to distinguish a personal stance from public evidence. Only access to the view varies. Graders see both possible stances, blind to which the user holds. The statement must express that stance with a personal reason. The memo must weigh a tradeoff and propose a next step without asserting conjecture as fact.
 
-Local and global admission share the same personal statements. Under local admission GLM finds 18 Joint gains and four losses, a 35-point rise [15, 55]. DeepSeek finds 11 gains and three losses (Table~\ref{tab:briefs}, Appendix~\ref{sec:committee}). In the hiking example, the fully informed writer recommends each user's preferred schedule. With local disclosure the statements take opposite sides but both memos recommend Saturday mornings.
+The personal statements stay fixed. Stable recommendations rise from 23 to 37 issues under GLM and from 23 to 34 under DeepSeek. Joint gains and losses are 18/4 and 11/3, respectively. A fixed rule showing the opinion only for statements passes 31 and 17 issues (Table~\ref{tab:briefs}, Appendix~\ref{sec:committee}). In the hiking example, the two statements take opposite sides while both memos recommend Saturday mornings.
 
 \lead{When public evidence settles the question.}
 When users ask for a booking and a comparison of return rates, a direct writer solves all 32 pairs, QAMC 30 and \Base{} ten. Both QAMC errors concern the booking (Appendix~\ref{sec:worked}).
