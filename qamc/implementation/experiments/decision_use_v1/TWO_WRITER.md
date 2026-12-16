@@ -31,3 +31,21 @@ two_writer_report.py --assemble ds_writer_qwen_scores.json
 ds_writer_scores.json rp_gate_rp.json ma_transfer_scores.json
 rp_gate_memgate.json, then omit --assemble and its arguments to replay
 from two_writer_scores.json alone.
+
+## Completed comparison
+
+Whole-answer passes out of 600, with 1,906 preference positions in each cell.
+Each row reuses the same question groups. The margin is QAMC minus the best
+external baseline by whole-answer accuracy in that row, in percentage points.
+
+| Writer | Grader | RP-Reasoner | Des2Gen | MemAdapter | MemGate | QAMC | Margin |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Qwen | Qwen | 334 | 392 | 402 | 301 | 474 | 12.00 |
+| DeepSeek | Qwen | 351 | 408 | 410 | 315 | 466 | 9.33 |
+| Qwen | GLM | 338 | 409 | 405 | 323 | 479 | 11.67 |
+| DeepSeek | GLM | 361 | 416 | 434 | 316 | 477 | 7.17 |
+
+All 6,000 Qwen grades match the primary export position by position.
+The largest Holm-adjusted p-value over 16 paired comparisons is 0.01903.
+The smallest lead is 43 passes (106 gains, 63 losses), with a paired
+question-bootstrap 95% interval of 1.42 to 12.82 points.
