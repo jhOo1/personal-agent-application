@@ -12,9 +12,9 @@ We developed the policies on these three panels. Qwen3.8-Flash generates and gra
 
 RPEval \citep{feng2026rpeval} scores the generated answer against each preference's intended role. Micro counts correct uses. In multi-preference requests, 1,282 of 1,606 records should go unused. Macro gives a request credit only if the answer handles every preference correctly. A separate score rates overall error severity from 0 to 5.
 
-On 600 presentations of 185 questions, QAMC gives 470 fully correct answers against 392 for Des2Gen (Table~\ref{tab:advice}). The gain of 13.00 points [6.09, 19.55] concentrates on requests with multiple preferences. QAMC solves 41 more explicit and 43 more implicit cases in this group. Des2Gen solves three more of each with a single preference and has lower underuse overall.
+QAMC solves 470 of 600 presentations of 185 questions against 392 for Des2Gen, a gain of 13.00 points [6.09, 19.55] (Table~\ref{tab:advice}). Separating requests by the number of preferences reveals two distinct effects.
 
-The comparison with \Base{} reveals where review helps. QAMC recovers 28 net answers on single preferences, with one fewer success on multiple preferences. Whole-answer accuracy rises by 4.50 points [2.22, 7.07] and underuse falls from 0.75 to 0.54. On explicit profiles both systems match 854 of 953 roles, yet QAMC gets nine more requests entirely right. Appendix~\ref{sec:backbones} reports the earlier two-writer study.
+With multiple preferences, Des2Gen, \Base{} and QAMC solve 131, 216 and 215 cases out of 300. The initial compiler already captures the advantage here. With a single preference the corresponding counts are 261, 227 and 255. The new policy recovers 28 net answers in this group. Across both groups, QAMC improves whole-answer accuracy over \Base{} by 4.50 points [2.22, 7.07] and reduces underuse from 0.75 to 0.54. Appendix~\ref{sec:backbones} reports the earlier two-writer study.
 
 \subsection{Which requirements survive a letter?}
 

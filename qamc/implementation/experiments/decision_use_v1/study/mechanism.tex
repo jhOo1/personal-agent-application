@@ -79,20 +79,27 @@ Omission check&27&17&9/3&199\\
 \midrule
 Selective, plan&20&15&3/0&196\\
 Selective, raw record&20&15&9/0&202\\
-\rowname{}, compiled&20&15&11/0&\best{204}\\
+\rowname{}, compiled&20&15&11/0&204\\
+\midrule
+\multicolumn{5}{@{}l}{\emph{One-call writer, same instruction throughout}}\\
+All eligible&0&108&24/40&177\\
+Uniform (mean)&0&20&---&191.65\\
+$D$ second&0&20&14/0&\best{207}\\
 \bottomrule
 \end{tabular*}
-\caption{Generated answers on 240 balanced profiles. Gains and losses are relative to Original. The omission check asks which choice might fail without a record. The last three rows vary the input on the same 15 rewrites.}
+\caption{Correct answers on 240 balanced profiles. Reads count extra readings after ranking. Gains and losses are relative to Original. Uniform averages all allocations with the same rewrite count per question.}
 \label{tab:second}
 \end{table}
 
 By rereading just 20 records, QAMC retains 10 of the 11 corrections to decisive preferences and avoids all 11 regressions on records that should go unused (Table~\ref{tab:second}). Qwen finds 11 gains overall [4.58 points, 95\% interval 2.08 to 7.08]. On the same 15 edits GLM finds ten gains and DeepSeek nine, both with no losses. Uniform allocations matching reads per question, 107 extra calls and 15 rewrites average 3.35 net gains under Qwen.
 
-\lead{What does the ordering contribute?}
-On the balanced set, asking a writer to prioritize the preference gains ten answers on the 15 selected rewrites. Applying the same instruction to the other 37 verified uses loses seven net answers. The order also separates cases that look alike to a reader of the draft. On 361 additional questions, GLM flags possible improvements without seeing the order. Within that category, rewriting yields 3 gains and 1 loss in 6 cases with $D$ second, versus 23 gains and 73 losses in 155 with $I$ second (Appendix~\ref{sec:draftscreen}).
+\lead{Does selection still matter for a direct writer?}
+We remove the planner and link check. The writer receives one instruction to prioritize the preference among feasible options. It sees neither the ranking nor the reference role. Applying it to all 108 optional-first profiles costs 16 net answers. Applying it to the 20 with $D$ second gains 14 and loses none.
+
+Could these 20 writes simply fall on easier questions? For each question we keep the same number of writes and average over all allocations to its optional-first profiles. The second-ranked role beats this expectation on all 17 questions with both orders. Over the 240 profiles it gives 207 correct answers against an expected 191.65, a gain of 6.40 points [3.64, 9.48]. Thus the order helps even a writer that receives no decision plan.
 
 \lead{When does the link check change the outcome?}
-After the same ranking selects a preference, we let the writer prioritize it among feasible options in one call. On the 34 RPEval cases with a verified link, both approaches solve 30. On the eight without a link, QAMC keeps the draft and solves two. Direct writing solves six. This accounts for the entire net change from 470 to 474 correct answers (8 gains, 4 losses). On the balanced set too, the largest difference occurs when no link is found (Table~\ref{tab:profiles}).
+Now fix the selected profiles. On 34 RPEval cases with a verified link, QAMC and direct writing each solve 30. On the eight without a link, QAMC keeps the draft and solves two. Direct writing solves six. These eight cases account for the net change from 470 to 474 correct answers (Table~\ref{tab:profiles}).
 
 \subsection{Does filtering help retained preferences?}
 \label{sec:letters}

@@ -12,6 +12,8 @@ import sys
 HERE = Path(__file__).resolve().parent
 EXP = HERE.parent
 sys.path.insert(0,str(EXP))
+sys.path.insert(0,str(HERE))
+import package_selection
 import candidate_tables as tables
 import research_note as figures
 import comparators as comparisons
@@ -186,6 +188,10 @@ Panel & Linked & No link & All selected\\
 
 
 def validate_screens():
+    direct = package_selection.report(json.loads(package_selection.files()["selection.json"]))
+    assert [direct[arm]["net"] for arm in ("second_D","second_I","all")] == [14,-30,-16]
+    assert [direct["second_D"]["losses"], direct["all"]["losses"]] == [0,40]
+    assert direct["mixed_questions"] == 17 and round(direct["gap_pp"],2) == 6.40
     check_advice_extension()
     data = omission_results.report(comparisons.load("omission"), comparisons.load("omission_repair"))
     assert data == comparisons.load("omission_stats")

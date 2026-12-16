@@ -27,14 +27,14 @@ Here $c_a(q)$ is the editing instruction. Two actions can have the same empty ev
 \subsection{From records to decisions}
 
 \lead{Plan before consulting history.}
-On general requests a planner reads $q$ alone and identifies up to six decisions. Each has a verbatim anchor in $q$ and a kind (feasibility, choice, personal context, style, voice or independent judgment). A reader then proposes links
+On general requests a planner reads $q$ alone and identifies up to six decisions. Each has a verbatim anchor in $q$ and a kind (feasibility, choice, personal context, style, voice or independent judgment). A reader identifies a source $i$, a verbatim quote $s$ from $m_i$, its type $t$ and a decision $d$. A fixed table $T$ maps compatible types to a use $u$,
 \[
-\ell=(i,s,d,u),
+u=T(\mathrm{kind}(d),t),\qquad \ell=(i,s,d,u).
 \]
-where $s$ is a verbatim span of $m_i$, $d$ indexes a planned decision and $u$ states a proposed use. We reject links that cannot be traced to their source or decision. The plan stays intact when a decision receives no personal evidence.
+A preference at a choice licenses ranking feasible options. A view at a voice decision licenses attribution to its owner. We discard undefined pairs and links with an invalid source, span or decision. The plan stays intact.
 
 \lead{Assign evidence locally.}
-For each decision $d$, the reader checks whose preference is at stake and how it applies. A habit can rank feasible options for its owner. A view can inform the owner's voice. An independent comparison has no personal evidence slot. Given verified links $L$ and permitted source--decision pairs $P$, we compile
+The reader checks whose preference is at stake and which part of the decision it concerns. An independent comparison has no personal evidence slot. Given verified links $L$ and permitted source--decision pairs $P$, we compile
 \[
  U_d(P)=\{(i,s,u)\mid(i,s,d,u)\in L,\ (i,d)\in P\}.
 \]
