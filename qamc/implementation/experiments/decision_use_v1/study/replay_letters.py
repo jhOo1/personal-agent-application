@@ -35,6 +35,45 @@ def metrics(rows):
     return [round(x, 2) for x in (aar, mr, aar - mr, complete / len(rows), 100 * passed / len(rows))]
 
 
+def stability(groups):
+    """Score the same requirement or assignment across all three draft rounds."""
+    def all_rounds(pairs):
+        full, filtered = zip(*pairs, strict=True)
+        return int(all(full)), int(all(filtered))
+
+    requirements, assignments = [], []
+    for block in groups:
+        profiles = {}
+        for p, k, yes, compiled, _, full, _, _, _, *extra in block:
+            if compiled:
+                filtered, flags = extra
+                pair = joint(full, yes), joint(filtered, yes)
+                profiles.setdefault(p, []).append((k, pair, flags))
+        check(len(profiles) == 4, "Compiled profiles per request")
+        req, task = Counter(), Counter()
+        for draws in profiles.values():
+            rounds, pairs, flags = zip(*draws)
+            check(sorted(rounds) == [1, 2, 3], "Draft rounds")
+            # Each slot keeps its original preference position within the assignment.
+            task[all_rounds(pairs)] += 1
+            for slot in zip(*flags, strict=True):
+                req[all_rounds(slot)] += 1
+        requirements.append(req)
+        assignments.append(task)
+
+    for label, blocks, expected, ci in [
+        ("Retained requirements", requirements, [143, 169, 234, 36, 10], [11.11, 6.41, 15.81]),
+        ("Joint", assignments, [22, 60, 156, 43, 5], [24.36, 16.03, 33.33]),
+    ]:
+        counts = sum(blocks, Counter())
+        summary = [counts[1, 0] + counts[1, 1], counts[0, 1] + counts[1, 1],
+                   counts.total(), counts[0, 1], counts[1, 0]]
+        change = interval([b[0, 1] - b[1, 0] for b in blocks], [b.total() for b in blocks], True)
+        check(summary == expected and change == ci, "Three-round stability " + label)
+        print(label, "passing all three rounds (full, filtered, total, wins, losses)", summary,
+              "change in points with 95% interval", change)
+
+
 def replay(data):
     groups = data["deliveries"]
     check(len(groups) == 39, "Requests")
@@ -94,6 +133,7 @@ def replay(data):
               counts[0, 1]+counts[1, 1], counts.total(), "wins / losses", counts[0, 1], counts[1, 0])
     print("Misuse", misuse, "out of", 5*drafts.total() - attrs.total())
     print("Paired changes in points with 95% intervals (deliveries, requirements, drafts)", effects)
+    stability(groups)
 
     totals = [[0, 0, 0], [0, 0, 0]]
     differences = []

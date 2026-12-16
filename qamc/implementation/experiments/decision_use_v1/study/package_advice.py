@@ -216,7 +216,7 @@ each rule from the full policy. Intervals cover the three-track mean change.
 
     python -I -B -S replay_letters.py
 
-See README_Letters.md for the delivery, filtering and brevity comparisons.
+See README_Letters.md for delivery, filtering, three-round stability and brevity comparisons.
 
 ## Holding the direct writer fixed
 

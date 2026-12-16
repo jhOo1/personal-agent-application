@@ -18,8 +18,11 @@ def literal(path, name):
 def panel():
     attributes = json.loads((RECOVERY / "attributes.json").read_bytes())
     deliveries = json.loads((EXP / "letter_panel.json").read_bytes())["rows"]
-    groups = {}
+    groups, sources = {}, {}
     for item in deliveries:
+        assignment = (item["task"], item["profile"])
+        if sources.setdefault(assignment, item["i"]) != item["i"]:
+            raise ValueError("Source assignment changed across rounds")
         labels, compiled, *draws = attributes[item["i"]]
         full, des, original, _, draft = draws[item["draw"] - 1].split()
         if draft == "-":
@@ -41,6 +44,8 @@ def panel():
             row.extend([score(draft), [[int(x), int(y)] for l, x, y in
                                        zip(labels, full[:5], draft[:5], strict=True) if l == "1"]])
         groups.setdefault(item["task"], []).append(row)
+    if len(sources) != 390 or set(sources.values()) != set(range(390)):
+        raise ValueError("Expected 390 distinct source assignments")
     edits = {}
     for r in json.loads((EXP / "letter_extend.json").read_bytes())["cases"]:
         def fields(s):
@@ -90,6 +95,14 @@ The two extra entries give the filtered draft triple before presentation changes
 and the paired follow flags [all, filtered] for each applicable requirement.
 The drafts are independent generations for the same request, profile and round.
 The 468 pairs are a subset of the delivery grid.
+
+The exploratory stability analysis reuses these drafts. Within each request
+and compiled profile the follow flags keep the same source order across rounds.
+For each of 234 applicable requirements, count success only if the writer
+follows that requirement in all three rounds. For each of the 156 assignments,
+count Joint success only if all three drafts pass Joint. A win means that
+only the filtered condition passes this three-round test. Both contrasts use
+10,000 paired bootstrap samples of the 39 whole requests with seed 47024.
 
 The edit_comparison groups contain the 31 nonpilot first-round requests.
 Each row gives a local profile number and the Brief and Together ratings in
