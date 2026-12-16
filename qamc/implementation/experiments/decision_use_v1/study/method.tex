@@ -4,13 +4,13 @@
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{method.pdf}
-\caption{QAMC separates review from evidence use. For a meeting, the editor receives the request $q$, draft $y$ and preference $m_1$. For food quality, the belief $m_2$ stays with the reviewer. The editor gets $q$, $y$ and a general instruction $c(q)$ to reassess the claim against the ratings in $q$. Below, fixing the shortlist removes the search link but preserves the ranking link. For menu advice, the second-ranked role determines which preference to reread.}
+\caption{Two requests, two uses of memory. For a meeting, the editor receives the request $q$, draft $y$ and preference $m_1$. For food quality, belief $m_2$ prompts review. The editor receives $q$, $y$ and an instruction $c(q)$ to check the ratings. A fixed shortlist removes the search use but preserves ranking. For menu advice, the second-ranked role selects rewrites. Light execution writes directly and verification first checks for a link.}
 \label{fig:compiler}
 \end{figure*}
 
-Given a request $q$, records $H=(m_i)$ and an optional draft $y$, QAMC decides where personal information should change the response (Figure~\ref{fig:compiler}).
+Given a request $q$, records $H=(m_i)$ and an optional draft $y$, QAMC chooses a writing action and its evidence (Figure~\ref{fig:compiler}). A single preference can reopen advice, a recipient can restrict letter style, and a general request can assign the same record to several decisions.
 
-\lead{A writing action and its evidence.}
+\lead{Compiling the writer input.}
 The controller returns an action $a$ and a set $U$ of permitted uses. A writer $W$ receives only the inputs compiled for that action.
 \[
 \begin{aligned}
@@ -41,7 +41,7 @@ The reader checks whose preference is at stake and which part of the decision it
 Withdrawing $(i,d)$ removes both the quote and its instruction at $d$.
 
 \lead{Why index the decision?}
-Quiet can guide both the search for caf\'es and the ranking of candidates. Once the user supplies a shortlist, we drop the search use and retain the ranking use. Removing $(i,d)$ preserves the source at another decision $e$. A source serves multiple decisions in 211 of 273 plans with personal evidence.
+Quiet can guide both search and ranking. Supplying a shortlist removes the search use and preserves ranking. A source serves multiple decisions in 211 of 273 plans with evidence (239 general plans and 34 verified advice rewrites).
 
 \subsection{When to revisit a decision}
 \label{sec:edit}
@@ -57,7 +57,7 @@ For each selected preference, QAMC makes one fresh write from the task and recor
 QAMC reviews a general draft at most once. An eligible personal review takes priority. Otherwise a private belief may prompt a check of the reasoning. Both paths require the reviewer to locate a problem in the draft before QAMC compiles an edit.
 
 \lead{Restore.}
-An eligible personal review ties a proposed correction to a passage of the draft and a set of source identifiers. The reviewer flags \say{Meet at Oak} because the draft overlooks the user's preference for quiet. Resolving a person, completing a fact or combining details requires a missing source. Enforcing a limit requires a constraint already in view. When the draft writer had no personal evidence, another reader who cannot see the draft must corroborate at least two distinct sources. A successful review sends the editor the selected records together with $q$ and $y$.
+The reviewer ties a correction to a draft passage and source identifiers. Resolving a person, completing a fact or combining details requires a missing source. Enforcing a limit requires a constraint already in view. If the draft writer saw no personal evidence, a draft-blind reader must corroborate at least two sources. The initial writer sees linked spans. Restore passes the selected records in full so the editor can recover omitted details.
 
 \lead{Recheck.}
 If no personal review takes priority and no evidence reached the writer, a reader may link a private belief to an open judgment in the request. The reviewer sees the statement and the draft. It must identify a passage that gives an interpretation or measure more weight than the evidence warrants. Agreement by itself does not warrant an edit. The editor receives $q$, $y$ and a general instruction $c(q)$ to re-evaluate the inference against the task. No private statement, record identifier or reviewer explanation is appended.
@@ -66,7 +66,7 @@ The two paths make distinct predictions when a source changes but $q$, $y$ and t
 
 \subsection{Writing on the user's behalf}
 
-A style preference often applies across a letter. When shortening an email, the editor receives compatible tone and emphasis requirements together. On eligible original drafts, an explicit emphasis preference can authorize paired Markdown delimiters around an existing sentence. We test filtering before this step.
+For letters, the recipient determines which preferences enter $U$. A brevity edit keeps compatible tone and emphasis instructions together. An explicit emphasis preference can authorize Markdown delimiters around an existing sentence. We measure adherence before this step.
 
 \lead{Two decisions in one document.}
 For separately signed paragraphs, we extend the controller to pairs $(a_d,U_d)$ indexed by paragraph $d$. The reviewer anchors each signer's role in the request and quotes a passage that needs repair. An empty quote keeps the paragraph. When editing a member's statement, the writer sees the full record. For an independent assessment it receives just the logistical fact from that same record. The editor may return the original paragraph. Section~\ref{sec:updates} varies the record while holding the draft fixed.

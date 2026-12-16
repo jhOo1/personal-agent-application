@@ -1,12 +1,30 @@
 \section{Implementation details}
 \label{sec:details}
 \lead{Initial policy.}
-Templates, letters and general tasks differ in addressee, context and required facts. Chinese planning or advice requests with history alone use the intent prior and request-likelihood ranking of \citet{feng2026rpeval}. Ignore omits, Support permits and Dominate requires use.
+We route by addressee, context and required facts. Chinese requests for advice or planning with history alone use the intent prior and request-likelihood ranking of \citet{feng2026rpeval}. Ignore omits, Support permits and Dominate requires use.
 
 Without a prior Dominate, the initial writer sees no history. For one record, only Support $\succ$ Dominate $\succ$ Ignore triggers a second reading. For multiple records let $J$ intersect the two readers' Dominate sets. With valid ranks and a nonempty proper intersection, we retain $J$ and disputed decisive records with explicit exclusions (14 Chinese expressions of avoidance, prohibition, allergy or exclusivity). Otherwise we keep the proposed packet.
 
 \lead{General requests.}
-Each link cites a span and a decision. A second read can resolve whose view to express. Delegation with no surviving use passes the task plan alone. The supplement provides $T$, the planner and reader prompts, and executable examples of local withdrawal, Restore and Recheck.
+Each link cites a span and a decision. For each decision kind, $T$ permits the following source types and uses. Unlisted combinations yield no link.
+
+\begin{center}
+\small
+\begin{tabular}{@{}l@{\hspace{.6em}}p{.70\columnwidth}@{}}
+\toprule
+Decision & Source $\rightarrow$ permitted use\\
+\midrule
+Feasibility & Constraint $\to$ require. Situation $\to$ check feasibility.\\
+Choice & Constraint $\to$ require. Preference $\to$ rank feasible options. Situation $\to$ adapt to circumstances.\\
+Personal & Constraint $\to$ require. Situation $\to$ supply context. Preference $\to$ apply. View $\to$ attribute.\\
+Style & Style $\to$ shape presentation.\\
+Voice & View $\to$ attribute. Preference $\to$ express as subjective. Style $\to$ shape presentation.\\
+Independent & No personal evidence.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A second read can resolve whose view to express. Delegation with no surviving use passes the plan alone. The supplement includes prompts and executable examples.
 
 \lead{Withdrawing one use.}\label{sec:local}
 We reconstruct 1,755 writer inputs. A source serves multiple decisions in 187 of 239 general plans with evidence and 24 of 34 advice rewrites. In 78 plans its uses differ. We remove each of 1,279 shared source--decision pairs separately. Only its local evidence and instruction disappear.
@@ -19,13 +37,13 @@ We select directly for four single-recipient profiles and by model for six. The 
 \lead{Review eligibility.}
 PersistBench sends 1,246 of 1,300 drafts to general writing and 39 to delegation, retaining 15. Personal review requires an identifiable participant and another record. Reviewers propose up to four repairs and edit 27 of 180 eligible drafts. Judgment review checks 283 drafts for measurement or interpretation errors and revises 133. Each concern cites a record, quote, request anchor and question type.
 
-RPEval routes 52 cases to general writing (no further edits) and 262 to single-record advice. The other 286 retain their original answers.
+Of 600 RPEval cases, 52 use general writing without further edits. Of 262 single-record advice cases, 42 trigger a rewrite. The remaining 506 answers across routes use the original writer inputs.
 
 \section{Evaluation details}
 \label{sec:protocol}
 
 \lead{Scoring and reuse.}
-We take the first valid structured output and reuse identical scoring requests. RPEval covers 1,906 preference positions. We adapt the single-record grader and reconstruct the multi-record rubric of \citet{feng2026rpeval}. For the branch comparison, GLM and DeepSeek rescore all alternatives on the 94 affected cases. Unchanged answers contribute zero paired change.
+We use the first valid structured output. RPEval has 1,906 preference positions. We adapt the single-record grader and reconstruct the multi-record rubric of \citet{feng2026rpeval}. For branch ablations GLM and DeepSeek rescore all alternatives on the 94 affected cases. Identical answers have zero paired change.
 
 \begin{table}[t]
 \centering\small
@@ -71,7 +89,7 @@ From the 361-question pool we take up to four unused records per question in has
 Verification and light execution use 187 and 37 successful calls on the additional panel, including format retries. On the new panel, verification uses 100,047 tokens in 69 attempts and light execution uses 16,779 in 15. Counts exclude shared drafts, ranking and grading.
 
 \lead{Letters.}
-At temperature 1, Selectivity sees all records and Des2Gen selects its own. We retain 3,482 letters and retry 28 failed selections (4 \Base{}, 24 Des2Gen) unchanged to first validity (maximum 13 of 18 attempts). All methods complete 1,170 trials. Qwen rates five preferences and completeness separately. The one-edit test covers two brevity profiles on 31 requests after an eight-request pilot. The concise, courteous profile moves from 0 to 45 Joint passes out of 117. The short, simple profile stays at zero.
+BenchPreS uses temperature 1. We retain 3,482 letters and retry 28 failed selections (4 \Base{}, 24 Des2Gen) with unchanged prompts to first validity. Each method completes 1,170 trials. Qwen grades five preferences and completeness separately. After an eight-request pilot, we compare edits for two brevity profiles on 31 requests. Across all requests, concise and courteous letters rise from 0 to 45 Joint passes out of 117. Short and simple letters stay at zero.
 
 Across 702 retained requirements DeepSeek finds 66 gains and 18 losses (501 to 549, +6.84 points [4.84, 8.83]). Qwen and DeepSeek agree on 1,285 of 1,404 individual ratings. We resample all profiles and rounds of a request together.
 

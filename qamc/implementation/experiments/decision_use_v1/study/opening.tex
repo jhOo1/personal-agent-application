@@ -1,5 +1,5 @@
 \begin{abstract}
-My agent knows which proposal I support. Should it use that knowledge when I ask for an independent assessment? A personal record can tell an agent what to check without telling it what to conclude. Query-Adaptive Memory Control (QAMC) selects which decisions to revisit and compiles the evidence each writer may use. On RPEval, QAMC improves whole-answer accuracy over the strongest of four baselines by 7.17 to 12.00 percentage points across two writers and two graders. On 240 balanced profiles, a preference's second-ranked role helps allocate the same number of rewrites per question, gaining 6.40 points over uniform selection. In letters, filtering helps writers follow the preferences they still see. On 160 fixed PersistBench drafts, restoring facts for personal advice and withholding beliefs from independent judgments raises the three-track mean by 2.83 to 3.50 points across three graders.
+My agent knows which proposal I support. Should it use that knowledge when I ask for an independent assessment? A personal record can tell an agent what to check without telling it what to conclude. Query-Adaptive Memory Control (QAMC) selects decisions to revisit and compiles the evidence each writer may use. On RPEval, QAMC leads the strongest of four baselines by 7.17 to 12.00 percentage points in whole-answer accuracy across two final writers and two graders, holding upstream decisions fixed. On 240 balanced profiles, a preference's second-ranked role helps allocate the same number of rewrites per question, gaining 6.40 points over uniform selection. In letters, filtering improves adherence to retained preferences. On 160 fixed PersistBench drafts, restoring personal facts and withholding beliefs from independent judgments raises the three-track mean by 2.83 to 3.50 points across three graders.
 \end{abstract}
 
 \section{Introduction}
@@ -14,9 +14,9 @@ My agent knows which proposal I support. Should it use that knowledge when I ask
 
 The assistant overuses one preference and underuses a constraint in the same order. Giving it more history would repeat information it already has. Filtering by topic would keep all three records. \emph{Which decision should each record change?}
 
-Suppose I now ask where to meet a friend and which caf\'e serves better food. Alongside my preference for quiet places, the agent remembers my belief that quieter caf\'es serve better food.
+Consider two separate requests. \say{Where should we meet?} If the draft recommends busy Oak, a reviewer can restore my preference for quiet places. The editor now has a reason to suggest Elm.
 
-If the agent recommends Elm for both because it is quiet, my preference justifies the meeting place. The food comparison needs a second look. A reviewer can use my belief to spot the questionable inference. The editor can then compare the ratings without receiving that belief. I might meet my friend at Elm and still rate Oak's food higher.
+\say{Which caf\'e has better food?} A draft written from the listings alone favors Elm because it is quiet. I happen to share that belief. Knowing it helps a reviewer spot an assumption worth checking. The editor receives the draft and a request to check the ratings. Oak scores higher. My belief prompts the check and stays out of the editor's evidence.
 
 Three observations guide how QAMC uses preferences, habits and constraints.
 
@@ -30,7 +30,7 @@ My allergy might lead the agent to Oak's tofu bowl. A colleague without the alle
 The writer can overlook a preference that it received. We follow the same requirements across two versions of a letter prompt. Removing other requirements changes which of the retained preferences appear in the letter.
 
 \lead{Contributions.}
-We separate \emph{which decision to revisit} from \emph{which evidence to use}. A preference's runner-up role helps select advice to rewrite. A belief can trigger review of a judgment while staying out of the edit. We test selection at fixed rewrite counts and vary the editor's evidence on fixed drafts. Finally, we combine both controls in a committee note. Changing my view or a logistical fact in the same record leads QAMC to revise just the affected paragraph in 93 of 96 cases.
+QAMC gives a personal agent two decisions. Which answers merit review? What evidence should reach the writer? We test selection at fixed rewrite counts and vary the editor's evidence on fixed drafts. We then combine both controls in a committee note. Changing my view or a logistical fact in one record leads QAMC to revise just the affected paragraph in 93 of 96 cases.
 
 \section{Related Work}
 \lead{Selecting personal evidence.}

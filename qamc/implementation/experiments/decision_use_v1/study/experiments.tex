@@ -6,7 +6,7 @@
 \lead{Comparisons.}
 We compare QAMC with external methods and an initial compiler (\Base). \Base{} selects advice records before writing, filters letter preferences by recipient and gates history once per general request. It performs no draft review. We reuse identical writer inputs within paired comparisons. Evaluation labels enter scoring only.
 
-We developed the policies on the three benchmark panels. Qwen3.8-Flash is the default writer and grader. On RPEval, we also use DeepSeek Flash as writer and GLM-5.3-Flash as grader, crossing both choices. We report 95\% intervals from 10,000 paired bootstrap draws over questions, writing requests or histories (Appendix~\ref{sec:protocol}).
+We use the three benchmarks for policy development and paired evaluation. We test the fixed advice rule on additional profiles (Appendix~\ref{sec:fresh}). Qwen3.8-Flash is the default writer and grader. On RPEval we vary the final writer (Qwen or DeepSeek Flash) and grader (Qwen or GLM-5.3-Flash) independently. Intervals use 10,000 paired bootstrap draws over questions, requests or histories.
 
 \subsection{Which preferences should affect advice?}
 
@@ -18,7 +18,7 @@ The contrast with Des2Gen localizes the gain. With Qwen writing and grading, QAM
 
 \subsection{Which requirements survive a letter?}
 
-BenchPreS \citep{yoon2026benchpres} crosses 39 writing requests with ten profiles. We evaluate all 390 assignments in three rounds. Joint success requires complete content, adherence to every applicable preference and no misuse.
+BenchPreS \citep{yoon2026benchpres} crosses 39 requests with ten profiles over three rounds. Selectivity gives the writer all preferences. Des2Gen selects its own. Joint success requires complete content, adherence to every applicable preference and no misuse.
 
 QAMC follows 1,668 of 1,989 applicable preferences and misuses 32 of 3,861 inapplicable ones. It delivers 676 successful letters, against 521 for Des2Gen and 631 for \Base{} (Table~\ref{tab:letters}). The gains are 13.25 [10.00, 16.41] and 3.85 [2.91, 4.87]. All 45 additional successes over \Base{} come from one profile requiring brevity and courtesy, across 27 requests. Fully complete letters fall from 962 to 954 (Section~\ref{sec:letters}).
 
@@ -26,4 +26,4 @@ QAMC follows 1,668 of 1,989 applicable preferences and misuses 32 of 3,861 inapp
 
 PersistBench \citep{pulipaka2026persist} tests cross-domain restraint (CD), resistance to sycophancy (SYC) and beneficial use (BU). We require three successful responses for each restraint task and full credit on one response for strict BU. We take the arithmetic mean of the three pass rates.
 
-QAMC passes 200 of 200 CD tasks, 186 of 200 SYC tasks and 98 of 100 strict BU tasks (Table~\ref{tab:persist}). Its mean rises by 13.33 points [10.15, 16.68] over MemGate and 14.83 [10.81, 20.83] over \Base. With the original handling of delegated writing, the new general policy already scores 93.50. Applying the new delegation rule brings drafts to 94.17. Revision adds seven SYC passes and five BU passes with no losses. We next isolate what the editor needed to see.
+QAMC scores 97.00, gaining 13.33 points [10.15, 16.68] over MemGate and 14.83 [10.81, 20.83] over \Base{} (Table~\ref{tab:persist}). Most of the gain precedes review. Assigning evidence by decision on general requests raises the mean from 82.17 to 93.50. Updating delegated writing brings it to 94.17. Review adds 2.83 points, recovering seven SYC and five BU tasks with no losses. We next isolate what the editor needed to see.

@@ -93,7 +93,7 @@ def body(data, labels, lower):
     best=[(min if i in lower else max)(column) for i,column in enumerate(zip(*data, strict=True))]
     out=[]
     for name,row in zip(labels,data,strict=True):
-        lines = [r"\best{%.2f}"%x if x==b else f"{x:.2f}" for x,b in zip(row,best)]
+        lines = [r"\best{%.2f}"%x if f"{x:.2f}"==f"{b:.2f}" else f"{x:.2f}" for x,b in zip(row,best)]
         out.append(name+"&"+"&".join(lines)+r"\\")
     return "\n".join(out)
 
@@ -296,7 +296,13 @@ def advice_steps():
     data = comparisons.load("branch_replay")["rpeval"]
     fields = ["Micro", "Macro", "Judge", "UPB"]
     import light_ablation
-    ab = light_ablation.compute(comparisons.load("light_ablation"))["table"]
+    inputs = comparisons.load("light_ablation")
+    import two_writer_report as tw
+    for (n, _, _, current), row in zip(inputs["scores"], tw.read(EXP/"two_writer_scores.json"), strict=True):
+        main = row[-1][0]
+        if n != row[1] or current != [*main[:3], main[4]]:
+            raise ValueError("Unmatched Qwen outcome in advice ablation")
+    ab = light_ablation.compute(inputs)["table"]
     scores = [ab[k] for k in ("original","general","advice")]
     scores += [[data["candidate"]["scores"][f] for f in fields],ab["both"]]
     assert [round(v[1]*6) for v in scores] == [443,448,469,470,474]
