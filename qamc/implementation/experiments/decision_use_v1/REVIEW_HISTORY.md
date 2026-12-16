@@ -54,3 +54,22 @@ are supported. The panel found no clear incremental benefit from detailed
 links over lightweight rules. The 45 letter gains concern one profile.
 The proposed decisive comparison is one answer with a personal choice and
 an objective conclusion, the same budget, and paired changes in position.
+
+## 8c7a1174, light execution and fresh interleaved selection
+
+PDF `FC3B5B77699D1A982AD4010F17160B211471DF5BDC0741AAE8E9E719AD8D95AF`
+Replay `6574552AF4D4BD881AB41B21E9D0EF6829DE51516852C8AB8940656B9949D4BF`
+
+| Reader | S | E | C | O | Main issue |
+|---|---:|---:|---:|---:|---|
+| reader_fc_a | 3.5 | 4 | 4 | 3.5 | Disclosure by destination is supported. Is fine-grained inference needed within a request? |
+| reader_fc_b | 3.5 | 3.5 | 4 | 3.5 | Check length conflicts, costs, and equal-budget mixed decisions. |
+| reader_fc_c | 3.5 | 4 | 4 | 3.5 | Compare simple alternatives on new decisions, focus on allocation and evidence control. |
+
+Mean 3.50. Meta 3.5 (meta_fc, confidence 4). All reviewers credited the
+interleaved diagnostic. The chair found the two control decisions meaningful
+but still asked for a mixed request with changing scope. In particular the
+current committee study uses separate destination requests with a known
+source type. All reviewers received only the anonymous files above.
+The chair received the same files and summaries of the three reports.
+No external Antigravity grade is included.
