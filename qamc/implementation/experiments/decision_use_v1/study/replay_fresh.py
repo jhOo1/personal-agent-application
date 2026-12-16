@@ -65,6 +65,8 @@ def report(data,ledger):
                         check(x[a]==x[b],"Different grades for shared response")
     result=dict(selected=len(chosen),questions=len(active),mixed=len(mixed),candidates=len(candidates),
                 linked=sum(obs[i]["costs"]["has_link"] for i in chosen))
+    result["expected_long_overlap"]=sum(expected(sorted(set(b)&candidates),len(set(b)&chosen),
+        {i:len(data[i][3]) for i in b},{i:int(i in chosen) for i in b}) for b in blocks.values())
     for arm in ("direct","verified"):
         result[arm]={v:sum(obs[i]["costs"][arm].get(v,0) for i in chosen)
                      for v in ("attempts","responses","tokens")}
@@ -118,6 +120,11 @@ def older_controls(rows,features):
             total+=ref
             gaps.append(sum(gains[i] for i in selected)-ref)
         result[name]=dict(**interval(gaps),net=round(total,5))
+        if name=="long":
+            hits=[int(r[1]==1) for r in rows]
+            groups=[[i for i,(q,s,_,_) in enumerate(rows) if q==qid and s is not None] for qid in range(40)]
+            result[name]["expected_overlap"]=round(sum(expected(b,sum(hits[i] for i in b),priority,hits)
+                                                       for b in groups),5)
     return result
 
 

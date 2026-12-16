@@ -19,6 +19,7 @@ import package_route
 import package_grades
 import package_briefs
 import package_fresh
+import replay_light
 import package_policy
 import package_letters
 import package_selection
@@ -66,6 +67,17 @@ def direct_rows():
                                     for arm in ("original", "direct_decisive")]]
                                  for row in extra if row["order"] == "BCA"])
     return data
+
+
+def light_results():
+    pairs=load("des2gen_pairs")["rows"]
+    ledger=load("selected_direct")
+    require(export.digest(ledger)==load("selected_direct_stats")["ledger"],"Different direct outputs")
+    grades={v[0]:[ledger["rows"][v[0]]["grade"][f] for f in export.FIELDS]
+            for v in pairs if v[0] in ledger["rows"]}
+    data=replay_light.summary(pairs,grades)
+    require(data["totals"]==[1701,474,623,289],"Wrong one-call totals")
+    return data,grades
 
 
 def replay_source(direct):
@@ -224,6 +236,11 @@ We use the exact mean and resample whole questions 10,000 times.
 ## Table 1 paired RPEval results and Table 10 direct writing
 
     python -I -B replay_tables.py
+    python -I -B replay_light.py
+
+The second command substitutes the 42 selected single-preference grades
+from light_grades.json in Micro, Macro, severity and UPB order. The other
+558 responses stay fixed. Its delta compares light execution to Des2Gen.
 
 The script verifies both input files against embedded SHA-256 digests of canonical JSON before reporting results. Each row in des2gen_pairs.json contains a public split and release index, anonymous question number, preference count, then four outcomes each for Des2Gen and QAMC. The outcomes are correct preference count, whole-answer success, severity (Judge) and under-personalization (UPB). The candidate field denotes QAMC.
 
@@ -272,7 +289,10 @@ def main():
     pairs = EXP / "des2gen_pairs.json"
     expected = export.verify(pairs, PAIRS_SHA)
     direct = direct_rows()
+    light,grades = light_results()
     files = {"README.md":README, "Prompts.md":prompts(),
+             "light_grades.json":json.dumps(grades,sort_keys=True)+"\n",
+             "replay_light.py":(HERE/"replay_light.py").read_text(encoding="utf8"),
              "replay_sensitivity.py":(HERE/"replay_sensitivity.py").read_text(encoding="utf8"),
              "replay_tables.py":replay_source(direct),
              "direct.json":json.dumps(direct, separators=(",", ":"))+"\n",
@@ -322,6 +342,8 @@ def main():
         replay = subprocess.check_output([sys.executable, "-I", "-B", "-S", "replay_tables.py"], cwd=tmp)
         result = json.loads(replay)
         require(result["Table 1"] == expected, "Wrong Table 1 replay")
+        check_light = subprocess.check_output([sys.executable, "-I", "-B", "-S", "replay_light.py"], cwd=tmp)
+        require(json.loads(check_light)==light,"One-call benchmark changed")
         for panel, rows10 in direct.items():
             for group, linked in (("Linked", 1), ("No link", 0), ("All selected", None)):
                 part = [v for v in rows10 if linked is None or linked == v[0]]

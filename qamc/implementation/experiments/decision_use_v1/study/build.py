@@ -14,6 +14,7 @@ EXP = HERE.parent
 sys.path.insert(0,str(EXP))
 sys.path.insert(0,str(HERE))
 import package_selection
+import package_advice
 import candidate_tables as tables
 import research_note as figures
 import comparators as comparisons
@@ -329,6 +330,9 @@ def panels():
     text=tables.render()
     assert text==READ(EXP/"CANDIDATE.md")
     rp=group(text,"## RPEval",["Des2Gen","v4.1","QAMC candidate"])
+    light,_=package_advice.light_results()
+    assert (light["delta"],light["ci"])==(13.67,[7.0,20.14])
+    rp.append(light["explicit"][:3]+light["implicit"][:3]+light["overall"])
     rows = comparisons.load("des2gen_pairs")["rows"]
     def solved(split):
         items = [r for r in rows if r[0].startswith(split+"-")]
@@ -346,10 +350,10 @@ def panels():
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-11}
 Method&Micro\up&Macro\up&Sev.\dn&Micro\up&Macro\up&Sev.\dn&Micro\up&Macro\up&Sev.\dn&UPB\dn\\
 \midrule
-""" + body(rp,["Des2Gen",r"\Base",r"\rowname"],{2,5,8,9}) + r"""
+""" + body(rp,["Des2Gen",r"\Base","QAMC (verify)",r"\rowname{} (light)"],{2,5,8,9}) + r"""
 \bottomrule
 \end{tabular*}
-\caption{RPEval with Qwen3.8-Flash on the same 600 presentations. Explicit and implicit profiles each include 150 single- and 150 multiple-preference cases. Micro and Macro are percentages. Overall error severity (Sev.) and under-personalization (UPB) range from 0 to 5.}
+\caption{RPEval with Qwen3.8-Flash. Each presentation style has 150 single- and 150 multiple-preference cases. The two QAMC variants share 558 answers and differ in how they handle 42 selected profiles. Micro and Macro are percentages. Severity (Sev.) and under-personalization (UPB) range from 0 to 5.}
 \label{tab:advice}
 \end{table*}
 
