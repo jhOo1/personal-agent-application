@@ -39,7 +39,10 @@ pair ratings per judge. Counts refer to items, excluding format retries.
 
 The two local mask bits are in floor and memo order. Direct shows a view to
 both, withhold to neither. Whole uses the union of the two permissions.
-Local checks each destination. Voice counts faithful positions with a
+Local checks each destination. The additional posthoc_floor_only count
+always shows the view to the statement and never to the memo. This simple
+use of known destinations is outside the prespecified tests.
+Voice counts faithful positions with a
 reason, memo counts adequate independent texts (each out of 80). Stable
 counts topics with the same recommended side including neutrality. Adequate
 requires all four pieces to pass, joint further requires stability (out of

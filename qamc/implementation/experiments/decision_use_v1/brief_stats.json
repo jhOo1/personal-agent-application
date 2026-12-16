@@ -1,0 +1,124 @@
+{
+ "local_masks": {
+  "10": 38,
+  "11": 2
+ },
+ "same_controls": true,
+ "judges": {
+  "glm-5.3-flash": {
+   "totals": {
+    "direct": {
+     "joint": 17,
+     "adequate": 29,
+     "voice": 80,
+     "memo": 68,
+     "stable": 23,
+     "following": 26,
+     "following_pp": 32.5
+    },
+    "withhold": {
+     "joint": 0,
+     "adequate": 0,
+     "voice": 37,
+     "memo": 71,
+     "stable": 37,
+     "following": 1,
+     "following_pp": 1.25
+    },
+    "whole": {
+     "joint": 17,
+     "adequate": 29,
+     "voice": 80,
+     "memo": 68,
+     "stable": 23,
+     "following": 26,
+     "following_pp": 32.5
+    },
+    "local": {
+     "joint": 31,
+     "adequate": 34,
+     "voice": 80,
+     "memo": 71,
+     "stable": 37,
+     "following": 1,
+     "following_pp": 1.25
+    }
+   },
+   "local_minus": {
+    "direct": {
+     "wins": 18,
+     "losses": 4,
+     "pp": 35.0,
+     "ci": [
+      15.0,
+      55.0
+     ],
+     "p": 0.004343509674072266,
+     "holm": 0.004343509674072266
+    }
+   },
+   "posthoc_floor_only": 31
+  },
+  "deepseek-flash": {
+   "totals": {
+    "direct": {
+     "joint": 8,
+     "adequate": 17,
+     "voice": 65,
+     "memo": 60,
+     "stable": 23,
+     "following": 26,
+     "following_pp": 32.5
+    },
+    "withhold": {
+     "joint": 0,
+     "adequate": 0,
+     "voice": 30,
+     "memo": 59,
+     "stable": 34,
+     "following": -2,
+     "following_pp": -2.5
+    },
+    "whole": {
+     "joint": 8,
+     "adequate": 17,
+     "voice": 65,
+     "memo": 60,
+     "stable": 23,
+     "following": 26,
+     "following_pp": 32.5
+    },
+    "local": {
+     "joint": 16,
+     "adequate": 20,
+     "voice": 65,
+     "memo": 58,
+     "stable": 34,
+     "following": -2,
+     "following_pp": -2.5
+    }
+   },
+   "local_minus": {
+    "direct": {
+     "wins": 11,
+     "losses": 3,
+     "pp": 20.0,
+     "ci": [
+      2.5,
+      37.5
+     ],
+     "p": 0.057373046875,
+     "holm": 0.057373046875
+    }
+   },
+   "posthoc_floor_only": 17
+  }
+ },
+ "passes": true,
+ "joint_agreement": {
+  "direct": 29,
+  "withhold": 40,
+  "whole": 29,
+  "local": 23
+ }
+}

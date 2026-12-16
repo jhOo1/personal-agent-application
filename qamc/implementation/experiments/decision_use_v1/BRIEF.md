@@ -74,3 +74,22 @@ The other 78 plans use the first valid response as specified.
 Run `python -B brief_resume.py ROOT OUT --replay --save brief_ratings.json`
 against the private call cache to verify the writer and judge receipts.
 Use the matching --live flag only to finish absent jobs.
+
+## Results
+
+All 320 answers and 320 pair ratings across both graders replay identically.
+In 38 plans the view reaches only the personal statement. In two it also
+reaches the recommendation. Whole therefore coincides with Direct. All
+personal edits for Local and Direct use identical text by construction.
+
+| Grader | Direct | Local | Gains/losses | Difference in points [95%] | Exact p |
+|---|---:|---:|---:|---:|---:|
+| GLM | 17/40 | 31/40 | 18/4 | 35 [15,55] | .00434 |
+| DeepSeek | 8/40 | 16/40 | 11/3 | 20 [2.5,37.5] | .05737 |
+
+The prespecified rule passes. The two graders agree on the Local joint
+outcome for 23/40 issues. The primary contrast measures how much information
+to disclose across two destinations. It does not isolate a superior planner.
+After inspecting results we computed a fixed destination rule, always
+withhold from the memo. That gives 31 and 17 respectively. This sensitivity
+check is outside the primary decision and uses no new draws.

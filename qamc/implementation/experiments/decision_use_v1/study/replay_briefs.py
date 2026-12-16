@@ -70,13 +70,14 @@ def run(data):
     for judge in (PRIMARY, EXTRA):
         scores = data["ratings"][judge]
         validate(set(scores) == check_keys)
-        rows = []
+        rows, fixed = [], []
         for i in names:
             profile = {(p,s):scores[f"{i}-{p}-{s}"] for p in policy.PARTS for s in policy.SLOTS}
             for pair in profile.values():
                 validate(set(pair) == {"shown","hidden"})
                 validate(all(a in (*policy.SLOTS,"none") and q in (0,1) for a,q in pair.values()))
             rows.append({name:metric(profile, plan) for name,plan in plans[i].items()})
+            fixed.append(metric(profile, dict(floor=True,memo=False)))
         outcomes[judge] = rows
         totals = {a:{m:sum(r[a][m] for r in rows) for m in rows[0][a]} for a in policy.POLICIES}
         for counts in totals.values():
@@ -87,7 +88,8 @@ def run(data):
             p = comparisons[k]["p"]
             previous = max(previous,min(1.,(len(primary)-rank)*p))
             comparisons[k]["holm"] = previous
-        result["judges"][judge] = dict(totals=totals,local_minus=comparisons)
+        result["judges"][judge] = dict(totals=totals,local_minus=comparisons,
+                                       posthoc_floor_only=sum(x["joint"] for x in fixed))
     by = result["judges"]
     t = by[PRIMARY]["totals"]
     result["passes"] = all(c["ci"][0] > 0 and c["holm"] < .05 and
