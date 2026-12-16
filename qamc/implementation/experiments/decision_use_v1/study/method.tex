@@ -49,7 +49,7 @@ Quiet can guide both the search for caf\'es and the ranking of candidates. Once 
 \lead{Is an optional preference safe to omit?}
 Two users ask for an anniversary dinner menu. One cooks only simple recipes. The other enjoys spicy food. The reader ranks both preferences as optional. Its next choice for simplicity is to require it. For spice, it is to omit it. The uncertainty concerns \emph{how strongly} simplicity should constrain the menu and \emph{whether} spice should enter it at all.
 
-We rank optional support ($S$), decisive use ($D$) and omission ($I$) using the prior of \citet{feng2026rpeval}. For a single withheld preference, only $S>D>I$ triggers a second reading. The reader must link a source span to a decision, such as which recipes to suggest given the user's cooking skills. Without a link the answer stands. The order determines \emph{what to inspect}. The link determines \emph{what the writer may use}.
+We rank optional support ($S$), decisive use ($D$) and omission ($I$) using the prior of \citet{feng2026rpeval}. For a single withheld preference, QAMC selects $S>D>I$ for review. We test two ways to act on that selection. The main policy requires a link from a source span to a decision, such as using cooking skills to choose recipes. Without a link it keeps the draft. The one-call variant lets the writer use the selected preference to choose among feasible options.
 
 \lead{After writing.}
 QAMC reviews a general draft at most once. An eligible personal review takes priority. Otherwise a private belief may prompt a check of the reasoning. Both paths require the reviewer to locate a problem in the draft before QAMC compiles an edit.

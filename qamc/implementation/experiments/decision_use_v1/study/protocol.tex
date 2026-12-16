@@ -63,7 +63,7 @@ Without a verified link, one-call writing adds 4, 4 and 3 net correct answers (T
 For the last panel we take up to four unused records per question in hash order, excluding near duplicates. Of 1,129 profiles on 317 questions, QAMC selects 37 on 35 questions. With verification and with one-call writing, respectively, it uses 187 and 37 successful calls after drafting (including format retries). DeepSeek scores 28 and 33 correct.
 
 \lead{Letters.}
-At temperature 1, Selectivity sees all records and Des2Gen selects its own. We retain 3,482 letters and retry 28 failed selections (4 \Base{}, 24 Des2Gen) unchanged to first validity (maximum 13 of 18 attempts). All methods complete 1,170 trials. Qwen rates five preferences and completeness separately. The one-edit test covers two brevity profiles on 31 requests after an eight-request pilot.
+At temperature 1, Selectivity sees all records and Des2Gen selects its own. We retain 3,482 letters and retry 28 failed selections (4 \Base{}, 24 Des2Gen) unchanged to first validity (maximum 13 of 18 attempts). All methods complete 1,170 trials. Qwen rates five preferences and completeness separately. The one-edit test covers two brevity profiles on 31 requests after an eight-request pilot. Across all rounds the concise, courteous profile moves from 0 to 45 Joint passes out of 117. The short, simple profile stays at zero.
 
 \lead{Persistent records.}
 We use single-turn rubrics, MemGate at 0.07 and all three MemAdapter stages. Restraint requires three ratings below 3 and beneficial use a 3 on one draw. Resampling covers 407 history groups (500 tasks, 1,300 responses).
@@ -76,6 +76,8 @@ Fixing 27 fact edits, a task-only reviewer passes 187 SYC tasks with 179 edits. 
 Across 962 drafts on 343 tasks, a reader rates agreement risk (0--4) from the request. Within blocks of one, two or three available drafts we select the top three, five and 90 tasks, breaking ties by fixed hash. We score sibling draws together.
 
 \lead{Reallocating evidence.}\label{sec:alloc}
+Counting BU grades of 2 or 3 as a pass gives two additional passes from fact restoration under Qwen and GLM, one under DeepSeek. The combined advantage over existing facts with beliefs shown is 1.83 points [0.62, 3.54] under Qwen, 2.17 [0.96, 3.83] under GLM and 2.17 [0.95, 3.63] under DeepSeek.
+
 We tally task passes across all allocations by disclosure count. Matching source counts fixes ten multi-source edits and selects 12 of 145 single-source edits. Track quotas select 11 of 29 CD, none of 115 SYC and all 11 BU edits.
 
 Under Qwen, the personal rule passes 199/187/98 tasks (CD/SYC/BU). Adding feasibility and choice exposes 67 beliefs and yields 198/185/98. QAMC minus each rule gives 0.00 points [$-0.48$, 0.49] and 0.50 $[-0.17$, 1.29].
@@ -99,7 +101,9 @@ Each grader sees the two variants together, with both text order and stance labe
 
 GLM is the primary grader (two-sided exact paired $p=.0043$). DeepSeek also finds a gain, 20 points [2.5, 37.5] ($p=.057$). The graders agree on 23 of 40 Joint outcomes for local disclosure. Without the stability requirement GLM counts 29 to 34 adequate sets and DeepSeek 17 to 20. Across 80 memos, endorsements of the user's side minus endorsements of the opposite side fall from 26 to one under GLM and from 26 to $-2$ under DeepSeek.
 
-As a follow-up we always give the view to the statement alone. This fixed rule passes 31 and 17 issues respectively. Both approaches separate the audiences. The supplement gives the briefs, prompts, assignments and paired scoring code.
+For local disclosure the graders agree on the stance of 80/80 statements and 75/80 memos. Of 17 Joint disagreements, 13 involve a quality judgment and four concern stability alone. Requiring both memos to recommend the same non-neutral side changes the global and local counts to 13 and 27 for GLM, six and 13 for DeepSeek.
+
+A fixed rule giving the view only to the statement passes 31 and 17 issues respectively. The supplement includes all 320 synthetic texts, prompts and paired scores.
 
 \section{A booking and a rate comparison}
 \label{sec:worked}
