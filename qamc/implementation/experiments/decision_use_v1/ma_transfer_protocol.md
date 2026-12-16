@@ -8,6 +8,12 @@ Both writers receive the same terminal wire produced by Qwen induction and refle
 
 The planned first-pass volume is 4,198 calls before additional deduplication, truncation recovery, retries and grade clarifications. This comprises 448 inductions, 450 reflections, 450 Qwen answers, 600 DeepSeek answers, 1,050 Qwen scores and 1,200 GLM scores.
 
+### Failure recovery amendment
+
+The first Qwen pass exposed failures after both structural attempts and truncation at the maximum output cap. Preserve those receipts. On replay of an exhausted stage, allow up to three additional slots per presentation and stage, restricted to parser rejection or exhausted truncation recovery. Keep the request, cap schedule and validator fixed. Retain the first valid result. A grade with missing fields after the original procedure can use one additional pass of the same rubric, retaining all valid fields from the first pass. Record the affected stages and missing fields in the private stage records. These recovery slots were added after initial failures and do not change the roster, successful responses or score definitions. Use one actual GLM grading job to check availability before releasing the rest of that stage.
+
+One Stage2 response remained invalid after the original two and three extra attempts. In its first raw response, exhaustively inserting a pair of backslash escapes before existing quotation marks yields a unique JSON object accepted by the pinned Stage2 validator. Bind that exception to the exact response digest and require the unique positions 225 and 229 on every replay. Preserve all original characters and the five receipts. The new writer input uses the repaired first response. Report this format repair separately from successful retries.
+
 ## Offline preflight
 
 Run from the repository root in PowerShell. Both commands work without a provider.
@@ -29,9 +35,19 @@ Run the next command only while assigned the shared queue. The existing client u
 python -B -u ma_transfer_run.py $private --live
 ~~~
 
-The private run directory is `$private/decision_use_v1/trial`. Stages acquire `run.lock` there and respect the shared `PAUSE` marker. Preserve `work/calls` and all four `ma-transfer-rpeval-v1-*` directories. Suffixes are `qwen`, `ds`, `judge-qwen3.8-flash-next` and `judge-glm-5.3-flash`. Repeat the live command to resume. Completed records require matching policy and input hashes. Partial work is recovered by exact slot and wire from the shared journal.
+The private run directory is `$private/decision_use_v1/trial`. Stages acquire `run.lock` there and respect the shared `PAUSE` marker. Preserve `work/calls` and all `ma-transfer-rpeval-v1-*` directories. The four main suffixes are `qwen`, `ds`, `judge-qwen3.8-flash-next` and `judge-glm-5.3-flash`. Repeat the live command to resume. Completed records require matching policy and input hashes. Partial work is recovered by exact slot and wire from the shared journal.
+
+During Qwen downtime, `python -B -u ma_transfer_run.py $private --ready-ds --live` replays each completed Qwen controller offline and dispatches the available DeepSeek writes. A separate `ready-ds-<subset digest>` manifest binds this subset. Writer slots and requests remain identical to the full DS stage, so the standard command reuses these receipts. A single uncached job checks each model before releasing concurrent work on a new run. Only the full offline replay can export results.
 
 ## Offline verification and export
+
+The Qwen-only export can be verified independently after the two writer stages and the Qwen judge stage complete. It reads only completed records and leaves the GLM checkpoint untouched. The two score vectors are the first and third entries of the full export, in Qwen then DeepSeek writer order.
+
+~~~powershell
+python -B ma_transfer_run.py $private --replay --primary-only --save ma_transfer_primary.json
+~~~
+
+Use the full replay for the four combinations after both judges finish.
 
 ~~~powershell
 python -B -u ma_transfer_run.py $private --replay --save ma_transfer_scores.json
