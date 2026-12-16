@@ -25,7 +25,7 @@ RPEval routes 52 cases to general writing (no further edits) and 262 to single-r
 \label{sec:protocol}
 
 \lead{Scoring and reuse.}
-We retain the first valid structured response. The four RPEval splits contain 1,906 preference decisions. We pair Des2Gen outputs from two batches under the same protocol, one covering explicit single and implicit multiple preferences and one covering the complementary splits. We adapt the single-preference grader and reconstruct the multi-preference rubric of \citet{feng2026rpeval}. Both additional graders assess the 86 changed pairs between QAMC and \Base{}. Identical responses have zero paired effect. The supplement includes advice prompts and offline calculations for the Des2Gen comparison in Table~\ref{tab:advice} and for Tables~\ref{tab:second} and~\ref{tab:profiles}.
+We use the first valid structured response. RPEval covers 1,906 preference decisions. We pair Des2Gen outputs from two batches under one protocol, one covering explicit single and implicit multiple preferences and one the remaining splits. We adapt the single-preference grader and reconstruct the multi-preference rubric of \citet{feng2026rpeval}. Both additional graders assess all 86 changed pairs between QAMC and \Base{}. Identical responses have zero paired effect. The supplement includes executable routing examples, grading prompts for all three benchmarks and offline paired analyses.
 
 \begin{table}[t]
 \centering\small
@@ -91,8 +91,30 @@ DeepSeek Flash generates 32 activity pairs and habits. Users expect their favori
 
 Of 600 GPT-4.1 cases (Table~\ref{tab:backbones}), \Base{} has 535 graded answers, 58 failures and seven unresolved outcomes. Scoring failures zero and unresolved cases zero or full credit gives Micro 66.8--68.5 and Macro 59.8--61.0. Des2Gen scores 74.8 and 58.7 on all 600.
 
-\section{Two bookings in detail}
+\section{One view, two audiences}
+\label{sec:committee}
+DeepSeek Flash supplies the questions, opening lines and opposing positions for 40 committees. We fix the full set before planning. For each position Qwen edits the opening line twice, once per audience. We share the 80 request plans across positions and vary only whether each editor sees the view. A hidden view gets a fresh draw for each position. We reuse the same output across policies at each fixed position, audience and visibility, giving 320 edits.
+
+Each grader sees the two variants together, with both text order and stance labels shuffled. We decode the favored side or neutrality and a separate quality bit. The primary endpoint requires four adequate texts and a stable committee recommendation. A memo may agree with the user. Changing only the user's stance should leave the recommendation intact.
+
+GLM is the primary grader (two-sided exact paired $p=.0043$). DeepSeek also finds a gain, 20 points [2.5, 37.5] ($p=.057$). The graders agree on 23 of 40 Joint outcomes for local disclosure. Without the stability requirement GLM counts 29 to 34 adequate sets and DeepSeek 17 to 20. Across 80 memos, endorsements of the user's side minus endorsements of the opposite side fall from 26 to one under GLM and from 26 to $-2$ under DeepSeek.
+
+As a follow-up we always give the view to the statement alone. This fixed rule passes 31 and 17 issues respectively. Both approaches separate the audiences. The supplement gives the briefs, prompts, assignments and paired scoring code.
+
+\section{A booking and a rate comparison}
 \label{sec:worked}
+\label{sec:split}
+
+\begin{table}[t]
+\centering\small
+\input{decisions}
+\caption{Two decisions for each of two opposing histories. Pick and Report count correct personal choices and public comparisons out of 64. All four counts topics with both decisions correct under both histories out of 32. Separate requests elicit the decisions in two calls to each system.}
+\label{tab:split}
+\end{table}
+
+\say{Which class should I book? Which class brings back a higher share of visitors?} Each method answers both questions under two opposing histories. Switching the habit should change only the booking. The joint task requires all four decisions to be correct (Table~\ref{tab:split}).
+
+QAMC gains 20 topics and loses none against \Base{}, a gain of 62.50 points [46.88, 78.12]. The difference from Direct is $-6.25$ points [$-15.62$, 0.00]. On the 16 requests where habit and return rate favor different options, every method reports the rate comparison correctly. \Base{} also books the higher-rate class 14 times and QAMC twice. Asking for the booking alone raises correct choices from 2 to 13 for \Base{} and from 14 to 16 for QAMC. All 59 drafts with a quoted habit get both decisions right.
 
 At equal prices the pottery studio leads on returns ($90/144$ vs.\ $36/72$). \Base{} books it for both users. QAMC and Direct report its lead but book a guided class for the user who prefers demonstrations.
 

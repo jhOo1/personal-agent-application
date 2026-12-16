@@ -290,6 +290,41 @@ Policy&Pick&Report&All four&All four\\
 \end{tabular*}"""
 
 
+def brief_table():
+    sys.path.insert(0,str(EXP.parents[1]/"src"))
+    import replay_briefs
+    report = replay_briefs.run(comparisons.load("brief_ratings"))
+    assert report == comparisons.load("brief_stats")
+    assert report["same_controls"] and report["local_masks"] == {"10":38,"11":2}
+    assert report["passes"] and report["joint_agreement"]["local"] == 23
+    for judge,expected in zip((replay_briefs.PRIMARY,replay_briefs.EXTRA),
+                              [(17,31,18,4,29,34,26,1,31),(8,16,11,3,17,20,26,-2,17)]):
+        item = report["judges"][judge]
+        d,l = (item["totals"][k] for k in ("direct","local"))
+        paired = item["local_minus"]["direct"]
+        assert (d["joint"],l["joint"],paired["wins"],paired["losses"],d["adequate"],
+                l["adequate"],d["following"],l["following"],item["posthoc_floor_only"]) == expected
+    names = {"direct":"Show both", "withhold":"Show neither",
+             "local":r"\textcolor{linkink}{By decision}"}
+    lines = []
+    for judge,label in zip((replay_briefs.PRIMARY,replay_briefs.EXTRA),("GLM","DeepSeek")):
+        data = report["judges"][judge]["totals"]
+        assert data["whole"] == data["direct"]
+        if lines:
+            lines.append(r"\midrule")
+        for k,display in names.items():
+            vals = [str(data[k][m]) for m in ("voice","memo","stable","joint")]
+            lines.append("&".join([label if k=="direct" else "",display,*vals])+r"\\")
+    return r"""\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Grader&View&Voice&Memo&Stable&Joint\\
+\midrule
+"""+"\n".join(lines)+r"""
+\bottomrule
+\end{tabular*}"""
+
+
 def panels():
     text=tables.render()
     assert text==READ(EXP/"CANDIDATE.md")
@@ -399,6 +434,7 @@ def build(root, proof=None, publish=False):
     write(root/"advice_steps.tex",advice_steps())
     write(root/"screened.tex",profile_comparison())
     write(root/"decisions.tex",decisions())
+    write(root/"brief_table.tex",brief_table())
     write(root/"allocation.tex",allocation())
     write(root/"backbones.tex",history())
     paper="\n".join(READ(f) for f in root.glob("*.tex"))

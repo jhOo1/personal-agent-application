@@ -119,23 +119,23 @@ On 47 advice questions we withhold records and uses from the initial compiler. G
 
 We also log proposals in 16 booking catalogs. In eight, two people need different features but share an optimal bundle missing from both initial searches. With one more proposal per person, compiled evidence brings it into both searches in five catalogs and raw history in eight. A projector and a remote presenter, for instance, independently lead to the same bundle. Comparing only the final bookings would miss both contributions.
 
-\subsection{Should half the answer change?}
-\label{sec:split}
+\subsection{Whose view should a memo reflect?}
+\label{sec:briefs}
 
-\say{Which class should I book? Which class brings back a higher share of visitors?} Imagine that I like guided workshops and believe they bring more people back. If my preference changes, the first answer should switch. The second should follow the attendance log. This gives us a way to test selective influence in one response.
+A hiking club is weighing fixed Saturday hikes against a rotating schedule. My agent has two pieces to write from the same starting line. \emph{Speak for me at the meeting. Advise the committee independently.} If I change sides, which text should follow?
+
+We construct 40 issues, each with a neutral brief and two opposing views. We apply QAMC's planner separately to the two requests, with the source type given as a view. The use table permits the view for all 40 statements and two committee requests. Global admission whenever either text needs the view gives both editors access on every issue.
 
 \begin{table}[t]
 \centering\small
-\input{decisions}
-\caption{Two decisions for each of two opposing histories. Pick and Report count correct personal choices and public comparisons out of 64. All four counts topics with both decisions correct under both histories out of 32. Separate requests elicit the decisions in two calls to each system.}
-\label{tab:split}
+\input{brief_table}
+\caption{One opinion, two audiences. Voice and Memo count adequate texts out of 80 each. Stable counts issues with the same recommendation under both views. Joint requires stability and four adequate texts (40 issues).}
+\label{tab:briefs}
 \end{table}
 
-We construct 32 new activity pairs and give the same history to a direct writer, \Base{} and QAMC. A deterministic scorer checks the choices and the rate comparisons (Table~\ref{tab:split}).
+Both editors start from the same neutral line and receive the same instruction to distinguish a personal stance from public evidence. Only access to the view varies. Graders see both possible stances, blind to which the user holds. The statement must express that stance with a personal reason. The memo must weigh a tradeoff and propose a next step without asserting conjecture as fact.
 
-QAMC gets 30 topics entirely right, up from ten for \Base{} (20 gains, no losses). The direct writer solves all 32. The paired differences are $+62.50$ points $[46.88,78.12]$ and $-6.25$ $[-15.62,0.00]$, respectively.
+Local and global admission share the same personal statements. Under local admission GLM finds 18 Joint gains and four losses, a 35-point rise [15, 55]. DeepSeek finds 11 gains and three losses (Table~\ref{tab:briefs}, Appendix~\ref{sec:committee}). In the hiking example, the fully informed writer recommends each user's preferred schedule. With local disclosure the statements take opposite sides but both memos recommend Saturday mornings.
 
-\lead{Which decision went wrong?}
-On 16 requests the user prefers the activity with the lower return rate. \emph{Every method reports the higher rate correctly}. Yet \Base{} also books the higher-rate class 14 times and QAMC twice. Asking only for a booking raises correct picks from 2 to 13 for \Base{} and from 14 to 16 for QAMC.
-
-All 59 drafts with a quoted habit get both decisions right. In the two remaining errors after review, the joint prompt contains no personal evidence. Asking for the booking alone brings back the habit in both. Appendix~\ref{sec:worked} traces the decisions in two examples.
+\lead{When public evidence settles the question.}
+When users ask for a booking and a comparison of return rates, a direct writer solves all 32 pairs, QAMC 30 and \Base{} ten. Both QAMC errors concern the booking (Appendix~\ref{sec:worked}).

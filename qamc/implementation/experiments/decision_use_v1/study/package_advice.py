@@ -17,6 +17,7 @@ sys.path.insert(0, str(HERE))
 import package_edits
 import package_route
 import package_grades
+import package_briefs
 import package_policy
 import package_letters
 import package_selection
@@ -171,6 +172,13 @@ editor paths. PolicyMessages.json shows reader decisions and writer inputs.
 README_Grades.md describes the grading prompts and parsing examples for all
 three benchmarks. These examples use invented cases.
 
+## Two destinations for the same opinion
+
+    python -I -B -S replay_briefs.py
+
+README_Briefs.md describes the paired statements and recommendations,
+the outcome definitions and the exact paired tests in this new diagnostic.
+
 ## Table 4 and Figure 3
 
     python -I -B -S replay_edits.py
@@ -271,7 +279,7 @@ def main():
     files["request_plans.json"] = (EXP/"request_plans.json").read_text(encoding="utf8")
     files["replay_request.py"] = (HERE/"replay_request.py").read_text(encoding="utf8")
     for package in (package_edits, package_policy, package_letters, package_selection,
-                    package_route, package_grades):
+                    package_route, package_grades, package_briefs):
         extra = package.files()
         require(not (files.keys() & extra.keys()), "Duplicate supplement member")
         files.update(extra)
@@ -291,6 +299,8 @@ def main():
                     "replay_route.py", "replay_grades.py"):
             subprocess.run([sys.executable, "-I", "-B", "-S", cmd], cwd=tmp, check=True,
                            stdout=subprocess.PIPE)
+        briefs = subprocess.check_output([sys.executable, "-I", "-B", "-S", "replay_briefs.py"], cwd=tmp)
+        require(json.loads(briefs) == load("brief_stats"), "Paired brief contrast changed")
         stats = subprocess.check_output([sys.executable, "-I", "-B", "-S", "replay_request.py"], cwd=tmp)
         require(json.loads(stats) == load("request_only_stats"), "Request-only contrast changed")
         replay = subprocess.check_output([sys.executable, "-I", "-B", "-S", "replay_tables.py"], cwd=tmp)
