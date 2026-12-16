@@ -18,10 +18,10 @@ ET.register_namespace("inkscape", INKSCAPE)
 INK, BLUE, PURPLE, GREEN = "#191923", "#214b79", "#644078", "#1b664e"
 ORANGE, RED, GREY = "#a3421d", "#b42d28", "#585265"
 ELM, OAK = "#136355", "#a03f25"
-MIDDLE_Y = 212
-MIDDLE_H = 362
-BOTTOM_Y = MIDDLE_Y + MIDDLE_H + 14
-BOTTOM_H = 156
+MIDDLE_Y = 205
+MIDDLE_H = 371
+BOTTOM_Y = MIDDLE_Y + MIDDLE_H + 9
+BOTTOM_H = 159
 HEIGHT = BOTTOM_Y + BOTTOM_H + 6
 
 
@@ -47,7 +47,7 @@ def stars(f, x, y, count):
 
 
 def sources(f):
-    f.start("Two cafés and two personal records", "translate(0 56)")
+    f.start("Two cafés and two personal records", "translate(0 68)")
     for x, name, label, score in ((79, "elm", "Quiet", 3), (222, "oak", "Busy", 5)):
         icon(f, name, x, 45, 121)
         f.text(x+14, 106, label, 18.9, INK, True)
@@ -63,11 +63,13 @@ def sources(f):
             (1, 198, "Preference", "I like quiet cafés.", BLUE, "#dceefa"),
             (2, 263, "Belief", "Quiet cafés serve better food.", ORANGE, "#ffe5d0")):
         f.start(title)
-        f.box(16, y-29, 277, 58, "#fff", "#99b0c7", 1.35, "", 10, .47)
+        f.box(16, y-29, 277, 58, "#fff", "#8daccb" if i == 1 else "#df9a72", 1.35, "", 10, .47)
         f.box(23, y-24, 40, 24, tint, "none", 0, "", 6, .2)
         f.symbol(43, y-7, "m", i, 19.7, ink, True)
         f.text(74, y-6, title, 18.6, ink, True, 195, "start")
-        f.text(23, y+20, body, 18, INK, False, 262, "start")
+        span = "quiet" if i == 1 else "better food"
+        left, right = body.split(span)
+        f.text(23, y+20, [left, (span, ink, True), right], 17.9, INK, False, 265, "start")
         f.end()
     f.end()
 
@@ -91,107 +93,168 @@ def friend(f, x, y):
 
 
 def discovery(f):
+    """Show how the search differs even when the same dish works for both."""
     f.start("Discovery ≠ Differentiation", "translate(405 0)")
     f.box(0, 4, 390, 193, "#fff6e3", "#c18146", 1.7, "4 4", 13, .97)
     f.text(195, 33, "Discovery ≠ Differentiation", 21.7, INK, True, 375)
-    f.box(16, 47, 266, 43, "#fffdf8", "#bc8642", 1.65, "", 19, .65)
-    f.ico("magnifying-glass-tilted-left", 44, 68, 34)
-    f.text(164, 75, "Peanut-free lunch", 20.5, ORANGE, True, 205)
-    f.pencil_arrow(288, 69, 318, 69, 10, "#ad6630", "#ffd897")
-    f.ico("tofu", 350, 68, 56, 7)
-    f.text(195, 119, "Who might pick Oak’s tofu bowl?", 20, INK, True, 362)
-    f.path("M12 132H378", "#c38847", 1.35, dash="4 5")
-    f.path("M196 143V184", "#ce9c56", 1.35, dash="4 4")
-    for x, label in ((10, "Allergy"), (203, "No allergy")):
-        if x == 10:
-            f.ico("user", x+26, 164, 45)
+    f.text(106, 63, "History", 19.1, INK, True)
+    f.text(230, 63, "Found first", 18.2, INK, True)
+    f.text(337, 63, "Oak fits?", 18.8, GREEN, True)
+    f.path("M12 71H376M172 45V145M288 45V145", "#d3a358", 1.3, dash="4 4")
+    for i, y, history, place, color in ((1, 91, "Peanut allergy", "Oak", OAK), (2, 129, "No allergy", "Elm", ELM)):
+        if i == 1:
+            f.ico("user", 25, y, 35)
         else:
-            friend(f, x+25, 164)
-        f.text(x+98, 171, label, 18.1, GREEN, True, 110)
-        f.path(f"M{x+154} 165l6 7 13 -18", GREEN, 3.5)
+            f.start("Second diner", f"translate(25 {y}) scale(0.8)")
+            friend(f, 0, 0)
+            f.end()
+        f.text(107, y+7, history, 17.5, INK, False, 123)
+        f.text(230, y+7, place, 20.1, color, True)
+        tick(f, 337, y, 12.2)
+    f.box(16, 153, 349, 36, "#fffef7", "#c1864b", 1.3, "", 9, .5)
+    f.text(176, 178, [("Oak’s bowl", OAK, True), " works for both."], 20.3, INK, True, 311)
+    f.ico("tofu", 353, 168, 49, 6)
+    f.end()
+
+
+def tick(f, x, y, r=10):
+    f.start("Verified", f"translate({x} {y}) scale({r/10:.3f})")
+    f.circ(0, 0, 10, "#d5f3ca", "#317858", 1.5)
+    f.path("M-5 0L-1 4 6 -5", "#196146", 2.5)
+    f.end()
+
+
+def binding_icon(f, x, y):
+    """One source can have different uses at different decisions."""
+    f.start("Memory links", f"translate({x} {y})")
+    f.path("M-12 0H-5Q0 0 0 -5V-9Q0 -13 4 -13H13M0 -4V9Q0 13 4 13H13",
+           BLUE, 2.4)
+    for dy, fill in ((-13, "#95ccff"), (13, "#a9dfcc")):
+        f.circ(14, dy, 5.9, fill, BLUE, 1.9)
+    f.box(-22, -10, 16, 20, "#fff", BLUE, 1.8, "", 3, .2)
+    f.path("M-18 -4h8M-18 0h8M-18 4h5", BLUE, 1.5)
+    f.end()
+
+
+def review_icon(f, x, y):
+    f.start("Selected passage", f"translate({x} {y})")
+    f.box(-14, -18, 27, 34, "#fff", PURPLE, 1.7, "", 4, .3)
+    f.path("M-8 -11h15M-8 -6h13M-8 9h11", PURPLE, 1.65)
+    f.ico("magnifying-glass-tilted-left", 8, 6, 32)
+    f.end()
+
+
+def evidence_icon(f, x, y):
+    f.start("Permitted evidence", f"translate({x} {y})")
+    f.path("M-21 -9Q-21 -13 -17 -13H-7L-3 -9H15Q18 -9 18 -6V14H-20Z", GREEN, 2, "#fbd070")
+    for dx, dy, angle in ((-5, -1, -10), (5, 0, 8)):
+        f.start("Allowed record", f"translate({dx} {dy}) rotate({angle})")
+        f.box(-10, -16, 20, 24, "#fffdf6", "#49556b", 1.45, "", 3, .2)
+        f.path("M-6 -11H5M-6 -7H5", "#648093", 1.3)
+        f.end()
+    f.path("M-20 -3H20L17 15H-17Z", GREEN, 1.9, "#a6e0be")
+    tick(f, 14, 11, 9.5)
+    f.end()
+
+
+def eye(f, x, y):
+    f.start("For review only", f"translate({x} {y})")
+    f.path("M-14 0Q0 -17 14 0Q0 17 -14 0Z", PURPLE, 1.7, "#fff")
+    f.circ(0, 0, 6, "#ae90ce", PURPLE, 1.2)
+    f.circ(0, 0, 3.2, "#46345d")
+    f.circ(1, -2, 1.5, "#fff")
     f.end()
 
 
 def overview(f):
     f.start("Query-Adaptive Memory Control")
     f.add('<defs><linearGradient id="flow" x1="0%" x2="100%">'
-          '<stop offset="0.25" stop-color="#eff7ff"/><stop offset="0.52" stop-color="#f7f4ff"/>'
-          '<stop offset="0.69" stop-color="#fbf5ff"/><stop offset="0.82" stop-color="#eff9ed"/>'
+          '<stop offset="0.28" stop-color="#f0f7ff"/><stop offset="0.50" stop-color="#f8f3ff"/>'
+          '<stop offset="0.69" stop-color="#fff8ef"/><stop offset="0.83" stop-color="#eefaf2"/>'
           '</linearGradient></defs>')
-    f.box(5, 0, 1190, MIDDLE_H, "url(#flow)", "#626389", 2, "8 5", 17)
-    f.path("M17 48H1182 M303 59V346", "#9c9eb9", 1.45, dash="5 5")
-    f.ico("agent", 67, 25, 44, 4)
-    f.text(150, 32, "QAMC", 24.3, PURPLE, True)
-    f.path("M108 38Q148 35 193 38", "#af86bd", 2.5)
-    f.ico("memory", 233, 24, 40, -6)
-    for n, x, title, hue in ((1, 330, "Link to a decision", BLUE),
-                             (2, 604, "Inspect the draft", PURPLE),
-                             (3, 919, "Compile editor input", GREEN)):
-        f.circ(x, 24, 15, hue)
-        f.text(x, 31, str(n), 19.5, "#fff", True)
-        f.text(x+24, 31, title, 20.6, hue, True, 229, "start")
-    for x in (545, 840):
-        f.pencil_arrow(x, 24, x+31, 24, 10, "#67577a", "#e3d8f7")
-    f.path("M315 185H1180", "#ab92b9", 1.35, dash="5 5")
+    f.box(5, 0, 1190, MIDDLE_H, "url(#flow)", "#59658c", 1.95, "7 5", 15)
+    f.path("M303 12V361M16 65H1183", "#979db6", 1.4, dash="5 5")
+    f.ico("agent", 48, 34, 55, -4)
+    f.text(148, 42, "QAMC", 28.4, PURPLE, True)
+    f.path("M98 51Q144 46 198 50", "#b284bc", 2.65)
+    f.ico("memory", 246, 33, 50, -6)
+    for x, w, title, question, hue, tint, emblem in (
+            (315, 314, "Decision-Level Binding", "What should a record change?", BLUE, "#dfeeff", binding_icon),
+            (640, 249, "Selective Review", "What needs a check?", PURPLE, "#efe4f9", review_icon),
+            (900, 282, "Evidence Compilation", "What can the writer see?", GREEN, "#daf3e4", evidence_icon)):
+        f.box(x, 5, w, 55, tint, "none", 0, "", 11, .47)
+        emblem(f, x+29, 32)
+        f.text(x+(w+47)/2, 27, title, 19.8, hue, True, w-55)
+        f.text(x+(w+47)/2, 51, question, 17.5, INK, False, w-55)
+    f.path("M315 195H1180", "#b1a3bc", 1.3, dash="5 5")
     f.end()
 
 
-def review(f, i):
-    personal = i == 1
-    hue, tint = (BLUE, "#dceefa") if personal else (ORANGE, "#ffe5d0")
-    f.start("Identify the decision and link the source")
-    f.ico("user" if personal else "curious", 339, 30, 48)
-    f.bubble(373, 4, 192, 52, "q", "L", .55, 1.75, 10, 11, .65, 8)
-    question = ["Where should", "we meet?"] if personal else ["Which café has", "better food?"]
-    f.lines(469, 30, question, 19.7, 22, BLUE, True, 187)
-    f.path("M468 57V70 M463 65L468 70 473 65", BLUE, 1.8)
-    f.box(317, 74, 248, 41, "#fff", "#9bafcc", 1.5, "", 11, .4)
-    f.box(323, 79, 51, 31, tint, "none", 0, "", 8, .2)
-    f.symbol(347, 100, "m", i, 21, hue, True)
-    f.ico("link", 392, 94, 33, -13)
-    f.text(484, 101, "Venue choice" if personal else "Food quality", 19.2, hue, True, 150)
-    f.pencil_arrow(568, 94, 594, 94, 8, "#745d8a", "#dfd4f4")
-    f.end()
-
-    f.start("Inspect a passage in the draft")
-    f.ico("page", 619, 31, 41, -6)
-    if personal:
-        f.text(685, 38, "Meet at", 19.6, INK)
-        pos, line, wrong = 726, 38, "Oak."
-    else:
-        f.text(713, 25, "Elm, because", 19.6, INK)
-        pos, line, wrong = 662, 49, "it’s quiet."
-    length = f.text(pos, line, wrong, 19.6, RED, True, 110, "start")
-    f.path(f"M{pos} {line+7}q{length*.5} -2 {length} -1", "#d96d60", 2.6)
-    f.ico("magnifying-glass-tilted-left", 621, 92, 42)
-    f.lines(711, 92, ["Missed", "preference"] if personal else ["Unsupported", "inference"],
-            19.3, 22, hue, True, 136)
+def plan(f, i):
+    f.start("From the request alone to a decision")
+    f.ico("user" if i == 1 else "curious", 334, 35, 47)
+    f.bubble(366, 5, 151, 56, "q", "L", .55, 1.75, 10, 11, .65, 8)
+    question = ["Where should", "we meet?"] if i == 1 else ["Which café has", "better food?"]
+    f.lines(442, 33, question, 18.4, 22, BLUE, True, 145)
+    f.path("M438 62v14M433 71l5 5 5 -5", BLUE, 1.9)
+    f.box(315, 80, 189, 36, "#fff", "#89adce", 1.5, "", 9, .4)
+    f.text(409, 105, "Choose a venue" if i == 1 else "Compare food", 19.1, BLUE, True, 175)
+    f.pencil_arrow(507, 98, 534, 98, 8, "#745d8a", "#dfd4f4")
     f.end()
 
 
-def passage(f, i):
-    """Trace the restored record or a separate instruction across the editor boundary."""
-    f.start("Evidence crosses" if i == 1 else "Only the check crosses")
-    f.path("M893 4V119", "#9193ae", 2, dash="5 5")
+def verify(f, i):
+    f.start("Cited span and permitted use")
+    hue, tint = (BLUE, "#daeeff") if i == 1 else (ORANGE, "#ffe6d2")
+    f.box(537, 5, 169, 112, "#fff", "#aa91c1", 1.5, "", 11, .48)
+    f.box(542, 11, 159, 38, tint, "none", 0, "", 7)
+    f.symbol(558, 36, "m", i, 19.5, hue, True)
+    f.text(638, 36, "“quiet”" if i == 1 else "“better food”", 17.8, hue, True, 124)
+    f.path("M545 57H699", "#b4a5cb", 1.5, dash="4 4")
+    f.ico("link", 556, 57, 32, -14)
     if i == 1:
-        route = "M782 91H814Q824 91 824 81V42Q824 32 834 32H935"
-        f.path(route, "#38699a", 14)
-        f.path(route, "#bfe4ff", 10)
-        f.path("M929 26V20L946 32 929 44V38", "#38699a", 2, "#bfe4ff")
-        f.box(862, 13, 60, 38, "#e1f2ff", "#31648c", 1.8, "", 9, .5)
-        f.symbol(892, 38, "m", 1, 22, BLUE, True)
-        f.ico("link", 824, 66, 34, -58)
-        f.circ(893, 90, 16, "#d7f2d1", "#42805e", 1.75)
-        f.path("M885 90l6 6 12 -14", GREEN, 3.5)
+        tick(f, 689, 57, 10)
     else:
-        f.path("M782 78H796Q805 78 805 68V43Q805 32 818 32H914", PURPLE, 2.5, dash="5 5")
-        f.pencil_arrow(910, 32, 945, 32, 10, PURPLE, "#fff", True)
-        f.box(827, 13, 80, 38, "#f5edff", "#8e67a0", 1.65, "", 9, .6)
-        f.text(867, 39, "Check", 19, PURPLE, True, 75)
-        f.path("M782 103H890", "#b05c38", 2.4)
-        f.box(809, 86, 49, 34, "#ffe5d0", "#c2754d", 1.5, "", 8)
-        f.symbol(833, 109, "m", 2, 20, ORANGE, True)
-        icon(f, "lock", 893, 99, 37, -6)
+        eye(f, 686, 57)
+    use = ["Rank by", "noise level"] if i == 1 else ["Trigger a", "review only"]
+    f.lines(621, 87, use, 19.1, 22, PURPLE, True, 155)
+    f.end()
+
+
+def inspect(f, i):
+    personal = i == 1
+    hue = BLUE if personal else ORANGE
+    f.start("Locate an issue in the draft")
+    f.ico("page", 733, 32, 35, -6)
+    f.path("M912 2V122", "#9e96b3", 1.8, dash="4 4")
+    if personal:
+        f.text(791, 39, "Meet at", 18.8, INK)
+        pos, line, wrong = 832, 39, "Oak."
+    else:
+        f.text(811, 26, "Elm, because", 18.6, INK)
+        pos, line, wrong = 769, 49, "it’s quiet."
+    length = f.text(pos, line, wrong, 18.8, RED, True, 106, "start")
+    f.path(f"M{pos} {line+7}q{length*.5} -2 {length} -1", "#d96d60", 2.6)
+    f.ico("magnifying-glass-tilted-left", 732, 93, 39)
+    f.lines(809, 91, ["Missed", "preference"] if personal else ["Unsupported", "inference"],
+            18.1, 22, hue, True, 135)
+    if personal:
+        route = "M868 94H879Q893 94 893 80V50Q893 37 907 37H932"
+        f.path(route, "#35669a", 13)
+        f.path(route, "#b4dcfd", 9)
+        f.path("M931 32V26L946 37 931 48V42", "#35669a", 2, "#b4dcfd")
+        f.box(882, 20, 47, 34, "#daeeff", "#326295", 1.6, "", 8)
+        f.symbol(905, 43, "m", 1, 20, BLUE, True)
+        tick(f, 912, 94, 12.5)
+    else:
+        f.path("M870 79H879Q886 79 886 70V38H936", PURPLE, 2.4, dash="4 4")
+        f.pencil_arrow(928, 38, 947, 38, 9, PURPLE, "#eee0fb")
+        f.box(878, 21, 51, 33, "#f6ecff", "#805da3", 1.6, "", 8)
+        f.text(903, 44, "c(q)", 18.6, PURPLE, True, 47)
+        f.path("M857 105H912", "#b15b36", 2.5)
+        f.box(865, 89, 34, 30, "#ffe6d2", "#b96a3d", 1.4, "", 7)
+        f.symbol(882, 109, "m", 2, 18.2, ORANGE, True)
+        icon(f, "lock", 914, 101, 30, -8)
     f.end()
 
 
@@ -203,19 +266,28 @@ def draft_token(f, x, y):
     f.end()
 
 
+def packet(f, personal):
+    """Show the input fields the editor actually receives."""
+    f.box(949, 2, 232, 60, "#fff", "#669d7c", 1.5, "", 11, .45)
+    f.text(1065, 22, "Restore" if personal else "Recheck", 19.9, GREEN, True)
+    f.bubble(965, 28, 30, 27, "q", "L", .65, 1.45, 5, 6, .3, 6)
+    f.text(980, 47, "q", 19.3, BLUE, True)
+    f.text(1009, 49, "+", 19.5, INK, True)
+    draft_token(f, 1038, 42)
+    f.text(1066, 49, "+", 19.5, INK, True)
+    f.box(1080, 26, 91, 31, "#daeeff" if personal else "#f0e5ff", "none", 0, "", 8)
+    if personal:
+        f.ico("memory", 1100, 41, 30, -3)
+        f.symbol(1141, 47, "m", 1, 20, BLUE, True)
+    else:
+        f.ico("content-ink-pen-write", 1098, 41, 29, 4)
+        f.text(1140, 47, "c(q)", 18.8, PURPLE, True)
+
+
 def edit(f, i):
     first = i == 1
     f.start("Restore" if first else "Recheck")
-    f.box(949, 2, 232, 58, "#fff", "#72a486", 1.5, "", 12, .45)
-    f.text(1065, 22, "Restore preference" if first else "Recheck the claim", 19.4, GREEN, True, 217)
-    f.text(999, 48, "q + y +", 18.8, INK, True)
-    f.box(1043, 26, 122, 31, "#e0f0ff" if first else "#f3edfd", "none", 0, "", 7)
-    if first:
-        f.ico("memory", 1076, 41, 30, -3)
-        f.symbol(1122, 47, "m", 1, 20, BLUE, True)
-    else:
-        f.ico("content-ink-pen-write", 1073, 40, 29, 4)
-        f.text(1125, 47, "c(q)", 18.9, PURPLE, True)
+    packet(f, first)
     f.ico("agent", 967, 95, 60, 4 if first else -3)
     f.bubble(1010, 69, 171, 51, "a", "L", .53, 1.75, 12, 10, .63, 7)
     reply = [[("Meet at Elm.", ELM, True)], "It’s quieter."] if first else [[("Oak", OAK, True), " scores"], "higher for food."]
@@ -227,19 +299,35 @@ def middle(f):
     f.start("Two independent requests", f"translate(0 {MIDDLE_Y})")
     overview(f)
     sources(f)
-    for i, y in ((1, 55), (2, 191)):
+    for i, y in ((1, 68), (2, 200)):
         f.start("Meeting" if i == 1 else "Food", f"translate(0 {y})")
-        review(f, i)
-        passage(f, i)
+        plan(f, i)
+        verify(f, i)
+        inspect(f, i)
         edit(f, i)
         f.end()
-    f.start("Keep a draft if no issue warrants an edit")
-    f.path("M320 337H555M968 337H1175", "#acaac0", 1.3)
-    f.text(653, 344, "No issue found", 19.2, GREY, True)
-    f.pencil_arrow(748, 337, 789, 337, 10, GREY, "#ece9f9")
-    draft_token(f, 814, 337)
-    f.text(896, 344, "Keep draft", 19.2, GREY, True)
+    outcomes(f)
     f.end()
+
+
+def outcomes(f):
+    f.start("Components of a verified link and no-edit branch", "translate(0 6)")
+    f.path("M317 320H1181", "#a7a2b8", 1.2, dash="5 5")
+    f.ico("link", 333, 342, 31, -12)
+    f.text(381, 349, "Link =", 18.5, PURPLE, True)
+    f.path("M420 330Q411 341 420 355 M768 330Q777 341 768 355", PURPLE, 1.7)
+    for x, width, label, tint, hue in (
+            (429, 80, "Source", "#dceefd", BLUE), (520, 70, "Quote", "#dceefd", BLUE),
+            (601, 96, "Decision", "#ecdefa", PURPLE), (708, 54, "Use", "#d9f2e0", GREEN)):
+        f.box(x, 328, width, 28, tint, "none", 0, "", 6)
+        f.text(x+width/2, 349, label, 17.9, hue, True, width-7)
+        if label != "Use":
+            f.path(f"M{x+width+6} 348l-2 5", GREY, 2)
+    f.path("M781 329V355", "#9f99ac", 1.5)
+    f.text(877, 349, "No issue found", 18.9, GREY, True)
+    f.pencil_arrow(962, 342, 995, 342, 10, GREY, "#eeeaf9")
+    draft_token(f, 1021, 342)
+    f.text(1110, 349, "Keep draft", 19.1, GREY, True)
     f.end()
 
 
@@ -255,48 +343,72 @@ def scissors(f, x, y):
     f.end()
 
 
-def local_use(f):
-    f.start("One preference linked to two decisions", f"translate(5 {BOTTOM_Y})")
-    f.box(0, 0, 1190, BOTTOM_H, "#fff8e9", "#c88431", 1.7, "6 5", 13)
-    f.text(131, 36, "One record, two uses", 21.1, INK, True, 248)
-    f.ico("memory", 47, 93, 55, -5)
-    f.bubble(91, 58, 147, 70, "q", "L", .48, 1.8, 12, 10, .55)
-    f.symbol(164, 85, "m", 1, 21, BLUE, True)
-    f.text(164, 112, "“quiet”", 21.3, BLUE, True)
-    f.path("M239 92H257Q268 92 268 81V49Q268 39 279 39H304M268 80V109Q268 118 279 118H304",
+def withdrawal(f):
+    f.start("One source, two independently controlled links", f"translate(5 {BOTTOM_Y})")
+    f.box(0, 0, 588, BOTTOM_H, "#f6f4ff", "#8c72b3", 1.8, "6 5", 14)
+    f.ico("memory", 33, 24, 39, -6)
+    f.text(63, 31, "One record, two uses", 20.2, INK, True, 230, "start")
+    f.path("M295 11V37", "#90aabe", 1.65)
+    icon(f, "elm", 328, 24, 48)
+    icon(f, "oak", 379, 24, 48)
+    f.text(490, 31, "Shortlist fixed", 18.6, PURPLE, True, 169)
+    f.path("M16 47H574", "#8aa7bb", 1.35, dash="5 5")
+    f.bubble(12, 69, 97, 65, "q", None, .5, 1.6, 0, 10, .7, 8)
+    f.symbol(60, 94, "m", 1, 20.4, BLUE, True)
+    f.text(60, 121, "“quiet”", 20, BLUE, True)
+    f.path("M110 102H119Q127 102 127 94V82Q127 75 134 75H148M127 94V121Q127 128 134 128H148",
            BLUE, 2.2)
-    for y, label, instruction in ((39, "Search", "Find quiet cafés"), (118, "Rank", "Favor quiet cafés")):
-        f.start(label)
-        f.path(f"M296 {y-6}l8 6 -8 6", BLUE, 2.2)
-        f.box(310, y-30, 323, 60, "#fff", "#ba9a70", 1.6, "", 10, .6)
-        f.ico("magnifying-glass-tilted-left" if y == 39 else "link", 336, y, 36, -5)
-        f.text(396, y+7, label, 19.5, PURPLE, True, 84)
-        f.path(f"M440 {y-21}v42", "#d6baa0", 1.35)
-        f.text(536, y+7, instruction, 18.9, INK, False, 178)
-        f.end()
-    f.start("Shortlist fixed so remove the search link")
-    f.text(730, 29, "Shortlist fixed", 19.3, ORANGE, True, 170)
-    f.path("M646 52H812", "#ab6a4e", 2.4, dash="5 5")
-    scissors(f, 727, 52)
-    f.box(825, 8, 350, 63, "#fffaf5", "#cb8c66", 1.55, "5 4", 12)
-    icon(f, "elm", 868, 39, 68)
-    icon(f, "oak", 942, 39, 68)
-    f.text(1075, 46, "Link removed", 19.8, ORANGE, True, 187)
+    for y, label, removed in ((76, "Find cafés", True), (129, "Rank cafés", False)):
+        f.path(f"M141 {y-6}l7 6 -7 6", BLUE, 2.2)
+        f.box(154, y-18, 122, 36, "#fff", "#ad9bcb", 1.4, "", 9)
+        f.text(215, y+7, label, 18.3, PURPLE, True, 116)
+        f.box(344, y-20, 232, 40, "#fff1e8" if removed else "#edf9ed",
+              "#c67a53" if removed else "#609679", 1.45, "5 4" if removed else "", 9, .5)
+        hue = GREY if removed else BLUE
+        f.symbol(365, y+6, "m", 1, 18.2, hue, True)
+        f.text(412, y+6, "“quiet”", 17.8, hue, True, 63)
+        f.ico("link", 459, y, 27, -16)
+        f.text(523, y+6, label, 17.6, GREY if removed else GREEN, True, 100)
+        if removed:
+            f.path(f"M352 {y+3}l215 -7", "#ba5446", 2.4)
+    f.path("M279 76H341", "#ae6846", 2.25, dash="4 5")
+    scissors(f, 308, 76)
+    f.pencil_arrow(280, 129, 341, 129, 10, "#45855f", "#ccecad")
+    tick(f, 306, 129, 12.5)
     f.end()
-    f.start("Use quiet to rank the same two places")
-    f.text(730, 105, "Keep this link", 19.3, GREEN, True, 170)
-    f.pencil_arrow(645, 130, 813, 130, 12, "#45855f", "#ccecad")
-    f.ico("link", 731, 130, 38, -15)
-    f.box(825, 86, 350, 63, "#edf8e8", "#629973", 1.55, "", 12)
-    f.ico("agent", 866, 115, 58, 4)
-    f.bubble(910, 95, 252, 46, "a", "L", .51, 1.8, 12, 10, .6, 7)
-    f.text(1036, 125, [("Elm", ELM, True), " ranks above ", ("Oak.", OAK, True)], 20.2, INK, False, 243)
-    f.end()
+
+
+def advice(f):
+    f.start("Menu advice for two cooks", f"translate(607 {BOTTOM_Y})")
+    f.box(0, 0, 588, BOTTOM_H, "#fff9e9", "#bb8643", 1.8, "6 6", 14)
+    f.ico("menu", 38, 24, 41, -8)
+    f.text(69, 31, "When to reread", 20.2, INK, True, 175, "start")
+    f.path("M246 10V38", "#c7a16a", 1.6)
+    for x, letter, meaning, color in ((269, "S", "Optional", PURPLE),
+                                      (384, "D", "Decisive", BLUE), (498, "I", "Omit", ORANGE)):
+        f.circ(x, 24, 12.5, "#fff", color)
+        f.text(x, 30, letter, 17, color, True)
+        f.text(x+18, 30, meaning, 17.7, "#6e4829", False, 87, "start")
+    f.path("M16 47H572", "#c7a16a", 1.4, dash="5 5")
+    for y, item, cue, second, third, colored in (
+            (76, "pan", "Novice cook", "D", "I", BLUE),
+            (127, "chili", "Spice lover", "I", "D", ORANGE)):
+        icon(f, item, 36, y, 43, -5)
+        f.text(143, y+7, cue, 19.7, INK, True, 143)
+        f.text(245, y+7, "S >", 19.6, INK, True)
+        f.circ(290, y, 17, "#dceefc" if second == "D" else "#ffe3ce", colored)
+        f.text(290, y+7, second, 20.4, colored, True)
+        f.text(335, y+7, "> "+third, 19.6, INK, True)
+        f.pencil_arrow(366, y, 400, y, 11, "#98612f", "#ffcf8d")
+    f.ico("link", 427, 76, 35, -14)
+    f.lines(514, 76, ["Reread", "Edit if linked"], 18.6, 21, PURPLE, True, 139)
+    f.ico("page", 426, 127, 37, -7)
+    f.lines(514, 127, ["Skip review", "Keep draft"], 18.6, 21, GREY, True, 139)
     f.end()
 
 
 def draw():
-    # Reuse both outer panels and redraw the discovery example in the center.
+    # Reuse the two outer lunch panels, with a new paired discovery example.
     source = ET.parse(ART / "QAMC-Fig2.svg").getroot()
     groups = {g.get(LABEL): g for g in source.iter() if g.get(LABEL)}
     top = groups["Conceptual distinctions illustrated with the same lunch"]
@@ -306,12 +418,14 @@ def draw():
         f = art(2, 1200, HEIGHT, 160, "What should a personal record change?",
                 "After three lunch examples, the preference for quiet favors Elm for a meeting. "
                 "A belief about quiet restaurants prompts a check but the higher food rating "
-                "favors Oak. With a fixed shortlist, quiet still matters for ranking.")
+                "favors Oak. Two details show how QAMC removes an individual use of a record "
+                "and decides which optional preferences to review.")
         f.serial = 100  # Reserve the original triptych IDs.
         f.add(ET.tostring(top, encoding="unicode"))
         discovery(f)
         middle(f)
-        local_use(f)
+        withdrawal(f)
+        advice(f)
         for credit in source.findall(f"{{{SVG}}}metadata")[1:]:
             f.add(ET.tostring(credit, encoding="unicode"))
         f.add("</svg>")

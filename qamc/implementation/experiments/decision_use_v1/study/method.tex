@@ -4,11 +4,11 @@
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{method.pdf}
-\caption{Which records reach the editor? Both edits start with the request $q$ and draft $y$. For a meeting, the editor also sees the preference $m_1$. For food quality, the belief $m_2$ prompts review but stays with the reviewer. The editor gets a general instruction $c(q)$ to reassess the claim using the ratings in $q$. Once the shortlist is fixed, QAMC can withdraw the quote and instruction for search while retaining both for ranking.}
+\caption{QAMC separates review from evidence use. For a meeting, the editor receives the request $q$, draft $y$ and preference $m_1$. For food quality, the belief $m_2$ stays with the reviewer. The editor gets $q$, $y$ and a general instruction $c(q)$ to reassess the claim against the ratings in $q$. Below, fixing the shortlist removes the search link but preserves the ranking link. For menu advice, the second-ranked role determines which preference to reread.}
 \label{fig:compiler}
 \end{figure*}
 
-Given a request $q$ with current facts, records $H=(m_i)$ and an initial response $y$ when available, QAMC selects the decisions to inspect and compiles the evidence each writer may use (Figure~\ref{fig:compiler}).
+Given a request $q$, records $H=(m_i)$ and an optional draft $y$, QAMC binds records to decisions, selects what to review and compiles the evidence each writer may use (Figure~\ref{fig:compiler}).
 
 \lead{A writing action and its evidence.}
 An inspection returns an action $a$ (keep, write, or edit) and permitted uses $U$ of personal records. A writer sees $q$ and $U$, plus the draft for edits. Even with $U=\varnothing$, the agent can either keep a draft or revise it from task evidence alone.
@@ -41,15 +41,15 @@ Two users ask for an anniversary dinner menu. One cooks only simple recipes. The
 We rank optional support ($S$), decisive use ($D$) and omission ($I$) using the prior of \citet{feng2026rpeval}. For a single withheld preference, only $S>D>I$ triggers a second reading. The reader must link a source span to a decision, such as which recipes to suggest given the user's cooking skills. Without a link the answer stands. The order determines \emph{what to inspect}. The link determines \emph{what the writer may use}.
 
 \lead{After writing.}
-QAMC can revisit a general draft once. A personal review takes priority when eligible. Otherwise a private belief may prompt a check of the reasoning. Both paths require the reviewer to locate a problem in the draft before an edit can proceed. The editor receives the request, the draft and only the evidence authorized for that edit.
+QAMC reviews a general draft at most once. An eligible personal review takes priority. Otherwise a private belief may prompt a check of the reasoning. Both paths require the reviewer to locate a problem in the draft before QAMC compiles an edit.
 
 \lead{Restore.}
-An eligible personal review ties a proposed correction to a passage of the draft and a set of source identifiers. Resolving a person, completing a fact or combining details requires a missing source. Enforcing a limit requires a constraint already in view. When the draft writer had no personal evidence, another reader who cannot see the draft must corroborate at least two distinct sources. A successful review sends the editor the selected records together with $q$ and $y$.
+An eligible personal review ties a proposed correction to a passage of the draft and a set of source identifiers. The reviewer flags \say{Meet at Oak} because the draft overlooks the user's preference for quiet. Resolving a person, completing a fact or combining details requires a missing source. Enforcing a limit requires a constraint already in view. When the draft writer had no personal evidence, another reader who cannot see the draft must corroborate at least two distinct sources. A successful review sends the editor the selected records together with $q$ and $y$.
 
 \lead{Recheck.}
 If no personal review takes priority and no evidence reached the writer, a reader may link a private belief to an open judgment in the request. The reviewer sees the statement and the draft. It must identify a passage that gives an interpretation or measure more weight than the evidence warrants. Agreement by itself does not warrant an edit. The editor receives $q$, $y$ and a general instruction $c(q)$ to re-evaluate the inference against the task. No private statement, record identifier or reviewer explanation is appended.
 
-This separation makes a testable prediction. Hold the request, draft and decision to recheck fixed. Replacing a cited belief can alter the review input while leaving every byte of the editor input unchanged. Under restoration, replacing the selected fact should change precisely its field. We test both predictions in Section~\ref{sec:visibility}.
+The two paths make distinct predictions when a source changes but $q$, $y$ and the action stay fixed. Replacing a cited belief can alter the review input while leaving every byte of the editor input unchanged. Under restoration, replacing the selected fact should change precisely its field. We test both predictions in Section~\ref{sec:visibility}.
 
 \subsection{Writing on the user's behalf}
 
