@@ -104,7 +104,7 @@ for panel, n in (("RPEval", 42), ("Balanced", 20), ("Additional", 37)):
     for group, linked in (("Linked", 1), ("No link", 0), ("All selected", None)):
         part = [v for v in rows if linked is None or v[0] == linked]
         counts[panel][group] = [sum(v[1] for v in part), sum(v[2] for v in part), len(part)]
-print(json.dumps({"Table 1": result, "Table 10": counts}, indent=2))
+print(json.dumps({"Verification comparison": result, "Table 10": counts}, indent=2))
 """]
     return "\n\n".join(lines)
 
@@ -244,7 +244,21 @@ optional-first cases under the same instruction. The control allocates
 the same number of writes per question uniformly among eligible records.
 We use the exact mean and resample whole questions 10,000 times.
 
-## Table 1 paired RPEval results and Table 10 direct writing
+## RPEval with two writers and two graders
+
+    python -I -B -S two_writer_report.py
+    python -I -B -S light_ablation.py
+    python -I -B -S profile_length_report.py
+
+The first command reconstructs Tables 1 and 9, with the writer named first.
+Each anonymous row preserves question group, preference count and four grades
+per method. It applies Holm correction to all 16 paired sign-flip tests.
+The second command replays the branch switches in Table 5 for light execution.
+The third compares role order, record length and uniform allocation on the
+31 mixed-order questions. The remaining assignments contribute zero paired
+change to the estimate on 1,129 profiles.
+
+## Verification comparison and Table 10 direct writing
 
     python -I -B replay_tables.py
     python -I -B replay_light.py
@@ -326,7 +340,9 @@ def main():
     for i, row in enumerate(profile["rows"]):
         row["key"], row["question"] = i, numbers[row["question"]]
     files["profile_pairs.json"] = json.dumps(profile, separators=(",", ":"))+"\n"
-    for name in ("profile_report.py", "profile_pair_stats.json"):
+    for name in ("two_writer_report.py", "two_writer_scores.json", "light_ablation.py",
+                 "light_ablation.json", "profile_length_report.py", "profile_length_scores.json",
+                 "profile_report.py", "profile_pair_stats.json"):
         files[name] = (EXP/name).read_text(encoding="utf-8")
     files["request_plans.json"] = (EXP/"request_plans.json").read_text(encoding="utf8")
     files["replay_request.py"] = (HERE/"replay_request.py").read_text(encoding="utf8")
@@ -348,7 +364,8 @@ def main():
         with ZipFile(path) as z:
             require(set(z.namelist())==set(files), "Unexpected files")
             z.extractall(tmp)
-        for cmd in ("replay_policy.py", "replay_edits.py", "replay_letters.py", "replay_selection.py",
+        for cmd in ("two_writer_report.py", "light_ablation.py", "profile_length_report.py",
+                    "replay_policy.py", "replay_edits.py", "replay_letters.py", "replay_selection.py",
                     "replay_route.py", "replay_grades.py"):
             subprocess.run([sys.executable, "-I", "-B", "-S", cmd], cwd=tmp, check=True,
                            stdout=subprocess.PIPE)
@@ -378,7 +395,7 @@ def main():
         require(json.loads(stats) == load("request_only_stats"), "Request-only contrast changed")
         replay = subprocess.check_output([sys.executable, "-I", "-B", "-S", "replay_tables.py"], cwd=tmp)
         result = json.loads(replay)
-        require(result["Table 1"] == expected, "Wrong Table 1 replay")
+        require(result["Verification comparison"] == expected, "Wrong verification replay")
         check_light = subprocess.check_output([sys.executable, "-I", "-B", "-S", "replay_light.py"], cwd=tmp)
         require(json.loads(check_light)==light,"One-call benchmark changed")
         for panel, rows10 in direct.items():

@@ -57,12 +57,12 @@ Ten of 22 personal edits and 27 of 133 judgments repeat a four-word phrase uniqu
 
 \subsection{When does a second choice matter?}
 
-On RPEval the reader ranks optional use first for 124 withheld preferences. QAMC selects 42. Verification finds a grounded use for 34, raising correct answers on the 42 from 10 to 32. This brings the total from 448 to 470 with the general route fixed (Table~\ref{tab:branches}). All three graders agree on 19 corrections, each involving a decisive preference.
+The RPEval reader ranks optional use first for 124 withheld preferences. QAMC selects 42 for rewriting. Enabling this branch alone raises whole-answer accuracy by 4.33 points [2.24, 6.69]. Updating only the general branch adds 0.83 points [$-0.68$, 2.37] (Table~\ref{tab:branches}). The branches act on disjoint requests. Across three graders the combined gain is 30 to 32 answers (Table~\ref{tab:regrade}).
 
 \begin{table}[t]
 \centering\small
 \input{advice_steps}
-\caption{RPEval with verification. Each ablation restores the original answer on one disjoint set of changes, either 52 general responses or 34 verified rewrites.}
+\caption{RPEval branch ablations with Qwen writing and grading. General changes 52 inputs. Advice rewrites 42 answers in light mode and 34 with verification.}
 \label{tab:branches}
 \end{table}
 
@@ -101,7 +101,7 @@ We give the same one-call writer the task and a preference, withholding its rank
 
 We next fix the number of writes \emph{within each question}. QAMC beats the mean over all allocations to optional-first profiles on all 17 questions where the orders differ. Across 240 profiles, QAMC solves 207 against an expected 191.65, a gain of 6.40 points [3.64, 9.48].
 
-We repeat the comparison with interleaved writes on 36 newly constructed questions and six profiles each. With 15 writes across the 12 questions where the selection can differ, the gain over uniform allocation is 3.06 points [1.50, 4.84] under Qwen and 1.65 [0.12, 3.27] under DeepSeek. Selecting the longest records ties the ranking here and trails it by 3.96 points on the earlier panel (Appendix~\ref{sec:fresh}).
+On 36 new questions with six profiles each, interleaved writes give a gain of 3.06 points [1.50, 4.84] over uniform allocation under Qwen and 1.65 [0.12, 3.27] under DeepSeek. Longest-first ties role order here. On a further 1,129 profiles, role order leads longest-first by 0.93 points [0.35, 1.64] and 0.75 [0.18, 1.46], respectively (Appendix~\ref{sec:fresh}).
 
 \lead{What changes after selection?}
 Of 42 selected RPEval preferences, 34 have a verified link. Both variants solve 30 of these. On the other eight, retaining the draft solves two and light execution solves six (Table~\ref{tab:profiles}). On the new panel both graders count four gains and no losses for light execution relative to verification.

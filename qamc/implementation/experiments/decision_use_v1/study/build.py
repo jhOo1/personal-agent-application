@@ -43,19 +43,42 @@ def write(f, s):
     f.write_text(s.rstrip()+"\n",encoding="utf8",newline="\n")
 
 
-def history():
-    main = READ(ORIGINAL/"tables/main.tex").split(r"\end{table*}")[0]
-    rows = main.split(r"\begin{widetable}{llrrrrrrrrr}{22}")[-1].split(r"\end{widetable}")[0]
-    assert rows.count(r"&\Q{}&")==2 and "&517" not in rows
-    rows = rows.replace(r"\rowcolor{ours}&\Q{}&",r"&\Base{}&")
-    rows = "\n".join(line for line in rows.splitlines() if r"\Delta" not in line)
+def advice_table(judge):
+    import two_writer_report as tw
+    data = tw.read(EXP/"two_writer_scores.json")
+    tw.validate(data)
+    primary = tw.read(EXP/"two_writer_primary.json")
+    assert [r[:2]+[v[::2] for v in r[2:]] for r in data] == primary
+    blocks = []
+    for writer in ("Qwen", "DeepSeek"):
+        j = tw.CELLS.index(writer+"-"+judge)
+        scores = []
+        for m in range(len(tw.METHODS)):
+            row = []
+            for region in ("explicit", "implicit", "overall"):
+                start, end = tw.REGIONS[region]
+                s = tw.stats(data[start:end], j, m)
+                row.extend([100*s["hits"]/s["positions"], 100*s["correct"]/s["n"], s["Sev"]])
+            scores.append(row+[s["UPB"]])
+        blocks.append(r"\multicolumn{11}{@{}l}{\emph{"+writer+r" writer}}\\"+"\n"+
+                      body(scores, [*tw.METHODS[:-1],r"\rowname"], {2,5,8,9}))
+    caption, label = {
+        "Qwen": (r"RPEval with Qwen grading. Both writers use the same upstream decisions per method. Each presentation style covers 150 single- and 150 multiple-preference cases. Micro and Macro are percentages. Severity (Sev.) and underuse (UPB) range from 0 to 5.", "advice"),
+        "GLM": (r"GLM grades the same 6,000 answers as in Table~\ref{tab:advice}. Bold marks the best score for each writer.", "backbones")
+    }[judge]
     return r"""\begin{table*}[t]
 \centering\small
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrrrrr@{}}
-""" + rows + r"""
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{Explicit}&\multicolumn{3}{c}{Implicit}&\multicolumn{4}{c}{Overall}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-11}
+Method&Micro\up&Macro\up&Sev.\dn&Micro\up&Macro\up&Sev.\dn&Micro\up&Macro\up&Sev.\dn&UPB\dn\\
+\midrule
+""" + "\n\\midrule\n".join(blocks) + r"""
+\bottomrule
 \end{tabular*}
-\caption{Earlier RPEval runs of the original compiler and external methods with Qwen grading. Qwen3.8-Flash has 600 matched presentations and GPT-4.1 has 517. The updated controller is evaluated in Table~\ref{tab:advice} on a separate paired run.}
-\label{tab:backbones}
+\caption{""" + caption + r"""}
+\label{tab:""" + label + r"""}
 \end{table*}"""
 
 
@@ -272,13 +295,16 @@ def advice_steps():
             for o in ("BCA","BAC")] == [(20,5,16),(51,46,39)]
     data = comparisons.load("branch_replay")["rpeval"]
     fields = ["Micro", "Macro", "Judge", "UPB"]
-    methods = ["v41","without_specialist","without_general","candidate"]
-    scores = [[data[k]["scores"][f] for f in fields] for k in methods]
+    import light_ablation
+    ab = light_ablation.compute(comparisons.load("light_ablation"))["table"]
+    scores = [ab[k] for k in ("original","general","advice")]
+    scores += [[data["candidate"]["scores"][f] for f in fields],ab["both"]]
+    assert [round(v[1]*6) for v in scores] == [443,448,469,470,474]
     return r"""\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule
 Policy&Micro\up&Macro\up&Sev.\dn&UPB\dn\\
 \midrule
-""" + body(scores, [r"\Base", "General only", "Reread only", r"\rowname"], {2,3}) + r"""
+""" + body(scores, [r"\Base", "General only", "Advice only", "Both (verify)", r"\rowname{} (both)"], {2,3}) + r"""
 \bottomrule
 \end{tabular*}"""
 
@@ -391,33 +417,10 @@ Grader&View&Voice&Memo&Stable&Joint\\
 def panels():
     text=tables.render()
     assert text==READ(EXP/"CANDIDATE.md")
-    rp=group(text,"## RPEval",["Des2Gen","v4.1","QAMC candidate"])
-    light,_=package_advice.light_results()
-    assert (light["delta"],light["ci"])==(13.67,[7.0,20.14])
-    rp.append(light["explicit"][:3]+light["implicit"][:3]+light["overall"])
-    rows = comparisons.load("des2gen_pairs")["rows"]
-    def solved(split):
-        items = [r for r in rows if r[0].startswith(split+"-")]
-        return len(items), sum(r[4] for r in items), sum(r[8] for r in items)
-    assert [solved(k) for k in ("explicit-single","implicit-single","explicit-multi","implicit-multi")] == [
-        (150,130,127),(150,131,128),(150,71,112),(150,60,103)]
     letters=group(text,"## BenchPreS",["Selectivity","Des2Gen","v4.1","QAMC candidate"])
     persist=group(text,"## PersistBench",["MemGate","MemAdapter","v4.1",
                  "QAMC before draft review","QAMC with restored facts and general checks"])
-    return r"""\begin{table*}[t]
-\centering\small
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrrrr@{}}
-\toprule
-&\multicolumn{3}{c}{Explicit}&\multicolumn{3}{c}{Implicit}&\multicolumn{4}{c}{Overall}\\
-\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-11}
-Method&Micro\up&Macro\up&Sev.\dn&Micro\up&Macro\up&Sev.\dn&Micro\up&Macro\up&Sev.\dn&UPB\dn\\
-\midrule
-""" + body(rp,["Des2Gen",r"\Base","QAMC (verify)",r"\rowname{} (light)"],{2,5,8,9}) + r"""
-\bottomrule
-\end{tabular*}
-\caption{RPEval with Qwen3.8-Flash. Each presentation style has 150 single- and 150 multiple-preference cases. The two QAMC variants share 558 answers and differ in how they handle 42 selected profiles. Micro and Macro are percentages. Severity (Sev.) and under-personalization (UPB) range from 0 to 5.}
-\label{tab:advice}
-\end{table*}
+    return advice_table("Qwen") + r"""
 
 \begin{table}[t]
 \centering\small
@@ -504,7 +507,7 @@ def build(root, proof=None, publish=False):
     write(root/"brief_table.tex",brief_table())
     write(root/"revisions.tex",revisions_table())
     write(root/"allocation.tex",allocation())
-    write(root/"backbones.tex",history())
+    write(root/"backbones.tex",advice_table("GLM"))
     paper="\n".join(READ(f) for f in root.glob("*.tex"))
     write(root/"bibliography.tex",bibliography(paper))
     figure(root/"editor.pdf")

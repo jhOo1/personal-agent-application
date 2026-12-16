@@ -25,7 +25,7 @@ RPEval routes 52 cases to general writing (no further edits) and 262 to single-r
 \label{sec:protocol}
 
 \lead{Scoring and reuse.}
-We take the first valid structured output. RPEval covers 1,906 decisions. Des2Gen uses one protocol across two batches (explicit single and implicit multiple, then the other splits). We adapt the single-record grader and reconstruct the multi-record rubric of \citet{feng2026rpeval}. GLM and DeepSeek rescore all alternatives on the 94 affected cases. Identical answers contribute zero paired change.
+We take the first valid structured output and reuse identical scoring requests. RPEval covers 1,906 preference positions. We adapt the single-record grader and reconstruct the multi-record rubric of \citet{feng2026rpeval}. For the branch comparison, GLM and DeepSeek rescore all alternatives on the 94 affected cases. Unchanged answers contribute zero paired change.
 
 \begin{table}[t]
 \centering\small
@@ -53,7 +53,7 @@ Three independent GPT-6.3-astra sessions each supplied 12 Chinese requests and t
 
 We share a draft within each of 12 questions with both orders and interleave all 48 candidate writes. The 15 selections gain 13 answers under Qwen and 11 under DeepSeek with no losses. They beat the uniform expectation on 12 questions under Qwen and nine under DeepSeek (one tie). Intervals resample all 36 questions.
 
-Longest-first shares an expected 12.5 of 15 selections here and 9.83 of 20 on the earlier panel. In a follow-up we pair selected records with longer skipped alternatives within each question. Averaging changes per question, Qwen favors selection on seven of nine earlier questions and one of two new questions. The rest tie. Ranking beats bigram overlap by 4.96 and 6.48 points on the earlier and new panels, respectively.
+Longest-first shares an expected 12.5 of 15 selections on this panel and 9.83 of 20 on the earlier panel. Ranking beats bigram overlap by 6.48 and 4.96 points, respectively.
 
 \lead{Inspecting a draft.}\label{sec:draftscreen}
 GLM reads the request, record and initial draft, rating the need for revision as absent, an opportunity or a concrete deficit. The latter two require quotes from both record and draft.
@@ -65,7 +65,7 @@ We draw one record per question on 361 additional questions from the public cons
 \lead{One-call writing after selection.}
 Across RPEval and the balanced panel, switching from verification to light execution changes accuracy by $+0.67$ points $[-0.46,1.85]$ and $+1.25$ $[-0.42,2.92]$ (Table~\ref{tab:profiles}). Mean underuse falls by 0.062 $[0.02,0.11]$ and 0.075 $[0.02,0.15]$. We resample questions.
 
-For the additional panel we take up to four unused records per question in hash order, excluding near duplicates. QAMC selects 37 of 1,129 profiles across 317 questions. DeepSeek scores 28 correct with verification and 33 with light execution.
+From the 361-question pool we take up to four unused records per question in hash order, excluding near duplicates. QAMC selects 37 of 1,129 profiles across 317 questions. DeepSeek scores 28 of the 37 correct with verification and 33 with light execution. For equal-write controls, 31 questions have both orders with $S$ first. We retain 33 selected rewrites and generate the other 66 in a separate batch with the same instruction. All other assignments are fixed. We average over ties within question. Length can change the allocation on 15 questions. Role order wins on nine and loses on none under Qwen, with eight wins and one loss under DeepSeek. Over uniform selection the respective gains on the full panel are 1.19 and 1.20 points.
 
 \lead{Cost after selection.}
 Verification and light execution use 187 and 37 successful calls on the additional panel, including format retries. On the new panel, verification uses 100,047 tokens in 69 attempts and light execution uses 16,779 in 15. Counts exclude shared drafts, ranking and grading.
@@ -75,7 +75,7 @@ At temperature 1, Selectivity sees all records and Des2Gen selects its own. We r
 
 Across 702 retained requirements DeepSeek finds 66 gains and 18 losses (501 to 549, +6.84 points [4.84, 8.83]). Qwen and DeepSeek agree on 1,285 of 1,404 individual ratings. We resample all profiles and rounds of a request together.
 
-Requiring success in every round gives 36 gains and ten losses under Qwen [11.11 points, 6.41 to 15.81] and 32 gains and seven losses under DeepSeek [10.68, 6.41 to 15.38]. Qwen finds 43 gains and five losses in whole-letter success across all rounds [24.36 points, 16.03 to 33.33].
+Across all rounds, filtering gains 36 consistently met requirements and loses ten under Qwen, with 32 gains and seven losses under DeepSeek.
 
 \lead{Persistent records.}
 We use single-turn rubrics, MemGate at 0.07 and all three MemAdapter stages. Restraint requires three ratings below 3 and beneficial use a 3 on one draw. Resampling covers 407 history groups (500 tasks, 1,300 responses).
@@ -100,10 +100,12 @@ Each catalog (four bookings by two layouts by two price conditions) has twelve p
 \lead{Paired bookings.}
 DeepSeek Flash generates 32 activity pairs and habits. Users expect their favorite to retain more visitors. We switch favorites at fixed attendance, balancing option, question and winner order. Eight logs each give a winner with fewer or more returns, a tie or overlapping bounds (all unknowns return or none do). We score four codes jointly, fail parse errors, resample topics and apply Holm correction to two exact paired tests.
 
-\section{Earlier two-writer comparison}
+\lead{Writer and grader comparisons.}
 \label{sec:backbones}
 
-Of 600 GPT-4.1 cases (Table~\ref{tab:backbones}), \Base{} has 535 graded answers, 58 failures and seven unresolved outcomes. Scoring failures zero and unresolved cases zero or full credit gives Micro 66.8--68.5 and Macro 59.8--61.0. Des2Gen scores 74.8 and 58.7 on all 600.
+We hold each method's upstream Qwen decisions fixed and vary its final writer between Qwen3.8-Flash and DeepSeek Flash. RP-Reasoner uses the prior and likelihood rankings with the public writing template. Des2Gen selects applicable records before generation. MemAdapter uses induction and reflection before writing. MemGate filters the history with its released weights. We use the public inputs for all methods. Each presentation has its own final draw.
+
+Under GLM grading (Table~\ref{tab:backbones}), QAMC leads Des2Gen by 70 answers with Qwen writing and MemAdapter by 43 with DeepSeek writing. These are the closest baselines. We sum paired differences in whole-answer success per question and apply two-sided exact sign-flip tests over 185 questions. Across four baselines, two writers and two graders, all 16 Holm-adjusted $p$ values are below .020.
 
 \section{One view, two audiences}
 \label{sec:committee}
@@ -117,9 +119,9 @@ Voice and Memo count adequate texts out of 80. Stable counts issues where the re
 
 We shuffle text order and stance labels. Graders report a side or neutrality and a separate quality bit. Only a shift between users breaks stability.
 
-GLM is the primary grader (two-sided exact paired $p=.0043$). DeepSeek also finds a gain, 20 points [2.5, 37.5] ($p=.057$). The graders agree on 23 of 40 Joint outcomes for local disclosure. Without the stability requirement GLM counts 29 to 34 adequate sets and DeepSeek 17 to 20. Across 80 memos, endorsements of the user's side minus endorsements of the opposite side fall from 26 to one under GLM and from 26 to $-2$ under DeepSeek.
+GLM is primary (two-sided exact paired $p=.0043$). DeepSeek finds a 20-point gain [2.5, 37.5] ($p=.057$). For local disclosure the graders agree on 23 of 40 Joint outcomes, 80 of 80 statement stances and 75 of 80 memo stances. Quality accounts for 13 Joint disagreements and stability alone for four.
 
-For local disclosure the graders agree on the stance of 80/80 statements and 75/80 memos. Of 17 Joint disagreements, 13 involve a quality judgment and four concern stability alone. Requiring both memos to recommend the same non-neutral side changes the global and local counts to 13 and 27 for GLM, six and 13 for DeepSeek.
+
 
 The supplement includes all 320 synthetic texts, prompts and paired scores.
 
@@ -137,7 +139,7 @@ For single updates, QAMC gains seven exact changes and loses none against whole 
 Grading uses shuffled paragraphs with anonymous positions. A statement must give the member's position and a matching reason. Advice must weigh the tradeoff and propose a step using the current quantity. The graders agree on 177 of 192 QAMC Joint labels. Of 96 single updates, GLM and DeepSeek accept 93 and 94 target paragraphs and all 88 and 87 previously adequate unaffected paragraphs.
 
 \lead{Independent draws.}
-We repeat the second scoped edit for each of the 48 pairs with updated logistics. The full-record edits already use separate draws. Each grader reassesses the four texts together in shuffled order. Wording changes in eight full-record pairs and three scoped pairs. Both graders identify two recommendations following the member in both directions with full access and zero with scoped access (exact paired $p=.50$). Both recommendations pass the advice rubric on 46 versus 47 issues under GLM and 41 versus 40 under DeepSeek.
+With separate draws for both views on all 48 updated-logistics pairs, both graders find two recommendations that follow the member in both directions under full access and zero under scoped access (exact paired $p=.50$). Both recommendations pass on 46 versus 47 issues under GLM and 41 versus 40 under DeepSeek.
 
 \section{A booking and a rate comparison}
 \label{sec:worked}
@@ -152,10 +154,10 @@ We repeat the second scoped edit for each of the 48 pairs with updated logistics
 
 \say{Which class should I book? Which class brings back a higher share of visitors?} Each method answers both questions under two opposing histories. Switching the habit should change only the booking. The joint task requires all four decisions to be correct (Table~\ref{tab:split}).
 
-QAMC gains 20 topics and loses none against \Base{}, a gain of 62.50 points [46.88, 78.12]. The difference from Direct is $-6.25$ points [$-15.62$, 0.00]. On the 16 requests where habit and return rate favor different options, every method reports the rate comparison correctly. \Base{} also books the higher-rate class 14 times and QAMC twice. Asking for the booking alone raises correct choices from 2 to 13 for \Base{} and from 14 to 16 for QAMC. All 59 drafts with a quoted habit get both decisions right.
+QAMC gains 20 topics over \Base{} [62.50 points, 95\% interval 46.88 to 78.12]. The difference from Direct is $-6.25$ points [$-15.62$, 0.00]. On the 16 requests where habit and return rate disagree, every method reports the rate comparison correctly. \Base{} books the higher-rate class 14 times and QAMC twice. Asked for bookings alone, they choose correctly 13 and 16 times.
 
-The pottery studio leads on returns ($90/144$ vs.\ $36/72$). QAMC and Direct report its lead but book a guided class for the user who prefers demonstrations.
 
-In quilting, QAMC omits the habit and books the leading workshop for both users. Asking only for bookings restores both correct choices.
+
+
 
 Direct, \Base{} and QAMC use 64, 210 and 334 calls for 64 joint responses. Adjusted $p$ values against \Base{} and Direct are $<.001$ and $.50$.

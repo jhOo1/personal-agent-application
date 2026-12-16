@@ -4,17 +4,17 @@
 \input{panels}
 
 \lead{Comparisons.}
-We ask how well personal agents advise a user, write on their behalf and balance helpful use against overreach. We compare QAMC with external methods and with our original compiler (\Base). \Base{} selects advice records before writing, filters letter preferences by recipient and gates history once per general request. It performs no draft review. We retain original outputs wherever the intervention leaves the writer input identical. Evaluation labels enter scoring only. Appendix~\ref{sec:protocol} describes the paired runs and scoring procedures.
+We compare QAMC with external methods and an initial compiler (\Base). \Base{} selects advice records before writing, filters letter preferences by recipient and gates history once per general request. It performs no draft review. We reuse identical writer inputs within paired comparisons. Evaluation labels enter scoring only.
 
-We developed the policies on these three panels. Qwen3.8-Flash generates and grades the responses. GLM-5.3-Flash and DeepSeek Flash independently grade selected pairs. We compare complete systems at their own call counts and isolate evidence access at equal edit counts in Section~\ref{sec:visibility}. We report changes in percentage points and 95\% intervals from 10,000 paired bootstrap draws over questions, writing requests or shared histories.
+We developed the policies on the three benchmark panels. Qwen3.8-Flash is the default writer and grader. On RPEval, we also use DeepSeek Flash as writer and GLM-5.3-Flash as grader, crossing both choices. We report 95\% intervals from 10,000 paired bootstrap draws over questions, writing requests or histories (Appendix~\ref{sec:protocol}).
 
 \subsection{Which preferences should affect advice?}
 
-RPEval \citep{feng2026rpeval} scores the generated answer against each preference's intended role. Micro counts correct uses. In multi-preference requests, 1,282 of 1,606 records should go unused. Macro gives a request credit only if the answer handles every preference correctly. A separate score rates overall error severity from 0 to 5.
+RPEval \citep{feng2026rpeval} measures correct use or omission per preference (Micro) and success on every preference in an answer (Macro). Each writer handles 600 presentations of 185 questions. In multi-preference requests, 1,282 of 1,606 records should go unused.
 
-With light execution QAMC solves 474 of 600 presentations of 185 questions against 392 for Des2Gen, a gain of 13.67 points [7.00, 20.14] (Table~\ref{tab:advice}). Across three graders it gains 30 to 32 net correct answers over \Base{} (Table~\ref{tab:regrade}).
+QAMC leads in whole-answer accuracy with both writers (Table~\ref{tab:advice}). Against MemAdapter, the strongest baseline under Qwen grading, it gains 72 answers with Qwen as writer ($+12.00$ points [5.99, 17.93]) and 56 with DeepSeek ($+9.33$ [2.91, 15.69]). GLM confirms the ordering of QAMC over all four baselines (Table~\ref{tab:backbones}).
 
-For one preference, light execution recovers 32 net answers over \Base{} (259 vs.\ 227 of 300), close to Des2Gen's 261. For multiple preferences, both variants solve 215 of 300, against 216 for \Base{} and 131 for Des2Gen. Mean underuse across all 600 falls from 0.75 to 0.48 with light execution. Appendix~\ref{sec:backbones} gives the earlier two-writer study.
+The contrast with Des2Gen localizes the gain. With Qwen writing and grading, QAMC solves 215 multiple-preference cases against 131, and 259 single-preference cases against 261 out of 300 each. QAMC lowers overall severity from 1.53 to 1.04 but leaves more preferences underused (0.48 vs.\ 0.09).
 
 \subsection{Which requirements survive a letter?}
 
