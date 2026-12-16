@@ -401,8 +401,8 @@ def figure(dest):
 
 def build(root, proof=None, publish=False):
     check_selective_use()
-    for name in ["motivation_clean.png","method_clean.png"]:
-        shutil.copyfile(ORIGINAL/"figures"/name,root/name)
+    shutil.copyfile(ORIGINAL/"figures"/"motivation_clean.png",root/"motivation_clean.png")
+    shutil.copyfile(HERE/"figures"/"method.pdf",root/"method.pdf")
     shutil.copyfile(ORIGINAL/"acl.sty",root/"acl.sty")
     for tex in HERE.glob("*.tex"):
         write(root/tex.name, READ(tex))

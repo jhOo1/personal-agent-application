@@ -4,7 +4,7 @@
 \input{panels}
 
 \lead{Comparisons.}
-We ask how well personal agents advise a user, write on their behalf and balance helpful use against overreach. We compare QAMC with external methods and with our original compiler (\Base). The latter uses the advice and correspondence policies illustrated in Figure~\ref{fig:compiler}, a request-level gate for general tasks and no draft review. We retain original outputs wherever the intervention leaves the writer input identical. Evaluation labels enter scoring only. Appendix~\ref{sec:protocol} distinguishes the paired runs and describes the scoring procedures.
+We ask how well personal agents advise a user, write on their behalf and balance helpful use against overreach. We compare QAMC with external methods and with our original compiler (\Base). \Base{} selects advice records before writing, filters letter preferences by recipient and gates history once per general request. It performs no draft review. We retain original outputs wherever the intervention leaves the writer input identical. Evaluation labels enter scoring only. Appendix~\ref{sec:protocol} describes the paired runs and scoring procedures.
 
 We developed the policies on these three panels. Qwen3.8-Flash generates and grades the responses. GLM-5.3-Flash and DeepSeek Flash independently grade selected pairs. We compare complete systems at their own call counts and isolate evidence access at equal edit counts in Section~\ref{sec:visibility}. We report changes in percentage points and 95\% intervals from 10,000 paired bootstrap draws over questions, writing requests or shared histories.
 

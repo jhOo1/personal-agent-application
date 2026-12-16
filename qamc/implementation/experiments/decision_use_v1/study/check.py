@@ -53,6 +53,8 @@ def verify():
         root = Path(temp)
         with ZipFile(SOURCE) as archive:
             check(archive.testzip() is None, "Damaged archive")
+            check(archive.read("method.pdf") == (HERE / "figures" / "method.pdf").read_bytes(),
+                  "Figure 2 changed since typesetting")
             for name in archive.namelist():
                 check(name == Path(name).name and Path(name).suffix in (".tex",".sty",".png",".pdf"),
                       "Unexpected source member")

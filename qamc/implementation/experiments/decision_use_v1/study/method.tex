@@ -3,12 +3,12 @@
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=.965\textwidth]{method_clean.png}
-\caption{The three distinctions and the initial compiler. \emph{Drive} denotes the Dominate role of RPEval \citep{feng2026rpeval}. Withdrawing the venue preference also withdraws its instruction. In a message to the restaurant, the allergy determines what to ask and a writing preference determines what to emphasize. Section~\ref{sec:edit} describes when QAMC revisits a decision.}
+\includegraphics[width=\textwidth]{method.pdf}
+\caption{QAMC separates what prompts a check from what reaches the writer. The middle examples show three paths. In menu advice, \mbox{$S>D>I$} (Support, Dominate, Ignore) triggers a second reading of a withheld preference. Without a verified link, QAMC keeps the draft. Green arrows carry personal evidence. The striped arrow requests a fresh judgment without passing on the user's belief.}
 \label{fig:compiler}
 \end{figure*}
 
-Given a request $q$ with current facts, records $H=(m_i)$ and an initial response $y$ when available, QAMC decides what to inspect and what to pass on to the writer.
+Given a request $q$ with current facts, records $H=(m_i)$ and an initial response $y$ when available, QAMC selects the decisions to inspect and compiles the evidence each writer may use (Figure~\ref{fig:compiler}).
 
 \lead{A writing action and its evidence.}
 An inspection returns an action $a$ (keep, write, or edit) and permitted uses $U$ of personal records. A writer sees $q$ and $U$, plus the draft for edits. Even with $U=\varnothing$, the agent can either keep a draft or revise it from task evidence alone.
@@ -38,38 +38,10 @@ An allergy can guide both a dish choice and a question to the kitchen. Once the 
 \lead{Is an optional preference safe to omit?}
 Two users ask for an anniversary dinner menu. One cooks only simple recipes. The other enjoys spicy food. The reader ranks both preferences as optional. Its next choice for simplicity is to require it. For spice, it is to omit it. The uncertainty concerns \emph{how strongly} simplicity should constrain the menu and \emph{whether} spice should enter it at all.
 
-Let $\pi$ rank optional support ($S$), decisive use ($D$) and omission ($I$) using the prior of \citet{feng2026rpeval}. When $S$ ranks first for a single withheld preference, QAMC reopens the choice only if $D$ ranks second. A second reader must link a source span to a decision. Without a link the answer stands. The order determines \emph{what to inspect}. The link determines \emph{what the writer may use}.
+We rank optional support ($S$), decisive use ($D$) and omission ($I$) using the prior of \citet{feng2026rpeval}. For a single withheld preference, only $S>D>I$ triggers a second reading. The reader must link a source span to a decision, such as which recipes to suggest given the user's cooking skills. Without a link the answer stands. The order determines \emph{what to inspect}. The link determines \emph{what the writer may use}.
 
 \lead{After writing.}
-A draft can reveal a missing fact or a questionable inference. Both review paths return an action and its evidence (Algorithm~\ref{alg:use}). The editor sees the result of the review without receiving the reviewer's reasoning.
-
-\begin{figure}[t]
-\hrule\smallskip
-\small
-\refstepcounter{algorithm}\label{alg:use}
-\textbf{Algorithm \thealgorithm.\enspace QAMC}\\[3pt]
-\textbf{Input} Request $q$, history $H$, initial answer $y_0$ and role order $\pi$ when available.
-\begin{tabbing}
-\hspace{1em}\=\hspace{1em}\=\kill
-$r\gets\mathrm{Route}(q,H)$\\
-\textbf{if} $r$ is single-record advice\\
-\> \textbf{if} already admitted or $\pi\ne(S,D,I)$\\
-\>\> \textbf{return} $y_0$\\
-\> $(a,U)\gets\mathrm{ReadForUse}(q,H)$\\
-\textbf{else} $(a,U)\gets\mathrm{Prepare}_r(q,H,y_0)$\\
-$y\gets\mathrm{Execute}(q,y_0,a,U)$\\
-\textbf{if} $r$ is not general, \textbf{return} $y$\\[2pt]
-$(b,V)\gets(\mathrm{keep},\varnothing)$\\
-\textbf{if} eligible for personal review\\
-\> $A\gets\mathrm{VerifyRepair}(q,H,U,y)$\\
-\> \textbf{if} $A\ne\varnothing$, $(b,V)\gets(\mathrm{edit},H|_A)$\\
-\textbf{else if} $U=\varnothing$ and a belief is linked\\
-\> \textbf{if} the reviewer flags a passage in $y$\\
-\>\> $(b,V)\gets(\mathrm{edit},\varnothing)$\\
-\textbf{return} $\mathrm{Execute}(q,y,b,V)$
-\end{tabbing}
-\hrule
-\end{figure}
+QAMC can revisit a general draft once. A personal review takes priority when eligible. Otherwise a private belief may prompt a check of the reasoning. Both paths require the reviewer to locate a problem in the draft before an edit can proceed. The editor receives the request, the draft and only the evidence authorized for that edit.
 
 \lead{Restore.}
 An eligible personal review ties a proposed correction to a passage of the draft and a set of source identifiers. Resolving a person, completing a fact or combining details requires a missing source. Enforcing a limit requires a constraint already in view. When the draft writer had no personal evidence, another reader who cannot see the draft must corroborate at least two distinct sources. A successful review sends the editor the selected records together with $q$ and $y$.
