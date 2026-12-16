@@ -63,11 +63,21 @@ def files():
         "preserve": literal(EXP / "letter_joint.py", "PRESERVE"),
     }
     data = panel()
+    follow = json.loads((EXP / "letter_follow_scores.json").read_bytes())
+    old = [[[pair for row in request if row[1] == turn and row[3] for pair in row[-1]]
+            for request in data["deliveries"]] for turn in range(1, 4)]
+    if old != [[[bits[:2] for bits in group] for group in turn] for turn in follow]:
+        raise ValueError("Draft follow labels not aligned to the original panel")
+    if not all(len(bits)==4 and all(type(x) is int and x in (0,1) for x in bits)
+               for turn in follow for group in turn for bits in group):
+        raise ValueError("Expected four binary follow flags")
     def numerical(x):
         return type(x) is int or (type(x) is list and all(map(numerical, x)))
     if not all(map(numerical, data.values())):
         raise ValueError("Only integer observations may be exported")
     return {"letters.json": json.dumps(data, separators=(",", ":")) + "\n",
+            "letter_follow_scores.json":json.dumps(follow,separators=(",",":"))+"\n",
+            "letter_follow_replay.py":(EXP/"letter_follow_replay.py").read_text(encoding="utf8"),
             "letter_prompts.json": json.dumps(prompts, indent=2) + "\n",
             "README_Letters.md": README,
             "replay_letters.py": (HERE / "replay_letters.py").read_text(encoding="utf-8")}
@@ -79,6 +89,14 @@ Run `python -I -B replay_letters.py` with Python 3.11 or later. This offline ana
 uses only the standard library. It reproduces the four delivery rows, the draft
 comparison and the paired editing experiment from numerical observations.
 It does not regenerate letters or rerun the judges.
+
+Run python -I -B -S letter_follow_replay.py for the second grader on
+retained requirements. The scores file contains four observations per
+requirement, Qwen on full and filtered drafts, then DeepSeek on both.
+Its first two bits per position match the corresponding pair in letters.json.
+The 39 request groups, six retained requirements per group and three
+rounds are aligned. Both conditions use drafts before presentation edits.
+DeepSeek graded the applicable attributes only under the same instructions.
 
 ## Reading the observations
 

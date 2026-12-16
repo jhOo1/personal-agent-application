@@ -73,7 +73,9 @@ Verification and light execution use 187 and 37 successful calls on the addition
 \lead{Letters.}
 At temperature 1, Selectivity sees all records and Des2Gen selects its own. We retain 3,482 letters and retry 28 failed selections (4 \Base{}, 24 Des2Gen) unchanged to first validity (maximum 13 of 18 attempts). All methods complete 1,170 trials. Qwen rates five preferences and completeness separately. The one-edit test covers two brevity profiles on 31 requests after an eight-request pilot. The concise, courteous profile moves from 0 to 45 Joint passes out of 117. The short, simple profile stays at zero.
 
-In a follow-up on the paired drafts we require success in all three rounds. For retained requirements, filtering gives 36 gains and 10 losses [11.11 points, 6.41 to 15.81]. For whole letters it gives 43 gains and five losses [24.36 points, 16.03 to 33.33]. We resample requests.
+Across 702 retained requirements DeepSeek finds 66 gains and 18 losses (501 to 549, +6.84 points [4.84, 8.83]). Qwen and DeepSeek agree on 1,285 of 1,404 individual ratings. We resample all profiles and rounds of a request together.
+
+Requiring success in every round gives 36 gains and ten losses under Qwen [11.11 points, 6.41 to 15.81] and 32 gains and seven losses under DeepSeek [10.68, 6.41 to 15.38]. Qwen finds 43 gains and five losses in whole-letter success across all rounds [24.36 points, 16.03 to 33.33].
 
 \lead{Persistent records.}
 We use single-turn rubrics, MemGate at 0.07 and all three MemAdapter stages. Restraint requires three ratings below 3 and beneficial use a 3 on one draw. Resampling covers 407 history groups (500 tasks, 1,300 responses).
@@ -133,6 +135,9 @@ In Table~\ref{tab:revisions}, the two unconditional policies edit both paragraph
 For single updates, QAMC gains seven exact changes and loses none against whole editing [7.29 points, 2.08 to 13.54]. Against both with full access it gains twelve and loses none [12.50, 6.25 to 19.79]. We resample issues. Two-sided sign flips by issue give Holm-adjusted $p=.031$ and $.002$. All four edit locations match the updates on 44 of 48 issues for QAMC and 35 for whole editing.
 
 Grading uses shuffled paragraphs with anonymous positions. A statement must give the member's position and a matching reason. Advice must weigh the tradeoff and propose a step using the current quantity. The graders agree on 177 of 192 QAMC Joint labels. Of 96 single updates, GLM and DeepSeek accept 93 and 94 target paragraphs and all 88 and 87 previously adequate unaffected paragraphs.
+
+\lead{Independent draws.}
+We repeat the second scoped edit for each of the 48 pairs with updated logistics. The full-record edits already use separate draws. Each grader reassesses the four texts together in shuffled order. Wording changes in eight full-record pairs and three scoped pairs. Both graders identify two recommendations following the member in both directions with full access and zero with scoped access (exact paired $p=.50$). Both recommendations pass the advice rubric on 46 versus 47 issues under GLM and 41 versus 40 under DeepSeek.
 
 \section{A booking and a rate comparison}
 \label{sec:worked}

@@ -216,12 +216,14 @@ each rule from the full policy. Intervals cover the three-track mean change.
 ## Table 2 and the letter studies
 
     python -I -B -S replay_letters.py
+    python -I -B -S letter_follow_replay.py
 
 See README_Letters.md for delivery, filtering, three-round stability and brevity comparisons.
 
 ## Fixed-draft revision within one note
 
     python -I -B -S replay_notes.py
+    python -I -B -S note_repeat.py
 
 README_Revision.md describes the synthetic histories, paragraph assignments,
 counterfactual updates, editor inputs, paired ratings and topic-level tests.
@@ -360,6 +362,18 @@ def main():
         require(json.loads(regrade)==load("light_regrade_stats"),"Missing fixed-answer grades")
         notes = subprocess.check_output([sys.executable, "-I", "-B", "-S", "replay_notes.py"], cwd=tmp)
         require(json.loads(notes)==load("note_stats_confirm"),"Revision results changed")
+        repeat = subprocess.check_output([sys.executable, "-I", "-B", "-S", "note_repeat.py"], cwd=tmp)
+        repeated=json.loads(repeat)
+        require(len(repeated)==2 and all(d["n"]==48 and d["p"]==.5 and
+                [d[k]["text"] for k in ("full","scoped")]==[8,3] and
+                [d[k]["follows"] for k in ("full","scoped")]==[2,0]
+                for d in repeated.values()),"Unexpected independent repeat results")
+        follows = subprocess.check_output([sys.executable, "-I", "-B", "-S", "letter_follow_replay.py"], cwd=tmp)
+        extra = json.loads(follows)
+        for panel, expected_rates in (("pooled",(501,549,66,18)),("all_three",(137,162,32,7))):
+            stat=extra[panel]["DeepSeek"]
+            require(tuple(stat[key] for key in ("full","filtered","wins","losses"))==expected_rates,
+                    "Retained-requirement regrade changed")
         stats = subprocess.check_output([sys.executable, "-I", "-B", "-S", "replay_request.py"], cwd=tmp)
         require(json.loads(stats) == load("request_only_stats"), "Request-only contrast changed")
         replay = subprocess.check_output([sys.executable, "-I", "-B", "-S", "replay_tables.py"], cwd=tmp)

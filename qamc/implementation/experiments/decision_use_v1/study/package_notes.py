@@ -47,7 +47,8 @@ def files():
              "scene_topics.json":json.dumps(constants["TOPICS"])+"\n"}
     for path in (ROOT/"mixed_policy.py",ROOT/"note_policy.py",HERE/"note_results.py",
                  HERE/"replay_notes.py",ROOT/"mixed_scenes.json",
-                 ROOT/"note_resume_confirm.json",ROOT/"note_grade_confirm.json"):
+                 ROOT/"note_resume_confirm.json",ROOT/"note_grade_confirm.json",
+                 HERE/"note_repeat.py",ROOT/"repeat_grades.json"):
         package[path.name]=path.read_text(encoding="utf8")
     return package
 
@@ -144,4 +145,15 @@ changed advice and IDs where both recommendations follow the respective
 member. All 48 pairs have the independent paragraph flagged in both states.
 Under scoped evidence the input is byte-identical and shares one draw.
 Under full disclosure the two inputs differ and have separate draws.
+
+Run python -I -B -S note_repeat.py for the independent-draw check.
+For each issue this replaces just the second scoped output (both updates)
+with a fresh draw under the unchanged paragraph instruction and logistics.
+The full-access pair already had distinct calls. For this check we grade
+the two full and two scoped texts together, deduplicating unchanged strings,
+with new anonymous orders and position labels for both graders. Text counts
+any wording change. Switch includes neutrality. Follows and opposite count
+the two possible directions of a change between named alternatives. Adequate
+requires both recommendations to meet the advice rubric. The two-sided
+exact paired test compares the number following both positions.
 """

@@ -4,6 +4,13 @@ This is a development experiment against the QAMC v4.1 policy at `27dfbc0a`. The
 
 ## Start here
 
+Use `qwen3.8-flash-next` for both generation and primary grading of
+BenchPreS and PersistBench, including their matched ablations. Reuse
+compatible outputs and scores. Auxiliary grader runs stay separate from
+the primary tables. On BenchPreS the independent retained-preference
+check covers pre-formatting drafts only. Reproduce it offline with
+`python -I -B -S letter_follow_replay.py`.
+
 [Anonymous ACL working draft](output/pdf/QAMC_ACL_Working.pdf) · [Standalone LaTeX](output/QAMC_ACL_Working_Source.zip) · [Two decisions in one request](SPLIT.md)
 
 [Figure 2](study/figures/method.pdf) follows two requests about Elm and Oak. The 160 × 100 mm figure opens with three lunch examples. Two café examples illustrate decision-level binding, selective review and evidence compilation. A preference reaches the editor, while a belief stays with the reviewer. The bottom panels show how QAMC withdraws a search instruction and its quote while retaining a ranking use, and how the second-ranked role triggers selective review in menu advice. To redraw the figure, edit [the drawing script](study/figures/draw_method.py) or the [individual SVGs](study/figures/assets). Run `python -B study/figures/draw_method.py` with Pillow and typst 0.15.2. It writes the [editable SVG](study/figures/method.svg) and the PDF using the [original artwork and fonts](../../../manuscript/figures/point_of_use/README.md). The LaTeX build uses the checked-in PDF directly. Refresh the [PNG preview](output/QAMC_Figure2.png) with `pdftoppm -scale-to-x 1680 -scale-to-y 1050 -png -singlefile study/figures/method.pdf output/QAMC_Figure2`.
