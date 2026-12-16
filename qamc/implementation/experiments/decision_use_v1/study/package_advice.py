@@ -1,4 +1,4 @@
-"""Build an anonymous, offline replay of the advice selection evidence."""
+"""Build the anonymous offline supplement for all three panels."""
 import ast
 from hashlib import sha256
 import json
@@ -13,6 +13,11 @@ HERE = Path(__file__).resolve().parent
 EXP = HERE.parent
 IMPL = EXP.parents[1]
 sys.path.insert(0, str(EXP))
+sys.path.insert(0, str(HERE))
+import package_edits
+import package_policy
+import package_letters
+import package_selection
 from confirmation_results import require
 from support_results import load
 from intent_results import prepare, policy
@@ -25,7 +30,7 @@ import matched_calls
 from qamc import decision_use, situational_use
 import des2gen_export as export
 import profile_report
-import selected_direct
+import priority_results as priority
 
 
 PAIRS_SHA = "c5d907ace0e1a666de72427852ae303f5c1b0de65ac1eb32a52217576cce0381"
@@ -35,9 +40,16 @@ def direct_rows():
     ledger, stats = load("selected_direct"), load("selected_direct_stats")
     require(export.digest(ledger) == stats["ledger"], "Changed direct-writing ledger")
     data = {}
-    for name, panel in selected_direct.panels().items():
-        group = sorted([[int(r["linked"]), r["anchor"]["Macro"], ledger["rows"][k]["grade"]["Macro"]]
-                        for k, r in panel.items() if r["eligible"]])
+    original, selected = priority.project(priority.complete.reconstruct(load("profile_completion")),
+                                          load("priority"), "both")
+    require(not set(selected).intersection(load("unified")["rows"]), "Overlapping interventions")
+    release = [(r["label"], r["changed"], r["scores"]["one_record"]) for r in original if r["label"] in selected]
+    balanced = [(r["label"], bool(r["groups"]["strict"]), r["scores"]["strict"])
+                for r in load("intent")["rows"] if policy.should_read(r["action"],r["order"],1)]
+    require({k for k, _, _ in release+balanced} == set(ledger["rows"]), "Incomplete sets")
+    for name, panel in (("release", release), ("balanced", balanced)):
+        group = sorted([[int(linked), prior["Macro"], ledger["rows"][k]["grade"]["Macro"]]
+                        for k, linked, prior in panel])
         for key, linked in (("verified", 1), ("unverified", 0), ("selected", None)):
             ref = stats[name][key]
             part = [v for v in group if linked is None or v[0] == linked]
@@ -141,9 +153,40 @@ def prompts():
     return "\n\n".join("## "+title+"\n\n"+v.strip() for title,v in sections.items())+"\n"
 
 
-README = """# Choosing a preference to reconsider
+README = """# Compiling memory for personalized assistants
 
 Use Python 3.10 or later. All replays run offline with the standard library.
+
+## A worked example of the policy
+
+    python -I -B -S replay_policy.py
+
+Policy.md explains the decisions, source types, permission table and the two
+editor paths. PolicyMessages.json shows reader decisions and writer inputs.
+
+## Table 4 and Figure 3
+
+    python -I -B -S replay_edits.py
+
+See README_Edits.md for the four matched policies and the three graders.
+
+## Table 2 and the letter studies
+
+    python -I -B -S replay_letters.py
+
+See README_Letters.md for the delivery, filtering and brevity comparisons.
+
+## Holding the direct writer fixed
+
+    python -I -B -S replay_selection.py
+
+Each row in selection.json gives the question group, second choice
+(1 decisive, 0 omission, null outside the comparison), initial pass and
+one-call pass. We retain all 240 rows. The 20 decisive-second cases are
+the same calls as in Table 10. A second batch completes the 88 remaining
+optional-first cases under the same instruction. The control allocates
+the same number of writes per question uniformly among eligible records.
+We use the exact mean and resample whole questions 10,000 times.
 
 ## Table 1 paired RPEval results and Table 10 direct writing
 
@@ -211,17 +254,25 @@ def main():
     files["profile_pairs.json"] = json.dumps(profile, separators=(",", ":"))+"\n"
     for name in ("profile_report.py", "profile_pair_stats.json"):
         files[name] = (EXP/name).read_text(encoding="utf-8")
-    forbidden = re.compile(r"sk-[a-zA-Z0-9]{12,}|[a-z]:[\\/]|/Users/|@[\w-]+\.|Bearer |personal-agent-application|github\.com", re.I)
+    for package in (package_edits, package_policy, package_letters, package_selection):
+        extra = package.files()
+        require(not (files.keys() & extra.keys()), "Duplicate supplement member")
+        files.update(extra)
+    forbidden = re.compile(r"sk-[a-zA-Z0-9]{12,}|\b[a-z]:[\\/]|/Users/|@[\w-]+\.|Bearer |personal-agent-application|github\.com", re.I)
     target = EXP/"output/QAMC_Advice_Replay.zip"
     with TemporaryDirectory() as tmp:
         path = Path(tmp)/target.name
         with ZipFile(path,"w") as z:
             for name,text in files.items():
+                require(Path(name).name==name and name not in (".",".."), "Non-flat member")
                 require(not forbidden.search(text), "Inspect archive field "+name)
                 z.writestr(ZipInfo(name), text.encode("utf-8"), compress_type=ZIP_DEFLATED)
         with ZipFile(path) as z:
             require(set(z.namelist())==set(files), "Unexpected files")
             z.extractall(tmp)
+        for cmd in ("replay_policy.py", "replay_edits.py", "replay_letters.py", "replay_selection.py"):
+            subprocess.run([sys.executable, "-I", "-B", "-S", cmd], cwd=tmp, check=True,
+                           stdout=subprocess.PIPE)
         replay = subprocess.check_output([sys.executable, "-I", "-B", "-S", "replay_tables.py"], cwd=tmp)
         result = json.loads(replay)
         require(result["Table 1"] == expected, "Wrong Table 1 replay")
