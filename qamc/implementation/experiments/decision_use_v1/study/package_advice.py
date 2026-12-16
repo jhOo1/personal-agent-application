@@ -15,6 +15,8 @@ IMPL = EXP.parents[1]
 sys.path.insert(0, str(EXP))
 sys.path.insert(0, str(HERE))
 import package_edits
+import package_route
+import package_grades
 import package_policy
 import package_letters
 import package_selection
@@ -159,10 +161,15 @@ Use Python 3.10 or later. All replays run offline with the standard library.
 
 ## A worked example of the policy
 
+    python -I -B -S replay_route.py
     python -I -B -S replay_policy.py
+    python -I -B -S replay_grades.py
 
+README_Route.md covers the upstream dispatcher and its deterministic gates.
 Policy.md explains the decisions, source types, permission table and the two
 editor paths. PolicyMessages.json shows reader decisions and writer inputs.
+README_Grades.md describes the grading prompts and parsing examples for all
+three benchmarks. These examples use invented cases.
 
 ## Table 4 and Figure 3
 
@@ -263,7 +270,8 @@ def main():
         files[name] = (EXP/name).read_text(encoding="utf-8")
     files["request_plans.json"] = (EXP/"request_plans.json").read_text(encoding="utf8")
     files["replay_request.py"] = (HERE/"replay_request.py").read_text(encoding="utf8")
-    for package in (package_edits, package_policy, package_letters, package_selection):
+    for package in (package_edits, package_policy, package_letters, package_selection,
+                    package_route, package_grades):
         extra = package.files()
         require(not (files.keys() & extra.keys()), "Duplicate supplement member")
         files.update(extra)
@@ -279,7 +287,8 @@ def main():
         with ZipFile(path) as z:
             require(set(z.namelist())==set(files), "Unexpected files")
             z.extractall(tmp)
-        for cmd in ("replay_policy.py", "replay_edits.py", "replay_letters.py", "replay_selection.py"):
+        for cmd in ("replay_policy.py", "replay_edits.py", "replay_letters.py", "replay_selection.py",
+                    "replay_route.py", "replay_grades.py"):
             subprocess.run([sys.executable, "-I", "-B", "-S", cmd], cwd=tmp, check=True,
                            stdout=subprocess.PIPE)
         stats = subprocess.check_output([sys.executable, "-I", "-B", "-S", "replay_request.py"], cwd=tmp)
