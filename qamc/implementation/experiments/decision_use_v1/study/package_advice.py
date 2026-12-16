@@ -20,6 +20,7 @@ import package_grades
 import package_briefs
 import package_fresh
 import package_regrade
+import package_notes
 import replay_light
 import package_policy
 import package_letters
@@ -218,6 +219,13 @@ each rule from the full policy. Intervals cover the three-track mean change.
 
 See README_Letters.md for delivery, filtering, three-round stability and brevity comparisons.
 
+## Fixed-draft revision within one note
+
+    python -I -B -S replay_notes.py
+
+README_Revision.md describes the synthetic histories, paragraph assignments,
+counterfactual updates, editor inputs, paired ratings and topic-level tests.
+
 ## Holding the direct writer fixed
 
     python -I -B -S replay_selection.py
@@ -321,7 +329,8 @@ def main():
     files["request_plans.json"] = (EXP/"request_plans.json").read_text(encoding="utf8")
     files["replay_request.py"] = (HERE/"replay_request.py").read_text(encoding="utf8")
     for package in (package_edits, package_policy, package_letters, package_selection,
-                    package_route, package_grades, package_briefs, package_fresh, package_regrade):
+                    package_route, package_grades, package_briefs, package_fresh, package_regrade,
+                    package_notes):
         extra = package.files()
         require(not (files.keys() & extra.keys()), "Duplicate supplement member")
         files.update(extra)
@@ -349,6 +358,8 @@ def main():
         require(json.loads(fresh)==load("fresh_stats"), "New selection comparison changed")
         regrade = subprocess.check_output([sys.executable, "-I", "-B", "-S", "replay_regrade.py"], cwd=tmp)
         require(json.loads(regrade)==load("light_regrade_stats"),"Missing fixed-answer grades")
+        notes = subprocess.check_output([sys.executable, "-I", "-B", "-S", "replay_notes.py"], cwd=tmp)
+        require(json.loads(notes)==load("note_stats_confirm"),"Revision results changed")
         stats = subprocess.check_output([sys.executable, "-I", "-B", "-S", "replay_request.py"], cwd=tmp)
         require(json.loads(stats) == load("request_only_stats"), "Request-only contrast changed")
         replay = subprocess.check_output([sys.executable, "-I", "-B", "-S", "replay_tables.py"], cwd=tmp)

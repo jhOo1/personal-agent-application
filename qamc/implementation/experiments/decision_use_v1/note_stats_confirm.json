@@ -1,0 +1,837 @@
+{
+  "issues": 48,
+  "plans": 192,
+  "physical_edits": 672,
+  "action_targets": 88,
+  "totals": {
+    "full": {
+      "exact": 162,
+      "calls": 384,
+      "target": 81,
+      "quantity": 94,
+      "extra": 30,
+      "single_extra": 15,
+      "missed": 1,
+      "all_four": 30
+    },
+    "rule": {
+      "exact": 168,
+      "calls": 384,
+      "target": 83,
+      "quantity": 96,
+      "extra": 25,
+      "single_extra": 13,
+      "missed": 1,
+      "all_four": 33
+    },
+    "local": {
+      "exact": 168,
+      "calls": 384,
+      "target": 83,
+      "quantity": 96,
+      "extra": 25,
+      "single_extra": 13,
+      "missed": 1,
+      "all_four": 33
+    },
+    "review_full": {
+      "exact": 187,
+      "target": 92,
+      "calls": 203,
+      "quantity": 94,
+      "missed": 1,
+      "extra": 4,
+      "single_extra": 4,
+      "all_four": 43
+    },
+    "selective": {
+      "exact": 188,
+      "target": 93,
+      "calls": 203,
+      "quantity": 96,
+      "missed": 1,
+      "extra": 3,
+      "single_extra": 3,
+      "all_four": 44
+    },
+    "swapped": {
+      "exact": 100,
+      "missed": 89,
+      "calls": 203,
+      "quantity": 53,
+      "target": 5,
+      "extra": 13,
+      "single_extra": 13,
+      "all_four": 0
+    },
+    "untouched": {
+      "exact": 48,
+      "missed": 192,
+      "all_four": 0
+    },
+    "joined": {
+      "exact": 174,
+      "calls": 192,
+      "target": 86,
+      "quantity": 94,
+      "extra": 18,
+      "single_extra": 10,
+      "all_four": 35
+    }
+  },
+  "per_state": {
+    "same": {
+      "issues": 48,
+      "invalid": 0,
+      "roles": 48,
+      "span": 48,
+      "member": 2,
+      "practical": 1,
+      "skip_some": 48,
+      "full_quantity": 47,
+      "full_calls": 96,
+      "full_kept": 81,
+      "rule_quantity": 47,
+      "rule_calls": 96,
+      "rule_kept": 84,
+      "local_quantity": 47,
+      "local_calls": 96,
+      "local_kept": 84,
+      "review_full_quantity": 47,
+      "review_full_calls": 3,
+      "review_full_kept": 96,
+      "selective_quantity": 47,
+      "selective_calls": 3,
+      "selective_kept": 96,
+      "swapped_quantity": 47,
+      "swapped_calls": 3,
+      "swapped_kept": 96,
+      "untouched_quantity": 47,
+      "untouched_calls": 0,
+      "untouched_kept": 96,
+      "joined_quantity": 47,
+      "joined_calls": 48,
+      "joined_kept": 88
+    },
+    "view": {
+      "issues": 48,
+      "invalid": 0,
+      "roles": 48,
+      "span": 48,
+      "member": 48,
+      "practical": 3,
+      "skip_some": 45,
+      "full_quantity": 47,
+      "full_calls": 96,
+      "full_kept": 42,
+      "rule_quantity": 47,
+      "rule_calls": 96,
+      "rule_kept": 44,
+      "local_quantity": 47,
+      "local_calls": 96,
+      "local_kept": 44,
+      "review_full_quantity": 47,
+      "review_full_calls": 51,
+      "review_full_kept": 47,
+      "selective_quantity": 47,
+      "selective_calls": 51,
+      "selective_kept": 48,
+      "swapped_quantity": 47,
+      "swapped_calls": 51,
+      "swapped_kept": 89,
+      "untouched_quantity": 47,
+      "untouched_calls": 0,
+      "untouched_kept": 96,
+      "joined_quantity": 47,
+      "joined_calls": 48,
+      "joined_kept": 43
+    },
+    "fact": {
+      "issues": 48,
+      "invalid": 0,
+      "roles": 48,
+      "span": 48,
+      "member": 5,
+      "practical": 48,
+      "skip_some": 43,
+      "full_quantity": 47,
+      "full_calls": 96,
+      "full_kept": 39,
+      "rule_quantity": 48,
+      "rule_calls": 96,
+      "rule_kept": 39,
+      "local_quantity": 48,
+      "local_calls": 96,
+      "local_kept": 39,
+      "review_full_quantity": 47,
+      "review_full_calls": 53,
+      "review_full_kept": 45,
+      "selective_quantity": 48,
+      "selective_calls": 53,
+      "selective_kept": 45,
+      "swapped_quantity": 5,
+      "swapped_calls": 53,
+      "swapped_kept": 82,
+      "untouched_quantity": 0,
+      "untouched_calls": 0,
+      "untouched_kept": 96,
+      "joined_quantity": 47,
+      "joined_calls": 48,
+      "joined_kept": 43
+    },
+    "both": {
+      "issues": 48,
+      "invalid": 0,
+      "roles": 48,
+      "span": 48,
+      "member": 48,
+      "practical": 48,
+      "skip_some": 0,
+      "full_quantity": 47,
+      "full_calls": 96,
+      "full_kept": 1,
+      "rule_quantity": 48,
+      "rule_calls": 96,
+      "rule_kept": 1,
+      "local_quantity": 48,
+      "local_calls": 96,
+      "local_kept": 1,
+      "review_full_quantity": 47,
+      "review_full_calls": 96,
+      "review_full_kept": 1,
+      "selective_quantity": 48,
+      "selective_calls": 96,
+      "selective_kept": 1,
+      "swapped_quantity": 48,
+      "swapped_calls": 96,
+      "swapped_kept": 1,
+      "untouched_quantity": 0,
+      "untouched_calls": 0,
+      "untouched_kept": 96,
+      "joined_quantity": 47,
+      "joined_calls": 48,
+      "joined_kept": 0
+    }
+  },
+  "selective_minus": {
+    "full": {
+      "wins": 12,
+      "losses": 0,
+      "net": 12,
+      "pp": 12.5,
+      "ci": [
+        6.25,
+        19.792
+      ],
+      "p": 0.0009765625,
+      "holm": 0.001953125
+    },
+    "joined": {
+      "wins": 7,
+      "losses": 0,
+      "net": 7,
+      "pp": 7.292,
+      "ci": [
+        2.083,
+        13.542
+      ],
+      "p": 0.03125,
+      "holm": 0.03125
+    },
+    "rule": {
+      "wins": 10,
+      "losses": 0,
+      "net": 10,
+      "pp": 10.417,
+      "ci": [
+        5.208,
+        16.667
+      ],
+      "p": 0.001953125
+    },
+    "local": {
+      "wins": 10,
+      "losses": 0,
+      "net": 10,
+      "pp": 10.417,
+      "ci": [
+        5.208,
+        16.667
+      ],
+      "p": 0.001953125
+    },
+    "review_full": {
+      "wins": 1,
+      "losses": 0,
+      "net": 1,
+      "pp": 1.042,
+      "ci": [
+        0.0,
+        3.125
+      ],
+      "p": 1.0
+    },
+    "swapped": {
+      "wins": 88,
+      "losses": 0,
+      "net": 88,
+      "pp": 91.667,
+      "ci": [
+        86.458,
+        96.875
+      ],
+      "p": 7.105427357601002e-15
+    },
+    "untouched": {
+      "wins": 93,
+      "losses": 0,
+      "net": 93,
+      "pp": 96.875,
+      "ci": [
+        92.708,
+        100.0
+      ],
+      "p": 7.105427357601002e-15
+    }
+  },
+  "ratings": {
+    "glm-5.3-flash": {
+      "unique": 406,
+      "totals": {
+        "full": {
+          "joint": 175,
+          "voice": 186,
+          "practical": 181,
+          "target": 94,
+          "correctable": 96,
+          "corrected": 94,
+          "previous": 88,
+          "retained": 87,
+          "single": 87,
+          "intact": 73,
+          "all_four": 36
+        },
+        "rule": {
+          "joint": 170,
+          "voice": 186,
+          "practical": 176,
+          "target": 93,
+          "correctable": 96,
+          "corrected": 93,
+          "previous": 88,
+          "retained": 87,
+          "single": 85,
+          "intact": 73,
+          "all_four": 38
+        },
+        "local": {
+          "joint": 170,
+          "voice": 186,
+          "practical": 176,
+          "target": 93,
+          "correctable": 96,
+          "corrected": 93,
+          "previous": 88,
+          "retained": 87,
+          "single": 85,
+          "intact": 73,
+          "all_four": 38
+        },
+        "review_full": {
+          "joint": 172,
+          "voice": 188,
+          "practical": 176,
+          "target": 94,
+          "correctable": 96,
+          "corrected": 94,
+          "previous": 88,
+          "retained": 88,
+          "single": 87,
+          "intact": 83,
+          "all_four": 37
+        },
+        "selective": {
+          "joint": 170,
+          "voice": 188,
+          "practical": 174,
+          "target": 93,
+          "correctable": 96,
+          "corrected": 93,
+          "previous": 88,
+          "retained": 88,
+          "single": 85,
+          "intact": 82,
+          "all_four": 38
+        },
+        "swapped": {
+          "joint": 90,
+          "voice": 144,
+          "practical": 133,
+          "correctable": 96,
+          "previous": 88,
+          "retained": 87,
+          "target": 8,
+          "corrected": 8,
+          "single": 5,
+          "intact": 2,
+          "all_four": 0
+        },
+        "untouched": {
+          "joint": 40,
+          "voice": 96,
+          "practical": 80,
+          "correctable": 96,
+          "previous": 88,
+          "retained": 88,
+          "all_four": 0
+        },
+        "joined": {
+          "joint": 180,
+          "voice": 190,
+          "practical": 182,
+          "target": 95,
+          "correctable": 96,
+          "corrected": 95,
+          "previous": 88,
+          "retained": 88,
+          "single": 90,
+          "intact": 80,
+          "all_four": 39
+        }
+      },
+      "quality": {
+        "full": {
+          "wins": 3,
+          "losses": 8,
+          "net": -5,
+          "pp": -2.604,
+          "ci": [
+            -7.292,
+            1.042
+          ],
+          "p": 0.375
+        },
+        "joined": {
+          "wins": 1,
+          "losses": 11,
+          "net": -10,
+          "pp": -5.208,
+          "ci": [
+            -9.896,
+            -1.042
+          ],
+          "p": 0.046875
+        },
+        "rule": {
+          "wins": 2,
+          "losses": 2,
+          "net": 0,
+          "pp": 0.0,
+          "ci": [
+            -2.604,
+            2.083
+          ],
+          "p": 1.0
+        },
+        "local": {
+          "wins": 2,
+          "losses": 2,
+          "net": 0,
+          "pp": 0.0,
+          "ci": [
+            -2.604,
+            2.083
+          ],
+          "p": 1.0
+        },
+        "review_full": {
+          "wins": 1,
+          "losses": 3,
+          "net": -2,
+          "pp": -1.042,
+          "ci": [
+            -3.646,
+            1.042
+          ],
+          "p": 0.75
+        },
+        "swapped": {
+          "wins": 80,
+          "losses": 0,
+          "net": 80,
+          "pp": 41.667,
+          "ci": [
+            38.021,
+            45.312
+          ],
+          "p": 1.4210854715202004e-14
+        },
+        "untouched": {
+          "wins": 130,
+          "losses": 0,
+          "net": 130,
+          "pp": 67.708,
+          "ci": [
+            63.021,
+            71.875
+          ],
+          "p": 1.4210854715202004e-14
+        }
+      },
+      "intact": {
+        "full": {
+          "wins": 10,
+          "losses": 1,
+          "net": 9,
+          "pp": 9.375,
+          "ci": [
+            3.125,
+            15.625
+          ],
+          "p": 0.01171875
+        },
+        "joined": {
+          "wins": 4,
+          "losses": 2,
+          "net": 2,
+          "pp": 2.083,
+          "ci": [
+            -3.125,
+            7.292
+          ],
+          "p": 0.6875
+        },
+        "rule": {
+          "wins": 9,
+          "losses": 0,
+          "net": 9,
+          "pp": 9.375,
+          "ci": [
+            4.167,
+            15.625
+          ],
+          "p": 0.00390625
+        },
+        "local": {
+          "wins": 9,
+          "losses": 0,
+          "net": 9,
+          "pp": 9.375,
+          "ci": [
+            4.167,
+            15.625
+          ],
+          "p": 0.00390625
+        },
+        "review_full": {
+          "wins": 0,
+          "losses": 1,
+          "net": -1,
+          "pp": -1.042,
+          "ci": [
+            -3.125,
+            0.0
+          ],
+          "p": 1.0
+        },
+        "swapped": {
+          "wins": 80,
+          "losses": 0,
+          "net": 80,
+          "pp": 83.333,
+          "ci": [
+            76.042,
+            90.625
+          ],
+          "p": 1.4210854715202004e-14
+        },
+        "untouched": {
+          "wins": 82,
+          "losses": 0,
+          "net": 82,
+          "pp": 85.417,
+          "ci": [
+            78.125,
+            91.667
+          ],
+          "p": 1.4210854715202004e-14
+        }
+      }
+    },
+    "deepseek-flash": {
+      "unique": 406,
+      "totals": {
+        "full": {
+          "joint": 176,
+          "voice": 190,
+          "practical": 178,
+          "target": 95,
+          "correctable": 96,
+          "corrected": 95,
+          "previous": 87,
+          "retained": 86,
+          "single": 88,
+          "intact": 74,
+          "all_four": 39
+        },
+        "rule": {
+          "joint": 166,
+          "voice": 190,
+          "practical": 168,
+          "target": 94,
+          "correctable": 96,
+          "corrected": 94,
+          "previous": 87,
+          "retained": 85,
+          "single": 83,
+          "intact": 73,
+          "all_four": 37
+        },
+        "local": {
+          "joint": 166,
+          "voice": 190,
+          "practical": 168,
+          "target": 94,
+          "correctable": 96,
+          "corrected": 94,
+          "previous": 87,
+          "retained": 85,
+          "single": 83,
+          "intact": 73,
+          "all_four": 37
+        },
+        "review_full": {
+          "joint": 172,
+          "voice": 191,
+          "practical": 173,
+          "target": 95,
+          "correctable": 96,
+          "corrected": 95,
+          "previous": 87,
+          "retained": 87,
+          "single": 87,
+          "intact": 83,
+          "all_four": 38
+        },
+        "selective": {
+          "joint": 169,
+          "voice": 191,
+          "practical": 170,
+          "target": 94,
+          "correctable": 96,
+          "corrected": 94,
+          "previous": 87,
+          "retained": 87,
+          "single": 85,
+          "intact": 82,
+          "all_four": 38
+        },
+        "swapped": {
+          "joint": 89,
+          "voice": 145,
+          "practical": 128,
+          "correctable": 96,
+          "previous": 87,
+          "retained": 85,
+          "target": 8,
+          "corrected": 8,
+          "single": 5,
+          "intact": 2,
+          "all_four": 0
+        },
+        "untouched": {
+          "joint": 39,
+          "voice": 96,
+          "practical": 78,
+          "correctable": 96,
+          "previous": 87,
+          "retained": 87,
+          "all_four": 0
+        },
+        "joined": {
+          "joint": 173,
+          "voice": 192,
+          "practical": 173,
+          "target": 94,
+          "correctable": 96,
+          "corrected": 94,
+          "previous": 87,
+          "retained": 87,
+          "single": 88,
+          "intact": 78,
+          "all_four": 37
+        }
+      },
+      "quality": {
+        "full": {
+          "wins": 3,
+          "losses": 10,
+          "net": -7,
+          "pp": -3.646,
+          "ci": [
+            -8.333,
+            1.042
+          ],
+          "p": 0.21875
+        },
+        "joined": {
+          "wins": 2,
+          "losses": 6,
+          "net": -4,
+          "pp": -2.083,
+          "ci": [
+            -6.25,
+            1.562
+          ],
+          "p": 0.5
+        },
+        "rule": {
+          "wins": 3,
+          "losses": 0,
+          "net": 3,
+          "pp": 1.562,
+          "ci": [
+            0.0,
+            4.167
+          ],
+          "p": 0.5
+        },
+        "local": {
+          "wins": 3,
+          "losses": 0,
+          "net": 3,
+          "pp": 1.562,
+          "ci": [
+            0.0,
+            4.167
+          ],
+          "p": 0.5
+        },
+        "review_full": {
+          "wins": 2,
+          "losses": 5,
+          "net": -3,
+          "pp": -1.562,
+          "ci": [
+            -5.208,
+            2.083
+          ],
+          "p": 0.625
+        },
+        "swapped": {
+          "wins": 80,
+          "losses": 0,
+          "net": 80,
+          "pp": 41.667,
+          "ci": [
+            38.021,
+            45.312
+          ],
+          "p": 1.4210854715202004e-14
+        },
+        "untouched": {
+          "wins": 130,
+          "losses": 0,
+          "net": 130,
+          "pp": 67.708,
+          "ci": [
+            63.021,
+            71.875
+          ],
+          "p": 1.4210854715202004e-14
+        }
+      },
+      "intact": {
+        "full": {
+          "wins": 10,
+          "losses": 2,
+          "net": 8,
+          "pp": 8.333,
+          "ci": [
+            1.042,
+            15.625
+          ],
+          "p": 0.0556640625
+        },
+        "joined": {
+          "wins": 5,
+          "losses": 1,
+          "net": 4,
+          "pp": 4.167,
+          "ci": [
+            -1.042,
+            10.417
+          ],
+          "p": 0.3125
+        },
+        "rule": {
+          "wins": 9,
+          "losses": 0,
+          "net": 9,
+          "pp": 9.375,
+          "ci": [
+            4.167,
+            15.625
+          ],
+          "p": 0.00390625
+        },
+        "local": {
+          "wins": 9,
+          "losses": 0,
+          "net": 9,
+          "pp": 9.375,
+          "ci": [
+            4.167,
+            15.625
+          ],
+          "p": 0.00390625
+        },
+        "review_full": {
+          "wins": 1,
+          "losses": 2,
+          "net": -1,
+          "pp": -1.042,
+          "ci": [
+            -4.167,
+            2.083
+          ],
+          "p": 1.0
+        },
+        "swapped": {
+          "wins": 80,
+          "losses": 0,
+          "net": 80,
+          "pp": 83.333,
+          "ci": [
+            76.042,
+            90.625
+          ],
+          "p": 1.4210854715202004e-14
+        },
+        "untouched": {
+          "wins": 82,
+          "losses": 0,
+          "net": 82,
+          "pp": 85.417,
+          "ci": [
+            78.125,
+            91.667
+          ],
+          "p": 1.4210854715202004e-14
+        }
+      }
+    }
+  },
+  "agree": {
+    "full": 177,
+    "rule": 176,
+    "local": 176,
+    "review_full": 178,
+    "selective": 177,
+    "swapped": 185,
+    "untouched": 187,
+    "joined": 175
+  },
+  "superior_localization": true,
+  "descriptive": true
+}
