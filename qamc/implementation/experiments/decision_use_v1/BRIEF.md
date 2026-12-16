@@ -60,3 +60,17 @@ following and positive Joint change under the additional grader to claim
 an advantage. If these criteria fail, retain the result as a diagnostic.
 No further changes to this panel, no extra model calls to reverse outcomes.
 Structural parse retries only. Raw generations remain outside the repository.
+
+## Recovery before editing
+
+Both planner requests for the poetry contest (11) exhausted six attempts.
+The reader replaced the typographic apostrophe in a verbatim anchor with
+an ASCII apostrophe. Before the first writer call, restore the original
+punctuation in the first receipt only at a unique match, using brief_resume.py.
+Require the complete original plan to validate after recovery. Retain the
+same 40 topics, initial signatures, role labels, endpoints and scoring.
+The other 78 plans use the first valid response as specified.
+
+Run `python -B brief_resume.py ROOT OUT --replay --save brief_ratings.json`
+against the private call cache to verify the writer and judge receipts.
+Use the matching --live flag only to finish absent jobs.
