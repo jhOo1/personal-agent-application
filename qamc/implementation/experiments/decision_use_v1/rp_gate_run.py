@@ -40,7 +40,7 @@ class Checked:
         raise ValueError("Missing verified receipt")
 
 
-def run(data, stop_after):
+def run(data, stop_after, audit_qwen=False):
     import note_run as notes
     import runtime_core as core
     from paired_jobs import b, ask, validated, local_client
@@ -148,9 +148,10 @@ def run(data, stop_after):
         return
 
     judgments = {}
-    for writer in WRITERS:
-        texts = outputs[writer]
-        for judge in JUDGES:
+    audit_judges = (QWEN,) if audit_qwen else JUDGES
+    for judge in audit_judges:
+        for writer in WRITERS:
+            texts = outputs[writer]
             part = "grade-"+writer+"-"+judge
             reused = {}
             active = {}
@@ -159,10 +160,12 @@ def run(data, stop_after):
                     reused[label] = data.written[k][2]
                 else:
                     active[label] = sha([panel[k][2], texts[label]])
+            # One read-only journal per stage, shared by all grade workers.
+            history = Checked(local_client(args.out), judge)
             class Reader:
                 def __init__(self, client):
                     self.client = client
-                    self.cache = Checked(local_client(args.out), judge)
+                    self.cache = history
                 def ask(self, slot, kind, wire):
                     assert kind in ("DetailedJudge", "JudgeField", "Figure14Judge")
                     assert wire["temperature"] == 0 and wire["model"] == b.fill.SOURCE
@@ -191,10 +194,10 @@ def run(data, stop_after):
     exports = {}
     for method in METHODS:
         export = [[clustered[k][0], clustered[k][1],
-                   [[judgments[w,j][k+"_"+method][f] for f in FIELDS] for w in WRITERS for j in JUDGES]]
+                   [[judgments[w,j][k+"_"+method][f] for f in FIELDS] for w in WRITERS for j in audit_judges]]
                   for k in sorted(panel)]
         assert len(export) == 600 and sum(x[1] for x in export) == 1906
-        print(method, "whole-answer counts", [sum(x[2][i][1] for x in export) for i in range(4)], flush=True)
+        print(method, "whole-answer counts", [sum(x[2][i][1] for x in export) for i in range(len(export[0][2]))], flush=True)
         exports[method] = export
     return exports
 
@@ -207,16 +210,19 @@ def main():
     mode.add_argument("--replay", action="store_true")
     parser.add_argument("--stop-after", choices=("votes", *WRITERS, "writes"))
     parser.add_argument("--save", action="store_true")
+    parser.add_argument("--audit-qwen", action="store_true",
+                        help="Offline only. Verify completed Qwen grades for both writers while GLM is unavailable.")
     params = parser.parse_args()
-    if params.save and (not params.replay or params.stop_after):
+    if (params.save or params.audit_qwen) and (not params.replay or params.stop_after):
         parser.error("Only complete, verified offline replays can be exported")
     data = prepare(params.private.resolve())
     data.args.live, data.args.replay = params.live, params.replay
-    results = run(data, params.stop_after)
+    results = run(data, params.stop_after, params.audit_qwen)
     if params.save:
         from paired_jobs import b
         for method, rows in results.items():
-            b.fill.save(Path(__file__).resolve().with_name(EXPORTS[method]), rows)
+            filename = EXPORTS[method].replace(".json", "_qwen.json") if params.audit_qwen else EXPORTS[method]
+            b.fill.save(Path(__file__).resolve().with_name(filename), rows)
 
 
 if __name__ == "__main__":

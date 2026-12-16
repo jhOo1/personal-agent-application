@@ -20,6 +20,9 @@ def check(ok,msg):
 
 def read(path):
     data=json.loads(path.read_bytes())
+    if isinstance(data,dict):
+        check(data["writers"]==["Qwen","DeepSeek"] and data["judge"]=="Qwen","Wrong primary grades")
+        data=data["rows"]
     check(len(data)==600,"Require 600 presentations per arm")
     check([sum(r[1] for r in data[i:i+150]) for i in range(0,600,150)]==[803,150,803,150],
           "Unexpected split totals")
@@ -28,21 +31,21 @@ def read(path):
 
 
 def assemble(qwen,deepseek,rp,ma,gate):
-    sources=[read(path) for path in (qwen,deepseek,rp,ma,gate)]
+    sources=[read(path) for path in (qwen,deepseek or qwen,rp,ma,gate)]
     rows=[]
     for q,d,p,a,g in zip(*sources,strict=True):
         check(all(q[:2]==x[:2] for x in (d,p,a,g)),"Unmatched layouts")
         check(len(q)==len(d)==4 and len(p)==len(a)==len(g)==3,"Input dimension")
-        pairs=q[2:]+d[2:]
+        pairs=q[2:]+(d[2:] if deepseek else [])
         check(all(len(v)==2 for v in pairs),"Missing comparison")
         methods=[p[2],[v[0] for v in pairs],a[2],g[2],[v[1] for v in pairs]]
         rows.append([*q[:2],*methods])
     return rows
 
 
-def validate(data):
+def validate(data,cells=CELLS):
     for q,n,*arms in data:
-        check(len(arms)==5 and all(len(a)==4 for a in arms),"Unbalanced arms")
+        check(len(arms)==5 and all(len(a)==len(cells) for a in arms),"Unbalanced arms")
         for arm in arms:
             for obs in arm:
                 k,ok,*severity=obs
@@ -87,11 +90,11 @@ def stats(data,j,m):
                 Macro=round(100*tot[1]/n,3),Sev=round(tot[2]/n,4),UPB=round(tot[3]/n,4))
 
 
-def report(data):
-    validate(data)
+def report(data,cells=CELLS):
+    validate(data,cells)
     tests=[]
     out={}
-    for j,key in enumerate(CELLS):
+    for j,key in enumerate(cells):
         cell=out[key]={}
         for m,method in enumerate(METHODS):
             record=cell[method]={s:stats(data[a:b],j,m) for s,(a,b) in REGIONS.items()}
@@ -107,11 +110,19 @@ def report(data):
 
 if __name__=="__main__":
     parser=ArgumentParser()
+    parser.add_argument("--primary",action="store_true")
     parser.add_argument("--assemble",type=Path,nargs=5,metavar=("QWEN","DEEPSEEK","RP","MA","GATE"))
     args=parser.parse_args()
-    path=HERE/"two_writer_scores.json"
+    path=HERE/("two_writer_primary.json" if args.primary else "two_writer_scores.json")
+    if args.primary:
+        check(not args.assemble,"Separate primary replay from the full crossed comparison")
+        if not path.exists():
+            data=assemble(HERE/"ds_writer_main_scores.json",None,HERE/"rp_gate_rp_qwen.json",
+                          HERE/"ma_transfer_primary.json",HERE/"rp_gate_memgate_qwen.json")
+            validate(data,CELLS[::2])
+            path.write_text(json.dumps(data,separators=(",",":"))+"\n",encoding="utf8")
     if args.assemble:
         data=assemble(*args.assemble)
         validate(data)
         path.write_text(json.dumps(data,separators=(",",":"))+"\n",encoding="utf8")
-    print(json.dumps(report(read(path)),indent=2))
+    print(json.dumps(report(read(path),CELLS[::2] if args.primary else CELLS),indent=2))
