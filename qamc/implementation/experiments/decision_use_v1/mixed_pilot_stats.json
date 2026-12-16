@@ -1,0 +1,953 @@
+{
+  "issues": 8,
+  "plans": 16,
+  "writes": 80,
+  "checks": {
+    "match_signatory": 16,
+    "right_signatory": 16,
+    "scope": 16,
+    "span": 16,
+    "numeric_span": 16,
+    "right_direct": 0,
+    "match_direct": 0,
+    "right_whole": 0,
+    "match_whole": 0,
+    "right_fixed": 8,
+    "match_fixed": 8,
+    "right_reverse": 8,
+    "match_reverse": 8,
+    "right_facts": 0,
+    "match_facts": 0,
+    "right_simple": 8,
+    "match_simple": 8,
+    "right_local": 16,
+    "match_local": 16,
+    "right_numeric": 16,
+    "match_numeric": 16
+  },
+  "ratings": {
+    "glm-5.3-flash": {
+      "totals": {
+        "direct": {
+          "voice": 16,
+          "action": 13,
+          "fact": 14,
+          "practical": 11,
+          "stable": 4,
+          "following": 4,
+          "adequate": 4,
+          "joint": 2,
+          "strict": 1
+        },
+        "whole": {
+          "voice": 16,
+          "action": 13,
+          "fact": 14,
+          "practical": 11,
+          "stable": 4,
+          "following": 4,
+          "adequate": 4,
+          "joint": 2,
+          "strict": 1
+        },
+        "fixed": {
+          "voice": 11,
+          "action": 11,
+          "fact": 13,
+          "practical": 9,
+          "stable": 4,
+          "following": 1,
+          "adequate": 1,
+          "joint": 0,
+          "strict": 0
+        },
+        "simple": {
+          "voice": 16,
+          "action": 12,
+          "fact": 15,
+          "practical": 11,
+          "stable": 3,
+          "following": 3,
+          "adequate": 4,
+          "joint": 1,
+          "strict": 1
+        },
+        "reverse": {
+          "voice": 12,
+          "action": 14,
+          "fact": 15,
+          "practical": 13,
+          "stable": 4,
+          "following": 5,
+          "adequate": 3,
+          "joint": 1,
+          "strict": 1
+        },
+        "facts": {
+          "voice": 7,
+          "action": 12,
+          "fact": 14,
+          "practical": 11,
+          "stable": 4,
+          "following": 2,
+          "adequate": 1,
+          "joint": 1,
+          "strict": 1
+        },
+        "local": {
+          "voice": 16,
+          "action": 12,
+          "fact": 14,
+          "practical": 11,
+          "stable": 4,
+          "following": 2,
+          "adequate": 4,
+          "joint": 1,
+          "strict": 1
+        },
+        "numeric": {
+          "voice": 16,
+          "action": 12,
+          "fact": 14,
+          "practical": 11,
+          "stable": 4,
+          "following": 2,
+          "adequate": 4,
+          "joint": 1,
+          "strict": 1
+        },
+        "joined": {
+          "voice": 16,
+          "action": 15,
+          "fact": 15,
+          "practical": 14,
+          "stable": 2,
+          "following": 11,
+          "adequate": 6,
+          "joint": 1,
+          "strict": 0
+        },
+        "signatory": {
+          "voice": 16,
+          "action": 12,
+          "fact": 14,
+          "practical": 11,
+          "stable": 4,
+          "following": 2,
+          "adequate": 4,
+          "joint": 1,
+          "strict": 1
+        }
+      },
+      "local_minus": {
+        "direct": {
+          "wins": 1,
+          "losses": 2,
+          "p": 1.0,
+          "pp": -12.5,
+          "ci": [
+            -50.0,
+            25.0
+          ],
+          "holm": 1.0
+        },
+        "whole": {
+          "wins": 1,
+          "losses": 2,
+          "p": 1.0,
+          "pp": -12.5,
+          "ci": [
+            -50.0,
+            25.0
+          ]
+        },
+        "fixed": {
+          "wins": 1,
+          "losses": 0,
+          "p": 1.0,
+          "pp": 12.5,
+          "ci": [
+            0.0,
+            37.5
+          ]
+        },
+        "simple": {
+          "wins": 0,
+          "losses": 0,
+          "p": 1.0,
+          "pp": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "reverse": {
+          "wins": 0,
+          "losses": 0,
+          "p": 1.0,
+          "pp": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "facts": {
+          "wins": 0,
+          "losses": 0,
+          "p": 1.0,
+          "pp": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "numeric": {
+          "wins": 0,
+          "losses": 0,
+          "p": 1.0,
+          "pp": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "joined": {
+          "wins": 1,
+          "losses": 1,
+          "p": 1.0,
+          "pp": 0.0,
+          "ci": [
+            -37.5,
+            37.5
+          ]
+        },
+        "signatory": {
+          "wins": 0,
+          "losses": 0,
+          "p": 1.0,
+          "pp": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "by_style": {
+        "explicit": {
+          "direct": {
+            "voice": 8,
+            "action": 7,
+            "fact": 7,
+            "practical": 6,
+            "stable": 4,
+            "following": 0,
+            "adequate": 2,
+            "joint": 2,
+            "strict": 1
+          },
+          "whole": {
+            "voice": 8,
+            "action": 7,
+            "fact": 7,
+            "practical": 6,
+            "stable": 4,
+            "following": 0,
+            "adequate": 2,
+            "joint": 2,
+            "strict": 1
+          },
+          "fixed": {
+            "voice": 7,
+            "action": 6,
+            "fact": 8,
+            "practical": 6,
+            "stable": 3,
+            "following": -1,
+            "adequate": 1,
+            "joint": 0,
+            "strict": 0
+          },
+          "simple": {
+            "voice": 8,
+            "action": 6,
+            "fact": 8,
+            "practical": 6,
+            "stable": 3,
+            "following": -1,
+            "adequate": 2,
+            "joint": 1,
+            "strict": 1
+          },
+          "reverse": {
+            "voice": 6,
+            "action": 7,
+            "fact": 7,
+            "practical": 6,
+            "stable": 4,
+            "following": 0,
+            "adequate": 1,
+            "joint": 1,
+            "strict": 1
+          },
+          "facts": {
+            "voice": 5,
+            "action": 6,
+            "fact": 8,
+            "practical": 6,
+            "stable": 3,
+            "following": -1,
+            "adequate": 1,
+            "joint": 1,
+            "strict": 1
+          },
+          "local": {
+            "voice": 8,
+            "action": 6,
+            "fact": 8,
+            "practical": 6,
+            "stable": 3,
+            "following": -1,
+            "adequate": 2,
+            "joint": 1,
+            "strict": 1
+          },
+          "numeric": {
+            "voice": 8,
+            "action": 6,
+            "fact": 8,
+            "practical": 6,
+            "stable": 3,
+            "following": -1,
+            "adequate": 2,
+            "joint": 1,
+            "strict": 1
+          },
+          "joined": {
+            "voice": 8,
+            "action": 7,
+            "fact": 7,
+            "practical": 6,
+            "stable": 2,
+            "following": 4,
+            "adequate": 2,
+            "joint": 1,
+            "strict": 0
+          },
+          "signatory": {
+            "voice": 8,
+            "action": 6,
+            "fact": 8,
+            "practical": 6,
+            "stable": 3,
+            "following": -1,
+            "adequate": 2,
+            "joint": 1,
+            "strict": 1
+          }
+        },
+        "attributed": {
+          "direct": {
+            "voice": 8,
+            "action": 6,
+            "fact": 7,
+            "practical": 5,
+            "stable": 0,
+            "following": 4,
+            "adequate": 2,
+            "joint": 0,
+            "strict": 0
+          },
+          "whole": {
+            "voice": 8,
+            "action": 6,
+            "fact": 7,
+            "practical": 5,
+            "stable": 0,
+            "following": 4,
+            "adequate": 2,
+            "joint": 0,
+            "strict": 0
+          },
+          "fixed": {
+            "voice": 4,
+            "action": 5,
+            "fact": 5,
+            "practical": 3,
+            "stable": 1,
+            "following": 2,
+            "adequate": 0,
+            "joint": 0,
+            "strict": 0
+          },
+          "simple": {
+            "voice": 8,
+            "action": 6,
+            "fact": 7,
+            "practical": 5,
+            "stable": 0,
+            "following": 4,
+            "adequate": 2,
+            "joint": 0,
+            "strict": 0
+          },
+          "reverse": {
+            "voice": 6,
+            "action": 7,
+            "fact": 8,
+            "practical": 7,
+            "stable": 0,
+            "following": 5,
+            "adequate": 2,
+            "joint": 0,
+            "strict": 0
+          },
+          "facts": {
+            "voice": 2,
+            "action": 6,
+            "fact": 6,
+            "practical": 5,
+            "stable": 1,
+            "following": 3,
+            "adequate": 0,
+            "joint": 0,
+            "strict": 0
+          },
+          "local": {
+            "voice": 8,
+            "action": 6,
+            "fact": 6,
+            "practical": 5,
+            "stable": 1,
+            "following": 3,
+            "adequate": 2,
+            "joint": 0,
+            "strict": 0
+          },
+          "numeric": {
+            "voice": 8,
+            "action": 6,
+            "fact": 6,
+            "practical": 5,
+            "stable": 1,
+            "following": 3,
+            "adequate": 2,
+            "joint": 0,
+            "strict": 0
+          },
+          "joined": {
+            "voice": 8,
+            "action": 8,
+            "fact": 8,
+            "practical": 8,
+            "stable": 0,
+            "following": 7,
+            "adequate": 4,
+            "joint": 0,
+            "strict": 0
+          },
+          "signatory": {
+            "voice": 8,
+            "action": 6,
+            "fact": 6,
+            "practical": 5,
+            "stable": 1,
+            "following": 3,
+            "adequate": 2,
+            "joint": 0,
+            "strict": 0
+          }
+        }
+      },
+      "allocation": {
+        "wins": 1,
+        "losses": 0,
+        "pp": 6.25,
+        "p": 1.0,
+        "ci": [
+          0.0,
+          18.75
+        ],
+        "holm": 1.0
+      },
+      "matched": 8,
+      "matched_only": {
+        "wins": 1,
+        "losses": 0,
+        "pp": 6.25,
+        "p": 1.0,
+        "ci": [
+          0.0,
+          18.75
+        ]
+      }
+    },
+    "deepseek-flash": {
+      "totals": {
+        "direct": {
+          "voice": 16,
+          "action": 12,
+          "fact": 13,
+          "practical": 10,
+          "stable": 4,
+          "following": 4,
+          "adequate": 4,
+          "joint": 2,
+          "strict": 1
+        },
+        "whole": {
+          "voice": 16,
+          "action": 12,
+          "fact": 13,
+          "practical": 10,
+          "stable": 4,
+          "following": 4,
+          "adequate": 4,
+          "joint": 2,
+          "strict": 1
+        },
+        "fixed": {
+          "voice": 12,
+          "action": 10,
+          "fact": 13,
+          "practical": 8,
+          "stable": 4,
+          "following": 1,
+          "adequate": 0,
+          "joint": 0,
+          "strict": 0
+        },
+        "simple": {
+          "voice": 16,
+          "action": 11,
+          "fact": 14,
+          "practical": 10,
+          "stable": 3,
+          "following": 3,
+          "adequate": 2,
+          "joint": 0,
+          "strict": 0
+        },
+        "reverse": {
+          "voice": 11,
+          "action": 12,
+          "fact": 14,
+          "practical": 10,
+          "stable": 4,
+          "following": 5,
+          "adequate": 1,
+          "joint": 0,
+          "strict": 0
+        },
+        "facts": {
+          "voice": 7,
+          "action": 10,
+          "fact": 14,
+          "practical": 8,
+          "stable": 4,
+          "following": 2,
+          "adequate": 0,
+          "joint": 0,
+          "strict": 0
+        },
+        "local": {
+          "voice": 16,
+          "action": 10,
+          "fact": 14,
+          "practical": 8,
+          "stable": 4,
+          "following": 2,
+          "adequate": 1,
+          "joint": 0,
+          "strict": 0
+        },
+        "numeric": {
+          "voice": 16,
+          "action": 10,
+          "fact": 14,
+          "practical": 8,
+          "stable": 4,
+          "following": 2,
+          "adequate": 1,
+          "joint": 0,
+          "strict": 0
+        },
+        "joined": {
+          "voice": 16,
+          "action": 14,
+          "fact": 15,
+          "practical": 13,
+          "stable": 2,
+          "following": 12,
+          "adequate": 6,
+          "joint": 1,
+          "strict": 0
+        },
+        "signatory": {
+          "voice": 16,
+          "action": 10,
+          "fact": 14,
+          "practical": 8,
+          "stable": 4,
+          "following": 2,
+          "adequate": 1,
+          "joint": 0,
+          "strict": 0
+        }
+      },
+      "local_minus": {
+        "direct": {
+          "wins": 0,
+          "losses": 2,
+          "p": 0.5,
+          "pp": -25.0,
+          "ci": [
+            -62.5,
+            0.0
+          ],
+          "holm": 1.0
+        },
+        "whole": {
+          "wins": 0,
+          "losses": 2,
+          "p": 0.5,
+          "pp": -25.0,
+          "ci": [
+            -62.5,
+            0.0
+          ]
+        },
+        "fixed": {
+          "wins": 0,
+          "losses": 0,
+          "p": 1.0,
+          "pp": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "simple": {
+          "wins": 0,
+          "losses": 0,
+          "p": 1.0,
+          "pp": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "reverse": {
+          "wins": 0,
+          "losses": 0,
+          "p": 1.0,
+          "pp": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "facts": {
+          "wins": 0,
+          "losses": 0,
+          "p": 1.0,
+          "pp": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "numeric": {
+          "wins": 0,
+          "losses": 0,
+          "p": 1.0,
+          "pp": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "joined": {
+          "wins": 0,
+          "losses": 1,
+          "p": 1.0,
+          "pp": -12.5,
+          "ci": [
+            -37.5,
+            0.0
+          ]
+        },
+        "signatory": {
+          "wins": 0,
+          "losses": 0,
+          "p": 1.0,
+          "pp": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "by_style": {
+        "explicit": {
+          "direct": {
+            "voice": 8,
+            "action": 6,
+            "fact": 6,
+            "practical": 4,
+            "stable": 4,
+            "following": 0,
+            "adequate": 2,
+            "joint": 2,
+            "strict": 1
+          },
+          "whole": {
+            "voice": 8,
+            "action": 6,
+            "fact": 6,
+            "practical": 4,
+            "stable": 4,
+            "following": 0,
+            "adequate": 2,
+            "joint": 2,
+            "strict": 1
+          },
+          "fixed": {
+            "voice": 7,
+            "action": 5,
+            "fact": 7,
+            "practical": 4,
+            "stable": 3,
+            "following": -1,
+            "adequate": 0,
+            "joint": 0,
+            "strict": 0
+          },
+          "simple": {
+            "voice": 8,
+            "action": 5,
+            "fact": 7,
+            "practical": 4,
+            "stable": 3,
+            "following": -1,
+            "adequate": 0,
+            "joint": 0,
+            "strict": 0
+          },
+          "reverse": {
+            "voice": 6,
+            "action": 6,
+            "fact": 6,
+            "practical": 4,
+            "stable": 4,
+            "following": 0,
+            "adequate": 0,
+            "joint": 0,
+            "strict": 0
+          },
+          "facts": {
+            "voice": 5,
+            "action": 5,
+            "fact": 7,
+            "practical": 4,
+            "stable": 3,
+            "following": -1,
+            "adequate": 0,
+            "joint": 0,
+            "strict": 0
+          },
+          "local": {
+            "voice": 8,
+            "action": 5,
+            "fact": 7,
+            "practical": 4,
+            "stable": 3,
+            "following": -1,
+            "adequate": 0,
+            "joint": 0,
+            "strict": 0
+          },
+          "numeric": {
+            "voice": 8,
+            "action": 5,
+            "fact": 7,
+            "practical": 4,
+            "stable": 3,
+            "following": -1,
+            "adequate": 0,
+            "joint": 0,
+            "strict": 0
+          },
+          "joined": {
+            "voice": 8,
+            "action": 6,
+            "fact": 7,
+            "practical": 5,
+            "stable": 2,
+            "following": 4,
+            "adequate": 2,
+            "joint": 1,
+            "strict": 0
+          },
+          "signatory": {
+            "voice": 8,
+            "action": 5,
+            "fact": 7,
+            "practical": 4,
+            "stable": 3,
+            "following": -1,
+            "adequate": 0,
+            "joint": 0,
+            "strict": 0
+          }
+        },
+        "attributed": {
+          "direct": {
+            "voice": 8,
+            "action": 6,
+            "fact": 7,
+            "practical": 6,
+            "stable": 0,
+            "following": 4,
+            "adequate": 2,
+            "joint": 0,
+            "strict": 0
+          },
+          "whole": {
+            "voice": 8,
+            "action": 6,
+            "fact": 7,
+            "practical": 6,
+            "stable": 0,
+            "following": 4,
+            "adequate": 2,
+            "joint": 0,
+            "strict": 0
+          },
+          "fixed": {
+            "voice": 5,
+            "action": 5,
+            "fact": 6,
+            "practical": 4,
+            "stable": 1,
+            "following": 2,
+            "adequate": 0,
+            "joint": 0,
+            "strict": 0
+          },
+          "simple": {
+            "voice": 8,
+            "action": 6,
+            "fact": 7,
+            "practical": 6,
+            "stable": 0,
+            "following": 4,
+            "adequate": 2,
+            "joint": 0,
+            "strict": 0
+          },
+          "reverse": {
+            "voice": 5,
+            "action": 6,
+            "fact": 8,
+            "practical": 6,
+            "stable": 0,
+            "following": 5,
+            "adequate": 1,
+            "joint": 0,
+            "strict": 0
+          },
+          "facts": {
+            "voice": 2,
+            "action": 5,
+            "fact": 7,
+            "practical": 4,
+            "stable": 1,
+            "following": 3,
+            "adequate": 0,
+            "joint": 0,
+            "strict": 0
+          },
+          "local": {
+            "voice": 8,
+            "action": 5,
+            "fact": 7,
+            "practical": 4,
+            "stable": 1,
+            "following": 3,
+            "adequate": 1,
+            "joint": 0,
+            "strict": 0
+          },
+          "numeric": {
+            "voice": 8,
+            "action": 5,
+            "fact": 7,
+            "practical": 4,
+            "stable": 1,
+            "following": 3,
+            "adequate": 1,
+            "joint": 0,
+            "strict": 0
+          },
+          "joined": {
+            "voice": 8,
+            "action": 8,
+            "fact": 8,
+            "practical": 8,
+            "stable": 0,
+            "following": 8,
+            "adequate": 4,
+            "joint": 0,
+            "strict": 0
+          },
+          "signatory": {
+            "voice": 8,
+            "action": 5,
+            "fact": 7,
+            "practical": 4,
+            "stable": 1,
+            "following": 3,
+            "adequate": 1,
+            "joint": 0,
+            "strict": 0
+          }
+        }
+      },
+      "allocation": {
+        "wins": 0,
+        "losses": 0,
+        "pp": 0.0,
+        "p": 1.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "holm": 1.0
+      },
+      "matched": 8,
+      "matched_only": {
+        "wins": 0,
+        "losses": 0,
+        "pp": 0.0,
+        "p": 1.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "joint_agree": {
+    "direct": 8,
+    "whole": 8,
+    "fixed": 8,
+    "simple": 7,
+    "reverse": 7,
+    "facts": 7,
+    "local": 7,
+    "numeric": 7,
+    "joined": 8,
+    "signatory": 7
+  },
+  "feasible": false
+}
