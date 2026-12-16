@@ -27,3 +27,28 @@ The two groups were collected in consecutive batches.
 Policy 191bfac7b071deb09ed8b0351d70e025f96c94e8c5901d96871ff87dd57a7ff9
 and assignment c7316a1872ee11dc1779f7e9ff87aab78297161f7ef196bded0a292a54ea2a33.
 Replay the 88 with python -B direct_allocation.py ROOT OUT ASSETS --replay --save direct_allocation.json.
+
+## Outcome
+
+All 88 responses and grades replayed. The 20 previously scored calls
+are unchanged. All other assignments use the original response. The
+secondary comparison below shares the initial 193 correct out of 240.
+
+| One-call writer allocation | Rewrites | Gains | Losses | Correct |
+| --- | ---: | ---: | ---: | ---: |
+| Decisive second | 20 | 14 | 0 | 207 |
+| Omission second | 88 | 10 | 40 | 163 |
+| Either order | 108 | 24 | 40 | 177 |
+
+For 20 rewrites uniformly allocated within each question at the same
+per-question counts, the expected score is 191.65. The paired difference
+is +6.40 points [3.64, 9.48]. The selected set beats the within-question
+expectation on all 17 questions where both orders occur. The remaining
+23 have no alternative allocation. This compares choices among known
+profiles with the same first role. The direct writer receives no plan,
+link or role order. The 207 count is an alternative to the main algorithm's
+204, not a change to the primary experiment.
+
+Recompute with python -I -B study/package_selection.py. The anonymous
+release includes the same 240 rows in selection.json and a standalone
+replay_selection.py. Checks enumerate every k-subset within each question.
