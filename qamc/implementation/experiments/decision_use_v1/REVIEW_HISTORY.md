@@ -37,3 +37,20 @@ of decision binding remains open. The direct writer solves 32/32 mixed topics,
 QAMC 30/32. Test fresh mixed requests with a simple request-level rule and
 matched calls. Follow-up in 66a1b17f and 162f2caf addresses evidence exposure
 on fixed drafts only. It does not reselect the drafts or the candidate fields.
+
+## 40272828, synthetic paired writing and scope
+
+PDF `0AB19203C6AF1E7CFC5EC67B5F201FC82C2A32CB0771EED5DE7802A0E7FE313E`
+Replay `F0549D53F18EAF787AD512949334D7F167FAB78A0A1F16EBBE5CFE2436FC1B24`
+
+| Reader | S | E | C | O | Main issue |
+|---|---:|---:|---:|---:|---|
+| blind_0ab_a | 3.5 | 3 | 4 | 3 | Check beneficial use at a lower threshold. Supply examples and routing details. |
+| blind_0ab_b | 3.5 | 3.5 | 4 | 3.5 | Compare against fixed disclosure, check decisive recommendations and cost. |
+| blind_0ab_c | 3.5 | 3.5 | 4 | 3 | Use a single mixed request to test the incremental value of binding. |
+
+Mean 3.17. Meta 3.0 (meta_0ab, confidence 4). Selection and disclosure
+are supported. The panel found no clear incremental benefit from detailed
+links over lightweight rules. The 45 letter gains concern one profile.
+The proposed decisive comparison is one answer with a personal choice and
+an objective conclusion, the same budget, and paired changes in position.

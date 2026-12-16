@@ -26,6 +26,10 @@ had only an apostrophe mismatch after all attempts. The first response was
 restored against the unique matching substring of the source before editing.
 These changes leave the decision types intact.
 
+brief_texts.json contains all 320 synthetic answers. The last key component
+denotes visibility of the personal view. Match it to the corresponding
+rating under shown or hidden. Each digest is SHA-256 of the UTF-8 bytes of
+the JSON string encoded with ensure_ascii=False.
 brief_ratings.json includes all plans, answer hashes and ratings after
 undoing the label permutations. Each key comprises a topic, destination
 (floor for a personal statement or memo for a committee recommendation)
@@ -67,6 +71,12 @@ def files():
     data = read(EXP/"brief_ratings.json")
     source = json.loads(read(EXP/"brief_scenes.json"))
     ratings = json.loads(data)
+    texts = read(EXP/"brief_texts.json")
+    outputs = json.loads(texts)
+    hashes = {k:sha256(json.dumps(v,ensure_ascii=False).encode()).hexdigest()
+              for k,v in outputs.items()}
+    if len(outputs) != 320 or hashes != ratings["outputs"]:
+        raise ValueError("Paired synthetic texts do not match their original ratings")
     policy = read(EXP/"brief_policy.py").replace("from qamc import decision_use", "import decision_use")
     cases = {f"{i:02d}":s for i,s in enumerate(source["scenes"])}
     digest = sha256(json.dumps(cases,sort_keys=True,ensure_ascii=False,separators=(",",":")).encode())
@@ -78,6 +88,7 @@ def files():
         if brief_policy.base.plan(task,json.dumps(case["decisions"])) != case["decisions"]:
             raise ValueError("Invalid plan")
     return {"brief_policy.py":policy,"brief_ratings.json":data,
+            "brief_texts.json":texts,
             "brief_digest.txt":sha256(data.encode()).hexdigest()+"\n",
             "brief_scenes.json":read(EXP/"brief_scenes.json"),
             "replay_briefs.py":read(HERE/"replay_briefs.py"),"README_Briefs.md":README}

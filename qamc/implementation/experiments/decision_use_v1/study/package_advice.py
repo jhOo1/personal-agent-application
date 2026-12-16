@@ -175,6 +175,12 @@ three benchmarks. These examples use invented cases.
 ## Two destinations for the same opinion
 
     python -I -B -S replay_briefs.py
+    python -I -B -S replay_sensitivity.py
+
+The second command reports secondary checks on the same graded texts.
+It grants BU credit for grades 2 and 3, breaks down agreement by destination,
+and tabulates Joint passes for each writing profile in the four conditions
+in letters.json (see README_Letters.md). No new generation is needed.
 
 README_Briefs.md describes the paired statements and recommendations,
 the outcome definitions and the exact paired tests in this new diagnostic.
@@ -262,6 +268,7 @@ def main():
     expected = export.verify(pairs, PAIRS_SHA)
     direct = direct_rows()
     files = {"README.md":README, "Prompts.md":prompts(),
+             "replay_sensitivity.py":(HERE/"replay_sensitivity.py").read_text(encoding="utf8"),
              "replay_tables.py":replay_source(direct),
              "direct.json":json.dumps(direct, separators=(",", ":"))+"\n",
              "des2gen_pairs.json":pairs.read_text(encoding="utf-8"),
@@ -301,6 +308,8 @@ def main():
                            stdout=subprocess.PIPE)
         briefs = subprocess.check_output([sys.executable, "-I", "-B", "-S", "replay_briefs.py"], cwd=tmp)
         require(json.loads(briefs) == load("brief_stats"), "Paired brief contrast changed")
+        sensitivity = subprocess.check_output([sys.executable, "-I", "-B", "-S", "replay_sensitivity.py"], cwd=tmp)
+        require(json.loads(sensitivity) == load("sensitivity"), "Secondary results changed")
         stats = subprocess.check_output([sys.executable, "-I", "-B", "-S", "replay_request.py"], cwd=tmp)
         require(json.loads(stats) == load("request_only_stats"), "Request-only contrast changed")
         replay = subprocess.check_output([sys.executable, "-I", "-B", "-S", "replay_tables.py"], cwd=tmp)
