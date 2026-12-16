@@ -40,4 +40,12 @@ The optional `--original-glm` mode uses the original 1,200 Qwen responses. It ve
 python -B -u ds_writer_run.py $private --original-glm --live
 python -B ds_writer_run.py $private --original-glm --replay --save ds_writer_original_glm.json
 python -I -B -S ds_writer_replay.py ds_writer_original_glm.json
+python -B ds_writer_pair.py $private ds_writer_original_glm.json ds_writer_qwen_scores.json
+python -I -B -S ds_writer_replay.py ds_writer_qwen_scores.json
 ~~~
+
+The last two commands reconstruct the original Qwen grades and pair them with GLM.
+The Qwen and DeepSeek writer exports have identical presentation order, question
+identifiers, position counts, arm order and grader axes. All four cells hold
+the selection decisions fixed. Both numerical files require only the standard
+library replay script. The original answers and private journals stay local.

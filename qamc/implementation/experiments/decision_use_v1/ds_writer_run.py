@@ -4,7 +4,7 @@ from pathlib import Path
 from unittest.mock import patch
 import sys
 
-from ds_writer_inputs import prepare, glm_hits
+from ds_writer_inputs import prepare, glm_hits, read
 
 NAME = "ds-writer-fixed-rpeval-v1"
 WRITER = "deepseek-flash"
@@ -49,10 +49,34 @@ def main():
             shared = notes.Shared(folder, rpm=18, per_key=15)
         return shared
 
+    class CheckedReplay:
+        """Also check each original request hash and the provider's actual model name."""
+        def __init__(self, client, model):
+            assert client.api is None
+            self.client, self.model = client, model
+
+        def ask(self, slot, kind, wire):
+            normalized = {k: v for k, v in wire.items() if k not in ("stream", "stream_options")}
+            normalized["model"] = self.model
+            key = sha([slot, normalized])
+            for retry in range(4):
+                receipt = read(self.client.cache / f"{key}-{retry}.json")
+                assert receipt["original_wire"] == sha(wire) and receipt["stage"] == kind
+                if receipt["answer"]:
+                    assert receipt["model"] == self.model
+                    break
+                if receipt["error"] not in ("HTTP 404", "HTTP 500", "HTTP 503", "HTTP 502", "HTTP 504",
+                                            "TimeoutError", "RemoteDisconnected", "ConnectionResetError"):
+                    break
+            return self.client.ask(slot, kind, wire)
+
     def stage(part, model, inputs, callback):
+        def execute(client, label):
+            return callback(CheckedReplay(client, model) if args.replay else client, label)
+
         with patch.object(queue.b, "Dispatch", dispatch), patch.object(queue, "NAME", NAME), \
                 patch.object(queue, "LOCK", lock):
-            return queue.stage(args, part, model, inputs, callback)
+            return queue.stage(args, part, model, inputs, execute)
 
     def write(client, label):
         key, method = names[label]
