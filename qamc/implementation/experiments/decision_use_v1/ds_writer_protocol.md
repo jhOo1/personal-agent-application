@@ -25,6 +25,21 @@ Both commands above are offline. Only run the next command when the common queue
 python -B -u ds_writer_run.py $private --live
 ~~~
 
+After a service interruption append `--ramp` to the live command. It admits a
+single pending assignment first and increases concurrency after successful
+completions. Exhausted transport errors pause the stage. Preserve the same
+run tree for a later resume.
+
+After the Qwen stage, both writers can be compared under the primary grader
+without occupying the live queue. This export has explicit writer and judge
+labels with rows ordered as below. Instead of two judges, row entries 3 and
+4 contain the original Qwen writer pair and the DeepSeek writer pair.
+
+~~~powershell
+python -B ds_writer_run.py $private --replay --main-only --save ds_writer_main_scores.json
+python -I -B -S ds_writer_replay.py ds_writer_main_scores.json
+~~~
+
 After all three stages finish, reconstruct and verify results offline. The numeric export contains one row per presentation ordered by the four release splits (explicit multi, explicit single, implicit multi, implicit single), then release index. The first two entries are the anonymous question cluster and position count. Each subsequent entry gives Des2Gen and QAMC scores for one judge, in Qwen then GLM order. Each score vector contains Micro hits, Macro pass, overall severity, FB, UPB, RII, LF and VG.
 
 ~~~powershell

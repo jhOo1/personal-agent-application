@@ -55,11 +55,19 @@ def summarize(rows):
 
 
 def replay(rows):
+    main_only = isinstance(rows, dict)
+    if main_only:
+        require(rows["writers"] == ["Qwen", "DeepSeek"] and rows["judge"] == "Qwen",
+                "Unknown writer comparison")
+        rows = rows["rows"]
     require(rows and len(rows[0]) in (3, 4), "Wrong judge count")
     judges = ("Qwen", "GLM") if len(rows[0]) == 4 else ("GLM",)
+    if main_only:
+        judges = ("Qwen writer", "DeepSeek writer")
     require(all(len(row) == len(judges)+2 for row in rows), "Incomplete judgments")
     return {judge: summarize([(r[0], r[1], r[i]) for r in rows]) for i, judge in enumerate(judges, 2)}
 
 
 if __name__ == "__main__":
-    print(json.dumps(replay(json.loads(Path(sys.argv[1]).read_bytes())), indent=2))
+    file = Path(sys.argv[1])
+    print(json.dumps(replay(json.loads(file.read_bytes())), indent=2))

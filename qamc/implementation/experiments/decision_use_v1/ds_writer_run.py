@@ -2,7 +2,7 @@
 from argparse import ArgumentParser
 from pathlib import Path
 from unittest.mock import patch
-import sys
+import threading
 
 from ds_writer_inputs import prepare, glm_hits, read
 
@@ -18,15 +18,21 @@ def main():
     mode.add_argument("--live", action="store_true")
     mode.add_argument("--replay", action="store_true")
     parser.add_argument("--save", type=Path)
+    parser.add_argument("--ramp", action="store_true",
+                        help="After a service interruption, admit one job and grow on success only")
+    parser.add_argument("--main-only", action="store_true",
+                        help="Read-only replay of both writers under the Qwen grader")
     parser.add_argument("--original-glm", action="store_true",
                         help="Separate Qwen writer audit. Only missing GLM scores, no new writing.")
     params = parser.parse_args()
     if params.save and not params.replay:
         parser.error("Only verified offline replays can produce an export")
+    if params.main_only and (not params.replay or params.original_glm):
+        parser.error("--main-only requires --replay and excludes --original-glm")
     args, panel, clustered, packets = prepare(params.private.resolve())
     args.live, args.replay = params.live, params.replay
     import note_run as notes
-    from paired_jobs import b, ask
+    from paired_jobs import b, ask, local_client, FINGERPRINT
     from light_grading import grade_with_recovery
     from unified_grading_results import validate
 
@@ -71,11 +77,39 @@ def main():
             return self.client.ask(slot, kind, wire)
 
     def stage(part, model, inputs, callback):
-        def execute(client, label):
-            return callback(CheckedReplay(client, model) if args.replay else client, label)
+        gate = threading.Semaphore(1)
+        failed = threading.Event()
 
+        def execute(client, label):
+            if args.replay:
+                return callback(CheckedReplay(client, model), label)
+            if not params.ramp:
+                return callback(client, label)
+            with gate:
+                if failed.is_set():
+                    raise b.fill.Interrupted("backoff")
+                try:
+                    result = callback(client, label)
+                except b.fill.Interrupted:
+                    failed.set()
+                    client.api.aborted = True
+                    raise
+                gate.release()
+                return result
+
+        def read_only(options, name, jobs, fn):
+            # A finished stage is immutable. Check it without opening the live queue lock.
+            folder = options.out / name
+            assert read(folder / "manifest.json") == dict(policy=FINGERPRINT, jobs=jobs)
+            cache = local_client(options.out)
+            for label, digest in jobs.items():
+                expected = dict(policy=FINGERPRINT, input=digest, **fn(cache, label))
+                assert read(folder / (label+".json")) == expected
+            print("Verified offline", name, len(jobs), flush=True)
+
+        runner = read_only if args.replay else queue.run_jobs
         with patch.object(queue.b, "Dispatch", dispatch), patch.object(queue, "NAME", NAME), \
-                patch.object(queue, "LOCK", lock):
+                patch.object(queue, "LOCK", lock), patch.object(queue, "run_jobs", runner):
             return queue.stage(args, part, model, inputs, execute)
 
     def write(client, label):
@@ -97,7 +131,8 @@ def main():
         texts = {label: row["text"] for label, row in saved.items()}
     assert set(texts) == set(names)
     judgments = {}
-    for model in (JUDGES[1:] if params.original_glm else JUDGES):
+    models = JUDGES[1:] if params.original_glm else JUDGES[:1] if params.main_only else JUDGES
+    for model in models:
         part = ("original-" if params.original_glm else "judge-") + model
         active, reused = {}, {}
         for label, (k, m) in names.items():
@@ -130,6 +165,12 @@ def main():
         export = [[clustered[k][0], clustered[k][1],
                    *[[[grades[k+"_"+m][f] for f in fields] for m in ("Des2Gen", "QAMC")]
                      for grades in judgments.values()]] for k in sorted(panel)]
+        if params.main_only:
+            from ds_writer_pair import original
+            for row, (q, n, pair) in zip(export, original(params.private.resolve()), strict=True):
+                assert row[:2] == [q, n]
+                row.insert(2, pair)
+            export = dict(writers=["Qwen", "DeepSeek"], judge="Qwen", rows=export)
         b.fill.save(params.save, export)
     print("Verified" if args.replay else "Collected", len(names), "per judge", flush=True)
 
