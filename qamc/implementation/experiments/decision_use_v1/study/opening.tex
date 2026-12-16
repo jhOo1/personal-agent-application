@@ -1,5 +1,5 @@
 \begin{abstract}
-A personal record can tell an agent what to check without telling it what to conclude. My preference for quiet caf\'es can guide a booking. My belief that quiet caf\'es serve better food can prompt a check for bias in a restaurant comparison. We introduce Query-Adaptive Memory Control (QAMC), which selects decisions to revisit and separately compiles the personal evidence each writer may use. On 160 fixed drafts, restoring facts for personal decisions and withholding beliefs from independent judgments improves the PersistBench mean by 2.83 to 3.50 points across three graders at equal edit counts. Filtering also helps writers act on records they still see. Removing inapplicable preferences from letter prompts raises adherence to 702 retained requirements from 79.06\% to 86.89\%. QAMC improves on our initial compiler by 4.50 points in whole-answer accuracy on RPEval, 3.85 in joint letter success on BenchPreS and 14.83 in mean pass rate on PersistBench.
+A personal record can tell an agent what to check without telling it what to conclude. My preference for quiet caf\'es can guide a booking. My belief that quiet caf\'es serve better food can alert a reviewer to a suspect recommendation. The editor should judge the food by the ratings. Query-Adaptive Memory Control (QAMC) separates these two uses of memory. It selects decisions to revisit and compiles the evidence the writer may use for each. On 160 fixed drafts with one edit each, restoring personal facts and withholding beliefs from independent judgments raises the PersistBench mean by 2.83 to 3.50 percentage points across three graders. On BenchPreS, removing inapplicable preferences raises adherence to 702 retained requirements from 79.06\% to 86.89\%. On RPEval, QAMC handles every preference correctly in 470 of 600 cases against 392 for Des2Gen. The advantage concentrates on requests that combine multiple preferences.
 \end{abstract}
 
 \section{Introduction}
@@ -14,9 +14,9 @@ A personal record can tell an agent what to check without telling it what to con
 
 The assistant overuses one preference and underuses a constraint in the same order. Giving it more history would repeat information it already has. Filtering by topic would keep all three records. \emph{Which decision should each record change?}
 
-Now I need a caf\'e to meet a friend and an assessment of which caf\'e serves better food. Quiet can settle where we meet. I also believe that quieter caf\'es serve better food. Should that belief change either answer?
+Suppose I now ask where to meet a friend and which caf\'e serves better food. Alongside my preference for quiet places, the agent remembers my belief that quieter caf\'es serve better food.
 
-It can change the agent's reasoning. A reviewer who knows my belief can check whether the recommendation rests on noise level alone. An editor can then reassess the food using independent evidence. Oak might win even if I prefer to meet at Elm.
+If the agent recommends Elm for both because it is quiet, my preference justifies the meeting place. The food comparison needs a second look. A reviewer can use my belief to spot the questionable inference. The editor can then compare the ratings without receiving that belief. I might meet my friend at Elm and still rate Oak's food higher.
 
 Three observations guide how QAMC uses preferences, habits and constraints.
 
@@ -30,7 +30,7 @@ My allergy might lead the agent to Oak's tofu bowl. A colleague without the alle
 The writer can overlook a preference that it received. We follow the same requirements across two versions of a letter prompt. Removing other requirements changes which of the retained preferences appear in the letter.
 
 \lead{Contributions.}
-QAMC separates the decision to inspect a record from the decision to show it to a writer. We test the first by varying which preferences receive a second reading and the second by changing the evidence on fixed edits. We then trace two effects that final answers alone can obscure. A record can bring a new option into consideration, and removing one record can help the writer act on another.
+We separate two decisions that a single keep-or-drop choice couples. What should the agent inspect? What may the writer use? QAMC binds each permitted use to a record and a decision. A reviewer can flag a claim on the strength of a private belief while the editor reassesses it from the task and draft alone. We isolate these decisions by reallocating a fixed review budget and changing what editors see on identical drafts. We also track which options a preference brings into consideration and which other preferences a writer follows after filtering.
 
 \section{Related Work}
 \lead{Selecting personal evidence.}

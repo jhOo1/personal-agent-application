@@ -8,15 +8,26 @@
 \label{fig:compiler}
 \end{figure*}
 
-Given a request $q$, records $H=(m_i)$ and an optional draft $y$, QAMC binds records to decisions, selects what to review and compiles the evidence each writer may use (Figure~\ref{fig:compiler}).
+Given a request $q$, records $H=(m_i)$ and an optional draft $y$, QAMC decides where personal information should change the response (Figure~\ref{fig:compiler}).
 
 \lead{A writing action and its evidence.}
-An inspection returns an action $a$ (keep, write, or edit) and permitted uses $U$ of personal records. A writer sees $q$ and $U$, plus the draft for edits. Even with $U=\varnothing$, the agent can either keep a draft or revise it from task evidence alone.
+The controller returns an action $a$ and a set $U$ of permitted uses. A writer $W$ receives only the inputs compiled for that action.
+\[
+\begin{aligned}
+(a,U)&=C(q,H,y),\\
+y'&=\begin{cases}
+y & a=\mathrm{keep},\\
+W(q,U) & a=\mathrm{write},\\
+W(q,y,c_a(q),U) & a=\mathrm{edit}.
+\end{cases}
+\end{aligned}
+\]
+Here $c_a(q)$ is the editing instruction. Two actions can have the same empty evidence set. Keeping a draft leaves it untouched. Rechecking a judgment sends the task and draft to the editor with a general question. A record can therefore change $a$ while leaving $U$ empty.
 
 \subsection{From records to decisions}
 
 \lead{Plan before consulting history.}
-On general requests a planner reads $q$ alone. It identifies up to six decisions, each with a kind and a verbatim anchor in $q$. The kinds distinguish feasibility, choice, personal context, style, the author's voice and independent judgment. One request can contain several of these. A reader then proposes links
+On general requests a planner reads $q$ alone and identifies up to six decisions. Each has a verbatim anchor in $q$ and a kind (feasibility, choice, personal context, style, voice or independent judgment). A reader then proposes links
 \[
 \ell=(i,s,d,u),
 \]
@@ -30,7 +41,7 @@ For each decision $d$, the reader checks whose preference is at stake and how it
 Withdrawing $(i,d)$ removes both the quote and its instruction at $d$.
 
 \lead{Why index the decision?}
-An allergy can guide both a dish choice and a question to the kitchen. Once the dish is fixed, the question can remain. Suppose record $i$ serves decisions $d$ and $e\ne d$. Removing $(i,d)$ changes $U_d$ but preserves the source IDs $\sigma(P\setminus\{(i,d)\})=\sigma(P)$. A single inclusion bit for $i$ cannot express this change. One record serves multiple decisions in 211 of 273 plans with personal evidence.
+Quiet can guide both the search for caf\'es and the ranking of candidates. Once the user supplies a shortlist, we can drop the search use and retain the ranking use. Removing $(i,d)$ changes $U_d$ while preserving the source at another decision $e$. A single inclusion bit for $i$ cannot express this change. A source serves multiple decisions in 211 of 273 plans with personal evidence.
 
 \subsection{When to revisit a decision}
 \label{sec:edit}

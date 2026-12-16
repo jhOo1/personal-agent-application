@@ -12,9 +12,9 @@ We developed the policies on these three panels. Qwen3.8-Flash generates and gra
 
 RPEval \citep{feng2026rpeval} scores the generated answer against each preference's intended role. Micro counts correct uses. In multi-preference requests, 1,282 of 1,606 records should go unused. Macro gives a request credit only if the answer handles every preference correctly. A separate score rates overall error severity from 0 to 5.
 
-On 600 presentations of 185 questions, QAMC gives 470 fully correct answers against 443 for \Base{} (Table~\ref{tab:advice}). The gain is 4.50 points [2.22, 7.07]. Underuse falls from 0.75 to 0.54. The 27 additional correct answers break down into 28 more on single preferences and one fewer on multiple preferences. Explicit profiles illustrate why the two accuracies can move differently. Both systems match 854 of 953 roles, yet QAMC gets nine more requests entirely right.
+On 600 presentations of 185 questions, QAMC gives 470 fully correct answers against 392 for Des2Gen (Table~\ref{tab:advice}). The gain of 13.00 points [6.09, 19.55] concentrates on requests with multiple preferences. QAMC solves 41 more explicit and 43 more implicit cases in this group. Des2Gen solves three more of each with a single preference and has lower underuse overall.
 
-Two splits have paired Des2Gen outputs. QAMC solves 127 versus 130 explicit single-preference cases and 103 versus 60 implicit multi-preference cases (150 each). Over these 300 presentations, Macro rises by 13.33 points [5.70, 20.59] and Micro from 72.61 to 88.35. Appendix~\ref{sec:backbones} reports the earlier two-writer study.
+The comparison with \Base{} reveals where review helps. QAMC recovers 28 net answers on single preferences, with one fewer success on multiple preferences. Whole-answer accuracy rises by 4.50 points [2.22, 7.07] and underuse falls from 0.75 to 0.54. On explicit profiles both systems match 854 of 953 roles, yet QAMC gets nine more requests entirely right. Appendix~\ref{sec:backbones} reports the earlier two-writer study.
 
 \subsection{Which requirements survive a letter?}
 

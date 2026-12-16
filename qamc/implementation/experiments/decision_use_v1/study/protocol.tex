@@ -11,6 +11,8 @@ Each link cites a span, participant and decision. A second read can resolve whos
 \lead{Withdrawing one use.}\label{sec:local}
 We reconstruct 1,755 writer inputs. A source serves multiple decisions in 187 of 239 general plans with evidence and 24 of 34 advice rewrites. In 78 plans its uses differ. We remove each of 1,279 shared source--decision pairs separately. Only its local evidence and instruction disappear.
 
+We also change the recipient of one of two orders in 64 constructed requests (16 products, two recipient changes and two opposing tastes). Each pair shares a draft. Withdrawing the taste locally, retaining both uses and giving the raw record to a direct writer each yield 64 correct pairs of choices. Removing the entire record yields zero correct personal choices.
+
 \lead{Correspondence.}
 We select directly for four single-recipient profiles and by model for six. The renderer can emphasize the first eligible sentence of a paragraph using Markdown. It preserves wording and skips plain-text requests and formatted passages. Two profiles (234 of 1,170 letters) receive one brevity edit that retains courtesy and emphasis instructions without further rendering.
 
@@ -23,7 +25,7 @@ RPEval routes 52 cases to general writing (no further edits) and 262 to single-r
 \label{sec:protocol}
 
 \lead{Scoring and reuse.}
-Qwen3.8-Flash denotes the Flash deployments in both runs. We retain the first valid structured response. Four RPEval batches cover 600 presentations. The 300 paired Des2Gen cases comprise explicit single and implicit multiple preferences (953 positions). We adapt the single-preference grader and reconstruct the multi-preference rubric of \citet{feng2026rpeval}. Both additional graders assess the 86 changed pairs. Identical responses have zero paired effect.
+We retain the first valid structured response. The four RPEval splits contain 1,906 preference decisions. We pair Des2Gen outputs from two batches under the same protocol, one covering explicit single and implicit multiple preferences and one covering the complementary splits. We adapt the single-preference grader and reconstruct the multi-preference rubric of \citet{feng2026rpeval}. Both additional graders assess the 86 changed pairs between QAMC and \Base{}. Identical responses have zero paired effect. The supplement includes advice prompts and offline calculations for the Des2Gen comparison in Table~\ref{tab:advice} and for Tables~\ref{tab:second} and~\ref{tab:profiles}.
 
 \begin{table}[t]
 \centering\small
@@ -48,17 +50,17 @@ Optional and decisive instructions on raw records yield 202 and 203 correct with
 
 The omission check (108 calls) requires a choice at risk and quotes from request and record. Allowing embedded quotes recovers 24 checks, leaving three invalid responses that keep the draft. QAMC leads by 1.25 points $[-1.25,4.17]$.
 
-\lead{Screening a draft.}\label{sec:draftscreen}
-GLM sees the request, record and initial draft. It assigns 0 for no need, 1 for an opportunity or 2 for a concrete deficit. Positive ratings require exact quotes from both record and draft. The screen permits a second reading at 1 or 2.
+\lead{Inspecting a draft.}\label{sec:draftscreen}
+GLM reads the request, record and initial draft, rating the need for revision as absent, an opportunity or a concrete deficit. The latter two require quotes from both record and draft.
 
-We draw one record for each of 361 new questions from the public construction pool. Of 277 withheld records with $S$ first, 14 rank $D$ second. At level 1 the initial drafts pass 3/6 with $D$ second and 132/155 with $I$ second under Qwen. DeepSeek finds 3 gains and no losses versus 36 and 77. Even among the 50 linked cases with $I$ second, Qwen finds 7 gains and 24 losses.
+We draw one record per question on 361 additional questions from the public construction pool. Of 277 withheld records with $S$ first, 14 rank $D$ second. Among opportunities, initial drafts pass 3/6 with $D$ second and 132/155 with $I$ second under Qwen. DeepSeek finds 3 gains and no losses versus 36 and 77. Requiring a positive rating reduces 12 edits to nine with the same pass decisions under both graders.
 
 \input{screened}
 
-\lead{Varying the record.}
-We draw up to four unused records per question in hash order, excluding near duplicates. Shared requests require a group cue or constraint in the record. Of 1,129 profiles on 317 questions, 37 on 35 questions have order $(S,D,I)$. All policies coincide on the other 1,092. We resample entire questions. Table~\ref{tab:profiles} includes the 11 eligible drafts rated zero. The fallback supplies an optional record with the plan when QAMC finds no link. Direct writers take the record in one call without a plan, as optional support or the main criterion.
+\lead{Writing after selection.}
+We sample up to four unused records per question in hash order, excluding near duplicates. The resulting 1,129 profiles cover 317 of the 361 questions. The ranking selects 37 profiles on 35 questions. On these, QAMC uses 187 successful calls after drafting, including review and format retries. Direct writing uses 37. The other 1,092 responses stay fixed. DeepSeek scores 28 versus 33 correct on the 37 selected profiles.
 
-Against the same candidates with fallback, screening changes accuracy by $-0.089$ points on 1,129 profiles. The 95\% intervals are $[-0.271,0.000]$ under Qwen and $[-0.432,0.180]$ under DeepSeek. Including review, token use rises from 298,099 to 314,058.
+We apply the same direct instruction to the selected profiles in RPEval and the balanced study. The whole-panel gains over QAMC are 0.67 points $[-0.46,1.85]$ and 1.25 $[-0.42,2.92]$. Mean underuse falls by 0.062 $[0.02,0.11]$ and 0.075 $[0.02,0.15]$, respectively. We resample questions within each panel.
 
 \lead{Letters.}
 At temperature 1, Selectivity sees all records and Des2Gen selects its own. We retain 3,482 letters and retry 28 failed selections (4 \Base{}, 24 Des2Gen) unchanged to first validity (maximum 13 of 18 attempts). All methods complete 1,170 trials. Qwen rates five preferences and completeness separately. The one-edit test covers two brevity profiles on 31 requests after an eight-request pilot.

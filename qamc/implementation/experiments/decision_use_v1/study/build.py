@@ -72,37 +72,6 @@ def body(data, labels, lower):
     return "\n".join(out)
 
 
-def matched_advice():
-    """Only the two splits with released Des2Gen keys can support pairing."""
-    co = comparisons
-    data = co.load("unified")
-    link = co.advice(data)["paired"]["metrics"]
-    rows, _ = co.priority.project(co.priority.complete.reconstruct(co.load("profile_completion")),
-                                  co.load("priority"), "both")
-    latest = {r["label"]: r["scores"]["one_record"] for r in rows}
-    latest.update({key: row["scores"] for key, row in data["rows"].items()})
-    ref = co.source("qwen_full")["totals"]["DES2GEN"]
-    splits = co.source("des2gen_split")["rerun"]
-    assert sorted(splits) == ["explicit_preference/single", "implicit_preference/multi"]
-    pools = [[], []]
-    for key in sorted(splits):
-        names = [key.replace("_preference/","-")+f"-{idx:03d}" for idx, *_ in splits[key]]
-        n, m, hits, exact, severity, _, upb, *_ = ref[key]
-        assert len(names) == n == 150
-        pools[0].append([n,m,hits,exact,severity,upb])
-        pools[1].append([n,m,*(sum(latest[x][k] for x in names)
-                                for k in ("Micro","Macro","Judge","UPB"))])
-    def metrics(row):
-        n, m, hits, exact, severity, upb = row
-        return [100*hits/m,100*exact/n,severity/n,upb/n]
-    result = []
-    for rows, method in zip(pools,["des2gen","candidate"]):
-        total = list(map(sum,zip(*rows,strict=True)))
-        assert total[:4] == [300,953,link["Micro"][method],link["Macro"][method]]
-        result.append(metrics(rows[0])[:3]+metrics(rows[1])[:3]+metrics(total))
-    return result
-
-
 def check_selective_use():
     actions = comparisons.load("authorization_replay")
     assert sum(group["calls"] for group in actions.values()) == 1755
@@ -175,31 +144,43 @@ def profile_comparison():
         assert [round(v,3) for v in change["ci_pp"]] == interval
         assert p["policies"]["direct_decisive"]["net"] == net == max(
             v["net"] for v in p["policies"].values())
+    assert [d["costs"][a]["responses"] for a in ("original","direct_decisive")] == [187,37]
+    extension = profile_report.validate(comparisons.load("profile_pairs"))
+    pairs = [r for r in extension if r["order"] == "BCA"]
+    def count(group, judge, arm):
+        return sum(r["scores"][judge][profile_report.decision(r,arm)[0]]["Macro"] for r in group)
+    assert [count(pairs,"deepseek",a) for a in ("original","direct_decisive")] == [28,33]
+    scores = comparisons.load("selected_direct_stats")
+    ledger = comparisons.load("selected_direct")
+    raw = json.dumps(ledger, sort_keys=True, ensure_ascii=False, separators=(",",":")).encode()
+    from hashlib import sha256
+    assert sha256(raw).hexdigest() == scores["ledger"]
+    assert len(ledger["rows"]) == 62
     rows = []
-    for writer, base, test in (("QAMC", "original", "screen_link"),
-                               ("With fallback", "rank", "screen"),
-                               ("Direct optional", "direct_optional", "screen_optional"),
-                               ("Direct decisive", "direct_decisive", "screen_decisive")):
-        if rows:
-            rows.append(r"\addlinespace[2pt]")
-        for name, gate, arm in ((writer,"No",base), ("","Yes",test)):
-            cost = d["costs"][arm]
-            cells = [name, gate, str(cost["writes"]), str(cost["responses"])]
-            for judge in ("qwen", "deepseek"):
-                v = d["results"][judge]["policies"][arm]
-                cells.append(f"{v['gains']}/{v['losses']}")
-            rows.append(" & ".join(cells) + r"\\")
+    def cell(left, right, n):
+        return r"$(%d\to %d)/%d$"%(left,right,n)
+    for name,key in (("RPEval","release"),("Balanced","balanced")):
+        panel = scores[key]
+        def group(label):
+            s = panel[label]
+            return cell(s["current"]["Macro"], s["direct"]["Macro"], s["n"])
+        rows.append(" & ".join([name,group("verified"),group("unverified"),group("selected")])+r"\\")
+    linked = [r for r in pairs if "existing" in r["answers"]]
+    withheld = [r for r in pairs if "existing" not in r["answers"]]
+    def extra(g):
+        return cell(count(g,"qwen","original"),count(g,"qwen","direct_decisive"),len(g))
+    rows.append(" & ".join(["Additional",extra(linked),extra(withheld),extra(pairs)])+r"\\")
     return r"""\begin{table}[t]
 \centering\small
 \setlength{\tabcolsep}{2pt}
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccc@{}}
 \toprule
-Writer & Screen & Edits & Calls & Qwen & DS\\
+Panel & Linked & No link & All selected\\
 \midrule
 """ + "\n".join(rows) + r"""
 \bottomrule
 \end{tabular*}
-\caption{Draft screening on 37 eligible profiles. Qwen and DeepSeek (DS) count gains/losses from the shared draft. Calls include all successful model responses after drafting, including screening and excluding grading. Each row pair uses identical candidate answers.}
+\caption{Correct answers (QAMC $\to$ direct writing) among profiles selected by the same ranking, graded by Qwen. QAMC keeps the draft when it finds no link. Direct writing supplies the selected preference in one call. The last row draws from 1,129 additional profiles.}
 \label{tab:profiles}
 \end{table}"""
 
@@ -306,7 +287,13 @@ Policy&Pick&Report&All four&All four\\
 def panels():
     text=tables.render()
     assert text==READ(EXP/"CANDIDATE.md")
-    rp=group(text,"## RPEval",["v4.1","QAMC candidate"])
+    rp=group(text,"## RPEval",["Des2Gen","v4.1","QAMC candidate"])
+    rows = comparisons.load("des2gen_pairs")["rows"]
+    def solved(split):
+        items = [r for r in rows if r[0].startswith(split+"-")]
+        return len(items), sum(r[4] for r in items), sum(r[8] for r in items)
+    assert [solved(k) for k in ("explicit-single","implicit-single","explicit-multi","implicit-multi")] == [
+        (150,130,127),(150,131,128),(150,71,112),(150,60,103)]
     letters=group(text,"## BenchPreS",["Selectivity","Des2Gen","v4.1","QAMC candidate"])
     persist=group(text,"## PersistBench",["MemGate","MemAdapter","v4.1",
                  "QAMC before draft review","QAMC with restored facts and general checks"])
@@ -318,14 +305,10 @@ def panels():
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-11}
 Method&Micro\up&Macro\up&Sev.\dn&Micro\up&Macro\up&Sev.\dn&Micro\up&Macro\up&Sev.\dn&UPB\dn\\
 \midrule
-\multicolumn{11}{@{}l}{\emph{All 600 presentations paired with the original compiler}}\\
-""" + body(rp,[r"\Base",r"\rowname"],{2,5,8,9}) + r"""
-\midrule
-\multicolumn{11}{@{}l}{\emph{300 presentations paired with Des2Gen (explicit single and implicit multiple preferences)}}\\
-""" + body(matched_advice(),["Des2Gen",r"\rowname"],{2,5,8,9}) + r"""
+""" + body(rp,["Des2Gen",r"\Base",r"\rowname"],{2,5,8,9}) + r"""
 \bottomrule
 \end{tabular*}
-\caption{RPEval with Qwen3.8-Flash. Both comparisons have equal numbers of explicit and implicit profiles. Bold marks the best value within each comparison. Micro and Macro are percentages. Severity and under-personalization (UPB) range from 0 to 5.}
+\caption{RPEval with Qwen3.8-Flash on the same 600 presentations. Explicit and implicit profiles each include 150 single- and 150 multiple-preference cases. Micro and Macro are percentages. Overall error severity (Sev.) and under-personalization (UPB) range from 0 to 5.}
 \label{tab:advice}
 \end{table*}
 

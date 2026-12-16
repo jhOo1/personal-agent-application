@@ -88,18 +88,11 @@ Selective, raw record&20&15&9/0&202\\
 
 By rereading just 20 records, QAMC retains 10 of the 11 corrections to decisive preferences and avoids all 11 regressions on records that should go unused (Table~\ref{tab:second}). Qwen finds 11 gains overall [4.58 points, 95\% interval 2.08 to 7.08]. On the same 15 edits GLM finds ten gains and DeepSeek nine, both with no losses. Uniform allocations matching reads per question, 107 extra calls and 15 rewrites average 3.35 net gains under Qwen.
 
-\lead{A stronger instruction?}
-A decisive instruction gains ten answers on the 15 selected rewrites but loses seven on the other 37. At 15 rewrites, compilation adds just two correct answers over raw records. The larger difference lies in which records we reread (Appendix~\ref{sec:readcontrols}).
+\lead{What does the ordering contribute?}
+On the balanced set, asking a writer to prioritize the preference gains ten answers on the 15 selected rewrites. Applying the same instruction to the other 37 verified uses loses seven net answers. The order also separates cases that look alike to a reader of the draft. On 361 additional questions, GLM flags possible improvements without seeing the order. Within that category, rewriting yields 3 gains and 1 loss in 6 cases with $D$ second, versus 23 gains and 73 losses in 155 with $I$ second (Appendix~\ref{sec:draftscreen}).
 
-\lead{Does the draft still need the preference?}
-A draft already suggests building models to a user who enjoys crafts. Another prescribes a treadmill to someone who refuses to use one. Both records rank optional first and decisive second. Only the workout needs a change.
-
-GLM evaluates each draft without seeing the ranking. On 361 new questions, consider drafts where GLM sees room for improvement but no concrete deficit. Qwen finds 3 gains and 1 loss in 6 rewrites with decisive use second, against 23 gains and 73 losses in 155 with omission second. Requiring a positive need assessment cuts QAMC's 12 rewrites to nine. Each grader (Qwen and DeepSeek) gives the same pass decisions with and without screening.
-
-\lead{How much guidance does the writer need?}
-We vary the preference on 317 of those questions, yielding 1,129 additional profiles. The order selects 37 for inspection. QAMC verifies a use for 23. Passing the remaining 14 records as optional advice adds three net successes over QAMC under each grader. Screening the resulting 37 candidates saves 11 rewrites but costs one net success under each grader (Table~\ref{tab:profiles}).
-
-On the 37 selected records a single call treating the preference as decisive gives the largest observed net gain over the initial draft (13 under Qwen, 12 under DeepSeek). In the balanced study, extending that instruction beyond the selected records lost seven net answers. Which preferences receive the instruction matters.
+\lead{When does the link check change the outcome?}
+After the same ranking selects a preference, we let the writer prioritize it among feasible options in one call. On the 34 RPEval cases with a verified link, both approaches solve 30. On the eight without a link, QAMC keeps the draft and solves two. Direct writing solves six. This accounts for the entire net change from 470 to 474 correct answers (8 gains, 4 losses). On the balanced set too, the largest difference occurs when no link is found (Table~\ref{tab:profiles}).
 
 \subsection{Does filtering help retained preferences?}
 \label{sec:letters}

@@ -23,6 +23,60 @@ import need_regrade_results
 import omission_results
 import matched_calls
 from qamc import decision_use, situational_use
+import des2gen_export as export
+import profile_report
+import selected_direct
+
+
+PAIRS_SHA = "c5d907ace0e1a666de72427852ae303f5c1b0de65ac1eb32a52217576cce0381"
+
+
+def direct_rows():
+    ledger, stats = load("selected_direct"), load("selected_direct_stats")
+    require(export.digest(ledger) == stats["ledger"], "Changed direct-writing ledger")
+    data = {}
+    for name, panel in selected_direct.panels().items():
+        group = sorted([[int(r["linked"]), r["anchor"]["Macro"], ledger["rows"][k]["grade"]["Macro"]]
+                        for k, r in panel.items() if r["eligible"]])
+        for key, linked in (("verified", 1), ("unverified", 0), ("selected", None)):
+            ref = stats[name][key]
+            part = [v for v in group if linked is None or v[0] == linked]
+            require([sum(v[1] for v in part), sum(v[2] for v in part), len(part)] ==
+                    [ref["current"]["Macro"], ref["direct"]["Macro"], ref["n"]], "Table 10 drift")
+        data["RPEval" if name == "release" else "Balanced"] = group
+    extra = profile_report.validate(load("profile_pairs"))
+    data["Additional"] = sorted([[int("existing" in row["answers"]),
+                                  *[row["scores"]["qwen"][profile_report.decision(row, arm)[0]]["Macro"]
+                                    for arm in ("original", "direct_decisive")]]
+                                 for row in extra if row["order"] == "BCA"])
+    return data
+
+
+def replay_source(direct):
+    # Copy only the standard-library verifier. Exclude all private export machinery.
+    src = Path(export.__file__).read_text(encoding="utf-8")
+    public = [node for node in ast.parse(src).body if (
+        isinstance(node, (ast.Import, ast.ImportFrom)) and "argparse" not in ast.unparse(node)
+        or isinstance(node, ast.Assign) and getattr(node.targets[0], "id", None) != "LOCK"
+        or isinstance(node, ast.FunctionDef) and node.name in ("digest", "check", "validate", "calculate", "verify"))]
+    lines = [ast.get_source_segment(src, node) for node in public]
+    lines += [f"PAIRS_SHA = {PAIRS_SHA!r}", f"DIRECT_SHA = {export.digest(direct)!r}", """
+root = Path(__file__).resolve().parent
+result = verify(root / "des2gen_pairs.json", PAIRS_SHA)
+profiles = json.loads((root / "direct.json").read_bytes())
+check(digest(profiles) == DIRECT_SHA, "Changed direct results")
+counts = {}
+for panel, n in (("RPEval", 42), ("Balanced", 20), ("Additional", 37)):
+    rows = profiles[panel]
+    check(len(rows) == n and all(len(v) == 3 and all(type(x) is int and x in (0, 1)
+          for x in v) for v in rows), "Invalid selected outcomes")
+    counts[panel] = {}
+    for group, linked in (("Linked", 1), ("No link", 0), ("All selected", None)):
+        part = [v for v in rows if linked is None or v[0] == linked]
+        counts[panel][group] = [sum(v[1] for v in part), sum(v[2] for v in part), len(part)]
+print(json.dumps({"Table 1": result, "Table 10": counts}, indent=2))
+"""]
+    return "\n\n".join(lines)
 
 
 def rows():
@@ -89,7 +143,19 @@ def prompts():
 
 README = """# Choosing a preference to reconsider
 
-This archive replays Table 6 and the associated allocation comparison using the Python standard library. Run the following command after unpacking.
+Use Python 3.10 or later. All replays run offline with the standard library.
+
+## Table 1 paired RPEval results and Table 10 direct writing
+
+    python -I -B replay_tables.py
+
+The script verifies both input files against embedded SHA-256 digests of canonical JSON before reporting results. Each row in des2gen_pairs.json contains a public split and release index, anonymous question number, preference count, then four outcomes each for Des2Gen and QAMC. The outcomes are correct preference count, whole-answer success, severity (Judge) and under-personalization (UPB). The candidate field denotes QAMC.
+
+Micro pools 1,906 preferences. Macro averages 600 whole-answer outcomes. Both are percentages. Lower severity and UPB are better on the 0 to 5 scale. Paired differences subtract Des2Gen from QAMC, in percentage points for accuracy and scale units otherwise. Intervals are the 2.5th and 97.5th percentiles of 10,000 draws of 185 questions with replacement, keeping profiles together. Better and worse count presentations. The two arm totals in each paired metric are sums before division by the denominator.
+
+Each row of direct.json contains three binary fields for link availability, QAMC success and direct-writing success under Qwen grading. Rows are sorted within panels and have no cross-file identifiers. Each printed triple gives QAMC correct, direct correct and selected count. The ranking is shared by both arms. Without a link QAMC keeps the draft. The Additional row uses the selected subset of 1,129 profiles.
+
+## Table 6 and the associated allocation comparison
 
     python -I replay_advice.py
 
@@ -127,12 +193,23 @@ The policies field gives gains and losses from the common draft. Paired contrast
 
 def main():
     records = list(rows())
+    pairs = EXP / "des2gen_pairs.json"
+    expected = export.verify(pairs, PAIRS_SHA)
+    direct = direct_rows()
     files = {"README.md":README, "Prompts.md":prompts(),
+             "replay_tables.py":replay_source(direct),
+             "direct.json":json.dumps(direct, separators=(",", ":"))+"\n",
+             "des2gen_pairs.json":pairs.read_text(encoding="utf-8"),
              "replay_advice.py": (HERE/"replay_advice.py").read_text(encoding="utf-8"),
              "replay_screen.py": (HERE/"replay_screen.py").read_text(encoding="utf-8"),
              "screen.json":json.dumps(list(screen()),indent=2)+"\n",
              "profiles.json":json.dumps(records, indent=2)+"\n"}
-    for name in ("profile_report.py", "profile_pairs.json", "profile_pair_stats.json"):
+    profile = load("profile_pairs")
+    numbers = {q: i for i, q in enumerate(sorted({r["question"] for r in profile["rows"]}))}
+    for i, row in enumerate(profile["rows"]):
+        row["key"], row["question"] = i, numbers[row["question"]]
+    files["profile_pairs.json"] = json.dumps(profile, separators=(",", ":"))+"\n"
+    for name in ("profile_report.py", "profile_pair_stats.json"):
         files[name] = (EXP/name).read_text(encoding="utf-8")
     forbidden = re.compile(r"sk-[a-zA-Z0-9]{12,}|[a-z]:[\\/]|/Users/|@[\w-]+\.|Bearer |personal-agent-application|github\.com", re.I)
     target = EXP/"output/QAMC_Advice_Replay.zip"
@@ -145,6 +222,14 @@ def main():
         with ZipFile(path) as z:
             require(set(z.namelist())==set(files), "Unexpected files")
             z.extractall(tmp)
+        replay = subprocess.check_output([sys.executable, "-I", "-B", "-S", "replay_tables.py"], cwd=tmp)
+        result = json.loads(replay)
+        require(result["Table 1"] == expected, "Wrong Table 1 replay")
+        for panel, rows10 in direct.items():
+            for group, linked in (("Linked", 1), ("No link", 0), ("All selected", None)):
+                part = [v for v in rows10 if linked is None or linked == v[0]]
+                require(result["Table 10"][panel][group] ==
+                        [sum(v[1] for v in part), sum(v[2] for v in part), len(part)], "Wrong Table 10 replay")
         proc = subprocess.run([sys.executable,"-I","-B","replay_advice.py"],cwd=tmp,check=True,
                               stdout=subprocess.PIPE, text=True)
         require("150923618 3.35366" in proc.stdout, "Wrong allocation result")
