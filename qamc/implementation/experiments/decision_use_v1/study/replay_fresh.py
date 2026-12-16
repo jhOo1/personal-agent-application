@@ -38,6 +38,23 @@ def interval(diffs,scale=100):
     return dict(change=round(scale*sum(diffs)/(6*len(diffs)),5),ci=[round(values[i],5) for i in (250,9750)])
 
 
+def length_check(rows):
+    """Post hoc paired changes by question when length conflicts with role order."""
+    out={}
+    for key,eligible in (("shorter",lambda x,y:x<y),("equal",lambda x,y:x==y)):
+        diffs=defaultdict(list)
+        for q,chosen,change,n in rows:
+            if chosen:
+                for q2,other,alt,m in rows:
+                    if q==q2 and not other and eligible(n,m):
+                        diffs[q].append(change-alt)
+        by_topic=[mean(values) for values in diffs.values()]
+        out[key]=dict(pairs=sum(map(len,diffs.values())),questions=len(diffs),
+                      wins=sum(x>0 for x in by_topic),losses=sum(x<0 for x in by_topic),
+                      ties=sum(x==0 for x in by_topic))
+    return out
+
+
 def report(data,ledger):
     obs=ledger["rows"]
     check(ledger["source"]==digest(data) and set(obs)==set(data) and len(data)==216,"Wrong assignments")
@@ -76,6 +93,8 @@ def report(data,ledger):
         scores={i:obs[i]["scores"][j] for i in candidates}
         changes={i:s["direct"]["Macro"]-s["base"]["Macro"] for i,s in scores.items()}
         out=result[j]={}
+        out["length_check"]=length_check([(data[i][0],i in chosen,changes[i],len(data[i][3]))
+                                          for i in candidates])
         for label,keys in (("rank",chosen),("alternative",candidates-chosen)):
             diffs=[changes[i] for i in keys]
             out[label]=dict(gains=diffs.count(1),losses=diffs.count(-1),net=sum(diffs))
@@ -107,6 +126,8 @@ def older_controls(rows,features):
     """Post hoc controls on the earlier public-pool diagnostic."""
     check(len(rows)==len(features)==240,"Incomplete public panel")
     gains=[a-b if a is not None else 0 for q,s,b,a in rows]
+    comparisons=length_check([(q,s,gains[i],features[i][0]) for i,(q,s,b,a) in enumerate(rows)
+                              if s is not None])
     values={"similar":[Fraction(a,b) for n,a,b in features],
             "long":[n for n,a,b in features],"short":[-n for n,a,b in features]}
     result={}
@@ -125,6 +146,7 @@ def older_controls(rows,features):
             groups=[[i for i,(q,s,_,_) in enumerate(rows) if q==qid and s is not None] for qid in range(40)]
             result[name]["expected_overlap"]=round(sum(expected(b,sum(hits[i] for i in b),priority,hits)
                                                        for b in groups),5)
+    result["length_check"]=comparisons
     return result
 
 

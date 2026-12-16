@@ -13,6 +13,22 @@ from support_results import load
 
 fill=light.fill
 NAME="light-judge-1"
+original_grade=old.run.advice.grade
+
+
+def grade_with_recovery(ref,text,assets,client):
+    """Replay both exhausted caps before one fresh attempt with the identical rubric."""
+    try:
+        return original_grade(ref,text,assets,client)
+    except fill.Interrupted as error:
+        if not str(error).startswith("Truncated"):
+            raise
+
+    class Retry:
+        def ask(self,slot,stage,req):
+            return client.ask("repeat-after-caps/"+slot,stage,req)
+
+    return original_grade(ref,text,assets,Retry())
 
 
 def prepare(args):
@@ -57,7 +73,7 @@ def main(args):
     require(fill.sha(missing)=="a48751e6f625ea506cf00dd4c961d8e767c6f8f1cc290c136810b590fcca111a",
             "Unexpected fixed-answer digest")
     print("Pending unique grades per judge",len(missing),fill.sha(missing),flush=True)
-    with patch.object(old,"NAME",NAME):
+    with patch.object(old,"NAME",NAME), patch.object(old.run.advice,"grade",grade_with_recovery):
         results={model:old.grade(args,model,missing) for model in old.MODELS}
     if args.save and args.replay:
         fill.save(args.save,dict(source=fill.sha(missing),reused=reused,grades=results))

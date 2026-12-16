@@ -19,6 +19,7 @@ import package_route
 import package_grades
 import package_briefs
 import package_fresh
+import package_regrade
 import replay_light
 import package_policy
 import package_letters
@@ -242,6 +243,15 @@ The second command substitutes the 42 selected single-preference grades
 from light_grades.json in Micro, Macro, severity and UPB order. The other
 558 responses stay fixed. Its delta compares light execution to Des2Gen.
 
+    python -I -B -S replay_regrade.py
+
+For Table 8, regrade.json lists all 600 question-group identifiers and
+94 changed rows per grader. Each row gives group and pairs of exact
+accuracy and UPB for Original, verification and light execution in that
+order. Eight cases with no link share the original answer with verification.
+The 52 general cases share the verified and light answer. All unchanged
+responses contribute zero differences. No absolute accuracy is imputed.
+
 The script verifies both input files against embedded SHA-256 digests of canonical JSON before reporting results. Each row in des2gen_pairs.json contains a public split and release index, anonymous question number, preference count, then four outcomes each for Des2Gen and QAMC. The outcomes are correct preference count, whole-answer success, severity (Judge) and under-personalization (UPB). The candidate field denotes QAMC.
 
 Micro pools 1,906 preferences. Macro averages 600 whole-answer outcomes. Both are percentages. Lower severity and UPB are better on the 0 to 5 scale. Paired differences subtract Des2Gen from QAMC, in percentage points for accuracy and scale units otherwise. Intervals are the 2.5th and 97.5th percentiles of 10,000 draws of 185 questions with replacement, keeping profiles together. Better and worse count presentations. The two arm totals in each paired metric are sums before division by the denominator.
@@ -311,7 +321,7 @@ def main():
     files["request_plans.json"] = (EXP/"request_plans.json").read_text(encoding="utf8")
     files["replay_request.py"] = (HERE/"replay_request.py").read_text(encoding="utf8")
     for package in (package_edits, package_policy, package_letters, package_selection,
-                    package_route, package_grades, package_briefs, package_fresh):
+                    package_route, package_grades, package_briefs, package_fresh, package_regrade):
         extra = package.files()
         require(not (files.keys() & extra.keys()), "Duplicate supplement member")
         files.update(extra)
@@ -337,6 +347,8 @@ def main():
         require(json.loads(sensitivity) == load("sensitivity"), "Secondary results changed")
         fresh = subprocess.check_output([sys.executable, "-I", "-B", "-S", "replay_fresh.py"], cwd=tmp)
         require(json.loads(fresh)==load("fresh_stats"), "New selection comparison changed")
+        regrade = subprocess.check_output([sys.executable, "-I", "-B", "-S", "replay_regrade.py"], cwd=tmp)
+        require(json.loads(regrade)==load("light_regrade_stats"),"Missing fixed-answer grades")
         stats = subprocess.check_output([sys.executable, "-I", "-B", "-S", "replay_request.py"], cwd=tmp)
         require(json.loads(stats) == load("request_only_stats"), "Request-only contrast changed")
         replay = subprocess.check_output([sys.executable, "-I", "-B", "-S", "replay_tables.py"], cwd=tmp)

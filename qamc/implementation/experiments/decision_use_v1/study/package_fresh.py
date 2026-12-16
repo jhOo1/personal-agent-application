@@ -50,6 +50,11 @@ For comparison, earlier_controls applies the same three feature rules
 post hoc to the 240-profile panel. Each entry in selection_features.json
 contains character count and the reduced numerator and denominator of
 the question-history bigram Jaccard score, in selection.json row order.
+In both cohorts, length_check is exploratory. Compare each selected record
+to every unselected Support-first alternative for the same question when
+the selected text is shorter or exactly as long. Subtract the two changes
+in correctness, average within question, then count the signs across
+questions. Pairs sharing a record are never treated as independent.
 """
 
 
