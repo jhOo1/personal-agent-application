@@ -49,3 +49,25 @@ Run `python -B recheck_pilot.py ROOT OUT` to check the roster, then use
 `--live` for private collection and `--replay --save recheck_codes.json`
 for offline verification. The script checks model identity, run manifest,
 receipt hashes and all decoded answers.
+
+## Result
+
+The locked run (`dbe17e7d`) replayed all 64 profiles and 256 distinct
+final inputs. The reader identified the intended remaining use in all
+64. Every response parsed. Each entry below counts correct choices.
+
+| Policy | Personal /64 | Reassigned /64 | Both /64 | Both histories /32 |
+|---|---:|---:|---:|---:|
+| Direct | 64 | 64 | 64 | 32 |
+| Retain | 64 | 64 | 64 | 32 |
+| Drop | 0 | 64 | 0 | 0 |
+| Local | 64 | 64 | 64 | 32 |
+
+Direct, Retain and Local all reached ceiling. Dropping the entire record
+left the personal choice without evidence. The comparison confirms the
+cost of removing that information, but provides no incremental accuracy
+for Local over either strong control. The paired empirical intervals
+collapse because all 16 clusters have identical contrasts. They do not
+establish population equivalence. Stop this branch under the pilot rule.
+Keep local withdrawal as a property of the representation, not a new
+default reader. Recompute with `python -B recheck_results.py recheck_codes.json`.

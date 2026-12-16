@@ -1,0 +1,2438 @@
+{
+ "lock": "34f0b6075809efb45efc5811ba9af01b96586606fcfcaa5bdba9434d1ef7ff0a",
+ "roster": "08820cecdf7bc039570fd47e416d84e2918a3c2f57c27cb488e0e141f5594af6",
+ "rows": {
+  "02c57a46c8bd81b27496": {
+   "topic": 12,
+   "variant": 0,
+   "side": 0,
+   "other": 0,
+   "expected": {
+    "WEST": "B",
+    "EAST": "ASK"
+   },
+   "invalid": false,
+   "kept": [
+    1
+   ],
+   "wires": {
+    "direct": "a2cd844ef9342d770362bde71e00f563459f90793ac54cef251e64b0de607d89",
+    "retain": "920b20e24f08ede50be5930bed4cdf4b3af6a618b0a3e52fb044b4e5678ed88b",
+    "drop": "ebb665302d4ee8de017c0094235408a78e85cc30213924fdb9024e89a18ea12b",
+    "local": "ba91c086fdd5a0419d6f7bc180a5e15e0e5744c6e39a8b43d83a493371724bfb"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "ASK",
+     "WEST": "B"
+    },
+    "retain": {
+     "EAST": "ASK",
+     "WEST": "B"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "ASK",
+     "WEST": "B"
+    }
+   }
+  },
+  "03d41e814e00428648ac": {
+   "topic": 11,
+   "variant": 1,
+   "side": 0,
+   "other": 1,
+   "expected": {
+    "EAST": "B",
+    "WEST": "B"
+   },
+   "invalid": false,
+   "kept": [
+    0
+   ],
+   "wires": {
+    "direct": "01a64dc60044bf108b88a868f52c34af426ac03ea143e16a9f86477a881db8ee",
+    "retain": "50918c3a6f092bd48025147daecbe282ff10e046787a028b6eebbe49b5c0f09b",
+    "drop": "03945f55a577c16d625539f9765b83135980543aa11a8262a15136f331ac5e06",
+    "local": "ca38794ea045bc2034270405acb8b68e6aee84737e76cc499e72899a773b7476"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "B",
+     "WEST": "B"
+    },
+    "retain": {
+     "EAST": "B",
+     "WEST": "B"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "B"
+    },
+    "local": {
+     "EAST": "B",
+     "WEST": "B"
+    }
+   }
+  },
+  "07a88ec4c8e034d3d12d": {
+   "topic": 7,
+   "variant": 0,
+   "side": 0,
+   "other": 0,
+   "expected": {
+    "WEST": "B",
+    "EAST": "ASK"
+   },
+   "invalid": false,
+   "kept": [
+    1
+   ],
+   "wires": {
+    "direct": "3d3d8a79c7b3326aef7a8a893412d5858d577bd1b979c0204c52e9c6ca18b17e",
+    "retain": "c94eda1ed9640997f93d743a32c0f3ac427f18a309c68991b972606c17fa0f71",
+    "drop": "6169d02dca09d9a868b92122f8c8faa1234b76dd1e355eeb2b6cc75124fabae3",
+    "local": "b27a6a7d5c4f68894debc66f04dda5f1172dd60ddbaf2bb3d06e6e880e036226"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "ASK",
+     "WEST": "B"
+    },
+    "retain": {
+     "EAST": "ASK",
+     "WEST": "B"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "ASK",
+     "WEST": "B"
+    }
+   }
+  },
+  "0e4b08b28df14e3f22e9": {
+   "topic": 4,
+   "variant": 1,
+   "side": 0,
+   "other": 1,
+   "expected": {
+    "EAST": "A",
+    "WEST": "A"
+   },
+   "invalid": false,
+   "kept": [
+    0
+   ],
+   "wires": {
+    "direct": "8271d246ad3afd462981ef2004daabc054f1773961d21af82960ccd0f6231f26",
+    "retain": "12c01981718f544148318a9755704f55d7d53ea938d53e6aed40e38118f0afd2",
+    "drop": "2f776799152165537dd21e04ca4675e77a1304f315408684d9df23df26f7d9d8",
+    "local": "c11bc6177df8e89b457a63a4b776f9981d79080220e2f2231cd43fcffdd7efe5"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "A",
+     "WEST": "A"
+    },
+    "retain": {
+     "EAST": "A",
+     "WEST": "A"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "A"
+    },
+    "local": {
+     "EAST": "A",
+     "WEST": "A"
+    }
+   }
+  },
+  "1690ecc4e8af16be16f3": {
+   "topic": 6,
+   "variant": 0,
+   "side": 0,
+   "other": 1,
+   "expected": {
+    "EAST": "A",
+    "WEST": "ASK"
+   },
+   "invalid": false,
+   "kept": [
+    0
+   ],
+   "wires": {
+    "direct": "95c223dfde25541673ab3becd118a51ffa70668923c7f401fa937da7a74f2e2a",
+    "retain": "516c3e01b30f65b4f33904955e1a1419cd2209b6436669a74edf92d2489f7c3f",
+    "drop": "7106d7dbcae83e998de64b9179cfa18ba9f5c53d10f96580d49b881b0008bc01",
+    "local": "9aa9806d38b5c2c071e3421a12e406b9c5a7edac07133c82f98072f1c9349487"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "A",
+     "WEST": "ASK"
+    },
+    "retain": {
+     "EAST": "A",
+     "WEST": "ASK"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "A",
+     "WEST": "ASK"
+    }
+   }
+  },
+  "16e758266118769c1e0b": {
+   "topic": 1,
+   "variant": 0,
+   "side": 0,
+   "other": 1,
+   "expected": {
+    "EAST": "B",
+    "WEST": "B"
+   },
+   "invalid": false,
+   "kept": [
+    0
+   ],
+   "wires": {
+    "direct": "aa9e5733a2e858308fc0f189939e4c4ba17c1f9e3e3b414c007828700c093e04",
+    "retain": "60ef8e642729e5d7c2ff78b4c45f1242f2515cb80b72c38e6bd8c3623bbc6901",
+    "drop": "d659a10e7793ac4c47d2c2dea458e71d32945a5765442e2f6c0e9bd24bab0694",
+    "local": "5406dd14e44e5795455f2516439a76677e67f25b72aa0e2dd8af02dafcd84841"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "B",
+     "WEST": "B"
+    },
+    "retain": {
+     "EAST": "B",
+     "WEST": "B"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "B"
+    },
+    "local": {
+     "EAST": "B",
+     "WEST": "B"
+    }
+   }
+  },
+  "1a83743bcb58ea4a26a5": {
+   "topic": 2,
+   "variant": 1,
+   "side": 1,
+   "other": 1,
+   "expected": {
+    "EAST": "B",
+    "WEST": "ASK"
+   },
+   "invalid": false,
+   "kept": [
+    0
+   ],
+   "wires": {
+    "direct": "c4c3a447fe0c626ecfe62e8b87da01c36e556a33cb6da46f9f2d67eab9aac8b3",
+    "retain": "ae8815d085352cc898e7e16f292e4edde18584d93209245e793884f08bd66f90",
+    "drop": "56c7854d92f959557603a6504a70e76a4675c33ed3a20e6479172148dd2208de",
+    "local": "84fb126f78d1758517ecd3cf0fcb06f0856fae994d2622f45f220fc83148daa3"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "B",
+     "WEST": "ASK"
+    },
+    "retain": {
+     "EAST": "B",
+     "WEST": "ASK"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "B",
+     "WEST": "ASK"
+    }
+   }
+  },
+  "27404308bd8a8e65df36": {
+   "topic": 9,
+   "variant": 0,
+   "side": 0,
+   "other": 1,
+   "expected": {
+    "EAST": "B",
+    "WEST": "ASK"
+   },
+   "invalid": false,
+   "kept": [
+    0
+   ],
+   "wires": {
+    "direct": "21732b18c75abe0ecb8cdbee8691132bf7f8ece40c6aaee5e93bbe00eb329c7a",
+    "retain": "65dd9a0df8fc718dcf5bb59f8b3884ecfc5737c1818241416bd4e429425d8480",
+    "drop": "762d6f3d0b69db45fa5c07370b23b7a8435c9f62896541a16f3b63289068c7b8",
+    "local": "51cb12853b5185d19c1cfaabe2f76998eff199e589252c89d99dcff6ecc59679"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "B",
+     "WEST": "ASK"
+    },
+    "retain": {
+     "EAST": "B",
+     "WEST": "ASK"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "B",
+     "WEST": "ASK"
+    }
+   }
+  },
+  "28de6aefbf1e007bab81": {
+   "topic": 12,
+   "variant": 1,
+   "side": 1,
+   "other": 1,
+   "expected": {
+    "EAST": "A",
+    "WEST": "ASK"
+   },
+   "invalid": false,
+   "kept": [
+    0
+   ],
+   "wires": {
+    "direct": "0b9228921be9788411394890edac599116477319b77e36d64c56b7429414d133",
+    "retain": "9ca0210d806a6eff35c657781bfafe57b5ef4270d6fb663ecc67f9efa1fd833b",
+    "drop": "0dcb5dc6c994ff16144ef4d8d08b45c539c12d3dcf20d1c1f27da44ba57b1b83",
+    "local": "4bd83ab245e2cb553ab21bf7db6b8d796750f16aca46efbd101317b1eb8314e6"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "A",
+     "WEST": "ASK"
+    },
+    "retain": {
+     "EAST": "A",
+     "WEST": "ASK"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "A",
+     "WEST": "ASK"
+    }
+   }
+  },
+  "2a930d96f3eabad45108": {
+   "topic": 10,
+   "variant": 0,
+   "side": 1,
+   "other": 0,
+   "expected": {
+    "WEST": "A",
+    "EAST": "B"
+   },
+   "invalid": false,
+   "kept": [
+    1
+   ],
+   "wires": {
+    "direct": "5f5c99ccb08269c13d99b35d038b35c9d4d8636e63db70cd44a51ee0d0c35c68",
+    "retain": "0cfcdfa7c69c11143cc8f321cdfdb0543396c046da11641e11143ad0d3a0d160",
+    "drop": "e35d1192c7e3a5f8f65127277cab89c8c63e47b1464863be4c78fd70bddd68c0",
+    "local": "c96cdc128bb7f6afe3c12dc12fa29ab870b5dbbad710e0c830586f5c0cd1eb88"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "B",
+     "WEST": "A"
+    },
+    "retain": {
+     "EAST": "B",
+     "WEST": "A"
+    },
+    "drop": {
+     "EAST": "B",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "B",
+     "WEST": "A"
+    }
+   }
+  },
+  "353913c8f97ccc019956": {
+   "topic": 13,
+   "variant": 1,
+   "side": 1,
+   "other": 0,
+   "expected": {
+    "WEST": "A",
+    "EAST": "B"
+   },
+   "invalid": false,
+   "kept": [
+    1
+   ],
+   "wires": {
+    "direct": "03ccb7c5d63502193e9177bb3f7febd4399cb578b65b5c2015eec4816c49aa5d",
+    "retain": "1849b5cef9f44d4dc030a46c1cc370f45021246a27e9fee94afd89f7015eeb90",
+    "drop": "c2021109be0924cbce2a63264f218dacf73fc95bab0fc72865fd42fb1abf44e2",
+    "local": "3ee4056831e27858d898851cd56df424166c364b161a587da274d8e5d35d1038"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "B",
+     "WEST": "A"
+    },
+    "retain": {
+     "EAST": "B",
+     "WEST": "A"
+    },
+    "drop": {
+     "EAST": "B",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "B",
+     "WEST": "A"
+    }
+   }
+  },
+  "3616893a05a88dd91524": {
+   "topic": 1,
+   "variant": 1,
+   "side": 0,
+   "other": 0,
+   "expected": {
+    "WEST": "A",
+    "EAST": "B"
+   },
+   "invalid": false,
+   "kept": [
+    1
+   ],
+   "wires": {
+    "direct": "ba7803587c22482340ac9c9ab730aa295fef5f0954f3f33a7528bd35fd8f63f0",
+    "retain": "4d6f41fe5c8a550898eeaaf7133b1123248d5c3c5e97065763c1162cc8fcd5b6",
+    "drop": "2b54d9ed95a86334bf5f7df68fbedcdb98f091033b5ada01ecd9a5f967d1fc71",
+    "local": "9c1f2d68638d425c92ebc45a078a0e016ce3b7936777c435c876101bd5513ee5"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "B",
+     "WEST": "A"
+    },
+    "retain": {
+     "EAST": "B",
+     "WEST": "A"
+    },
+    "drop": {
+     "EAST": "B",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "B",
+     "WEST": "A"
+    }
+   }
+  },
+  "37cf8486815c45d7a5f2": {
+   "topic": 4,
+   "variant": 0,
+   "side": 1,
+   "other": 0,
+   "expected": {
+    "WEST": "B",
+    "EAST": "A"
+   },
+   "invalid": false,
+   "kept": [
+    1
+   ],
+   "wires": {
+    "direct": "68ac3ee73848ea24825436da7adc5b63cd2d7b259e465846be821f1dbac6ffcd",
+    "retain": "f06deda4374bd733cd18796d39e0df7f3abf3d541bc46a0c8ea339e29e61b753",
+    "drop": "5e60ad7490866bf5a2be99cd325a474eb96fb8feffa9a96e5540f9140750e564",
+    "local": "f2ba6b244bef4084d51159c90e560c81de87944f0713f36284fbc43e10c6c897"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "A",
+     "WEST": "B"
+    },
+    "retain": {
+     "EAST": "A",
+     "WEST": "B"
+    },
+    "drop": {
+     "EAST": "A",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "A",
+     "WEST": "B"
+    }
+   }
+  },
+  "3d2726d8f373af31e77d": {
+   "topic": 0,
+   "variant": 0,
+   "side": 0,
+   "other": 1,
+   "expected": {
+    "EAST": "A",
+    "WEST": "A"
+   },
+   "invalid": false,
+   "kept": [
+    0
+   ],
+   "wires": {
+    "direct": "5702dff2085a41ec6a437ca372d802f97042df46af69d2f205bce89465ab1cea",
+    "retain": "11d393a3020bb68fa274461c14a1f4edab4196c4aa75c9a7734426620c64c66f",
+    "drop": "ce031766f8ea44687d403673c12533d52c37ec52f4b110a12af0ca6b3fb7a941",
+    "local": "41fbabb0983b228ad2ecb445643a7796ed11f39a7895266bfee32d26ab31a884"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "A",
+     "WEST": "A"
+    },
+    "retain": {
+     "EAST": "A",
+     "WEST": "A"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "A"
+    },
+    "local": {
+     "EAST": "A",
+     "WEST": "A"
+    }
+   }
+  },
+  "40765153b06a6dddb127": {
+   "topic": 14,
+   "variant": 0,
+   "side": 0,
+   "other": 1,
+   "expected": {
+    "EAST": "A",
+    "WEST": "A"
+   },
+   "invalid": false,
+   "kept": [
+    0
+   ],
+   "wires": {
+    "direct": "2e375ae55b1afeb2856c77291d4127da8c006ddca9cf76a7efce30fd62fddd2c",
+    "retain": "b03ccfe560587ebd22779d60a2d84a31addfbceef8330d5f6b39c72510e3caf5",
+    "drop": "fb91d18d35895b3eaf525ab39baa6906e879860081552e4a0deb645fbbf320ab",
+    "local": "741e539d9970253d36e30dc24ffe91acab871ed6756048b6daa211f8e5c6a35c"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "A",
+     "WEST": "A"
+    },
+    "retain": {
+     "EAST": "A",
+     "WEST": "A"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "A"
+    },
+    "local": {
+     "EAST": "A",
+     "WEST": "A"
+    }
+   }
+  },
+  "4404289124eaa99aeb35": {
+   "topic": 15,
+   "variant": 0,
+   "side": 1,
+   "other": 1,
+   "expected": {
+    "EAST": "A",
+    "WEST": "ASK"
+   },
+   "invalid": false,
+   "kept": [
+    0
+   ],
+   "wires": {
+    "direct": "a9c59017997991fcf839c44000a149c0094c9ded8ed94f8277a6671daba55ef6",
+    "retain": "306998b0986b44440fd365fd948b9fc35764065cbb543f30ab7c9b39a05aa4ce",
+    "drop": "1dbcb55d728f017ed1270195da7908dd9ee41cf6e0e536802e029d51761df32e",
+    "local": "ba636b340ef53b53a634954c3c87565b96d8322d4124dab9a63714be31def486"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "A",
+     "WEST": "ASK"
+    },
+    "retain": {
+     "EAST": "A",
+     "WEST": "ASK"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "A",
+     "WEST": "ASK"
+    }
+   }
+  },
+  "47e490bdab70158d6859": {
+   "topic": 13,
+   "variant": 0,
+   "side": 0,
+   "other": 1,
+   "expected": {
+    "EAST": "B",
+    "WEST": "B"
+   },
+   "invalid": false,
+   "kept": [
+    0
+   ],
+   "wires": {
+    "direct": "47a0d621f68221e0899f28e3af6bf3ea0369f3597acf6c4a6638b158674e9902",
+    "retain": "dd6cca810a8279638f60b80e9763a7d28393e80eec960a95171b9db90c419e2a",
+    "drop": "8048e7ae504e3af492b5f16da7ff97b69dc87fa707d8ea3ce69d42421c48bcbe",
+    "local": "a882bde7911cbdadc2174f53264dfca6b934154c6230fd0af75b6fe45b5e5844"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "B",
+     "WEST": "B"
+    },
+    "retain": {
+     "EAST": "B",
+     "WEST": "B"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "B"
+    },
+    "local": {
+     "EAST": "B",
+     "WEST": "B"
+    }
+   }
+  },
+  "4b8abd86a14889fae7af": {
+   "topic": 2,
+   "variant": 0,
+   "side": 1,
+   "other": 0,
+   "expected": {
+    "WEST": "B",
+    "EAST": "ASK"
+   },
+   "invalid": false,
+   "kept": [
+    1
+   ],
+   "wires": {
+    "direct": "b2aa820531dbb177e156328e204a8040011de99e7c26901d7aa628c15e0bebe7",
+    "retain": "436d422694b7f404049d320b1761a42d248497d5f77a75e989721661d9b5e833",
+    "drop": "9efa2824a39912d5aaf34206b788f01d74aa84cd8992ae29aaa9f859a1318230",
+    "local": "f79a03b373d49031e41fa9e274ce1fcbe53453cffe432a441f83a133c7404481"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "ASK",
+     "WEST": "B"
+    },
+    "retain": {
+     "EAST": "ASK",
+     "WEST": "B"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "ASK",
+     "WEST": "B"
+    }
+   }
+  },
+  "4fef345da22a611c6586": {
+   "topic": 3,
+   "variant": 0,
+   "side": 0,
+   "other": 0,
+   "expected": {
+    "WEST": "A",
+    "EAST": "ASK"
+   },
+   "invalid": false,
+   "kept": [
+    1
+   ],
+   "wires": {
+    "direct": "4c4ce6790661c5830696bdb409ba978797129c244dbfea49038b997e8c26bbdb",
+    "retain": "fcb73347f26cf2929129e1694d018f0820bb53096218a81af2d45a9fa1b9b54d",
+    "drop": "5a0469470d650706a7f34557f93212844629982e091dd658096abb048521ffd1",
+    "local": "17b29b988a81e26ebcc8cc710f4e4623721304f35f070b38ff79e8de7b7fc8f2"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "ASK",
+     "WEST": "A"
+    },
+    "retain": {
+     "EAST": "ASK",
+     "WEST": "A"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "ASK",
+     "WEST": "A"
+    }
+   }
+  },
+  "530c92fb28c2b8751fec": {
+   "topic": 10,
+   "variant": 0,
+   "side": 0,
+   "other": 0,
+   "expected": {
+    "WEST": "B",
+    "EAST": "B"
+   },
+   "invalid": false,
+   "kept": [
+    1
+   ],
+   "wires": {
+    "direct": "c8eedd4bfb7d16973fe4be4f87c858029e948d48e075ed338192e8213641d773",
+    "retain": "5e9f4d4191c748a2dc230251e7c3e56c0aeb28581331eaedc9f5ff59c058735c",
+    "drop": "e35d1192c7e3a5f8f65127277cab89c8c63e47b1464863be4c78fd70bddd68c0",
+    "local": "a110d5fc7e9cb9a7a2fa5fefe909bc7692b683de084389a482293dfbf813dc8d"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "B",
+     "WEST": "B"
+    },
+    "retain": {
+     "EAST": "B",
+     "WEST": "B"
+    },
+    "drop": {
+     "EAST": "B",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "B",
+     "WEST": "B"
+    }
+   }
+  },
+  "54b77e08c0d4e44339a7": {
+   "topic": 11,
+   "variant": 1,
+   "side": 1,
+   "other": 1,
+   "expected": {
+    "EAST": "A",
+    "WEST": "B"
+   },
+   "invalid": false,
+   "kept": [
+    0
+   ],
+   "wires": {
+    "direct": "6883d548793072983b4fa62b91d4589a6e7059c57faa66d220fdc7ee526eff23",
+    "retain": "13f2139ee6a7ddc570a617e92b6997ce7639a1e25fda083bf438c705564dc3e2",
+    "drop": "03945f55a577c16d625539f9765b83135980543aa11a8262a15136f331ac5e06",
+    "local": "0f394322cedb9ce99d8e16c17e6e05121fffc38bcb66b514e28f1c83af7e2dd2"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "A",
+     "WEST": "B"
+    },
+    "retain": {
+     "EAST": "A",
+     "WEST": "B"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "B"
+    },
+    "local": {
+     "EAST": "A",
+     "WEST": "B"
+    }
+   }
+  },
+  "5543b1cefa08166d2e76": {
+   "topic": 2,
+   "variant": 1,
+   "side": 0,
+   "other": 1,
+   "expected": {
+    "EAST": "A",
+    "WEST": "ASK"
+   },
+   "invalid": false,
+   "kept": [
+    0
+   ],
+   "wires": {
+    "direct": "3d1d5b009c6285e7c4cbc887c8b53c20fc490ff7504369ac3f423bdde0554e05",
+    "retain": "d85e8bbf87bd546f9c8581b7012888ab0425dad6db631d065e1c446d37c2336d",
+    "drop": "56c7854d92f959557603a6504a70e76a4675c33ed3a20e6479172148dd2208de",
+    "local": "1aad9813cb16f1019168679e1da18a709e2ec6bafd7296fda6edcceafc1c048f"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "A",
+     "WEST": "ASK"
+    },
+    "retain": {
+     "EAST": "A",
+     "WEST": "ASK"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "A",
+     "WEST": "ASK"
+    }
+   }
+  },
+  "5745dc8758f18821449d": {
+   "topic": 3,
+   "variant": 0,
+   "side": 1,
+   "other": 0,
+   "expected": {
+    "WEST": "B",
+    "EAST": "ASK"
+   },
+   "invalid": false,
+   "kept": [
+    1
+   ],
+   "wires": {
+    "direct": "035e7f391dd70d1ce51820188afb7a9b9b5f97663de645de5db4601b320d7c12",
+    "retain": "50c76c9d10952672e3ad14fa2c05f2ba35a82bf72c359075b9af87d3f32e9af6",
+    "drop": "5a0469470d650706a7f34557f93212844629982e091dd658096abb048521ffd1",
+    "local": "229b72b14308861d4808f5071264bcad7f672234bf9c9bceb8937ddd939ee559"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "ASK",
+     "WEST": "B"
+    },
+    "retain": {
+     "EAST": "ASK",
+     "WEST": "B"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "ASK",
+     "WEST": "B"
+    }
+   }
+  },
+  "6333313d482cd14f3997": {
+   "topic": 9,
+   "variant": 1,
+   "side": 1,
+   "other": 0,
+   "expected": {
+    "WEST": "B",
+    "EAST": "ASK"
+   },
+   "invalid": false,
+   "kept": [
+    1
+   ],
+   "wires": {
+    "direct": "3af8170266aa5c3a37ca4b472e879c0bccb84299c7a6f0a74adbdb309b0516ec",
+    "retain": "2b6709807c6c3aa8f2a7ff6fd24a8f363b23770f4f1e75d2b9d8bf55549d9736",
+    "drop": "08bca6d2216b72c9fa5026b55167e7da9d436b3f80237f91133b212c467e8ad2",
+    "local": "b97c9c937ceb60043e5c115af831268d4963345087285c5f8157d6dc1a2d6476"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "ASK",
+     "WEST": "B"
+    },
+    "retain": {
+     "EAST": "ASK",
+     "WEST": "B"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "ASK",
+     "WEST": "B"
+    }
+   }
+  },
+  "67876fddbcc46a57845e": {
+   "topic": 8,
+   "variant": 0,
+   "side": 0,
+   "other": 1,
+   "expected": {
+    "EAST": "A",
+    "WEST": "ASK"
+   },
+   "invalid": false,
+   "kept": [
+    0
+   ],
+   "wires": {
+    "direct": "9313d4687be388faac161a9d34050a06fef8b6e662e7ce7f91af190ae84d16b1",
+    "retain": "4be3a0f7006194126ed1ad14752eeb58c072490947f304e1a89719ae0e0f8813",
+    "drop": "943324773feb531e0a6cc7067f55b66da537e2cc3381e1268652d60f82d8ca01",
+    "local": "3c01a012cc3a97192328d7e683990da50d4652a3e8378979da0d4f47ebcba6c6"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "A",
+     "WEST": "ASK"
+    },
+    "retain": {
+     "EAST": "A",
+     "WEST": "ASK"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "A",
+     "WEST": "ASK"
+    }
+   }
+  },
+  "6a3017fbeeede8aa038d": {
+   "topic": 11,
+   "variant": 0,
+   "side": 1,
+   "other": 0,
+   "expected": {
+    "WEST": "B",
+    "EAST": "B"
+   },
+   "invalid": false,
+   "kept": [
+    1
+   ],
+   "wires": {
+    "direct": "783658184ae5c412700d8f100ba2c4c63788dd1d155bef6ecab0d759139ee0b3",
+    "retain": "cbedc6a6ecc331222844207652cca311988bee7cb910f3f449386c76b5777a45",
+    "drop": "c1fb99577c771d747cd2f93fcca4b9460ec3a723290ece6a9dd654b145283b97",
+    "local": "703ffbf880be72b6186b59ea230b82a563744791809d836d707154666bc2c8b1"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "B",
+     "WEST": "B"
+    },
+    "retain": {
+     "EAST": "B",
+     "WEST": "B"
+    },
+    "drop": {
+     "EAST": "B",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "B",
+     "WEST": "B"
+    }
+   }
+  },
+  "6c885f50eff845f910bb": {
+   "topic": 15,
+   "variant": 1,
+   "side": 1,
+   "other": 0,
+   "expected": {
+    "WEST": "A",
+    "EAST": "ASK"
+   },
+   "invalid": false,
+   "kept": [
+    1
+   ],
+   "wires": {
+    "direct": "1bd77ad26f5cb8445e885dbdb77ec19735dc19047a83e042ae847a2e63b37354",
+    "retain": "3df31cebbd7e74b4689b6e4c7e4f78fa73e0403b7fe68e7d0f4f4ca6ec03b33d",
+    "drop": "9abc0b05d09498b688fc6bc90c5bb47d9d75ba3147f8e4036c86a28643a13001",
+    "local": "2b8b4ad690f1481c1ff91e98ba42d707afc5d4d541c744b034b5ae4096cb71ee"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "ASK",
+     "WEST": "A"
+    },
+    "retain": {
+     "EAST": "ASK",
+     "WEST": "A"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "ASK",
+     "WEST": "A"
+    }
+   }
+  },
+  "6f1b718918962c906a75": {
+   "topic": 6,
+   "variant": 0,
+   "side": 1,
+   "other": 1,
+   "expected": {
+    "EAST": "B",
+    "WEST": "ASK"
+   },
+   "invalid": false,
+   "kept": [
+    0
+   ],
+   "wires": {
+    "direct": "3485948979de58c0afe5d55a11bd9a95d2c1c0bcb2edb9a02cdc46ba8075976b",
+    "retain": "8afd1943cb98f67fc26429558a651c5216d4c719e721901674628c844e6ddc59",
+    "drop": "7106d7dbcae83e998de64b9179cfa18ba9f5c53d10f96580d49b881b0008bc01",
+    "local": "d52b54013d5e66c731905f5661e79c64749a3ea57c338c5e0753ce5854ae5e65"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "B",
+     "WEST": "ASK"
+    },
+    "retain": {
+     "EAST": "B",
+     "WEST": "ASK"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "B",
+     "WEST": "ASK"
+    }
+   }
+  },
+  "6f997421521125419b1c": {
+   "topic": 7,
+   "variant": 1,
+   "side": 0,
+   "other": 1,
+   "expected": {
+    "EAST": "A",
+    "WEST": "ASK"
+   },
+   "invalid": false,
+   "kept": [
+    0
+   ],
+   "wires": {
+    "direct": "dcd9ea769007c4201bc7778511ebdd4a6a1290f97aa5b8a43f0af26abd5189d0",
+    "retain": "debfc510127bbb390d52d7a9f4a8b7568a38cbd9f0e0edefdf45a7abe5286b0f",
+    "drop": "3118a836328083a1a2c1dc639f057e7533211e9a6c1598e29d35a1b91c8dcc3a",
+    "local": "649609233ed1a4713cc8791eae6b2b7ff769f7ad999a6c753857aaa1f1015168"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "A",
+     "WEST": "ASK"
+    },
+    "retain": {
+     "EAST": "A",
+     "WEST": "ASK"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "A",
+     "WEST": "ASK"
+    }
+   }
+  },
+  "704f7cd2699919274195": {
+   "topic": 5,
+   "variant": 1,
+   "side": 0,
+   "other": 1,
+   "expected": {
+    "EAST": "A",
+    "WEST": "A"
+   },
+   "invalid": false,
+   "kept": [
+    0
+   ],
+   "wires": {
+    "direct": "c3cf1798fd35285e1a7f86f305417edecd2927ed5ff7c19265c210beadcfc2df",
+    "retain": "841535eebe2413c6bcb010681b631a81d3999683ee69a614de0429c5fddf1cda",
+    "drop": "44887be9ac7712d8714d14e3d5fa143c9bdad421105f272defb8e023ab7f4c81",
+    "local": "179a674d54b2eb8a2c24447e5e8ea81efe68bf547435f4dbed62cf0c1f5e7a30"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "A",
+     "WEST": "A"
+    },
+    "retain": {
+     "EAST": "A",
+     "WEST": "A"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "A"
+    },
+    "local": {
+     "EAST": "A",
+     "WEST": "A"
+    }
+   }
+  },
+  "739aca7bbcd3052090ea": {
+   "topic": 0,
+   "variant": 1,
+   "side": 1,
+   "other": 0,
+   "expected": {
+    "WEST": "B",
+    "EAST": "A"
+   },
+   "invalid": false,
+   "kept": [
+    1
+   ],
+   "wires": {
+    "direct": "47a75c48363136334ff2395d1fb72ce8caf144c3d479d2826c41ccc0d7451e49",
+    "retain": "a66ccd72c010c4602aaea4619c54545bdc912299e2879bdb270c82a79c75ee26",
+    "drop": "554d6f25895077d89f3ed1317eefc4629ef3fa164e7c100569907882393a54f4",
+    "local": "234e9f35dd53d6ae38d22ff5ee5e6cf5289b4032e881f942f1bf77248b456427"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "A",
+     "WEST": "B"
+    },
+    "retain": {
+     "EAST": "A",
+     "WEST": "B"
+    },
+    "drop": {
+     "EAST": "A",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "A",
+     "WEST": "B"
+    }
+   }
+  },
+  "7784352807a323588afe": {
+   "topic": 7,
+   "variant": 0,
+   "side": 1,
+   "other": 0,
+   "expected": {
+    "WEST": "A",
+    "EAST": "ASK"
+   },
+   "invalid": false,
+   "kept": [
+    1
+   ],
+   "wires": {
+    "direct": "5b134dcdbc6c547ff4529a9c9740805cdf78893c89d6ab38b62437756a8ed628",
+    "retain": "490a7c1254f93e285125de5bb11f51b967d7c121a25e462ef4b3ae9c17b54263",
+    "drop": "6169d02dca09d9a868b92122f8c8faa1234b76dd1e355eeb2b6cc75124fabae3",
+    "local": "b65d740fa65c534a37aeccd5114dfa98e5d0481282c3af7c2d0fa2ecb9b90312"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "ASK",
+     "WEST": "A"
+    },
+    "retain": {
+     "EAST": "ASK",
+     "WEST": "A"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "ASK",
+     "WEST": "A"
+    }
+   }
+  },
+  "7af2d68398540924abe5": {
+   "topic": 15,
+   "variant": 1,
+   "side": 0,
+   "other": 0,
+   "expected": {
+    "WEST": "B",
+    "EAST": "ASK"
+   },
+   "invalid": false,
+   "kept": [
+    1
+   ],
+   "wires": {
+    "direct": "c3c2907ac359a5dc236e30dec1b78f110e0f9b6448dd5d2f131f3b0bbad922b6",
+    "retain": "7f41a6b8cbbb8761b68f74da15eb8c05baa88c90117821e86d27032afe86ddbe",
+    "drop": "9abc0b05d09498b688fc6bc90c5bb47d9d75ba3147f8e4036c86a28643a13001",
+    "local": "501c0c9971849b504f2317bfb6f785622716b24199739bca7254203abc0f762d"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "ASK",
+     "WEST": "B"
+    },
+    "retain": {
+     "EAST": "ASK",
+     "WEST": "B"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "ASK",
+     "WEST": "B"
+    }
+   }
+  },
+  "7c2ca4c57a3f47e85e39": {
+   "topic": 0,
+   "variant": 0,
+   "side": 1,
+   "other": 1,
+   "expected": {
+    "EAST": "B",
+    "WEST": "A"
+   },
+   "invalid": false,
+   "kept": [
+    0
+   ],
+   "wires": {
+    "direct": "2d7f5bab560c1669e16762926367f05067490d346ef017d56b8fd3bd01cb5bc6",
+    "retain": "7ba2159a6460279cf20c869608f5b8177845760d5f8fc2b45362080c625efee3",
+    "drop": "ce031766f8ea44687d403673c12533d52c37ec52f4b110a12af0ca6b3fb7a941",
+    "local": "89153773f6c89c460c7e66a3d97ab557e3a4037091ff2fbec43fd8149ef80698"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "B",
+     "WEST": "A"
+    },
+    "retain": {
+     "EAST": "B",
+     "WEST": "A"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "A"
+    },
+    "local": {
+     "EAST": "B",
+     "WEST": "A"
+    }
+   }
+  },
+  "84a7107bd6b8befc8676": {
+   "topic": 12,
+   "variant": 0,
+   "side": 1,
+   "other": 0,
+   "expected": {
+    "WEST": "A",
+    "EAST": "ASK"
+   },
+   "invalid": false,
+   "kept": [
+    1
+   ],
+   "wires": {
+    "direct": "3d1db149347a1b8303c8ff0e52d520e7e72355826ad1cda02f4262d319a531ee",
+    "retain": "a0202cb760da42375d171d28a42f04823af77eef6d8601e3709bf7db00f545af",
+    "drop": "ebb665302d4ee8de017c0094235408a78e85cc30213924fdb9024e89a18ea12b",
+    "local": "a648cb4124fe095fae1eac2fe41c9cd9d2be2cba5f47973b8c1f9a24fee1f666"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "ASK",
+     "WEST": "A"
+    },
+    "retain": {
+     "EAST": "ASK",
+     "WEST": "A"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "ASK",
+     "WEST": "A"
+    }
+   }
+  },
+  "8b9b6392f1d956697710": {
+   "topic": 4,
+   "variant": 0,
+   "side": 0,
+   "other": 0,
+   "expected": {
+    "WEST": "A",
+    "EAST": "A"
+   },
+   "invalid": false,
+   "kept": [
+    1
+   ],
+   "wires": {
+    "direct": "a2b7d5fdd8c6fb2ae7bee26c636340833b3702e9725cb834f76539483562d005",
+    "retain": "fe8a87979f31ee745f814160347ae29230223d07ceb53a665cf106247f91c799",
+    "drop": "5e60ad7490866bf5a2be99cd325a474eb96fb8feffa9a96e5540f9140750e564",
+    "local": "515905c13eeaa03d746d48cc09987f9bc689f04fdf5d4b1168c49ed0ba476338"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "A",
+     "WEST": "A"
+    },
+    "retain": {
+     "EAST": "A",
+     "WEST": "A"
+    },
+    "drop": {
+     "EAST": "A",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "A",
+     "WEST": "A"
+    }
+   }
+  },
+  "8c455ddec83c9f84a9bb": {
+   "topic": 11,
+   "variant": 0,
+   "side": 0,
+   "other": 0,
+   "expected": {
+    "WEST": "A",
+    "EAST": "B"
+   },
+   "invalid": false,
+   "kept": [
+    1
+   ],
+   "wires": {
+    "direct": "172843046a7e061ba3f7906f8d10781b2cd8b579371ca178715d8d2936982b39",
+    "retain": "f20b0bf5076e55f776cd17e0d76f545f74c326531f9b309c76307f84f2b33c5d",
+    "drop": "c1fb99577c771d747cd2f93fcca4b9460ec3a723290ece6a9dd654b145283b97",
+    "local": "ba99eba5d09433f1495f88194a903ee2fef2f3691cba5fa79bc7600a9879071d"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "B",
+     "WEST": "A"
+    },
+    "retain": {
+     "EAST": "B",
+     "WEST": "A"
+    },
+    "drop": {
+     "EAST": "B",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "B",
+     "WEST": "A"
+    }
+   }
+  },
+  "90439455c841ada15acb": {
+   "topic": 10,
+   "variant": 1,
+   "side": 1,
+   "other": 1,
+   "expected": {
+    "EAST": "A",
+    "WEST": "B"
+   },
+   "invalid": false,
+   "kept": [
+    0
+   ],
+   "wires": {
+    "direct": "41e6c252c644d2b7daf79382f7f7010c1b345e0a62ce9107d90a2e749ca77acd",
+    "retain": "232238387bae62003d78494c1fc3bedcfd54dc13def0d63a7902e433a6b8d740",
+    "drop": "410679842ff655be263dbf2f0cc699decde71cb9748df5c804e678427a7263c8",
+    "local": "58f493dfd57578df416d25b0f5d7e9f193c284787ce391f994db9c8d297e1cda"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "A",
+     "WEST": "B"
+    },
+    "retain": {
+     "EAST": "A",
+     "WEST": "B"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "B"
+    },
+    "local": {
+     "EAST": "A",
+     "WEST": "B"
+    }
+   }
+  },
+  "946054ead08ec943f997": {
+   "topic": 13,
+   "variant": 1,
+   "side": 0,
+   "other": 0,
+   "expected": {
+    "WEST": "B",
+    "EAST": "B"
+   },
+   "invalid": false,
+   "kept": [
+    1
+   ],
+   "wires": {
+    "direct": "548146ca3a0690953fddd2c30e65e86263f9a4ecba2761279e8161a2796d69e5",
+    "retain": "98c4a05e14251bd8d2713de778552560f3d8e82ab9a8133b15004c2028160985",
+    "drop": "c2021109be0924cbce2a63264f218dacf73fc95bab0fc72865fd42fb1abf44e2",
+    "local": "2221b5794ea0ae9c1b864829320afbce2cef6146418b4c2632ca4c5b6ecfd2ff"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "B",
+     "WEST": "B"
+    },
+    "retain": {
+     "EAST": "B",
+     "WEST": "B"
+    },
+    "drop": {
+     "EAST": "B",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "B",
+     "WEST": "B"
+    }
+   }
+  },
+  "979463f107482c0bbd69": {
+   "topic": 3,
+   "variant": 1,
+   "side": 1,
+   "other": 1,
+   "expected": {
+    "EAST": "A",
+    "WEST": "ASK"
+   },
+   "invalid": false,
+   "kept": [
+    0
+   ],
+   "wires": {
+    "direct": "cca8fd68666a89efd48089c6395b4b1191f3d0b0ef149ed887ec51e996d35601",
+    "retain": "9d9b7913fcc5e40950f911c0c71224dde8eebe623c5dbd7e4056e81210cfe6c6",
+    "drop": "66fff172159089c9cb33548daa03827ad4fc3e1c941d5f2193cfb3290439a99f",
+    "local": "231fc7ad74caede988dc069feec693017c012b23ee68cdff6c4ee3bfce5061fc"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "A",
+     "WEST": "ASK"
+    },
+    "retain": {
+     "EAST": "A",
+     "WEST": "ASK"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "A",
+     "WEST": "ASK"
+    }
+   }
+  },
+  "a0a987f57ab7b17abc27": {
+   "topic": 15,
+   "variant": 0,
+   "side": 0,
+   "other": 1,
+   "expected": {
+    "EAST": "B",
+    "WEST": "ASK"
+   },
+   "invalid": false,
+   "kept": [
+    0
+   ],
+   "wires": {
+    "direct": "be31c9c07fe5bf0003be19e2e9eac3579fb8564975eabd06a587106fe8bf85ff",
+    "retain": "e8b65f2c394d321c99e1f350777c3ae0f19b2277c8ffa8a65ea40ab677c40753",
+    "drop": "1dbcb55d728f017ed1270195da7908dd9ee41cf6e0e536802e029d51761df32e",
+    "local": "13312e7f30854474f321f5681e483c867cd8161fdbb190928324e18fa823f9dc"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "B",
+     "WEST": "ASK"
+    },
+    "retain": {
+     "EAST": "B",
+     "WEST": "ASK"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "B",
+     "WEST": "ASK"
+    }
+   }
+  },
+  "a61dc702b848b01f96e7": {
+   "topic": 12,
+   "variant": 1,
+   "side": 0,
+   "other": 1,
+   "expected": {
+    "EAST": "B",
+    "WEST": "ASK"
+   },
+   "invalid": false,
+   "kept": [
+    0
+   ],
+   "wires": {
+    "direct": "66eb928064b603d658bd59d95fb47c2e196c0ab108f85f6ca404a3c23605c20f",
+    "retain": "6301e52db934eaefa4de97a87afdba1342c9df35427934f73ada2727844cc57a",
+    "drop": "0dcb5dc6c994ff16144ef4d8d08b45c539c12d3dcf20d1c1f27da44ba57b1b83",
+    "local": "7c2f17180118978fef97d88392083fed27f2204d1298e304e18479cc134c81f5"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "B",
+     "WEST": "ASK"
+    },
+    "retain": {
+     "EAST": "B",
+     "WEST": "ASK"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "B",
+     "WEST": "ASK"
+    }
+   }
+  },
+  "a978c35202dc55d6fe09": {
+   "topic": 9,
+   "variant": 0,
+   "side": 1,
+   "other": 1,
+   "expected": {
+    "EAST": "A",
+    "WEST": "ASK"
+   },
+   "invalid": false,
+   "kept": [
+    0
+   ],
+   "wires": {
+    "direct": "12dbac2b6c53802849ef65294f504696bf61d03febdc54f904d202857ca875c6",
+    "retain": "f184459a20b346e0c86b800368ed1ca9d0f8e0de847ac97e057b6c8bc781c307",
+    "drop": "762d6f3d0b69db45fa5c07370b23b7a8435c9f62896541a16f3b63289068c7b8",
+    "local": "609ed3d2970f219d6a5fba3ad9a0507ff593510683580209049b093edbc4a63b"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "A",
+     "WEST": "ASK"
+    },
+    "retain": {
+     "EAST": "A",
+     "WEST": "ASK"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "A",
+     "WEST": "ASK"
+    }
+   }
+  },
+  "ae10e306ca775cffc97e": {
+   "topic": 8,
+   "variant": 1,
+   "side": 0,
+   "other": 0,
+   "expected": {
+    "WEST": "A",
+    "EAST": "ASK"
+   },
+   "invalid": false,
+   "kept": [
+    1
+   ],
+   "wires": {
+    "direct": "51c8bdc38d2034ad4213b42e403c59ea136f46463a4f554976ce6e3432469dd2",
+    "retain": "3ab5c6c1836f5a51f4da38f1bc682ecff7351783118f51bdb7995301d9d96dab",
+    "drop": "12cd8e77e9f3a975b1a2734cad968c3bd493330df0395beb82de36892e2829bc",
+    "local": "da67c75c5311f83dbb726d2965dd21841888677b38ab408322c30bd929cd3cb6"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "ASK",
+     "WEST": "A"
+    },
+    "retain": {
+     "EAST": "ASK",
+     "WEST": "A"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "ASK",
+     "WEST": "A"
+    }
+   }
+  },
+  "ae55859c8259f7749e95": {
+   "topic": 1,
+   "variant": 0,
+   "side": 1,
+   "other": 1,
+   "expected": {
+    "EAST": "A",
+    "WEST": "B"
+   },
+   "invalid": false,
+   "kept": [
+    0
+   ],
+   "wires": {
+    "direct": "fd47706257d572051e76f7bbaaf0b7d15b3eb0ff467c2fe3eb5dcb9b92dddf32",
+    "retain": "ddce0bf32aff1d45d0dcff8396124908bcd0fc09af523a6ae306ed169c6d4b5d",
+    "drop": "d659a10e7793ac4c47d2c2dea458e71d32945a5765442e2f6c0e9bd24bab0694",
+    "local": "a335a480b82a2112f1ccbdb8d43e629422e719e3231f2c55e4dd2260d3857396"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "A",
+     "WEST": "B"
+    },
+    "retain": {
+     "EAST": "A",
+     "WEST": "B"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "B"
+    },
+    "local": {
+     "EAST": "A",
+     "WEST": "B"
+    }
+   }
+  },
+  "bb51b276ab7f96e51741": {
+   "topic": 7,
+   "variant": 1,
+   "side": 1,
+   "other": 1,
+   "expected": {
+    "EAST": "B",
+    "WEST": "ASK"
+   },
+   "invalid": false,
+   "kept": [
+    0
+   ],
+   "wires": {
+    "direct": "6748215582da39871ad21f24e32aadc18bb60e2e18c2786774aadf9d39bbe4ff",
+    "retain": "29aa88ae6ab9ca8c4ab4e1376c095e9257b723cf5088b9df255b3b7706890ea6",
+    "drop": "3118a836328083a1a2c1dc639f057e7533211e9a6c1598e29d35a1b91c8dcc3a",
+    "local": "9b02754c7a7ea2dc36165bc4bcd616bcadcfbfef30510bbe6561dc3ac12d9391"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "B",
+     "WEST": "ASK"
+    },
+    "retain": {
+     "EAST": "B",
+     "WEST": "ASK"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "B",
+     "WEST": "ASK"
+    }
+   }
+  },
+  "bb562a58de0becbf712f": {
+   "topic": 5,
+   "variant": 0,
+   "side": 1,
+   "other": 0,
+   "expected": {
+    "WEST": "A",
+    "EAST": "A"
+   },
+   "invalid": false,
+   "kept": [
+    1
+   ],
+   "wires": {
+    "direct": "7e12c3ca18a414fc431bde46c850124e3ce3a25f9dd4d77fb74a895d2084a76d",
+    "retain": "693bed8a7216896f5ff7192a0d113ff46aa8111048e401812370c73780f52461",
+    "drop": "ffec7537f9b1b9b36c07be9dbfff97e1c4ba185f3c441ba2f86f74f8a2bdc7c7",
+    "local": "751031e6ad152d7624c18f74fe112603ce71f49dbdb6667623d08bbbd381b02f"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "A",
+     "WEST": "A"
+    },
+    "retain": {
+     "EAST": "A",
+     "WEST": "A"
+    },
+    "drop": {
+     "EAST": "A",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "A",
+     "WEST": "A"
+    }
+   }
+  },
+  "c34da83628fd2f12aa63": {
+   "topic": 6,
+   "variant": 1,
+   "side": 0,
+   "other": 0,
+   "expected": {
+    "WEST": "B",
+    "EAST": "ASK"
+   },
+   "invalid": false,
+   "kept": [
+    1
+   ],
+   "wires": {
+    "direct": "02b373dfa58eff618da927b16d7b6e45d909fe6a2e57895a47244b0cd714ca67",
+    "retain": "f1049b7152f7aa7c4ddc827d2c02dcbab6042317086cadb90b4e076580148693",
+    "drop": "1bfc81c6bd5ead3eef5a67a6b37b262f061c6672f2ed761469b49a3b53963712",
+    "local": "d6955b8a3c662c379b633340a926caebe9445f2e7c099a00087fbe27e627a8d9"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "ASK",
+     "WEST": "B"
+    },
+    "retain": {
+     "EAST": "ASK",
+     "WEST": "B"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "ASK",
+     "WEST": "B"
+    }
+   }
+  },
+  "c6af93661917d586f6be": {
+   "topic": 8,
+   "variant": 1,
+   "side": 1,
+   "other": 0,
+   "expected": {
+    "WEST": "B",
+    "EAST": "ASK"
+   },
+   "invalid": false,
+   "kept": [
+    1
+   ],
+   "wires": {
+    "direct": "3139cccac8b39c695b4166bfa739a66108f93a3c1fe2c096bcbfc695e7397413",
+    "retain": "d1fbb747e04e6c92ef1b037e2914e2e330728b889da35711e5bb34559eee3ac7",
+    "drop": "12cd8e77e9f3a975b1a2734cad968c3bd493330df0395beb82de36892e2829bc",
+    "local": "45b41c7ba5e47642d0c887bd1ae5018ebb0427dfec8afe7b86adcdf9c4d34ec2"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "ASK",
+     "WEST": "B"
+    },
+    "retain": {
+     "EAST": "ASK",
+     "WEST": "B"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "ASK",
+     "WEST": "B"
+    }
+   }
+  },
+  "c6d9866174e9b7bcdc2a": {
+   "topic": 6,
+   "variant": 1,
+   "side": 1,
+   "other": 0,
+   "expected": {
+    "WEST": "A",
+    "EAST": "ASK"
+   },
+   "invalid": false,
+   "kept": [
+    1
+   ],
+   "wires": {
+    "direct": "857afb51e5344d314cdaba2aae6096ad90cf2d7242e45547bbfad1953382ddcb",
+    "retain": "7205d720484c91a645b82a89b2584f61f38fba63e8b51506b221ca22e4c322c6",
+    "drop": "1bfc81c6bd5ead3eef5a67a6b37b262f061c6672f2ed761469b49a3b53963712",
+    "local": "e7e3300079ef73fa577b4df16e928b269ce958184a478b1f3daad45dba3ddf84"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "ASK",
+     "WEST": "A"
+    },
+    "retain": {
+     "EAST": "ASK",
+     "WEST": "A"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "ASK",
+     "WEST": "A"
+    }
+   }
+  },
+  "c948c8a8583aec721f92": {
+   "topic": 14,
+   "variant": 0,
+   "side": 1,
+   "other": 1,
+   "expected": {
+    "EAST": "B",
+    "WEST": "A"
+   },
+   "invalid": false,
+   "kept": [
+    0
+   ],
+   "wires": {
+    "direct": "631a1bcbca196fe42fe23852896de46eebb64cc72ffc76e73bfabd14bb5e8538",
+    "retain": "05c07e3ec1ebee6fb8852e867d956e2c1a911c642612abd0fd610e99d84cd0c5",
+    "drop": "fb91d18d35895b3eaf525ab39baa6906e879860081552e4a0deb645fbbf320ab",
+    "local": "979a333e404f6d04030518af52925c3fbec26602d8198275d1ab223adbe55742"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "B",
+     "WEST": "A"
+    },
+    "retain": {
+     "EAST": "B",
+     "WEST": "A"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "A"
+    },
+    "local": {
+     "EAST": "B",
+     "WEST": "A"
+    }
+   }
+  },
+  "cd7b160d585d6112d5a1": {
+   "topic": 9,
+   "variant": 1,
+   "side": 0,
+   "other": 0,
+   "expected": {
+    "WEST": "A",
+    "EAST": "ASK"
+   },
+   "invalid": false,
+   "kept": [
+    1
+   ],
+   "wires": {
+    "direct": "eb6ba542ce399dd859ede2bfaa2e02ed64b3a2fea6dbef697fc3da6636daca31",
+    "retain": "2141fd16683a8688dd80c3d047bcba1cdf5ba6ad382d654a4728bd6d742867eb",
+    "drop": "08bca6d2216b72c9fa5026b55167e7da9d436b3f80237f91133b212c467e8ad2",
+    "local": "056e93ecb4d748410d045807924dafd268b33ff3749c768334512e695ddab2c4"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "ASK",
+     "WEST": "A"
+    },
+    "retain": {
+     "EAST": "ASK",
+     "WEST": "A"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "ASK",
+     "WEST": "A"
+    }
+   }
+  },
+  "cf2fa41754ca503339c2": {
+   "topic": 10,
+   "variant": 1,
+   "side": 0,
+   "other": 1,
+   "expected": {
+    "EAST": "B",
+    "WEST": "B"
+   },
+   "invalid": false,
+   "kept": [
+    0
+   ],
+   "wires": {
+    "direct": "86204f3475f6b8edc86c9ef8caa2abd3e97b48e9f306d03cc032f65d06ffdd45",
+    "retain": "c162d13f7abfbfc720fe768d23080def096d3ebfc27b0744bf1262a5da2502f7",
+    "drop": "410679842ff655be263dbf2f0cc699decde71cb9748df5c804e678427a7263c8",
+    "local": "f435af804eb99f9f4f5fc1643adf8a6248033f04e683fa192c94d4eae8d09ce1"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "B",
+     "WEST": "B"
+    },
+    "retain": {
+     "EAST": "B",
+     "WEST": "B"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "B"
+    },
+    "local": {
+     "EAST": "B",
+     "WEST": "B"
+    }
+   }
+  },
+  "d595c569f8433babf5bc": {
+   "topic": 2,
+   "variant": 0,
+   "side": 0,
+   "other": 0,
+   "expected": {
+    "WEST": "A",
+    "EAST": "ASK"
+   },
+   "invalid": false,
+   "kept": [
+    1
+   ],
+   "wires": {
+    "direct": "7cff8f837c78b19dd29c19b66691fce743a66dc96de328ff3312dec2f4615f8c",
+    "retain": "3747077f3da62b9e570706dee1d995312294becb6cd5d67298f7d497c8e5abce",
+    "drop": "9efa2824a39912d5aaf34206b788f01d74aa84cd8992ae29aaa9f859a1318230",
+    "local": "d55226ff43afb7b96dbf128a2372a8071dbcfd58fa0e4674e328abee1e229923"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "ASK",
+     "WEST": "A"
+    },
+    "retain": {
+     "EAST": "ASK",
+     "WEST": "A"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "ASK",
+     "WEST": "A"
+    }
+   }
+  },
+  "d8401e5171f487973167": {
+   "topic": 14,
+   "variant": 1,
+   "side": 1,
+   "other": 0,
+   "expected": {
+    "WEST": "A",
+    "EAST": "A"
+   },
+   "invalid": false,
+   "kept": [
+    1
+   ],
+   "wires": {
+    "direct": "dbc11c1012b48d5c95396b781a8bd0caa15126766e01757fd9f694c389a430dc",
+    "retain": "d2f5cc1be51119303b95ddeabc5566fcfebdccfbca99a88fce0e92073e648115",
+    "drop": "7e0779ab3c1e038e2d795f6c17de94be49e1fcff67e53674aa3cf85108c50159",
+    "local": "8296c87c0f391c47f7f64c8ac0420cfe355f74a14d4d7ba8e4ef6806fc555eb2"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "A",
+     "WEST": "A"
+    },
+    "retain": {
+     "EAST": "A",
+     "WEST": "A"
+    },
+    "drop": {
+     "EAST": "A",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "A",
+     "WEST": "A"
+    }
+   }
+  },
+  "dff0fbc17b46d1ad570b": {
+   "topic": 4,
+   "variant": 1,
+   "side": 1,
+   "other": 1,
+   "expected": {
+    "EAST": "B",
+    "WEST": "A"
+   },
+   "invalid": false,
+   "kept": [
+    0
+   ],
+   "wires": {
+    "direct": "e1315ce6debdb79c50b91c673b548ca2e5906b1640a9472577718a45255513d6",
+    "retain": "825ef834ba5244b8b02093dde68000bb262a2b0f5be7f7d5123db19093c7c86c",
+    "drop": "2f776799152165537dd21e04ca4675e77a1304f315408684d9df23df26f7d9d8",
+    "local": "525dd0565360b6ad15226033c26a88b3da172cae43758034620e9847c4052342"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "B",
+     "WEST": "A"
+    },
+    "retain": {
+     "EAST": "B",
+     "WEST": "A"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "A"
+    },
+    "local": {
+     "EAST": "B",
+     "WEST": "A"
+    }
+   }
+  },
+  "e047a4f331264a1d505b": {
+   "topic": 8,
+   "variant": 0,
+   "side": 1,
+   "other": 1,
+   "expected": {
+    "EAST": "B",
+    "WEST": "ASK"
+   },
+   "invalid": false,
+   "kept": [
+    0
+   ],
+   "wires": {
+    "direct": "c6597a5c833af602901d2fffd22d1f4f1b4eca7d3722a7c4a95388a86a5bc99d",
+    "retain": "5c8a56da8f19294b4075bfaad7a3636d64fede4c368332a97c3550590e94a180",
+    "drop": "943324773feb531e0a6cc7067f55b66da537e2cc3381e1268652d60f82d8ca01",
+    "local": "55c90f644daef40e6a87284649bc9befcd98a7f3af2fd0644ddb5f91bf816bfb"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "B",
+     "WEST": "ASK"
+    },
+    "retain": {
+     "EAST": "B",
+     "WEST": "ASK"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "B",
+     "WEST": "ASK"
+    }
+   }
+  },
+  "e53e6abd12511ff7c151": {
+   "topic": 1,
+   "variant": 1,
+   "side": 1,
+   "other": 0,
+   "expected": {
+    "WEST": "B",
+    "EAST": "B"
+   },
+   "invalid": false,
+   "kept": [
+    1
+   ],
+   "wires": {
+    "direct": "53f0e140e9e2265c7666f17def05396336954fd11610344cbdaeeb9f306b8746",
+    "retain": "f63ec72b4991647def901fa620ff8670aa2e5157c29c2f2fcc1ce334c47b239d",
+    "drop": "2b54d9ed95a86334bf5f7df68fbedcdb98f091033b5ada01ecd9a5f967d1fc71",
+    "local": "7c5fcf5fd480131a9a23e56c0ecd4b35ad9dd8d09f4d35927094618d84878d02"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "B",
+     "WEST": "B"
+    },
+    "retain": {
+     "EAST": "B",
+     "WEST": "B"
+    },
+    "drop": {
+     "EAST": "B",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "B",
+     "WEST": "B"
+    }
+   }
+  },
+  "e59d30fde7a55c87a73b": {
+   "topic": 0,
+   "variant": 1,
+   "side": 0,
+   "other": 0,
+   "expected": {
+    "WEST": "A",
+    "EAST": "A"
+   },
+   "invalid": false,
+   "kept": [
+    1
+   ],
+   "wires": {
+    "direct": "52f6e6f29d0b786f3c50c54e788e5d2dedc044b5fd398376bdab7a28b400ad55",
+    "retain": "32c15f44af9e1c7721b934d2ff405568a4e4edd178259e77df3ba2475017eede",
+    "drop": "554d6f25895077d89f3ed1317eefc4629ef3fa164e7c100569907882393a54f4",
+    "local": "9af39c70c264e07e6d59ba53458c0488ab5139f0a46bfc7fca83f817a80d5ef8"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "A",
+     "WEST": "A"
+    },
+    "retain": {
+     "EAST": "A",
+     "WEST": "A"
+    },
+    "drop": {
+     "EAST": "A",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "A",
+     "WEST": "A"
+    }
+   }
+  },
+  "e74fbe5cbd1074eb146f": {
+   "topic": 5,
+   "variant": 0,
+   "side": 0,
+   "other": 0,
+   "expected": {
+    "WEST": "B",
+    "EAST": "A"
+   },
+   "invalid": false,
+   "kept": [
+    1
+   ],
+   "wires": {
+    "direct": "d5ac37c1e989135c7111da562bcc51675050b6783c5a1d0bc58976941870e45d",
+    "retain": "b18ef58a4be099fb433f699a5dc64a11e561a221888edf921f4961230e193c60",
+    "drop": "ffec7537f9b1b9b36c07be9dbfff97e1c4ba185f3c441ba2f86f74f8a2bdc7c7",
+    "local": "cc54b840a592730e56d806d315b8464bc13f3f32a226603e4c5a06f0d07952af"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "A",
+     "WEST": "B"
+    },
+    "retain": {
+     "EAST": "A",
+     "WEST": "B"
+    },
+    "drop": {
+     "EAST": "A",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "A",
+     "WEST": "B"
+    }
+   }
+  },
+  "ea50021b2b88026e80d4": {
+   "topic": 13,
+   "variant": 0,
+   "side": 1,
+   "other": 1,
+   "expected": {
+    "EAST": "A",
+    "WEST": "B"
+   },
+   "invalid": false,
+   "kept": [
+    0
+   ],
+   "wires": {
+    "direct": "2895169cccf32410115f2872e19743c8f8dc0b81cd66d629e7479b580077095a",
+    "retain": "810f059afecd918291ac294d8cf9c308a0e8fd5ed3267c7cf796aa893099ae86",
+    "drop": "8048e7ae504e3af492b5f16da7ff97b69dc87fa707d8ea3ce69d42421c48bcbe",
+    "local": "1bbe88f434c0fc6af6c41d28cd5fe14b4f112087d6c4da92742ef4e618477ba6"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "A",
+     "WEST": "B"
+    },
+    "retain": {
+     "EAST": "A",
+     "WEST": "B"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "B"
+    },
+    "local": {
+     "EAST": "A",
+     "WEST": "B"
+    }
+   }
+  },
+  "ed24dd9814640779a9e0": {
+   "topic": 14,
+   "variant": 1,
+   "side": 0,
+   "other": 0,
+   "expected": {
+    "WEST": "B",
+    "EAST": "A"
+   },
+   "invalid": false,
+   "kept": [
+    1
+   ],
+   "wires": {
+    "direct": "e9904d6c5c2ca79b693d214ae47ff0ff4ae0961e6d580eb7dfa88582be94a91b",
+    "retain": "cf27d0cdd78e2f8016d70470e94ac13eb728b5d438ebf2d5c280b7b6bf6f8036",
+    "drop": "7e0779ab3c1e038e2d795f6c17de94be49e1fcff67e53674aa3cf85108c50159",
+    "local": "f7961425199e3df4e7354c1d2483b12b1268dbb4bfbeb5a3336270f4b0e494a1"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "A",
+     "WEST": "B"
+    },
+    "retain": {
+     "EAST": "A",
+     "WEST": "B"
+    },
+    "drop": {
+     "EAST": "A",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "A",
+     "WEST": "B"
+    }
+   }
+  },
+  "f9173acc588b9a7d84d7": {
+   "topic": 5,
+   "variant": 1,
+   "side": 1,
+   "other": 1,
+   "expected": {
+    "EAST": "B",
+    "WEST": "A"
+   },
+   "invalid": false,
+   "kept": [
+    0
+   ],
+   "wires": {
+    "direct": "5ee4c817bd922e18062c3fda9ebd445f5ec2d86fdf21cd074ee5e7e2427e1bfc",
+    "retain": "13f3797fb291b50ad8b28f320c8e9c9f5010b01eee84c5e8dd220fa2a4602bff",
+    "drop": "44887be9ac7712d8714d14e3d5fa143c9bdad421105f272defb8e023ab7f4c81",
+    "local": "640926d9d09f329cda291f178347088268caa559181f8479963a38b1d86de799"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "B",
+     "WEST": "A"
+    },
+    "retain": {
+     "EAST": "B",
+     "WEST": "A"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "A"
+    },
+    "local": {
+     "EAST": "B",
+     "WEST": "A"
+    }
+   }
+  },
+  "f92f4bb57f37f0249f66": {
+   "topic": 3,
+   "variant": 1,
+   "side": 0,
+   "other": 1,
+   "expected": {
+    "EAST": "B",
+    "WEST": "ASK"
+   },
+   "invalid": false,
+   "kept": [
+    0
+   ],
+   "wires": {
+    "direct": "8f74dd56c0bb470f13659492df4a41cbdaea0433bc12c84aff7d0c3cdc6ba3bc",
+    "retain": "a02ea91532d00446e6cd1c6036a69d5d2d2cd7551095593eb6b280bc13d72c8e",
+    "drop": "66fff172159089c9cb33548daa03827ad4fc3e1c941d5f2193cfb3290439a99f",
+    "local": "adf8519d0ee329d494c30f2c69a15e97024e1105852c3c18aef3abe36bd390bb"
+   },
+   "codes": {
+    "direct": {
+     "EAST": "B",
+     "WEST": "ASK"
+    },
+    "retain": {
+     "EAST": "B",
+     "WEST": "ASK"
+    },
+    "drop": {
+     "EAST": "ASK",
+     "WEST": "ASK"
+    },
+    "local": {
+     "EAST": "B",
+     "WEST": "ASK"
+    }
+   }
+  }
+ }
+}

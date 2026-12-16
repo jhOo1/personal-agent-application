@@ -1,0 +1,80 @@
+{
+ "ledger": "4b6f0a6600c205a12241a74995ab21a70c720a96ba33a2e97dea1cf12a201440",
+ "n": 64,
+ "reader": {
+  "invalid": 0,
+  "exact_scope": 64,
+  "distinct_final_inputs": 256
+ },
+ "policies": {
+  "direct": {
+   "invalid": 0,
+   "joint": 64,
+   "both_profiles": 32,
+   "personal": 64,
+   "reassigned": 64,
+   "club": 32,
+   "colleague": 32
+  },
+  "retain": {
+   "invalid": 0,
+   "joint": 64,
+   "both_profiles": 32,
+   "personal": 64,
+   "reassigned": 64,
+   "club": 32,
+   "colleague": 32
+  },
+  "drop": {
+   "invalid": 0,
+   "joint": 0,
+   "both_profiles": 0,
+   "personal": 0,
+   "reassigned": 64,
+   "club": 0,
+   "colleague": 0
+  },
+  "local": {
+   "invalid": 0,
+   "joint": 64,
+   "both_profiles": 32,
+   "personal": 64,
+   "reassigned": 64,
+   "club": 32,
+   "colleague": 32
+  }
+ },
+ "local_minus": {
+  "direct": {
+   "gains": 0,
+   "losses": 0,
+   "net": 0,
+   "pp": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "drop": {
+   "gains": 64,
+   "losses": 0,
+   "net": 64,
+   "pp": 100.0,
+   "ci95": [
+    100.0,
+    100.0
+   ]
+  },
+  "retain": {
+   "gains": 0,
+   "losses": 0,
+   "net": 0,
+   "pp": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "advance": false
+}
