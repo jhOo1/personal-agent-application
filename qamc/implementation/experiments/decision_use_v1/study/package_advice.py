@@ -18,6 +18,7 @@ import package_edits
 import package_route
 import package_grades
 import package_briefs
+import package_fresh
 import package_policy
 import package_letters
 import package_selection
@@ -208,6 +209,10 @@ See README_Letters.md for the delivery, filtering and brevity comparisons.
 
     python -I -B -S replay_selection.py
 
+For the separate synthetic panel with interleaved writes see README_Fresh.md.
+
+    python -I -B -S replay_fresh.py
+
 Each row in selection.json gives the question group, second choice
 (1 decisive, 0 omission, null outside the comparison), initial pass and
 one-call pass. We retain all 240 rows. The 20 decisive-second cases are
@@ -286,7 +291,7 @@ def main():
     files["request_plans.json"] = (EXP/"request_plans.json").read_text(encoding="utf8")
     files["replay_request.py"] = (HERE/"replay_request.py").read_text(encoding="utf8")
     for package in (package_edits, package_policy, package_letters, package_selection,
-                    package_route, package_grades, package_briefs):
+                    package_route, package_grades, package_briefs, package_fresh):
         extra = package.files()
         require(not (files.keys() & extra.keys()), "Duplicate supplement member")
         files.update(extra)
@@ -310,6 +315,8 @@ def main():
         require(json.loads(briefs) == load("brief_stats"), "Paired brief contrast changed")
         sensitivity = subprocess.check_output([sys.executable, "-I", "-B", "-S", "replay_sensitivity.py"], cwd=tmp)
         require(json.loads(sensitivity) == load("sensitivity"), "Secondary results changed")
+        fresh = subprocess.check_output([sys.executable, "-I", "-B", "-S", "replay_fresh.py"], cwd=tmp)
+        require(json.loads(fresh)==load("fresh_stats"), "New selection comparison changed")
         stats = subprocess.check_output([sys.executable, "-I", "-B", "-S", "replay_request.py"], cwd=tmp)
         require(json.loads(stats) == load("request_only_stats"), "Request-only contrast changed")
         replay = subprocess.check_output([sys.executable, "-I", "-B", "-S", "replay_tables.py"], cwd=tmp)
