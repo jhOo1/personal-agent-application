@@ -45,7 +45,8 @@ def check_text():
     review = read("editor_access_stats")
     rerun = read("controller_audit")
     traces = read("access_trace")
-    paired = read("comparator_stats")["advice"]["paired"]
+    import candidate_tables as tables
+    paired = tables.des2gen_export.verify(HERE/"des2gen_pairs.json", tables.PAIRS_DIGEST)["paired"]
     match = paired["metrics"]["Macro"]
     letters = read("comparator_stats")["letters"]["des2gen"]
     personal, judgment = (read("editor_boundary")[p] for p in ("personal", "check"))
@@ -81,7 +82,7 @@ def check_text():
         "fields": personal == dict(unchanged=236, selected_changed=56, drafts=27) and
             judgment["reviewer_changed"] == judgment["retracted"] == judgment["drafts"] == 133 and
             judgment["unchanged"] == 1392,
-        "external": (paired["n"], match["candidate"] - match["des2gen"]) == (300, 40)
+        "external": (paired["n"], match["candidate"] - match["des2gen"]) == (600, 78)
             and letters["final"]["passed"] - letters["original"]["passed"] == 155
             and review["reference_deltas"]["MEMGATE"]["mean"]["pp"] == 13.33,
     }
@@ -243,7 +244,7 @@ class Note:
         self.frame(3, "The evidence")
         self.text(X, 84, "What changed in the answer?", "BookB", 22, width=WIDTH)
         self.paragraph(100, 152,
-            "Against Des2Gen, QAMC solves 40 more of 300 matched advice cases and delivers "
+            "Against Des2Gen, QAMC solves 78 more of 600 matched advice cases and delivers "
             "155 more successful letters out of 1,170. Its mean on 500 PersistBench tasks exceeds "
             "MemGate’s by 13.33 points. Table 1 compares the revised agent with its earlier version.",
             size=10.8, lead=15.7)

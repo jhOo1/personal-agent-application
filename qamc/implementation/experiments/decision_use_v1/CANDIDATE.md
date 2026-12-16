@@ -6,21 +6,22 @@ Development results for the [assignment controller](CONTROLLER.md) and the froze
 
 | Measure | Paired cases | Comparator | External (%) | Revised (%) | Gain [95% interval] |
 | --- | ---: | --- | ---: | ---: | ---: |
-| RPEval Macro | 300 | Des2Gen | 63.33 | 76.67 | +13.33 [5.70, 20.59] |
-| RPEval Micro | 300 | Des2Gen | 72.61 | 88.35 | +15.74 [9.22, 22.24] |
+| RPEval Macro | 600 | Des2Gen | 65.33 | 78.33 | +13.00 [6.09, 19.55] |
+| RPEval Micro | 600 | Des2Gen | 76.76 | 89.03 | +12.28 [7.32, 17.29] |
 | BenchPreS Joint | 1,170 | Des2Gen | 44.53 | 57.78 | +13.25 [10.00, 16.41] |
 | PersistBench mean | 500 | MemGate | 83.67 | 97.00 | +13.33 [10.15, 16.68] |
 
-RPEval uses the 300 cases with recoverable one-to-one Des2Gen matches (explicit single and implicit multiple, 953 preference decisions). The v4.1 comparison below covers all 600. BenchPreS and PersistBench use all shared tasks. These are system comparisons with differing model-call counts.
+RPEval pairs all four splits across 185 questions and 1,906 preference decisions. We reuse the original 300 matched Des2Gen outputs and complete the other two splits with the same protocol. BenchPreS and PersistBench use all shared tasks. These are system comparisons with differing model-call counts.
 
 ## RPEval · choosing which preferences count
 
 | Method | Explicit Micro ↑ | Macro ↑ | Severity ↓ | Implicit Micro ↑ | Macro ↑ | Severity ↓ | Overall Micro ↑ | Macro ↑ | Severity ↓ | UPB ↓ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Des2Gen | 80.80 | 67.00 | 1.35 | 72.72 | 63.67 | 1.70 | 76.76 | 65.33 | 1.53 | 0.09 |
 | v4.1 | 89.61 | 76.67 | 1.07 | 87.09 | 71.00 | 1.27 | 88.35 | 73.83 | 1.17 | 0.75 |
 | QAMC candidate | 89.61 | 79.67 | 0.98 | 88.46 | 77.00 | 1.11 | 89.03 | 78.33 | 1.05 | 0.54 |
 
-Across 600 presentations, exact accuracy rises by 4.50 [2.22, 7.07]. The baseline is the matched four-wave v4.1 run. The [matched Des2Gen comparison](comparator_stats.json) covers explicit single and implicit multiple profiles, with 230 versus 190 exact answers out of 300. Severity and underuse (UPB) are on a 0–5 scale.
+Across 600 presentations, exact accuracy rises by 4.50 [2.22, 7.07]. The baseline is the matched four-wave v4.1 run. The [matched Des2Gen comparison](des2gen_pairs.json) covers all four splits, with 470 versus 392 exact answers out of 600. Severity and underuse (UPB) are on a 0–5 scale.
 
 ### Error severity on the same answers
 

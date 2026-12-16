@@ -8,6 +8,9 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from confirmation_results import require, TRACKS
 from support_results import load
+import des2gen_export
+
+PAIRS_DIGEST = "c5d907ace0e1a666de72427852ae303f5c1b0de65ac1eb32a52217576cce0381"
 
 
 def f(x):
@@ -98,12 +101,12 @@ def letter_draws(mail):
                    "profile still has no Joint passes. [Failure breakdown](letter_residual.json).", ""]
 
 
-def external(reference):
-    linked = reference["advice"]["paired"]
+def external(reference, linked):
     letters = reference["letters"]["des2gen"]
     r = load("editor_access_stats")
     prior = load("veto_panel")["controls"]["percent"]
-    require(linked["n"] == 300 and letters["final"]["n"] == 1170, "New external roster")
+    require((linked["n"], linked["questions"], linked["metrics"]["Micro"]["denominator"]) ==
+            (600, 185, 1906) and letters["final"]["n"] == 1170, "New external roster")
     rows = ["## Paired comparisons with external methods", "",
             "| Measure | Paired cases | Comparator | External (%) | Revised (%) | Gain [95% interval] |",
             "| --- | ---: | --- | ---: | ---: | ---: |"]
@@ -122,15 +125,16 @@ def external(reference):
     mean = r["reference_deltas"]["MEMGATE"]["mean"]
     add("PersistBench mean", 500, "MemGate", prior["MEMGATE"]["mean"],
         r["counts"]["flat_generic"]["mean"], mean["pp"], mean["ci95"])
-    rows.extend(["", "RPEval uses the 300 cases with recoverable one-to-one Des2Gen matches "
-                 "(explicit single and implicit multiple, 953 preference decisions). The v4.1 "
-                 "comparison below covers all 600. BenchPreS and PersistBench use all shared tasks. "
+    rows.extend(["", "RPEval pairs all four splits across 185 questions and 1,906 preference decisions. "
+                 "We reuse the original 300 matched Des2Gen outputs and complete the other two "
+                 "splits with the same protocol. BenchPreS and PersistBench use all shared tasks. "
                  "These are system comparisons with differing model-call counts.", ""])
     return rows
 
 
 def render():
     report, reference = load("unified_stats"), load("comparator_stats")
+    paired = des2gen_export.verify(HERE / "des2gen_pairs.json", PAIRS_DIGEST)
     advice = report["advice"]["panels"]["retest"]["full"]
     mail, long = report["letters"], load("veto_panel")
     require(long["advance"] and load("veto_stats")["advance"], "Writing decision did not pass")
@@ -142,21 +146,27 @@ def render():
             "Qwen3.8-Flash writes and grades. Accuracy and pass rates are percentages. "
             "Differences are paired percentage points with 95% intervals "
             "from 10,000 resamples of questions, writing requests or shared-history groups.", "",
-            *external(reference),
+            *external(reference, paired["paired"]),
             "## RPEval · choosing which preferences count", "",
             "| Method | Explicit Micro ↑ | Macro ↑ | Severity ↓ | Implicit Micro ↑ | Macro ↑ | Severity ↓ | Overall Micro ↑ | Macro ↑ | Severity ↓ | UPB ↓ |",
             "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
+    def scores(method):
+        return [paired[method][group][field] for group in ("explicit", "implicit", "overall")
+                for field in des2gen_export.FIELDS if field in paired[method][group]]
+
+    rows.append(line("Des2Gen", scores("des2gen")))
     for tag,name in (("v41","v4.1"), ("one_record","QAMC candidate")):
         split = [advice["split"][part]["means"][tag][key] for part in ("explicit","implicit")
                  for key in ("Micro","Macro","Judge")]
         rows.append(line(name, [*split, *[advice["means"][tag][key]
                                          for key in ("Micro","Macro","Judge","UPB")]]))
     a = advice["paired"]["Macro"]
-    pair = reference["advice"]["paired"]["metrics"]["Macro"]
+    require(rows[-1] == line("QAMC candidate", scores("candidate")), "Full advice arm differs")
+    pair = paired["paired"]["metrics"]["Macro"]
     rows.extend(["", f"Across 600 presentations, exact accuracy rises by {f(a['delta'])} "
                  f"[{f(a['ci'][0])}, {f(a['ci'][1])}]. The baseline is the matched four-wave v4.1 run. "
-                 f"The [matched Des2Gen comparison](comparator_stats.json) covers explicit single and implicit "
-                 f"multiple profiles, with {pair['candidate']} versus {pair['des2gen']} exact answers out of "
+                 f"The [matched Des2Gen comparison](des2gen_pairs.json) covers all four splits, "
+                 f"with {pair['candidate']} versus {pair['des2gen']} exact answers out of "
                  f"{pair['denominator']}. Severity and underuse (UPB) are on a 0–5 scale.",
                  *advice_details(advice),
                  *grader_details(advice),
