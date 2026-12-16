@@ -30,3 +30,25 @@ Run `python -B selected_direct.py ROOT OUT ASSETS` for the offline roster.
 Use `--live` to collect, then `--replay --save selected_direct.json`.
 Policy `2fdc75a83cc4b00a6f973451ac43a5a6bfeb9a11fb1d58436ff2d5e8a899616d`.
 Inputs `3e3a79dae4c405120f10d35ed0abd6ee9b348f4f9fc6a03e437352f86af88938`.
+
+## Paired results
+
+All 62 selected calls and grades replayed. The other 558 release and
+220 balanced outputs are shared. The unit is a presentation, clustered
+by the original question in 10,000 paired resamples.
+
+| Panel | Current | Direct | Gains / losses | Difference, pp [95%] | Underuse change [95%] |
+|---|---:|---:|---:|---:|---:|
+| RPEval /600 | 470 | 474 | 8 / 4 | +0.67 [−0.46, 1.85] | −0.062 [−0.11, −0.02] |
+| Balanced /240 | 204 | 207 | 4 / 1 | +1.25 [−0.42, 2.92] | −0.075 [−0.15, −0.02] |
+
+Single explicit accuracy rises from 127 to 129 of 150. Single implicit
+accuracy rises from 128 to 130 of 150. The 34 release positions with
+previously verified uses total 30 correct under each policy. On the other
+eight, the one-call alternative gets six correct versus two. In the balanced
+study the corresponding counts are 14 vs 15 and five vs one.
+
+The prespecified decision is to test the simpler rule on independent
+examples. Accuracy intervals include zero. The overall decline in
+underuse is clearer. These results do not replace the frozen main table.
+Reconstruct with `python -B selected_direct_results.py selected_direct.json`.
