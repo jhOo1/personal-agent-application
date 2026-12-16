@@ -167,8 +167,15 @@ editor paths. PolicyMessages.json shows reader decisions and writer inputs.
 ## Table 4 and Figure 3
 
     python -I -B -S replay_edits.py
+    python -I -B -S replay_request.py
 
 See README_Edits.md for the four matched policies and the three graders.
+The second replay uses request_plans.json in the same task and draw order.
+Null means no edit. Personal enables extra evidence if any decision is personal.
+Broad also accepts fit or choice. Enabled counts refer to the 27 personal
+and 133 judgment edits, including five identical personal inputs. Both rules
+keep the same candidates and edit locations. The paired contrast subtracts
+each rule from the full policy. Intervals cover the three-track mean change.
 
 ## Table 2 and the letter studies
 
@@ -254,6 +261,8 @@ def main():
     files["profile_pairs.json"] = json.dumps(profile, separators=(",", ":"))+"\n"
     for name in ("profile_report.py", "profile_pair_stats.json"):
         files[name] = (EXP/name).read_text(encoding="utf-8")
+    files["request_plans.json"] = (EXP/"request_plans.json").read_text(encoding="utf8")
+    files["replay_request.py"] = (HERE/"replay_request.py").read_text(encoding="utf8")
     for package in (package_edits, package_policy, package_letters, package_selection):
         extra = package.files()
         require(not (files.keys() & extra.keys()), "Duplicate supplement member")
@@ -273,6 +282,8 @@ def main():
         for cmd in ("replay_policy.py", "replay_edits.py", "replay_letters.py", "replay_selection.py"):
             subprocess.run([sys.executable, "-I", "-B", "-S", cmd], cwd=tmp, check=True,
                            stdout=subprocess.PIPE)
+        stats = subprocess.check_output([sys.executable, "-I", "-B", "-S", "replay_request.py"], cwd=tmp)
+        require(json.loads(stats) == load("request_only_stats"), "Request-only contrast changed")
         replay = subprocess.check_output([sys.executable, "-I", "-B", "-S", "replay_tables.py"], cwd=tmp)
         result = json.loads(replay)
         require(result["Table 1"] == expected, "Wrong Table 1 replay")
