@@ -14,7 +14,7 @@ RPEval \citep{feng2026rpeval} scores the generated answer against each preferenc
 
 With light execution QAMC solves 474 of 600 presentations of 185 questions against 392 for Des2Gen, a gain of 13.67 points [7.00, 20.14] (Table~\ref{tab:advice}). Across three graders it gains 30 to 32 net correct answers over \Base{} (Table~\ref{tab:regrade}).
 
-With multiple preferences, Des2Gen, \Base{} and both QAMC variants solve 131, 216 and 215 cases out of 300. The initial compiler already captures the advantage here. With one preference, the counts are 261 for Des2Gen and 227 for \Base{}. Verification recovers 28 net answers and light execution recovers 32. Across all 600 cases mean underuse falls from 0.75 for \Base{} to 0.54 with verification and 0.48 with light execution. Appendix~\ref{sec:backbones} reports the earlier two-writer study.
+For one preference, light execution recovers 32 net answers over \Base{} (259 vs.\ 227 of 300), close to Des2Gen's 261. For multiple preferences, both variants solve 215 of 300, against 216 for \Base{} and 131 for Des2Gen. Mean underuse across all 600 falls from 0.75 to 0.48 with light execution. Appendix~\ref{sec:backbones} gives the earlier two-writer study.
 
 \subsection{Which requirements survive a letter?}
 

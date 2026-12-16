@@ -132,4 +132,16 @@ to the two primary localization comparisons with full and joined.
 Additional comparisons are descriptive. For pilot-independent evaluation
 the supplied texts and decoded ratings suffice. The replay neither calls
 models nor recreates their random draws.
+
+For the follow-up with the same two proposals as the one-call writer run
+`python -I -B -S replay_notes.py --followup`. The masked policy takes the
+whole editor's proposed text only for paragraphs flagged by the reviewer.
+It uses one review and one joint proposal per note. Both policies reuse
+the same texts and therefore the same paragraph ratings in this contrast.
+The switch check holds the updated logistical quantity fixed and compares
+opposite positions in the fact and both conditions. It reports IDs with
+changed advice and IDs where both recommendations follow the respective
+member. All 48 pairs have the independent paragraph flagged in both states.
+Under scoped evidence the input is byte-identical and shares one draw.
+Under full disclosure the two inputs differ and have separate draws.
 """

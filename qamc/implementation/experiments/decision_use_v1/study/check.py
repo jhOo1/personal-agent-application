@@ -41,10 +41,9 @@ def inspect(pdf):
     return pages
 
 
-def raster(pdf, dest):
-    subprocess.run(["pdftoppm", "-png", "-scale-to", "1150", pdf, dest/"proof"],
-                   check=True)
-    return [sha256(p.read_bytes()).digest() for p in sorted(dest.glob("proof-*.png"))]
+def page_commands(pdf):
+    """Compare decompressed drawing instructions locally without rasterizing pages."""
+    return [sha256(p.get_contents().get_data()).digest() for p in PdfReader(pdf).pages]
 
 
 def verify():
@@ -71,12 +70,8 @@ def verify():
         check(proc.returncode == 0, proc.stdout[-1000:])
         new = root / "main.pdf"
         check(inspect(new) == original, "Standalone text differs")
-        out = root / "published"
-        out.mkdir()
-        before = raster(PDF, out)
-        after = raster(new, root)
-        check(len(before)==len(original) and before == after, "Standalone rendering differs")
-        print(f"{len(before)} pages match in text and rendering. References and fonts verified.")
+        check(page_commands(PDF) == page_commands(new), "Standalone page commands differ")
+        print(f"{len(original)} pages match in text and page commands. References and fonts verified.")
 
 
 if __name__ == "__main__":

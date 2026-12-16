@@ -306,6 +306,53 @@ Policy&Pick&Report&All four&All four\\
 \end{tabular*}"""
 
 
+def revisions_table():
+    import replay_notes
+    report = comparisons.load("note_stats_confirm")
+    result = replay_notes.evaluate(comparisons.load("note_resume_confirm"),
+                                   comparisons.load("note_grade_confirm"), True)
+    assert report["superior_localization"] and report["descriptive"]
+    assert result["action_targets"] == 88
+    assert result["issues"] == 48 and result["plans"] == 192
+    assert result["totals"]["local"] == result["totals"]["rule"]
+    assert result["agree"]["selective"] == 177
+    switches = result["switch"]
+    assert switches["pairs"] == 48 and not switches["changed"]["selective"]
+    assert len(switches["changed"]["review_full"]) == 8
+    assert all(set(s["review_full"]) == {"16","31"} and not s["selective"]
+               for s in switches["follows_both"].values())
+    labels = [
+        ("joined","Whole note",0, [192,86,180,173]),
+        ("full","Both, full",0, [384,81,175,176]),
+        ("rule","Both, by role",0, [384,83,170,166]),
+        ("masked","Review, whole",192, [384,91,176,172]),
+        ("review_full","Review, full",192, [395,92,172,172]),
+        ("selective",r"\rowname{}",192, [395,93,170,169]),
+        ("swapped","Swapped",192, [395,5,90,89])]
+    lines = []
+    for k,label,review,expected in labels:
+        r = result["totals"][k]
+        v = [r["calls"]+review,r["target"]]
+        v.extend(result["ratings"][j]["totals"][k]["joint"] for j in replay_notes.JUDGES)
+        assert v == expected
+        if k == "masked":
+            lines.append(r"\midrule")
+        cells = list(map(str,v))
+        if k == "selective":
+            cells[1] = r"\best{93}"
+        lines.append("&".join([label,*cells])+r"\\")
+    return r"""\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+& & & \multicolumn{2}{c}{Joint / 192}\\
+\cmidrule(l){4-5}
+Policy & Calls & Exact / 96 & GLM & DS\\
+\midrule
+"""+"\n".join(lines)+r"""
+\bottomrule
+\end{tabular*}"""
+
+
 def brief_table():
     sys.path.insert(0,str(EXP.parents[1]/"src"))
     import replay_briefs
@@ -455,6 +502,7 @@ def build(root, proof=None, publish=False):
     write(root/"screened.tex",profile_comparison())
     write(root/"decisions.tex",decisions())
     write(root/"brief_table.tex",brief_table())
+    write(root/"revisions.tex",revisions_table())
     write(root/"allocation.tex",allocation())
     write(root/"backbones.tex",history())
     paper="\n".join(READ(f) for f in root.glob("*.tex"))

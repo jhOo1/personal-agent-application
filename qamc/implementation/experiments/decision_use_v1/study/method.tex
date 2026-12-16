@@ -22,7 +22,7 @@ W(q,y,c_a(q),U) & a=\mathrm{edit}.
 \end{cases}
 \end{aligned}
 \]
-Here $c_a(q)$ is the editing instruction. Two actions can have the same empty evidence set. Keeping a draft leaves it untouched. Rechecking a judgment sends the task and draft to the editor with a general question. A record can therefore change $a$ while leaving $U$ empty.
+Here $c_a(q)$ is an editing instruction. With no personal evidence, QAMC can keep the draft or ask the editor to reassess it. A record can therefore change $a$ while leaving $U$ empty.
 
 \subsection{From records to decisions}
 
@@ -41,7 +41,7 @@ The reader checks whose preference is at stake and which part of the decision it
 Withdrawing $(i,d)$ removes both the quote and its instruction at $d$.
 
 \lead{Why index the decision?}
-Quiet can guide both the search for caf\'es and the ranking of candidates. Once the user supplies a shortlist, we can drop the search use and retain the ranking use. Removing $(i,d)$ changes $U_d$ while preserving the source at another decision $e$. A single inclusion bit for $i$ cannot express this change. A source serves multiple decisions in 211 of 273 plans with personal evidence.
+Quiet can guide both the search for caf\'es and the ranking of candidates. Once the user supplies a shortlist, we drop the search use and retain the ranking use. Removing $(i,d)$ preserves the source at another decision $e$. A source serves multiple decisions in 211 of 273 plans with personal evidence.
 
 \subsection{When to revisit a decision}
 \label{sec:edit}
@@ -51,7 +51,7 @@ Two users ask for an anniversary dinner menu. One cooks only simple recipes. The
 
 We rank optional support ($S$), decisive use ($D$) and omission ($I$) using the prior of \citet{feng2026rpeval}. For one withheld preference, QAMC selects $S>D>I$ for review. Both leading roles favor some use of the record. With $S>I>D$, omission remains the closest alternative, so the draft stands.
 
-For a selected preference, we recommend a lightweight action. A single writer call takes the task and record and makes the preference the main criterion among feasible options. We also test verification, which first requires a link from a source span to a decision, such as using cooking skills to choose recipes. Without a link it keeps the draft. These variants differ only on single-record advice.
+For selected preferences, QAMC (light) gives one writer the task and record and asks it to rank feasible options by the preference. QAMC (verify) first requires a link from a source span to a decision, such as using cooking skills to choose recipes. Without a link it keeps the draft. The variants differ only on single-record advice.
 
 \lead{After writing.}
 QAMC reviews a general draft at most once. An eligible personal review takes priority. Otherwise a private belief may prompt a check of the reasoning. Both paths require the reviewer to locate a problem in the draft before QAMC compiles an edit.
@@ -66,6 +66,9 @@ The two paths make distinct predictions when a source changes but $q$, $y$ and t
 
 \subsection{Writing on the user's behalf}
 
-In a letter, a style instruction often applies across the message. A request to shorten an email can erase the very question the recipient must answer. We therefore preserve compatible tone and emphasis requirements together with the brevity cue in a single edit. On eligible original drafts an explicit emphasis preference can also authorize paired Markdown delimiters around an existing sentence. We evaluate selection before this presentation step.
+A style preference often applies across a letter. When shortening an email, the editor receives compatible tone and emphasis requirements together. On eligible original drafts, an explicit emphasis preference can authorize paired Markdown delimiters around an existing sentence. We test filtering before this step.
+
+\lead{Two decisions in one document.}
+For separately signed paragraphs, we extend the controller to pairs $(a_d,U_d)$ indexed by paragraph $d$. The reviewer anchors each signer's role in the request and quotes a passage that needs repair. An empty quote keeps the paragraph. When editing a member's statement, the writer sees the full record. For an independent assessment it receives just the logistical fact from that same record. The editor may return the original paragraph. Section~\ref{sec:updates} varies the record while holding the draft fixed.
 
 Appendix~\ref{sec:details} gives routing and eligibility rules.

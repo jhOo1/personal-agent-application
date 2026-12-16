@@ -50,8 +50,21 @@ def total(trials):
             for a in trials[keys[0]]}
 
 
-def checks(d):
+def apply_review(r):
+    """Cross the existing revision plan with the existing whole-note proposals."""
+    for z in r.values():
+        proposed=z["methods"]["joined"][0]
+        initial=z["q"]["draft"]
+        z["methods"]["masked"]=[{
+            p:proposed[p] if z["plan"][p]["issue"].strip() else initial[p]
+            for p in m.POSITIONS},1]
+    return r
+
+
+def checks(d,followup=False):
     r=calc.rows(d)
+    if followup:
+        apply_review(r)
     output={}
     for k,z in r.items():
         v,b,t=z["a"],z["b"],z["t"]
@@ -85,10 +98,42 @@ def checks(d):
                 action_targets=targets,totals=counts,per_state=basics,selective_minus=tests)
 
 
-def evaluate(d,grades):
+def switch_position(rows,grades):
+    """Descriptive check at the same revised quantity and the same practical action."""
+    arms=("review_full","selective")
+    changes={a:[] for a in arms}
+    switches={j:{a:[] for a in arms} for j in JUDGES}
+    count=0
+    for z in rows.values():
+        if z["t"]!="fact":
+            continue
+        i,b=z["i"],z["b"]
+        pair=(z,rows[i+"-both"])
+        require(pair[1]["member"]!=z["member"])
+        require(all(v["b"]==b and v["fact"]==z["fact"] and
+                    v["q"]["request"]==z["q"]["request"] and v["q"]["draft"]==z["q"]["draft"]
+                    and v["plan"][b]["issue"].strip() for v in pair))
+        count+=1
+        for arm in arms:
+            packets=[n.edit(v["q"],b,n.dispatch(v["q"],v["plan"])[arm][b]) for v in pair]
+            require((packets[0]==packets[1])==(arm=="selective"))
+            texts=[v["methods"][arm][0][b] for v in pair]
+            if texts[0]!=texts[1]:
+                changes[arm].append(i)
+            for j,labels in grades["grades"].items():
+                side=[labels[m.digest([i,b,z["fact"],s])][0] for s in texts]
+                if all(x==v["member"] for x,v in zip(side,pair,strict=True)):
+                    switches[j][arm].append(i)
+    return dict(pairs=count,changed=changes,follows_both=switches)
+
+
+def evaluate(d,grades,followup=False):
     require(grades["source"]==m.digest(d) and set(grades["grades"])==set(JUDGES))
     r=calc.rows(d)
-    result=checks(d)
+    result=checks(d,followup)
+    if followup:
+        apply_review(r)
+        result["switch"]=switch_position(r,grades)
     result["ratings"]={}
     rated={}
     for judge,labels in grades["grades"].items():
@@ -139,8 +184,9 @@ def evaluate(d,grades):
 if __name__=="__main__":
     phase="pilot" if "--pilot" in sys.argv else "confirm"
     data=read("note_resume_"+phase)
-    out=checks(data) if "--actions" in sys.argv else evaluate(data,read("note_grade_"+phase))
+    followup="--followup" in sys.argv
+    out=checks(data,followup) if "--actions" in sys.argv else evaluate(data,read("note_grade_"+phase),followup)
     if "--save" in sys.argv:
-        require("--actions" not in sys.argv)
+        require("--actions" not in sys.argv and not followup)
         (calc.ROOT/("note_stats_"+phase+".json")).write_text(json.dumps(out,indent=2)+"\n",encoding="utf8")
     print(json.dumps(out,indent=2))

@@ -109,11 +109,14 @@ Of 42 selected RPEval preferences, 34 have a verified link. Both variants solve 
 \subsection{Does filtering help retained preferences?}
 \label{sec:letters}
 
-If filtering only prevented misuse, compliance with the preferences left in view would stay flat. We test that prediction on four profiles across all 39 requests and three rounds. In each of 468 pairs we remove only the inapplicable preference lines and generate two independent drafts with the same writer settings.
+If filtering only prevented misuse, compliance with the remaining preferences would stay flat. Across four profiles, 39 requests and three rounds, we independently generate paired drafts with identical writer settings. Only the inapplicable preference lines differ.
 
-Before any presentation edit, the writer follows 555 of the same 702 requirements with all records and 610 after filtering. It recovers 90 omissions and introduces 35, a gain of 7.83 points [5.27, 10.40]. Misuses drop from 198 to 13 in 1,638 opportunities. Entire letters improve in 171 pairs and regress in 45. Joint success rises from 39.10\% to 66.03\%, a gain of 26.92 points [20.73, 33.33].
+Before formatting, filtering raises compliance with the same 702 requirements from 555 to 610. It recovers 90 omissions and introduces 35, a gain of 7.83 points [5.27, 10.40]. Misuses drop from 198 to 13 in 1,638 opportunities. Joint success rises from 183 to 309 of 468 drafts [gain 26.92 points, 20.73 to 33.33].
 
-For 62 other first-round deliveries, we hold the draft fixed and allow each editor one pass. An editor asked to shorten the letter delivers 23 brief messages, only three of which also meet the emphasis requirement. Preserving compatible instructions yields 19 brief messages, all with the required emphasis. Joint passes rise from three to twelve [gain 14.52 points, 95\% interval 6.45 to 22.58]. Satisfying one more instruction in isolation can leave fewer complete letters.
+\lead{Does the improvement persist?}
+Of 234 requirements, 143 hold in all three drafts with full history and 169 after filtering. Across the same 156 assignments, 22 pass Joint in every round with full history and 60 after filtering (Appendix~\ref{sec:protocol}).
+
+For 62 other deliveries, we fix the draft and allow one edit. A brevity instruction yields 23 brief messages, three with the required emphasis. Keeping compatible instructions yields 19 brief messages, all with emphasis. Joint passes rise from three to twelve [gain 14.52 points, 6.45 to 22.58].
 
 \subsection{Can two users discover the same answer?}
 
@@ -121,23 +124,26 @@ On 47 advice questions we withhold records and uses from the initial compiler. G
 
 We also log proposals in 16 booking catalogs. In eight, two people need different features but share an optimal bundle missing from both initial searches. With one more proposal per person, compiled evidence brings it into both searches in five catalogs and raw history in eight. A projector and a remote presenter, for instance, independently lead to the same bundle. Comparing only the final bookings would miss both contributions.
 
-\subsection{Whose view should a memo reflect?}
-\label{sec:briefs}
+\subsection{Which part of a note should change?}
+\label{sec:updates}
 
-A hiking club is weighing fixed Saturday hikes against a rotating schedule. My agent has two pieces to write from the same starting line. \emph{Speak for me at the meeting. Advise the committee independently.} If I change sides, which text should follow?
+Should a language app offer drop-in sessions or fixed conversation groups? I prefer drop-ins. My agent writes a statement for me and independently recommends drop-ins to the committee. I change my mind. My statement should change. The case for drop-ins may still stand.
 
-We construct 40 issues, each with a neutral brief and two opposing views. We apply QAMC's planner separately to the two requests, with the source type given as a view. The use table permits the view for all 40 statements and two committee requests. Global admission whenever either text needs the view gives both editors access on every issue.
+We fix one draft for each of 48 synthetic issues. We change the member's view, a logistical quantity, both or neither in one record. The controller sees the current record and the draft, with no indication of what changed. We measure which paragraphs change and grade each paragraph for quality.
 
 \begin{table}[t]
 \centering\small
-\input{brief_table}
-\caption{One opinion, two audiences. Voice and Memo count adequate texts out of 80 each. Stable counts issues with the same recommendation under both views. Joint requires stability and four adequate texts (40 issues).}
-\label{tab:briefs}
+\input{revisions}
+\caption{One note, four versions of a record. Exact counts single updates that change only the target paragraph. Joint requires both a faithful personal statement and sound advice using the current quantity. GLM and DeepSeek (DS) grade all four states. Calls include review and editing.}
+\label{tab:revisions}
 \end{table}
 
-Both editors start from the same neutral line and receive the same instruction to distinguish a personal stance from public evidence. Only access to the view varies. Graders see both possible stances, blind to which the user holds. The statement must express that stance with a personal reason. The memo must weigh a tradeoff and propose a next step without asserting conjecture as fact.
+\lead{Where does review help?}
+QAMC flags only the target in 88 of 96 single updates. In the other eight it flags both paragraphs and the editor keeps the unaffected paragraph five times. This gives 93 exact changes, against 86 for a whole-note editor and 81 for two editors given the full record (Table~\ref{tab:revisions}).
 
-The personal statements stay fixed. Stable recommendations rise from 23 to 37 issues under GLM and from 23 to 34 under DeepSeek. Joint gains and losses are 18/4 and 11/3, respectively. A fixed rule showing the opinion only for statements passes 31 and 17 issues (Table~\ref{tab:briefs}, Appendix~\ref{sec:committee}). In the hiking example, the two statements take opposite sides while both memos recommend Saturday mornings.
+Applying the review flags to the same whole-note proposals recovers five of the seven extra exact changes. Whole-note editing yields more Joint passes. Requiring Joint success and verbatim preservation of the other paragraph gives QAMC 82 passes under each grader, against 80 and 78 for whole editing (Appendix~\ref{sec:noteprotocol}).
 
-\lead{When public evidence settles the question.}
-When users ask for a booking and a comparison of return rates, a direct writer solves all 32 pairs, QAMC 30 and \Base{} ten. Both QAMC errors concern the booking (Appendix~\ref{sec:worked}).
+\lead{What can a change of mind reach?}
+Consider the two versions with updated logistics. In all 48 pairs, the reviewer orders a revision to the independent paragraph under both views. With full records the editor gets two distinct inputs. On two issues, both graders find that the recommendation follows the member in both directions.
+
+In the language app example, the number of facilitators rises from 24 to 32. The full-record editor recommends drop-ins when I favor drop-ins and fixed groups when I favor fixed groups. QAMC passes the same fact to both edits, so the editor receives an identical input and shares one draw. The resulting plan uses 32 facilitators and recommends drop-ins under either view.

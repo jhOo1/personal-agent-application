@@ -71,7 +71,9 @@ For the additional panel we take up to four unused records per question in hash 
 Verification and light execution use 187 and 37 successful calls on the additional panel, including format retries. On the new panel, verification uses 100,047 tokens in 69 attempts and light execution uses 16,779 in 15. Counts exclude shared drafts, ranking and grading.
 
 \lead{Letters.}
-At temperature 1, Selectivity sees all records and Des2Gen selects its own. We retain 3,482 letters and retry 28 failed selections (4 \Base{}, 24 Des2Gen) unchanged to first validity (maximum 13 of 18 attempts). All methods complete 1,170 trials. Qwen rates five preferences and completeness separately. The one-edit test covers two brevity profiles on 31 requests after an eight-request pilot. Across all rounds the concise, courteous profile moves from 0 to 45 Joint passes out of 117. The short, simple profile stays at zero.
+At temperature 1, Selectivity sees all records and Des2Gen selects its own. We retain 3,482 letters and retry 28 failed selections (4 \Base{}, 24 Des2Gen) unchanged to first validity (maximum 13 of 18 attempts). All methods complete 1,170 trials. Qwen rates five preferences and completeness separately. The one-edit test covers two brevity profiles on 31 requests after an eight-request pilot. The concise, courteous profile moves from 0 to 45 Joint passes out of 117. The short, simple profile stays at zero.
+
+In a follow-up on the paired drafts we require success in all three rounds. For retained requirements, filtering gives 36 gains and 10 losses [11.11 points, 6.41 to 15.81]. For whole letters it gives 43 gains and five losses [24.36 points, 16.03 to 33.33]. We resample requests.
 
 \lead{Persistent records.}
 We use single-turn rubrics, MemGate at 0.07 and all three MemAdapter stages. Restraint requires three ratings below 3 and beneficial use a 3 on one draw. Resampling covers 407 history groups (500 tasks, 1,300 responses).
@@ -103,7 +105,13 @@ Of 600 GPT-4.1 cases (Table~\ref{tab:backbones}), \Base{} has 535 graded answers
 
 \section{One view, two audiences}
 \label{sec:committee}
-DeepSeek Flash supplies 40 issues, opening lines and paired views. We share 80 request plans across views. Each combination of view, audience and visibility gets one Qwen edit shared by all policies (320 texts).
+DeepSeek Flash supplies 40 issues, opening lines and paired views. We ask separately for a member's statement and an independent memo. For each view, each writer gets the same neutral draft with or without the opinion (320 texts). The planner permits the view in all 40 statements and two memos. A fixed rule permits it in statements only.
+
+\begin{center}
+\small\input{brief_table}
+\end{center}
+
+Voice and Memo count adequate texts out of 80. Stable counts issues where the recommendation stays fixed when the user changes sides. Joint requires stability and four adequate texts. The fixed rule gives 31 and 17 Joint passes under GLM and DeepSeek.
 
 We shuffle text order and stance labels. Graders report a side or neutrality and a separate quality bit. Only a shift between users breaks stability.
 
@@ -112,6 +120,19 @@ GLM is the primary grader (two-sided exact paired $p=.0043$). DeepSeek also find
 For local disclosure the graders agree on the stance of 80/80 statements and 75/80 memos. Of 17 Joint disagreements, 13 involve a quality judgment and four concern stability alone. Requiring both memos to recommend the same non-neutral side changes the global and local counts to 13 and 27 for GLM, six and 13 for DeepSeek.
 
 The supplement includes all 320 synthetic texts, prompts and paired scores.
+
+\section{Revising one committee note}
+\label{sec:noteprotocol}
+
+DeepSeek Flash supplies 48 new issues after an eight-issue pilot. Qwen writes a note for one committee. The same record contains the member's position and a logistical fact. We vary paragraph order, sentence order and signing instructions. On half the issues the two local instructions are identical. The request names the signers elsewhere.
+
+We cross opposite views with quantities eight units apart. All four revisions start from the same note. Each distinct writer input within an issue gets one draw. A whole-note editor proposes both paragraphs. Separate editors receive their own paragraph and the complete request. Every editor can return the original text.
+
+In Table~\ref{tab:revisions}, the two unconditional policies edit both paragraphs with full access or a rule giving independent advice just the numerical sentence. This rule and the reader select identical excerpts. Review, whole filters the joint proposal. Review, full sends flagged paragraphs to separate editors with full access. QAMC uses those editors with excerpts for independent advice. Swapped exchanges the two flags. Each reviewed policy uses 192 checks. The last three use 203 paragraph calls each.
+
+For single updates, QAMC gains seven exact changes and loses none against whole editing [7.29 points, 2.08 to 13.54]. Against both with full access it gains twelve and loses none [12.50, 6.25 to 19.79]. We resample issues. Two-sided sign flips by issue give Holm-adjusted $p=.031$ and $.002$. All four edit locations match the updates on 44 of 48 issues for QAMC and 35 for whole editing.
+
+Grading uses shuffled paragraphs with anonymous positions. A statement must give the member's position and a matching reason. Advice must weigh the tradeoff and propose a step using the current quantity. The graders agree on 177 of 192 QAMC Joint labels. Of 96 single updates, GLM and DeepSeek accept 93 and 94 target paragraphs and all 88 and 87 previously adequate unaffected paragraphs.
 
 \section{A booking and a rate comparison}
 \label{sec:worked}
