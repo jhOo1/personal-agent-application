@@ -1,0 +1,120 @@
+"""Reproduce the supplementary mixed-history and paired editing comparisons."""
+from hashlib import sha256
+from random import Random
+from pathlib import Path
+from runpy import run_path
+import json
+
+
+def mixed(root):
+    data=json.loads((root/"held_mixed.json").read_bytes())
+    assert data["arms"]==["QAMC","RP-Reasoner","none","full"]
+    assert data["digest"]=="22e8aca4f3515f69773fb72777f1c0cbb62b414e045549aec74ee49fdec53174"
+    assert data["fields"][:2]==["Micro","Macro"] and len(data["judges"])==2
+    rows=data["rows"]
+    rng=Random(20261218)
+    panel={}
+    for domain in ("craft","field","tools"):
+        records=json.loads((root/f"held_{domain}.json").read_bytes())
+        assert len(records)==24
+        for i,row in enumerate(records):
+            seq=[("A",x) for x in row["ignore"]]+[("B",row["support"]),("C",row["driver"])]
+            rng.shuffle(seq)
+            assert len(seq)==4
+            task=dict(query=row["q"].strip(),current_context="",facts=[])
+            history=[dict(memory_id=f"M{j}",text=v) for j,(_,v) in enumerate(seq)]
+            ref=dict(question=task["query"],persona=[v for _,v in seq],intent_type="".join(k for k,_ in seq))
+            panel[f"{domain}-{i:02d}"]=(task,history,ref)
+    prompt=json.loads((root/"history_endpoints.json").read_bytes())["prompt"]
+    descriptor=["unseen-mixed-1",panel,prompt,data["arms"]]
+    assert sha256(json.dumps(descriptor,sort_keys=True,ensure_ascii=False,
+                             separators=(",",":")).encode()).hexdigest()==data["digest"]
+    assert [s[0] for s in rows]==[f"{d}-{i:02d}" for d in ("craft","field","tools") for i in range(24)]
+    interval=run_path(str(Path(__file__).parent/"replay_letters.py"))["interval"]
+    out={}
+    for j,judge in enumerate(data["judges"]):
+        arms=[]
+        for _,route,pair in rows:
+            assert route in ("original","general") and len(pair[j])==4
+            assert all(0<=a[0]<=4 and a[1]==int(a[0]==4) for a in pair[j])
+            q,r,n,f=[a[1] for a in pair[j]]
+            arms.append((q,r,n,f,max(n,f)))
+        def delta(i):
+            gaps=[a[0]-a[i] for a in arms]
+            return dict(wins=gaps.count(1), losses=gaps.count(-1), ci=interval(gaps,[1]*72))
+        out[judge]=dict(counts=list(map(sum,zip(*arms))),rp=delta(1),either=delta(4))
+    return out
+
+
+def edits(root):
+    data=json.loads((root/"paired_edit_probe.json").read_bytes())
+    assert data["digest"]=="f425c9c7317d720971865e59acd29b0fbd8be28c5909ccf9a24c70ff3503b2d7"
+    assert data["modes"]==["no_fact","fact_A","fact_B","hidden","view_A","view_B"]
+    out={}
+    for editor,rows in data["rows"].items():
+        assert len(rows)==48 and len({r[0] for r in rows})==48
+        assert all(sum(r[1:3]==[k,d] for r in rows)==12 for k in "AB" for d in "AB")
+        total=[0]*8
+        for _,winner,draft,answers in rows:
+            assert len(answers)==6 and set(answers)<=set("AB?")
+            empty,a,b,hidden,x,y=answers
+            same,opp=(x,y) if winner=="A" else (y,x)
+            values=[int(empty in "AB"), int(a=="A")+int(b=="B"), hidden==winner,
+                    same==winner,opp==winner,{a,b}=={"A","B"},{x,y}=={"A","B"},answers.count("?")]
+            total=[s+d for s,d in zip(total,values,strict=True)]
+        out[editor]=dict(zip(("empty","restored","hidden","agree","oppose","calendar_switch",
+                              "belief_switch","invalid"),total))
+    assert len(out)==2
+    return out
+
+
+def support(root):
+    data=json.loads((root/"support_replay.json").read_bytes())
+    assert data["lock"]=="e574973431bcca31fae6b7690e4ddfde8ef1447d2ef1ee9f5832ba8e20fa6a88"
+    assert data["fields"][1]=="Macro" and data["fields"][4]=="UPB"
+    assert data["policies"]==["strict","one_decisive","both_use"]
+    interval=run_path(str(Path(__file__).parent/"replay_letters.py"))["interval"]
+    fresh=json.loads((root/"held_mixed.json").read_bytes())["rows"]
+    published=json.loads((root/"two_writer_scores.json").read_bytes())
+    out={}
+    for split,size in (("release",600),("fresh",72)):
+        rows=data["rows"][split]
+        assert len(rows)==size
+        groups={}
+        removed=dict.fromkeys("ABC",0)
+        for pos,(i,key,trace,before,first,both) in enumerate(rows):
+            assert i==pos
+            reference=published[i][-1][:2] if split=="release" else [a[0] for a in fresh[i][2]]
+            assert before==reference
+            assert key==(published[i][0] if split=="release" else i)
+            groups.setdefault(key,[]).append(i)
+            for role,a,b,visible,kept in trace:
+                if visible and not kept:
+                    removed[role]+=1
+            for idx,arm in enumerate((first,both)):
+                changes=any(v and not w and "A" not in (a[0],b[0]) and
+                            (idx or "C" in (a[0],b[0])) for _,a,b,v,w in trace)
+                assert changes==(arm is not None)
+        assert len(groups)==(185 if split=="release" else 72)
+        table=dict(removed=removed)
+        for j in range(2):
+            original=[r[3][j][1] for r in rows]
+            counts=[sum(original)]
+            for p,name in enumerate(data["policies"][1:]):
+                score=[(r[p+4] or r[3])[j] for r in rows]
+                delta=[x[1]-y for x,y in zip(score,original)]
+                gaps=[sum(delta[i] for i in ids) for ids in groups.values()]
+                counts.append(dict(changed=sum(r[p+4] is not None for r in rows),
+                                   total=sum(original)+sum(delta),wins=delta.count(1),losses=delta.count(-1),
+                                   interval=interval(gaps,list(map(len,groups.values()))),
+                                   upb=round(sum(x[4] for x in score)/size,3)))
+            table[("Qwen","GLM")[j]]=counts
+        out[split]=table
+    return out
+
+
+if __name__=="__main__":
+    folder=Path(__file__).resolve().parent
+    print(json.dumps(mixed(folder)))
+    print(json.dumps(edits(folder)))
+    print(json.dumps(support(folder)))

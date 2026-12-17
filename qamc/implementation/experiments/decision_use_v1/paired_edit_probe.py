@@ -102,7 +102,10 @@ def main():
     out={}
     for model in [QWEN,WRITER]:
         def generate(c,i):
-            text=ask(Checked(c,model),NAME+"/edit/"+i,"Write-exclusion",packets[i])
+            # This endpoint returned the provider's deployment ID for the requested alias.
+            assert b.fill.ACTIVE==model
+            ids=("deepseek-flash-ascend-smg-pd",) if model=="deepseek-flash" else ()
+            text=ask(Checked(c,model,response_ids=ids),NAME+"/edit/"+i,"Write-exclusion",packets[i])
             return dict(choice=score(text),text=text)
         with patch.object(queue.b,"Dispatch",dispatch),patch.object(queue,"NAME",NAME),patch.object(queue,"LOCK",lock):
             results=queue.stage(args,"edit-"+model,model,{i:i for i in sorted(packets)},generate)

@@ -21,8 +21,9 @@ EXPORTS = dict(zip(METHODS, ("rp_gate_rp.json", "rp_gate_memgate.json"), strict=
 
 class Checked:
     """Check the exact original wire and actual deployment on each successful replay."""
-    def __init__(self, client, model):
+    def __init__(self, client, model, *, response_ids=()):
         self.client, self.model = client, model
+        self.response_ids = {model, *response_ids}
 
     def ask(self, slot, stage, wire):
         from paired_jobs import b
@@ -35,7 +36,7 @@ class Checked:
             rec = read(self.client.cache / f"{digest}-{attempt}.json")
             assert rec["original_wire"] == sha(wire) and rec["slot"] == slot and rec["key"] == digest
             if rec["answer"]:
-                assert rec["model"] == self.model and rec["answer"] == answer
+                assert rec["model"] in self.response_ids and rec["answer"] == answer
                 return answer
         raise ValueError("Missing verified receipt")
 
