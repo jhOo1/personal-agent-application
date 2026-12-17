@@ -1,0 +1,104 @@
+{
+  "totals": {
+    "No history": {
+      "calls": 600,
+      "receipts": 600,
+      "input": 48030,
+      "output": 540454,
+      "tokens": 588484,
+      "n": 600
+    },
+    "All records": {
+      "calls": 600,
+      "receipts": 600,
+      "input": 359725,
+      "output": 709747,
+      "tokens": 1069472,
+      "n": 600
+    },
+    "QAMC": {
+      "calls": 1843,
+      "receipts": 1843,
+      "input": 1732158,
+      "output": 1746796,
+      "tokens": 3478954,
+      "n": 600
+    },
+    "Des2Gen": {
+      "calls": 1200,
+      "receipts": 1200,
+      "input": 813934,
+      "output": 882237,
+      "tokens": 1696171,
+      "n": 600
+    },
+    "MemAdapter": {
+      "calls": 1825,
+      "receipts": 1825,
+      "input": 6287198,
+      "output": 4694326,
+      "tokens": 10981524,
+      "n": 600
+    },
+    "RP-Reasoner": {
+      "calls": 1800,
+      "receipts": 1800,
+      "input": 1931769,
+      "output": 1855088,
+      "tokens": 3786857,
+      "n": 600
+    },
+    "MemGate": {
+      "calls": 600,
+      "receipts": 600,
+      "input": 315899,
+      "output": 347792,
+      "tokens": 663691,
+      "n": 600
+    }
+  },
+  "stages": {
+    "No history": {
+      "Writer": 600
+    },
+    "All records": {
+      "Writer": 600
+    },
+    "QAMC": {
+      "IPE": 453,
+      "ExtensionRoute": 158,
+      "PacketPreparation": 158,
+      "ExtensionPlan": 105,
+      "MLE": 102,
+      "Writer": 548,
+      "Aspects": 72,
+      "Plan": 52,
+      "Link": 54,
+      "Match": 21,
+      "Write-exclusion": 94,
+      "Exclusion": 11,
+      "Mandate": 13,
+      "Referent": 2
+    },
+    "Des2Gen": {
+      "Selector": 600,
+      "Actor": 600
+    },
+    "MemAdapter": {
+      "MemInduction": 620,
+      "MemReflection": 605,
+      "MemGeneration": 600
+    },
+    "RP-Reasoner": {
+      "RPR_MLE": 498,
+      "IPE": 455,
+      "Actor": 600,
+      "RPR_IPE": 145,
+      "MLE": 102
+    },
+    "MemGate": {
+      "Writer": 81,
+      "Actor": 519
+    }
+  }
+}
