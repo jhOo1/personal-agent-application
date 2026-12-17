@@ -10,10 +10,10 @@
 
 Suppose a private belief prompts an agent to check a claim about a restaurant. Passing the full history to the editor would repeat the very claim that prompted the check. QAMC can send the question alone. If the agent instead missed a dietary restriction, the editor needs the missing evidence.
 
-Given a request $q$, records $H=(m_i)$ and an optional draft $y$, QAMC first identifies a decision $d$ and chooses whether to keep, write or edit. It then constructs the evidence for the chosen action. The controller $C$ can consult records that the writer $W$ never receives.
+For a request $q$, records $H=(m_i)$ and optional draft $y$, the controller returns a decision $d$, an action $a$ and the personal evidence $U$ available to the writer $W$.
 \[
 \begin{aligned}
-(a,U)&=C_d(q,H,y),\\
+(d,a,U)&=C(q,H,y),\\
 y'&=\begin{cases}
 y & a=\mathrm{keep},\\
 W(q,U) & a=\mathrm{write},\\
@@ -21,22 +21,10 @@ W(q,y,c_a(q),U) & a=\mathrm{edit}.
 \end{cases}
 \end{aligned}
 \]
-Here $a$ is the action, $U$ the permitted personal evidence and $c_a(q)$ the edit instruction. A record can change $a$ even when $U$ stays empty. This yields two comparisons. Varying which drafts get a second pass while holding each candidate rewrite fixed tests the review policy. Fixing the draft and action while varying $U$ tests evidence selection. An initial answer can combine evidence for several decisions.
+Here $c_a(q)$ gives the edit instruction. A record may change the action even if $U$ stays empty. For example, the user's belief can prompt a check of food ratings without supplying the answer. A single draft may cover several decisions.
 
-The same two decisions recur across tasks.
-\begin{center}
-\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.235\columnwidth}@{\hspace{.035\columnwidth}}>{\raggedright\arraybackslash}p{.72\columnwidth}@{}}
-\toprule
-Decision & Action and evidence\\
-\midrule
-Advice & Revisit one omitted preference when both leading roles favor use. Give the writer the record.\\[3pt]
-Letter & Select preferences for the recipient. Carry compatible requirements into any brevity edit.\\[3pt]
-Open request & Restore a missing fact for a personal decision or recheck a judgment without forwarding the belief.\\
-\bottomrule
-\end{tabular}
-\end{center}
-A request to write to a recipient invokes the letter procedure. Chinese advice requests that rely on history alone use ranked preferences. Other open requests use a plan that relates records to individual decisions. A request for a reusable template can leave the initial response unchanged (Appendix~\ref{sec:details}).
+\lead{How the controller chooses.}
+A request to write to a recipient calls for selecting preferences that fit the audience. Chinese advice based on history alone uses role rankings to decide whether to reopen a choice. Other open requests use a plan to link records to individual decisions. A reusable template can pass through unchanged. Only the open route uses a separate reviewer for independent judgments (Appendix~\ref{sec:details}).
 
 \subsection{From records to decisions}
 \label{sec:linking}
@@ -65,7 +53,7 @@ For group requests with no shared or protected requirement, we first set aside t
  (\mathrm{keep},\varnothing) & \text{otherwise}.
  \end{cases}
 \]
-When $D$ ranks second, the uncertainty concerns how strongly to use the preference. When $I$ ranks second, it concerns whether to use it at all. Our \emph{direct} writer sees the record and task without ranks. We instruct it to \say{Use the supplied preference as the main criterion for the answer. Let it determine the choice among options that satisfy the request.} A \emph{verify} variant also requires a decision link before writing.
+When $D$ ranks second, the uncertainty concerns how strongly to use the preference. When $I$ ranks second, it concerns whether to use it at all. Our \emph{one-call} writer sees the record and task without ranks. We instruct it to \say{Use the supplied preference as the main criterion for the answer. Let it determine the choice among options that satisfy the request.} A \emph{verify} variant also requires a decision link before writing.
 
 \lead{Revisiting a draft.}
 For general requests, QAMC makes at most one review pass. A reviewer identifies a passage and an editor revises the text. For a personal repair the reviewer must name the sources that support a correction. Resolving a person, completing a fact or combining details requires a missing source. Enforcing a limit requires a constraint already in view. When the draft writer saw no personal evidence, a separate reader with no access to the draft must corroborate at least two sources. A successful review triggers \emph{Restore}, which passes the selected records in full so the editor can recover details missing from the initial spans.
@@ -86,4 +74,4 @@ Recheck sends a general question about the judgment. The editor can still see an
 
 For a single recipient, a pattern matcher selects familiar style and identity requirements. Ambiguous or unmatched profiles and brevity requests go to a model selector. An explicit request for emphasis permits Markdown delimiters around an existing sentence. If the letter also needs shortening, the editor receives compatible tone and emphasis requirements together. We evaluate both the draft before formatting and the delivered letter.
 
-In a note with two signers, each paragraph has its own $(a_d,U_d)$. The member's statement can use a private view. The independent assessment receives the logistical fact alone (Appendix~\ref{sec:noteprotocol}).
+In a committee note, each paragraph has its own $(a_d,U_d)$. The member's statement can use a private view. The independent assessment receives the logistical fact alone (Appendix~\ref{sec:noteprotocol}).

@@ -43,6 +43,7 @@ def trace(priv):
         rec["before"]=base["adapt"](task["query"],rec["before"])
         alternative=variants(rec["wire"],rec,routing["narrow_writer"])["both_use"]
         assert ["Writer",b.fill.sha(alternative),b.fill.sha(result["texts"][1])] in result["calls"]
+        assert h[ref["intent_type"].index("C")]["memory_id"] in visible(rec["wire"])
         ids=visible(alternative)-visible(rec["wire"])
         obs[k]=[[a,rec["IPE"][m["memory_id"]][0],rec["MLE"][m["memory_id"]][0]] for m,a in zip(h,ref["intent_type"]) if m["memory_id"] in ids]
     return obs

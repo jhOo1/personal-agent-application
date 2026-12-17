@@ -267,6 +267,13 @@ change to the estimate on 1,129 profiles.
     python -I -B -S replay_frozen.py
     python -I -B -S history_comparison.py
 
+Table 5 compares three methods on four panels. The two paired rows use the
+same 36 questions. The switch replay reconstructs all inputs and estimates
+the change in QAMC success from restoring jointly supported records, including
+the interaction, using question pairs as sampling units. The switch trace lists
+the intended role and both predicted first roles of each additional record
+(A = Ignore, B = Support, C = Dominate).
+
 The frozen check includes three sets of 24 synthetic requests and their
 intended roles. The replay reconstructs every shuffled record list and checks
 the digest before comparing whole answers with RP-Reasoner and with the
@@ -314,7 +321,7 @@ from light_grades.json in Micro, Macro, severity and UPB order. The other
 
     python -I -B -S replay_regrade.py
 
-For Table 8, regrade.json lists all 600 question-group identifiers and
+For the analysis accompanying Table 8, regrade.json lists all 600 question-group identifiers and
 94 changed rows per grader. Each row gives group and pairs of exact
 accuracy and UPB for Original, verification and light execution in that
 order. Eight cases with no link share the original answer with verification.
@@ -327,7 +334,7 @@ Micro pools 1,906 preferences. Macro averages 600 whole-answer outcomes. Both ar
 
 Each row of direct.json contains three binary fields for link availability, QAMC success and direct-writing success under Qwen grading. Rows are sorted within panels and have no cross-file identifiers. Each printed triple gives QAMC correct, direct correct and selected count. The ranking is shared by both arms. Without a link QAMC keeps the draft. The Additional row uses the selected subset of 1,129 profiles.
 
-## Table 5 and the associated allocation comparison
+## Single-record rewrites and the associated allocation comparison
 
     python -I replay_advice.py
 
@@ -398,6 +405,9 @@ def main():
     for fname in ("held_mixed.json","held_craft.json","held_field.json","held_tools.json",
                   "paired_edit_probe.json","support_replay.json","SUPPORT_REPLAY.md","HELD_MIXED.md","PAIRED_EDIT_PROBE.md"):
         files[fname]=(EXP/fname).read_text(encoding="utf8")
+    for fname in ("switch_eval.json","switch_trace.json","switch_careers.json","switch_creative.json","switch_travel.json","SWITCH.md"):
+        files[fname]=(EXP/fname).read_text(encoding="utf8")
+    files["switch_cases.py"]=(EXP/"switch_cases.py").read_text(encoding="utf8")
     generator=(EXP/"paired_edit_probe.py").read_text(encoding="utf8")
     files["paired_scenarios.py"]="from fractions import Fraction\nfrom random import Random\nimport re\n"+generator[generator.index("TOPICS ="):generator.index("def main():")]
     files["history_comparison.py"]=(HERE/"history_comparison.py").read_text(encoding="utf8")

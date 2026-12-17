@@ -247,7 +247,7 @@ Panel & Linked & No link & All selected\\
 """ + "\n".join(rows) + r"""
 \bottomrule
 \end{tabular*}
-\caption{Qwen on fixed selections from RPEval (600), Balanced (240) and Additional (1,129). The 216 new profiles are separate. Cells show correct answers (verify $\to$ direct) over group size.}
+\caption{Qwen on fixed selections from RPEval (600), Balanced (240) and Additional (1,129). Cells count correct answers before and after replacing verification with a one-call rewrite.}
 \label{tab:profiles}
 \end{table}"""
 
@@ -554,6 +554,9 @@ def bibliography(document):
     old=READ(ORIGINAL/"sections/06-references.tex")
     added=r"""\bibitem[Fisher et~al.(2026)]{fisher2026response} Jillian Fisher, Jennifer Neville, and Chan Young Park. 2026. Response-aware user memory selection for LLM personalization. In \href{https://aclanthology.org/2026.emnlp-main.185/}{\emph{Proceedings of EMNLP}}, pages 4215--4267."""
     extra = [
+        r"""\bibitem[Madaan et~al.(2023)]{madaan2023self} Aman Madaan, Niket Tandon, Prakhar Gupta, Skyler Hallinan, Luyu Gao, Sarah Wiegreffe, Uri Alon, Nouha Dziri, Shrimai Prabhumoye, Yiming Yang, and 6 others. 2023. \href{https://proceedings.neurips.cc/paper_files/paper/2023/hash/91edff07232fb1b55a505a9e9f6c0ff3-Abstract-Conference.html}{Self-Refine: Iterative refinement with self-feedback}. In \emph{Advances in Neural Information Processing Systems}, volume 36.""",
+        r"""\bibitem[Sharma et~al.(2024)]{sharma2024towards} Mrinank Sharma, Meg Tong, Tomasz Korbak, David Duvenaud, Amanda Askell, Samuel R. Bowman, Newton Cheng, Esin Durmus, Zac Hatfield-Dodds, Scott R. Johnston, and 9 others. 2024. \href{https://openreview.net/forum?id=tvhaxkMKAn}{Towards understanding sycophancy in language models}. In \emph{Proceedings of ICLR}.""",
+        r"""\bibitem[Shi et~al.(2023)]{shi2023easily} Freda Shi, Xinyun Chen, Kanishka Misra, Nathan Scales, David Dohan, Ed H. Chi, Nathanael Sch{\"a}rli, and Denny Zhou. 2023. \href{https://proceedings.mlr.press/v202/shi23a.html}{Large language models can be easily distracted by irrelevant context}. In \emph{Proceedings of ICML}, pages 31210--31227.""",
         r"""\bibitem[Z. Feng et~al.(2026)]{feng2026act} Zhaoxin Feng, Jianfei Ma, and Emmanuele Chersoni. 2026. \href{https://arxiv.org/abs/2607.29433}{In sight, but out of mind: Do memory agents act on what they know about users?} \emph{arXiv:2607.29433}.""",
         r"""\bibitem[Wang et~al.(2026)]{wang2026prisk} Yumeng Wang, Yuchen Wu, Cheng Qian, Zhiyuan Fan, Hyeonjeong Ha, Shujin Wu, Jiayu Liu, Heng Ji, and Ge Wang. 2026. \href{https://aclanthology.org/2026.emnlp-main.679/}{Evaluating the hidden costs of personalization in large language models}. In \emph{Proceedings of EMNLP}, pages 15641--15665.""",
     ]
@@ -588,6 +591,39 @@ def figure(dest):
     grades = comparisons.load("access_grading_stats")["by_grader"]
     controls_plot.draw(dest, advice, letters, grades)
 
+def support_table():
+    """Cross-check original panels and generate paired confirmation counts."""
+    from replay_frozen import switch, support, mixed
+    previous=support(EXP)
+    diagnosis=mixed(EXP)
+    comparison=switch(EXP)
+    base=[]
+    earlier=[]
+    rows={tag:[] for tag in ("one","two")}
+    for name,judge in (("Qwen","qwen3.8-flash-next"),("GLM","glm-5.3-flash")):
+        paired=comparison[judge]
+        rp,prior=paired["rp"]
+        release=previous["release"][name]
+        fresh=previous["fresh"][name]
+        assert diagnosis[judge]["counts"][:2]==[fresh[0],prior]
+        base.extend([rp,release[0],release[2]["total"]])
+        earlier.extend([prior,fresh[0],fresh[2]["total"]])
+        for tag in rows:
+            main,change,other=paired[tag]["counts"]
+            rows[tag].extend([other,main,change])
+    def line(title,counts):
+        return title+" & "+" & ".join(map(str,counts))+r"\\"
+    header=r"""\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Qwen grader} & \multicolumn{3}{c}{GLM grader}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Requests & RP & QAMC & +S & RP & QAMC & +S\\
+\midrule"""
+    return "\n".join([header,line("RPEval (600)",base),line("Mixed (72)",earlier),
+                      r"\midrule",line("One (36)",rows["one"]),line("Two (36)",rows["two"]),
+                      r"\bottomrule",r"\end{tabular*}"])
+
+
 def build(root, proof=None, publish=False):
     check_selective_use()
     from empirical_checks import report, cost_table
@@ -598,6 +634,7 @@ def build(root, proof=None, publish=False):
     shutil.copyfile(ORIGINAL/"acl.sty",root/"acl.sty")
     for tex in HERE.glob("*.tex"):
         write(root/tex.name, READ(tex))
+    write(root/"supported.tex",support_table())
     write(root/"panels.tex",panels())
     write(root/"advice_steps.tex",advice_steps())
     write(root/"matched_edits.tex",matched_edits())

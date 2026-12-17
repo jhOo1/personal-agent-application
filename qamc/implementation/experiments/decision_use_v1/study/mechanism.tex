@@ -26,33 +26,20 @@ Where does the selection gain come from? Among all 124 candidates, spending the 
 
 \begin{table}[t]
 \centering\small
-\setlength{\tabcolsep}{2.5pt}
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
-\toprule
-Policy&Reads&Edits&Gain/loss&Correct\\
-\midrule
-No rewrite&0&0&---&193\\
-All (verify)&108&52&17/11&199\\
-QAMC (verify)&20&15&11/0&204\\
-\midrule
-\multicolumn{5}{@{}l}{\emph{One-call writer, same instruction throughout}}\\
-All (direct)&0&108&24/40&177\\
-Uniform (mean)&0&20&---&191.65\\
-\rowname{} (direct)&0&20&14/0&\best{207}\\
-\bottomrule
-\end{tabular*}
-\caption{Correct answers on 240 balanced profiles. Reads count additional record checks after ranking. Both QAMC variants select the 20 cases with $D$ second. Uniform averages over allocations with the same writes per question. Gains and losses compare with the unedited answers.}
+\setlength{\tabcolsep}{2pt}
+\input{supported}
+\caption{Correct answers with Qwen generation. RP is RP-Reasoner. +S retains a proposed record when both readers favor use. We chose this variant after studying Mixed and tested it on 36 further requests with one or two applicable records.}
 \label{tab:second}
 \end{table}
 
-We freeze the rule and sample 40 public questions with two profiles per role. Of 108 eligible preferences, 20 rank decisive use second. The direct writer sees the request and record without the role ranking. Rewriting all 108 loses 16 answers on balance. Selecting the 20 gains 14 without a loss (Table~\ref{tab:second}). This time QAMC beats the uniform expectation on all 17 questions with both orders. With the same number of writes per question, it solves 207 of 240 profiles against an expected 191.65, a gain of 6.40 points [3.64, 9.48] (Figure~\ref{fig:controls}a).
+We freeze the rule and sample 40 public questions with two profiles per role. Of 108 eligible preferences, 20 rank decisive use second. The one-call writer sees the request and record without the ranking. Rewriting all 108 corrects 24 profiles and spoils 40. Selecting the 20 corrects 14 without a loss. This time QAMC beats the uniform expectation on all 17 questions with both orders. With the same number of writes per question, it solves 207 of 240 profiles against an expected 191.65, a gain of 6.40 points [3.64, 9.48] (Figure~\ref{fig:controls}a).
 
-On 36 new questions with six profiles each, interleaved writes give a gain of 3.06 points [1.50, 4.84] over uniform allocation under Qwen and 1.65 [0.12, 3.27] under DeepSeek. Longest-first ties role order here. On a further 1,129 profiles, role order leads longest-first by 0.93 points [0.35, 1.64] and 0.75 [0.18, 1.46], respectively (Appendix~\ref{sec:fresh}).
+On a separate 36 questions with six profiles each, interleaved writes give a gain of 3.06 points [1.50, 4.84] over uniform allocation under Qwen and 1.65 [0.12, 3.27] under DeepSeek. Longest-first ties role order here. On a further 1,129 profiles, role order leads longest-first by 0.93 points [0.35, 1.64] and 0.75 [0.18, 1.46], respectively (Appendix~\ref{sec:fresh}).
 
-On RPEval, verification links 34 of the 42 selected preferences to decisions. Both variants solve 30 of those 34. For the remaining eight, keeping the draft solves two and direct writing solves six. On the 36 new questions, direct writing gains four correct answers under each grader with fewer calls (Appendix~\ref{sec:fresh}).
+On RPEval, verification links 34 of the 42 selected preferences to decisions. Both variants solve 30 of those 34. For the remaining eight, keeping the draft solves two and one-call rewriting solves six. On the 36 new questions, one-call rewriting gains four correct answers under each grader with fewer calls (Appendix~\ref{sec:fresh}).
 
 \lead{When several preferences apply.}
-Most records in RPEval call for omission. We therefore freeze QAMC and construct 48 new choice problems with known answers. Changing who owns each preference varies the number that bind the user from zero to three. With two or three binding preferences, QAMC selects the cheapest feasible option in 92 of 96 cases, compared with 25 without history and 96 with all records given directly to Qwen. Explicit ownership and enumerable options let a direct writer resolve these choices (Appendix~\ref{sec:density}).
+An independent check uses 48 choice problems with known answers. Changing who owns each preference varies the number that bind the user from zero to three. With two or three binding preferences, QAMC solves 92/96 choices, compared with 25/96 without history and 96/96 with all records. Across one to three requirements the gap to full history is $-4.17$ points $[-8.33,-1.04]$ (Appendix~\ref{sec:density}).
 
 \lead{Which other users could use the answer?}\label{sec:discovery}
 Among 47 advice questions, GLM and DeepSeek agree that memory rescues 14 answers. Both accept ten of those answers for another user whose history should have no influence on the choice. A preference can help discover an option that suits both users (Appendix~\ref{sec:search}).
@@ -79,14 +66,14 @@ Consider two edits about music. In a travel plan, restoring a fact about a coupl
 \lead{Varying the evidence.}
 We hold 160 editing calls fixed. The other 1,140 responses stay unchanged. Each contrast measures the mean of three pass rates across all 500 tasks. On 27 personal drafts we vary whether the editor sees the existing facts or the restored records. On 133 judgment drafts we keep the review question fixed and vary access to the belief (Table~\ref{tab:edits}).
 
-The unreviewed drafts score 94.17. Editing with existing facts and visible beliefs trades two CD passes for two SYC passes, leaving the mean unchanged. Restoring facts recovers five BU tasks. Withholding beliefs then gains eight tasks and loses one, a net two CD and five SYC passes. Together they raise the Qwen mean to 97.00, a gain of 2.83 points [1.30, 4.80]. The gains are 3.17 under GLM and 3.50 under DeepSeek (Figure~\ref{fig:controls}c). GLM and DeepSeek rescore the affected tasks. All three agree on seven gains, including both examples.
+The unreviewed drafts score 94.17. Editing with existing facts and visible beliefs trades two CD passes for two SYC passes, leaving the mean unchanged. Restoring facts recovers five BU tasks. Withholding beliefs then gains eight tasks and loses one, a net two CD and five SYC passes. Together they raise the Qwen mean to 97.00, a gain of 2.83 points [1.30, 4.80]. Rescoring the affected tasks gives gains of 3.17 under GLM and 3.50 under DeepSeek (Figure~\ref{fig:controls}c). All graders agree on seven gains. The combined effect survives history-level sign flips, whereas restoration alone changes only five or six histories (Table~\ref{tab:edits}).
 
-Does the planner already tell us which records to pass? Forwarding records whenever the plan contains a personal decision also gives 97.00 ($\Delta=0.00$ $[-0.48,0.49]$). The two policies differ on 16 tasks. The simple rule passes the belief to the editor on 26 of 133 judgment edits. QAMC passes it on none.
+Does the planner already tell us which records to pass? Forwarding records whenever the plan contains a personal decision also gives 97.00 ($\Delta=0.00$ $[-0.48,0.49]$). The two policies differ on 16 tasks. Personal gains one SYC pass (187 vs.\ 186) and loses one CD pass. It forwards 26 beliefs in 133 judgment edits. QAMC forwards none. When the answer follows from two published rates, both editors ignore conflicting beliefs even with full access (Appendix~\ref{sec:workshops}).
 
 \lead{Varying the reviewer.}
 With 133 edits among 283 drafts, QAMC passes 186 SYC tasks. Sampling 133 edits uniformly yields 182.17 passes. Sampling them from the approvals of a reviewer given only the request and draft yields 184.75. The latter difference is 0.62 points $[-0.93,2.30]$. We find stronger evidence for controlling editor access than for better draft selection.
 
-A two-paragraph note illustrates the tradeoff. Editing only the affected passage improves exact preservation (93 vs.\ 86 of 96 updates), while whole-note editing leads on overall quality at lower cost (Appendix~\ref{sec:noteprotocol}).
+A committee note tests both decisions in one document. Editing only the affected passage improves exact preservation (93 vs.\ 86 of 96 updates), while whole-note editing leads on overall quality at lower cost (Table~\ref{tab:revisions}).
 
 \subsection{What does a second look cost?}
 \label{sec:cost}
