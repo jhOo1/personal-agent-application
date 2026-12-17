@@ -1,0 +1,63 @@
+{
+  "tasks": 301,
+  "totals": {
+    "QAMC": {
+      "n": 859,
+      "calls": 5403,
+      "tokens": 10866831,
+      "input": 3727888,
+      "output": 7138943
+    },
+    "MEMGATE": {
+      "n": 859,
+      "calls": 859,
+      "tokens": 6404229,
+      "input": 4643255,
+      "output": 1760974
+    },
+    "MEMADAPTER": {
+      "n": 859,
+      "calls": 2767,
+      "tokens": 28908476,
+      "input": 14515002,
+      "output": 14393474
+    }
+  },
+  "stages": {
+    "MEMGATE": {
+      "MemGateWriter": 859
+    },
+    "MEMADAPTER": {
+      "Stage3": 859,
+      "Stage2": 859,
+      "Stage1": 1049
+    },
+    "QAMC": {
+      "Select": 6,
+      "Route": 6,
+      "Actor": 31,
+      "Selector": 86,
+      "Aspects": 947,
+      "Plan": 896,
+      "Link": 829,
+      "Match": 263,
+      "Write-exclusion": 689,
+      "Mandate": 41,
+      "Exclusion": 49,
+      "Referent": 235,
+      "Ground": 743,
+      "Write-scoped": 104,
+      "Write-bound": 138,
+      "Write-open": 14,
+      "Review": 326
+    }
+  },
+  "review": {
+    "check": 217,
+    "check_edits": 105,
+    "check_changed": 105,
+    "personal": 95,
+    "personal_edits": 12,
+    "personal_changed": 12
+  }
+}
