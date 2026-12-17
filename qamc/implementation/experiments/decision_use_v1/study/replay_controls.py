@@ -1,0 +1,70 @@
+"""Offline checks for the preregistered choice panel, control scores and usage tables."""
+from collections import Counter, defaultdict
+from itertools import product
+from pathlib import Path
+from random import Random
+from runpy import run_path
+import json
+import re
+import unicodedata
+
+
+def load(name):
+    return json.loads(Path(name+".json").read_bytes())
+
+
+def check():
+    main = load("two_writer_scores")
+    early = load("writer_only_scores")
+    assert len(main) == 600 and all(m[:2] == e[:2] for m,e in zip(main,early,strict=True))
+    for i,expected in enumerate((474,479,457,465)):
+        assert sum(m[-1][i][1] for m in main)==expected
+    for i,delta in ((2,[-29,20]),(3,[-27,15])):
+        assert [sum(m[-1][i][1]-e[-1][i][1] for m,e in zip(main,early,strict=True)
+                    if (m[1]>1)==multi) for multi in (False,True)]==delta
+    ledger = load("advice_budget")
+    assert budget(ledger["rows"]) == ledger["totals"]
+    assert [r["changed"] for r in load("exception_replay").values()]==[0,2]
+    density = load("choice_density")
+    assert summarize(density["rows"]) == density["summary"]
+    errors = Counter()
+    for row,(_,_,_,ref) in zip(density["rows"], cases(), strict=True):
+        assert tuple(row[:3]) == ref[:3]
+        actual = row[3]["qamc"]
+        if actual!=ref[2]:
+            errors["cost" if CODES.index(actual) in ref[3] else "constraint"]+=1
+    assert errors == {"cost":2,"constraint":8}
+    print("Choice counts",density["summary"],"Errors",dict(errors))
+    cross = load("letter_joint_audit")
+    t = cross["totals"]
+    assert len(cross["requests"])==39
+    assert all(t[k]==sum(x[k] for x in cross["requests"]) for k in t)
+    p, q = (t["q_original"]+t["d_original"])/780, (t["q"]+t["d"])/780
+    chance = p*q+(1-p)*(1-q)
+    kappa = ((t["q_agree"]+t["d_agree"])/780-chance)/(1-chance)
+    assert round(kappa,2)==.58
+    for suffix,expected in [("_original",[14.36,8.97,20.00]),("",[6.15,1.28,11.03])]:
+        delta=[x["q"+suffix]-x["d"+suffix] for x in cross["requests"]]
+        assert interval(delta,[10]*39)==expected
+    print("Letter agreement",t["q_agree"]+t["d_agree"],t["n"],"kappa",round(kappa,4))
+    renderer=load("letter_equal_render")
+    assert renderer["totals"]["rendered"]==renderer["totals"]["before"]==521
+    assert renderer["controls"]==dict(apply=621,marked=621,with_emphasis=702,direct=468,edits=40)
+    assert sum(r["ours"] for r in renderer["by_request"])==676
+    scopes=load("panel_checks")["advice"]["Qwen"]
+    assert [scopes[k]["Qwen"][-1] for k in ("multi_ignore","multi_use")]==[113,102]
+    hist=load("history_costs")
+    assert hist["tasks"]==301
+    for name,d in hist["totals"].items():
+        assert d["calls"]==sum(hist["stages"][name].values())
+    for name,rows,n in [("RPEval",load("generation_counts"),600),
+                        ("BenchPreS",load("letter_costs"),1170),
+                        ("PersistBench",hist["totals"],859)]:
+        for method,row in rows.items():
+            assert row["n"]==n and row["calls"]==row.get("receipts",row["calls"])
+            print(name,method,n,round(row["calls"]/n,2),round(row["tokens"]/n))
+
+
+if __name__=="__main__":
+    interval=run_path("replay_letters.py")["interval"]
+    check()

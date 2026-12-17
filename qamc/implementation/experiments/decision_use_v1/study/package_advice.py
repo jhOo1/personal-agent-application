@@ -250,13 +250,29 @@ We use the exact mean and resample whole questions 10,000 times.
     python -I -B -S light_ablation.py
     python -I -B -S profile_length_report.py
 
-The first command reconstructs Tables 1 and 9, with the writer named first.
+The first command reconstructs the five systems in Tables 1 and 9. The model
+named first handles all generative stages. For the fixed-writer comparison in
+Figure 4, writer_only_scores.json preserves the same case order and the
+earlier pair of DeepSeek columns with Qwen upstream.
 Each anonymous row preserves question group, preference count and four grades
 per method. It applies Holm correction to all 16 paired sign-flip tests.
 The second command replays the branch switches in Table 4 for light execution.
 The third compares role order, record length and uniform allocation on the
 31 mixed-order questions. The remaining assignments contribute zero paired
 change to the estimate on 1,129 profiles.
+
+## Additional controlled comparisons
+
+    python -I -B -S replay_controls.py
+
+The script regenerates choice problems, verifies their unique solutions and
+reproduces the four density strata. It checks the paired advice budget,
+Figure 4 contrasts, the two round-one correspondence graders and Cohen's
+kappa. It calculates mean model calls and tokens from aggregate receipt
+counts. The PersistBench cost subset contains 301 tasks and 859 responses
+per method. Evaluation calls are excluded throughout. Grading outcomes and
+generation counts are inputs to this offline replay. No human judgments
+are included.
 
 ## Verification comparison and Table 10 direct writing
 
@@ -304,7 +320,7 @@ The allocation comparison fixes reads per question and counts all allocations wi
 
 Each row in screen.json represents one of 361 additional questions with one record. A missing order means the initial decision cannot be reopened. The independent reviewer sees only the question, record and original draft. Need is 0 for no change, 1 for an opportunity and 2 for a concrete deficit. Positive reviews must quote the record and draft. A link indicates that the original compiler could substantiate a use. We store a pair of scores for each grader on all BCA and positive BAC cases. The first score is for the initial draft and the second for the compiled answer or the plan with an optional record when no link exists. The other positions have zero paired effect by design and no absolute grade is imputed.
 
-The script computes the mean net change in whole-answer successes after averaging all ties under a write cap. It resamples questions, recomputes the common cap in every sample, and displays 95% percentile intervals based on 10,000 draws. The rank, need, link, positive, positive_link and graded rules respectively use uniform BCA, need alone, links first within BCA, positive BCA, links first among positive BCA and decreasing positive need within BCA. The separate screen does not enter Table 6.
+The script computes the mean net change in whole-answer successes after averaging all ties under a write cap. It resamples questions, recomputes the common cap in every sample, and displays 95% percentile intervals based on 10,000 draws. The rank, need, link, positive, positive_link and graded rules respectively use uniform BCA, need alone, links first within BCA, positive BCA, links first among positive BCA and decreasing positive need within BCA. The screen changes the verification variant only.
 
 ## Additional profiles on the same questions
 
@@ -344,6 +360,21 @@ def main():
                  "light_ablation.json", "profile_length_report.py", "profile_length_scores.json",
                  "profile_report.py", "profile_pair_stats.json"):
         files[name] = (EXP/name).read_text(encoding="utf-8")
+    from backbone_plot import paired
+    transfer, crossed = paired()
+    files["writer_only_scores.json"] = files["two_writer_scores.json"]
+    require(json.loads(files["writer_only_scores.json"])==transfer, "Changed writer transfer")
+    files["two_writer_scores.json"] = json.dumps(crossed,separators=(",",":"))+"\n"
+    for name in ("advice_budget","choice_density","exception_replay","letter_joint_audit",
+                 "letter_equal_render","panel_checks","letter_costs","generation_counts","history_costs"):
+        files[name+".json"]=(EXP/(name+".json")).read_text(encoding="utf8")
+    # Export the exact pure functions and catalog generator, without live runners.
+    source=(HERE/"replay_controls.py").read_text(encoding="utf8")
+    pure=[]
+    for name,start in [("advice_budget.py","def budget("),("choice_density.py","CATEGORIES =")]:
+        raw=(EXP/name).read_text(encoding="utf8")
+        pure.append(raw[raw.index(start):raw.index("def main():")])
+    files["replay_controls.py"]=source.replace("def check():","\n".join(pure)+"def check():")
     files["request_plans.json"] = (EXP/"request_plans.json").read_text(encoding="utf8")
     files["replay_request.py"] = (HERE/"replay_request.py").read_text(encoding="utf8")
     for package in (package_edits, package_policy, package_letters, package_selection,
@@ -364,7 +395,7 @@ def main():
         with ZipFile(path) as z:
             require(set(z.namelist())==set(files), "Unexpected files")
             z.extractall(tmp)
-        for cmd in ("two_writer_report.py", "light_ablation.py", "profile_length_report.py",
+        for cmd in ("two_writer_report.py", "replay_controls.py", "light_ablation.py", "profile_length_report.py",
                     "replay_policy.py", "replay_edits.py", "replay_letters.py", "replay_selection.py",
                     "replay_route.py", "replay_grades.py"):
             subprocess.run([sys.executable, "-I", "-B", "-S", cmd], cwd=tmp, check=True,
