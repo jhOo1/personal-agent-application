@@ -25,9 +25,9 @@ def main():
     assert lock == LOCK
     from ds_full_run import roster, WRITER
     from rp_gate_run import Checked, QWEN
-    from paired_jobs import b, ask
-    import note_run
     args, *_ = roster(cfg.private)
+    import note_run
+    from paired_jobs import b, ask
     args.live, args.replay, args.expected_slots = cfg.live, cfg.replay, 5
     sha, queue = b.fill.sha, note_run.r.queue
     assert MODELS == (QWEN, WRITER)
@@ -59,9 +59,11 @@ def main():
         return results
     report = {}
     for model in MODELS:
-        packets = {k:dict(model=model, temperature=1.0, max_tokens=16384,
+        # The transport requires its source marker and replaces it with ACTIVE.
+        # Checked verifies the dispatched model and the normalized request.
+        packets = {k:dict(model=b.fill.SOURCE, temperature=1.0, max_tokens=16384,
                           messages=[dict(role="user", content=v[0])]) for k,v in cases.items()}
-        answers = run("letter", model, packets)
+        answers = run("write", model, packets)
         report[model] = {i: answers[i]["text"] for i in sorted(packets)}
     if cfg.replay:
         payload = dict(digest=lock, results=report)
