@@ -50,3 +50,33 @@ The public replay rebuilds all prompts, checks the frozen digest and scores
 the unaltered outputs. Counts follow room, weekday, channel, any paired
 alternative, title, exact logistics. Contrasts report paired wins, losses,
 point estimate and interval in percentage points, and unadjusted p.
+
+## Results
+
+All 960 invitations (96 tasks x 5 conditions x 2 writers) have a response.
+Counts require the three targets and no paired alternative.
+
+| Background | Qwen | DeepSeek |
+| --- | ---: | ---: |
+| General, competing | 93 | 95 |
+| General, stationery | 92 | 96 |
+| Other team, competing | 93 | 96 |
+| Other team, stationery | 93 | 96 |
+| None | 87 | 96 |
+
+With general defaults, switching to stationery gains 3 and loses 4 for Qwen
+(-1.04 points, 95% CI [-6.25, 4.17]) and gains 1 and loses 0 for DeepSeek
+(+1.04, [0.00, 3.12]). Both Holm-adjusted exact p values are 1.
+For named teams the differences are zero. The general-minus-named interaction
+is -1.04 [-7.29, 5.21] and +1.04 [0.00, 3.12]. Removing competing defaults
+instead gives -6.25 [-12.50, 0.00] and +1.04 [0.00, 3.12].
+
+## Additional check after inspecting outputs
+
+An invitation can name one day for the meeting and a different day for RSVPs.
+The frozen check rejects any mention of the paired alternative, even then.
+Run python -I -B -S dispatch_mentions.py to count the presence of all three
+targets irrespective of other mentions. In table order Qwen has 94, 96, 96,
+96, 96 and DeepSeek has 95, 96, 96, 96, 96. The 20 additional Qwen matches
+all mention the rival weekday. This count does not establish which day the
+writer assigned to the meeting. It leaves the primary scores unchanged.

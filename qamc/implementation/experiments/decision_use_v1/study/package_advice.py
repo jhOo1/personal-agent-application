@@ -265,6 +265,8 @@ change to the estimate on 1,129 profiles.
 ## Additional controlled comparisons
 
     python -I -B -S mail_transfer.py
+    python -I -B -S dispatch_crossed.py
+    python -I -B -S dispatch_mentions.py
     python -I -B -S replay_controls.py
     python -I -B -S replay_frozen.py
     python -I -B -S history_comparison.py
@@ -434,6 +436,9 @@ def main():
     for fname in ("mail_civic.json", "mail_trade.json", "mail_learning.json", "MAIL_TRANSFER.md",
                   "mail_transfer.py", "mail_outputs.json"):
         files[fname] = (EXP/fname).read_text(encoding="utf8")
+    for name in ("dispatch_crossed.py","dispatch_mentions.py","dispatch_arts.json","dispatch_field.json","dispatch_work.json",
+                 "dispatch_outputs.json","DISPATCH.md"):
+        files[name]=(EXP/name).read_text(encoding="utf8")
     files["replay_frozen.py"]=(HERE/"replay_frozen.py").read_text(encoding="utf8")
     for fname in ("held_mixed.json","held_craft.json","held_field.json","held_tools.json",
                   "paired_edit_probe.json","support_replay.json","SUPPORT_REPLAY.md","HELD_MIXED.md","PAIRED_EDIT_PROBE.md"):
@@ -478,7 +483,7 @@ def main():
         with ZipFile(path) as z:
             require(set(z.namelist())==set(files), "Unexpected files")
             z.extractall(tmp)
-        for cmd in ("mail_transfer.py", "two_writer_report.py", "replay_controls.py", "replay_frozen.py", "history_comparison.py", "light_ablation.py", "profile_length_report.py",
+        for cmd in ("dispatch_crossed.py", "dispatch_mentions.py", "mail_transfer.py", "two_writer_report.py", "replay_controls.py", "replay_frozen.py", "history_comparison.py", "light_ablation.py", "profile_length_report.py",
                     "letter_position_replay.py", "replay_policy.py", "replay_edits.py", "replay_letters.py", "replay_selection.py",
                     "replay_route.py", "replay_grades.py"):
             subprocess.run([sys.executable, "-I", "-B", "-S", cmd], cwd=tmp, check=True,

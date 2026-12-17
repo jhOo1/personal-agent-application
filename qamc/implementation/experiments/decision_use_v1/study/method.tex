@@ -8,7 +8,7 @@
 \label{fig:compiler}
 \end{figure*}
 
-Suppose a private belief prompts an agent to check a claim about a restaurant. Passing the full history to the editor would repeat the very claim that prompted the check. QAMC can request a check without forwarding the belief. If the agent instead missed a dietary restriction, the editor needs the missing evidence.
+Rechecking a claim and repairing an omission both call for revision. The first can proceed without forwarding the user's belief. The second may require restoring a missing constraint. QAMC makes this distinction explicit in the writer's input.
 
 For a request $q$, records $H=(m_i)$ and optional draft $y$, consider one writing step. It may cover a whole answer or one paragraph. QAMC selects an action $a$ and the personal evidence $U$ for that step. The writer $W$ executes the action.
 \[

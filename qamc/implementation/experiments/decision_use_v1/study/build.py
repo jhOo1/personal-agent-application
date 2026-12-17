@@ -629,27 +629,43 @@ Requests & RP & QAMC & +S & RP & QAMC & +S\\
 
 
 def write_recipient_study(root):
-    """Populate the recipient table from the registered check of each letter."""
+    """Check and align recipient-specific tests under the two frozen writers."""
     from runpy import run_path
     study = run_path(str(EXP/"mail_transfer.py"))
-    scores = study["analyze"](EXP)
-    rows = [r"\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}",
-            r"\toprule", r"History & Tag & End & List & Met & Facts & All\\", r"\midrule"]
-    for idx, (model, name) in enumerate(zip(study["MODELS"], ("Qwen","DeepSeek"), strict=True)):
-        row = scores[model]
+    old = study["analyze"](EXP)
+    extension = run_path(str(EXP/"dispatch_crossed.py"))
+    extra = extension["analyze"](EXP)
+    models=study["MODELS"]
+    assert models==extension["MODELS"]
+    for idx,model in enumerate(models):
+        row=old[model]
         expected = ([429, 415, 427, 429], -3.24, .0032) if not idx else ([428, 431, 429, 431], .69, .375)
         assert [row[key]["adherence"] for key in study["ARMS"]] == expected[0]
         assert row["filter"][0] == expected[1] and round(row["filter"][-1],4) == expected[2]
         assert row["matched"][-1] == 1.0
         assert all(row[key]["both_facts"] == 144 for key in study["ARMS"])
-        if idx:
-            rows.append(r"\midrule")
-        rows.append(r"\multicolumn{7}{@{}l}{\emph{"+name+r"}}\\")
-        for arm, label in zip(study["ARMS"], ("Full","Target","Neutral","Other"), strict=True):
-            a = row[arm]
-            assert sum(a["fields"][:3]) == a["adherence"]
-            values = a["fields"][:3]+[a["adherence"],a["both_facts"],a["joint"]]
-            rows.append(label + " & " + " & ".join(map(str,values)) + r"\\")
+    rows=[r"\setlength{\tabcolsep}{1.5pt}",
+          r"\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}",r"\toprule",
+          r"&\multicolumn{3}{c}{Qwen}&\multicolumn{3}{c}{DeepSeek}\\",
+          r"\cmidrule(lr){2-4}\cmidrule(lr){5-7}",
+          r"Style & Tag & Met & All & Tag & Met & All\\",r"\midrule"]
+    for arm,label in zip(study["ARMS"], ("Full","Target","Neutral","Other"),strict=True):
+        values=[]
+        for model in models:
+            a=old[model][arm]
+            assert sum(a["fields"][:3])==a["adherence"]
+            values.extend([a["fields"][0],a["adherence"],a["joint"]])
+        rows.append(label+" & "+" & ".join(map(str,values))+r"\\")
+    rows.extend([r"\midrule",
+                 r"Meeting & Met & Alt & All & Met & Alt & All\\",r"\midrule"])
+    for arm,label in zip(extension["ARMS"],("Default, rival","Default, habits","Team, rival",
+                                            "Team, habits","Target"),strict=True):
+        values=[]
+        for model in models:
+            r=extra[model]["counts"][arm]
+            assert 0<=r[5]<=min(r[:3])<=96 and r[3]+r[5]<=96
+            values.extend([sum(r[:3]),r[3],r[5]])
+        rows.append(label+" & "+" & ".join(map(str,values))+r"\\")
     rows.extend([r"\bottomrule",r"\end{tabular*}"])
     write(root/"recipient.tex","\n".join(rows))
 

@@ -109,6 +109,7 @@ def analyze(root):
     data=json.loads((root/"dispatch_outputs.json").read_bytes())
     cases=panel(root)
     assert data["digest"]==digest([NAME,MODELS,ARMS,cases,1.0,16384])
+    assert data["digest"]=="2d11af440ffa2d7ae924beddb38572b5200c3edb3e0fd889bd4c108aee28de33"
     results={}
     for model in MODELS:
         texts=data["results"][model]

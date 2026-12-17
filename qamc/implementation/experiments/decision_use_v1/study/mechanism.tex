@@ -53,10 +53,12 @@ Could the gain come from a shorter prompt? In round one we replace each omitted 
 Over all three rounds, deleting the inapplicable lines reduces misuses from 198 to 13 in 1,638 opportunities. Joint success rises from 183 to 309 of 468 drafts, a gain of 26.92 points [20.73, 33.33]. Applying the same emphasis renderer to both sets of drafts yields 235 and 336 passes.
 
 \lead{Model selection.}
-The other six profiles use a model to select records. On these 702 letters, before brevity editing and without the renderer, QAMC passes 295 vs.\ 222 for Des2Gen ($+10.40$ points [6.98, 13.68]). A brevity edit for two profiles brings the count to 340. On 62 paired drafts outside the pilot, requesting brevity alone yields 23 short letters, three with the requested emphasis. Carrying both instructions into the edit yields 19 short letters, all with emphasis. Joint passes rise from three to twelve.
+For the six profiles with model selection, QAMC passes 295 of 702 drafts before editing or formatting vs.\ 222 for Des2Gen ($+10.40$ points [6.98, 13.68]). Shortening letters for two profiles brings the count to 340 (Appendix~\ref{sec:short}).
 
 \lead{Writing to different recipients.}
-For 72 assignments, two recipients differ in subject tags, closings and bullet counts. Target supplies the recipient's three conventions. We add the other recipient's conventions (Other), unrelated habits of equal word count (Neutral), or both (Full). Across 432 checks (\mbox{Table~\ref{tab:recipient}}), Qwen meets 415, 429, 427 and 429 requirements in that order. DeepSeek meets 431, 431, 429 and 428. Removing context from Full costs Qwen 14 checks (Holm $p=.0032$) and gains DeepSeek three ($p=.375$). Unrelated habits alone restore Qwen's tag count from 128 to 142. Here each convention names its recipient and Full exceeds 99\%, leaving little room for improvement.
+Does the effect extend to instructions that explicitly name their recipient? For 72 assignments with two recipients each, Qwen meets 429 of 432 style requirements with all records and 415 with only the target recipient's conventions (Holm $p=.0032$). DeepSeek meets 428 and 431 ($p=.375$).
+
+We next give each writer 96 meeting invitations with team arrangements that conflict with general defaults. Replacing the defaults with unrelated habits at fixed word count changes strict passes from 93 to 92 for Qwen and 95 to 96 for DeepSeek (\mbox{Table~\ref{tab:recipient}}). Both writers already follow the team instructions in nearly every case.
 
 \subsection{What should the editor see?}
 \label{sec:access}

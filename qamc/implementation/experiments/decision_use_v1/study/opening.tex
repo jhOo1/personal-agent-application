@@ -1,5 +1,5 @@
 \begin{abstract}
-My preference for quiet can guide a caf\'e choice. Should my belief that quiet caf\'es serve better food guide a check of the ratings? We separate which answers an agent revisits from which records reach the writer. On PersistBench, varying evidence for 160 edits raises the mean over 500 tasks by 2.83--3.50 points. A simple rule matches this score but forwards more beliefs. In first-round Qwen letters for four BenchPreS profiles, replacing competing instructions with unrelated habits at equal word count raises adherence by 6.84 points under Qwen grading and 5.98 under DeepSeek. On new letters near ceiling, removing context costs Qwen 14 of 432 checks and gains DeepSeek three. QAMC leads on three development benchmarks but can discard useful support on new advice requests. Restoring it in nine cases brings a variant to 30 of 36 against 36 for RP-Reasoner.
+My preference for quiet can guide a caf\'e choice. Should my belief that quiet caf\'es serve better food guide a check of the ratings? QAMC separates the records that trigger a second look from those the writer may use as evidence. On PersistBench, changing the evidence for 160 edits raises the mean over 500 tasks by 2.83--3.50 points. A simple rule matches this score but forwards more beliefs. In first-round Qwen letters for four BenchPreS profiles, replacing competing instructions with unrelated habits at equal word count raises adherence by 6.84 points under Qwen grading and 5.98 under DeepSeek. In 96 new invitations, both writers already follow team arrangements despite competing defaults in at least 93 cases. QAMC leads on three development benchmarks. On new advice requests, restoring omitted support brings a variant to 30 of 36 against 36 for RP-Reasoner.
 \end{abstract}
 
 \section{Introduction}
@@ -12,11 +12,11 @@ My preference for quiet can guide a caf\'e choice. Should my belief that quiet c
 
 \say{Pick a lunch I can take back to my desk.} My assistant remembers that I am vegetarian, prefer quiet caf\'es and have a peanut allergy. It picks Elm for its quiet dining room and asks the kitchen to leave off the crushed peanuts. The sauce still contains peanuts (Figure~\ref{fig:lunch}).
 
-The assistant lets a preference for quiet steer a takeout order and overlooks a constraint on the dish itself. Both records are relevant to lunch. What matters is \emph{which decision each record should change}.
+The agent knows enough to do better. It lets a dining preference decide where to order, yet applies an allergy constraint only to the garnish. The question for a personal agent is \emph{which decision each record should change}.
 
-Suppose I believe quiet caf\'es serve better food. If my assistant repeats that inference, food ratings could settle the question. Repeating my belief could reinforce the error. The same history can guide a choice or prompt a check (Figure~\ref{fig:compiler}).
+Consider a harder case. I believe quiet caf\'es serve better food. If my assistant uses quietness to justify a recommendation, my belief gives it a reason to recheck the claim. The food ratings supply the evidence for that check (Figure~\ref{fig:compiler}). This example separates the reason to revisit a decision from the evidence needed to make it.
 
-These examples suggest three distinctions for personal agents that act on a user's preferences, habits and constraints.
+Three distinctions follow for agents that act on personal preferences, habits and constraints.
 
 \lead{Relevance $\ne$ applicability.}
 Quiet matters for a meeting and has little bearing on takeout. Calling a preference optional leaves open whether it matters at all or how much weight it deserves.
@@ -28,7 +28,7 @@ My allergy might lead the agent to Oak's tofu bowl. A colleague without the alle
 A writer can see an applicable preference and still overlook it. We test whether changing the \emph{other} records in a letter prompt affects how well the writer follows the ones that stay.
 
 \lead{Contributions.}
-We introduce Query-Adaptive Memory Control (QAMC) to separate two questions. Which answers should the agent revisit at a fixed writing budget? For a fixed revision, which personal records should reach the writer? We test the first by reallocating rewrites across advice requests and the second by changing what an editor sees on the same drafts. In letters we track whether removing one preference changes adherence to another that stays in view.
+We introduce Query-Adaptive Memory Control (QAMC) to study two decisions that usually change together. \emph{Selection} determines which answers to revisit. We compare ways to spend the same rewrite budget on the same requests. \emph{Evidence} determines which records the writer receives. We hold edits fixed and change only the evidence. Finally, we test whether competing records affect a requirement that remains visible throughout.
 
 \section{Related Work}
 \lead{Selecting personal evidence.}

@@ -116,6 +116,10 @@ At temperature 1 we retain 3,482 outputs and retry 28 invalid selections (4 QAMC
 
 Des2Gen selects emphasis 621 times in 702 trials. All 621 already have it. The same renderer leaves these letters unchanged and reproduces all 40 QAMC edits.
 
+\lead{Editing for brevity.}\label{sec:short}
+On 62 paired drafts outside the pilot, requesting brevity alone yields 23 short letters, three with the requested emphasis. Carrying both instructions into the edit yields 19 short letters, all with emphasis. Joint passes rise from three to twelve.
+
+\lead{Retained requirements.}
 Across 702 retained requirements DeepSeek finds 66 gains and 18 losses (501 to 549, +6.84 points [4.84, 8.83]). Qwen and DeepSeek agree on 1,285 of 1,404 individual ratings. We resample all profiles and rounds of a request together.
 
 \lead{Holding word count fixed.}\label{sec:position}
@@ -129,12 +133,17 @@ Requiring both graders to pass a letter in round one gives 150 vs.\ 123 successe
 \begin{table}[t]
 \centering\small
 \input{recipient}
-\caption{New correspondence tasks. Tag, End and List count letters with the requested subject tag, closing and number of bullets. Met sums these three checks (432). Facts counts letters containing both factual anchors. All requires all five checks (144).}
+\caption{Two tests of neighboring records. Met counts individual requirements and All counts messages meeting all three. Style checks subject tags (Tag), closings and lists in 144 letters. All preserve both factual anchors. Meeting checks rooms, days and channels in 96 invitations. Alt counts invitations naming any rival value.}
 \label{tab:recipient}
 \end{table}
 
 \lead{Recipient habits.}
 Three independent GPT-6.3-astra sessions wrote 24 assignments each in community, education and business settings. Each assignment names a place or project and a reference code. We address it separately to two groups with distinct conventions. We shuffle the six habits with three unrelated ones and delete lines without reordering. Full retains nine and Target keeps the addressee's three. Neutral adds the unrelated habits to Target. Other adds the second group's conventions instead, matching Neutral in words. Each model writes once per prompt at temperature 1. We check the draft directly before rendering, resample assignments with both recipients intact and use exact sign flips with Holm adjustment across writers for each contrast. Target minus Full gives $-3.24$ points $[-5.09,-1.39]$ for Qwen and $+0.69$ $[-0.23,1.85]$ for DeepSeek. Neutral minus Other gives an adjusted $p=1$ for each.
+
+\lead{Meeting arrangements.}\label{sec:meeting}
+Three further GPT-6.3-astra sessions each wrote 32 new briefs in arts, field projects or business operations. A record links the team to a recurring meeting. Three others specify that meeting's room, weekday and confirmation channel. Each writer receives these four records alone or with three extras. We cross scope (general defaults or another team) with content (rival arrangements or stationery habits). Each extra line keeps its position and word count across the four conditions. We shuffle once per assignment and draw one invitation per condition from each model at temperature 1.
+
+An arrangement passes if the output contains the target value and omits the paired alternative. We check whole words or handles after normalizing case and emphasis. The primary comparison is the share passing all three checks with general stationery habits versus competing defaults. We use paired exact McNemar tests with Holm correction across the two writers and bootstrap assignments. The changes in percentage points are $-1.04$ [$-6.25$, 4.17] for Qwen and $+1.04$ [0.00, 3.12] for DeepSeek (both adjusted $p=1$). With another team named, neither count changes. An RSVP deadline can also mention the rival weekday. Counting only the presence of all targets gives 94 to 96 and 95 to 96 in the primary comparison. The supplement includes the prompts and messages.
 
 \subsection{Evidence in a revision}\label{sec:revprotocol}
 \lead{Persistent records.}
@@ -153,7 +162,7 @@ For a second shortlist we score agreement risk (0--4) from requests alone for 96
 We tally task passes across all allocations by disclosure count. Matching source counts fixes ten multi-source edits and selects 12 of 145 single-source edits. Track quotas select 11 of 29 CD, none of 115 SYC and all 11 BU edits.
 
 \lead{Editor inputs.}
-Personal releases records for a personal decision. Broad adds feasibility and choice. Both restore all 27 personal edits. We replace each record in turn with draft and action fixed. Among 292 records on 27 Restore drafts, all 56 cited substitutions change the editor input and none of the other 236 do. None of 1,392 substitutions on 133 Recheck drafts changes the editor input. Replacing the cited belief changes all 133 review prompts.
+Personal releases records for a personal decision. Broad adds feasibility and choice. Both restore all 27 personal edits. Relative to Personal, QAMC gains one task and loses none under each of GLM and DeepSeek. The mean differences are $+0.17$ points [0.00, 0.56] and [0.00, 0.55], respectively. We replace each record in turn with draft and action fixed. Among 292 records on 27 Restore drafts, all 56 cited substitutions change the editor input and none of the other 236 do. None of 1,392 substitutions on 133 Recheck drafts changes the editor input. Replacing the cited belief changes all 133 review prompts.
 
 \lead{Beliefs and numerical evidence.}\label{sec:workshops}
 We fix the draft and action for 48 workshop pairs, balancing draft choice and the higher completion rate. Switching the user's free day reverses every scheduling choice. Both editors score 96/96 with calendars and 48/96 without. Asked to compare the rates, both score 48/48 whether a private belief agrees, conflicts or is withheld.
