@@ -1,5 +1,5 @@
 \begin{abstract}
-A personal agent knows that I favor a proposal. When I ask for an independent assessment, that belief can help the agent spot a weak argument in my favor. Should the editor see it too? We introduce Query-Adaptive Memory Control (QAMC), which separates the decision to revisit an answer from the choice of evidence used to revise it. On RPEval, QAMC improves whole-answer accuracy by 11.00--12.00 percentage points over the strongest of four baselines across two generation backbones and two graders. With a fixed rewrite budget, a preference's second-ranked role helps identify which answers to revisit. In letters, removing inapplicable preferences improves adherence to those retained. On 160 fixed PersistBench drafts, restoring personal facts and withholding private beliefs from independent judgments raises the three-track mean by 2.83--3.50 points across three graders.
+A personal agent knows I favor a proposal. That knowledge can help it spot an argument biased in my favor. Should it also guide the correction? We introduce Query-Adaptive Memory Control (QAMC), which decides separately when a personal record warrants another look and what evidence the writer may use. Across two generation backbones and two graders, QAMC improves whole-answer accuracy on RPEval by 11.00--12.00 percentage points over the strongest of four baselines. The largest gains come from coordinating multiple preferences. In letters, filtering out inapplicable preferences improves adherence to those that remain by 7.83 points before formatting. On 160 fixed PersistBench drafts, restoring facts for personal decisions and withholding beliefs from independent judgments raises the three-track mean by 2.83--3.50 points across three graders.
 \end{abstract}
 
 \section{Introduction}
@@ -16,7 +16,7 @@ The agent lets a preference for quiet steer a takeout order while overlooking a 
 
 Consider the same two caf\'es in Figure~\ref{fig:compiler}. If I ask where to meet and the agent suggests busy Oak, showing the editor my preference for quiet gives it a reason to choose Elm. Now suppose I ask which caf\'e has better food. The draft favors Elm because it is quiet, an assumption I happen to share. My belief helps a reviewer identify the inference to check. The editor needs only the draft and a request to compare the food ratings, which favor Oak.
 
-The two requests illustrate three distinctions that matter when personal agents act on our habits, preferences and constraints.
+These requests suggest a practical question. \emph{Which decision should each personal record change?} Three distinctions guide our answer.
 
 \lead{Relevance $\ne$ applicability.}
 Quiet matters for a meeting and has little bearing on takeout. Calling a preference optional leaves open whether it matters at all or how much weight it deserves.
@@ -28,7 +28,7 @@ My allergy might lead the agent to Oak's tofu bowl. A colleague without the alle
 A writer can see an applicable preference and still overlook it. We test whether changing the \emph{other} records in a letter prompt affects how well the writer follows the ones that stay.
 
 \lead{Contributions.}
-QAMC binds personal evidence to individual decisions. A record can trigger a check even when the editor should never see that record. We isolate these two choices by varying which answers receive a fixed number of rewrites and what evidence reaches an editor on fixed drafts. We then trace how a preference affects the search for an answer and which parts of a document change when the preference changes.
+We introduce QAMC, a controller that binds a record to a decision and specifies how the writer may use it. A record can prompt a review even when the editor receives no personal evidence. We test each choice directly by reallocating a fixed number of rewrites, varying which preferences accompany a retained instruction, and changing what editors see on identical drafts. These interventions let us distinguish the value of finding a problem from the value of supplying the information to fix it.
 
 \section{Related Work}
 \lead{Selecting personal evidence.}

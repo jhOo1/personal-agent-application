@@ -549,7 +549,8 @@ def figure(dest):
 
 def build(root, proof=None, publish=False):
     check_selective_use()
-    from empirical_checks import report
+    from empirical_checks import report, cost_table
+    write(root/"costs.tex",cost_table())
     write(root/"evidence.tex", report())
     shutil.copyfile(ORIGINAL/"figures"/"motivation_clean.png",root/"motivation_clean.png")
     shutil.copyfile(HERE/"figures"/"method.pdf",root/"method.pdf")

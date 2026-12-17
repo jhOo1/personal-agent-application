@@ -27,7 +27,7 @@ def inspect(pdf):
     check(all(len(page)>500 and "??" not in page for page in pages), "Empty page or missing reference")
     check(len([p for p in pages[:8] if "Conclusion" in p]) == 1, "Main text over eight pages")
     doc = "\n".join(pages)
-    for kind, n in (("Table",10), ("Figure",4)):
+    for kind, n in (("Table",11), ("Figure",4)):
         check(sorted(map(int,re.findall(kind+r"\s+(\d+):",doc))) == list(range(1,n+1)),
               f"Incomplete {kind} numbering")
     for p in reader.pages:

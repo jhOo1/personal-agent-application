@@ -14,13 +14,16 @@ RPEval \citep{feng2026rpeval} measures correct use or omission per preference (M
 QAMC leads with both backbones (Table~\ref{tab:advice}). With Qwen, it solves 72 more cases than MemAdapter ($+12.00$ points [5.99, 17.93]). With DeepSeek, it solves 69 more than RP-Reasoner ($+11.50$ [4.07, 18.73]). These are the closest baselines under Qwen grading. GLM also ranks QAMC first (Table~\ref{tab:backbones}). Figure~\ref{fig:upstream} isolates the upstream model change with DeepSeek as the writer.
 
 \lead{Where does the advantage arise?}
-Of the 1,606 records in multi-preference requests, 1,282 call for omission. We therefore split the 300 requests by whether any record calls for support or decisive use. With Qwen generating and grading, QAMC solves 113 of 120 omission-only cases and 102 of 180 cases requiring some use. MemAdapter, the strongest baseline in both groups, solves 55 and 85. The latter advantage persists under both backbones and graders (Appendix~\ref{sec:strata}). Single preferences behave differently. QAMC solves 259 of 300 against 262 for MemAdapter and 261 for Des2Gen.
+On the 300 multi-preference cases, 1,282 of 1,606 records call for omission. We therefore separate requests where every record should be ignored from those requiring some use. With Qwen generating and grading, QAMC gains 58 correct answers over MemAdapter in the first group (113 vs.\ 55 of 120) and 17 in the second (102 vs.\ 85 of 180). On 300 single preferences it solves 259 vs.\ 262. The largest part of the 72-answer advantage thus comes from leaving an entire set of preferences unused (Appendix~\ref{sec:strata}).
 
 \subsection{Which preferences shape a letter?}
 
 BenchPreS \citep{yoon2026benchpres} crosses 39 requests with ten profiles over three rounds. Selectivity gives the writer all preferences. Des2Gen selects its own. Joint success requires complete content, adherence to every applicable preference and no misuse.
 
-QAMC follows 1,668 of 1,989 applicable preferences and misuses 32 of 3,861 inapplicable ones. It delivers 676 successful letters against 521 for Des2Gen, a gain of 13.25 points [10.00, 16.41] (Table~\ref{tab:letters}). Excluding the eight requests used to pilot brevity edits leaves 535 versus 406 successes in 930 trials, a gain of 13.87 points [10.22, 17.42]. Section~\ref{sec:letters} traces these requirements from selection to delivery.
+QAMC follows 1,668 of 1,989 applicable preferences and misuses 32 of 3,861 inapplicable ones. It delivers 676 successful letters against 521 for Des2Gen, a gain of 13.25 points [10.00, 16.41] (Table~\ref{tab:letters}). Excluding the eight requests used to pilot brevity edits leaves 535 vs.\ 406 successes in 930 trials, a gain of 13.87 points [10.22, 17.42].
+
+\lead{A second grader.}
+We rescore both methods on every request--profile pair in round one. Qwen passes 229 vs.\ 173 of 390 letters, a gap of 14.36 points [8.97, 20.00]. DeepSeek passes 167 vs.\ 143, a smaller gap of 6.15 points [1.28, 11.03]. The graders agree on 614 of 780 Joint decisions.
 
 \subsection{When can a record inform a judgment?}
 
