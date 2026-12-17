@@ -189,8 +189,8 @@ def run_jobs(args, name, jobs, execute):
         with patch.object(b.fill, "MeasuredClient", partial(b.Dispatch, rpm=18)):
             client = b.fill.Journal(dest / "work", args.live, per_key=12)
         client.resume = True
-        if args.live and len(client.api.request_counts) != 4:
-            raise ValueError("Expected four configured slots")
+        if args.live and len(client.api.request_counts) != getattr(args, "expected_slots", 4):
+            raise ValueError("Unexpected number of configured slots")
         workers = client.api.load_stage(name, 32) if args.live else 6
 
         def work(item):

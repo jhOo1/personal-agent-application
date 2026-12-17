@@ -41,11 +41,12 @@ python -B ds_full_report.py $existingPrivateExportDirectory --save ds_full_score
 ~~~
 
 Each method has one generation and two grading stages. The current live
-worker pool has 48 workers, four independent keys, at most 12 requests in
+worker pool has 60 workers, five independent keys, at most 12 requests in
 flight per key and at most 20 starts per key per 61 seconds. The client
 honors tighter service limits and temporarily backs off after throttling
 or timeouts. Previous batches used 48 workers with a per-key cap of 15 and
-18 starts per key. The private run lock, request journals, input fingerprints
+18 starts per key. The fifth key uses the same user environment convention
+as the others, in slot `USTC_API_KEY_5`. The private run lock, request journals, input fingerprints
 and PAUSE switch match the terminal-writer experiment. An incomplete stage blocks downstream
 scoring. Each completed item has a trace of stage, slot, request and answer
 hashes and a historical reuse flag. Keep these private.

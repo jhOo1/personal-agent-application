@@ -227,6 +227,23 @@ class USTCTests(unittest.TestCase):
             self.assertEqual(USTCClient(api_key="a", fourth_api_key="d").max_workers, 30)
             self.assertEqual(USTCClient(api_key="a", fourth_api_key="a").max_workers, 15)
 
+    def test_fifth_slot_opt_in_and_limit(self):
+        names = ["USTC_API_KEY"] + [f"USTC_API_KEY_{i}" for i in range(2, 6)]
+        with patch("qamc.ustc._user_key", side_effect=list("abcde")) as lookup:
+            client = USTCClient(fifth_api_key=None, concurrency=12, rpm=20)
+        self.assertEqual([call.args[0] for call in lookup.call_args_list], names)
+        self.assertEqual(client.max_workers, 60)
+        t = [0.]
+        def advance(seconds):
+            t[0] += seconds + 1e-7
+        with patch("qamc.ustc.time.monotonic", side_effect=lambda: t[0]), \
+                patch.object(client._turn, "wait", side_effect=advance):
+            active = [client._wait_turn() for _ in range(60)]
+        self.assertEqual(client.request_counts, (12,)*5)
+        self.assertTrue(all(s.active == 12 for s in active))
+        self.assertGreaterEqual(t[0], 59*61/100-1e-6)
+        self.assertEqual(USTCClient(api_key="a", fifth_api_key="a").max_workers, 15)
+
     def test_four_key_pacing(self):
         client = USTCClient(api_key="a", second_api_key="b", third_api_key="c", fourth_api_key="d")
         self.assertEqual(client.max_workers, 60)

@@ -83,7 +83,7 @@ class Journal:
         self.extend_gate=False
         self.cap_final=False
         if self.api:
-            assert len(self.api.request_counts) in (3, 4)
+            assert len(self.api.request_counts) in (3, 4, 5)
             self.api.timeout=310
 
     def ask(self,slot,stage,wire):

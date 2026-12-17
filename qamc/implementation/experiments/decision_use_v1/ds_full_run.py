@@ -12,7 +12,7 @@ from rp_gate_run import Checked, NAME as RP
 from ma_transfer_run import NAME as MA
 
 NAME = "ds-full-rpeval-1"
-SLOTS, PER_SLOT, RPM = 4, 12, 20
+SLOTS, PER_SLOT, RPM = 5, 12, 20
 FIELDS = ("Micro", "Macro", "Judge", "FB", "UPB", "RII", "LF", "VG")
 TRANSIENT = {"HTTP 500", "HTTP 502", "HTTP 503", "HTTP 504", "TimeoutError",
              "ConnectionResetError", "RemoteDisconnected", "Empty answer", "Invalid chat response",
@@ -205,6 +205,7 @@ def main(opts):
     from light_grading import grade_with_recovery
     from unified_grading_results import validate
     args.live, args.replay = opts.live, opts.replay
+    args.expected_slots = SLOTS
     sha, queue = b.fill.sha, notes.r.queue
     shared = None
 
@@ -234,18 +235,18 @@ def main(opts):
                                 raise
                             with self.lock:
                                 self.good += 1
-                                if self.good <= 47:
+                                if self.good < SLOTS * PER_SLOT:
                                     self.gate.release()
                             return resp
                 client_type = Ramp
-            class FourSlotQueue(client_type):
+            class FullQueue(client_type):
                 def load_stage(self, name, workers):
                     # Keep enough workers to recover after a temporary rate cut.
                     # _wait_turn still enforces live RPM, active calls and cooldowns.
                     super().load_stage(name, workers)
                     return SLOTS * PER_SLOT
 
-            shared = FourSlotQueue(folder, rpm=RPM, per_key=PER_SLOT)
+            shared = FullQueue(folder, rpm=RPM, per_key=PER_SLOT, fifth_api_key=None)
             assert len(shared.request_counts) == SLOTS and shared.ceiling <= PER_SLOT
             print("Worker pool", SLOTS * PER_SLOT, "per key", PER_SLOT, "RPM per key", RPM, flush=True)
             shared.timeout = 420
