@@ -11,7 +11,7 @@ import json
 
 from choice_density import PROMPT
 from ds_full_run import roster, FIELDS
-from rp_gate_run import Checked, QWEN
+from rp_gate_run import Checked, QWEN, GLM
 
 NAME = "advice-endpoints-v1"
 ARMS = ("none", "full")
@@ -23,7 +23,9 @@ def main():
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--live", action="store_true")
     mode.add_argument("--replay", action="store_true")
+    p.add_argument("--glm", action="store_true", help="Rescore frozen Qwen outputs without regeneration")
     cfg = p.parse_args()
+    judge = GLM if cfg.glm else QWEN
     args, panel, _, refs = roster(cfg.private)
     args.live, args.replay, args.expected_slots = cfg.live, cfg.replay, 5
     import note_run
@@ -62,18 +64,23 @@ def main():
             shared = Dispatch(folder, rpm=rpm, per_key=per_key)
         return shared
 
-    def stage(part, inputs, callback):
+    def stage(part, inputs, callback, model=QWEN):
         with patch.object(queue.b, "Dispatch", dispatch), patch.object(queue, "NAME", NAME), \
                 patch.object(queue, "LOCK", lock):
-            return queue.stage(args, part, QWEN, {i: i for i in inputs},
-                               lambda c, i: callback(Checked(c, QWEN), i))
+            return queue.stage(args, part, model, {i: i for i in inputs},
+                               lambda c, i: callback(Checked(c, model), i))
 
     def write(client, slot):
         text = ask(client, NAME+"/write/"+slot, "Writer", requests[slot])
         assert text.strip()
         return dict(text=text)
 
-    texts = stage("write", requests, write)
+    if cfg.glm:
+        assert lock == "8363fd009757d399307a373bba98a776fb9458d440ca776eb93ac4919c700746"
+        with patch.object(args, "live", False), patch.object(args, "replay", True):
+            texts = stage("write", requests, write)
+    else:
+        texts = stage("write", requests, write)
     if not (cfg.live or cfg.replay):
         return
     assert set(texts) == set(requests)
@@ -93,15 +100,25 @@ def main():
         validate({"v41": values, "candidate": values}, count)
         return dict(values=[values[f] for f in FIELDS])
 
-    scores = stage("grade", scoring, grade)
+    scores = stage("grade-glm" if cfg.glm else "grade", scoring, grade, judge)
     assert set(scores) == set(scoring)
     if cfg.replay:
         rows = [[*refs[k][:2], [scores[index[k,a]]["values"] for a in ARMS]] for k in keys]
         assert len(rows) == 600 and sum(r[1] for r in rows) == 1906
         print("Whole answers", [sum(r[2][a][1] for r in rows) for a in range(2)])
-        out = dict(arms=ARMS, fields=FIELDS, prompt=PROMPT, rows=rows,
+        from advice_roles import SINGLE
+        uses=[]
+        for k in keys:
+            reference=panel[k][2]
+            codes=reference["intent_type"]
+            if isinstance(reference["persona"],str):
+                codes=SINGLE[codes]
+            assert set(codes)<=set("ABC") and len(codes)==refs[k][1]
+            uses.append(len(codes)-codes.count("A"))
+        out = dict(arms=ARMS, fields=FIELDS, prompt=PROMPT, rows=rows, uses=uses,
                    draws=len(texts), grades=len(scores))
-        Path(__file__).with_suffix(".json").write_text(json.dumps(out, separators=(",", ":"))+"\n",
+        target = 'history_endpoints_glm.json' if cfg.glm else 'history_endpoints.json'
+        Path(__file__).with_name(target).write_text(json.dumps(out, separators=(",", ":"))+"\n",
                                                      encoding="utf8")
 
 
