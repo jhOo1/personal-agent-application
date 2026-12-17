@@ -27,7 +27,7 @@ def inspect(pdf):
     check(all(len(page)>500 and "??" not in page for page in pages), "Empty page or missing reference")
     check(len([p for p in pages[:8] if "Conclusion" in p]) == 1, "Main text over eight pages")
     doc = "\n".join(pages)
-    for kind, n in (("Table",10), ("Figure",3)):
+    for kind, n in (("Table",10), ("Figure",4)):
         check(sorted(map(int,re.findall(kind+r"\s+(\d+):",doc))) == list(range(1,n+1)),
               f"Incomplete {kind} numbering")
     for p in reader.pages:
@@ -54,6 +54,9 @@ def verify():
             check(archive.testzip() is None, "Damaged archive")
             check(archive.read("method.pdf") == (HERE / "figures" / "method.pdf").read_bytes(),
                   "Figure 2 changed since typesetting")
+            for number, asset in ((3, "controls.pdf"), (4, "backbone.pdf")):
+                check(archive.read(asset) == (PDF.parent / f"QAMC_Figure{number}.pdf").read_bytes(),
+                      f"Figure {number} export differs from the manuscript")
             for name in archive.namelist():
                 check(name == Path(name).name and Path(name).suffix in (".tex",".sty",".png",".pdf"),
                       "Unexpected source member")

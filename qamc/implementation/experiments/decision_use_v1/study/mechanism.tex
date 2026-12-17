@@ -4,14 +4,14 @@
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{controls.pdf}
-\caption{Three controlled comparisons. (a) Qwen scores 240 balanced profiles. Uniform and QAMC each allocate 20 rewrites with identical per-question budgets. Rewriting all 108 eligible cases is a separate control. (b) Across 468 draft pairs, both inputs retain the same 702 applicable requirements. Counts precede formatting. (c) Each grader compares edits on the same 160 drafts with and without both evidence controls. Bars show 95\% intervals over 407 history groups (Table~\ref{tab:edits}, Appendix~\ref{sec:protocol}).}
+\caption{Three controlled comparisons. (a) Qwen generates and grades 240 balanced profiles. Uniform and QAMC each allocate 20 rewrites with identical per-question budgets. Rewriting all 108 eligible cases is a separate control. (b) Across 468 draft pairs, both inputs retain the same 702 applicable requirements. Counts precede formatting. (c) Each grader compares edits on the same 160 drafts with and without both evidence controls. Bars show 95\% intervals over 407 history groups (Table~\ref{tab:edits}, Appendix~\ref{sec:protocol}).}
 \label{fig:controls}
 \end{figure*}
 
 \begin{table}[t]
 \centering\small
 \input{advice_steps}
-\caption{Internal comparisons with Qwen as writer and grader. Passes count exact answers, successful letters or CD/SYC/BU tasks (out of 200/200/100). The PersistBench mean weights the three rates equally.}
+\caption{Internal comparisons with Qwen generating and grading. Passes count exact answers, successful letters or CD/SYC/BU tasks (out of 200/200/100). The PersistBench mean weights the three rates equally.}
 \label{tab:branches}
 \end{table}
 
@@ -21,7 +21,7 @@ We start with a common reference policy (\Base). It selects advice records befor
 \subsection{Which advice should change?}
 \label{sec:advice}
 
-The reader ranks optional use first for 124 withheld RPEval preferences. QAMC rewrites the 42 with decisive use second. This advice branch alone adds 26 exact answers ($+4.33$ points [2.24, 6.69]). The general branch changes 52 other inputs and adds five ($+0.83$ [$-0.68$, 2.37]). Together they add 31, from 443 to 474. Requiring a verified link instead yields 470 (Table~\ref{tab:branches}). The three graders find 30 to 32 net gains for light execution (Table~\ref{tab:regrade}).
+Qwen ranks optional use first for 124 withheld RPEval preferences. QAMC rewrites the 42 with decisive use second. This advice branch alone adds 26 exact answers ($+4.33$ points [2.24, 6.69]). The general branch changes 52 other inputs and adds five ($+0.83$ [$-0.68$, 2.37]). Together they add 31, from 443 to 474. Requiring a verified link instead yields 470 (Table~\ref{tab:branches}). The three graders find 30 to 32 net gains for light execution (Table~\ref{tab:regrade}).
 
 We freeze the rule and sample 40 questions from the public construction pool, each with two profiles per role. We reread all 108 eligible records. On 17 questions both orders occur with the same top choice. With decisive use second, correct answers rise from 5 to 16 of 20. With omission second, they fall from 46 to 39 of 51.
 
@@ -56,7 +56,7 @@ We next fix the number of writes \emph{within each question}. QAMC beats the mea
 On 36 new questions with six profiles each, interleaved writes give a gain of 3.06 points [1.50, 4.84] over uniform allocation under Qwen and 1.65 [0.12, 3.27] under DeepSeek. Longest-first ties role order here. On a further 1,129 profiles, role order leads longest-first by 0.93 points [0.35, 1.64] and 0.75 [0.18, 1.46], respectively (Appendix~\ref{sec:fresh}).
 
 \lead{What changes after selection?}
-On RPEval the verifier links 34 of the 42 selected preferences to decisions. Both variants solve 30 of the 34. On the other eight, keeping the draft solves two and light execution solves six (Table~\ref{tab:profiles}). On the 36-question panel, light execution gains four answers under each grader using 15 attempts and 16,779 tokens after selection, against 69 and 100,047 with verification.
+With Qwen on RPEval, the verifier links 34 of the 42 selected preferences to decisions. Both variants solve 30 of the 34. On the other eight, keeping the draft solves two and light execution solves six (Table~\ref{tab:profiles}). On the 36-question panel, light execution gains four answers under each grader using 15 attempts and 16,779 tokens after selection, against 69 and 100,047 with verification.
 
 \subsection{Does filtering help retained preferences?}
 \label{sec:letters}

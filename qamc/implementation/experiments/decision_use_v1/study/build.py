@@ -45,10 +45,11 @@ def write(f, s):
 
 def advice_table(judge):
     import two_writer_report as tw
-    data = tw.read(EXP/"two_writer_scores.json")
-    tw.validate(data)
-    primary = tw.read(EXP/"two_writer_primary.json")
-    assert [r[:2]+[v[::2] for v in r[2:]] for r in data] == primary
+    from backbone_plot import paired
+    from decimal import Decimal, ROUND_HALF_UP
+    _, data = paired()
+    def display(x):
+        return Decimal(str(x)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
     appendix = judge == "GLM"
     blocks = []
     for writer in ("Qwen", "DeepSeek"):
@@ -63,13 +64,13 @@ def advice_table(judge):
             if appendix:
                 row.extend(tw.stats(data, tw.CELLS.index(writer+"-"+g), m)["UPB"]
                            for g in ("Qwen", "GLM"))
-            scores.append(row)
+            scores.append([display(v) for v in row])
         labels = ["&"+name for name in (*tw.METHODS[:-1], r"\rowname")]
         labels[0] = rf"\multirow{{{len(labels)}}}{{*}}{{{writer}}}" + labels[0]
         blocks.append(body(scores, labels, {2,5,8,9,10} if appendix else {2,5,8}))
     caption, label = {
-        "Qwen": (r"RPEval with Qwen grading. Model denotes the final writer. We fix upstream decisions within each method. Each presentation style covers 150 single- and 150 multiple-preference cases. Micro and Macro are percentages. Severity (Sev.) ranges from 0 to 5. Table~\ref{tab:backbones} reports underuse.", "advice"),
-        "GLM": (r"RPEval on the same 6,000 answers as Table~\ref{tab:advice}. GLM grades accuracy and severity here. The last two columns report overall under-personalization (UPB, 0--5) by grader. Model denotes the final writer.", "backbones")
+        "Qwen": (r"RPEval with Qwen grading. Model identifies the backbone for all generative stages. Each profile type covers 150 single- and 150 multiple-preference cases. Micro and Macro are percentages. Severity (Sev.) ranges from 0 to 5. Table~\ref{tab:backbones} reports underuse.", "advice"),
+        "GLM": (r"GLM grades the same 6,000 RPEval answers as in Table~\ref{tab:advice}. Model identifies the generation backbone. The last two columns show overall under-personalization (UPB, 0--5) under each grader.", "backbones")
     }[judge]
     extra = r"&\multicolumn{2}{c}{UPB\dn}" if appendix else ""
     rules = r"\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}"
@@ -591,6 +592,8 @@ def build(root, proof=None, publish=False):
     paper="\n".join(READ(f) for f in root.glob("*.tex"))
     write(root/"bibliography.tex",bibliography(paper))
     figure(root/"controls.pdf")
+    import backbone_plot
+    backbone_plot.draw(root/"backbone.pdf")
     with ZipFile(root/(TITLE+"_Source.zip"),"w",compression=ZIP_DEFLATED) as out:
         for f in sorted(root.iterdir()):
             if f.suffix in (".tex",".png",".pdf",".sty"):
@@ -614,6 +617,8 @@ def build(root, proof=None, publish=False):
             raise ValueError("Resolve TeX diagnostics before publishing")
         (OUTPUT/"pdf").mkdir(exist_ok=True,parents=True)
         shutil.copyfile(root/"main.pdf",OUTPUT/"pdf"/(TITLE+".pdf"))
+        for number, asset in ((3, "controls.pdf"), (4, "backbone.pdf")):
+            shutil.copyfile(root/asset, OUTPUT/"pdf"/f"QAMC_Figure{number}.pdf")
         shutil.copyfile(root/(TITLE+"_Source.zip"),OUTPUT/(TITLE+"_Source.zip"))
     print("Verified tables and figures.",(root/"main.pdf").stat().st_size,"PDF bytes")
 

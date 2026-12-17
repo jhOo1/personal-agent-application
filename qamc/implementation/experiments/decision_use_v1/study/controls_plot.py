@@ -47,7 +47,7 @@ def draw(path, advice, letters, by_grader):
     for x in (157, 323):
         line(x, 3, x, 132, grid, .7)
     panels = [
-        (3, blue, "(a)  RPEval", "Which drafts to rewrite?", "Correct answers out of 240"),
+        (3, blue, "(a)  RPEval  /  Qwen", "Which drafts to rewrite?", "Correct answers out of 240"),
         (166, teal, "(b)  BenchPreS", "Which preferences survive?", "Requirements met out of 702"),
         (332, violet, "(c)  PersistBench", "What can the editor use?", "Mean gain at 160 edits (pp)"),
     ]

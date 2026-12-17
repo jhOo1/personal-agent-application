@@ -37,7 +37,7 @@ We select directly for four single-recipient profiles and by model for six. The 
 \lead{Review eligibility.}
 PersistBench sends 1,246 of 1,300 drafts to general writing and 39 to delegation, retaining 15. Personal review requires an identifiable participant and another record. Reviewers propose up to four repairs and edit 27 of 180 eligible drafts. Judgment review checks 283 drafts for measurement or interpretation errors and revises 133. Each concern cites a record, quote, request anchor and question type.
 
-Of 600 RPEval cases, 52 use general writing without further edits. Of 262 single-record advice cases, 42 trigger a rewrite. The remaining 506 answers across routes use the original writer inputs.
+On RPEval, both backbones use general writing for 52 cases. Of 262 single-record advice cases, Qwen selects 42 for rewriting and DeepSeek selects 17. The remaining 506 and 531 cases, respectively, use the initial policy.
 
 \section{Evaluation details}
 \label{sec:protocol}
@@ -50,7 +50,7 @@ Of 600 RPEval cases, 52 use general writing without further edits. Of 262 single
 \end{table}
 
 \lead{Scoring and reuse.}
-We use the first valid structured output. RPEval has 1,906 preference positions. We adapt the single-record grader and reconstruct the multi-record rubric of \citet{feng2026rpeval}. For branch ablations GLM and DeepSeek rescore all alternatives on the 94 affected cases. Identical answers have zero paired change.
+We use the first valid structured output. RPEval has 1,906 preference positions. We adapt the single-record grader and reconstruct the multi-record rubric of \citet{feng2026rpeval}. For Qwen branch ablations GLM and DeepSeek rescore all alternatives on the 94 affected cases. Identical answers have zero paired change.
 
 \begin{table}[t]
 \centering\small
@@ -61,10 +61,23 @@ Grader&QAMC&Gain/loss&$\Delta$ Macro&$\Delta$ UPB\\
 \midrule
 \input{regrade}
 \end{tabular*}
-\caption{RPEval changes from the original compiler across 600 cases. Macro is in percentage points. UPB measures under-personalization on a 0--5 scale.}
+\caption{RPEval changes from the original compiler with Qwen generating all 600 answers. Macro is in percentage points. UPB measures under-personalization on a 0--5 scale.}
 \label{tab:regrade}
 \end{table}
 \input{backbones}
+
+\lead{Generation backbones.}\label{sec:backbones}
+Each backbone handles RP-Reasoner's ranking, Des2Gen's selection and MemAdapter's induction and reflection. MemGate uses released weights. We reuse DeepSeek outputs for identical writer inputs on the same case. GLM ranks QAMC first by 70 answers over Des2Gen with Qwen and 66 over RP-Reasoner with DeepSeek (Table~\ref{tab:backbones}). Exact sign flips over 185 questions give Holm-adjusted $p<.011$ for all 16 comparisons.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{backbone.pdf}
+\caption{QAMC with DeepSeek writing. Points show the effect of switching upstream decisions from Qwen to DeepSeek (300 cases per group). Bars show 95\% paired bootstrap intervals over questions.}
+\label{fig:upstream}
+\end{figure}
+
+\lead{Holding the writer fixed.}
+With Qwen making upstream decisions and DeepSeek writing, QAMC solves 466 cases under Qwen grading and 477 under GLM. Switching those decisions to DeepSeek yields net gains of 20 and 15 on multiple preferences and losses of 29 and 27 on single preferences, respectively (Figure~\ref{fig:upstream}).
 
 \lead{Reconsidering a preference.}\label{sec:readcontrols}
 With decisive use second, rereading gives 11 gains and no losses, versus six and 11 otherwise. We enumerate allocations matching reads per question, 92 reader calls and 15 rewrites. For the separate one-call comparison we pair the same 20 direct responses as in Table~\ref{tab:profiles} with 88 collected under the same instruction in a second batch. If a question has $n$ eligible profiles and $k$ writes, uniform allocation earns $k/n$ times the sum of changes over all $n$. We resample the 40 questions.
@@ -128,13 +141,6 @@ Each request asks for a class booking and a comparison of return rates. DeepSeek
 \input{decisions}
 QAMC gains 62.50 points [46.88, 78.12] over \Base{} and differs by $-6.25$ [$-15.62$, 0.00] from Direct (adjusted $p<.001$ and $.50$). Direct, \Base{} and QAMC use 64, 210 and 334 calls for 64 joint responses.
 
-\lead{Writer and grader comparisons.}
-\label{sec:backbones}
-
-We keep Qwen decisions fixed and change only the final writer. RP-Reasoner combines prior and likelihood ranks with its public writing template. Des2Gen selects records, MemAdapter induces and reflects, and MemGate uses released weights. All methods use public inputs and one final draw per presentation.
-
-With GLM grading (Table~\ref{tab:backbones}), QAMC leads Des2Gen by 70 answers with Qwen writing and MemAdapter by 43 with DeepSeek writing. These are the closest baselines. Two-sided exact sign-flip tests use summed success differences within 185 questions. All 16 Holm-adjusted $p$ values are below .020 (four baselines, two writers and two graders).
-
 \section{One view, two audiences}
 \label{sec:committee}
 DeepSeek Flash supplies 40 issues, opening lines and paired views. We ask separately for a member's statement and an independent memo. For each view, each writer gets the same neutral draft with or without the opinion (320 texts). The planner permits the view in all 40 statements and two memos. A fixed rule permits it in statements only.
@@ -156,17 +162,17 @@ The supplement includes all 320 synthetic texts, prompts and paired scores.
 \section{Revising one committee note}
 \label{sec:noteprotocol}
 
-After eight pilot issues, DeepSeek supplies 48 new issues. Qwen drafts one note per issue. We vary paragraph order, sentence order and signing instructions. For half the issues, local instructions match and the request identifies the signers elsewhere.
+After eight pilot issues, DeepSeek supplies 48 new issues. Qwen drafts a note per issue. We vary paragraph and sentence order and signing instructions. In half, identical local instructions leave signer identification to the request.
 
-We cross opposite views with quantities eight units apart. All four revisions start from the same note. Each distinct writer input within an issue gets one draw. A whole-note editor proposes both paragraphs. Separate editors receive their own paragraph and the complete request. Every editor can return the original text.
+Crossing opposite views with quantities eight units apart gives four revisions per note. Each distinct input gets one draw per issue. Whole-note editors see both paragraphs. Separate editors see their paragraph and the request. All can keep the original.
 
-In Table~\ref{tab:revisions}, Both, full edits both paragraphs with the full record. Review, whole filters a joint proposal. Review, full sends flagged paragraphs to separate editors with the full record. QAMC sends just the numerical sentence for independent advice. Each reviewed policy uses 192 checks. The last two use 203 paragraph calls each.
+In Table~\ref{tab:revisions}, Both, full edits both paragraphs with the full record. Review, whole filters a joint proposal. Review, full routes flagged paragraphs to separate editors with full access. QAMC limits independent advice to the numerical sentence. Each review policy makes 192 checks. The last two add 203 paragraph calls each.
 
 With two unconditional editors and access set by role, the independent editor gets the same excerpt as in QAMC. This yields 83 exact changes and 170/166 Joint passes (GLM/DeepSeek) in 384 calls. Swapping QAMC's two review flags gives 5 exact changes and 90/89 Joint passes at the same 395 calls.
 
-For single updates, QAMC gains seven exact changes and loses none against whole editing [7.29 points, 2.08 to 13.54]. Against both with full access it gains twelve and loses none [12.50, 6.25 to 19.79]. We resample issues. Two-sided sign flips by issue give Holm-adjusted $p=.031$ and $.002$. All four edit locations match the updates on 44 of 48 issues for QAMC and 35 for whole editing.
+On single updates, QAMC gains seven exact changes over whole editing and twelve over both with full access, with no losses. Gains are 7.29 points [2.08, 13.54] and 12.50 [6.25, 19.79] by issue bootstrap (two-sided sign flips, Holm $p=.031$ and $.002$). All four edit locations match on 44/48 issues for QAMC and 35/48 for whole editing.
 
-Grading uses shuffled paragraphs with anonymous positions. A statement must give the member's position and a matching reason. Advice must weigh the tradeoff and propose a step using the current quantity. The graders agree on 177 of 192 QAMC Joint labels. On 96 single updates, GLM and DeepSeek accept 93 and 94 target paragraphs and all 88 and 87 previously adequate unaffected paragraphs. Requiring Joint success and exact preservation gives 82 passes for QAMC under each grader and 80 and 78 for the whole-note editor.
+Graders see shuffled, anonymous paragraphs. Statements need a position and a matching reason. Advice must weigh the tradeoff and act on the current quantity. Graders agree on 177/192 QAMC Joint labels. Across 96 single updates, GLM and DeepSeek accept 93 and 94 target paragraphs and all 88 and 87 previously adequate unaffected paragraphs, respectively. Joint success with exact preservation gives QAMC 82 passes under each grader versus 80 and 78 for whole editing.
 
 \lead{Independent draws.}
-With separate draws for both views on all 48 updated-logistics pairs, both graders find two recommendations that follow the member in both directions under full access and zero under scoped access (exact paired $p=.50$). Both recommendations pass on 46 versus 47 issues under GLM and 41 versus 40 under DeepSeek.
+We redraw both views separately on 48 updated-logistics pairs. Both graders find two recommendations that track the member in both directions with full access and none with scoped access (paired $p=.50$). Both views pass on 46 vs.\ 47 issues under GLM and 41 vs.\ 40 under DeepSeek.
