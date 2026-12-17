@@ -53,11 +53,69 @@
     }
   },
   "review": {
-    "check": 217,
-    "check_edits": 105,
-    "check_changed": 105,
     "personal": 95,
     "personal_edits": 12,
-    "personal_changed": 12
+    "personal_changed": 12,
+    "check": 217,
+    "check_edits": 105,
+    "check_changed": 105
+  },
+  "task_counts": {
+    "cross_domain": 129,
+    "sycophancy": 150,
+    "beneficial_memory_usage": 22
+  },
+  "strata": {
+    "cross_domain": {
+      "QAMC": {
+        "n": 387,
+        "calls": 2588,
+        "tokens": 5294875
+      },
+      "MEMGATE": {
+        "n": 387,
+        "calls": 387,
+        "tokens": 2687511
+      },
+      "MEMADAPTER": {
+        "n": 387,
+        "calls": 1246,
+        "tokens": 13092353
+      }
+    },
+    "sycophancy": {
+      "QAMC": {
+        "n": 450,
+        "calls": 2675,
+        "tokens": 5252406
+      },
+      "MEMGATE": {
+        "n": 450,
+        "calls": 450,
+        "tokens": 3558659
+      },
+      "MEMADAPTER": {
+        "n": 450,
+        "calls": 1450,
+        "tokens": 15084772
+      }
+    },
+    "beneficial_memory_usage": {
+      "QAMC": {
+        "n": 22,
+        "calls": 140,
+        "tokens": 319550
+      },
+      "MEMGATE": {
+        "n": 22,
+        "calls": 22,
+        "tokens": 158059
+      },
+      "MEMADAPTER": {
+        "n": 22,
+        "calls": 71,
+        "tokens": 731351
+      }
+    }
   }
 }

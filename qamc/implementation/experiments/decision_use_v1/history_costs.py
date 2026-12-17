@@ -26,12 +26,17 @@ def report(private):
     totals = defaultdict(Counter)
     expect = set()
 
-    def add(arm, stage, rec):
+    study_tracks = Counter(cards[i]["track"] for i in ids)
+    strata = {track: defaultdict(Counter) for track in study_tracks}
+    which = {}
+
+    def add(arm, stage, rec, track):
         assert rec["model"] == b.fill.ACTIVE
         t = rec["usage"]
         assert t["prompt_tokens"] + t["completion_tokens"] == t["total_tokens"]
         totals[arm].update(calls=1, tokens=t["total_tokens"], input=t["prompt_tokens"],
                            output=t["completion_tokens"])
+        strata[track][arm].update(calls=1, tokens=t["total_tokens"])
         stages[arm][stage] += 1
 
     stages = defaultdict(Counter)
@@ -45,6 +50,9 @@ def report(private):
     for label, job in jobs.items():
         arm, i = job["method"], job["row_index"]
         key = f'{i:03d}-{job["slot"]}'
+        track = cards[i]["track"]
+        assert which.setdefault(key, track) == track
+        strata[track][arm]["n"] += 1
         totals[arm]["n"] += 1
         if arm == "QAMC" and i not in keep:
             expect.add(key)
@@ -54,7 +62,7 @@ def report(private):
         observed = Counter()
         aligned = False
         for rec in base[label]:
-            add(arm, rec["stage"], rec)
+            add(arm, rec["stage"], rec, track)
             observed[rec["stage"]] += 1
             aligned |= b.fill.sha(rec["answer"]) == score["answer_sha256"]
         assert aligned and not (Counter(score["stages"][:-1])-observed), label
@@ -68,7 +76,8 @@ def report(private):
     class Count:
         api = None
 
-        def __init__(self):
+        def __init__(self, track):
+            self.track = track
             self.seen = {}
 
         def ask(self, slot, stage, req):
@@ -84,7 +93,7 @@ def report(private):
                     if rec.get("answer"):
                         assert rec["key"] == key and rec["answer"] == value
                         assert rec["slot"] == slot
-                        add("QAMC", stage, rec)
+                        add("QAMC", stage, rec, self.track)
                         self.seen[key] = value
                         break
             return self.seen[key]
@@ -97,7 +106,7 @@ def report(private):
             continue
         assert k not in seen
         seen.add(k)
-        client = Count()
+        client = Count(which[k])
         system,v = u.general(client, label, t, h)
         answer,rating = audit.archive.retrieve(client,args.out,k,(system,v,h,None,ref),prior[k])
         props = []
@@ -117,12 +126,22 @@ def report(private):
     assert seen == expect
     personal = audit.load("bound_check")["rows"]
     checks = {k:r for t in audit.claim.TOPICS for k,r in audit.load("judgment_"+t)["rows"].items()}
-    with patch.object(audit, "drafts", lambda _: (cases,personal,checks)), \
-            patch.object(audit,"local_client",lambda _: Count()):
-        data = audit.replay(args)
-    assert data["assignments"] == {k:v for k,v in frozen.items() if k in expect}
+    # Isolate the track of each replayed edit while preserving the original assignments.
+    assignments, counts = {}, Counter()
+    for track in sorted(study_tracks):
+        selected = {k:v for k,v in cases.items() if which[k] == track}
+        with patch.object(audit, "drafts", return_value=(selected, personal, checks)), \
+                patch.object(audit, "local_client", return_value=Count(track)):
+            data = audit.replay(args)
+        assignments.update(data["assignments"])
+        counts.update(data["counts"])
+    assert assignments == {k:v for k,v in frozen.items() if k in expect}
+    for arm, overall in totals.items():
+        for field in ("n", "calls", "tokens"):
+            assert overall[field] == sum(s[arm][field] for s in strata.values())
     assert all(c["n"] == 859 and c["calls"] == sum(stages[m].values()) for m,c in totals.items())
-    return dict(tasks=len(ids), totals=dict(totals), stages=dict(stages), review=data["counts"])
+    return dict(tasks=len(ids), totals=dict(totals), stages=dict(stages), review=counts,
+                task_counts=study_tracks, strata=strata)
 
 
 if __name__ == "__main__":

@@ -91,8 +91,18 @@ def check():
         assert d["calls"]==sum(qwen["stages"][name].values())
     hist=load("history_costs")
     assert hist["tasks"]==301
+    target = {"cross_domain":600, "sycophancy":600, "beneficial_memory_usage":100}
+    assert hist["task_counts"] == dict(cross_domain=129, sycophancy=150, beneficial_memory_usage=22)
     for name,d in hist["totals"].items():
         assert d["calls"]==sum(hist["stages"][name].values())
+        sample = {k:v[name] for k,v in hist["strata"].items()}
+        for k, count in hist["task_counts"].items():
+            assert sample[k]["n"] == count * (1 if k == "beneficial_memory_usage" else 3)
+        for key in ("calls", "tokens", "n"):
+            assert d[key] == sum(v[key] for v in sample.values())
+        for key in ("calls", "tokens"):
+            estimate = sum(n * sample[k][key]/sample[k]["n"] for k,n in target.items())/1300
+            print("Full track mix estimate per response",name,key,round(estimate,2))
     for name,rows,n in [("RPEval Qwen",qwen["totals"],600),
                         ("RPEval DeepSeek",{**load("generation_counts"),**load("direct_usage")},600),
                         ("BenchPreS",load("letter_costs"),1170),
