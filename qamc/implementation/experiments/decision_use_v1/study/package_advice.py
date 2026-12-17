@@ -264,10 +264,27 @@ change to the estimate on 1,129 profiles.
 ## Additional controlled comparisons
 
     python -I -B -S replay_controls.py
+    python -I -B -S replay_frozen.py
     python -I -B -S history_comparison.py
 
+The frozen check includes three sets of 24 synthetic requests and their
+intended roles. The replay reconstructs every shuffled record list and checks
+the digest before comparing whole answers with RP-Reasoner and with the
+union of the empty and full direct outputs. Each paired editing row contains
+a scenario, correct public answer, initial draft and the six choices in
+the order specified by modes. The two calendars have opposite correct answers.
+Each no-fact edit applies to both calendars. A question mark counts as a miss.
+The new workshop requests used deepseek-flash, returned under the deployment
+name deepseek-flash-ascend-smg-pd. The projection check matches both original
+Qwen panels and tests whether either reader rule would add a record. Rows give
+position, question, trace, original scores, then each alternative or null for reuse.
+Trace entries give intended role, two rankings and visibility before and after
+projection. Scores are in Qwen and GLM order.
+
 history_endpoints.json and history_endpoints_glm.json contain the Qwen and GLM
-scores of the same Qwen direct writer controls (none, full) in the question order of two_writer_scores.json, with the prompt and
+scores of the same Qwen direct controls. The corresponding DeepSeek files are
+history_endpoints_ds.json and history_endpoints_ds_glm.json. Both pairs
+follow the question order of two_writer_scores.json, with the prompt and
 field order. The uses vector counts applicable records in the reference
 after scoring. history_comparison.py reports exact counts (none, full,
 QAMC) and QAMC minus each direct writer in points with question bootstrap
@@ -377,8 +394,14 @@ def main():
     files["writer_only_scores.json"] = files["two_writer_scores.json"]
     require(json.loads(files["writer_only_scores.json"])==transfer, "Changed writer transfer")
     files["two_writer_scores.json"] = json.dumps(crossed,separators=(",",":"))+"\n"
+    files["replay_frozen.py"]=(HERE/"replay_frozen.py").read_text(encoding="utf8")
+    for fname in ("held_mixed.json","held_craft.json","held_field.json","held_tools.json",
+                  "paired_edit_probe.json","support_replay.json","SUPPORT_REPLAY.md","HELD_MIXED.md","PAIRED_EDIT_PROBE.md"):
+        files[fname]=(EXP/fname).read_text(encoding="utf8")
+    generator=(EXP/"paired_edit_probe.py").read_text(encoding="utf8")
+    files["paired_scenarios.py"]="from fractions import Fraction\nfrom random import Random\nimport re\n"+generator[generator.index("TOPICS ="):generator.index("def main():")]
     files["history_comparison.py"]=(HERE/"history_comparison.py").read_text(encoding="utf8")
-    for name in ("history_endpoints","history_endpoints_glm","shared_ablation","advice_costs","advice_budget","choice_density","exception_replay","letter_joint_audit",
+    for name in ("history_endpoints","history_endpoints_glm","history_endpoints_ds","history_endpoints_ds_glm","direct_usage","shared_ablation","advice_costs","advice_budget","choice_density","exception_replay","letter_joint_audit",
                  "letter_equal_render","panel_checks","letter_costs","generation_counts","history_costs"):
         files[name+".json"]=(EXP/(name+".json")).read_text(encoding="utf8")
     # Export the exact pure functions and catalog generator, without live runners.
@@ -408,7 +431,7 @@ def main():
         with ZipFile(path) as z:
             require(set(z.namelist())==set(files), "Unexpected files")
             z.extractall(tmp)
-        for cmd in ("two_writer_report.py", "replay_controls.py", "history_comparison.py", "light_ablation.py", "profile_length_report.py",
+        for cmd in ("two_writer_report.py", "replay_controls.py", "replay_frozen.py", "history_comparison.py", "light_ablation.py", "profile_length_report.py",
                     "replay_policy.py", "replay_edits.py", "replay_letters.py", "replay_selection.py",
                     "replay_route.py", "replay_grades.py"):
             subprocess.run([sys.executable, "-I", "-B", "-S", cmd], cwd=tmp, check=True,

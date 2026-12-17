@@ -73,7 +73,7 @@ def check():
     for name,d in hist["totals"].items():
         assert d["calls"]==sum(hist["stages"][name].values())
     for name,rows,n in [("RPEval Qwen",qwen["totals"],600),
-                        ("RPEval DeepSeek",load("generation_counts"),600),
+                        ("RPEval DeepSeek",{**load("generation_counts"),**load("direct_usage")},600),
                         ("BenchPreS",load("letter_costs"),1170),
                         ("PersistBench",hist["totals"],859)]:
         for method,row in rows.items():

@@ -14,9 +14,13 @@ RPEval \citep{feng2026rpeval} measures correct use or omission per preference (M
 QAMC leads with both backbones (Table~\ref{tab:advice}). With Qwen, it solves 72 more cases than MemAdapter ($+12.00$ points [5.99, 17.93]). With DeepSeek, it solves 69 more than RP-Reasoner ($+11.50$ [4.07, 18.73]). These are the closest baselines under Qwen grading. GLM also ranks QAMC first (Table~\ref{tab:backbones}). Figure~\ref{fig:upstream} isolates the upstream model change with DeepSeek as the writer.
 
 \lead{Can the agent simply ignore history?}
-Of 1,606 records on multi-preference requests, 1,282 call for omission. With Qwen generating and grading, QAMC gains 58 answers over MemAdapter when all records call for omission (113 vs.\ 55 of 120) and 17 when some call for use (102 vs.\ 85 of 180). It loses three on single preferences (259 vs.\ 262).
+Of 1,606 records on multi-preference requests, 1,282 call for omission. With Qwen generating and grading, QAMC gains 58 answers over MemAdapter when all records call for omission (113 vs.\ 55 of 120) and 17 when some call for use (102 vs.\ 85 of 180). On single preferences the counts are 259 vs.\ 262. Underuse is more severe than with Des2Gen (0.48 vs.\ 0.09).
 
-Can a system solve the 180 mixed cases by switching between all records and none? We credit the direct Qwen writer whenever \emph{either} answer passes. This covers 73 cases. QAMC solves 102, gaining 42 and losing 13 against this pair. The gap is 16.11 points [5.62, 27.32] across 47 questions. GLM scores the same outputs 98 vs.\ 65 ($+18.33$ [8.75, 28.09]). This advantage is specific to mixed histories (Appendix~\ref{sec:strata}).
+Could a switch between all records and none handle the mixed cases? We credit the direct writer if \emph{either} answer passes. QAMC solves 102 vs.\ 73 of 180 with Qwen and 115 vs.\ 77 with DeepSeek. GLM scores the same pairs 98 vs.\ 65 and 111 vs.\ 100. The latter interval includes zero. Across all 600 cases, the pair covers more answers than QAMC (Table~\ref{tab:mixture}).
+
+The number of applicable records matters. When one should affect a decision and the rest should be ignored, QAMC solves 11--19 more cases out of 78 than the best published alternative across four model--grader pairs. With two or three applicable preferences the gap narrows to $-3$ to $+3$ out of 102.
+
+We tested this boundary on 72 new requests, each with a decisive preference, a supporting preference and two distractors. QAMC solves 38 under Qwen grading and 36 under GLM, against 59 and 60 for RP-Reasoner. Why the reversal? A record can lose its place even when both readers agree that it matters. Restoring proposed records whenever both favor use recovers 13 and 14 answers here, yet costs one and five on RPEval (Appendix~\ref{sec:mixednew}).
 
 \subsection{Which preferences shape a letter?}
 

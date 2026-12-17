@@ -1,5 +1,5 @@
 \begin{abstract}
-A preference for quiet can decide where to meet. A belief that quiet caf\'es serve better food might prompt a check of the ratings, yet supplies no evidence about them. Query-Adaptive Memory Control (QAMC) separates what triggers a revision from what the editor sees. For 160 fixed PersistBench drafts, restoring facts and withholding beliefs improves the three-track mean across 500 tasks by 2.83--3.50 points. Removing inapplicable preferences from letter prompts improves adherence to those retained by 7.83 points. On RPEval, QAMC gains 11--12 points in whole-answer accuracy over competing systems across two backbones and two graders. On 180 cases requiring both use and omission, QAMC with Qwen leads by 16--18 points even when a direct writer gets credit if either of two answers succeeds, one with all records and one with none.
+A preference for quiet can decide where to meet. A belief that quiet caf\'es serve better food might prompt a check of the ratings, yet supplies no evidence about them. Query-Adaptive Memory Control (QAMC) separates what triggers a revision from what the editor sees. We compare two ways to revise the same 160 PersistBench drafts. Editors receive either the initial facts and a private belief where relevant, or restored facts with the belief withheld. The latter policy raises the three-track mean across 500 tasks by 2.83--3.50 points. In letters for four profiles, removing inapplicable preferences raises adherence to retained requirements by 7.83 points before formatting. On RPEval, QAMC gains 11--12 points in whole-answer accuracy over competing systems across two backbones and two graders. Among mixed histories, the largest gains occur when just one preference should guide the answer.
 \end{abstract}
 
 \section{Introduction}
@@ -28,7 +28,7 @@ My allergy might lead the agent to Oak's tofu bowl. A colleague without the alle
 A writer can see an applicable preference and still overlook it. We test whether changing the \emph{other} records in a letter prompt affects how well the writer follows the ones that stay.
 
 \lead{Contributions.}
-We introduce QAMC and isolate two decisions. With the same drafts and edit budget we vary what reaches the editor. With a fixed writer we vary which drafts receive a second pass. In letters, we show that removing one record can help a writer follow another that remains in view.
+QAMC separates the decision to revisit an answer from the evidence passed to its writer. We vary each decision while holding the other fixed. We show how filtering affects the records that remain. In letters, removing irrelevant preferences improves adherence to retained requirements. In advice, keeping only decisive evidence can lose useful support.
 
 \section{Related Work}
 \lead{Selecting personal evidence.}

@@ -60,6 +60,7 @@ def replay(rows, plans):
         points = [100*sum(c.values())/n for c, n in zip(cells, DEN, strict=True)]
         effect.setdefault(name, {})[j] = dict(points=points, mean=round(sum(points)/3, 4),
                                               ci=ci[j, name][-1], wins_losses=flips[j, name])
+    check(seen=={"Personal":[27,26],"Broad":[27,67]})
     check(disagreements["Personal"] == {"CD": 9, "SYC": 7})
     return dict(enabled=seen, different_tasks=disagreements, passed=totals, qamc_minus_request=effect)
 

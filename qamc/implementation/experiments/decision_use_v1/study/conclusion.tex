@@ -1,10 +1,10 @@
 \section{Conclusion}
-A personal agent makes two choices when it revises an answer. It chooses what to revisit and what the revision can draw on. In our experiments a role ranking helps allocate rewrites, removing unrelated preferences helps the writer follow those that remain, and a judgment can improve when the editor receives the question without the user's belief. These effects can be measured separately even when the final answer would suit another user too.
+Knowing a preference gives a personal agent a reason to check a decision. What the writer needs depends on the decision itself. Restoring an omitted fact can repair an answer, while forwarding a belief can distort an independent judgment. The same principle shapes the first draft. Give the writer enough context to act on a preference, including supporting evidence when several preferences matter. Two users may then arrive at the same good answer for different reasons.
 
 \section*{Limitations}
-RPEval contains many histories whose preferences should all be ignored. In choices with several binding requirements and explicit ownership, a direct writer with all records solves four more cases out of 96. The letter and persistent-history studies use Qwen for generation. Letter requests vary over ten profiles, and the estimated advantage depends on the grader. Authors and recipients may value omissions differently.
+RPEval often rewards omission. When several preferences apply together, narrowing the writer's input can discard useful context. On choices with one to three explicit requirements, QAMC solves 134 of 144 vs.\ 144 with full records. The advice route uses Chinese cues and the letter study covers ten profiles. Both letters and persistent-history tasks use Qwen for generation. Model graders differ in how often they accept a letter.
 
 \section*{Ethical Considerations}
 An agent can use a dietary constraint to order lunch without telling colleagues about it. Withholding a record during revision leaves details already present in the draft visible, so sending a message requires a separate disclosure decision.
 
-We used language models in research design, implementation, analysis and writing.
+Language models assisted with research design, analysis and drafting.

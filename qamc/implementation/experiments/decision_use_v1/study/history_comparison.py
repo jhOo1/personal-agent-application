@@ -1,4 +1,4 @@
-"""Pair direct controls with the same Qwen main-system answers and declared question clusters."""
+"""Compare each backbone with its own two direct controls, paired by presentation."""
 from collections import defaultdict
 from pathlib import Path
 from runpy import run_path
@@ -6,7 +6,7 @@ import json
 
 
 def compare(main, controls, interval, judge=0):
-    assert judge in (0,1)
+    assert judge in (0,1,2,3)
     rows = controls["rows"]
     assert controls["arms"]==["none","full"] and len(rows)==len(main)==600
     assert all(r[:2]==m[:2] for r,m in zip(rows,main,strict=True))
@@ -22,7 +22,11 @@ def compare(main, controls, interval, judge=0):
             assert uses<n
         x=(q, [a[1] for a in arms])
         sets["single" if n==1 else ("multi_use" if uses else "multi_ignore")].append(x)
+        if n>1 and uses:
+            sets["one" if uses==1 else "several"].append(x)
         sets["all"].append(x)
+    for label in ("one","several"):
+        assert len(sets[label])==(78 if label=="one" else 102)
     out={}
     for k,items in sets.items():
         scores=list(zip(*(a for _,a in items)))
@@ -44,11 +48,20 @@ def compare(main, controls, interval, judge=0):
                       delta=interval([sum(c) for c in byq.values()],[len(c) for c in byq.values()]))
         assert win-loss==result["correct"][2]-covered
         out[k]=result
+    for name in ("one","several"):
+        selected=[m for m,u in zip(main,controls["uses"],strict=True)
+                  if m[1]>1 and u and (u==1)==(name=="one")]
+        out[name]["published"]=max(sum(m[c][judge][1] for m in selected) for c in range(2,6))
     if judge==0:
         assert [out[g]["correct"][2] for g in ("single","multi_ignore","multi_use","all")]==[259,113,102,474]
         assert out["multi_use"]["delta"]==[16.11,5.62,27.32]
-    else:
+    elif judge==1:
         assert out["all"]["correct"][2]==479
+    else:
+        assert out["all"]["correct"][2]==(457 if judge==2 else 465)
+        assert out["multi_use"]["correct"][2]==(115 if judge==2 else 111)
+        assert out["multi_use"]["delta"]==([21.11,10.80,31.32] if judge==2 else [6.11,-4.60,16.67])
+        assert out["all"]["union"]==(493 if judge==2 else 515)
     return out
 
 
@@ -64,3 +77,7 @@ if __name__=="__main__":
         gl=json.loads(second.read_bytes())
         assert all(gl[k]==data[k] for k in ("prompt","fields","arms","uses","grades","draws"))
         print("GLM",json.dumps(compare(main,gl,interval,1)))
+    for j,name in enumerate(("history_endpoints_ds.json","history_endpoints_ds_glm.json"),2):
+        ds=json.loads((root/name).read_bytes())
+        assert all(ds[k]==data[k] for k in ("prompt","fields","arms","uses","draws"))
+        print(name,json.dumps(compare(main,ds,interval,j)))

@@ -7,7 +7,6 @@ EXP = Path(__file__).resolve().parent.parent
 
 def report():
     audit = json.loads((EXP/"panel_checks.json").read_bytes())
-    cost = json.loads((EXP/"generation_counts.json").read_bytes())
     density = json.loads((EXP/"choice_density.json").read_bytes())
     assert len(density["rows"]) == 192
     assert [density["summary"][str(i)] for i in range(4)] == [
@@ -85,12 +84,13 @@ def report():
         assert tuple(letters[k][f] for f in ("n","qamc","des","unshortened")) == expected
     assert letters["other_ci_pp"] == [10.22,17.42]
     return r"""\lead{Preference composition.}\label{sec:strata}
-We group cases by reference roles after scoring. With Qwen generating and grading, the differences from MemAdapter are 48.33 points [36.84, 59.02] when all records call for omission, 9.44 $[-0.64,19.39]$ when at least one calls for use, and $-1.00$ $[-6.71,4.61]$ for single preferences. On the 180 cases with at least one Support or Dominate label, the counts for QAMC versus the best baseline are 102 vs.\ 85 and 98 vs.\ 83 with Qwen generation, and 115 vs.\ 93 and 111 vs.\ 97 with DeepSeek generation (Qwen then GLM grading). Only eight cases from four questions have a majority of such labels.
+We group cases by reference roles after scoring (Table~\ref{tab:mixture}). With Qwen generating and grading, the differences from MemAdapter are 48.33 points [36.84, 59.02] when all records call for omission, 9.44 $[-0.64,19.39]$ on mixed histories and $-1.00$ $[-6.71,4.61]$ on single preferences. Only eight multiple-preference cases from four questions have a majority of applicable records.
 
-Under-personalization bias (UPB) measures the severity of underuse. With Qwen grading, the second pass reduces mean UPB by 0.268 over all 600 cases (Table~\ref{tab:regrade}). Final UPB is 0.48 for QAMC and 0.09 for Des2Gen with Qwen generation, and 0.70 and 0.05 with DeepSeek."""
+The second pass reduces mean underuse severity by 0.27 on the 0--5 scale for Qwen generation and grading. Final severity of underuse is 0.48 for QAMC vs.\ 0.09 for Des2Gen with Qwen generation, and 0.70 vs.\ 0.05 with DeepSeek."""
 
 def cost_table():
     advice = json.loads((EXP/"generation_counts.json").read_bytes())
+    advice.update(json.loads((EXP/"direct_usage.json").read_bytes()))
     letters = json.loads((EXP/"letter_costs.json").read_bytes())
     history = json.loads((EXP/"history_costs.json").read_bytes())
     assert history["tasks"] == 301 and history["review"]["check_edits"] == 105
@@ -99,6 +99,7 @@ def cost_table():
     controls = json.loads((EXP/"advice_costs.json").read_bytes())
     qwen = controls["totals"]
     assert all(sum(controls["stages"][arm].values())==row["calls"] for arm,row in qwen.items())
+    assert set(qwen)==set(advice) and qwen["MemGate"]["calls"]==advice["MemGate"]["calls"]==1646
     def cell(row,n):
         assert row["n"]==n and row["receipts"]==row["calls"]
         if n==1170:
@@ -112,7 +113,7 @@ def cost_table():
            r"\cmidrule(lr){2-3}\cmidrule(l){4-5}",
            r"Method&Calls&Tokens&Calls&Tokens\\\midrule"]
     for name in ["No history","All records","RP-Reasoner","Des2Gen","MemAdapter","MemGate","QAMC"]:
-        second=cell(advice[name],600) if name in advice else "---&---"
+        second=cell(advice[name],600)
         title=r"\rowname{}" if name=="QAMC" else name
         lines.append(title+"&"+cell(qwen[name],600)+"&"+second+r"\\")
     for group,rows,n in [("BenchPreS",letters,1170),("PersistBench",persist,859)]:

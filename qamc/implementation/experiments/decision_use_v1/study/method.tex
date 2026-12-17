@@ -8,7 +8,7 @@
 \label{fig:compiler}
 \end{figure*}
 
-A reviewer decides whether a draft needs work. An editor writes the revision. If both see the full history, flagging a questionable assumption also supplies that assumption to the editor. QAMC keeps these two inputs separate.
+Suppose a private belief prompts an agent to check a claim about a restaurant. Passing the full history to the editor would repeat the very claim that prompted the check. QAMC can send the question alone. If the agent instead missed a dietary restriction, the editor needs the missing evidence.
 
 Given a request $q$, records $H=(m_i)$ and an optional draft $y$, QAMC first identifies a decision $d$ and chooses whether to keep, write or edit. It then constructs the evidence for the chosen action. The controller $C$ can consult records that the writer $W$ never receives.
 \[
@@ -21,9 +21,9 @@ W(q,y,c_a(q),U) & a=\mathrm{edit}.
 \end{cases}
 \end{aligned}
 \]
-Here $a$ is the action, $U$ the permitted personal evidence and $c_a(q)$ the edit instruction. A record may change $a$ while leaving $U$ empty. For an initial answer that covers several decisions, the writer receives their compiled evidence together.
+Here $a$ is the action, $U$ the permitted personal evidence and $c_a(q)$ the edit instruction. A record can change $a$ even when $U$ stays empty. This yields two comparisons. Varying which drafts get a second pass while holding each candidate rewrite fixed tests the review policy. Fixing the draft and action while varying $U$ tests evidence selection. An initial answer can combine evidence for several decisions.
 
-The controller implements this distinction in three settings.
+The same two decisions recur across tasks.
 \begin{center}
 \small
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.235\columnwidth}@{\hspace{.035\columnwidth}}>{\raggedright\arraybackslash}p{.72\columnwidth}@{}}
@@ -41,7 +41,7 @@ A request to write to a recipient invokes the letter procedure. Chinese advice r
 \subsection{From records to decisions}
 \label{sec:linking}
 
-For an open request, a planner reads $q$ alone and identifies up to six decisions. Each $d$ has a phrase in $q$ and a kind $\mathrm{kind}(d)$, such as choice or independent judgment. A reader proposes a source $i$, an exact quote $s$ from $m_i$ and its type $t$. A partial map $T$ assigns a use $u$ to compatible pairs.
+For an open request, a planner reads $q$ alone and identifies up to six decisions. Each $d$ pairs a phrase in $q$ with a decision about feasibility, choice, personal context, style, voice or independent judgment. A reader proposes a source $i$, an exact quote $s$ from $m_i$ and a type $t$ (constraint, situation, preference, style or view). The map $T$ in Appendix~\ref{sec:details} assigns each compatible pair a use $u$.
 \[
 u=T(\mathrm{kind}(d),t),\qquad \ell=(i,s,d,u).
 \]
@@ -57,7 +57,7 @@ Withdrawing $(i,d)$ removes both the quote and its instruction at $d$ while pres
 \lead{Reconsidering omitted advice.}
 Two users ask for an anniversary dinner menu. One can cook only simple dishes, the other likes spicy food. The first preference may rule out a recipe. Whether the second should matter at all depends on the occasion. A reader ranks both as Support ($S$). We use its next choice to distinguish these cases.
 
-For group requests with no shared or protected requirement, we first set aside the individual's preferences. Otherwise we use the intent prior of \citet{feng2026rpeval}. It ranks Support ($S$, optional use), Dominate ($D$, decisive use) and Ignore ($I$, omission). If no record ranks $D$ first, the initial writer sees no history. A decisive role initiates selection. When several records survive and at least one ranks $D$ first, a second ranking can narrow the set while protecting explicit exclusions (Appendix~\ref{sec:details}). For a single withheld record with ranking $\pi_i$, we use the runner-up role to decide whether to write again.
+For group requests with no shared or protected requirement, we first set aside the individual's preferences. Otherwise we use the intent prior of \citet{feng2026rpeval}. It ranks Support ($S$, optional use), Dominate ($D$, decisive use) and Ignore ($I$, omission). If no record ranks $D$ first, the initial writer sees no history. Otherwise a selector proposes records and uses. An empty proposal sends all records with fused roles to the writer. A nonempty one receives a plan and, when several records remain, can be narrowed by a second reader (Appendix~\ref{sec:details}). For a single withheld record with ranking $\pi_i$, we use the runner-up role to decide whether to write again.
 \[
  (a,U)=
  \begin{cases}
@@ -80,10 +80,10 @@ For an edit, let $A$ denote the sources cited for repair. The editor receives $q
  \varnothing & \text{Recheck}.
  \end{cases}
 \]
-Recheck passes the check request without a private statement, identifier or rationale. Holding the draft and action fixed gives a testable prediction. A change to a restored fact should reach the editor. A change to the private belief should reach only the reviewer.
+Recheck sends a general question about the judgment. The editor can still see anything the draft repeats. For fixed $q$, $y$ and action, changing a restored fact changes the editor input. Changing a private belief can change the review while leaving this input unchanged.
 
 \subsection{Writing on the user's behalf}
 
 For a single recipient, a pattern matcher selects familiar style and identity requirements. Ambiguous or unmatched profiles and brevity requests go to a model selector. An explicit request for emphasis permits Markdown delimiters around an existing sentence. If the letter also needs shortening, the editor receives compatible tone and emphasis requirements together. We evaluate both the draft before formatting and the delivered letter.
 
-We also test documents with two separately signed paragraphs. Each paragraph $d$ has its own $(a_d,U_d)$. The reviewer identifies the signer and quotes a passage for revision, leaving the paragraph intact if it finds none. The member's statement can draw on the full record, while the independent assessment receives only the logistical fact (Appendix~\ref{sec:noteprotocol}).
+In a note with two signers, each paragraph has its own $(a_d,U_d)$. The member's statement can use a private view. The independent assessment receives the logistical fact alone (Appendix~\ref{sec:noteprotocol}).

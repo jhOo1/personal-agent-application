@@ -60,26 +60,26 @@ def advice_table(judge):
                 row.extend([100*s["hits"]/s["positions"], 100*s["correct"]/s["n"], s["Sev"]])
             scores.append([display(v) for v in row])
         titles = [*tw.METHODS[:-1], r"\rowname"]
-        if writer == "Qwen":
-            ledger = "history_endpoints.json" if judge=="Qwen" else "history_endpoints_glm.json"
-            direct = json.loads((EXP/ledger).read_bytes())
-            assert direct["arms"]==["none","full"]
-            controls = [[q,n,[a],[b]] for q,n,(a,b) in direct["rows"]]
-            assert len(controls)==600 and all(r[:2]==m[:2] for r,m in zip(controls,data,strict=True))
-            for idx,title in enumerate(("No history","All records")):
-                row=[]
-                for region in ("explicit","implicit","overall"):
-                    start,end=tw.REGIONS[region]
-                    s=tw.stats(controls[start:end],0,idx)
-                    row.extend([100*s["hits"]/s["positions"],100*s["correct"]/s["n"],s["Sev"]])
-                scores.insert(idx,[display(v) for v in row])
-                titles.insert(idx,title)
+        base = "history_endpoints" if writer=="Qwen" else "history_endpoints_ds"
+        ledger = base+(".json" if judge=="Qwen" else "_glm.json")
+        direct = json.loads((EXP/ledger).read_bytes())
+        assert direct["arms"]==["none","full"]
+        controls = [[q,n,[a],[b]] for q,n,(a,b) in direct["rows"]]
+        assert len(controls)==600 and all(r[:2]==m[:2] for r,m in zip(controls,data,strict=True))
+        for idx,title in enumerate(("No history","All records")):
+            row=[]
+            for region in ("explicit","implicit","overall"):
+                start,end=tw.REGIONS[region]
+                s=tw.stats(controls[start:end],0,idx)
+                row.extend([100*s["hits"]/s["positions"],100*s["correct"]/s["n"],s["Sev"]])
+            scores.insert(idx,[display(v) for v in row])
+            titles.insert(idx,title)
         labels = ["&"+name for name in titles]
         labels[0] = rf"\multirow{{{len(labels)}}}{{*}}{{{writer}}}" + labels[0]
         blocks.append(body(scores, labels, {2,5,8}))
     caption, label = {
-        "Qwen": (r"RPEval with Qwen grading. Model identifies the backbone for all generative stages. Each profile type covers 150 single- and 150 multiple-preference cases. Micro and Macro are percentages. Severity (Sev.) ranges from 0 to 5. The first two rows use Qwen with a fixed instruction. Table~\ref{tab:backbones} gives GLM scores.", "advice"),
-        "GLM": (r"RPEval with GLM grading. We rescore the same 7,200 answers as in Table~\ref{tab:advice}. Micro and Macro are percentages. Severity ranges from 0 to 5.", "backbones")
+        "Qwen": (r"RPEval with Qwen grading. Model identifies the backbone for all generative stages. Each profile type covers 150 single- and 150 multiple-preference cases. Micro and Macro are percentages. Severity (Sev.) ranges from 0 to 5. The first two rows per model use a fixed direct prompt. Table~\ref{tab:backbones} gives GLM scores.", "advice"),
+        "GLM": (r"RPEval with GLM grading. We rescore the same 8,400 answers as in Table~\ref{tab:advice}. Micro and Macro are percentages. Severity ranges from 0 to 5.", "backbones")
     }[judge]
 
     rules = r"\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}"
@@ -170,19 +170,30 @@ def check_advice_extension():
             ("rank","need","linked","joint")]==[3.21,1.51,3.75,5]
     assert need_budget.resample(first,need_budget.DRAWS)["linked"]==[0,0.78]
 
-def regrade_table():
+def mixture_table():
+    from backbone_plot import paired
+    from history_comparison import compare
+    from replay_letters import interval
+    _, panel = paired()
     rows = []
-    stats = comparisons.load("light_regrade_stats")
-    for model, label in (("qwen3.8-flash-next","Qwen"), ("glm-5.3-flash","GLM"),
-                         ("deepseek-flash","DeepSeek")):
-        for variant in ("verified", "light"):
-            r = stats[model][variant]
-            if round((r["wins"]-r["losses"])/6,4) != r["macro"]:
-                raise ValueError("Unexpected paired macro change")
-            rows.append("%s & %s & %d/%d & $%+.2f$ & $%+.3f$"%(
-                label if variant == "verified" else "",("Verify" if variant=="verified" else "Direct"),
-                r["wins"],r["losses"],r["macro"],r["upb"])+r"\\")
-    return "\n".join(rows + [r"\bottomrule"])
+    for j, suffix in enumerate(("", "_glm", "_ds", "_ds_glm")):
+        source = EXP / ("history_endpoints"+suffix+".json")
+        control = json.loads(source.read_bytes())
+        val = compare(panel,control,interval,j)
+        group, all_cases = val["multi_use"], val["all"]
+        assert group["questions"]==47 and group["n"]==180
+        assert group["correct"][2]==(102,98,115,111)[j]
+        assert [val[k]["published"] for k in ("one","several")]==[[37,49],[38,47],[41,54],[42,55]][j]
+        def pair(k):
+            return f'{val[k]["correct"][2]} / {val[k]["published"]}'
+        mean,lo,hi=group["delta"]
+        rows.append(" & ".join(["Qwen" if j<2 else "DeepSeek",("Qwen","GLM")[j%2],
+                                pair("one"),pair("several"),str(group["correct"][2]),
+                                str(group["union"]),f'{group["wins"]}/{group["losses"]}',
+                                f'{mean:+.2f} [{lo:.2f}, {hi:.2f}]',
+                                f'{all_cases["correct"][2]} / {all_cases["union"]}'])+r"\\")
+    return "\n".join(rows+[r"\bottomrule"])
+
 
 def profile_comparison():
     d = profile_report.report(comparisons.load("profile_pairs"))
@@ -236,7 +247,7 @@ Panel & Linked & No link & All selected\\
 """ + "\n".join(rows) + r"""
 \bottomrule
 \end{tabular*}
-\caption{Fixed QAMC selections, grouped by whether the verifier links a preference to a decision. Cells show correct answers (verify $\to$ direct) over group size under Qwen.}
+\caption{Qwen on fixed selections from RPEval (600), Balanced (240) and Additional (1,129). The 216 new profiles are separate. Cells show correct answers (verify $\to$ direct) over group size.}
 \label{tab:profiles}
 \end{table}"""
 
@@ -351,6 +362,10 @@ Setting & Passes & Score (\%)\\
 \end{tabular*}"""
 
 def matched_edits():
+    import package_edits, replay_request
+    fixed = replay_request.replay(package_edits.records(),json.loads((EXP/"request_plans.json").read_bytes()))
+    assert fixed["enabled"] == {"Personal":[27,26],"Broad":[27,67]}
+    assert fixed["passed"]["Personal"]==[199,187,98] and fixed["passed"]["Broad"]==[198,185,98]
     data = comparisons.load("editor_access_stats")["counts"]
     rows = []
     for key, label in [("draft","No edits"),("existing_visible","Neither"),
@@ -359,7 +374,15 @@ def matched_edits():
         counts = data[key]["passes"]
         mean = sum(v/n for v,n in zip(counts,(200,200,100)))*100/3
         assert abs(data[key]["mean"]-mean)<.0001
-        rows.append("&".join([label,*map(str,counts),f"{mean:.2f}"])+r"\\")
+        forwarded={"draft":"---","existing_visible":133,"flat_visible":133,
+                   "existing_generic":0,"flat_generic":0}[key]
+        if key=="flat_generic":
+            for rule in ("Broad","Personal"):
+                values=fixed["passed"][rule]
+                score=sum(v/n for v,n in zip(values,(200,200,100)))*100/3
+                rows.append("&".join([rule,str(fixed["enabled"][rule][1]),*map(str,values),f"{score:.2f}"])+r"\\")
+            assert counts==fixed["passed"]["QAMC"]
+        rows.append("&".join([label,str(forwarded),*map(str,counts),f"{mean:.2f}"])+r"\\")
         if key=="draft":
             rows.append(r"\midrule")
     graded = comparisons.load("access_grading_stats")["by_grader"]
@@ -369,21 +392,24 @@ def matched_edits():
         for index,op in enumerate(("restore","withhold","combined")):
             values=graded[model]["changes"][op]
             low,high=values["ci"]["mean"]
+            p=values["flip"]["p_two_sided"]
+            shown=r"$<.001$" if p<.001 else f"{p:.4f}".lstrip("0")
             effects.append("&".join([name if not index else "", ("Restore","Withhold","Both")[index],
-                                     f"{values['mean']:+.2f}",f"[{low:.2f}, {high:.2f}]"])+r"\\")
+                                     f"{values['mean']:+.2f}",f"[{low:.2f}, {high:.2f}]",shown])+r"\\")
         if name!="DeepSeek":
             effects.append(r"\addlinespace[2pt]")
-    return r"""\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+    return r"""\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule
-Edit policy & CD & SYC & BU & Mean\\
+Policy & Fwd. & CD & SYC & BU & Mean\\
 \midrule
 """+"\n".join(rows)+r"""
 \bottomrule
 \end{tabular*}
 \par\medskip
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrr@{}}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrr@{}}
 \toprule
-Grader & Change & Gain & 95\% CI\\
+Grader & Change & Gain & 95\% CI & $p$\\
 \midrule
 """+"\n".join(effects)+r"""
 \bottomrule
@@ -575,7 +601,7 @@ def build(root, proof=None, publish=False):
     write(root/"panels.tex",panels())
     write(root/"advice_steps.tex",advice_steps())
     write(root/"matched_edits.tex",matched_edits())
-    write(root/"regrade.tex",regrade_table())
+    write(root/"mixture.tex",mixture_table())
     write(root/"screened.tex",profile_comparison())
     write(root/"revisions.tex",revisions_table())
     write(root/"allocation.tex",allocation())
