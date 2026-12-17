@@ -39,6 +39,13 @@ def check():
     assert [r["changed"] for r in load("exception_replay").values()]==[0,2]
     density = load("choice_density")
     assert summarize(density["rows"]) == density["summary"]
+    for low, expected, hits in [(1, [-6.94, -12.50, -2.08], 134), (2, [-4.17, -8.33, -1.04], 92)]:
+        subsets = [[x for x in density["rows"] if x[0] == i and x[1] >= low] for i in range(48)]
+        assert all(len(v) == 4-low and all(x[3]["raw"] == x[2] for x in v) for v in subsets)
+        counts = [sum(x[3]["qamc"] == x[2] for x in group) for group in subsets]
+        assert sum(counts) == hits
+        assert interval([n-(4-low) for n in counts], [4-low]*48) == expected
+        print("Minimum constraints", low, hits, 48*(4-low), expected)
     errors = Counter()
     for row,(_,_,_,ref) in zip(density["rows"], cases(), strict=True):
         assert tuple(row[:3]) == ref[:3]

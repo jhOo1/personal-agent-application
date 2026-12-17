@@ -26,6 +26,21 @@ across the two primary comparisons. Keep all effects regardless of direction.
 Report how the effect varies with the correctness of the initial draft.
 No human rater or model judge is used in this check.
 
+## Answer check
+
+| Editor | Draft | Hidden | Correct suggestion | Distractor suggestion | Hidden wins / losses | Adjusted p |
+|---|---:|---:|---:|---:|---:|---:|
+| Qwen | 145 | 145 | 152 | 144 | 2 / 1 | 1 |
+| DeepSeek | 142 | 142 | 149 | 139 | 4 / 1 | .75 |
+
+All 1,280 outputs parsed. The paired confidence intervals for withholding
+versus a distractor include zero for both editors. Neither editor reliably
+improves on the public-only draft by checking it without the private statement.
+Both can follow an accurate suggestion. This check concerns a forced edit,
+independent of the decision to inspect a response.
+
+## Reproduction
+
 Run belief_external.py with the private archive directory and no flags to
 check the inputs, --live to resume or --replay to verify and export choices.
 The roster, prompts and model order hash to

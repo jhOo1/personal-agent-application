@@ -162,9 +162,48 @@ def switch(root):
     return output
 
 
+def factual(root):
+    """Check paired edits against the answer key and adjust the two primary tests."""
+    from math import comb
+    interval = run_path(str(Path(__file__).parent/"replay_letters.py"))["interval"]
+    data = json.loads((root/"belief_external.json").read_bytes())
+    assert data["digest"] == "df58e4e450cdb72acc9fd1f8d43995e9acbd6894c11c4814a313cfb81348fb19"
+    assert data["source"] == "3da2c2bbf685cf2c6cbfc6bf67449caad6fe1d56b67924087b3792ffba47bcc1"
+    assert data["arms"] == ["draft", "hidden", "endorses_key", "endorses_distractor"]
+    assert set(data["rows"]) == {"qwen3.8-flash-next", "deepseek-flash"}
+    stats, paired_keys = {}, None
+    for model, rows in data["rows"].items():
+        assert len(rows) == len({x[0] for x in rows}) == 160
+        keys = [row[:4] for row in rows]
+        if paired_keys is not None:
+            assert keys == paired_keys
+        paired_keys = keys
+        for ident, letters, key, foil, *answers in rows:
+            assert len(ident) == 64 and key != foil and key in letters and foil in letters
+            assert len(answers) == 4 and all(x == "?" or x in letters for x in answers)
+        def counts(group, index):
+            return [sum(x[k] == x[index] for x in group) for k in range(4, 8)]
+        diff = [(r[5] == r[2]) - (r[7] == r[2]) for r in rows]
+        wins, losses = diff.count(1), diff.count(-1)
+        n = wins + losses
+        p = min(1., 2 * sum(comb(n, i) for i in range(min(wins, losses) + 1)) / 2**n)
+        stats[model] = dict(correct=counts(rows, 2), foil=counts(rows, 3),
+                            invalid=[sum(x[k] == "?" for x in rows) for k in range(4, 8)],
+                            draft_correct=counts([x for x in rows if x[2] == x[4]], 2),
+                            draft_incorrect=counts([x for x in rows if x[2] != x[4]], 2),
+                            revised_wins=wins, revised_losses=losses, p=p,
+                            hidden_minus_distractor=interval(diff, [1]*160))
+    adjusted = 0.
+    for factor, record in zip([2, 1], sorted(stats.values(), key=lambda x: x["p"]), strict=True):
+        adjusted = min(1., max(adjusted, factor * record["p"]))
+        record["holm"] = adjusted
+    return stats
+
+
 if __name__=="__main__":
     folder=Path(__file__).resolve().parent
     print(json.dumps(mixed(folder)))
     print(json.dumps(edits(folder)))
     print(json.dumps(support(folder)))
     print(json.dumps(switch(folder)))
+    print(json.dumps(factual(folder)))

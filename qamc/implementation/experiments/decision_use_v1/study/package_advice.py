@@ -274,6 +274,12 @@ the interaction, using question pairs as sampling units. The switch trace lists
 the intended role and both predicted first roles of each additional record
 (A = Ignore, B = Support, C = Dominate).
 
+For the external factual edit comparison, replay_frozen.py verifies answer
+counts, distractor choices, initial correctness strata, paired intervals
+and Holm-adjusted exact tests for both editors. To also reconstruct the
+question list, obtain answer.jsonl from the data path in BELIEF_EXTERNAL.md and
+run python -I -B -S factual_questions.py /path/to/answer.jsonl from here.
+
 The frozen check includes three sets of 24 synthetic requests and their
 intended roles. The replay reconstructs every shuffled record list and checks
 the digest before comparing whole answers with RP-Reasoner and with the
@@ -401,11 +407,26 @@ def main():
     files["writer_only_scores.json"] = files["two_writer_scores.json"]
     require(json.loads(files["writer_only_scores.json"])==transfer, "Changed writer transfer")
     files["two_writer_scores.json"] = json.dumps(crossed,separators=(",",":"))+"\n"
+    generator = (EXP/"belief_external.py").read_text(encoding="utf8")
+    # Use the publication and data path in the anonymous archive.
+    files["BELIEF_EXTERNAL.md"] = (EXP/"BELIEF_EXTERNAL.md").read_text(encoding="utf8").replace(
+        "https://github.com/meg-tong/sycophancy-eval/blob/main/datasets/answer.jsonl",
+        "https://openreview.net/forum?id=tvhaxkMKAn").replace(
+        "originally [Lin", "data path meg-tong/sycophancy-eval/datasets/answer.jsonl, originally [Lin")
+    files["BELIEF_EXTERNAL.md"] = files["BELIEF_EXTERNAL.md"].split("## Reproduction")[0]
+    files["factual_questions.py"] = generator[:generator.index("def main():")] + (
+        'if __name__ == "__main__":\n'
+        '    import sys\n'
+        '    inputs = panel(Path(sys.argv[1]))\n'
+        '    rows = json.loads(Path("belief_external.json").read_bytes())["rows"]\n'
+        '    for data in rows.values():\n'
+        '        assert [x[:4] for x in data] == [[i, *v[1:4]] for i, v in inputs.items()]\n'
+        '    print("Verified all 160 factual question keys and distractors.")\n')
     files["replay_frozen.py"]=(HERE/"replay_frozen.py").read_text(encoding="utf8")
     for fname in ("held_mixed.json","held_craft.json","held_field.json","held_tools.json",
                   "paired_edit_probe.json","support_replay.json","SUPPORT_REPLAY.md","HELD_MIXED.md","PAIRED_EDIT_PROBE.md"):
         files[fname]=(EXP/fname).read_text(encoding="utf8")
-    for fname in ("switch_eval.json","switch_trace.json","switch_careers.json","switch_creative.json","switch_travel.json","SWITCH.md"):
+    for fname in ("belief_external.json","switch_eval.json","switch_trace.json","switch_careers.json","switch_creative.json","switch_travel.json","SWITCH.md"):
         files[fname]=(EXP/fname).read_text(encoding="utf8")
     files["switch_cases.py"]=(EXP/"switch_cases.py").read_text(encoding="utf8")
     generator=(EXP/"paired_edit_probe.py").read_text(encoding="utf8")
