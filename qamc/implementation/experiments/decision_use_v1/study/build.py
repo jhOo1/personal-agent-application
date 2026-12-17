@@ -625,6 +625,32 @@ Requests & RP & QAMC & +S & RP & QAMC & +S\\
                       r"\bottomrule",r"\end{tabular*}"])
 
 
+def write_recipient_study(root):
+    """Populate the recipient table from the registered check of each letter."""
+    from runpy import run_path
+    study = run_path(str(EXP/"mail_transfer.py"))
+    scores = study["analyze"](EXP)
+    rows = [r"\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}",
+            r"\toprule", r"History & Tag & End & List & Met & Facts & All\\", r"\midrule"]
+    for idx, (model, name) in enumerate(zip(study["MODELS"], ("Qwen","DeepSeek"), strict=True)):
+        row = scores[model]
+        expected = ([429, 415, 427, 429], -3.24, .0032) if not idx else ([428, 431, 429, 431], .69, .375)
+        assert [row[key]["adherence"] for key in study["ARMS"]] == expected[0]
+        assert row["filter"][0] == expected[1] and round(row["filter"][-1],4) == expected[2]
+        assert row["matched"][-1] == 1.0
+        assert all(row[key]["both_facts"] == 144 for key in study["ARMS"])
+        if idx:
+            rows.append(r"\midrule")
+        rows.append(r"\multicolumn{7}{@{}l}{\emph{"+name+r"}}\\")
+        for arm, label in zip(study["ARMS"], ("Full","Target","Neutral","Other"), strict=True):
+            a = row[arm]
+            assert sum(a["fields"][:3]) == a["adherence"]
+            values = a["fields"][:3]+[a["adherence"],a["both_facts"],a["joint"]]
+            rows.append(label + " & " + " & ".join(map(str,values)) + r"\\")
+    rows.extend([r"\bottomrule",r"\end{tabular*}"])
+    write(root/"recipient.tex","\n".join(rows))
+
+
 def build(root, proof=None, publish=False):
     check_selective_use()
     from empirical_checks import report, cost_table
@@ -645,6 +671,7 @@ def build(root, proof=None, publish=False):
         assert report_row["correct"] == counts and sum(report_row["invalid"]) == 0
         assert report_row["revised_wins"] == wins and report_row["revised_losses"] == 1
         assert report_row["holm"] == adjusted and report_row["draft_incorrect"] == [0, 1, 7, 1]
+    write_recipient_study(root)
     write(root/"supported.tex",support_table())
     write(root/"panels.tex",panels())
     write(root/"advice_steps.tex",advice_steps())

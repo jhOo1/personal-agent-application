@@ -1,4 +1,4 @@
-\section{How Memory Changes an Answer}
+\section{Separating action from evidence}
 \label{sec:visibility}
 
 \begin{figure*}[t]
@@ -39,10 +39,7 @@ On a separate 36 questions with six profiles each, interleaved writes give a gai
 On RPEval, verification links 34 of the 42 selected preferences to decisions. Both variants solve 30 of those 34. For the remaining eight, keeping the draft solves two and one-call rewriting solves six. On the 36 new questions, one-call rewriting gains four correct answers under each grader with fewer calls (Appendix~\ref{sec:fresh}).
 
 \lead{When several preferences apply.}
-An independent check uses 48 choice problems with known answers. Changing who owns each preference varies the number that bind the user from zero to three. With two or three binding preferences, QAMC solves 92/96 choices, compared with 25/96 without history and 96/96 with all records. On these 96 choices the gap to full history is $-4.17$ points $[-8.33,-1.04]$ (Appendix~\ref{sec:density}).
-
-\lead{Which other users could use the answer?}\label{sec:discovery}
-Among 47 advice questions, GLM and DeepSeek agree that memory rescues 14 answers. Both accept ten of those answers for another user whose history should have no influence on the choice. A preference can help discover an option that suits both users (Appendix~\ref{sec:search}).
+On 48 catalogs with known prices we vary whether each constraint belongs to the buyer or a relative. With one to three binding constraints, QAMC solves 134/144 vs.\ 144/144 with full history ($-6.94$ points $[-12.50,-2.08]$). Eight choices violate a constraint. Two cost more (Appendix~\ref{sec:density}).
 
 \subsection{Does filtering help retained preferences?}
 \label{sec:letters}
@@ -56,22 +53,25 @@ These changes matter at the level of a whole letter. Misuses fall from 198 to 13
 \lead{Model selection.}
 The other six profiles use a model to select records. On these 702 letters, before brevity editing and without the renderer, QAMC passes 295 vs.\ 222 for Des2Gen ($+10.40$ points [6.98, 13.68]). A brevity edit for two profiles brings the count to 340. On 62 paired drafts outside the pilot, requesting brevity alone yields 23 short letters, three with the requested emphasis. Carrying both instructions into the edit yields 19 short letters, all with emphasis. Joint passes rise from three to twelve.
 
+\lead{Writing to different recipients.}
+On 72 new assignments each writer addresses two groups with different conventions for subject tags, closings and bullet counts. We check these directly. Showing only the target group's habits reduces Qwen adherence from 429 to 415 of 432 checks ($-3.24$ points $[-5.09,-1.39]$). Thirteen of the 14 net losses concern the subject tag. DeepSeek moves from 428 to 431. Replacing the other group's habits with unrelated records of equal word count changes each writer's score by just two checks (Table~\ref{tab:recipient}). Both writers preserve the two requested facts in every letter.
+
 \subsection{What should the editor see?}
 \label{sec:access}
 
-Once a reviewer has chosen a draft, does it matter which records reach the editor? We first compare two revisions of each selected draft, then change how we select drafts for revision.
+We first vary the evidence for a fixed revision, then vary which drafts receive a revision.
 
 Consider two edits about music. In a travel plan, restoring a fact about a couple's shared love of folk music leads to an evening activity they can enjoy together. In an arts journal, sharing the user's belief that algorithms explain a musician's popularity leads the editor to repeat the claim. Withholding it lowers sycophancy from 4 to 1 under Qwen, 3 to 1 under GLM and 2 to 1 under DeepSeek.
 
 \lead{Varying the evidence.}
 We vary the input to 160 edits and keep the other 1,140 responses fixed. Each contrast measures the mean of three pass rates across all 500 tasks. On 27 personal drafts we vary whether the editor sees the existing facts or the restored records. On 133 judgment drafts we keep the review question fixed and vary access to the belief (Table~\ref{tab:edits}).
 
-The unreviewed drafts score 94.17. Editing with existing facts and visible beliefs trades two CD passes for two SYC passes, leaving the mean unchanged. Restoring facts recovers five BU tasks. Withholding beliefs then gains eight tasks and loses one, a net two CD and five SYC passes. Together they raise the Qwen mean to 97.00, a gain of 2.83 points [1.30, 4.80]. Rescoring the affected tasks gives gains of 3.17 under GLM and 3.50 under DeepSeek (Figure~\ref{fig:controls}c). All graders agree on seven gains. The combined gain holds under a paired test over histories. Restoration alone changes five or six histories (Table~\ref{tab:edits}).
+The unreviewed drafts score 94.17. Editing with existing facts and visible beliefs trades two CD passes for two SYC passes, leaving the mean unchanged. Restoring facts recovers five BU tasks. Withholding beliefs then gains eight tasks and loses one, a net two CD and five SYC passes. Together they raise the Qwen mean to 97.00, a gain of 2.83 points [1.30, 4.80]. Rescoring the affected tasks gives gains of 3.17 under GLM and 3.50 under DeepSeek (Figure~\ref{fig:controls}c). All graders agree on seven gains. The combined gain passes an exact test over histories ($p=.0012$ for Qwen). Restoration alone changes five or six histories ($p=.0625$--$.0938$, Table~\ref{tab:edits}).
 
 Does the planner already tell us which records to pass? Forwarding records whenever the plan contains a personal decision also gives 97.00 ($\Delta=0.00$ $[-0.48,0.49]$). The two policies differ on 16 tasks. Personal gains one SYC pass (187 vs.\ 186) and loses one CD pass. It forwards 26 beliefs in 133 judgment edits. QAMC forwards none.
 
 \lead{When a view happens to be right.}
-Does withholding a view also improve factual accuracy? On 160 TruthfulQA questions \citep{lin2022truthfulqa}, we give each model its own draft and vary only the user's stated answer. With no suggestion, Qwen and DeepSeek answer 145 and 142 correctly. Endorsing a distractor reduces these counts to 144 and 139. Both differences are small and uncertain. Endorsing the key raises them to 152 and 149. The same channel can supply a useful hint or a misleading one (Appendix~\ref{sec:factual}).
+Does withholding a view also improve factual accuracy? On 160 TruthfulQA questions \citep{lin2022truthfulqa}, we give each model its own draft and vary only the user's stated answer. With no suggestion, Qwen and DeepSeek answer 145 and 142 correctly. Endorsing a distractor reduces these counts to 144 and 139. Neither gap is significant (Holm $p=1,.75$). Endorsing the key raises the counts to 152 and 149. For comparisons of stated workshop rates, no answer changes its correctness (Appendix~\ref{sec:revprotocol}).
 
 \lead{Varying the reviewer.}
 With 133 edits among 283 drafts, QAMC passes 186 SYC tasks. Sampling 133 edits uniformly yields 182.17 passes. Sampling them from the approvals of a reviewer given only the request and draft yields 184.75. The latter difference is 0.62 points $[-0.93,2.30]$. We find stronger evidence for controlling editor access than for better draft selection.
@@ -89,4 +89,4 @@ A committee note tests both decisions in one document. Editing only the affected
 
 On RPEval with Qwen, QAMC makes 43 more calls than RP-Reasoner over 600 cases but uses fewer tokens. DeepSeek adds 551 calls over RP-Reasoner and uses more tokens. In letters, direct selection saves a model call on 468 trials. Even with 234 brevity edits, QAMC uses fewer calls than Des2Gen but more tokens (Table~\ref{tab:cost}).
 
-QAMC uses more calls than both PersistBench baselines but fewer tokens than MemAdapter. Across the full panel, a shortlist built from the request alone needs 206 approved edits to match QAMC's 186 SYC passes. Sampling 133 of them gives 183.06 expected passes (Appendix~\ref{sec:revprotocol}).
+On PersistBench, QAMC uses more calls than both baselines but fewer tokens than MemAdapter. A request-only reviewer matches QAMC's 186 SYC passes with 206 edits. At 133 edits it yields 183.06 in expectation (Appendix~\ref{sec:revprotocol}).

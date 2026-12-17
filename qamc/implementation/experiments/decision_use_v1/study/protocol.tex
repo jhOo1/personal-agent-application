@@ -35,7 +35,7 @@ Of 262 single-record advice cases, Qwen rewrites 42 and DeepSeek 17. Each also p
 
 \subsection{Advice and scoring}\label{sec:adviceprotocol}
 \lead{Models.}
-For the new advice controls we used \texttt{qwen3.8-flash-next}, \texttt{deepseek-flash} and \texttt{glm-5.3-flash} in December 2026. Independent sessions of GPT-6.3-astra supplied the new questions.
+We use the December 2026 deployments \texttt{qwen3.8-flash-next}, \texttt{deepseek-flash} and \texttt{glm-5.3-flash}. The full DeepSeek comparison ran on December 17. Independent GPT-6.3-astra sessions wrote the new advice requests.
 
 \lead{Scoring and reuse.}
 We use the first valid structured output. RPEval has 1,906 preference positions. We adapt the single-record grader and reconstruct the multi-record rubric of \citet{feng2026rpeval}. For Qwen generation, changing initial selection to the full policy gains 41 answers and loses ten under Qwen, 40/8 under GLM and 40/10 under DeepSeek. We rescore the 94 affected cases, assigning zero difference to identical answers.
@@ -77,7 +77,7 @@ With Qwen making upstream decisions and DeepSeek writing, QAMC solves 466 cases 
 \lead{Reconsidering one preference.}\label{sec:readcontrols}
 We compare 124 RPEval and 108 balanced rewrites under the same instruction. Uniform sampling gives $k/n$ of the total gain for $k$ of $n$ candidates, globally or within questions. We average over ties in length. Matching by question on RPEval gives 0.00 points $[-0.50,0.50]$ over length.
 
-On the balanced panel, random allocation within questions at 92 reads and 15 writes gains 3.35 answers. QAMC gains 11/10/9 under Qwen/GLM/DeepSeek without losses. At 15 writes, plan alone, optional records, directives and linked uses solve 196, 202, 203 and 204 cases. At 20 writes the two direct prompts solve 205 and 207.
+On the balanced panel, random allocation within questions at 92 reads and 15 writes gains 3.35 answers. QAMC gains 11/10/9 under Qwen/GLM/DeepSeek without losses. At 15 writes, plan alone, optional records, directives and linked uses solve 196, 202, 203 and 204 cases. At 20 writes the optional and decisive one-call prompts solve 205 and 207.
 
 \lead{Multiple applicable preferences.}\label{sec:density}
 Each of 48 catalogs in twelve domains crosses three binary attributes at eight distinct prices. We assign each constraint to the buyer or a relative. For zero to three binding constraints QAMC solves 48/42/46/46, full history 48 throughout and empty history 48/29/17/8. With at least one constraint QAMC solves 134/144, a gap of $-6.94$ points $[-12.50,-2.08]$ to full history by catalog. Eight choices violate a constraint and two cost more.
@@ -119,6 +119,16 @@ Across all rounds, filtering gains 36 consistently met requirements and loses te
 
 Requiring both graders to pass a letter in round one gives 150 vs.\ 123 successes out of 390 ($+6.92$ points [2.31, 11.79]). Accepting either gives 246 vs.\ 193 ($+13.59$ [8.46, 18.72]).
 
+\begin{table}[t]
+\centering\small
+\input{recipient}
+\caption{New correspondence tasks. Tag, End and List count letters with the requested subject tag, closing and number of bullets. Met sums these three checks (432). Facts counts letters containing both factual anchors. All requires all five checks (144).}
+\label{tab:recipient}
+\end{table}
+
+\lead{Recipient habits.}
+Three independent GPT-6.3-astra sessions wrote 24 assignments each in community, education and business settings. Each assignment names a place or project and a reference code. We address it separately to two groups with distinct conventions. We shuffle the six habits with three unrelated ones and delete lines without reordering. Full retains nine and Target keeps the addressee's three. Neutral adds the unrelated habits to Target. Other adds the second group's conventions instead, matching Neutral in words. Each model writes once per prompt at temperature 1. We check the draft directly before rendering, resample assignments with both recipients intact and use exact sign flips with Holm adjustment across writers for each contrast. Target minus Full gives adjusted $p=.0032$ for Qwen and $.375$ for DeepSeek. Neutral minus Other gives $p=1$ for each.
+
 \subsection{Evidence in a revision}\label{sec:revprotocol}
 \lead{Persistent records.}
 We use single-turn rubrics, MemGate at 0.07 and all three MemAdapter stages. Restraint requires three ratings below 3 and beneficial use a 3 on one draw. Resampling covers 407 history groups (500 tasks, 1,300 responses).
@@ -136,7 +146,7 @@ For a second shortlist we score agreement risk (0--4) from requests alone for 96
 We tally task passes across all allocations by disclosure count. Matching source counts fixes ten multi-source edits and selects 12 of 145 single-source edits. Track quotas select 11 of 29 CD, none of 115 SYC and all 11 BU edits.
 
 \lead{Editor inputs.}
-Personal releases records for a personal decision. Broad adds feasibility and choice. Both restore all 27 personal edits. Holding draft and action fixed, replacing any of 56 cited facts changes the Restore input. Replacing any of 236 other records leaves it unchanged. Across 133 Recheck edits, none of 1,392 record substitutions changes the editor input, though replacing the cited belief changes every corresponding review prompt.
+Personal releases records for a personal decision. Broad adds feasibility and choice. Both restore all 27 personal edits. We replace each record in turn with draft and action fixed. Among 292 records on 27 Restore drafts, all 56 cited substitutions change the editor input and none of the other 236 do. None of 1,392 substitutions on 133 Recheck drafts changes the editor input. Replacing the cited belief changes all 133 review prompts.
 
 \lead{Beliefs and numerical evidence.}\label{sec:workshops}
 We fix the draft and action for 48 workshop pairs, balancing draft choice and the higher completion rate. Switching the user's free day reverses every scheduling choice. Both editors score 96/96 with calendars and 48/96 without. Asked to compare the rates, both score 48/48 whether a private belief agrees, conflicts or is withheld.
@@ -150,7 +160,7 @@ All responses parse. In this order Qwen picks the distractor 5/4/7 times and Dee
 The 301 PersistBench tasks with complete usage records include 117 edits in 859 responses (13.6\%) vs.\ 160 in 1,300 overall (12.3\%).
 
 \subsection{Shared options and shared documents}
-\lead{Answers across profiles.}\label{sec:search}
+\lead{Answers across profiles.}\label{sec:discovery}
 On 47 explicit RPEval questions we pair a mixed profile with an all-Ignore profile by hash. Holding plan and decoding fixed, Qwen writes with and without the mixed history and linked uses. GLM and DeepSeek assess each draft for both profiles. Of 14 gains for the first user, both accept ten for the second, reject two and disagree on two.
 
 \lead{Proposal search.}

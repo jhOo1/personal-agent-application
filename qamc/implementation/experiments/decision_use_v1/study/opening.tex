@@ -1,5 +1,5 @@
 \begin{abstract}
-A preference for quiet can guide a meeting place. A belief that quiet caf\'es serve better food can prompt a check of the ratings. Should the agent pass both records to the writer? We study how personal memory shapes an answer by varying which decisions an agent revisits and which records the writer sees. Query-Adaptive Memory Control (QAMC) lets us vary these choices separately. On PersistBench, changing the evidence for the same 160 revisions raises the mean score across three tasks by 2.83--3.50 points across graders. In letters, removing inapplicable preferences improves adherence to the ones that remain by 7.83 points before formatting. In advice, filtering can also remove useful support. QAMC leads published baselines on RPEval, especially when no preference applies. On 36 new requests with two applicable preferences, restoring just the supporting record recovers five to six answers even though the writer already saw the decisive one.
+A preference for quiet helps a personal agent choose a meeting place. A belief that quiet caf\'es serve better food might warrant a check of the ratings. Should both records reach the writer? We separate which answers an agent revisits from which personal records it supplies for revision. On PersistBench, changing the evidence for the same 160 edits raises the mean score by 2.83--3.50 points across graders. On factual questions with a known answer, withholding a misleading view has little effect. In BenchPreS letters, filtering improves adherence to retained preferences by 7.83 points before formatting. On new letters with explicit recipient conventions, the same intervention can hurt adherence. Our controller leads on RPEval, one of three benchmarks used for development, but trails RP-Reasoner on new mixed requests (38 vs.\ 59 correct out of 72). The effect of a filter extends to the records it keeps.
 \end{abstract}
 
 \section{Introduction}
@@ -22,13 +22,13 @@ These examples suggest three distinctions for personal agents that act on a user
 Quiet matters for a meeting and has little bearing on takeout. Calling a preference optional leaves open whether it matters at all or how much weight it deserves.
 
 \lead{Discovery $\ne$ differentiation.}
-My allergy might lead the agent to Oak's tofu bowl. A colleague without the allergy might happily order it too. We test whether an answer found with one history also suits a second user (Section~\ref{sec:discovery}).
+My allergy might lead the agent to Oak's tofu bowl. A colleague without the allergy might happily order it too. On 47 questions, both graders identify 14 answers that improve with one history. They accept ten of those answers for a second user whose history should play no role (Appendix~\ref{sec:discovery}).
 
 \lead{Admission $\ne$ realization.}
 A writer can see an applicable preference and still overlook it. We test whether changing the \emph{other} records in a letter prompt affects how well the writer follows the ones that stay.
 
 \lead{Contributions.}
-We separate two ways personal memory can change an answer. QAMC lets us choose which drafts to revise from a fixed set of alternatives, or vary what a writer sees for the same revision. We use these controls to show that a private view can help identify a claim worth checking while providing poor evidence for it. We also trace how removing one record affects a writer's use of another, from letter drafts to paired advice requests.
+We introduce Query-Adaptive Memory Control (QAMC) to study two decisions separately. Given a fixed set of candidate revisions, which ones should the agent make? Given the same draft and action, which personal records should the writer see? In advice we test which histories merit another look. In letters we measure how one record changes adherence to another. On PersistBench, restoring omitted facts and withholding beliefs improve revisions even when the set of drafts to inspect stays fixed.
 
 \section{Related Work}
 \lead{Selecting personal evidence.}
