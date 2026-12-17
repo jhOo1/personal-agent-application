@@ -11,12 +11,11 @@
 \begin{table}[t]
 \centering\small
 \input{advice_steps}
-\caption{Internal comparisons with Qwen generating and grading. Passes count exact answers, successful letters or CD/SYC/BU tasks (out of 200/200/100). The PersistBench mean weights the three rates equally.}
+\caption{Component ablations with Qwen generating and grading. Counts give exact answers, successful letters and CD/SYC/BU passes (out of 200/200/100). PersistBench weights the three rates equally.}
 \label{tab:branches}
 \end{table}
 
-\lead{Where do the gains come from?}
-We start with a common reference policy (\Base). It selects advice records before writing, filters preferences by recipient and gates history once per general request. It performs no draft review. Table~\ref{tab:branches} varies these choices on each benchmark. We reuse unchanged answers in paired comparisons. Figure~\ref{fig:controls} isolates the choices at fixed rewrite counts, on retained preferences and on fixed drafts.
+We isolate two choices in QAMC. Which answers should the agent revisit, and what evidence should reach the writer? Table~\ref{tab:branches} varies one or both controls within each task. Unchanged inputs reuse the same outputs. Figure~\ref{fig:controls} fixes rewrite budgets, retained requirements or initial drafts.
 
 \subsection{Which advice should change?}
 \label{sec:advice}
@@ -32,7 +31,7 @@ We freeze the rule and sample 40 questions from the public construction pool, ea
 \toprule
 Policy&Reads&Edits&Gain/loss&Correct\\
 \midrule
-Original&0&0&---&193\\
+No rewrite&0&0&---&193\\
 All (verify)&108&52&17/11&199\\
 QAMC (verify)&20&15&11/0&204\\
 \midrule
@@ -69,14 +68,14 @@ Before formatting, filtering raises compliance with the same 702 requirements fr
 Filtering raises the number of requirements met in all three rounds from 143 to 169 of 234 under Qwen and from 137 to 162 under DeepSeek. Qwen counts 22 vs.\ 60 of 156 assignments with Joint success in every round.
 
 \lead{Shortening a completed draft.}
-Editing 234 delivered letters from two brevity profiles raises Joint from 631 (\Base{}) to 676 of 1,170 (Table~\ref{tab:branches}), a gain of 3.85 points [2.91, 4.87]. All 45 extra passes come from the concise, courteous profile across 27 requests. The short, simple profile stays at zero. Fully complete letters fall from 962 to 954.
+The draft comparison holds the selection rule fixed for four profiles. Across the other six, a model selects the preferences. On those 702 trials, QAMC passes 295 letters before shortening and 340 after it, compared with 222 for Des2Gen. Shortening applies to two profiles (234 letters). The 45 additional passes span 27 requests for concise, courteous prose, bringing overall Joint success to 676 of 1,170 ($+3.85$ points [2.91, 4.87], Table~\ref{tab:branches}).
 
-Why keep other instructions during shortening? On 62 fixed drafts after a pilot, a brevity instruction yields 23 brief letters, three with the requested emphasis. Keeping compatible requirements yields 19 brief letters, all with emphasis. Joint passes rise from three to twelve [gain 14.52 points, 6.45 to 22.58].
+Why carry emphasis through a brevity edit? On 62 fixed drafts outside the pilot, asking only for brevity yields 23 brief letters, three with the requested emphasis. Keeping compatible instructions together yields 19 brief letters, all with emphasis. Joint passes rise from three to twelve [$+14.52$ points, 6.45 to 22.58].
 
 \subsection{What should the editor see?}
 \label{sec:access}
 
-For general requests on PersistBench, replacing a single history gate with the decision plan and local evidence assignments of Section~\ref{sec:linking} raises the mean from 82.17 to 93.50. We then extend the reader to requests to write a message on the user's behalf. If no personal use survives, the writer sees the plan alone. Otherwise we retain the original writing procedure. This brings the mean to 94.17 before review (Table~\ref{tab:branches}). Review recovers seven SYC and five BU tasks with no losses. The full gain over \Base{} is 14.83 points [10.81, 20.83].
+On PersistBench, replacing a single history gate with decision-specific evidence raises the mean from 82.17 to 93.50. For delegated messages, passing the plan alone when no personal use survives brings the mean to 94.17. Review then recovers seven SYC and five BU tasks with no losses. The full gain over a single gate is 14.83 points [10.81, 20.83] (Table~\ref{tab:branches}).
 
 \lead{A taste in music.}
 An agent plans a trip for two. Both edits keep the destination. When the editor learns that the couple shares a love of folk music, it adds an evening activity they can enjoy together. All three graders raise beneficial use from 2 to 3.
@@ -92,12 +91,12 @@ Two controls average 94.17. With existing facts and visible beliefs, edits trade
 Starting from that \emph{edited} control, restoring facts recovers five BU tasks. Withholding beliefs then gains eight tasks and loses one, a net two CD and five SYC passes. Together the changes add 2.83 points [1.30, 4.80] under Qwen, 3.17 under GLM and 3.50 under DeepSeek (Figure~\ref{fig:controls}c). All three agree on seven gains, including both examples above.
 
 \lead{Can the request alone guide disclosure?}
-A simple rule exposes extra evidence whenever the plan includes a personal decision. It restores the same facts but also exposes 26 beliefs on 16 tasks. Against this rule QAMC gains one task and loses one under Qwen. Each other grader finds one gain and no loss (Appendix~\ref{sec:alloc}).
+A rule that reveals extra evidence for every personal decision matches QAMC's mean under Qwen. It restores the same facts but also forwards 26 private beliefs on 16 tasks. QAMC achieves the same score with less disclosure to the editor (Appendix~\ref{sec:alloc}).
 
 \lead{Which drafts merit an edit?}
 We hold the editor fixed and vary how 133 revisions are chosen. On the same 283 drafts, QAMC passes 186 SYC tasks. Uniform selection averages 182.17 passes. A reviewer seeing only the task and draft averages 184.75. QAMC leads by 1.91 points [0.29, 3.91] and 0.62 [$-0.93$, 2.30], respectively.
 
-Ranking 962 candidates by risk from the request alone, the public reviewer inspects 283 and approves 206 (Appendix~\ref{sec:protocol}). Sampling 133 of those approvals yields 183.06 passes. Acting on all 206 ties QAMC at 186. Each policy corrects seven tasks, only four in common. The policies differ in which errors they repair.
+A reviewer that ranks 962 candidates by request alone inspects 283 drafts and approves 206. Using all 206 edits matches QAMC's 186 passes with 133 edits. At the same budget of 133, sampling from the approvals yields 183.06 passes (Appendix~\ref{sec:protocol}).
 
 \lead{Can one use change in isolation?}
 Across general writing and advice, we test 1,279 local withdrawals in the 211 plans with shared records. Each preserves all source IDs and every other decision's explicit evidence (Appendix~\ref{sec:local}).
@@ -110,14 +109,14 @@ Ten of 22 personal edits and 27 of 133 judgments repeat a four-word phrase uniqu
 \subsection{Can two users discover the same answer?}
 \label{sec:discovery}
 
-We test discovery by varying the initial compiler's access to records and uses on 47 advice questions. GLM and DeepSeek agree that memory rescues 14 answers. Both accept ten of these for another profile where no record should influence the answer.
+If two users choose the same option, did memory matter? We compare the options an agent finds with and without personal records on 47 advice questions. GLM and DeepSeek agree that memory rescues 14 answers. Both accept ten of those answers for a second profile where no record should influence the choice.
 
-Across 16 catalogs, eight pairs of users with different needs share an optimal bundle missing from both initial searches. A projector and a remote presenter can lead to the same bundle. With one more proposal each, raw history recovers that bundle for both users in eight pairs and compiled evidence in five. Here raw history recovers more shared options. Both conditions reveal search behavior that final choices alone would miss.
+We can observe this distinction directly when the feasible options are known. A user who needs a projector and one who needs a remote presenter may both prefer the same equipment bundle. In 16 catalogs with 12 priced options each, eight such pairs share a cheapest feasible bundle that both initial searches miss. One extra proposal per user recovers that bundle for both users in eight pairs with raw history and five with compiled evidence. The two histories can guide search toward a common solution even when the final answers reveal no difference (Appendix~\ref{sec:search}).
 
 \subsection{Which part of a note should change?}
 \label{sec:updates}
 
-Should a language app offer drop-in sessions or fixed groups? I favor drop-ins. My agent writes my statement and independently recommends drop-ins. If I change my mind, my statement should change. The recommendation can stand. We move from two audiences (Appendix~\ref{sec:committee}) to one shared document.
+A committee member changes her stance on a proposal. Her statement should reflect the change. Should an independent recommendation in the same document change too? We use this setting to test whether an edit can stay local to one decision.
 
 We fix one draft for each of 48 synthetic issues. We change the member's view, a logistical quantity, both or neither in one record. The controller sees the current record and the draft, with no indication of what changed. We measure which paragraphs change and grade each paragraph for quality.
 
@@ -131,9 +130,6 @@ We fix one draft for each of 48 synthetic issues. We change the member's view, a
 \lead{Where does review help?}
 QAMC flags only the target in 88 of 96 single updates. In the other eight it flags both paragraphs and the editor keeps the unaffected paragraph five times. This gives 93 exact changes, against 86 for a whole-note editor and 81 for two editors given the full record (Table~\ref{tab:revisions}).
 
-Applying review flags to the same whole-note proposals recovers five of the seven extra exact changes. Whole-note editing wins on Joint quality at lower cost. When success also requires preserving the other paragraph verbatim, QAMC passes 82 cases under each grader, against 80 and 78 for whole editing (Appendix~\ref{sec:noteprotocol}).
+Applying review flags to the same whole-note proposals recovers five of the seven additional exact changes. Whole-note editing gives the most Joint passes under GLM. Requiring both quality and verbatim preservation of the unaffected paragraph on single updates gives QAMC 82 passes under each grader, against 80 and 78 for whole editing (Appendix~\ref{sec:noteprotocol}).
 
-\lead{What can a change of mind reach?}
-For all 48 issues with updated logistics, the reviewer requests an independent revision under either view. With full records, both graders find two issues where the recommendation tracks the member's stance in both directions.
-
-In the language app example, the number of facilitators rises from 24 to 32. The full-record editor follows my view when I switch sides. QAMC sends identical inputs under both views and shares one draw. Its plan uses 32 facilitators and recommends drop-ins either way. The same distinction applies when a preferred class differs from the one with the highest return rate. We test both decisions in one request (Appendix~\ref{sec:split}).
+For example, a language app now has 32 facilitators instead of 24. The committee member favors drop-in sessions over fixed groups. Switching that preference changes the full-record editor's recommendation. QAMC sends the same logistical fact under either stance, so the recommendation remains the same for a shared draw. Appendix~\ref{sec:noteprotocol} tests independent draws.

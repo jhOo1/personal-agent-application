@@ -1,11 +1,10 @@
 \section{Conclusion}
-QAMC separates the decision to revisit an answer from the evidence used to write it. A preference's runner-up role helps allocate rewrites. Filtering improves adherence to retained preferences. In one document, the same record can guide my statement and prompt an independent check.
+A preference can help an agent find an option, identify an omission or question an assumption. QAMC binds these uses to decisions. The distinction matters most when the record that draws attention to a problem would bias its solution. The agent can then revisit the answer while leaving the record out of the edit.
 
 \section*{Limitations}
-We vary the generation backbone on RPEval. Letters and persistent histories use Qwen. Review adds calls, especially for multiple audiences. We study discovery in finite catalogs and score paired choices using decision codes (Appendix~\ref{sec:split}). Evolving preferences call for longitudinal evaluation.
+We used the three benchmarks to develop and compare the policies. We also tested the fixed advice rule on additional questions and separated the letter editing pilot in our analysis. RPEval varies the full generation backbone. Letters and persistent histories use Qwen. Longer interactions would let us study how the scope of a preference changes as the user revises it.
 
 \section*{Ethical Considerations}
-An agent can use a dietary constraint to order lunch without telling colleagues about it. Withholding a record during revision leaves any details already in the draft visible. Sending a message requires a separate disclosure decision.
+An agent can use a dietary constraint to order lunch without telling colleagues about it. Withholding a record during revision leaves details already present in the draft visible, so sending a message requires a separate disclosure decision.
 
-\section*{Acknowledgements}
-We used language models for research design, implementation, analysis and writing. DeepSeek Flash both supplied committee scenarios and served as a grader. GLM graded those outputs separately.
+We used language models in research design, implementation, analysis and writing.

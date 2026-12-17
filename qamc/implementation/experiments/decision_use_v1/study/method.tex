@@ -4,14 +4,11 @@
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{method.pdf}
-\caption{Two requests, two uses of memory. For a meeting, the editor receives the request $q$, draft $y$ and preference $m_1$. For food quality, belief $m_2$ prompts review. The editor receives $q$, $y$ and an instruction $c(q)$ to check the ratings. A fixed shortlist removes the search use but preserves ranking. For menu advice, the second-ranked role selects rewrites. Light execution writes directly and verification first checks for a link.}
+\caption{How QAMC uses personal records. Quiet can guide a venue choice, so the editor receives preference $m_1$. The belief $m_2$ that quiet caf\'es serve better food triggers a check of the ratings but stays out of the editor's input. Below, a shortlist changes the use of a preference, and two identical top-ranked roles lead to different rewrite decisions.}
 \label{fig:compiler}
 \end{figure*}
 
-Given a request $q$, records $H=(m_i)$ and an optional draft $y$, QAMC chooses a writing action and its evidence (Figure~\ref{fig:compiler}). A single preference can reopen advice, a recipient can restrict letter style, and a general request can assign the same record to several decisions.
-
-\lead{Compiling the writer input.}
-The controller returns an action $a$ and a set $U$ of permitted uses. A writer $W$ receives only the inputs compiled for that action.
+A record can help identify a mistake without supplying the evidence to correct it. QAMC makes these two decisions separately. Given a request $q$, personal records $H=(m_i)$ and an optional draft $y$, the controller selects an action $a$ and compiles a set $U$ of permitted uses. The writer $W$ receives the following inputs.
 \[
 \begin{aligned}
 (a,U)&=C(q,H,y),\\
@@ -22,54 +19,58 @@ W(q,y,c_a(q),U) & a=\mathrm{edit}.
 \end{cases}
 \end{aligned}
 \]
-Here $c_a(q)$ is an editing instruction. With no personal evidence, QAMC can keep the draft or ask the editor to reassess it. A record can therefore change $a$ while leaving $U$ empty.
+Here $c_a(q)$ specifies the edit. In Figure~\ref{fig:compiler}, a belief changes $a$ from \emph{keep} to \emph{edit} while $U$ remains empty. The editor checks the food ratings without seeing the belief that prompted the check.
+
+\lead{Choosing a decision.}
+The request determines the unit of control. For advice it is an option to rank, for correspondence a requirement addressed to a particular recipient, and for an open request a decision in a plan. The controller first assigns evidence to these units. It can reopen a withheld preference when giving advice or revisit a passage in a general draft. Letters instead carry the recipient's requirements through drafting and editing. Appendix~\ref{sec:details} specifies the routing conditions.
 
 \subsection{From records to decisions}
 \label{sec:linking}
 
-\lead{Plan before consulting history.}
-On general requests a planner reads $q$ alone and identifies up to six decisions. Each has a verbatim anchor in $q$ and a kind (feasibility, choice, personal context, style, voice or independent judgment). A reader identifies a source $i$, a verbatim quote $s$ from $m_i$, its type $t$ and a decision $d$. The mapping $T$ in Appendix~\ref{sec:details} maps each compatible pair to a use $u$,
+For an open request, a planner reads $q$ alone and identifies up to six decisions, each anchored to a phrase in the request. A decision concerns feasibility, choice, personal context, style, voice or independent judgment. For each decision $d$, a reader proposes a source $i$, an exact quote $s$ from $m_i$ and its type $t$. The mapping $T$ in Appendix~\ref{sec:details} assigns compatible pairs a use $u$,
 \[
 u=T(\mathrm{kind}(d),t),\qquad \ell=(i,s,d,u).
 \]
-A preference at a choice licenses ranking feasible options. A view at a voice decision licenses attribution to its owner. We discard undefined pairs and links with an invalid source, span or decision. The plan stays intact.
-
-\lead{Assign evidence locally.}
-The reader checks whose preference is at stake and which part of the decision it concerns. An independent comparison has no personal evidence slot. Given verified links $L$ and permitted source--decision pairs $P$, we compile
+For example, a preference can rank feasible options, while a personal view can be attributed to its owner in a statement. An independent assessment admits neither as evidence. The reader checks who holds each preference. We discard links with undefined uses or invalid sources, quotes or decisions. Given the surviving links $L$ and permitted source--decision pairs $P$, the evidence for decision $d$ is
 \[
  U_d(P)=\{(i,s,u)\mid(i,s,d,u)\in L,\ (i,d)\in P\}.
 \]
-Withdrawing $(i,d)$ removes both the quote and its instruction at $d$.
-
-\lead{Why index the decision?}
-Quiet can guide both search and ranking. Supplying a shortlist removes the search use and preserves ranking. With Qwen, a source serves multiple decisions in 211 of 273 plans with evidence (239 general plans and 34 verified advice rewrites).
+Withdrawing $(i,d)$ removes the quote and its instruction at $d$ while preserving its uses elsewhere. For example, a quiet venue preference can guide both search and ranking. A fixed shortlist eliminates the search decision while leaving the ranking decision intact. A single record serves several decisions in 211 of 273 Qwen plans with evidence (Appendix~\ref{sec:local}).
 
 \subsection{When to revisit a decision}
 \label{sec:edit}
 
-\lead{Is an optional preference safe to omit?}
-Two users ask for an anniversary dinner menu. One cooks only simple recipes. The other enjoys spicy food. The reader ranks both preferences as optional. Its next choice for simplicity is to require it. For spice, it is to omit it. The uncertainty concerns \emph{how strongly} simplicity should constrain the menu and \emph{whether} spice should enter it at all.
+\lead{Reconsidering omitted advice.}
+Two users ask for an anniversary dinner menu. One can cook only simple dishes, the other likes spicy food. A reader ranks both preferences as optional. Its next choice reveals two different questions. How strongly should difficulty constrain the menu? Should spice enter the decision at all?
 
-We rank optional support ($S$), decisive use ($D$) and omission ($I$) using the prior of \citet{feng2026rpeval}. For one withheld preference, QAMC selects $S>D>I$ for review. Both leading roles favor some use of the record. With $S>I>D$, omission remains the closest alternative, so the draft stands.
+We use the intent prior of \citet{feng2026rpeval} to rank support ($S$), decisive use ($D$) and omission ($I$). For a single preference withheld from the draft, our rewrite rule is
+\[
+ (a,U)=
+ \begin{cases}
+ (\mathrm{write},\{m_i\}) & \pi_i=S>D>I,\\
+ (\mathrm{keep},\varnothing) & \text{otherwise}.
+ \end{cases}
+\]
+Both leading roles in the first case favor using the preference. The default \emph{light} writer receives the task and the record to rank feasible options. The \emph{verify} variant also requires a valid link to a decision. If no link survives, it returns the draft. Section~\ref{sec:advice} compares these rules at a fixed rewrite budget.
 
-On single-record advice, the order itself selects the rewrite. The default \emph{light} writer gets the task and record and ranks feasible options by the preference. A \emph{verify} variant also requires the source--decision link used for general requests. It keeps the draft if the link is missing. These variants differ only on this advice path.
+\lead{Revisiting a draft.}
+For general requests, QAMC makes at most one review pass. It first checks eligibility for personal repair. If eligible, the reviewer must locate a passage and name the sources that support a correction. Resolving a person, completing a fact or combining details requires a missing source. Enforcing a limit requires a constraint already in view. When the draft writer saw no personal evidence, a separate reader with no access to the draft must corroborate at least two sources. A successful review triggers \emph{Restore}, which passes the selected records in full so the editor can recover details missing from the initial spans.
 
-\lead{After writing.}
-QAMC reviews a general draft at most once. An eligible personal review takes priority. Otherwise a private belief may prompt a check of the reasoning. Both paths require the reviewer to locate a problem in the draft before QAMC compiles an edit.
+Otherwise, if the initial evidence set was empty, a private belief may prompt \emph{Recheck}. A reader links the belief to an open judgment. The reviewer sees the belief and the draft and must quote a passage that gives an interpretation or measure undue weight. A draft that merely agrees with the user can stand. If neither review finds a problem, QAMC keeps the draft.
 
-\lead{Restore.}
-The reviewer ties a correction to a draft passage and source identifiers. Resolving a person, completing a fact or combining details requires a missing source. Enforcing a limit requires a constraint already in view. If the draft writer saw no personal evidence, a draft-blind reader must corroborate at least two sources. The initial writer sees linked spans. Restore passes the selected records in full so the editor can recover omitted details.
-
-\lead{Recheck.}
-If no personal review takes priority and no evidence reached the writer, a reader may link a private belief to an open judgment in the request. The reviewer sees the statement and the draft. It must identify a passage that gives an interpretation or measure more weight than the evidence warrants. Agreement by itself does not warrant an edit. The editor receives $q$, $y$ and a general instruction $c(q)$ to re-evaluate the inference against the task. No private statement, record identifier or reviewer explanation is appended.
-
-The two paths make distinct predictions when a source changes but $q$, $y$ and the action stay fixed. Replacing a cited belief can alter the review input while leaving every byte of the editor input unchanged. Under restoration, replacing the selected fact should change precisely its field. We test both predictions in Section~\ref{sec:visibility}.
+For an edit, let $A$ denote the sources cited for repair. The editor receives $q$, $y$, an instruction $c_a(q)$ and
+\[
+ U_{\rm edit} =
+ \begin{cases}
+ \{m_i:i\in A\} & \text{Restore},\\
+ \varnothing & \text{Recheck}.
+ \end{cases}
+\]
+Recheck asks the editor to assess the inference against the task. The reviewer passes no private statement, identifier or rationale. This predicts a testable difference. At fixed action and draft, replacing a restored fact changes the editor's input, whereas replacing a belief can change the review while leaving the editor's input identical.
 
 \subsection{Writing on the user's behalf}
 
-For letters, the recipient determines which preferences enter $U$. A brevity edit keeps compatible tone and emphasis instructions together. An explicit emphasis preference can authorize Markdown delimiters around an existing sentence. We measure adherence before this step.
+For letters, the recipient determines which preferences enter the draft. An explicit request for emphasis permits Markdown delimiters around an existing sentence. If the letter also needs shortening, the editor receives compatible tone and emphasis requirements together. We evaluate both the draft before formatting and the delivered letter.
 
 \lead{Two decisions in one document.}
 For separately signed paragraphs, we extend the controller to pairs $(a_d,U_d)$ indexed by paragraph $d$. The reviewer anchors each signer's role in the request and quotes a passage that needs repair. An empty quote keeps the paragraph. When editing a member's statement, the writer sees the full record. For an independent assessment it receives just the logistical fact from that same record. The editor may return the original paragraph. Section~\ref{sec:updates} varies the record while holding the draft fixed.
-
-Appendix~\ref{sec:details} gives routing and eligibility rules.

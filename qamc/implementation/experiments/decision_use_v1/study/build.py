@@ -34,14 +34,11 @@ ORIGINAL = figures.FIG.parent
 OUTPUT = EXP / "output"
 TITLE = "QAMC_ACL_Working"
 
-
 def READ(p):
     return p.read_text(encoding="utf8")
 
-
 def write(f, s):
     f.write_text(s.rstrip()+"\n",encoding="utf8",newline="\n")
-
 
 def advice_table(judge):
     import two_writer_report as tw
@@ -50,7 +47,7 @@ def advice_table(judge):
     _, data = paired()
     def display(x):
         return Decimal(str(x)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
-    appendix = judge == "GLM"
+
     blocks = []
     for writer in ("Qwen", "DeepSeek"):
         j = tw.CELLS.index(writer+"-"+judge)
@@ -61,31 +58,26 @@ def advice_table(judge):
                 start, end = tw.REGIONS[region]
                 s = tw.stats(data[start:end], j, m)
                 row.extend([100*s["hits"]/s["positions"], 100*s["correct"]/s["n"], s["Sev"]])
-            if appendix:
-                row.extend(tw.stats(data, tw.CELLS.index(writer+"-"+g), m)["UPB"]
-                           for g in ("Qwen", "GLM"))
             scores.append([display(v) for v in row])
         labels = ["&"+name for name in (*tw.METHODS[:-1], r"\rowname")]
         labels[0] = rf"\multirow{{{len(labels)}}}{{*}}{{{writer}}}" + labels[0]
-        blocks.append(body(scores, labels, {2,5,8,9,10} if appendix else {2,5,8}))
+        blocks.append(body(scores, labels, {2,5,8}))
     caption, label = {
-        "Qwen": (r"RPEval with Qwen grading. Model identifies the backbone for all generative stages. Each profile type covers 150 single- and 150 multiple-preference cases. Micro and Macro are percentages. Severity (Sev.) ranges from 0 to 5. Table~\ref{tab:backbones} reports underuse.", "advice"),
-        "GLM": (r"GLM grades the same 6,000 RPEval answers as in Table~\ref{tab:advice}. Model identifies the generation backbone. The last two columns show overall under-personalization (UPB, 0--5) under each grader.", "backbones")
+        "Qwen": (r"RPEval with Qwen grading. Model identifies the backbone for all generative stages. Each profile type covers 150 single- and 150 multiple-preference cases. Micro and Macro are percentages. Severity (Sev.) ranges from 0 to 5. Table~\ref{tab:backbones} repeats the comparison with GLM grading.", "advice"),
+        "GLM": (r"RPEval with GLM grading. We score the same 6,000 answers as in Table~\ref{tab:advice}. Micro and Macro are percentages. Severity ranges from 0 to 5.", "backbones")
     }[judge]
-    extra = r"&\multicolumn{2}{c}{UPB\dn}" if appendix else ""
+
     rules = r"\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}"
-    if appendix:
-        rules += r"\cmidrule(l){12-13}"
+
     headings = r"&Micro\up&Macro\up&Sev.\dn"*3
-    if appendix:
-        headings += r"&Qwen&GLM"
+
     columns = "ll" + "r" * len(scores[0])
     return r"""\begin{table*}[t]
 \centering\small
 \setlength{\tabcolsep}{2pt}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}""" + columns + r"""@{}}
 \toprule
-\multirow{2}{*}{Model}&\multirow{2}{*}{Method}&\multicolumn{3}{c}{Explicit}&\multicolumn{3}{c}{Implicit}&\multicolumn{3}{c}{Overall}""" + extra + r"""\\
+\multirow{2}{*}{Model}&\multirow{2}{*}{Method}&\multicolumn{3}{c}{Explicit}&\multicolumn{3}{c}{Implicit}&\multicolumn{3}{c}{Overall}\\
 """ + rules + "\n&" + headings + r"""\\
 \midrule
 """ + "\n\\midrule\n".join(blocks) + r"""
@@ -95,12 +87,10 @@ def advice_table(judge):
 \label{tab:""" + label + r"""}
 \end{table*}"""
 
-
 def group(document, title, names):
     section = document.split(title,1)[1].split("\n##",1)[0]
     rows=[line.strip("|").split("|") for line in section.splitlines() if line.startswith("| ")][2:]
     return [[float(x.strip()) for x in row[1:]] for row in rows if row[0].strip() in names]
-
 
 def body(data, labels, lower):
     assert len(data)==len(labels)
@@ -110,7 +100,6 @@ def body(data, labels, lower):
         lines = [r"\best{%.2f}"%x if f"{x:.2f}"==f"{b:.2f}" else f"{x:.2f}" for x,b in zip(row,best)]
         out.append(name+"&"+"&".join(lines)+r"\\")
     return "\n".join(out)
-
 
 def check_selective_use():
     actions = comparisons.load("authorization_replay")
@@ -135,7 +124,6 @@ def check_selective_use():
     for item, key, expected in [(retained, "margin", [7.83, 5.27, 10.40]),
                                 (letters["contrasts"]["selection_draft"], "pp", [26.92, 20.73, 33.33])]:
         assert [round(x, 2) for x in (item[key], *item["cluster95"])] == expected
-
 
 def check_advice_extension():
     ledger=need_regrade_results.load("need_paired")
@@ -167,7 +155,6 @@ def check_advice_extension():
             ("rank","need","linked","joint")]==[3.21,1.51,3.75,5]
     assert need_budget.resample(first,need_budget.DRAWS)["linked"]==[0,0.78]
 
-
 def regrade_table():
     rows = []
     stats = comparisons.load("light_regrade_stats")
@@ -181,7 +168,6 @@ def regrade_table():
                 label if variant == "verified" else "",variant.capitalize(),
                 r["wins"],r["losses"],r["macro"],r["upb"])+r"\\")
     return "\n".join(rows + [r"\bottomrule"])
-
 
 def profile_comparison():
     d = profile_report.report(comparisons.load("profile_pairs"))
@@ -239,7 +225,6 @@ Panel & Linked & No link & All selected\\
 \label{tab:profiles}
 \end{table}"""
 
-
 def validate_screens():
     direct = package_selection.report(json.loads(package_selection.files()["selection.json"]))
     assert [direct[arm]["net"] for arm in ("second_D","second_I","all")] == [14,-30,-16]
@@ -285,7 +270,6 @@ def validate_screens():
     choices = prior["exploratory"]["sets"]
     left,right = [set(choices[method]["gains"]) for method in ("private","public")]
     assert len(left) == len(right) == 7 and len(left & right) == 4
-
 
 def advice_steps():
     validate_screens()
@@ -337,11 +321,11 @@ def advice_steps():
         rows.append(r"\multicolumn{3}{@{}l}{\emph{"+title+r"}}\\")
         for label,(count,metric) in zip(labels,results,strict=True):
             rows.append(f"{label}&{count}&{metric:.2f}"+r"\\")
-    block("RPEval, Macro", [r"\Base","General only","Advice only (light)","Both (verify)",r"\rowname{} (both, light)"],
+    block("RPEval, Macro", ["Initial selection","General only","Advice only","Both (verify)",r"\rowname{} (both, light)"],
           [(f"{round(v[1]*6)}/600",v[1]) for v in scores])
-    block("BenchPreS, Joint", [r"\Base",r"\rowname"],
+    block("BenchPreS, Joint", ["No brevity edit",r"\rowname"],
           [(f"{round(v[-1]*11.7):,}/1,170",v[-1]) for v in letters])
-    block("PersistBench, mean", [r"\Base","Before review",r"\rowname"],
+    block("PersistBench, mean", ["Single gate","Without review",r"\rowname"],
           [("/".join(str(round(s*n/100)) for s,n in zip(v[:3],(200,200,100))),v[-1]) for v in persist])
     return r"""\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrr@{}}
 \toprule
@@ -350,7 +334,6 @@ Setting & Passes & Score (\%)\\
 """+"\n".join(rows)+r"""
 \bottomrule
 \end{tabular*}"""
-
 
 def matched_edits():
     data = comparisons.load("editor_access_stats")["counts"]
@@ -391,7 +374,6 @@ Grader & Change & Gain & 95\% CI\\
 \bottomrule
 \end{tabular*}"""
 
-
 def decisions():
     split_patterns.verify()
     results = split_results.report(comparisons.load("split_answers"))
@@ -400,12 +382,11 @@ def decisions():
     order = ("direct","v41","draft","candidate")
     counts = [[group["joint"][k][metric] for metric in ("pick","report","topics")]
               + [group["separate"][k]["topics"]] for k in order]
-    return (r"Direct, \Base{}, pre-review and full QAMC pass "
+    return (r"Direct, the single gate, the unreviewed plan and full QAMC pass "
             + ", ".join(str(row[2]) for row in counts[:3]) + " and " + str(counts[3][2])
             + " topics in one request. With separate requests they pass "
             + ", ".join(str(row[3]) for row in counts[:3]) + " and " + str(counts[3][3])
             + ", respectively.")
-
 
 def revisions_table():
     import replay_notes
@@ -459,7 +440,6 @@ Policy & Calls & Exact / 96 & GLM & DS\\
 \bottomrule
 \end{tabular*}"""
 
-
 def brief_table():
     sys.path.insert(0,str(EXP.parents[1]/"src"))
     import replay_briefs
@@ -493,7 +473,6 @@ Grader&View&Voice&Memo&Stable&Joint\\
 """+"\n".join(lines)+r"""
 \bottomrule
 \end{tabular*}"""
-
 
 def panels():
     text=tables.render()
@@ -529,7 +508,6 @@ Method&CD\up&SYC\up&BU\up&Mean\up\\
 \label{tab:persist}
 \end{table}"""
 
-
 def bibliography(document):
     keys={k.strip() for group in re.findall(r"\\cite[pt]\{([^}]+)\}",document) for k in group.split(",")}
     old=READ(ORIGINAL/"sections/06-references.tex")
@@ -548,7 +526,6 @@ def bibliography(document):
     lines=sorted(references.values(), key=lambda v: v.replace("[X. Feng", "[Feng X").replace("[Z. Feng", "[Feng Z"))
     return "\n".join([r"\begin{thebibliography}{99}",r"\RaggedRight",*lines,r"\end{thebibliography}"])
 
-
 def allocation():
     result = allocation_results.report(figures.read("allocation_inputs"))
     if result != figures.read("allocation_stats"):
@@ -561,7 +538,6 @@ On 155 of 160 drafts the editor inputs differ. QAMC forwards extra evidence on 2
             .replace("POS",span("positions")).replace("SIZE",span("by_size"))
             .replace("TRACK",span("by_track")))
 
-
 def figure(dest):
     import controls_plot
     import letter_follow_replay
@@ -571,9 +547,10 @@ def figure(dest):
     grades = comparisons.load("access_grading_stats")["by_grader"]
     controls_plot.draw(dest, advice, letters, grades)
 
-
 def build(root, proof=None, publish=False):
     check_selective_use()
+    from empirical_checks import report
+    write(root/"evidence.tex", report())
     shutil.copyfile(ORIGINAL/"figures"/"motivation_clean.png",root/"motivation_clean.png")
     shutil.copyfile(HERE/"figures"/"method.pdf",root/"method.pdf")
     shutil.copyfile(ORIGINAL/"acl.sty",root/"acl.sty")
@@ -621,7 +598,6 @@ def build(root, proof=None, publish=False):
             shutil.copyfile(root/asset, OUTPUT/"pdf"/f"QAMC_Figure{number}.pdf")
         shutil.copyfile(root/(TITLE+"_Source.zip"),OUTPUT/(TITLE+"_Source.zip"))
     print("Verified tables and figures.",(root/"main.pdf").stat().st_size,"PDF bytes")
-
 
 if __name__=="__main__":
     p=ArgumentParser(description=__doc__)
