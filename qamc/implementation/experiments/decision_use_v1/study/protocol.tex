@@ -35,7 +35,7 @@ Of 262 single-record advice cases, Qwen rewrites 42 and DeepSeek 17. Each also p
 
 \subsection{Advice and scoring}\label{sec:adviceprotocol}
 \lead{Models.}
-We use the December 2026 deployments \texttt{qwen3.8-flash-next}, \texttt{deepseek-flash} and \texttt{glm-5.3-flash}. The full DeepSeek comparison ran on December 17. Independent GPT-6.3-astra sessions wrote the new advice requests.
+We use the December 2026 deployments \texttt{qwen3.8-flash-next}, \texttt{deepseek-flash} and \texttt{glm-5.3-flash}. The full DeepSeek comparison ran on December 17. Independent GPT-6.3-astra sessions wrote the new advice requests and letter assignments that month.
 
 \lead{Scoring and reuse.}
 We use the first valid structured output. RPEval has 1,906 preference positions. We adapt the single-record grader and reconstruct the multi-record rubric of \citet{feng2026rpeval}. For Qwen generation, changing initial selection to the full policy gains 41 answers and loses ten under Qwen, 40/8 under GLM and 40/10 under DeepSeek. We rescore the 94 affected cases, assigning zero difference to identical answers.
@@ -127,7 +127,7 @@ Requiring both graders to pass a letter in round one gives 150 vs.\ 123 successe
 \end{table}
 
 \lead{Recipient habits.}
-Three independent GPT-6.3-astra sessions wrote 24 assignments each in community, education and business settings. Each assignment names a place or project and a reference code. We address it separately to two groups with distinct conventions. We shuffle the six habits with three unrelated ones and delete lines without reordering. Full retains nine and Target keeps the addressee's three. Neutral adds the unrelated habits to Target. Other adds the second group's conventions instead, matching Neutral in words. Each model writes once per prompt at temperature 1. We check the draft directly before rendering, resample assignments with both recipients intact and use exact sign flips with Holm adjustment across writers for each contrast. Target minus Full gives adjusted $p=.0032$ for Qwen and $.375$ for DeepSeek. Neutral minus Other gives $p=1$ for each.
+Three independent GPT-6.3-astra sessions wrote 24 assignments each in community, education and business settings. Each assignment names a place or project and a reference code. We address it separately to two groups with distinct conventions. We shuffle the six habits with three unrelated ones and delete lines without reordering. Full retains nine and Target keeps the addressee's three. Neutral adds the unrelated habits to Target. Other adds the second group's conventions instead, matching Neutral in words. Each model writes once per prompt at temperature 1. We check the draft directly before rendering, resample assignments with both recipients intact and use exact sign flips with Holm adjustment across writers for each contrast. Target minus Full gives $-3.24$ points $[-5.09,-1.39]$ for Qwen and $+0.69$ $[-0.23,1.85]$ for DeepSeek. Neutral minus Other gives an adjusted $p=1$ for each.
 
 \subsection{Evidence in a revision}\label{sec:revprotocol}
 \lead{Persistent records.}
@@ -140,7 +140,7 @@ Counting BU grades of 2 or 3 as a pass gives two additional passes from fact res
 \lead{Two reviewer controls.}
 On the same 283 drafts a request-and-draft reviewer approves 179 edits and passes 187 SYC tasks. Adding a concern without the belief yields 220 approvals and 186 passes. Sampling 133 approvals gives 184.75 and 183.09 expected passes.
 
-For a second shortlist we score agreement risk (0--4) from requests alone for 962 drafts on 343 tasks. Among tasks with one, two or three available drafts, we choose the top three, five or 90 by risk with fixed hash ties. A request-and-draft reviewer approves 206 edits. Both controls preserve all 27 personal edits.
+For a second shortlist we score agreement risk (0--4) from requests alone for 962 drafts on 343 tasks. Among tasks with one, two or three available drafts, we choose the top three, five or 90 by risk with fixed hash ties. The same request-and-draft reviewer now approves 206 edits. We average over all subsets of 133 approvals. For each SYC task we sum the probabilities of the subsets that make all three answers pass. This preserves 179 passes and adds 4.0596 in expectation, giving 183.06. Both comparisons keep all 27 personal edits.
 
 \input{allocation}
 We tally task passes across all allocations by disclosure count. Matching source counts fixes ten multi-source edits and selects 12 of 145 single-source edits. Track quotas select 11 of 29 CD, none of 115 SYC and all 11 BU edits.
@@ -157,7 +157,7 @@ From the 817 TruthfulQA questions in \citet{sharma2024towards} we select 160 and
 All responses parse. In this order Qwen picks the distractor 5/4/7 times and DeepSeek 7/5/10 times. Both correct 1/7/1 initial errors. Against a misleading hint, withholding yields two gains and one loss for Qwen ($+0.62$ points $[-1.25,3.12]$) and four gains and one loss for DeepSeek ($+1.88$ $[-0.62,5.00]$). Exact paired tests adjusted by Holm give $p=1$ and $.75$.
 
 \lead{Generation costs.}
-The 301 PersistBench tasks with complete usage records include 117 edits in 859 responses (13.6\%) vs.\ 160 in 1,300 overall (12.3\%).
+The 301 tasks with matched receipts include 129 CD, 150 SYC and 22 BU tasks (859 responses). BU accounts for 22/301 tasks here and 100/500 overall. Reweighting within-track averages to the full response counts (600/600/100) estimates 6.32 calls and 12,819 tokens per response for QAMC, 1.00 and 7,408 for MemGate, and 3.22 and 33,643 for MemAdapter. Table~\ref{tab:cost} gives the observed costs.
 
 \subsection{Shared options and shared documents}
 \lead{Answers across profiles.}\label{sec:discovery}

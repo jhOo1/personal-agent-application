@@ -1,9 +1,9 @@
-\section{Where does selection help?}
+\section{Benchmark comparisons}
 \label{sec:eval}
 
 \input{panels}
 
-Tables~\ref{tab:advice}--\ref{tab:persist} compare complete systems. We used these three benchmarks for policy design. We then fixed the policies and collected new advice requests and letter assignments. Section~\ref{sec:visibility} separates the effects of choosing an action and choosing evidence.
+Tables~\ref{tab:advice}--\ref{tab:persist} compare complete systems on the three benchmarks used for policy design. We froze the policies before collecting new advice and letter tasks. Section~\ref{sec:visibility} separates the effects of choosing an action and choosing evidence.
 
 On RPEval we switch every generative stage, including planning and ranking, between Qwen3.8-Flash and DeepSeek Flash. MemGate retains its published classifier. Qwen and GLM-5.3-Flash grade the same answers. Other experiments use Qwen unless specified. We report paired 95\% intervals from 10,000 bootstrap draws over questions, requests or histories.
 
@@ -23,7 +23,7 @@ The gains concentrate on histories with one applicable preference. Across four m
 \lead{When supporting evidence matters.}
 We gave Qwen 72 new requests with one decisive preference, one supporting preference and two distractors. RP-Reasoner leads 59 to 38 under Qwen grading and 60 to 36 under GLM. Even when both readers agree on Support, the intersection can drop that record. We therefore tested a change suggested by these results. Preserve each proposed record if both readers favor use. This recovers 13 and 14 answers on the new requests and costs one and five on RPEval (Table~\ref{tab:second}).
 
-We fixed this rule before testing 36 further requests. For each, we replaced one distractor with a supporting preference. With one applicable preference the inputs stay fixed (29 and 30 correct vs.\ 36 for RP-Reasoner). After substitution it restores only the new preference on nine requests, correcting five answers under Qwen and six under GLM without a loss. RP-Reasoner again solves all 36.
+We fixed this rule before testing 36 further requests. For each, we replaced one distractor with a supporting preference. With one applicable preference the inputs stay fixed (29 and 30 correct vs.\ 36 for RP-Reasoner). After substitution it restores only the new preference on nine requests, correcting five answers under Qwen and six under GLM without a loss. RP-Reasoner again solves all 36 (paired details in Appendix~\ref{sec:mixednew}).
 
 \subsection{Which preferences shape a letter?}
 

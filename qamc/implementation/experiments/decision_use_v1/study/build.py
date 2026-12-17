@@ -291,6 +291,9 @@ def validate_screens():
     assert prior == comparisons.load("public_screen_stats")
     result = prior["result"]
     assert result["approvals"] == 206 and result["natural"]["passes"] == [200,186,98]
+    delta = result["sycophancy"]
+    assert delta["expected_gains"] == 4.0596 and delta["expected_losses"] == 0
+    assert round(179 + delta["expected_gains"], 4) == result["syc"]["expectation"]
     assert round(result["syc"]["expectation"],2) == 183.06 and result["ci"]["sycophancy"] == [-.51,3.74]
     assert prior["exploratory"]["ranked"]["matched"]["passes"][1] == 185
     choices = prior["exploratory"]["sets"]

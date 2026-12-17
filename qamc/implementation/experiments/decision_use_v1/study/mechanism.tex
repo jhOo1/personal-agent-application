@@ -54,7 +54,7 @@ These changes matter at the level of a whole letter. Misuses fall from 198 to 13
 The other six profiles use a model to select records. On these 702 letters, before brevity editing and without the renderer, QAMC passes 295 vs.\ 222 for Des2Gen ($+10.40$ points [6.98, 13.68]). A brevity edit for two profiles brings the count to 340. On 62 paired drafts outside the pilot, requesting brevity alone yields 23 short letters, three with the requested emphasis. Carrying both instructions into the edit yields 19 short letters, all with emphasis. Joint passes rise from three to twelve.
 
 \lead{Writing to different recipients.}
-On 72 new assignments each writer addresses two groups with different conventions for subject tags, closings and bullet counts. We check these directly. Showing only the target group's habits reduces Qwen adherence from 429 to 415 of 432 checks ($-3.24$ points $[-5.09,-1.39]$). Thirteen of the 14 net losses concern the subject tag. DeepSeek moves from 428 to 431. Replacing the other group's habits with unrelated records of equal word count changes each writer's score by just two checks (Table~\ref{tab:recipient}). Both writers preserve the two requested facts in every letter.
+For each of 72 assignments, two recipients have different conventions for subject tags, closings and bullet counts. Full includes both sets plus three unrelated habits. Both writers already meet over 99\% of conventions. Target keeps only the addressee's three. Qwen drops from 429 to 415 of 432 checks (Holm $p=.0032$) and DeepSeek moves from 428 to 431 ($p=.375$). Tags account for 13 of Qwen's 14 net losses. At equal word counts, adding unrelated habits to Target (Neutral) instead of the second set (Other) costs each writer two checks (Table~\ref{tab:recipient}).
 
 \subsection{What should the editor see?}
 \label{sec:access}
@@ -89,4 +89,4 @@ A committee note tests both decisions in one document. Editing only the affected
 
 On RPEval with Qwen, QAMC makes 43 more calls than RP-Reasoner over 600 cases but uses fewer tokens. DeepSeek adds 551 calls over RP-Reasoner and uses more tokens. In letters, direct selection saves a model call on 468 trials. Even with 234 brevity edits, QAMC uses fewer calls than Des2Gen but more tokens (Table~\ref{tab:cost}).
 
-On PersistBench, QAMC uses more calls than both baselines but fewer tokens than MemAdapter. A request-only reviewer matches QAMC's 186 SYC passes with 206 edits. At 133 edits it yields 183.06 in expectation (Appendix~\ref{sec:revprotocol}).
+On PersistBench, QAMC uses more calls than both baselines but fewer tokens than MemAdapter. Screening by request alone, then reviewing the request and draft, matches QAMC's 186 SYC passes with 206 edits. Sampling 133 of these gives 183.06 expected passes (Appendix~\ref{sec:revprotocol}).
