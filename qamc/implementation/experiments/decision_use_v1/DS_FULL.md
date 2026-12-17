@@ -14,7 +14,9 @@ the journal sends the request and is part of the cache key.
 * Des2Gen uses DeepSeek for selection and writing. MemAdapter uses DeepSeek for
   induction, reflection and generation. RP-Reasoner and MemGate share the
   DeepSeek prior and likelihood votes on identical requests. MemGate retains
-  its published local weights and threshold.
+  its published local weights and threshold. Before requesting either vote,
+  the runner checks for a successful DeepSeek vote on the same presentation
+  and exact RP input in the QAMC journal and validates it with the RP parser.
 * After reconstructing the input from the new upstream calls, reuse a historical
   DeepSeek draw only for a matching presentation and exact request. The original
   RP and MemGate runs also shared identical terminal packets with QAMC.
@@ -49,6 +51,10 @@ If the service repeatedly closes idle non-streaming requests, append
 DeepSeek calls only. The first pending request must complete before the
 worker pool proceeds. Require an explicit finish reason, discard reasoning
 chunks and retain the normal completion cap, deployment checks and rate limits.
+The `--ramp` flag starts with a single pending call, gradually increases
+admission on success and stops on a failed first call. Use `--prefill`
+instead of `--live` to assemble fully cached generations offline. It never
+marks a partially recovered answer complete or collects new provider calls.
 
 ## QAMC paired controller comparison
 
@@ -75,3 +81,23 @@ DeepSeek yields 39 gains and 48 losses under Qwen grading, a change of
 38 gains and 50 losses, a change of −2.00 points (−5.69 to 1.53).
 Both graders find higher per-preference accuracy with more whole-answer
 passes on multi-preference inputs and fewer on single-preference inputs.
+
+## Reading the change in the single-preference gate
+
+Of the 42 single-preference rewrites selected by Qwen, eight are also selected
+by DeepSeek. On three others DeepSeek already admits the record. In 31 cases
+both place support first but DeepSeek places omission second, where Qwen
+placed decisive use second. For these 31, whole-answer accuracy changes
+from 27 to 9 passes under Qwen grading and from 28 to 8 under GLM grading.
+DeepSeek also selects nine new rewrites. This breakdown describes which
+decisions changed in the full run. It does not isolate the ranker from the
+other generation stages.
+
+## Candidate paper text
+
+With DeepSeek Flash generating both upstream decisions and responses, QAMC
+achieves 76.17% whole-answer accuracy under Qwen grading and 77.50% under
+GLM grading. Relative to using DeepSeek only for writing, the full switch
+gains 20 and 15 multi-preference answers, respectively, and loses 29 and 27
+single-preference answers. Both graders record higher per-preference accuracy
+after the switch.

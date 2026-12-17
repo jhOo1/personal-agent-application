@@ -4,6 +4,7 @@ from collections import Counter
 from pathlib import Path
 from unittest.mock import patch
 import json
+import threading
 
 from ds_writer_inputs import configure
 from ds_writer_run import JUDGES, WRITER, NAME as TRANSFER
@@ -68,6 +69,23 @@ class Tagged:
             if stage.startswith("RPR_"):
                 # One pair of RP estimates per distinct input shared between RP and MemGate.
                 own = NAME+"/votes/"+slot
+                if slot.endswith("/0"):
+                    from proposals.qamc_rpreasoner_paper.fusion import rankings
+                    import runtime_core as core
+                    label = stage.removeprefix("RPR_")
+                    # Accept a QAMC vote only for the same presentation and the exact
+                    # RP request. Validate it against RP's original parser.
+                    k = self.key
+                    t, h = self.public_input
+                    for attempt in range(6):
+                        old_slot = f"{NAME}/QAMC/v41/{k}/{label}/{attempt}"
+                        try:
+                            saved = self.history.ask(old_slot, label, wire)
+                            rankings(core.public(t,h), core.parse_object(saved))
+                        except (FileNotFoundError, f.Interrupted, KeyError, ValueError, TypeError):
+                            continue
+                        previous.append(old_slot)
+                        break
         for prior in previous:
             try:
                 text = self.history.ask(prior, stage, wire)
@@ -165,6 +183,7 @@ def external(method, args, panel, views):
     subset = rp.actor()
     def run(c, key):
         task, history, _ = panel[key]
+        c.public_input = task, history
         public = core.public(task, history)
         def verify(text):
             rankings(public, core.parse_object(text))
@@ -194,6 +213,29 @@ def main(opts):
             if opts.stream_ds:
                 from ds_full_transport import streaming
                 client_type = streaming(client_type, WRITER)
+            if opts.ramp:
+                class Ramp(client_type):
+                    def __init__(self, *a, **kw):
+                        super().__init__(*a, **kw)
+                        self.gate = threading.Semaphore(1)
+                        self.good = 0
+
+                    def complete(self, *a, **kw):
+                        with self.gate:
+                            if self.aborted:
+                                raise RuntimeError("Shared queue paused")
+                            try:
+                                resp = super().complete(*a, **kw)
+                            except Exception:
+                                if not self.good:
+                                    self.aborted = True
+                                raise
+                            with self.lock:
+                                self.good += 1
+                                if self.good <= 47:
+                                    self.gate.release()
+                            return resp
+                client_type = Ramp
             shared = client_type(folder, rpm=18, per_key=15)
             shared.timeout = 420
         return shared
@@ -205,9 +247,35 @@ def main(opts):
             out = fn(tagged, key)
             return dict(out, model=model, trace=tagged.trace)
         def offline(options, name, jobs, verify):
+            import msvcrt
             from paired_jobs import FINGERPRINT
             folder = options.out / name
             expected = dict(policy=FINGERPRINT, jobs=jobs)
+            if opts.prefill:
+                with (options.out / "run.lock").open("a+b") as handle:
+                    handle.seek(0)
+                    msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+                    folder.mkdir(exist_ok=True)
+                    manifest = folder / "manifest.json"
+                    if not manifest.exists():
+                        b.fill.save(manifest, expected)
+                    assert json.loads(manifest.read_bytes()) == expected
+                    client = local_client(options.out)
+                    complete = 0
+                    for key, digest in jobs.items():
+                        path = folder / (key+".json")
+                        if not path.exists():
+                            try:
+                                row = verify(client, key)
+                            except (FileNotFoundError, b.fill.Interrupted):
+                                continue
+                            b.fill.save(path, dict(policy=FINGERPRINT, input=digest, **row))
+                        else:
+                            row = json.loads(path.read_bytes())
+                            assert row["policy"] == FINGERPRINT and row["input"] == digest
+                        complete += 1
+                    print("Offline coverage", name, complete, "/", len(jobs), flush=True)
+                    return
             assert json.loads((folder / "manifest.json").read_bytes()) == expected
             assert {p.stem for p in folder.glob("*.json")} == set(jobs) | {"manifest"}
             client = local_client(options.out)
@@ -216,7 +284,7 @@ def main(opts):
                 assert record == dict(policy=FINGERPRINT, input=digest, **verify(client, key)), key
         with patch.object(queue.b, "Dispatch", dispatch), patch.object(queue, "NAME", NAME), \
                 patch.object(queue, "LOCK", lock), \
-                patch.object(queue, "run_jobs", offline if args.replay else queue.run_jobs):
+                patch.object(queue, "run_jobs", offline if args.replay or opts.prefill else queue.run_jobs):
             return queue.stage(args, part, model, inputs, execute)
 
     for method in opts.methods:
@@ -230,10 +298,12 @@ def main(opts):
                       else dict(text=baseline(c, k), route=method))
             assert result["text"].strip() and c.trace
             return result
-        if not (args.live or args.replay):
+        if not (args.live or args.replay or opts.prefill):
             print("Offline: cases", len(jobs), "positions", sum(v[1] for v in clusters.values()))
             continue
         texts = stage(method+"-write", WRITER, jobs, generate)
+        if opts.prefill:
+            continue
         print("Routes", Counter(r["route"] for r in texts.values()),
               "identical DS calls reused", sum(t[-1] for r in texts.values() for t in r["trace"]), flush=True)
         judgments = []
@@ -260,8 +330,10 @@ if __name__ == "__main__":
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--live", action="store_true")
     mode.add_argument("--replay", action="store_true")
+    mode.add_argument("--prefill", action="store_true", help="Materialize only fully cached generations offline")
     p.add_argument("--save", type=Path)
     p.add_argument("--stream-ds", action="store_true", help="Stream new DeepSeek calls to avoid idle timeouts")
+    p.add_argument("--ramp", action="store_true", help="Admit one live call and grow on successful answers")
     p.add_argument("--methods", choices=["QAMC","RP-Reasoner","Des2Gen","MemAdapter","MemGate"],
                    nargs="+", default=["QAMC"])
     o = p.parse_args()
