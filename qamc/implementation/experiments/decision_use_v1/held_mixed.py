@@ -96,7 +96,7 @@ def main():
             def ask(self,slot,kind,req):
                 # Only the current task gets access to the journal. Labels never enter a writer.
                 text=client.ask(NAME+"/"+k+"/"+slot,kind,req)
-                calls.append((kind,sha(req),sha(text)))
+                calls.append([kind,sha(req),sha(text)])
                 return text
         gen=Gen()
         result=full.qamc(gen,k,task,h)
