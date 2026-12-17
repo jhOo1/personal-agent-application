@@ -29,7 +29,7 @@ A second read can resolve whose view to express. Delegation with no surviving us
 \lead{Withdrawing one use.}\label{sec:local}
 We reconstruct 1,755 writer inputs. A source serves multiple decisions in 187 of 239 general plans with evidence and 24 of 34 advice rewrites. In 78 plans its uses differ. We remove each of 1,279 shared source--decision pairs separately. Only its local evidence and instruction disappear.
 
-We also change the recipient of one of two orders in 64 constructed requests (16 products, two recipient changes and two opposing tastes). Each pair shares a draft. Withdrawing the taste locally, retaining both uses and giving the raw record to a direct writer each yield 64 correct pairs of choices. Removing the entire record yields zero correct personal choices.
+In 64 paired orders we change one recipient. Removing a taste locally, retaining both uses and giving the raw record to a direct writer each yield 64 correct pairs. Removing the record everywhere leaves no correct personal choices.
 
 \lead{Correspondence.}
 We select directly for four single-recipient profiles and by model for six. The renderer can emphasize the first eligible sentence of a paragraph using Markdown. It preserves wording and skips plain-text requests and formatted passages. Two profiles (234 of 1,170 letters) receive one brevity edit that retains courtesy and emphasis instructions without further rendering.
@@ -41,6 +41,13 @@ Of 600 RPEval cases, 52 use general writing without further edits. Of 262 single
 
 \section{Evaluation details}
 \label{sec:protocol}
+
+\begin{table}[t]
+\centering\small
+\input{matched_edits}
+\caption{PersistBench. Top, Qwen passes out of 200 CD, 200 SYC and 100 BU tasks. Every row below the divider makes the same 160 edits. Neither keeps existing facts and shows beliefs. Bottom, gains in mean percentage points. Each single change holds the other active. Both compares QAMC to Neither. Intervals resample history groups.}
+\label{tab:edits}
+\end{table}
 
 \lead{Scoring and reuse.}
 We use the first valid structured output. RPEval has 1,906 preference positions. We adapt the single-record grader and reconstruct the multi-record rubric of \citet{feng2026rpeval}. For branch ablations GLM and DeepSeek rescore all alternatives on the 94 affected cases. Identical answers have zero paired change.
@@ -64,7 +71,7 @@ With decisive use second, rereading gives 11 gains and no losses, versus six and
 
 Optional and decisive instructions on raw records yield 202 and 203 correct with 15 rewrites, 205 and 207 with all 20, and 200 and 196 with all 52 verified uses.
 
-The omission check (108 calls) requires a choice at risk and quotes from request and record. Allowing embedded quotes recovers 24 checks, leaving three invalid responses that keep the draft. QAMC leads by 1.25 points $[-1.25,4.17]$.
+With the same 15 selected edits, forwarding only the plan gives 196 correct and forwarding the raw record gives 202. Verification with a linked use gives 204. A separate omission check (108 calls) requires a choice at risk and quotes from task and record. It triggers 27 reads and 17 edits, yielding 199 correct. Allowing embedded quotes gives 51 reads, 30 edits and 201 correct. Three invalid responses retain the draft.
 
 \lead{New advice questions.}\label{sec:fresh}
 Three independent GPT-6.3-astra sessions each supplied 12 Chinese requests and two profiles per intended role, blind to policies and scores. We screened all 216 profiles for overlap with the public pool before prediction. The dispatcher sent 187 to ranking. We count unchanged responses as zero paired change.
@@ -105,6 +112,8 @@ Fixing 27 fact edits, a task-only reviewer passes 187 SYC tasks with 179 edits. 
 
 Across 962 drafts on 343 tasks, a reader rates agreement risk (0--4) from the request. Within blocks of one, two or three available drafts we select the top three, five and 90 tasks, breaking ties by fixed hash. We score sibling draws together.
 
+\input{allocation}
+
 \lead{Reallocating evidence.}\label{sec:alloc}
 Counting BU grades of 2 or 3 as a pass gives two additional passes from fact restoration under Qwen and GLM, one under DeepSeek. The combined advantage over existing facts with beliefs shown is 1.83 points [0.62, 3.54] under Qwen, 2.17 [0.96, 3.83] under GLM and 2.17 [0.95, 3.63] under DeepSeek.
 
@@ -115,8 +124,11 @@ Under Qwen, the personal rule passes 199/187/98 tasks (CD/SYC/BU). Adding feasib
 \lead{Proposal search.}
 Each catalog (four bookings by two layouts by two price conditions) has twelve priced options. After a request-only search, we offer no history, raw records or compiled evidence and take the cheapest feasible proposal.
 
-\lead{Paired bookings.}
-DeepSeek Flash generates 32 activity pairs and habits. Users expect their favorite to retain more visitors. We switch favorites at fixed attendance, balancing option, question and winner order. Eight logs each give a winner with fewer or more returns, a tie or overlapping bounds (all unknowns return or none do). We score four codes jointly, fail parse errors, resample topics and apply Holm correction to two exact paired tests.
+\lead{Paired bookings.}\label{sec:split}
+Each request asks for a class booking and a comparison of return rates. DeepSeek supplies 32 activity pairs. We switch the preferred activity at fixed attendance. A topic passes if both choices and both comparisons are correct. Invalid codes fail. We resample topics and apply Holm correction to two paired tests.
+
+\input{decisions}
+QAMC gains 62.50 points [46.88, 78.12] over \Base{} and differs by $-6.25$ [$-15.62$, 0.00] from Direct (adjusted $p<.001$ and $.50$). Direct, \Base{} and QAMC use 64, 210 and 334 calls for 64 joint responses.
 
 \lead{Writer and grader comparisons.}
 \label{sec:backbones}
@@ -150,7 +162,9 @@ DeepSeek Flash supplies 48 new issues after an eight-issue pilot. Qwen writes a 
 
 We cross opposite views with quantities eight units apart. All four revisions start from the same note. Each distinct writer input within an issue gets one draw. A whole-note editor proposes both paragraphs. Separate editors receive their own paragraph and the complete request. Every editor can return the original text.
 
-In Table~\ref{tab:revisions}, the two unconditional policies edit both paragraphs with full access or a rule giving independent advice just the numerical sentence. This rule and the reader select identical excerpts. Review, whole filters the joint proposal. Review, full sends flagged paragraphs to separate editors with full access. QAMC uses those editors with excerpts for independent advice. Swapped exchanges the two flags. Each reviewed policy uses 192 checks. The last three use 203 paragraph calls each.
+In Table~\ref{tab:revisions}, Both, full edits both paragraphs with the full record. Review, whole filters a joint proposal. Review, full sends flagged paragraphs to separate editors with the full record. QAMC sends just the numerical sentence for independent advice. Each reviewed policy uses 192 checks. The last two use 203 paragraph calls each.
+
+With two unconditional editors and access set by role, the independent editor gets the same excerpt as in QAMC. This yields 83 exact changes and 170/166 Joint passes (GLM/DeepSeek) in 384 calls. Swapping QAMC's two review flags gives 5 exact changes and 90/89 Joint passes at the same 395 calls.
 
 For single updates, QAMC gains seven exact changes and loses none against whole editing [7.29 points, 2.08 to 13.54]. Against both with full access it gains twelve and loses none [12.50, 6.25 to 19.79]. We resample issues. Two-sided sign flips by issue give Holm-adjusted $p=.031$ and $.002$. All four edit locations match the updates on 44 of 48 issues for QAMC and 35 for whole editing.
 
@@ -158,24 +172,3 @@ Grading uses shuffled paragraphs with anonymous positions. A statement must give
 
 \lead{Independent draws.}
 With separate draws for both views on all 48 updated-logistics pairs, both graders find two recommendations that follow the member in both directions under full access and zero under scoped access (exact paired $p=.50$). Both recommendations pass on 46 versus 47 issues under GLM and 41 versus 40 under DeepSeek.
-
-\section{A booking and a rate comparison}
-\label{sec:worked}
-\label{sec:split}
-
-\begin{table}[t]
-\centering\small
-\input{decisions}
-\caption{Two decisions for each of two opposing histories. Pick and Report count correct personal choices and public comparisons out of 64. All four counts topics with both decisions correct under both histories out of 32. Separate requests elicit the decisions in two calls to each system.}
-\label{tab:split}
-\end{table}
-
-\say{Which class should I book? Which class brings back a higher share of visitors?} Each method answers both questions under two opposing histories. Switching the habit should change only the booking. The joint task requires all four decisions to be correct (Table~\ref{tab:split}).
-
-QAMC gains 20 topics over \Base{} [62.50 points, 95\% interval 46.88 to 78.12]. The difference from Direct is $-6.25$ points [$-15.62$, 0.00]. On the 16 requests where habit and return rate disagree, every method reports the rate comparison correctly. \Base{} books the higher-rate class 14 times and QAMC twice. Asked for bookings alone, they choose correctly 13 and 16 times.
-
-
-
-
-
-Direct, \Base{} and QAMC use 64, 210 and 334 calls for 64 joint responses. Adjusted $p$ values against \Base{} and Direct are $<.001$ and $.50$.

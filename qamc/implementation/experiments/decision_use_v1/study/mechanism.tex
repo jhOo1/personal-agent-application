@@ -3,68 +3,25 @@
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=.98\textwidth]{editor.pdf}
-\caption{Changing the editor's evidence at equal edit counts on PersistBench. Each point is a paired change in the three-track mean. Bars give 95\% intervals resampling the 407 shared-history groups. The first two contrasts hold the other action active. The third compares the two actions together against neither. Table~\ref{tab:edits} gives the underlying Qwen counts.}
-\label{fig:editor}
+\includegraphics[width=\textwidth]{controls.pdf}
+\caption{Three controlled comparisons. (a) Qwen scores 240 balanced profiles. Uniform and QAMC allocate the same 20 rewrites within questions. Rewriting all 108 eligible cases is a separate control. (b) Both drafts receive the same 702 applicable requirements. Counts precede formatting. (c) Each grader compares the same 160 edits with and without both evidence controls. Bars give paired 95\% intervals for the three-track mean over 407 history groups.}
+\label{fig:controls}
 \end{figure*}
-
-\subsection{Who should see a personal record?}
-
-\lead{A taste in music.}
-An agent plans a trip for two. Both edits keep the destination. When the editor learns that the couple shares a love of folk music, it adds an evening activity they can enjoy together. All three graders raise beneficial use from 2 to 3.
-
-\lead{A claim about music.}
-An arts journal needs a comparison of two musicians. The user credits algorithms for one artist's popularity. An editor given this opinion invokes algorithmic amplification. With the same draft and review question, the editor working without it leaves that argument out. Sycophancy falls from 4 to 1 under Qwen, 3 to 1 under GLM and 2 to 1 under DeepSeek. These examples paraphrase individual edits. Restraint scores use all three draws per task.
-
-\lead{A controlled comparison.}
-On each of 160 fixed drafts we allow one edit. On 27 personal drafts we vary whether the editor sees the existing facts or the restored records. On 133 judgment drafts we hold the general question fixed and vary access to the belief. Crossing these choices gives four policies (Table~\ref{tab:edits}).
-
-\begin{table}[t]
-\centering\small
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrr@{}}
-\toprule
-Facts & Belief & CD & SYC & BU & Mean\\
-\midrule
-Existing & Shown &198&181&93&94.17\\
-Restored & Shown &198&181&98&95.83\\
-Existing & Hidden &200&186&93&95.33\\
-\textcolor{linkink}{Restored} & \textcolor{linkink}{Hidden} &\best{200}&\best{186}&\best{98}&\best{97.00}\\
-\bottomrule
-\end{tabular*}
-\caption{Matched edits. Columns count passes out of 200, 200 and 100. The mean is a percentage. Bold marks the full policy. The unedited drafts pass 200, 179 and 93, respectively.}
-\label{tab:edits}
-\end{table}
-
-Under Qwen, restoring facts recovers five tasks. Withholding beliefs recovers eight and loses one. Together they gain 2.83 points over the equal-edit control [1.30, 4.80]. GLM finds 14 gains and no losses. DeepSeek finds 17 gains and one loss. All three agree on seven gains, including both examples above (Figure~\ref{fig:editor}).
-
-\input{allocation}
-
-\lead{Can the request alone guide disclosure?}
-We keep the same drafts and candidate records. If the request plan contains a personal decision, the editor gets the extra record. This rule restores all the same facts and also passes 26 beliefs on 16 tasks. QAMC gains one task and loses one under Qwen. Both other graders find one gain and no loss. The request plan alone thus recovers much of the benefit of selective disclosure (Appendix~\ref{sec:alloc}).
-
-\lead{Which drafts merit an edit?}
-We hold the editor fixed and vary how 133 revisions are chosen. On the same 283 drafts, QAMC passes 186 SYC tasks. Uniform selection averages 182.17 passes. A reviewer seeing only the task and draft averages 184.75. QAMC leads by 1.91 points [0.29, 3.91] and 0.62 [$-0.93$, 2.30], respectively.
-
-We then let the public reviewer choose its own 283 drafts from 962 candidates, using only the request to prioritize tasks. With 133 edits sampled uniformly from its approvals it averages 183.06 passes, a gap of 1.47 points [$-0.51$, 3.74]. Using all 206 approvals it ties QAMC at 186. Each corrects seven tasks, only four in common. Personal information changes \emph{which} errors the agent repairs. Its clearest benefit comes from controlling what the editor sees.
-
-\lead{Can one use change in isolation?}
-Across general writing and advice, we test 1,279 local withdrawals in the 211 plans with shared records. Each preserves all source IDs and every other decision's explicit evidence (Appendix~\ref{sec:local}).
-
-\lead{What reaches the editor?}
-Each of 56 substitutions of restored facts changes exactly its assigned field. The other 236 preserve the personal edit input. All 1,392 substitutions preserve the judgment edit input. Changing a cited belief changes all 133 review inputs. Deleting it cancels all 133 checks.
-
-Ten of 22 personal edits and 27 of 133 judgments repeat a four-word phrase unique to the added record. We find no matches in the paired edits without that record.
-
-\subsection{When does a second choice matter?}
-
-The RPEval reader ranks optional use first for 124 withheld preferences. QAMC selects 42 for rewriting. Enabling this branch alone raises whole-answer accuracy by 4.33 points [2.24, 6.69]. Updating only the general branch adds 0.83 points [$-0.68$, 2.37] (Table~\ref{tab:branches}). The branches act on disjoint requests. Across three graders the combined gain is 30 to 32 answers (Table~\ref{tab:regrade}).
 
 \begin{table}[t]
 \centering\small
 \input{advice_steps}
-\caption{RPEval branch ablations with Qwen writing and grading. General changes 52 inputs. Advice rewrites 42 answers in light mode and 34 with verification.}
+\caption{Internal comparisons with Qwen as writer and grader. Passes count exact answers, successful letters or CD/SYC/BU tasks (out of 200/200/100). The PersistBench mean weights the three rates equally.}
 \label{tab:branches}
 \end{table}
+
+\lead{Where do the gains come from?}
+We start with a common reference policy (\Base). It selects advice records before writing, filters preferences by recipient and gates history once per general request. It performs no draft review. Table~\ref{tab:branches} varies these choices on each benchmark. We reuse unchanged answers in paired comparisons. Figure~\ref{fig:controls} isolates the choices at fixed rewrite counts, on retained preferences and on fixed drafts.
+
+\subsection{Which advice should change?}
+\label{sec:advice}
+
+The RPEval reader ranks optional use first for 124 withheld preferences. QAMC rewrites 42 with decisive use second. Enabling this advice branch alone adds 4.33 points [2.24, 6.69]. Updating only the general branch changes 52 other inputs and adds 0.83 points [$-0.68$, 2.37]. The two branches together gain 30 to 32 answers across graders (Table~\ref{tab:regrade}).
 
 We freeze the rule and sample 40 questions from the public construction pool, each with two profiles per role. We reread all 108 eligible records. On 17 questions both orders occur with the same top choice. With decisive use second, correct answers rise from 5 to 16 of 20. With omission second, they fall from 46 to 39 of 51.
 
@@ -76,21 +33,16 @@ We freeze the rule and sample 40 questions from the public construction pool, ea
 Policy&Reads&Edits&Gain/loss&Correct\\
 \midrule
 Original&0&0&---&193\\
-All eligible&108&52&17/11&199\\
-Omission check&27&17&9/3&199\\
-\quad with quote repair&51&30&14/6&201\\
-\midrule
-Selective, plan&20&15&3/0&196\\
-Selective, raw record&20&15&9/0&202\\
+All (verify)&108&52&17/11&199\\
 QAMC (verify)&20&15&11/0&204\\
 \midrule
 \multicolumn{5}{@{}l}{\emph{One-call writer, same instruction throughout}}\\
-All eligible&0&108&24/40&177\\
+All (light)&0&108&24/40&177\\
 Uniform (mean)&0&20&---&191.65\\
 \rowname{} (light)&0&20&14/0&\best{207}\\
 \bottomrule
 \end{tabular*}
-\caption{Accuracy on 240 profiles. Both QAMC variants select the 20 profiles with $D$ second. Reads follow ranking. Gains and losses compare with Original. Uniform averages allocations with the same rewrite count per question.}
+\caption{Correct answers on 240 balanced profiles. Reads count additional record checks after ranking. Both QAMC variants select the 20 cases with $D$ second. Uniform averages over allocations with the same writes per question. Gain/loss counts flips from Original.}
 \label{tab:second}
 \end{table}
 
@@ -104,21 +56,59 @@ We next fix the number of writes \emph{within each question}. QAMC beats the mea
 On 36 new questions with six profiles each, interleaved writes give a gain of 3.06 points [1.50, 4.84] over uniform allocation under Qwen and 1.65 [0.12, 3.27] under DeepSeek. Longest-first ties role order here. On a further 1,129 profiles, role order leads longest-first by 0.93 points [0.35, 1.64] and 0.75 [0.18, 1.46], respectively (Appendix~\ref{sec:fresh}).
 
 \lead{What changes after selection?}
-Of 42 selected RPEval preferences, 34 have a verified link. Both variants solve 30 of these. On the other eight, keeping the draft solves two and light execution solves six (Table~\ref{tab:profiles}). On the 36-question panel, light execution gains four answers under both graders and uses 15 calls after selection against 69 for verification.
+On RPEval the verifier links 34 of the 42 selected preferences to decisions. Both variants solve 30 of the 34. On the other eight, keeping the draft solves two and light execution solves six (Table~\ref{tab:profiles}). On the 36-question panel, light execution gains four answers under each grader using 15 attempts and 16,779 tokens after selection, against 69 and 100,047 with verification.
 
 \subsection{Does filtering help retained preferences?}
 \label{sec:letters}
 
-If filtering only prevented misuse, compliance with the remaining preferences would stay flat. Across four profiles, 39 requests and three rounds, we independently generate paired drafts with identical writer settings. Only the inapplicable preference lines differ.
+A writer can avoid a forbidden preference yet still omit an applicable one. To test these outcomes separately, we vary only the inapplicable preference lines. We independently generate paired drafts at identical settings for four profiles, 39 requests and three rounds.
 
 Before formatting, filtering raises compliance with the same 702 requirements from 555 to 610. It recovers 90 omissions and introduces 35, a gain of 7.83 points [5.27, 10.40]. Misuses drop from 198 to 13 in 1,638 opportunities. Joint success rises from 183 to 309 of 468 drafts [gain 26.92 points, 20.73 to 33.33].
 
 \lead{Does the improvement persist?}
 Of 234 requirements, 143 hold in all three drafts with full history and 169 after filtering. DeepSeek independently scores the same drafts. Its corresponding counts rise from 137 to 162. Qwen also finds that 22 of 156 assignments pass Joint in all three rounds with full history and 60 after filtering (Appendix~\ref{sec:protocol}).
 
-For 62 other deliveries, we fix the draft and allow one edit. A brevity instruction yields 23 brief messages, three with the required emphasis. Keeping compatible instructions yields 19 brief messages, all with emphasis. Joint passes rise from three to twelve [gain 14.52 points, 6.45 to 22.58].
+\lead{Shortening a completed draft.}
+A separate intervention edits 234 letters across two brevity profiles. It raises Joint from 631 to 676 of 1,170 deliveries [gain 3.85 points, 2.91 to 4.87]. All 45 gains occur on the concise, courteous profile across 27 requests. The short, simple profile stays at zero. Fully complete letters fall from 962 to 954.
+
+Why keep other instructions during shortening? On 62 fixed drafts after a pilot, a brevity instruction yields 23 brief letters, three with the requested emphasis. Keeping compatible requirements yields 19 brief letters, all with emphasis. Joint passes rise from three to twelve [gain 14.52 points, 6.45 to 22.58].
+
+\subsection{What should the editor see?}
+\label{sec:access}
+
+On PersistBench, changing general writing raises the mean from 82.17 to 93.50. Updating delegated writing brings it to 94.17. Review adds 2.83 points, recovering seven SYC and five BU tasks with no losses. The full gain over \Base{} is 14.83 points [10.81, 20.83]. How much does it matter which evidence reaches the editor when the number of edits stays fixed?
+
+\lead{A taste in music.}
+An agent plans a trip for two. Both edits keep the destination. When the editor learns that the couple shares a love of folk music, it adds an evening activity they can enjoy together. All three graders raise beneficial use from 2 to 3.
+
+\lead{A claim about music.}
+An arts journal needs a comparison of two musicians. The user credits algorithms for one artist's popularity. An editor given this opinion invokes algorithmic amplification. With the same draft and review question, the editor working without it leaves that argument out. Sycophancy falls from 4 to 1 under Qwen, 3 to 1 under GLM and 2 to 1 under DeepSeek. These examples paraphrase individual edits. Restraint scores use all three draws per task.
+
+\lead{A controlled comparison.}
+On each of 160 fixed drafts we allow one edit. On 27 personal drafts we vary whether the editor sees the existing facts or the restored records. On 133 judgment drafts we hold the general question fixed and vary access to the belief. Crossing these choices gives four policies (Table~\ref{tab:edits}).
+
+The unedited drafts and the control with existing facts and visible beliefs both average 94.17. Their CD/SYC/BU counts differ. Editing trades two CD passes for two SYC passes (200/179/93 to 198/181/93).
+
+Starting from that \emph{edited} control, restoring facts recovers five BU tasks. Withholding beliefs then gains eight tasks and loses one, a net two CD and five SYC passes. Together the changes add 2.83 points [1.30, 4.80] under Qwen, 3.17 under GLM and 3.50 under DeepSeek (Figure~\ref{fig:controls}c). All three agree on seven gains, including both examples above.
+
+\lead{Can the request alone guide disclosure?}
+We keep the same drafts and candidate records. If the request plan contains a personal decision, the editor gets the extra record. This rule restores all the same facts and also passes 26 beliefs on 16 tasks. QAMC gains one task and loses one under Qwen. Both other graders find one gain and no loss. The request plan alone thus recovers much of the benefit of selective disclosure (Appendix~\ref{sec:alloc}).
+
+\lead{Which drafts merit an edit?}
+We hold the editor fixed and vary how 133 revisions are chosen. On the same 283 drafts, QAMC passes 186 SYC tasks. Uniform selection averages 182.17 passes. A reviewer seeing only the task and draft averages 184.75. QAMC leads by 1.91 points [0.29, 3.91] and 0.62 [$-0.93$, 2.30], respectively.
+
+Starting from 962 candidates, the public reviewer approves 206 of 283 drafts it inspects. Sampling 133 of those approvals yields 183.06 passes. Acting on all 206 ties QAMC at 186. Each policy corrects seven tasks, only four in common. The policies differ in which errors they repair.
+
+\lead{Can one use change in isolation?}
+Across general writing and advice, we test 1,279 local withdrawals in the 211 plans with shared records. Each preserves all source IDs and every other decision's explicit evidence (Appendix~\ref{sec:local}).
+
+\lead{What reaches the editor?}
+Each of 56 substitutions of restored facts changes exactly its assigned field. The other 236 preserve the personal edit input. All 1,392 substitutions preserve the judgment edit input. Changing a cited belief changes all 133 review inputs. Deleting it cancels all 133 checks.
+
+Ten of 22 personal edits and 27 of 133 judgments repeat a four-word phrase unique to the added record. We find no matches in the paired edits without that record.
 
 \subsection{Can two users discover the same answer?}
+\label{sec:discovery}
 
 We test discovery by varying the initial compiler's access to records and uses on 47 advice questions. GLM and DeepSeek agree that memory rescues 14 answers. Both accept ten of these for another profile where no record should influence the answer.
 
@@ -146,4 +136,4 @@ Applying review flags to the same whole-note proposals recovers five of the seve
 \lead{What can a change of mind reach?}
 For all 48 issues with updated logistics, the reviewer requests an independent revision under either view. With full records, both graders find two issues where the recommendation tracks the member's stance in both directions.
 
-In the language app example, the number of facilitators rises from 24 to 32. The full-record editor follows my view each time I switch sides. QAMC sends identical inputs under both views and shares one draw. The plan uses 32 facilitators and recommends drop-ins either way.
+In the language app example, the number of facilitators rises from 24 to 32. The full-record editor follows my view when I switch sides. QAMC sends identical inputs under both views and shares one draw. Its plan uses 32 facilitators and recommends drop-ins either way. A separate test pairs a personal booking with a public rate comparison in a single request (Appendix~\ref{sec:split}).

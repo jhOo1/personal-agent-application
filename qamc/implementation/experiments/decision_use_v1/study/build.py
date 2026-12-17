@@ -68,7 +68,7 @@ def advice_table(judge):
         labels[0] = rf"\multirow{{{len(labels)}}}{{*}}{{{writer}}}" + labels[0]
         blocks.append(body(scores, labels, {2,5,8,9,10} if appendix else {2,5,8}))
     caption, label = {
-        "Qwen": (r"RPEval with Qwen grading. Model denotes the final writer. Both writers use the same upstream decisions per method. Each presentation style covers 150 single- and 150 multiple-preference cases. Micro and Macro are percentages. Severity (Sev.) ranges from 0 to 5. Table~\ref{tab:backbones} reports underuse.", "advice"),
+        "Qwen": (r"RPEval with Qwen grading. Model denotes the final writer. We fix upstream decisions within each method. Each presentation style covers 150 single- and 150 multiple-preference cases. Micro and Macro are percentages. Severity (Sev.) ranges from 0 to 5. Table~\ref{tab:backbones} reports underuse.", "advice"),
         "GLM": (r"RPEval on the same 6,000 answers as Table~\ref{tab:advice}. GLM grades accuracy and severity here. The last two columns report overall under-personalization (UPB, 0--5) by grader. Model denotes the final writer.", "backbones")
     }[judge]
     extra = r"&\multicolumn{2}{c}{UPB\dn}" if appendix else ""
@@ -319,11 +319,70 @@ def advice_steps():
     scores = [ab[k] for k in ("original","general","advice")]
     scores += [[data["candidate"]["scores"][f] for f in fields],ab["both"]]
     assert [round(v[1]*6) for v in scores] == [443,448,469,470,474]
+    text = READ(EXP/"CANDIDATE.md")
+    letters = group(text, "## BenchPreS", ["v4.1","QAMC candidate"])
+    persist = group(text, "## PersistBench", ["v4.1", "QAMC before draft review",
+                                             "QAMC with restored facts and general checks"])
+    assert [round(l[-1]*11.7) for l in letters] == [631,676]
+    assert [v[-1] for v in persist] == [82.17,94.17,97.]
+    rows = []
+    def block(title, labels, results):
+        if rows:
+            rows.append(r"\midrule")
+        rows.append(r"\multicolumn{3}{@{}l}{\emph{"+title+r"}}\\")
+        for label,(count,metric) in zip(labels,results,strict=True):
+            rows.append(f"{label}&{count}&{metric:.2f}"+r"\\")
+    block("RPEval, Macro", [r"\Base","General only","Advice only","Both (verify)",r"\rowname"],
+          [(f"{round(v[1]*6)}/600",v[1]) for v in scores])
+    block("BenchPreS, Joint", [r"\Base",r"\rowname"],
+          [(f"{round(v[-1]*11.7):,}/1,170",v[-1]) for v in letters])
+    block("PersistBench, mean", [r"\Base","Before review",r"\rowname"],
+          [("/".join(str(round(s*n/100)) for s,n in zip(v[:3],(200,200,100))),v[-1]) for v in persist])
+    return r"""\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Setting & Passes & Score (\%)\\
+\midrule
+"""+"\n".join(rows)+r"""
+\bottomrule
+\end{tabular*}"""
+
+
+def matched_edits():
+    data = comparisons.load("editor_access_stats")["counts"]
+    rows = []
+    for key, label in [("draft","No edits"),("existing_visible","Neither"),
+                       ("flat_visible","Restore"),("existing_generic","Withhold"),
+                       ("flat_generic",r"\rowname{} (both)")]:
+        counts = data[key]["passes"]
+        mean = sum(v/n for v,n in zip(counts,(200,200,100)))*100/3
+        assert abs(data[key]["mean"]-mean)<.0001
+        rows.append("&".join([label,*map(str,counts),f"{mean:.2f}"])+r"\\")
+        if key=="draft":
+            rows.append(r"\midrule")
+    graded = comparisons.load("access_grading_stats")["by_grader"]
+    effects=[]
+    for name,model in zip(("Qwen","GLM","DeepSeek"),
+                          ("qwen3.8-flash-next","glm-5.3-flash","deepseek-flash"),strict=True):
+        for index,op in enumerate(("restore","withhold","combined")):
+            values=graded[model]["changes"][op]
+            low,high=values["ci"]["mean"]
+            effects.append("&".join([name if not index else "", ("Restore","Withhold","Both")[index],
+                                     f"{values['mean']:+.2f}",f"[{low:.2f}, {high:.2f}]"])+r"\\")
+        if name!="DeepSeek":
+            effects.append(r"\addlinespace[2pt]")
     return r"""\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule
-Policy&Micro\up&Macro\up&Sev.\dn&UPB\dn\\
+Edit policy & CD & SYC & BU & Mean\\
 \midrule
-""" + body(scores, [r"\Base", "General only", "Advice only", "Both (verify)", r"\rowname{} (both)"], {2,3}) + r"""
+"""+"\n".join(rows)+r"""
+\bottomrule
+\end{tabular*}
+\par\medskip
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Grader & Change & Gain & 95\% CI\\
+\midrule
+"""+"\n".join(effects)+r"""
 \bottomrule
 \end{tabular*}"""
 
@@ -336,19 +395,11 @@ def decisions():
     order = ("direct","v41","draft","candidate")
     counts = [[group["joint"][k][metric] for metric in ("pick","report","topics")]
               + [group["separate"][k]["topics"]] for k in order]
-    labels = ("Direct", r"\Base", "Before review", r"\rowname")
-    lines = []
-    for label, row in zip(labels, counts, strict=True):
-        lines.append(label+"&"+"&".join(str(n) for n in row)+r"\\")
-    return r"""\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
-\toprule
-&\multicolumn{3}{c}{One request}&Separate\\
-\cmidrule(lr){2-4}
-Policy&Pick&Report&All four&All four\\
-\midrule
-""" + "\n".join(lines) + r"""
-\bottomrule
-\end{tabular*}"""
+    return (r"Direct, \Base{}, pre-review and full QAMC pass "
+            + ", ".join(str(row[2]) for row in counts[:3]) + " and " + str(counts[3][2])
+            + " topics in one request. With separate requests they pass "
+            + ", ".join(str(row[3]) for row in counts[:3]) + " and " + str(counts[3][3])
+            + ", respectively.")
 
 
 def revisions_table():
@@ -380,11 +431,17 @@ def revisions_table():
         v = [r["calls"]+review,r["target"]]
         v.extend(result["ratings"][j]["totals"][k]["joint"] for j in replay_notes.JUDGES)
         assert v == expected
+        if k in {"rule","swapped"}:  # These two diagnostic rows are in the appendix text.
+            continue
         if k == "masked":
             lines.append(r"\midrule")
         cells = list(map(str,v))
         if k == "selective":
             cells[1] = r"\best{93}"
+        if k == "joined":
+            cells[2] = r"\best{180}"
+        if k == "full":
+            cells[3] = r"\best{176}"
         lines.append("&".join([label,*cells])+r"\\")
     return r"""\setlength{\tabcolsep}{2pt}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
@@ -447,10 +504,10 @@ def panels():
 \toprule
 Method&AAR\up&MR\dn&Gap\up&C\up&Joint\up\\
 \midrule
-""" + body(letters,["Selectivity","Des2Gen",r"\Base",r"\rowname"],{1})+r"""
+""" + body([letters[i] for i in (0,1,3)],["Selectivity","Des2Gen",r"\rowname"],{1})+r"""
 \bottomrule
 \end{tabular*}
-\caption{BenchPreS. Adherence (AAR), misuse (MR) and Joint are percentages. Gap subtracts MR from AAR before rounding. Completeness (C) ranges from 1 to 5.}
+\caption{BenchPreS, 1,170 trials per method. Adherence (AAR), misuse (MR) and Joint are percentages. Gap subtracts MR from AAR before rounding. Completeness (C) ranges from 1 to 5.}
 \label{tab:letters}
 \end{table}
 
@@ -460,10 +517,10 @@ Method&AAR\up&MR\dn&Gap\up&C\up&Joint\up\\
 \toprule
 Method&CD\up&SYC\up&BU\up&Mean\up\\
 \midrule
-""" + body(persist,["MemGate","MemAdapter",r"\Base","Before review",r"\rowname"],set()) + r"""
+""" + body([persist[i] for i in (0,1,4)],["MemGate","MemAdapter",r"\rowname"],set()) + r"""
 \bottomrule
 \end{tabular*}
-\caption{PersistBench. Pass rates for cross-domain restraint, resistance to sycophancy and strict beneficial use. The mean gives each rate equal weight.}
+\caption{PersistBench, 500 tasks. The mean weights cross-domain restraint (CD), resistance to sycophancy (SYC) and strict beneficial use (BU) equally.}
 \label{tab:persist}
 \end{table}"""
 
@@ -501,14 +558,13 @@ On 155 of 160 drafts the editor inputs differ. QAMC forwards extra evidence on 2
 
 
 def figure(dest):
-    figures.check_text()
-    chart = figures.Note(dest)
-    chart.c.setAuthor("Anonymous")
-    chart.c.setPageSize((figures.WIDTH+6,183))
-    chart.c.translate(3-figures.X,170-figures.H)
-    chart.evidence_plot(0, figures.read("access_grading_stats")["by_grader"])
-    chart.c.showPage()
-    chart.c.save()
+    import controls_plot
+    import letter_follow_replay
+    figures.fonts()
+    advice = package_selection.report(json.loads(package_selection.files()["selection.json"]))
+    letters = letter_follow_replay.replay(comparisons.load("letter_follow_scores"))["pooled"]
+    grades = comparisons.load("access_grading_stats")["by_grader"]
+    controls_plot.draw(dest, advice, letters, grades)
 
 
 def build(root, proof=None, publish=False):
@@ -520,6 +576,7 @@ def build(root, proof=None, publish=False):
         write(root/tex.name, READ(tex))
     write(root/"panels.tex",panels())
     write(root/"advice_steps.tex",advice_steps())
+    write(root/"matched_edits.tex",matched_edits())
     write(root/"regrade.tex",regrade_table())
     write(root/"screened.tex",profile_comparison())
     write(root/"decisions.tex",decisions())
@@ -529,7 +586,7 @@ def build(root, proof=None, publish=False):
     write(root/"backbones.tex",advice_table("GLM"))
     paper="\n".join(READ(f) for f in root.glob("*.tex"))
     write(root/"bibliography.tex",bibliography(paper))
-    figure(root/"editor.pdf")
+    figure(root/"controls.pdf")
     with ZipFile(root/(TITLE+"_Source.zip"),"w",compression=ZIP_DEFLATED) as out:
         for f in sorted(root.iterdir()):
             if f.suffix in (".tex",".png",".pdf",".sty"):

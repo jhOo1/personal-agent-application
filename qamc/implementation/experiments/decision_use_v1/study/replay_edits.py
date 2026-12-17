@@ -92,7 +92,7 @@ def replay(rows):
             effects[k][j] = dict(points=points, mean=round(sum(points)/3, 4), ci=ci[j, k],
                                  wins=len(wins), losses=len(losses))
         effects[k]["agreement"] = [len(set.intersection(*(flips[j, k][i] for j in JUDGES))) for i in (0, 1)]
-    return {"Table 4": counts, "Figure 3": effects}
+    return {"Table 7": counts, "Evidence effects": effects}
 
 
 if __name__ == "__main__":

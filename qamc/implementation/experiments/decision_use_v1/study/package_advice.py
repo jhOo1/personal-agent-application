@@ -200,7 +200,7 @@ in letters.json (see README_Letters.md). No new generation is needed.
 README_Briefs.md describes the paired statements and recommendations,
 the outcome definitions and the exact paired tests in this new diagnostic.
 
-## Table 4 and Figure 3
+## Table 7 and Figure 3c
 
     python -I -B -S replay_edits.py
     python -I -B -S replay_request.py
@@ -213,7 +213,7 @@ and 133 judgment edits, including five identical personal inputs. Both rules
 keep the same candidates and edit locations. The paired contrast subtracts
 each rule from the full policy. Intervals cover the three-track mean change.
 
-## Table 2 and the letter studies
+## Table 2, Figure 3b and the letter studies
 
     python -I -B -S replay_letters.py
     python -I -B -S letter_follow_replay.py
@@ -253,7 +253,7 @@ We use the exact mean and resample whole questions 10,000 times.
 The first command reconstructs Tables 1 and 9, with the writer named first.
 Each anonymous row preserves question group, preference count and four grades
 per method. It applies Holm correction to all 16 paired sign-flip tests.
-The second command replays the branch switches in Table 5 for light execution.
+The second command replays the branch switches in Table 4 for light execution.
 The third compares role order, record length and uniform allocation on the
 31 mixed-order questions. The remaining assignments contribute zero paired
 change to the estimate on 1,129 profiles.
@@ -282,11 +282,11 @@ Micro pools 1,906 preferences. Macro averages 600 whole-answer outcomes. Both ar
 
 Each row of direct.json contains three binary fields for link availability, QAMC success and direct-writing success under Qwen grading. Rows are sorted within panels and have no cross-file identifiers. Each printed triple gives QAMC correct, direct correct and selected count. The ranking is shared by both arms. Without a link QAMC keeps the draft. The Additional row uses the selected subset of 1,129 profiles.
 
-## Table 6 and the associated allocation comparison
+## Table 5 and the associated allocation comparison
 
     python -I replay_advice.py
 
-The 40 questions each have six profiles, two for each reference role. A row is a request with one preference. Each binary outcome scores the generated reply on the preference. The same reply has the same score across policies. Reference roles are used in evaluation only.
+Figure 3a uses the one-call comparison. The 40 questions each have six profiles, two for each reference role. A row is a request with one preference. Each binary outcome scores the generated reply on the preference. The same reply has the same score across policies. Reference roles are used in evaluation only.
 
 ## Reading the panel
 

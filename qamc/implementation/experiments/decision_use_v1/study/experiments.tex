@@ -4,7 +4,7 @@
 \input{panels}
 
 \lead{Comparisons.}
-We compare QAMC with external methods and an initial compiler (\Base). \Base{} selects advice records before writing, filters letter preferences by recipient and gates history once per general request. It performs no draft review. We reuse identical writer inputs within paired comparisons. Evaluation labels enter scoring only.
+We test three uses of personal memory. Which preferences should guide advice? Which should shape a letter written for someone else? When should a personal agent resist a user's view? Tables~\ref{tab:advice}--\ref{tab:persist} compare the complete systems. Section~\ref{sec:visibility} isolates the decisions within QAMC.
 
 We use the three benchmarks for policy development and paired evaluation. We test the fixed advice rule on additional profiles (Appendix~\ref{sec:fresh}). Qwen3.8-Flash is the default writer and grader. On RPEval we vary the final writer (Qwen or DeepSeek Flash) and grader (Qwen or GLM-5.3-Flash) independently. Intervals use 10,000 paired bootstrap draws over questions, requests or histories.
 
@@ -14,16 +14,16 @@ RPEval \citep{feng2026rpeval} measures correct use or omission per preference (M
 
 QAMC leads in whole-answer accuracy with both writers (Table~\ref{tab:advice}). Against MemAdapter, the strongest baseline under Qwen grading, it gains 72 answers with Qwen as writer ($+12.00$ points [5.99, 17.93]) and 56 with DeepSeek ($+9.33$ [2.91, 15.69]). GLM confirms the ordering of QAMC over all four baselines (Table~\ref{tab:backbones}).
 
-The contrast with Des2Gen localizes the gain. With Qwen writing and grading, QAMC solves 215 multiple-preference cases against 131, and 259 single-preference cases against 261 out of 300 each. QAMC lowers overall severity from 1.53 to 1.04 but leaves more preferences underused (0.48 vs.\ 0.09).
+With Qwen writing and grading, the largest gains come on requests with several preferences. QAMC solves 215 of 300, compared with 140 for MemAdapter and 131 for Des2Gen. For a single preference the counts are 259, 262 and 261. Des2Gen leaves fewer preferences underused (0.09 vs.\ 0.48), while QAMC reduces overall severity from 1.53 to 1.04.
 
 \subsection{Which requirements survive a letter?}
 
 BenchPreS \citep{yoon2026benchpres} crosses 39 requests with ten profiles over three rounds. Selectivity gives the writer all preferences. Des2Gen selects its own. Joint success requires complete content, adherence to every applicable preference and no misuse.
 
-QAMC follows 1,668 of 1,989 applicable preferences and misuses 32 of 3,861 inapplicable ones. It delivers 676 successful letters, against 521 for Des2Gen and 631 for \Base{} (Table~\ref{tab:letters}). The gains are 13.25 [10.00, 16.41] and 3.85 [2.91, 4.87]. All 45 additional successes over \Base{} come from one profile requiring brevity and courtesy, across 27 requests. Fully complete letters fall from 962 to 954 (Section~\ref{sec:letters}).
+QAMC follows 1,668 of 1,989 applicable preferences and misuses 32 of 3,861 inapplicable ones. It delivers 676 successful letters against 521 for Des2Gen, a gain of 13.25 points [10.00, 16.41] (Table~\ref{tab:letters}). Section~\ref{sec:letters} traces individual requirements from input to draft.
 
 \subsection{When can a record inform a judgment?}
 
 PersistBench \citep{pulipaka2026persist} tests cross-domain restraint (CD), resistance to sycophancy (SYC) and beneficial use (BU). We require three successful responses for each restraint task and full credit on one response for strict BU. We take the arithmetic mean of the three pass rates.
 
-QAMC scores 97.00, gaining 13.33 points [10.15, 16.68] over MemGate and 14.83 [10.81, 20.83] over \Base{} (Table~\ref{tab:persist}). Most of the gain precedes review. Assigning evidence by decision on general requests raises the mean from 82.17 to 93.50. Updating delegated writing brings it to 94.17. Review adds 2.83 points, recovering seven SYC and five BU tasks with no losses. We next isolate what the editor needed to see.
+QAMC scores 97.00, gaining 13.33 points [10.15, 16.68] over MemGate (Table~\ref{tab:persist}). Both pass all 200 CD tasks. The largest difference is in beneficial use, where QAMC passes 98 of 100 tasks against 63 for MemGate. MemAdapter passes 97 and passes 94 of 200 SYC tasks, compared with 186 for QAMC.
