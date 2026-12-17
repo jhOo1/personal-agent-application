@@ -59,6 +59,20 @@ def check():
         delta=[x["q"+suffix]-x["d"+suffix] for x in cross["requests"]]
         assert interval(delta,[10]*39)==expected
     print("Letter agreement",t["q_agree"]+t["d_agree"],t["n"],"kappa",round(kappa,4))
+    # In each block the sum of passes counts double accepts twice, disagreements once.
+    for title,sign,expected in (("both",-1,[6.92,2.31,11.79]),("either",1,[13.59,8.46,18.72])):
+        counts=[]
+        for row in cross["requests"]:
+            assert row["n"]==20
+            pair=[]
+            for k in ("q","d"):
+                doubled=row[k]+row[k+"_original"]+sign*(10-row[k+"_agree"])
+                assert doubled%2==0 and 0<=doubled<=20
+                pair.append(doubled//2)
+            counts.append(pair)
+        change=interval([ours-base for ours,base in counts],[10]*39)
+        assert change==expected
+        print("Letter acceptance",title,list(map(sum,zip(*counts))),change)
     renderer=load("letter_equal_render")
     assert renderer["totals"]["rendered"]==renderer["totals"]["before"]==521
     assert renderer["controls"]==dict(apply=621,marked=621,with_emphasis=702,direct=468,edits=40)
