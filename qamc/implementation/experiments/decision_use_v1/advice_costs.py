@@ -150,6 +150,7 @@ def inspect(private):
     # Retrieve each actual prior and both terminal packets. MemGate uses local weights.
     prepared=gates.prepare(private)
     for k,(t,h,_) in panel.items():
+        before=stats['RP-Reasoner'].copy(),stages['RP-Reasoner'].copy()
         votes=dict(prepared.existing[k])
         for v,wire in gates.requests(t,h).items():
             if v in votes:
@@ -166,6 +167,13 @@ def inspect(private):
                     return raw
                 votes[v]=jobs.validated(CounterClient(journal,"RP-Reasoner"),RP+"/vote/"+sha(wire),
                                         "RPR_"+v,wire,valid)
+        # The released filter is local. Each retained record additionally carries
+        # its fused intent from the two ranking prompts in the Figure 17 writer.
+        if prepared.keep[k]:
+            delta=stats['RP-Reasoner']-before[0]
+            assert delta['calls']>=2
+            stats['MemGate'].update(delta)
+            stages['MemGate'].update(stages['RP-Reasoner']-before[1])
         wires=gates.packets(t,h,votes,prepared.keep[k],prepared.subset)
         for arm,wire in wires.items():
             if prepared.written[k][0]==wire:

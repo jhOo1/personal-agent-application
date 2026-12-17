@@ -10,7 +10,7 @@ from unittest.mock import patch
 import json
 
 from choice_density import PROMPT
-from ds_full_run import roster, FIELDS
+from ds_full_run import roster, FIELDS, WRITER
 from rp_gate_run import Checked, QWEN, GLM
 
 NAME = "advice-endpoints-v1"
@@ -23,9 +23,14 @@ def main():
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--live", action="store_true")
     mode.add_argument("--replay", action="store_true")
-    p.add_argument("--glm", action="store_true", help="Rescore frozen Qwen outputs without regeneration")
+    p.add_argument("--glm", action="store_true", help="Rescore frozen outputs without regeneration")
+    p.add_argument("--deepseek", action="store_true")
+    global NAME
     cfg = p.parse_args()
     judge = GLM if cfg.glm else QWEN
+    writer = WRITER if cfg.deepseek else QWEN
+    if cfg.deepseek:
+        NAME = "advice-endpoints-ds-v1"
     args, panel, _, refs = roster(cfg.private)
     args.live, args.replay, args.expected_slots = cfg.live, cfg.replay, 5
     import note_run
@@ -44,7 +49,7 @@ def main():
             pairs[k, arm] = slot
             requests[slot] = req
     assert len(requests) == 783
-    lock = sha([NAME, QWEN, PROMPT, [[k, a, slot, sha(panel[k][2])] for (k,a),slot in pairs.items()]])
+    lock = sha([NAME, writer, PROMPT, [[k, a, slot, sha(panel[k][2])] for (k,a),slot in pairs.items()]])
     print("Frozen wire and roster", lock, flush=True)
 
     class Dispatch(note_run.Dispatch):
@@ -76,11 +81,12 @@ def main():
         return dict(text=text)
 
     if cfg.glm:
-        assert lock == "8363fd009757d399307a373bba98a776fb9458d440ca776eb93ac4919c700746"
+        assert lock == ("773379f27db003df0887e450bc23ae01d7108baa21ea0c3183994765673f4fa7" if cfg.deepseek else
+                        "8363fd009757d399307a373bba98a776fb9458d440ca776eb93ac4919c700746")
         with patch.object(args, "live", False), patch.object(args, "replay", True):
-            texts = stage("write", requests, write)
+            texts = stage("write", requests, write, writer)
     else:
-        texts = stage("write", requests, write)
+        texts = stage("write", requests, write, writer)
     if not (cfg.live or cfg.replay):
         return
     assert set(texts) == set(requests)
@@ -118,6 +124,8 @@ def main():
         out = dict(arms=ARMS, fields=FIELDS, prompt=PROMPT, rows=rows, uses=uses,
                    draws=len(texts), grades=len(scores))
         target = 'history_endpoints_glm.json' if cfg.glm else 'history_endpoints.json'
+        if cfg.deepseek:
+            target=target.replace('endpoints','endpoints_ds')
         Path(__file__).with_name(target).write_text(json.dumps(out, separators=(",", ":"))+"\n",
                                                      encoding="utf8")
 

@@ -30,6 +30,8 @@ def inspect(private):
             usage[k] = rec["usage"]
         return rec
 
+    import rp_gate_inputs as gates
+    keep = gates.masks(args, panel)
     export = {}
     for method in tw.METHODS:
         folder = args.out / (full.NAME + "-" + method + "-write")
@@ -45,7 +47,11 @@ def inspect(private):
             with patch.object(rp_gate_run, "read", capture):
                 answer = run(replay, key) if run else full.qamc(replay, key, task, records)["text"]
             assert answer == row["text"] and replay.trace == row["trace"]
-            for _, slot, wire, response, _ in replay.trace:
+            # An empty gate emits INTENTS=None and removes all sources. Only the
+            # terminal writer then uses an LLM, even when replay builds both priors.
+            for stage, slot, wire, response, _ in replay.trace:
+                if method == 'MemGate' and not keep[key] and stage in ('RPR_MLE','RPR_IPE'):
+                    continue
                 fields = usage[slot, wire, response]
                 counts["calls"] += 1
                 if fields:
@@ -53,6 +59,9 @@ def inspect(private):
                     counts["output"] += fields["completion_tokens"]
                     counts["tokens"] += fields["total_tokens"]
                     counts["receipts"] += 1
+        if method == 'MemGate':
+            assert counts['calls'] >= len(panel) + 2 * sum(map(bool, keep.values()))
+            assert counts['calls'] == counts['receipts']
         export[method] = dict(n=len(panel), **counts)
         print(method, export[method], flush=True)
     return export
