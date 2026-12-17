@@ -12,6 +12,8 @@ from ma_transfer_run import NAME as MA
 
 NAME = "ds-full-rpeval-1"
 FIELDS = ("Micro", "Macro", "Judge", "FB", "UPB", "RII", "LF", "VG")
+TRANSIENT = {"HTTP 500", "HTTP 502", "HTTP 503", "HTTP 504", "TimeoutError",
+             "ConnectionResetError", "RemoteDisconnected", "Empty answer", "Invalid chat response"}
 
 
 def roster(private):
@@ -73,7 +75,15 @@ class Tagged:
                 continue
             break
         else:
-            text = self.client.ask(own, stage, wire)
+            try:
+                text = self.client.ask(own, stage, wire)
+            except f.Interrupted as error:
+                # Do not issue another draw for a completed, capped or invalid decision.
+                # The journal already exhausted this slot with no provider answer.
+                if str(error) not in TRANSIENT:
+                    raise
+                own += "/transport-recovery"
+                text = self.client.ask(own, stage, wire)
             prior = None
         if stage == "IPE":
             self.rank = text
@@ -181,6 +191,7 @@ def main(opts):
         nonlocal shared
         if shared is None:
             shared = notes.Shared(folder, rpm=18, per_key=15)
+            shared.timeout = 420
         return shared
 
     def stage(part, model, inputs, fn):
