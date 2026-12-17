@@ -322,6 +322,15 @@ def main(opts):
         for model in JUDGES:
             def score(c, k):
                 grades = grade_with_recovery(panel[k][2], texts[k]["text"], args.assets, c)
+                # Same missing-field policy as ma_transfer_run. A parse failure
+                # cannot replace a usable grade or trigger another generation.
+                missing = [field for field in FIELDS if grades.get(field) is None]
+                if missing:
+                    class Recover:
+                        def ask(self, slot, kind, wire):
+                            return c.ask("recover/"+slot, kind, wire)
+                    extra = grade_with_recovery(panel[k][2], texts[k]["text"], args.assets, Recover())
+                    grades.update({field: extra[field] for field in missing})
                 validate({"v41": grades, "candidate": grades}, clusters[k][1])
                 return dict(scores=grades)
             inputs = {k: sha([panel[k][2], t["text"]]) for k,t in texts.items()}
