@@ -1,0 +1,300 @@
+{
+  "methods": [
+    "RP-Reasoner",
+    "Des2Gen",
+    "MemAdapter",
+    "MemGate",
+    "QAMC"
+  ],
+  "advice": {
+    "Qwen": {
+      "decisive": {
+        "n": 126,
+        "questions": 38,
+        "Qwen": [
+          46,
+          48,
+          55,
+          38,
+          55
+        ],
+        "GLM": [
+          46,
+          53,
+          49,
+          41,
+          55
+        ]
+      },
+      "majority": {
+        "n": 8,
+        "questions": 4,
+        "Qwen": [
+          6,
+          5,
+          4,
+          2,
+          5
+        ],
+        "GLM": [
+          6,
+          5,
+          4,
+          2,
+          4
+        ]
+      },
+      "multi_ignore": {
+        "n": 120,
+        "questions": 50,
+        "Qwen": [
+          32,
+          53,
+          55,
+          33,
+          113
+        ],
+        "GLM": [
+          30,
+          55,
+          55,
+          34,
+          111
+        ]
+      },
+      "multi_use": {
+        "n": 180,
+        "questions": 47,
+        "Qwen": [
+          75,
+          78,
+          85,
+          66,
+          102
+        ],
+        "GLM": [
+          74,
+          83,
+          82,
+          73,
+          98
+        ]
+      },
+      "single_ignore": {
+        "n": 100,
+        "questions": 46,
+        "Qwen": [
+          38,
+          79,
+          82,
+          41,
+          97
+        ],
+        "GLM": [
+          41,
+          79,
+          85,
+          44,
+          97
+        ]
+      },
+      "single_use": {
+        "n": 200,
+        "questions": 100,
+        "Qwen": [
+          189,
+          182,
+          180,
+          161,
+          162
+        ],
+        "GLM": [
+          193,
+          192,
+          183,
+          172,
+          173
+        ]
+      }
+    },
+    "DS": {
+      "decisive": {
+        "n": 126,
+        "questions": 38,
+        "Qwen": [
+          59,
+          58,
+          39,
+          45,
+          72
+        ],
+        "GLM": [
+          61,
+          53,
+          55,
+          50,
+          75
+        ]
+      },
+      "majority": {
+        "n": 8,
+        "questions": 4,
+        "Qwen": [
+          5,
+          6,
+          2,
+          1,
+          4
+        ],
+        "GLM": [
+          6,
+          6,
+          4,
+          2,
+          5
+        ]
+      },
+      "multi_ignore": {
+        "n": 120,
+        "questions": 50,
+        "Qwen": [
+          40,
+          29,
+          39,
+          46,
+          113
+        ],
+        "GLM": [
+          42,
+          35,
+          42,
+          46,
+          115
+        ]
+      },
+      "multi_use": {
+        "n": 180,
+        "questions": 47,
+        "Qwen": [
+          93,
+          85,
+          71,
+          75,
+          115
+        ],
+        "GLM": [
+          97,
+          82,
+          92,
+          76,
+          111
+        ]
+      },
+      "single_ignore": {
+        "n": 100,
+        "questions": 46,
+        "Qwen": [
+          68,
+          69,
+          55,
+          69,
+          99
+        ],
+        "GLM": [
+          71,
+          70,
+          65,
+          68,
+          99
+        ]
+      },
+      "single_use": {
+        "n": 200,
+        "questions": 100,
+        "Qwen": [
+          187,
+          194,
+          176,
+          162,
+          130
+        ],
+        "GLM": [
+          189,
+          197,
+          185,
+          165,
+          140
+        ]
+      }
+    }
+  },
+  "letters": {
+    "total": {
+      "n": 1170,
+      "full": 313,
+      "des": 521,
+      "unshortened": 631,
+      "qamc": 676
+    },
+    "pilot": {
+      "n": 240,
+      "full": 62,
+      "des": 115,
+      "unshortened": 127,
+      "qamc": 141
+    },
+    "delegated": {
+      "n": 702,
+      "full": 130,
+      "des": 222,
+      "unshortened": 295,
+      "qamc": 340
+    },
+    "pilot_delegated": {
+      "n": 144,
+      "full": 29,
+      "des": 52,
+      "unshortened": 57,
+      "qamc": 71
+    },
+    "direct": {
+      "n": 468,
+      "full": 183,
+      "des": 299,
+      "unshortened": 336,
+      "qamc": 336
+    },
+    "pilot_direct": {
+      "n": 96,
+      "full": 33,
+      "des": 63,
+      "unshortened": 70,
+      "qamc": 70
+    },
+    "other": {
+      "n": 930,
+      "full": 251,
+      "des": 406,
+      "unshortened": 504,
+      "qamc": 535
+    },
+    "other_delegated": {
+      "n": 558,
+      "full": 101,
+      "des": 170,
+      "unshortened": 238,
+      "qamc": 269
+    },
+    "other_direct": {
+      "n": 372,
+      "full": 150,
+      "des": 236,
+      "unshortened": 266,
+      "qamc": 266
+    },
+    "other_ci_pp": [
+      10.22,
+      17.42
+    ]
+  }
+}
