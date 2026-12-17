@@ -1,5 +1,5 @@
 \begin{abstract}
-My preference for quiet helps a personal agent choose a caf\'e. Should the agent also pass along my belief that quiet caf\'es serve better food when it checks a recommendation? We separate which answers an agent revisits from which records it gives the writer. On PersistBench, varying the evidence for 160 fixed edits raises the mean score across 500 tasks by 2.83--3.50 points. A simple task rule matches this score but forwards more beliefs. In advice, restoring a supporting preference corrects five or six answers on 36 new requests, depending on the grader. In letters, other records affect how faithfully the writer follows a retained preference. Across four BenchPreS profiles, replacing competing style requests with unrelated habits of the same length in words raises adherence to retained requirements by 5.98--6.84 points. On new letters near ceiling, removing context costs one writer 14 of 432 checks and gains another three.
+My preference for quiet can guide a caf\'e choice. Should my belief that quiet caf\'es serve better food guide a check of the ratings? We separate which answers an agent revisits from which records reach the writer. On PersistBench, varying evidence for 160 edits raises the mean over 500 tasks by 2.83--3.50 points. A simple rule matches this score but forwards more beliefs. In first-round Qwen letters for four BenchPreS profiles, replacing competing instructions with unrelated habits at equal word count raises adherence by 6.84 points under Qwen grading and 5.98 under DeepSeek. On new letters near ceiling, removing context costs Qwen 14 of 432 checks and gains DeepSeek three. QAMC leads on three development benchmarks but can discard useful support on new advice requests. Restoring it in nine cases brings a variant to 30 of 36 against 36 for RP-Reasoner.
 \end{abstract}
 
 \section{Introduction}
@@ -22,7 +22,7 @@ These examples suggest three distinctions for personal agents that act on a user
 Quiet matters for a meeting and has little bearing on takeout. Calling a preference optional leaves open whether it matters at all or how much weight it deserves.
 
 \lead{Discovery $\ne$ differentiation.}
-My allergy might lead the agent to Oak's tofu bowl. A colleague without the allergy might happily order it too. We test whether an answer found with one history also works for a second user (Appendices~\ref{sec:discovery} and~\ref{sec:proposal}).
+My allergy might lead the agent to Oak's tofu bowl. A colleague without the allergy might happily order it too. Of 14 answers that improve for one user, ten also pass for another. In a separate booking test, raw history finds eight shared optima that both guests miss, compared with five for compiled evidence (Appendix~\ref{sec:discovery}).
 
 \lead{Admission $\ne$ realization.}
 A writer can see an applicable preference and still overlook it. We test whether changing the \emph{other} records in a letter prompt affects how well the writer follows the ones that stay.
