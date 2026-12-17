@@ -2,7 +2,7 @@
 A preference can help an agent find an option, identify an omission or question an assumption. QAMC binds these uses to decisions. The distinction matters most when the record that draws attention to a problem would bias its solution. The agent can then revisit the answer while leaving the record out of the edit.
 
 \section*{Limitations}
-We used the three benchmarks to develop and compare the policies. We also tested the fixed advice rule on additional questions and separated the letter editing pilot in our analysis. RPEval varies the full generation backbone. Letters and persistent histories use Qwen. Longer interactions would let us study how the scope of a preference changes as the user revises it.
+RPEval varies the full generation backbone, while the letter and persistent-history studies use Qwen. New letter requests reuse the same ten profiles. Model graders differ on the size of the letter improvement, even with identical drafts and rubrics. Evaluating correspondence with the authors and recipients would help establish which omissions matter most to them.
 
 \section*{Ethical Considerations}
 An agent can use a dietary constraint to order lunch without telling colleagues about it. Withholding a record during revision leaves details already present in the draft visible, so sending a message requires a separate disclosure decision.

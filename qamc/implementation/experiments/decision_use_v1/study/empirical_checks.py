@@ -8,6 +8,13 @@ EXP = Path(__file__).resolve().parent.parent
 def report():
     audit = json.loads((EXP/"panel_checks.json").read_bytes())
     cost = json.loads((EXP/"generation_counts.json").read_bytes())
+    density = json.loads((EXP/"choice_density.json").read_bytes())
+    assert len(density["rows"]) == 192
+    assert [density["summary"][str(i)] for i in range(4)] == [
+        dict(qamc=q,raw=48,none=m) for q,m in [(48,48),(42,29),(46,17),(46,8)]]
+    assert density["summary"]["dense_raw"] == [-4.17,-8.33,-1.04]
+    catalogs = json.loads((EXP/"assembly_many_stats.json").read_bytes())["all"]
+    assert [catalogs[k]["shared_both_added"] for k in ("public","raw","compiled")]==[0,8,5]
     ablation = json.loads((EXP/"exception_replay.json").read_bytes())
     assert [ablation[w]["changed"] for w in ("Qwen","DeepSeek")] == [0,2]
     assert [ablation[w]["inspected"] for w in ("Qwen","DeepSeek")] == [49,93]

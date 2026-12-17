@@ -165,7 +165,7 @@ def regrade_table():
             if round((r["wins"]-r["losses"])/6,4) != r["macro"]:
                 raise ValueError("Unexpected paired macro change")
             rows.append("%s & %s & %d/%d & $%+.2f$ & $%+.3f$"%(
-                label if variant == "verified" else "",variant.capitalize(),
+                label if variant == "verified" else "",("Verify" if variant=="verified" else "Direct"),
                 r["wins"],r["losses"],r["macro"],r["upb"])+r"\\")
     return "\n".join(rows + [r"\bottomrule"])
 
@@ -221,7 +221,7 @@ Panel & Linked & No link & All selected\\
 """ + "\n".join(rows) + r"""
 \bottomrule
 \end{tabular*}
-\caption{Fixed QAMC selections, grouped by whether the verifier links a preference to a decision. Cells show correct answers (verified $\to$ light) over group size under Qwen.}
+\caption{Fixed QAMC selections, grouped by whether the verifier links a preference to a decision. Cells show correct answers (verify $\to$ direct) over group size under Qwen.}
 \label{tab:profiles}
 \end{table}"""
 
@@ -321,7 +321,7 @@ def advice_steps():
         rows.append(r"\multicolumn{3}{@{}l}{\emph{"+title+r"}}\\")
         for label,(count,metric) in zip(labels,results,strict=True):
             rows.append(f"{label}&{count}&{metric:.2f}"+r"\\")
-    block("RPEval, Macro", ["Initial selection","General only","Advice only","Both (verify)",r"\rowname{} (both, light)"],
+    block("RPEval, Macro", ["Initial selection","General only","Advice only","Both (verify)",r"\rowname{} (both, direct)"],
           [(f"{round(v[1]*6)}/600",v[1]) for v in scores])
     block("BenchPreS, Joint", ["No brevity edit",r"\rowname"],
           [(f"{round(v[-1]*11.7):,}/1,170",v[-1]) for v in letters])
