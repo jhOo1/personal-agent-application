@@ -22,6 +22,18 @@ def check():
     for i,delta in ((2,[-29,20]),(3,[-27,15])):
         assert [sum(m[-1][i][1]-e[-1][i][1] for m,e in zip(main,early,strict=True)
                     if (m[1]>1)==multi) for multi in (False,True)]==delta
+    shared = load("shared_ablation")
+    assert len(shared["rows"])==95 and shared["offline"]==88
+    change={}
+    for i,q,n,base,ablated,_ in shared["rows"]:
+        assert i not in change and main[i][:2]==[q,n] and base==main[i][-1][0]
+        change[i]=base[1]-ablated[1]
+    assert Counter(change.values())=={0:92,1:2,-1:1}
+    clusters=defaultdict(list)
+    for i,row in enumerate(main):
+        clusters[row[0]].append(change.get(i,0))
+    assert interval([sum(v) for v in clusters.values()],
+                    [len(v) for v in clusters.values()])==[.17,-.49,1.0]
     ledger = load("advice_budget")
     assert budget(ledger["rows"]) == ledger["totals"]
     assert [r["changed"] for r in load("exception_replay").values()]==[0,2]
@@ -53,11 +65,15 @@ def check():
     assert sum(r["ours"] for r in renderer["by_request"])==676
     scopes=load("panel_checks")["advice"]["Qwen"]
     assert [scopes[k]["Qwen"][-1] for k in ("multi_ignore","multi_use")]==[113,102]
+    qwen=load("advice_costs")
+    for name,d in qwen["totals"].items():
+        assert d["calls"]==sum(qwen["stages"][name].values())
     hist=load("history_costs")
     assert hist["tasks"]==301
     for name,d in hist["totals"].items():
         assert d["calls"]==sum(hist["stages"][name].values())
-    for name,rows,n in [("RPEval",load("generation_counts"),600),
+    for name,rows,n in [("RPEval Qwen",qwen["totals"],600),
+                        ("RPEval DeepSeek",load("generation_counts"),600),
                         ("BenchPreS",load("letter_costs"),1170),
                         ("PersistBench",hist["totals"],859)]:
         for method,row in rows.items():

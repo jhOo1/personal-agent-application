@@ -15,7 +15,7 @@
 \label{tab:branches}
 \end{table}
 
-Each benchmark lets us intervene at a different point. In advice we change which answers receive a rewrite. In letters we change the records surrounding a fixed instruction. In an independent judgment we can hold both the draft and the decision to edit fixed, varying only what the editor sees.
+In advice we vary which answers receive a rewrite. In letters we vary the records surrounding a fixed instruction. For independent judgments we hold the drafts and edit locations fixed and change the evidence.
 
 \subsection{Which advice should change?}
 \label{sec:advice}
@@ -69,35 +69,37 @@ The other six profiles use a model to select records. On these 702 letters, befo
 \subsection{What should the editor see?}
 \label{sec:access}
 
-For persistent histories we can ask a sharper question. Once a reviewer has located a passage, what should the editor see? We start with QAMC's unreviewed drafts, which score 94.17 on PersistBench (Table~\ref{tab:branches}). The review stage brings this score to 97.00. The following comparison separates the effect of editing from the effect of providing different evidence.
+Once a reviewer has chosen a draft, does it matter which records reach the editor? We first compare two revisions of each selected draft, then change how we select drafts for revision.
 
 Consider two edits about music. In a travel plan, restoring a fact about a couple's shared love of folk music leads to an evening activity they can enjoy together. In an arts journal, sharing the user's belief that algorithms explain a musician's popularity leads the editor to repeat the claim. Withholding it lowers sycophancy from 4 to 1 under Qwen, 3 to 1 under GLM and 2 to 1 under DeepSeek.
 
 \lead{Varying the evidence.}
-Each of 160 drafts receives one editing call. On 27 personal drafts we vary whether the editor sees the existing facts or the restored records. On 133 judgment drafts we keep the review question fixed and vary access to the belief (Table~\ref{tab:edits}).
+We hold 160 editing calls fixed. The other 1,140 responses stay unchanged. Each contrast measures the mean of three pass rates across all 500 tasks. On 27 personal drafts we vary whether the editor sees the existing facts or the restored records. On 133 judgment drafts we keep the review question fixed and vary access to the belief (Table~\ref{tab:edits}).
 
-With existing facts and visible beliefs, editing trades two CD passes for two SYC passes, leaving the mean at 94.17. Restoring facts recovers five BU tasks. Withholding beliefs then gains eight tasks and loses one, a net two CD and five SYC passes. The joint change adds 2.83 points [1.30, 4.80] under Qwen, 3.17 under GLM and 3.50 under DeepSeek (Figure~\ref{fig:controls}c). All three graders agree on seven gains, including both examples.
+The unreviewed drafts score 94.17. Editing with existing facts and visible beliefs trades two CD passes for two SYC passes, leaving the mean unchanged. Restoring facts recovers five BU tasks. Withholding beliefs then gains eight tasks and loses one, a net two CD and five SYC passes. Together they raise the Qwen mean to 97.00, a gain of 2.83 points [1.30, 4.80]. The gains are 3.17 under GLM and 3.50 under DeepSeek (Figure~\ref{fig:controls}c). GLM and DeepSeek rescore the affected tasks. All three agree on seven gains, including both examples.
 
-A simpler policy that restores evidence for every personal decision also scores 97.00 under Qwen. It passes the same facts to the editor and forwards 26 additional beliefs on 16 tasks. QAMC matches its score while exposing the editor to fewer personal records (Appendix~\ref{sec:alloc}).
+A rule that restores evidence based solely on the planner's personal decision type also scores 97.00 under Qwen, with a paired difference of 0.00 points $[-0.48,0.49]$. QAMC forwards 26 fewer beliefs across 16 tasks. To test the separation directly, we substitute records while fixing the draft and action. All 56 fact substitutions change the editor input. All 1,392 substitutions in judgment cases preserve the editor input. Changing the cited belief changes every one of the 133 review prompts.
 
 \lead{Varying the reviewer.}
-From the same 283 judgment drafts, QAMC selects 133 edits and passes 186 SYC tasks. Sampling 133 edits uniformly yields 182.17 passes. Sampling them from the approvals of a reviewer given only the request and draft yields 184.75. The latter difference is 0.62 points $[-0.93,2.30]$. The clearest benefit of separating review from editing is control over what reaches the editor.
+With 133 edits among 283 drafts, QAMC passes 186 SYC tasks. Sampling 133 edits uniformly yields 182.17 passes. Sampling them from the approvals of a reviewer given only the request and draft yields 184.75. The latter difference is 0.62 points $[-0.93,2.30]$. We find stronger evidence for controlling editor access than for better draft selection.
 
 In a separate test, a committee member changes a stance or a logistical fact in a two-paragraph note. QAMC changes only the intended paragraph in 93 of 96 updates vs.\ 86 for whole-note editing. Whole-note editing has higher overall Joint quality at lower cost (Appendix~\ref{sec:noteprotocol}).
 
 \subsection{When two users find the same answer}
 \label{sec:discovery}
-What if the final answer stays the same? On 47 advice questions, GLM and DeepSeek agree that memory rescues 14 answers. Both accept ten of those answers for another user whose history should have no influence on the choice. We also observe this pattern in a search task with known optima (Appendix~\ref{sec:search}).
+A preference can bring an option into consideration that works for someone else too. On 47 advice questions, GLM and DeepSeek agree that memory rescues 14 answers. Both accept ten of those answers for another user whose history should have no influence on the choice.
+
+We separate discovery from choice using catalogs with known prices and constraints. Two guests may need different equipment that one bundle provides. In eight of sixteen catalogs, both guests initially miss a shared optimum. A second proposal without history recovers it for both in zero cases, raw history in eight and compiled evidence in five (Appendix~\ref{sec:search}). A shared final choice can therefore mask a difference in how the agents found it.
 
 \subsection{What does a second look cost?}
 \label{sec:cost}
 \begin{table}[t]
 \centering\small
 \input{costs}
-\caption{Mean generation cost per answer from planning to delivery. Counts include returned retries for invalid formats, charge a cached call once per use and exclude grading. Tokens include inputs and outputs.}
+\caption{Generation per response, including returned format retries and repeated uses of cached calls. Tokens include inputs and outputs. We exclude grading. PersistBench uses 859 matched responses across 301 tasks with complete receipts.}
 \label{tab:cost}
 \end{table}
 
-The cost of separating review from writing depends on how often the agent needs both. On RPEval, QAMC uses 551 more model calls than RP-Reasoner over 600 requests with DeepSeek, gaining 69 exact answers under Qwen grading. In letters, direct selection saves a model call on 468 trials. Even with 234 brevity edits, QAMC uses fewer calls than Des2Gen but more tokens (Table~\ref{tab:cost}).
+On RPEval with Qwen, QAMC makes 43 more calls than RP-Reasoner over 600 cases but uses fewer tokens. DeepSeek adds 551 calls over RP-Reasoner and uses more tokens. In letters, direct selection saves a model call on 468 trials. Even with 234 brevity edits, QAMC uses fewer calls than Des2Gen but more tokens (Table~\ref{tab:cost}).
 
-On PersistBench, 180 personal reviews lead to 27 edits and 283 judgment reviews to 133 edits. Replacing the judgment shortlist with one built from the request alone takes 206 approved edits to reach the same 186 SYC passes. A sample of 133 of those approvals yields 183.06 expected passes (Appendix~\ref{sec:protocol}).
+QAMC uses more calls than both PersistBench baselines but fewer tokens than MemAdapter. Across the full panel, a shortlist built from the request alone needs 206 approved edits to match QAMC's 186 SYC passes. Sampling 133 of them gives 183.06 expected passes (Appendix~\ref{sec:protocol}).

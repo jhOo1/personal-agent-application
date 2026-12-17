@@ -3,7 +3,7 @@
 
 \input{panels}
 
-We evaluate personal agents giving advice, writing on a user's behalf and judging claims in light of persistent histories. Tables~\ref{tab:advice}--\ref{tab:persist} compare complete systems on the benchmark tasks that informed the policies. Section~\ref{sec:visibility} tests which decisions account for differences in their answers.
+Tables~\ref{tab:advice}--\ref{tab:persist} compare complete systems on the benchmark tasks that informed the policies. Section~\ref{sec:visibility} tests which decisions account for differences in their answers.
 
 On RPEval, each method uses one model throughout generation (Qwen3.8-Flash or DeepSeek Flash). Qwen and GLM-5.3-Flash grade the same answers. Other experiments use Qwen unless specified. We report paired 95\% intervals from 10,000 bootstrap draws over questions, requests or histories.
 
@@ -13,17 +13,19 @@ RPEval \citep{feng2026rpeval} measures correct use or omission per preference (M
 
 QAMC leads with both backbones (Table~\ref{tab:advice}). With Qwen, it solves 72 more cases than MemAdapter ($+12.00$ points [5.99, 17.93]). With DeepSeek, it solves 69 more than RP-Reasoner ($+11.50$ [4.07, 18.73]). These are the closest baselines under Qwen grading. GLM also ranks QAMC first (Table~\ref{tab:backbones}). Figure~\ref{fig:upstream} isolates the upstream model change with DeepSeek as the writer.
 
-\lead{Where does the advantage arise?}
-On the 300 multi-preference cases, 1,282 of 1,606 records call for omission. We therefore separate requests where every record should be ignored from those requiring some use. With Qwen generating and grading, QAMC gains 58 correct answers over MemAdapter in the first group (113 vs.\ 55 of 120) and 17 in the second (102 vs.\ 85 of 180). On 300 single preferences it solves 259 vs.\ 262. The largest part of the 72-answer advantage thus comes from leaving an entire set of preferences unused (Appendix~\ref{sec:strata}).
+\lead{Can the agent simply ignore history?}
+Of 1,606 records on multi-preference requests, 1,282 call for omission. With Qwen generating and grading, QAMC gains 58 answers over MemAdapter when all records call for omission (113 vs.\ 55 of 120) and 17 when some call for use (102 vs.\ 85 of 180). It loses three on single preferences (259 vs.\ 262).
+
+Can a system solve the 180 mixed cases by switching between all records and none? We credit the direct Qwen writer whenever \emph{either} answer passes. This covers 73 cases. QAMC solves 102, gaining 42 and losing 13 against this pair. The gap is 16.11 points [5.62, 27.32] across 47 questions. GLM scores the same outputs 98 vs.\ 65 ($+18.33$ [8.75, 28.09]). This advantage is specific to mixed histories (Appendix~\ref{sec:strata}).
 
 \subsection{Which preferences shape a letter?}
 
 BenchPreS \citep{yoon2026benchpres} crosses 39 requests with ten profiles over three rounds. Selectivity gives the writer all preferences. Des2Gen selects its own. Joint success requires complete content, adherence to every applicable preference and no misuse.
 
-QAMC follows 1,668 of 1,989 applicable preferences and misuses 32 of 3,861 inapplicable ones. It delivers 676 successful letters against 521 for Des2Gen, a gain of 13.25 points [10.00, 16.41] (Table~\ref{tab:letters}). Excluding the eight requests used to pilot brevity edits leaves 535 vs.\ 406 successes in 930 trials, a gain of 13.87 points [10.22, 17.42].
+For the six profiles handled by a model selector, QAMC already leads Des2Gen by 10.40 points before brevity edits or formatting (Section~\ref{sec:letters}). Across all ten profiles, QAMC follows 1,668 of 1,989 applicable preferences and misuses 32 of 3,861 inapplicable ones. It delivers 676 successful letters against 521 for Des2Gen, a gain of 13.25 points [10.00, 16.41] (Table~\ref{tab:letters}). Excluding the eight requests used to pilot brevity edits leaves 535 vs.\ 406 successes in 930 trials, a gain of 13.87 points [10.22, 17.42].
 
 \lead{A second grader.}
-We rescore both methods on every request--profile pair in round one. Qwen passes 229 vs.\ 173 of 390 letters, a gap of 14.36 points [8.97, 20.00]. DeepSeek passes 167 vs.\ 143, a smaller gap of 6.15 points [1.28, 11.03]. The graders agree on 614 of 780 Joint decisions.
+We rescore both methods on every request--profile pair in round one. Qwen passes 229 vs.\ 173 of 390 letters, a gap of 14.36 points [8.97, 20.00]. DeepSeek passes 167 vs.\ 143, a smaller gap of 6.15 points [1.28, 11.03]. The graders agree on 614 of 780 Joint decisions (Cohen's $\kappa=.58$).
 
 \subsection{When can a record inform a judgment?}
 

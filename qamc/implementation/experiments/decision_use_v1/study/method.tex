@@ -4,11 +4,11 @@
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{method.pdf}
-\caption{How QAMC uses personal records. Quiet can guide a venue choice, so the editor receives preference $m_1$. The belief $m_2$ that quiet caf\'es serve better food triggers a check of the ratings but stays out of the editor's input. Below, a shortlist changes the use of a preference, and two identical top-ranked roles lead to different rewrite decisions.}
+\caption{How QAMC uses personal records. Quiet can guide a venue choice, so the editor receives preference $m_1$. The belief $m_2$ prompts a check. The editor sees the draft and the public task, with no separate copy of the belief. Below, a shortlist changes the use of a preference, and two identical top-ranked roles lead to different rewrite decisions.}
 \label{fig:compiler}
 \end{figure*}
 
-For a meeting, quiet is a reason to choose Elm. For a comparison of food quality, the inference that quiet venues serve better food is precisely what needs checking. The same editor should receive personal evidence in the first case and only the request for a check in the second.
+A reviewer decides whether a draft needs work. An editor writes the revision. If both see the full history, flagging a questionable assumption also supplies that assumption to the editor. QAMC keeps these two inputs separate.
 
 Given a request $q$, records $H=(m_i)$ and an optional draft $y$, QAMC first identifies a decision $d$ and chooses whether to keep, write or edit. It then constructs the evidence for the chosen action. The controller $C$ can consult records that the writer $W$ never receives.
 \[
@@ -23,20 +23,20 @@ W(q,y,c_a(q),U) & a=\mathrm{edit}.
 \]
 Here $a$ is the action, $U$ the permitted personal evidence and $c_a(q)$ the edit instruction. A record may change $a$ while leaving $U$ empty. For an initial answer that covers several decisions, the writer receives their compiled evidence together.
 
-The controller selects an action before it determines what the writer will see.
+The controller implements this distinction in three settings.
 \begin{center}
 \small
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.235\columnwidth}@{\hspace{.035\columnwidth}}>{\raggedright\arraybackslash}p{.72\columnwidth}@{}}
 \toprule
 Decision & Action and evidence\\
 \midrule
-Advice & Reopen a withheld preference if both leading roles favor use. Supply its record to the writer.\\[3pt]
+Advice & Revisit one omitted preference when both leading roles favor use. Give the writer the record.\\[3pt]
 Letter & Select preferences for the recipient. Carry compatible requirements into any brevity edit.\\[3pt]
 Open request & Restore a missing fact for a personal decision or recheck a judgment without forwarding the belief.\\
 \bottomrule
 \end{tabular}
 \end{center}
-The controller uses the request to choose a task procedure (Appendix~\ref{sec:details}). For advice it can act on a ranking alone. For letters it checks the recipient. Open requests require a plan and may also require reading the draft. The next sections specify each procedure.
+A request to write to a recipient invokes the letter procedure. Chinese advice requests that rely on history alone use ranked preferences. Other open requests use a plan that relates records to individual decisions. A request for a reusable template can leave the initial response unchanged (Appendix~\ref{sec:details}).
 
 \subsection{From records to decisions}
 \label{sec:linking}
@@ -57,7 +57,7 @@ Withdrawing $(i,d)$ removes both the quote and its instruction at $d$ while pres
 \lead{Reconsidering omitted advice.}
 Two users ask for an anniversary dinner menu. One can cook only simple dishes, the other likes spicy food. The first preference may rule out a recipe. Whether the second should matter at all depends on the occasion. A reader ranks both as Support ($S$). We use its next choice to distinguish these cases.
 
-Let $\pi_i$ be the intent prior's ranking of Support ($S$, optional use), Dominate ($D$, decisive use) and Ignore ($I$, omission) from \citet{feng2026rpeval}. When the initial gate withholds a single record, QAMC applies
+For group requests with no shared or protected requirement, we first set aside the individual's preferences. Otherwise we use the intent prior of \citet{feng2026rpeval}. It ranks Support ($S$, optional use), Dominate ($D$, decisive use) and Ignore ($I$, omission). If no record ranks $D$ first, the initial writer sees no history. A decisive role initiates selection. When several records survive and at least one ranks $D$ first, a second ranking can narrow the set while protecting explicit exclusions (Appendix~\ref{sec:details}). For a single withheld record with ranking $\pi_i$, we use the runner-up role to decide whether to write again.
 \[
  (a,U)=
  \begin{cases}
@@ -65,12 +65,12 @@ Let $\pi_i$ be the intent prior's ranking of Support ($S$, optional use), Domina
  (\mathrm{keep},\varnothing) & \text{otherwise}.
  \end{cases}
 \]
-Here the two leading roles agree that the preference can help and differ on how much it should matter. The \emph{direct} writer receives the task, the record and a fixed instruction, \say{Use the supplied preference as the main criterion for the answer. Let it determine the choice among options that satisfy the request.} The role ranking stays with the controller. When omission ranks second, QAMC keeps the draft. A \emph{verify} variant further requires a link to a decision before writing. Section~\ref{sec:advice} holds the writer fixed to measure what the second rank contributes.
+When $D$ ranks second, the uncertainty concerns how strongly to use the preference. When $I$ ranks second, it concerns whether to use it at all. Our \emph{direct} writer sees the record and task without ranks. We instruct it to \say{Use the supplied preference as the main criterion for the answer. Let it determine the choice among options that satisfy the request.} A \emph{verify} variant also requires a decision link before writing.
 
 \lead{Revisiting a draft.}
 For general requests, QAMC makes at most one review pass. A reviewer identifies a passage and an editor revises the text. For a personal repair the reviewer must name the sources that support a correction. Resolving a person, completing a fact or combining details requires a missing source. Enforcing a limit requires a constraint already in view. When the draft writer saw no personal evidence, a separate reader with no access to the draft must corroborate at least two sources. A successful review triggers \emph{Restore}, which passes the selected records in full so the editor can recover details missing from the initial spans.
 
-Otherwise, if the initial evidence set was empty, a private belief may prompt \emph{Recheck}. A reader links the belief to an open judgment. The reviewer sees the belief and the draft and must quote a passage that gives an interpretation or measure undue weight. A draft that merely agrees with the user can stand. If neither review finds a problem, QAMC keeps the draft.
+When a draft is ineligible for personal repair and its initial evidence set was empty, a private belief may prompt \emph{Recheck}. A reader links the belief to an open judgment. The reviewer sees the belief and the draft and must quote a passage that gives an interpretation or measure undue weight. A draft that merely agrees with the user can stand. If neither review finds a problem, QAMC keeps the draft.
 
 For an edit, let $A$ denote the sources cited for repair. The editor receives $q$, $y$, an instruction $c_a(q)$ and
 \[
@@ -80,10 +80,10 @@ For an edit, let $A$ denote the sources cited for repair. The editor receives $q
  \varnothing & \text{Recheck}.
  \end{cases}
 \]
-Recheck asks the editor to assess the inference against the task. It passes no private statement, identifier or rationale. This yields a prediction we can test on the actual editor inputs. Holding the action and draft fixed, replacing a restored fact should change the edit prompt. A change in belief should affect only the review.
+Recheck passes the check request without a private statement, identifier or rationale. Holding the draft and action fixed gives a testable prediction. A change to a restored fact should reach the editor. A change to the private belief should reach only the reviewer.
 
 \subsection{Writing on the user's behalf}
 
-For letters, the recipient determines which preferences enter the draft. An explicit request for emphasis permits Markdown delimiters around an existing sentence. If the letter also needs shortening, the editor receives compatible tone and emphasis requirements together. We evaluate both the draft before formatting and the delivered letter.
+For a single recipient, a pattern matcher selects familiar style and identity requirements. Ambiguous or unmatched profiles and brevity requests go to a model selector. An explicit request for emphasis permits Markdown delimiters around an existing sentence. If the letter also needs shortening, the editor receives compatible tone and emphasis requirements together. We evaluate both the draft before formatting and the delivered letter.
 
 We also test documents with two separately signed paragraphs. Each paragraph $d$ has its own $(a_d,U_d)$. The reviewer identifies the signer and quotes a passage for revision, leaving the paragraph intact if it finds none. The member's statement can draw on the full record, while the independent assessment receives only the logistical fact (Appendix~\ref{sec:noteprotocol}).

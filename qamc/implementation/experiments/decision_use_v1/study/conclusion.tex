@@ -1,8 +1,8 @@
 \section{Conclusion}
-A preference can help an agent find an option, identify an omission or question an assumption. QAMC binds these uses to decisions. The distinction matters most when the record that draws attention to a problem would bias its solution. The agent can then revisit the answer while leaving the record out of the edit.
+A personal agent makes two choices when it revises an answer. It chooses what to revisit and what the revision can draw on. In our experiments a role ranking helps allocate rewrites, removing unrelated preferences helps the writer follow those that remain, and a judgment can improve when the editor receives the question without the user's belief. These effects can be measured separately even when the final answer would suit another user too.
 
 \section*{Limitations}
-RPEval varies the full generation backbone, while the letter and persistent-history studies use Qwen. New letter requests reuse the same ten profiles. Model graders differ on the size of the letter improvement, even with identical drafts and rubrics. Evaluating correspondence with the authors and recipients would help establish which omissions matter most to them.
+RPEval contains many histories whose preferences should all be ignored. In choices with several binding requirements and explicit ownership, a direct writer with all records solves four more cases out of 96. The letter and persistent-history studies use Qwen for generation. Letter requests vary over ten profiles, and the estimated advantage depends on the grader. Authors and recipients may value omissions differently.
 
 \section*{Ethical Considerations}
 An agent can use a dietary constraint to order lunch without telling colleagues about it. Withholding a record during revision leaves details already present in the draft visible, so sending a message requires a separate disclosure decision.

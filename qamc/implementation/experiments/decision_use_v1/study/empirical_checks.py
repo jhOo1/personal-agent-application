@@ -45,9 +45,28 @@ def report():
     assert dual["model"] == "deepseek-flash" and dual["round"] == 1
     assert dual["totals"] == dict(n=780,q_original=229,d_original=173,q=167,d=143,q_agree=294,d_agree=320)
     assert len(dual["requests"]) == 39
+    t = dual["totals"]
+    a, b = (t["q_original"]+t["d_original"])/780, (t["q"]+t["d"])/780
+    expected = a*b+(1-a)*(1-b)
+    assert round(((t["q_agree"]+t["d_agree"])/780-expected)/(1-expected),2)==0.58
     for suffix,expected in (("",[6.15,1.28,11.03]),("_original",[14.36,8.97,20.00])):
         gap = [x["q"+suffix]-x["d"+suffix] for x in dual["requests"]]
         assert interval(gap,[10]*39) == expected
+    from history_comparison import compare
+    endpoints = compare(json.loads((EXP/"two_writer_scores.json").read_bytes()),
+                        json.loads((EXP/"history_endpoints.json").read_bytes()),interval)
+    assert [endpoints[g]["union"] for g in ("multi_ignore","multi_use","single","all")]==[118,73,296,487]
+    mixed = endpoints["multi_use"]
+    assert [mixed[k] for k in ("n","wins","losses","questions")]==[180,42,13,47]
+    other = compare(json.loads((EXP/"two_writer_scores.json").read_bytes()),
+                    json.loads((EXP/"history_endpoints_glm.json").read_bytes()),interval,1)
+    assert [other[g]["union"] for g in ("multi_ignore","multi_use","single","all")]==[120,65,298,483]
+    assert other["multi_use"]["delta"]==[18.33,8.75,28.09]
+    assert [other["multi_use"][k] for k in ("wins","losses")]==[48,15]
+    shared=json.loads((EXP/"shared_ablation.json").read_bytes())
+    assert shared["offline"]==88 and len(shared["rows"])==95
+    assert sum(row[3][1] for row in shared["rows"])==83
+    assert sum(row[4][1] for row in shared["rows"])==82
     s = audit["advice"]
     assert [s["Qwen"][group+"_paired_memadapter"] for group in
             ("multi_ignore","multi_use","single")] == [[48.33,36.84,59.02],[9.44,-0.64,19.39],[-1,-6.71,4.61]]
@@ -73,21 +92,32 @@ Under-personalization bias (UPB) measures the severity of underuse. With Qwen gr
 def cost_table():
     advice = json.loads((EXP/"generation_counts.json").read_bytes())
     letters = json.loads((EXP/"letter_costs.json").read_bytes())
-    lines = [r"Method&Calls&Tokens\\",r"\midrule"]
-    for group,results,n in [("RPEval, DeepSeek",advice,600),("BenchPreS, Qwen",letters,1170)]:
-        lines.append(r"\multicolumn{3}{@{}l}{\emph{"+group+r"}}\\")
-        for method in (["RP-Reasoner","Des2Gen","MemAdapter","MemGate","QAMC"]
-                       if n==600 else ["SELECTIVITY","DES2GEN","QAMC"]):
-            row = results[method]
-            assert row["n"]==n and row["receipts"]==row["calls"]
-            if n==600:
-                assert row["input"]+row["output"]==row["tokens"]
-            else:
-                assert row["calls"]==row.get("Selector",0)+row["Actor"]
-            title={"SELECTIVITY":"Selectivity","DES2GEN":"Des2Gen"}.get(method,method)
-            if title=="QAMC":
-                title=r"\rowname{}"
-            lines.append(f'{title}&{row["calls"]/n:.2f}&{row["tokens"]/n:,.0f}'+r"\\")
-        lines.append(r"\midrule")
-    return (r"\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrr@{}}\toprule " +
-            "\n".join(lines[:-1]) + r"\bottomrule\end{tabular*}")
+    history = json.loads((EXP/"history_costs.json").read_bytes())
+    assert history["tasks"] == 301 and history["review"]["check_edits"] == 105
+    persist = {name: dict(history["totals"][arm],receipts=sum(history["stages"][arm].values()))
+               for arm,name in zip(("MEMGATE","MEMADAPTER","QAMC"),("MemGate","MemAdapter","QAMC"))}
+    controls = json.loads((EXP/"advice_costs.json").read_bytes())
+    qwen = controls["totals"]
+    assert all(sum(controls["stages"][arm].values())==row["calls"] for arm,row in qwen.items())
+    def cell(row,n):
+        assert row["n"]==n and row["receipts"]==row["calls"]
+        if n==1170:
+            assert row["calls"]==row.get("Selector",0)+row["Actor"]
+        else:
+            assert row["input"]+row["output"]==row["tokens"]
+        return f'{row["calls"]/n:.2f}&{row["tokens"]/n:,.0f}'
+    lines=[r"\begingroup\setlength{\tabcolsep}{2pt}",
+           r"\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule",
+           r"RPEval&\multicolumn{2}{c}{Qwen}&\multicolumn{2}{c}{DeepSeek}\\",
+           r"\cmidrule(lr){2-3}\cmidrule(l){4-5}",
+           r"Method&Calls&Tokens&Calls&Tokens\\\midrule"]
+    for name in ["No history","All records","RP-Reasoner","Des2Gen","MemAdapter","MemGate","QAMC"]:
+        second=cell(advice[name],600) if name in advice else "---&---"
+        title=r"\rowname{}" if name=="QAMC" else name
+        lines.append(title+"&"+cell(qwen[name],600)+"&"+second+r"\\")
+    for group,rows,n in [("BenchPreS",letters,1170),("PersistBench",persist,859)]:
+        lines += [r"\midrule",r"\multicolumn{3}{@{}l}{\emph{"+group+r", Qwen}}&Calls&Tokens\\"]
+        for name in (["SELECTIVITY","DES2GEN","QAMC"] if n==1170 else list(rows)):
+            title={"SELECTIVITY":"Selectivity","DES2GEN":"Des2Gen","QAMC":r"\rowname{}"}.get(name,name)
+            lines.append(r"\multicolumn{3}{@{}l}{"+title+"}&"+cell(rows[name],n)+r"\\")
+    return "\n".join(lines) + r"\bottomrule\end{tabular*}\endgroup"

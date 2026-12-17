@@ -264,6 +264,18 @@ change to the estimate on 1,129 profiles.
 ## Additional controlled comparisons
 
     python -I -B -S replay_controls.py
+    python -I -B -S history_comparison.py
+
+history_endpoints.json and history_endpoints_glm.json contain the Qwen and GLM
+scores of the same Qwen direct writer controls (none, full) in the question order of two_writer_scores.json, with the prompt and
+field order. The uses vector counts applicable records in the reference
+after scoring. history_comparison.py reports exact counts (none, full,
+QAMC) and QAMC minus each direct writer in points with question bootstrap
+intervals. The union credits a case if either direct answer passed. Gains and
+losses are paired against that outcome, including the mixed subgroup.
+shared_ablation.json uses zero-based row numbers, question clusters, preference
+counts, scores with and without the group check, and the resulting route.
+Only the 95 affected cases appear. The other 505 receive zero paired change.
 
 The script regenerates choice problems, verifies their unique solutions and
 reproduces the four density strata. It checks the paired advice budget,
@@ -365,7 +377,8 @@ def main():
     files["writer_only_scores.json"] = files["two_writer_scores.json"]
     require(json.loads(files["writer_only_scores.json"])==transfer, "Changed writer transfer")
     files["two_writer_scores.json"] = json.dumps(crossed,separators=(",",":"))+"\n"
-    for name in ("advice_budget","choice_density","exception_replay","letter_joint_audit",
+    files["history_comparison.py"]=(HERE/"history_comparison.py").read_text(encoding="utf8")
+    for name in ("history_endpoints","history_endpoints_glm","shared_ablation","advice_costs","advice_budget","choice_density","exception_replay","letter_joint_audit",
                  "letter_equal_render","panel_checks","letter_costs","generation_counts","history_costs"):
         files[name+".json"]=(EXP/(name+".json")).read_text(encoding="utf8")
     # Export the exact pure functions and catalog generator, without live runners.
@@ -395,7 +408,7 @@ def main():
         with ZipFile(path) as z:
             require(set(z.namelist())==set(files), "Unexpected files")
             z.extractall(tmp)
-        for cmd in ("two_writer_report.py", "replay_controls.py", "light_ablation.py", "profile_length_report.py",
+        for cmd in ("two_writer_report.py", "replay_controls.py", "history_comparison.py", "light_ablation.py", "profile_length_report.py",
                     "replay_policy.py", "replay_edits.py", "replay_letters.py", "replay_selection.py",
                     "replay_route.py", "replay_grades.py"):
             subprocess.run([sys.executable, "-I", "-B", "-S", cmd], cwd=tmp, check=True,

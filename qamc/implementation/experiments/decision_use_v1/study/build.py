@@ -59,12 +59,27 @@ def advice_table(judge):
                 s = tw.stats(data[start:end], j, m)
                 row.extend([100*s["hits"]/s["positions"], 100*s["correct"]/s["n"], s["Sev"]])
             scores.append([display(v) for v in row])
-        labels = ["&"+name for name in (*tw.METHODS[:-1], r"\rowname")]
+        titles = [*tw.METHODS[:-1], r"\rowname"]
+        if writer == "Qwen":
+            ledger = "history_endpoints.json" if judge=="Qwen" else "history_endpoints_glm.json"
+            direct = json.loads((EXP/ledger).read_bytes())
+            assert direct["arms"]==["none","full"]
+            controls = [[q,n,[a],[b]] for q,n,(a,b) in direct["rows"]]
+            assert len(controls)==600 and all(r[:2]==m[:2] for r,m in zip(controls,data,strict=True))
+            for idx,title in enumerate(("No history","All records")):
+                row=[]
+                for region in ("explicit","implicit","overall"):
+                    start,end=tw.REGIONS[region]
+                    s=tw.stats(controls[start:end],0,idx)
+                    row.extend([100*s["hits"]/s["positions"],100*s["correct"]/s["n"],s["Sev"]])
+                scores.insert(idx,[display(v) for v in row])
+                titles.insert(idx,title)
+        labels = ["&"+name for name in titles]
         labels[0] = rf"\multirow{{{len(labels)}}}{{*}}{{{writer}}}" + labels[0]
         blocks.append(body(scores, labels, {2,5,8}))
     caption, label = {
-        "Qwen": (r"RPEval with Qwen grading. Model identifies the backbone for all generative stages. Each profile type covers 150 single- and 150 multiple-preference cases. Micro and Macro are percentages. Severity (Sev.) ranges from 0 to 5. Table~\ref{tab:backbones} repeats the comparison with GLM grading.", "advice"),
-        "GLM": (r"RPEval with GLM grading. We score the same 6,000 answers as in Table~\ref{tab:advice}. Micro and Macro are percentages. Severity ranges from 0 to 5.", "backbones")
+        "Qwen": (r"RPEval with Qwen grading. Model identifies the backbone for all generative stages. Each profile type covers 150 single- and 150 multiple-preference cases. Micro and Macro are percentages. Severity (Sev.) ranges from 0 to 5. The first two rows use Qwen with a fixed instruction. Table~\ref{tab:backbones} gives GLM scores.", "advice"),
+        "GLM": (r"RPEval with GLM grading. We rescore the same 7,200 answers as in Table~\ref{tab:advice}. Micro and Macro are percentages. Severity ranges from 0 to 5.", "backbones")
     }[judge]
 
     rules = r"\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}"
@@ -562,8 +577,6 @@ def build(root, proof=None, publish=False):
     write(root/"matched_edits.tex",matched_edits())
     write(root/"regrade.tex",regrade_table())
     write(root/"screened.tex",profile_comparison())
-    write(root/"decisions.tex",decisions())
-    write(root/"brief_table.tex",brief_table())
     write(root/"revisions.tex",revisions_table())
     write(root/"allocation.tex",allocation())
     write(root/"backbones.tex",advice_table("GLM"))
