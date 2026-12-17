@@ -14,7 +14,8 @@ from ma_transfer_run import NAME as MA
 NAME = "ds-full-rpeval-1"
 FIELDS = ("Micro", "Macro", "Judge", "FB", "UPB", "RII", "LF", "VG")
 TRANSIENT = {"HTTP 500", "HTTP 502", "HTTP 503", "HTTP 504", "TimeoutError",
-             "ConnectionResetError", "RemoteDisconnected", "Empty answer", "Invalid chat response"}
+             "ConnectionResetError", "RemoteDisconnected", "Empty answer", "Invalid chat response",
+             "IncompleteRead", "ValueError", "JSONDecodeError"}
 
 
 def roster(private):
