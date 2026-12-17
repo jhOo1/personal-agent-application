@@ -10,6 +10,9 @@ The analysis bundle is [QAMC Advice Replay](output/QAMC_Advice_Replay.zip).
 [Mixed](HELD_MIXED.md) motivates a [change in filtering](SUPPORT_REPLAY.md).
 The two [paired rows](SWITCH.md) test this change on different requests.
 The three main benchmark tables all retain the same policy.
+For the [paired recipient study](MAIL_TRANSFER.md), run
+`python -I -B -S mail_transfer.py` with the three assignment files and
+`mail_outputs.json`. The comparison is separate from the BenchPreS scores.
 The [external factual check](BELIEF_EXTERNAL.md) varies the statement shown
 to two editors on 160 public questions. The [answer letters](belief_external.json)
 are separate from the PersistBench results. To reproduce the statistics use

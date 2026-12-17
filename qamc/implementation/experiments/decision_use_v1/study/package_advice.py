@@ -263,6 +263,7 @@ change to the estimate on 1,129 profiles.
 
 ## Additional controlled comparisons
 
+    python -I -B -S mail_transfer.py
     python -I -B -S replay_controls.py
     python -I -B -S replay_frozen.py
     python -I -B -S history_comparison.py
@@ -273,6 +274,10 @@ the change in QAMC success from restoring jointly supported records, including
 the interaction, using question pairs as sampling units. The switch trace lists
 the intended role and both predicted first roles of each additional record
 (A = Ignore, B = Support, C = Dominate).
+
+The recipient experiment includes 72 new tasks, 144 addressees and four
+contexts per addressee. See MAIL_TRANSFER.md for the exact comparisons.
+mail_transfer.py reconstructs the stimuli and scores all 1,152 messages.
 
 For the external factual edit comparison, replay_frozen.py verifies answer
 counts, distractor choices, initial correctness strata, paired intervals
@@ -422,6 +427,9 @@ def main():
         '    for data in rows.values():\n'
         '        assert [x[:4] for x in data] == [[i, *v[1:4]] for i, v in inputs.items()]\n'
         '    print("Verified all 160 factual question keys and distractors.")\n')
+    for fname in ("mail_civic.json", "mail_trade.json", "mail_learning.json", "MAIL_TRANSFER.md",
+                  "mail_transfer.py", "mail_outputs.json"):
+        files[fname] = (EXP/fname).read_text(encoding="utf8")
     files["replay_frozen.py"]=(HERE/"replay_frozen.py").read_text(encoding="utf8")
     for fname in ("held_mixed.json","held_craft.json","held_field.json","held_tools.json",
                   "paired_edit_probe.json","support_replay.json","SUPPORT_REPLAY.md","HELD_MIXED.md","PAIRED_EDIT_PROBE.md"):
@@ -462,7 +470,7 @@ def main():
         with ZipFile(path) as z:
             require(set(z.namelist())==set(files), "Unexpected files")
             z.extractall(tmp)
-        for cmd in ("two_writer_report.py", "replay_controls.py", "replay_frozen.py", "history_comparison.py", "light_ablation.py", "profile_length_report.py",
+        for cmd in ("mail_transfer.py", "two_writer_report.py", "replay_controls.py", "replay_frozen.py", "history_comparison.py", "light_ablation.py", "profile_length_report.py",
                     "replay_policy.py", "replay_edits.py", "replay_letters.py", "replay_selection.py",
                     "replay_route.py", "replay_grades.py"):
             subprocess.run([sys.executable, "-I", "-B", "-S", cmd], cwd=tmp, check=True,
