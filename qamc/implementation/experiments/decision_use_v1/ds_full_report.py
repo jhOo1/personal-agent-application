@@ -46,13 +46,42 @@ def compare_controller(rows):
     return delta
 
 
+def qamc_only(path):
+    old = tw.read(tw.HERE / "two_writer_scores.json")
+    tw.validate(old)
+    arm = json.loads(path.read_bytes())
+    assert arm["method"] == "QAMC" and arm["backbone"] == WRITER
+    assert tuple(arm["judges"]) == JUDGES and tuple(arm["fields"]) == FIELDS
+    paired = []
+    for prev, new in zip(old, arm["rows"], strict=True):
+        assert prev[:2] == new[:2] and len(new) == 4
+        for obs in new[2:]:
+            assert 0 <= obs[0] <= new[1] and obs[1] == int(obs[0] == new[1])
+            assert len(obs) == 8 and all(0 <= v <= 5 for v in obs[2:])
+        paired.append([*new[:2], prev[-1][:2], prev[-1][2:], new[2:]])
+    for j, judge in enumerate(JUDGES):
+        print(judge)
+        for i, label in enumerate(("Qwen", "Writer only", "Full DeepSeek")):
+            single = paired[150:300] + paired[450:]
+            multi = paired[:150] + paired[300:450]
+            print(label, tw.stats(paired, j, i),
+                  "single/multi", [tw.stats(g, j, i)["correct"] for g in (single, multi)])
+        print("Full minus writer only", tw.effect(paired, 1, j))
+
+
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("exports", type=Path, help="Folder with five offline replay exports")
+    parser.add_argument("exports", nargs="?", type=Path, help="Folder with five offline replay exports")
+    parser.add_argument("--qamc-only", action="store_true", help="Paired comparison of three QAMC arms")
     parser.add_argument("--save", type=Path, help="Save anonymous aligned data")
     args = parser.parse_args()
     if not __debug__:
         raise ValueError("Validation checks required")
+    if args.qamc_only:
+        qamc_only((args.exports or tw.HERE) / "ds_full_QAMC.json")
+        raise SystemExit(0)
+    if not args.exports:
+        parser.error("Supply the directory of method exports or use --qamc-only")
     data = join(args.exports)
     summary = summarize(data)
     change = compare_controller(data)

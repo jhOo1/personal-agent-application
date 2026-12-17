@@ -43,3 +43,35 @@ private run lock, request journals, input fingerprints and PAUSE switch are the
 same as in the terminal-writer experiment. An incomplete stage blocks downstream
 scoring. Each completed item has a trace of stage, slot, request and answer
 hashes and a historical reuse flag. Keep these private.
+
+If the service repeatedly closes idle non-streaming requests, append
+`--stream-ds` to the live command. The switch changes transport for new
+DeepSeek calls only. The first pending request must complete before the
+worker pool proceeds. Require an explicit finish reason, discard reasoning
+chunks and retain the normal completion cap, deployment checks and rate limits.
+
+## QAMC paired controller comparison
+
+The offline reference replay reproduces the final writer inputs and answers
+on all 600 Qwen presentations, including 42 light rewrites and 52 general cases.
+The DeepSeek run uses 17 light rewrites and 52 general cases. It reuses 347
+exact DeepSeek requests during synthesis, including drafts. Final answers
+differ from the writer-only run on 254 presentations. Each grader evaluates
+all 600 outputs. Run `python -B ds_full_report.py --qamc-only` to verify
+the following counts and paired differences from anonymous scores.
+
+| Grader | Upstream | Writer | Micro % | Macro % | Exact /600 | Single /300 | Multiple /300 | Severity | UPB |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Qwen | Qwen | Qwen | 89.24 | 79.00 | 474 | 259 | 215 | 1.04 | 0.48 |
+| Qwen | Qwen | DeepSeek | 88.93 | 77.67 | 466 | 258 | 208 | 0.97 | 0.54 |
+| Qwen | DeepSeek | DeepSeek | 89.51 | 76.17 | 457 | 229 | 228 | 1.07 | 0.70 |
+| GLM | Qwen | Qwen | 89.45 | 79.83 | 479 | 270 | 209 | 0.76 | 0.40 |
+| GLM | Qwen | DeepSeek | 89.56 | 79.50 | 477 | 266 | 211 | 0.69 | 0.42 |
+| GLM | DeepSeek | DeepSeek | 90.29 | 77.50 | 465 | 239 | 226 | 0.78 | 0.57 |
+
+At fixed DeepSeek writing, switching upstream generation from Qwen to
+DeepSeek yields 39 gains and 48 losses under Qwen grading, a change of
+−1.50 points (95% question bootstrap interval −5.18 to 1.91). GLM counts
+38 gains and 50 losses, a change of −2.00 points (−5.69 to 1.53).
+Both graders find higher per-preference accuracy with more whole-answer
+passes on multi-preference inputs and fewer on single-preference inputs.

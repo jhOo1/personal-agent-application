@@ -190,7 +190,11 @@ def main(opts):
     def dispatch(folder, *, rpm, per_key):
         nonlocal shared
         if shared is None:
-            shared = notes.Shared(folder, rpm=18, per_key=15)
+            client_type = notes.Shared
+            if opts.stream_ds:
+                from ds_full_transport import streaming
+                client_type = streaming(client_type, WRITER)
+            shared = client_type(folder, rpm=18, per_key=15)
             shared.timeout = 420
         return shared
 
@@ -200,8 +204,19 @@ def main(opts):
             tagged = Tagged(client, history, model, key, method)
             out = fn(tagged, key)
             return dict(out, model=model, trace=tagged.trace)
+        def offline(options, name, jobs, verify):
+            from paired_jobs import FINGERPRINT
+            folder = options.out / name
+            expected = dict(policy=FINGERPRINT, jobs=jobs)
+            assert json.loads((folder / "manifest.json").read_bytes()) == expected
+            assert {p.stem for p in folder.glob("*.json")} == set(jobs) | {"manifest"}
+            client = local_client(options.out)
+            for key, digest in jobs.items():
+                record = json.loads((folder / (key+".json")).read_bytes())
+                assert record == dict(policy=FINGERPRINT, input=digest, **verify(client, key)), key
         with patch.object(queue.b, "Dispatch", dispatch), patch.object(queue, "NAME", NAME), \
-                patch.object(queue, "LOCK", lock):
+                patch.object(queue, "LOCK", lock), \
+                patch.object(queue, "run_jobs", offline if args.replay else queue.run_jobs):
             return queue.stage(args, part, model, inputs, execute)
 
     for method in opts.methods:
@@ -246,6 +261,7 @@ if __name__ == "__main__":
     mode.add_argument("--live", action="store_true")
     mode.add_argument("--replay", action="store_true")
     p.add_argument("--save", type=Path)
+    p.add_argument("--stream-ds", action="store_true", help="Stream new DeepSeek calls to avoid idle timeouts")
     p.add_argument("--methods", choices=["QAMC","RP-Reasoner","Des2Gen","MemAdapter","MemGate"],
                    nargs="+", default=["QAMC"])
     o = p.parse_args()
