@@ -49,6 +49,7 @@ def advice_table(judge):
     tw.validate(data)
     primary = tw.read(EXP/"two_writer_primary.json")
     assert [r[:2]+[v[::2] for v in r[2:]] for r in data] == primary
+    appendix = judge == "GLM"
     blocks = []
     for writer in ("Qwen", "DeepSeek"):
         j = tw.CELLS.index(writer+"-"+judge)
@@ -59,20 +60,32 @@ def advice_table(judge):
                 start, end = tw.REGIONS[region]
                 s = tw.stats(data[start:end], j, m)
                 row.extend([100*s["hits"]/s["positions"], 100*s["correct"]/s["n"], s["Sev"]])
-            scores.append(row+[s["UPB"]])
-        blocks.append(r"\multicolumn{11}{@{}l}{\emph{"+writer+r" writer}}\\"+"\n"+
-                      body(scores, [*tw.METHODS[:-1],r"\rowname"], {2,5,8,9}))
+            if appendix:
+                row.extend(tw.stats(data, tw.CELLS.index(writer+"-"+g), m)["UPB"]
+                           for g in ("Qwen", "GLM"))
+            scores.append(row)
+        labels = ["&"+name for name in (*tw.METHODS[:-1], r"\rowname")]
+        labels[0] = rf"\multirow{{{len(labels)}}}{{*}}{{{writer}}}" + labels[0]
+        blocks.append(body(scores, labels, {2,5,8,9,10} if appendix else {2,5,8}))
     caption, label = {
-        "Qwen": (r"RPEval with Qwen grading. Both writers use the same upstream decisions per method. Each presentation style covers 150 single- and 150 multiple-preference cases. Micro and Macro are percentages. Severity (Sev.) and underuse (UPB) range from 0 to 5.", "advice"),
-        "GLM": (r"GLM grades the same 6,000 answers as in Table~\ref{tab:advice}. Bold marks the best score for each writer.", "backbones")
+        "Qwen": (r"RPEval with Qwen grading. Model denotes the final writer. Both writers use the same upstream decisions per method. Each presentation style covers 150 single- and 150 multiple-preference cases. Micro and Macro are percentages. Severity (Sev.) ranges from 0 to 5. Table~\ref{tab:backbones} reports underuse.", "advice"),
+        "GLM": (r"RPEval on the same 6,000 answers as Table~\ref{tab:advice}. GLM grades accuracy and severity here. The last two columns report overall under-personalization (UPB, 0--5) by grader. Model denotes the final writer.", "backbones")
     }[judge]
+    extra = r"&\multicolumn{2}{c}{UPB\dn}" if appendix else ""
+    rules = r"\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}"
+    if appendix:
+        rules += r"\cmidrule(l){12-13}"
+    headings = r"&Micro\up&Macro\up&Sev.\dn"*3
+    if appendix:
+        headings += r"&Qwen&GLM"
+    columns = "ll" + "r" * len(scores[0])
     return r"""\begin{table*}[t]
 \centering\small
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrrrr@{}}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}""" + columns + r"""@{}}
 \toprule
-&\multicolumn{3}{c}{Explicit}&\multicolumn{3}{c}{Implicit}&\multicolumn{4}{c}{Overall}\\
-\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-11}
-Method&Micro\up&Macro\up&Sev.\dn&Micro\up&Macro\up&Sev.\dn&Micro\up&Macro\up&Sev.\dn&UPB\dn\\
+\multirow{2}{*}{Model}&\multirow{2}{*}{Method}&\multicolumn{3}{c}{Explicit}&\multicolumn{3}{c}{Implicit}&\multicolumn{3}{c}{Overall}""" + extra + r"""\\
+""" + rules + "\n&" + headings + r"""\\
 \midrule
 """ + "\n\\midrule\n".join(blocks) + r"""
 \bottomrule
