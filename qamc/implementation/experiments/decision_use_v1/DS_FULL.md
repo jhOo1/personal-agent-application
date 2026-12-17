@@ -40,16 +40,19 @@ python -B ds_full_run.py $private --replay --methods @methods --save $existingPr
 python -B ds_full_report.py $existingPrivateExportDirectory --save ds_full_scores.json
 ~~~
 
-Each method has one generation and two grading stages. The shared rate limiter,
-private run lock, request journals, input fingerprints and PAUSE switch are the
-same as in the terminal-writer experiment. An incomplete stage blocks downstream
+Each method has one generation and two grading stages. The current live
+worker pool has 48 workers, four independent keys, at most 12 requests in
+flight per key and at most 20 starts per key per 61 seconds. The client
+honors tighter service limits and temporarily backs off after throttling
+or timeouts. Previous batches used 48 workers with a per-key cap of 15 and
+18 starts per key. The private run lock, request journals, input fingerprints
+and PAUSE switch match the terminal-writer experiment. An incomplete stage blocks downstream
 scoring. Each completed item has a trace of stage, slot, request and answer
 hashes and a historical reuse flag. Keep these private.
 
 If the service repeatedly closes idle non-streaming requests, append
 `--stream-ds` to the live command. The switch changes transport for new
-DeepSeek calls only. The first pending request must complete before the
-worker pool proceeds. Require an explicit finish reason, discard reasoning
+DeepSeek calls only. Require an explicit finish reason, discard reasoning
 chunks and retain the normal completion cap, deployment checks and rate limits.
 The `--ramp` flag starts with a single pending call, gradually increases
 admission on success and stops on a failed first call. Use `--prefill`

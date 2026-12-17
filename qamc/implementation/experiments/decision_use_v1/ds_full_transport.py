@@ -1,7 +1,6 @@
 """Optional SSE transport for long generations. Keep request parameters and queue limits."""
 from http.client import HTTPException, HTTPSConnection
 import json
-import threading
 import time
 
 
@@ -73,27 +72,7 @@ def streaming(shared, writer):
 
     # The timing, cooldown, and provider-limit observers in shared all wrap Transport.
     class JournalClient(shared, Transport):
-        def __init__(self, *args, **kwargs):
-            super().__init__(*args, **kwargs)
-            self.first = threading.Lock()
-            self.ready = False
-
-        def complete(self, *args, **kwargs):
-            if not self.ready and kwargs.get("model") == writer:
-                with self.first:
-                    if not self.ready:
-                        if self.aborted:
-                            raise RuntimeError("Stream check failed")
-                        try:
-                            result = super().complete(*args, **kwargs)
-                            if result["model"] != writer:
-                                raise ValueError("Unexpected model")
-                            self.ready = True
-                            return result
-                        finally:
-                            if not self.ready:
-                                self.aborted = True
-            return super().complete(*args, **kwargs)
+        pass
 
     assert JournalClient.__mro__[-3:] == (Transport, USTCClient, object)
     return JournalClient
