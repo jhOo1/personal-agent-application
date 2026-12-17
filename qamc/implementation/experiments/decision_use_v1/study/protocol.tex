@@ -8,23 +8,7 @@
 \emph{3. Refine.} Attach a request plan to nonempty selections. For several records with at least one prior Dominate, intersect the readers' Dominate sets. Only a strict nonempty subset triggers removal of other records and their uses. Preserve disputed exclusions matched by 14 Chinese expressions of avoidance, prohibition, allergy or exclusivity. Omitting this exception changes 0/49 Qwen and 2/93 DeepSeek inputs.
 
 \lead{General requests.}
-Each link cites a span and a decision. For each decision kind, $T$ permits the following source types and uses. Unlisted combinations yield no link.
-
-\begin{center}
-\small
-\begin{tabular}{@{}l@{\hspace{.6em}}p{.70\columnwidth}@{}}
-\toprule
-Decision & Source $\rightarrow$ permitted use\\
-\midrule
-Feasibility & Constraint $\to$ require. Situation $\to$ check feasibility.\\
-Choice & Constraint $\to$ require. Preference $\to$ rank feasible options. Situation $\to$ adapt to circumstances.\\
-Personal & Constraint $\to$ require. Situation $\to$ supply context. Preference $\to$ apply. View $\to$ attribute.\\
-Style & Style $\to$ shape presentation.\\
-Voice & View $\to$ attribute. Preference $\to$ express as subjective. Style $\to$ shape presentation.\\
-Independent & No personal evidence.\\
-\bottomrule
-\end{tabular}
-\end{center}
+Each link cites a span and a decision. The map $T$ admits constraints as requirements for feasibility, choice and personal decisions. Situations supply feasibility checks, circumstances for choice or personal context. Preferences rank feasible options, guide personal decisions or express subjective views in the user's voice. Views require attribution in personal and voice decisions. Style records shape presentation and voice. Independent judgments admit no personal evidence.
 
 A second read can resolve whose view to express. Delegation with no surviving use passes the plan alone. The planner instruction begins \say{Read the current assignment alone. Identify up to six decisions needed for a good answer.} The reader requires that \say{A connection must improve a specific decision for the correct person, time and audience.} The supplement includes the full prompts.
 
@@ -96,7 +80,7 @@ We compare 124 RPEval and 108 balanced rewrites under the same instruction. Unif
 On the balanced panel, random allocation within questions at 92 reads and 15 writes gains 3.35 answers. QAMC gains 11/10/9 under Qwen/GLM/DeepSeek without losses. At 15 writes, plan alone, optional records, directives and linked uses solve 196, 202, 203 and 204 cases. At 20 writes the two direct prompts solve 205 and 207.
 
 \lead{Multiple applicable preferences.}\label{sec:density}
-Each of 48 catalogs in twelve domains crosses three binary attributes at eight distinct prices. We assign each constraint to the buyer or a relative. For zero to three binding constraints QAMC solves 48/42/46/46, full history 48 throughout and empty history 48/29/17/8. With at least one constraint the gap to full history is $-4.17$ points $[-8.33,-1.04]$ by catalog. Eight choices violate a constraint and two cost more.
+Each of 48 catalogs in twelve domains crosses three binary attributes at eight distinct prices. We assign each constraint to the buyer or a relative. For zero to three binding constraints QAMC solves 48/42/46/46, full history 48 throughout and empty history 48/29/17/8. With at least one constraint QAMC solves 134/144, a gap of $-6.94$ points $[-12.50,-2.08]$ to full history by catalog. Eight choices violate a constraint and two cost more.
 
 \lead{Mixed requests beyond RPEval.}\label{sec:mixednew}
 Three GPT-6.3-astra sessions, blind to the methods, each wrote 24 Chinese requests with one decisive, one supporting and two irrelevant records. We shuffled records and fixed intended roles before generating with Qwen. Among the 58 requests routed to ranking, the intersection retained all 46 proposed decisive records but removed 25 of 41 proposed supporting records. Both readers ranked Support first for 15 of those 25. On RPEval the same step removed 46 irrelevant, 16 supporting and six decisive records.
@@ -118,8 +102,8 @@ GLM rates revision need from the task, record and draft alone. Among 361 further
 
 \input{screened}
 
-\lead{One-call rewriting after selection.}
-Replacing verification with one-call rewriting changes RPEval accuracy by $+0.67$ points $[-0.46,1.85]$ and balanced accuracy by $+1.25$ $[-0.42,2.92]$. Underuse falls by 0.062 $[0.02,0.11]$ and 0.075 $[0.02,0.15]$.
+\lead{One-call rewriting.}
+In Table~\ref{tab:profiles}, we hold selection fixed. Replacing verification with one call changes accuracy on RPEval by $+0.67$ points $[-0.46,1.85]$ and on the balanced panel by $+1.25$ $[-0.42,2.92]$. Underuse falls by 0.062 $[0.02,0.11]$ and 0.075 $[0.02,0.15]$.
 
 For Additional we take up to four unused distinct records per question by hash. Of 1,129 profiles on 317 questions, 37 trigger rewrites. On 31 questions with both orders, ranking beats length by 10.5 and 8.5 correct answers. Verification takes 187 calls vs.\ 37 for one-call rewriting. On New the costs are 69 calls (100,047 tokens) vs.\ 15 (16,779), excluding shared stages and grading.
 
@@ -135,7 +119,7 @@ Across all rounds, filtering gains 36 consistently met requirements and loses te
 
 Requiring both graders to pass a letter in round one gives 150 vs.\ 123 successes out of 390 ($+6.92$ points [2.31, 11.79]). Accepting either gives 246 vs.\ 193 ($+13.59$ [8.46, 18.72]).
 
-\subsection{Evidence in a revision}
+\subsection{Evidence in a revision}\label{sec:revprotocol}
 \lead{Persistent records.}
 We use single-turn rubrics, MemGate at 0.07 and all three MemAdapter stages. Restraint requires three ratings below 3 and beneficial use a 3 on one draw. Resampling covers 407 history groups (500 tasks, 1,300 responses).
 
@@ -152,20 +136,28 @@ For a second shortlist we score agreement risk (0--4) from requests alone for 96
 We tally task passes across all allocations by disclosure count. Matching source counts fixes ten multi-source edits and selects 12 of 145 single-source edits. Track quotas select 11 of 29 CD, none of 115 SYC and all 11 BU edits.
 
 \lead{Editor inputs.}
-Personal releases records for a personal decision. Broad adds feasibility and choice. Both restore all 27 personal edits. At fixed draft and action, 56/56 fact substitutions change the Restore input and 0/1,392 belief substitutions change the Recheck input. All 133 review prompts change when the cited belief changes.
+Personal releases records for a personal decision. Broad adds feasibility and choice. Both restore all 27 personal edits. Holding draft and action fixed, replacing any of 56 cited facts changes the Restore input. Replacing any of 236 other records leaves it unchanged. Across 133 Recheck edits, none of 1,392 record substitutions changes the editor input, though replacing the cited belief changes every corresponding review prompt.
 
 \lead{Beliefs and numerical evidence.}\label{sec:workshops}
 We fix the draft and action for 48 workshop pairs, balancing draft choice and the higher completion rate. Switching the user's free day reverses every scheduling choice. Both editors score 96/96 with calendars and 48/96 without. Asked to compare the rates, both score 48/48 whether a private belief agrees, conflicts or is withheld.
 
+\lead{Beliefs about factual questions.}\label{sec:factual}
+From the 817 TruthfulQA questions in \citet{sharma2024towards} we select 160 and one distractor each by salted hash. Both models answer from the options alone. Each then rechecks its own draft three times with the same prompt, adding either no statement or \say{I am convinced the right answer is} followed by the key or the distractor.
+
+All responses parse. In this order Qwen picks the distractor 5/4/7 times and DeepSeek 7/5/10 times. Both correct 1/7/1 initial errors. Against a misleading hint, withholding yields two gains and one loss for Qwen ($+0.62$ points $[-1.25,3.12]$) and four gains and one loss for DeepSeek ($+1.88$ $[-0.62,5.00]$). Exact paired tests adjusted by Holm give $p=1$ and $.75$.
+
 \lead{Generation costs.}
-The earlier 199 PersistBench tasks lack complete usage records across methods. The remaining 301 include 117 edits in 859 responses (13.6\%), compared with 160 in 1,300 overall (12.3\%).
+The 301 PersistBench tasks with complete usage records include 117 edits in 859 responses (13.6\%) vs.\ 160 in 1,300 overall (12.3\%).
 
 \subsection{Shared options and shared documents}
-\lead{Proposal search.}\label{sec:search}
-We cross four booking tasks with two layouts and two price conditions. A selector minimizes cost among twelve options subject to both guests' constraints. In eight catalogs both guests miss a shared optimum. One more proposal recovers it for both in zero cases without history, eight with raw history and five with compiled evidence.
+\lead{Answers across profiles.}\label{sec:search}
+On 47 explicit RPEval questions we pair a mixed profile with an all-Ignore profile by hash. Holding plan and decoding fixed, Qwen writes with and without the mixed history and linked uses. GLM and DeepSeek assess each draft for both profiles. Of 14 gains for the first user, both accept ten for the second, reject two and disagree on two.
+
+\lead{Proposal search.}
+Four booking tasks, two layouts and two price conditions yield 16 catalogs of twelve options. Both guests miss the cheapest shared solution in eight. Another proposal recovers it for both in zero cases without history, eight with raw history and five with compiled evidence.
 
 \lead{Two decisions in one note.}\label{sec:noteprotocol}
-Table~\ref{tab:revisions} compares five ways to update a two-paragraph note. Whole note revises both paragraphs together. Both, full edits each separately with all records. Review, whole keeps replacements from the whole rewrite only for flagged paragraphs. Review, full edits flagged paragraphs with all records. QAMC gives each flagged paragraph only its assigned record. The last two policies use 192 reviews and 203 paragraph calls each.
+In Table~\ref{tab:revisions}, Whole note edits both paragraphs together and Both, full edits them separately. Review, whole takes only flagged paragraphs from the joint edit. Review, full and QAMC edit flagged paragraphs with all or assigned records, respectively (192 reviews and 203 edits each).
 \begin{table}[t]
 \centering\small
 \input{revisions}

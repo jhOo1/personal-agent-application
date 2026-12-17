@@ -4,6 +4,17 @@ This is a development experiment against the QAMC v4.1 policy at `27dfbc0a`. The
 
 ## Start here
 
+For the current submission use the working draft and standalone source below.
+The analysis bundle is [QAMC Advice Replay](output/QAMC_Advice_Replay.zip).
+[Submission notes](study/submission.md) are for the authors only. In Table 5,
+[Mixed](HELD_MIXED.md) motivates a [change in filtering](SUPPORT_REPLAY.md).
+The two [paired rows](SWITCH.md) test this change on different requests.
+The three main benchmark tables all retain the same policy.
+The [external factual check](BELIEF_EXTERNAL.md) varies the statement shown
+to two editors on 160 public questions. The [answer letters](belief_external.json)
+are separate from the PersistBench results. To reproduce the statistics use
+the offline replay bundle above.
+
 Use `qwen3.8-flash-next` for both generation and primary grading of
 BenchPreS and PersistBench, including their matched ablations. Reuse
 compatible outputs and scores. Auxiliary grader runs stay separate from

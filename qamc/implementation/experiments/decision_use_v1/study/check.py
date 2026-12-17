@@ -30,6 +30,9 @@ def inspect(pdf):
     for kind, n in (("Table",11), ("Figure",4)):
         check(sorted(map(int,re.findall(kind+r"\s+(\d+):",doc))) == list(range(1,n+1)),
               f"Incomplete {kind} numbering")
+        for number in range(1,n+1):
+            pattern = rf"\b{kind}\s+{number}(?![\d:])"
+            check(re.search(pattern,doc), f"No in-text reference to {kind} {number}")
     for p in reader.pages:
         fonts = p["/Resources"]["/Font"].get_object()
         for font in fonts.values():

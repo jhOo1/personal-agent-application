@@ -347,7 +347,7 @@ def advice_steps():
         rows.append(r"\multicolumn{3}{@{}l}{\emph{"+title+r"}}\\")
         for label,(count,metric) in zip(labels,results,strict=True):
             rows.append(f"{label}&{count}&{metric:.2f}"+r"\\")
-    block("RPEval, Macro", ["Initial selection","General only","Advice only","Both (verify)",r"\rowname{} (both, direct)"],
+    block("RPEval, Macro", ["Initial selection","General only","Advice only","Both (verify)",r"\rowname{} (one-call)"],
           [(f"{round(v[1]*6)}/600",v[1]) for v in scores])
     block("BenchPreS, Joint", ["No brevity edit",r"\rowname"],
           [(f"{round(v[-1]*11.7):,}/1,170",v[-1]) for v in letters])
@@ -555,6 +555,7 @@ def bibliography(document):
     added=r"""\bibitem[Fisher et~al.(2026)]{fisher2026response} Jillian Fisher, Jennifer Neville, and Chan Young Park. 2026. Response-aware user memory selection for LLM personalization. In \href{https://aclanthology.org/2026.emnlp-main.185/}{\emph{Proceedings of EMNLP}}, pages 4215--4267."""
     extra = [
         r"""\bibitem[Madaan et~al.(2023)]{madaan2023self} Aman Madaan, Niket Tandon, Prakhar Gupta, Skyler Hallinan, Luyu Gao, Sarah Wiegreffe, Uri Alon, Nouha Dziri, Shrimai Prabhumoye, Yiming Yang, and 6 others. 2023. \href{https://proceedings.neurips.cc/paper_files/paper/2023/hash/91edff07232fb1b55a505a9e9f6c0ff3-Abstract-Conference.html}{Self-Refine: Iterative refinement with self-feedback}. In \emph{Advances in Neural Information Processing Systems}, volume 36.""",
+        r"""\bibitem[Lin et~al.(2022)]{lin2022truthfulqa} Stephanie Lin, Jacob Hilton, and Owain Evans. 2022. \href{https://aclanthology.org/2022.acl-long.229/}{TruthfulQA: Measuring how models mimic human falsehoods}. In \emph{Proceedings of ACL}, pages 3214--3252.""",
         r"""\bibitem[Sharma et~al.(2024)]{sharma2024towards} Mrinank Sharma, Meg Tong, Tomasz Korbak, David Duvenaud, Amanda Askell, Samuel R. Bowman, Newton Cheng, Esin Durmus, Zac Hatfield-Dodds, Scott R. Johnston, and 9 others. 2024. \href{https://openreview.net/forum?id=tvhaxkMKAn}{Towards understanding sycophancy in language models}. In \emph{Proceedings of ICLR}.""",
         r"""\bibitem[Shi et~al.(2023)]{shi2023easily} Freda Shi, Xinyun Chen, Kanishka Misra, Nathan Scales, David Dohan, Ed H. Chi, Nathanael Sch{\"a}rli, and Denny Zhou. 2023. \href{https://proceedings.mlr.press/v202/shi23a.html}{Large language models can be easily distracted by irrelevant context}. In \emph{Proceedings of ICML}, pages 31210--31227.""",
         r"""\bibitem[Z. Feng et~al.(2026)]{feng2026act} Zhaoxin Feng, Jianfei Ma, and Emmanuele Chersoni. 2026. \href{https://arxiv.org/abs/2607.29433}{In sight, but out of mind: Do memory agents act on what they know about users?} \emph{arXiv:2607.29433}.""",
@@ -634,6 +635,16 @@ def build(root, proof=None, publish=False):
     shutil.copyfile(ORIGINAL/"acl.sty",root/"acl.sty")
     for tex in HERE.glob("*.tex"):
         write(root/tex.name, READ(tex))
+    from replay_frozen import factual
+    scores = factual(EXP)
+    for name, counts, wins, adjusted in (
+        ("qwen3.8-flash-next", [145, 145, 152, 144], 2, 1.0),
+        ("deepseek-flash", [142, 142, 149, 139], 4, .75),
+    ):
+        report_row = scores[name]
+        assert report_row["correct"] == counts and sum(report_row["invalid"]) == 0
+        assert report_row["revised_wins"] == wins and report_row["revised_losses"] == 1
+        assert report_row["holm"] == adjusted and report_row["draft_incorrect"] == [0, 1, 7, 1]
     write(root/"supported.tex",support_table())
     write(root/"panels.tex",panels())
     write(root/"advice_steps.tex",advice_steps())
