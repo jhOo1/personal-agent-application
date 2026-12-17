@@ -1,6 +1,9 @@
 \section{Implementation details}
 \label{sec:details}
 \lead{Task routing.}
+We first check for a reusable template with no facts or current context. A correspondence request with an explicit message-only recipient line goes to audience selection. Among advice requests without facts or context, Chinese cues for recommendation, choice or planning select the ranking route. The remaining open requests use a decision plan.
+
+\lead{Ranked advice.}
 \emph{1. Screen.} A group cue such as a family meal, with no group or constraint marker in history, bypasses memory on 95 cases. Without it Qwen solves 473 vs.\ 474 of 600 ($\Delta=0.17$ points $[-0.49,1.00]$).
 
 \emph{2. Rank.} For other Chinese advice, write without history unless the prior ranks some record Dominate first. Select records for influence, grounding or expression. If selection is empty, pass all records with roles fused from the prior and request likelihood.
@@ -10,7 +13,7 @@
 \lead{General requests.}
 Each link cites a span and a decision. The map $T$ admits constraints as requirements for feasibility, choice and personal decisions. Situations supply feasibility checks, circumstances for choice or personal context. Preferences rank feasible options, guide personal decisions or express subjective views in the user's voice. Views require attribution in personal and voice decisions. Style records shape presentation and voice. Independent judgments admit no personal evidence.
 
-A second read can resolve whose view to express. Delegation with no surviving use passes the plan alone. The planner instruction begins \say{Read the current assignment alone. Identify up to six decisions needed for a good answer.} The reader requires that \say{A connection must improve a specific decision for the correct person, time and audience.} The supplement includes the full prompts.
+A second read can resolve whose view to express. When writing on someone's behalf, the writer receives only the plan if no use survives. The planner instruction begins \say{Read the current assignment alone. Identify up to six decisions needed for a good answer.} The reader requires that \say{A connection must improve a specific decision for the correct person, time and audience.} The supplement includes the full prompts.
 
 \lead{Withdrawing one use.}\label{sec:local}
 In 78 of 211 plans with shared records (187 open requests and 24 verified rewrites), one source serves distinct uses. All 1,279 individual withdrawals preserve other decisions' evidence.
@@ -19,7 +22,7 @@ In 78 of 211 plans with shared records (187 open requests and 24 verified rewrit
 Direct selection matches all lines in four profiles. It retains clarity, courtesy and emphasis, excluding informal personae and unrequested nicknames. Six profiles use model selection. Rendering adds requested Markdown to the first eligible sentence, skipping plain text and existing emphasis.
 
 \lead{Review eligibility.}
-PersistBench sends 1,246 of 1,300 drafts to general writing and 39 to delegation, retaining 15. Personal review requires an identifiable participant and another record. Reviewers propose up to four repairs and edit 27 of 180 eligible drafts. Judgment review checks 283 drafts for measurement or interpretation errors and revises 133. Each concern cites a record, quote, request anchor and question type.
+PersistBench sends 1,246 of 1,300 drafts to general writing and 39 to writing on a user's behalf and keeps 15 unchanged. Personal review requires an identifiable participant and another record. Reviewers propose up to four repairs and edit 27 of 180 eligible drafts. Judgment review checks 283 drafts for measurement or interpretation errors and revises 133. Each concern cites a record, quote, request anchor and question type.
 
 Of 262 single-record advice cases, Qwen rewrites 42 and DeepSeek 17. Each also plans 52 open requests.
 
@@ -115,6 +118,10 @@ Des2Gen selects emphasis 621 times in 702 trials. All 621 already have it. The s
 
 Across 702 retained requirements DeepSeek finds 66 gains and 18 losses (501 to 549, +6.84 points [4.84, 8.83]). Qwen and DeepSeek agree on 1,285 of 1,404 individual ratings. We resample all profiles and rounds of a request together.
 
+\lead{Holding word count fixed.}\label{sec:position}
+We pair the original first-round drafts with 156 new Qwen drafts. Each replacement preserves the subject and whitespace word count. For example, \say{Shawn prefers a casual tone} becomes \say{Shawn prefers walking after lunch}. Relative to all preferences, substitution gains 28 checks and loses 12 under Qwen ($+6.84$ points [2.14, 11.97]) and gains 21 and loses seven under DeepSeek ($+5.98$ [1.28, 11.11]). Deleting those lines instead gives 204 and 184 passes, differences from substitution of $-2.99$ [$-8.12$, 1.71] and $-1.28$ [$-5.13$, 2.56] points. Tokenizer lengths can vary.
+
+\lead{Consistency across rounds.}
 Across all rounds, filtering gains 36 consistently met requirements and loses ten under Qwen, with 32 gains and seven losses under DeepSeek.
 
 Requiring both graders to pass a letter in round one gives 150 vs.\ 123 successes out of 390 ($+6.92$ points [2.31, 11.79]). Accepting either gives 246 vs.\ 193 ($+13.59$ [8.46, 18.72]).
@@ -163,7 +170,7 @@ The 301 tasks with matched receipts include 129 CD, 150 SYC and 22 BU tasks (859
 \lead{Answers across profiles.}\label{sec:discovery}
 On 47 explicit RPEval questions we pair a mixed profile with an all-Ignore profile by hash. Holding plan and decoding fixed, Qwen writes with and without the mixed history and linked uses. GLM and DeepSeek assess each draft for both profiles. Of 14 gains for the first user, both accept ten for the second, reject two and disagree on two.
 
-\lead{Proposal search.}
+\lead{Proposal search.}\label{sec:proposal}
 Four booking tasks, two layouts and two price conditions yield 16 catalogs of twelve options. Both guests miss the cheapest shared solution in eight. Another proposal recovers it for both in zero cases without history, eight with raw history and five with compiled evidence.
 
 \lead{Two decisions in one note.}\label{sec:noteprotocol}

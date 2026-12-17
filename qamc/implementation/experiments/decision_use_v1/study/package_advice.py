@@ -217,6 +217,7 @@ each rule from the full policy. Intervals cover the three-track mean change.
 
     python -I -B -S replay_letters.py
     python -I -B -S letter_follow_replay.py
+    python -I -B -S letter_position_replay.py
 
 See README_Letters.md for delivery, filtering, three-round stability and brevity comparisons.
 
@@ -453,6 +454,10 @@ def main():
         raw=(EXP/name).read_text(encoding="utf8")
         pure.append(raw[raw.index(start):raw.index("def main():")])
     files["replay_controls.py"]=source.replace("def check():","\n".join(pure)+"def check():")
+    for fname in ("letter_position_replay.py","letter_position.json","LETTER_POSITION.md"):
+        files[fname]=(EXP/fname).read_text(encoding="utf8")
+    mask=(EXP/"letter_position.py").read_text(encoding="utf8")
+    files["letter_position_mask.py"]=mask[mask.index("LINES="):mask.index("def prepare(")]
     files["request_plans.json"] = (EXP/"request_plans.json").read_text(encoding="utf8")
     files["replay_request.py"] = (HERE/"replay_request.py").read_text(encoding="utf8")
     for package in (package_edits, package_policy, package_letters, package_selection,
@@ -474,7 +479,7 @@ def main():
             require(set(z.namelist())==set(files), "Unexpected files")
             z.extractall(tmp)
         for cmd in ("mail_transfer.py", "two_writer_report.py", "replay_controls.py", "replay_frozen.py", "history_comparison.py", "light_ablation.py", "profile_length_report.py",
-                    "replay_policy.py", "replay_edits.py", "replay_letters.py", "replay_selection.py",
+                    "letter_position_replay.py", "replay_policy.py", "replay_edits.py", "replay_letters.py", "replay_selection.py",
                     "replay_route.py", "replay_grades.py"):
             subprocess.run([sys.executable, "-I", "-B", "-S", cmd], cwd=tmp, check=True,
                            stdout=subprocess.PIPE)

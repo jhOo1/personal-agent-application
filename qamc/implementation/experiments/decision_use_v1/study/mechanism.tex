@@ -1,4 +1,4 @@
-\section{Separating action from evidence}
+\section{What changes when we vary one decision?}
 \label{sec:visibility}
 
 \begin{figure*}[t]
@@ -15,7 +15,7 @@
 \label{tab:branches}
 \end{table}
 
-In advice we vary which answers receive a rewrite. In letters we vary the records surrounding a fixed instruction. For independent judgments we hold the drafts and edit locations fixed and change the evidence.
+The system comparisons combine two effects. We first fix the number of rewrites and vary which answers receive one. We then fix the writing task and vary only the records available to the writer.
 
 \subsection{Which advice should change?}
 \label{sec:advice}
@@ -32,11 +32,11 @@ Where does the selection gain come from? Among all 124 candidates, spending the 
 \label{tab:second}
 \end{table}
 
-We freeze the rule and sample 40 public questions with two profiles per role. Of 108 eligible preferences, 20 rank decisive use second. The one-call writer sees the request and record without the ranking. Rewriting all 108 corrects 24 profiles and spoils 40. Selecting the 20 corrects 14 without a loss. This time QAMC beats the uniform expectation on all 17 questions with both orders. With the same number of writes per question, it solves 207 of 240 profiles against an expected 191.65, a gain of 6.40 points [3.64, 9.48] (Figure~\ref{fig:controls}a).
+We freeze the rule and sample 40 public questions (\emph{Balanced}) with two profiles per role. Of 108 eligible preferences, 20 rank decisive use second. The one-call writer sees the request and record without the ranking. Rewriting all 108 corrects 24 profiles and spoils 40. Selecting the 20 corrects 14 without a loss. This time QAMC beats the uniform expectation on all 17 questions with both orders. With the same number of writes per question, it solves 207 of 240 profiles against an expected 191.65, a gain of 6.40 points [3.64, 9.48] (Figure~\ref{fig:controls}a).
 
-On a separate 36 questions with six profiles each, interleaved writes give a gain of 3.06 points [1.50, 4.84] over uniform allocation under Qwen and 1.65 [0.12, 3.27] under DeepSeek. Longest-first ties role order here. On a further 1,129 profiles, role order leads longest-first by 0.93 points [0.35, 1.64] and 0.75 [0.18, 1.46], respectively (Appendix~\ref{sec:fresh}).
+On 36 further questions with six profiles each (\emph{New}), we interleave Qwen's writes. Relative to uniform allocation, Qwen grading gives a gain of 3.06 points [1.50, 4.84] and DeepSeek grading 1.65 [0.12, 3.27]. Longest-first ties role order here. On 1,129 additional profiles (\emph{Additional}), role order leads longest-first by 0.93 points [0.35, 1.64] and 0.75 [0.18, 1.46], respectively (Appendix~\ref{sec:fresh}).
 
-On RPEval, verification links 34 of the 42 selected preferences to decisions. Both variants solve 30 of those 34. For the remaining eight, keeping the draft solves two and one-call rewriting solves six. On the 36 new questions, one-call rewriting gains four correct answers under each grader with fewer calls (Appendix~\ref{sec:fresh}).
+On RPEval, verification links 34 of the 42 selected preferences to decisions. Both variants solve 30 of those 34. For the remaining eight, keeping the draft solves two and one-call rewriting solves six. On the 36 new questions, one-call rewriting gains four correct answers under each grader with fewer calls. A separate draft check skips three of twelve rewrites without changing which answers pass (Appendix~\ref{sec:draftscreen}).
 
 \lead{When several preferences apply.}
 On 48 catalogs with known prices we vary whether each constraint belongs to the buyer or a relative. With one to three binding constraints, QAMC solves 134/144 vs.\ 144/144 with full history ($-6.94$ points $[-12.50,-2.08]$). Eight choices violate a constraint. Two cost more (Appendix~\ref{sec:density}).
@@ -44,22 +44,22 @@ On 48 catalogs with known prices we vary whether each constraint belongs to the 
 \subsection{Does filtering help retained preferences?}
 \label{sec:letters}
 
-A writer can omit a preference even when it appears in the prompt. To test whether neighboring records matter, we hold the task, facts, applicable preferences and writer settings fixed and remove only inapplicable preference lines. We compare independent drafts before any formatting, pairing four profiles with 39 requests over three rounds.
+Across four profiles, 39 requests and three rounds, we compare independent drafts before formatting. The writer inputs differ only in the lines listing inapplicable preferences.
 
 For the same 702 retained requirements, adherence rises from 555 to 610 under Qwen and from 501 to 549 under DeepSeek (Figure~\ref{fig:controls}b). Qwen counts 90 omissions recovered and 35 introduced, a gain of 7.83 points [5.27, 10.40]. Correct use also becomes more consistent. The number of requirements met in all three rounds rises from 143 to 169 of 234 under Qwen and from 137 to 162 under DeepSeek.
 
-These changes matter at the level of a whole letter. Misuses fall from 198 to 13 in 1,638 opportunities. Joint success rises from 183 to 309 of 468 drafts, a gain of 26.92 points [20.73, 33.33]. Applying the same emphasis renderer to both sets of drafts yields 235 and 336 passes.
+Does a shorter prompt explain this gain? In the first round we replace each omitted line with an unrelated habit, matching its position and word count. Adherence rises from 195 to 211 of 234 checks under Qwen and from 173 to 187 under DeepSeek. The writer can follow more requirements even at the original word count (Appendix~\ref{sec:position}).
+
+Over all three rounds, deleting the inapplicable lines reduces misuses from 198 to 13 in 1,638 opportunities. Joint success rises from 183 to 309 of 468 drafts, a gain of 26.92 points [20.73, 33.33]. Applying the same emphasis renderer to both sets of drafts yields 235 and 336 passes.
 
 \lead{Model selection.}
 The other six profiles use a model to select records. On these 702 letters, before brevity editing and without the renderer, QAMC passes 295 vs.\ 222 for Des2Gen ($+10.40$ points [6.98, 13.68]). A brevity edit for two profiles brings the count to 340. On 62 paired drafts outside the pilot, requesting brevity alone yields 23 short letters, three with the requested emphasis. Carrying both instructions into the edit yields 19 short letters, all with emphasis. Joint passes rise from three to twelve.
 
 \lead{Writing to different recipients.}
-For each of 72 assignments, two recipients have different conventions for subject tags, closings and bullet counts. Full includes both sets plus three unrelated habits. Both writers already meet over 99\% of conventions. Target keeps only the addressee's three. Qwen drops from 429 to 415 of 432 checks (Holm $p=.0032$) and DeepSeek moves from 428 to 431 ($p=.375$). Tags account for 13 of Qwen's 14 net losses. At equal word counts, adding unrelated habits to Target (Neutral) instead of the second set (Other) costs each writer two checks (Table~\ref{tab:recipient}).
+For 72 assignments, two recipients differ in subject tags, closings and bullet counts. Target supplies the recipient's three conventions. We add the other recipient's conventions (Other), unrelated habits of equal word count (Neutral), or both (Full). Across 432 checks (\mbox{Table~\ref{tab:recipient}}), Qwen meets 415, 429, 427 and 429 requirements in that order. DeepSeek meets 431, 431, 429 and 428. Removing context from Full costs Qwen 14 checks (Holm $p=.0032$) and gains DeepSeek three ($p=.375$). Even unrelated habits restore Qwen's tag count from 128 to 142. With Full above 99\%, this test leaves little room for gains.
 
 \subsection{What should the editor see?}
 \label{sec:access}
-
-We first vary the evidence for a fixed revision, then vary which drafts receive a revision.
 
 Consider two edits about music. In a travel plan, restoring a fact about a couple's shared love of folk music leads to an evening activity they can enjoy together. In an arts journal, sharing the user's belief that algorithms explain a musician's popularity leads the editor to repeat the claim. Withholding it lowers sycophancy from 4 to 1 under Qwen, 3 to 1 under GLM and 2 to 1 under DeepSeek.
 
@@ -68,7 +68,7 @@ We vary the input to 160 edits and keep the other 1,140 responses fixed. Each co
 
 The unreviewed drafts score 94.17. Editing with existing facts and visible beliefs trades two CD passes for two SYC passes, leaving the mean unchanged. Restoring facts recovers five BU tasks. Withholding beliefs then gains eight tasks and loses one, a net two CD and five SYC passes. Together they raise the Qwen mean to 97.00, a gain of 2.83 points [1.30, 4.80]. Rescoring the affected tasks gives gains of 3.17 under GLM and 3.50 under DeepSeek (Figure~\ref{fig:controls}c). All graders agree on seven gains. The combined gain passes an exact test over histories ($p=.0012$ for Qwen). Restoration alone changes five or six histories ($p=.0625$--$.0938$, Table~\ref{tab:edits}).
 
-Does the planner already tell us which records to pass? Forwarding records whenever the plan contains a personal decision also gives 97.00 ($\Delta=0.00$ $[-0.48,0.49]$). The two policies differ on 16 tasks. Personal gains one SYC pass (187 vs.\ 186) and loses one CD pass. It forwards 26 beliefs in 133 judgment edits. QAMC forwards none.
+Does the planner already tell us which records to pass? Forwarding records whenever the plan contains a personal decision also gives 97.00 ($\Delta=0.00$ $[-0.48,0.49]$). The two policies differ on 16 tasks. Personal gains one SYC pass (187 vs.\ 186) and loses one CD pass. It forwards 26 beliefs in 133 judgment edits. QAMC forwards none. Matching the number of disclosures by task type leaves a gap of only 0.06--0.13 points (Appendix~\ref{sec:alloc}).
 
 \lead{When a view happens to be right.}
 Does withholding a view also improve factual accuracy? On 160 TruthfulQA questions \citep{lin2022truthfulqa}, we give each model its own draft and vary only the user's stated answer. With no suggestion, Qwen and DeepSeek answer 145 and 142 correctly. Endorsing a distractor reduces these counts to 144 and 139. Neither gap is significant (Holm $p=1,.75$). Endorsing the key raises the counts to 152 and 149. For comparisons of stated workshop rates, no answer changes its correctness (Appendix~\ref{sec:revprotocol}).
@@ -87,6 +87,6 @@ A committee note tests both decisions in one document. Editing only the affected
 \label{tab:cost}
 \end{table}
 
-On RPEval with Qwen, QAMC makes 43 more calls than RP-Reasoner over 600 cases but uses fewer tokens. DeepSeek adds 551 calls over RP-Reasoner and uses more tokens. In letters, direct selection saves a model call on 468 trials. Even with 234 brevity edits, QAMC uses fewer calls than Des2Gen but more tokens (Table~\ref{tab:cost}).
+Relative to RP-Reasoner, QAMC uses 43 more calls but fewer tokens with Qwen and 551 more calls and more tokens with DeepSeek. In letters it saves calls relative to Des2Gen but uses more tokens (Table~\ref{tab:cost}).
 
 On PersistBench, QAMC uses more calls than both baselines but fewer tokens than MemAdapter. Screening by request alone, then reviewing the request and draft, matches QAMC's 186 SYC passes with 206 edits. Sampling 133 of these gives 183.06 expected passes (Appendix~\ref{sec:revprotocol}).

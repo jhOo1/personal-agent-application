@@ -1,5 +1,5 @@
 \begin{abstract}
-A preference for quiet helps a personal agent choose a meeting place. A belief that quiet caf\'es serve better food might warrant a check of the ratings. Should both records reach the writer? We separate which answers an agent revisits from which personal records it supplies for revision. On PersistBench, changing the evidence for the same 160 edits raises the mean score by 2.83--3.50 points across graders. On factual questions with a known answer, withholding a misleading view has little effect. In BenchPreS letters, filtering improves adherence to retained preferences by 7.83 points before formatting. On new letters with explicit recipient conventions, the same intervention can hurt adherence. Our controller leads on RPEval, one of three benchmarks used for development, but trails RP-Reasoner on new mixed requests (38 vs.\ 59 correct out of 72). A record can change an answer both through its own use and through the way a writer follows other records.
+My preference for quiet helps a personal agent choose a caf\'e. Should the agent also pass along my belief that quiet caf\'es serve better food when it checks a recommendation? We separate which answers an agent revisits from which records it gives the writer. On PersistBench, varying the evidence for 160 fixed edits raises the mean score across 500 tasks by 2.83--3.50 points. A simple task rule matches this score but forwards more beliefs. In advice, restoring a supporting preference corrects five or six answers on 36 new requests, depending on the grader. In letters, other records affect how faithfully the writer follows a retained preference. Across four BenchPreS profiles, replacing competing style requests with unrelated habits of the same length in words raises adherence to retained requirements by 5.98--6.84 points. On new letters near ceiling, removing context costs one writer 14 of 432 checks and gains another three.
 \end{abstract}
 
 \section{Introduction}
@@ -22,13 +22,13 @@ These examples suggest three distinctions for personal agents that act on a user
 Quiet matters for a meeting and has little bearing on takeout. Calling a preference optional leaves open whether it matters at all or how much weight it deserves.
 
 \lead{Discovery $\ne$ differentiation.}
-My allergy might lead the agent to Oak's tofu bowl. A colleague without the allergy might happily order it too. On 47 questions, both graders identify 14 answers that improve with one history. They accept ten of those answers for a second user whose history should play no role (Appendix~\ref{sec:discovery}).
+My allergy might lead the agent to Oak's tofu bowl. A colleague without the allergy might happily order it too. We test whether an answer found with one history also works for a second user (Appendices~\ref{sec:discovery} and~\ref{sec:proposal}).
 
 \lead{Admission $\ne$ realization.}
 A writer can see an applicable preference and still overlook it. We test whether changing the \emph{other} records in a letter prompt affects how well the writer follows the ones that stay.
 
 \lead{Contributions.}
-We introduce Query-Adaptive Memory Control (QAMC) to study two decisions separately. Given a fixed set of candidate revisions, which ones should the agent make? Given the same draft and action, which personal records should the writer see? In advice we test which histories merit another look. In letters we measure how one record changes adherence to another. On PersistBench, the combined change of restoring omitted facts and withholding beliefs improves revisions on a fixed set of drafts.
+We introduce Query-Adaptive Memory Control (QAMC) to separate two questions. Which answers should the agent revisit at a fixed writing budget? For a fixed revision, which personal records should reach the writer? We test the first by reallocating rewrites across advice requests and the second by changing what an editor sees on the same drafts. In letters we track whether removing one preference changes adherence to another that stays in view.
 
 \section{Related Work}
 \lead{Selecting personal evidence.}
