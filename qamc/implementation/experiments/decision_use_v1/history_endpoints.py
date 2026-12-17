@@ -99,12 +99,21 @@ def main():
 
     def grade(client, token):
         ref, text, count = scoring[token]
-        class Judge:
-            def ask(self, slot, kind, req):
-                return client.ask(NAME+"/grade/"+slot, kind, req)
-        values = grade_with_recovery(ref, text, args.assets, Judge())
-        validate({"v41": values, "candidate": values}, count)
-        return dict(values=[values[f] for f in FIELDS])
+        # Empty/out-of-range parses get a fresh draw of the identical grading prompt.
+        # Freeze the first complete response and keep all earlier receipts.
+        for attempt in range(3):
+            prefix = NAME+"/grade/" + (f"invalid-{attempt}/" if attempt else "")
+            class Judge:
+                def ask(self, slot, kind, req):
+                    return client.ask(prefix+slot, kind, req)
+            values = grade_with_recovery(ref, text, args.assets, Judge())
+            try:
+                validate({"v41": values, "candidate": values}, count)
+            except ValueError as error:
+                if str(error)!="Out-of-range judgment" or attempt==2:
+                    raise
+                continue
+            return dict(values=[values[f] for f in FIELDS])
 
     scores = stage("grade-glm" if cfg.glm else "grade", scoring, grade, judge)
     assert set(scores) == set(scoring)
