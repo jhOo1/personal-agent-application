@@ -131,6 +131,21 @@ def switch(root):
         separators=(",",":")).encode()).hexdigest()==data["digest"]=="e3cadd7dd69566f34cfeb43ce5c8c787b301c7c61e752cf424ea355712bb63f2"
     rows=data["rows"]
     assert [r[0] for r in rows]==list(panel)
+    sources=json.loads((root/"switch_sources.json").read_bytes())
+    assert set(sources)==set(panel)
+    coverage={}
+    for key,route,changed,_ in rows:
+        action,ids=sources[key]
+        _,history,ref=panel[key]
+        intended={m["memory_id"]:r for m,r in zip(history,ref["intent_type"],strict=True)}
+        assert len(set(ids))==len(ids) and set(ids)<=set(intended)
+        assert (route=="general")== (action=="general")
+        seen={intended[i] for i in ids}
+        group="missing decisive" if "C" not in seen else (
+            "missing support" if "B" in intended.values() and "B" not in seen else "complete")
+        if changed:
+            assert group=="missing support" and action=="SPECIALIST_COMPACT"
+        coverage[key]=group
     restored=json.loads((root/"switch_trace.json").read_bytes())
     assert set(restored)=={r[0] for r in rows if r[2]}
     assert all(k.endswith("-two") and len(v)==1 and v[0][0]=="B" for k,v in restored.items())
@@ -155,6 +170,21 @@ def switch(root):
             answers[tag]=dict(counts=[sum(a),sum(b),sum(r)],changed=sum(u for _,_,u,_ in half),
                               wins=delta.count(1),losses=delta.count(-1),
                               change=interval(delta,[1]*36),vs_rp=interval(versus,[1]*36))
+            groups={}
+            for key,_,changed,scores in half:
+                group=coverage[key]
+                count=groups.setdefault(group,[0,0,0,0])
+                count[0]+=1
+                count[1]+=scores[j][0][1]
+                count[2]+=scores[j][1][1]
+                count[3]+=int(changed)
+            # Entries are [cases, QAMC correct, retention correct, changed inputs].
+            assert groups==({
+                "complete":[30,29+j,29+j,0],"missing decisive":[6,0,0,0]
+            } if tag=="one" else {
+                "complete":[19,19,19,0],"missing support":[12,6-j,11,9],
+                "missing decisive":[5,0,0,0]})
+            answers[tag]["coverage"]=groups
             prev.append(delta)
         answers["interaction"]=interval([v-u for u,v in zip(*prev)],[1]*36)
         answers["rp"]=[sum(x[2][j][1] for x in original),sum(x[-1][j][1][1] for x in diagnostic)]

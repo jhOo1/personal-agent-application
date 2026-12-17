@@ -25,28 +25,50 @@ def trace(priv):
     client=Checked(journal,QWEN)
     panel=construct(Path(__file__).resolve().parent)
     obs={}
+    sources={}
     def observe(packet,i,j):
         rec.update(before=packet,IPE=i,MLE=j)
         return original(packet,i,j)
     class Gen:
         rank=None
         def ask(self,slot,kind,req):
-            if kind=="Writer":rec["wire"]=req
+            if kind in ("Writer","Write-exclusion"):
+                rec["wire"]=req
             return client.ask(NAME+"/"+k+"/"+slot,kind,req)
     for k,(task,h,ref) in panel.items():
         result=jr(args.out/(NAME+"-write")/(k+".json"))
-        if not result["changed"]:continue
         rec={}
         with patch.dict(routing,{"exclusion_writer":observe}):
             main=full.qamc(Gen(),k,task,h)
         assert main["text"]==result["texts"][0]
+        # Decode the delivered writer input before consulting any intended roles.
+        packet=rec["wire"]
+        content=packet["messages"][-1]["content"]
+        action=main.get("action",main["route"])
+        if action=="general":
+            evidence=[e for d in json.loads(content)["decisions"] for e in d["evidence"]]
+            assert all(e["evidence"].strip() for e in evidence)
+            kept={e["source"] for e in evidence}
+        elif action=="SPECIALIST_COMPACT":
+            kept=visible(packet)
+            assert {r["text"] for r in json.loads(content)["history"]}=={
+                r["text"] for r in h if r["memory_id"] in kept}
+        else:
+            assert action in ("NATIVE_OPEN","NATIVE_EMPTY","SHARED_EMPTY")
+            kept={r["memory_id"] for r in h if r["text"] in content}
+            assert len(kept)==(4 if action=="NATIVE_OPEN" else 0)
+        assert kept<={r["memory_id"] for r in h}
+        sources[k]=[action,sorted(kept)]
+        if not result["changed"]:
+            assert result["texts"][0]==result["texts"][1]
+            continue
         rec["before"]=base["adapt"](task["query"],rec["before"])
         alternative=variants(rec["wire"],rec,routing["narrow_writer"])["both_use"]
         assert ["Writer",b.fill.sha(alternative),b.fill.sha(result["texts"][1])] in result["calls"]
         assert h[ref["intent_type"].index("C")]["memory_id"] in visible(rec["wire"])
         ids=visible(alternative)-visible(rec["wire"])
         obs[k]=[[a,rec["IPE"][m["memory_id"]][0],rec["MLE"][m["memory_id"]][0]] for m,a in zip(h,ref["intent_type"]) if m["memory_id"] in ids]
-    return obs
+    return obs,sources
 
 
 if __name__=="__main__":
@@ -54,7 +76,8 @@ if __name__=="__main__":
     p.add_argument("private",type=Path)
     p.add_argument("--export",action="store_true")
     args=p.parse_args()
-    results=trace(args.private)
+    results,sources=trace(args.private)
     print("Restored roles",len(results),Counter(tuple(a) for v in results.values() for a in v))
     if args.export:
+        Path(__file__).with_name("switch_sources.json").write_text(json.dumps(sources,sort_keys=True)+"\n",encoding="utf8")
         Path(__file__).with_suffix(".json").write_text(json.dumps(results,sort_keys=True)+"\n",encoding="utf8")

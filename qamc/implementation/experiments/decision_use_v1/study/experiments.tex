@@ -21,9 +21,9 @@ Could a switch between all records and none handle mixed cases? An oracle gets c
 The gains concentrate on histories with one applicable preference. Across four model--grader pairs QAMC solves 11--19 more than the best published baseline on these 78 cases. With several applicable preferences the gap is $-3$ to $+3$ out of 102 (Table~\ref{tab:mixture}).
 
 \lead{When supporting evidence matters.}
-We gave Qwen 72 new requests with one decisive preference, one supporting preference and two distractors. RP-Reasoner leads 59 to 38 under Qwen grading and 60 to 36 under GLM. Even when both readers agree on Support, the intersection can drop that record. We therefore tested a change suggested by these results. Preserve each proposed record if both readers favor use. This recovers 13 and 14 answers on the new requests and costs one and five on RPEval (Table~\ref{tab:second}).
+On 72 new requests with a decisive preference, a supporting preference and two distractors, RP-Reasoner outperforms QAMC (59 vs.\ 38 under Qwen grading, 60 vs.\ 36 under GLM). We traced one failure to the intersection rule. Even a record that both readers rank as Support can disappear. Retaining proposed records whenever both readers favor use recovers 13 and 14 answers here but costs one and five on RPEval (Table~\ref{tab:second}).
 
-We fixed this rule before testing 36 further requests. For each, we replaced one distractor with a supporting preference. With one applicable preference the inputs stay fixed (29 and 30 correct vs.\ 36 for RP-Reasoner). After substitution it restores only the new preference on nine requests, correcting five answers under Qwen and six under GLM without a loss. RP-Reasoner again solves all 36 (paired details in Appendix~\ref{sec:mixednew}).
+We fixed the rule and tested 36 further requests, replacing one distractor in each history with a supporting preference. Before replacement the rule changes no inputs. Afterwards it restores just the new preference in nine cases. Both graders then accept all nine answers, up from four under Qwen and three under GLM. RP-Reasoner solves all 36, compared with 30 for this variant. In five of the six remaining failures, the writer received no evidence from the decisive record (Appendix~\ref{sec:mixednew}).
 
 \subsection{Which preferences shape a letter?}
 

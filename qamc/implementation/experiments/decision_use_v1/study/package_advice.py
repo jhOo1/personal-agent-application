@@ -273,7 +273,10 @@ same 36 questions. The switch replay reconstructs all inputs and estimates
 the change in QAMC success from restoring jointly supported records, including
 the interaction, using question pairs as sampling units. The switch trace lists
 the intended role and both predicted first roles of each additional record
-(A = Ignore, B = Support, C = Dominate).
+(A = Ignore, B = Support, C = Dominate). switch_sources.json gives the
+writer action and the source IDs delivered before restoration. In the
+general route, these IDs refer to evidence excerpts. The replay joins
+them to the shuffled histories and checks outcomes by source coverage.
 
 The recipient experiment includes 72 new tasks, 144 addressees and four
 contexts per addressee. See MAIL_TRANSFER.md for the exact comparisons.
@@ -434,7 +437,7 @@ def main():
     for fname in ("held_mixed.json","held_craft.json","held_field.json","held_tools.json",
                   "paired_edit_probe.json","support_replay.json","SUPPORT_REPLAY.md","HELD_MIXED.md","PAIRED_EDIT_PROBE.md"):
         files[fname]=(EXP/fname).read_text(encoding="utf8")
-    for fname in ("belief_external.json","switch_eval.json","switch_trace.json","switch_careers.json","switch_creative.json","switch_travel.json","SWITCH.md"):
+    for fname in ("belief_external.json","switch_eval.json","switch_trace.json","switch_sources.json","switch_careers.json","switch_creative.json","switch_travel.json","SWITCH.md"):
         files[fname]=(EXP/fname).read_text(encoding="utf8")
     files["switch_cases.py"]=(EXP/"switch_cases.py").read_text(encoding="utf8")
     generator=(EXP/"paired_edit_probe.py").read_text(encoding="utf8")
