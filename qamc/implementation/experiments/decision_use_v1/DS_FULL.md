@@ -1,5 +1,33 @@
 # RPEval with DeepSeek throughout generation
 
+All five methods completed 600 presentations, each scored by Qwen and GLM.
+The 3,000 method–presentation pairs and 6,000 grades were verified by
+offline replay. The following table reports whole-answer passes and accuracy.
+
+| Method | Qwen passes | Qwen Macro | GLM passes | GLM Macro |
+|---|---:|---:|---:|---:|
+| RP-Reasoner | 388 | 64.67% | 399 | 66.50% |
+| Des2Gen | 377 | 62.83% | 384 | 64.00% |
+| MemAdapter | 341 | 56.83% | 384 | 64.00% |
+| MemGate | 352 | 58.67% | 355 | 59.17% |
+| QAMC | 457 | **76.17%** | 465 | **77.50%** |
+
+Relative to RP-Reasoner, the strongest baseline by Macro under both graders,
+QAMC gains 157 answers and loses 88 under Qwen, for a net gain of 69
+(+11.50 points, 95% CI 4.07 to 18.73). GLM counts 151 gains and 85 losses,
+for a net gain of 66 (+11.00 points, 95% CI 3.73 to 18.05).
+The largest Holm-adjusted p-value across the eight whole-answer comparisons
+is 0.01075. The question is the resampling unit and each grader is analyzed
+separately. Des2Gen has the lowest underuse scores (0.050 and 0.033).
+
+Recompute the [split-level results](ds_full_table.csv) from the [anonymous
+score matrix](ds_full_scores.json) with `python -B ds_full_report.py --csv ds_full_table.csv`.
+The CSV contains overall, explicit, implicit and four crossed splits per method
+and grader. It includes accuracy, severity, underuse and the overall paired tests.
+Use `python -B ds_full_report.py --qamc-only` for the QAMC controller comparison.
+
+## Evaluation protocol
+
 This is a separate arm from the writer-only experiment in TWO_WRITER.md. Use the
 same 600 presentations, 185 question clusters and 1,906 preference positions.
 No method receives labels or judge output during generation. The private
@@ -99,9 +127,11 @@ other generation stages.
 
 ## Candidate paper text
 
-With DeepSeek Flash generating both upstream decisions and responses, QAMC
-achieves 76.17% whole-answer accuracy under Qwen grading and 77.50% under
-GLM grading. Relative to using DeepSeek only for writing, the full switch
-gains 20 and 15 multi-preference answers, respectively, and loses 29 and 27
-single-preference answers. Both graders record higher per-preference accuracy
-after the switch.
+We replace the generative backbone throughout each method, including planning,
+preference ranking and writing wherever applicable. With DeepSeek Flash on
+all 600 presentations, QAMC achieves 76.17% whole-answer accuracy under Qwen
+grading and 77.50% under GLM grading. The corresponding margins over the
+strongest baseline, RP-Reasoner, are 11.50 and 11.00 percentage points.
+At fixed DeepSeek writing, switching QAMC's upstream decisions from Qwen to
+DeepSeek improves multi-preference performance by 20 and 15 answers across
+the two graders, while single-preference performance falls by 29 and 27.

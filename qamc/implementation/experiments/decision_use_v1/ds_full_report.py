@@ -1,5 +1,6 @@
 """Offline paired report for end-to-end DeepSeek RPEval. No text or keys in the export."""
 from argparse import ArgumentParser
+import csv
 from pathlib import Path
 import json
 
@@ -34,6 +35,26 @@ def summarize(rows):
         top = max(tw.METHODS[:-1], key=lambda m: cell[m]["overall"]["correct"])
         print("QAMC", cell["QAMC"]["overall"], "vs", top, cell[top]["macro_contrast"])
     return results
+
+
+def export_table(results, output):
+    """Write presentation-level and position-level summaries for every region."""
+    with output.open("w", newline="", encoding="utf-8") as f:
+        table = csv.writer(f, lineterminator="\n")
+        table.writerow(["Generator", "Grader", "Method", "Split", "Presentations", "Positions",
+                        "Correct positions", "Correct answers", "Micro (%)", "Macro (%)", "Sev", "UPB",
+                        "QAMC gains", "QAMC losses", "QAMC minus method (pp)", "CI low (pp)",
+                        "CI high (pp)", "Sign flip p", "Holm p"])
+        for j, cell in enumerate(CELLS):
+            for name, byregion in results[cell].items():
+                for split in tw.REGIONS:
+                    s = byregion[split]
+                    contrast = [""] * 7
+                    if split == "overall" and "macro_contrast" in byregion:
+                        c = byregion["macro_contrast"]
+                        contrast = [c["gains"], c["losses"], c["pp"], *c["ci95"], c["p"], c["holm"]]
+                    table.writerow([WRITER, JUDGES[j], name, split, s["n"], s["positions"], s["hits"],
+                                    s["correct"], s["Micro"], s["Macro"], s["Sev"], s["UPB"], *contrast])
 
 
 def compare_controller(rows):
@@ -74,16 +95,19 @@ if __name__ == "__main__":
     parser.add_argument("exports", nargs="?", type=Path, help="Folder with five offline replay exports")
     parser.add_argument("--qamc-only", action="store_true", help="Paired comparison of three QAMC arms")
     parser.add_argument("--save", type=Path, help="Save anonymous aligned data")
+    parser.add_argument("--csv", type=Path, help="Export all split scores and overall paired comparisons")
     args = parser.parse_args()
     if not __debug__:
         raise ValueError("Validation checks required")
     if args.qamc_only:
         qamc_only((args.exports or tw.HERE) / "ds_full_QAMC.json")
         raise SystemExit(0)
-    if not args.exports:
-        parser.error("Supply the directory of method exports or use --qamc-only")
-    data = join(args.exports)
+    data = join(args.exports) if args.exports else tw.read(tw.HERE / "ds_full_scores.json")
+    qamc = json.loads(((args.exports or tw.HERE) / "ds_full_QAMC.json").read_bytes())["rows"]
+    assert [row[:2] + row[-1] for row in data] == qamc
     summary = summarize(data)
+    if args.csv:
+        export_table(summary, args.csv)
     change = compare_controller(data)
     print("QAMC vs fixed Qwen upstream with same final writer", change["QAMC"])
     if args.save:
