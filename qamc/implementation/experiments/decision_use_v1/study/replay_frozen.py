@@ -113,8 +113,58 @@ def support(root):
     return out
 
 
+def switch(root):
+    data=json.loads((root/"switch_eval.json").read_bytes())
+    assert data["arms"]==["QAMC","both_use","RP-Reasoner"]
+    assert data["fields"][:2]==["Micro","Macro"] and len(data["judges"])==2
+    panel=run_path(str(root/"switch_cases.py"))["construct"](root)
+    for tag,(task,history,ref) in panel.items():
+        if not tag.endswith("-one"):
+            continue
+        q2,h2,r2=panel[tag[:-3]+"two"]
+        assert task==q2
+        diff=[i for i,(x,y) in enumerate(zip(history,h2,strict=True)) if x!=y]
+        assert diff==[r2["intent_type"].index("B")]
+        assert ref["intent_type"]==r2["intent_type"].replace("B","A")
+    marker=["support-switch-1",panel,data["arms"]]
+    assert sha256(json.dumps(marker,sort_keys=True,ensure_ascii=False,
+        separators=(",",":")).encode()).hexdigest()==data["digest"]=="e3cadd7dd69566f34cfeb43ce5c8c787b301c7c61e752cf424ea355712bb63f2"
+    rows=data["rows"]
+    assert [r[0] for r in rows]==list(panel)
+    restored=json.loads((root/"switch_trace.json").read_bytes())
+    assert set(restored)=={r[0] for r in rows if r[2]}
+    assert all(k.endswith("-two") and len(v)==1 and v[0][0]=="B" for k,v in restored.items())
+    assert len(restored)==9 and sum(v==[["B","B","B"]] for v in restored.values())==4
+    assert all(route in ("original","general") and len(grades)==2 and
+               (changed or all(x[0]==x[1] for x in grades)) for _,route,changed,grades in rows)
+    interval=run_path(str(Path(__file__).parent/"replay_letters.py"))["interval"]
+    original=json.loads((root/"two_writer_scores.json").read_bytes())
+    diagnostic=json.loads((root/"held_mixed.json").read_bytes())["rows"]
+    output={}
+    for j,judge in enumerate(data["judges"]):
+        answers={}
+        prev=[]
+        for tag,idx in (("one",0),("two",1)):
+            half=rows[idx::2]
+            assert len(half)==36 and all(k.endswith("-"+tag) for k,*_ in half)
+            assert all(len(s[j])==3 and all(0<=x[0]<=4 and x[1]==int(x[0]==4)
+                       for x in s[j]) for _,_,_,s in half)
+            a,b,r=zip(*([x[1] for x in s[j]] for _,_,_,s in half))
+            delta=[x-y for x,y in zip(b,a)]
+            versus=[x-y for x,y in zip(b,r)]
+            answers[tag]=dict(counts=[sum(a),sum(b),sum(r)],changed=sum(u for _,_,u,_ in half),
+                              wins=delta.count(1),losses=delta.count(-1),
+                              change=interval(delta,[1]*36),vs_rp=interval(versus,[1]*36))
+            prev.append(delta)
+        answers["interaction"]=interval([v-u for u,v in zip(*prev)],[1]*36)
+        answers["rp"]=[sum(x[2][j][1] for x in original),sum(x[-1][j][1][1] for x in diagnostic)]
+        output[judge]=answers
+    return output
+
+
 if __name__=="__main__":
     folder=Path(__file__).resolve().parent
     print(json.dumps(mixed(folder)))
     print(json.dumps(edits(folder)))
     print(json.dumps(support(folder)))
+    print(json.dumps(switch(folder)))
