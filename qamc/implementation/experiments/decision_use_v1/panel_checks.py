@@ -42,6 +42,17 @@ def advice(private):
                 return [sum(r[2+m][j][1] for r in batch) for m in range(len(tw.METHODS))]
             return dict(n=len(batch),questions=len(set(r[0] for r in batch)),Qwen=tally(0),GLM=tally(1))
         out[label] = {name:summary(g) for name,g in sorted(groups.items())}
+        # Maintain the same Qwen/MemAdapter pairing across all three strata.
+        if label == "Qwen":
+            from study.replay_letters import interval
+            m = tw.METHODS.index("MemAdapter")
+            for name, batch in (("single", groups["single_ignore"]+groups["single_use"]),
+                                ("multi_ignore",groups["multi_ignore"]),("multi_use",groups["multi_use"])):
+                strata = defaultdict(list)
+                for row in batch:
+                    strata[row[0]].append(row[-1][0][1]-row[m+2][0][1])
+                out[label][name+"_paired_memadapter"] = interval(
+                    [sum(c) for c in strata.values()],[len(c) for c in strata.values()])
     return out
 
 
