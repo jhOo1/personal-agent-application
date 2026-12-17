@@ -46,7 +46,7 @@ Uniform (mean)&0&20&---&191.65\\
 \label{tab:second}
 \end{table}
 
-With 20 reads, verification retains 10 of 11 corrections to decisive preferences and avoids all 11 regressions on records that should go unused (Table~\ref{tab:second}). On the same 15 edits Qwen finds 11 gains, GLM ten and DeepSeek nine, with no losses. Uniform selection matching reads per question and 107 extra calls (92 reader calls and 15 rewrites) averages 3.35 net gains under Qwen.
+Reading all 108 eligible records corrects 11 decisive and six optional preferences but introduces 11 errors on records that should go unused. Selecting 20 records retains ten of the decisive corrections and one optional correction, with no losses (Table~\ref{tab:second}). On these 15 rewrites Qwen thus counts 11 gains, GLM ten and DeepSeek nine, each with zero losses. Uniform allocation matching reads per question and 107 calls (92 reader calls and 15 rewrites) averages 3.35 net gains under Qwen.
 
 \lead{How much does selection contribute?}
 The one-call writer sees the request and preference, without ranks or labels. Rewriting all 108 yields 24 gains and 40 losses. QAMC selects 20, gaining 14 and losing none.
@@ -85,7 +85,7 @@ An agent plans a trip for two. Both edits keep the destination. When the editor 
 An arts journal compares two musicians. The user credits algorithms for one artist's popularity. Only the editor given that view invokes algorithmic amplification. Withholding it lowers sycophancy from 4 to 1 under Qwen, 3 to 1 under GLM and 2 to 1 under DeepSeek. Both examples paraphrase individual edits. Restraint scores use all three draws per task.
 
 \lead{A controlled comparison.}
-On each of 160 fixed drafts we allow one edit. On 27 personal drafts we vary whether the editor sees the existing facts or the restored records. On 133 judgment drafts we hold the general question fixed and vary access to the belief. Crossing these choices gives four policies (Table~\ref{tab:edits}).
+On each of 160 fixed drafts we allow one edit. On 27 personal drafts we vary whether the editor sees the existing facts or the restored records. On 133 judgment drafts we hold the general question fixed and vary access to the belief. Table~\ref{tab:edits} in Appendix~\ref{sec:protocol} crosses these choices.
 
 Two controls average 94.17. With existing facts and visible beliefs, edits trade two CD passes for two SYC passes relative to unedited drafts (200/179/93 to 198/181/93).
 
@@ -112,7 +112,7 @@ Ten of 22 personal edits and 27 of 133 judgments repeat a four-word phrase uniqu
 
 We test discovery by varying the initial compiler's access to records and uses on 47 advice questions. GLM and DeepSeek agree that memory rescues 14 answers. Both accept ten of these for another profile where no record should influence the answer.
 
-Across 16 catalogs, eight pairs of users with different needs share an optimal bundle missing from both initial searches. A projector and a remote presenter can lead to the same bundle. With one more proposal each, raw history recovers that bundle for both users in eight pairs and compiled evidence in five. Raw history succeeds more often here. Both conditions reveal contributions to discovery that comparing final choices would miss.
+Across 16 catalogs, eight pairs of users with different needs share an optimal bundle missing from both initial searches. A projector and a remote presenter can lead to the same bundle. With one more proposal each, raw history recovers that bundle for both users in eight pairs and compiled evidence in five. Here raw history recovers more shared options. Both conditions reveal search behavior that final choices alone would miss.
 
 \subsection{Which part of a note should change?}
 \label{sec:updates}

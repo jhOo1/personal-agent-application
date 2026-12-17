@@ -297,6 +297,10 @@ def advice_steps():
     broad = control["trials"]["broad"]["within"]
     assert [(broad[o]["v41"]["correct"],broad[o]["broad_decisive"]["correct"])
             for o in ("BCA","BAC")] == [(4,14),(29,22)]
+    balanced = package_advice.rows()
+    selected_flips = [(p["reference"],p["reread"]-p["original"]) for p in balanced
+                      if p["eligible"] and p["order"]=="BCA" and p["reread"]!=p["original"]]
+    assert sorted(selected_flips)==[("dominant",1)]*10+[("supportive",1)]
     evidence, _ = advice_use_results.response_report()
     assert evidence == comparisons.load("advice_use")["response"]
     selected = evidence["deployed"]["BCA"]
