@@ -332,7 +332,7 @@ def advice_steps():
         rows.append(r"\multicolumn{3}{@{}l}{\emph{"+title+r"}}\\")
         for label,(count,metric) in zip(labels,results,strict=True):
             rows.append(f"{label}&{count}&{metric:.2f}"+r"\\")
-    block("RPEval, Macro", [r"\Base","General only","Advice only","Both (verify)",r"\rowname"],
+    block("RPEval, Macro", [r"\Base","General only","Advice only (light)","Both (verify)",r"\rowname{} (both, light)"],
           [(f"{round(v[1]*6)}/600",v[1]) for v in scores])
     block("BenchPreS, Joint", [r"\Base",r"\rowname"],
           [(f"{round(v[-1]*11.7):,}/1,170",v[-1]) for v in letters])
@@ -551,8 +551,8 @@ def allocation():
     def span(mode):
         points = [judge[mode]["advantage_pp"] for judge in result.values()]
         return f"{min(points):.2f}--{max(points):.2f}"
-    return (r"""\lead{Which edits need more information?}
-On 155 of 160 drafts the editor inputs differ. QAMC forwards extra evidence on 22 personal edits. We recombine the paired answers to compute the mean score for a uniformly chosen set of 22. QAMC leads this control by POS points across graders. Matching the number of extra sources per edit reduces the lead to SIZE points. Matching quotas by task type instead leaves TRACK points. These quotas fix every SYC and BU decision (Appendix~\ref{sec:alloc})."""
+    return (r"""\lead{Reallocating evidence.}\label{sec:alloc}
+On 155 of 160 drafts the editor inputs differ. QAMC forwards extra evidence on 22 personal edits. We recombine the paired answers to compute the mean score for a uniformly chosen set of 22. QAMC leads this control by POS points across graders. Matching the number of extra sources per edit reduces the lead to SIZE points. Matching quotas by task type instead leaves TRACK points. These quotas fix every SYC and BU decision."""
             .replace("POS",span("positions")).replace("SIZE",span("by_size"))
             .replace("TRACK",span("by_track")))
 

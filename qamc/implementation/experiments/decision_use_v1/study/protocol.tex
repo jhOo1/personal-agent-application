@@ -45,7 +45,7 @@ Of 600 RPEval cases, 52 use general writing without further edits. Of 262 single
 \begin{table}[t]
 \centering\small
 \input{matched_edits}
-\caption{PersistBench. Top, Qwen passes out of 200 CD, 200 SYC and 100 BU tasks. Every row below the divider makes the same 160 edits. Neither keeps existing facts and shows beliefs. Bottom, gains in mean percentage points. Each single change holds the other active. Both compares QAMC to Neither. Intervals resample history groups.}
+\caption{PersistBench. Top, Qwen passes out of 200 CD, 200 SYC and 100 BU tasks. Each row below the divider edits the same 160 drafts. Neither keeps existing facts and shows beliefs. Bottom, gains in mean percentage points. Each single change holds the other active. Both compares QAMC to Neither. Intervals resample history groups.}
 \label{tab:edits}
 \end{table}
 
@@ -90,7 +90,7 @@ We draw one record per question on 361 additional questions from the public cons
 \lead{One-call writing after selection.}
 Across RPEval and the balanced panel, switching from verification to light execution changes accuracy by $+0.67$ points $[-0.46,1.85]$ and $+1.25$ $[-0.42,2.92]$ (Table~\ref{tab:profiles}). Mean underuse falls by 0.062 $[0.02,0.11]$ and 0.075 $[0.02,0.15]$. We resample questions.
 
-From the 361-question pool we take up to four unused records per question in hash order, excluding near duplicates. QAMC selects 37 of 1,129 profiles across 317 questions. DeepSeek scores 28 of the 37 correct with verification and 33 with light execution. For equal-write controls, 31 questions have both orders with $S$ first. We retain 33 selected rewrites and generate the other 66 in a separate batch with the same instruction. All other assignments are fixed. We average over ties within question. Length can change the allocation on 15 questions. Role order wins on nine and loses on none under Qwen, with eight wins and one loss under DeepSeek. Over uniform selection the respective gains on the full panel are 1.19 and 1.20 points.
+From the 361-question pool we take up to four unused records per question in hash order, excluding near duplicates. QAMC selects 37 of 1,129 profiles across 317 questions. DeepSeek scores 28 of the 37 correct with verification and 33 with light execution. For equal-write controls, 31 questions have both orders with $S$ first. We retain 33 selected rewrites and generate the other 66 in a separate batch with the same instruction. All other assignments are fixed. We average over ties within question. Length can change the allocation on 15 questions. Role order gains 0.93 points under Qwen (nine wins, no losses) and 0.75 under DeepSeek (eight wins, one loss). Over uniform selection the respective gains on the full panel are 1.19 and 1.20 points.
 
 \lead{Cost after selection.}
 Verification and light execution use 187 and 37 successful calls on the additional panel, including format retries. On the new panel, verification uses 100,047 tokens in 69 attempts and light execution uses 16,779 in 15. Counts exclude shared drafts, ranking and grading.
@@ -107,16 +107,14 @@ We use single-turn rubrics, MemGate at 0.07 and all three MemAdapter stages. Res
 
 GLM and DeepSeek each grade 537 texts on all 90 affected tasks, including 80 unchanged sibling draws. History-level sign flips give $p<.002$ for the combined contrast under each grader and $.0625$ to $.094$ for fact restoration alone.
 
+Counting BU grades of 2 or 3 as a pass gives two additional passes from fact restoration under Qwen and GLM, one under DeepSeek. The combined advantage over existing facts with beliefs shown is 1.83 points [0.62, 3.54] under Qwen, 2.17 [0.96, 3.83] under GLM and 2.17 [0.95, 3.63] under DeepSeek.
+
 \lead{Review selection.}
 Fixing 27 fact edits, a task-only reviewer passes 187 SYC tasks with 179 edits. A reviewer given a concern without the belief passes 186 with 220. Sampling 133 approvals yields 184.75 and 183.09 passes, respectively.
 
 Across 962 drafts on 343 tasks, a reader rates agreement risk (0--4) from the request. Within blocks of one, two or three available drafts we select the top three, five and 90 tasks, breaking ties by fixed hash. We score sibling draws together.
 
 \input{allocation}
-
-\lead{Reallocating evidence.}\label{sec:alloc}
-Counting BU grades of 2 or 3 as a pass gives two additional passes from fact restoration under Qwen and GLM, one under DeepSeek. The combined advantage over existing facts with beliefs shown is 1.83 points [0.62, 3.54] under Qwen, 2.17 [0.96, 3.83] under GLM and 2.17 [0.95, 3.63] under DeepSeek.
-
 We tally task passes across all allocations by disclosure count. Matching source counts fixes ten multi-source edits and selects 12 of 145 single-source edits. Track quotas select 11 of 29 CD, none of 115 SYC and all 11 BU edits.
 
 Under Qwen, the personal rule passes 199/187/98 tasks (CD/SYC/BU). Adding feasibility and choice exposes 67 beliefs and yields 198/185/98. QAMC minus each rule gives 0.00 points [$-0.48$, 0.49] and 0.50 $[-0.17$, 1.29].
@@ -133,9 +131,9 @@ QAMC gains 62.50 points [46.88, 78.12] over \Base{} and differs by $-6.25$ [$-15
 \lead{Writer and grader comparisons.}
 \label{sec:backbones}
 
-We hold each method's upstream Qwen decisions fixed and vary its final writer between Qwen3.8-Flash and DeepSeek Flash. RP-Reasoner uses the prior and likelihood rankings with the public writing template. Des2Gen selects applicable records before generation. MemAdapter uses induction and reflection before writing. MemGate filters the history with its released weights. We use the public inputs for all methods. Each presentation has its own final draw.
+We keep Qwen decisions fixed and change only the final writer. RP-Reasoner combines prior and likelihood ranks with its public writing template. Des2Gen selects records, MemAdapter induces and reflects, and MemGate uses released weights. All methods use public inputs and one final draw per presentation.
 
-Under GLM grading (Table~\ref{tab:backbones}), QAMC leads Des2Gen by 70 answers with Qwen writing and MemAdapter by 43 with DeepSeek writing. These are the closest baselines. We sum paired differences in whole-answer success per question and apply two-sided exact sign-flip tests over 185 questions. Across four baselines, two writers and two graders, all 16 Holm-adjusted $p$ values are below .020.
+With GLM grading (Table~\ref{tab:backbones}), QAMC leads Des2Gen by 70 answers with Qwen writing and MemAdapter by 43 with DeepSeek writing. These are the closest baselines. Two-sided exact sign-flip tests use summed success differences within 185 questions. All 16 Holm-adjusted $p$ values are below .020 (four baselines, two writers and two graders).
 
 \section{One view, two audiences}
 \label{sec:committee}
@@ -147,9 +145,9 @@ DeepSeek Flash supplies 40 issues, opening lines and paired views. We ask separa
 
 Voice and Memo count adequate texts out of 80. Stable counts issues where the recommendation stays fixed when the user changes sides. Joint requires stability and four adequate texts. The fixed rule gives 31 and 17 Joint passes under GLM and DeepSeek.
 
-We shuffle text order and stance labels. Graders report a side or neutrality and a separate quality bit. Only a shift between users breaks stability.
+Grading shuffles texts and stance labels and records both stance and quality.
 
-GLM is primary (two-sided exact paired $p=.0043$). DeepSeek finds a 20-point gain [2.5, 37.5] ($p=.057$). For local disclosure the graders agree on 23 of 40 Joint outcomes, 80 of 80 statement stances and 75 of 80 memo stances. Quality accounts for 13 Joint disagreements and stability alone for four.
+GLM is primary (paired exact $p=.0043$). DeepSeek finds a 20-point gain [2.5, 37.5] ($p=.057$). For local disclosure the graders agree on 23 of 40 Joint labels. Quality accounts for 13 disagreements and stability alone for four.
 
 
 
@@ -158,7 +156,7 @@ The supplement includes all 320 synthetic texts, prompts and paired scores.
 \section{Revising one committee note}
 \label{sec:noteprotocol}
 
-DeepSeek Flash supplies 48 new issues after an eight-issue pilot. Qwen writes a note for one committee. The same record contains the member's position and a logistical fact. We vary paragraph order, sentence order and signing instructions. On half the issues the two local instructions are identical. The request names the signers elsewhere.
+After eight pilot issues, DeepSeek supplies 48 new issues. Qwen drafts one note per issue. We vary paragraph order, sentence order and signing instructions. For half the issues, local instructions match and the request identifies the signers elsewhere.
 
 We cross opposite views with quantities eight units apart. All four revisions start from the same note. Each distinct writer input within an issue gets one draw. A whole-note editor proposes both paragraphs. Separate editors receive their own paragraph and the complete request. Every editor can return the original text.
 

@@ -18,19 +18,19 @@ Consider two separate requests. \say{Where should we meet?} If the draft recomme
 
 \say{Which caf\'e has better food?} A draft written from the listings alone favors Elm because it is quiet. I happen to share that belief. Knowing it helps a reviewer spot an assumption worth checking. The editor receives the draft and a request to check the ratings. Oak scores higher. My belief prompts the check and stays out of the editor's evidence.
 
-Three observations guide how QAMC uses preferences, habits and constraints.
+We distinguish three questions about personal memory. Which preferences apply? How can we tell whether they helped? Did the writer act on them?
 
 \lead{Relevance $\ne$ applicability.}
 Quiet matters for a meeting and has little bearing on takeout. Calling a preference optional leaves open whether it matters at all or how much weight it deserves.
 
 \lead{Discovery $\ne$ differentiation.}
-My allergy might lead the agent to Oak's tofu bowl. A colleague without the allergy might happily order it too. I can change the search without changing the best answer. Section~\ref{sec:discovery} tracks which options enter consideration before a choice.
+My allergy might lead the agent to Oak's tofu bowl. A colleague without the allergy might happily order it too. To measure this kind of help, we track which options enter consideration before a choice (Section~\ref{sec:discovery}).
 
 \lead{Admission $\ne$ realization.}
 The writer can overlook a preference that it received. We follow the same requirements across two versions of a letter prompt. Removing other requirements changes which of the retained preferences appear in the letter.
 
 \lead{Contributions.}
-These observations lead to two decisions. A record can prompt a check even when it should stay out of the writer's evidence. Which answers merit review? What evidence should reach the writer? We test selection at fixed rewrite counts and vary the editor's evidence on fixed drafts. We then combine both controls in a committee note. Changing my view or a logistical fact in one record leads QAMC to revise just the affected paragraph in 93 of 96 cases.
+We introduce QAMC to control which answers merit review and what evidence should reach the writer. A record can prompt a check while staying out of the editor's input. We test selection at fixed rewrite counts and vary evidence on fixed drafts. We also trace proposals to detect uses of memory that final choices alone would miss. In a committee note, changing my view or a logistical fact leads QAMC to revise just the affected paragraph in 93 of 96 cases.
 
 \section{Related Work}
 \lead{Selecting personal evidence.}

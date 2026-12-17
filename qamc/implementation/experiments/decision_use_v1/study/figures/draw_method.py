@@ -382,7 +382,7 @@ def advice(f):
     f.start("Menu advice for two cooks", f"translate(607 {BOTTOM_Y})")
     f.box(0, 0, 588, BOTTOM_H, "#fff9e9", "#bb8643", 1.8, "6 6", 14)
     f.ico("menu", 38, 24, 41, -8)
-    f.text(69, 31, "When to reread", 20.2, INK, True, 175, "start")
+    f.text(69, 31, "When to rewrite", 20.2, INK, True, 175, "start")
     f.path("M246 10V38", "#c7a16a", 1.6)
     for x, letter, meaning, color in ((269, "S", "Optional", PURPLE),
                                       (384, "D", "Decisive", BLUE), (498, "I", "Omit", ORANGE)):
@@ -401,9 +401,9 @@ def advice(f):
         f.text(335, y+7, "> "+third, 19.6, INK, True)
         f.pencil_arrow(366, y, 400, y, 11, "#98612f", "#ffcf8d")
     f.ico("link", 427, 76, 35, -14)
-    f.lines(514, 76, ["Reread", "Edit if linked"], 18.6, 21, PURPLE, True, 139)
+    f.lines(514, 76, ["Rewrite", "with record"], 18.6, 21, PURPLE, True, 139)
     f.ico("page", 426, 127, 37, -7)
-    f.lines(514, 127, ["Skip review", "Keep draft"], 18.6, 21, GREY, True, 139)
+    f.lines(514, 127, ["Skip rewrite", "Keep draft"], 18.6, 21, GREY, True, 139)
     f.end()
 
 
@@ -419,7 +419,7 @@ def draw():
                 "After three lunch examples, the preference for quiet favors Elm for a meeting. "
                 "A belief about quiet restaurants prompts a check but the higher food rating "
                 "favors Oak. Two details show how QAMC removes an individual use of a record "
-                "and decides which optional preferences to review.")
+                "and decides which optional preferences merit a rewrite.")
         f.serial = 100  # Reserve the original triptych IDs.
         f.add(ET.tostring(top, encoding="unicode"))
         discovery(f)
