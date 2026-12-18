@@ -623,7 +623,7 @@ def support_table():
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}
 Requests & RP & QAMC & +S & RP & QAMC & +S\\
 \midrule"""
-    return "\n".join([header,line("RPEval (600)",base),line("Mixed (72)",earlier),
+    return "\n".join([header,line("RPEval (600)",base),line("Design (72)",earlier),
                       r"\midrule",line("One (36)",rows["one"]),line("Two (36)",rows["two"]),
                       r"\bottomrule",r"\end{tabular*}"])
 

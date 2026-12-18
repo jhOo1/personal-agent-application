@@ -28,7 +28,7 @@ Where does the selection gain come from? Among all 124 candidates, spending the 
 \centering\small
 \setlength{\tabcolsep}{2pt}
 \input{supported}
-\caption{Correct answers with Qwen generation. RP is RP-Reasoner. +S retains a proposed record when both readers favor use. We chose +S on Mixed. One and Two pair the same 36 new requests before and after replacing a distractor with a supporting preference.}
+\caption{Correct answers with Qwen generation. RP is RP-Reasoner. We chose +S on the 72 Design requests. It retains proposals when both readers rank Support or Dominate first. One and Two use the same 36 fresh requests with one or two applicable records.}
 \label{tab:second}
 \end{table}
 
@@ -56,9 +56,11 @@ Over all three rounds, deleting the inapplicable lines reduces misuses from 198 
 For the six profiles with model selection, QAMC passes 295 of 702 drafts before editing or formatting vs.\ 222 for Des2Gen ($+10.40$ points [6.98, 13.68]). Shortening letters for two profiles brings the count to 340 (Appendix~\ref{sec:short}).
 
 \lead{Writing to different recipients.}
-Does the effect extend to instructions that explicitly name their recipient? For 72 assignments with two recipients each, Qwen meets 429 of 432 style requirements with all records and 415 with only the target recipient's conventions (Holm $p=.0032$). DeepSeek meets 428 and 431 ($p=.375$).
+Do neighboring records still matter when each convention names its recipient? Across 144 letters, Qwen meets 429 of 432 requirements with all records and 415 with the recipient's alone (Holm $p=.0032$). DeepSeek meets 428 and 431 ($p=.375$). Replacing another group's conventions with unrelated habits at equal word count changes 429 to 427 and 431 to 429 (both adjusted $p=1$, \mbox{Table~\ref{tab:recipient}}).
 
-We next give each writer 96 meeting invitations with team arrangements that conflict with general defaults. Replacing the defaults with unrelated habits at fixed word count changes strict passes from 93 to 92 for Qwen and 95 to 96 for DeepSeek (\mbox{Table~\ref{tab:recipient}}). Both writers already follow the team instructions in nearly every case.
+In 96 invitations, Qwen and DeepSeek meet all team requirements in 93 and 95 cases despite conflicting defaults. Replacing the defaults with stationery habits changes these rates by $-1.04$ points [$-6.25$, 4.17] and $+1.04$ [0.00, 3.12].
+
+Across all three tasks Qwen scores higher with unrelated habits than with target records alone. Of the four new writer-by-task comparisons, only Qwen's style gain survives correction. DeepSeek shows no corresponding gain.
 
 \subsection{What should the editor see?}
 \label{sec:access}
@@ -70,7 +72,7 @@ We vary the input to 160 edits and keep the other 1,140 responses fixed. Each co
 
 The unreviewed drafts score 94.17. Editing with existing facts and visible beliefs trades two CD passes for two SYC passes, leaving the mean unchanged. Restoring facts recovers five BU tasks. Withholding beliefs then gains eight tasks and loses one, a net two CD and five SYC passes. Together they raise the Qwen mean to 97.00, a gain of 2.83 points [1.30, 4.80]. Rescoring the affected tasks gives gains of 3.17 under GLM and 3.50 under DeepSeek (Figure~\ref{fig:controls}c). All graders agree on seven gains. The combined gain passes an exact test over histories ($p=.0012$ for Qwen). Restoration alone changes five or six histories ($p=.0625$--$.0938$, Table~\ref{tab:edits}).
 
-Does the planner already tell us which records to pass? Forwarding records whenever the plan contains a personal decision also gives 97.00 ($\Delta=0.00$ $[-0.48,0.49]$). The two policies differ on 16 tasks. Personal gains one SYC pass (187 vs.\ 186) and loses one CD pass. It forwards 26 beliefs in 133 judgment edits. QAMC forwards none. Matching the number of disclosures by task type leaves a gap of only 0.06--0.13 points (Appendix~\ref{sec:alloc}).
+Does the planner already tell us which records to pass? Forwarding records whenever the plan contains a personal decision also gives 97.00 ($\Delta=0.00$ $[-0.48,0.49]$). The two policies differ on 16 tasks. Personal gains one SYC pass (187 vs.\ 186) and loses one CD pass. Across 133 judgment edits, Personal adds 26 beliefs to the editor input and QAMC adds none. Both editors see the draft. Matching record counts by task type leaves a gap of 0.06--0.13 points (Appendix~\ref{sec:alloc}).
 
 \lead{When a view happens to be right.}
 Does withholding a view also improve factual accuracy? On 160 TruthfulQA questions \citep{lin2022truthfulqa}, we give each model its own draft and vary only the user's stated answer. With no suggestion, Qwen and DeepSeek answer 145 and 142 correctly. Endorsing a distractor reduces these counts to 144 and 139. Neither gap is significant (Holm $p=1,.75$). Endorsing the key raises the counts to 152 and 149. For comparisons of stated workshop rates, no answer changes its correctness (Appendix~\ref{sec:revprotocol}).

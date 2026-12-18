@@ -1,5 +1,5 @@
 \begin{abstract}
-My preference for quiet can guide a caf\'e choice. Should my belief that quiet caf\'es serve better food guide a check of the ratings? QAMC separates the records that trigger a second look from those the writer may use as evidence. On PersistBench, changing the evidence for 160 edits raises the mean over 500 tasks by 2.83--3.50 points. A simple rule matches this score but forwards more beliefs. In first-round Qwen letters for four BenchPreS profiles, replacing competing instructions with unrelated habits at equal word count raises adherence by 6.84 points under Qwen grading and 5.98 under DeepSeek. In 96 new invitations, both writers already follow team arrangements despite competing defaults in at least 93 cases. QAMC leads on three development benchmarks. On new advice requests, restoring omitted support brings a variant to 30 of 36 against 36 for RP-Reasoner.
+I prefer quiet caf\'es. I also believe they serve better food. The first record can guide a meeting choice. The second can prompt a check of the ratings without serving as evidence. QAMC separates which answers a personal agent revisits from which records it gives the writer. At a fixed rewrite budget across 1,129 advice profiles, role order beats prioritizing the longest profiles by 0.75--0.93 percentage points. For 160 fixed PersistBench drafts, restoring facts and withholding beliefs together raise the benchmark score by 2.83--3.50 points. A simpler rule matches QAMC under Qwen grading but passes 26 more beliefs. In four BenchPreS profiles, replacing competing instructions at equal word count improves first-round adherence by 5.98--6.84 points. QAMC leads on all three development benchmarks. On 72 new requests with two applicable preferences, it solves 38 against 59 for RP-Reasoner under Qwen grading.
 \end{abstract}
 
 \section{Introduction}
@@ -22,13 +22,13 @@ Three distinctions follow for agents that act on personal preferences, habits an
 Quiet matters for a meeting and has little bearing on takeout. Calling a preference optional leaves open whether it matters at all or how much weight it deserves.
 
 \lead{Discovery $\ne$ differentiation.}
-My allergy might lead the agent to Oak's tofu bowl. A colleague without the allergy might happily order it too. Of 14 answers that improve for one user, ten also pass for another. In a separate booking test, raw history finds eight shared optima that both guests miss, compared with five for compiled evidence (Appendix~\ref{sec:discovery}).
+My allergy might lead the agent to Oak's tofu bowl. A colleague without the allergy might happily order it too. The choice alone cannot tell us how useful the allergy record was. We test the same proposal against both histories (Appendix~\ref{sec:discovery}).
 
 \lead{Admission $\ne$ realization.}
 A writer can see an applicable preference and still overlook it. We test whether changing the \emph{other} records in a letter prompt affects how well the writer follows the ones that stay.
 
 \lead{Contributions.}
-We introduce Query-Adaptive Memory Control (QAMC) to study two decisions that usually change together. \emph{Selection} determines which answers to revisit. We compare ways to spend the same rewrite budget on the same requests. \emph{Evidence} determines which records the writer receives. We hold edits fixed and change only the evidence. Finally, we test whether competing records affect a requirement that remains visible throughout.
+Query-Adaptive Memory Control (QAMC) lets us vary two decisions separately. First we hold the rewrite budget fixed and ask which answers benefit from a second look. Then we hold the drafts fixed and change which facts and beliefs reach the editor. In letters we ask how the surrounding records affect a preference the writer can see throughout. These tests explain where the agent gains over other systems and where it misses useful support.
 
 \section{Related Work}
 \lead{Selecting personal evidence.}

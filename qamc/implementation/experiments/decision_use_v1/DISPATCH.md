@@ -80,3 +80,15 @@ targets irrespective of other mentions. In table order Qwen has 94, 96, 96,
 96, 96 and DeepSeek has 95, 96, 96, 96, 96. The 20 additional Qwen matches
 all mention the rival weekday. This count does not establish which day the
 writer assigned to the meeting. It leaves the primary scores unchanged.
+
+## Neutral records versus target alone
+
+Run python -I -B -S neighbor_contrasts.py to reproduce the exploratory
+contrast between adding unrelated habits and keeping just the target
+records. Use all three style requirements for each recipient in a pair
+and strict success per invitation with general stationery habits. Apply
+the style study's exact assignment sign flips and bootstrap to both
+panels, correcting the four p values together with Holm's procedure.
+Changes in points (Qwen, DeepSeek) are +2.78 and -0.46 for style,
++5.21 and 0 for invitations. Only Qwen style has adjusted p below .05.
+The separate BenchPreS comparison varies graders, not writers.
