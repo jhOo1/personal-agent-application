@@ -4,9 +4,7 @@ from functools import lru_cache
 from pathlib import Path
 from random import Random
 
-from reportlab.lib.colors import HexColor
-from reportlab.pdfbase.pdfmetrics import stringWidth
-from reportlab.pdfgen.canvas import Canvas
+from plot_style import Plot, INK, MUTED, BASE, BLUE
 import two_writer_report as tw
 
 EXP = Path(__file__).resolve().parents[1]
@@ -70,60 +68,31 @@ def deltas():
 
 
 def draw(path):
-    width, height = 232, 120
-    c = Canvas(str(path), pagesize=(width,height), invariant=1)
-    c.setAuthor("Anonymous")
-    c.setTitle("RPEval with DeepSeek writing: effect of changing the upstream model")
-    navy, gray, blue, teal = "#182F40","#465E70","#255A91","#006D63"
+    p = Plot(path, 232, 149, "Change in Macro when DeepSeek also makes upstream decisions")
+    series = (("Qwen", BLUE), ("GLM", "#E49B54"))
 
-    def text(x,y,s,limit,sz=9,color=navy,bold=False,align=0):
-        face = "SansB" if bold else "Sans"
-        w = stringWidth(s,face,sz)
-        x -= align*w
-        assert w <= limit and x >= 0 and x+w <= width and sz < y < height-1, (s,w)
-        c.setFillColor(HexColor(color))
-        c.setFont(face,sz)
-        c.drawString(x,height-y,s)
+    def scale(value):
+        if not -15 <= value <= 11:
+            raise ValueError(f"Effect outside chart: {value}")
+        return 71 - 3.55*value
 
-    def line(x,y,x2,y2,color,weight=.55):
-        c.setStrokeColor(HexColor(color))
-        c.setLineWidth(weight)
-        c.line(x,height-y,x2,height-y2)
-
-    def mark(x,y,idx):
-        c.setStrokeColor(HexColor((blue,teal)[idx]))
-        c.setFillColor(HexColor(blue if idx == 0 else "#FFFFFF"))
-        c.setLineWidth(1.2)
-        if idx:
-            c.rect(x-2.2,height-y-2.2,4.4,4.4,stroke=1,fill=1)
-        else:
-            c.circle(x,height-y,2.3,stroke=1,fill=1)
-
-    def scale(v):
-        assert -16.5 <= v <= 11.5
-        return 48 + (v+16.5)*5.25
-
-    text(1,11,"Change in Macro (pp)",110,9.3,navy,True)
-    for i,(x,name) in enumerate(((137,"Qwen"),(192,"GLM"))):
-        mark(x,8,i)
-        text(x+6,11,name,34,9,(blue,teal)[i],True)
-    for k in (-15,-10,-5,0,5,10):
-        x = scale(k)
-        line(x,19,x,105,gray if k==0 else "#D6E1E6",.95 if k==0 else .5)
-        text(x,116,str(k).replace("-","−"),22,8.5,gray,align=.5)
-    line(0,16,width,16,"#A1B8C2")
-    for i,(label,points) in enumerate(deltas()):
-        mid = 32 + 29*i
-        text(1,mid+3,label,44,9,navy,True)
-        if i:
-            line(0,mid-14.5,width,mid-14.5,"#D6E1E6")
-        for j,(value,lo,hi) in enumerate(points):
-            y = mid-5.7+11.4*j
-            color = (blue,teal)[j]
-            line(scale(lo),y,scale(hi),y,color,1.3)
-            for edge in (lo,hi):
-                line(scale(edge),y-2.2,scale(edge),y+2.2,color,1)
-            mark(scale(value),y,j)
-            text(231,y+3,f"{value:+.2f}".replace("-","−"),33,9,color,True,1)
-    c.showPage()
-    c.save()
+    p.text(1, 11, "Change in Macro (pp)", 9.7, INK, True, align=0)
+    for i, (label, color) in enumerate(series):
+        x = 145 + 51*i
+        p.bar(x, 11, 4, 10, color, stripe=bool(i))
+        p.text(x+8, 11, label, 9, INK, True, align=0)
+    for k in range(-15, 11, 5):
+        y = scale(k)
+        p.text(16, y+2.8, str(k).replace("-", "−"), 8.5, MUTED, align=1)
+        if k:
+            p.line(21, y, 231, y, dashed=True)
+    p.line(21, scale(0), 231, scale(0), BASE, .8)
+    for x, (group, effects) in zip((56, 126, 196), deltas(), strict=True):
+        p.text(x, 146, group, 9.7, INK, True)
+        for i, (value, low, high) in enumerate(effects):
+            pos = x + (i-.5)*28
+            p.bar(pos, scale(0), scale(value), 21, series[i][1], stripe=bool(i))
+            p.interval(pos, scale(high), scale(low))
+            base = scale(high)-4.6 if value >= 0 else scale(low)+10.4
+            p.text(pos, base, f"{value:+.2f}".replace("-", "−"), 8.9, INK, True, limit=27, knockout=True)
+    p.save()
