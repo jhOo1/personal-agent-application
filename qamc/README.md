@@ -1,5 +1,7 @@
 # QAMC 研究档案
 
+**ACL 方法稿（2026-12-18）**　[研究交接与下一阶段计划](implementation/experiments/decision_use_v1/QAMC_HANDOVER_20261218.md) · [论文 PDF](implementation/experiments/decision_use_v1/output/pdf/QAMC_ACL_Working.pdf)
+
 
 **新环境从[研究交接](HANDOFF.md)开始，再查[证据索引](EVIDENCE_INDEX.md)。**
 
