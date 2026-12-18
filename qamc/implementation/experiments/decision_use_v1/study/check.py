@@ -29,7 +29,7 @@ def inspect(pdf):
     check("Limitations" in pages[7] or pages[8].lstrip().startswith("Limitations"),
           "Conclusion text extends onto page nine")
     doc = "\n".join(pages)
-    for kind, n in (("Table",12), ("Figure",4)):
+    for kind, n in (("Table",11), ("Figure",4)):
         check(sorted(map(int,re.findall(kind+r"\s+(\d+):",doc))) == list(range(1,n+1)),
               f"Incomplete {kind} numbering")
         for number in range(1,n+1):

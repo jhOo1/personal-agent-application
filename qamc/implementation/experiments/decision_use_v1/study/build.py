@@ -595,39 +595,6 @@ def figure(dest):
     grades = comparisons.load("access_grading_stats")["by_grader"]
     controls_plot.draw(dest, advice, letters, grades)
 
-def support_table():
-    """Cross-check original panels and generate paired confirmation counts."""
-    from replay_frozen import switch, support, mixed
-    previous=support(EXP)
-    diagnosis=mixed(EXP)
-    comparison=switch(EXP)
-    base=[]
-    earlier=[]
-    rows={tag:[] for tag in ("one","two")}
-    for name,judge in (("Qwen","qwen3.8-flash-next"),("GLM","glm-5.3-flash")):
-        paired=comparison[judge]
-        rp,prior=paired["rp"]
-        release=previous["release"][name]
-        fresh=previous["fresh"][name]
-        assert diagnosis[judge]["counts"][:2]==[fresh[0],prior]
-        base.extend([rp,release[0],release[2]["total"]])
-        earlier.extend([prior,fresh[0],fresh[2]["total"]])
-        for tag in rows:
-            main,change,other=paired[tag]["counts"]
-            rows[tag].extend([other,main,change])
-    def line(title,counts):
-        return title+" & "+" & ".join(map(str,counts))+r"\\"
-    header=r"""\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
-\toprule
-& \multicolumn{3}{c}{Qwen grader} & \multicolumn{3}{c}{GLM grader}\\
-\cmidrule(lr){2-4}\cmidrule(lr){5-7}
-Requests & RP & QAMC & +S & RP & QAMC & +S\\
-\midrule"""
-    return "\n".join([header,line("RPEval (600)",base),line("Design (72)",earlier),
-                      r"\midrule",line("One (36)",rows["one"]),line("Two (36)",rows["two"]),
-                      r"\bottomrule",r"\end{tabular*}"])
-
-
 def write_recipient_study(root):
     """Check and align recipient-specific tests under the two frozen writers."""
     from runpy import run_path
@@ -691,7 +658,6 @@ def build(root, proof=None, publish=False):
         assert report_row["revised_wins"] == wins and report_row["revised_losses"] == 1
         assert report_row["holm"] == adjusted and report_row["draft_incorrect"] == [0, 1, 7, 1]
     write_recipient_study(root)
-    write(root/"supported.tex",support_table())
     write(root/"panels.tex",panels())
     write(root/"advice_steps.tex",advice_steps())
     write(root/"matched_edits.tex",matched_edits())

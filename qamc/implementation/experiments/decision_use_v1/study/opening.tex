@@ -1,5 +1,5 @@
 \begin{abstract}
-I prefer quiet caf\'es. I also believe they serve better food. The first record can guide a meeting choice. The second can prompt a check of the ratings without serving as evidence. We ask when a personal agent should revisit an answer and what evidence it should use. QAMC separates these decisions. On 160 fixed PersistBench drafts, restoring personal facts and withholding beliefs together raise the benchmark score by 2.83--3.50 percentage points. A simpler rule matches QAMC under Qwen grading but passes 26 more beliefs to the editor. In four BenchPreS profiles, replacing competing instructions at equal word count improves adherence to retained requirements by 5.98--6.84 points in the first round. QAMC leads on all three development benchmarks. Its selectivity can also cost it useful evidence. On 72 new requests with two applicable preferences, QAMC solves 38 against 59 for RP-Reasoner under Qwen grading.
+I prefer quiet caf\'es. I also believe they serve better food. The first record can guide a meeting choice. The second can prompt a check of the ratings without serving as evidence. Query-Adaptive Memory Control (QAMC) separates the decision to revisit an answer from the choice of personal records to give the writer. We evaluate advice, correspondence and independent judgments on three benchmarks used for policy design. Under Qwen grading, QAMC improves whole-answer accuracy on RPEval by 11.50--12.00 percentage points over the strongest baseline for each backbone. On BenchPreS, it delivers 155 more successful letters than Des2Gen in 1,170 trials. In four profiles, replacing competing instructions at fixed word count helps the writer follow the remaining preferences. On PersistBench, restoring personal facts and withholding beliefs across the same 160 edits raises the three-track mean from 94.17 to 97.00.
 \end{abstract}
 
 \section{Introduction}
@@ -28,7 +28,7 @@ My allergy might lead the agent to Oak's tofu bowl. A colleague without the alle
 A writer can see an applicable preference and still overlook it. We test whether changing the \emph{other} records in a letter prompt affects how well the writer follows the ones that stay.
 
 \lead{Contributions.}
-Query-Adaptive Memory Control (QAMC) lets us vary two decisions separately. First we hold the rewrite budget fixed and ask which answers benefit from a second look. Then we hold the drafts fixed and change which facts and beliefs reach the editor. In letters we ask how the surrounding records affect a preference the writer can see throughout. These tests explain where the agent gains over other systems and where it misses useful support.
+We use QAMC to study two decisions that typically change together. First we hold the rewrite budget fixed and ask which answers benefit from a second look. Then we hold the drafts fixed and change which facts and beliefs reach the editor. In letters we ask how the surrounding records affect a preference the writer can see throughout. These tests explain where the agent gains over other systems and where it misses useful support.
 
 \section{Related Work}
 \lead{Selecting personal evidence.}

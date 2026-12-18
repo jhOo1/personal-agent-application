@@ -24,22 +24,13 @@ Qwen withholds 124 single preferences ranked Support first. When Dominate ranks 
 
 Where does the selection gain come from? Among all 124 candidates, spending the same 42 writes uniformly at random yields 3.39 additional correct answers in expectation. Choosing the longest records yields seven. If each question receives exactly as many writes as QAMC gives it, both controls also gain 26. Only 13 questions offer a choice between the two orders. We therefore test whether the rule can distinguish profiles for the \emph{same} request on a more balanced sample.
 
-\begin{table}[t]
-\centering\small
-\setlength{\tabcolsep}{2pt}
-\input{supported}
-\caption{Correct answers with Qwen generation. RP is RP-Reasoner. We chose +S on the 72 Design requests. It retains proposals when both readers rank Support or Dominate first. One and Two use the same 36 fresh requests with one or two applicable records.}
-\label{tab:second}
-\end{table}
-
 We freeze the rule and sample 40 public questions (\emph{Balanced}) with two profiles per role. Of 108 eligible preferences, 20 rank decisive use second. The one-call writer sees the request and record without the ranking. Rewriting all 108 corrects 24 profiles and spoils 40. Selecting the 20 corrects 14 without a loss. This time QAMC beats the uniform expectation on all 17 questions with both orders. With the same number of writes per question, it solves 207 of 240 profiles against an expected 191.65, a gain of 6.40 points [3.64, 9.48] (Figure~\ref{fig:controls}a).
 
 On 36 further questions with six profiles each (\emph{New}), we interleave Qwen's writes. Relative to uniform allocation, Qwen grading gives a gain of 3.06 points [1.50, 4.84] and DeepSeek grading 1.65 [0.12, 3.27]. Longest-first ties role order here. On 1,129 additional profiles (\emph{Additional}), role order leads longest-first by 0.93 points [0.35, 1.64] and 0.75 [0.18, 1.46], respectively (Appendix~\ref{sec:fresh}).
 
 Verification links 34 of 42 RPEval records. Both variants solve 30 of those 34. On the other eight, one-call rewriting solves six vs.\ two for keeping the draft. It gains four on New under both graders. A draft check skips three of twelve rewrites without changing accuracy (Appendix~\ref{sec:draftscreen}).
 
-\lead{When several preferences apply.}
-Across 48 catalogs with one to three binding constraints, QAMC solves 134/144 vs.\ 144/144 with full history. Eight choices violate a constraint and two cost more (Appendix~\ref{sec:density}).
+Appendix~\ref{sec:density} tests the same selection problem in catalogs with up to three binding constraints.
 
 \subsection{Does filtering help retained preferences?}
 \label{sec:letters}
@@ -61,6 +52,13 @@ Do neighboring records still matter when each convention names its recipient? Ac
 In 96 invitations, Qwen and DeepSeek meet all team requirements in 93 and 95 cases despite conflicting defaults. Replacing the defaults with stationery habits changes these rates by $-1.04$ points [$-6.25$, 4.17] and $+1.04$ [0.00, 3.12].
 
 Across all three tasks Qwen scores higher with unrelated habits than with target records alone. Of the four new writer-by-task comparisons, only Qwen's style gain survives correction. DeepSeek shows no corresponding gain.
+
+\begin{table}[t]
+\centering\small
+\input{matched_edits}
+\caption{Evidence for 160 fixed PersistBench edits. Fwd.\ counts how often a belief reaches the editor across 133 judgment edits. CD, SYC and BU count Qwen passes out of 200, 200 and 100. The row labeled Neither retains the draft facts and supplies beliefs. Below, each gain adds the indicated control to the other, or both to Neither. Intervals resample histories. Tests use exact two-sided sign flips.}
+\label{tab:edits}
+\end{table}
 
 \subsection{What should the editor see?}
 \label{sec:access}

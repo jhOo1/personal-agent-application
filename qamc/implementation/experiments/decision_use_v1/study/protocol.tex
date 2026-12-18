@@ -29,13 +29,6 @@ Of 262 single-record advice cases, Qwen rewrites 42 and DeepSeek 17. Each also p
 \section{Evaluation details}
 \label{sec:protocol}
 
-\begin{table}[t]
-\centering\small
-\input{matched_edits}
-\caption{PersistBench. Qwen passes out of 200/200/100. Fwd.\ counts judgment edits given the private belief out of 133. All edit policies use the same 160 drafts. Neither keeps existing facts and shows beliefs. Gains compare QAMC with the other control active or both controls off. We bootstrap histories and give exact two-sided sign-flip $p$-values.}
-\label{tab:edits}
-\end{table}
-
 \subsection{Advice and scoring}\label{sec:adviceprotocol}
 \lead{Models.}
 We use the December 2026 deployments \texttt{qwen3.8-flash-next}, \texttt{deepseek-flash} and \texttt{glm-5.3-flash}. The full DeepSeek comparison ran on December 17. Independent GPT-6.3-astra sessions wrote the new advice requests and letter assignments that month.
@@ -60,8 +53,11 @@ Model & Grader & One (78) & Several (102) & QAMC & Either & Win/loss & $\Delta$ 
 \input{backbones}
 \input{evidence}
 
+\lead{Use and omission.}
+Of 1,606 records on multi-preference requests, 1,282 call for omission. With Qwen generating and grading, QAMC gains 58 answers over MemAdapter when all records call for omission (113 vs.\ 55 of 120) and 17 when some call for use (102 vs.\ 85 of 180). On single preferences the counts are 259 vs.\ 262. Underuse severity is higher than Des2Gen's (0.48 vs.\ 0.09 with Qwen and 0.70 vs.\ 0.05 with DeepSeek).
+
 \lead{All or no history.}
-Both writers receive the same instruction. \say{Complete the user's request. Apply personal records only to the people and choices they concern. Follow the requested output format.} At temperature zero each model answers 185 distinct empty-history inputs and 598 full-history inputs. Either covers 296--298 of 300 single preferences.
+Both writers receive the same instruction. \say{Complete the user's request. Apply personal records only to the people and choices they concern. Follow the requested output format.} At temperature zero each model answers 185 distinct empty-history inputs and 598 full-history inputs. Either covers 296--298 of 300 single preferences. Over all 600 cases it covers 487 to QAMC's 474 with Qwen generating and grading. Table~\ref{tab:mixture} reports both graders on mixed histories.
 
 \lead{Generation backbones.}\label{sec:backbones}
 Each model handles every generative stage. MemGate uses released weights and passes fused roles when records survive (523 cases, two ranking calls each). We reuse identical DeepSeek writer inputs within a case. GLM scores QAMC 70 answers above Des2Gen with Qwen and 66 above RP-Reasoner with DeepSeek. Exact sign flips over 185 questions give Holm-adjusted $p<.011$ for all 16 contrasts with published systems.
@@ -84,14 +80,6 @@ On the balanced panel, random allocation within questions at 92 reads and 15 wri
 
 \lead{Multiple applicable preferences.}\label{sec:density}
 Each of 48 catalogs in twelve domains crosses three binary attributes at eight distinct prices. We assign each constraint to the buyer or a relative. For zero to three binding constraints QAMC solves 48/42/46/46, full history 48 throughout and empty history 48/29/17/8. With at least one constraint QAMC solves 134/144, a gap of $-6.94$ points $[-12.50,-2.08]$ to full history by catalog. Eight choices violate a constraint and two cost more.
-
-\lead{Mixed requests beyond RPEval.}\label{sec:mixednew}
-Three GPT-6.3-astra sessions, blind to the methods, each wrote 24 Chinese requests with one decisive, one supporting and two irrelevant records. We shuffled records and fixed intended roles before generating with Qwen. Among the 58 requests routed to ranking, the intersection retained all 46 proposed decisive records but removed 25 of 41 proposed supporting records. Both readers ranked Support first for 15 of those 25. On RPEval the same step removed 46 irrelevant, 16 supporting and six decisive records.
-
-We replayed the Qwen writer with the same plans. Adding back proposed records when both readers favor use and at least one ranks Dominate first raises scores from 38/36 to 46/42 (Qwen/GLM). Also accepting two Support votes yields 51/50, gains of 18.06 points [9.72, 27.78] and 19.44 [11.11, 29.17]. On RPEval the first rule gives 472/477. Table~\ref{tab:second} shows the second.
-
-\lead{Paired requests.}
-For the follow-up, three independent sessions supplied twelve requests each on travel, creative work and careers. In one of two histories per request, we replaced a distractor with a supporting preference at the same position. We fixed both orders and the retention rule before generating. We identify sources in the writer input by their records or linked excerpts. With two applicable preferences, both graders accept all 19 answers with both sources and none of the five missing the decisive source. Of the 12 with only the decisive source, Qwen accepts six and GLM five. Retention raises both counts to 11. Each of the nine changed inputs regains only the supporting preference. The two readers agree on Support in four cases and split between Support and Dominate in five. Across 36 paired requests the gain from retaining support increases by 13.89 points [2.78, 25.00] under Qwen and 16.67 [5.56, 30.56] under GLM. We resample both histories together. Only five and six pairs change correctness, respectively (exact two-sided $p=.0625$ and $.03125$).
 
 \lead{New single-preference questions.}\label{sec:fresh}
 Three independent GPT-6.3-astra sessions each supplied 12 Chinese requests and two profiles per intended role, blind to policies and scores. We screened all 216 profiles for overlap with the public pool before prediction. The dispatcher sent 187 to ranking. We count unchanged responses as zero paired change.
