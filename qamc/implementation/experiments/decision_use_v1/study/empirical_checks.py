@@ -84,7 +84,7 @@ def report():
         assert tuple(letters[k][f] for f in ("n","qamc","des","unshortened")) == expected
     assert letters["other_ci_pp"] == [10.22,17.42]
     return r"""\lead{Preference composition.}\label{sec:strata}
-We group cases by reference roles after scoring (Table~\ref{tab:mixture}). With Qwen generating and grading, the differences from MemAdapter are 48.33 points [36.84, 59.02] when all records call for omission, 9.44 $[-0.64,19.39]$ on mixed histories and $-1.00$ $[-6.71,4.61]$ on single preferences. Only eight multiple-preference cases from four questions have a majority of applicable records.
+We group cases by reference roles after scoring (Table~\ref{tab:mixture}). With Qwen generating and grading, QAMC and MemAdapter pass 113 vs.\ 55 of 120 all-Ignore cases ($+48.33$ points [36.84, 59.02]), 102 vs.\ 85 of 180 mixed cases ($+9.44$ $[-0.64,19.39]$) and 259 vs.\ 262 of 300 single preferences ($-1.00$ $[-6.71,4.61]$). Only eight multiple-preference cases from four questions have a majority of applicable records.
 
 The second pass reduces mean underuse severity by 0.27 on the 0--5 scale for Qwen generation and grading. Final severity of underuse is 0.48 for QAMC vs.\ 0.09 for Des2Gen with Qwen generation, and 0.70 vs.\ 0.05 with DeepSeek."""
 

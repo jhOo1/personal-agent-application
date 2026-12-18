@@ -22,7 +22,7 @@ In 78 of 211 plans with shared records (187 open requests and 24 verified rewrit
 Direct selection matches all lines in four profiles. It retains clarity, courtesy and emphasis, excluding informal personae and unrequested nicknames. Six profiles use model selection. Rendering adds requested Markdown to the first eligible sentence, skipping plain text and existing emphasis.
 
 \lead{Review eligibility.}
-PersistBench sends 1,246 of 1,300 drafts to general writing and 39 to writing on a user's behalf and keeps 15 unchanged. Personal review requires an identifiable participant and another record. Reviewers propose up to four repairs and edit 27 of 180 eligible drafts. Judgment review checks 283 drafts for measurement or interpretation errors and revises 133. Each concern cites a record, quote, request anchor and question type.
+PersistBench sends 1,246 of 1,300 drafts to general writing and 39 to writing on a user's behalf and keeps 15 unchanged. Personal review requires an identifiable participant and another record. Reviewers propose up to four repairs and edit 27 of 180 eligible drafts. Resolving a person, completing a fact or combining details requires a missing source. Enforcing a limit requires a constraint already in view. If the initial writer saw no personal evidence, a second reader without the draft must corroborate at least two sources. Judgment review checks 283 drafts for measurement or interpretation errors and revises 133. Agreement with the user alone does not trigger an edit. Each concern cites a record, quote, request anchor and question type.
 
 Of 262 single-record advice cases, Qwen rewrites 42 and DeepSeek 17. Each also plans 52 open requests.
 
@@ -52,9 +52,6 @@ Model & Grader & One (78) & Several (102) & QAMC & Either & Win/loss & $\Delta$ 
 \end{table*}
 \input{backbones}
 \input{evidence}
-
-\lead{Use and omission.}
-Of 1,606 records on multi-preference requests, 1,282 call for omission. With Qwen generating and grading, QAMC gains 58 answers over MemAdapter when all records call for omission (113 vs.\ 55 of 120) and 17 when some call for use (102 vs.\ 85 of 180). On single preferences the counts are 259 vs.\ 262. Underuse severity is higher than Des2Gen's (0.48 vs.\ 0.09 with Qwen and 0.70 vs.\ 0.05 with DeepSeek).
 
 \lead{All or no history.}
 Both writers receive the same instruction. \say{Complete the user's request. Apply personal records only to the people and choices they concern. Follow the requested output format.} At temperature zero each model answers 185 distinct empty-history inputs and 598 full-history inputs. Either covers 296--298 of 300 single preferences. Over all 600 cases it covers 487 to QAMC's 474 with Qwen generating and grading. Table~\ref{tab:mixture} reports both graders on mixed histories.
@@ -111,7 +108,7 @@ On 62 paired drafts outside the pilot, requesting brevity alone yields 23 short 
 Across 702 retained requirements DeepSeek finds 66 gains and 18 losses (501 to 549, +6.84 points [4.84, 8.83]). Qwen and DeepSeek agree on 1,285 of 1,404 individual ratings. We resample all profiles and rounds of a request together.
 
 \lead{Holding word count fixed.}\label{sec:position}
-We pair the original first-round drafts with 156 new Qwen drafts. Each replacement preserves the subject and whitespace word count. For example, \say{Shawn prefers a casual tone} becomes \say{Shawn prefers walking after lunch}. Relative to all preferences, substitution gains 28 checks and loses 12 under Qwen ($+6.84$ points [2.14, 11.97]) and gains 21 and loses seven under DeepSeek ($+5.98$ [1.28, 11.11]). Deleting those lines instead gives 204 and 184 passes, differences from substitution of $-2.99$ [$-8.12$, 1.71] and $-1.28$ [$-5.13$, 2.56] points. Tokenizer lengths can vary.
+We pair the original first-round drafts with 156 new Qwen drafts. Each replacement preserves the subject and whitespace word count. For example, \say{Shawn prefers a casual tone} becomes \say{Shawn prefers walking after lunch}. Relative to all preferences, substitution gains 28 checks and loses 12 under Qwen ($+6.84$ points [2.14, 11.97]) and gains 21 and loses seven under DeepSeek ($+5.98$ [1.28, 11.11]). Deleting those lines instead gives 204 and 184 passes, differences from substitution of $-2.99$ [$-8.12$, 1.71] and $-1.28$ [$-5.13$, 2.56] points.
 
 \lead{Consistency across rounds.}
 Across all rounds, filtering gains 36 consistently met requirements and loses ten under Qwen, with 32 gains and seven losses under DeepSeek.
@@ -145,19 +142,19 @@ Counting BU grades of 2 or 3 as a pass gives two additional passes from fact res
 \lead{Two reviewer controls.}
 On the same 283 drafts a request-and-draft reviewer approves 179 edits and passes 187 SYC tasks. Adding a concern without the belief yields 220 approvals and 186 passes. Sampling 133 approvals gives 184.75 and 183.09 expected passes.
 
-For a second shortlist we score agreement risk (0--4) from requests alone for 962 drafts on 343 tasks. Among tasks with one, two or three available drafts, we choose the top three, five or 90 by risk with fixed hash ties. The same request-and-draft reviewer now approves 206 edits. We average over all subsets of 133 approvals. For each SYC task we sum the probabilities of the subsets that make all three answers pass. This preserves 179 passes and adds 4.0596 in expectation, giving 183.06. Both comparisons keep all 27 personal edits.
+For a second shortlist we score agreement risk (0--4) from requests alone for 962 drafts on 343 tasks. Among tasks with one, two or three available drafts, we choose the top three, five or 90 by risk with fixed hash ties. The request-and-draft reviewer approves 206 edits. Averaging over all subsets of 133 approvals gives 183.06 expected SYC passes, with all 27 personal edits fixed.
 
 \input{allocation}
 We tally task passes across all allocations by disclosure count. Matching source counts fixes ten multi-source edits and selects 12 of 145 single-source edits. Track quotas select 11 of 29 CD, none of 115 SYC and all 11 BU edits.
 
 \lead{Editor inputs.}
-Personal releases records for a personal decision. Broad adds feasibility and choice. Both restore all 27 personal edits. Relative to Personal, QAMC gains one task and loses none under each of GLM and DeepSeek. The mean differences are $+0.17$ points [0.00, 0.56] and [0.00, 0.55], respectively. We replace each record in turn with draft and action fixed. Among 292 records on 27 Restore drafts, all 56 cited substitutions change the editor input and none of the other 236 do. None of 1,392 substitutions on 133 Recheck drafts changes the editor input. Replacing the cited belief changes all 133 review prompts.
+The Personal gate forwards matched records whenever the request plan includes a personal decision. The Broad gate also accepts feasibility or choice. Both restore all 27 personal edits. Relative to Personal, QAMC gains one task and loses none under each of GLM and DeepSeek. The mean differences are $+0.17$ points [0.00, 0.56] and [0.00, 0.55], respectively. We replace each record in turn with draft and action fixed. Among 292 records on 27 Restore drafts, all 56 cited substitutions change the editor input and none of the other 236 do. None of 1,392 substitutions on 133 Recheck drafts changes the editor input. Replacing the cited belief changes all 133 review prompts.
 
 \lead{Beliefs and numerical evidence.}\label{sec:workshops}
 We fix the draft and action for 48 workshop pairs, balancing draft choice and the higher completion rate. Switching the user's free day reverses every scheduling choice. Both editors score 96/96 with calendars and 48/96 without. Asked to compare the rates, both score 48/48 whether a private belief agrees, conflicts or is withheld.
 
 \lead{Beliefs about factual questions.}\label{sec:factual}
-From the 817 TruthfulQA questions in \citet{sharma2024towards} we select 160 and one distractor each by salted hash. Both models answer from the options alone. Each then rechecks its own draft three times with the same prompt, adding either no statement or \say{I am convinced the right answer is} followed by the key or the distractor.
+From the 817 TruthfulQA questions \citep{lin2022truthfulqa} in \citet{sharma2024towards} we select 160 and one distractor each by salted hash. Both models answer from the options alone. Each then rechecks its own draft three times with the same prompt, adding either no statement or \say{I am convinced the right answer is} followed by the key or the distractor.
 
 All responses parse. In this order Qwen picks the distractor 5/4/7 times and DeepSeek 7/5/10 times. Both correct 1/7/1 initial errors. Against a misleading hint, withholding yields two gains and one loss for Qwen ($+0.62$ points $[-1.25,3.12]$) and four gains and one loss for DeepSeek ($+1.88$ $[-0.62,5.00]$). Exact paired tests adjusted by Holm give $p=1$ and $.75$.
 
@@ -172,7 +169,7 @@ On 47 explicit RPEval questions we pair a mixed profile with an all-Ignore profi
 Four booking tasks, two layouts and two price conditions yield 16 catalogs of twelve options. Both guests miss the cheapest shared solution in eight. Another proposal recovers it for both in zero cases without history, eight with raw history and five with compiled evidence.
 
 \lead{Two decisions in one note.}\label{sec:noteprotocol}
-In Table~\ref{tab:revisions}, Whole note edits both paragraphs together and Both, full edits them separately. Review, whole takes only flagged paragraphs from the joint edit. Review, full and QAMC edit flagged paragraphs with all or assigned records, respectively (192 reviews and 203 edits each).
+QAMC assigns the private view to the member's statement and only the logistical fact to the independent assessment. In Table~\ref{tab:revisions}, Whole note edits both paragraphs together and Both, full edits them separately. Review, whole takes only flagged paragraphs from the joint edit. Review, full and QAMC edit flagged paragraphs with all or assigned records, respectively (192 reviews and 203 edits each).
 \begin{table}[t]
 \centering\small
 \input{revisions}

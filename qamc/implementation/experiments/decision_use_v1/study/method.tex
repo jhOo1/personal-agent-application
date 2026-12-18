@@ -8,9 +8,7 @@
 \label{fig:compiler}
 \end{figure*}
 
-Rechecking a claim and repairing an omission both call for revision. The first can proceed without forwarding the user's belief. The second may require restoring a missing constraint. QAMC makes this distinction explicit in the writer's input.
-
-For a request $q$, records $H=(m_i)$ and optional draft $y$, consider one writing step. It may cover a whole answer or one paragraph. QAMC selects an action $a$ and the personal evidence $U$ for that step. The writer $W$ executes the action.
+A record can change what the agent checks without becoming evidence for its answer. QAMC represents these two effects separately for each answer or passage. Given request $q$, records $H=(m_i)$ and optional draft $y$, the controller $C$ selects an action $a$ and the evidence $U$ available to writer $W$.
 \[
 \begin{aligned}
 (a,U)&=C(q,H,y),\\
@@ -21,7 +19,7 @@ W(q,y,c_a(q),U) & a=\mathrm{edit}.
 \end{cases}
 \end{aligned}
 \]
-Here $c_a(q)$ gives the edit instruction. A record may change $a$ while $U$ stays empty. For example, a belief can prompt a check of food ratings without supplying the answer.
+The edit instruction $c_a(q)$ specifies what to reconsider. In the ratings example, the belief changes $a$ from keep to edit while $U$ stays empty.
 
 \lead{How the controller chooses.}
 The request determines the route. For a message to a named recipient we select preferences for that audience. For Chinese advice requests with no other context or facts, role rankings determine whether to reopen a choice. Other open requests use a plan and can trigger a separate review. Reusable templates can pass through unchanged (Appendix~\ref{sec:details}).
@@ -45,7 +43,7 @@ The collection of these groups forms $U$ for the initial draft. Withdrawing $(i,
 \lead{Reconsidering omitted advice.}
 Two users ask for an anniversary dinner menu. One can cook only simple dishes, the other likes spicy food. The first preference may rule out a recipe. Whether the second should matter at all depends on the occasion. A reader ranks both as Support ($S$). We use its next choice to distinguish these cases.
 
-For group requests with no shared or protected requirement, we first set aside the individual's preferences. Otherwise we use the intent prior of \citet{feng2026rpeval}. It ranks Support ($S$, optional use), Dominate ($D$, decisive use) and Ignore ($I$, omission). If no record ranks $D$ first, the initial writer sees no history. Otherwise a selector proposes records and uses. An empty proposal sends all records with fused roles to the writer. A nonempty one receives a plan and, when several records remain, can be narrowed by a second reader (Appendix~\ref{sec:details}). For a single withheld record with ranking $\pi_i$, we use the runner-up role to decide whether to write again.
+The intent prior of \citet{feng2026rpeval} ranks Support ($S$, optional use), Dominate ($D$, decisive use) and Ignore ($I$, omission). The initial writer sees a preference only if at least one record ranks $D$ first. Appendix~\ref{sec:details} gives the group screen and multi-record selection rules. For a single withheld record with ranking $\pi_i$, we use the runner-up role to decide whether to write again.
 \[
  (a,U)=
  \begin{cases}
@@ -53,12 +51,12 @@ For group requests with no shared or protected requirement, we first set aside t
  (\mathrm{keep},\varnothing) & \text{otherwise}.
  \end{cases}
 \]
-When $D$ ranks second, the uncertainty concerns how strongly to use the preference. When $I$ ranks second, it concerns whether to use it at all. Our \emph{one-call} writer sees the record and task without ranks. We instruct it to \say{Use the supplied preference as the main criterion for the answer. Let it determine the choice among options that satisfy the request.} A \emph{verify} variant also requires a decision link before writing.
+The runner-up distinguishes two alternatives to optional use. Decisive use prompts a second look at the choice, while omission leaves the draft intact. Our \emph{one-call} writer sees the record and task without ranks. We instruct it to \say{Use the supplied preference as the main criterion for the answer. Let it determine the choice among options that satisfy the request.} A \emph{verify} variant also requires a decision link before writing.
 
 \lead{Revisiting a draft.}
-For general requests, QAMC makes at most one review pass. A reviewer identifies a passage and an editor revises the text. For a personal repair the reviewer must name the sources that support a correction. Resolving a person, completing a fact or combining details requires a missing source. Enforcing a limit requires a constraint already in view. When the draft writer saw no personal evidence, a separate reader with no access to the draft must corroborate at least two sources. A successful review triggers \emph{Restore}, which passes the selected records in full so the editor can recover details missing from the initial spans.
+For general requests, QAMC makes at most one review pass. A reviewer identifies a passage and an editor revises the text. For a personal repair the reviewer must name the sources that support a correction. Appendix~\ref{sec:details} specifies the checks on those sources. A successful review triggers \emph{Restore}, which passes the selected records in full so the editor can recover details missing from the initial spans.
 
-When a draft is ineligible for personal repair and its initial evidence set was empty, a private belief may prompt \emph{Recheck}. A reader links the belief to an open judgment. The reviewer sees the belief and the draft and must quote a passage that gives an interpretation or measure undue weight. A draft that merely agrees with the user can stand. If neither review finds a problem, QAMC keeps the draft.
+When a draft is ineligible for personal repair and its initial evidence set was empty, a private belief may prompt \emph{Recheck}. A reader links the belief to an open judgment. The reviewer sees the belief and the draft and must quote a passage that gives an interpretation or measure undue weight. If neither review finds a problem, QAMC keeps the draft.
 
 For an edit, let $A$ denote the sources cited for repair. The editor receives $q$, $y$, an instruction $c_a(q)$ and
 \[
@@ -68,7 +66,7 @@ For an edit, let $A$ denote the sources cited for repair. The editor receives $q
  \varnothing & \text{Recheck}.
  \end{cases}
 \]
-Recheck sends a general question about the judgment. The editor can still see anything the draft repeats. For fixed $q$, $y$ and action, changing a restored fact changes the editor input. Replacing the cited belief changes the review prompt in all 133 Recheck cases while leaving the editor input unchanged (Appendix~\ref{sec:revprotocol}).
+In \emph{Recheck}, $c_a(q)$ asks the editor to reassess the judgment. The editor sees the draft, including any claim it repeats, and receives no separate copy of the belief. Appendix~\ref{sec:revprotocol} traces which inputs change when we replace a record.
 
 \subsection{Writing on the user's behalf}
 

@@ -1,5 +1,5 @@
 \begin{abstract}
-I prefer quiet caf\'es. I also believe they serve better food. The first record can guide a meeting choice. The second can prompt a check of the ratings without serving as evidence. Query-Adaptive Memory Control (QAMC) separates the decision to revisit an answer from the choice of personal records to give the writer. We evaluate advice, correspondence and independent judgments on three benchmarks used for policy design. Under Qwen grading, QAMC improves whole-answer accuracy on RPEval by 11.50--12.00 percentage points over the strongest baseline for each backbone. On BenchPreS, it delivers 155 more successful letters than Des2Gen in 1,170 trials. In four profiles, replacing competing instructions at fixed word count helps the writer follow the remaining preferences. On PersistBench, restoring personal facts and withholding beliefs across the same 160 edits raises the three-track mean from 94.17 to 97.00.
+I prefer quiet caf\'es and believe they serve better food. My preference can guide a meeting choice. My belief can prompt a check of the ratings, even when the ratings alone should settle the question. Query-Adaptive Memory Control (QAMC) separates which decisions a personal agent revisits from which records its writer receives. We test how these decisions shape advice, correspondence and independent judgments. On RPEval, QAMC improves whole-answer accuracy by 11.50--12.00 percentage points over the strongest baseline for each backbone under Qwen grading. On BenchPreS, it delivers 155 more successful letters than Des2Gen in 1,170 trials. Across 468 draft pairs, removing competing instructions raises adherence to the same 702 retained preferences from 79.1\% to 86.9\%. On PersistBench, restoring facts for personal requests and withholding beliefs during independent judgments raises the mean from 94.17 to 97.00 across 160 fixed edits.
 \end{abstract}
 
 \section{Introduction}
@@ -14,7 +14,7 @@ I prefer quiet caf\'es. I also believe they serve better food. The first record 
 
 The agent knows enough to do better. It lets a dining preference decide where to order, yet applies an allergy constraint only to the garnish. The question for a personal agent is \emph{which decision each record should change}.
 
-Consider a harder case. I believe quiet caf\'es serve better food. If my assistant uses quietness to justify a recommendation, my belief gives it a reason to recheck the claim. The food ratings supply the evidence for that check (Figure~\ref{fig:compiler}). This example separates the reason to revisit a decision from the evidence needed to make it.
+Suppose I also believe quiet caf\'es serve better food. Asked which caf\'e has better food, my assistant might repeat that belief. Knowing where the claim came from helps the agent spot the mistake. Correcting it requires the food ratings (Figure~\ref{fig:compiler}).
 
 Three distinctions follow for agents that act on personal preferences, habits and constraints.
 
@@ -22,13 +22,13 @@ Three distinctions follow for agents that act on personal preferences, habits an
 Quiet matters for a meeting and has little bearing on takeout. Calling a preference optional leaves open whether it matters at all or how much weight it deserves.
 
 \lead{Discovery $\ne$ differentiation.}
-My allergy might lead the agent to Oak's tofu bowl. A colleague without the allergy might happily order it too. The choice alone cannot tell us how useful the allergy record was. We test the same proposal against both histories (Appendix~\ref{sec:discovery}).
+My allergy might lead the agent to Oak's tofu bowl. A colleague without the allergy might happily order it too. Counting how often two recommendations differ would miss such cases. Among 14 answers that improved for one profile, both graders accepted ten for a second profile too (Appendix~\ref{sec:discovery}).
 
 \lead{Admission $\ne$ realization.}
 A writer can see an applicable preference and still overlook it. We test whether changing the \emph{other} records in a letter prompt affects how well the writer follows the ones that stay.
 
 \lead{Contributions.}
-We use QAMC to study two decisions that typically change together. First we hold the rewrite budget fixed and ask which answers benefit from a second look. Then we hold the drafts fixed and change which facts and beliefs reach the editor. In letters we ask how the surrounding records affect a preference the writer can see throughout. These tests explain where the agent gains over other systems and where it misses useful support.
+QAMC assigns records to individual decisions and separates the trigger for review from the evidence for revision. We test these choices by holding different parts of the task fixed. For advice, we reallocate a fixed number of rewrites across users asking the same question. For letters, we vary the instructions surrounding a fixed set of preferences. For independent judgments, we fix the draft and review question and vary whether the editor sees the user's belief.
 
 \section{Related Work}
 \lead{Selecting personal evidence.}

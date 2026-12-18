@@ -383,7 +383,7 @@ def matched_edits():
             for rule in ("Broad","Personal"):
                 values=fixed["passed"][rule]
                 score=sum(v/n for v,n in zip(values,(200,200,100)))*100/3
-                rows.append("&".join([rule,str(fixed["enabled"][rule][1]),*map(str,values),f"{score:.2f}"])+r"\\")
+                rows.append("&".join([rule+" gate",str(fixed["enabled"][rule][1]),*map(str,values),f"{score:.2f}"])+r"\\")
             assert counts==fixed["passed"]["QAMC"]
         rows.append("&".join([label,str(forwarded),*map(str,counts),f"{mean:.2f}"])+r"\\")
         if key=="draft":
