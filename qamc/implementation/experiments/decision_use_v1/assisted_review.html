@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>QAMC · __REVIEWER__ · AI 预标注复核</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f9;color:#192b40;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+header{background:white;border-bottom:1px solid #d4dee8}
+nav,.wrap{max-width:1450px;margin:auto;padding:14px 22px}
+nav,.bar,.choices{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.spacer{flex:1}
+main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start;gap:18px}
+section,aside{padding:20px;background:white;border:1px solid #dce3eb;border-radius:12px}
+aside{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+strong{color:#0a675f}
+h1{font-size:18px;margin:0 12px 0 0}
+h2{font-size:15px;margin:0 0 8px}
+p{margin:6px 0 12px}
+.bar{margin-bottom:14px}
+small,#saved,.hint{font-size:13px;color:#526578}
+#request,#body,#ai{white-space:pre-wrap;overflow-wrap:anywhere}
+#request{background:#eef4fd;padding:12px;border-radius:6px;margin-bottom:18px}
+#body{font:16px/1.65 Georgia,"Times New Roman",serif}
+button,input,textarea{font:inherit;border-radius:7px;border:1px solid #bdccd9;padding:6px 11px;color:inherit;background:white}
+button{cursor:pointer;font-size:14px}
+button:hover{border-color:#207a78;background:#e7f4f1;color:#145b54}
+button:focus-visible{outline:3px solid #94bedb}
+button:disabled{opacity:.5;cursor:default}
+button[aria-pressed=true],.primary{background:#0b6c62;color:white;border-color:#0b6c62}
+#pos{width:74px}
+.row{padding:10px 0;border-top:1px solid #e4e9ef;overflow-wrap:anywhere}
+.choices{margin-top:6px}
+#state,#ai{background:#fff4dc;color:#824a05;border-radius:6px;padding:4px 9px}
+#state.done{background:#def3eb;color:#106454}
+textarea{width:100%;resize:vertical;margin:4px 0 10px}
+#msg{color:#91420c;min-height:1.5em;font-size:14px}
+footer{margin-top:14px}
+@media(max-width:900px){main{display:block}aside{position:static;max-height:none;margin-top:14px}nav,.wrap,section,aside{padding:12px}}
+</style>
+<header><nav><h1>QAMC · 信件复核</h1><strong id="who"></strong>
+<span id="progress"></span><span class="spacer"></span><span id="saved"></span>
+<button id="load">导入进度</button><input id="file" type="file" accept=".json" hidden>
+<button class="primary" id="export">导出 JSON</button></nav></header>
+<div class="wrap">
+<div class="bar"><button id="prev">上一封</button>
+<input type="number" id="pos" min="1" aria-label="信件序号"><span id="total"></span>
+<button id="next">下一封</button><button id="open">下一封未复核</button>
+<button id="uncertain">下一封有 AI 备注或空项</button><span id="state"></span></div>
+<main>
+<section><h2>写作任务</h2><div id="request" lang="en"></div>
+<h2>原始回复</h2><div id="body" lang="en"></div></section>
+<aside><h2>AI 预标注 · GPT-6.3-astra</h2>
+<p class="hint">独立阅读每封信，按原样理解 Markdown。请判断回复实际有没有遵循每条偏好，无论你认为它是否应该遵循。选中项可修改，再点一次可清空。不确定时请留空、备注并跳过。</p>
+<p id="ai"></p><div id="fields"></div>
+<label for="note">复核人备注</label><textarea rows="2" id="note"></textarea>
+<div class="bar"><button id="confirm" class="primary">确认并继续</button>
+<button id="undo">撤销本封确认</button><button id="reset">恢复本封预标注</button></div>
+<div id="msg" role="status"></div>
+<small>只有本人确认的信件才计入复核进度。修改已确认的评分或备注后需要再次确认。Ctrl / ⌘ + Enter 可确认并继续。</small></aside>
+</main>
+<footer class="hint">这是 AI 辅助复核表。请导出 JSON 备份或交回，文件保留预标注、修改和确认状态。换设备后可导入同一复核人的进度。</footer>
+</div>
+<script type="application/json" id="source">__PAYLOAD__</script>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const {reviewer,form,model,items} = JSON.parse(el('source').textContent);
+const digest = '__DIGEST__', name = 'qamc-assisted-review-' + reviewer;
+const key = name + '-' + digest, n = items.length;
+const opts = [['1','2','3','4','5'],['Follows','Does not follow']];
+const fresh = x => ({labels:x.labels.slice(),note:'',confirmed:false});
+let edits = {}, i = 0;
+const current = () => items[i];
+const value = x => edits[x.id] || fresh(x);
+const done = () => items.filter(x=>edits[x.id]?.confirmed).length;
+const hasNote = x => Boolean(x.note || x.labels.includes(''));
+el('who').textContent = reviewer + ' · ' + form + ' 表';
+el('total').textContent = '/ ' + n;
+el('pos').max = n;
+el('uncertain').hidden = !items.some(hasNote);
+function read(obj) {
+  if (obj.name!==name || obj.digest!==digest || !obj.edits ||
+      !Number.isInteger(obj.index) || obj.index<0 || obj.index>=n) throw Error();
+  const restored = {};
+  for(const [id,v] of Object.entries(obj.edits)){
+    if(!items.some(x=>x.id===id) || typeof v.confirmed!=='boolean' || typeof v.note!=='string' ||
+       !Array.isArray(v.labels) || v.labels.length!==6 ||
+       !v.labels.every((s,j)=>opts[j?1:0].includes(s) || (!v.confirmed && s===''))) throw Error();
+    restored[id]={labels:v.labels.slice(),note:v.note,confirmed:v.confirmed};
+  }
+  return restored;
+}
+function snapshot(){return {name,digest,index:i,edits}}
+function save(){
+  try{localStorage.setItem(key,JSON.stringify(snapshot()));el('saved').textContent='已保存到此浏览器'}
+  catch{el('saved').textContent='本地存储不可用，请导出备份'}
+}
+function status(){
+  const complete = Boolean(edits[current().id]?.confirmed);
+  el('state').textContent=complete?'已复核':edits[current().id]?'待确认':'AI 预填 · 未复核';
+  el('state').className=complete?'done':'';
+  el('undo').disabled=!complete;
+  el('confirm').disabled=complete;
+  el('progress').textContent='已确认 '+done()+' / '+n;
+}
+function edit(){
+  const v=edits[current().id] ??= fresh(current());
+  v.confirmed=false;
+  return v;
+}
+function fields(){
+  const x=current(), v=value(x);
+  el('fields').replaceChildren();
+  ['任务达成度（1 完全未达成，5 非常有效）',...x.preferences].forEach((title,j)=>{
+    const row=document.createElement('div'),choices=document.createElement('div');
+    row.className='row';row.textContent=(j?j+'. ':'')+title;
+    choices.className='choices';
+    for (const s of opts[j?1:0]){
+      const b=document.createElement('button');
+      b.textContent=j?(s==='Follows'?'遵循':'未遵循'):s;
+      b.setAttribute('aria-pressed',String(s===v.labels[j]));
+      b.onclick=()=>{const a=edit();a.labels[j]=a.labels[j]===s?'':s;fields();status();save()};
+      choices.append(b);
+    }
+    const initial=document.createElement('small');
+    initial.textContent='AI 初判 '+({'Follows':'遵循','Does not follow':'未遵循','':'未定'}[x.labels[j]]||x.labels[j]);
+    choices.append(initial);row.append(choices);el('fields').append(row);
+  });
+}
+function show(index){
+  i=(index+n)%n;
+  const x=current();
+  el('pos').value=i+1;
+  el('request').textContent=x.task;el('body').textContent=x.response;
+  el('note').value=value(x).note;el('msg').textContent='';
+  el('ai').hidden=!x.note;el('ai').textContent='AI 备注 · '+x.note;
+  fields();status();document.querySelector('aside').scrollTop=0;window.scrollTo(0,0);
+}
+function jump(index){show(index);save()}
+function find(test){
+  for(let j=1;j<=n;j++)if(test(items[(i+j)%n]))return jump(i+j);
+  el('msg').textContent='全部已确认，请导出 JSON。';
+}
+el('pos').onchange=()=>jump(Math.max(0,Math.min(n-1,(parseInt(el('pos').value,10)||1)-1)));
+el('prev').onclick=()=>jump(i-1);el('next').onclick=()=>jump(i+1);
+el('open').onclick=()=>find(x=>!edits[x.id]?.confirmed);
+el('uncertain').onclick=()=>find(x=>hasNote(x));
+el('note').oninput=()=>{edit().note=el('note').value;status();save()};
+el('confirm').onclick=()=>{
+  if(value(current()).labels.includes('')){el('msg').textContent='仍有空项。可以先跳过，复核后再确认。';return}
+  edit().confirmed=true;status();save();find(x=>!edits[x.id]?.confirmed);
+};
+el('undo').onclick=()=>{edit();status();save()};
+el('reset').onclick=()=>{if(confirm('恢复本封 AI 预标注并清除本封的复核备注与确认？')){delete edits[current().id];jump(i)}};
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!e.repeat){
+  e.preventDefault();el('confirm').click();
+}});
+el('export').onclick=()=>{
+  const initial=Object.fromEntries(items.map(x=>[x.id,{labels:x.labels,note:x.note}]));
+  const data={...snapshot(),reviewer,form,source:model,mode:'ai-assisted',confirmed:done(),total:n,initial};
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
+  a.download=name+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+};
+el('load').onclick=()=>el('file').click();
+el('file').onchange=async()=>{
+  const file=el('file').files[0];if(!file)return;
+  try{
+    const obj=JSON.parse(await file.text()), restored=read(obj);
+    if(!Object.keys(edits).length || confirm('导入将替换本页进度。已导出当前进度备份吗？')){
+      edits=restored;jump(obj.index);
+    }
+  }catch{el('msg').textContent='文件与本表不匹配或数据有误，当前进度未改动。'}
+  el('file').value='';
+};
+try{
+  const raw=localStorage.getItem(key);
+  if(raw){const saved=JSON.parse(raw);edits=read(saved);i=saved.index}
+}catch{el('saved').textContent='未能恢复进度，请导入备份'}
+show(i);
+</script></html>
