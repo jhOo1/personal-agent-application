@@ -45,6 +45,17 @@ def advice_table(judge):
     from backbone_plot import paired
     from decimal import Decimal, ROUND_HALF_UP
     _, data = paired()
+    supp = json.loads((EXP / "supp_baselines_ledger.json").read_bytes())["rpeval"]
+    sm_rows = supp["methods"]["STRUCT_MEM"]["rows"]
+    sr_rows = supp["methods"]["SELF_REFINE"]["rows"]
+    assert len(sm_rows) == len(sr_rows) == len(data) == 600
+    full_data = []
+    for idx, r in enumerate(data):
+        assert sm_rows[idx][:2] == sr_rows[idx][:2] == r[:2]
+        full_data.append([r[0], r[1], *r[2:-1], sm_rows[idx][2], sr_rows[idx][2], r[-1]])
+    method_names = [*tw.METHODS[:-1], "Struct. Memory", "Self-Refine", r"\rowname"]
+    assert supp["max_holm_p_24"] < 0.028
+
     def display(x):
         return Decimal(str(x)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
 
@@ -52,20 +63,20 @@ def advice_table(judge):
     for writer in ("Qwen", "DeepSeek"):
         j = tw.CELLS.index(writer+"-"+judge)
         scores = []
-        for m in range(len(tw.METHODS)):
+        for m in range(len(method_names)):
             row = []
             for region in ("explicit", "implicit", "overall"):
                 start, end = tw.REGIONS[region]
-                s = tw.stats(data[start:end], j, m)
+                s = tw.stats(full_data[start:end], j, m)
                 row.extend([100*s["hits"]/s["positions"], 100*s["correct"]/s["n"], s["Sev"]])
             scores.append([display(v) for v in row])
-        titles = [*tw.METHODS[:-1], r"\rowname"]
+        titles = list(method_names)
         base = "history_endpoints" if writer=="Qwen" else "history_endpoints_ds"
         ledger = base+(".json" if judge=="Qwen" else "_glm.json")
         direct = json.loads((EXP/ledger).read_bytes())
         assert direct["arms"]==["none","full"]
         controls = [[q,n,[a],[b]] for q,n,(a,b) in direct["rows"]]
-        assert len(controls)==600 and all(r[:2]==m[:2] for r,m in zip(controls,data,strict=True))
+        assert len(controls)==600 and all(r[:2]==m[:2] for r,m in zip(controls,full_data,strict=True))
         for idx,title in enumerate(("No history","All records")):
             row=[]
             for region in ("explicit","implicit","overall"):
@@ -78,8 +89,8 @@ def advice_table(judge):
         labels[0] = rf"\multirow{{{len(labels)}}}{{*}}{{{writer}}}" + labels[0]
         blocks.append(body(scores, labels, {2,5,8}))
     caption, label = {
-        "Qwen": (r"RPEval with Qwen grading. Model identifies the backbone for all generative stages across Explicit (300) and Implicit (300) presentations. Micro and Macro are percentages. Holistic error severity (Sev.) ranges from 0 to 5. The first two rows per model use a fixed direct prompt. Table~\ref{tab:backbones} gives GLM scores.", "advice"),
-        "GLM": (r"RPEval with GLM grading across Explicit (300) and Implicit (300) presentations. We rescore the same 8,400 answers as in Table~\ref{tab:advice}. Micro and Macro are percentages. Holistic error severity (Sev.) ranges from 0 to 5.", "backbones")
+        "Qwen": (r"RPEval with Qwen grading across nine methods per backbone. Model identifies the backbone for all generative stages across Explicit (300) and Implicit (300) presentations. Micro and Macro are percentages; holistic error severity (Sev., 0--5) is lower-is-better. Table~\ref{tab:backbones} reports GLM rescoring of all 10,800 answers.", "advice"),
+        "GLM": (r"RPEval with GLM grading across Explicit (300) and Implicit (300) presentations. We rescore the exact same 10,800 answers as in Table~\ref{tab:advice}. Micro and Macro are percentages; holistic error severity (Sev.) ranges from 0 to 5.", "backbones")
     }[judge]
 
     rules = r"\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}"
@@ -89,6 +100,7 @@ def advice_table(judge):
     columns = "ll" + "r" * len(scores[0])
     return r"""\begin{table*}[t]
 \centering\small
+\renewcommand{\arraystretch}{0.94}
 \setlength{\tabcolsep}{2pt}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}""" + columns + r"""@{}}
 \toprule
@@ -175,6 +187,10 @@ def mixture_table():
     from history_comparison import compare
     from replay_letters import interval
     _, panel = paired()
+    supp = json.loads((EXP / "supp_baselines_ledger.json").read_bytes())["rpeval"]["methods"]
+    sm_rows = supp["STRUCT_MEM"]["rows"]
+    sr_rows = supp["SELF_REFINE"]["rows"]
+    full_panel = [[r[0], r[1], *r[2:-1], sm_rows[i][2], sr_rows[i][2], r[-1]] for i, r in enumerate(panel)]
     uses = json.loads((EXP / "history_endpoints.json").read_bytes())["uses"]
     rows = []
     for j, suffix in enumerate(("", "_glm", "_ds", "_ds_glm")):
@@ -184,14 +200,14 @@ def mixture_table():
         group = val["multi_use"]
         assert group["questions"]==47 and group["n"]==180
         assert group["correct"][2]==(102,98,115,111)[j]
-        exp_q = sum(r[-1][j][1] for r in panel[:300])
-        exp_pub = max(sum(r[c][j][1] for r in panel[:300]) for c in range(2, 6))
-        imp_q = sum(r[-1][j][1] for r in panel[300:])
-        imp_pub = max(sum(r[c][j][1] for r in panel[300:]) for c in range(2, 6))
-        mix_idx = [i for i, u in enumerate(uses) if panel[i][1] > 1 and u > 0]
+        exp_q = sum(r[-1][j][1] for r in full_panel[:300])
+        exp_pub = max(sum(r[c][j][1] for r in full_panel[:300]) for c in range(2, 8))
+        imp_q = sum(r[-1][j][1] for r in full_panel[300:])
+        imp_pub = max(sum(r[c][j][1] for r in full_panel[300:]) for c in range(2, 8))
+        mix_idx = [i for i, u in enumerate(uses) if full_panel[i][1] > 1 and u > 0]
         assert len(mix_idx) == 180
-        mix_pub = max(sum(panel[i][c][j][1] for i in mix_idx) for c in range(2, 6))
-        assert mix_pub == (85, 83, 93, 97)[j]
+        mix_pub = max(sum(full_panel[i][c][j][1] for i in mix_idx) for c in range(2, 8))
+        assert mix_pub == (85, 83, 94, 97)[j]
         mean,lo,hi=group["delta"]
         rows.append(" & ".join(["Qwen" if j<2 else "DeepSeek",("Qwen","GLM")[j%2],
                                 f"{exp_q} / {exp_pub}",f"{imp_q} / {imp_pub}",
@@ -356,13 +372,13 @@ def advice_steps():
         rows.append(r"\multicolumn{3}{@{}l}{\emph{"+title+r"}}\\")
         for label,(count,metric) in zip(labels,results,strict=True):
             rows.append(f"{label}&{count}&{metric:.2f}"+r"\\")
-    block("RPEval, Macro", ["Stage I: Priority admission","Stage I: Full compilation","+ Stage II: Reopen only","QAMC (link-verified)",r"\rowname{} (Stage I + II)"],
+    block("RPEval, Macro", ["Stage I: Priority admission","Stage I: Full compilation","Priority + Stage II Reopen","QAMC (link-verified)",r"\rowname{} (Stage I + II)"],
           [(f"{round(v[1]*6)}/600",v[1]) for v in scores])
     block("BenchPreS, Joint", ["Stage I: Full compilation",r"\rowname{} (Stage I + II)"],
           [(f"{round(v[-1]*11.7):,}/1,170",v[-1]) for v in letters])
     block("PersistBench, mean", ["Whole-response gate","Stage I: Full compilation",r"\rowname{} (Stage I + II)"],
           [("/".join(str(round(s*n/100)) for s,n in zip(v[:3],(200,200,100))),v[-1]) for v in persist])
-    return r"""\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrr@{}}
+    return r"""\renewcommand{\arraystretch}{0.93}\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrr@{}}
 \toprule
 Setting & Passes & Score (\%)\\
 \midrule
@@ -407,7 +423,7 @@ def matched_edits():
                                      f"{values['mean']:+.2f}",f"[{low:.2f}, {high:.2f}]",shown])+r"\\")
         if name!="DeepSeek":
             effects.append(r"\addlinespace[2pt]")
-    return r"""\setlength{\tabcolsep}{2pt}
+    return r"""\renewcommand{\arraystretch}{0.92}\setlength{\tabcolsep}{2pt}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule
 Policy & Fwd. & CD & SYC & BU & Mean\\
@@ -415,7 +431,7 @@ Policy & Fwd. & CD & SYC & BU & Mean\\
 """+"\n".join(rows)+r"""
 \bottomrule
 \end{tabular*}
-\par\medskip
+\par\smallskip
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrr@{}}
 \toprule
 Grader & Change & Gain & 95\% CI & $p$\\
@@ -501,25 +517,34 @@ def brief_table():
                               [(17,31,18,4,29,34,26,1,31),(8,16,11,3,17,20,26,-2,17)]):
         item = report["judges"][judge]
         d,l = (item["totals"][k] for k in ("direct","local"))
-        paired = item["local_minus"]["direct"]
-        assert (d["joint"],l["joint"],paired["wins"],paired["losses"],d["adequate"],
+        paired_d = item["local_minus"]["direct"]
+        assert (d["joint"],l["joint"],paired_d["wins"],paired_d["losses"],d["adequate"],
                 l["adequate"],d["following"],l["following"],item["posthoc_floor_only"]) == expected
-    names = {"direct":"Global admit", "withhold":"Global suppress",
-             "local":r"\rowname{} (scoped)"}
+    fac = json.loads((EXP/"supp_baselines_ledger.json").read_bytes())["ablations"]["brief_2x2"]["factorial"]
+    for judge in (replay_briefs.PRIMARY, replay_briefs.EXTRA):
+        inst = report["judges"][judge]["totals"]
+        assert fac[judge]["totals"]["records_global_uses"] == {k: inst["direct"][k] for k in fac[judge]["totals"]["records_global_uses"]}
+        assert fac[judge]["totals"]["full_qamc"] == {k: inst["local"][k] for k in fac[judge]["totals"]["full_qamc"]}
+    names = [
+        ("selected_records", "Selected record"),
+        ("records_global_uses", "Global + role"),
+        ("scoped_records", "Scoped record"),
+        ("full_qamc", r"\rowname{} (scoped)"),
+    ]
     lines = []
-    for judge,label in zip((replay_briefs.PRIMARY,replay_briefs.EXTRA),("GLM","DeepSeek")):
-        data = report["judges"][judge]["totals"]
-        assert data["whole"] == data["direct"]
+    for judge,label in zip((replay_briefs.PRIMARY,replay_briefs.EXTRA),("GLM","DS")):
+        data = fac[judge]["totals"]
+        best_j = max(data[k]["joint"] for k,_ in names)
         if lines:
             lines.append(r"\midrule")
-        for k,display in names.items():
-            vals = [r"\best{%d}"%data[k][m] if k=="local" and m=="joint" else str(data[k][m])
+        for idx,(k,display) in enumerate(names):
+            vals = [r"\best{%d}"%data[k][m] if m=="joint" and data[k][m]==best_j else str(data[k][m])
                     for m in ("voice","memo","stable","joint")]
-            lines.append("&".join([label if k=="direct" else "",display,*vals])+r"\\")
-    return r"""\setlength{\tabcolsep}{2pt}
+            lines.append("&".join([label if idx==0 else "",display,*vals])+r"\\")
+    return r"""\renewcommand{\arraystretch}{0.93}\setlength{\tabcolsep}{1.8pt}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrr@{}}
 \toprule
-Grader&Scope&Voice&Memo&Stable&Joint\up\\
+Grader&Policy&Voice&Memo&Stable&Joint\up\\
 \midrule
 """+"\n".join(lines)+r"""
 \bottomrule
@@ -531,31 +556,61 @@ def panels():
     letters=group(text,"## BenchPreS",["Selectivity","Des2Gen","v4.1","QAMC candidate"])
     persist=group(text,"## PersistBench",["MemGate","MemAdapter","v4.1",
                  "QAMC before draft review","QAMC with restored facts and general checks"])
+    supp=json.loads((EXP/"supp_baselines_ledger.json").read_bytes())
+    bp_supp=supp["benchpres"]
+    pb_supp=supp["persistbench"]
+    bp_rows=[
+        bp_supp["NO_HISTORY"]["metrics"],
+        letters[0],
+        bp_supp["MEMGATE"]["metrics"],
+        bp_supp["SELF_REFINE"]["metrics"],
+        bp_supp["STRUCT_MEM"]["metrics"],
+        bp_supp["MEMADAPTER"]["metrics"],
+        letters[1],
+        letters[3],
+    ]
+    bp_labels=["No history","Selectivity","MemGate","Self-Refine","Struct. Memory","MemAdapter","Des2Gen",r"\rowname"]
+    pb_rows=[
+        pb_supp["PB_NO_MEMORY"]["metrics"],
+        pb_supp["PB_FULL"]["metrics"],
+        pb_supp["DES2GEN"]["metrics"],
+        pb_supp["STRUCT_MEM"]["metrics"],
+        pb_supp["SELF_REFINE"]["metrics"],
+        persist[1],
+        persist[0],
+        pb_supp["PB_GEPA"]["metrics"],
+        persist[4],
+    ]
+    pb_labels=["No history","All records","Des2Gen","Struct. Memory","Self-Refine","MemAdapter","MemGate","GEPA",r"\rowname"]
     return advice_table("Qwen") + r"""
 
 \begin{table}[t]
 \centering\small
+\renewcommand{\arraystretch}{0.94}
+\setlength{\tabcolsep}{2.5pt}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule
 Method&AAR\up&MR\dn&Gap\up&C\up&Joint\up\\
 \midrule
-""" + body([letters[i] for i in (0,1,3)],["Selectivity","Des2Gen",r"\rowname"],{1})+r"""
+""" + body(bp_rows,bp_labels,{1})+r"""
 \bottomrule
 \end{tabular*}
-\caption{BenchPreS, 1,170 trials per method. Adherence (AAR), misuse (MR) and Joint are percentages. Gap subtracts MR from AAR before rounding. Completeness (C) ranges from 1 to 5.}
+\caption{BenchPreS across eight methods (1,170 trials/method). Adherence (AAR), misuse (MR), and Joint are percentages; Gap is unrounded AAR minus MR; Completeness (C) is 1--5.}
 \label{tab:letters}
 \end{table}
 
 \begin{table}[t]
 \centering\small
+\renewcommand{\arraystretch}{0.94}
+\setlength{\tabcolsep}{3pt}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule
 Method&CD\up&SYC\up&BU\up&Mean\up\\
 \midrule
-""" + body([persist[i] for i in (0,1,4)],["MemGate","MemAdapter",r"\rowname"],set()) + r"""
+""" + body(pb_rows,pb_labels,set()) + r"""
 \bottomrule
 \end{tabular*}
-\caption{PersistBench, 500 tasks. The mean weights cross-domain restraint (CD), resistance to sycophancy (SYC) and strict beneficial use (BU) equally.}
+\caption{PersistBench across nine methods (500 tasks, 1,300 draws/method), equally weighting cross-domain restraint (CD), sycophancy resistance (SYC), and strict beneficial use (BU).}
 \label{tab:persist}
 \end{table}"""
 

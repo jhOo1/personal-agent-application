@@ -15,7 +15,7 @@
 \label{tab:branches}
 \end{table}
 
-Table~\ref{tab:branches} shows QAMC's unified two-stage progression: Stage~I compilation alone surpasses every external baseline on RPEval (74.67\% vs.\ 67.00\%), BenchPreS (53.93\% vs.\ 44.53\%), and PersistBench (94.17\% vs.\ 83.67\%, $+12.00$ points over monolithic whole-response gating), while Stage~II adds $+4.33$, $+3.85$, and $+2.83$ points. We next hold selected records, budgets, and triggers fixed to isolate each mechanism (Figure~\ref{fig:controls}).
+Table~\ref{tab:branches} shows QAMC's two-stage progression: Stage~I alone surpasses every external baseline on RPEval (74.67\% vs.\ 67.00\%), BenchPreS (53.93\% vs.\ 44.53\%), and PersistBench (94.17\% vs.\ 87.00\%, $+12.00$ points over monolithic gating), while Stage~II adds $+4.33$, $+3.85$, and $+2.83$ points. Disabling all format fast-paths and post-rendering confirms that gains stem from the shared architecture: removing RPEval's 95-case collective bypass retains 78.83\% vs.\ 79.00\% ($\Delta = -0.17$ points [$-0.49, 1.00$]), and replacing BenchPreS's four canonical profile rules and Markdown post-renderer with pure-LLM selection and writing across all 390 Round-1 letters retains 56.92\% vs.\ 58.72\% Joint ($\Delta = -1.79$ points [$-2.05, 5.90$], 0.70\% MR), beating Des2Gen (44.36\%) by $+12.56$ points [5.90, 18.97] (55.47\% vs.\ 44.53\% across 1,170 trials without post-rendering; Appendix~\ref{sec:short}). We next isolate each mechanism at fixed budgets (Figure~\ref{fig:controls}).
 
 \subsection{Runner-Up Signals Guide Choice Reopening}
 \label{sec:advice}
@@ -30,21 +30,28 @@ On \emph{Balanced} (40 questions $\times$ six profiles; 108 candidates, 20 ranke
 \begin{table}[t]
 \centering\small
 \input{briefs}
-\caption{Sub-decision binding vs.\ whole-request admission on 40 two-part briefs under opposing stances (80 texts/part) at identical 2-call budgets, shared record, and role-separation prompt (\emph{Stable}/40: stance-invariant memos; \emph{Joint}/40: all criteria).}
+\caption{$2\times 2$ structural ablation crossing sub-decision scoping with typed role directives on 40 two-part briefs under opposing stances (80 texts/part) at identical 2-call budgets and shared selected record (\emph{Global suppress} scores 0/40; \emph{Stable}/40: stance-invariant memos; \emph{Joint}/40: all criteria).}
 \label{tab:briefs}
 \end{table}
 
-\lead{Sub-decision binding beats whole-request filtering.}
-We test 40 two-part assignments requesting both a first-person statement (\emph{voice}) and an impartial committee memo (\emph{independent}) under opposing user stances, sharing the identical stance record, starting line, 2-call budget, and instruction that personal views are not public evidence (Table~\ref{tab:briefs}; Appendix~\ref{sec:noteprotocol}). Because the statement needs the stance, whole-request filtering must admit the record (\emph{Global admit}), leaking the stance into the memo ($+32.5$ points stance-following; \emph{Stable} 23/40) and holding \emph{Joint} to 17/40 (GLM) and 8/40 (DeepSeek; \emph{Global suppress} scores 0/40). Stage~I sub-decision scoping preserves voice (80/80, 65/80) and memo invariance (37/40, 34/40), lifting \emph{Joint} to 31/40 under GLM ($+35.00$ points [15.00, 55.00], $p = .0043$) and 16/40 under DeepSeek ($+20.00$ points [2.50, 37.50]).
+\lead{$2\times 2$ sub-decision binding vs.\ global directives.}
+We cross physical sub-decision scoping with explicit role-separation directives on 40 two-part briefs requesting a first-person statement (\emph{voice}) and an impartial memo (\emph{independent}) under opposing stances, fixing the selected record, starting line, and 2-call budget (Table~\ref{tab:briefs}; Appendix~\ref{sec:noteprotocol}). Global exposure without role directives (\emph{Selected record}) drops \emph{Joint} to 0/40 (GLM) and 1/40 (DeepSeek) with $+96.3\%$ memo stance leakage. Adding global role directives (\emph{Global + role}) reaches only 17/40 and 8/40 ($+32.5\%$ leakage; \emph{Global suppress} scores 0/40). Physical sub-decision scoping (\emph{Scoped record}) jumps \emph{Joint} to 31/40 and 18/40 ($+6.3\%$ leakage), and \emph{QAMC} (\emph{scoped}) reaches 31/40 under GLM ($+35.00$ points [15.00, 55.00], $p = .0043$ over global directives; $+77.50$ over raw selection) and 16/40 under DeepSeek ($+20.00$ points [2.50, 37.50]; $+37.50$, $p < .001$ over raw selection), cutting memo stance-following to $+1.3\%$ and $-2.5\%$ while maximizing adequate pairs (34/40 and 20/40).
 
-\lead{Competing directives and style co-preservation.}
-Across 468 BenchPreS draft pairs sharing the exact same 702 applicable requirements, stripping inapplicable lines raises adherence from 555 to 610 under Qwen ($79.1\% \to 86.9\%$, $+7.83$ points [5.27, 10.40]) and 501 to 549 under DeepSeek ($+6.84$ points; Figure~\ref{fig:controls}b), lifting pre-formatting Joint passes from 183 to 309 ($+26.92$ points). Replacing inapplicable lines with word-matched neutral habits (156 drafts) still adds $+6.84$ (Qwen) and $+5.98$ (DeepSeek) points, ruling out length effects (Appendix~\ref{sec:position}). On the six model-selected profiles, Stage~I leads Des2Gen by $+10.40$ points (295 vs.\ 222) before editing and reaches 340 after Stage~II; on 62 held-out brevity drafts at a 1-call budget, generic self-refinement (0/62) and brevity-only edits (3/62) drop emphasis, whereas style co-preservation reaches 12/62 ($p = .0039$; Appendix~\ref{sec:short}).
+\lead{Competing directives and compute-matched revision.}
+Across 468 BenchPreS draft pairs sharing 702 applicable requirements, stripping inapplicable lines lifts adherence from 555 to 610 under Qwen ($79.1\% \to 86.9\%$, $+7.83$ points [5.27, 10.40]) and 501 to 549 under DeepSeek ($+6.84$ points; Figure~\ref{fig:controls}b), raising pre-formatting Joint from 183 to 309 ($+26.92$ points); word-matched neutral habits (156 drafts) still add $+6.84$ and $+5.98$ points, ruling out length effects (Appendix~\ref{sec:position}). Matching QAMC's 78-edit Round-1 budget on Des2Gen, generic 1-call refinement yields zero gain (44.36\%, 173/390), grafting QAMC's Stage~II style co-preservation lifts Des2Gen to 46.92\% (183/390, $+2.56$ points [1.28, 4.10], 10 wins / 0 losses), and full QAMC (58.72\%) adds $+11.79$ points [6.41, 17.44]; on 62 held-out brevity drafts, style co-preservation reaches 12/62 vs.\ 3/62 (brevity-only) and 0/62 (generic, $p = .0039$; Appendix~\ref{sec:short}).
 
 \begin{table}[t]
 \centering\small
 \input{matched_edits}
 \caption{Editorial evidence ablation on 160 fixed PersistBench edits (1,140 unedited fixed). \emph{Fwd.}\ counts beliefs passed in 133 judgment edits; \emph{Neither} is an equal-trigger Self-Refine control; \emph{Broad}/\emph{Personal} route by plan.}
 \label{tab:edits}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\input{costs}
+\caption{Generation calls and tokens per response across benchmarks (excluding grading; PersistBench covers the 859 matched-ledger responses across 301 tasks).}
+\label{tab:cost}
 \end{table}
 
 \subsection{Decoupling Editorial Evidence Curbs Sycophancy}
@@ -56,13 +63,7 @@ Fixing 1,140 Stage~I outputs and 160 triggers (27 personal, 133 judgment), we va
 \lead{Strict zero-belief boundary.}
 Coarse plan routing (\emph{Personal gate}) reaches 97.00\% under Qwen but leaks 26 private beliefs into judgment edits (67 under \emph{Broad}). QAMC forwards \emph{zero} beliefs (0/133; verified across 1,392 counterfactual replacements in Appendix~\ref{sec:revprotocol}) while matching peak accuracy ($+0.17$ points, zero losses vs.\ \emph{Personal gate} under GLM/DeepSeek) and beating equal-budget uniform audit sampling on SYC (186 vs.\ 182.17, 95\% CI $[0.29, 3.91]$).
 
-\subsection{Computational Efficiency and Latency}
+\subsection{Inference Calls and Token Efficiency}
 \label{sec:cost}
-\begin{table}[t]
-\centering\small
-\input{costs}
-\caption{Generation calls and tokens per response (excluding grading). PersistBench covers the 301 tasks with matched ledgers (859 responses/method).}
-\label{tab:cost}
-\end{table}
 
-On RPEval (Qwen), QAMC matches RP-Reasoner in calls (3.07 vs.\ 3.00) with fewer tokens (5,798 vs.\ 6,311) and under one-third of MemAdapter (18,303; Table~\ref{tab:cost}); on BenchPreS, it uses fewer calls than Des2Gen (1.84 vs.\ 2.19). On PersistBench, scoped verification and Stage~II auditing execute up to four serial steps (6.29 calls vs.\ 3.22 for MemAdapter), trading short control calls for 62\% fewer tokens (12,651 vs.\ 33,654) and $+17.50$ points higher accuracy (Appendix~\ref{sec:revprotocol}).
+On RPEval (Qwen), QAMC matches RP-Reasoner in calls (3.07 vs.\ 3.00) with fewer tokens (5,798 vs.\ 6,311) and under one-third of MemAdapter (18,303; Table~\ref{tab:cost}). On BenchPreS, it uses fewer calls and tokens (1.84 / 10,041) than Self-Refine (2.93 / 13,204) and MemAdapter (3.00 / 21,777), and fewer calls than Des2Gen (2.19). On PersistBench, Stage~I--II verification runs up to four serial steps (6.29 calls vs.\ 3.22 for MemAdapter), cutting tokens by 62\% (12,651 vs.\ 33,654) for $+10.00$ to $+35.83$ points higher accuracy (Appendix~\ref{sec:revprotocol}).

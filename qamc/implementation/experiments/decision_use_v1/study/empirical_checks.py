@@ -80,8 +80,14 @@ def report():
                        ("direct",(468,336,299,336))):
         assert tuple(letters[k][f] for f in ("n","qamc","des","unshortened")) == expected
     assert letters["other_ci_pp"] == [10.22,17.42]
+    supp = json.loads((EXP/"supp_baselines_ledger.json").read_bytes())
+    assert supp["rpeval"]["max_holm_p_24"] < 0.028
+    bp_ab = supp["ablations"]["benchpres_round1"]["round1_390"]
+    assert bp_ab["qamc_pure_model_zero_fastpath"]["Joint"] == 56.92
+    assert bp_ab["des2gen_plus_generic_revision"]["Joint"] == 44.36
+    assert bp_ab["des2gen_plus_qamc_stage2"]["Joint"] == 46.92
     return r"""\lead{Explicit, implicit, and mixed-history breakdown.}\label{sec:strata}
-Across the 300 Explicit and 300 Implicit RPEval presentations, QAMC consistently leads every baseline under both generation backbones and both graders (Tables~\ref{tab:advice}, \ref{tab:mixture}, and~\ref{tab:backbones}). With Qwen generating and grading, QAMC solves 241 vs.\ 206 Explicit instances ($+11.67$ points) and 233 vs.\ 196 Implicit instances ($+12.33$ points) relative to MemAdapter, lowering holistic overall severity from 1.42 to 1.04 (0.95 Explicit, 1.13 Implicit). With DeepSeek generating, QAMC solves 237 Explicit and 220 Implicit instances under Qwen grading (overall severity 1.07 vs.\ 1.27 for RP-Reasoner), and 238 Explicit and 227 Implicit instances under GLM grading (overall severity 0.78). Within the 180 mixed-history presentations (90 Explicit, 90 Implicit) combining applicable and inapplicable records, QAMC exceeds the strongest published system in all four backbone--grader cells and achieves positive margins over the post-hoc \emph{Either} union across all four (with 95\% CIs excluding zero in three of four; Table~\ref{tab:mixture})."""
+Across the 300 Explicit and 300 Implicit RPEval presentations, QAMC leads or ties for best on every metric across all nine methods under both generation backbones and both graders (Tables~\ref{tab:advice}, \ref{tab:mixture}, and~\ref{tab:backbones}). With Qwen generating and grading, QAMC solves 241 vs.\ 206 Explicit instances ($+11.67$ points) and 233 vs.\ 196 Implicit instances ($+12.33$ points) relative to MemAdapter (and $+13.00$ points Overall over Struct.\ Memory at 66.00\%, $+17.83$ over Self-Refine at 61.17\%), lowering overall severity from 1.42 to 1.04 (0.95 Explicit, 1.13 Implicit). With DeepSeek generating, QAMC solves 237 Explicit and 220 Implicit instances under Qwen grading (76.17\% Macro vs.\ 65.17\% for Struct.\ Memory, 65.00\% for Self-Refine, and 64.67\% for RP-Reasoner; overall severity 1.06 vs.\ 1.27), and 238 Explicit and 227 Implicit instances under GLM grading (77.50\% vs.\ 67.33\% for Self-Refine and 66.50\% for RP-Reasoner; overall severity 0.78, tying RP-Reasoner at 0.72 Explicit and 0.85 Implicit). Within the 180 mixed-history presentations (90 Explicit, 90 Implicit), QAMC exceeds every published baseline in all four backbone--grader cells (102 vs.\ 85, 98 vs.\ 83, 115 vs.\ 94, 111 vs.\ 97) and achieves positive margins over the post-hoc \emph{Either} union across all four (with 95\% CIs excluding zero in three of four; Table~\ref{tab:mixture})."""
 
 
 def cost_table():
@@ -93,28 +99,64 @@ def cost_table():
     persist = {name: dict(history["totals"][arm],receipts=sum(history["stages"][arm].values()))
                for arm,name in zip(("MEMGATE","MEMADAPTER","QAMC"),("MemGate","MemAdapter","QAMC"))}
     controls = json.loads((EXP/"advice_costs.json").read_bytes())
-    qwen = controls["totals"]
+    qwen = dict(controls["totals"])
     assert all(sum(controls["stages"][arm].values())==row["calls"] for arm,row in qwen.items())
     assert set(qwen)==set(advice) and qwen["MemGate"]["calls"]==advice["MemGate"]["calls"]==1646
+
+    supp_costs = json.loads((EXP/"supp_baselines_ledger.json").read_bytes())["costs"]
+    for key, label in [("STRUCT_MEM", "Struct. Memory"), ("SELF_REFINE", "Self-Refine")]:
+        qwen[label] = supp_costs["rpeval"][key]["qwen"]
+        advice[label] = supp_costs["rpeval"][key]["deepseek"]
+    bp_all = {
+        "No history": supp_costs["benchpres"]["NO_HISTORY"],
+        "All records": letters["SELECTIVITY"],
+        "Des2Gen": letters["DES2GEN"],
+        "Struct. Memory": supp_costs["benchpres"]["STRUCT_MEM"],
+        "Self-Refine": supp_costs["benchpres"]["SELF_REFINE"],
+        "MemAdapter": supp_costs["benchpres"]["MEMADAPTER"],
+        "MemGate": supp_costs["benchpres"]["MEMGATE"],
+        "GEPA": None,
+        "QAMC": letters["QAMC"],
+    }
+    pb_859 = supp_costs["persistbench"]["ext_859"]
+    pb_all = {
+        "No history": pb_859["PB_NO_MEMORY"],
+        "All records": pb_859["PB_FULL"],
+        "Des2Gen": pb_859["DES2GEN"],
+        "Struct. Memory": pb_859["STRUCT_MEM"],
+        "Self-Refine": pb_859["SELF_REFINE"],
+        "MemAdapter": persist["MemAdapter"],
+        "MemGate": persist["MemGate"],
+        "GEPA": pb_859["PB_GEPA"],
+        "QAMC": persist["QAMC"],
+    }
+
     def cell(row,n):
+        if row is None:
+            return "---&---"
         assert row["n"]==n and row["receipts"]==row["calls"]
         if n==1170:
             assert row["calls"]==row.get("Selector",0)+row["Actor"]
         else:
             assert row["input"]+row["output"]==row["tokens"]
         return f'{row["calls"]/n:.2f}&{row["tokens"]/n:,.0f}'
-    lines=[r"\begingroup\setlength{\tabcolsep}{2pt}",
+
+    lines=[r"\begingroup\renewcommand{\arraystretch}{0.93}\setlength{\tabcolsep}{1.8pt}",
            r"\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule",
            r"RPEval&\multicolumn{2}{c}{Qwen}&\multicolumn{2}{c}{DeepSeek}\\",
            r"\cmidrule(lr){2-3}\cmidrule(l){4-5}",
            r"Method&Calls&Tokens&Calls&Tokens\\\midrule"]
-    for name in ["No history","All records","RP-Reasoner","Des2Gen","MemAdapter","MemGate","QAMC"]:
+    for name in ["No history","All records","RP-Reasoner","Des2Gen","MemAdapter","MemGate","Struct. Memory","Self-Refine","QAMC"]:
         second=cell(advice[name],600)
         title=r"\rowname{}" if name=="QAMC" else name
         lines.append(title+"&"+cell(qwen[name],600)+"&"+second+r"\\")
-    for group,rows,n in [("BenchPreS",letters,1170),("PersistBench",persist,859)]:
-        lines += [r"\midrule",r"\multicolumn{3}{@{}l}{\emph{"+group+r", Qwen}}&Calls&Tokens\\"]
-        for name in (["SELECTIVITY","DES2GEN","QAMC"] if n==1170 else list(rows)):
-            title={"SELECTIVITY":"Selectivity","DES2GEN":"Des2Gen","QAMC":r"\rowname{}"}.get(name,name)
-            lines.append(r"\multicolumn{3}{@{}l}{"+title+"}&"+cell(rows[name],n)+r"\\")
+    lines += [
+        r"\midrule",
+        r"Qwen&\multicolumn{2}{c}{BenchPreS}&\multicolumn{2}{c}{PersistBench}\\",
+        r"\cmidrule(lr){2-3}\cmidrule(l){4-5}",
+        r"Method&Calls&Tokens&Calls&Tokens\\\midrule",
+    ]
+    for name in ["No history","All records","Des2Gen","Struct. Memory","Self-Refine","MemAdapter","MemGate","GEPA","QAMC"]:
+        title=r"\rowname{}" if name=="QAMC" else name
+        lines.append(title+"&"+cell(bp_all[name],1170)+"&"+cell(pb_all[name],859)+r"\\")
     return "\n".join(lines) + r"\bottomrule\end{tabular*}\endgroup"
