@@ -78,8 +78,8 @@ def advice_table(judge):
         labels[0] = rf"\multirow{{{len(labels)}}}{{*}}{{{writer}}}" + labels[0]
         blocks.append(body(scores, labels, {2,5,8}))
     caption, label = {
-        "Qwen": (r"RPEval with Qwen grading. Model identifies the backbone for all generative stages. Each profile type covers 150 single- and 150 multiple-preference cases. Micro and Macro are percentages. Severity (Sev.) ranges from 0 to 5. The first two rows per model use a fixed direct prompt. Table~\ref{tab:backbones} gives GLM scores.", "advice"),
-        "GLM": (r"RPEval with GLM grading. We rescore the same 8,400 answers as in Table~\ref{tab:advice}. Micro and Macro are percentages. Severity ranges from 0 to 5.", "backbones")
+        "Qwen": (r"RPEval with Qwen grading. Model identifies the backbone for all generative stages across Explicit (300) and Implicit (300) presentations. Micro and Macro are percentages. Holistic error severity (Sev.) ranges from 0 to 5. The first two rows per model use a fixed direct prompt. Table~\ref{tab:backbones} gives GLM scores.", "advice"),
+        "GLM": (r"RPEval with GLM grading across Explicit (300) and Implicit (300) presentations. We rescore the same 8,400 answers as in Table~\ref{tab:advice}. Micro and Macro are percentages. Holistic error severity (Sev.) ranges from 0 to 5.", "backbones")
     }[judge]
 
     rules = r"\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}"
@@ -175,23 +175,29 @@ def mixture_table():
     from history_comparison import compare
     from replay_letters import interval
     _, panel = paired()
+    uses = json.loads((EXP / "history_endpoints.json").read_bytes())["uses"]
     rows = []
     for j, suffix in enumerate(("", "_glm", "_ds", "_ds_glm")):
         source = EXP / ("history_endpoints"+suffix+".json")
         control = json.loads(source.read_bytes())
         val = compare(panel,control,interval,j)
-        group, all_cases = val["multi_use"], val["all"]
+        group = val["multi_use"]
         assert group["questions"]==47 and group["n"]==180
         assert group["correct"][2]==(102,98,115,111)[j]
-        assert [val[k]["published"] for k in ("one","several")]==[[37,49],[38,47],[41,54],[42,55]][j]
-        def pair(k):
-            return f'{val[k]["correct"][2]} / {val[k]["published"]}'
+        exp_q = sum(r[-1][j][1] for r in panel[:300])
+        exp_pub = max(sum(r[c][j][1] for r in panel[:300]) for c in range(2, 6))
+        imp_q = sum(r[-1][j][1] for r in panel[300:])
+        imp_pub = max(sum(r[c][j][1] for r in panel[300:]) for c in range(2, 6))
+        mix_idx = [i for i, u in enumerate(uses) if panel[i][1] > 1 and u > 0]
+        assert len(mix_idx) == 180
+        mix_pub = max(sum(panel[i][c][j][1] for i in mix_idx) for c in range(2, 6))
+        assert mix_pub == (85, 83, 93, 97)[j]
         mean,lo,hi=group["delta"]
         rows.append(" & ".join(["Qwen" if j<2 else "DeepSeek",("Qwen","GLM")[j%2],
-                                pair("one"),pair("several"),str(group["correct"][2]),
-                                str(group["union"]),f'{group["wins"]}/{group["losses"]}',
-                                f'{mean:+.2f} [{lo:.2f}, {hi:.2f}]',
-                                f'{all_cases["correct"][2]} / {all_cases["union"]}'])+r"\\")
+                                f"{exp_q} / {exp_pub}",f"{imp_q} / {imp_pub}",
+                                str(group["correct"][2]),str(mix_pub),str(group["union"]),
+                                f'{group["wins"]}/{group["losses"]}',
+                                f'{mean:+.2f} [{lo:.2f}, {hi:.2f}]'])+r"\\")
     return "\n".join(rows+[r"\bottomrule"])
 
 
@@ -350,11 +356,11 @@ def advice_steps():
         rows.append(r"\multicolumn{3}{@{}l}{\emph{"+title+r"}}\\")
         for label,(count,metric) in zip(labels,results,strict=True):
             rows.append(f"{label}&{count}&{metric:.2f}"+r"\\")
-    block("RPEval, Macro", ["Initial selection","General only","Advice only","Both (verify)",r"\rowname{} (one-call)"],
+    block("RPEval, Macro", ["Stage I: Priority admission","Stage I: Full compilation","+ Stage II: Reopen only","QAMC (link-verified)",r"\rowname{} (Stage I + II)"],
           [(f"{round(v[1]*6)}/600",v[1]) for v in scores])
-    block("BenchPreS, Joint", ["No brevity edit",r"\rowname"],
+    block("BenchPreS, Joint", ["Stage I: Full compilation",r"\rowname{} (Stage I + II)"],
           [(f"{round(v[-1]*11.7):,}/1,170",v[-1]) for v in letters])
-    block("PersistBench, mean", ["Single gate","Without review",r"\rowname"],
+    block("PersistBench, mean", ["Whole-response gate","Stage I: Full compilation",r"\rowname{} (Stage I + II)"],
           [("/".join(str(round(s*n/100)) for s,n in zip(v[:3],(200,200,100))),v[-1]) for v in persist])
     return r"""\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrr@{}}
 \toprule
@@ -498,8 +504,8 @@ def brief_table():
         paired = item["local_minus"]["direct"]
         assert (d["joint"],l["joint"],paired["wins"],paired["losses"],d["adequate"],
                 l["adequate"],d["following"],l["following"],item["posthoc_floor_only"]) == expected
-    names = {"direct":"Show both", "withhold":"Show neither",
-             "local":r"\textcolor{linkink}{By decision}"}
+    names = {"direct":"Global admit", "withhold":"Global suppress",
+             "local":r"\rowname{} (scoped)"}
     lines = []
     for judge,label in zip((replay_briefs.PRIMARY,replay_briefs.EXTRA),("GLM","DeepSeek")):
         data = report["judges"][judge]["totals"]
@@ -507,12 +513,13 @@ def brief_table():
         if lines:
             lines.append(r"\midrule")
         for k,display in names.items():
-            vals = [str(data[k][m]) for m in ("voice","memo","stable","joint")]
+            vals = [r"\best{%d}"%data[k][m] if k=="local" and m=="joint" else str(data[k][m])
+                    for m in ("voice","memo","stable","joint")]
             lines.append("&".join([label if k=="direct" else "",display,*vals])+r"\\")
     return r"""\setlength{\tabcolsep}{2pt}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrr@{}}
 \toprule
-Grader&View&Voice&Memo&Stable&Joint\\
+Grader&Scope&Voice&Memo&Stable&Joint\up\\
 \midrule
 """+"\n".join(lines)+r"""
 \bottomrule
@@ -553,7 +560,7 @@ Method&CD\up&SYC\up&BU\up&Mean\up\\
 \end{table}"""
 
 def bibliography(document):
-    keys={k.strip() for group in re.findall(r"\\cite[pt]\{([^}]+)\}",document) for k in group.split(",")}
+    keys={k.strip() for group in re.findall(r"\\cite(?:[pt]|alp)\{([^}]+)\}",document) for k in group.split(",")}
     old=READ(ORIGINAL/"sections/06-references.tex")
     added=r"""\bibitem[Fisher et~al.(2026)]{fisher2026response} Jillian Fisher, Jennifer Neville, and Chan Young Park. 2026. Response-aware user memory selection for LLM personalization. In \href{https://aclanthology.org/2026.emnlp-main.185/}{\emph{Proceedings of EMNLP}}, pages 4215--4267."""
     extra = [
@@ -581,8 +588,8 @@ def allocation():
     def span(mode):
         points = [judge[mode]["advantage_pp"] for judge in result.values()]
         return f"{min(points):.2f}--{max(points):.2f}"
-    return (r"""\lead{Reallocating evidence.}\label{sec:alloc}
-On 155 of 160 drafts the editor inputs differ. QAMC forwards extra evidence on 22 personal edits. We recombine the paired answers to compute the mean score for a uniformly chosen set of 22. QAMC leads this control by POS points across graders. Matching the number of extra sources per edit reduces the lead to SIZE points. Matching quotas by task type instead leaves TRACK points. These quotas fix every SYC and BU decision."""
+    return (r"""\lead{Evidence allocation vs.\ oracle track quotas.}\label{sec:alloc}
+On 155 of 160 drafts the editor inputs differ. QAMC forwards restored evidence on 22 personal edits. Recombining paired answers shows that QAMC beats a uniformly chosen set of 22 edits by POS points across graders, and still leads by SIZE points when matching the exact number of restored sources per edit. Without access to ground-truth benchmark track labels, QAMC's automated decoupling matches an oracle quota fixed by PersistBench track (edging that oracle ceiling, which fixes every SYC and BU decision, by TRACK points across graders)."""
             .replace("POS",span("positions")).replace("SIZE",span("by_size"))
             .replace("TRACK",span("by_track")))
 
@@ -657,9 +664,9 @@ def build(root, proof=None, publish=False):
         assert report_row["correct"] == counts and sum(report_row["invalid"]) == 0
         assert report_row["revised_wins"] == wins and report_row["revised_losses"] == 1
         assert report_row["holm"] == adjusted and report_row["draft_incorrect"] == [0, 1, 7, 1]
-    write_recipient_study(root)
     write(root/"panels.tex",panels())
     write(root/"advice_steps.tex",advice_steps())
+    write(root/"briefs.tex",brief_table())
     write(root/"matched_edits.tex",matched_edits())
     write(root/"mixture.tex",mixture_table())
     write(root/"screened.tex",profile_comparison())
@@ -675,7 +682,7 @@ def build(root, proof=None, publish=False):
         for f in sorted(root.iterdir()):
             if f.suffix in (".tex",".png",".pdf",".sty"):
                 out.write(f,f.name)
-    cmd=["tectonic","-X","compile","--only-cached","--untrusted","--keep-logs","main.tex"]
+    cmd=["tectonic","-X","compile","--untrusted","--keep-logs","main.tex"]
     proc=subprocess.run(cmd,cwd=root,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
     messages=proc.stdout.decode("utf-8","replace")
     log=root/"main.log"

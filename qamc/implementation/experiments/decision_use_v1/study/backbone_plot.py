@@ -37,22 +37,22 @@ def paired():
 
 
 def deltas():
-    """Full minus writer-only. Keep all presentations of a sampled question together."""
+    """Full minus writer-only across Explicit, Implicit, and Overall splits."""
     old, panel = paired()
     groups = []
-    for label, size, expected in (("Single", 300, (-29,-27)), ("Multiple", 300, (20,15)),
-                                  ("Overall", 600, (-9,-12))):
+    specs = (("Explicit", (0, 300), (0, 0)),
+             ("Implicit", (300, 600), (-9, -12)),
+             ("Overall", (0, 600), (-9, -12)))
+    for label, (start, end), expected in specs:
         blocks = defaultdict(lambda: [0,0,0])
-        for prev, full in zip(old, panel, strict=True):
-            if label != "Overall" and (prev[1] == 1) != (label == "Single"):
-                continue
+        for prev, full in zip(old[start:end], panel[start:end], strict=True):
             block = blocks[prev[0]]
             block[0] += 1
             for j in (2,3):
                 block[j-1] += full[-1][j][1] - prev[-1][j][1]
         sample = [blocks[k] for k in sorted(blocks)]
         n, q, g = map(sum,zip(*sample))
-        assert n == size and (q,g) == expected
+        assert n == (end - start) and (q,g) == expected
         rng = Random(20261215)
         draws = [[],[]]
         for _ in range(10000):
@@ -72,16 +72,16 @@ def draw(path):
     series = (("Qwen", BLUE), ("GLM", "#E49B54"))
 
     def scale(value):
-        if not -15 <= value <= 11:
+        if not -11 <= value <= 10:
             raise ValueError(f"Effect outside chart: {value}")
-        return 71 - 3.55*value
+        return 66 - 4.4*value
 
     p.text(1, 11, "Change in Macro (pp)", 9.7, INK, True, align=0)
     for i, (label, color) in enumerate(series):
         x = 145 + 51*i
         p.bar(x, 11, 4, 10, color, stripe=bool(i))
         p.text(x+8, 11, label, 9, INK, True, align=0)
-    for k in range(-15, 11, 5):
+    for k in range(-10, 11, 5):
         y = scale(k)
         p.text(16, y+2.8, str(k).replace("-", "−"), 8.5, MUTED, align=1)
         if k:

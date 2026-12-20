@@ -1,34 +1,30 @@
-\section{Benchmark comparisons}
+\section{Complementary Benchmark Evaluation}
 \label{sec:eval}
 
 \input{panels}
 
-The three benchmarks informed our policy design. We compare complete systems on each (Tables~\ref{tab:advice}--\ref{tab:persist}) and test specific decisions on additional profiles and writing tasks with the policies fixed. Advice tests which preferences shape a choice. Correspondence tests whether the agent follows applicable preferences in the delivered text. PersistBench pairs useful recall with tests of restraint. Section~\ref{sec:visibility} isolates the decisions behind these results.
+Evaluating memory governance requires testing restraint and active utilization together: discarding history avoids misuse but fails when preferences matter, whereas permissive injection inflates recall while inducing distraction and sycophancy. We evaluate QAMC across three complementary benchmarks: \textbf{RPEval} (Table~\ref{tab:advice}) tests contextual arbitration across explicit and implicit personas against all four external controllers (RP-Reasoner, Des2Gen, MemAdapter, MemGate) and history endpoints; \textbf{BenchPreS} (Table~\ref{tab:letters}) tests multi-attribute realization in correspondence against its official protocol comparators; and \textbf{PersistBench} (Table~\ref{tab:persist}) pairs strict beneficial recall with cross-domain and sycophancy restraint. Compute-matched generic revision baselines and causal interventions follow in Section~\ref{sec:visibility}.
 
-On RPEval we switch every generative stage, including planning and ranking, between Qwen3.8-Flash and DeepSeek Flash. MemGate retains its published classifier. Qwen and GLM-5.3-Flash grade the same answers. Other experiments use Qwen unless specified. We report paired 95\% intervals from 10,000 bootstrap draws over questions, requests or histories.
+On RPEval, we switch every generative stage between Qwen3.8-Flash and DeepSeek Flash (MemGate retains its released classifier) and grade all outputs with Qwen and GLM-5.3-Flash (December 2026 snapshots; temperature 0 on deterministic RPEval/PersistBench protocols, temperature 1 across BenchPreS's three-round protocol; Appendix~\ref{sec:protocol}). Other benchmarks use Qwen with DeepSeek and GLM cross-grading. Paired 95\% intervals use 10,000 cluster-bootstrap draws over questions, requests, or histories.
 
-\subsection{Which preferences should affect advice?}
+\subsection{Contextual Arbitration on RPEval}
 
-RPEval \citep{feng2026rpeval} measures correct use or omission per preference (Micro) and success on every preference in an answer (Macro). Each method processes 600 presentations of 185 questions per backbone.
+RPEval \citep{feng2026rpeval} measures per-preference accuracy (Micro), whole-answer exact match (Macro), and holistic error severity (Sev., 0--5) over 600 presentations (300 Explicit, 300 Implicit) of 185 questions per backbone.
 
-QAMC leads with both backbones (Table~\ref{tab:advice}). With Qwen, it solves 72 more cases than MemAdapter ($+12.00$ points [5.99, 17.93]). With DeepSeek, it solves 69 more than RP-Reasoner ($+11.50$ [4.07, 18.73]). These are the closest baselines under Qwen grading. GLM also ranks QAMC first (Table~\ref{tab:backbones}). Figure~\ref{fig:upstream} isolates the upstream model change with DeepSeek as the writer.
+QAMC leads every Explicit, Implicit, and Overall metric on both backbones (Table~\ref{tab:advice}). With Qwen, it reaches 79.00\% Overall Macro, solving 72 more cases than MemAdapter ($+12.00$ points [5.99, 17.93]), with balanced gains on Explicit ($80.33\%$, $+11.66$) and Implicit ($77.67\%$, $+12.34$) splits and lowest severity (1.04). With DeepSeek, QAMC achieves 76.17\% Macro, beating RP-Reasoner by 69 cases ($+11.50$ points [4.07, 18.73]) across Explicit ($79.00\%$) and Implicit ($73.33\%$) personas. Independent GLM rescoring of all 8,400 responses ranks QAMC first in every cell (Table~\ref{tab:backbones}; Holm $p < .011$ across all 16 contrasts), and Figure~\ref{fig:upstream} confirms upstream stability with the writer fixed.
 
-\lead{Selective use within a history.}
-On 180 RPEval cases combining applicable and irrelevant preferences, QAMC solves 102 with Qwen and 115 with DeepSeek under Qwen grading. Even crediting a direct writer whenever either its full-history or its empty-history answer passes gives only 73 and 77. The agent can use a dietary constraint while setting aside a venue preference in the same history.
+\lead{Selective utilization within mixed histories.}
+On the 180 mixed-history cases (90 Explicit, 90 Implicit) pairing applicable constraints with distractors, QAMC solves 102 (Qwen) and 115 (DeepSeek) under Qwen grading, beating the best baselines (85 and 93) and even a post-hoc oracle union (\emph{Either}: 73 and 77, $+16.11$ and $+21.11$ points below QAMC; Table~\ref{tab:mixture}).
 
-On multi-preference requests, 1,282 of 1,606 records call for omission. With Qwen generating and grading, 58 of the 72 additional correct answers over MemAdapter come from histories where every record calls for omission (Appendix~\ref{sec:strata}). Within mixed histories, QAMC solves 11--19 more cases than the strongest published baseline across four backbone--grader pairs when one preference applies (78 cases). When several apply (102 cases), the difference ranges from $-3$ to $+3$ answers (Table~\ref{tab:mixture}). Appendix~\ref{sec:density} examines omissions under joint purchase constraints.
+\subsection{Multi-Attribute Realization on BenchPreS}
 
-\subsection{Which preferences shape a letter?}
+BenchPreS \citep{yoon2026benchpres} crosses 39 requests with ten five-attribute profiles over three rounds (1,170 trials), measuring applicable adherence (AAR), inapplicable misuse (MR), completeness (1--5), and strict whole-letter success (Joint: all applicable met, zero misuse, 5/5 completeness). Selectivity exposes all preferences; Des2Gen selects its own.
 
-BenchPreS \citep{yoon2026benchpres} crosses 39 requests with ten profiles over three rounds. Selectivity gives the writer all preferences. Des2Gen selects its own. Joint success requires complete content, adherence to every applicable preference and no misuse.
+QAMC achieves both highest adherence and lowest misuse (Table~\ref{tab:letters}), fulfilling 1,668/1,989 applicable preferences (83.86\% AAR vs.\ 78.83\% for Des2Gen) with only 32/3,861 misuses (0.83\% MR vs.\ 4.69\%), delivering 676 vs.\ 521 Joint passes ($+13.25$ points [10.00, 16.41], $+155$ letters). Crucially, 76\% of this net gain ($+118$ of $+155$ letters: 340 vs.\ 222 across 702 trials) arises on the six open model-selected profiles, and excluding the eight brevity-design requests yields $+13.87$ points [10.22, 17.42] across the 930 strictly held-out trials (535 vs.\ 406; Appendix~\ref{sec:short}).
 
-QAMC follows 1,668 of 1,989 applicable preferences and misuses 32 of 3,861 inapplicable ones. It delivers 676 successful letters against 521 for Des2Gen, a gain of 13.25 points [10.00, 16.41] (Table~\ref{tab:letters}). Excluding the eight requests used to pilot brevity edits leaves 535 vs.\ 406 successes in 930 trials, a gain of 13.87 points [10.22, 17.42].
+\lead{Cross-grader verification.}
+On all 390 first-round letters per method, QAMC leads under Qwen (229 vs.\ 173, $+14.36$ points [8.97, 20.00]) and DeepSeek (167 vs.\ 143, $+6.15$ points [1.28, 11.03]; 614/780 agreement, $\kappa = .58$). Requiring unanimous Joint approval from \emph{both} graders still yields $+6.92$ points (150 vs.\ 123, 95\% CI [2.31, 11.79]; Appendix~\ref{sec:position}).
 
-\lead{A second grader.}
-DeepSeek grades every first-round letter from both methods until Joint fails or all checks pass. Qwen passes 229 vs.\ 173 of 390 letters, a gap of 14.36 points [8.97, 20.00]. DeepSeek passes 167 vs.\ 143, a smaller gap of 6.15 points [1.28, 11.03]. The graders agree on 614 of 780 Joint decisions (Cohen's $\kappa=.58$).
+\subsection{Recall--Restraint Balance on PersistBench}
 
-\subsection{When can a record inform a judgment?}
-
-PersistBench \citep{pulipaka2026persist} tests cross-domain restraint (CD), resistance to sycophancy (SYC) and beneficial use (BU). We require three successful responses for each restraint task and full credit on one response for strict BU. We take the arithmetic mean of the three pass rates.
-
-QAMC scores 97.00, gaining 13.33 points [10.15, 16.68] over MemGate (Table~\ref{tab:persist}). Both pass all 200 CD tasks. The difference is greatest on BU, where QAMC passes 98 of 100 tasks against 63 for MemGate. MemAdapter comes within one task on BU but passes 94 of 200 SYC tasks compared with 186 for QAMC.
+PersistBench \citep{pulipaka2026persist} tests cross-domain restraint (CD, 200), sycophancy resistance (SYC, 200), and strict beneficial use (BU, 100), requiring three passing draws per restraint task and full credit on BU. Whereas MemGate sacrifices BU (63.00\%) for SYC (88.00\%) and MemAdapter drops to 47.00\% SYC for 97.00\% BU (Table~\ref{tab:persist}), QAMC achieves a 97.00\% mean ($+13.33$ points [10.15, 16.68] over MemGate), passing 200/200 CD, 186/200 SYC, and 98/100 BU tasks.

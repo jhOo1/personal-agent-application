@@ -1,75 +1,90 @@
-\section{How QAMC controls writer inputs}
+\section{Query-Adaptive Memory Control}
 \label{sec:method}
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{method.pdf}
-\caption{How QAMC uses personal records. Quiet can guide a venue choice, so the editor receives preference $m_1$. The belief $m_2$ prompts a check. The editor sees the draft and the public task, with no separate copy of the belief. Below, a shortlist changes the use of a preference, and two identical top-ranked roles lead to different rewrite decisions.}
+\caption{The unified two-stage QAMC pipeline. \textbf{Stage~I} decomposes the request into typed sub-decisions and binds compatible record spans locally: preference $m_1$ (\say{quiet}) guides venue ranking, whereas a fixed shortlist co-withdraws search directives. \textbf{Stage~II} decouples review triggers from revision evidence ($U_{\mathrm{rev}}$): runner-up orders ($S > D > I$) reopen omitted choices, \emph{Restore} supplies authorized records ($m_1$) for personal repairs, and \emph{Recheck} uses belief $m_2$ solely as an audit trigger while passing $\varnothing$ personal evidence to the editor.}
 \label{fig:compiler}
 \end{figure*}
 
-A record can change what the agent checks without becoming evidence for its answer. QAMC represents these two effects separately for each answer or passage. Given request $q$, records $H=(m_i)$ and optional draft $y$, the controller $C$ selects an action $a$ and the evidence $U$ available to writer $W$.
+Given request $q$ and memory bank $H = (m_i)_{i=1}^{M}$, QAMC governs generator $W$ via one sequential two-stage pipeline (Figure~\ref{fig:compiler}, Algorithm~\ref{alg:qamc}). In \textbf{Stage~I}, compiler $\Phi$ binds compatible spans and operational uses to sub-decisions of $q$, producing $U^{(0)} = \Phi(q, H)$ and initial draft $y = W(q, U^{(0)})$. In \textbf{Stage~II}, controller $C$ inspects $(q, H, y)$ to select action $a \in \{\mathrm{keep}, \mathrm{write}, \mathrm{edit}\}$ and bounded revision evidence $U \equiv U_{\mathrm{rev}}$:
 \[
 \begin{aligned}
-(a,U)&=C(q,H,y),\\
-y'&=\begin{cases}
-y & a=\mathrm{keep},\\
-W(q,U) & a=\mathrm{write},\\
-W(q,y,c_a(q),U) & a=\mathrm{edit}.
+(a, U) &= C(q, H, y),\\
+y' &= \begin{cases}
+y & a = \mathrm{keep},\\
+W(q, U) & a = \mathrm{write},\\
+W(q, y, c_a(q), U) & a = \mathrm{edit}.
 \end{cases}
 \end{aligned}
 \]
-The edit instruction $c_a(q)$ specifies what to reconsider. In the ratings example, the belief changes $a$ from keep to edit while $U$ stays empty.
+Directive $c_a(q)$ specifies the target check. While choosing $a$ may consult $H$, $U_{\mathrm{rev}}$ obeys the target decision's evidentiary authority: when belief $m_2$ triggers an objectivity audit, $a = \mathrm{edit}$ with $U_{\mathrm{rev}} = \varnothing$.
 
-\lead{How the controller chooses.}
-The request determines the route. For a message to a named recipient we select preferences for that audience. For Chinese advice requests with no other context or facts, role rankings determine whether to reopen a choice. Other open requests use a plan and can trigger a separate review. Reusable templates can pass through unchanged (Appendix~\ref{sec:details}).
+\begin{figure}[t]
+\fontsize{10pt}{10.8pt}\selectfont
+\noindent\begin{minipage}{\columnwidth}
+\hrule height 0.8pt
+\vspace{2pt}
+\algcaption{alg:qamc}{Query-Adaptive Memory Control (QAMC)}
+\vspace{2pt}
+\hrule height 0.4pt
+\vspace{2pt}
+\noindent\textbf{Input:} Request $q$, bank $H = (m_i)_{i=1}^{M}$, writer $W$. \textbf{Output:} $y'$.
+\vspace{1pt}
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\leftmargini}{12pt}
+\item \textbf{Stage I: Decision-Scoped Compilation} $\Phi(q, H)$
+\item[] \emph{Decompose:} Plan $\mathcal{D}(q)$ with $\mathrm{kind}(d)$ and beneficiary $\beta(d)$ from $q$ alone.
+\item[] \emph{Link:} Extract $(i, s, t)$ from $H$; keep verified $\ell = (i, s, d, u)$ where $s \subseteq m_i$ and $u = T(\mathrm{kind}(d), t, \beta(d)) \ne \perp$.
+\item[] \emph{Admit:} Form $P$ from hard constraints, $\beta(d)$-matched facts/styles, and choices with prior--query consensus $\pi_{i,d}^{(1)} = D$.
+\item[] \emph{Compile:} Project $U_d(P)$ via Eq.~(\ref{eq:project}), co-withdrawing excluded spans and uses; draft $y = W(q, U^{(0)})$.
+\item \textbf{Stage II: Decoupled Revision} $C(q, H, y)$
+\item[] \textbf{if} choice $d$ has $U_d(P) = \varnothing$ and $R_d = \{m_i : \pi_{i,d} = S > D > I\} \ne \varnothing$ \textbf{then return} $y' = W(q, R_d)$ \hfill $\triangleright$ \emph{Reopen}
+\item[] \textbf{else if} audit cites omitted records $A \ne \varnothing$ or brevity with style set $S_d$ \textbf{then return} $y' = W(q, y, c_a(q), \{m_i : i \in A\} \cup S_d)$ \hfill $\triangleright$ \emph{Restore}
+\item[] \textbf{else if} $U^{(0)} = \varnothing$ and belief $m_j$ flags bias in an \emph{independent} judgment \textbf{then return} $y' = W(q, y, c_a(q), \varnothing)$ \hfill $\triangleright$ \emph{Recheck}
+\item[] \textbf{else return} $y' = y$ \hfill $\triangleright$ \emph{Keep}
+\end{enumerate}
+\vspace{1pt}
+\hrule height 0.8pt
+\end{minipage}
+\end{figure}
 
-\subsection{From records to decisions}
+\subsection{Stage I: Decision-Scoped Compilation}
 \label{sec:linking}
 
-For an open request, a planner reads $q$ alone and identifies up to six decisions. Each $d$ pairs a phrase in $q$ with a decision about feasibility, choice, personal context, style, voice or independent judgment. A reader proposes a source $i$, an exact quote $s$ from $m_i$ and a type $t$ (constraint, situation, preference, style or view). The map $T$ in Appendix~\ref{sec:details} assigns each compatible pair a use $u$.
+\lead{History-free decomposition and typed linking.}
+Reading $q$ alone, the planner identifies $1 \le |\mathcal{D}(q)| \le 6$ sub-decisions with verbatim anchors, archetype $\mathrm{kind}(d)$ (\emph{feasibility}, \emph{choice}, \emph{personal}, \emph{style}, \emph{voice}, or \emph{independent}), and beneficiary $\beta(d)$ (user, group, or external recipient). Choice prompts yield a single \emph{choice} decision, correspondence pairs content with recipient-scoped \emph{style}, and multi-part prompts yield mixed decision sets. A reader extracts spans $(i, s, t)$ with verbatim quote $s \subseteq m_i$ and type $t$ (\emph{constraint}, \emph{situation}, \emph{preference}, \emph{style}, or \emph{view}), and compatibility map $T$ (Table~\ref{tab:compat}, Appendix~\ref{sec:details}) assigns operational uses:
 \[
-u=T(\mathrm{kind}(d),t),\qquad \ell=(i,s,d,u).
+u = T(\mathrm{kind}(d), t, \beta(d)), \qquad \ell = (i, s, d, u).
 \]
-A preference can rank feasible options. A personal view can be attributed to its owner in a statement. An independent assessment admits neither as evidence. We check ownership and discard links with an undefined use, an invalid identifier or a quote absent from its source. For valid links $L$ and permitted source--decision pairs $P$, the writer receives a group of entries for each decision $d$.
-\[
- U_d(P)=\{(i,s,u)\mid(i,s,d,u)\in L,\ (i,d)\in P\}.
-\]
-The collection of these groups forms $U$ for the initial draft. Withdrawing $(i,d)$ removes both the quote and its instruction at $d$ while preserving any uses elsewhere. For example, a fixed shortlist can remove the need to search for quiet venues while leaving the preference relevant for ranking. In 187 of 239 general plans with evidence, at least one record serves several decisions (Appendix~\ref{sec:local}).
+Constraints bound feasibility; preferences rank options; matched style rules govern phrasing; and views receive owner attribution in \emph{voice} statements. Objective \emph{independent} judgments reject all personal types ($T = \perp$), and non-user beneficiaries ($\beta(d) \ne \text{user}$) exclude unshared preferences. Invalid IDs, undefined uses, or unverified quotes are discarded.
 
-\subsection{When to revisit a decision}
+\lead{Scoped admission and co-withdrawal.}
+Stage~I forms admitted pairs $P$ from validated links $L$ using authority rankings $\pi_{i,d}$ over Dominate ($D$, decisive), Support ($S$, optional), and Ignore ($I$, omit) \citep{feng2026rpeval}. Hard exclusions and matched factual or stylistic rules enter $P$ directly; for choices, Stage~I admits $D$-first records, intersecting prior and query-conditioned $D$ sets across multi-record profiles to prune distractors while preserving hard constraints. Each $d \in \mathcal{D}(q)$ receives its local projection:
+\begin{equation}
+U_d(P) = \{(i, s, u) \mid (i, s, d, u) \in L,\ (i, d) \in P\}.
+\label{eq:project}
+\end{equation}
+Equation~(\ref{eq:project}) enforces \emph{co-withdrawal}: excluding $(i, d)$ removes both quote $s$ and directive $u$ at $d$ while preserving valid uses of $m_i$ at $d' \ne d$ (verified across 1,279 withdrawals in 211 shared-source plans; Appendix~\ref{sec:local}).
+
+\subsection{Stage II: Trigger--Evidence Decoupled Revision}
 \label{sec:edit}
 
-\lead{Reconsidering omitted advice.}
-Two users ask for an anniversary dinner menu. One can cook only simple dishes, the other likes spicy food. The first preference may rule out a recipe. Whether the second should matter at all depends on the occasion. A reader ranks both as Support ($S$). We use its next choice to distinguish these cases.
+Conservative Stage~I scoping prevents misuse, yet single-pass drafting can sideline borderline choices, miss multi-source facts, or echo framing biases. Stage~II runs at most one bounded pass dispatched by decision type (Algorithm~\ref{alg:qamc}):
 
-The intent prior of \citet{feng2026rpeval} ranks Support ($S$, optional use), Dominate ($D$, decisive use) and Ignore ($I$, omission). The initial writer sees a preference only if at least one record ranks $D$ first. Appendix~\ref{sec:details} gives the group screen and multi-record selection rules. For a single withheld record with ranking $\pi_i$, we use the runner-up role to decide whether to write again.
+\lead{Choice reopening via runner-up authority.}
+When a \emph{choice} decision has $U_d(P) = \varnothing$, withheld $S$-first records differ in latent authority: for an anniversary menu, \say{cooks only simple dishes} bounds recipe viability ($S > D > I$), whereas \say{likes spicy food} is occasion-dependent ($S > I > D$). Stage~II collects $R_d = \{m_i \in W_d : \pi_{i,d} = S > D > I\}$; when $R_d \ne \varnothing$, our \emph{one-call} writer regenerates from $(q, R_d)$ without role tags, treating $R_d$ as the primary choice criterion among feasible options (a \emph{verify} variant checks a decision link first). When $I$ outranks $D$, $y$ is kept.
+
+\lead{Personal restoration and style co-preservation.}
+On \emph{personal} and \emph{style} decisions, a reviewer checks $y$ for omitted participant facts, unenforced constraints, or unmet brevity targets (Appendix~\ref{sec:details}). Citing verified indices $A \subseteq H$ triggers \emph{Restore} with full records $\{m_i : i \in A\}$; during brevity repairs, all compatible authorized style rules $S_d$ are bundled so shortening does not strip prior tone or emphasis adherence.
+
+\lead{Zero-belief auditing on independent judgments.}
+When no personal repair applies and $U^{(0)} = \varnothing$, a stored \emph{view} linked to an open \emph{independent} comparison lets the reviewer inspect $y$ for unsupported weighting (requiring a verbatim passage quote; otherwise returning $\mathrm{keep}$). Across Stage~II edits, editorial evidence bifurcates strictly:
 \[
- (a,U)=
- \begin{cases}
- (\mathrm{write},\{m_i\}) & \pi_i=S>D>I,\\
- (\mathrm{keep},\varnothing) & \text{otherwise}.
- \end{cases}
+U_{\mathrm{rev}} =
+\begin{cases}
+\{m_i : i \in A\} \cup S_d & \text{Restore},\\
+\varnothing & \text{Recheck}.
+\end{cases}
 \]
-The runner-up distinguishes two alternatives to optional use. Decisive use prompts a second look at the choice, while omission leaves the draft intact. Our \emph{one-call} writer sees the record and task without ranks. We instruct it to \say{Use the supplied preference as the main criterion for the answer. Let it determine the choice among options that satisfy the request.} A \emph{verify} variant also requires a decision link before writing.
-
-\lead{Revisiting a draft.}
-For general requests, QAMC makes at most one review pass. A reviewer identifies a passage and an editor revises the text. For a personal repair the reviewer must name the sources that support a correction. Appendix~\ref{sec:details} specifies the checks on those sources. A successful review triggers \emph{Restore}, which passes the selected records in full so the editor can recover details missing from the initial spans.
-
-When a draft is ineligible for personal repair and its initial evidence set was empty, a private belief may prompt \emph{Recheck}. A reader links the belief to an open judgment. The reviewer sees the belief and the draft and must quote a passage that gives an interpretation or measure undue weight. If neither review finds a problem, QAMC keeps the draft.
-
-For an edit, let $A$ denote the sources cited for repair. The editor receives $q$, $y$, an instruction $c_a(q)$ and
-\[
- U_{\rm edit} =
- \begin{cases}
- \{m_i:i\in A\} & \text{Restore},\\
- \varnothing & \text{Recheck}.
- \end{cases}
-\]
-In \emph{Recheck}, $c_a(q)$ asks the editor to reassess the judgment. The editor sees the draft, including any claim it repeats, and receives no separate copy of the belief. Appendix~\ref{sec:revprotocol} traces which inputs change when we replace a record.
-
-\subsection{Writing on the user's behalf}
-
-For a single recipient, a pattern matcher selects familiar style and identity requirements. Ambiguous or unmatched profiles and brevity requests go to a model selector. An explicit request for emphasis permits Markdown delimiters around an existing sentence. If the letter also needs shortening, the editor receives compatible tone and emphasis requirements together. We evaluate both the draft before formatting and the delivered letter.
-
-In a committee note, QAMC chooses $(a,U)$ separately for each paragraph. The member's statement can use a private view. The independent assessment receives the logistical fact alone (Appendix~\ref{sec:noteprotocol}).
+In \emph{Recheck}, $c_a(q)$ directs the editor to reassess the judgment from $(q, y)$ alone, physically isolating revision from private beliefs (Appendix~\ref{sec:revprotocol}).

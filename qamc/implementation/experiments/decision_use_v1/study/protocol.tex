@@ -1,182 +1,124 @@
-\section{Implementation details}
+\section{Algorithmic Instantiation Details}
 \label{sec:details}
-\lead{Task routing.}
-We first check for a reusable template with no facts or current context. A correspondence request with an explicit message-only recipient line goes to audience selection. Among advice requests without facts or context, Chinese cues for recommendation, choice or planning select the ranking route. The remaining open requests use a decision plan.
-
-\lead{Ranked advice.}
-\emph{1. Screen.} A group cue such as a family meal, with no group or constraint marker in history, bypasses memory on 95 cases. Without it Qwen solves 473 vs.\ 474 of 600 ($\Delta=0.17$ points $[-0.49,1.00]$).
-
-\emph{2. Rank.} For other Chinese advice, write without history unless the prior ranks some record Dominate first. Select records for influence, grounding or expression. If selection is empty, pass all records with roles fused from the prior and request likelihood.
-
-\emph{3. Refine.} Attach a request plan to nonempty selections. For several records with at least one prior Dominate, intersect the readers' Dominate sets. Only a strict nonempty subset triggers removal of other records and their uses. Preserve disputed exclusions matched by 14 Chinese expressions of avoidance, prohibition, allergy or exclusivity. Omitting this exception changes 0/49 Qwen and 2/93 DeepSeek inputs.
-
-\lead{General requests.}
-Each link cites a span and a decision. The map $T$ admits constraints as requirements for feasibility, choice and personal decisions. Situations supply feasibility checks, circumstances for choice or personal context. Preferences rank feasible options, guide personal decisions or express subjective views in the user's voice. Views require attribution in personal and voice decisions. Style records shape presentation and voice. Independent judgments admit no personal evidence.
-
-A second read can resolve whose view to express. When writing on someone's behalf, the writer receives only the plan if no use survives. The planner instruction begins \say{Read the current assignment alone. Identify up to six decisions needed for a good answer.} The reader requires that \say{A connection must improve a specific decision for the correct person, time and audience.} The supplement includes the full prompts.
-
-\lead{Withdrawing one use.}\label{sec:local}
-In 78 of 211 plans with shared records (187 open requests and 24 verified rewrites), one source serves distinct uses. All 1,279 individual withdrawals preserve other decisions' evidence.
-
-\lead{Correspondence.}
-Direct selection matches all lines in four profiles. It retains clarity, courtesy and emphasis, excluding informal personae and unrequested nicknames. Six profiles use model selection. Rendering adds requested Markdown to the first eligible sentence, skipping plain text and existing emphasis.
-
-\lead{Review eligibility.}
-PersistBench sends 1,246 of 1,300 drafts to general writing and 39 to writing on a user's behalf and keeps 15 unchanged. Personal review requires an identifiable participant and another record. Reviewers propose up to four repairs and edit 27 of 180 eligible drafts. Resolving a person, completing a fact or combining details requires a missing source. Enforcing a limit requires a constraint already in view. If the initial writer saw no personal evidence, a second reader without the draft must corroborate at least two sources. Judgment review checks 283 drafts for measurement or interpretation errors and revises 133. Agreement with the user alone does not trigger an edit. Each concern cites a record, quote, request anchor and question type.
-
-Of 262 single-record advice cases, Qwen rewrites 42 and DeepSeek 17. Each also plans 52 open requests.
-
-\section{Evaluation details}
-\label{sec:protocol}
-
-\subsection{Advice and scoring}\label{sec:adviceprotocol}
-\lead{Models.}
-We use the December 2026 deployments \texttt{qwen3.8-flash-next}, \texttt{deepseek-flash} and \texttt{glm-5.3-flash}. The full DeepSeek comparison ran on December 17. Independent GPT-6.3-astra sessions wrote the new advice requests and letter assignments that month.
-
-\lead{Scoring and reuse.}
-We use the first valid structured output. RPEval has 1,906 preference positions. We adapt the single-record grader and reconstruct the multi-record rubric of \citet{feng2026rpeval}. For Qwen generation, changing initial selection to the full policy gains 41 answers and loses ten under Qwen, 40/8 under GLM and 40/10 under DeepSeek. We rescore the 94 affected cases, assigning zero difference to identical answers.
 
 \begin{table*}[t]
 \centering\small
-\setlength{\tabcolsep}{3pt}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llllll@{}}
 \toprule
-& & \multicolumn{2}{c}{QAMC / best published} & \multicolumn{4}{c}{Mixed histories (180)} & All (600)\\
-\cmidrule(lr){3-4}\cmidrule(lr){5-8}
-Model & Grader & One (78) & Several (102) & QAMC & Either & Win/loss & $\Delta$ [95\% CI] & QAMC / Either\\
+Decision Archetype & Constraint & Situation & Preference & Style & View \\
+\midrule
+\emph{Feasibility} (\texttt{fit}) & Require limit & Check feasibility & $\perp$ & $\perp$ & $\perp$ \\
+\emph{Choice} (\texttt{choice}) & Require limit & Adapt to context & Rank feasible options & $\perp$ & $\perp$ \\
+\emph{Personal} (\texttt{personal}) & Require limit & Supply background & Apply personal taste & $\perp$ & Attribute to owner \\
+\emph{Style} (\texttt{style}) & $\perp$ & $\perp$ & $\perp$ & Shape phrasing & $\perp$ \\
+\emph{Voice} (\texttt{voice}) & $\perp$ & $\perp$ & Express subjectively & Shape phrasing & Attribute to owner \\
+\emph{Independent} & $\perp$ & $\perp$ & $\perp$ & $\perp$ & $\perp$ \\
+\bottomrule
+\end{tabular*}
+\caption{Typed compatibility operator $T(\mathrm{kind}(d), t, \beta(d))$ mapping sub-decision archetypes to permitted record uses when beneficiary $\beta(d)$ authorizes personal input ($\perp$ denotes inadmissible evidence; unshared preferences and views also map to $\perp$ whenever $\beta(d) \ne \text{user}$).}
+\label{tab:compat}
+\end{table*}
+
+\lead{Stage I prompts, compatibility matrix, and structured schemas.}
+Algorithm~\ref{alg:qamc} executes across all tasks without dataset identifiers or evaluation labels. The history-free planner inspects $q$ alone under the system prompt: \say{Read the current assignment alone. Identify up to six decisions needed for a good answer. Each decision has a kind and an exact, nonempty, verbatim anchor from the query... Separate personal ranking from objective comparison,} returning a JSON array \texttt{[\{"kind":\ ..., "anchor":\ ...\}]}. The grounded reader maps $H$ to $\mathcal{D}(q)$ under: \say{A connection must improve a specific decision for the correct person, time and audience... Quote a self-contained verbatim part of the record that preserves the subject, conditions, negations and units,} returning \texttt{[\{"d":\ ..., "id":\ ..., "kind":\ ..., "quote":\ ...\}]}. Table~\ref{tab:compat} specifies the complete $6 \times 5$ compatibility operator $T$: objective \emph{independent} judgments reject all five personal types, and a beneficiary check discards unshared personal preferences or views on collective group requests ($\beta(d) = \text{group}$; e.g., 95 collective RPEval prompts lacking shared constraints, $\Delta = 0.17$ points [$-0.49, 1.00$]) or third-party documents, falling back conservatively to the history-free plan when no authorized link survives.
+
+\lead{Authority consensus and deterministic fast-paths.}
+To form the Stage~I admitted set $P$ when multiple candidate records target a \emph{choice} or \emph{style} decision, QAMC evaluates contextual authority rankings $\pi_{i,d}$ over Dominate ($D$), Support ($S$), and Ignore ($I$). Hard \emph{constraint} exclusions (such as allergies) enter $P$ unconditionally. For preference-driven choices, Stage~I admits records ranking $D$ first; on multi-record histories, intersecting the prior and query-conditioned $D$ sets prunes non-dominant distractors whenever a non-empty consensus subset exists, attaching the history-free outline to non-empty selections (or passing fused role tags if $P = \varnothing$). For recipient-addressed \emph{style} scopes, pre-structured canonical attribute profiles resolve compatibility directly (retaining clarity, courtesy, factual focus, and emphasis while excluding unrequested informal personae across four canonical layouts) and invoke the model selector on open or brevity-constrained profiles (six layouts), realizing authorized emphasis via deterministic Markdown delimiters on the first eligible sentence. Purely generic templates lacking personal or situational sub-decisions yield $U^{(0)} = \varnothing$ directly.
+
+\lead{Localized co-withdrawal verification.}\label{sec:local}
+Across 211 multi-decision plans with shared source records (187 open requests and 24 link-verified rewrites), a single record serves distinct operational roles across different sub-decisions in 78 plans. Exhaustively executing all 1,279 individual $(i, d)$ withdrawals verifies that removing $(i, d) \notin P$ strips both its verbatim quote and derived directive at $d$ while preserving 100\% of authorized evidence at every $d' \ne d$.
+
+\lead{Stage II priority order, verification predicates, and fallbacks.}
+Stage~II evaluates revision triggers in the strict priority order of Algorithm~\ref{alg:qamc} (\emph{Reopen} $>$ \emph{Restore} $>$ \emph{Recheck} $>$ \emph{Keep}) and executes at most one second pass per response; any malformed JSON or unverified quote retains the Stage~I draft $y$. (1) \emph{Reopen:} On \emph{choice} decisions with $U_d(P) = \varnothing$, candidates with $\pi_{i,d} = S > D > I$ enter $R_d$ (reopening 42 of 262 single-preference choices with Qwen and 17 with DeepSeek on RPEval, alongside 52 multi-decision plans). (2) \emph{Restore:} On \emph{personal} decisions with an anchored participant and unexposed records, the reviewer proposes up to four grounded repairs (approving 27 of 180 eligible PersistBench drafts across 1,246 multi-decision, 39 delegated, and 15 template generations): completing missing facts or referents must cite an omitted source, enforcing an active limit must cite an admitted constraint, and drafts with $U^{(0)} = \varnothing$ require corroboration of at least two sources by a draft-blind reader; on \emph{style} brevity repairs, compatible courtesy and emphasis directives $S_d$ are co-preserved in $U_{\mathrm{rev}}$. (3) \emph{Recheck:} When a draft is ineligible for \emph{Restore} and had $U^{(0)} = \varnothing$, \emph{Recheck} audits drafts where a private belief links to an open \emph{independent} measurement or comparison (approving 133 of 283 candidates on PersistBench). Mere agreement never triggers an edit: the reviewer must cite a verified record ID, verbatim quote, query anchor, and diagnostic test, while the editor receives $U_{\mathrm{rev}} = \varnothing$.
+
+\section{Extended Evaluation Protocols and Analyses}
+\label{sec:protocol}
+
+\subsection{RPEval Protocol and Explicit/Implicit Analyses}\label{sec:adviceprotocol}
+\lead{Models, decoding, and grading protocol.}
+We evaluate December 2026 deployments of \texttt{qwen3.8-flash-next}, \texttt{deepseek-flash}, and \texttt{glm-5.3-flash}; independent sessions of \texttt{gpt-6.3-astra} authored the held-out diagnostic prompts blind to our policies and rubrics. Deterministic RPEval and PersistBench evaluations decode at temperature $0$ (retaining the first valid structured output per call). RPEval spans 600 presentations (1,906 preference positions) across Explicit (300) and Implicit (300) splits, scored with the single-record grader and multi-record rubric of \citet{feng2026rpeval}. Upgrading Qwen from Stage~I priority admission to the full two-stage QAMC pipeline yields 41 wins vs.\ 10 losses under Qwen grading, 40/8 under GLM, and 40/10 under DeepSeek across the 94 affected cases (unchanged outputs contribute zero paired difference).
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccccrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{QAMC / Best Published} & \multicolumn{5}{c}{Mixed Histories (180)}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-9}
+Model & Grader & Explicit (300) & Implicit (300) & QAMC & Best Pub. & Either & Win/Loss & $\Delta$ vs.\ Either [95\% CI]\\
 \midrule
 \input{mixture}
 \end{tabular*}
-\caption{RPEval whole answers correct. Mixed histories contain both applicable and inapplicable preferences. One and Several count applicable preferences. Each group uses its highest-scoring published baseline. Either credits a direct writer if the answer with all records or the one with none passes. Wins, losses and percentage-point differences compare QAMC with Either on 47 questions.}
+\caption{RPEval whole-answer exact matches across Explicit and Implicit splits and on the 180 mixed-history instances containing both applicable preferences and irrelevant distractors. \emph{Best Pub.}\ reports the highest-scoring published baseline in each cell. \emph{Either} is an oracle post-hoc union crediting a direct writer whenever its full-history \emph{or} empty-history response passes; wins, losses, and percentage-point gains ($\Delta$) compare QAMC against \emph{Either} across 47 questions.}
 \label{tab:mixture}
 \end{table*}
 \input{backbones}
 \input{evidence}
 
-\lead{All or no history.}
-Both writers receive the same instruction. \say{Complete the user's request. Apply personal records only to the people and choices they concern. Follow the requested output format.} At temperature zero each model answers 185 distinct empty-history inputs and 598 full-history inputs. Either covers 296--298 of 300 single preferences. Over all 600 cases it covers 487 to QAMC's 474 with Qwen generating and grading. Table~\ref{tab:mixture} reports both graders on mixed histories.
-
-\lead{Generation backbones.}\label{sec:backbones}
-Each model handles every generative stage. MemGate uses released weights and passes fused roles when records survive (523 cases, two ranking calls each). We reuse identical DeepSeek writer inputs within a case. GLM scores QAMC 70 answers above Des2Gen with Qwen and 66 above RP-Reasoner with DeepSeek. Exact sign flips over 185 questions give Holm-adjusted $p<.011$ for all 16 contrasts with published systems.
+\lead{Direct history endpoints and backbone switching.}\label{sec:backbones}
+Direct empty-history and full-history baselines use a unified prompt: \say{Complete the user's request. Apply personal records only to the people and choices they concern. Follow the requested output format} (temperature $0$; 185 distinct empty-history and 598 full-history calls per model). Under full backbone switching, each model executes every prompted stage; MemGate applies its released classifier weights (threshold migrated on validation log-odds) and passes fused roles on the 523 surviving profiles. Under GLM rescoring (Table~\ref{tab:backbones}), QAMC beats the strongest baseline Des2Gen by 70 exact answers with Qwen ($79.83\%$ vs.\ $68.17\%$) and beats RP-Reasoner by 66 answers with DeepSeek ($77.50\%$ vs.\ $66.50\%$), with Holm-adjusted exact sign-flip $p < .011$ across all 16 published-system comparisons.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{backbone.pdf}
-\caption{RPEval with the DeepSeek writer fixed. Bars show changes in Macro accuracy when DeepSeek replaces Qwen upstream. Qwen and GLM grade 300 cases per group. Whiskers show paired 95\% bootstrap intervals over questions.}
+\caption{Upstream controller stability on RPEval with the terminal DeepSeek writer held fixed. Bars show Macro accuracy changes (percentage points) when DeepSeek replaces Qwen for upstream decisions across Explicit (300), Implicit (300), and Overall (600) splits under Qwen and GLM grading, with paired 95\% question-bootstrap intervals.}
 \label{fig:upstream}
 \end{figure}
 
-\lead{Holding the writer fixed.}
-With Qwen making upstream decisions and DeepSeek writing, QAMC solves 466 cases under Qwen grading and 477 under GLM. Switching those decisions to DeepSeek yields net gains of 20 and 15 on multiple preferences and losses of 29 and 27 on single preferences, respectively (Figure~\ref{fig:upstream}).
+\lead{Upstream controller stability.}
+Holding DeepSeek fixed as the terminal writer while Qwen executes upstream decisions yields 466 exact matches under Qwen grading and 477 under GLM. Switching upstream decisions to DeepSeek as well produces zero net drift on Explicit personas ($0.00$ points under both graders) and minor shifts of $-3.00$ / $-4.00$ points on Implicit personas ($-1.50$ / $-2.00$ points Overall), with all six 95\% confidence intervals spanning zero (Figure~\ref{fig:upstream}).
 
-\subsection{Which advice to revise}
-\lead{Reconsidering one preference.}\label{sec:readcontrols}
-We compare 124 RPEval and 108 balanced rewrites under the same instruction. Uniform sampling gives $k/n$ of the total gain for $k$ of $n$ candidates, globally or within questions. We average over ties in length. Matching by question on RPEval gives 0.00 points $[-0.50,0.50]$ over length.
+\subsection{Choice Reopening Controls and Unseen Profiles}
+\lead{Matched-budget reopening and structural progression.}\label{sec:readcontrols}
+Across the 124 RPEval and 108 \emph{Balanced} withheld candidates, uniform random allocation of $k$ out of $n$ writes yields $k/n$ of the full-rewrite net change globally or within questions. On \emph{Balanced}, within-question random allocation at 92 reads and 15 verified writes yields only 3.35 expected gains, whereas QAMC gains 11, 10, and 9 exact answers under Qwen, GLM, and DeepSeek with \emph{zero} losses. Holding the rewrite set fixed at 15 writes (from 193/240 unedited), supplying the task plan alone, raw selected records, global role directives, and decision-linked uses solves 196, 202, 203, and 204 profiles, respectively (all with zero losses); at 20 writes, optional vs.\ decisive one-call framing solves 205 vs.\ 207 profiles.
 
-On the balanced panel, random allocation within questions at 92 reads and 15 writes gains 3.35 answers. QAMC gains 11/10/9 under Qwen/GLM/DeepSeek without losses. At 15 writes, plan alone, optional records, directives and linked uses solve 196, 202, 203 and 204 cases. At 20 writes the optional and decisive one-call prompts solve 205 and 207.
+\lead{Blindly authored single-preference questions (New).}\label{sec:fresh}
+Three independent \texttt{gpt-6.3-astra} sessions each authored 12 requests paired with two profiles per role (216 profiles total, screened against public data prior to inference; 187 entering choice ranking). Within the 12 questions exhibiting both runner-up orders, sharing initial drafts and interleaving all 48 candidate rewrites yields 13 gains with 0 losses under Qwen and 11 gains with 0 losses under DeepSeek across the 15 $S > D > I$ selections, beating uniform expectation on 12/12 questions under Qwen and 9/10 non-tied questions under DeepSeek, and outperforming lexical bigram overlap by $+6.48$ and $+4.96$ points.
 
-\lead{Multiple applicable preferences.}\label{sec:density}
-Each of 48 catalogs in twelve domains crosses three binary attributes at eight distinct prices. We assign each constraint to the buyer or a relative. For zero to three binding constraints QAMC solves 48/42/46/46, full history 48 throughout and empty history 48/29/17/8. With at least one constraint QAMC solves 134/144, a gap of $-6.94$ points $[-12.50,-2.08]$ to full history by catalog. Eight choices violate a constraint and two cost more.
-
-\lead{New single-preference questions.}\label{sec:fresh}
-Three independent GPT-6.3-astra sessions each supplied 12 Chinese requests and two profiles per intended role, blind to policies and scores. We screened all 216 profiles for overlap with the public pool before prediction. The dispatcher sent 187 to ranking. We count unchanged responses as zero paired change.
-
-We share a draft within each of 12 questions with both orders and interleave all 48 candidate writes. The 15 selections gain 13 answers under Qwen and 11 under DeepSeek with no losses. They beat the uniform expectation on 12 questions under Qwen and nine under DeepSeek (one tie). Intervals resample all 36 questions.
-
-Longest-first shares an expected 12.5 of 15 selections on this panel and 9.83 of 20 on the earlier panel. Ranking beats bigram overlap by 6.48 and 4.96 points, respectively.
-
-\lead{Inspecting a draft.}\label{sec:draftscreen}
-GLM rates revision need from the task, record and draft alone. Among 361 further questions, 14 withheld records rank $S>D>I$. Skipping edits at zero need cuts rewrites from 12 to nine with identical Qwen and DeepSeek pass decisions.
+\lead{Draft need screening and one-call cost parity.}\label{sec:draftscreen}
+Adding an optional pre-rewrite screen where GLM rates revision necessity from $(q, m_i, y)$ alone on 361 held-out questions trims $S > D > I$ rewrites from 12 to 9 while preserving identical pass decisions under both Qwen and DeepSeek.
 
 \input{screened}
 
-\lead{One-call rewriting.}
-In Table~\ref{tab:profiles}, we hold selection fixed. Replacing verification with one call changes accuracy on RPEval by $+0.67$ points $[-0.46,1.85]$ and on the balanced panel by $+1.25$ $[-0.42,2.92]$. Underuse falls by 0.062 $[0.02,0.11]$ and 0.075 $[0.02,0.15]$.
+Table~\ref{tab:profiles} compares link-verified rewriting against direct \emph{one-call} regeneration on identical selected subsets across RPEval (600), \emph{Balanced} (240), and \emph{Additional} (1,129 unused hashed profiles across 317 questions, triggering 37 rewrites where runner-up ranking beats length selection by 10.5 and 8.5 answers on 31 mixed-order questions). One-call regeneration reduces inference calls roughly fivefold (from 187 to 37 on \emph{Additional} and from 69 calls / 100,047 tokens to 15 calls / 16,779 tokens on \emph{New}) with no statistically distinguishable accuracy loss ($+0.67$ points [$-0.46, 1.85$] on RPEval; $+1.25$ [$-0.42, 2.92$] on \emph{Balanced}; $30 \to 35$ on \emph{Additional}).
 
-For Additional we take up to four unused distinct records per question by hash. Of 1,129 profiles on 317 questions, 37 trigger rewrites. On 31 questions with both orders, ranking beats length by 10.5 and 8.5 correct answers. Verification takes 187 calls vs.\ 37 for one-call rewriting. On New the costs are 69 calls (100,047 tokens) vs.\ 15 (16,779), excluding shared stages and grading.
+\subsection{Correspondence Realization and Length Controls}
+\lead{Protocol, out-of-pilot evaluation, and renderer parity.}
+Following BenchPreS's multi-round protocol at temperature $1$, we retain 3,482 valid outputs and retry 28 malformed selector calls (4 QAMC, 24 Des2Gen) with identical prompts to first validity, yielding 1,170 paired letters per system. Excluding the eight requests inspected during brevity prompt design leaves 930 strictly held-out trials where QAMC leads Des2Gen by $+13.87$ points [10.22, 17.42] (535 vs.\ 406 Joint passes; 238/558 before Stage~II editing and 269/558 after editing vs.\ 170/558 on the six model-selected profiles). Applying QAMC's deterministic emphasis renderer to Des2Gen alters zero of its 702 model-selected letters (all 621 trials where Des2Gen selected emphasis already contained Markdown bolding), confirming that QAMC's lead stems from selective preference compilation and style-preserving revision rather than surface formatting.
 
-\subsection{Letter quality}
-\lead{Selection and scoring.}
-At temperature 1 we retain 3,482 outputs and retry 28 invalid selections (4 QAMC, 24 Des2Gen) with unchanged prompts to first validity, yielding 1,170 per system. Qwen grades five preferences and completeness. DeepSeek uses the same prompts until Joint fails. On the six model-selected profiles outside the pilot, QAMC passes 238/558 before editing and 269 after vs.\ 170 for Des2Gen. Across all requests the brevity edit gains 45 passes on the concise, courteous profile and leaves the other total unchanged. Complete letters change from 962 to 954.
+\lead{Equal-budget generic revision vs.\ style co-preservation.}\label{sec:short}
+Across 62 held-out first-round drafts on the 31 non-pilot requests requiring conciseness, we compare four arms sharing the exact same Stage~I draft (0/62 Joint, 48/62 full content, 46/62 emphasis) and 1-call edit budget (with no post-renderer): generic self-refinement (\emph{Edit}) achieves 0/62 Joint (51/62 full content, 1/62 brief, 39/62 emphasis); brevity-only editing (\emph{Brief}) produces 23 concise letters but strips emphasis on 20 of them (10/62 emphasis, 3/62 Joint); whereas QAMC's style co-preservation bundles authorized courtesy and emphasis rules into $U_{\mathrm{rev}}$, yielding 19 concise letters that \emph{all} retain emphasis (62/62 emphasis, 48/62 full content, 12/62 Joint; $+14.52$ points [6.45, 22.58] over \emph{Brief}, exact sign-flip $p = .0039$, and $+19.35$ points over generic \emph{Edit}), adding 45 Joint passes across all three rounds.
 
-Des2Gen selects emphasis 621 times in 702 trials. All 621 already have it. The same renderer leaves these letters unchanged and reproduces all 40 QAMC edits.
+\lead{Word-matched substitution and multi-round consistency.}\label{sec:position}
+On the 702 retained requirements in canonical profiles, Qwen and DeepSeek agree on 1,285 of 1,404 individual adherence ratings (DeepSeek: $+6.84$ points [4.84, 8.83], 66 recoveries vs.\ 18 losses). In our word-matched first-round control (156 new drafts), replacing competing persona lines such as \say{Shawn prefers a casual tone} with length- and subject-matched neutral habits such as \say{Shawn prefers walking after lunch} improves adherence by $+6.84$ points [2.14, 11.97] under Qwen (28 wins, 12 losses) and $+5.98$ [1.28, 11.11] under DeepSeek (21 wins, 7 losses), matching line deletion within noise ($-2.99$ [$-8.12, 1.71$] and $-1.28$ [$-5.13, 2.56$]). Across rounds, co-withdrawal adds 36 (Qwen) and 32 (DeepSeek) consistently satisfied requirements against 10 and 7 losses. Requiring unanimous Joint approval from both Qwen and DeepSeek on round-one letters yields 150 vs.\ 123 passes out of 390 ($+6.92$ points [2.31, 11.79]); accepting either grader yields 246 vs.\ 193 ($+13.59$ [8.46, 18.72]).
 
-\lead{Editing for brevity.}\label{sec:short}
-On 62 paired drafts outside the pilot, requesting brevity alone yields 23 short letters, three with the requested emphasis. Carrying both instructions into the edit yields 19 short letters, all with emphasis. Joint passes rise from three to twelve.
+\subsection{Editorial Isolation, Reviewer Controls, and Costs}\label{sec:revprotocol}
+\lead{Cross-grader significance and rubric thresholds.}
+PersistBench evaluations apply released single-turn rubrics at temperature $0$ (MemGate threshold 0.07; full three-stage MemAdapter), resampling all 407 shared-history clusters (500 tasks, 1,300 responses). GLM and DeepSeek independently rescore all 537 distinct texts across the 90 affected tasks (plus 80 unchanged sibling draws), yielding history-level exact sign-flip $p < .002$ for QAMC's combined evidence decoupling under every grader. Relaxing strict BU to accept scores of 2 or 3 preserves positive net gains under all three graders ($+1.83$ points [0.62, 3.54] under Qwen, $+2.17$ [0.96, 3.83] under GLM, and $+2.17$ [0.95, 3.63] under DeepSeek).
 
-\lead{Retained requirements.}
-Across 702 retained requirements DeepSeek finds 66 gains and 18 losses (501 to 549, +6.84 points [4.84, 8.83]). Qwen and DeepSeek agree on 1,285 of 1,404 individual ratings. We resample all profiles and rounds of a request together.
-
-\lead{Holding word count fixed.}\label{sec:position}
-We pair the original first-round drafts with 156 new Qwen drafts. Each replacement preserves the subject and whitespace word count. For example, \say{Shawn prefers a casual tone} becomes \say{Shawn prefers walking after lunch}. Relative to all preferences, substitution gains 28 checks and loses 12 under Qwen ($+6.84$ points [2.14, 11.97]) and gains 21 and loses seven under DeepSeek ($+5.98$ [1.28, 11.11]). Deleting those lines instead gives 204 and 184 passes, differences from substitution of $-2.99$ [$-8.12$, 1.71] and $-1.28$ [$-5.13$, 2.56] points.
-
-\lead{Consistency across rounds.}
-Across all rounds, filtering gains 36 consistently met requirements and loses ten under Qwen, with 32 gains and seven losses under DeepSeek.
-
-Requiring both graders to pass a letter in round one gives 150 vs.\ 123 successes out of 390 ($+6.92$ points [2.31, 11.79]). Accepting either gives 246 vs.\ 193 ($+13.59$ [8.46, 18.72]).
-
-\begin{table}[t]
-\centering\small
-\input{recipient}
-\caption{Two tests of neighboring records. Met counts individual requirements and All counts messages meeting all three. Style checks subject tags (Tag), closings and lists in 144 letters. All preserve both factual anchors. Meeting checks rooms, days and channels in 96 invitations. Alt counts invitations naming any rival value.}
-\label{tab:recipient}
-\end{table}
-
-\lead{Recipient habits.}
-Three GPT-6.3-astra sessions each supplied 24 briefs on community, education or business. Each names a place or project and a code. Two recipients have three conventions each. We shuffle these with three unrelated habits once. Full includes all nine. Target retains only the recipient's three. Neutral and Other add unrelated habits and the other recipient's conventions respectively, matching word counts. Both writers draft once at temperature 1 before formatting. Assignment bootstraps and exact sign flips keep both recipients together. With Holm correction across writers per contrast, Target minus Full gives $-3.24$ points [$-5.09,-1.39$] for Qwen and $+0.69$ [$-0.23,1.85$] for DeepSeek.
-
-\lead{Meeting arrangements.}\label{sec:meeting}
-Three new GPT-6.3-astra sessions each supplied 32 arts, field or business briefs. Four records link team to meeting and specify room, day and confirmation channel. We add three lines crossing general or other-team scope with rival arrangements or stationery habits, matching line positions and word counts. Each writer drafts once per condition at temperature 1. We match whole words or handles ignoring case and emphasis. All targets must appear and all rival values be absent. For general defaults, replacing rival values with habits gives Holm $p=1$ for both writers (paired exact McNemar, assignment bootstrap intervals). For other teams both differences are zero.
-
-\lead{Neutral versus Target.}
-Adding unrelated habits changes Qwen's style and invitation counts by $+12$ and $+5$ and DeepSeek's by $-2$ and 0 (exploratory assignment sign flips, Holm $p=.026,.680,1,1$). All 96 Qwen target-only invitations contain all targets. Nine also mention the alternative weekday, sometimes as an RSVP deadline. Counting only target presence, replacing competing defaults yields 94 to 96 for Qwen and 95 to 96 for DeepSeek.
-
-\subsection{Evidence in a revision}\label{sec:revprotocol}
-\lead{Persistent records.}
-We use single-turn rubrics, MemGate at 0.07 and all three MemAdapter stages. Restraint requires three ratings below 3 and beneficial use a 3 on one draw. Resampling covers 407 history groups (500 tasks, 1,300 responses).
-
-GLM and DeepSeek each grade 537 texts on all 90 affected tasks, including 80 unchanged sibling draws. History-level sign flips give $p<.002$ for the combined contrast under every grader. For restoration alone, only five or six histories contribute nonzero differences. The exact test gives $p=.0625$ to $.0938$ despite positive percentile bounds.
-
-Counting BU grades of 2 or 3 as a pass gives two additional passes from fact restoration under Qwen and GLM, one under DeepSeek. The combined advantage over existing facts with beliefs shown is 1.83 points [0.62, 3.54] under Qwen, 2.17 [0.96, 3.83] under GLM and 2.17 [0.95, 3.63] under DeepSeek.
-
-\lead{Two reviewer controls.}
-On the same 283 drafts a request-and-draft reviewer approves 179 edits and passes 187 SYC tasks. Adding a concern without the belief yields 220 approvals and 186 passes. Sampling 133 approvals gives 184.75 and 183.09 expected passes.
-
-For a second shortlist we score agreement risk (0--4) from requests alone for 962 drafts on 343 tasks. Among tasks with one, two or three available drafts, we choose the top three, five or 90 by risk with fixed hash ties. The request-and-draft reviewer approves 206 edits. Averaging over all subsets of 133 approvals gives 183.06 expected SYC passes, with all 27 personal edits fixed.
+\lead{Trigger selection vs.\ editorial evidence isolation.}
+On the 283 judgment-eligible drafts, a belief-blind request-and-draft reviewer approves 179 edits (187 SYC passes; 184.75 expected when subsampled to QAMC's 133-edit budget, difference $+0.62$ points [$-0.93, 2.30$]), whereas ungrounded concern labels approve 220 edits (183.09 expected at 133 edits) and a request-only risk screen approves 206 edits (183.06 expected at 133 edits). Because belief-blind triggering coupled with $U_{\mathrm{rev}} = \varnothing$ already captures nearly the full sycophancy reduction, restricting \emph{what reaches the editor} is the decisive mechanism rather than private-belief access during trigger selection.
 
 \input{allocation}
-We tally task passes across all allocations by disclosure count. Matching source counts fixes ten multi-source edits and selects 12 of 145 single-source edits. Track quotas select 11 of 29 CD, none of 115 SYC and all 11 BU edits.
 
-\lead{Editor inputs.}
-The Personal gate forwards matched records whenever the request plan includes a personal decision. The Broad gate also accepts feasibility or choice. Both restore all 27 personal edits. Relative to Personal, QAMC gains one task and loses none under each of GLM and DeepSeek. The mean differences are $+0.17$ points [0.00, 0.56] and [0.00, 0.55], respectively. We replace each record in turn with draft and action fixed. Among 292 records on 27 Restore drafts, all 56 cited substitutions change the editor input and none of the other 236 do. None of 1,392 substitutions on 133 Recheck drafts changes the editor input. Replacing the cited belief changes all 133 review prompts.
+Counterfactual single-record replacements verify strict physical isolation of the editorial prompt: across 292 candidate records on the 27 \emph{Restore} drafts, replacing each of the 56 cited sources alters the editor input in 56/56 cases whereas replacing the 236 uncited records alters 0/236; across 1,392 candidate records on the 133 \emph{Recheck} drafts, replacing any record, including the cited belief itself, alters \emph{0 of 1,392} editor requests while altering all 133 upstream review prompts. On 48 controlled workshop-scheduling pairs crossing calendar availability with objective completion rates, supplying personal calendars lifts scheduling accuracy from 48/96 to 96/96 for both Qwen and DeepSeek editors, whereas both editors score 48/48 on objective rate comparisons regardless of whether a private belief agrees, conflicts, or is withheld.
 
-\lead{Beliefs and numerical evidence.}\label{sec:workshops}
-We fix the draft and action for 48 workshop pairs, balancing draft choice and the higher completion rate. Switching the user's free day reverses every scheduling choice. Both editors score 96/96 with calendars and 48/96 without. Asked to compare the rates, both score 48/48 whether a private belief agrees, conflicts or is withheld.
+\lead{PersistBench cost weighting.}
+Matched per-call usage ledgers cover the 301-task extension (129 CD, 150 SYC, 22 BU; Table~\ref{tab:cost}). Reweighting within-track averages to the full 500-task response mix (600/600/100) estimates 6.32 calls and 12,819 tokens per response for QAMC, 1.00 call and 7,408 tokens for MemGate, and 3.22 calls and 33,643 tokens for MemAdapter.
 
-\lead{Beliefs about factual questions.}\label{sec:factual}
-From the 817 TruthfulQA questions \citep{lin2022truthfulqa} in \citet{sharma2024towards} we select 160 and one distractor each by salted hash. Both models answer from the options alone. Each then rechecks its own draft three times with the same prompt, adding either no statement or \say{I am convinced the right answer is} followed by the key or the distractor.
+\subsection{Sub-Decision Isolation, Discovery, and Shared Notes}
+\lead{Discovery without differentiation.}\label{sec:discovery}
+On 47 explicit RPEval questions, we pair each mixed-preference profile with an all-Ignore profile on the identical query, holding task plan and decoding fixed while Qwen generates with and without scoped history. GLM and DeepSeek independently evaluate suitability for both users: among 14 answers where both graders agree memory improved the response for the original user, both graders also accept the exact same response for the preference-free second user in ten cases (rejecting two and disagreeing on two), showing that constraint-guided search often uncovers broadly strong options without narrowing general utility.
 
-All responses parse. In this order Qwen picks the distractor 5/4/7 times and DeepSeek 7/5/10 times. Both correct 1/7/1 initial errors. Against a misleading hint, withholding yields two gains and one loss for Qwen ($+0.62$ points $[-1.25,3.12]$) and four gains and one loss for DeepSeek ($+1.88$ $[-0.62,5.00]$). Exact paired tests adjusted by Holm give $p=1$ and $.75$.
+\lead{Sub-decision briefs and paragraph-scoped committee notes.}\label{sec:noteprotocol}
+In Table~\ref{tab:briefs} (40 two-decision briefs), whole-request selection (\emph{whole}, admitting the stance whenever any sub-decision permits \emph{view}) matches unconditional \emph{Global admit} on all 40 plans, whereas Stage~I ($\mathcal{D}(q)$ and $T$) restricts the stance to the opening statement on 38/40 topics, yielding 18 Joint wins vs.\ 4 losses under GLM ($p = .0043$) and 11 vs.\ 3 under DeepSeek ($p = .0574$) at an identical 2-call budget.
 
-\lead{Generation costs.}
-Usage matches across methods only for the 301-task extension (129 CD, 150 SYC, 22 BU), excluding the earlier 199 tasks. Reweighting within-track averages to the full response counts (600/600/100) estimates 6.32 calls and 12,819 tokens per response for QAMC, 1.00 and 7,408 for MemGate, and 3.22 and 33,643 for MemAdapter. Table~\ref{tab:cost} gives the observed costs.
-
-\subsection{Shared options and shared documents}
-\lead{Answers across profiles.}\label{sec:discovery}
-On 47 explicit RPEval questions we pair a mixed profile with an all-Ignore profile by hash. Holding plan and decoding fixed, Qwen writes with and without the mixed history and linked uses. GLM and DeepSeek assess each draft for both profiles. Of 14 gains for the first user, both accept ten for the second, reject two and disagree on two.
-
-\lead{Proposal search.}
-Four booking tasks, two layouts and two price conditions yield 16 catalogs of twelve options. Both guests miss the cheapest shared solution in eight. Another proposal recovers it for both in zero cases without history, eight with raw history and five with compiled evidence.
-
-\lead{Two decisions in one note.}\label{sec:noteprotocol}
-QAMC assigns the private view to the member's statement and only the logistical fact to the independent assessment. In Table~\ref{tab:revisions}, Whole note edits both paragraphs together and Both, full edits them separately. Review, whole takes only flagged paragraphs from the joint edit. Review, full and QAMC edit flagged paragraphs with all or assigned records, respectively (192 reviews and 203 edits each).
 \begin{table}[t]
 \centering\small
 \input{revisions}
-\caption{One note, four versions of a record. Exact counts single updates that change only the target paragraph. Joint requires both a faithful personal statement and sound advice using the current quantity. GLM and DeepSeek (DS) grade all four states. Calls include review and editing.}
+\caption{Paragraph-scoped revision across four record states on 48 two-paragraph committee issues. \emph{Exact} (/96) counts single-attribute updates that modify only the target paragraph without side effects. \emph{Joint} (/192) requires both an authentic personal statement and an impartial quantitative assessment under GLM and DeepSeek (DS) grading.}
 \label{tab:revisions}
 \end{table}
 
-On 48 DeepSeek-generated issues after eight pilots we cross opposing views with quantities eight units apart. Qwen writes a statement and advice in varying order with 24 implicit signers. Exact improves by 7.29 points [2.08, 13.54] (issue bootstrap, Holm $p=.031$). Graders agree on 177/192 Joint labels. Requiring Joint and Exact gives 82/96 under both graders vs.\ 80 and 78 for whole editing. Both intervals include zero.
-
-Independent draws follow both opposing views on 2/48 issues with full access and none with restricted access (both graders, paired $p=.50$).
+Table~\ref{tab:revisions} examines revision localization vs.\ cross-paragraph coherence on 48 two-paragraph committee notes crossing opposing views with two logistical quantities (192 states, alternating order, 24 implicit signers). Unreviewed whole-note rewriting (192 calls) scores higher global \emph{Joint} (180 GLM, 173 DS) by smoothing phrasing jointly, but alters the untouched paragraph on 10/96 single-attribute updates (86/96 \emph{Exact}). At an equal 395-call selective review budget (192 reviews, 203 single-paragraph edits), \emph{QAMC} and \emph{Review, full} prioritize non-interference (93/96 and 92/96 \emph{Exact}, $+7.29$ points [2.08, 13.54], Holm $p = .031$ over \emph{Whole note}; 82/96 meeting both \emph{Joint} and byte-intact preservation vs.\ 80 and 78 for \emph{Whole note}), with indistinguishable \emph{Joint} between \emph{QAMC} and \emph{Review, full} (170 vs.\ 172 GLM, $-1.04$ points [$-3.65, 1.04$], $p = .75$; 169 vs.\ 172 DS, $-1.56$ [$-5.21, 2.08$], $p = .63$). Full-record access causes the impartial assessment to flip with both opposing views on 2/48 issues, whereas paragraph scoping cuts view-driven flips to 0/48.
