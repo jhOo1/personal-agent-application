@@ -4,11 +4,13 @@
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{method.pdf}
-\caption{The unified two-stage QAMC pipeline. \textbf{Stage~I} decomposes the request into typed sub-decisions and binds compatible record spans locally: preference $m_1$ (\say{quiet}) guides venue ranking, whereas a fixed shortlist co-withdraws search directives. \textbf{Stage~II} decouples review triggers from revision evidence ($U_{\mathrm{rev}}$): runner-up orders ($S > D > I$) reopen omitted choices, \emph{Restore} supplies authorized records ($m_1$) for personal repairs, and \emph{Recheck} uses belief $m_2$ solely as an audit trigger while passing $\varnothing$ personal evidence to the editor.}
+\caption{How QAMC uses the same history for two requests. \textbf{Stage~I} binds Jo's need for quiet ($m_1$) to the meeting choice and excludes a private belief ($m_2$) from a food comparison. \textbf{Stage~II} restores $m_1$ when the draft overlooks it. The belief $m_2$ can trigger a check, but only the check instruction $c$ accompanies the request $q$ and draft $y$ to the editor. The bottom panels show how to withdraw one use of a record and when to reopen a choice.}
 \label{fig:compiler}
 \end{figure*}
 
-Given request $q$ and memory bank $H = (m_i)_{i=1}^{M}$, QAMC governs generator $W$ via one sequential two-stage pipeline (Figure~\ref{fig:compiler}, Algorithm~\ref{alg:qamc}). In \textbf{Stage~I}, compiler $\Phi$ binds compatible spans and operational uses to sub-decisions of $q$, producing $U^{(0)} = \Phi(q, H)$ and initial draft $y = W(q, U^{(0)})$. In \textbf{Stage~II}, controller $C$ inspects $(q, H, y)$ to select action $a \in \{\mathrm{keep}, \mathrm{write}, \mathrm{edit}\}$ and bounded revision evidence $U \equiv U_{\mathrm{rev}}$:
+A user asks where to meet Jo. The agent knows that Jo needs a quiet caf\'e and that the user thinks quiet caf\'es serve better food. The first record can rule out a noisy venue. When the user asks which caf\'e has better food, the second record helps the agent spot a biased justification. The food ratings determine the answer (Figure~\ref{fig:compiler}).
+
+QAMC controls the evidence available to writer $W$ at two points. Given request $q$ and memory bank $H=(m_i)_{i=1}^M$, the Stage~I compiler $\Phi$ assigns records to decisions, yielding $U^{(0)}=\Phi(q,H)$ and a draft $y=W(q,U^{(0)})$. Stage~II selects an action $a$ and the personal evidence $U$ for at most one further pass.
 \[
 \begin{aligned}
 (a, U) &= C(q, H, y),\\
@@ -19,35 +21,7 @@ W(q, y, c_a(q), U) & a = \mathrm{edit}.
 \end{cases}
 \end{aligned}
 \]
-Directive $c_a(q)$ specifies the target check. While choosing $a$ may consult $H$, $U_{\mathrm{rev}}$ obeys the target decision's evidentiary authority: when belief $m_2$ triggers an objectivity audit, $a = \mathrm{edit}$ with $U_{\mathrm{rev}} = \varnothing$.
-
-\begin{figure}[t]
-\fontsize{10pt}{10.8pt}\selectfont
-\noindent\begin{minipage}{\columnwidth}
-\hrule height 0.8pt
-\vspace{2pt}
-\algcaption{alg:qamc}{Query-Adaptive Memory Control (QAMC)}
-\vspace{2pt}
-\hrule height 0.4pt
-\vspace{2pt}
-\noindent\textbf{Input:} Request $q$, bank $H = (m_i)_{i=1}^{M}$, writer $W$. \textbf{Output:} $y'$.
-\vspace{1pt}
-\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\leftmargini}{12pt}
-\item \textbf{Stage I: Decision-Scoped Compilation} $\Phi(q, H)$
-\item[] \emph{Decompose:} Plan $\mathcal{D}(q)$ with $\mathrm{kind}(d)$ and beneficiary $\beta(d)$ from $q$ alone.
-\item[] \emph{Link:} Extract $(i, s, t)$ from $H$; keep verified $\ell = (i, s, d, u)$ where $s \subseteq m_i$ and $u = T(\mathrm{kind}(d), t, \beta(d)) \ne \perp$.
-\item[] \emph{Admit:} Form $P$ from hard constraints, $\beta(d)$-matched facts/styles, and choices with prior--query consensus $\pi_{i,d}^{(1)} = D$.
-\item[] \emph{Compile:} Project $U_d(P)$ via Eq.~(\ref{eq:project}), co-withdrawing excluded spans and uses; draft $y = W(q, U^{(0)})$.
-\item \textbf{Stage II: Decoupled Revision} $C(q, H, y)$
-\item[] \textbf{if} choice $d$ has $U_d(P) = \varnothing$ and $R_d = \{m_i : \pi_{i,d} = S > D > I\} \ne \varnothing$ \textbf{then return} $y' = W(q, R_d)$ \hfill $\triangleright$ \emph{Reopen}
-\item[] \textbf{else if} audit cites omitted records $A \ne \varnothing$ or brevity with style set $S_d$ \textbf{then return} $y' = W(q, y, c_a(q), \{m_i : i \in A\} \cup S_d)$ \hfill $\triangleright$ \emph{Restore}
-\item[] \textbf{else if} $U^{(0)} = \varnothing$ and belief $m_j$ flags bias in an \emph{independent} judgment \textbf{then return} $y' = W(q, y, c_a(q), \varnothing)$ \hfill $\triangleright$ \emph{Recheck}
-\item[] \textbf{else return} $y' = y$ \hfill $\triangleright$ \emph{Keep}
-\end{enumerate}
-\vspace{1pt}
-\hrule height 0.8pt
-\end{minipage}
-\end{figure}
+Here $c_a(q)$ specifies the check to perform. A record can change $a$ even when $U$ stays empty. In the food comparison, for example, the user's belief prompts the agent to check whether it has mistaken quietness for food quality.
 
 \subsection{Stage I: Decision-Scoped Compilation}
 \label{sec:linking}
@@ -70,10 +44,10 @@ Equation~(\ref{eq:project}) enforces \emph{co-withdrawal}: excluding $(i, d)$ re
 \subsection{Stage II: Trigger--Evidence Decoupled Revision}
 \label{sec:edit}
 
-Conservative Stage~I scoping prevents misuse, yet single-pass drafting can sideline borderline choices, miss multi-source facts, or echo framing biases. Stage~II runs at most one bounded pass dispatched by decision type (Algorithm~\ref{alg:qamc}):
+The controller evaluates three possible interventions in order and stops at the first that applies. \emph{Reopen} writes a new answer. \emph{Restore} and \emph{Recheck} edit the draft with different evidence. If no intervention applies, \emph{Keep} returns the draft unchanged (Figure~\ref{fig:compiler}).
 
 \lead{Choice reopening via runner-up authority.}
-When a \emph{choice} decision has $U_d(P) = \varnothing$, withheld $S$-first records differ in latent authority: for an anniversary menu, \say{cooks only simple dishes} bounds recipe viability ($S > D > I$), whereas \say{likes spicy food} is occasion-dependent ($S > I > D$). Stage~II collects $R_d = \{m_i \in W_d : \pi_{i,d} = S > D > I\}$; when $R_d \ne \varnothing$, our \emph{one-call} writer regenerates from $(q, R_d)$ without role tags, treating $R_d$ as the primary choice criterion among feasible options (a \emph{verify} variant checks a decision link first). When $I$ outranks $D$, $y$ is kept.
+When a withheld preference ranks Support first, the runner-up determines whether to reopen the choice. A novice cook's skill may determine which recipes are feasible ($S>D>I$). A taste for spicy food may have little bearing on an anniversary menu ($S>I>D$). For a choice $d$ with $U_d(P)=\varnothing$, let $W_d$ denote the withheld records. QAMC reopens the choice when $R_d=\{m_i\in W_d:\pi_{i,d}=S>D>I\}$ is nonempty. The writer receives $(q,R_d)$ without role tags and uses the preference to choose among feasible options. We compare this one-call policy with a variant that verifies a decision link first.
 
 \lead{Personal restoration and style co-preservation.}
 On \emph{personal} and \emph{style} decisions, a reviewer checks $y$ for omitted participant facts, unenforced constraints, or unmet brevity targets (Appendix~\ref{sec:details}). Citing verified indices $A \subseteq H$ triggers \emph{Restore} with full records $\{m_i : i \in A\}$; during brevity repairs, all compatible authorized style rules $S_d$ are bundled so shortening does not strip prior tone or emphasis adherence.
@@ -87,4 +61,4 @@ U_{\mathrm{rev}} =
 \varnothing & \text{Recheck}.
 \end{cases}
 \]
-In \emph{Recheck}, $c_a(q)$ directs the editor to reassess the judgment from $(q, y)$ alone, physically isolating revision from private beliefs (Appendix~\ref{sec:revprotocol}).
+In \emph{Recheck}, $c_a(q)$ asks the editor to reassess the judgment. The editor sees the request and draft, including any claims already in the draft. The cited belief stays with the reviewer (Appendix~\ref{sec:revprotocol}).

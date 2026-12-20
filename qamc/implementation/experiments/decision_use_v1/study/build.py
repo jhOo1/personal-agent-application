@@ -701,7 +701,7 @@ def build(root, proof=None, publish=False):
             raise ValueError("Resolve TeX diagnostics before publishing")
         (OUTPUT/"pdf").mkdir(exist_ok=True,parents=True)
         shutil.copyfile(root/"main.pdf",OUTPUT/"pdf"/(TITLE+".pdf"))
-        for number, asset in ((3, "controls.pdf"), (4, "backbone.pdf")):
+        for number, asset in ((2, "method.pdf"), (3, "controls.pdf"), (4, "backbone.pdf")):
             shutil.copyfile(root/asset, OUTPUT/"pdf"/f"QAMC_Figure{number}.pdf")
         shutil.copyfile(root/(TITLE+"_Source.zip"),OUTPUT/(TITLE+"_Source.zip"))
     print("Verified tables and figures.",(root/"main.pdf").stat().st_size,"PDF bytes")

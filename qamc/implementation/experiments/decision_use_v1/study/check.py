@@ -59,7 +59,14 @@ def verify():
             check(archive.testzip() is None, "Damaged archive")
             check(archive.read("method.pdf") == (HERE / "figures" / "method.pdf").read_bytes(),
                   "Figure 2 changed since typesetting")
-            for number, asset in ((3, "controls.pdf"), (4, "backbone.pdf")):
+            # The overview should teach the distinctions introduced in the text, in order.
+            intro = archive.read("opening.tex").decode("utf-8")
+            titles = [title.replace(r"$\ne$", "≠").casefold() for title in
+                      re.findall(r"\\lead\{([^{}]+)\.\}", intro) if r"$\ne$" in title]
+            figure = PdfReader(HERE / "figures" / "method.pdf").pages[0].extract_text()
+            headings = [line.strip().casefold() for line in figure.splitlines() if "≠" in line]
+            check(titles and titles == headings, "Figure 2 and the introduction disagree")
+            for number, asset in ((2, "method.pdf"), (3, "controls.pdf"), (4, "backbone.pdf")):
                 check(archive.read(asset) == (PDF.parent / f"QAMC_Figure{number}.pdf").read_bytes(),
                       f"Figure {number} export differs from the manuscript")
             for name in archive.namelist():
