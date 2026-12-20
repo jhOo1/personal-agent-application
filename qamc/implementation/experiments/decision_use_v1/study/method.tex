@@ -4,11 +4,11 @@
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{method.pdf}
-\caption{How QAMC uses the same history for two requests. \textbf{Stage~I} binds Jo's need for quiet ($m_1$) to the meeting choice and excludes a private belief ($m_2$) from a food comparison. \textbf{Stage~II} restores $m_1$ when the draft overlooks it. The belief $m_2$ can trigger a check, but only the check instruction $c$ accompanies the request $q$ and draft $y$ to the editor. The bottom panels show how to withdraw one use of a record and when to reopen a choice.}
+\caption{QAMC controls where personal records can influence an answer. \textbf{Stage~I} admits the user's stance $m_1$ for a statement and withholds it from a cost comparison within the same request (Table~\ref{tab:briefs}). \textbf{Stage~II} illustrates a separate judgment. Belief $m_2$ prompts a review, and only the check $c$ reaches the editor alongside request $q$ and draft $y$ (Table~\ref{tab:edits}). The controller chooses one action. Circles mark the runner-up among Support ($S$), Dominate ($D$) and Ignore ($I$).}
 \label{fig:compiler}
 \end{figure*}
 
-A user asks where to meet Jo. The agent knows that Jo needs a quiet caf\'e and that the user thinks quiet caf\'es serve better food. The first record can rule out a noisy venue. When the user asks which caf\'e has better food, the second record helps the agent spot a biased justification. The food ratings determine the answer (Figure~\ref{fig:compiler}).
+A user asks an agent to state their position on two proposals and compare the costs. The record \say{I support Plan A} supplies the position to express in the user's voice. The cost comparison calls for prices. QAMC assigns each record to the specific decisions it can inform, so the same record can enter one part of an answer and stay out of another (Figure~\ref{fig:compiler}, left).
 
 QAMC controls the evidence available to writer $W$ at two points. Given request $q$ and memory bank $H=(m_i)_{i=1}^M$, the Stage~I compiler $\Phi$ assigns records to decisions, yielding $U^{(0)}=\Phi(q,H)$ and a draft $y=W(q,U^{(0)})$. Stage~II selects an action $a$ and the personal evidence $U$ for at most one further pass.
 \[
@@ -21,7 +21,7 @@ W(q, y, c_a(q), U) & a = \mathrm{edit}.
 \end{cases}
 \end{aligned}
 \]
-Here $c_a(q)$ specifies the check to perform. A record can change $a$ even when $U$ stays empty. In the food comparison, for example, the user's belief prompts the agent to check whether it has mistaken quietness for food quality.
+The instruction $c_a(q)$ specifies what to check. Consider a draft that rates Elm's food more highly because the caf\'e is quieter (Figure~\ref{fig:compiler}, right). A reviewer who knows the user equates quietness with food quality can flag that inference. The editor receives $q$, $y$ and the instruction \say{Compare the food ratings.} The belief has changed the action $a$ while the set $U$ of personal records passed to the editor remains empty.
 
 \subsection{Stage I: Decision-Scoped Compilation}
 \label{sec:linking}
